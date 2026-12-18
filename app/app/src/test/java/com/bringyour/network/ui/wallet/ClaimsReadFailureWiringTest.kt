@@ -35,12 +35,12 @@ class ClaimsReadFailureWiringTest {
     fun `the claim dialog says what the failure was`() {
         val unavailable = between(source("ClaimDialog.kt"), "is ClaimDialogState.Unavailable -> {", "DialogButtons(")
         assertFalse(unavailable.contains("R.string.chain_rpc_unreachable"))
-        assertTrue(unavailable.contains("claimsReadFailureText(state.detail)"))
+        assertTrue(unavailable.contains("claimsReadFailureText(state.failure)"))
     }
 
     @Test
     fun `the view model keeps the SDK's code`() {
         val model = source("EarningsViewModel.kt")
-        assertTrue(model.contains("_claimsError.value = claimsReadFailureMessage(it)"))
+        assertTrue(model.contains("_claimsError.value = claimsReadFailure(it)"))
     }
 }

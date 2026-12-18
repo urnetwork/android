@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
 import androidx.compose.foundation.layout.Arrangement
@@ -46,9 +47,9 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -98,9 +99,13 @@ fun LoginPasswordResetAfterSend(
                 inProgress = false
 
                 val error = result?.error?.toVerifySendError()
-                if (err != null) {
+                if (err != null && ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true) {
+                    // the link may have been sent: check the inbox before asking again (AND-12)
+                    resetNotice = passwordResetNotice(true, null, outcomeUnknown = true)
+                } else if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    passwordResetError = err.message
+                    // never the call's own error (Sdk.signInErrorText)
+                    passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)
                 } else if (passwordResetNotice(result == null, error) != VerifySendNotice.Sent) {
                     resetNotice = passwordResetNotice(result == null, error)
                     nowMillis = System.currentTimeMillis()
@@ -144,7 +149,7 @@ fun LoginPasswordResetAfterSend(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )

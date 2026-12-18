@@ -73,17 +73,21 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.utils.SplitRuleHostError
 import com.bringyour.network.utils.SplitRuleHostInput
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import com.bringyour.network.ui.theme.Yellow400
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.OnHueFill
+import com.bringyour.network.ui.theme.CautionChip
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.utils.relativeTime
 import kotlinx.coroutines.launch
@@ -92,6 +96,8 @@ internal data class RuleEditorTarget(
     val candidates: List<String>,
     val selected: Set<String>,
     val ruleId: String?,
+    // a new rule from the "Route locally" offer: its rule is the sdk's
+    val routeLocally: Boolean = false,
 )
 
 /**
@@ -105,6 +111,7 @@ internal fun routeLocalEditorTarget(action: BlockActionUi): RuleEditorTarget? =
             candidates = action.hostValues,
             selected = action.hostValues.toSet(),
             ruleId = null,
+            routeLocally = true,
         )
     } else {
         null
@@ -215,11 +222,11 @@ fun SplitRulesScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Box(
@@ -355,7 +362,7 @@ fun SplitRulesScreen(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .padding(top = 8.dp)
-                        .background(BlueMedium, shape = RoundedCornerShape(16.dp))
+                        .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
                         .clickable {
                             scope.launch {
                                 listState.animateScrollToItem(0)
@@ -371,7 +378,7 @@ fun SplitRulesScreen(
                             pendingCount,
                         ),
                         style = TextStyle(fontSize = 12.sp),
-                        color = Color.White
+                        color = OnHueFill
                     )
                 }
             }
@@ -386,12 +393,12 @@ fun SplitRulesScreen(
         FoldSafeModalBottomSheet(
             onDismissRequest = { editorTarget = null },
             sheetState = editorSheetState,
-            containerColor = SheetBlack
+            containerColor = SheetBackground
         ) {
             SplitRuleEditor(
                 target = target,
                 onCreate = { hosts ->
-                    blockActionsViewModel.createLocalRule(hosts)
+                    blockActionsViewModel.createLocalRule(hosts, routeLocally = target.routeLocally)
                     editorTarget = null
                 },
                 onUpdate = { ruleId, hosts ->
@@ -597,9 +604,12 @@ private fun SafetyRuleLine(
     onRouteLocal: () -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
+        // the caution chip: the strong yellow in the dark theme, amber in the
+        // light one, 4.7:1 on its tint where the olive was 2.9:1 (light theme
+        // review, 2026-12-07)
         StateChip(
             text = stringResource(id = R.string.safety_rule),
-            color = Yellow400,
+            color = CautionChip,
             highlighted = false
         )
 
@@ -611,7 +621,7 @@ private fun SafetyRuleLine(
                     stringResource(id = R.string.safety_rule),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -644,13 +654,13 @@ private fun RuleChip(text: String, matched: Boolean) {
     Text(
         text,
         style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-        color = if (matched) Green else Color.White,
+        color = if (matched) Green else TextPrimary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier
             .border(
                 width = 1.dp,
-                color = if (matched) Green else Color.White.copy(alpha = 0.3f),
+                color = if (matched) Green else TextPrimary.copy(alpha = 0.3f),
                 shape = RoundedCornerShape(6.dp)
             )
             .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -667,7 +677,7 @@ private fun IpsPill(count: Int) {
         modifier = Modifier
             .border(
                 width = 1.dp,
-                color = Color.White.copy(alpha = 0.3f),
+                color = TextPrimary.copy(alpha = 0.3f),
                 shape = CircleShape
             )
             .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -683,7 +693,7 @@ fun StateChip(
     Text(
         text,
         style = TextStyle(fontSize = 10.sp),
-        color = if (highlighted) Black else color,
+        color = if (highlighted) OnHueFill else color,
         modifier = Modifier
             .background(
                 color = if (highlighted) color else color.copy(alpha = 0.14f),
@@ -735,7 +745,7 @@ private fun SplitRuleEditor(
         Text(
             stringResource(id = if (isEditing) R.string.edit_split_rule else R.string.new_split_rule),
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -772,7 +782,7 @@ private fun SplitRuleEditor(
             Icon(
                 Icons.Filled.Add,
                 contentDescription = stringResource(id = R.string.add),
-                tint = if (validation.isAccepted) Green else TextFaint,
+                tint = if (validation.isAccepted) Green else FaintMark,
                 modifier = Modifier
                     .size(24.dp)
                     .clickable(enabled = validation.isAccepted) {
@@ -829,7 +839,7 @@ private fun SplitRuleEditor(
                     Text(
                         host,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
                 }
             }
@@ -892,14 +902,14 @@ private fun AddRuleRow(
         Icon(
             imageVector = Icons.Filled.Add,
             contentDescription = null,
-            tint = if (enabled) Green else TextFaint,
+            tint = if (enabled) Green else FaintMark,
             modifier = Modifier.size(20.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(id = R.string.add_a_rule),
             style = MaterialTheme.typography.bodyMedium,
-            color = if (enabled) Green else TextFaint
+            color = if (enabled) Green else FaintMark
         )
     }
 }

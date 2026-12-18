@@ -117,7 +117,7 @@ class SessionsWiringTest {
     @Test
     fun theControllerIsBuiltOnTheApiAndTornDownListenerFirst() {
         val viewModel = source("ui/account/SessionsViewModel.kt")
-        assertTrue(viewModel.contains("SdkSessionsController(device.api, onChange)"))
+        assertTrue(viewModel.contains("SdkSessionsController(device.api, reads, onChange)"))
         assertTrue(viewModel.contains("private val controller = api.openClientSessionViewController()"))
         val close = between(viewModel, "override fun close() {", "}")
         val listener = close.indexOf("listenerSub.close()")
@@ -133,14 +133,16 @@ class SessionsWiringTest {
     fun everyApiReportsTheDeviceTypeAndVersionBeforeItsRequests() {
         val application = source("MainApplication.kt")
         assertEquals("android", MainApplication.CLIENT_INFO_DEVICE_TYPE)
-        val update = between(application, "private fun updateActiveNetworkSpace(networkSpace: NetworkSpace) {", "\n    }\n")
+        val update = between(application, "private fun updateActiveNetworkSpace(networkSpace: NetworkSpace, restored: () -> Unit) {", "\n    }\n")
         val clientInfo = update.indexOf(
             "networkSpace.api?.setClientInfo(Sdk.newClientInfoWithDistribution(CLIENT_INFO_DEVICE_TYPE, BuildConfig.VERSION_NAME, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION))"
         )
         assertTrue("updateActiveNetworkSpace sets no client info", 0 <= clientInfo)
         // after the space (and so its api) is active, before anything sends
         assertTrue(update.indexOf("networkSpaceManagerProvider.setNetworkSpace(networkSpace)") < clientInfo)
-        for (request in listOf("Sdk.newClientEventQueue(", "Sdk.newLoginViewController(api)", "initDevice(byClientJwt)")) {
+        // the saved session's device, restored off the main thread after it
+        // (restoreSavedSession), sends on the same api
+        for (request in listOf("Sdk.newClientEventQueue(", "Sdk.newLoginViewController(api)", "restoreSavedSession(networkSpace, restored)")) {
             val at = update.indexOf(request)
             assertTrue("missing: $request", 0 <= at)
             assertTrue("$request comes before the client info", clientInfo < at)
@@ -185,10 +187,12 @@ class SessionsWiringTest {
         // with sessions_sign_out_others_failed and sessions_sign_in_required,
         // and session1118's 13 (C.md §4: the groups, their row labels, Show
         // more, the hosted proxy bodies, the refusal at the cap, signed out
-        // and signed in, and the browser extension's label), and the
-        // Microsoft sign-in's kind
-        assertEquals(60, keys.size)
+        // and signed in, and the browser extension's label), and the sign-in
+        // kinds of Sign in with Microsoft (5624b6b03) and with X (4ead8753d)
+        assertEquals(61, keys.size)
         assertTrue(english.containsKey("sessions_limit_reached"))
+        assertTrue(english.containsKey("sessions_kind_microsoft"))
+        assertTrue(english.containsKey("sessions_kind_x"))
         // the site's own key is not in the app's catalogs
         assertFalse(english.containsKey("sessions_open"))
 
@@ -251,8 +255,14 @@ class SessionsWiringTest {
         for (field in listOf("kind = value.kind", "count = value.count", "expanded = value.expanded", "sessions = sessions(value.sessions)", "hasMore = value.hasMore")) {
             assertTrue(field, group.contains(field))
         }
-        assertTrue(viewModel.contains("override fun setGroupExpanded(kind: String, expanded: Boolean) = controller.setGroupExpanded(kind, expanded)"))
-        assertTrue(viewModel.contains("override fun showMoreSessions(kind: String) = controller.showMoreSessions(kind)"))
+        // the controller lays the rows out before it returns: the copy the
+        // model reads is read again on the tap (ConflatedReadCache.readNow)
+        val expand = between(viewModel, "override fun setGroupExpanded(kind: String, expanded: Boolean) {", "\n    }")
+        assertTrue(expand, expand.contains("controller.setGroupExpanded(kind, expanded)"))
+        assertTrue(expand, expand.indexOf("controller.setGroupExpanded(") < expand.indexOf("cache.readNow()"))
+        val more = between(viewModel, "override fun showMoreSessions(kind: String) {", "\n    }")
+        assertTrue(more, more.contains("controller.showMoreSessions(kind)"))
+        assertTrue(more, more.indexOf("controller.showMoreSessions(") < more.indexOf("cache.readNow()"))
     }
 
     @Test

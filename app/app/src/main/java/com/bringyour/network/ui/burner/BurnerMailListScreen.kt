@@ -72,8 +72,9 @@ import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -147,7 +148,7 @@ internal fun BurnerMailListContent(
     mailToolsAction: ((BurnerMailToolsOffer) -> (() -> Unit)?)? = null,
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = { BurnerMailTitleLines(ui = ui) },
@@ -187,7 +188,7 @@ internal fun BurnerMailListContent(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
         snackbarHost = {
@@ -315,6 +316,8 @@ private fun BurnerMailMenu(
         DropdownMenu(
             expanded = displayed != null && (offered == null || offered === offer),
             onDismissRequest = { shown = null },
+            containerColor = MainTintedBackgroundBase,
+            border = FloatingEdgeBorder,
         ) {
             if (openTools != null) {
                 DropdownMenuItem(
@@ -355,7 +358,7 @@ private fun BurnerMailPicker(ui: BurnerMailUi, actions: BurnerMailActions) {
         val folders = BurnerFolder.entries.filter { it != BurnerFolder.TRASH || ui.folder == BurnerFolder.TRASH }
         SecondaryScrollableTabRow(
             selectedTabIndex = folders.indexOf(ui.folder),
-            containerColor = Black,
+            containerColor = PageBackground,
             edgePadding = 4.dp,
         ) {
             for (folder in folders) {
@@ -509,7 +512,7 @@ private fun BurnerMailRows(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(OffBlack),
+                        .background(MainTintedBackgroundBase),
                 ) {
                     BurnerComingRow(titleId = R.string.burner_spam_model)
                     HorizontalDivider()
@@ -536,7 +539,7 @@ private fun LazyListScope.sectionRows(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-                .background(OffBlack),
+                .background(MainTintedBackgroundBase),
         ) {
             if (0 < index) {
                 HorizontalDivider(modifier = Modifier.padding(start = 62.dp))

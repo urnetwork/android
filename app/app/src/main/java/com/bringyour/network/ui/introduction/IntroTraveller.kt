@@ -42,9 +42,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.ImageBitmap
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlin.math.PI
@@ -186,7 +187,7 @@ fun IntroTraveller(
                     IntroConnectorMark(modifier = Modifier.size(CONNECTOR_SIZE_DP.dp))
                 }
             }
-            RouteStop(stringResource(id = R.string.route_internet), color = Color.White, padEnd = false)
+            RouteStop(stringResource(id = R.string.route_internet), color = TextPrimary, padEnd = false)
         }
 
         // the traveller, above the stops: crisp pixels, a hint of white to
@@ -223,7 +224,7 @@ fun IntroTraveller(
                             dstOffset = IntOffset(((size.width - w) / 2f).roundToInt(), ((size.height - h) / 2f).roundToInt()),
                             dstSize = IntSize(w.roundToInt(), h.roundToInt()),
                             alpha = layerAlpha,
-                            colorFilter = ColorFilter.tint(Color.White),
+                            colorFilter = ColorFilter.tint(TextPrimary),
                             filterQuality = FilterQuality.Low
                         )
                     }
@@ -247,7 +248,7 @@ private fun RouteStop(
         ),
         color = color.copy(alpha = 0.9f),
         modifier = Modifier
-            .background(Black)
+            .background(PageBackground)
             .padding(start = if (padStart) 8.dp else 0.dp, end = if (padEnd) 8.dp else 0.dp, top = 2.dp, bottom = 2.dp)
     )
 }

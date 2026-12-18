@@ -47,9 +47,10 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
@@ -78,7 +79,7 @@ fun ReleaseNotesSheet(
     FoldSafeModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         ReleaseNotesContent(
             notes = notes,
@@ -141,7 +142,7 @@ private fun ReleaseNotesContent(
                 Text(
                     note.title,
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.semantics { heading() },
                 )
 
@@ -155,7 +156,7 @@ private fun ReleaseNotesContent(
 
                 note.intro?.let { intro ->
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text(intro, style = bodyStyle, color = Color.White)
+                    Text(intro, style = bodyStyle, color = TextPrimary)
                 }
 
                 for (section in note.sections) {
@@ -165,7 +166,7 @@ private fun ReleaseNotesContent(
                         Text(
                             text,
                             style = bodyStyle.copy(fontWeight = FontWeight.SemiBold),
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier.semantics { heading() },
                         )
                         if (section.items.isNotEmpty()) {
@@ -243,7 +244,7 @@ private fun ReleaseNoteBullet(
         Text(
             text,
             style = style,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier
                 .weight(1f)
                 .alignByBaseline(),
@@ -276,7 +277,7 @@ private fun ReleaseNotesContentPreview() {
         ),
     )
     URNetworkTheme {
-        Column(modifier = Modifier.background(SheetBlack)) {
+        Column(modifier = Modifier.background(SheetBackground)) {
             ReleaseNotesContent(
                 notes = ReleaseNotes(version = "2026.11", date = LocalDate.of(2026, 11, 19), notes = mapOf("en" to note)),
                 note = note,
@@ -297,7 +298,7 @@ private fun ReleaseNotesContentIntroOnlyPreview() {
         sections = listOf(),
     )
     URNetworkTheme {
-        Column(modifier = Modifier.background(SheetBlack)) {
+        Column(modifier = Modifier.background(SheetBackground)) {
             ReleaseNotesContent(
                 notes = ReleaseNotes(version = "2026.11", date = LocalDate.of(2026, 11, 19), notes = mapOf("en" to note)),
                 note = note,

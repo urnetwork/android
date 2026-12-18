@@ -2,7 +2,9 @@ package com.bringyour.network
 
 import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -143,5 +145,58 @@ class ProvidePausePolicyTest {
         assertNull(batteryPowerFacts(plugged = 0, present = true, level = 50, scale = 0).batteryPct)
         // no battery at all
         assertNull(batteryPowerFacts(plugged = 1, present = false, level = 0, scale = 100).batteryPct)
+    }
+
+    /**
+     * A device that never provides, on an unmetered network: the pause is not
+     * paused, and the line used to say only "paused=false ... network=true",
+     * which reads as providing. The line leads with the provide control mode
+     * and the effective provide mode, names the network fact
+     * networkCanProvide, and the power mode powerMode.
+     */
+    @Test
+    fun theLogLineSaysWhetherTheDeviceProvidesBeforeTheNetwork() {
+        val facts = ProvidePauseFacts(
+            networkAvailable = true,
+            powerSave = false,
+            charging = true,
+            batteryPct = 80,
+            mode = ProvidePowerMode.PAUSE_IN_BATTERY_SAVER,
+        )
+        val line = providePauseLogLine(
+            provideControlMode = "never",
+            provideMode = 0L,
+            decision = providePauseDecision(facts),
+            facts = facts,
+        )
+        assertEquals(
+            "provide pause provideControlMode=never provideMode=0 paused=false reason=NONE networkCanProvide=true " +
+                "powerSave=false charging=true battery=80 powerMode=PAUSE_IN_BATTERY_SAVER",
+            line,
+        )
+        // no field that a reader could take for the provide state
+        assertFalse(line.contains(" network="))
+        assertFalse(line.contains(" mode="))
+    }
+
+    @Test
+    fun theLogLineWithNoDeviceSaysNone() {
+        val facts = ProvidePauseFacts(
+            networkAvailable = false,
+            powerSave = false,
+            charging = false,
+            batteryPct = null,
+            mode = ProvidePowerMode.ALWAYS,
+        )
+        val decision = providePauseDecision(facts)
+        listOf(null, "").forEach { provideControlMode ->
+            val line = providePauseLogLine(
+                provideControlMode = provideControlMode,
+                provideMode = 0L,
+                decision = decision,
+                facts = facts,
+            )
+            assertTrue(line, line.startsWith("provide pause provideControlMode=none provideMode=0 paused=true reason=NO_NETWORK"))
+        }
     }
 }

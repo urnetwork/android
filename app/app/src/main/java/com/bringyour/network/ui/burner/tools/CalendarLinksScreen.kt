@@ -53,8 +53,8 @@ import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,7 +74,7 @@ internal fun CalendarLinksScreen(
         onPauseOrDispose { model.hide() }
     }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = R.string.calendar_links_title), style = TopBarTitleTextStyle) },
@@ -83,7 +83,7 @@ internal fun CalendarLinksScreen(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

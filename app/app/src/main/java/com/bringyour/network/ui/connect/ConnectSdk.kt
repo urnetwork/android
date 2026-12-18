@@ -6,6 +6,7 @@ import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ConnectViewController
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.TransportDelay
 
@@ -49,6 +50,12 @@ internal interface ConnectDevice {
 /** The sdk's connect view controller, as [ConnectDevice] describes. */
 internal interface ConnectController {
     val connectionStatus: String?
+    /**
+     * The sdk's display state (ConnectViewController.getSnapshot()'s
+     * displayState): what the status line says of the connection, the same
+     * on every app (owner, 2026-12-08: "Extras for all apps").
+     */
+    val displayState: String?
     val grid: ConnectGrid?
     val selectedLocation: ConnectLocation?
     /**
@@ -57,11 +64,31 @@ internal interface ConnectController {
      * otherwise.
      */
     val postQuantumUnavailableLocationName: String?
+    /**
+     * Whether the sdk's kill switch notice shows
+     * (ConnectViewController.getKillSwitchNoticeVisible): the kill switch on
+     * while the connection is disconnected.
+     */
+    val killSwitchNoticeVisible: Boolean
+    /**
+     * The sdk snapshot's upgrade (owner, 2026-12-08: out of balance, the
+     * connect controls are "Insufficient balance", then upgrade, on every
+     * app): the main control's upgrade with nothing connected (the start
+     * gate's out of balance, or its last balance read with nothing left), or
+     * out of balance with a connection, which keeps its Disconnect beside it.
+     */
+    val outOfBalanceUpgrade: Boolean get() = false
 
     fun addGridListener(listener: () -> Unit): Sub
     fun addConnectionStatusListener(listener: () -> Unit): Sub
+    /**
+     * Reports each change of the controller's snapshot, the display state's
+     * included: its degrade hold runs out with no status or grid event.
+     */
+    fun addSnapshotListener(listener: () -> Unit): Sub
     fun addSelectedLocationListener(listener: () -> Unit): Sub
     fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub
+    fun addKillSwitchNoticeListener(listener: () -> Unit): Sub
 
     fun start()
     fun stop()
@@ -122,16 +149,23 @@ internal fun transportDelayUi(delay: TransportDelay?): TransportDelayUi {
         upQueueDelayMillis = delay.upQueueDelayMillis,
         downQueueDelayMillis = delay.downQueueDelayMillis,
         fallback = delay.fallback,
+        noNetwork = delay.noNetwork,
     )
 }
 
 /** A connect view controller an [SdkConnectDevice] opened. */
 internal class SdkConnectController(val controller: ConnectViewController) : ConnectController {
     override val connectionStatus: String? get() = controller.connectionStatus
+    override val displayState: String? get() = controller.snapshot?.displayState
     override val grid: ConnectGrid? get() = controller.grid
     override val selectedLocation: ConnectLocation? get() = controller.selectedLocation
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
+    override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible
+    override val outOfBalanceUpgrade: Boolean
+        get() = controller.snapshot?.let { snapshot ->
+            snapshot.outOfBalance || snapshot.mainControl?.action == Sdk.ConnectMainActionUpgrade
+        } ?: false
 
     override fun addGridListener(listener: () -> Unit): Sub =
         controller.addGridListener { listener() }
@@ -139,11 +173,17 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
     override fun addConnectionStatusListener(listener: () -> Unit): Sub =
         controller.addConnectionStatusListener { listener() }
 
+    override fun addSnapshotListener(listener: () -> Unit): Sub =
+        controller.addSnapshotListener { listener() }
+
     override fun addSelectedLocationListener(listener: () -> Unit): Sub =
         controller.addSelectedLocationListener { listener() }
 
     override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub =
         controller.addPostQuantumUnavailableListener { listener() }
+
+    override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub =
+        controller.addKillSwitchNoticeListener { listener() }
 
     override fun start() = controller.start()
     override fun stop() = controller.stop()

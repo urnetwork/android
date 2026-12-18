@@ -67,12 +67,13 @@ import com.bringyour.network.ui.settings.passwordSignIns
 import com.bringyour.network.ui.shared.viewmodels.ResetPasswordFunction
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.network.ui.shared.viewmodels.ResetPasswordViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -213,7 +214,7 @@ fun ProfileScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
@@ -320,7 +321,7 @@ fun ProfileScreen(
                     Text(
                         networkName,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = androidx.compose.ui.graphics.Color.White
+                        color = TextPrimary
                     )
                     Icon(
                         Icons.Filled.Edit,
@@ -367,10 +368,12 @@ fun ProfileScreen(
                                         Toast.LENGTH_LONG
                                     ).show()
                                 },
-                                { sendError ->
+                                { sendError, outcomeUnknown ->
                                     resetNowMillis = System.currentTimeMillis()
                                     resetCooldown = ResendCooldown.after(sendError, resetNowMillis)
-                                    val message = when (val notice = passwordResetNotice(sendError == null, sendError)) {
+                                    val message = when (val notice = passwordResetNotice(sendError == null, sendError, outcomeUnknown)) {
+                                        // the link may have been sent: check the inbox first (AND-12)
+                                        VerifySendNotice.Unconfirmed -> context.getString(R.string.password_reset_outcome_unknown)
                                         is VerifySendNotice.RateLimited -> context.resources.getQuantityString(
                                             R.plurals.reset_link_rate_limited,
                                             notice.minutes,

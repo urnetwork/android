@@ -45,9 +45,9 @@ import com.bringyour.network.ui.burner.BurnerComingRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 
 @Composable
@@ -85,7 +85,7 @@ internal fun BurnerMailToolsScreen(
                     .padding(top = 16.dp)
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack),
+                    .background(MainTintedBackgroundBase),
             ) {
                 BurnerComingRow(titleId = R.string.burner_mail_tools_unsubscribe)
                 HorizontalDivider()
@@ -158,7 +158,7 @@ private fun BurnerMailToolsFrame(
     content: @Composable () -> Unit,
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(id = title), style = TopBarTitleTextStyle) },
@@ -167,7 +167,7 @@ private fun BurnerMailToolsFrame(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->

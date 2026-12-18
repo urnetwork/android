@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -82,11 +81,12 @@ import com.bringyour.network.ui.burner.BurnerSite
 import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.burnerSiteName
 import com.bringyour.network.ui.burner.rememberBurnerCopier
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import java.text.DateFormat
 import java.util.Date
 import java.util.WeakHashMap
@@ -112,7 +112,7 @@ internal fun BurnerCategoryScreen(
     }
     CategorySecureWindow()
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -133,7 +133,7 @@ internal fun BurnerCategoryScreen(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { insets ->
@@ -171,7 +171,7 @@ internal fun BurnerCategoryScreen(
         }
     }
     if (ui.confirmingBurn) {
-        AlertDialog(
+        FoldSafeAlertDialog(
             onDismissRequest = model::dismissBurn,
             title = { Text(stringResource(id = R.string.burner_category_burn)) },
             text = { Text(stringResource(id = R.string.burner_category_burn_line)) },
@@ -255,7 +255,7 @@ private fun LazyListScope.categoryDetail(
                     modifier = Modifier.weight(1f),
                 )
                 ui.preview?.unread?.let { BurnerCountPill(it) }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
             }
         }
     }
@@ -656,13 +656,9 @@ private fun CategoryInput(
                 importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
                 isSaveEnabled = false
                 if (!multiline) maxLines = 1
-                setTextColor(OffWhite.toArgb())
-                setHintTextColor(TextMuted.toArgb())
                 setPadding(padding, padding, padding, padding)
                 background = GradientDrawable().apply {
                     cornerRadius = radius
-                    setColor(MainTintedBackgroundBase.toArgb())
-                    setStroke(1, TextFaint.toArgb())
                 }
                 doAfterTextChanged { onEdit(it?.toString().orEmpty()) }
             }
@@ -671,6 +667,13 @@ private fun CategoryInput(
             field.isEnabled = enabled
             field.hint = label
             field.contentDescription = label
+            // the theme's colors, set here so a change of theme reaches them
+            field.setTextColor(TextOnBackground.toArgb())
+            field.setHintTextColor(TextMuted.toArgb())
+            (field.background as? GradientDrawable)?.apply {
+                setColor(MainTintedBackgroundBase.toArgb())
+                setStroke(1, TextFaint.toArgb())
+            }
             if (field.text.toString() != value) {
                 field.setText(value)
                 field.setSelection(value.length)

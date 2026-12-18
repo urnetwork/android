@@ -52,7 +52,8 @@ import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -88,7 +89,7 @@ internal fun CloudSetupFrame(
     onBack: () -> Unit,
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.cloud_setup_title), style = TopBarTitleTextStyle) },
@@ -97,7 +98,7 @@ internal fun CloudSetupFrame(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -261,7 +262,7 @@ internal fun CloudSetupEntry(onOpen: () -> Unit, modifier: Modifier = Modifier) 
                     color = TextMuted,
                 )
             }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
         }
     }
 }

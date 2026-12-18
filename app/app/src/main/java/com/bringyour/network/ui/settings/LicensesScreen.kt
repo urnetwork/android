@@ -57,12 +57,14 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 
 /**
  * Account -> Settings -> Licenses: the data attributions and open source
@@ -124,11 +126,11 @@ private fun LicensesScaffold(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black,
+        containerColor = PageBackground,
         content = content,
     )
 }
@@ -231,7 +233,7 @@ private fun LicenseRow(
             Text(
                 license.name,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             val subtitle = license.subtitle
             if (subtitle.isNotEmpty()) {
@@ -248,7 +250,7 @@ private fun LicenseRow(
                 Text(
                     license.notice,
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.White
+                    color = TextPrimary
                 )
             }
         }
@@ -256,7 +258,7 @@ private fun LicenseRow(
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextMuted
+            tint = TextFaint
         )
     }
 }
@@ -300,7 +302,7 @@ private fun LicenseDetailScreen(
                     Text(
                         license.name,
                         style = MaterialTheme.typography.headlineSmall,
-                        color = Color.White
+                        color = TextPrimary
                     )
                     val subtitle = license.subtitle
                     if (subtitle.isNotEmpty()) {
@@ -317,7 +319,7 @@ private fun LicenseDetailScreen(
                         Text(
                             license.notice,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
@@ -375,7 +377,7 @@ private fun LicenseDetailScreen(
                             fontSize = 11.sp,
                             lineHeight = 15.sp,
                         ),
-                        color = Color.White,
+                        color = TextPrimary,
                         softWrap = false,
                         modifier = Modifier
                             .horizontalScroll(rememberScrollState())

@@ -51,14 +51,14 @@ import com.bringyour.network.ui.burner.BurnerNoteLine
 import com.bringyour.network.ui.burner.contentDirection
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.text.NumberFormat
@@ -86,7 +86,7 @@ internal fun BurnerOutboxContent(
     open: (sendId: String) -> Unit,
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             TopAppBar(
                 title = {
@@ -104,7 +104,7 @@ internal fun BurnerOutboxContent(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { innerPadding ->
@@ -132,7 +132,7 @@ internal fun BurnerOutboxContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-                            .background(OffBlack),
+                            .background(MainTintedBackgroundBase),
                     ) {
                         if (0 < index) {
                             HorizontalDivider(modifier = Modifier.padding(start = 14.dp))
@@ -172,7 +172,7 @@ private fun BurnerOutboxRowItem(row: BurnerOutboxRow, onClick: () -> Unit) {
         Text(
             row.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
             style = MaterialTheme.typography.bodyMedium.merge(contentDirection),
-            color = OffWhite,
+            color = TextOnBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -217,7 +217,7 @@ internal fun BurnerOutboxHomeRow(
             .padding(top = 12.dp)
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .then(if (chosen) Modifier.background(Pink.copy(alpha = 0.12f)).semantics { selected = true } else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 56.dp)

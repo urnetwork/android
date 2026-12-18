@@ -70,14 +70,29 @@ object CryptoPayment {
      * coin says so under the row and stays selectable for a retry; a guest
      * network adds a sign-in method first, as every purchase of a guest does
      * (GuestAccount.purchaseRefusal); anything else is the surface's error
-     * line, worded the way a refused card checkout is (CheckoutRefusal). A
-     * transport failure has no code, only words.
+     * line, worded the way a refused card checkout is (CheckoutRefusal).
+     *
+     * A start whose call failed carries the sdk's kind of the failure as its
+     * code (Sdk.ApiErrorKind*; sdk CryptoInvoiceState.errorCode), and "" an
+     * answer that could not be read. Its words are the call's text, which is
+     * never shown (android audit AND-11).
      */
     fun startRefusal(code: String, words: String): CryptoStartRefusal = when {
         code == Sdk.PurchaseErrorCodeAssetUnavailable -> CryptoStartRefusal.Unavailable
         GuestAccount.purchaseRefusal(code) == PurchaseRefusal.AddSignInMethod -> CryptoStartRefusal.AddSignInMethod
+        code.isEmpty() -> CryptoStartRefusal.CallFailed(Sdk.ApiErrorKindFailed)
+        code in callFailureKinds -> CryptoStartRefusal.CallFailed(code)
         else -> CryptoStartRefusal.Refused(code = code, words = words)
     }
+
+    // the sdk's kinds of a failed call (ApiErrorKindFor), which no refusal code shares
+    private val callFailureKinds = setOf(
+        Sdk.ApiErrorKindOutcomeUnknown,
+        Sdk.ApiErrorKindInProgress,
+        Sdk.ApiErrorKindNotSent,
+        Sdk.ApiErrorKindRetryShortly,
+        Sdk.ApiErrorKindFailed,
+    )
 
     /**
      * The plan an offer or purchase event names. The events know yearly and
@@ -144,6 +159,16 @@ object CryptoPayment {
         snapshot.phase == Sdk.CryptoInvoicePhasePaid
 
     /**
+     * Whether a paid invoice stays on screen as its paid confirmation: it has
+     * a refund code, which the server will not show again and which is then
+     * the only way to a refund, so no screen closes over it until Done. A paid
+     * invoice without one (started before refund codes, or handed out again)
+     * ends as it always did, as a card purchase does once it is done.
+     */
+    fun keepsPaidConfirmation(snapshot: CryptoInvoiceSnapshot): Boolean =
+        isPaid(snapshot) && snapshot.refundCode.isNotBlank()
+
+    /**
      * What the invoice sheet shows for a [snapshot], top to bottom (CONTRACT
      * §6.2, and what each state shows, §6.2.1). [uriPasses] is the sdk's
      * CheckCryptoPaymentUri(asset, uri, address): a uri that fails it is never
@@ -180,6 +205,15 @@ object CryptoPayment {
      * has), and the status steps are the sdk's for the state
      * ([CryptoInvoiceSnapshot.steps], CryptoPaymentSteps: USDC's two, four for
      * every other coin, a step the payment skipped drawn done).
+     *
+     * The refund code ([CryptoInvoiceSnapshot.refundCode]) shows from the
+     * moment the invoice has one, in every state while it is open, and again
+     * once it is paid: its label, the code with Copy, why to keep it and Save
+     * as a text file, after the steps and the wallets and before the ways out
+     * (ur.io's order). The payment is unlinked from its account once it is
+     * credited and final, so the code is then the only way to a refund, and a
+     * paid invoice with its code is a confirmation of its own, which only
+     * Done closes. An invoice the server no longer knows shows none.
      */
     fun view(snapshot: CryptoInvoiceSnapshot, uriPasses: Boolean, hasPaymentLink: Boolean = true): CryptoInvoiceView {
         val open = snapshot.phase == Sdk.CryptoInvoicePhaseOpen
@@ -217,6 +251,12 @@ object CryptoPayment {
         // review or once unknown), for an open or a paid invoice only
         val steps = if ((open || paid) && !checking && !review) snapshot.steps else emptyList()
 
+        // the refund code: while the invoice is open, and once it is paid,
+        // never for one the server no longer knows (refundCode)
+        val refundCode = snapshot.refundCode.trim().takeIf {
+            it.isNotEmpty() && (open || paid) && status != Sdk.CryptoPaymentStatusUnknown
+        }
+
         return CryptoInvoiceView(
             loading = snapshot.phase == Sdk.CryptoInvoicePhaseStarting || checking,
             paymentRequest = paymentRequest,
@@ -246,8 +286,27 @@ object CryptoPayment {
             payAnotherWay = (open && nothingReceived(snapshot)) ||
                 snapshot.phase == Sdk.CryptoInvoicePhaseFailed ||
                 snapshot.status == Sdk.CryptoPaymentStatusUnknown,
+            refundCode = refundCode,
+            // the paid confirmation: the sheet stays on a paid invoice only
+            // while it shows its refund code, and Done is its way out
+            done = paid && refundCode != null,
+            paidLine = paid && refundCode != null && steps.isEmpty(),
         )
     }
+}
+
+/**
+ * The refund code's text file (Save as a text file, beside the code): the
+ * name it is suggested under and its text, the code after its label and then
+ * why to keep it, in the app's language. Written on the device through the
+ * system's file picker; nothing is sent anywhere. The same file as ur.io's
+ * (react/src/lib/refundCode.js).
+ */
+object RefundCodeFile {
+    const val NAME = "URnetwork-refund-code.txt"
+    const val MIME_TYPE = "text/plain"
+
+    fun text(label: String, code: String, why: String): String = "$label: $code\n\n$why\n"
 }
 
 /** What a refused invoice start leads to (CryptoPayment.startRefusal). */
@@ -261,8 +320,14 @@ sealed interface CryptoStartRefusal {
     /** No device or api to start the invoice on (PurchaseStart.AccountNotReady). */
     data object AccountNotReady : CryptoStartRefusal
 
-    /** Any other refusal: its code ("" for a transport failure) and the words, for CheckoutRefusal. */
+    /** Any other refusal: its code and the words, for CheckoutRefusal. */
     data class Refused(val code: String, val words: String) : CryptoStartRefusal
+
+    /**
+     * The start's call failed: the sdk's kind (Sdk.ApiErrorKind*). An invoice
+     * whose start had no answer may have opened; starting again returns it.
+     */
+    data class CallFailed(val errorKind: String) : CryptoStartRefusal
 }
 
 /**
@@ -302,6 +367,16 @@ data class CryptoInvoiceSnapshot(
     val confirmationsRequired: Long = 0L,
     /** the sdk's status steps for the state (CryptoInvoiceState.Steps); none before the first status, in review or once unknown */
     val steps: List<CryptoInvoiceStep> = emptyList(),
+    /**
+     * the invoice's refund code (the sdk's CryptoInvoiceState.RefundCode,
+     * "REFUND-XXXX-..."), the value its buyer presents to claim a refund. The
+     * app tells the sdk it shows it (SetShowsRefundCode), so the server makes
+     * one for each invoice the app starts and unlinks the payment from its
+     * account once it is credited and final on its chain: the code is then the
+     * only way to a refund. "" for an invoice made without one (before refund
+     * codes, or an open invoice the server handed out again)
+     */
+    val refundCode: String = "",
     val refreshing: Boolean = false,
     val errorCode: String = "",
     val errorMessage: String = "",
@@ -396,6 +471,21 @@ data class CryptoInvoiceView(
     val zcashExchangeNote: Boolean,
     /** "Pay another way": while nothing was received, or for a failed or unknown invoice; else only Close */
     val payAnotherWay: Boolean,
+    /**
+     * the refund code block (its label, the code with Copy, why to keep it,
+     * and Save as a text file): while the invoice is open, and once it is
+     * paid, for an invoice that has a code; null otherwise, and for one the
+     * server no longer knows (status unknown)
+     */
+    val refundCode: String?,
+    /**
+     * the paid confirmation: a paid invoice with its refund code, which the
+     * sheet keeps on screen until Done (in place of Close), since the code is
+     * then the only way to a refund
+     */
+    val done: Boolean,
+    /** the paid confirmation without status steps to show it: "Paid. Thank you!" on its own */
+    val paidLine: Boolean,
 )
 
 /**

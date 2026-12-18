@@ -25,6 +25,11 @@ sealed class VerifySendNotice {
     // the email/SMS send failed, or the request did not reach the server
     object SendFailed : VerifySendNotice()
 
+    // the request's outcome is unknown (the sdk's outcome_unknown or
+    // in_progress): a code may still arrive, so the screen says to check the
+    // inbox before asking for another (android audit AND-12)
+    object Unconfirmed : VerifySendNotice()
+
     // too many attempts; a new code can be requested in `minutes`
     data class RateLimited(val minutes: Int) : VerifySendNotice()
 
@@ -37,10 +42,12 @@ sealed class VerifySendNotice {
 
         /**
          * `transportError` is any request failure (no api, network error,
-         * non-200 answer). `sendError` is the server's send error, null when a
-         * code was sent.
+         * non-200 answer), and `outcomeUnknown` such a failure whose request
+         * may have sent the code. `sendError` is the server's send error, null
+         * when a code was sent.
          */
-        fun from(transportError: Boolean, sendError: VerifySendError?): VerifySendNotice = when {
+        fun from(transportError: Boolean, sendError: VerifySendError?, outcomeUnknown: Boolean = false): VerifySendNotice = when {
+            transportError && outcomeUnknown -> Unconfirmed
             transportError -> SendFailed
             sendError == null -> Sent
             sendError.code == CODE_RATE_LIMITED && 0 < sendError.retryAfterSeconds ->

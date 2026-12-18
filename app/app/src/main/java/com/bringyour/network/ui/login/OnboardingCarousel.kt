@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,12 +25,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.OnImageText
 import com.bringyour.network.ui.theme.URNetworkTheme
 import kotlinx.coroutines.delay
 
 @Composable
 fun OnboardingCarousel() {
 
+    // each slide's headline is drawn over its painting (OnboardingCarouselSlide):
+    // text over an image, light in both themes (OnImageText)
     val slides = listOf(
         // slide 1
         OnboardingSlide(
@@ -41,11 +43,11 @@ fun OnboardingCarousel() {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
+                OnImageText(
                     stringResource(id = R.string.see_world_content),
                     style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
                 )
-                Text(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
+                OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }
         },
         // slide 2
@@ -56,11 +58,11 @@ fun OnboardingCarousel() {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
+                OnImageText(
                     stringResource(id = R.string.stay_private),
                     style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
                 )
-                Text(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
+                OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }
         },
         // slide 3
@@ -71,11 +73,11 @@ fun OnboardingCarousel() {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
+                OnImageText(
                     stringResource(R.string.build_right),
                     style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
                 )
-                Text(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
+                OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }
         }
     )

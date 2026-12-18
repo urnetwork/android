@@ -29,6 +29,33 @@ class BotRunJsonTest {
     }
 
     @Test
+    fun measuredSettingsComeFromTheActiveRunAndSkipUnrecognizedValues() {
+        val agent = BotRunJson.harnessAgents(
+            """[{"agent":"a","harness":"weak","harness_settings":{"measured_on":"2026-12-15","effort":"medium",
+            "parse_gates":false,"typed_tools":true,"question_cap":4,"unknown":"private","guards":"yes",
+            "no_progress_turns":0,"teacher_pack":{"extra":true}}}]""",
+        ).single()
+        assertEquals(
+            mapOf("measured_on" to "2026-12-15", "effort" to "medium", "parse_gates" to "false",
+                "typed_tools" to "true", "question_cap" to "4"),
+            agent.harnessSettings,
+        )
+        assertEquals(emptyMap<String, String>(), BotRunJson.harnessAgents("""[{"agent":"old"}]""").single().harnessSettings)
+    }
+
+    @Test
+    fun theAgentKeepsItsStrengthWhenTheCatalogChanges() {
+        val run = BotRunJson.harnessAgents("""[{"agent":"a","model":"m","harness":"weak"}]""").single()
+        val catalog = BotRunJson.models(
+            """{}""",
+            """{"entries":[{"name":"m","harness":"strong","measured":true}]}""",
+        )
+        assertEquals("weak", run.strength)
+        assertEquals("strong", catalog.entries.single().strength)
+        assertEquals(true, catalog.entries.single().measured)
+    }
+
+    @Test
     fun theModelsAreTheSettingsWithTheCatalog() {
         val models = BotRunJson.models(
             """{"default":"chutes-qwen3.8-27b-medium","allow":["chutes-qwen3.8-27b-medium"],"tee_only":false,"harness":"","agents":[]}""",

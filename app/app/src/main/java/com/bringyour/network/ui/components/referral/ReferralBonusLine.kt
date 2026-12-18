@@ -28,11 +28,11 @@ sealed interface ReferralBonusLine {
 fun referralBonusLine(
     load: SectionLoad,
     totalReferrals: Long,
-    terms: ReferralTerms,
+    earnedGibPerDay: Long,
 ): ReferralBonusLine = when (load) {
     SectionLoad.Loading -> ReferralBonusLine.Loading
     SectionLoad.Failed -> ReferralBonusLine.Unavailable
-    SectionLoad.Loaded -> ReferralBonusLine.Earned(totalReferrals, terms.earnedGibPerDay(totalReferrals))
+    SectionLoad.Loaded -> ReferralBonusLine.Earned(totalReferrals, earnedGibPerDay.toInt())
 }
 
 /**
@@ -40,3 +40,11 @@ fun referralBonusLine(
  * root of the signed-in UI (the count and the terms come from the same read).
  */
 val LocalReferralCountLoad = compositionLocalOf { SectionLoad.Loaded }
+
+/**
+ * The GiB per day the network's referrals earn, the sdk referral snapshot's
+ * EarnedGibPerDay, provided with [LocalReferralTerms] at the root of the
+ * signed-in UI. The app keeps no sum of its own (paid referrals times the
+ * bonus).
+ */
+val LocalReferralEarnedGibPerDay = compositionLocalOf { 0L }

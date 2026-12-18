@@ -79,17 +79,17 @@ import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.Instant
 import java.time.ZoneId
@@ -180,7 +180,7 @@ internal fun BotSessionListFrame(
 ) {
     val host = ui.host
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = { BotSessionsTopBar(R.string.bot_sessions_title, onBack) },
         bottomBar = {
             if (host == null) {
@@ -247,7 +247,7 @@ private fun BotSessionsTopBar(@StringRes titleId: Int, onBack: () -> Unit) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
             }
         },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
     )
 }
 
@@ -304,7 +304,7 @@ private fun BotSessionsQuiet(text: String) {
 @Composable
 private fun BotSessionsFailed(text: String, onRetry: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = OffWhite, modifier = Modifier.weight(1f))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, modifier = Modifier.weight(1f))
         TextButton(onClick = onRetry) { Text(stringResource(id = R.string.retry)) }
     }
 }
@@ -362,7 +362,7 @@ private fun BotSessionRowItem(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (row.current) OffBlack else Color.Transparent)
+            .background(if (row.current) MainTintedBackgroundBase else Color.Transparent)
             .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -371,7 +371,7 @@ private fun BotSessionRowItem(
                     Text(
                         title,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = OffWhite,
+                        color = TextOnBackground,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -451,7 +451,7 @@ private fun BotSessionsChip(text: String, color: Color, modifier: Modifier = Mod
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BotSwitchSheet(sheet: BotSwitchUi, models: BotModels?, settings: BotSessionListSettings, actions: BotSessionListActions) {
-    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSwitch, containerColor = SheetBlack) {
+    FoldSafeModalBottomSheet(onDismissRequest = actions::dismissSwitch, containerColor = SheetBackground) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -480,7 +480,7 @@ internal fun ColumnScope.BotSwitchContent(
     Text(
         stringResource(id = R.string.bot_sessions_switch_title, title),
         style = MaterialTheme.typography.titleMedium,
-        color = OffWhite,
+        color = TextOnBackground,
         modifier = Modifier.semantics { heading() },
     )
     Text(stringResource(id = R.string.bot_sessions_switch_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
@@ -488,7 +488,7 @@ internal fun ColumnScope.BotSwitchContent(
     val refusal = sheet.refusal
     when {
         refusal != null -> {
-            Text(stringResource(id = R.string.bot_sessions_switch_failed), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(stringResource(id = R.string.bot_sessions_switch_failed), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             if (refusal.isNotEmpty()) Text(refusal, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         plan == null -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -502,7 +502,7 @@ internal fun ColumnScope.BotSwitchContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
-                    .background(OffBlack)
+                    .background(MainTintedBackgroundBase)
                     .padding(horizontal = 12.dp, vertical = 4.dp),
             ) {
                 BotSwitchField(R.string.bot_sessions_switch_from, listOf(where, sheet.label).filter { it.isNotEmpty() }.joinToString(" · "))
@@ -544,7 +544,7 @@ internal fun ColumnScope.BotSwitchContent(
 private fun BotSwitchField(@StringRes labelId: Int, value: String) {
     Row(modifier = Modifier.fillMaxWidth().heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(id = labelId), style = MaterialTheme.typography.bodySmall, color = TextMuted, modifier = Modifier.width(72.dp))
-        Text(value, style = MaterialTheme.typography.bodyMedium, color = OffWhite, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(value, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -578,7 +578,7 @@ private fun BotSwitchModelField(sheet: BotSwitchUi, plan: BotSessionPlan, models
         Icon(
             if (sheet.choosing) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
             contentDescription = null,
-            tint = TextMuted,
+            tint = TextFaint,
             modifier = Modifier.size(18.dp),
         )
     }
@@ -598,13 +598,13 @@ private fun BotSwitchModels(models: BotModels?, current: String, actions: BotSes
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (chosen) OffBlack else Color.Transparent)
+                        .background(if (chosen) MainTintedBackgroundBase else Color.Transparent)
                         .clickable(role = Role.Button) { actions.chooseModel(entry.name) }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(botModelShortName(entry.name, entry), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                        Text(botModelShortName(entry.name, entry), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                         if (entry.provider.isNotEmpty()) {
                             Text(entry.provider, style = MaterialTheme.typography.labelSmall, color = TextMuted)
                         }
@@ -627,7 +627,7 @@ private fun BotSwitchWhy(icon: ImageVector, tint: Color, @StringRes textId: Int)
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
-        Text(stringResource(id = textId), style = MaterialTheme.typography.bodySmall, color = OffWhite)
+        Text(stringResource(id = textId), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
     }
 }
 
@@ -667,7 +667,7 @@ internal fun BotHarnessesFrame(
 ) {
     val host = ui.host
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = { BotSessionsTopBar(R.string.bot_harnesses_title, onBack) },
         bottomBar = {
             OutlinedButton(
@@ -711,7 +711,7 @@ private fun BotThisHarness(harness: BotSessionPart<BotHarnessSummary>, actions: 
         Icon(Icons.Outlined.Memory, contentDescription = null, tint = TextMuted, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-            Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+            Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
             when (harness) {
                 BotSessionPart.Loading -> Unit
                 BotSessionPart.NoHarness -> Text(
@@ -770,7 +770,7 @@ private fun BotThisHarness(harness: BotSessionPart<BotHarnessSummary>, actions: 
 @Composable
 internal fun BotComingFrame(@StringRes titleId: Int, @StringRes lineId: Int, onBack: () -> Unit) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = { BotSessionsTopBar(titleId, onBack) },
     ) { padding ->
         Column(

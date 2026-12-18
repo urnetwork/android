@@ -37,6 +37,7 @@ import com.bringyour.network.ui.components.InfoIconWithOverlay
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * The Android-only "sync device location with provider" control at the top of
@@ -87,7 +88,7 @@ fun MockLocationSection(
                 Text(
                     stringResource(id = R.string.sync_device_location_with_provider),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
 
                 InfoIconWithOverlay {

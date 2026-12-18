@@ -46,8 +46,8 @@ import com.bringyour.network.ui.bot.sessions.BotSessionRow
 import com.bringyour.network.ui.bot.sessions.BotSessionSpec
 import com.bringyour.network.ui.bot.sessions.BotSwitchContent
 import com.bringyour.network.ui.bot.sessions.BotSwitchUi
-import com.bringyour.network.ui.theme.Black
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.SheetBackground
 import java.time.ZoneOffset
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -262,13 +262,13 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     private fun switch(name: String, sheet: BotSwitchUi, models: BotModels?) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                Box(modifier = Modifier.fillMaxSize().background(Black)) {
+                Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
                     Column(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
-                            .background(SheetBlack)
+                            .background(SheetBackground)
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 20.dp, vertical = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),

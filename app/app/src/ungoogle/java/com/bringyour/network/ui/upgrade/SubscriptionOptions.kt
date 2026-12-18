@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
@@ -26,6 +27,10 @@ fun SubscriptionOptions(
     val winbackOffer by subscriptionBalanceViewModel.winbackOffer.collectAsState()
     val presentation = rememberPlanPresentation(planViewModel, priceTier, onboardingOffer, winbackOffer)
     val purchaser = rememberPlanPurchaser(planViewModel, subscriptionBalanceViewModel, onPurchaseSuccess = onStripePaymentSuccess)
+    // the yearly trial is the server's: read it while it is not known
+    LaunchedEffect(Unit) {
+        planViewModel.refreshFreeTrialDays()
+    }
 
     NonPlayPlanSurface(
         presentation = presentation,

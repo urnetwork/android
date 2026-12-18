@@ -47,10 +47,10 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.Instant
 import java.time.ZoneId
@@ -86,7 +86,7 @@ internal fun ProgramsFrame(
     zone: ZoneId = ZoneId.systemDefault(),
 ) {
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -102,7 +102,7 @@ internal fun ProgramsFrame(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -177,7 +177,7 @@ private fun ProgramsQuiet(text: String) {
 @Composable
 private fun ProgramsFailed(text: String, onRetry: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = OffWhite, modifier = Modifier.weight(1f))
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, modifier = Modifier.weight(1f))
         TextButton(onClick = onRetry) { Text(stringResource(id = R.string.retry)) }
     }
 }
@@ -217,7 +217,7 @@ private fun ProgramsRowCard(row: ProgramsUiRow, zone: ZoneId) {
             Text(
                 program.name,
                 style = MaterialTheme.typography.titleMedium,
-                color = OffWhite,
+                color = TextOnBackground,
                 modifier = Modifier.weight(1f),
             )
             if (program.favorite) {
@@ -229,6 +229,13 @@ private fun ProgramsRowCard(row: ProgramsUiRow, zone: ZoneId) {
                     modifier = Modifier.size(18.dp),
                 )
             }
+        }
+        if (program.problemCount > 0) {
+            Text(
+                stringResource(id = R.string.programs_open_problems) + " · " + program.problemCount,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextOnBackground,
+            )
         }
         Text(programsRowFacts(program, locale), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         programsScheduleWords(program, locale, zone)?.let {

@@ -18,6 +18,9 @@ internal interface ApiKeysClient {
     fun delete(apiKeyId: String, done: (Result<Unit>) -> Unit)
 }
 
+/** A failed call's kind, as the sdk classified its error (Sdk.ApiErrorKind*). */
+internal class ApiKeysCallFailure(val kind: String) : Exception(kind)
+
 /** A create's answer. toString leaves the key out, so no log or crash report prints it. */
 internal class CreatedApiKey(
     val apiKeyId: String,
@@ -32,9 +35,12 @@ sealed interface ApiKeysDialog {
     /**
      * The name form. While [creating] it cannot be dismissed: the answer holds
      * the new key, which a dismissed form would lose. [failed] after a create
-     * failed; Create tries again.
+     * failed; Create tries again. [failureKind] is the sdk's kind of the
+     * create's failure (Sdk.ApiErrorKind*), "" for a failure without one: a
+     * create whose outcome is unknown may have made a key, whose secret can't
+     * be shown again (android audit AND-12).
      */
-    data class Create(val creating: Boolean, val failed: Boolean) : ApiKeysDialog
+    data class Create(val creating: Boolean, val failed: Boolean, val failureKind: String = "") : ApiKeysDialog
 
     /**
      * The new key, shown once. The model holds the key only here and drops it
@@ -159,7 +165,11 @@ internal class ApiKeysScreenModel<D : Any>(
                     dialog = if (created != null) {
                         ApiKeysDialog.Created(name = created.name.ifEmpty { name }, apiKey = created.apiKey)
                     } else {
-                        ApiKeysDialog.Create(creating = false, failed = true)
+                        ApiKeysDialog.Create(
+                            creating = false,
+                            failed = true,
+                            failureKind = (result.exceptionOrNull() as? ApiKeysCallFailure)?.kind.orEmpty(),
+                        )
                     }
                 }
                 // the new key's row; after a failure too, in case the server made it

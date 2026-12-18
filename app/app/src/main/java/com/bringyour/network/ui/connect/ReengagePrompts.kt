@@ -24,34 +24,39 @@ import com.bringyour.sdk.Sdk
 /*
  * The in-app re-engagement prompts over the main screens, which
  * ReengageInAppOwner publishes as the sdk decides them: the welcome-back
- * sheet, asked for at each start of the main screens, and the offer of
- * Always-on VPN after a connection. One at a time, the sheet first, and
- * neither over the intro funnel. Nothing here connects or turns a setting on
- * without the user's tap, and nothing disconnects.
+ * sheet, asked for at each start of the main screens; the offer of Always-on
+ * VPN after a connection; and the one-time product-updates prompt, asked for
+ * at a start without the sheet, which only points to the account Settings row
+ * and collects nothing. One at a time, the sheet first, and none over the
+ * intro funnel. Nothing here connects or turns a setting on without the
+ * user's tap, and nothing disconnects.
  */
 
 /**
  * The prompts, while nothing first-run is over the main screens or about to
  * be ([mainReady], postLoginMainNavigationReady). The sheet's Connect is the
  * Connect button's ([connect]); its Something else also opens the feedback
- * screen ([openFeedback]).
+ * screen ([openFeedback]). The product-updates prompt's Open Settings opens
+ * account Settings at that row ([openProductUpdatesSettings]).
  */
 @Composable
 fun ReengagePrompts(
     mainReady: Boolean,
     connect: () -> Unit,
     openFeedback: () -> Unit,
+    openProductUpdatesSettings: () -> Unit,
 ) {
     val context = LocalContext.current
     val reengage = (context.applicationContext as? MainApplication)?.reengage ?: return
     val lifecycleOwner = LocalLifecycleOwner.current
 
     // each start of the main screens asks for the sheet: the sdk has one only
-    // on the first start after the quiet stretch
+    // on the first start after the quiet stretch. A start without it asks for
+    // the product-updates prompt, which the sdk has once, after a good week
     DisposableEffect(lifecycleOwner, reengage) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_START) {
-                reengage.checkWelcomeBack()
+                reengage.checkStartPrompts()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -60,6 +65,7 @@ fun ReengagePrompts(
 
     val welcomeBack by reengage.welcomeBack.collectAsState()
     val autoConnectOffer by reengage.autoConnectOffer.collectAsState()
+    val productUpdatesPrompt by reengage.productUpdatesPrompt.collectAsState()
     if (!mainReady) {
         return
     }
@@ -93,7 +99,50 @@ fun ReengagePrompts(
             },
             onNotNow = { reengage.autoConnectOfferDismissed() },
         )
+    } else if (productUpdatesPrompt) {
+        ProductUpdatesPromptDialog(
+            onShown = { reengage.productUpdatesPromptShown() },
+            onOpenSettings = {
+                reengage.productUpdatesPromptOpened()
+                openProductUpdatesSettings()
+            },
+            onNotNow = { reengage.productUpdatesPromptDismissed() },
+        )
     }
+}
+
+/**
+ * The one-time prompt for a network with nowhere to send product updates:
+ * what an address in Settings is for, and Open Settings, which opens the
+ * product-updates row where the user adds one and turns the tick on, beside
+ * Not now. It collects nothing itself. [onShown] runs as it shows; Back or a
+ * tap outside is Not now.
+ */
+@Composable
+private fun ProductUpdatesPromptDialog(
+    onShown: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onNotNow: () -> Unit,
+) {
+    LaunchedEffect(Unit) {
+        onShown()
+    }
+
+    FoldSafeAlertDialog(
+        onDismissRequest = onNotNow,
+        title = { Text(stringResource(id = R.string.product_updates_prompt_title)) },
+        text = { Text(stringResource(id = R.string.product_updates_prompt_body)) },
+        confirmButton = {
+            TextButton(onClick = onOpenSettings) {
+                Text(stringResource(id = R.string.product_updates_prompt_open))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onNotNow) {
+                Text(stringResource(id = R.string.not_now))
+            }
+        },
+    )
 }
 
 /**

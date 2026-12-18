@@ -31,14 +31,6 @@ internal enum class VpnServiceLaunchDecision {
 internal const val VPN_SERVICE_START_ADOPTION_TIMEOUT_MILLIS = 10_000L
 internal const val VPN_SERVICE_CLASS_NAME = "com.bringyour.network.MainService"
 
-private val VPN_SERVICE_START_RETRY_DELAYS_MILLIS = longArrayOf(
-    1_000L,
-    2_000L,
-    5_000L,
-    10_000L,
-    30_000L,
-)
-
 /**
  * Whether this cold process was brought up specifically for the VPN service.
  * Application startup can then defer SDK/device restoration until immediately
@@ -84,12 +76,6 @@ internal fun vpnServiceStartRetryEligible(
         !startPending &&
         foregroundActivityAvailable
 
-/** Bounded exponential-ish backoff for repeated foreground-service failures. */
-internal fun vpnServiceStartRetryDelayMillis(failureCount: Int): Long {
-    val index = failureCount.coerceIn(0, VPN_SERVICE_START_RETRY_DELAYS_MILLIS.lastIndex)
-    return VPN_SERVICE_START_RETRY_DELAYS_MILLIS[index]
-}
-
 /** Notification permission is intentionally absent: Android does not require it to run an FGS. */
 internal fun decideVpnServiceLaunch(
     serviceActive: Boolean,
@@ -127,12 +113,15 @@ internal fun decideVpnServiceReconnect(
  */
 internal data class VpnTunnelTimingSettings(
     /**
-     * The TUN establish retry delay by consecutive failure; the last entry
-     * repeats. Configuration rebuilds and the Always-on guard share it. A 0
-     * entry retries at once; a 0 last entry would retry a persistent failure
-     * in a loop.
+     * The Always-on guard's establish retry delay by consecutive failure; the
+     * last entry repeats. Only the guard: it also holds the VPN before first
+     * unlock, where no sdk object may load, and a guard that is up stays up
+     * (it has no packet flow to end), so resetting on its success is sound.
+     * The tunnel's own restarts follow the app's TunnelStartBackoff (sdk)
+     * instead (MainApplication.tunnelStartDelayMillis). A 0 entry retries at
+     * once; a 0 last entry would retry a persistent failure in a loop.
      */
-    val tunnelRetryDelaysMillis: List<Long> = listOf(250L, 1_000L, 2_000L, 5_000L, 10_000L, 30_000L),
+    val alwaysOnGuardRetryDelaysMillis: List<Long> = listOf(250L, 1_000L, 2_000L, 5_000L, 10_000L, 30_000L),
     /**
      * How long an Always-on start waits for its connect request to take before
      * asking again. The guard holds while that connect is outstanding; 0 asks
@@ -147,14 +136,14 @@ internal data class VpnTunnelTimingSettings(
     val notificationMinIntervalMillis: Long = 500L,
 ) {
     init {
-        require(tunnelRetryDelaysMillis.isNotEmpty()) { "tunnelRetryDelaysMillis must not be empty" }
+        require(alwaysOnGuardRetryDelaysMillis.isNotEmpty()) { "alwaysOnGuardRetryDelaysMillis must not be empty" }
         require(0 <= notificationMinIntervalMillis) { "notificationMinIntervalMillis must not be negative" }
     }
 }
 
-/** Infinite retry with a bounded delay: a transient TUN failure must not permanently stop VPN. */
-internal fun tunnelRetryDelayMillis(settings: VpnTunnelTimingSettings, failureCount: Int): Long {
-    val delays = settings.tunnelRetryDelaysMillis
+/** Infinite retry with a bounded delay: a transient guard failure must not leave Always-on without a VPN. */
+internal fun alwaysOnGuardRetryDelayMillis(settings: VpnTunnelTimingSettings, failureCount: Int): Long {
+    val delays = settings.alwaysOnGuardRetryDelaysMillis
     return delays[failureCount.coerceIn(0, delays.lastIndex)]
 }
 

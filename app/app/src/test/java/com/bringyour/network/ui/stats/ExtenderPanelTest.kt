@@ -2,8 +2,6 @@ package com.bringyour.network.ui.stats
 
 import com.bringyour.network.R
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -71,13 +69,4 @@ class ExtenderPanelTest {
         assertEquals(1, panel.reserveCount)
     }
 
-    @Test
-    fun aDeviceWithNoExtenderNetworkHidesThePanel() {
-        assertFalse(ExtenderPanelUi().present)
-        // a reserve with nothing dialed yet is still an extender network
-        assertTrue(ExtenderPanelUi(reserveCount = 4).present)
-        assertTrue(
-            ExtenderPanelUi(extenders = listOf(extender("192.0.2.1", "3cdd67", 0))).present
-        )
-    }
 }

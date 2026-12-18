@@ -44,6 +44,7 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -70,6 +71,15 @@ object SdkConnectionRegionCatalog : ConnectionRegionCatalog {
         sdkStringListToList(Sdk.ingressDohUrls(countryCode))
     override fun plainDnsServers(countryCode: String): List<String> =
         sdkStringListToList(Sdk.ingressPlainDnsServers(countryCode))
+    override fun order(codes: List<String>, names: List<String>): List<String> {
+        val sdkCodes = Sdk.newStringList()
+        codes.forEach { sdkCodes.add(it) }
+        val sdkNames = Sdk.newStringList()
+        names.forEach { sdkNames.add(it) }
+        return sdkStringListToList(
+            Sdk.connectionRegionOrder(sdkCodes, sdkNames, Locale.getDefault().toLanguageTag())
+        )
+    }
 }
 
 fun localizedCountryName(countryCode: String): String =
@@ -173,7 +183,7 @@ fun ConnectionRegionSettingsRow(
             Text(
                 regionLabel(model.selected),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.weight(1f)
             )
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextMuted)

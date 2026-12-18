@@ -94,10 +94,11 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.text.NumberFormat
 import java.util.Currency
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextFaint
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -175,7 +176,7 @@ internal fun TeamScreenContent(
     val pageList = remember(viewModel, ui.pageVersion) { LazyListState() }
     val sectionList = remember(viewModel, home.section) { LazyListState() }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -205,7 +206,7 @@ internal fun TeamScreenContent(
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -437,6 +438,7 @@ private fun TeamPeopleEntryRow(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp),
+            tint = TextFaint,
         )
     }
 }

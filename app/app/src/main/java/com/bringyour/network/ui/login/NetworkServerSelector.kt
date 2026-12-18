@@ -47,10 +47,14 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.settings.VlessSettingsDialog
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.Sdk
 
 private fun normalizeNetworkHost(raw: String): String {
@@ -132,6 +136,21 @@ internal fun derivedServiceUrl(
     return "$scheme://$serviceHostName"
 }
 
+/**
+ * The dialog's status line when switching the network space threw [err]
+ * (NetworkSpaceManager.updateNetworkSpace). It read "Failed: " with the
+ * exception's own text, Go's words in English; owner 2026-12-15, decision 5:
+ * no raw error text is shown. The sdk's kind of the error picks the line:
+ * busy or sign in again where those apply, else something_went_wrong.
+ * `stringOf` reads a string resource with its format arguments, and
+ * `classifier` is the sdk's; tests pass their own.
+ */
+internal fun networkApiSwitchFailureText(
+    err: Exception,
+    stringOf: (Int, Array<out Any>) -> String,
+    classifier: ApiErrorClassifier = ApiErrorClassifier.sdk,
+): String = stringOf(apiFailureCommonLineRes(classifier.classify(err)) ?: R.string.something_went_wrong, emptyArray())
+
 @Composable
 fun NetworkServerSelector(
     enabled: Boolean = true,
@@ -167,7 +186,7 @@ fun NetworkServerSelector(
     var isPresentingControlDoh by rememberSaveable { mutableStateOf(false) }
     var isFocused by remember { mutableStateOf(false) }
     val textColor = when {
-        !enabled -> TextFaint
+        !enabled -> FaintMark
         isFocused -> BlueMedium
         else -> TextMuted
     }
@@ -263,7 +282,7 @@ fun NetworkServerSelector(
                 isPresenting = false
             } catch (e: Exception) {
                 Log.e(context.TAG, "Failed to switch Network API", e)
-                setStatus(context.getString(R.string.network_api_failed, e.message ?: "unknown error"))
+                setStatus(networkApiSwitchFailureText(e, { res, args -> context.getString(res, *args) }))
             }
         }
     )
@@ -352,7 +371,7 @@ private fun NetworkApiDialog(
             Text(
                 text = stringResource(id = R.string.change_network_api_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -484,12 +503,12 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.vless),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (vlessEnabled) Color.White else TextFaint
+                    color = if (vlessEnabled) TextPrimary else FaintMark
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
 
@@ -509,13 +528,13 @@ private fun NetworkApiDialog(
                 Text(
                     text = stringResource(id = R.string.control_doh_urls),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (controlDohEnabled) Color.White else TextFaint,
+                    color = if (controlDohEnabled) TextPrimary else FaintMark,
                     modifier = Modifier.weight(1f)
                 )
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = TextMuted
+                    tint = TextFaint
                 )
             }
         }

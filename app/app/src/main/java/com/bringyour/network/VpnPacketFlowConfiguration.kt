@@ -32,10 +32,11 @@ internal data class VpnPacketFlowConfiguration(
 
 /**
  * The tunnel is dual-stack: in the capture modes it advertises the IPv6
- * address, the ::/0 route (minus link-local, unique-local, multicast and
- * loopback) and the IPv6 DNS servers exactly as it does for IPv4, so IPv6
- * traffic rides the tunnel and, with the kill switch, fails closed instead of
- * leaking around it. Escape mode adds nothing for either family.
+ * address, the ::/0 route (minus the sdk's local destinations: link-local,
+ * unique local and multicast) and the IPv6 DNS servers exactly as it does for
+ * IPv4, so IPv6 traffic rides the tunnel and, with the kill switch, fails
+ * closed instead of leaking around it. Escape mode adds nothing for either
+ * family.
  */
 internal enum class VpnIpv6Policy {
     CAPTURE,

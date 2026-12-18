@@ -71,11 +71,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_OVERLAY_CLOSE_TAG
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
-import com.bringyour.network.ui.theme.ReferralGoldLight
 import com.bringyour.network.ui.theme.ReferralGoldPale
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.ReferralGoldText
+import com.bringyour.network.ui.theme.CodePillBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.isTv
 
 /**
@@ -214,7 +216,7 @@ fun ReferralGoldCodePill(
     Row(
         modifier = modifier
             .background(
-                Color(0x59000000),
+                CodePillBackground,
                 shape = RoundedCornerShape(100)
             )
             .drawBehind {
@@ -242,7 +244,7 @@ fun ReferralGoldCodePill(
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp
             ),
-            color = ReferralGoldLight,
+            color = ReferralGoldText,
             modifier = Modifier
                 .weight(1f, fill = false)
                 .padding(end = 12.dp)
@@ -252,13 +254,13 @@ fun ReferralGoldCodePill(
             Text(
                 stringResource(id = R.string.copied),
                 style = MaterialTheme.typography.bodyMedium,
-                color = ReferralGoldLight
+                color = ReferralGoldText
             )
         } else {
             Icon(
                 painter = painterResource(id = R.drawable.content_copy),
                 contentDescription = stringResource(id = R.string.copy),
-                tint = ReferralGoldLight,
+                tint = ReferralGoldText,
                 modifier = Modifier.width(16.dp)
             )
         }
@@ -342,16 +344,21 @@ fun RoyalWelcomeContent(
             Text(
                 stringResource(id = R.string.referral_royal_welcome),
                 style = MaterialTheme.typography.headlineMedium,
-                color = ReferralGoldLight,
+                color = ReferralGoldText,
                 textAlign = TextAlign.Center
             )
 
             Spacer(modifier = Modifier.padding(top = 8.dp))
 
             Text(
-                stringResource(id = R.string.referral_royal_welcome_detail, LocalReferralTerms.current.bonusGibPerDay),
+                // you get the referred bonus, your friend the bonus per referral
+                stringResource(
+                    id = R.string.referral_royal_welcome_bonuses,
+                    LocalReferralTerms.current.referredBonusGibPerDay,
+                    LocalReferralTerms.current.bonusGibPerDay,
+                ),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
+                color = TextPrimary,
                 textAlign = TextAlign.Center
             )
         }
@@ -404,7 +411,7 @@ fun ReferralAppliedChip(
         Text(
             stringResource(id = R.string.referral_bonus_applied),
             style = MaterialTheme.typography.bodySmall,
-            color = ReferralGoldLight
+            color = ReferralGoldText
         )
     }
 }
@@ -424,7 +431,7 @@ fun GoldOverlayScaffold(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Black)
+            .background(PageBackground)
             .pointerInput(Unit) {
                 // intercept all touch events so taps cannot fall through to the
                 // screen behind the overlay
@@ -464,7 +471,7 @@ fun GoldOverlayScaffold(
                     Icon(
                         imageVector = Icons.Filled.Close,
                         contentDescription = stringResource(id = R.string.close),
-                        tint = Color.White,
+                        tint = TextPrimary,
                     )
                 }
             }

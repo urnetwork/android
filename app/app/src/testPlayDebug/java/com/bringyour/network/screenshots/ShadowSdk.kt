@@ -13,6 +13,23 @@ import org.robolectric.annotation.Implements
 @Implements(value = Sdk::class, isInAndroidSdk = false)
 class ShadowSdk {
     companion object {
+        /** The Connect fixture has no device or pending purchase. */
+        @JvmStatic
+        @Implementation
+        fun connectStatusNoticeFor(confirmingPurchase: Boolean): String {
+            check(!confirmingPurchase)
+            return Sdk.ConnectStatusNoticeNone
+        }
+
+        /** The SDK's idle dot for the disconnected fixture. */
+        @JvmStatic
+        @Implementation
+        fun connectDotToneFor(displayState: String, statusNotice: String): String {
+            check(displayState == Sdk.ConnectDisplayDisconnected)
+            check(statusNotice == Sdk.ConnectStatusNoticeNone)
+            return Sdk.ConnectDotToneIdle
+        }
+
         /** The plan price rule, which the account screen runs on every draw (PlanPresentations.sdkEquivalent). */
         @JvmStatic
         @Implementation

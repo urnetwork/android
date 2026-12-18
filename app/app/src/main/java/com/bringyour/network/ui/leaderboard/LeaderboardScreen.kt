@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.rememberScrollState
@@ -39,7 +40,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -63,13 +63,16 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
-import com.bringyour.network.ui.theme.Green500
+import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.LeaderboardEarner
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
 
 /** the Data tab: the last-4-payments data leaderboard */
@@ -169,7 +172,7 @@ fun LeaderboardScreen(
 
     Scaffold(
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            URSnackbarHost(hostState = snackbarHostState)
         },
     ) { innerPadding ->
 
@@ -233,7 +236,12 @@ fun LeaderboardScreen(
                         )
                     }
                     else -> {
-                        if (leaderboardViewModel.isInitializing) {
+                        // the list's load is the sdk's: a failed read with
+                        // nothing shown is the failure with Try again, under
+                        // the header, never an empty list
+                        val listFailed = leaderboardViewModel.listLoad == Sdk.DataLeaderboardLoadFailed
+                        val listLoading = leaderboardViewModel.listLoad == Sdk.DataLeaderboardLoadLoading
+                        if (!listFailed && (leaderboardViewModel.isInitializing || listLoading)) {
 
                             Column(
                                 modifier = Modifier
@@ -250,7 +258,7 @@ fun LeaderboardScreen(
                              */
 
                             PullToRefreshBox(
-                                isRefreshing = leaderboardViewModel.isLoading,
+                                isRefreshing = leaderboardViewModel.isLoading || leaderboardViewModel.isRefreshingList,
                                 state = refreshState,
                                 onRefresh = {
                                     leaderboardViewModel.fetchLeaderboardData()
@@ -283,29 +291,38 @@ fun LeaderboardScreen(
                                         }
                                     }
 
-                                    itemsIndexed(
-                                        leaderboardEntries.value,
-                                        // the server blanks out network_id for networks that opted out
-                                        // of the public leaderboard, so private rows all share the
-                                        // same empty id; the indexed key keeps every row unique
-                                        key = { index, entry ->
-                                            indexedLazyListKey("leaderboard", index, entry.networkId)
-                                        },
-                                    ) { index, entry ->
-                                        Column {
-                                            HorizontalDivider()
-                                            LeaderboardEntry(
-                                                entry,
-                                                rank = index + 1,
-                                                netProvidedFormatted = remember(entry.netMiBCount) {
-                                                    leaderboardViewModel.formatDataProvided(entry.netMiBCount)
-                                                },
-                                                isNetworkRow = leaderboardViewModel.networkId == entry.networkId.toString()
+                                    if (listFailed) {
+                                        item(key = "leaderboard-failed") {
+                                            SectionLoadError(
+                                                onRetry = leaderboardViewModel::retryList,
+                                                modifier = Modifier.padding(horizontal = 16.dp),
                                             )
                                         }
-                                    }
-                                    item {
-                                        HorizontalDivider()
+                                    } else {
+                                        itemsIndexed(
+                                            leaderboardEntries.value,
+                                            // the server blanks out network_id for networks that opted out
+                                            // of the public leaderboard, so private rows all share the
+                                            // same empty id; the indexed key keeps every row unique
+                                            key = { index, entry ->
+                                                indexedLazyListKey("leaderboard", index, entry.networkId)
+                                            },
+                                        ) { index, entry ->
+                                            Column {
+                                                HorizontalDivider()
+                                                LeaderboardEntry(
+                                                    entry,
+                                                    rank = index + 1,
+                                                    netProvidedFormatted = remember(entry.netMiBCount) {
+                                                        leaderboardViewModel.formatDataProvided(entry.netMiBCount)
+                                                    },
+                                                    isNetworkRow = leaderboardViewModel.networkId == entry.networkId.toString()
+                                                )
+                                            }
+                                        }
+                                        item {
+                                            HorizontalDivider()
+                                        }
                                     }
 
                                 }
@@ -561,7 +578,7 @@ private fun LeaderboardHeader(
                     Text(
                         stringResource(id = R.string.display_network_on_leaderboard),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = Color.White
+                        color = TextPrimary
                     )
 
                     URSwitch(
@@ -638,7 +655,7 @@ private fun LeaderboardEntry(
                 "#${rank}",
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
-                color = if (isNetworkRow) Green500 else TextMuted,
+                color = if (isNetworkRow) GreenStrong else TextMuted,
                 modifier = Modifier.width(42.dp),
                 textAlign = TextAlign.Start
             )
@@ -650,9 +667,9 @@ private fun LeaderboardEntry(
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
                 color = when {
-                    isNetworkRow -> Green500
+                    isNetworkRow -> GreenStrong
                     isPrivate -> TextMuted
-                    else -> Color.White
+                    else -> TextPrimary
                 }
             )
         }
@@ -661,7 +678,7 @@ private fun LeaderboardEntry(
             netProvidedFormatted,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
-            color = if (isNetworkRow) Green500 else Color.White
+            color = if (isNetworkRow) GreenStrong else TextPrimary
         )
 
     }

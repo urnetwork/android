@@ -1,19 +1,17 @@
 package com.bringyour.network
 
-import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
-import org.junit.Assert.fail
 import org.junit.Test
 
 /**
  * The application's startup order (ApplicationStartup): the sdk's startup once,
- * off the main thread, waited for only where the state is needed at once, and
- * the completion's callbacks after it. Threads meet at latches; nothing waits
- * on time.
+ * off the main thread and waited for by no caller, and the completion's
+ * callbacks after the completion. Threads meet at latches; nothing waits on
+ * time.
  */
 class ApplicationStartupTest {
 
@@ -55,61 +53,39 @@ class ApplicationStartupTest {
         assertEquals(1, prepareCount)
         assertEquals(1, preparedCount)
         assertTrue(startup.isPrepared)
-        // waiting after the end returns at once, and starts nothing again
-        startup.awaitPrepared()
+        // a start after the end starts nothing again
+        startup.start()
         assertEquals(0, thread.queued.size)
     }
 
     @Test
-    fun awaitPreparedStartsPrepareWhenNothingHas() {
-        var prepareCount = 0
-        val startup = ApplicationStartup(
-            prepare = { prepareCount += 1 },
-            // a startup thread that runs its work at once, as a caller that
-            // waits sees it
-            runOnStartupThread = { work -> work() },
-            onPrepared = {},
-        )
-
-        startup.awaitPrepared()
-        assertEquals(1, prepareCount)
-        assertTrue(startup.isPrepared)
-    }
-
-    @Test
-    fun awaitPreparedWaitsForAPrepareThatIsRunning() {
-        val events = Collections.synchronizedList(mutableListOf<String>())
+    fun theCallerNeverWaitsForAPrepareThatIsRunning() {
         val prepareEntered = CountDownLatch(1)
-        val waiting = CountDownLatch(1)
         val prepareRelease = CountDownLatch(1)
+        val prepared = CountDownLatch(1)
         val startup = ApplicationStartup(
             prepare = {
                 prepareEntered.countDown()
                 prepareRelease.await()
-                events.add("prepared")
             },
             runOnStartupThread = { work -> Thread { work() }.start() },
-            onPrepared = {},
+            onPrepared = { prepared.countDown() },
         )
 
         startup.start()
         prepareEntered.await()
-        // the prepare is released only once this thread is about to wait
-        val releaser = Thread {
-            waiting.await()
-            prepareRelease.countDown()
-        }
-        releaser.start()
-        waiting.countDown()
-        startup.awaitPrepared()
-        events.add("waited")
-        releaser.join()
-
-        assertEquals(listOf("prepared", "waited"), events.toList())
+        // the caller goes on while the sdk's startup runs, and asks again
+        // without waiting
+        startup.start()
+        assertFalse(startup.isPrepared)
+        assertFalse(startup.isReady)
+        prepareRelease.countDown()
+        prepared.await()
+        assertTrue(startup.isPrepared)
     }
 
     @Test
-    fun aFailedPrepareIsRethrownToEveryWaiter() {
+    fun aFailedPrepareIsKeptForTheCompletionToRethrow() {
         val failure = IllegalStateException("the sdk's startup failed")
         var preparedCount = 0
         val startup = ApplicationStartup(
@@ -117,16 +93,12 @@ class ApplicationStartupTest {
             runOnStartupThread = { work -> work() },
             onPrepared = { preparedCount += 1 },
         )
+        assertEquals(null, startup.prepareFailure)
 
-        for (attempt in 1..2) {
-            try {
-                startup.awaitPrepared()
-                fail("a failed prepare was not rethrown")
-            } catch (e: IllegalStateException) {
-                assertSame(failure, e)
-            }
-        }
-        // the main thread is still told, so the completion rethrows there too
+        startup.start()
+        assertTrue(startup.isPrepared)
+        assertSame(failure, startup.prepareFailure)
+        // the main thread is still told, so the completion rethrows there
         assertEquals(1, preparedCount)
     }
 

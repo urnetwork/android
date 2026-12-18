@@ -27,7 +27,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -56,7 +56,7 @@ internal fun BurnerComingScreen(
         else -> ""
     }
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -70,7 +70,7 @@ internal fun BurnerComingScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { innerPadding ->
@@ -78,7 +78,7 @@ internal fun BurnerComingScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .background(Black)
+                .background(PageBackground)
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),

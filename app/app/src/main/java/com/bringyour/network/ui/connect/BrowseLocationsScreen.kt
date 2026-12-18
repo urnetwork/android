@@ -25,8 +25,8 @@ import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ConnectStatus
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,6 +42,7 @@ fun BrowseLocationsScreen(
     networkPeersViewModel: NetworkPeersViewModel = hiltViewModel(),
 ) {
     val fetchLocationsState by remember { locationsListViewModel.filterLocationsState }.collectAsState()
+    val feedNotice by remember { locationsListViewModel.feedNotice }.collectAsState()
     val displayConnectStatus by connectViewModel.displayConnectStatus.collectAsState()
     val lazyListState = rememberLocationListState(listPosition)
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -62,12 +63,12 @@ fun BrowseLocationsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {},
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
         Box(modifier = Modifier
             .padding(innerPadding)
@@ -85,6 +86,7 @@ fun BrowseLocationsScreen(
                 setSearchQueryTextFieldValue = locationsListViewModel.setSearchQueryTextFieldValue,
                 searchQueryTextFieldValue = locationsListViewModel.searchQueryTextFieldValue,
                 fetchLocationsState = fetchLocationsState,
+                feedNotice = feedNotice,
                 connect = {
                     connectViewModel.connect(it)
 

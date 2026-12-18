@@ -2,7 +2,6 @@ package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import android.content.Context
-import android.util.Patterns
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,17 +50,23 @@ class LoginViewModel @Inject constructor(
     var appleAuthInProgress by mutableStateOf(false)
         private set
 
-    // Microsoft's sign-in round trip is in the browser too (launchMicrosoftSignIn)
+    // Microsoft's and X's sign-in round trips are in the browser too (launchBrowserSignIn)
     var microsoftAuthInProgress by mutableStateOf(false)
         private set
 
-    var isValidUserAuth by mutableStateOf(false)
+    var xAuthInProgress by mutableStateOf(false)
         private set
 
-    // the field holds a phone number in a format the login does not send
-    // (Sdk.isInvalidUserAuthPhone): Continue then says how to write it instead
-    // of sending it (apple#193, android#298)
-    var isInvalidPhone by mutableStateOf(false)
+    // Continue is enabled: the field holds an email address, a phone number,
+    // or a phone number in a format the login does not send. One rule on every
+    // app (Sdk.classifyUserAuth).
+    var canContinue by mutableStateOf(false)
+        private set
+
+    // the field holds a phone number in a format the login does not send:
+    // Continue then says how to write it instead of sending it (apple#193,
+    // android#298)
+    var continueShowsPhoneFormat by mutableStateOf(false)
         private set
 
     // Continue found such a number: the screen shows it in a snackbar, once
@@ -89,10 +94,9 @@ class LoginViewModel @Inject constructor(
 
         when {
             userAuthInProgress -> {}
-            !isValidUserAuth -> {
-                if (isInvalidPhone) {
-                    phoneFormatNotice = true
-                }
+            !canContinue -> {}
+            continueShowsPhoneFormat -> {
+                phoneFormatNotice = true
             }
             else -> {
                 val loginApp = ctx.applicationContext as? MainApplication
@@ -116,9 +120,9 @@ class LoginViewModel @Inject constructor(
 
                             if (err != null) {
                                 CantReachPrompt.shared.report(err)
-                                setLoginError(err.message)
+                                setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             } else if (result.error != null) {
-                                setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                                setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))
                             } else if (result.authAllowed != null) {
 
                                 if (result.authAllowed.contains("password")) {
@@ -199,10 +203,12 @@ class LoginViewModel @Inject constructor(
 
                     if (err != null) {
                         CantReachPrompt.shared.report(err)
-                        setLoginError(err.message)
+                        // never the call's own error (Sdk.signInErrorText)
+                        setLoginError(signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.error_signing_in_with_google)))
                         setGoogleAuthInProgress(false)
                     } else if (result.error != null) {
-                        setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                        // the server's words, else Google's generic line; the session limit's own
+                        setLoginError(signInRefusalMessage(ctx, result.error.code, result.error.message, ctx.getString(R.string.error_signing_in_with_google)))
                         setGoogleAuthInProgress(false)
                     } else if (result.authAllowed != null) {
                         val authAllowed = mutableListOf<String>()
@@ -281,10 +287,12 @@ class LoginViewModel @Inject constructor(
 
                         if (err != null) {
                             CantReachPrompt.shared.report(err)
-                            setLoginError(err.message)
+                            // a wallet sign-in whose outcome is unknown spent its challenge: sign again (AND-10)
+                            setLoginError(signInUnknownOutcomeLine(err, ctx.getString(R.string.wallet_sign_in_outcome_unknown))
+                                ?: signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error)))
                             setSolanaAuthInProgress(false)
                         } else if (result.error != null) {
-                            setLoginError(signInErrorMessage(ctx, result.error.code, result.error.message))
+                            setLoginError(signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error)))
                             setSolanaAuthInProgress(false)
                         } else {
                             setLoginError(null)
@@ -352,12 +360,15 @@ class LoginViewModel @Inject constructor(
                     if (!loginApp.isCurrentLoginRequest(loginRequest)) return@launch
                     if (err != null) {
                         CantReachPrompt.shared.report(err)
-                        setLoginError(err.message)
-                        onError(err.message ?: "Seedphrase login failed")
-                    } else if (result?.error != null) {
-                        val errorMessage = signInErrorMessage(ctx, result.error.code, result.error.message)
+                        // never the call's own error (Sdk.signInErrorText)
+                        val errorMessage = signInFailureMessage(ctx, err, null, null, ctx.getString(R.string.login_error))
                         setLoginError(errorMessage)
-                        onError(errorMessage ?: "Invalid seedphrase")
+                        onError(errorMessage)
+                    } else if (result?.error != null) {
+                        // the server's words, else the generic line; the session limit's own
+                        val errorMessage = signInFailureMessage(ctx, null, result.error.code, result.error.message, ctx.getString(R.string.login_error))
+                        setLoginError(errorMessage)
+                        onError(errorMessage)
                     } else {
                         val msg = "Invalid seedphrase"
                         setLoginError(msg)
@@ -393,6 +404,10 @@ class LoginViewModel @Inject constructor(
         microsoftAuthInProgress = inProgress
     }
 
+    val setXAuthInProgress: (Boolean) -> Unit = { inProgress ->
+        xAuthInProgress = inProgress
+    }
+
     val setUserAuth: (TextFieldValue) -> Unit = { newValue ->
 
         val filteredText = newValue.text.filter { it != ' ' }
@@ -401,10 +416,9 @@ class LoginViewModel @Inject constructor(
         userAuth = filteredTextFieldValue
         loginError = null
 
-        isValidUserAuth = userAuth.text.isNotEmpty() &&
-                (Patterns.EMAIL_ADDRESS.matcher(userAuth.text).matches() ||
-                        Sdk.isValidUserAuthPhone(userAuth.text))
-        isInvalidPhone = !isValidUserAuth && Sdk.isInvalidUserAuthPhone(userAuth.text)
+        val classification = Sdk.classifyUserAuth(userAuth.text)
+        canContinue = classification.canContinue
+        continueShowsPhoneFormat = classification.continueShowsPhoneFormat
     }
 
     init {

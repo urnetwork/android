@@ -1,5 +1,12 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.PendingAccountOffer
+import com.bringyour.network.MainApplication
+import com.bringyour.network.R
+import androidx.annotation.StringRes
+import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
+import com.bringyour.network.ui.shared.models.ApiFailure
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -18,10 +25,13 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.TAG
+import com.bringyour.network.analytics.ClientEvents
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
@@ -30,15 +40,13 @@ import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.Yellow
+import com.bringyour.sdk.AccountDeletionViewController
 import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.GenerateSeedphraseArgs
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
-import com.bringyour.sdk.ReferralNetwork
-import com.bringyour.sdk.RegenerateSeedphraseArgs
 import com.bringyour.sdk.RemoveAuthArgs
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.StripeCreateCustomerPortalArgs
@@ -108,20 +116,102 @@ class SettingsViewModel @Inject constructor(
     private val _providePaused = MutableStateFlow(false)
     val providePaused: StateFlow<Boolean> = _providePaused
 
-    private val _referralNetwork = MutableStateFlow<ReferralNetwork?>(null)
-    val referralNetwork: StateFlow<ReferralNetwork?> = _referralNetwork
-
     private val _showDeleteAccountDialog = MutableStateFlow(false)
     val showDeleteAccountDialog: StateFlow<Boolean> = _showDeleteAccountDialog
 
     val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->
         _showDeleteAccountDialog.value = show
+        // the warning's controller runs while the dialog shows
+        if (show) {
+            openAccountDeletion()
+        } else {
+            closeAccountDeletion()
+        }
     }
 
     private val _isDeletingAccount = MutableStateFlow(false)
     val isDeletingAccount: StateFlow<Boolean> = _isDeletingAccount
 
-    private val _routeLocal = MutableStateFlow(false)
+    // The delete dialog's warning about store subscriptions (owner
+    // 2026-12-08: "Restore re-links + warn on delete"): the sdk's
+    // AccountDeletionViewController, opened on the device's api while the
+    // dialog shows, its listener, and its readings. The dialog draws its
+    // snapshots (DeleteAccountWarning), and its delete button waits while it
+    // checks.
+    private var accountDeletionVc: AccountDeletionViewController? = null
+    private var accountDeletionSub: Sub? = null
+    private var accountDeletionReadings: ConflatedSnapshot<DeleteAccountWarning>? = null
+
+    private val _deleteAccountWarning = MutableStateFlow(DeleteAccountWarning())
+    val deleteAccountWarning: StateFlow<DeleteAccountWarning> = _deleteAccountWarning
+
+    /**
+     * Opens the delete dialog's warning: the sdk's controller on the device's
+     * api, which checks the network's subscriptions (start). Without an api
+     * nothing can be checked, so the dialog shows the general caution, as for
+     * a check that failed.
+     */
+    private fun openAccountDeletion() {
+        closeAccountDeletion()
+        val api = deviceManager.device?.api
+        if (api == null) {
+            _deleteAccountWarning.value = DeleteAccountWarning(checking = false, checkFailed = true)
+            return
+        }
+        val opened = api.openAccountDeletionViewController()
+        accountDeletionVc = opened
+        // each reading, the opening one too, is read off the main thread
+        // (factury crash/android A12), and drawn while it is still the controller
+        accountDeletionReadings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { DeleteAccountWarning.of(opened.snapshot) },
+            publish = { warning ->
+                if (accountDeletionVc === opened) {
+                    _deleteAccountWarning.value = warning
+                }
+            },
+            subscribe = { request ->
+                accountDeletionSub = opened.addAccountDeletionListener { request() }
+            },
+            start = { opened.start() },
+        )
+    }
+
+    private fun closeAccountDeletion() {
+        accountDeletionSub?.close()
+        accountDeletionSub = null
+        // a reading under way is not published
+        accountDeletionReadings?.close()
+        accountDeletionReadings = null
+        accountDeletionVc?.close()
+        accountDeletionVc = null
+        _deleteAccountWarning.value = DeleteAccountWarning()
+    }
+
+    /**
+     * The page that cancels the store's subscription, the controller's
+     * CancelPage: `onPage` gets its url on the main thread, or null when none
+     * could be made. A Stripe billing portal link expires minutes after it is
+     * made, so the dialog opens it at once.
+     */
+    val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
+        val vc = accountDeletionVc
+        if (vc == null) {
+            onPage(null)
+        } else {
+            vc.cancelPage(store) { url, errorId ->
+                viewModelScope.launch {
+                    onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
+                }
+            }
+        }
+    }
+
+    // the kill switch is route local off, and it is off by default (product
+    // decision 2026-10-02): the toggle shows it off until the device says
+    // otherwise, and while there is no device
+    private val _routeLocal = MutableStateFlow(true)
     val routeLocal: StateFlow<Boolean> = _routeLocal
 
     var notificationsPermanentlyDenied by mutableStateOf(false)
@@ -132,15 +222,42 @@ class SettingsViewModel @Inject constructor(
         notificationsPermanentlyDenied = pd
     }
 
-    var allowProductUpdates by mutableStateOf(false)
+    /**
+     * The account Settings product-updates row (ProductUpdatesRow), as the
+     * sdk's account preferences controller has it: the tick, and for a
+     * network with no email login the address it goes to and the
+     * confirmation's state. The plain tick, off, until the preferences are
+     * read.
+     */
+    var productUpdates by mutableStateOf(ProductUpdatesRowState())
         private set
+
+    /** The last change's refusal (Sdk.ProductUpdatesEmailError*), "" for none. */
+    var productUpdatesError by mutableStateOf("")
+        private set
+
+    /** A change of the row is on its way to the server. */
+    var isUpdatingProductUpdates by mutableStateOf(false)
+        private set
+
+    /**
+     * The account Settings earnings email row (EarningsEmailRow), as the
+     * sdk's account preferences controller has it: whether it is drawn, the
+     * switch, and a change on its way. Not drawn until the setting is read.
+     */
+    var earningsEmail by mutableStateOf(EarningsEmailRowState())
+        private set
+
+    /** The last change's error (Sdk.EarningsEmailError*), "" for none. */
+    var earningsEmailError by mutableStateOf("")
+        private set
+
+    // the device the product-updates and earnings email rows were last read
+    // for: another account's rows never show, even until the first read
+    private var productUpdatesDevice: DeviceLocal? = null
 
     var provideControlMode by mutableStateOf(ProvideControlMode.NEVER)
         private set
-
-    val setAllowProductUpdates: (Boolean) -> Unit = { allow ->
-        allowProductUpdates = allow
-    }
 
     var version by mutableStateOf("")
         private set
@@ -262,6 +379,10 @@ class SettingsViewModel @Inject constructor(
     private val _authCode = MutableStateFlow<String?>(null)
     val authCode: StateFlow<String?> = _authCode
 
+    // the auth code dialog's line when no code came (a string resource), null for none
+    private val _authCodeError = MutableStateFlow<Int?>(null)
+    val authCodeError: StateFlow<Int?> = _authCodeError
+
     private val _isFetchingStripePortal = MutableStateFlow(false)
     val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
 
@@ -321,20 +442,89 @@ class SettingsViewModel @Inject constructor(
         setNotificationsPermanentlyDenied(read.requiresSystemSettings)
     }
 
-    private fun addAllowProductUpdatesListener(vc: AccountPreferencesViewController) {
-        vc.addAllowProductUpdatesListener {
+    // every answer about the row: a read, a change, or a refusal with the row
+    // as it was. A refusal of the address typed comes at once, on the
+    // caller's thread; the rest on the sdk's
+    private fun addProductUpdatesViewListener(vc: AccountPreferencesViewController) {
+        vc.addProductUpdatesViewListener { view, errorCode ->
+            val state = view?.toRowState() ?: return@addProductUpdatesViewListener
             viewModelScope.launch {
                 if (accountPreferencesVc !== vc) {
                     return@launch
                 }
-                setAllowProductUpdates(vc.allowProductUpdates)
+                productUpdates = state
+                productUpdatesError = errorCode ?: ""
+                isUpdatingProductUpdates = false
             }
         }?.let { subs.add(it) }
     }
 
-    val toggleAllowProductUpdates: () -> Unit = {
-        val currentAllowProductUpdates = allowProductUpdates
-        accountPreferencesVc?.updateAllowProductUpdates(!currentAllowProductUpdates)
+    /**
+     * Turns the tick on with the typed address, or off. The sdk checks the
+     * address, sends it with its consent where the row shows the email field,
+     * and answers through the row's listener, a refusal included. `surface`
+     * is where Settings was opened (Sdk.ProductUpdatesSurface*).
+     */
+    fun updateProductUpdates(checked: Boolean, email: String, surface: String) {
+        val vc = accountPreferencesVc ?: return
+        // the row shown is the last controller's, kept through the background:
+        // the one opened since would send the plain tick, without the address,
+        // until its first read answers, so a tap before then only asks for it
+        if (productUpdates.showsEmail && !vc.productUpdatesView.showsEmail) {
+            vc.refresh()
+            return
+        }
+        isUpdatingProductUpdates = true
+        productUpdatesError = ""
+        vc.updateProductUpdates(checked, email, surface)
+    }
+
+    /**
+     * The pending address's confirmation email again: the tick turned on
+     * again with the address that waits (the server limits how often).
+     */
+    fun resendProductUpdatesConfirmation(surface: String) {
+        updateProductUpdates(true, productUpdates.email, surface)
+    }
+
+    /** The typed address changed: the last one's refusal no longer applies. */
+    fun clearProductUpdatesError() {
+        productUpdatesError = ""
+    }
+
+    // every answer about the earnings email row: a read, a change on its
+    // way, and the change's answer or failure with the row as it was. The
+    // change on its way comes at once, on the caller's thread; the rest on
+    // the sdk's
+    private fun addEarningsEmailViewListener(vc: AccountPreferencesViewController) {
+        vc.addEarningsEmailViewListener { view, errorCode ->
+            val state = view?.toRowState() ?: return@addEarningsEmailViewListener
+            viewModelScope.launch {
+                if (accountPreferencesVc !== vc) {
+                    return@launch
+                }
+                earningsEmail = state
+                earningsEmailError = errorCode ?: ""
+            }
+        }?.let { subs.add(it) }
+    }
+
+    /**
+     * Turns the earnings email on or off. The sdk takes one change at a time,
+     * only while the row is drawn, and answers through the row's listener.
+     */
+    fun updateEarningsEmail(checked: Boolean) {
+        accountPreferencesVc?.updateEarningsEmail(checked)
+    }
+
+    /**
+     * Reads the rows again whenever Settings shows, and when the app is back
+     * while it does: the product-updates address confirms from an email, and
+     * the earnings email stops from its unsubscribe link, both outside the
+     * app.
+     */
+    fun refreshProductUpdates() {
+        accountPreferencesVc?.refresh()
     }
 
     // in-app re-engagement (MainApplication.reengage); none without the app
@@ -350,6 +540,21 @@ class SettingsViewModel @Inject constructor(
     /** Turns the reminders on or off; the sdk plans them again. */
     val toggleConnectionReminders: () -> Unit = {
         reengage?.setRemindersEnabled(!connectionReminders.value)
+    }
+
+    // the data and plan alerts (MainApplication.dataPlanAlerts); none without the app
+    private val dataPlanAlerts = (context as? com.bringyour.network.MainApplication)?.dataPlanAlerts
+
+    /**
+     * The "Data and plan alerts" switch (owner D4): on unless the user turned
+     * it off. It controls the alerts' notifications only; the banners show
+     * either way.
+     */
+    val dataPlanAlertsEnabled: StateFlow<Boolean> = dataPlanAlerts?.enabled ?: MutableStateFlow(true)
+
+    /** Turns the alerts' notifications on or off. */
+    val toggleDataPlanAlerts: () -> Unit = {
+        dataPlanAlerts?.setEnabled(!dataPlanAlertsEnabled.value)
     }
 
     val setProvideControlMode: (ProvideControlMode) -> Unit = { mode ->
@@ -403,8 +608,18 @@ class SettingsViewModel @Inject constructor(
     private val _isAddingAuth = MutableStateFlow(false)
     val isAddingAuth: StateFlow<Boolean> = _isAddingAuth
 
+    // an add or remove whose outcome is unknown: the screen reads the
+    // account's sign-in methods again, so the list its line points to is
+    // current (owner decision 5)
+    private var onSignInMethodsUnsure: (() -> Unit)? = null
+
+    fun setOnSignInMethodsUnsure(onUnsure: () -> Unit) {
+        onSignInMethodsUnsure = onUnsure
+    }
+
     // the refusal carries the server's code: a pasted Bittensor signature from
-    // another account has its own words (AddAuthMethodSheet)
+    // another account has its own words (AddAuthMethodSheet). A failure is
+    // worded by signInMethodFailure, never by the call's own text
     val addAuth: (
         args: AddAuthArgs,
         onSuccess: () -> Unit,
@@ -417,19 +632,24 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err != null) {
-                    onError(AddAuthRefusal(err.message ?: "Failed to add sign-in method"))
-                } else if (result?.error != null) {
-                    onError(AddAuthRefusal(result.error.message ?: "Failed to add sign-in method", result.error.code))
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError(AddAuthRefusal("Failed to add sign-in method"))
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.sign_in_method_add_failed),
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
+                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
                 }
             }
         } ?: run {
             _isAddingAuth.value = false
-            onError(AddAuthRefusal("Unable to connect. Please try again."))
+            onError(AddAuthRefusal(context.getString(R.string.sign_in_method_add_failed)))
         }
     }
 
@@ -451,81 +671,92 @@ class SettingsViewModel @Inject constructor(
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err != null) {
-                    onError(err.message ?: "Failed to remove sign-in method")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to remove sign-in method")
-                } else if (result != null) {
+                if (err == null && result != null && result.error == null) {
                     onSuccess()
                 } else {
-                    onError("Failed to remove sign-in method")
+                    val failure = signInMethodFailure(
+                        err,
+                        result?.error?.message,
+                        context.getString(R.string.sign_in_method_remove_failed),
+                        stringOf = { res -> context.getString(res) },
+                    )
+                    if (failure.recheck) {
+                        onSignInMethodsUnsure?.invoke()
+                    }
+                    onError(failure.text)
                 }
             }
         } ?: run {
             _isRemovingAuth.value = false
-            onError("Unable to connect. Please try again.")
+            onError(context.getString(R.string.sign_in_method_remove_failed))
         }
     }
 
-    private val _generatedSeedphrase = MutableStateFlow<String?>(null)
-    val generatedSeedphrase: StateFlow<String?> = _generatedSeedphrase
+    // the recovery phrase actions, on this device's api; answers on the main thread
+    // the recovery phrase actions, the app's: a phrase answered after this
+    // screen closed is still shown when it opens again (owner decision 8)
+    private val seedphraseActions = (context.applicationContext as MainApplication).seedphraseActions
 
-    private val _isGeneratingSeedphrase = MutableStateFlow(false)
-    val isGeneratingSeedphrase: StateFlow<Boolean> = _isGeneratingSeedphrase
+    val generatedSeedphrase: StateFlow<String?> = seedphraseActions.phrase
 
-    private val _isRegeneratingSeedphrase = MutableStateFlow(false)
-    val isRegeneratingSeedphrase: StateFlow<Boolean> = _isRegeneratingSeedphrase
+    // owner decision 10: a new account, signed in here, whose recovery phrase
+    // was never confirmed saved: Settings offers Show recovery phrase
+    private val _showRecoveryPhraseOffered = MutableStateFlow(false)
+    val showRecoveryPhraseOffered: StateFlow<Boolean> = _showRecoveryPhraseOffered
 
-    val generateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
+    private val pendingAccounts get() = (context.applicationContext as? MainApplication)?.pendingAccounts
 
-        _isGeneratingSeedphrase.value = true
+    // the signed-in network, as the pending account names it
+    private fun sessionNetworkId(): String? = deviceManager.jwtFlow.value?.networkId?.toString()
 
-        deviceManager.device?.api?.generateSeedphrase(GenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isGeneratingSeedphrase.value = false
-
-                if (err != null) {
-                    onError(err.message ?: "Failed to generate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to generate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to generate seedphrase")
-                }
+    /** Reads whether the signed-in account's phrase waits to be confirmed; the store is read off the main thread. */
+    fun refreshRecoveryPhraseOffer() {
+        val networkId = sessionNetworkId()
+        viewModelScope.launch {
+            _showRecoveryPhraseOffered.value = networkId != null && withContext(Dispatchers.IO) {
+                pendingAccounts?.offer(networkId) == PendingAccountOffer.ShowRecoveryPhrase
             }
-        } ?: run {
-            _isGeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
         }
     }
 
-    val regenerateSeedphrase: (onError: (String) -> Unit) -> Unit = { onError ->
-
-        _isRegeneratingSeedphrase.value = true
-
-        deviceManager.device?.api?.regenerateSeedphrase(RegenerateSeedphraseArgs()) { result, err ->
-            viewModelScope.launch {
-                _isRegeneratingSeedphrase.value = false
-
-                if (err != null) {
-                    onError(err.message ?: "Failed to regenerate seedphrase")
-                } else if (result?.error != null) {
-                    onError(result.error.message ?: "Failed to regenerate seedphrase")
-                } else if (result != null && result.seedphrase.isNotEmpty()) {
-                    _generatedSeedphrase.value = result.seedphrase
-                } else {
-                    onError("Failed to regenerate seedphrase")
-                }
-            }
-        } ?: run {
-            _isRegeneratingSeedphrase.value = false
-            onError("Unable to connect. Please try again.")
+    /** A recovery phrase was shown and confirmed saved. */
+    fun seedphraseConfirmed() {
+        val networkId = sessionNetworkId() ?: return
+        _showRecoveryPhraseOffered.value = false
+        viewModelScope.launch(Dispatchers.IO) {
+            pendingAccounts?.phraseConfirmed(networkId)
         }
+    }
+
+    val isGeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.generating
+
+    val isRegeneratingSeedphrase: StateFlow<Boolean> = seedphraseActions.regenerating
+
+    /** the recovery phrase dialog's error line, null for none */
+    val seedphraseLine: StateFlow<SeedphraseLine?> = seedphraseActions.line
+
+    /** the network user may have changed: the screen reads it again */
+    fun setOnSeedphraseUserChanged(onChanged: () -> Unit) {
+        seedphraseActions.onUserChanged = onChanged
+    }
+
+    /** Milliseconds until the dialog's action may run again, null when it may now. */
+    fun seedphraseHoldWaitMillis(): Long? = seedphraseActions.holdWaitMillis()
+
+    fun generateSeedphrase() {
+        seedphraseActions.generate()
+    }
+
+    fun regenerateSeedphrase() {
+        seedphraseActions.regenerate()
+    }
+
+    fun clearSeedphraseLine() {
+        seedphraseActions.clearLine()
     }
 
     val dismissSeedphraseDisplay: () -> Unit = {
-        _generatedSeedphrase.value = null
+        seedphraseActions.dismissPhrase()
     }
 
     val toggleRouteLocal: () -> Unit = {
@@ -534,52 +765,43 @@ class SettingsViewModel @Inject constructor(
         _routeLocal.value = !currentRouteLocal
     }
 
-    val fetchReferralNetwork: () -> Unit = {
-
-        deviceManager.device?.api?.getReferralNetwork { result, error ->
-
-            if (error != null) {
-                Log.i(TAG, "Error fetching referral network: ${error.message}")
-                return@getReferralNetwork
-            }
-
-            if (result.error != null) {
-                Log.i(TAG, "Result error fetching referral network: ${result.error.message}")
-                viewModelScope.launch {
-                    _referralNetwork.value = result.network
-                }
-                return@getReferralNetwork
-            }
-
-            viewModelScope.launch {
-                _referralNetwork.value = result.network
-            }
-
-        }
-
-    }
-
-    val authCodeCreate: () -> Unit = {
+    val authCodeCreate: () -> Unit = create@{
 
         if (!_isCreatingAuthCode.value) {
 
             _authCode.value = null
+            _authCodeError.value = null
+
+            val api = deviceManager.device?.api
+            // the route needs the network credential: without it nothing is sent (AND-13)
+            if (api == null || !api.hasNetworkCredential()) {
+                _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindNotSent))
+                return@create
+            }
             _isCreatingAuthCode.value = true
 
             val args = AuthCodeCreateArgs()
             args.durationMinutes = 5.0
             args.uses = 1
-            deviceManager.device?.api?.authCodeCreate(args) { result, error ->
+            api.authCodeCreate(args) { result, error ->
 
                 if (error != null) {
                     Log.i(TAG, "error creating auth code: ${error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    // the sdk's kind of the call's error, never its text
+                    val failure = ApiErrorClassifier.sdk.classify(error)
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(failure)
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
                 if (result.error != null) {
                     Log.i(TAG, "result error creating auth code: ${result.error.message}")
-                    viewModelScope.launch { _isCreatingAuthCode.value = false }
+                    viewModelScope.launch {
+                        _authCodeError.value = authCodeCreateErrorRes(ApiFailure(Sdk.ApiErrorKindFailed))
+                        _isCreatingAuthCode.value = false
+                    }
                     return@authCodeCreate
                 }
 
@@ -704,6 +926,9 @@ class SettingsViewModel @Inject constructor(
         // the switch as the sdk has it now
         reengage?.refreshRemindersEnabled()
 
+        // a new account's phrase never confirmed saved (owner decision 10)
+        refreshRecoveryPhraseOffer()
+
         viewModelScope.launch {
             _releaseNotes.value = withContext(Dispatchers.IO) { ReleaseNotes.loadBundled(context) }
         }
@@ -714,12 +939,11 @@ class SettingsViewModel @Inject constructor(
         )
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
-                _routeLocal.value = device?.routeLocal == true
+                _routeLocal.value = device?.routeLocal ?: true
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)
                 if (device != null) {
-                    fetchReferralNetwork()
                     fetchStripeCustomerPortalUrl()
                 }
             }
@@ -728,6 +952,8 @@ class SettingsViewModel @Inject constructor(
 
     override fun onStart(owner: LifecycleOwner) {
         controllerOwner.setForeground(true)
+        // back from a store's page with the delete dialog open: check again
+        accountDeletionVc?.refresh()
     }
 
     override fun onStop(owner: LifecycleOwner) {
@@ -739,7 +965,23 @@ class SettingsViewModel @Inject constructor(
     ): AccountPreferencesViewController {
         val vc = device.openAccountPreferencesViewController()
         accountPreferencesVc = vc
-        addAllowProductUpdatesListener(vc)
+        // what a product-updates consent records besides its words: the
+        // platform, version and language the product events report
+        vc.setConsentContext(Sdk.EventPlatformAndroid, ClientEvents.appVersion, ClientEvents.locale)
+        // another account: its product-updates row starts as the plain tick,
+        // and its earnings email row not drawn, until read. The same account
+        // keeps the rows it had in the background until the reads that start
+        // the controller answer
+        if (productUpdatesDevice !== device) {
+            productUpdatesDevice = device
+            productUpdates = ProductUpdatesRowState()
+            productUpdatesError = ""
+            isUpdatingProductUpdates = false
+            earningsEmail = EarningsEmailRowState()
+            earningsEmailError = ""
+        }
+        addProductUpdatesViewListener(vc)
+        addEarningsEmailViewListener(vc)
         addProvideEnabledListener(device, vc)
         addProvidePausedListener(device, vc)
         addProvideShareStatusListener(device, vc)
@@ -761,6 +1003,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        closeAccountDeletion()
         removeDeviceChangeListener?.invoke()
         removeDeviceChangeListener = null
         processLifecycle.removeObserver(this)
@@ -768,4 +1011,28 @@ class SettingsViewModel @Inject constructor(
         super.onCleared()
     }
 
+}
+
+/**
+ * A recovery phrase call's answer, read off the sdk's result where it arrived:
+ * `refusal` is the result error's message ("" for one with none), null for no
+ * error.
+ */
+internal fun seedphraseAnswerOf(err: Exception?, refusal: String?, seedphrase: String?): SeedphraseAnswer = when {
+    err != null -> SeedphraseAnswer.CallFailed(err)
+    refusal != null -> SeedphraseAnswer.Refused(refusal.ifEmpty { null })
+    !seedphrase.isNullOrEmpty() -> SeedphraseAnswer.Phrase(seedphrase)
+    else -> SeedphraseAnswer.NoAnswer
+}
+
+/**
+ * The auth code dialog's line when no code came: sign in again for a call
+ * never sent, busy for a busy server, couldn't confirm for an unknown outcome
+ * (a code the call may have made expires unused; another is safe), else the
+ * create failed. Never the call's own text (android audit AND-12, AND-13).
+ */
+@StringRes
+internal fun authCodeCreateErrorRes(failure: ApiFailure?): Int = when {
+    failure?.outcomeUnknown == true -> R.string.auth_code_create_outcome_unknown
+    else -> apiFailureCommonLineRes(failure) ?: R.string.auth_code_create_failed
 }

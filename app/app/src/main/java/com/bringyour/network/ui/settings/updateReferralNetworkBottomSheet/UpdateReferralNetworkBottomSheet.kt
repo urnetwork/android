@@ -37,9 +37,18 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.referral.RoyalWelcomeContent
+import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.theme.ppNeueBitBold
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
+/**
+ * Links a referral network by its code, or unlinks the linked one
+ * (`referralNetworkName`, null unless one is linked). The gate, the code's
+ * normalization and the outcomes are the sdk's ReferralCodeViewController's,
+ * through [referralCodeViewModel]; this words each outcome in the app's
+ * strings.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateReferralNetworkBottomSheet(
@@ -48,10 +57,13 @@ fun UpdateReferralNetworkBottomSheet(
     onSuccess: () -> Unit,
     onError: (String) -> Unit,
     referralNetworkName: String?,
+    referralCodeViewModel: ReferralCodeViewModel,
     viewModel: UpdateReferralNetworkBottomSheetViewModel = hiltViewModel()
 ) {
 
     val haptic = LocalHapticFeedback.current
+    // a link or an unlink is in flight: the sheet's actions wait
+    val updating by referralCodeViewModel.referralNetworkUpdating.collectAsState()
 
     // linking a referral network is the royal-welcome moment: show the gold
     // frog for a beat before handing back to the settings screen
@@ -65,21 +77,36 @@ fun UpdateReferralNetworkBottomSheet(
         }
     }
 
-    // the store text for a request that never got a server verdict
-    val requestFailedMessage = stringResource(id = R.string.something_went_wrong)
+    // the sheet shows the referral network as the server has it now
+    LaunchedEffect(Unit) {
+        referralCodeViewModel.refreshReferralNetwork()
+    }
 
-    val updateReferralNetwork = {
-        viewModel.updateReferralNetwork(
-            {
-                // success
+    // each outcome in the app's words. A request with no verdict on the code
+    // is never worded as an invalid code
+    val invalidCodeMessage = stringResource(id = R.string.invalid_referral_code)
+    val cappedCodeMessage = stringResource(id = R.string.referral_code_capped)
+    val requestFailedMessage = stringResource(id = R.string.something_went_wrong)
+    val outcomeMessage: (String) -> String = { outcome ->
+        when (outcome) {
+            Sdk.ReferralNetworkUpdateOutcomeInvalid -> invalidCodeMessage
+            Sdk.ReferralNetworkUpdateOutcomeCapped -> cappedCodeMessage
+            else -> requestFailedMessage
+        }
+    }
+
+    val updateReferralNetwork: () -> Unit = {
+        viewModel.setCodeInputSupportingText("")
+        referralCodeViewModel.updateReferralNetwork(viewModel.referralCode.text) { outcome ->
+            if (outcome == Sdk.ReferralNetworkUpdateOutcomeLinked) {
                 viewModel.setReferralCode(TextFieldValue(""))
                 showRoyalWelcome = true
-            },
-            { errorMessage ->
-                onError(errorMessage)
-            },
-            requestFailedMessage
-        )
+            } else {
+                val message = outcomeMessage(outcome)
+                viewModel.setCodeInputSupportingText(message)
+                onError(message)
+            }
+        }
     }
 
     if (viewModel.displayUnlinkAlert) {
@@ -105,14 +132,16 @@ fun UpdateReferralNetworkBottomSheet(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.unlinkReferralNetwork(
-                            onSuccess = {
+                        referralCodeViewModel.unlinkReferralNetwork { outcome ->
+                            if (outcome == Sdk.ReferralNetworkUpdateOutcomeUnlinked) {
                                 viewModel.setDisplayUnlinkAlert(false)
                                 onSuccess()
-                            },
-                            onError = {}
-                        )
-                    }
+                            } else {
+                                onError(outcomeMessage(outcome))
+                            }
+                        }
+                    },
+                    enabled = !updating,
                 ) {
                     Text(stringResource(id = R.string.unlink))
                 }
@@ -176,7 +205,7 @@ fun UpdateReferralNetworkBottomSheet(
 
                 Button(
                     onClick = { updateReferralNetwork() },
-                    enabled = !viewModel.isUpdatingReferralNetwork.collectAsState().value && viewModel.referralCode.text.length == 6
+                    enabled = Sdk.referralCodeComplete(viewModel.referralCode.text) && !updating
                 ) {
                     Text(stringResource(id = R.string.update))
                 }
@@ -214,6 +243,7 @@ fun UpdateReferralNetworkBottomSheet(
                         onClick = {
                             viewModel.setDisplayUnlinkAlert(true)
                         },
+                        enabled = !updating,
                     ) {
                         Text(stringResource(id = R.string.unlink))
                     }

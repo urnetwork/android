@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -53,14 +54,16 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.SheetCardBackground
+import com.bringyour.network.ui.theme.themedDataColor
 import com.bringyour.sdk.Sdk
 
 /**
@@ -92,12 +95,14 @@ fun ConnectStatsSections(
         }
     ) {
 
-        TransferChart(
-            points = throughputViewModel.clientPoints,
-            route = ThroughputRoute.REMOTE,
-            title = stringResource(id = R.string.remote),
-            windowSeconds = throughputViewModel.windowSeconds,
-        )
+        key(throughputViewModel.chartKey) {
+            TransferChart(
+                points = throughputViewModel.clientPoints,
+                route = ThroughputRoute.REMOTE,
+                title = stringResource(id = R.string.remote),
+                windowSeconds = throughputViewModel.windowSeconds,
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -106,12 +111,14 @@ fun ConnectStatsSections(
          * the remote plot. Tap to open the transport settings. The child tap
          * wins over the card's tap.
          */
-        TransportDistributionBar(
-            distribution = throughputViewModel.clientTransportDistribution,
-            onClick = {
-                navController.navigate(Route.TransportSettings(provider = false))
-            }
-        )
+        key(throughputViewModel.chartKey) {
+            TransportDistributionBar(
+                distribution = throughputViewModel.clientTransportDistribution,
+                onClick = {
+                    navController.navigate(Route.TransportSettings(provider = false))
+                }
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -129,33 +136,36 @@ fun ConnectStatsSections(
 
         /**
          * The extenders carrying this client right now, the usable reserve
-         * behind them and the gossip network's state, under the families.
-         * Nothing to show until a space runs an extender network. Tapping it
-         * does nothing.
+         * behind them and the gossip network's state, under the families,
+         * with the always use extenders switch. Always shown, as on the other
+         * platforms: with no extender found it reads 0 of 0 and a
+         * disconnected gossip network, and the switch is there to turn on
+         * (owner, 2026-12-04). Tapping the rows does nothing.
          */
-        val extenderPanel = extenderStatusViewModel.panel
-        if (extenderPanel.present) {
-            ExtenderPanel(
-                panel = extenderPanel,
-                modifier = Modifier.blocksCardTap(),
-            )
+        ExtenderPanel(
+            panel = extenderStatusViewModel.panel,
+            alwaysUseExtenders = extenderStatusViewModel.alwaysUseExtenders,
+            setAlwaysUseExtenders = extenderStatusViewModel.setAlwaysUseExtenders,
+            modifier = Modifier.blocksCardTap(),
+        )
 
-            Spacer(modifier = Modifier.height(12.dp))
-        }
+        Spacer(modifier = Modifier.height(12.dp))
 
         /**
          * Tapping the blocked plot does nothing: it is not part of the
          * client contracts.
          */
         Box(modifier = Modifier.blocksCardTap()) {
-            TransferChart(
-                points = throughputViewModel.clientPoints,
-                route = ThroughputRoute.BLOCK,
-                title = stringResource(id = R.string.blocked),
-                windowSeconds = throughputViewModel.windowSeconds,
-                byteColor = Red,
-                packetColor = MutedCoral,
-            )
+            key(throughputViewModel.chartKey) {
+                TransferChart(
+                    points = throughputViewModel.clientPoints,
+                    route = ThroughputRoute.BLOCK,
+                    title = stringResource(id = R.string.blocked),
+                    windowSeconds = throughputViewModel.windowSeconds,
+                    byteColor = Red,
+                    packetColor = MutedCoral,
+                )
+            }
         }
 
     }
@@ -191,12 +201,14 @@ fun ConnectStatsSections(
         }
     ) {
 
-        TransferChart(
-            points = throughputViewModel.clientPoints,
-            route = ThroughputRoute.LOCAL,
-            title = stringResource(id = R.string.local),
-            windowSeconds = throughputViewModel.windowSeconds,
-        )
+        key(throughputViewModel.chartKey) {
+            TransferChart(
+                points = throughputViewModel.clientPoints,
+                route = ThroughputRoute.LOCAL,
+                title = stringResource(id = R.string.local),
+                windowSeconds = throughputViewModel.windowSeconds,
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -207,7 +219,7 @@ fun ConnectStatsSections(
                 blockActionsViewModel.splitRules.size,
             ),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
     }
@@ -240,7 +252,7 @@ fun ConnectStatsSections(
                 Text(
                     summary,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
@@ -311,7 +323,7 @@ fun BlockerTogglePanel(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             // the switch's 48 dp touch target fills the rest of the height
@@ -327,7 +339,7 @@ fun BlockerTogglePanel(
             Text(
                 stringResource(id = R.string.dns_builtin_blocker_label),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White
+                color = TextPrimary
             )
             Text(
                 stringResource(id = R.string.dns_builtin_blocker_note),
@@ -379,7 +391,7 @@ fun AppSplitRulesPanel(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable { onClick() }
@@ -389,7 +401,7 @@ fun AppSplitRulesPanel(
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -460,7 +472,7 @@ private fun AppIconDeck(
                         // leftmost on top
                         .zIndex((n - index).toFloat())
                         .size(iconSize + ring * 2)
-                        .background(MainTintedBackgroundBase, RoundedCornerShape(7.dp))
+                        .background(SheetCardBackground, RoundedCornerShape(7.dp))
                         .padding(ring)
                 ) {
                     Image(
@@ -554,7 +566,7 @@ internal fun DnsRecommendationPill(
         Text(
             message,
             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
-            color = Color.White
+            color = TextPrimary
         )
     }
 }
@@ -565,7 +577,7 @@ internal fun DnsRecommendationPill(
  */
 private fun countryColor(countryCode: String): Color {
     return try {
-        Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}"))
+        themedDataColor(Color(android.graphics.Color.parseColor("#${Sdk.getColorHex(countryCode)}")))
     } catch (e: Throwable) {
         TextMuted
     }
@@ -598,7 +610,7 @@ private fun DnsStatusRow(
                         color = when {
                             placeholder -> MainBorderBase
                             enabled -> Green
-                            else -> TextFaint.copy(alpha = 0.4f)
+                            else -> FaintMark.copy(alpha = 0.4f)
                         },
                         shape = CircleShape
                     )
@@ -610,7 +622,7 @@ private fun DnsStatusRow(
                 Text(
                     label,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White
+                    color = TextPrimary
                 )
             }
         }
@@ -640,7 +652,7 @@ private fun StatsCard(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MainTintedBackgroundBase,
+                SheetCardBackground,
                 shape = RoundedCornerShape(12.dp)
             )
             .clickable { onClick() }

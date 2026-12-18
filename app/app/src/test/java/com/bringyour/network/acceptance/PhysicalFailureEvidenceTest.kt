@@ -223,6 +223,7 @@ class PhysicalFailureEvidenceTest {
             "expectedConnectionGeneration" to 7L, "generationBefore" to 7L, "generationAfter" to 7L,
             "controllerConnected" to true, "connectEnabled" to true, "tunnelStarted" to true,
             "minSatisfied" to false, "failed" to false, "providerCount" to 1, "usProvidersValid" to true,
+            "vpnRequestStart" to false, "neverTrue" to listOf("min-providers"),
         ), fields["publicReadiness"])
         assertFalse(fields.toString().contains("synthetic-private-provider"))
         assertNotSame(fields["publicReadiness"], published.statusFields()["publicReadiness"])

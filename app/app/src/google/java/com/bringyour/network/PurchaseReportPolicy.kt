@@ -1,20 +1,26 @@
 package com.bringyour.network
 
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
 /**
- * The platform-free half of the Play purchase report (UPGRADE.md N1): which purchases
- * still need a server report, and the report-until-terminal loop. PurchaseReporter
- * binds it to SharedPreferences, the SDK verify call and the SDK backoff; the unit
- * tests bind it to fakes.
+ * The platform-free half of the Play purchase report (UPGRADE.md N1): the
+ * report-until-terminal loop, and the app's names for the sdk's decisions.
+ * PurchaseReporter binds it to SharedPreferences, the SDK verify call and the SDK
+ * backoff; the unit tests bind it to fakes.
  *
- * A purchase token is reported until the server answers a terminal status at least
- * once, and that answer is remembered per token (the reported-terminal flag). The
- * flag, not Play's acknowledged bit, decides whether the server has seen a token:
- * purchases acknowledged by builds that predate the report path (they acknowledged
- * on PURCHASED with no server contact) carry no flag, so the first reconcile after
- * the update reports them once -- the one-time legacy sweep -- and the flag keeps
- * every later reconcile quiet.
+ * Which purchases still need a report, and what an answer means, are the sdk's
+ * rules (Sdk.playPurchaseReportAction, Sdk.playPurchaseReportOutcome): a token is
+ * reported until the server answers a terminal status at least once, and that
+ * answer is remembered per token (the reported-terminal flag) with the sdk's
+ * PurchaseReportGeneration it was given under. The flag, not Play's acknowledged
+ * bit, decides whether the server has seen a token: purchases acknowledged by
+ * builds that predate the report path carry no flag, so the first reconcile after
+ * the update reports them once -- the one-time legacy sweep. When the generation
+ * moves, the server credits what it refused before, and the sdk reports such a
+ * token once more: a purchase without an account id answered invalid before the
+ * server bound those to the signed-in network (owner 2026-12-08, "Yes, bind via
+ * signed-in app").
  */
 internal object PurchaseReportPolicy {
 
@@ -27,27 +33,17 @@ internal object PurchaseReportPolicy {
 
         /**
          * Already acknowledged but never reported to a terminal answer (a legacy
-         * purchase, or a crash between acknowledge and clear): report only.
+         * purchase, or a crash between acknowledge and clear), or answered under
+         * rules the server no longer applies: report only.
          */
         Report,
     }
 
-    fun actionFor(
-        purchased: Boolean,
-        acknowledged: Boolean,
-        hasPersistedProof: Boolean,
-        reportedTerminal: Boolean,
-    ): Action {
-        if (!purchased) {
-            return Action.None
-        }
-        if (!acknowledged) {
-            return Action.ReportAndAcknowledge
-        }
-        if (hasPersistedProof || !reportedTerminal) {
-            return Action.Report
-        }
-        return Action.None
+    /** The app's name for the sdk's action (Sdk.playPurchaseReportAction). */
+    fun actionOf(sdkAction: String): Action = when (sdkAction) {
+        Sdk.PlayPurchaseReportActionReportAndAcknowledge -> Action.ReportAndAcknowledge
+        Sdk.PlayPurchaseReportActionReport -> Action.Report
+        else -> Action.None
     }
 
     /** What a terminal (or missing) report answer means for the user. */
@@ -55,7 +51,10 @@ internal object PurchaseReportPolicy {
         /** credited / already_credited: this network has the purchase. */
         Credited,
 
-        /** The purchase is linked to a different network than the session's. */
+        /**
+         * The purchase belongs to a different network than the session's: linked to
+         * it, or (without an account id) bound to it, which the server never moves.
+         */
         WrongNetwork,
 
         /** The server will never credit this purchase: surfaced as an error. */
@@ -63,10 +62,11 @@ internal object PurchaseReportPolicy {
 
         /**
          * `invalid` for a purchase with no obfuscated account id (bought outside the
-         * app's billing flow, e.g. a Play Store promo code redemption). The server
-         * credits such a purchase only to the network it is bound to through the
-         * issued welcome offer, so for this network it is simply not this network's:
-         * acknowledged (it is real), never surfaced as an error.
+         * app's billing flow: the Play Store's own pages, a promo code). The server
+         * binds such a purchase to the reporting network and credits it, so it
+         * answers invalid only for one it credits to no network (its paid time is
+         * over, or a product it does not sell): acknowledged (it is real), never
+         * surfaced as an error.
          */
         NotThisNetwork,
 
@@ -74,20 +74,12 @@ internal object PurchaseReportPolicy {
         Deferred,
     }
 
-    /**
-     * Classifies one report answer. `linkedToAccount` is whether Play's purchase
-     * carries an obfuscated account id (set at billing-flow launch).
-     */
-    fun outcomeFor(
-        credited: Boolean,
-        wrongNetwork: Boolean,
-        invalid: Boolean,
-        linkedToAccount: Boolean,
-    ): Outcome = when {
-        credited -> Outcome.Credited
-        wrongNetwork -> Outcome.WrongNetwork
-        invalid && !linkedToAccount -> Outcome.NotThisNetwork
-        invalid -> Outcome.Invalid
+    /** The app's name for the sdk's outcome (Sdk.playPurchaseReportOutcome). */
+    fun outcomeOf(sdkOutcome: String): Outcome = when (sdkOutcome) {
+        Sdk.PurchaseReportOutcomeCredited -> Outcome.Credited
+        Sdk.PurchaseReportOutcomeWrongNetwork -> Outcome.WrongNetwork
+        Sdk.PurchaseReportOutcomeInvalid -> Outcome.Invalid
+        Sdk.PurchaseReportOutcomeNotThisNetwork -> Outcome.NotThisNetwork
         else -> Outcome.Deferred
     }
 

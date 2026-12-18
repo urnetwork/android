@@ -32,7 +32,8 @@ function normalizeSignature(text) {
 function meaningfulFailureLine(lines) {
   const patterns = [
     /\b(?:AssertionError|[A-Za-z_$][\w$]*(?:Exception|Error))\b/,
-    /FATAL EXCEPTION|Process crashed|INSTRUMENTATION_FAILED|shortMsg=/,
+    // a Java crash, and a native one: libc's fatal signal, the Go runtime's own lines
+    /FATAL EXCEPTION|Process crashed|INSTRUMENTATION_FAILED|shortMsg=|Fatal signal|\bpanic: |\bfatal error: /,
     /FAILURE: Build failed with an exception|FAILURES!!!/,
     /\b(?:timed out|timeout|network is unreachable|unknown host)\b/i,
   ];
@@ -72,7 +73,9 @@ export function classifyFailure(phase, log) {
   if (/unknownhost|network is unreachable|connectexception|sockettimeout|unable to resolve host|dns/.test(lower)) {
     return "network";
   }
-  if (/fatal exception|process crashed|sigsegv|shortmsg=/.test(lower)) return "crash";
+  if (/fatal exception|process crashed|sigsegv|shortmsg=|fatal signal|\bpanic: |\bfatal error: /.test(lower)) {
+    return "crash";
+  }
   if (/assertionerror|failures!!!|expected:.*but was:/.test(lower)) return "assertion";
   if (/instrumentation_failed/.test(lower)) return "instrumentation";
   return phase;

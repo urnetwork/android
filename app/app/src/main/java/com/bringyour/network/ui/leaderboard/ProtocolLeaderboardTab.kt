@@ -58,7 +58,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -92,16 +91,18 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.Green300
-import com.bringyour.network.ui.theme.Green500
+import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.Green
+import com.bringyour.network.ui.theme.Sunken
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.text.NumberFormat
@@ -137,6 +138,8 @@ fun ProtocolLeaderboardTab(
     // list item stays, empty, so the rows keep their place
     showHeader: Boolean = true,
     viewModel: ProtocolLeaderboardViewModel = hiltViewModel(),
+    // the leaderboard's one, shared with the Points tab: the name switch is its
+    pointsViewModel: PointsLeaderboardViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.ui
     val text = rememberProtocolText()
@@ -150,6 +153,14 @@ fun ProtocolLeaderboardTab(
         onStopOrDispose {
             viewModel.setVisible(false)
         }
+    }
+
+    // the "show my network name" switch is the points controller's, the one
+    // every tab shares: the card draws it as the controller has it
+    val pointsNamePublic = pointsViewModel.me?.isPublic
+    val pointsSettingPublic = pointsViewModel.isSettingPublic
+    LaunchedEffect(pointsNamePublic, pointsSettingPublic) {
+        viewModel.showNameSwitch(pointsNamePublic, pointsSettingPublic)
     }
 
     LaunchedEffect(resetToTop) {
@@ -230,7 +241,7 @@ fun ProtocolLeaderboardTab(
                             ui = ui,
                             text = text,
                             ownName = ownName,
-                            onNamePublic = viewModel::setNamePublic,
+                            onNamePublic = { setNamePublicThroughPoints(pointsViewModel, viewModel, it) },
                             settingNamePublic = viewModel.settingNamePublic,
                             onOpenEarnings = onOpenEarnings,
                             onRetry = viewModel::retry,
@@ -350,17 +361,35 @@ private fun protocolScrollLabel(rank: Long, totalRanked: Long): RankedListLabel 
 fun ProtocolHeader(
     viewModel: ProtocolLeaderboardViewModel,
     onOpenEarnings: () -> Unit,
+    pointsViewModel: PointsLeaderboardViewModel = hiltViewModel(),
 ) {
     val ownName by viewModel.ownNetworkName.collectAsState()
     ProtocolHeader(
         ui = viewModel.ui,
         text = rememberProtocolText(),
         ownName = ownName,
-        onNamePublic = viewModel::setNamePublic,
+        onNamePublic = { setNamePublicThroughPoints(pointsViewModel, viewModel, it) },
         settingNamePublic = viewModel.settingNamePublic,
         onOpenEarnings = onOpenEarnings,
         onRetry = viewModel::retry,
     )
+}
+
+/**
+ * Sets the card's "show my network name" switch through the points
+ * controller, the one switch every tab shares (owner 2026-12-08: "Fix now,
+ * through the SDK"; this tab kept a second copy, which could disagree with
+ * the Points tab's). After a change the board reads its rows again; a failed
+ * change is the tab's one-shot notice.
+ */
+private fun setNamePublicThroughPoints(
+    points: PointsLeaderboardViewModel,
+    protocol: ProtocolLeaderboardViewModel,
+    public: Boolean,
+) {
+    points.setPointsPublic(public) { error ->
+        protocol.nameSwitchChanged(failed = error != null)
+    }
 }
 
 @Composable
@@ -486,7 +515,7 @@ private fun ProtocolStandingCard(
             Text(
                 protocolPositionText(standing.position, text),
                 style = HeadingLargeCondensed,
-                color = Color.White,
+                color = TextPrimary,
             )
             Column {
                 Text(
@@ -514,7 +543,7 @@ private fun ProtocolStandingCard(
             Text(
                 protocolMarginText(standing.margin, text),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
             protocolTrendText(standing.trend, text)?.let { trend ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -620,7 +649,7 @@ private fun ProtocolCardHeader(
             shown,
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Bold,
-            color = Color.White,
+            color = TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -646,7 +675,7 @@ private fun ProtocolNotMeasurableLine(
         Text(
             stringResource(id = reason.textRes ?: R.string.leaderboard_protocol_label_not_measurable),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.White,
+            color = TextPrimary,
         )
     }
 }
@@ -666,7 +695,7 @@ private fun ProtocolNameSwitch(
         Text(
             stringResource(id = R.string.show_on_points_leaderboard),
             style = MaterialTheme.typography.bodyLarge,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
         Spacer(modifier = Modifier.width(6.dp))
@@ -691,7 +720,7 @@ private fun ProtocolClaimPromptView(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color.Black.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+            .background(Sunken, RoundedCornerShape(10.dp))
             .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -702,7 +731,7 @@ private fun ProtocolClaimPromptView(
                 inside,
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = TextPrimary,
             )
             URButton(
                 onClick = onOpenEarnings,
@@ -715,7 +744,7 @@ private fun ProtocolClaimPromptView(
                 inside + " " + stringResource(id = R.string.leaderboard_protocol_claim_soon),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White,
+                color = TextPrimary,
             )
         }
         if (prompt.borderline) {
@@ -740,11 +769,11 @@ internal fun ProtocolLabelChip(
     modifier: Modifier = Modifier,
 ) {
     val (fill, edge, ink) = when (label) {
-        ProtocolLabel.ESTIMATE -> Triple(Color.Transparent, TextMuted, Color.White)
-        ProtocolLabel.LIKELY -> Triple(Green500.copy(alpha = 0.16f), Green500.copy(alpha = 0.5f), Green300)
+        ProtocolLabel.ESTIMATE -> Triple(Color.Transparent, TextMuted, TextPrimary)
+        ProtocolLabel.LIKELY -> Triple(GreenStrong.copy(alpha = 0.16f), GreenStrong.copy(alpha = 0.5f), Green)
         ProtocolLabel.BORDERLINE -> Triple(Amber.copy(alpha = 0.16f), Amber.copy(alpha = 0.5f), Amber)
-        ProtocolLabel.UNLIKELY -> Triple(MainBorderBase, TextFaint, TextMuted)
-        ProtocolLabel.NOT_MEASURABLE -> Triple(Color.Transparent, TextFaint, TextMuted)
+        ProtocolLabel.UNLIKELY -> Triple(MainBorderBase, ControlOutline, TextMuted)
+        ProtocolLabel.NOT_MEASURABLE -> Triple(Color.Transparent, ControlOutline, TextMuted)
     }
     Box(
         modifier = modifier
@@ -829,7 +858,7 @@ private fun ProtocolProgressChart(
                     protocolPositionText(day.rank, text) + " · " + protocolDayText(day.day),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
             } else {
                 Text(
@@ -887,7 +916,7 @@ private fun ProtocolProgressChart(
             }
             drawPath(
                 path = path,
-                color = Color.White,
+                color = TextPrimary,
                 style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
             val last = points.lastIndex
@@ -897,7 +926,7 @@ private fun ProtocolProgressChart(
             if (chosen in points.indices) {
                 val x = xOf(chosen)
                 drawLine(color = TextMuted, start = Offset(x, 0f), end = Offset(x, size.height), strokeWidth = 1.dp.toPx())
-                drawCircle(color = Color.White, radius = 4.dp.toPx(), center = Offset(x, yOf(points[chosen].rank.toDouble())))
+                drawCircle(color = TextPrimary, radius = 4.dp.toPx(), center = Offset(x, yOf(points[chosen].rank.toDouble())))
             }
         }
     }
@@ -938,7 +967,14 @@ private fun ProtocolRowItem(
     val claimed = row.fleets.isNotEmpty()
     val spoken = protocolRowSpoken(row, text)
     val nameText = protocolRowNameText(protocolRowName(row), text)
-    val ink = if (row.isMe) Green500 else Color.White
+    // an unmeasurable row is dimmed by its color, so its text keeps its
+    // contrast (dark theme review, 2026-12-08: opacity took the secondary
+    // text to 2.5:1)
+    val ink = when {
+        row.isMe -> GreenStrong
+        !row.measurable -> TextMuted
+        else -> TextPrimary
+    }
     Column {
         HorizontalDivider(color = MainBorderBase)
         Row(
@@ -954,8 +990,7 @@ private fun ProtocolRowItem(
                 .then(if (claimed) Modifier.clickable(onClick = onOpenDetail) else Modifier)
                 .heightIn(min = ProtocolRowHeight)
                 .padding(start = 16.dp, end = 32.dp)
-                .clearAndSetSemantics { contentDescription = spoken }
-                .alpha(if (row.measurable) 1f else 0.5f),
+                .clearAndSetSemantics { contentDescription = spoken },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -963,7 +998,7 @@ private fun ProtocolRowItem(
                 protocolPositionText(row.position, text),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = if (row.isMe) FontWeight.ExtraBold else FontWeight.Normal,
-                color = if (row.isMe) Green500 else TextMuted,
+                color = if (row.isMe) GreenStrong else TextMuted,
                 modifier = Modifier.width(48.dp),
                 maxLines = 1,
             )
@@ -1176,7 +1211,7 @@ private fun ProtocolDetailSheet(
                             protocolUidText(fleet.uid, text),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = Color.White,
+                            color = TextPrimary,
                             modifier = Modifier.semantics { heading() },
                         )
                         Text(
@@ -1215,7 +1250,7 @@ private fun ProtocolDetailSheet(
                                 fact.value,
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = TextPrimary,
                                 textAlign = TextAlign.End,
                             )
                         }
@@ -1260,10 +1295,10 @@ internal fun ProtocolSelectedChip(
     Box(
         modifier = Modifier
             .background(
-                if (selected) Green500.copy(alpha = 0.16f) else MainBorderBase,
+                if (selected) GreenStrong.copy(alpha = 0.16f) else MainBorderBase,
                 RoundedCornerShape(50),
             )
-            .border(1.dp, if (selected) Green500.copy(alpha = 0.5f) else TextFaint, RoundedCornerShape(50))
+            .border(1.dp, if (selected) GreenStrong.copy(alpha = 0.5f) else ControlOutline, RoundedCornerShape(50))
             .padding(horizontal = 9.dp, vertical = 2.dp)
     ) {
         Text(
@@ -1272,7 +1307,7 @@ internal fun ProtocolSelectedChip(
             ),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = if (selected) Green300 else TextMuted,
+            color = if (selected) Green else TextMuted,
             maxLines = 1,
         )
     }

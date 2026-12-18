@@ -17,13 +17,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.FaintMark
 
 @Composable
 fun AuthCodeCreateDialog(
     onDismissRequest: () -> Unit,
     copyAuthCode: () -> Unit,
-    authCode: String?
+    authCode: String?,
+    // the line when no code came, in place of the spinner; null while one may
+    errorText: String? = null,
 ) {
 
     FoldSafeAlertDialog(
@@ -42,11 +44,13 @@ fun AuthCodeCreateDialog(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .background(
-                            TextFaint,
+                            FaintMark,
                             shape = RoundedCornerShape(12.dp)
                         )
                         .padding(horizontal = 8.dp)
                 )
+            } else if (errorText != null) {
+                Text(text = errorText)
             } else {
                 CircularProgressIndicator(
                     modifier = Modifier.width(16.dp)

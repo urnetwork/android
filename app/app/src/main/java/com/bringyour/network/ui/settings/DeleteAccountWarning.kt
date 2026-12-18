@@ -1,0 +1,88 @@
+package com.bringyour.network.ui.settings
+
+import androidx.annotation.StringRes
+import com.bringyour.network.R
+import com.bringyour.sdk.AccountDeletionSnapshot
+import com.bringyour.sdk.Sdk
+
+/*
+ * The delete-account dialog's warning about store subscriptions (owner
+ * 2026-12-08: "Restore re-links + warn on delete"), the sdk's
+ * AccountDeletionViewController's snapshot as plain values. A subscription
+ * keeps billing after its account is deleted, so before the delete
+ * confirmation the dialog names each one that will bill the network again.
+ * The controller decides all of it: whether it is still checking (the delete
+ * button waits), whether the check failed (the general caution), and which
+ * subscriptions to name, with when each renews and whether deleting the
+ * account stops it (the App Store's never does). Its cancel page is the
+ * controller's too (AccountDeletionViewController.cancelPage). Here a store
+ * becomes this app's words.
+ */
+
+/** One subscription the warning names, the sdk's AccountDeletionSubscription. */
+data class DeleteAccountSubscription(
+    // Sdk.SubscriptionStoreApple, SubscriptionStoreGoogle or SubscriptionStoreStripe
+    val store: String,
+    // when its current period ends and the store bills again, unix
+    // milliseconds; 0 when the store did not say
+    val periodEndTime: Long,
+    // deleting the account cancels it (Google Play, Stripe); false for the App Store
+    val deletionCancels: Boolean,
+) {
+    /** Its line, which takes the day it renews. */
+    @get:StringRes
+    val lineRes: Int
+        get() = when (store) {
+            Sdk.SubscriptionStoreApple -> R.string.delete_account_subscription_app_store
+            Sdk.SubscriptionStoreGoogle -> R.string.delete_account_subscription_google_play
+            else -> R.string.delete_account_subscription_stripe
+        }
+
+    /** What deleting the account does to it. */
+    @get:StringRes
+    val effectRes: Int
+        get() = if (deletionCancels) {
+            R.string.delete_account_subscription_cancelled
+        } else {
+            R.string.delete_account_subscription_not_cancelled
+        }
+}
+
+/** The warning, the sdk's AccountDeletionSnapshot. */
+data class DeleteAccountWarning(
+    // no check has ended yet: the dialog says so and its delete button waits
+    val checking: Boolean = true,
+    // the check failed: the general caution, and the delete button does not wait
+    val checkFailed: Boolean = false,
+    // the dialog names `subscriptions` before the confirmation
+    val showWarning: Boolean = false,
+    // the App Store's first, then Google Play's, then Stripe's
+    val subscriptions: List<DeleteAccountSubscription> = emptyList(),
+) {
+    companion object {
+        /** A snapshot of the controller's; none reads as checking. */
+        fun of(snapshot: AccountDeletionSnapshot?): DeleteAccountWarning {
+            if (snapshot == null) {
+                return DeleteAccountWarning()
+            }
+            val list = snapshot.subscriptions
+            val subscriptions = if (list == null) {
+                emptyList()
+            } else {
+                (0 until list.len()).mapNotNull { i -> list.get(i) }.map { subscription ->
+                    DeleteAccountSubscription(
+                        store = subscription.store,
+                        periodEndTime = subscription.periodEndTime,
+                        deletionCancels = subscription.deletionCancels,
+                    )
+                }
+            }
+            return DeleteAccountWarning(
+                checking = snapshot.checking,
+                checkFailed = snapshot.checkFailed,
+                showWarning = snapshot.showWarning,
+                subscriptions = subscriptions,
+            )
+        }
+    }
+}

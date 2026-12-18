@@ -68,12 +68,12 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.utils.relativeTime
 import java.util.Locale
 import kotlinx.coroutines.delay
+import com.bringyour.network.ui.theme.PageBackground
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -103,7 +103,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
     }
     BridgePublishingDialog(viewModel.publishing)
     Scaffold(
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(stringResource(R.string.account_bridge), style = TopBarTitleTextStyle) },
@@ -121,7 +121,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
                         Spacer(Modifier.size(48.dp))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -413,7 +413,7 @@ private fun BridgeLoading() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText(stringResource(R.string.network), typography.titleMedium)
-                SkeletonText("100.64.0.0/16", typography.bodyMedium)
+                SkeletonText("xxx.xx.x.x/xx", typography.bodyMedium)
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 SkeletonText(stringResource(R.string.manage_devices_this_device), typography.titleMedium)

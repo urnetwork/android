@@ -266,7 +266,7 @@ class SnLedgerTileTest {
         val load = SnLedgerLoad.Loaded(listOf(account, small, ctf))
         fun tileAt(floor: Long) =
             snLedgerTileWithRelay(true, snLedgerTile(load, claimConfigured = true), SnClaimStatusState(transferFloorRao = floor, showsTile = true))!!
-        fun dialogAt(floor: Long) = snLedgerClaimDialog(load, gasKey = null, gasTao = 0.124, transferFloorRao = floor) as SnLedgerClaimDialogState.Ready
+        fun dialogAt(floor: Long) = snLedgerClaimDialog(load, gasKey = null, gasTao = 0.124, needsGas = false, transferFloorRao = floor) as SnLedgerClaimDialogState.Ready
         val tile = tileAt(90_000_000)
         assertEquals(listOf(false, true, false), tile.accounts!!.map { it.underFloor })
         assertTrue(tile.claimBoth)

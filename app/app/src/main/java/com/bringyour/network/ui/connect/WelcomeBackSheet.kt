@@ -37,9 +37,10 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
-import com.bringyour.network.ui.theme.SheetBlack
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
 
@@ -126,7 +127,7 @@ fun WelcomeBackSheet(
             }
         },
         sheetState = sheetState,
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         WelcomeBackContent(
             highlights = highlights,
@@ -179,13 +180,13 @@ private fun WelcomeBackContent(
             Text(
                 stringResource(id = R.string.reengage_welcome_back_ready),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
         } else {
             Text(
                 stringResource(id = R.string.email_re_r1_subject),
                 style = headingStyle,
-                color = Color.White,
+                color = TextPrimary,
                 modifier = Modifier.semantics { heading() },
             )
             for (textId in highlightTextIds) {
@@ -193,7 +194,7 @@ private fun WelcomeBackContent(
                 Text(
                     stringResource(id = textId),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White,
+                    color = TextPrimary,
                 )
             }
         }
@@ -209,7 +210,7 @@ private fun WelcomeBackContent(
         Text(
             stringResource(id = R.string.reengage_welcome_back_reasons_title),
             style = headingStyle,
-            color = Color.White,
+            color = TextPrimary,
             modifier = Modifier.semantics { heading() },
         )
 
@@ -227,7 +228,7 @@ private fun WelcomeBackContent(
             Text(
                 stringResource(id = R.string.reengage_welcome_back_thanks),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -264,7 +265,7 @@ private fun WelcomeBackContent(
 @Composable
 private fun WelcomeBackContentPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(SheetBlack)) {
+        Column(modifier = Modifier.background(SheetBackground)) {
             WelcomeBackContent(
                 highlights = listOf(Sdk.ReengageHighlightConnectionFixes, Sdk.ReengageHighlightPostQuantum),
                 reasons = listOf(
@@ -287,7 +288,7 @@ private fun WelcomeBackContentPreview() {
 @Composable
 private fun WelcomeBackContentReadyAnsweredPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(SheetBlack)) {
+        Column(modifier = Modifier.background(SheetBackground)) {
             WelcomeBackContent(
                 highlights = listOf(),
                 reasons = listOf(Sdk.ReengageReasonStopped),

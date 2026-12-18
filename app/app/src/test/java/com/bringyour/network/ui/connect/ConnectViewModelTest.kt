@@ -61,19 +61,35 @@ class ConnectViewModelTest {
     }
 
     /** The start connect gate, held until [decide]. */
-    private class HeldGate {
+    /**
+     * The sdk's start gate, holding a start until [decide]: it ends the one
+     * waiting when a newer start or a cancel comes, as the sdk's does.
+     */
+    private class HeldGate : StartGate {
         var checks = 0
-        private var pending: ((Boolean) -> Unit)? = null
+        private var pending: ((String) -> Unit)? = null
 
-        fun check(onResult: (Boolean) -> Unit) {
+        override fun admitConnect(gesture: String, onAnswer: (String) -> Unit): String {
+            end()
             checks += 1
-            pending = onResult
+            pending = onAnswer
+            return StartGateValues.WAITING
+        }
+
+        override fun cancelStartWait() {
+            end()
         }
 
         fun decide(blocked: Boolean) {
-            val onResult = pending
+            val onAnswer = pending
             pending = null
-            onResult?.invoke(blocked)
+            onAnswer?.invoke(if (blocked) StartGateValues.BLOCKED else StartGateValues.ADMITTED)
+        }
+
+        private fun end() {
+            val onAnswer = pending
+            pending = null
+            onAnswer?.invoke(StartGateValues.ENDED)
         }
     }
 
@@ -127,13 +143,17 @@ class ConnectViewModelTest {
         }
 
         override var connectionStatus: String? = "DISCONNECTED"
+        override val displayState: String? = null
         override val grid: ConnectGrid? = null
         override val selectedLocation: ConnectLocation? = null
         override val postQuantumUnavailableLocationName: String? = null
+        override val killSwitchNoticeVisible: Boolean = false
 
         override fun addGridListener(listener: () -> Unit): Sub = FakeSub()
+        override fun addSnapshotListener(listener: () -> Unit): Sub = FakeSub()
         override fun addSelectedLocationListener(listener: () -> Unit): Sub = FakeSub()
         override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub = FakeSub()
+        override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub = FakeSub()
         override fun addConnectionStatusListener(listener: () -> Unit): Sub {
             statusListener = listener
             return FakeSub { statusListener = null }
@@ -162,16 +182,19 @@ class ConnectViewModelTest {
     }
 
     /**
-     * The sdk's device: every controller it opened, in order, and its
-     * transport delay, which its listener reports only when the test does.
+     * The sdk's device: every controller it opened, in order, its tunnel, and
+     * its transport delay, which its listener reports only when the test does.
      */
     private class FakeDevice : ConnectDevice {
         val controllers = mutableListOf<FakeController>()
 
+        /** The status a controller it opens has from the start. */
+        var openedStatus = "DISCONNECTED"
+
         override val identity: Any get() = this
 
         override val connectEnabled = false
-        override val tunnelStarted = false
+        override var tunnelStarted = false
         override val contractStatus: ContractStatus? = null
         override val connectLocation: ConnectLocation? = null
         override var transportDelay = TransportDelayUi.None
@@ -193,7 +216,10 @@ class ConnectViewModelTest {
         }
 
         override fun openConnectViewController(): ConnectController =
-            FakeController().also { controllers.add(it) }
+            FakeController().also {
+                it.connectionStatus = openedStatus
+                controllers.add(it)
+            }
 
         override fun closeViewController(controller: ConnectController) {
             (controller as FakeController).closed = true
@@ -204,7 +230,7 @@ class ConnectViewModelTest {
     private class Harness {
         val gate = HeldGate()
         val queue = HeldQueue()
-        val startConnect = StartConnect(check = gate::check, render = {})
+        val startConnect = StartConnect(gate = { gate }, postMain = { it() }, render = {})
         // the stall watchdog's posts, fired by the test
         val delayed = mutableListOf<Runnable>()
         val commands = ConnectCommands(
@@ -272,17 +298,20 @@ class ConnectViewModelTest {
     }
 
     @Test
-    fun screenDisconnectCancelsTheQuickSurfacesSharedAdmission() {
+    fun screenConnectEndsTheQuickSurfacesWait() {
+        // the sdk's gate holds one start: the screen's connect ends the quick
+        // surface's, and the screen's disconnect ends its own
         val (harness, _, controller) = presenting()
         val quickResults = mutableListOf<String>()
         harness.startConnect.request(
-            connectEnabled = false, connect = true,
-            apply = { "connected" }, waiting = { "waiting" }, ended = { "ended" },
+            connectEnabled = false, connect = true, gesture = StartGateValues.GESTURE_TRAY,
+            apply = { "connected" }, ended = { "ended" },
             onResult = { quickResults.add(it) },
         )
         assertEquals(ConnectStatus.DESTINATION_SET, harness.displayed)
         harness.viewModel.connect(null)
-        assertEquals(1, harness.gate.checks)
+        assertEquals(2, harness.gate.checks)
+        assertEquals(listOf("ended"), quickResults)
         harness.viewModel.disconnect()
         harness.gate.decide(false)
         harness.queue.runAll()
@@ -296,8 +325,8 @@ class ConnectViewModelTest {
         val (harness, _, controller) = presenting()
         harness.viewModel.connect(null)
         harness.startConnect.request(
-            connectEnabled = false, connect = false,
-            apply = {}, waiting = {}, ended = {}, onResult = {},
+            connectEnabled = false, connect = false, gesture = StartGateValues.GESTURE_TRAY,
+            apply = {}, ended = {}, onResult = {},
         )
         harness.gate.decide(false)
         harness.queue.runAll()
@@ -310,8 +339,8 @@ class ConnectViewModelTest {
         val (harness, _, _) = presenting()
         var applied = false
         harness.startConnect.request(
-            connectEnabled = false, connect = true,
-            apply = { applied = true }, waiting = {}, ended = {}, onResult = {},
+            connectEnabled = false, connect = true, gesture = StartGateValues.GESTURE_TRAY,
+            apply = { applied = true }, ended = {}, onResult = {},
         )
         harness.clear()
         assertTrue(harness.startConnect.waiting)
@@ -624,6 +653,36 @@ class ConnectViewModelTest {
         assertEquals(listOf("connectBestAvailable"), previousController.commands)
         assertEquals(emptyList<String>(), next.controllers.single().commands)
         assertEquals(ConnectStatus.DISCONNECTED, harness.displayed)
+    }
+
+    // The tunnel listener closes in the background. The screen kept the tunnel
+    // up from before, so a tunnel lost meanwhile read as connected on return,
+    // with no Reconnect, and the out-of-balance notice said it held the traffic.
+    @Test
+    fun aTunnelLostWhileTheAppWasAwayShowsReconnectOnReturn() {
+        val harness = Harness()
+        val device = FakeDevice()
+        device.tunnelStarted = true
+        device.openedStatus = "CONNECTED"
+        harness.foreground()
+        harness.publish(device)
+        assertTrue(harness.viewModel.tunnelConnected)
+        assertFalse(harness.viewModel.displayReconnectTunnel)
+
+        harness.background()
+        harness.queue.runAll()
+        device.tunnelStarted = false
+        harness.foreground()
+        assertFalse(harness.viewModel.tunnelConnected)
+        assertTrue(harness.viewModel.displayReconnectTunnel)
+
+        // and one that came up meanwhile shows no Reconnect
+        harness.background()
+        harness.queue.runAll()
+        device.tunnelStarted = true
+        harness.foreground()
+        assertTrue(harness.viewModel.tunnelConnected)
+        assertFalse(harness.viewModel.displayReconnectTunnel)
     }
 
     private val slow = TransportDelayUi(downQuality = 0.5, downQueueDelayMillis = 640, downBitsPerSecond = 48_000)

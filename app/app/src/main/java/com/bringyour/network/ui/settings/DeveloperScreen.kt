@@ -51,7 +51,6 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import androidx.compose.runtime.collectAsState
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInputLabel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.RedDark
@@ -60,6 +59,8 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import androidx.compose.ui.tooling.preview.Preview
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.sdk.Exit
 import kotlinx.coroutines.delay
@@ -112,7 +113,7 @@ fun DeveloperScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { innerPadding ->
@@ -216,7 +217,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
             Text(
                 stringResource(id = R.string.dev_log_verbosity_warning),
                 style = MaterialTheme.typography.bodySmall,
-                color = Color.White,
+                color = TextPrimary,
             )
         }
     }
@@ -983,7 +984,7 @@ private fun DeveloperVerbositySetting(
             Text(
                 stringResource(id = R.string.dev_log_verbosity),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
+                color = TextPrimary,
             )
             Text(
                 stringResource(id = detail),
@@ -1050,7 +1051,7 @@ private fun DeveloperIpFamilySetting(
             Text(
                 stringResource(id = R.string.dev_ip_family),
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.White,
+                color = TextPrimary,
             )
             Text(
                 // the demoted variant is a %1$s format string; the quiet one
@@ -1096,7 +1097,7 @@ private fun DeveloperDurationSetting(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.fillMaxWidth(0.72f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         Text(
@@ -1135,7 +1136,7 @@ private fun DeveloperCountSetting(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.fillMaxWidth(0.72f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         Text(
@@ -1193,7 +1194,7 @@ private fun DeveloperMetric(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.fillMaxWidth(0.6f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         Text(value, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
@@ -1215,7 +1216,7 @@ private fun DeveloperToggle(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.fillMaxWidth(0.75f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
             Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
         URSwitch(checked = checked, toggle = { toggle(!checked) })
@@ -1268,7 +1269,7 @@ private fun DeveloperExitRow(
                 // the entropy is in the tail.
                 exitLabel(exit),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White,
+                color = TextPrimary,
             )
             Text(
                 stringResource(id = R.string.dev_exit_flows, exit.flowCount),

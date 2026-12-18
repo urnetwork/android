@@ -97,7 +97,9 @@ class MockLocationController @Inject constructor(
     // process may have left registered (mandatory startup cleanup, §6.3).
     // Public entry points also ensure this ran, so call order is not fragile;
     // still call it from app/service startup so leftovers are cleaned even if
-    // the feature UI is never opened.
+    // the feature UI is never opened. The setup signals are read here only
+    // when the toggle is on; with it off, the feature's screens read them when
+    // they show (refreshEligibility).
     fun start() {
         handler.post { ensureStarted() }
     }
@@ -184,7 +186,13 @@ class MockLocationController @Inject constructor(
         }
         started = true
         enabled = prefs.getBoolean(PREF_KEY_ENABLED, false)
-        refreshEligibilitySignals()
+        // every process starts here, and most never had the feature on: the
+        // setup signals are framework reads a vendor build can break (C17),
+        // and with the toggle off nothing here needs them. The screens read
+        // them when they show; a status of DISABLED does not depend on them.
+        if (enabled) {
+            refreshEligibilitySignals()
+        }
         unwatchOp = startWatchingMockLocationOp(context) {
             // the op callback arrives on a binder thread
             handler.post { onMockLocationOpChanged() }
@@ -211,6 +219,8 @@ class MockLocationController @Inject constructor(
         reconcile()
     }
 
+    // each read is guarded (MockLocationEligibility.kt): a framework that
+    // throws from one, an Error included, reads as not set up
     private fun refreshEligibilitySignals() {
         devOptionsEnabled = isDeveloperOptionsEnabled(context)
         selectedMockApp = isSelectedMockLocationApp(context)
@@ -284,8 +294,15 @@ class MockLocationController @Inject constructor(
         return names
     }
 
+    // null when the framework refuses it: on this thread a throw would kill
+    // the process, and every caller already handles null
     private fun locationManager(): LocationManager? {
-        return context.getSystemService(LocationManager::class.java)
+        return try {
+            context.getSystemService(LocationManager::class.java)
+        } catch (e: Throwable) {
+            Log.w(TAG, "location manager unavailable: $e")
+            null
+        }
     }
 
     private fun arm() {

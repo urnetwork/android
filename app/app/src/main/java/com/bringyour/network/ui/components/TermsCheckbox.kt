@@ -43,13 +43,14 @@ fun TermsCheckbox(
 
     var isFocused by remember { mutableStateOf(false) }
 
-    val checkboxStr = remember { buildAnnotatedString {
+    val linkColor = BlueMedium
+    val checkboxStr = remember(linkColor) { buildAnnotatedString {
         append("I agree to URnetwork's ")
 
         withLink(LinkAnnotation.Url("https://ur.io/terms")) {
             withStyle(
                 style = SpanStyle(
-                    color = BlueMedium
+                    color = linkColor
                 )
             ) {
                 append("Terms and Services")
@@ -61,7 +62,7 @@ fun TermsCheckbox(
         withLink(LinkAnnotation.Url("https://ur.io/privacy")) {
             withStyle(
                 style = SpanStyle(
-                    color = BlueMedium
+                    color = linkColor
                 )
             ) {
                 append("Privacy Policy")

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.OnImageText
+import androidx.compose.ui.graphics.ColorFilter
 
 @Composable
 fun OnboardingCarouselSlide(
@@ -63,6 +65,8 @@ fun OnboardingCarouselSlide(
                 painter = painterResource(id = R.drawable.connect_mask),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                // the page's color around the stepped shape
+                colorFilter = ColorFilter.tint(PageBackground),
                 modifier = Modifier
                     .size(512.dp)
                     .align(Alignment.Center)
@@ -71,6 +75,8 @@ fun OnboardingCarouselSlide(
 
         }
 
+        // the content (the headline) over the painting: its text is
+        // OnImageText
         AnimatedVisibility(
             visible = contentVisible,
             enter = fadeIn() + slideInVertically(initialOffsetY = { it / 2 }),
@@ -101,9 +107,9 @@ private fun OnboardingCarouselSlidePreview() {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("See all the", style = MaterialTheme.typography.headlineLarge)
-                        Text("world's content", style = MaterialTheme.typography.headlineLarge)
-                        Text("with URnetwork", style = MaterialTheme.typography.headlineMedium)
+                        OnImageText("See all the", style = MaterialTheme.typography.headlineLarge)
+                        OnImageText("world's content", style = MaterialTheme.typography.headlineLarge)
+                        OnImageText("with URnetwork", style = MaterialTheme.typography.headlineMedium)
                     }
                 }
             }

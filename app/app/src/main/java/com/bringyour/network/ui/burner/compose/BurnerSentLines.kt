@@ -52,10 +52,11 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonLine
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.util.Locale
 
@@ -80,7 +81,7 @@ internal fun BurnerSentLines(view: BurnerSentView, retry: () -> Unit) {
                 Text(
                     view.subject.ifEmpty { stringResource(id = R.string.burner_no_subject) },
                     style = MaterialTheme.typography.titleLarge.merge(contentDirection),
-                    color = Color.White,
+                    color = TextPrimary,
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
@@ -104,7 +105,7 @@ internal fun BurnerSentLines(view: BurnerSentView, retry: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-                    .background(OffBlack)
+                    .background(MainTintedBackgroundBase)
                     // read out as they change
                     .semantics { liveRegion = LiveRegionMode.Polite },
             ) {
@@ -170,7 +171,7 @@ private fun BurnerOutcomeRowItem(
         Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(20.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (address in recipients) {
-                Text(address, style = MaterialTheme.typography.bodyLarge.merge(addressDirection), color = OffWhite)
+                Text(address, style = MaterialTheme.typography.bodyLarge.merge(addressDirection), color = TextOnBackground)
             }
             if (lead.isNotEmpty()) {
                 Text(lead, style = MaterialTheme.typography.bodySmall, color = TextMuted)

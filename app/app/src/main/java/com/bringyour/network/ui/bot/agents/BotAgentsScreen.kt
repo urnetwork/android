@@ -81,15 +81,16 @@ import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.MediumOverlay
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import kotlinx.coroutines.delay
 
@@ -161,7 +162,7 @@ internal fun BotAgentsFrame(
     modifier: Modifier = Modifier,
 ) {
     if (onBack == null) {
-        Column(modifier = modifier.fillMaxSize().background(Black).imePadding()) {
+        Column(modifier = modifier.fillMaxSize().background(PageBackground).imePadding()) {
             BotAgentsHeading(ui, actions, Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp))
             BotAgentsBody(ui, composer, actions, settings, nowMillis, onAgent)
         }
@@ -169,7 +170,7 @@ internal fun BotAgentsFrame(
     }
     Scaffold(
         modifier = modifier,
-        containerColor = Black,
+        containerColor = PageBackground,
         topBar = {
             CenterAlignedTopAppBar(
                 title = { BotAgentsTitle(ui) },
@@ -179,7 +180,7 @@ internal fun BotAgentsFrame(
                     }
                 },
                 actions = { BotAgentsShowAll(ui, actions) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
             )
         },
     ) { padding ->
@@ -214,7 +215,7 @@ private fun BotAgentsActiveLine(ui: BotAgentsUi) {
 private fun BotAgentsHeading(ui: BotAgentsUi, actions: BotAgentsActions, modifier: Modifier) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
-            Text(stringResource(id = R.string.bot_agents_title), style = MaterialTheme.typography.titleMedium, color = OffWhite)
+            Text(stringResource(id = R.string.bot_agents_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
             BotAgentsActiveLine(ui)
         }
         BotAgentsShowAll(ui, actions)
@@ -229,7 +230,7 @@ private fun BotAgentsShowAll(ui: BotAgentsUi, actions: BotAgentsActions) {
         selected = ui.showAll,
         onClick = { actions.setShowAll(!ui.showAll) },
         label = { Text(stringResource(id = R.string.bot_agents_show_all), style = MaterialTheme.typography.labelMedium) },
-        colors = FilterChipDefaults.filterChipColors(containerColor = Black, labelColor = TextMuted, selectedLabelColor = OffWhite),
+        colors = FilterChipDefaults.filterChipColors(containerColor = PageBackground, labelColor = TextMuted, selectedLabelColor = TextOnBackground),
         modifier = Modifier.padding(end = 8.dp),
     )
 }
@@ -261,7 +262,7 @@ private fun BotAgentsBody(
         }
         BotAgentsPart.Failed -> {
             BotAgentsCentered {
-                Text(stringResource(id = R.string.something_went_wrong), style = MaterialTheme.typography.bodyMedium, color = OffWhite)
+                Text(stringResource(id = R.string.something_went_wrong), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.retry)) }
             }
             return
@@ -381,7 +382,7 @@ private fun BotAgentsStrip(
                 Text(
                     agent.name,
                     style = MaterialTheme.typography.labelSmall,
-                    color = OffWhite,
+                    color = TextOnBackground,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -490,7 +491,7 @@ private fun BotFeedRow(
     when_: String,
     body: String,
     settings: BotAgentsSettings,
-    bodyColor: Color = OffWhite,
+    bodyColor: Color = TextOnBackground,
     me: Boolean = false,
     unverified: Boolean = false,
     icon: ImageVector? = null,
@@ -508,7 +509,7 @@ private fun BotFeedRow(
                     Text(
                         name,
                         style = MaterialTheme.typography.labelLarge,
-                        color = OffWhite,
+                        color = TextOnBackground,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
@@ -568,7 +569,7 @@ private fun BotConversationItem(item: BotAgentsFeedItem.Conversation, settings: 
         when_ = botAgentsAgo(item.atMillis, nowMillis),
         body = if (item.withheld) stringResource(id = R.string.bot_agents_message_withheld) else item.body,
         settings = settings,
-        bodyColor = if (item.withheld) TextMuted else OffWhite,
+        bodyColor = if (item.withheld) TextMuted else TextOnBackground,
         me = item.fromPerson,
         unverified = !item.fromVerified,
     )
@@ -591,7 +592,7 @@ private fun BotConversationItem(item: BotAgentsFeedItem.Conversation, settings: 
                     Text(
                         if (reply.withheld) stringResource(id = R.string.bot_agents_message_withheld) else reply.body,
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (reply.withheld) TextMuted else OffWhite,
+                        color = if (reply.withheld) TextMuted else TextOnBackground,
                         maxLines = settings.replyMaxLines,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -667,7 +668,7 @@ private fun BotAgentsComposerBar(composer: BotAgentsComposer, live: Boolean, act
                     .heightIn(max = settings.pickerMaxHeightDp.dp)
                     .padding(horizontal = 12.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(OffBlack)
+                    .background(MainTintedBackgroundBase)
                     .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp)),
             ) {
                 items(picker, key = { choice -> (choice as? BotMentionChoice.Agent)?.agent?.name ?: MENTION_EVERYONE }) { choice ->
@@ -715,13 +716,13 @@ private fun BotAgentsComposerBar(composer: BotAgentsComposer, live: Boolean, act
                 },
                 enabled = !composer.sending,
                 maxLines = settings.composerMaxLines,
-                textStyle = MaterialTheme.typography.bodyMedium.copy(color = OffWhite),
+                textStyle = MaterialTheme.typography.bodyMedium.copy(color = TextOnBackground),
                 cursorBrush = SolidColor(BlueMedium),
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(OffBlack)
+                    .background(MainTintedBackgroundBase)
                     .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp))
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 decorationBox = { inner ->
@@ -766,21 +767,21 @@ private fun BotMentionRow(choice: BotMentionChoice, onClick: () -> Unit) {
                 BotAgentAvatar(agent.name, botAgentStateColor(agent), size = 28)
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("@${agent.name}", style = MaterialTheme.typography.labelLarge, color = OffWhite, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("@${agent.name}", style = MaterialTheme.typography.labelLarge, color = TextOnBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val about = listOf(stringResource(id = botAgentStateWords(agent)), agent.host, agent.task).filter { it.isNotEmpty() }
                     Text(about.joinToString(" · "), style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             BotMentionChoice.Everyone -> {
                 Box(
-                    modifier = Modifier.size(28.dp).clip(CircleShape).background(OffWhite.copy(alpha = 0.1f)),
+                    modifier = Modifier.size(28.dp).clip(CircleShape).background(MediumOverlay),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("@", style = MaterialTheme.typography.labelMedium, color = OffWhite)
+                    Text("@", style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(MENTION_EVERYONE, style = MaterialTheme.typography.labelLarge, color = OffWhite)
+                    Text(MENTION_EVERYONE, style = MaterialTheme.typography.labelLarge, color = TextOnBackground)
                     Text(stringResource(id = R.string.bot_agents_all_agents), style = MaterialTheme.typography.labelSmall, color = TextMuted)
                 }
             }
@@ -793,10 +794,10 @@ private fun BotMentionRow(choice: BotMentionChoice, onClick: () -> Unit) {
 internal fun BotAgentAvatar(name: String, dot: Color, size: Int) {
     Box(modifier = Modifier.size(size.dp)) {
         Box(
-            modifier = Modifier.size(size.dp).clip(CircleShape).background(OffWhite.copy(alpha = 0.1f)),
+            modifier = Modifier.size(size.dp).clip(CircleShape).background(MediumOverlay),
             contentAlignment = Alignment.Center,
         ) {
-            Text(botAgentInitials(name), style = MaterialTheme.typography.labelMedium, color = OffWhite, maxLines = 1)
+            Text(botAgentInitials(name), style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
         }
         Box(
             modifier = Modifier
@@ -804,7 +805,7 @@ internal fun BotAgentAvatar(name: String, dot: Color, size: Int) {
                 .size((size / 4).coerceAtLeast(8).dp)
                 .clip(CircleShape)
                 .background(dot)
-                .border(1.dp, Black, CircleShape),
+                .border(1.dp, PageBackground, CircleShape),
         )
     }
 }
@@ -826,7 +827,7 @@ private fun BotMeAvatar() {
         modifier = Modifier.size(32.dp).clip(CircleShape).background(BlueMedium.copy(alpha = 0.3f)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Icons.Filled.Person, contentDescription = null, tint = OffWhite, modifier = Modifier.size(18.dp))
+        Icon(Icons.Filled.Person, contentDescription = null, tint = TextOnBackground, modifier = Modifier.size(18.dp))
     }
 }
 

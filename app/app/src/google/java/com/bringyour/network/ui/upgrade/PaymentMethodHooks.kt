@@ -22,6 +22,12 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
  */
 internal const val CRYPTO_PAY_SUPPORTED = false
 
+/**
+ * The coin-paid term of a plan response, for the Pro-ending alert
+ * (DataPlanAlerts): this build reads none.
+ */
+internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? = null
+
 /** No crypto invoice to provide: the content as it is. */
 @Composable
 fun PaymentMethodsScope(content: @Composable () -> Unit) {

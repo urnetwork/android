@@ -399,6 +399,8 @@ internal class MainApplicationFixture(val store: LocalState) {
     fun selectedNow(space: NetworkSpace): Boolean = applySelectedNetworkSpace(space)
     fun clearBalanceRecovery() {}
     fun startActivity(intent: Intent) { navigations += 1 }
+    // the sign-in screen's start since the guard (SignInScreen); startActivity serves a preimage
+    fun openSignInScreen() { navigations += 1 }
     fun beginPassword(completion: (PasswordLoginCompletion) -> Unit = {}): Long =
         authenticateWithPassword("synthetic-user@example.invalid", "synthetic-password") { _, result -> completion(result) }!!
 

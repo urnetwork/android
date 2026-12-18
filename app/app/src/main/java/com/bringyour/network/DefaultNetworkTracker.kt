@@ -47,11 +47,20 @@ internal class DefaultNetworkTracker<T> {
     fun isCurrent(network: T): Boolean = current != null && current == network
 }
 
-/** Radio and link estimates for one unchanged default network. */
+/**
+ * Radio and link estimates for one unchanged default network, and whether
+ * Android has checked that it reaches the internet ([validated]) and whether
+ * it charges by the byte ([metered]). A change of any of them is a quality
+ * change: the sdk measures the link again, and a failed connect tries again
+ * (owner, 2026-12-04). A captive portal that the user signs in to turns
+ * validated without any other change.
+ */
 internal data class DefaultNetworkQuality(
     val wifiSignalLevel: Int?,
     val downstreamBandwidthKbps: Int,
     val upstreamBandwidthKbps: Int,
+    val validated: Boolean = true,
+    val metered: Boolean = false,
 )
 
 /** Cell bars and displayed radio type arrive on separate telephony callbacks. */

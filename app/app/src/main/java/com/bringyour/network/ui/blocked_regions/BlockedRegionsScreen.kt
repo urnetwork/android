@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.blocked_regions
 
+import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -25,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -52,18 +52,16 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.RowRemoveControl
 import com.bringyour.network.ui.components.blockedLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.sdk.BlockedLocation
-import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Id
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BlockedRegionsScreen(
-    countries: List<ConnectLocation>,
     navController: NavController,
     getLocationColor: (String) -> Color,
     viewModel: BlockedRegionsViewModel = hiltViewModel()
@@ -91,7 +89,7 @@ fun BlockedRegionsScreen(
 
     Scaffold(
         snackbarHost = {
-            SnackbarHost(hostState = snackbarHostState)
+            URSnackbarHost(hostState = snackbarHostState)
         },
         topBar = {
             CenterAlignedTopAppBar(
@@ -107,7 +105,7 @@ fun BlockedRegionsScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
                 actions = {
                     IconButton(onClick = {
@@ -121,7 +119,7 @@ fun BlockedRegionsScreen(
                 },
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { padding ->
 
         Box(modifier = Modifier
@@ -150,14 +148,13 @@ fun BlockedRegionsScreen(
                     }
                 },
                 sheetState = sheetState,
-                countries = countries,
-                onSelect = {
-                    viewModel.blockRegion(
-                        it.connectLocationId.locationId,
-                        it.name,
-                        it.countryCode
-                    )
-                },
+                // the sdk's candidates: every provider country not blocked
+                // yet, matched by the sheet's search
+                candidates = viewModel.candidates.collectAsState().value,
+                candidatesNotice = viewModel.candidatesNotice.collectAsState().value,
+                setQuery = viewModel.setCandidateQuery,
+                retry = viewModel.fetchBlockedRegions,
+                onSelect = viewModel.blockLocation,
                 getLocationColor = getLocationColor
             )
         }
@@ -246,7 +243,7 @@ fun BlockedRegionListItem(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Black)
+                    .background(PageBackground)
                     .padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

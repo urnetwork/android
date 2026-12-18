@@ -17,9 +17,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
@@ -72,7 +72,7 @@ fun EpochHistory(
                 formatShareBps = formatShareBps
             )
             if (i < epochs.size - 1) {
-                HorizontalDivider(color = TextFaint)
+                HorizontalDivider(color = FaintMark)
             }
         }
     }

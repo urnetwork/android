@@ -38,11 +38,12 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.connect.FilterLocationsState
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.launch
 import kotlin.text.isLowerCase
 import kotlin.text.replaceFirstChar
@@ -102,8 +103,8 @@ fun NestedLinkBottomSheet(
         sheetShape = RoundedCornerShape(
             0.dp,
         ),
-        sheetContainerColor = Black,
-        sheetContentColor = Black,
+        sheetContainerColor = PageBackground,
+        sheetContentColor = PageBackground,
         sheetPeekHeight = 0.dp,
         sheetDragHandle = {},
         sheetContent = {
@@ -217,7 +218,7 @@ private fun NestedLinkSheetContent(
         Text(
             headerText,
             style = MaterialTheme.typography.titleLarge,
-            color = Color.White
+            color = TextPrimary
         )
 
         Spacer(modifier = Modifier.height(8.dp))

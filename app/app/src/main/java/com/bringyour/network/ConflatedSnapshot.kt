@@ -37,3 +37,30 @@ internal class ConflatedSnapshot<T>(
         job.cancel()
     }
 }
+
+/**
+ * Opens a controller's live readings (ThroughputViewModel's openLiveUpdates):
+ * [subscribe] hands the controller's reports a request for a reading each,
+ * [start] starts the controller, and then the opening reading is requested
+ * as a report's is. Every reading, the opening one too, is read in
+ * [readContext], off the main thread, and published on [scope]'s thread
+ * unless the snapshot returned is closed first; until the opening one lands,
+ * the screen shows what it showed. The opening reading, read on the main
+ * thread as the screen opened, waited seconds there (Play Android vitals:
+ * anr-cf75e2bc, anr-a2dff037 under openLiveUpdates; factury crash/android
+ * A12). On [scope]'s thread.
+ */
+internal fun <T> openLiveReadings(
+    scope: CoroutineScope,
+    readContext: CoroutineContext,
+    read: () -> T,
+    publish: (T) -> Unit,
+    subscribe: (request: () -> Unit) -> Unit,
+    start: () -> Unit,
+): ConflatedSnapshot<T> {
+    val snapshot = ConflatedSnapshot(scope = scope, readContext = readContext, read = read, publish = publish)
+    subscribe { snapshot.request() }
+    start()
+    snapshot.request()
+    return snapshot
+}

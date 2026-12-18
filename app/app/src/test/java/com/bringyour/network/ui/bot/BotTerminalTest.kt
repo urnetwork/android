@@ -14,6 +14,40 @@ import org.junit.Test
  */
 class BotTerminalTest {
 
+    @Test
+    fun theRunKeepsProblemTitlesAndTheUntrustedMarker() {
+        val terminal = fold(
+            """{"type":"agent_end","leftOpen":[{"kind":"question","title":"Pick one"},{"kind":"problem","title":"Go missing","untrusted":true},{"kind":"problem","title":"Broken test"}]}""",
+            """{"type":"agent_settled"}""",
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.UNTRUSTED_PROBLEM, "Go missing"),
+                BotTerminalEntry.Line(1, BotLineKind.PROBLEM, "Broken test"),
+            ),
+            terminal.entries,
+        )
+    }
+
+    @Test
+    fun commandsShowTheAdmittedHandlerAndKeepTheirLineOffTheCard() {
+        val event = BotEvents.decode(
+            """{"type":"tool_execution_start","toolCallId":"c","toolName":"ur","commandTool":"evs_write","args":{"command":"ur evs write file","stdin":"content"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("evs_write", event.toolName)
+        assertTrue(event.args.isEmpty())
+        val refused = BotEvents.decode(
+            """{"type":"tool_execution_start","toolName":"ur","args":{"command":"unknown"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("ur", refused.toolName)
+        assertTrue(refused.args.isEmpty())
+        val typed = BotEvents.decode(
+            """{"type":"tool_execution_start","toolName":"read","commandTool":"other","args":{"path":"file"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("read", typed.toolName)
+        assertEquals(mapOf("path" to "file"), typed.args)
+    }
+
     private val settings = BotRunSettings.default().copy(terminalEntryMaxCount = 40, toolOutputMaxLineCount = 3)
 
     private fun fold(vararg lines: String, from: BotTerminal = BotTerminal()): BotTerminal =

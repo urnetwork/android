@@ -55,7 +55,7 @@ import com.bringyour.network.ui.components.WindowRegion
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.foldSafeDialogRegion
 import com.bringyour.network.ui.components.foldSafeSheetRegion
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.SheetBackground
 import java.util.Locale
 
 /** Shows the freshly verified words over the Account pane that owns the chooser. */
@@ -102,7 +102,7 @@ internal fun ConnectionServiceDisclosureSheet(
         sheetMaxWidth = minOf(region.width.dp, TabletLayout.contentWidth),
         // The measured region already keeps the expanded sheet below a tabletop fold.
         sheetState = sheetState,
-        containerColor = SheetBlack,
+        containerColor = SheetBackground,
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
             Column(

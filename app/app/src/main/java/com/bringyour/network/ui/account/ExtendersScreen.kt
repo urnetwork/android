@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -21,7 +19,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -29,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -59,10 +55,10 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.ui.theme.PageBackground
 
 /**
  * The Extenders section of the account screen (EXTENDER.md K6): the three
@@ -145,11 +141,11 @@ fun ExtendersScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Black
+                    containerColor = PageBackground
                 ),
             )
         },
-        containerColor = Black
+        containerColor = PageBackground
     ) { innerPadding ->
 
         Column(
@@ -255,7 +251,7 @@ fun ExtendersScreen(
                         Icons.Filled.KeyboardArrowDown
                     },
                     contentDescription = null,
-                    tint = TextMuted,
+                    tint = TextFaint,
                 )
             }
 
@@ -381,54 +377,46 @@ private fun ResetExtendersDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Surface(
-            modifier = Modifier
-                .wrapContentWidth()
-                .wrapContentHeight(),
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
 
-                Text(
-                    stringResource(id = R.string.reset_extenders),
-                    style = MaterialTheme.typography.headlineSmall
-                )
+            Text(
+                stringResource(id = R.string.reset_extenders),
+                style = MaterialTheme.typography.headlineSmall
+            )
 
-                Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    stringResource(id = R.string.reset_extenders_confirm),
-                    style = MaterialTheme.typography.bodyLarge
-                )
+            Text(
+                stringResource(id = R.string.reset_extenders_confirm),
+                style = MaterialTheme.typography.bodyLarge
+            )
 
-                Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    URButton(
-                        onClick = onDismiss,
-                        style = ButtonStyle.OUTLINE,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.cancel),
-                            style = buttonTextStyle
-                        )
-                    }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                URButton(
+                    onClick = onDismiss,
+                    style = ButtonStyle.OUTLINE,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.cancel),
+                        style = buttonTextStyle
+                    )
+                }
 
-                    URButton(
-                        onClick = onConfirm,
-                        style = ButtonStyle.WARNING,
-                        modifier = Modifier.weight(1f)
-                    ) { buttonTextStyle ->
-                        Text(
-                            stringResource(id = R.string.reset_extenders),
-                            style = buttonTextStyle
-                        )
-                    }
+                URButton(
+                    onClick = onConfirm,
+                    style = ButtonStyle.WARNING,
+                    modifier = Modifier.weight(1f)
+                ) { buttonTextStyle ->
+                    Text(
+                        stringResource(id = R.string.reset_extenders),
+                        style = buttonTextStyle
+                    )
                 }
             }
         }
@@ -480,13 +468,13 @@ private fun ExtenderActionRow(
     ) {
         Text(
             text,
-            color = if (enabled) Color.Unspecified else TextFaint,
+            color = if (enabled) Color.Unspecified else FaintMark,
         )
         Spacer(modifier = Modifier.width(16.dp))
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = TextMuted,
+            tint = TextFaint,
         )
     }
 }

@@ -31,7 +31,7 @@ import com.bringyour.network.ui.bot.balance.ComputeThreshold
 import com.bringyour.network.ui.bot.balance.ComputeUi
 import com.bringyour.network.ui.bot.balance.ComputeWindow
 import com.bringyour.network.ui.bot.balance.computeThresholdCheck
-import com.bringyour.network.ui.theme.SheetBlack
+import com.bringyour.network.ui.theme.SheetBackground
 import java.util.Locale
 import java.util.TimeZone
 import org.junit.After
@@ -78,7 +78,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 // the sheet's content as it shows over the screen
                 Column(
-                    modifier = Modifier.fillMaxSize().background(SheetBlack).padding(horizontal = 20.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxSize().background(SheetBackground).padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     ComputeSheetBody(amounts, (sample.account as ComputePart.Ready).value, noActions, Locale.US)

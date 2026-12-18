@@ -1,8 +1,12 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
+import android.content.Context
+import android.net.Uri
+import android.widget.Toast
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.fadeOut
@@ -36,6 +40,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,9 +61,14 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.bringyour.sdk.AuthLoginArgs
 import com.bringyour.sdk.NetworkCreateArgs
+import com.bringyour.sdk.NetworkCreateResult
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
+import com.bringyour.network.LoginRequest
+import com.bringyour.network.LoginStartupFailure
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.SignupAcquisition
@@ -72,11 +82,13 @@ import com.bringyour.network.ui.components.referral.ReferralCodeInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.TextUnit
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
@@ -105,7 +117,10 @@ sealed class LoginCreateNetworkParams(
         val authJwtType: String,
         val userName: String,
         val userAuth: String,
-        referralCode: String?
+        referralCode: String?,
+        // the name the network name field starts with: the api's suggestion
+        // for a new X account (AuthLoginResult.network_name), else ""
+        val networkName: String = "",
     ) : LoginCreateNetworkParams(
          // userAuth,
          referralCode
@@ -125,6 +140,13 @@ sealed class LoginCreateNetworkParams(
     )
 }
 
+/**
+ * The name the network name field starts with for these params: the api's
+ * suggestion carried by a single sign-on sign-up (an X account's), else null.
+ */
+fun createNetworkNamePrefill(params: LoginCreateNetworkParams): String? =
+    (params as? LoginCreateNetworkParams.LoginCreateAuthJwtParams)?.networkName?.trim()?.ifEmpty { null }
+
 @Composable
 fun LoginCreateNetwork(
     params: LoginCreateNetworkParams,
@@ -139,8 +161,16 @@ fun LoginCreateNetwork(
         params.referralCode?.let { code ->
             if (code.isNotEmpty()) {
                 referralInput.setCode(TextFieldValue(code))
-                referralInput.check {}
+                referralInput.check()
             }
+        }
+    }
+
+    // a new X account's field starts with the name the api suggests from the X
+    // handle, once; the field stays editable
+    LaunchedEffect(params) {
+        createNetworkNamePrefill(params)?.let { networkName ->
+            loginCreateNetworkViewModel.prefillNetworkName(networkName)
         }
     }
 
@@ -155,6 +185,7 @@ fun LoginCreateNetwork(
         setNetworkName = loginCreateNetworkViewModel.setNetworkName,
         networkNameErrorExists = loginCreateNetworkViewModel.networkNameErrorExists,
         networkNameCheckFailed = loginCreateNetworkViewModel.networkNameCheckFailed,
+        networkNameTooShort = loginCreateNetworkViewModel.networkNameTooShort,
         password = loginCreateNetworkViewModel.password,
         setPassword = loginCreateNetworkViewModel.setPassword,
         termsAgreed = loginCreateNetworkViewModel.termsAgreed,
@@ -167,11 +198,13 @@ fun LoginCreateNetwork(
         setNetworkNameSupportingText = loginCreateNetworkViewModel.setNetworkNameSupportingText,
         referralCode = referralInput.code,
         setReferralCode = referralInput.setCode,
-        checkReferralCode = { referralInput.check {} },
+        checkReferralCode = { referralInput.check() },
         isValidReferralCode = referralInput.isValid,
         isValidatingReferralCode = referralInput.isValidating,
         isReferralCodeRejected = referralInput.isRejected,
         referralCodeInputSupportingTextRes = referralInput.supportingTextRes,
+        holdToWaitingSignUp = loginCreateNetworkViewModel::holdToWaitingSignUp,
+        signUpResumeWindowMillis = loginCreateNetworkViewModel.signUpResumeWindowMillis,
    )
 }
 
@@ -190,6 +223,7 @@ fun LoginCreateNetwork(
     setPassword: (TextFieldValue) -> Unit,
     networkNameErrorExists: Boolean,
     networkNameCheckFailed: Boolean = false,
+    networkNameTooShort: Boolean = false,
     termsAgreed: Boolean,
     setTermsAgreed: (Boolean) -> Unit,
     productUpdates: Boolean = true,
@@ -204,7 +238,12 @@ fun LoginCreateNetwork(
     isValidReferralCode: Boolean,
     isValidatingReferralCode: Boolean,
     isReferralCodeRejected: Boolean,
-    referralCodeInputSupportingTextRes: Int?
+    referralCodeInputSupportingTextRes: Int?,
+    // the sign-up the sdk keeps to resume, when it is this identity's: the form
+    // takes its details; how much longer it waits, null for none
+    holdToWaitingSignUp: (LoginCreateNetworkParams) -> Long? = { null },
+    // how long the sdk resends a sign-up whose outcome is unknown
+    signUpResumeWindowMillis: Long = CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS,
 ) {
     val context = LocalContext.current
     val application = context.applicationContext as? MainApplication
@@ -219,10 +258,61 @@ fun LoginCreateNetwork(
         }
     }
 
-    var inProgress by remember { mutableStateOf(false) }
-    var createNetworkError by remember { mutableStateOf<String?>(null) }
     var welcomeOverlayVisible by remember { mutableStateOf(false) }
     var isContentVisible by remember { mutableStateOf(true) }
+
+    val scope = rememberCoroutineScope()
+
+    // the flow's state, read through this counter, which every change bumps
+    var flowVersion by remember { mutableIntStateOf(0) }
+    val session = remember { CreateNetworkAppSession(application, loginActivity, params, scope, signUpResumeWindowMillis) }
+    val flow = remember {
+        CreateNetworkFlow(session, resumeWindowMillis = signUpResumeWindowMillis).apply {
+            onChanged = { flowVersion += 1 }
+        }
+    }
+    flow.onSignedIn = {
+        scope.launch {
+            isContentVisible = false
+            delay(500)
+            val request = session.request
+            if (request != null && application?.isCurrentLoginRequest(request) == true) welcomeOverlayVisible = true
+        }
+    }
+    flow.onVerificationRequired = { userAuth, sendError ->
+        navController.navigate(verifyRoute(userAuth, sendError))
+    }
+    flow.onPasswordSignIn = { userAuth ->
+        Toast.makeText(context, context.getString(R.string.create_network_account_may_exist), Toast.LENGTH_LONG).show()
+        navController.navigate("login-password/${Uri.encode(userAuth)}")
+    }
+    flow.onClientFailed = {
+        val visibility = loginRetryVisibility()
+        isContentVisible = visibility.contentVisible
+        welcomeOverlayVisible = visibility.welcomeOverlayVisible
+    }
+    @Suppress("UNUSED_VARIABLE") val observedFlowVersion = flowVersion
+    val inProgress = flow.inProgress
+    // a first copy that may still run, or a busy server: Continue waits a few seconds
+    val held = flow.holdWaitMillis() != null
+    LaunchedEffect(flowVersion) {
+        flow.holdWaitMillis()?.let { wait ->
+            delay(wait)
+            flowVersion += 1
+        }
+    }
+    // a sign-up of this identity from before (Api.pendingSignUp) is offered to finish,
+    // and the form holds its details until it no longer resumes
+    LaunchedEffect(Unit) {
+        holdToWaitingSignUp(params)?.let { remaining -> flow.waiting(remaining) }
+    }
+    val detailsLocked = flow.detailsLockedMillis() != null
+    LaunchedEffect(flowVersion, detailsLocked) {
+        flow.detailsLockedMillis()?.let { wait ->
+            delay(wait)
+            flowVersion += 1
+        }
+    }
 
     // This is intentionally a plain `val`, recomputed on every recomposition,
     // and not wrapped in `remember { derivedStateOf { ... } }`.
@@ -248,153 +338,52 @@ fun LoginCreateNetwork(
     val isBtnEnabled = when(params) {
         is LoginCreateNetworkParams.LoginCreateUserAuthParams -> {
             !inProgress &&
-                    (Patterns.EMAIL_ADDRESS.matcher(emailOrPhone.text).matches() ||
-                            Patterns.PHONE.matcher(emailOrPhone.text).matches()) &&
-                    (networkName.text.length >= 6) &&
-                    (password.text.length >= 12) &&
-                    !isValidatingNetworkName &&
-                    !networkNameErrorExists &&
-                    networkNameIsValid &&
+                    // an email address or a phone number the login sends
+                    // (Sdk.classifyUserAuth, one rule on every app)
+                    Sdk.classifyUserAuth(emailOrPhone.text).valid &&
+                    Sdk.passwordLongEnough(password.text) &&
+                    // the sdk's name check allows create (a failed check does too);
+                    // a waiting sign-up's held name is its own and is not checked
+                    (networkNameIsValid || detailsLocked) &&
                     termsAgreed
         }
         is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
             !inProgress &&
-                    (Patterns.EMAIL_ADDRESS.matcher(params.userAuth).matches()) &&
-                    (networkName.text.length >= 6) &&
+                    Sdk.classifyUserAuth(params.userAuth).kind == Sdk.UserAuthKindEmail &&
                     (params.authJwt.isNotEmpty()) &&
                     (params.authJwtType.isNotEmpty()) &&
-                    !isValidatingNetworkName &&
-                    !networkNameErrorExists &&
+                    // the sdk's name check allows create (a failed check does too)
                     networkNameIsValid &&
                     termsAgreed
         }
         is LoginCreateNetworkParams.LoginCreateWalletParams -> {
             !inProgress &&
-                (networkName.text.length >= 6) &&
                 (params.publicKey.isNotEmpty()) &&
                 (params.signature.isNotEmpty()) &&
                 (params.signedMessage.isNotEmpty()) &&
                 (params.blockchain.isNotEmpty()) &&
-                !isValidatingNetworkName &&
-                !networkNameErrorExists &&
+                // the sdk's name check allows create (a failed check does too)
                 networkNameIsValid &&
                 termsAgreed
         }
     }
 
     val createNetworkErrorMsg = stringResource(id = R.string.create_network_error)
-
-    val scope = rememberCoroutineScope()
+    val createNetworkError = flow.line?.let { createNetworkLineText(context, it, params, createNetworkErrorMsg) }
 
     val createNetwork: () -> Unit = createNetwork@{
-        if (!isBtnEnabled || inProgress) {
+        if (!isBtnEnabled || inProgress || held) {
             return@createNetwork
         }
-
-        val args = createNetworkArgs(params)
-        // where this install came from, if Play told us (SignupAcquisition),
-        // on every sign-in method this screen creates with
-        SignupAcquisition.pending(context)?.let { acquisition ->
-            args.acquisition = acquisition
-        }
-        createNetworkError = null
-        inProgress = true
-
-        val request = application?.beginLoginRequest() ?: run {
-            inProgress = false
-            return@createNetwork
-        }
-        request.api.networkCreate(args) { result, err ->
-            application.dispatchLoginResult(request) {
-                if (err != null) {
-                    CantReachPrompt.shared.report(err)
-                    scope.launch {
-                        if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = err.message ?: createNetworkErrorMsg
-                        inProgress = false
-                    }
-                } else if (result == null) {
-                    scope.launch {
-                        if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = createNetworkErrorMsg
-                        inProgress = false
-                    }
-                } else if (result.error != null) {
-                    // a pasted signature from another account than the entered
-                    // address names the wallet; any other refusal reads as sent
-                    val mismatchWallet = bittensorSignatureMismatchWallet(
-                        result.error.code,
-                        (params as? LoginCreateNetworkParams.LoginCreateWalletParams)?.manualWalletId,
-                    )
-                    scope.launch {
-                        if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = mismatchWallet?.let { bittensorSignatureMismatchText(context, it) }
-                            ?: signInErrorMessage(context, result.error.code, result.error.message)
-                        inProgress = false
-                    }
-                } else if (result.network != null && result.network.byJwt.isNotEmpty()) {
-                    application.authenticateNetworkSession(
-                        request,
-                        result.network.byJwt,
-                        newNetwork = true,
-                    ) { completion ->
-                        if (completion is LoginClientCompletion.Ready) {
-                            loginActivity?.finishAuthenticatedLoginAfterWelcome(request)
-                        }
-                        scope.launch {
-                            if (!application.ownsLoginRequest(request)) return@launch
-                            val error = (completion as? LoginClientCompletion.Failed)?.message
-                            if (completion is LoginClientCompletion.Ready) {
-                                createNetworkError = null
-                                isContentVisible = false
-                                delay(500)
-                                if (application.isCurrentLoginRequest(request)) welcomeOverlayVisible = true
-                                return@launch
-                            }
-                            inProgress = false
-                            createNetworkError = error ?: createNetworkErrorMsg
-
-                            val visibility = loginRetryVisibility()
-                            isContentVisible = visibility.contentVisible
-                            welcomeOverlayVisible = visibility.welcomeOverlayVisible
-                        }
-                    }
-                } else if (result.verificationRequired != null) {
-                    scope.launch {
-                        if (!application.ownsLoginRequest(request)) return@launch
-                        val verificationUserAuth = when (params) {
-                            is LoginCreateNetworkParams.LoginCreateUserAuthParams -> params.userAuth
-                            is LoginCreateNetworkParams.LoginCreateAuthJwtParams ->
-                                result.verificationRequired.userAuth
-                            is LoginCreateNetworkParams.LoginCreateWalletParams -> null
-                        }
-
-                        verificationUserAuth?.let {
-                            navController.navigate(
-                                verifyRoute(
-                                    it,
-                                    result.verificationRequired.sendError?.toVerifySendError(),
-                                )
-                            )
-                        } ?: run {
-                            createNetworkError = createNetworkErrorMsg
-                        }
-
-                        inProgress = false
-                    }
-                } else {
-                    scope.launch {
-                        if (!application.ownsLoginRequest(request)) return@launch
-                        createNetworkError = createNetworkErrorMsg
-                        inProgress = false
-                    }
-                }
+        flow.continueTapped {
+            val args = createNetworkArgs(params)
+            // where this install came from, if Play told us (SignupAcquisition),
+            // on every sign-in method this screen creates with
+            SignupAcquisition.pending(context)?.let { acquisition ->
+                args.acquisition = acquisition
             }
-        } ?: run {
-            createNetworkError = createNetworkErrorMsg
-            inProgress = false
+            args
         }
-
     }
 
     val networkNameUnavailable = stringResource(id = R.string.network_name_unavailable)
@@ -404,10 +393,10 @@ fun LoginCreateNetwork(
 
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
 
-    LaunchedEffect(networkNameErrorExists, networkNameCheckFailed, networkNameIsValid, networkName.text) {
-        if (networkName.text.isEmpty()) {
-            setNetworkNameSupportingText("")
-        } else if (networkName.text.length < 6) {
+    // the sdk's name check, drawn with this app's strings: nothing for an
+    // empty name or while it checks
+    LaunchedEffect(networkNameTooShort, networkNameErrorExists, networkNameCheckFailed, networkNameIsValid) {
+        if (networkNameTooShort) {
             setNetworkNameSupportingText(invalidNetworkNameLength)
         } else if (networkNameErrorExists) {
             setNetworkNameSupportingText(networkNameUnavailable)
@@ -439,7 +428,7 @@ fun LoginCreateNetwork(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                     actions = {},
                 )
@@ -482,7 +471,7 @@ fun LoginCreateNetwork(
                     setTermsAgreed = setTermsAgreed,
                     productUpdates = productUpdates,
                     setProductUpdates = setProductUpdates,
-                    isBtnEnabled = isBtnEnabled,
+                    isBtnEnabled = isBtnEnabled && !held,
                     onCreateNetwork = {
                         createNetwork()
                     },
@@ -495,9 +484,11 @@ fun LoginCreateNetwork(
                     isReferralCodeRejected = isReferralCodeRejected,
                     referralCodeInputSupportingTextRes = referralCodeInputSupportingTextRes,
                     isInProgress = inProgress,
+                    detailsLocked = detailsLocked,
+                    passwordLocked = flow.passwordLocked,
                     createNetworkError = createNetworkError,
                     clearCreateNetworkError = {
-                        createNetworkError = null
+                        flow.clearLine()
                     }
                 )
             }
@@ -509,6 +500,198 @@ fun LoginCreateNetwork(
         WelcomeAnimatedOverlayLogin()
     }
 
+}
+
+/**
+ * The sign-up screen's session (CreateNetworkFlow) on the app: each create on
+ * a sign-in request of its own, and the create's sign-in on that request.
+ * Answers are read off the sdk's objects where they arrive, and reach the
+ * flow on the main thread only while the request is the app's.
+ */
+private class CreateNetworkAppSession(
+    private val application: MainApplication?,
+    private val loginActivity: LoginActivity?,
+    private val params: LoginCreateNetworkParams,
+    private val scope: CoroutineScope,
+    private val resumeWindowMillis: Long,
+) : CreateNetworkSession<NetworkCreateArgs> {
+    // the last create's request, until its sign-in takes it
+    private var createRequest: LoginRequest? = null
+
+    // the request of the last sign-in, which the welcome waits on
+    var request: LoginRequest? = null
+        private set
+
+    override fun create(args: NetworkCreateArgs, done: (CreateNetworkAnswer) -> Unit) {
+        val app = application
+        val request = app?.beginLoginRequest()
+        if (app == null || request == null) {
+            done(CreateNetworkAnswer.NoAnswer)
+            return
+        }
+        createRequest = request
+        this.request = request
+        val sentMillis = System.currentTimeMillis()
+        request.api.networkCreate(args) { result, err ->
+            keepWalletRequest(args, result, err, sentMillis)
+            // a created network's token is saved at once, wherever this screen
+            // is by now, so the account is never lost (owner decisions 8, 10)
+            if (err == null && result?.error == null) {
+                result?.network?.byJwt?.takeIf(String::isNotEmpty)?.let { byJwt ->
+                    app.pendingAccounts.created(byJwt, recoveryPhrase = false)
+                }
+            }
+            app.dispatchLoginResult(request) {
+                if (err != null) {
+                    CantReachPrompt.shared.report(err)
+                }
+                val answer = createNetworkAnswerOf(params, result, err)
+                scope.launch {
+                    if (!app.ownsLoginRequest(request)) return@launch
+                    done(answer)
+                }
+            }
+        }
+    }
+
+    /**
+     * A wallet's signed request, kept while the sdk resends the sign-up (a
+     * create whose outcome is unknown, or a busy server), and let go at a
+     * definitive answer (owner decision 6). Read off the sdk's objects where
+     * the answer arrives, whatever screen is showing.
+     */
+    private fun keepWalletRequest(args: NetworkCreateArgs, result: NetworkCreateResult?, err: Exception?, sentMillis: Long) {
+        val walletAuth = args.walletAuth ?: return
+        val blockchain = walletAuth.blockchain.orEmpty()
+        val publicKey = walletAuth.publicKey.orEmpty()
+        val failure = ApiErrorClassifier.sdk.classify(err)
+        when {
+            failure?.outcomeUnknown == true || failure?.retryShortly == true -> WalletSignUpRequests.shared.keep(
+                WalletSignUpRequests.Signed(
+                    blockchain = blockchain,
+                    publicKey = publicKey,
+                    message = walletAuth.message.orEmpty(),
+                    signature = walletAuth.signature.orEmpty(),
+                    firstSentMillis = sentMillis,
+                ),
+                resumeWindowMillis,
+            )
+            err == null && result != null -> WalletSignUpRequests.shared.clear(blockchain, publicKey)
+        }
+    }
+
+    override fun authenticate(byJwt: String, done: (LoginClientCompletion) -> Unit) {
+        val app = application
+        // the create's own request signs in first; any later sign-in takes a new one
+        val request = createRequest ?: app?.beginLoginRequest()
+        createRequest = null
+        if (app == null || request == null) {
+            done(LoginClientCompletion.Failed(LoginStartupFailure.STALE_ATTEMPT))
+            return
+        }
+        this.request = request
+        app.authenticateNetworkSession(request, byJwt, newNetwork = true) { completion ->
+            if (completion is LoginClientCompletion.Ready) {
+                loginActivity?.finishAuthenticatedLoginAfterWelcome(request)
+            }
+            scope.launch {
+                if (!app.ownsLoginRequest(request)) return@launch
+                done(completion)
+            }
+        }
+    }
+
+    /**
+     * The email-first sign-in's discovery for the sign-up's identity, on a
+     * sign-in request of its own, which a single sign-on account's sign-in
+     * then continues. A wallet's challenge was spent by the create, so only
+     * a new wallet sign-in can tell.
+     */
+    override fun discover(args: NetworkCreateArgs, done: (CreateNetworkDiscovery) -> Unit) {
+        val authArgs = AuthLoginArgs()
+        when (params) {
+            is LoginCreateNetworkParams.LoginCreateUserAuthParams -> authArgs.userAuth = args.userAuth
+            is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> {
+                authArgs.authJwt = params.authJwt
+                authArgs.authJwtType = params.authJwtType
+            }
+            is LoginCreateNetworkParams.LoginCreateWalletParams -> {
+                done(CreateNetworkDiscovery.WalletSignIn)
+                return
+            }
+        }
+        val app = application
+        val request = app?.beginLoginRequest()
+        if (app == null || request == null) {
+            done(CreateNetworkDiscovery.Unknown)
+            return
+        }
+        createRequest = request
+        this.request = request
+        request.api.authLogin(authArgs) { result, err ->
+            app.dispatchLoginResult(request) {
+                val discovery = when {
+                    err != null || result == null || result.error != null -> CreateNetworkDiscovery.Unknown
+                    result.network?.byJwt?.isNotEmpty() == true -> CreateNetworkDiscovery.SignedIn(result.network.byJwt)
+                    result.authAllowed?.contains("password") == true ->
+                        CreateNetworkDiscovery.PasswordSignIn(authArgs.userAuth)
+                    result.authAllowed != null && 0 < result.authAllowed.len() -> CreateNetworkDiscovery.AccountExists
+                    else -> CreateNetworkDiscovery.NoAccount
+                }
+                scope.launch {
+                    if (!app.ownsLoginRequest(request)) return@launch
+                    done(discovery)
+                }
+            }
+        }
+    }
+}
+
+/** What networkCreate answered, read off the sdk's result where it arrived. */
+private fun createNetworkAnswerOf(
+    params: LoginCreateNetworkParams,
+    result: NetworkCreateResult?,
+    err: Exception?,
+): CreateNetworkAnswer = when {
+    err != null -> CreateNetworkAnswer.CallFailed(err)
+    result == null -> CreateNetworkAnswer.NoAnswer
+    result.error != null -> CreateNetworkAnswer.Refused(result.error.code, result.error.message)
+    result.network != null && result.network.byJwt.isNotEmpty() -> CreateNetworkAnswer.Created(result.network.byJwt)
+    result.verificationRequired != null -> CreateNetworkAnswer.VerificationRequired(
+        when (params) {
+            is LoginCreateNetworkParams.LoginCreateUserAuthParams -> params.userAuth
+            is LoginCreateNetworkParams.LoginCreateAuthJwtParams -> result.verificationRequired.userAuth
+            is LoginCreateNetworkParams.LoginCreateWalletParams -> null
+        },
+        result.verificationRequired.sendError?.toVerifySendError(),
+    )
+    else -> CreateNetworkAnswer.NoAnswer
+}
+
+/** The sign-up screen's error line in this app's words. [generic] is the screen's own line. */
+private fun createNetworkLineText(
+    context: Context,
+    line: CreateNetworkLine,
+    params: LoginCreateNetworkParams,
+    generic: String,
+): String = when (line) {
+    CreateNetworkLine.Generic -> generic
+    is CreateNetworkLine.CallFailed -> signInFailureMessage(context, line.error, null, null, generic)
+    // a pasted signature from another account than the entered address names
+    // the wallet; any other refusal shows the server's words, else the
+    // screen's generic line (SignInRefusal.kt)
+    is CreateNetworkLine.Refused -> bittensorSignatureMismatchWallet(
+        line.code,
+        (params as? LoginCreateNetworkParams.LoginCreateWalletParams)?.manualWalletId,
+    )?.let { bittensorSignatureMismatchText(context, it) }
+        ?: signInRefusalMessage(context, line.code, line.message, generic)
+    // the client step's words: a refusal's, or the call's kind (authClientCallFailureWords)
+    is CreateNetworkLine.ClientFailed -> line.completion.message ?: context.getString(R.string.login_client_error)
+    CreateNetworkLine.OutcomeUnknown -> context.getString(R.string.create_network_outcome_unknown)
+    CreateNetworkLine.Busy -> context.getString(R.string.api_error_busy)
+    CreateNetworkLine.AccountMayExist -> context.getString(R.string.create_network_account_may_exist)
+    CreateNetworkLine.WalletSignInAgain -> context.getString(R.string.create_network_wallet_sign_in_again)
+    CreateNetworkLine.Waiting -> context.getString(R.string.create_network_waiting)
 }
 
 @Composable
@@ -529,6 +712,10 @@ private fun NetworkCreateForm(
     setProductUpdates: (Boolean) -> Unit = {},
     isBtnEnabled: Boolean,
     isInProgress: Boolean,
+    // a waiting sign-up's details: they stay as they are
+    detailsLocked: Boolean = false,
+    // and its password, when it was typed for it on this screen
+    passwordLocked: Boolean = false,
     onCreateNetwork: () -> Unit,
     referralCode: TextFieldValue,
     setReferralCode: (TextFieldValue) -> Unit,
@@ -540,9 +727,6 @@ private fun NetworkCreateForm(
     createNetworkError: String?,
     clearCreateNetworkError: () -> Unit,
 ) {
-    var debounceJob by remember { mutableStateOf<Job?>(null) }
-    val coroutineScope = rememberCoroutineScope()
-
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.Center
@@ -586,11 +770,8 @@ private fun NetworkCreateForm(
                     setNetworkName(newNetworkName)
                     clearCreateNetworkError()
 
-                    debounceJob?.cancel()
-                    debounceJob = coroutineScope.launch {
-                        delay(500L)
-                        validateNetworkName(newNetworkName.text)
-                    }
+                    // the sdk's name check debounces it
+                    validateNetworkName(newNetworkName.text)
                 },
                 placeholder = stringResource(id = R.string.network_name_placeholder),
                 keyboardOptions = KeyboardOptions(
@@ -600,7 +781,7 @@ private fun NetworkCreateForm(
                 isValidating = isValidatingNetworkName,
                 isValid = !networkNameErrorExists,
                 supportingText = networkNameSupportingText,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
                 modifier = Modifier.testTag("acceptance.create.network")
             )
 
@@ -619,7 +800,7 @@ private fun NetworkCreateForm(
                     ),
                     isPassword = true,
                     supportingText = stringResource(id = R.string.password_support_txt),
-                    enabled = !isInProgress,
+                    enabled = !isInProgress && !passwordLocked,
                     modifier = Modifier.testTag("acceptance.create.password")
                 )
             }
@@ -635,7 +816,7 @@ private fun NetworkCreateForm(
                         setTermsAgreed(checked)
                         clearCreateNetworkError()
                     },
-                    enabled = !isInProgress,
+                    enabled = !isInProgress && !detailsLocked,
                     checkboxModifier = Modifier.testTag("acceptance.create.terms")
                 )
 
@@ -646,7 +827,7 @@ private fun NetworkCreateForm(
             ProductUpdatesOptOutRow(
                 checked = productUpdates,
                 onCheckedChanged = setProductUpdates,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
             )
 
             // the switch's 48 dp touch target fills the rest
@@ -662,7 +843,7 @@ private fun NetworkCreateForm(
                 isRejected = isReferralCodeRejected,
                 supportingTextRes = referralCodeInputSupportingTextRes,
                 onDone = checkReferralCode,
-                enabled = !isInProgress,
+                enabled = !isInProgress && !detailsLocked,
                 modifier = Modifier.testTag("acceptance.create.referral")
             )
 
@@ -696,10 +877,12 @@ private fun NetworkCreateForm(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (isBtnEnabled) Color.White else Color.Gray
+                    tint = if (isBtnEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                 )
             }
 
+            // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
+            StillWorkingText(active = isInProgress)
             Spacer(modifier = Modifier.height(8.dp))
             URInlineErrorText(
                 createNetworkError,

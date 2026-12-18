@@ -92,7 +92,8 @@ import com.bringyour.network.ui.components.WindowRegion
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Black
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.Instant
 import java.time.LocalDate
@@ -189,7 +190,7 @@ private fun BotSessionsScreenContent(
     ) {
         Scaffold(
             modifier = panePadding.fillMaxSize().onEscape { onBack?.invoke() == true },
-            containerColor = Black,
+            containerColor = PageBackground,
             topBar = {
                 CenterAlignedTopAppBar(
                     title = { Text(stringResource(R.string.bot_sessions_title), style = TopBarTitleTextStyle) },
@@ -203,7 +204,7 @@ private fun BotSessionsScreenContent(
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                         }
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Black),
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
                 )
             },
         ) { padding ->
@@ -360,6 +361,7 @@ private fun BotSessionsGroupHeading(
             Icon(
                 if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                 contentDescription = null,
+                tint = TextFaint,
             )
         }
     } else {

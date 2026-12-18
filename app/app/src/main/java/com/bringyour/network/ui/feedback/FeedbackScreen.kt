@@ -76,9 +76,12 @@ import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.shared.managers.rememberReviewManager
 import com.bringyour.network.ui.shared.models.BundleStore
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.DisabledIcon
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -176,7 +179,7 @@ fun FeedbackScreen(
 
             Column(
                 modifier = Modifier
-                    .background(Black)
+                    .background(PageBackground)
                     .imePadding()
                     .tabletReadableColumn()
                     .padding(16.dp)
@@ -184,6 +187,10 @@ fun FeedbackScreen(
 
                 if (sendStatus == FeedbackSendStatus.Failed) {
                     URInlineErrorText(stringResource(id = R.string.feedback_send_failed))
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                if (sendStatus == FeedbackSendStatus.Unconfirmed) {
+                    URInlineErrorText(stringResource(id = R.string.feedback_send_outcome_unknown))
                     Spacer(modifier = Modifier.height(8.dp))
                 }
 
@@ -206,7 +213,7 @@ fun FeedbackScreen(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
-                                tint = if (isSendEnabled) Color.White else Color.Gray
+                                tint = if (isSendEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
                             )
                         }
                     }
@@ -282,7 +289,7 @@ private fun FeedbackForm(
     )
 
     val feedbackAnnotatedString = buildAnnotatedString {
-        withStyle(style = MaterialTheme.typography.bodyLarge.toSpanStyle().copy(color = Color.White)) {
+        withStyle(style = MaterialTheme.typography.bodyLarge.toSpanStyle().copy(color = TextPrimary)) {
             append(feedbackFull)
             for (span in supportLinkSpans(feedbackFull, SupportContact.feedbackLinks)) {
                 addStyle(SpanStyle(color = Pink), span.start, span.end)

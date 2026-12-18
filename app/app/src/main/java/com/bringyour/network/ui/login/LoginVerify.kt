@@ -1,8 +1,8 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
-import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -61,6 +61,7 @@ import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthVerifyArgs
 import com.bringyour.sdk.AuthVerifySendArgs
 import com.bringyour.sdk.AuthVerifySendError
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.MainApplication
@@ -68,9 +69,10 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URCodeInput
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -108,11 +110,12 @@ fun LoginVerify(
     var verifyError by remember { mutableStateOf<String?>(null) }
     var welcomeOverlayVisible by remember { mutableStateOf(false) }
     var isContentVisible by remember { mutableStateOf(true) }
-    val isEmail = Patterns.EMAIL_ADDRESS.matcher(userAuth).matches()
+    val isEmail = Sdk.classifyUserAuth(userAuth).kind == Sdk.UserAuthKindEmail
     val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val sendNoticeText = when (val notice = sendNotice.at(resendCooldown, nowMillis)) {
         VerifySendNotice.Sent -> null
         VerifySendNotice.SendFailed -> stringResource(id = R.string.error_sending_verification_code)
+        VerifySendNotice.Unconfirmed -> stringResource(id = R.string.verify_send_outcome_unknown)
         is VerifySendNotice.RateLimited -> pluralStringResource(
             id = R.plurals.verify_code_rate_limited,
             count = notice.minutes,
@@ -121,6 +124,8 @@ fun LoginVerify(
         is VerifySendNotice.ServerMessage -> notice.message
     }
     val verifyErrMsg = stringResource(id = R.string.verify_error)
+    // a refused code's line, by the sdk's kind (verifyFailureMessage)
+    val verifyCodeErrMsg = stringResource(id = R.string.verify_input_invalid)
 
     val scope = rememberCoroutineScope()
 
@@ -144,7 +149,12 @@ fun LoginVerify(
                 resendInProgress = false
 
                 val error = result?.error?.toVerifySendError()
-                sendNotice = VerifySendNotice.from(err != null || result == null, error)
+                sendNotice = VerifySendNotice.from(
+                    err != null || result == null,
+                    error,
+                    // a send whose outcome is unknown may have sent the code (the sdk's kind)
+                    outcomeUnknown = ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true,
+                )
                 nowMillis = System.currentTimeMillis()
                 resendCooldown = ResendCooldown.after(error, nowMillis)
                 if (sendNotice == VerifySendNotice.Sent) {
@@ -186,7 +196,13 @@ fun LoginVerify(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
-                        verifyError = err.message
+                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindFor)
+                        verifyError = verifyFailureMessage(
+                            context,
+                            Sdk.verifyRefusalKindFor(err.message ?: err.toString(), false, "", ""),
+                            verifyErrMsg,
+                            verifyCodeErrMsg,
+                        )
                         code = List(codeLength) { "" }
                     }
                 } else if (result == null) {
@@ -197,7 +213,13 @@ fun LoginVerify(
                         code = List(codeLength) { "" }
                     }
                 } else if (result.error != null) {
-                    val errorMessage = signInErrorMessage(context, result.error.code, result.error.message)
+                    // the sdk's kind, in this app's words, never the server's English
+                    val errorMessage = verifyFailureMessage(
+                        context,
+                        Sdk.verifyRefusalKindFor("", true, result.error.code ?: "", result.error.message ?: ""),
+                        verifyErrMsg,
+                        verifyCodeErrMsg,
+                    )
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
@@ -249,7 +271,8 @@ fun LoginVerify(
 
     LaunchedEffect(markResendAsSent) {
         if (markResendAsSent) {
-            delay(30000L)
+            // the sdk's hold, the same on every app (it was 30 s here, 15 s elsewhere)
+            delay(Sdk.defaultVerifyResendSettings().resendHoldMillis)
             markResendAsSent = false
         }
     }
@@ -292,7 +315,7 @@ fun LoginVerify(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Black
+                        containerColor = PageBackground
                     ),
                     actions = {},
                 )
@@ -399,7 +422,7 @@ internal fun ResendCode(
             Text(
                 stringResource(id = R.string.resend_verify_code),
                 style = TextStyle(
-                    color = if (resendBtnEnabled) Color.White else TextMuted,
+                    color = if (resendBtnEnabled) TextPrimary else TextMuted,
                     fontSize = 16.sp
                 ),
                 modifier = Modifier.clickable {

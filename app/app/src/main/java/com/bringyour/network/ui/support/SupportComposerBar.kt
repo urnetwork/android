@@ -58,14 +58,15 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.Black
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.OffBlack
-import com.bringyour.network.ui.theme.OffWhite
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.OnHueFill
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextOnBackground
 
 /**
  * Where the person writes to support (S1): the notice's line above it, always,
@@ -91,7 +92,7 @@ internal fun SupportComposerBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Black)
+            .background(PageBackground)
             .imePadding()
             .navigationBarsPadding()
             .tabletReadableColumn()
@@ -241,7 +242,7 @@ private fun SupportClosedLine(line: String, message: String, retry: () -> Unit) 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(line, style = MaterialTheme.typography.bodySmall, color = OffWhite)
+            Text(line, style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
             if (message.isNotEmpty()) {
                 Text(message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
@@ -296,11 +297,11 @@ private fun SupportAttachedChip(text: String, remove: () -> Unit) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(OffBlack)
+            .background(MainTintedBackgroundBase)
             .padding(start = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, style = MaterialTheme.typography.bodySmall, color = OffWhite)
+        Text(text, style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
         IconButton(onClick = remove) {
             Icon(
                 Icons.Filled.Close,
@@ -330,7 +331,7 @@ private fun SupportField(
         IconButton(
             onClick = attach,
             enabled = canAttach,
-            colors = IconButtonDefaults.iconButtonColors(containerColor = OffBlack, contentColor = OffWhite),
+            colors = IconButtonDefaults.iconButtonColors(containerColor = MainTintedBackgroundBase, contentColor = TextOnBackground),
         ) {
             Icon(Icons.Filled.AttachFile, contentDescription = stringResource(id = R.string.support_attach_title))
         }
@@ -347,8 +348,8 @@ private fun SupportField(
                 enabled = send != null,
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = Pink,
-                    contentColor = Black,
-                    disabledContainerColor = OffBlack,
+                    contentColor = OnHueFill,
+                    disabledContainerColor = MainTintedBackgroundBase,
                     disabledContentColor = TextFaint,
                 ),
                 modifier = Modifier.clip(CircleShape),
@@ -379,7 +380,7 @@ private fun SupportTextField(
         value = draft,
         onValueChange = setDraft,
         enabled = enabled,
-        textStyle = MaterialTheme.typography.bodyMedium.copy(color = if (enabled) OffWhite else TextMuted),
+        textStyle = MaterialTheme.typography.bodyMedium.copy(color = if (enabled) TextOnBackground else TextMuted),
         cursorBrush = SolidColor(BlueMedium),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         maxLines = 6,
@@ -418,4 +419,4 @@ private fun Modifier.supportFieldShape(): Modifier = this
     .fillMaxWidth()
     .defaultMinSize(minHeight = 48.dp)
     .clip(RoundedCornerShape(24.dp))
-    .background(OffBlack)
+    .background(MainTintedBackgroundBase)

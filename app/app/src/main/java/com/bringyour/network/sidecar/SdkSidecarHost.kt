@@ -93,12 +93,11 @@ class SdkSidecarHost @Inject constructor(
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
-    private val sidecarFlow = MutableStateFlow<Sidecar?>(null)
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
 
-    private val windowSidecarFlow = MutableStateFlow<Sidecar?>(null)
-    private val wakeWindowSidecarFlow = MutableStateFlow<Sidecar?>(null)
+    private val windowSession = MutableStateFlow<SdkSidecarSession?>(null)
+    private val wakeWindowSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val pushTargetFlow = MutableStateFlow<SidecarPushTarget?>(null)
 
     // opens each Sidecar off the main thread, one at a time
@@ -144,12 +143,11 @@ class SdkSidecarHost @Inject constructor(
         onSessionChanged = { session ->
             val opened = session as? SdkSidecarSession
             appSession.value = opened
-            sidecarFlow.value = opened?.sidecar
             pushTargetFlow.value = opened
         },
-        onWindowSessionChanged = { session -> windowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar },
+        onWindowSessionChanged = { session -> windowSession.value = session as? SdkSidecarSession },
         onWakeWindowSessionChanged = { session ->
-            wakeWindowSidecarFlow.value = (session as? SdkSidecarSession)?.sidecar
+            wakeWindowSession.value = session as? SdkSidecarSession
         },
     )
 
@@ -159,7 +157,7 @@ class SdkSidecarHost @Inject constructor(
 
     override val detail: StateFlow<SidecarHostDetail> get() = lifecycle.detail
 
-    override val sidecar: StateFlow<Sidecar?> = sidecarFlow.asStateFlow()
+    override val sidecar = appSession.sessionHandles { it.sidecar }
 
     override val teamSignInChanges: Flow<Unit> get() = teamSignIns.changes
 
@@ -237,13 +235,13 @@ class SdkSidecarHost @Inject constructor(
      * The Sidecar a search window holds open in the background, or null while
      * none does: SidecarSearchHost's alone, never a screen's.
      */
-    internal val windowSidecar: StateFlow<Sidecar?> = windowSidecarFlow.asStateFlow()
+    internal val windowSidecar = windowSession.sessionHandles { it.sidecar }
 
     /**
      * The Sidecar a vendor wake's window holds open in the background, or
      * null while none does: SidecarPushHost's alone, never a screen's.
      */
-    internal val wakeWindowSidecar: StateFlow<Sidecar?> = wakeWindowSidecarFlow.asStateFlow()
+    internal val wakeWindowSidecar = wakeWindowSession.sessionHandles { it.sidecar }
 
     /** The app's open Sidecar as the push token's target, or null while none is open. */
     internal val pushTarget: StateFlow<SidecarPushTarget?> = pushTargetFlow.asStateFlow()

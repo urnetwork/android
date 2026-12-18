@@ -35,17 +35,20 @@ import com.bringyour.network.ui.login.LoginViewModel
 import com.bringyour.network.ui.login.launchBittensorSignMessage
 import com.bringyour.network.ui.login.AUTH_JWT_TYPE_APPLE
 import com.bringyour.network.ui.login.AppleOAuthSession
+import com.bringyour.network.ui.login.SsoOAuthTake
 import com.bringyour.network.ui.login.SsoOAuthReturnRoute
 import com.bringyour.network.ui.login.ssoOAuthReturnRoute
-import com.bringyour.network.ui.login.MicrosoftSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInOutcome
+import com.bringyour.network.ui.login.BrowserSignInProvider
 import com.bringyour.network.ui.login.SSO_OAUTH_PURPOSE_LOGIN
-import com.bringyour.network.ui.login.finishMicrosoftSignIn
-import com.bringyour.network.ui.login.isMicrosoftOAuthReturn
-import com.bringyour.network.ui.login.microsoftSignInEmail
-import com.bringyour.network.ui.login.microsoftSignInReturnRoute
-import com.bringyour.network.ui.login.microsoftSignInStore
+import com.bringyour.network.ui.login.finishBrowserSignIn
+import com.bringyour.network.ui.login.browserSignInReturnProvider
+import com.bringyour.network.ui.login.browserSignInEmail
+import com.bringyour.network.ui.login.browserSignInNetworkName
+import com.bringyour.network.ui.login.browserSignInReturnRoute
+import com.bringyour.network.ui.login.browserSignInStore
 import com.bringyour.network.ui.settings.bittensorAddReturn
-import com.bringyour.network.ui.settings.forwardMicrosoftAddSignInReturn
+import com.bringyour.network.ui.settings.forwardBrowserAddSignInReturn
 import com.bringyour.network.ui.settings.forwardSsoAddSignInReturn
 import com.bringyour.network.ui.login.SsoProvider
 import com.bringyour.network.ui.login.SsoLoginOutcome
@@ -60,13 +63,17 @@ import com.bringyour.network.ui.login.ssoJwtPayload
 import com.bringyour.network.ui.login.requestBittensorChallenge
 import com.bringyour.network.ui.login.signInClientFailureMessage
 import com.bringyour.network.ui.login.signInErrorMessage
+import com.bringyour.network.ui.login.signInFailureMessage
+import com.bringyour.network.ui.login.signInUnknownOutcomeLine
+import com.bringyour.network.ui.login.signInRefusalLine
+import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
 import com.bringyour.network.ui.wallet.Top200Bindings
 import com.bringyour.network.ui.wallet.forwardTop200SignLink
+import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.sdk.AuthLoginArgs
-import com.bringyour.sdk.Sdk
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -114,6 +121,9 @@ class LoginActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
 
+        // the appearance setting's theme for the window, from the start
+        AppAppearance.apply(this)
+
         app = application as MainApplication
 
         // immutable shadow
@@ -154,6 +164,8 @@ class LoginActivity : AppCompatActivity() {
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
             intent?.data?.takeIf { firstCreation }?.let { u ->
+                // a Microsoft or X sign-in return, else null
+                val browserSignIn = browserSignInReturnProvider(u)
                 if (isAppleOAuthReturn(u)) {
                     if (app.device != null && ssoOAuthReturnRoute(
                             AppleOAuthSession.attempts(this),
@@ -184,20 +196,23 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "googleOAuthLogin")
                     googleOAuthLogin(u)
-                } else if (isMicrosoftOAuthReturn(u)) {
-                    if (app.device != null && microsoftSignInReturnRoute(
-                            microsoftSignInStore(this),
+                } else if (browserSignIn != null) {
+                    // Microsoft's and X's returns, the sdk's browser flow
+                    // (ur://oauth/microsoft, ur://oauth/x)
+                    if (app.device != null && browserSignInReturnRoute(
+                            browserSignIn,
+                            browserSignInStore(this, browserSignIn),
                             u.getQueryParameter("state"),
                         ) == SsoOAuthReturnRoute.ADD_SIGN_IN
                     ) {
                         // the add sign-in method sheet started this attempt: the sheet adds
-                        // the Microsoft account to the signed-in network; never a login
-                        Log.i(TAG, "forwardMicrosoftAddSignInReturn")
-                        forwardMicrosoftAddSignInReturn(this, u, MainActivity::class.java)
+                        // the account to the signed-in network; never a login
+                        Log.i(TAG, "forwardBrowserAddSignInReturn ${browserSignIn.authJwtType}")
+                        forwardBrowserAddSignInReturn(this, browserSignIn, u, MainActivity::class.java)
                         return
                     }
-                    Log.i(TAG, "microsoftOAuthLogin")
-                    microsoftOAuthLogin(u)
+                    Log.i(TAG, "browserOAuthLogin ${browserSignIn.authJwtType}")
+                    browserOAuthLogin(browserSignIn, u)
                 } else if (u.scheme == "ur" && u.host == "bittensor-sign-message") {
                     // a WalletConnect bridge return is judged by its waiting session
                     // (message, purpose, address, expiry); with none waiting it is a
@@ -262,6 +277,9 @@ class LoginActivity : AppCompatActivity() {
 
         // fixme use a custom view to show up/down statistics and hot linpath spark
 
+        // the theme again, now that the state the setting is read from is ready
+        AppAppearance.apply(this)
+
         setContent {
             URNetworkTheme {
                 LoginNavHost(
@@ -283,8 +301,18 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun navigateToMain() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+        ActivityStart.handOff(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
+    }
+
+    /**
+     * The system's refusal of a start of the main screen, logged: the
+     * starts below run once the startup has restored the device or a
+     * sign-in has ended, by when the user may have left (ActivityStart).
+     * This screen still finishes, and the next launch, which begins here,
+     * shows the main screen.
+     */
+    private fun mainScreenRefused(error: RuntimeException) {
+        Log.w(TAG, "[login]the system refused the main screen's start: $error")
     }
 
 
@@ -335,69 +363,83 @@ class LoginActivity : AppCompatActivity() {
                 if (err == null && loginJwt != null) {
 
                     app.dispatchLoginResult(request) {
+                        // the stored jwt, read from the local state's files on the
+                        // local state's own thread (AsyncLocalState.getByJwt): on the
+                        // main thread the read waited on the local state's auth lock,
+                        // which a write holds through its sync to disk. Decided on
+                        // back on the main thread while the login is still current,
+                        // as the account switch's parse is
+                        val decide: (String?) -> Unit = { storedByJwt ->
+                            app.dispatchLoginContinuation(request) {
+                                if (storedByJwt == loginJwt) {
+                                    // user already logged into this network
 
-                        if (app.asyncLocalState?.localState?.byJwt == loginJwt) {
-                            // user already logged into this network
-
-                            isLoadingAuthCode = false
-                            setLinksAndStartMain(
-                                targetUrl = targetUrl,
-                                defaultLocation = defaultLocation
-                            )
-
-                        } else if (!app.asyncLocalState?.localState?.byJwt.isNullOrEmpty() && app.asyncLocalState?.localState?.byJwt != loginJwt) {
-                            // user is logged in, but not to the account related to the auth code
-                            // prompt account switch
-
-                            if (localState != null) {
-                                localState.parseByJwt { jwt, success ->
-                                    app.dispatchLoginContinuation(request) {
-                                        if (success && jwt != null) {
-                                            targetLoginRequest = request
-                                            targetJwt = loginJwt
-                                            currentNetworkName = jwt.networkName
-                                            promptAccountSwitch = true
-                                            isLoadingAuthCode = false
-                                        } else {
-                                            Log.i(TAG, "authCodeLogin: local byJwt parse failed")
-                                            welcomeThenAuthClientAndFinish(
-                                                request = request,
-                                                byJwt = loginJwt,
-                                                callback = { error ->
-                                                    if (error != null) {
-                                                        Log.i(TAG, "authClientAndFinish error: $error")
-                                                    }
-                                                    isLoadingAuthCode = false
-                                                },
-                                            )
-                                        }
-                                    }
-                                }
-                            } else {
-                                Log.i(TAG, "authCodeLogin: local state missing")
-                                welcomeThenAuthClientAndFinish(
-                                    request = request,
-                                    byJwt = loginJwt,
-                                    callback = { error ->
-                                        if (error != null) {
-                                            Log.i(TAG, "authClientAndFinish error: $error")
-                                        }
-                                        isLoadingAuthCode = false
-                                    },
-                                )
-                            }
-
-                        } else {
-                            welcomeThenAuthClientAndFinish(
-                                request = request,
-                                byJwt = loginJwt,
-                                callback = { err ->
-                                    if (err != null) {
-                                        Log.i(TAG, "authClientAndFinish error: $err")
-                                    }
                                     isLoadingAuthCode = false
-                                },
-                            )
+                                    setLinksAndStartMain(
+                                        targetUrl = targetUrl,
+                                        defaultLocation = defaultLocation
+                                    )
+
+                                } else if (!storedByJwt.isNullOrEmpty() && storedByJwt != loginJwt) {
+                                    // user is logged in, but not to the account related to the auth code
+                                    // prompt account switch
+
+                                    if (localState != null) {
+                                        localState.parseByJwt { jwt, success ->
+                                            app.dispatchLoginContinuation(request) {
+                                                if (success && jwt != null) {
+                                                    targetLoginRequest = request
+                                                    targetJwt = loginJwt
+                                                    currentNetworkName = jwt.networkName
+                                                    promptAccountSwitch = true
+                                                    isLoadingAuthCode = false
+                                                } else {
+                                                    Log.i(TAG, "authCodeLogin: local byJwt parse failed")
+                                                    welcomeThenAuthClientAndFinish(
+                                                        request = request,
+                                                        byJwt = loginJwt,
+                                                        callback = { error ->
+                                                            if (error != null) {
+                                                                Log.i(TAG, "authClientAndFinish error: $error")
+                                                            }
+                                                            isLoadingAuthCode = false
+                                                        },
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        Log.i(TAG, "authCodeLogin: local state missing")
+                                        welcomeThenAuthClientAndFinish(
+                                            request = request,
+                                            byJwt = loginJwt,
+                                            callback = { error ->
+                                                if (error != null) {
+                                                    Log.i(TAG, "authClientAndFinish error: $error")
+                                                }
+                                                isLoadingAuthCode = false
+                                            },
+                                        )
+                                    }
+
+                                } else {
+                                    welcomeThenAuthClientAndFinish(
+                                        request = request,
+                                        byJwt = loginJwt,
+                                        callback = { err ->
+                                            if (err != null) {
+                                                Log.i(TAG, "authClientAndFinish error: $err")
+                                            }
+                                            isLoadingAuthCode = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        if (localState != null) {
+                            localState.getByJwt { storedByJwt, _ -> decide(storedByJwt) }
+                        } else {
+                            decide(null)
                         }
                     }
 
@@ -405,6 +447,8 @@ class LoginActivity : AppCompatActivity() {
                     // the session limit says what to do on the sign-in screen's
                     // error line; any other failure shows nothing here, as before
                     val sessionLimitMessage = signInErrorMessage(this@LoginActivity, result?.error?.code, null)
+                        // a code the sign-in may have used: ask for a new one (AND-10)
+                        ?: signInUnknownOutcomeLine(err, getString(R.string.auth_code_outcome_unknown))
                     app.dispatchLoginResult(request) {
                         isLoadingAuthCode = false
                         sessionLimitMessage?.let { loginViewModel.setLoginError(it) }
@@ -462,8 +506,7 @@ class LoginActivity : AppCompatActivity() {
             Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
-        startActivity(intent)
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     // handles the return from Sign in with Apple (LoginUtils.kt: Apple's web
@@ -479,16 +522,24 @@ class LoginActivity : AppCompatActivity() {
         val provider = AUTH_JWT_TYPE_APPLE
 
         // the attempt this round trip belongs to: a fresh state per launch, consumed
-        // here, so a stale or forged return cannot sign anyone in
-        val pending = AppleOAuthSession.take(this, state)
-        if (pending == null) {
-            Log.i(TAG, "appleOAuthLogin: no pending attempt for this state")
-            loginViewModel.setLoginError(getString(R.string.login_error))
-            return
+        // here, so a stale or forged return cannot sign anyone in. A return for
+        // another state (a stray or replayed one) is not this attempt's: it is
+        // ignored, and the attempt in flight keeps waiting for its own
+        val pending = when (val taken = AppleOAuthSession.take(this, state)) {
+            is SsoOAuthTake.Taken -> taken.pending
+            SsoOAuthTake.Expired -> {
+                Log.i(TAG, "appleOAuthLogin: the attempt expired")
+                loginViewModel.setLoginError(getString(R.string.login_error))
+                return
+            }
+            SsoOAuthTake.NotThisAttempt -> {
+                Log.i(TAG, "appleOAuthLogin: not this attempt's return; ignored")
+                return
+            }
         }
         if (error != null || authJwt.isNullOrEmpty()) {
             Log.i(TAG, "appleOAuthLogin: error: $error")
-            loginViewModel.setLoginError(error ?: getString(R.string.login_error))
+            loginViewModel.setLoginError(signInRefusalLine(error, getString(R.string.login_error)))
             return
         }
         // the token must carry the nonce this launch asked Apple for
@@ -534,10 +585,11 @@ class LoginActivity : AppCompatActivity() {
                     if (!app.isCurrentLoginRequest(request)) return@launch
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))
@@ -576,7 +628,8 @@ class LoginActivity : AppCompatActivity() {
         val provider = SsoProvider.GOOGLE
 
         // a fresh state per launch, consumed here, and the token must carry the
-        // nonce this launch asked for, so a stale or forged return signs no one in
+        // nonce this launch asked for, so a stale or forged return signs no one
+        // in; a return for another state leaves the attempt in flight waiting
         val outcome = ssoLoginOutcome(provider, GoogleOAuthSession.attempts(this), ssoOAuthReturn(uri)) { idToken ->
             ssoJwtPayload(idToken)?.optString("nonce")
         }
@@ -584,12 +637,13 @@ class LoginActivity : AppCompatActivity() {
             is SsoLoginOutcome.SignIn -> outcome.authJwt
             is SsoLoginOutcome.Failed -> {
                 Log.i(TAG, "googleOAuthLogin: error: ${outcome.error}")
-                loginViewModel.setLoginError(outcome.error ?: getString(R.string.login_error))
+                loginViewModel.setLoginError(signInRefusalLine(outcome.error, getString(R.string.login_error)))
                 return
             }
             SsoLoginOutcome.NoAttempt -> {
-                Log.i(TAG, "googleOAuthLogin: no pending attempt for this state")
-                loginViewModel.setLoginError(getString(R.string.login_error))
+                // not this attempt's return (a stray or replayed one): the attempt
+                // in flight keeps waiting for its own, and nothing is shown
+                Log.i(TAG, "googleOAuthLogin: not this attempt's return; ignored")
                 return
             }
         }
@@ -629,10 +683,11 @@ class LoginActivity : AppCompatActivity() {
                     if (!app.isCurrentLoginRequest(request)) return@launch
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))
@@ -662,33 +717,34 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    // handles the return from Sign in with Microsoft (LoginUtils.kt: the sdk's
-    // browser flow in a Custom Tab, through the api's /auth/microsoft/callback,
-    // which redirects here): ur://oauth/microsoft?state=<state>&id_token=<identity token>
-    // or ur://oauth/microsoft?state=<state>&error=<message>
-    private fun microsoftOAuthLogin(uri: Uri) {
+    // handles the return of the sdk's browser sign-in, Sign in with Microsoft
+    // or with X (LoginUtils.kt: in a Custom Tab, through the api's
+    // /auth/<provider>/callback, which redirects here):
+    // ur://oauth/<provider>?state=<state>&id_token=<identity token>
+    // or ur://oauth/<provider>?state=<state>&error=<message>
+    private fun browserOAuthLogin(provider: BrowserSignInProvider, uri: Uri) {
         val app = app ?: return
 
         // the sdk takes the return only for this login's attempt (its state, the
         // token's nonce and its age): a stray return leaves the attempt waiting
         // and shows nothing, nor does a cancel
-        val authJwt = when (val outcome = finishMicrosoftSignIn(microsoftSignInStore(this), uri.toString(), SSO_OAUTH_PURPOSE_LOGIN)) {
-            is MicrosoftSignInOutcome.SignIn -> outcome.idToken
-            is MicrosoftSignInOutcome.Failed -> {
-                loginViewModel.setLoginError(getString(outcome.messageRes))
+        val authJwt = when (val outcome = finishBrowserSignIn(provider, browserSignInStore(this, provider), uri.toString(), SSO_OAUTH_PURPOSE_LOGIN)) {
+            is BrowserSignInOutcome.SignIn -> outcome.idToken
+            is BrowserSignInOutcome.Failed -> {
+                loginViewModel.setLoginError(outcome.message ?: getString(outcome.messageRes))
                 return
             }
-            MicrosoftSignInOutcome.Ignored -> return
+            BrowserSignInOutcome.Ignored -> return
         }
-        val email = microsoftSignInEmail(authJwt)
-        val microsoftUserName = ssoJwtPayload(authJwt)?.optString("name") ?: ""
-        val provider = Sdk.AuthJwtTypeMicrosoft
+        val email = browserSignInEmail(authJwt)
+        val tokenUserName = ssoJwtPayload(authJwt)?.optString("name") ?: ""
+        val authJwtType = provider.authJwtType
 
         isLoadingAuthCode = true
 
         val args = AuthLoginArgs()
         args.authJwt = authJwt
-        args.authJwtType = provider
+        args.authJwtType = authJwtType
 
         val request = app.beginLoginRequest() ?: return
         request.api.authLogin(args) { result, err ->
@@ -716,10 +772,11 @@ class LoginActivity : AppCompatActivity() {
                     if (!app.isCurrentLoginRequest(request)) return@launch
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        // the server's words, else the generic line; the session limit's own
+                        loginViewModel.setLoginError(signInRefusalMessage(this@LoginActivity, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result == null) {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error))
@@ -731,15 +788,18 @@ class LoginActivity : AppCompatActivity() {
                         isLoadingAuthCode = false
                         loginViewModel.setLoginError(getString(R.string.login_error_auth_allowed, authAllowed.joinToString(",")))
                     } else {
-                        // a new user: continue into create network with the identity token
+                        // a new user: continue into create network with the identity
+                        // token; a new X account's network name starts with the api's
+                        // suggestion from the X handle
                         loginViewModel.setLoginError(null)
                         isLoadingAuthCode = false
                         jwtCreateNetworkParams = LoginCreateNetworkParams.LoginCreateAuthJwtParams(
                             authJwt = authJwt,
-                            authJwtType = provider,
-                            userName = (result.userName ?: "").ifEmpty { microsoftUserName },
+                            authJwtType = authJwtType,
+                            userName = (result.userName ?: "").ifEmpty { tokenUserName },
                             userAuth = email,
-                            referralCode = referralCode
+                            referralCode = referralCode,
+                            networkName = browserSignInNetworkName(provider, result.networkName),
                         )
                     }
                 }
@@ -823,10 +883,12 @@ class LoginActivity : AppCompatActivity() {
 
                     if (err != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(err.message)
+                        // a wallet sign-in whose outcome is unknown spent its challenge: sign again (AND-10)
+                        loginViewModel.setLoginError(signInUnknownOutcomeLine(err, getString(R.string.wallet_sign_in_outcome_unknown))
+                            ?: signInFailureMessage(this@LoginActivity, err, null, null, getString(R.string.login_error)))
                     } else if (resultError != null) {
                         isLoadingAuthCode = false
-                        loginViewModel.setLoginError(signInErrorMessage(this@LoginActivity, resultError.code, resultError.message))
+                        loginViewModel.setLoginError(signInFailureMessage(this@LoginActivity, null, resultError.code, resultError.message, getString(R.string.login_error)))
                     } else if (result?.walletAuth != null) {
                         loginViewModel.setLoginError(null)
                         val api = app.api
@@ -900,9 +962,7 @@ class LoginActivity : AppCompatActivity() {
 
         intent.putExtra("UPGRADE_SUBSCRIPTION_SUCCESS", true)
 
-        startActivity(intent)
-
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     private fun setLinksAndStartMain(
@@ -921,9 +981,7 @@ class LoginActivity : AppCompatActivity() {
             intent.putExtra("DEFAULT_LOCATION", defaultLocation)
         }
 
-        startActivity(intent)
-
-        finish()
+        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     /**
@@ -993,7 +1051,7 @@ class LoginActivity : AppCompatActivity() {
             defaultLocation = null
         }
 
-        startActivity(intent)
+        ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)
 
         if (Build.VERSION.SDK_INT >= 34) {
             overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)

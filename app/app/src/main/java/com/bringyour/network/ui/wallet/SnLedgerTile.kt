@@ -33,13 +33,14 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.connection_region.localizedCountryName
+import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.gravityCondensedFamily
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
 
@@ -112,7 +113,7 @@ fun SnLedgerTileBlock(
                             fontFamily = gravityCondensedFamily,
                             fontWeight = FontWeight(900),
                             fontSize = 40.sp,
-                            color = Color.White
+                            color = TextPrimary
                         )
                     )
                     // a total that is one account's under the floor says so, as its row would
@@ -147,7 +148,7 @@ fun SnLedgerTileBlock(
                             fontFamily = gravityCondensedFamily,
                             fontWeight = FontWeight(900),
                             fontSize = 40.sp,
-                            color = Color.White
+                            color = TextPrimary
                         )
                     )
                     if (account.underFloor) {
@@ -268,7 +269,7 @@ private fun LedgerSpinner() {
         CircularProgressIndicator(
             modifier = Modifier.size(16.dp),
             color = TextMuted,
-            trackColor = TextFaint,
+            trackColor = FaintMark,
             strokeWidth = 2.dp
         )
     }
@@ -294,6 +295,8 @@ fun SnLedgerClaimDialog(
     formatAlpha: (Long) -> String,
     shortSs58: (String) -> String,
     explorerTxUrl: (String) -> String,
+    // the TAO the gas top-up asks for the claims still to send (EarningsViewModel.claimGasTopUpTao)
+    gasTopUpTao: (Int) -> Double,
     // every pool of the latest read (snLedgerPools), which names the rows as the tile does
     pools: List<SnLedgerPool> = emptyList(),
     // the session's v1 claim is in flight: Claim waits for it, as the gas key sends one
@@ -330,10 +333,11 @@ fun SnLedgerClaimDialog(
                     claimHeld = claimHeld
                 )
                 is SnLedgerClaimDialogState.NeedsGas -> NeedsGasContent(
-                    state = ClaimDialogState.NeedsGas(state.gasKey, state.gasTao, state.totalRao),
+                    state = ClaimDialogState.NeedsGas(state.gasKey, state.gasTao, state.totalRao, state.pendingClaimCount),
                     onDismiss = onDismiss,
                     onRetry = onRetry,
-                    formatAlpha = formatAlpha
+                    formatAlpha = formatAlpha,
+                    gasTopUpTao = gasTopUpTao
                 )
                 is SnLedgerClaimDialogState.Sending -> LedgerProgressContent(
                     progress = state.progress,
@@ -395,7 +399,7 @@ private fun LedgerReadyContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
         }
@@ -419,7 +423,7 @@ private fun LedgerReadyContent(
         LedgerUnavailableRows(state.unavailablePools, inView)
 
         Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = TextFaint)
+        HorizontalDivider(color = FaintMark)
         Spacer(modifier = Modifier.height(12.dp))
 
         state.gasKey?.let { gasKey ->
@@ -519,7 +523,7 @@ private fun LedgerProgressContent(
                     fontFamily = gravityCondensedFamily,
                     fontWeight = FontWeight(900),
                     fontSize = 40.sp,
-                    color = Color.White
+                    color = TextPrimary
                 )
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -593,7 +597,7 @@ private fun LedgerProgressContent(
 
         confirmedRao?.let {
             Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = TextFaint)
+            HorizontalDivider(color = FaintMark)
             Spacer(modifier = Modifier.height(8.dp))
             LedgerAmountRow(stringResource(id = R.string.claim_confirmed), formatAlpha(it), valueColor = Green)
         }
@@ -667,7 +671,8 @@ private fun SnLedgerClaimDialogSendingPreview() {
                 onRetry = {},
                 formatAlpha = { EarningsFormat.alpha(it) },
                 shortSs58 = { com.bringyour.network.utils.Ss58.short(it) },
-                explorerTxUrl = { "" }
+                explorerTxUrl = { "" },
+                gasTopUpTao = { 0.04 }
             )
         }
     }

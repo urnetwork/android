@@ -176,14 +176,40 @@ class PlanViewModel @Inject constructor(
     // this flavor does not bill through Google Play: its plans always show (StorePaywallNotice is the Play build's)
     val storePaywall: String = com.bringyour.sdk.Sdk.StorePaywallSell
 
-    /** The yearly plan's free trial on Stripe, in days. */
-    val freeTrialDays: Int = com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS
+    /**
+     * The yearly plan's free trial on Stripe, in days: the server's, from GET
+     * /subscription/stripe/prices as the sdk reads it
+     * (Sdk.stripeYearlyTrialDays), the number Checkout and the payment sheet
+     * start the subscription with. 0 (no trial and no trial words) until the
+     * prices answer, and when they state none (owner 2026-12-08: "Fix now,
+     * through the SDK").
+     */
+    var freeTrialDays by mutableStateOf(0)
+        private set
+    private var freeTrialDaysLoading = false
+
+    /**
+     * Reads the trial from the server's prices while it is not known: at init,
+     * and each time a plan picker shows (SubscriptionOptions), so a read made
+     * before sign-in, or one that failed, is made again.
+     */
+    fun refreshFreeTrialDays() {
+        if (0 < freeTrialDays || freeTrialDaysLoading) return
+        val signedInApi = api ?: return
+        freeTrialDaysLoading = true
+        signedInApi.stripePrices("") { result, err ->
+            val days = com.bringyour.sdk.Sdk.stripeYearlyTrialDays(if (err == null) result else null).toInt()
+            viewModelScope.launch {
+                freeTrialDaysLoading = false
+                freeTrialDays = days
+            }
+        }
+    }
 
     /**
      * The free trial the plan surfaces promise with the yearly plan, in days,
      * the same call as the Play flavor's: Stripe starts every yearly
-     * subscription with the trial (the server's StripeSubscriptionTrialDays),
-     * whatever the offer.
+     * subscription with the server's trial, whatever the offer.
      */
     @Suppress("UNUSED_PARAMETER")
     fun yearlyTrialDays(preferTag: String?): Int = freeTrialDays
@@ -206,5 +232,6 @@ class PlanViewModel @Inject constructor(
 
     init {
         refreshNetworkId()
+        refreshFreeTrialDays()
     }
 }

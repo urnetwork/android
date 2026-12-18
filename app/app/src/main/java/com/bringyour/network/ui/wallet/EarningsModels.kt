@@ -7,6 +7,7 @@ import com.bringyour.network.ui.leaderboard.ProtocolMe
 import com.bringyour.network.ui.leaderboard.ProtocolNotMeasurableReason
 import com.bringyour.network.ui.leaderboard.ProtocolRow
 import com.bringyour.network.ui.leaderboard.ProtocolSnapshot
+import com.bringyour.network.ui.leaderboard.ProtocolTile
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
@@ -54,6 +55,10 @@ sealed class SnWalletDisconnectAnswer {
     object Disconnected : SnWalletDisconnectAnswer()
     // the server's refusal: an SnWalletDisconnectErrorCode*, or a newer code, with its message
     data class Refused(val code: String, val message: String) : SnWalletDisconnectAnswer()
+    // the call failed and nothing changed: its kind (Sdk.ApiErrorKind*) and the server's wait
+    data class Failed(val errorKind: String, val retryAfterMillis: Long = 0) : SnWalletDisconnectAnswer()
+    // the call may or may not have taken effect, and nothing could tell: its kind and the server's wait
+    data class OutcomeUnknown(val errorKind: String, val retryAfterMillis: Long = 0) : SnWalletDisconnectAnswer()
 }
 
 /** The SDK-generated EVM key that only ever pays gas. Fund it by sending TAO to the mirror. */
@@ -103,6 +108,14 @@ data class EpochClaim(
     val expiryBlock: Long,
     val txHash: String?,
 )
+
+/**
+ * The v1 claims total Earnings shows, the sdk's SnClaimsTotal as plain data:
+ * [known] once a claims read has answered, until then "-", never 0; a read
+ * out ([reading]) and a failed one keep the last answer's
+ * (claimsTotalReadStarted, claimsTotalAfterRead).
+ */
+data class ClaimsTotal(val known: Boolean = false, val claimableRao: Long = 0L, val reading: Boolean = false)
 
 data class ClaimsSnapshot(
     val claims: List<EpochClaim>,
@@ -265,7 +278,7 @@ interface EarningsProtocolSource {
 
     /** asks URnetwork to claim the coldkey's balance now (SnClaimNow) */
     suspend fun claimNow(coldkeySs58: String): SnClaimNowOutcome =
-        SnClaimNowOutcome.Failed(EarningsUnavailableException().message ?: "")
+        SnClaimNowOutcome.Failed(claimsReadFailureOf(null, EarningsUnavailableException().message ?: ""))
 
     /**
      * the capture the flag slots won and not claimed yet (SnCtfClient's
@@ -330,6 +343,34 @@ object EarningsFormat {
             else -> String.format(Locale.US, "%.4f", value)
         }
     }
+}
+
+/**
+ * The claim dialogs' gas, the sdk's rules (sdk sn_claim_gas.go; owner,
+ * 2026-12-08: "Hold only if one claim can't be paid"): whether a v1 or v2
+ * dialog shows the gas key's top-up and holds Claim, and the TAO the top-up
+ * asks for. An interface so the plain JVM tests, which cannot load the sdk,
+ * hand in their own answers.
+ */
+interface ClaimGasRules {
+    /**
+     * the top-up shows and Claim waits: a claim came back needs_gas, or the
+     * gas key's balance is known and pays for no claim; a balance that could
+     * not be read ([gasTao] null) never holds Claim
+     */
+    fun needsGas(claimNeededGas: Boolean, gasTao: Double?): Boolean
+
+    /** the TAO the top-up asks for: one claim's gas for each of [pendingClaimCount], at least one */
+    fun topUpTao(pendingClaimCount: Int): Double
+}
+
+/** The sdk's (Sdk.snClaimNeedsGas, Sdk.snClaimGasTopUpTao). */
+object SdkClaimGasRules : ClaimGasRules {
+    override fun needsGas(claimNeededGas: Boolean, gasTao: Double?): Boolean =
+        Sdk.snClaimNeedsGas(claimNeededGas, gasTao != null, gasTao ?: 0.0)
+
+    override fun topUpTao(pendingClaimCount: Int): Double =
+        Sdk.snClaimGasTopUpTao(pendingClaimCount.toLong())
 }
 
 /** No device (signed out): points-only, nothing protocol-side. */
@@ -680,6 +721,12 @@ class SampleProtocolSource(
                             score = 30.0 + day * 0.7,
                         )
                     },
+                ),
+                // what the sdk decides for it: prompted, binding closed, not close
+                tile = ProtocolTile(
+                    kind = Sdk.SnTopTileKindClaim,
+                    action = Sdk.SnTopTileActionClaimingSoon,
+                    closeToLine = false,
                 ),
             )
         )

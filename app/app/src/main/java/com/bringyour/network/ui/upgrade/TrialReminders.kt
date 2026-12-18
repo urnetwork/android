@@ -16,6 +16,7 @@ import com.bringyour.network.LocalNotificationScheduler
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.TAG
+import com.bringyour.network.privateOnLockScreen
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -264,6 +265,8 @@ internal class TrialReminderNotice(context: Context) : TrialReminderScheduling {
                 .setStyle(NotificationCompat.BigTextStyle().bigText(bodyWords))
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                // the lock screen shows "URnetwork" alone where the user hides sensitive content
+                .privateOnLockScreen(appContext, CHANNEL_ID)
                 .build()
             runCatching {
                 manager.notify(reminder.id, NOTIFICATION_ID, notification)
