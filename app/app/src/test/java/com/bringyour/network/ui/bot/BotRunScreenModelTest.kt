@@ -158,11 +158,13 @@ class BotRunScreenModelTest {
     // posted blocks run in order when the test says, as the main thread would
     private val posted = ArrayDeque<() -> Unit>()
 
+    private var firstPassNotices = 0
     private val model = BotRunScreenModel<FakeSidecar>(
         openController = { sidecar, listener -> FakeController(sidecar.owner, listener).also { opened += it } },
         decode = BotEvents::decode,
         post = { posted += it },
         settings = settings,
+        firstPass = { firstPassNotices++ },
     )
 
     private fun run() {
@@ -501,6 +503,50 @@ class BotRunScreenModelTest {
         progress = BotWorkProgress(BotWorkKind.Steps, done = 1, failed = 0, skipped = 0, open = 1, total = 2, fraction = 0.5),
         activity = BotWorkActivity(BotWorkBusy.Working, "running go test"),
     )
+
+    @Test
+    fun deliveryHintRequiresTheExactCheckedCardAndCurrentOwnerBeforeNotifyingOnce() {
+        openRun()
+        val hint = """{"type":"first_pass","agent":"$workAgent","run":"$workRun"}"""
+        val card = BotDeadlineJson.decode(workAgent, """{
+            "agent":"$workAgent","clock":{"run":"$workRun","revision":18,"first_ready":"2026-04-01T11:59:00Z"},
+            "fit":{},"at":"2026-04-01T12:00:00Z","results":[{"stage":"delivered","checks":"passed","notice":true}]
+        }""")
+        val result = card.results.single()
+        assertTrue(card.canNotify(workPair))
+        assertFalse(card.copy(ready = null).canNotify(workPair))
+        assertFalse(card.copy(reviewed = true).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(check = "failed"))).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(index = 1))).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(stage = "checked"))).canNotify(workPair))
+        controller.emit("""{"type":"first_pass","agent":"$workAgent","run":"$workRun","withheld":true}""")
+        run()
+        assertTrue(controller.cards.isEmpty())
+        controller.emit(hint)
+        run()
+        controller.cards.last()(BotRead.Ok(card.copy(results = listOf(result.copy(notice = false)))))
+        controller.emit(hint)
+        run()
+        controller.cards.last()(BotRead.Ok(card.copy(pair = BotWorkPair(workAgent, workAgent))))
+        run()
+        assertEquals(0, firstPassNotices)
+        controller.emit(hint)
+        run()
+        val stale = controller.cards.last()
+        model.setSidecar(null)
+        openRun(owner = "owner-2")
+        stale(BotRead.Ok(card))
+        run()
+        assertEquals(0, firstPassNotices)
+        controller.emit(hint)
+        controller.emit(hint)
+        run()
+        controller.cards.forEach { it(BotRead.Ok(card)) }
+        run()
+        controller.emit(hint)
+        run()
+        assertEquals(1, firstPassNotices)
+    }
 
     @Test
     fun changesUseTheFreshRevisionAndLateResultsCannotReopenAPreviousOwnersCard() {

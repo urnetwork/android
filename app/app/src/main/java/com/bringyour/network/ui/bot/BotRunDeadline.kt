@@ -81,8 +81,19 @@ internal data class BotDeadlineCard(
         val id: String = "",
         val state: String = "",
     )
-    data class Result(val index: Long, val stage: String, val check: String, val detail: String, val review: String)
+    data class Result(
+        val index: Long,
+        val stage: String,
+        val check: String,
+        val detail: String,
+        val review: String,
+        val notice: Boolean = false,
+    )
     data class Host(val id: String, val load: Double, val cores: Double, val used: Long, val total: Long, val volumes: List<Pair<Long, Long>>)
+
+    /** Only the authenticated card can release a content-free first-pass notice. */
+    fun canNotify(requested: BotWorkPair): Boolean = requested == pair && pair.valid() && !reviewed && ready != null &&
+        results.any { it.index == 0L && it.stage == "delivered" && it.check == "passed" && it.notice }
 
     val overdueMinutes: Long
         get() = if (phase == "Overdue" && due != null) {
@@ -145,7 +156,10 @@ internal object BotDeadlineJson {
             )
         }
         val results = objectValue.rows("results").map {
-            BotDeadlineCard.Result(it.number("index"), it.str("stage"), it.str("checks"), it.str("detail"), it.str("review"))
+            BotDeadlineCard.Result(
+                it.number("index"), it.str("stage"), it.str("checks"), it.str("detail"), it.str("review"),
+                it.flag("notice"),
+            )
         }
         val hosts = objectValue.rows("hosts").map { row ->
             val physical = row.number("physical")
