@@ -43,7 +43,8 @@ class AttachedRunFixtureTest {
 
     @Test
     fun fullDisclosureAndExplicitSessionSelectionPrecedeSend() {
-        val offer = HarnessOffer("id", "m", "b", "Test", "phone", "coding", now, busy = true,
+        val offer = HarnessOffer("id", "m", "b", "Test", "phone", "coding", now,
+            permission = "ask", effort = "normal", busy = true, closed = false,
             disclosure = HarnessDisclosure("harness:b", 1, "First line\nLast line"))
         val page = AttachPage(Any(), AttachedRuns(listOf(offer)), { true })
         compose.setContent { URNetworkTheme { AttachedRunCards(page, "m", now, false, { sent.add(it) }) } }

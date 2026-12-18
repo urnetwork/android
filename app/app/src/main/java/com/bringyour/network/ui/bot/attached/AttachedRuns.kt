@@ -14,6 +14,8 @@ internal data class HarnessDisclosure(
     val version: Long,
     val text: String,
     val acknowledged: Boolean = false,
+    val revision: Long = 0,
+    val locale: String = "",
 ) {
     override fun toString() = "HarnessDisclosure"
 }
@@ -27,12 +29,13 @@ internal data class HarnessOffer(
     val device: String,
     val session: String,
     @SerialName("updated_ms") val updated: Long,
+    val name: String = "",
     val project: String = "",
     val plan: String = "",
-    val permission: String = "",
-    val effort: String = "",
-    val busy: Boolean = false,
-    val closed: Boolean = false,
+    val permission: String,
+    val effort: String,
+    val busy: Boolean,
+    val closed: Boolean,
     @SerialName("when_busy") val whenBusy: String = "auto",
     val disclosure: HarnessDisclosure? = null,
 ) {
@@ -41,7 +44,7 @@ internal data class HarnessOffer(
     fun visible(now: Long) = updated > 0 && now - updated < DAY
 
     fun available(now: Long) = visible(now) && now - updated in 0 until OFFER_LIFETIME &&
-        !closed && listOf(id, model, binary, harness, device, session).all { it.isNotBlank() } &&
+        !closed && listOf(id, model, binary, harness, device, session, effort, permission).all { it.isNotBlank() } &&
         whenBusy in BUSY_CHOICES && disclosure != null && disclosure.id == "harness:$binary" &&
         disclosure.version > 0 && disclosure.text.isNotBlank()
 
@@ -96,7 +99,7 @@ internal data class AttachedRun(
     val canSwitch get() = active && switchTo in setOf("queue", "new_session")
     fun away(now: Long) = state == "queued" && !acknowledged && sent > 0 && now - sent >= 60_000
     fun question(now: Long) = prompt?.takeIf {
-        active && it.id.matches(PROMPT_ID) && it.personal && it.local && it.relayed &&
+        state == "waiting" && it.id.matches(PROMPT_ID) && it.personal && it.local && it.relayed &&
             it.text.isNotBlank() && it.deadline > now
     }
 
@@ -130,7 +133,9 @@ internal data class AttachedRuns(
     }
 
     fun needsYou(now: Long) = runs.filter { it.question(now) != null }.sortedBy { it.sent }
-    fun choices(model: String, now: Long) = offers.filter { it.model == model && it.visible(now) }
+    fun choices(model: String, now: Long) = offers.filter {
+        (model.isBlank() || it.name == model || it.model == model) && it.visible(now)
+    }
 
     companion object {
         fun read(offers: String, runs: String) = AttachedRuns(
@@ -188,13 +193,29 @@ internal sealed class AttachAction {
             is Steer -> {
                 current(run)
                 require(run.canSteer && text.isNotBlank())
-                buildJsonObject { put("run", run.id); put("text", text) }.toString()
+                buildJsonObject {
+                    put("run", run.id)
+                    put("text", text)
+                }.toString()
             }
             is Switch -> {
                 current(run)
                 require(run.canSwitch)
-                buildJsonObject { put("run", run.id); put("when_busy", run.switchTo) }.toString()
+                buildJsonObject {
+                    put("run", run.id)
+                    put("when_busy", run.switchTo)
+                }.toString()
             }
         }
     }
 }
+
+internal class AttachPage(
+    val owner: Any,
+    val rows: AttachedRuns,
+    val current: () -> Boolean,
+    val sent: String? = null,
+    val matches: List<String> = emptyList(),
+    val answered: Set<String> = emptySet(),
+    val failed: Boolean = false,
+)

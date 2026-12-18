@@ -21,16 +21,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal class AttachPage(
-    val owner: Any,
-    val rows: AttachedRuns,
-    val current: () -> Boolean,
-    val sent: String? = null,
-    val matches: List<String> = emptyList(),
-    val answered: Set<String> = emptySet(),
-    val failed: Boolean = false,
-)
-
 /** One serialized reader per visible, enrolled Sidecar. Callbacks only invalidate its snapshot. */
 @HiltViewModel
 internal class AttachedRunsViewModel @Inject constructor(

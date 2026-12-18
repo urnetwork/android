@@ -22,53 +22,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.BotDeadlineAction
-import com.bringyour.network.ui.bot.BotDeadlineCard
-import com.bringyour.network.ui.bot.BotRunDeadline
-import kotlinx.coroutines.delay
-
-@Composable
-internal fun AttachedSessions(
-    model: String,
-    deadline: BotDeadlineCard?,
-    changing: Boolean,
-    error: String?,
-    change: (BotDeadlineAction) -> Unit,
-    viewModel: AttachedRunsViewModel = hiltViewModel(),
-) {
-    LifecycleResumeEffect(viewModel) {
-        viewModel.visible(true)
-        onPauseOrDispose { viewModel.visible(false) }
-    }
-    if (viewModel.failed) {
-        TextButton(onClick = viewModel::refresh) { Text(stringResource(R.string.bot_sessions_list_failed)) }
-    }
-    val page = viewModel.page?.takeIf { it.current() } ?: return
-    key(page.owner, model) {
-        var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-        LaunchedEffect(page.owner) {
-            while (true) {
-                delay(1_000L)
-                now = System.currentTimeMillis()
-            }
-        }
-        AttachedRunCards(page, model, now, viewModel.pending, { viewModel.send(page, it) }) { run ->
-            if (deadline != null && deadline.pair.run == run.id) {
-                BotRunDeadline(deadline, changing, error, change)
-            }
-        }
-    }
-}
 
 @Composable
 internal fun AttachedRunCards(
@@ -80,7 +40,8 @@ internal fun AttachedRunCards(
     progress: @Composable (AttachedRun) -> Unit = {},
 ) {
     val rows = page.rows
-    val offers = rows.choices(model, now)
+    var allModels by remember(model) { mutableStateOf(false) }
+    val offers = rows.choices(if (allModels) "" else model, now)
     val needs = rows.needsYou(now).filterNot { it.prompt?.id in page.answered }
     val status = stringResource(when (rows.activity(now)) {
         HarnessActivity.WORKING -> R.string.bot_agent_status_working
@@ -112,7 +73,12 @@ internal fun AttachedRunCards(
                 if (selected != null) key(selected.id) {
                     RunReceipt(selected, now, pending, page.answered, send, progress)
                 }
-                SelectSession(offers, page, model, now, pending, send)
+                if (model.isNotBlank()) {
+                    TextButton(enabled = !pending, onClick = { allModels = !allModels }) {
+                        Text(if (allModels) model else stringResource(R.string.models_title))
+                    }
+                }
+                key(allModels) { SelectSession(offers, page, if (allModels) "" else model, now, pending, send) }
                 rows.runs.filterNot { it.id == selected?.id }.forEach { run ->
                     key(run.id) { RunReceipt(run, now, pending, page.answered, send, progress) }
                 }
@@ -133,10 +99,15 @@ private fun SelectSession(
 ) {
     var selected by remember(page.sent, page.matches) { mutableStateOf<HarnessOffer?>(null) }
     var task by remember(page.sent) { mutableStateOf("") }
-    val visible = choices.filter { page.matches.isEmpty() || it.id in page.matches }
+    var filter by remember(page.matches) { mutableStateOf(page.matches.isNotEmpty()) }
+    val visible = choices.filter { !filter || it.id in page.matches }
     val offer = selected?.takeIf { it in visible && it.available(now) }
-    Text(model, style = MaterialTheme.typography.titleMedium)
+    if (model.isNotBlank()) Text(model, style = MaterialTheme.typography.titleMedium)
+    if (filter) {
+        TextButton(onClick = { selected = null; filter = false }) { Text(stringResource(R.string.close)) }
+    }
     if (visible.none { it.available(now) }) {
+        if (model.startsWith("harness/")) Text(model.removePrefix("harness/").substringBefore('/'))
         Text(stringResource(R.string.attached_no_session))
     }
     visible.forEach { row ->
@@ -151,6 +122,7 @@ private fun SelectSession(
             enabled = !pending && row.available(now),
             label = {
                 Column(Modifier.padding(vertical = 6.dp)) {
+                    if (model.isBlank()) Text(row.model)
                     Text(summary(row.device, row.project, row.session))
                     Text(summary(row.harness, row.effort, status, row.permission, row.plan))
                 }
@@ -177,9 +149,10 @@ private fun SelectSession(
             }
         }
     }
+    Text(summary(notice.id, notice.version.toString(), notice.revision.takeIf { it > 0 }?.toString().orEmpty(), notice.locale),
+        style = MaterialTheme.typography.labelLarge)
+    Text(notice.text)
     if (!notice.acknowledged) {
-        Text(notice.id, style = MaterialTheme.typography.labelLarge)
-        Text(notice.text)
         Row {
             Checkbox(checked = reviewed, onCheckedChange = { reviewed = it }, enabled = !pending)
             Text(stringResource(R.string.bot_run_understand), modifier = Modifier.padding(top = 12.dp))
@@ -236,7 +209,10 @@ internal fun RunReceipt(
             val question = run.question(now)
             when {
                 !run.active -> {
-                    if (run.result.isNotBlank()) Text(run.result)
+                    if (run.result.isNotBlank()) {
+                        Text(stringResource(R.string.bot_run_untrusted_text), style = MaterialTheme.typography.labelLarge)
+                        Text(run.result)
+                    }
                     if (run.stopped.isNotBlank()) Text(run.stopped)
                     if (run.open.isNotEmpty()) Text(stringResource(R.string.attached_left_open))
                     run.open.forEach { Text(it) }
@@ -253,10 +229,10 @@ internal fun RunReceipt(
                         }
                     }
                 }
-                run.state == "waiting" -> Text(stringResource(
-                    if (run.prompt?.relayed == true) R.string.bot_run_request_elsewhere else R.string.attached_wait,
-                    run.device,
-                ))
+                run.prompt?.relayed == true && !run.prompt.local -> Text(stringResource(R.string.bot_run_request_elsewhere))
+                run.prompt?.relayed == true -> Text(stringResource(R.string.bot_work_waiting))
+                run.state == "waiting" || run.prompt != null ->
+                    Text(stringResource(R.string.attached_wait, run.prompt?.device?.ifBlank { run.device } ?: run.device))
             }
             if (run.canSteer) {
                 var text by remember(run.id) { mutableStateOf("") }

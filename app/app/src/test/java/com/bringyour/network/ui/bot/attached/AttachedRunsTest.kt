@@ -13,7 +13,7 @@ class AttachedRunsTest {
     private val now = 100_000_000L
     private val disclosure = HarnessDisclosure("harness:test", 2, "Read these terms.\nAll of them.")
     private val offer = HarnessOffer("offer", "small", "test", "Test", "laptop", "editing", now,
-        permission = "ask", busy = true, whenBusy = "queue", disclosure = disclosure)
+        permission = "ask", effort = "normal", busy = true, closed = false, whenBusy = "queue", disclosure = disclosure)
     private val prompt = HarnessPrompt("a".repeat(32), "Allow once?", true, true, true, "laptop", now + 1)
     private val run = AttachedRun("b".repeat(32), "laptop", "editing", "Test", "waiting", now - 60_000,
         prompt = prompt, stoppable = true, steer = "after_turn", switchTo = "new_session")
@@ -32,6 +32,16 @@ class AttachedRunsTest {
         assertEquals("Send \"quoted\"\ntext", start.getValue("task").jsonPrimitive.content)
         assertEquals("""{"id":"harness:test","version":2}""", start["disclosure"].toString())
         assertFalse(request.toString().contains("quoted"))
+    }
+
+    @Test
+    fun canonicalHarnessIdFindsTheModelWithoutMatchingADifferentVersion() {
+        val named = offer.copy(name = "harness/test/small-v2")
+        val rows = AttachedRuns(listOf(named))
+        assertEquals(listOf(named), rows.choices(named.name, now))
+        assertEquals(listOf(named), rows.choices(named.model, now))
+        assertTrue(rows.choices("harness/test/small", now).isEmpty())
+        assertNull(run.copy(state = "started").question(now))
     }
 
     @Test
