@@ -44,6 +44,32 @@ class ProgramReviewFixtureTest {
     private val review = """"review_id":"review","expires":"2027-01-01T00:00:00Z""""
     private val archive = """"program_id":"$program","agents":[{"name":"Writer"}],"history":false,"removed_count":2"""
     private val file = "content://fixture.example/reviewed.agentx"
+
+    @Test
+    fun theProgramsGoalOpensItsReportedStepsWithoutAuthorizingAnEdit() {
+        val detail = ProgramDetail.read(program, """{
+            "program":{"id":"$program","name":"Report","kind":"imported","trusted":true,
+                "agents_running":1,"agents_total":1,"favorite":false},
+            "runs":[{"run_id":"$runner","entry":"writer","running":true}],
+            "status":{"program":"$program","v":1,"run":"$runner","progress":{"kind":"steps","goal":"Review"}},
+            "work":{"goal":"Review","goal_revision":1,"revision":2,"steps":[
+                {"id":"one","title":"Inspect each page","state":"doing"}
+            ]}}""")
+        compose.setContent {
+            URNetworkTheme {
+                Column {
+                    ProgramEntryPlan(detail, ordinaryProgramStatus("Review"), runner) { error("unexpected session switch") }
+                }
+            }
+        }
+        compose.onNodeWithText("Inspect each page").assertDoesNotExist()
+        compose.onNodeWithTag(PROGRAM_ROW_STATUS_TAG).performClick()
+        compose.onNodeWithText("Reported by the program").assertExists()
+        compose.onNodeWithText("Inspect each page").assertExists()
+        compose.onNodeWithTag(PROGRAM_ROW_STATUS_TAG).performClick()
+        compose.onNodeWithText("Inspect each page").assertDoesNotExist()
+    }
+
     private val calls = mutableListOf<ProgramRequest>()
     private val actions = ProgramActions({ it() }, {}, {}, { now })
 

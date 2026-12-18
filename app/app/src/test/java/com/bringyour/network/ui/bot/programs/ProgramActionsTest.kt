@@ -19,6 +19,32 @@ class ProgramActionsTest {
         """{"all":[$row],"external":[{"name":"assistant","model":"local","running":true}]}""", true,
     )
     private val program = list.sections.single().rows.single()
+    private val snapshot = """{
+        "program":$row,"runs":[{"run_id":"$run","entry":"writer","running":true}],
+        "status":{"program":"$id","v":1,"run":"$run","progress":{"kind":"steps","goal":"Review"}},
+        "work":{"goal":"Review","goal_revision":2,"revision":3,"steps":[
+            {"id":"first","title":"Verify","state":"done"},
+            {"id":"second","title":"Review changes","state":"doing"}
+        ]}}"""
+
+    @Test
+    fun aPlanFromShowStaysWithItsSelectedRunGoalAndOwner() {
+        val active = ordinaryProgramStatus("Review")
+        val page = ProgramDetail.read(id, snapshot)
+        assertEquals(listOf("Verify", "Review changes"), page.reportedPlan(run, active)?.steps?.map { it.title })
+        assertNull(page.reportedPlan(other, active))
+        assertNull(page.reportedPlan(run, ordinaryProgramStatus("Changed")))
+        assertNull(page.reportedPlan(run, ProgramRowStatusInput.Unavailable))
+        for (bad in listOf(
+            snapshot.replace("\"second\"", "\"first\""),
+            snapshot.replace("\"steps\":[", "\"truncated\":true,\"steps\":["),
+            snapshot.replace("\"program\":\"$id\"", "\"program\":\"$other\""),
+            snapshot.replace("\"v\":1", "\"v\":2"),
+            snapshot.replace("\"goal_revision\":2,", ""),
+            snapshot.replace("Review changes", " "),
+        )) assertNull(ProgramDetail.read(id, bad).reportedPlan(run, active))
+    }
+
     private val page = ProgramDetail.read(
         id, """{"program":$row,"actions":["favorite","stop","run","export","share","trust"],
             "nodes":[{"name":"writer"},{"name":"reader"}],

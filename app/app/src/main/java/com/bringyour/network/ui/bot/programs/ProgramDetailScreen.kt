@@ -29,6 +29,11 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotRunDeadline
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
 import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.plan.BotWorkPlanLayout
+import com.bringyour.network.ui.bot.plan.BotWorkPlanStepList
+import com.bringyour.network.ui.bot.rememberBotWorkLabels
+import com.bringyour.network.ui.bot.rememberBotWorkPlanLabels
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.theme.TextOnBackground
 import java.time.Instant
 import java.time.ZoneId
@@ -150,7 +155,7 @@ private fun ProgramPageContent(
     val run = if (live == null) (page.status as? ProgramStatusRead.Known)?.report?.run else live.runId
     val row = live?.row ?: page.row
     ProgramTitle(row.name)
-    ProgramRowStatus(status, if (run == null) Modifier else Modifier.clickable { onRun(run, row.name) })
+    ProgramEntryPlan(page, status, run) { selected -> onRun(selected, row.name) }
     ProgramsQuiet(programsRowFacts(row, locale))
     val deadline = page.deadline
     if (deadline != null && deadline.pair.run == run) {
@@ -238,5 +243,30 @@ private fun ProgramPageContent(
         TextButton(onClick = { programs.select(selection, action) }) {
             Text(programActionTitle(action, page.row))
         }
+    }
+}
+
+/** A plan returned by Show carries no live Harness subscription or editing authority. */
+@Composable
+internal fun ProgramEntryPlan(
+    page: ProgramDetail,
+    status: ProgramRowStatusInput,
+    run: String?,
+    openSession: (String) -> Unit,
+) {
+    val work = page.reportedPlan(run, status)
+    var expanded by remember(page, run, work) { mutableStateOf(false) }
+    val labels = rememberBotWorkPlanLabels(rememberBotWorkLabels())
+    val open = when {
+        run == null -> Modifier
+        work == null -> Modifier.clickable { openSession(run) }
+        else -> Modifier.clickable(onClickLabel = labels.work.openPlan) { expanded = !expanded }
+    }
+    ProgramRowStatus(status, open)
+    if (expanded && work != null) {
+        Text(labels.reported, style = MaterialTheme.typography.titleSmall)
+        BotWorkPlanStepList(
+            work.steps, !LocalWindowLayout.current.isMediumWidthOrWider, labels, BotWorkPlanLayout(),
+        )
     }
 }

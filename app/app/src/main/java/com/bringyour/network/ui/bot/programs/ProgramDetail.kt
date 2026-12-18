@@ -2,6 +2,8 @@ package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotDeadlineCard
+import com.bringyour.network.ui.bot.BotWorkReport
+import com.bringyour.network.ui.bot.BotWorkTierSettings
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.models.ModelPickerProgram
 import kotlinx.serialization.json.JsonArray
@@ -71,6 +73,7 @@ internal class ProgramDetail(
     val unavailable: Set<String>,
     val deadlineSeconds: Long?,
     val itemDeadlineSeconds: Long?,
+    private val work: BotWorkReport? = null,
 ) {
     var runners: List<ProgramRunner> = emptyList()
     var deadline: BotDeadlineCard? = null
@@ -78,7 +81,40 @@ internal class ProgramDetail(
     // Show lists only Run and Stop on a tagged device. No owner controls there.
     val owner get() = "favorite" in actions
 
+    /** Programs.Show reports a plan for its selected entry run only. */
+    fun reportedPlan(run: String?, current: ProgramRowStatusInput): BotWorkReport? {
+        val reported = work ?: return null
+        val selected = (status as? ProgramStatusRead.Known)?.report ?: return null
+        if (run == null || selected.run != run || selected.version != PROGRAM_STATUS_VERSION) return null
+        if (runs.singleOrNull { it.runId == run } == null || selected.progress?.goal != reported.goal) return null
+        val progress = when (current) {
+            is ProgramRowStatusInput.Active -> current.entryProgress
+            is ProgramRowStatusInput.BetweenRuns -> current.previousProgress
+            else -> null
+        }
+        val goal = when (progress) {
+            is ProgramRunProgress.Finite -> progress.goal
+            is ProgramRunProgress.OpenEnded -> progress.goal
+            else -> null
+        }
+        return reported.takeIf { it.goal == goal }
+    }
+
     companion object {
+        private fun report(page: JsonObject): BotWorkReport? {
+            val raw = page["work"] as? JsonObject ?: return null
+            return runCatching {
+                val work = SidecarJson.decodeFromJsonElement<BotWorkReport>(raw)
+                require(work.hasCompleteSteps() && work.goal.isNotBlank())
+                require(work.steps.size in 1..BotWorkTierSettings().maximumPlanSteps)
+                require(work.steps.distinctBy { it.id }.size == work.steps.size && work.steps.all { it.id.isNotBlank() })
+                work.copy(
+                    goal = botSanitize(work.goal),
+                    steps = work.steps.map { it.copy(title = it.title?.let(::botSanitize), note = it.note?.let(::botSanitize)) },
+                ).also { require(it.hasCompleteSteps() && it.goal.isNotBlank()) }
+            }.getOrNull()
+        }
+
         fun read(programId: String, json: String): ProgramDetail {
             val page = SidecarJson.parseToJsonElement(json) as JsonObject
             val row = ProgramsJson.row(page.getValue("program"))
@@ -145,7 +181,7 @@ internal class ProgramDetail(
                 row, page.words("description"), status?.let { ProgramStatusRead.Known(it) } ?: ProgramStatusRead.Unavailable,
                 nodes, edges, inputs, runs, page.strings("actions").toSet(), shares, schedule, problems,
                 pick, refinement, page.objects("unavailable").mapNotNull { it.exact("source") }.toSet(),
-                page.number("deadline_seconds"), page.number("item_deadline_seconds"),
+                page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
             )
         }
     }
