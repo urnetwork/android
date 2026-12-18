@@ -1,6 +1,10 @@
 package com.bringyour.network.ui.shell
 
 import java.io.File
+import com.bringyour.network.sidecar.SidecarAppGate
+import com.bringyour.network.sidecar.SidecarGateStore
+import com.bringyour.network.sidecar.SidecarSignIns
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -53,6 +57,25 @@ class ShellWiringTest {
         // the gate is the view model's, read from SidecarAppGate
         assertTrue(host.contains("val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()"))
         assertTrue(source("ui/MainNavViewModel.kt").contains("val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open"))
+    }
+
+    @Test
+    fun aReleaseBuildFollowsAvailabilityBetweenTheTwoTabSets() {
+        val gate = SidecarAppGate(false, object : SidecarGateStore {
+            override fun readDeveloperShell() = true
+            override fun writeDeveloperShell(open: Boolean) = Unit
+        })
+        val signIns = SidecarSignIns<Any>()
+        val device = Any()
+        signIns.set(device)
+        val binding = signIns.bind(device, { true }, { it })
+        assertEquals(TopLevelTabs.closed, TopLevelTabs.forGate(gate.open.value))
+        gate.refreshAvailability(binding) { _, answer -> answer(true) }
+        assertEquals(TopLevelTabs.open, TopLevelTabs.forGate(gate.open.value))
+        assertTrue(TopLevelTabs.titled(gate.open.value))
+        gate.refreshAvailability(binding) { _, answer -> answer(false) }
+        assertEquals(TopLevelTabs.closed, TopLevelTabs.forGate(gate.open.value))
+        assertFalse(TopLevelTabs.titled(gate.open.value))
     }
 
     @Test

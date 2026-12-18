@@ -26,40 +26,26 @@ class DeviceForwardingParts<K : Any>(
 )
 
 /**
- * Decides, for each device the app builds, whether it gets the parts forwarding
- * needs (ANDROID-UI.md L2b; §18.6's Setup; owner decision 197).
+ * Every VPN device gets the same store and directory, including when the
+ * five-tab shell is closed. Only an open app Sidecar can begin setup.
+ * The sdk's release switch controls forwarding, so a device can keep
+ * enforcing existing rules independently of the shell (QD-1720).
  *
- * The VPN component does the forwarding. The sidecar role only sets it up, on
- * the device the sidecar host hands it (SetForwardingDevice). The device keeps
- * forwarding's keys and state itself, so it must be built with a key store and
- * a state directory. While the sidecar gate is open it gets both. While the
- * gate is closed it gets neither, and is built as it was before forwarding.
- *
- * - The gate is read for each device. A device that is already running when the
- *   gate moves stays as it was built: the next start or sign-in follows the gate.
- * - Every device gets the same key store and directory, whichever network it is
- *   for. The sdk keeps each network's forwarding apart inside them.
- * - Making the parts can fail, and then [forNextDevice] throws. The caller must
- *   not build a device without them instead: that device would not restore the
- *   rules forwarding was enforcing.
+ * Providing the store and path creates no key or state file. If the parts
+ * cannot be made, creation fails to avoid losing previously configured rules.
  *
  * [K] is the sdk's SidecarForwardKeyStore in the app, and anything in a JVM
  * test. Touches nothing before [forNextDevice], since the application is
  * injected before the user unlocks (Direct Boot).
  */
 open class DeviceForwarding<K : Any>(
-    private val gateOpen: () -> Boolean,
     private val noBackupDirectory: () -> File,
     private val newKeyStore: () -> K,
 ) {
     // one for the process: the store orders the calls on its own files
     private val keyStore: K by lazy { newKeyStore() }
 
-    /** What the next device is built with, or null while the gate is closed. */
-    fun forNextDevice(): DeviceForwardingParts<K>? {
-        if (!gateOpen()) {
-            return null
-        }
+    fun forNextDevice(): DeviceForwardingParts<K> {
         return DeviceForwardingParts(
             keyStore = keyStore,
             stateDirectoryPath = File(noBackupDirectory(), FORWARD_STATE_DIRECTORY_NAME).absolutePath,
@@ -68,8 +54,7 @@ open class DeviceForwarding<K : Any>(
 }
 
 /**
- * [DeviceForwarding] on this phone: it follows the sidecar gate, and its key
- * store is [AndroidForwardKeyStore], over an AndroidKeyStore key and files of
+ * This phone's [AndroidForwardKeyStore] uses an AndroidKeyStore key and files of
  * its own. The store opens once the user has unlocked the phone since it
  * started. From then on it stays open behind a locked screen too, where the VPN
  * keeps running.
@@ -77,9 +62,7 @@ open class DeviceForwarding<K : Any>(
 @Singleton
 class AndroidDeviceForwarding @Inject constructor(
     @ApplicationContext context: Context,
-    gate: SidecarAppGate,
 ) : DeviceForwarding<SidecarForwardKeyStore>(
-    gateOpen = { gate.open.value },
     noBackupDirectory = { context.noBackupFilesDir },
     newKeyStore = {
         AndroidForwardKeyStore(

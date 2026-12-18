@@ -25,16 +25,9 @@ interface SidecarGateStore {
 }
 
 /**
- * The app's sidecar gate (question android-ui-plan-shell-gate, built to its
- * recommendation). Closed, the app is today's app exactly: four tabs,
- * Feedback as the Support tab, and no Sidecar created. Open, the five-tab
- * shell of DESIGN-UI.md (Connect, Burner, Bot, Support, Account).
- *
- * Off by default. Only the Developer screen's switch opens it, and only in a
- * build that allows the switch ([developerSwitchAllowed], BuildConfig.DEBUG):
- * a release build reads the switch as off whatever its stored position, so it
- * never opens there. The sdk's answer to whether this network may run a
- * sidecar (AN-2, not built) is the one way a release build will open it.
+ * The four-tab app stays closed to Sidecar until the sdk reports availability
+ * for this sign-in (AN-2). A debug build also lets the developer open the
+ * five-tab shell locally. Only the developer preference is persisted.
  *
  * The switch is read once, at the first read of [open] or [developerShell],
  * never at construction: the application is injected before credential
@@ -66,10 +59,49 @@ class SidecarAppGate(
         developerShellState.asStateFlow()
     }
 
+    private var available = false
+    private var owner: SidecarSignInBinding<*>? = null
+    private var pendingRead: Any? = null
+    private val openState by lazy { MutableStateFlow(developerShellState.value) }
+
     /** Whether the five-tab shell shows. */
-    val open: StateFlow<Boolean> by lazy {
-        // the developer switch is the only opener until AN-2's availability answer
-        developerShellState.asStateFlow()
+    val open: StateFlow<Boolean> by lazy { openState.asStateFlow() }
+
+    private fun publish() {
+        openState.value = available || developerShellState.value
+    }
+
+    /**
+     * The host calls this and delivers the sdk answer on the main thread.
+     * A refresh can keep the same sign-in's tabs in place while it runs.
+     * Drop the previous sign-in's answer before switching accounts, even
+     * when the new sign-in is for the same network.
+     */
+    internal fun <A : Any> refreshAvailability(
+        signIn: SidecarSignInBinding<A>?,
+        read: (A, (Boolean) -> Unit) -> Unit,
+    ) {
+        val request = Any()
+        pendingRead = request
+        if (available && owner?.current != true) {
+            available = false
+            publish()
+        }
+        owner = signIn
+
+        fun answer(allowed: Boolean) {
+            if (pendingRead !== request) return
+            pendingRead = null
+            available = allowed && signIn?.current == true
+            publish()
+        }
+
+        val api = runCatching { signIn?.api() }.getOrNull()
+        if (api == null) {
+            answer(false)
+            return
+        }
+        runCatching { read(api, ::answer) }.onFailure { answer(false) }
     }
 
     /**
@@ -85,6 +117,7 @@ class SidecarAppGate(
         }
         store.writeDeveloperShell(on)
         developerShellState.value = on
+        publish()
     }
 }
 

@@ -112,6 +112,21 @@ class AndroidForwardKeyStoreTest {
         directory.listFiles()?.filter { it.name.endsWith(SidecarSecretFiles.SEALED_SUFFIX) }.orEmpty()
 
     @Test
+    fun supplyingForwardingPartsCreatesNoKeyOrStateBeforeSetup() {
+        val forwarding = DeviceForwarding(
+            noBackupDirectory = { root },
+            newKeyStore = { AndroidForwardKeyStore(store()) },
+        )
+        repeat(2) {
+            val parts = forwarding.forNextDevice()
+            assertFalse(File(parts.stateDirectoryPath).exists())
+            assertFalse(forwardDirectory.exists())
+            assertEquals(0, forwardCipher.sealCount)
+            assertEquals(0, forwardCipher.openCount)
+        }
+    }
+
+    @Test
     fun theNumbersAreTheSdks() {
         // sdk device_sidecar_forward_keystore.go: SidecarKeyStore's and
         // SidecarSecret's numbers, one for one

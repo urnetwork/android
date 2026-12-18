@@ -138,9 +138,7 @@ internal fun enableDeviceAutoSave(
 class DeviceManager @Inject constructor(
     private val jwtManager: JwtManager,
     private val networkSpaceManagerProvider: NetworkSpaceManagerProvider,
-    // the parts forwarding needs, which each device is built with while the
-    // sidecar gate is open. A test's manager has none, and builds every device
-    // as it does with the gate closed
+    // Hilt provides this for every device. JVM fixtures can omit the Android store.
     private val deviceForwarding: AndroidDeviceForwarding? = null,
 ) {
 
@@ -668,10 +666,7 @@ class DeviceManager @Inject constructor(
         val creation = createDeviceWithStoredKey(
             storedKey = keyMaterial,
             create = { retainedKeyMaterial ->
-                // null while the sidecar gate is closed: the device is then
-                // built as it was before forwarding. Throws when the gate is
-                // open and the parts cannot be made: no device is built then,
-                // rather than one without them
+                // Fail creation if the phone cannot supply its forwarding parts.
                 val forwarding = deviceForwarding?.forNextDevice()
                 if (forwarding != null) {
                     createDeviceLocalWithForwarding(
@@ -889,16 +884,9 @@ class DeviceManager @Inject constructor(
     }
 
     /**
-     * The device the app builds while the sidecar gate is open. It is the same
-     * device as with the gate closed (the same memory target, no rpc, the
-     * stored identity where there is one), and it also holds the VPN
-     * component's forwarding key store and state directory (§18.6's Setup), so
-     * the sidecar role can set forwarding up on it.
-     *
-     * One difference: no bound call makes settings for a memory target, as
-     * newDeviceLocalWithMemoryTarget does inside the sdk. The target is set on
-     * the Android defaults, and the sdk sizes the device from it as it builds
-     * one, but its provider client keeps three smaller limits (AN-34).
+     * Every phone device carries the VPN component's forwarding store and
+     * directory (§18.6). Build the sdk's settings from the selected target
+     * so the provider's queues and peer limits use that target too (AN-34).
      *
      * The sdk's own switch for forwarding (EnableBridge) stays off, its
      * default. Until a release turns it on, the sdk forwards nothing and uses
@@ -913,8 +901,7 @@ class DeviceManager @Inject constructor(
         retainedKeyMaterial: DeviceLocalKeyMaterial?,
         forwarding: DeviceForwardingParts<SidecarForwardKeyStore>,
     ): DeviceLocal? {
-        val settings = Sdk.defaultDeviceLocalSettings().apply {
-            memoryTargetByteCount = DEVICE_MEMORY_TARGET_BYTE_COUNT
+        val settings = Sdk.defaultDeviceLocalSettingsWithMemoryTarget(DEVICE_MEMORY_TARGET_BYTE_COUNT).apply {
             enableRpc = false
             keyMaterial = retainedKeyMaterial
             forwardStateDir = forwarding.stateDirectoryPath
