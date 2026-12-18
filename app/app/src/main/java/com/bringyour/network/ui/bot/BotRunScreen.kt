@@ -183,6 +183,7 @@ internal fun BotRunContent(
     // T23's cards, a plan's limit each, where given
     limits: PlanLimitUi = PlanLimitUi(),
     limitActions: PlanLimitActions? = null,
+    openThreadWork: ((BotWorkPair, String) -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -213,7 +214,11 @@ internal fun BotRunContent(
         }
         ui.terminal.result?.let { check ->
             Column(Modifier.heightIn(max = 184.dp).verticalScroll(rememberScrollState())) {
-                RunCheckCard(check, retry = openModels)
+                val owner = ui.terminal.resultOwner?.takeIf { it == ui.planOpens && it.agent == ui.sessionAgent }
+                val preview: ((String) -> Unit)? = if (owner != null && openThreadWork != null) {
+                    { id -> openThreadWork(owner, id) }
+                } else null
+                RunCheckCard(check, retry = { actions.command(BotSlash.Model("")) }, openThreadWork = preview)
             }
         }
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }

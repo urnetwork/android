@@ -143,6 +143,7 @@ internal data class BotTerminal(
     val work: BotWorkCursor? = null,
     val pickWarningShown: Boolean = false,
     val result: RunCheck? = null,
+    val resultOwner: BotWorkPair? = null,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -155,13 +156,13 @@ internal data class BotTerminal(
     /** The terminal after [event]. */
     fun apply(event: BotEvent, settings: BotRunSettings): BotTerminal = when (event) {
         is BotEvent.AgentStart -> if (pickWarningShown || event.pickWarning.isBlank()) {
-            copy(running = true, result = null)
+            copy(running = true, result = null, resultOwner = null)
         } else {
-            copy(running = true, pickWarningShown = true, result = null).add(settings) {
+            copy(running = true, pickWarningShown = true, result = null, resultOwner = null).add(settings) {
                 BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
             }
         }
-        is BotEvent.Problems -> event.issues.fold(finishWriting().copy(result = event.result)) { terminal, problem ->
+        is BotEvent.Problems -> event.issues.fold(finishWriting().copy(result = event.result, resultOwner = null)) { terminal, problem ->
             val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
             terminal.add(settings) {
                 BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))

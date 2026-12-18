@@ -9,13 +9,11 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.BotDeadlineJson
 import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.network.ui.bot.models.ModelTask
 import com.bringyour.network.ui.bot.models.PickerListing
-import com.bringyour.network.ui.bot.models.PickerRow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -24,49 +22,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-internal data class AmplifierScope(
-    val agent: String = "",
-    val worker: String = "",
-    val task: String = "",
-    val memoryOnly: Boolean = false,
-) {
-    override fun toString() = "AmplifierScope"
-}
-
-internal class AmplifierPage(
-    val scope: AmplifierScope,
-    val memory: MemoryPage?,
-    val mentors: MentorChoices?,
-    val listing: PickerListing?,
-    val deadline: BotDeadlineCard?,
-    val current: () -> Boolean,
-) {
-    val worker = listing?.singleModels()?.rows?.singleOrNull { it.id == scope.worker && it.enabled && it.signed }
-    val configured = mentors?.choice(scope.agent)?.takeUnless { it.isBlank() || it == "none" }
-    val recommended = worker?.let { it.pair(requireNotNull(listing)) }
-
-    fun candidate(name: String): PickerRow? = listing?.singleModels()?.rows?.singleOrNull {
-        it.id == name && it.signed && it.enabled && it.worker?.name != worker?.worker?.name
-    }
-
-    fun check(choice: MentorChoice) {
-        require(scope.agent == choice.agent && mentors != null)
-        if (choice.model == "none") {
-            require(!choice.acknowledge)
-            return
-        }
-        val selected = requireNotNull(candidate(choice.model))
-        val target = requireNotNull(selected.worker)
-        if (scope.agent.isEmpty()) {
-            require(!choice.acknowledge)
-        } else {
-            val label = requireNotNull(worker?.worker).label
-            require(label.isNotBlank() && target.label.isNotBlank())
-            require(choice.acknowledge == (label != target.label))
-        }
-    }
-}
 
 /** Settings reads memory without starting an agent. Mentors use the run's existing harness. */
 @HiltViewModel
@@ -138,10 +93,9 @@ internal class AmplifiersViewModel @Inject constructor(
                         return MemoryPage.read(prefs.memory())
                     }
                     fun mentors(): MentorChoices? {
-                        if (harness == null) return null
+                        if (target.memoryOnly) return null
                         guard()
-                        check(harnesses.harnessOf(sidecar) === harness)
-                        return SidecarJson.decodeFromString(harness.mentors())
+                        return SidecarJson.decodeFromString<MentorChoices>(prefs.mentors())
                     }
                     fun picker(): PickerListing? {
                         if (target.memoryOnly) return null
@@ -162,8 +116,8 @@ internal class AmplifiersViewModel @Inject constructor(
                             shown.check(choice)
                             check(mentors() == shown.mentors && picker() == shown.listing)
                             guard()
-                            check(shown.current() && harnesses.harnessOf(sidecar) === harness)
-                            requireNotNull(harness).setMentor(choice.agent, choice.model, choice.acknowledge, true)
+                            check(shown.current())
+                            prefs.setMentor(choice.agent, choice.model, choice.acknowledge, true)
                         }
                     }
                     val deadline = runCatching {

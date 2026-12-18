@@ -863,7 +863,13 @@ internal class BotRunScreenModel<S : Any>(
                 event is BotEvent.WorkUpdate || event is BotEvent.Settled)) {
             refreshDeadline()
         }
-        terminals[agent] = terminalOf(agent).apply(event, settings)
+        val next = terminalOf(agent).apply(event, settings)
+        terminals[agent] = if (event is BotEvent.Problems && event.result != null) {
+            val pair = workSource?.pair?.takeIf {
+                it.valid() && it.agent == event.agent && it.agent == session && it == workPair
+            }
+            next.copy(resultOwner = pair)
+        } else next
         boundTerminals()
         when (event) {
             is BotEvent.ApprovalPending -> read(Read.APPROVALS)
@@ -1073,7 +1079,8 @@ internal class BotRunScreenModel<S : Any>(
                     harnessSettings = it.harnessSettings,
                 )
             },
-            terminal = terminal,
+            terminal = terminal.takeIf { it.resultOwner == null || it.resultOwner == workSource?.pair }
+                ?: terminal.copy(result = null, resultOwner = null),
             sending = sending,
             sheet = sheet,
             notice = notice,

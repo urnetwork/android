@@ -155,3 +155,46 @@ internal data class RunCheck(
         }
     }
 }
+
+internal data class AmplifierScope(
+    val agent: String = "",
+    val worker: String = "",
+    val task: String = "",
+    val memoryOnly: Boolean = false,
+) {
+    override fun toString() = "AmplifierScope"
+}
+
+internal class AmplifierPage(
+    val scope: AmplifierScope,
+    val memory: MemoryPage?,
+    val mentors: MentorChoices?,
+    val listing: PickerListing?,
+    val deadline: BotDeadlineCard?,
+    val current: () -> Boolean,
+) {
+    val worker = listing?.singleModels()?.rows?.singleOrNull { it.id == scope.worker && it.enabled && it.signed }
+    val configured = mentors?.choice(scope.agent)?.takeUnless { it.isBlank() || it == "none" }
+    val recommended = worker?.let { it.pair(requireNotNull(listing)) }
+
+    fun candidate(name: String): PickerRow? = listing?.singleModels()?.rows?.singleOrNull {
+        it.id == name && it.signed && it.enabled && it.worker?.name != worker?.worker?.name
+    }
+
+    fun check(choice: MentorChoice) {
+        require(scope.agent == choice.agent && mentors != null)
+        if (choice.model == "none") {
+            require(!choice.acknowledge)
+            return
+        }
+        val selected = requireNotNull(candidate(choice.model))
+        val target = requireNotNull(selected.worker)
+        if (scope.agent.isEmpty()) {
+            require(!choice.acknowledge)
+        } else {
+            val label = requireNotNull(worker?.worker).label
+            require(label.isNotBlank() && target.label.isNotBlank())
+            require(choice.acknowledge == (label != target.label))
+        }
+    }
+}
