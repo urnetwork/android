@@ -183,7 +183,7 @@ class BurnerMailJsonTest {
     fun aMessagesOwnPartsAreRead() {
         val message = value(
             BurnerMailJson.message(
-                """{"ok":true,"read":{"id":"202611/4d010000-0000-0000-0000-000000000000","repo_id":"0b000000-0000-0000-0000-000000000000","address":"sam@net.example","address_kind":"id","time_millis":1794312000010,"from":"Dana <dana@sender.example>","subject":"Saturday plans","snippet":"","byte_count":0,"attachment_count":0,"seen":false,"flagged":false,"trash":false,"archived":false,"labels":[],"spam":false,"spam_score":0,"trust":"untrusted","tls_label":"validated","code":"482913","headers":[{"name":"Subject","value":"Saturday plans"}],"text":"Still on for the market?","attachments":null,"tls_statement":"Validated: a synthetic statement","reply_from":"sam@net.example"}}""",
+                """{"ok":true,"read":{"id":"202611/4d010000-0000-0000-0000-000000000000","repo_id":"0b000000-0000-0000-0000-000000000000","address":"sam@net.example","address_kind":"id","time_millis":1794312000010,"from":"Dana <dana@sender.example>","subject":"Saturday plans","snippet":"","byte_count":0,"attachment_count":0,"seen":false,"flagged":false,"trash":false,"archived":false,"labels":[],"spam":false,"spam_score":0,"trust":"untrusted","tls_label":"validated","code":"482913","headers":[{"name":"Subject","value":"Saturday plans"}],"text":"Still on for the market?","attachments":null,"tls_statement":"Validated: a synthetic statement","list_mail":true,"reply_from":"sam@net.example"}}""",
             ),
         )
         assertEquals(mail(one), message.mail)
@@ -192,6 +192,7 @@ class BurnerMailJsonTest {
         assertEquals(listOf<BurnerAttachment>(), message.attachments)
         assertEquals("Validated: a synthetic statement", message.labelStatement)
         assertEquals("sam@net.example", message.replyFrom)
+        assertTrue(message.listMail)
     }
 
     @Test
@@ -207,6 +208,7 @@ class BurnerMailJsonTest {
             message.attachments,
         )
         assertEquals("", message.replyFrom)
+        assertFalse(message.listMail)
         assertEquals(BurnerSpamReason.FILTER, message.mail.spamReason)
     }
 

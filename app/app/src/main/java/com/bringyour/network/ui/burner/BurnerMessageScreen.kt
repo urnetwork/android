@@ -81,6 +81,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.actions.CleanupDialog
+import com.bringyour.network.ui.burner.actions.CleanupStart
+import com.bringyour.network.ui.burner.actions.burnerMailVisit
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
@@ -130,6 +133,21 @@ internal fun BurnerMessageScreen(
         viewModel.show(id)
         onStopOrDispose { viewModel.hide() }
     }
+    val visit = burnerMailVisit()
+    val ui = viewModel.model.ui
+    val message = (ui.body as? BurnerMessageBody.Message)?.view
+    var available by remember(visit, id, message) { mutableStateOf(false) }
+    var action by remember(visit, id, message) { mutableStateOf<CleanupStart?>(null) }
+    androidx.compose.runtime.LaunchedEffect(visit, id, message, ui.open) {
+        available = false
+        if (visit != null && ui.open && message?.received == true) {
+            available = visit.book()?.addresses?.any { it.mine && it.address.equals(message.address, true) } == true
+        }
+    }
+    val request = action
+    if (visit != null && ui.open && available && request != null) {
+        CleanupDialog(visit, request, id, onClose = { action = null })
+    }
     BurnerMessageContent(
         ui = viewModel.model.ui,
         notice = if (besideList) null else viewModel.changes.ui.notice,
@@ -140,6 +158,9 @@ internal fun BurnerMessageScreen(
         reply = { open(BurnerRoute.Reply(id)) },
         forward = { open(BurnerRoute.Forward(id)) },
         openCategory = { label -> open(BurnerRoute.Category(label)) },
+        cleanup = if (available && ui.open && visit != null) {
+            { next -> if (visit.current() && action == null) action = next }
+        } else null,
     )
 }
 
@@ -165,6 +186,7 @@ internal fun BurnerMessageContent(
     reply: () -> Unit,
     forward: () -> Unit,
     openCategory: (label: String) -> Unit,
+    cleanup: ((CleanupStart) -> Unit)? = null,
 ) {
     val view = (ui.body as? BurnerMessageBody.Message)?.view
     val act: (BurnerMessageAct) -> Unit = { act ->
@@ -191,7 +213,7 @@ internal fun BurnerMessageContent(
                     BurnerNeighborButton(Icons.Filled.KeyboardArrowUp, R.string.burner_newer, ui.neighbors.newer, show)
                     BurnerNeighborButton(Icons.Filled.KeyboardArrowDown, R.string.burner_older, ui.neighbors.older, show)
                     if (view != null && ui.open) {
-                        BurnerMessageMenu(menu = view.menu, act = act)
+                        BurnerMessageMenu(menu = view.menu, act = act, cleanup = cleanup)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
@@ -234,6 +256,7 @@ internal fun BurnerMessageContent(
                     view = body.view,
                     settings = settings,
                     openCategory = openCategory,
+                    cleanup = cleanup,
                 )
             }
         }
@@ -251,7 +274,11 @@ private fun BurnerNeighborButton(icon: ImageVector, @StringRes wordId: Int, id: 
 }
 
 @Composable
-private fun BurnerMessageMenu(menu: List<BurnerMessageAct>, act: (BurnerMessageAct) -> Unit) {
+private fun BurnerMessageMenu(
+    menu: List<BurnerMessageAct>,
+    act: (BurnerMessageAct) -> Unit,
+    cleanup: ((CleanupStart) -> Unit)?,
+) {
     var shown by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { shown = true }) {
@@ -264,6 +291,15 @@ private fun BurnerMessageMenu(menu: List<BurnerMessageAct>, act: (BurnerMessageA
             // the light theme's floating hairline
             border = FloatingEdgeBorder,
         ) {
+            if (cleanup != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.burner_cleanup_sender)) },
+                    onClick = {
+                        shown = false
+                        cleanup(CleanupStart.Sender)
+                    },
+                )
+            }
             for (item in menu) {
                 DropdownMenuItem(
                     text = { Text(stringResource(id = burnerActWord(item))) },
@@ -358,6 +394,7 @@ private fun BurnerMessageLines(
     view: BurnerMessageView,
     settings: BurnerMailSettings,
     openCategory: (label: String) -> Unit,
+    cleanup: ((CleanupStart) -> Unit)?,
 ) {
     // the address the person tapped, which opens only if they say so
     var asked by remember { mutableStateOf<BurnerLink?>(null) }
@@ -377,6 +414,11 @@ private fun BurnerMessageLines(
             )
         }
         BurnerMessageFrom(view = view)
+        if (view.listMail && cleanup != null) {
+            TextButton(onClick = { cleanup(CleanupStart.Unsubscribe) }) {
+                Text(stringResource(R.string.burner_mail_tools_unsubscribe))
+            }
+        }
         if (view.category.isNotEmpty()) {
             BurnerCategoryTag(label = view.category, open = openCategory)
         }

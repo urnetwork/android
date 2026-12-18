@@ -75,6 +75,8 @@ internal data class BurnerMessageView(
     val bar: List<BurnerMessageAct>,
     // and in the menu
     val menu: List<BurnerMessageAct>,
+    val received: Boolean = false,
+    val listMail: Boolean = false,
 ) {
     override fun toString(): String = "BurnerMessageView"
 }
@@ -158,6 +160,8 @@ internal fun burnerMessageView(message: BurnerMessage, settings: BurnerMailSetti
         inTrash = mail.trash,
         bar = burnerMessageBar(mail, canReply = message.replyFrom.isNotEmpty()),
         menu = burnerMessageMenu(mail),
+        received = !mail.sent && mail.burnerLabel.isEmpty(),
+        listMail = message.listMail,
     )
 }
 

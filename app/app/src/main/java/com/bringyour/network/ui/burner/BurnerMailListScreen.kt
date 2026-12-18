@@ -62,6 +62,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.actions.CleanupEntryPoints
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.burner.tools.BurnerMailToolsOffer
@@ -229,6 +230,14 @@ internal fun BurnerMailListContent(
                 }
                 is BurnerMailBody.Mail -> {
                     BurnerMailPicker(ui = ui, actions = actions)
+                    val offer = mailToolsOffer
+                    if (ui.open && ui.folder == BurnerFolder.SPAM && offer != null &&
+                        ui.place is BurnerMailPlace.Inbox && offer.origin == ui.mailTools && mailToolsAction != null
+                    ) {
+                        CleanupEntryPoints(ui.place, offer.origin.target.memberId, spam = true) {
+                            offer.enrollment.current && offer.origin == ui.mailTools
+                        }
+                    }
                     BurnerMailRows(
                         ui = ui,
                         list = body.list,

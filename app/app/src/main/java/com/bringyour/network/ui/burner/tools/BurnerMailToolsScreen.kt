@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.burner.actions.CleanupEntryPoints
 import com.bringyour.network.ui.burner.BurnerComingRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
@@ -80,6 +81,11 @@ internal fun BurnerMailToolsScreen(
             if (review != null && check != null) viewModel.openCalendars(review, check, openCalendars)
         }
         if (status == BurnerMailToolsStatus.Available) {
+            if (launch != null && check != null && review != null) {
+                CleanupEntryPoints(launch.target.place, launch.target.memberId, spam = false) {
+                    launch.current && review.allows(check)
+                }
+            }
             Column(
                 modifier = Modifier
                     .padding(top = 16.dp)
@@ -87,7 +93,11 @@ internal fun BurnerMailToolsScreen(
                     .clip(RoundedCornerShape(16.dp))
                     .background(MainTintedBackgroundBase),
             ) {
-                BurnerComingRow(titleId = R.string.burner_mail_tools_unsubscribe)
+                Text(
+                    stringResource(R.string.burner_cleanup_from_list),
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
                 HorizontalDivider()
                 BurnerComingRow(titleId = R.string.burner_spam_model)
                 HorizontalDivider()

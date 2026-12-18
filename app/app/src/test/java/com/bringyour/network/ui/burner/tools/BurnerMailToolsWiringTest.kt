@@ -13,7 +13,7 @@ class BurnerMailToolsWiringTest {
         .first { it.isFile }.readText()
 
     @Test
-    fun onlyTheReviewedInboxOrGroupShowsTheFourComingRows() {
+    fun onlyReviewedInboxesOfferCleanupAndThreeRemainingComingRows() {
         assertTrue(screen.contains("launch?.current != true -> BurnerMailToolsStatus.Unavailable"))
         assertTrue(screen.contains("check == null -> BurnerMailToolsStatus.Checking"))
         assertTrue(screen.contains(
@@ -24,12 +24,15 @@ class BurnerMailToolsWiringTest {
         val rows = Regex("""BurnerComingRow\(titleId = R\.string\.(\w+)\)""")
         assertEquals(
             listOf(
-                "burner_mail_tools_unsubscribe", "burner_spam_model",
+                "burner_spam_model",
                 "burner_mail_tools_auto_report", "burner_mail_tools_events",
             ),
             rows.findAll(available).map { it.groupValues[1] }.toList(),
         )
-        assertEquals(4, rows.findAll(screen).count())
+        assertEquals(3, rows.findAll(screen).count())
+        assertTrue(available.contains("CleanupEntryPoints(launch.target.place, launch.target.memberId, spam = false)"))
+        assertTrue(available.contains("launch.current && review.allows(check)"))
+        assertTrue(available.contains("R.string.burner_cleanup_from_list"))
         for (action in listOf(
             "clickable", "onClick", "Button", "Switch", "Checkbox", "toggleable", "openUri", "viewModel.",
         )) {
