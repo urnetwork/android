@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">در حال حاضر هیچ خروجی پساکوانتومی در %1$s وجود ندارد</string>
     <string name="post_quantum_no_exits_pick_location">انتخاب مکان دیگر</string>
     <string name="post_quantum_no_exits_turn_off">خاموش کردن رمزنگاری پساکوانتومی</string>
+    <string name="private_add_key">افزودن کلید تأیید</string>
+    <string name="private_add_key_confirm">برای تأیید درخواست‌ها با احراز هویت شما، کلیدی به این دستگاه اضافه شود؟</string>
     <string name="private_copies">نسخه‌ها و خروجی‌های قبلی ممکن است هنوز این مقدار را داشته باشند.</string>
     <string name="private_counts">%1$d مورد · %2$d اجرا · %3$d خروجی</string>
     <string name="private_dns_open_settings">باز کردن تنظیمات شبکه</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">پنهان کردن</string>
     <string name="private_redact_all">پنهان کردن همه</string>
     <string name="private_redacted">داده‌های پنهان‌شده</string>
+    <string name="private_repository">در نام یک فایل در %1$s هم آمده است. نام فایل تغییر نمی‌کند.</string>
+    <string name="private_rescan">در حال بررسی سابقهٔ قبلی در این دستگاه.</string>
     <string name="private_save">ذخیره در گاوصندوق من</string>
     <string name="private_saved">اسرار ذخیره‌شده</string>
     <string name="private_saved_at">ذخیره در %1$s</string>
     <string name="private_saved_check">این راز ذخیره‌شده برای این اجرا استفاده شود؟</string>
     <string name="private_sent">ممکن است گیرنده هنوز یک نسخه داشته باشد. این راز را تغییر دهید.</string>
     <string name="private_submit">ارسال</string>
+    <string name="private_team_pending">اعلان‌های تیم در انتظار هستند. هیچ اعلانی ارسال نشده است.</string>
     <string name="private_title">حریم خصوصی</string>
     <string name="private_use_run">استفاده برای این اجرا</string>
     <string name="private_used_at">آخرین استفاده در %1$s</string>

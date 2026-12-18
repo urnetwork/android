@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s में अभी कोई पोस्ट-क्वांटम एग्ज़िट नहीं है</string>
     <string name="post_quantum_no_exits_pick_location">दूसरा स्थान चुनें</string>
     <string name="post_quantum_no_exits_turn_off">पोस्ट-क्वांटम एन्क्रिप्शन बंद करें</string>
+    <string name="private_add_key">स्वीकृति कुंजी जोड़ें</string>
+    <string name="private_add_key_confirm">अपनी पहचान की पुष्टि करके अनुरोध स्वीकार करने के लिए इस डिवाइस पर कुंजी जोड़ें?</string>
     <string name="private_copies">पुरानी कॉपियों और एक्सपोर्ट में यह मान अब भी हो सकता है।</string>
     <string name="private_counts">%1$d मिलान · %2$d रन · %3$d एक्सपोर्ट</string>
     <string name="private_dns_open_settings">नेटवर्क सेटिंग खोलें</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">छिपाएँ</string>
     <string name="private_redact_all">सभी छिपाएँ</string>
     <string name="private_redacted">छिपाई गई जानकारी</string>
+    <string name="private_repository">यह %1$s में एक फ़ाइल के नाम में भी है। नाम नहीं बदलेगा।</string>
+    <string name="private_rescan">इस डिवाइस पर पुराने इतिहास की जाँच हो रही है।</string>
     <string name="private_save">मेरी तिजोरी में सहेजें</string>
     <string name="private_saved">सहेजे गए गोपनीय डेटा</string>
     <string name="private_saved_at">%1$s को सहेजा गया</string>
     <string name="private_saved_check">इस रन में सहेजा गया गोपनीय डेटा इस्तेमाल करें?</string>
     <string name="private_sent">प्राप्तकर्ता के पास अब भी कॉपी हो सकती है। यह गोपनीय डेटा बदलें।</string>
     <string name="private_submit">सबमिट करें</string>
+    <string name="private_team_pending">टीम की सूचनाएँ लंबित हैं। अभी कोई सूचना नहीं भेजी गई है।</string>
     <string name="private_title">निजता</string>
     <string name="private_use_run">इस रन के लिए इस्तेमाल करें</string>
     <string name="private_used_at">पिछली बार %1$s को इस्तेमाल हुआ</string>

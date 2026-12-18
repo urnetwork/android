@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">Op dit moment geen post-quantumexits in %1$s</string>
     <string name="post_quantum_no_exits_pick_location">Andere locatie kiezen</string>
     <string name="post_quantum_no_exits_turn_off">Post-quantumversleuteling uitschakelen</string>
+    <string name="private_add_key">Goedkeuringssleutel toevoegen</string>
+    <string name="private_add_key_confirm">Een sleutel aan dit apparaat toevoegen om goedkeuringen te bevestigen door je identiteit te verifiëren?</string>
     <string name="private_copies">Eerdere kopieën en exports kunnen deze waarde nog bevatten.</string>
     <string name="private_counts">%1$d treffers · %2$d uitvoeringen · %3$d exports</string>
     <string name="private_dns_open_settings">Netwerkinstellingen openen</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Afschermen</string>
     <string name="private_redact_all">Alles afschermen</string>
     <string name="private_redacted">Afgeschermd</string>
+    <string name="private_repository">Komt ook voor in een bestandsnaam in %1$s. De naam blijft hetzelfde.</string>
+    <string name="private_rescan">Oudere geschiedenis op dit apparaat wordt gecontroleerd.</string>
     <string name="private_save">Opslaan in mijn kluis</string>
     <string name="private_saved">Opgeslagen geheimen</string>
     <string name="private_saved_at">Opgeslagen op %1$s</string>
     <string name="private_saved_check">Dit opgeslagen geheim voor deze uitvoering gebruiken?</string>
     <string name="private_sent">Een ontvanger heeft misschien nog een kopie. Vervang dit geheim.</string>
     <string name="private_submit">Verzenden</string>
+    <string name="private_team_pending">Teammeldingen staan in de wacht. Er is nog geen melding verstuurd.</string>
     <string name="private_title">Privacy</string>
     <string name="private_use_run">Voor deze uitvoering gebruiken</string>
     <string name="private_used_at">Laatst gebruikt op %1$s</string>

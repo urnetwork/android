@@ -2029,6 +2029,8 @@
     <string name="post_quantum_no_exits">No post-quantum exits in %1$s right now</string>
     <string name="post_quantum_no_exits_pick_location">Pick another location</string>
     <string name="post_quantum_no_exits_turn_off">Turn off post-quantum</string>
+    <string name="private_add_key">Add an approval key</string>
+    <string name="private_add_key_confirm">Add a key on this device to confirm approvals by verifying your identity?</string>
     <string name="private_copies">Earlier copies and exports may still contain this value.</string>
     <string name="private_counts">%1$d matches · %2$d runs · %3$d exports</string>
     <string name="private_dns_open_settings">Open network settings</string>
@@ -2051,12 +2053,15 @@
     <string name="private_redact">Redact</string>
     <string name="private_redact_all">Redact all</string>
     <string name="private_redacted">Redacted</string>
+    <string name="private_repository">Also in a file\'s name in %1$s. The name will stay the same.</string>
+    <string name="private_rescan">Checking older history on this device.</string>
     <string name="private_save">Save to my vault</string>
     <string name="private_saved">Saved secrets</string>
     <string name="private_saved_at">Saved %1$s</string>
     <string name="private_saved_check">Use this saved secret for this run?</string>
     <string name="private_sent">A recipient may still have a copy. Rotate this secret.</string>
     <string name="private_submit">Submit</string>
+    <string name="private_team_pending">Team notices are pending. No notice has been sent.</string>
     <string name="private_title">Privacy</string>
     <string name="private_use_run">Use for this run</string>
     <string name="private_used_at">Last used %1$s</string>

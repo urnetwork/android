@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s: сейчас нет постквантовых выходов</string>
     <string name="post_quantum_no_exits_pick_location">Выбрать другую локацию</string>
     <string name="post_quantum_no_exits_turn_off">Отключить постквантовое шифрование</string>
+    <string name="private_add_key">Добавить ключ подтверждения</string>
+    <string name="private_add_key_confirm">Добавить на это устройство ключ для подтверждения запросов после проверки вашей личности?</string>
     <string name="private_copies">Значение может остаться в старых копиях и экспортированных данных.</string>
     <string name="private_counts">Совпадений %1$d · запусков %2$d · экспортов %3$d</string>
     <string name="private_dns_open_settings">Открыть настройки сети</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Скрыть</string>
     <string name="private_redact_all">Скрыть всё</string>
     <string name="private_redacted">Скрытые данные</string>
+    <string name="private_repository">Также встречается в имени файла в %1$s. Имя не изменится.</string>
+    <string name="private_rescan">Проверяется история на этом устройстве.</string>
     <string name="private_save">Сохранить в хранилище</string>
     <string name="private_saved">Сохранённые секреты</string>
     <string name="private_saved_at">Сохранено %1$s</string>
     <string name="private_saved_check">Использовать сохранённый секрет при этом запуске?</string>
     <string name="private_sent">У получателя может остаться копия. Замените секрет.</string>
     <string name="private_submit">Отправить</string>
+    <string name="private_team_pending">Уведомления для команды ожидают отправки. Ни одно ещё не отправлено.</string>
     <string name="private_title">Конфиденциальность</string>
     <string name="private_use_run">Использовать при этом запуске</string>
     <string name="private_used_at">Последнее использование %1$s</string>

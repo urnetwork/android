@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">لا توجد مخارج ما بعد الكمومية في %1$s حاليًا</string>
     <string name="post_quantum_no_exits_pick_location">اختر موقعًا آخر</string>
     <string name="post_quantum_no_exits_turn_off">إيقاف التشفير ما بعد الكمومي</string>
+    <string name="private_add_key">إضافة مفتاح للموافقة</string>
+    <string name="private_add_key_confirm">هل تريد إضافة مفتاح على هذا الجهاز لتأكيد الموافقات عبر التحقق من هويتك؟</string>
     <string name="private_copies">قد تظل هذه القيمة في النسخ والملفات المصدَّرة سابقًا.</string>
     <string name="private_counts">عدد التطابقات %1$d · مرات التشغيل %2$d · عمليات التصدير %3$d</string>
     <string name="private_dns_open_settings">فتح إعدادات الشبكة</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">حجب</string>
     <string name="private_redact_all">حجب الكل</string>
     <string name="private_redacted">البيانات المحجوبة</string>
+    <string name="private_repository">يظهر أيضًا في اسم ملف في %1$s. سيبقى الاسم كما هو.</string>
+    <string name="private_rescan">جارٍ التحقق من السجل السابق على هذا الجهاز.</string>
     <string name="private_save">حفظ في خزانتي</string>
     <string name="private_saved">الأسرار المحفوظة</string>
     <string name="private_saved_at">حُفظ في %1$s</string>
     <string name="private_saved_check">هل تريد استخدام هذا السر المحفوظ في عملية التشغيل هذه؟</string>
     <string name="private_sent">قد يحتفظ المستلم بنسخة. غيّر هذا السر.</string>
     <string name="private_submit">إرسال</string>
+    <string name="private_team_pending">إشعارات الفريق معلقة ولم يُرسل أي منها.</string>
     <string name="private_title">الخصوصية</string>
     <string name="private_use_run">استخدام في عملية التشغيل هذه</string>
     <string name="private_used_at">آخر استخدام في %1$s</string>

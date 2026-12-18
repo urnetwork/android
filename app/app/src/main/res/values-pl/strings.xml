@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s: obecnie brak wyjść postkwantowych</string>
     <string name="post_quantum_no_exits_pick_location">Wybierz inną lokalizację</string>
     <string name="post_quantum_no_exits_turn_off">Wyłącz szyfrowanie postkwantowe</string>
+    <string name="private_add_key">Dodaj klucz zatwierdzania</string>
+    <string name="private_add_key_confirm">Dodać na tym urządzeniu klucz do zatwierdzania po zweryfikowaniu Twojej tożsamości?</string>
     <string name="private_copies">Wcześniejsze kopie i eksporty mogą nadal zawierać tę wartość.</string>
     <string name="private_counts">%1$d trafień · %2$d uruchomień · %3$d eksportów</string>
     <string name="private_dns_open_settings">Otwórz ustawienia sieci</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Ukryj</string>
     <string name="private_redact_all">Ukryj wszystko</string>
     <string name="private_redacted">Ukryte dane</string>
+    <string name="private_repository">Występuje też w nazwie pliku w %1$s. Nazwa pozostanie bez zmian.</string>
+    <string name="private_rescan">Trwa sprawdzanie starszej historii na tym urządzeniu.</string>
     <string name="private_save">Zapisz w moim sejfie</string>
     <string name="private_saved">Zapisane sekrety</string>
     <string name="private_saved_at">Zapisano %1$s</string>
     <string name="private_saved_check">Użyć tego zapisanego sekretu w tym uruchomieniu?</string>
     <string name="private_sent">Odbiorca może mieć kopię. Zmień ten sekret.</string>
     <string name="private_submit">Wyślij</string>
+    <string name="private_team_pending">Powiadomienia dla zespołu oczekują na wysłanie. Nie wysłano jeszcze żadnego.</string>
     <string name="private_title">Prywatność</string>
     <string name="private_use_run">Użyj w tym uruchomieniu</string>
     <string name="private_used_at">Ostatnio użyto %1$s</string>

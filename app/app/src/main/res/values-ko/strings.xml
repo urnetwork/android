@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">현재 %1$s에는 포스트 양자 출구가 없습니다</string>
     <string name="post_quantum_no_exits_pick_location">다른 위치 선택</string>
     <string name="post_quantum_no_exits_turn_off">포스트 양자 암호화 끄기</string>
+    <string name="private_add_key">승인 키 추가</string>
+    <string name="private_add_key_confirm">본인 확인을 거쳐 승인을 확정할 수 있도록 이 기기에 키를 추가할까요?</string>
     <string name="private_copies">이전 사본과 내보낸 데이터에 이 값이 남아 있을 수 있습니다.</string>
     <string name="private_counts">일치 %1$d곳 · 실행 %2$d회 · 내보내기 %3$d회</string>
     <string name="private_dns_open_settings">네트워크 설정 열기</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">가리기</string>
     <string name="private_redact_all">모두 가리기</string>
     <string name="private_redacted">가려진 정보</string>
+    <string name="private_repository">%1$s의 파일 이름에도 있습니다. 파일 이름은 변경되지 않습니다.</string>
+    <string name="private_rescan">이 기기에 있는 이전 기록을 확인하고 있습니다.</string>
     <string name="private_save">내 금고에 저장</string>
     <string name="private_saved">저장된 비밀 정보</string>
     <string name="private_saved_at">저장 시간 %1$s</string>
     <string name="private_saved_check">이번 실행에 저장된 비밀 정보를 사용할까요?</string>
     <string name="private_sent">수신자에게 사본이 있을 수 있습니다. 이 비밀 정보를 변경하세요.</string>
     <string name="private_submit">제출</string>
+    <string name="private_team_pending">팀 알림이 대기 중입니다. 아직 보낸 알림이 없습니다.</string>
     <string name="private_title">개인정보 보호</string>
     <string name="private_use_run">이번 실행에 사용</string>
     <string name="private_used_at">마지막 사용 %1$s</string>

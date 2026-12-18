@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s : aucune sortie post-quantique pour le moment</string>
     <string name="post_quantum_no_exits_pick_location">Choisir un autre emplacement</string>
     <string name="post_quantum_no_exits_turn_off">Désactiver le chiffrement post-quantique</string>
+    <string name="private_add_key">Ajouter une clé d’approbation</string>
+    <string name="private_add_key_confirm">Ajouter une clé sur cet appareil pour confirmer les approbations en vérifiant votre identité ?</string>
     <string name="private_copies">Les copies et exports antérieurs peuvent encore contenir cette valeur.</string>
     <string name="private_counts">%1$d occurrences · %2$d exécutions · %3$d exports</string>
     <string name="private_dns_open_settings">Ouvrir les paramètres réseau</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Masquer</string>
     <string name="private_redact_all">Tout masquer</string>
     <string name="private_redacted">Données masquées</string>
+    <string name="private_repository">Figure aussi dans le nom d’un fichier de %1$s. Ce nom restera inchangé.</string>
+    <string name="private_rescan">Vérification de l’historique antérieur sur cet appareil.</string>
     <string name="private_save">Enregistrer dans mon coffre</string>
     <string name="private_saved">Secrets enregistrés</string>
     <string name="private_saved_at">Enregistré le %1$s</string>
     <string name="private_saved_check">Utiliser ce secret enregistré pour cette exécution ?</string>
     <string name="private_sent">Un destinataire peut encore en avoir une copie. Renouvelez ce secret.</string>
     <string name="private_submit">Envoyer</string>
+    <string name="private_team_pending">Les avis à l’équipe sont en attente. Aucun avis n’a été envoyé.</string>
     <string name="private_title">Confidentialité</string>
     <string name="private_use_run">Utiliser pour cette exécution</string>
     <string name="private_used_at">Dernière utilisation le %1$s</string>

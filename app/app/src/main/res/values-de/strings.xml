@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s: zurzeit keine Post-Quanten-Exits</string>
     <string name="post_quantum_no_exits_pick_location">Anderen Standort wählen</string>
     <string name="post_quantum_no_exits_turn_off">Post-Quanten-Verschlüsselung ausschalten</string>
+    <string name="private_add_key">Schlüssel für Freigaben hinzufügen</string>
+    <string name="private_add_key_confirm">Einen Schlüssel auf diesem Gerät hinzufügen, um Freigaben nach Prüfung deiner Identität zu bestätigen?</string>
     <string name="private_copies">Frühere Kopien und Exporte können diesen Wert noch enthalten.</string>
     <string name="private_counts">%1$d Treffer · %2$d Läufe · %3$d Exporte</string>
     <string name="private_dns_open_settings">Netzwerkeinstellungen öffnen</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Schwärzen</string>
     <string name="private_redact_all">Alle schwärzen</string>
     <string name="private_redacted">Geschwärzt</string>
+    <string name="private_repository">Auch in einem Dateinamen in %1$s enthalten. Der Name bleibt unverändert.</string>
+    <string name="private_rescan">Ältere Einträge auf diesem Gerät werden geprüft.</string>
     <string name="private_save">In meinem Tresor speichern</string>
     <string name="private_saved">Gespeicherte Geheimnisse</string>
     <string name="private_saved_at">Gespeichert am %1$s</string>
     <string name="private_saved_check">Dieses gespeicherte Geheimnis für den Lauf verwenden?</string>
     <string name="private_sent">Empfänger haben möglicherweise noch eine Kopie. Ersetze dieses Geheimnis.</string>
     <string name="private_submit">Senden</string>
+    <string name="private_team_pending">Teamhinweise stehen noch aus. Es wurde keiner gesendet.</string>
     <string name="private_title">Datenschutz</string>
     <string name="private_use_run">Für diesen Lauf verwenden</string>
     <string name="private_used_at">Zuletzt verwendet am %1$s</string>

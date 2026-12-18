@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s: momentálně žádné postkvantové výstupy</string>
     <string name="post_quantum_no_exits_pick_location">Vybrat jiné umístění</string>
     <string name="post_quantum_no_exits_turn_off">Vypnout postkvantové šifrování</string>
+    <string name="private_add_key">Přidat klíč pro schvalování</string>
+    <string name="private_add_key_confirm">Přidat do tohoto zařízení klíč pro potvrzování souhlasu po ověření vaší totožnosti?</string>
     <string name="private_copies">Dřívější kopie a exporty mohou tuto hodnotu stále obsahovat.</string>
     <string name="private_counts">%1$d shod · %2$d spuštění · %3$d exportů</string>
     <string name="private_dns_open_settings">Otevřít nastavení sítě</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">Skrýt</string>
     <string name="private_redact_all">Skrýt vše</string>
     <string name="private_redacted">Skryté údaje</string>
+    <string name="private_repository">Je také v názvu souboru v úložišti %1$s. Název zůstane stejný.</string>
+    <string name="private_rescan">Probíhá kontrola starší historie na tomto zařízení.</string>
     <string name="private_save">Uložit do trezoru</string>
     <string name="private_saved">Uložené tajné údaje</string>
     <string name="private_saved_at">Uloženo %1$s</string>
     <string name="private_saved_check">Použít tento uložený tajný údaj pro toto spuštění?</string>
     <string name="private_sent">Příjemce může mít kopii. Změňte tento tajný údaj.</string>
     <string name="private_submit">Odeslat</string>
+    <string name="private_team_pending">Oznámení pro tým čekají na odeslání. Žádné nebylo odesláno.</string>
     <string name="private_title">Soukromí</string>
     <string name="private_use_run">Použít pro toto spuštění</string>
     <string name="private_used_at">Naposledy použito %1$s</string>

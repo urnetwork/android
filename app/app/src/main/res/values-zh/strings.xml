@@ -2010,6 +2010,8 @@
     <string name="post_quantum_no_exits">%1$s 目前没有后量子出口</string>
     <string name="post_quantum_no_exits_pick_location">选择其他位置</string>
     <string name="post_quantum_no_exits_turn_off">关闭后量子加密</string>
+    <string name="private_add_key">添加审批密钥</string>
+    <string name="private_add_key_confirm">要在此设备上添加密钥，以便通过身份验证确认审批吗？</string>
     <string name="private_copies">之前的副本和导出内容可能仍包含此值。</string>
     <string name="private_counts">匹配 %1$d 处 · 运行 %2$d 次 · 导出 %3$d 次</string>
     <string name="private_dns_open_settings">打开网络设置</string>
@@ -2032,12 +2034,15 @@
     <string name="private_redact">遮盖</string>
     <string name="private_redact_all">全部遮盖</string>
     <string name="private_redacted">已遮盖</string>
+    <string name="private_repository">也出现在 %1$s 中的文件名里。文件名将保持不变。</string>
+    <string name="private_rescan">正在检查此设备上的以往记录。</string>
     <string name="private_save">保存到我的保险库</string>
     <string name="private_saved">已保存的机密信息</string>
     <string name="private_saved_at">保存于 %1$s</string>
     <string name="private_saved_check">本次运行使用这条已保存的机密信息吗？</string>
     <string name="private_sent">接收方可能仍有副本。请更换此机密信息。</string>
     <string name="private_submit">提交</string>
+    <string name="private_team_pending">团队通知待发送。尚未发送任何通知。</string>
     <string name="private_title">隐私</string>
     <string name="private_use_run">本次运行使用</string>
     <string name="private_used_at">上次使用于 %1$s</string>
