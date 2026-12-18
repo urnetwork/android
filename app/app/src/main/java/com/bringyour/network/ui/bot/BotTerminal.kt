@@ -296,6 +296,7 @@ internal data class BotTerminal(
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
         is BotEvent.WorkUpdate -> changePlan(event, settings)
+        is BotEvent.CardChanged -> this
     }
 
     // a card for a report that follows the last one seen of the same run, the run's first report among them;
