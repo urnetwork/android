@@ -48,8 +48,9 @@ class BurnerRecordModelTest {
 
     @Test
     fun authoritativeProgressWindowIsBounded() {
-        assertEquals(30_000L, RECORD_REFRESH_MILLIS)
-        assertEquals(600_000L, RECORD_REFRESH_MILLIS * RECORD_REFRESH_COUNT)
+        val settings = BurnerRecordSettings.default()
+        assertEquals(30_000L, settings.refreshMillis)
+        assertEquals(600_000L, settings.refreshMillis * settings.refreshCount)
     }
 
     @Test
@@ -115,6 +116,7 @@ class BurnerRecordModelTest {
         assertEquals("""{"domain":"shop.example","groups":["delegate","mx"]}""", domainRequest(domain, selected))
         val consent = """{"ok":true,"domain":"shop.example","provider":"Example DNS","apply_url":"https://dns.example/v2/domainTemplates/providers/bringyour.com/services/mail/apply?domain=shop.example&groupId=delegate%2Cmx&sig=signed"}"""
         assertEquals("Example DNS", domainAnswer(domain, selected, consent)?.provider)
+        assertNull(domainAnswer(domain, selected, consent, BurnerRecordSettings.default().copy(providerNameMaxBytes = 1)))
         assertNull(domainAnswer(domain, MailDomainAction.Delegate, consent))
         assertNull(domainAnswer(domain, selected, consent.replace("groupId=", "groupId=mx&groupId=")))
         assertNull(domainAnswer(domain, selected, consent.replace("sig=", "%73ig=wrong&sig=")))

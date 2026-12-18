@@ -42,6 +42,7 @@ internal class BurnerMailVisit(
     private val signIn: SidecarSignInBinding<Api>,
     private val signedIn: () -> Boolean,
 ) {
+    val recordSettings = BurnerRecordSettings.default()
     val memberId get() = enrollment.expectedMemberId
     fun current() = signedIn() && enrollment.observationCurrent
 
@@ -94,7 +95,7 @@ internal class BurnerMailVisit(
         try {
             team.setApi(api)
             ready.trySend(Unit)
-            withTimeoutOrNull(10_000L) {
+            withTimeoutOrNull(recordSettings.proofWaitMillis) {
                 var result: Map<String, DomainProof>? = null
                 while (result == null && current()) {
                     ready.receive()

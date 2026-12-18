@@ -12,6 +12,23 @@ import kotlinx.serialization.json.Json
 import java.net.URI
 import java.net.URLDecoder
 
+/** The approved display limit and the server's authoritative observation cadence. */
+internal data class BurnerRecordSettings(
+    val providerNameMaxBytes: Int,
+    val proofWaitMillis: Long,
+    val refreshMillis: Long,
+    val refreshCount: Int,
+) {
+    companion object {
+        fun default() = BurnerRecordSettings(
+            providerNameMaxBytes = 80,
+            proofWaitMillis = 10_000L,
+            refreshMillis = 30_000L,
+            refreshCount = 20,
+        )
+    }
+}
+
 /** The app retains only the currently presented DNS facts. No key material is collected here. */
 @Serializable
 internal data class MailDnsRow(
@@ -114,12 +131,17 @@ internal data class MailDomainChange(
 private val domainAnswers = Json { ignoreUnknownKeys = true }
 
 /** Keep copy and provider consent separate. Both answers must refer to the exact verified domain. */
-internal fun domainAnswer(domain: String, action: MailDomainAction, text: String): MailDomainChange? = runCatching {
+internal fun domainAnswer(
+    domain: String,
+    action: MailDomainAction,
+    text: String,
+    settings: BurnerRecordSettings = BurnerRecordSettings.default(),
+): MailDomainChange? = runCatching {
     val result = domainAnswers.decodeFromString<MailDomainChange>(text)
     require(result.ok && result.domain == domain && domain.isNotBlank())
     val manage = action == MailDomainAction.Manage || action == MailDomainAction.Stop
     require(result.records.isNotEmpty() != result.applyUrl.isNotEmpty())
-    require(result.provider.length <= 80 && result.provider.none { it.isISOControl() })
+    require(result.provider.encodeToByteArray().size <= settings.providerNameMaxBytes && result.provider.none { it.isISOControl() })
     require(result.records.all {
         ("." + it.owner).endsWith("." + domain + ".") && it.type.isNotBlank() &&
             it.want.isNotBlank() && it.replacement.isEmpty()
@@ -214,14 +236,14 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
         if (action in setOf(MailDomainAction.DelegateDelivery, MailDomainAction.Delivery) && !zone.canIncludeMx) return null
         if (action == MailDomainAction.ManagedConsent) return null
         val text = visit.domain(domainRequest(zone.domain, action)) ?: return null
-        val result = domainAnswer(zone.domain, action, text) ?: return null
+        val result = domainAnswer(zone.domain, action, text, visit.recordSettings) ?: return null
         if (action != MailDomainAction.Manage) return result
 
         // First commit the explicit management choice and publish the backing policy.
         // The only next consent is its CNAME. The original copy instruction works without a provider.
         val consent = MailDomainAction.ManagedConsent
         val answer = visit.domain(domainRequest(zone.domain, consent)) ?: return result.takeIf { visit.current() }
-        return domainAnswer(zone.domain, consent, answer)?.takeIf { it.applyUrl.isNotEmpty() } ?: result
+        return domainAnswer(zone.domain, consent, answer, visit.recordSettings)?.takeIf { it.applyUrl.isNotEmpty() } ?: result
     }
 }
 

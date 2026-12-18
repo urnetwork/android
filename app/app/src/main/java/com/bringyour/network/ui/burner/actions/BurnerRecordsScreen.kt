@@ -147,9 +147,6 @@ private sealed interface RecordPage {
 }
 
 /** Check now starts the server's own authoritative checks. Progress reads stop at ten minutes or on exit. */
-internal const val RECORD_REFRESH_MILLIS = 30_000L
-internal const val RECORD_REFRESH_COUNT = 20
-
 @Composable
 private fun RecordsDialog(
     visit: BurnerMailVisit,
@@ -223,8 +220,8 @@ private fun RecordsDialog(
     LaunchedEffect(source) { open() }
     LaunchedEffect(poll, screen, source) {
         if (!poll) return@LaunchedEffect
-        repeat(RECORD_REFRESH_COUNT) {
-            delay(RECORD_REFRESH_MILLIS)
+        repeat(visit.recordSettings.refreshCount) {
+            delay(visit.recordSettings.refreshMillis)
             if (!poll || !visit.current()) return@LaunchedEffect
             val latest = source.read()
             if (!poll || !visit.current()) return@LaunchedEffect
