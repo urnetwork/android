@@ -230,6 +230,13 @@ private fun ProgramsRowCard(row: ProgramsUiRow, zone: ZoneId) {
                 )
             }
         }
+        if (program.problemCount > 0) {
+            Text(
+                stringResource(id = R.string.programs_open_problems) + " · " + program.problemCount,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextOnBackground,
+            )
+        }
         Text(programsRowFacts(program, locale), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         programsScheduleWords(program, locale, zone)?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = TextMuted)

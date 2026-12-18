@@ -31,6 +31,13 @@ internal sealed interface BotEvent {
 
     data class AgentStart(override val agent: String, val pickWarning: String = "") : BotEvent
 
+    data class Problem(val title: String, val untrusted: Boolean)
+
+    data class Problems(
+        override val agent: String,
+        val issues: List<Problem>,
+    ) : BotEvent
+
     // the run settled: stopped, aborted, or failed with the message
     data class Settled(
         override val agent: String,
@@ -209,7 +216,17 @@ internal object BotEvents {
         val event = runCatching { SidecarJson.parseToJsonElement(json) }.getOrNull() as? JsonObject ?: return null
         val agent = event.text("agent")
         return when (event.text("type")) {
-            "agent_start" -> BotEvent.AgentStart(agent, botSanitize(event.text("pick_warning")))
+            "agent_start" -> BotEvent.AgentStart(agent, event.text("pick_warning"))
+            "agent_end" -> {
+                val issues = (event["leftOpen"] as? JsonArray).orEmpty().mapNotNull { item ->
+                    val thread = item as? JsonObject ?: return@mapNotNull null
+                    if (thread.text("kind") != "problem") return@mapNotNull null
+                    val title = thread.text("title").trim()
+                    if (title.isEmpty()) return@mapNotNull null
+                    BotEvent.Problem(title, thread.flag("untrusted"))
+                }
+                if (issues.isEmpty()) null else BotEvent.Problems(agent, issues)
+            }
             "agent_settled" -> BotEvent.Settled(
                 agent = agent,
                 aborted = event.flag("aborted"),
@@ -242,8 +259,9 @@ internal object BotEvents {
             "tool_execution_start" -> BotEvent.ToolStart(
                 agent = agent,
                 callId = event.text("toolCallId"),
-                toolName = event.text("toolName"),
-                args = event.obj("args")?.let(::flatArgs) ?: mapOf(),
+                toolName = event.cardTool(),
+                // A command can carry the entire contents of a write. Never repeat that line on its card.
+                args = if (event.text("toolName") == "ur") emptyMap() else event.obj("args")?.let(::flatArgs).orEmpty(),
             )
             "tool_execution_update" -> BotEvent.ToolUpdate(
                 agent = agent,
@@ -256,7 +274,7 @@ internal object BotEvents {
                 BotEvent.ToolEnd(
                     agent = agent,
                     callId = event.text("toolCallId"),
-                    toolName = event.text("toolName"),
+                    toolName = event.cardTool(),
                     output = result?.let { contentText(it["content"], "text") }.orEmpty(),
                     isError = event.flag("isError"),
                     durationMs = event.number("durationMs") ?: -1,
@@ -364,6 +382,12 @@ internal object BotEvents {
     }
 
     // a tool call's arguments, the scalar ones, as the summary line reads them
+    // Only the Harness knows which handler admitted the command.
+    private fun JsonObject.cardTool(): String {
+        val name = text("toolName")
+        return if (name == "ur") text("commandTool").ifBlank { name } else name
+    }
+
     private fun flatArgs(args: JsonObject): Map<String, String> = args.entries.mapNotNull { (name, value) ->
         val primitive = value as? JsonPrimitive ?: return@mapNotNull null
         if (primitive is JsonNull) null else name to botSanitize(primitive.content)

@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Demasiado largo para enviarlo</string>
     <string name="bot_agents_unverified">No verificado</string>
     <string name="bot_agents_you">Tú</string>
+    <string name="bot_harness_measured">Medido</string>
+    <string name="bot_harness_strength_explanation">Más estructura para los modelos pequeños y menos para los potentes.</string>
+    <string name="bot_harness_strong">Entorno de ejecución fuerte</string>
+    <string name="bot_harness_unmeasured">Sin medir aún</string>
+    <string name="bot_harness_weak">Entorno de ejecución débil</string>
     <string name="bot_harnesses_create">Crear harness remoto</string>
     <string name="bot_harnesses_create_line">Un harness en un enclave, en la máquina y el proveedor que elijas, con precio por hora.</string>
     <string name="bot_harnesses_enclaves">Tus enclaves</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">Preparando este dispositivo…</string>
     <string name="bot_run_placeholder">Escribe al agente</string>
     <string name="bot_run_private">Privado</string>
+    <string name="bot_run_problem_reported">Problema reportado</string>
     <string name="bot_run_queue">Poner en cola</string>
     <string name="bot_run_read_notice">Leerlo</string>
     <string name="bot_run_reply_to">Responder a %1$s</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">Entiendo</string>
     <string name="bot_run_unknown_command">%1$s no es un comando aquí</string>
     <string name="bot_run_unknown_model">Ningún modelo se llama %1$s</string>
+    <string name="bot_run_untrusted_text">Texto no confiable</string>
     <string name="bot_run_waiting_to_go">En espera: %1$s</string>
     <string name="bot_runs">Ejecuciones</string>
     <string name="bot_sessions_agent">Agente %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">Aún no hay programas</string>
     <string name="programs_failed">No se pudieron cargar tus programas.</string>
     <string name="programs_favorite">Favorito</string>
+    <string name="programs_open_problems">Problemas abiertos</string>
     <string name="programs_partial">No se pudieron leer algunos detalles de tus programas.</string>
     <string name="programs_place_device">Otro dispositivo</string>
     <string name="programs_place_enclave">Enclave</string>

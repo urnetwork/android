@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">برای ارسال بیش از حد طولانی است</string>
     <string name="bot_agents_unverified">تأییدنشده</string>
     <string name="bot_agents_you">شما</string>
+    <string name="bot_harness_measured">اندازه‌گیری شده</string>
+    <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
+    <string name="bot_harness_strong">محیط اجرای قوی</string>
+    <string name="bot_harness_unmeasured">هنوز اندازه‌گیری نشده</string>
+    <string name="bot_harness_weak">محیط اجرای ضعیف</string>
     <string name="bot_harnesses_create">ساخت هارنس راه‌دور</string>
     <string name="bot_harnesses_create_line">یک هارنس در یک محفظه، روی ماشین و ارائه‌دهنده‌ای که انتخاب می‌کنید، با قیمت ساعتی.</string>
     <string name="bot_harnesses_enclaves">محفظه‌های شما</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">در حال آماده‌سازی این دستگاه…</string>
     <string name="bot_run_placeholder">به عامل پیام دهید</string>
     <string name="bot_run_private">خصوصی</string>
+    <string name="bot_run_problem_reported">مشکل گزارش شد</string>
     <string name="bot_run_queue">صف</string>
     <string name="bot_run_read_notice">خواندن</string>
     <string name="bot_run_reply_to">پاسخ به %1$s</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">متوجه شدم</string>
     <string name="bot_run_unknown_command">%1$s اینجا فرمان نیست</string>
     <string name="bot_run_unknown_model">هیچ مدلی با نام %1$s وجود ندارد</string>
+    <string name="bot_run_untrusted_text">متن غیرقابل اعتماد</string>
     <string name="bot_run_waiting_to_go">در انتظار ارسال: %1$s</string>
     <string name="bot_runs">اجراها</string>
     <string name="bot_sessions_agent">عامل %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">هنوز برنامه‌ای وجود ندارد</string>
     <string name="programs_failed">برنامه‌های شما بارگیری نشد.</string>
     <string name="programs_favorite">برگزیده</string>
+    <string name="programs_open_problems">مشکلات باز</string>
     <string name="programs_partial">برخی از جزئیات برنامه‌های شما خوانده نشد.</string>
     <string name="programs_place_device">دستگاهی دیگر</string>
     <string name="programs_place_enclave">محفظه امن</string>

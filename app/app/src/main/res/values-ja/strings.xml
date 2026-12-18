@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">長すぎて送信できません</string>
     <string name="bot_agents_unverified">未確認</string>
     <string name="bot_agents_you">あなた</string>
+    <string name="bot_harness_measured">測定済み</string>
+    <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
+    <string name="bot_harness_strong">強いハーネス</string>
+    <string name="bot_harness_unmeasured">未測定</string>
+    <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
     <string name="bot_harnesses_create_line">選んだマシンとプロバイダーで動く、エンクレーブ内のハーネス。料金は時間単位です。</string>
     <string name="bot_harnesses_enclaves">エンクレーブ</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">このデバイスを準備しています…</string>
     <string name="bot_run_placeholder">エージェントにメッセージ</string>
     <string name="bot_run_private">非公開</string>
+    <string name="bot_run_problem_reported">問題が報告されました</string>
     <string name="bot_run_queue">キューに追加</string>
     <string name="bot_run_read_notice">読む</string>
     <string name="bot_run_reply_to">%1$s に返信</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">理解しました</string>
     <string name="bot_run_unknown_command">%1$s はここでは使えないコマンドです</string>
     <string name="bot_run_unknown_model">%1$s という名前のモデルはありません</string>
+    <string name="bot_run_untrusted_text">信頼できないテキスト</string>
     <string name="bot_run_waiting_to_go">送信待ち: %1$s</string>
     <string name="bot_runs">実行</string>
     <string name="bot_sessions_agent">エージェント %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">まだプログラムはありません</string>
     <string name="programs_failed">プログラムを読み込めませんでした。</string>
     <string name="programs_favorite">お気に入り</string>
+    <string name="programs_open_problems">未解決の問題</string>
     <string name="programs_partial">プログラムの一部の詳細を読み取れませんでした。</string>
     <string name="programs_place_device">別のデバイス</string>
     <string name="programs_place_enclave">エンクレーブ</string>

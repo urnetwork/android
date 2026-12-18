@@ -96,6 +96,10 @@ internal enum class BotLineKind {
     // the person stopped the run
     ABORTED,
 
+    // A problem from the run's structured result. Its title remains data.
+    PROBLEM,
+    UNTRUSTED_PROBLEM,
+
     // text: the error the run ended on
     FAILED,
 
@@ -149,6 +153,12 @@ internal data class BotTerminal(
         } else {
             copy(running = true, pickWarningShown = true).add(settings) {
                 BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
+            }
+        }
+        is BotEvent.Problems -> event.issues.fold(finishWriting()) { terminal, problem ->
+            val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
+            terminal.add(settings) {
+                BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))
             }
         }
         is BotEvent.Settled -> {

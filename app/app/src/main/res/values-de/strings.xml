@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Zu lang zum Senden</string>
     <string name="bot_agents_unverified">Nicht verifiziert</string>
     <string name="bot_agents_you">Du</string>
+    <string name="bot_harness_measured">Gemessen</string>
+    <string name="bot_harness_strength_explanation">Mehr Struktur für kleinere Modelle, weniger für starke.</string>
+    <string name="bot_harness_strong">Starke Laufzeitumgebung</string>
+    <string name="bot_harness_unmeasured">Noch nicht gemessen</string>
+    <string name="bot_harness_weak">Schwache Laufzeitumgebung</string>
     <string name="bot_harnesses_create">Remote-Harness erstellen</string>
     <string name="bot_harnesses_create_line">Ein Harness in einer Enklave, auf der Maschine und beim Anbieter deiner Wahl, mit Stundenpreis.</string>
     <string name="bot_harnesses_enclaves">Deine Enklaven</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">Dieses Gerät wird vorbereitet …</string>
     <string name="bot_run_placeholder">Nachricht an den Agenten</string>
     <string name="bot_run_private">Privat</string>
+    <string name="bot_run_problem_reported">Problem gemeldet</string>
     <string name="bot_run_queue">Einreihen</string>
     <string name="bot_run_read_notice">Lesen</string>
     <string name="bot_run_reply_to">Antwort an %1$s</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">Verstanden</string>
     <string name="bot_run_unknown_command">%1$s ist hier kein Befehl</string>
     <string name="bot_run_unknown_model">Kein Modell heißt %1$s</string>
+    <string name="bot_run_untrusted_text">Nicht vertrauenswürdiger Text</string>
     <string name="bot_run_waiting_to_go">Wartet: %1$s</string>
     <string name="bot_runs">Ausführungen</string>
     <string name="bot_sessions_agent">Agent %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">Noch keine Programme</string>
     <string name="programs_failed">Deine Programme konnten nicht geladen werden.</string>
     <string name="programs_favorite">Favorit</string>
+    <string name="programs_open_problems">Offene Probleme</string>
     <string name="programs_partial">Einige Angaben zu deinen Programmen konnten nicht gelesen werden.</string>
     <string name="programs_place_device">Anderes Gerät</string>
     <string name="programs_place_enclave">Enklave</string>

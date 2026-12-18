@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">Te lang om te verzenden</string>
     <string name="bot_agents_unverified">Niet geverifieerd</string>
     <string name="bot_agents_you">Jij</string>
+    <string name="bot_harness_measured">Gemeten</string>
+    <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
+    <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
+    <string name="bot_harness_unmeasured">Nog niet gemeten</string>
+    <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
     <string name="bot_harnesses_create_line">Een harness in een enclave, op de machine en bij de provider die je kiest, met een uurprijs.</string>
     <string name="bot_harnesses_enclaves">Je enclaves</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">Dit apparaat wordt voorbereid…</string>
     <string name="bot_run_placeholder">Bericht aan de agent</string>
     <string name="bot_run_private">Privé</string>
+    <string name="bot_run_problem_reported">Probleem gemeld</string>
     <string name="bot_run_queue">In wachtrij</string>
     <string name="bot_run_read_notice">Lezen</string>
     <string name="bot_run_reply_to">Antwoord aan %1$s</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">Ik begrijp het</string>
     <string name="bot_run_unknown_command">%1$s is hier geen opdracht</string>
     <string name="bot_run_unknown_model">Er is geen model met de naam %1$s</string>
+    <string name="bot_run_untrusted_text">Onbetrouwbare tekst</string>
     <string name="bot_run_waiting_to_go">Wacht: %1$s</string>
     <string name="bot_runs">Uitvoeringen</string>
     <string name="bot_sessions_agent">Agent %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">Nog geen programma\'s</string>
     <string name="programs_failed">Je programma\'s konden niet worden geladen.</string>
     <string name="programs_favorite">Favoriet</string>
+    <string name="programs_open_problems">Openstaande problemen</string>
     <string name="programs_partial">Sommige gegevens van je programma\'s konden niet worden gelezen.</string>
     <string name="programs_place_device">Ander apparaat</string>
     <string name="programs_place_enclave">Enclave</string>

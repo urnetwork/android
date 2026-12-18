@@ -13,6 +13,17 @@ import org.junit.Test
  * decoder must refuse or leave out. The goldens' ids are the sdk test's.
  */
 class ProgramsJsonTest {
+
+    @Test
+    fun theListCarriesOpenProblemsAndDefaultsOldRowsToNone() {
+        fun count(extra: String): Int {
+            val raw = """{"all":[{"id":"$weekly","name":"Weekly","agents_running":0,"agents_total":1$extra}]}"""
+            return ProgramsJson.list(raw, withStatus = false).sections.single().rows.single().problemCount
+        }
+        assertEquals(2, count(""","problem_count":2"""))
+        assertEquals(0, count(""))
+        assertEquals(0, count(""","problem_count":-1"""))
+    }
     private val migration = "00000000-0000-4000-8000-000000000101"
     private val weekly = "00000000-0000-4000-8000-000000000102"
     private val support = "00000000-0000-4000-8000-000000000103"

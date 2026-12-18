@@ -323,6 +323,11 @@
     <string name="bot_agents_too_long">أطول من أن تُرسل</string>
     <string name="bot_agents_unverified">غير موثَّق</string>
     <string name="bot_agents_you">أنت</string>
+    <string name="bot_harness_measured">تم القياس</string>
+    <string name="bot_harness_strength_explanation">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
+    <string name="bot_harness_strong">بيئة تشغيل قوية</string>
+    <string name="bot_harness_unmeasured">لم تُقَس بعد</string>
+    <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
     <string name="bot_harnesses_create_line">أداة تشغيل داخل جيب آمن، على الجهاز والمزوّد اللذين تختارهما، بسعر بالساعة.</string>
     <string name="bot_harnesses_enclaves">جيوبك الآمنة</string>
@@ -378,6 +383,7 @@
     <string name="bot_run_opening">جارٍ تجهيز هذا الجهاز…</string>
     <string name="bot_run_placeholder">راسل الوكيل</string>
     <string name="bot_run_private">خاص</string>
+    <string name="bot_run_problem_reported">أُبلغ عن مشكلة</string>
     <string name="bot_run_queue">في الانتظار</string>
     <string name="bot_run_read_notice">اقرأه</string>
     <string name="bot_run_reply_to">رد على %1$s</string>
@@ -402,6 +408,7 @@
     <string name="bot_run_understand">فهمت</string>
     <string name="bot_run_unknown_command">%1$s ليس أمرًا هنا</string>
     <string name="bot_run_unknown_model">لا يوجد نموذج باسم %1$s</string>
+    <string name="bot_run_untrusted_text">نص غير موثوق</string>
     <string name="bot_run_waiting_to_go">في انتظار الإرسال: %1$s</string>
     <string name="bot_runs">عمليات التشغيل</string>
     <string name="bot_sessions_agent">الوكيل %1$s</string>
@@ -2094,6 +2101,7 @@
     <string name="programs_empty">لا توجد برامج بعد</string>
     <string name="programs_failed">تعذّر تحميل برامجك.</string>
     <string name="programs_favorite">مفضّل</string>
+    <string name="programs_open_problems">المشكلات المفتوحة</string>
     <string name="programs_partial">تعذّرت قراءة بعض تفاصيل برامجك.</string>
     <string name="programs_place_device">جهاز آخر</string>
     <string name="programs_place_enclave">بيئة معزولة</string>

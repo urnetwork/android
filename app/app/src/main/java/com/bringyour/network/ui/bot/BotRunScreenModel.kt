@@ -30,7 +30,13 @@ internal sealed interface BotRunBody {
 internal data class BotModelPill(val name: String, val assurance: BotAssurance)
 
 /** The session pill: the session's name and how much of the model's window its context holds. */
-internal data class BotSessionPill(val name: String, val percent: Int?, val warn: Boolean)
+internal data class BotSessionPill(
+    val name: String,
+    val percent: Int?,
+    val warn: Boolean,
+    val strength: String = "",
+    val harnessSettings: Map<String, String> = emptyMap(),
+)
 
 /** A sheet over the run. */
 internal sealed interface BotRunSheet {
@@ -951,6 +957,8 @@ internal class BotRunScreenModel<S : Any>(
                     name = it.name,
                     percent = percent,
                     warn = percent != null && settings.contextWarnPercent <= percent,
+                    strength = it.strength,
+                    harnessSettings = it.harnessSettings,
                 )
             },
             terminal = terminal,
