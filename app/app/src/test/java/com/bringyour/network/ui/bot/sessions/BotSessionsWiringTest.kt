@@ -69,6 +69,23 @@ class BotSessionsWiringTest {
         }
     }
 
+    @Test
+    fun keyReviewUsesOnlyTheExistingForegroundHarnessAndOneExactDecision() {
+        val adapter = File(ui, "bot/sessions/BotSessionListViewModel.kt").readText()
+        val source = adapter.substringAfter("fun remoteKey(): BotHarnessKeySource?").substringBefore("override fun searchVerified(")
+        for (expected in listOf("isCurrent(active.scope)", "active.enrollment.verifiedForRead()", "active.harness.previewRemoteKey()", "active.harness.registerRemoteKey(reference, confirmed)")) {
+            assertTrue(expected, source.contains(expected))
+        }
+        for (call in listOf(".previewRemoteKey(", ".registerRemoteKey(")) {
+            assertEquals(1, sessionsSources.sumOf { Regex(Regex.escape(call)).findAll(it.readText()).count() })
+        }
+        val sheet = File(ui, "bot/sessions/BotSessionListScreen.kt").readText().substringAfter("private fun BotHarnessKeyRegistration(")
+        for (expected in listOf("onClick = model::preview", "shown.network", "shown.device", "shown.fingerprint", "model.decide(shown, false)", "model.decide(shown, true)")) {
+            assertTrue(expected, sheet.contains(expected))
+        }
+        assertTrue(!sheet.contains("reference") && !sheet.contains("rememberSaveable"))
+    }
+
     // each catalog's strings, its plurals' forms by quantity, and the marks it keeps the same in every language
     private class Catalog(val strings: Map<String, String>, val plurals: Map<String, Map<String, String>>, val fixed: Set<String>)
 

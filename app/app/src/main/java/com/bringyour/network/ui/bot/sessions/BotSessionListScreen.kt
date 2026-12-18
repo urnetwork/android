@@ -660,7 +660,7 @@ private fun BotSwitchWhy(icon: ImageVector, tint: Color, @StringRes textId: Int)
 /**
  * T2 (DESIGN-UI T2) over [viewModel] and [remote]: this device's harness, the
  * member's other devices from RemoteHarnesses() (RemoteHarnessesViewModel),
- * enclaves coming, and Create remote harness (T3).
+ * verified enclave rows when available, and Create remote harness (T3).
  */
 @Composable
 internal fun BotHarnessesPage(
@@ -677,7 +677,7 @@ internal fun BotHarnessesPage(
             remote.hide()
         }
     }
-    BotHarnessesFrame(viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model)
+    BotHarnessesFrame(viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model, viewModel.remoteKey)
 }
 
 /** T2 in its frame, drawn from state alone. */
@@ -690,6 +690,7 @@ internal fun BotHarnessesFrame(
     onCreate: () -> Unit,
     remote: RemoteHarnessesUi = RemoteHarnessesUi(),
     remoteActions: RemoteHarnessesActions = RemoteHarnessesActions {},
+    remoteKey: BotHarnessKeyModel? = null,
 ) {
     val host = ui.host
     Scaffold(
@@ -714,9 +715,9 @@ internal fun BotHarnessesFrame(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BotThisHarness(ui.harness, actions)
+            if (remoteKey != null) BotHarnessKeyRegistration(remoteKey, (ui.harness as? BotSessionPart.Ready)?.value?.open == true)
             RemoteHarnessesSection(remote, remoteActions)
             if (!remote.enclavesListed) {
-                // the member's enclaves: Enclaves() is not built (AN-17), and RemoteHarnesses() lists none yet
                 BotSessionsComingRow(Icons.Outlined.Memory, R.string.bot_harnesses_enclaves, R.string.bot_harnesses_others_line)
             }
         }
@@ -870,6 +871,46 @@ private fun BotSessionJoinSheet(ui: BotSessionJoinUi, actions: BotSessionListAct
                 }
             }
             TextButton(onClick = actions::leaveJoin) { Text(stringResource(id = R.string.close)) }
+        }
+    }
+}
+
+/** Separate opt-in for outbound Harness connections. Listing devices never initiates it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BotHarnessKeyRegistration(model: BotHarnessKeyModel, ready: Boolean) {
+    when (model.stage) {
+        BotHarnessKeyModel.Stage.IDLE, BotHarnessKeyModel.Stage.FAILED -> {
+            if (model.stage == BotHarnessKeyModel.Stage.FAILED) {
+                Text(stringResource(id = R.string.something_went_wrong), color = TextMuted)
+            }
+            OutlinedButton(onClick = model::preview, enabled = ready) {
+                Text(stringResource(id = R.string.bot_harnesses_key_review))
+            }
+        }
+        BotHarnessKeyModel.Stage.READING, BotHarnessKeyModel.Stage.FILING -> BotSessionsProgress()
+        BotHarnessKeyModel.Stage.REGISTERED -> Text(stringResource(id = R.string.bot_harnesses_key_registered))
+        BotHarnessKeyModel.Stage.REVIEW -> {
+            val shown = model.details ?: return
+            FoldSafeModalBottomSheet(onDismissRequest = { model.decide(shown, false) }, containerColor = SheetBackground) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(id = R.string.bot_harnesses_key_confirm), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(id = R.string.bot_harnesses_key_scope))
+                    Text(stringResource(id = R.string.network), style = MaterialTheme.typography.labelMedium)
+                    Text(shown.network)
+                    Text(stringResource(id = R.string.device), style = MaterialTheme.typography.labelMedium)
+                    Text(shown.device)
+                    Text(stringResource(id = R.string.bot_harnesses_key_fingerprint), style = MaterialTheme.typography.labelMedium)
+                    Text(shown.fingerprint)
+                    URButton(onClick = { model.decide(shown, true) }, modifier = Modifier.fillMaxWidth()) { style ->
+                        Text(stringResource(id = R.string.bot_harnesses_key_confirm), style = style)
+                    }
+                    TextButton(onClick = { model.decide(shown, false) }) { Text(stringResource(id = R.string.cancel)) }
+                }
+            }
         }
     }
 }

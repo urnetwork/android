@@ -65,6 +65,12 @@ class BotSessionListViewModel @Inject constructor(
     internal val settings = BotSessionListSettings.default()
     internal val searchOwner = BotSessionSearchOwner(host, access, harnesses)
 
+    internal val remoteKey = BotHarnessKeyModel(
+        open = searchOwner::remoteKey,
+        worker = { joinWorker.executeOrDrop(it) },
+        post = { block -> viewModelScope.launch { block() } },
+    )
+
     internal val model = BotSessionListScreenModel(post = { block -> viewModelScope.launch { block() } })
 
     internal val actions: BotSessionListActions = object : BotSessionListActions {
@@ -90,7 +96,10 @@ class BotSessionListViewModel @Inject constructor(
         model.show(page)
     }
 
-    internal fun hide(page: String) = model.hide(page)
+    internal fun hide(page: String) {
+        if (page == BotSessionListScreenModel.PAGE_HARNESSES) remoteKey.clear()
+        model.hide(page)
+    }
 
     internal fun setCurrent(agentId: String?) = model.setCurrent(agentId)
 
@@ -102,7 +111,10 @@ class BotSessionListViewModel @Inject constructor(
     private fun bind() {
         val old = searchOwner.state.value?.scope
         searchOwner.refresh()
-        if (old !== searchOwner.state.value?.scope) model.leaveJoin()
+        if (old !== searchOwner.state.value?.scope) {
+            remoteKey.clear()
+            model.leaveJoin()
+        }
         val state = host.state.value
         val sidecar = access.sidecar.value
         val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
@@ -126,6 +138,7 @@ class BotSessionListViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        remoteKey.clear()
         searchOwner.clear()
         model.close()
         joinWorker.shutdown()
@@ -273,6 +286,30 @@ internal class BotSessionSearchOwner(
             active.signedIn() && active.enrollment.observationCurrent &&
             sidecarSurfaceRuns(host.state.value) && harnesses.harnessOf(active.sidecar) === active.harness &&
             borrow === active
+    }
+
+    /** T2 borrows exactly the owner's signed-in enrollment and already open Harness. */
+    fun remoteKey(): BotHarnessKeySource? {
+        val active = borrow ?: return null
+        if (!isCurrent(active.scope)) return null
+        return object : BotHarnessKeySource {
+            override val network get() = active.scope.networkId
+            override val device get() = active.sidecar.sidecarId?.idStr.orEmpty()
+            override val current get() = isCurrent(active.scope)
+
+            override fun preview(): String {
+                check(current && active.enrollment.verifiedForRead() && current)
+                val raw = active.harness.previewRemoteKey()
+                check(current && active.enrollment.verifiedForRead() && current)
+                return raw
+            }
+
+            override fun register(reference: String, confirmed: Boolean) {
+                check(current && active.enrollment.verifiedForRead() && current)
+                active.harness.registerRemoteKey(reference, confirmed)
+                check(current && active.enrollment.verifiedForRead() && current)
+            }
+        }
     }
 
     override fun searchVerified(scope: BotSessionsScope, queryJson: String): BotSessionsReply {
