@@ -289,6 +289,35 @@ class StorageScreenModelTest {
     }
 
     @Test
+    fun anUnpairNoticeWaitsForHandOffAndRequiresTheLatestPairingId() {
+        val ended = StoragePairing("pair", "peer", "Laptop", "ended", "", 10L, unpairedByPeer = true)
+        val pending = ended.copy(handOffPending = true)
+        showing(island.copy(pairings = listOf(pending)))
+        model.pair(StoragePairAction.Unpair(pending), 11L)
+        model.pair(StoragePairAction.Unpair(ended), 11L)
+        assertTrue(storage.comparisons.isEmpty())
+        assertNull(model.ui.step)
+
+        fun update(row: StoragePairing) {
+            storage.told!!.onStorageChanged()
+            drain()
+            storage.answerRead(StorageRead.Ready(island.copy(pairings = listOf(row))))
+            drain()
+        }
+        val missing = ended.copy(pairingId = "")
+        update(missing)
+        model.pair(StoragePairAction.Unpair(missing), 12L)
+        assertTrue(storage.comparisons.isEmpty())
+        update(ended)
+        model.pair(StoragePairAction.Unpair(pending), 13L)
+        model.pair(StoragePairAction.Unpair(ended.copy(pairingId = "old")), 13L)
+        assertTrue(storage.comparisons.isEmpty())
+        val current = StoragePairAction.Unpair(ended)
+        model.pair(current, 13L)
+        assertEquals(listOf(current), storage.comparisons)
+    }
+
+    @Test
     fun replacingTheStorageTargetInvalidatesQueuedPairingWork() {
         showing(island)
         model.pair(StoragePairAction.Open)

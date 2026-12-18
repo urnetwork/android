@@ -71,6 +71,28 @@ class StoragePairActionTest {
     }
 
     @Test
+    fun unpairRequiresAnIdentifiedStandingOrEndedPairAndNoPendingHandOff() {
+        val paired = row.copy(state = "paired", number = "")
+        val ended = paired.copy(state = "ended", unpairedByPeer = true)
+        for (allowed in listOf(paired, ended, ended.copy(unpairedByPeer = false, unpairNeedsConfirmation = true))) {
+            assertTrue(allowed.canUnpair())
+            assertTrue(state.copy(pairings = listOf(allowed)).permits(StoragePairAction.Unpair(allowed), now))
+            for (blocked in listOf(
+                allowed.copy(handOffPending = true),
+                allowed.copy(handOffPending = true, unpairedByPeer = true, unpairNeedsConfirmation = true),
+                allowed.copy(pairingId = " "),
+                allowed.copy(pairingId = ""),
+                allowed.copy(state = "incoming", unpairedByPeer = true),
+                allowed.copy(state = "confirming", unpairNeedsConfirmation = true),
+                allowed.copy(state = "retired", unpairedByPeer = true),
+            )) {
+                assertFalse(blocked.canUnpair())
+                assertFalse(state.copy(pairings = listOf(blocked)).permits(StoragePairAction.Unpair(blocked), now))
+            }
+        }
+    }
+
+    @Test
     fun sdkCandidatesAreLiveOtherIslandsAndPendingUnpairingBlocksANewOffer() {
         val wire = """
             {
@@ -97,6 +119,7 @@ class StoragePairActionTest {
         assertFalse(snapshot.copy(pairingOpen = false).permits(offer, now))
         val ended = snapshot.pairings.single()
         assertTrue(ended.needsUnpair() && ended.handOffPending && ended.unpairNeedsConfirmation)
+        assertFalse(snapshot.permits(StoragePairAction.Unpair(ended), now))
         assertTrue(ended.confirmed && ended.peerConfirmed && ended.receiver)
     }
 }

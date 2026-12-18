@@ -20,6 +20,10 @@ internal fun StorageState.windowOpen(now: Long): Boolean =
 
 internal fun StoragePairing.needsUnpair(): Boolean = unpairedByPeer || unpairNeedsConfirmation
 
+/** An incoming notice can coexist with a local hand-off. Wait for that hand-off first. */
+internal fun StoragePairing.canUnpair(): Boolean =
+    pairingId.isNotBlank() && !handOffPending && (state == "paired" || (state == "ended" && needsUnpair()))
+
 internal fun StoragePairing.showAt(now: Long): Boolean = when {
     needsUnpair() || handOffPending -> true
     state == "ended" -> sinceMillis > 0 && sinceMillis in (now - TimeUnit.DAYS.toMillis(7))..now
@@ -61,8 +65,6 @@ internal fun StorageState.permits(action: StoragePairAction, now: Long): Boolean
                 !handOffPending && !needsUnpair()
         }
         is StoragePairAction.Compare -> windowOpen(now) && same(action.shown) && action.shown.comparable()
-        is StoragePairAction.Unpair -> with(action.shown) {
-            same(this) && (needsUnpair() || (state == "paired" && !handOffPending))
-        }
+        is StoragePairAction.Unpair -> same(action.shown) && action.shown.canUnpair()
     }
 }
