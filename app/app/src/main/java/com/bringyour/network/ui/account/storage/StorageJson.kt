@@ -21,6 +21,7 @@ private class StorageStateWire(
     @SerialName("pairing_open") val pairingOpen: Boolean = false,
     @SerialName("pairing_open_until_millis") val pairingOpenUntilMillis: Long = 0,
     val pairings: List<StoragePairingWire>? = null,
+    val candidates: List<StoragePairCandidateWire>? = null,
     val export: StorageExportWire? = null,
     @SerialName("backup_applied") val backupApplied: Boolean = false,
     val unavailable: List<StorageUnavailableWire>? = null,
@@ -95,12 +96,28 @@ private class StorageMigrationWire(
 )
 
 @Serializable
+private class StoragePairCandidateWire(
+    @SerialName("sidecar_id") val peerId: String = "",
+    val name: String = "",
+    val state: String = "",
+    @SerialName("this") val thisDevice: Boolean = false,
+    @SerialName("read_only") val readOnly: Boolean = false,
+    val ephemeral: Boolean = false,
+)
+
+@Serializable
 private class StoragePairingWire(
     @SerialName("pairing_id") val pairingId: String? = null,
     @SerialName("peer_id") val peerId: String? = null,
     val peer: String = "",
     val state: String = "",
     val number: String = "",
+    val confirmed: Boolean = false,
+    @SerialName("peer_confirmed") val peerConfirmed: Boolean = false,
+    val receiver: Boolean = false,
+    @SerialName("unpaired_by_peer") val unpairedByPeer: Boolean = false,
+    @SerialName("hand_off_pending") val handOffPending: Boolean = false,
+    @SerialName("unpair_needs_confirmation") val unpairNeedsConfirmation: Boolean = false,
     @SerialName("since_millis") val sinceMillis: Long = 0,
 )
 
@@ -181,6 +198,12 @@ internal fun decodeStorageState(json: String): StorageState? {
             state = pairing.state,
             number = pairing.number,
             sinceMillis = pairing.sinceMillis,
+            confirmed = pairing.confirmed,
+            peerConfirmed = pairing.peerConfirmed,
+            receiver = pairing.receiver,
+            unpairedByPeer = pairing.unpairedByPeer,
+            handOffPending = pairing.handOffPending,
+            unpairNeedsConfirmation = pairing.unpairNeedsConfirmation,
         )
     }
     val export = wire.export?.let { export ->
@@ -203,6 +226,10 @@ internal fun decodeStorageState(json: String): StorageState? {
         pairingOpen = wire.pairingOpen,
         pairingOpenUntilMillis = wire.pairingOpenUntilMillis,
         pairings = pairings,
+        candidates = wire.candidates.orEmpty().mapNotNull {
+            if (it.thisDevice || it.readOnly || it.ephemeral || it.state != "live" || it.peerId.isBlank()) null
+            else StoragePairCandidate(it.peerId, it.name)
+        },
         export = export,
         backupApplied = wire.backupApplied,
         unavailable = unavailable,
