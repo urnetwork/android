@@ -49,9 +49,9 @@ data class AutofillField<K : Any>(val id: K, val role: AutofillRole)
 data class AutofillForm<K : Any>(
     val fields: List<AutofillField<K>>,
     val webOrigins: Set<AutofillWebOrigin>,
-    // a field asks for a new password: a sign-up or a change, which this
-    // fill does not offer to (B8's sign-up is a coming part)
+    // Mixed sign-in and password-change forms never qualify as a sign-up.
     val asksNewPassword: Boolean,
+    val signUp: Boolean = false,
 ) {
     val roles: Set<AutofillRole> get() = fields.mapTo(mutableSetOf()) { it.role }
 }
@@ -99,7 +99,7 @@ fun <K : Any> parseAutofillForm(root: AutofillNode<K>, settings: AutofillSetting
         }
     }
 
-    var asksNewPassword = false
+    val newPasswords = mutableListOf<K>()
     val seen = mutableSetOf<K>()
     // each fillable view in order, with its declared role or null
     val candidates = mutableListOf<Pair<K, AutofillRole?>>()
@@ -109,7 +109,7 @@ fun <K : Any> parseAutofillForm(root: AutofillNode<K>, settings: AutofillSetting
             continue
         }
         when (val declared = declaredRole(node)) {
-            Declared.NewPassword -> asksNewPassword = true
+            Declared.NewPassword -> newPasswords.add(id)
             is Declared.Role -> candidates.add(id to declared.role)
             Declared.None -> candidates.add(id to null)
         }
@@ -122,10 +122,14 @@ fun <K : Any> parseAutofillForm(root: AutofillNode<K>, settings: AutofillSetting
             fields.add(fields.indexOfFirst { it.role == AutofillRole.PASSWORD }, AutofillField(id, AutofillRole.USERNAME))
         }
     }
+    val signUp = newPasswords.isNotEmpty() && fields.singleOrNull()?.role == AutofillRole.USERNAME
+    if (signUp) {
+        newPasswords.forEach { id -> fields.add(AutofillField(id, AutofillRole.PASSWORD)) }
+    }
     if (settings.maxFieldCount < fields.size) {
         return AutofillParse.Refused(AutofillParseRefusal.TOO_MANY_FIELDS)
     }
-    return AutofillParse.Form(AutofillForm(fields, origins, asksNewPassword))
+    return AutofillParse.Form(AutofillForm(fields, origins, newPasswords.isNotEmpty(), signUp))
 }
 
 private sealed interface Declared {

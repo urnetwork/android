@@ -722,6 +722,8 @@ dependencies {
 
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.7.1'
+    // Android 14's credential provider runs independently of Play services.
+    implementation 'androidx.credentials:credentials:1.6.0'
     testImplementation 'junit:junit:4.13.2'
     // a test main dispatcher, so a view model's viewModelScope work runs in a
     // JVM test (ConnectViewModelTest); the coroutines version the app resolves

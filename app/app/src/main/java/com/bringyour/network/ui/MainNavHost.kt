@@ -139,6 +139,7 @@ import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.burner.tools.burnerStoreAction
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.proFlightPixelation
 import com.bringyour.network.ui.components.rememberProFlightClock
@@ -2367,7 +2368,7 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())
                 }
                 composable<Route.CloudSetup>(
                     enterTransition = NavigationAnimations.enterTransition(),

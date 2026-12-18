@@ -32,9 +32,15 @@ data class AutofillSettings(
     // shows this many of its matches, and says when more match.
     val maxLoginCount: Int,
     // How long the fill waits for the app's Sidecar and its mail once the
-    // person picked Fill with Burner: the app opened for it and opens its
-    // Sidecar as any foreground does (owner decision 197).
+    // person picked Fill with Burner (QD-1705).
     val sidecarWaitMillis: Long,
+    // Overall OS grant, including a cold start and the person's selection.
+    val fillWindowMillis: Long,
+    // Size of an inline WebAuthn request and its credential allow or exclude list.
+    val maxPasskeyRequestChars: Int,
+    val maxPasskeyCredentialCount: Int,
+    // The SDK draws each sign-up password across all four classes.
+    val generatedPasswordLength: Int,
     // How long a chosen login's reads may take.
     val readWaitMillis: Long,
     // A login's one-time code with less than this left is not filled: the
@@ -65,6 +71,10 @@ data class AutofillSettings(
             maxFieldCount = 16,
             maxLoginCount = 64,
             sidecarWaitMillis = 30_000,
+            fillWindowMillis = 120_000,
+            maxPasskeyRequestChars = 65_536,
+            maxPasskeyCredentialCount = 128,
+            generatedPasswordLength = 24,
             readWaitMillis = 20_000,
             codeMinRemainingMillis = 5_000,
             maxAppSiteCount = 4,

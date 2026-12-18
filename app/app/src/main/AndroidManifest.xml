@@ -336,6 +336,31 @@
             android:windowSoftInputMode="adjustResize" />
 
         <service
+            android:name=".credential.BurnerCredentialService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/tab_burner"
+            android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.credentials.CredentialProviderService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.credentials.provider"
+                android:resource="@xml/burner_credentials" />
+        </service>
+
+        <activity
+            android:name=".ui.burner.tools.BurnerSetupActivity"
+            android:exported="false"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".credential.BurnerCredentialActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="" />
+
+        <service
             android:name=".QuickConnectTileService"
             android:exported="true"
             android:icon="@drawable/ic_tile_quick_on"

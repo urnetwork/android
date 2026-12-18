@@ -39,15 +39,15 @@ class AutofillFillModelTest {
             this.changed = changed
         }
 
-        override fun logins(answer: (BurnerRead<List<AutofillLogin>>) -> Unit) {
+        override fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit) {
             logins.addLast(answer)
         }
 
-        override fun secret(entryId: String, answer: (BurnerRead<AutofillSecret>) -> Unit) {
+        override fun secret(entryId: String, site: AutofillSite, answer: (BurnerRead<AutofillSecret>) -> Unit) {
             secrets.addLast(entryId to answer)
         }
 
-        override fun codes(answer: (BurnerRead<List<BurnerCode>>) -> Unit) {
+        override fun codes(entryId: String, site: AutofillSite, answer: (BurnerRead<List<BurnerCode>>) -> Unit) {
             codes.addLast(answer)
         }
 

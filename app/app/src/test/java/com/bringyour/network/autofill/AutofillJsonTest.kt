@@ -29,7 +29,7 @@ class AutofillJsonTest {
 
     @Test
     fun theLoginsAreEveryLiveEntryOfLiveAndPausedCategoriesAndOfNone() {
-        val logins = value(AutofillJson.logins(AutofillFixtures.state))
+        val logins = value(AutofillLegacyFixtureDecoder.logins(AutofillFixtures.state))
         assertEquals(
             listOf(
                 AutofillLogin(
@@ -77,26 +77,26 @@ class AutofillJsonTest {
             """{"coverage":"none","addresses":[],"groups":[],"categories":[],"people":[],"unavailable":[{"part":"vault","code":"MAIL_NOT_CONSENTED","message":"this device is not one of the owner's consented devices"}]}"""
         assertEquals(
             BurnerFailure("MAIL_NOT_CONSENTED", "this device is not one of the owner's consented devices"),
-            failure(AutofillJson.logins(refused)),
+            failure(AutofillLegacyFixtureDecoder.logins(refused)),
         )
         // the people part alone does not stop a fill
         val peopleOnly =
             """{"coverage":"none","addresses":[],"groups":[],"categories":[],"people":[],"unavailable":[{"part":"people","code":"MAIL_UNAVAILABLE"}]}"""
-        assertEquals(emptyList<AutofillLogin>(), value(AutofillJson.logins(peopleOnly)))
+        assertEquals(emptyList<AutofillLogin>(), value(AutofillLegacyFixtureDecoder.logins(peopleOnly)))
     }
 
     @Test
     fun aStateWithoutItsCategoriesOrNotJsonIsAFailedReadNeverAnEmptyOne() {
-        assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, failure(AutofillJson.logins("""{"coverage":"none"}""")).code)
+        assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, failure(AutofillLegacyFixtureDecoder.logins("""{"coverage":"none"}""")).code)
         assertEquals(
             BurnerFailure(SidecarAnswers.CODE_MALFORMED_ANSWER, ""),
-            failure(AutofillJson.logins("""{"categories":[{"sites":[{"entry_id":"a synthetic password"""")),
+            failure(AutofillLegacyFixtureDecoder.logins("""{"categories":[{"sites":[{"entry_id":"a synthetic password"""")),
         )
     }
 
     @Test
     fun anEntryIsReadOnlyForTheIdAskedAndOnlyLive() {
-        val secret = value(AutofillJson.secret(AutofillFixtures.entry(AutofillFixtures.shopHeron), AutofillFixtures.shopHeron))
+        val secret = value(AutofillLegacyFixtureDecoder.secret(AutofillFixtures.entry(AutofillFixtures.shopHeron), AutofillFixtures.shopHeron))
         assertEquals(AutofillFixtures.shopHeron, secret.entryId)
         assertEquals("orders@heron-0937.net.example", secret.username)
         assertEquals("a synthetic heron password", secret.password)
@@ -104,10 +104,10 @@ class AutofillJsonTest {
         assertFalse(secret.toString().contains(secret.password))
         assertEquals(
             SidecarAnswers.CODE_MALFORMED_ANSWER,
-            failure(AutofillJson.secret(AutofillFixtures.entry(AutofillFixtures.shopHeron), AutofillFixtures.shopOtter)).code,
+            failure(AutofillLegacyFixtureDecoder.secret(AutofillFixtures.entry(AutofillFixtures.shopHeron), AutofillFixtures.shopOtter)).code,
         )
         val burned = AutofillFixtures.entry(AutofillFixtures.shopHeron).replace("\"state\":\"live\"", "\"state\":\"burned\"")
-        assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, failure(AutofillJson.secret(burned, AutofillFixtures.shopHeron)).code)
+        assertEquals(SidecarAnswers.CODE_MALFORMED_ANSWER, failure(AutofillLegacyFixtureDecoder.secret(burned, AutofillFixtures.shopHeron)).code)
     }
 
     @Test
@@ -116,7 +116,7 @@ class AutofillJsonTest {
         val refused = """{"ok":false,"code":"MAIL_NOT_CONSENTED","message":"mail vault: not one of the owner's consented devices"}"""
         assertEquals(
             BurnerFailure("MAIL_NOT_CONSENTED", "mail vault: not one of the owner's consented devices"),
-            failure(AutofillJson.secret(refused, AutofillFixtures.shopHeron)),
+            failure(AutofillLegacyFixtureDecoder.secret(refused, AutofillFixtures.shopHeron)),
         )
     }
 }

@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import android.app.Application
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -96,6 +97,7 @@ class SdkSidecarHost @Inject constructor(
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
 
+    private var fill: SidecarFillWindow? = null
     private val windowSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeWindowSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val pushTargetFlow = MutableStateFlow<SidecarPushTarget?>(null)
@@ -143,7 +145,11 @@ class SdkSidecarHost @Inject constructor(
         onSessionChanged = { session ->
             val opened = session as? SdkSidecarSession
             appSession.value = opened
+            fill?.sessionChanged(opened?.sidecar, cold = false)
             pushTargetFlow.value = opened
+        },
+        onFillWindowSessionChanged = { session ->
+            fill?.sessionChanged((session as? SdkSidecarSession)?.sidecar, cold = true)
         },
         onWindowSessionChanged = { session -> windowSession.value = session as? SdkSidecarSession },
         onWakeWindowSessionChanged = { session ->
@@ -243,6 +249,21 @@ class SdkSidecarHost @Inject constructor(
      */
     internal val wakeWindowSidecar = wakeWindowSession.sessionHandles { it.sidecar }
 
+    /** One OS request at a time. A foreground app keeps its own handle. */
+    internal fun beginFill(budgetMillis: Long): SidecarFillWindow? {
+        if (fill != null || budgetMillis <= 0) return null
+        val request = SidecarFillWindow(mainHandler, budgetMillis) { ending ->
+            if (fill === ending) {
+                fill = null
+                lifecycle.setFillWindow(false)
+            }
+        }
+        fill = request
+        appSession.value?.let { request.sessionChanged(it.sidecar, cold = false) }
+        lifecycle.setFillWindow(true)
+        return request
+    }
+
     /** The app's open Sidecar as the push token's target, or null while none is open. */
     internal val pushTarget: StateFlow<SidecarPushTarget?> = pushTargetFlow.asStateFlow()
 
@@ -266,10 +287,14 @@ class SdkSidecarHost @Inject constructor(
 
         followUserUnlock()
 
-        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) {
+        // A fill is itself an activity. Process ON_START alone would open
+        // every app component and could even enroll the user during a fill.
+        (context.applicationContext as Application).registerActivityLifecycleCallbacks(
+            SidecarActivityStarts {
                 lifecycle.setForeground(true)
-            }
+            },
+        )
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
 
             override fun onStop(owner: LifecycleOwner) {
                 lifecycle.setForeground(false)
@@ -385,6 +410,7 @@ internal val SIDECAR_WAKE_COMPONENTS = listOf<String>()
 /** The components of a Sidecar open for [kind]. */
 internal fun sidecarComponents(kind: SidecarSessionKind): List<String> = when (kind) {
     SidecarSessionKind.APP -> SIDECAR_APP_COMPONENTS
+    SidecarSessionKind.FILL_WINDOW -> listOf(Sdk.SidecarComponentMail)
     SidecarSessionKind.SEARCH_WINDOW -> SIDECAR_WINDOW_COMPONENTS
     SidecarSessionKind.WAKE_WINDOW -> SIDECAR_WAKE_COMPONENTS
 }
@@ -433,6 +459,7 @@ internal class SdkSidecarRuntime(
         val stateDir = File(File(context.noBackupFilesDir, SIDECAR_STATE_DIRECTORY_NAME), instance)
         val sidecarSettings = Sdk.defaultSidecarSettings().apply {
             this.instance = instance
+            this.initiallyPaused = kind == SidecarSessionKind.FILL_WINDOW
             this.stateDir = stateDir.absolutePath
             this.components = Sdk.newStringList().also { list -> sidecarComponents(kind).forEach(list::add) }
             this.hostClass = Sdk.SidecarHostClassAndroid

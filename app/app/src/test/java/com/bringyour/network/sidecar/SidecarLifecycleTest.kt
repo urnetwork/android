@@ -90,6 +90,7 @@ class SidecarLifecycleTest {
         val events = mutableListOf<SidecarHostEvent>()
         val sessionChanges = mutableListOf<SidecarSession<Device>?>()
         val windowChanges = mutableListOf<SidecarSession<Device>?>()
+        val fillChanges = mutableListOf<SidecarSession<Device>?>()
         val wakeWindowChanges = mutableListOf<SidecarSession<Device>?>()
         val lifecycle = SidecarLifecycle(
             runtime = object : SidecarRuntime<Device> {
@@ -107,6 +108,7 @@ class SidecarLifecycleTest {
             post = { block -> posted.addLast(block) },
             onEvent = { event -> events.add(event) },
             onSessionChanged = { session -> sessionChanges.add(session) },
+            onFillWindowSessionChanged = { session -> fillChanges.add(session) },
             onWindowSessionChanged = { session -> windowChanges.add(session) },
             onWakeWindowSessionChanged = { session -> wakeWindowChanges.add(session) },
         )
@@ -745,6 +747,52 @@ class SidecarLifecycleTest {
         host.lifecycle.setForeground(true)
         assertEquals(1, host.opens.size)
         assertSame(null, host.sessionChanges.last())
+    }
+
+    @Test
+    fun aColdFillOpensOnlyForAnEnrolledUnlockedSignInAndClosesOnRelease() {
+        val host = Host()
+        val device = Device("phone")
+        host.lifecycle.setFillWindow(true)
+        host.lifecycle.setAccount(account(device))
+        host.lifecycle.setGateOpen(true)
+        host.lifecycle.setUserUnlocked(true)
+        assertTrue(host.opens.isEmpty())
+        host.lifecycle.setGateOpen(false)
+        host.records.enrolled[networkId] = deviceClientId
+        host.lifecycle.setUserUnlocked(false)
+        host.lifecycle.setGateOpen(true)
+        assertTrue(host.opens.isEmpty())
+        host.lifecycle.setUserUnlocked(true)
+        assertEquals(SidecarSessionKind.FILL_WINDOW, host.opens.single().kind)
+        val session = host.answerOpen(offline)
+        assertSame(session, host.fillChanges.single())
+        assertTrue(session.calls.isEmpty())
+        assertTrue(host.sessionChanges.isEmpty())
+        assertTrue(host.windowChanges.isEmpty())
+        assertEquals(SidecarHostState.Paused, host.state)
+        host.lifecycle.setFillWindow(false)
+        assertTrue(session.closed)
+        assertEquals(listOf(session, null), host.fillChanges)
+    }
+
+    @Test
+    fun aClosedGateRetiresTheFillAndAForegroundFillKeepsTheApp() {
+        val cold = Host()
+        cold.enrolledInTheBackground(Device("phone"))
+        cold.lifecycle.setFillWindow(true)
+        val session = cold.answerOpen(online)
+        cold.lifecycle.setGateOpen(false)
+        assertTrue(session.closed)
+        assertNull(cold.fillChanges.last())
+        val warm = Host()
+        warm.runFor(Device("tablet"))
+        val app = warm.answerOpen(online)
+        warm.lifecycle.setFillWindow(true)
+        warm.lifecycle.setFillWindow(false)
+        assertTrue(warm.fillChanges.isEmpty())
+        assertFalse(app.closed)
+        assertEquals(1, warm.opens.size)
     }
 
     // ---- a search window the OS granted (§18.7)

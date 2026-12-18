@@ -14,7 +14,7 @@ import java.util.Locale
 
 /**
  * What the fill asks of one open Sidecar's mail (the sdk's SidecarMailBook:
- * State, Entry and Codes). Each answer comes once, on any thread.
+ * FillLogins and FillCredential). Each answer comes once, on any thread.
  */
 internal interface AutofillFillController {
     // this sidecar's id: whose vault it is
@@ -25,13 +25,13 @@ internal interface AutofillFillController {
     fun watchComponents(changed: () -> Unit)
 
     // the vault's logins, without their secrets
-    fun logins(answer: (BurnerRead<List<AutofillLogin>>) -> Unit)
+    fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit)
 
     // one login's username and password
-    fun secret(entryId: String, answer: (BurnerRead<AutofillSecret>) -> Unit)
+    fun secret(entryId: String, site: AutofillSite, answer: (BurnerRead<AutofillSecret>) -> Unit)
 
-    // the one-time codes the core keeps
-    fun codes(answer: (BurnerRead<List<BurnerCode>>) -> Unit)
+    // the selected login’s current one-time code
+    fun codes(entryId: String, site: AutofillSite, answer: (BurnerRead<List<BurnerCode>>) -> Unit)
 
     // ends its listeners; a call already made still answers, and is dropped
     fun close()
@@ -120,6 +120,7 @@ internal class AutofillFillModel<S : Any>(
     private val schedule: BurnerSchedule,
     private val nowMillis: () -> Long,
     private val settings: AutofillSettings,
+    private val release: () -> Unit = {},
 ) {
     var ui: AutofillFillUi by mutableStateOf<AutofillFillUi>(AutofillFillUi.Waiting)
         private set
@@ -138,6 +139,7 @@ internal class AutofillFillModel<S : Any>(
     private var started = false
     private var host: SidecarHostState = SidecarHostState.Off
     private var sidecar: S? = null
+    private var cold = false
     private var controller: AutofillFillController? = null
 
     // counts up at each controller and at the end: an answer of an earlier one is dropped
@@ -176,7 +178,8 @@ internal class AutofillFillModel<S : Any>(
     }
 
     /** The app's open Sidecar, or null with none. */
-    fun setSidecar(next: S?) {
+    fun setSidecar(next: S?, coldFill: Boolean = false) {
+        cold = coldFill
         if (sidecar === next) {
             return
         }
@@ -222,6 +225,7 @@ internal class AutofillFillModel<S : Any>(
             end(AutofillFillUi.Ended)
         } else if (ui is AutofillFillUi.Filled) {
             ui = AutofillFillUi.Ended
+            release()
         }
     }
 
@@ -229,6 +233,7 @@ internal class AutofillFillModel<S : Any>(
     fun delivered() {
         if (ui is AutofillFillUi.Filled) {
             ui = AutofillFillUi.Ended
+            release()
         }
     }
 
@@ -244,7 +249,7 @@ internal class AutofillFillModel<S : Any>(
         }
     }
 
-    private fun mayRead(): Boolean = host == SidecarHostState.Online || host is SidecarHostState.Offline
+    private fun mayRead(): Boolean = cold || host == SidecarHostState.Online || host is SidecarHostState.Offline
 
     private fun list() {
         val opened = controller ?: return
@@ -254,7 +259,7 @@ internal class AutofillFillModel<S : Any>(
         listing = true
         mailMissing = false
         val readGeneration = generation
-        opened.logins { answer -> post { onLogins(readGeneration, answer) } }
+        opened.logins(target, settings.maxLoginCount) { answer -> post { onLogins(readGeneration, answer) } }
     }
 
     private fun onLogins(readGeneration: Long, answer: BurnerRead<List<AutofillLogin>>) {
@@ -388,7 +393,7 @@ internal class AutofillFillModel<S : Any>(
             }
         }
         if (AutofillRole.PASSWORD in roles && login.hasPassword) {
-            opened.secret(login.entryId) { answer -> post { onSecret(readGeneration, login, answer) } }
+            opened.secret(login.entryId, requireNotNull(site)) { answer -> post { onSecret(readGeneration, login, answer) } }
         } else {
             codesOrFinish(readGeneration, login, null)
         }
@@ -415,7 +420,7 @@ internal class AutofillFillModel<S : Any>(
         if (AutofillRole.CODE !in roles || !login.hasCode || opened == null) {
             return finish(login, secret, null)
         }
-        opened.codes { answer -> post { onCodes(readGeneration, login, secret, answer) } }
+        opened.codes(login.entryId, requireNotNull(site)) { answer -> post { onCodes(readGeneration, login, secret, answer) } }
     }
 
     private fun onCodes(
@@ -471,6 +476,7 @@ internal class AutofillFillModel<S : Any>(
         cancelTimer()
         closeController()
         ui = next
+        if (next !is AutofillFillUi.Filled) release()
     }
 
     private fun closeController() {

@@ -1,13 +1,14 @@
 package com.bringyour.network.autofill
 
-import com.bringyour.network.sidecar.SidecarAnswers
-import com.bringyour.network.sidecar.SidecarJson
-import com.bringyour.network.sidecar.checkedSidecarReply
+import com.bringyour.network.ui.burner.BurnerCode
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerJson
 import com.bringyour.network.ui.burner.BurnerRead
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 /** One login the vault holds, without its secrets: what the chooser shows and the fill matches. */
 data class AutofillLogin(
@@ -19,7 +20,7 @@ data class AutofillLogin(
     val hasCode: Boolean,
 )
 
-/** A chosen login's username and password, as Entry answers them. Never logged or kept. */
+/** A chosen login's username and password, as FillCredential answers them. Never logged or kept. */
 class AutofillSecret(
     val entryId: String,
     val username: String,
@@ -29,120 +30,110 @@ class AutofillSecret(
     override fun toString(): String = "AutofillSecret"
 }
 
-/**
- * The sdk's Book answers the fill reads, as JSON text (sdk sidecar_mail_book.go:
- * State, Entry). Text that is not the answer it should be is a failed read,
- * never an empty one: an empty list would tell the person they have no login.
- */
+/** The exact requests and replies for the two scoped SDK reads. A malformed reply releases nothing. */
 internal object AutofillJson {
-    /**
-     * Book().State's logins: the vault entries under each category and those
-     * of no category, live ones only, the secret-free summary State carries.
-     * A part State could not read fails the read rather than leave its logins
-     * out.
-     */
-    fun logins(json: String): BurnerRead<List<AutofillLogin>> {
-        val state = try {
-            SidecarJson.decodeFromString<StateJson>(checkedSidecarReply(json))
-        } catch (_: Exception) {
-            return malformed()
+    fun query(target: AutofillTarget, limit: Int): String = buildJsonObject {
+        when (target) {
+            is AutofillSiteCheck.Verified -> put("origin", "https://${target.site.host}")
+            is AutofillSiteCheck.App -> put("app", true)
         }
-        state.unavailable.orEmpty().firstOrNull { it.part == PART_CATEGORIES || it.part == PART_VAULT }?.let {
-            return BurnerRead.Failed(BurnerFailure(it.code, it.message))
-        }
-        return read { logins(state) }
-    }
+        put("max", limit)
+    }.toString()
 
-    private fun logins(state: StateJson): List<AutofillLogin> {
-        val categories = requireNotNull(state.categories) { "a book without its categories" }
-        val sites = categories.filter { it.state != STATE_BURNED }.flatMap { it.sites.orEmpty() } +
-            state.entries.orEmpty()
-        return sites.filter { it.state == STATE_LIVE && it.entryId.isNotEmpty() }
-            .distinctBy { it.entryId }
-            .map { site ->
+    fun selection(entryId: String, site: AutofillSite, code: Boolean): String = buildJsonObject {
+        put("entry_id", entryId)
+        put("origin", "https://${site.host}")
+        put("code", code)
+    }.toString()
+
+    fun logins(json: String, target: AutofillTarget, limit: Int): BurnerRead<List<AutofillLogin>> {
+        val decoded = BurnerJson.answer(json) {
+            val answer = Json.decodeFromString<FillReply>(json)
+            require(answer.ok && answer.credential == null)
+            val accounts = requireNotNull(answer.accounts)
+            require(accounts.logins.size <= limit)
+            val ids = mutableSetOf<String>()
+            val logins = accounts.logins.map { login ->
+                require(login.entryId.isNotBlank() && ids.add(login.entryId))
+                require(login.urls.isNotEmpty() && login.urls.all { url ->
+                    val host = autofillStoredHostOf(url)
+                    host != null && url == "https://$host" &&
+                        (target !is AutofillSiteCheck.Verified || target.site.host == host)
+                })
                 AutofillLogin(
-                    entryId = site.entryId,
-                    title = site.title,
-                    username = site.username,
-                    urls = site.urls.orEmpty(),
-                    hasPassword = site.hasPassword,
-                    hasCode = site.hasTotp,
+                    entryId = login.entryId,
+                    title = login.title,
+                    username = login.username,
+                    urls = login.urls,
+                    hasPassword = login.hasPassword,
+                    hasCode = login.hasTotp,
                 )
             }
+            accounts.more to logins
+        }
+        return when (decoded) {
+            is BurnerRead.Failed -> decoded
+            is BurnerRead.Ok -> if (decoded.value.first) {
+                BurnerRead.Failed(BurnerFailure(AutofillFillModel.CODE_TOO_MANY_LOGINS, ""))
+            } else {
+                BurnerRead.Ok(decoded.value.second)
+            }
+        }
     }
 
-    /** Book().Entry(entryId): the entry it names, live, or the sdk's refusal. */
-    fun secret(json: String, entryId: String): BurnerRead<AutofillSecret> = BurnerJson.answer(json) {
-        val answer = SidecarJson.decodeFromString<EntryAnswerJson>(json)
-        require(answer.ok) { "an entry without ok" }
-        val entry = requireNotNull(answer.entry) { "an answer without its entry" }
-        require(entry.entryId == entryId) { "another entry" }
-        require(entry.state == STATE_LIVE) { "an entry that is not live" }
-        AutofillSecret(
-            entryId = entry.entryId,
-            username = entry.username,
-            password = entry.password,
-            urls = entry.urls.orEmpty(),
+    fun secret(json: String, entryId: String, site: AutofillSite): BurnerRead<AutofillSecret> = BurnerJson.answer(json) {
+        val value = selected(json, entryId, site)
+        require(value.oneTimeCode.isEmpty() && value.untilMs == 0L)
+        AutofillSecret(value.entryId, value.username, value.password, listOf(value.origin))
+    }
+
+    fun code(json: String, entryId: String, site: AutofillSite): BurnerRead<List<BurnerCode>> = BurnerJson.answer(json) {
+        val value = selected(json, entryId, site)
+        require(value.username.isEmpty() && value.password.isEmpty())
+        require(value.oneTimeCode.isNotEmpty() && value.oneTimeCode.all { it in '0'..'9' } && value.untilMs > 0L)
+        listOf(
+            BurnerCode(
+                code = value.oneTimeCode,
+                fromLogin = true,
+                entryId = value.entryId,
+                address = "",
+                timeMillis = 0L,
+                expiresMillis = value.untilMs,
+            ),
         )
     }
 
-    private fun <T> read(decode: () -> T): BurnerRead<T> = try {
-        BurnerRead.Ok(decode())
-    } catch (_: Exception) {
-        malformed()
+    private fun selected(json: String, entryId: String, site: AutofillSite): FillValue {
+        val answer = Json.decodeFromString<FillReply>(json)
+        require(answer.ok && answer.accounts == null)
+        val value = requireNotNull(answer.credential)
+        require(value.entryId == entryId && value.origin == "https://${site.host}")
+        return value
     }
-
-    // the decoder's words can quote what it read: none of it is kept
-    private fun malformed(): BurnerRead.Failed = BurnerRead.Failed(BurnerFailure(SidecarAnswers.CODE_MALFORMED_ANSWER, ""))
-
-    private const val PART_CATEGORIES = "categories"
-    private const val PART_VAULT = "vault"
-    private const val STATE_LIVE = "live"
-    private const val STATE_BURNED = "burned"
 }
 
 @Serializable
-private class StateJson(
-    val categories: List<CategoryJson>? = null,
-    val entries: List<SiteJson>? = null,
-    val unavailable: List<UnavailableJson>? = null,
+private class FillReply(val ok: Boolean, val accounts: FillAccounts? = null, val credential: FillValue? = null)
+
+@Serializable
+private class FillAccounts(val logins: List<FillLogin>, val more: Boolean)
+
+@Serializable
+private class FillLogin(
+    @SerialName("entry_id") val entryId: String,
+    val title: String,
+    val username: String,
+    val urls: List<String>,
+    @SerialName("has_password") val hasPassword: Boolean,
+    @SerialName("has_totp") val hasTotp: Boolean,
 )
 
 @Serializable
-private class CategoryJson(
-    val state: String = "",
-    val sites: List<SiteJson>? = null,
-)
-
-@Serializable
-private class SiteJson(
-    @SerialName("entry_id") val entryId: String = "",
-    val title: String = "",
-    val username: String = "",
-    val urls: List<String>? = null,
-    @SerialName("has_password") val hasPassword: Boolean = false,
-    @SerialName("has_totp") val hasTotp: Boolean = false,
-    val state: String = "",
-)
-
-@Serializable
-private class UnavailableJson(
-    val part: String = "",
-    val code: String = "",
-    val message: String = "",
-)
-
-@Serializable
-private class EntryAnswerJson(
-    val ok: Boolean = false,
-    val entry: EntryJson? = null,
-)
-
-@Serializable
-private class EntryJson(
-    @SerialName("entry_id") val entryId: String = "",
+private class FillValue(
+    @SerialName("entry_id") val entryId: String,
+    val origin: String,
     val username: String = "",
     val password: String = "",
-    val urls: List<String>? = null,
-    val state: String = "",
+    @SerialName("one_time_code") val oneTimeCode: String = "",
+    @SerialName("until_ms") val untilMs: Long = 0L,
 )

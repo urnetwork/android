@@ -61,6 +61,9 @@ enum class SidecarSessionKind {
     // search, with the mail component it needs to read mail's flags
     SEARCH_WINDOW,
 
+    // An authentication activity may request one cold, mail-only read.
+    FILL_WINDOW,
+
     // the window a vendor wake grants, with the app in the background (§18.7's
     // wake pushes; owner decision 783): the core alone, no component, for the
     // read the wake asks for, such as Support's
@@ -227,6 +230,7 @@ class SidecarLifecycle<D : Any>(
     // a search window's open session as it changes: opened, or none
     private val onWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
     // a wake window's open session as it changes: opened, or none
+    private val onFillWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
     private val onWakeWindowSessionChanged: (SidecarSession<D>?) -> Unit = {},
 ) {
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
@@ -246,6 +250,7 @@ class SidecarLifecycle<D : Any>(
     private var userUnlocked = false
     // the OS granted a search window
     private var searchWindow = false
+    private var fillWindow = false
     // the OS granted a vendor wake's window
     private var wakeWindow = false
     // the host itself ended: nothing opens again
@@ -333,6 +338,14 @@ class SidecarLifecycle<D : Any>(
         reconcile()
     }
 
+    /** A fill opens only for a sign-in already enrolled on this device. */
+    fun setFillWindow(open: Boolean) {
+        if (fillWindow != open) {
+            fillWindow = open
+            reconcile()
+        }
+    }
+
     /** Whether a search window the OS granted is open. In the foreground it changes nothing. */
     fun setSearchWindow(open: Boolean) {
         if (searchWindow == open) {
@@ -391,6 +404,7 @@ class SidecarLifecycle<D : Any>(
         foreground -> SidecarSessionKind.APP
         // a window is no time to enroll: there is nothing to search or wake before
         !windowEnrolled(target) -> null
+        fillWindow -> SidecarSessionKind.FILL_WINDOW
         searchWindow -> SidecarSessionKind.SEARCH_WINDOW
         wakeWindow -> SidecarSessionKind.WAKE_WINDOW
         else -> null
@@ -398,7 +412,7 @@ class SidecarLifecycle<D : Any>(
 
     // a background window opens only where this sign-in's sidecar is enrolled
     private fun windowEnrolled(target: SidecarAccount<D>): Boolean =
-        (searchWindow || wakeWindow) && records.enrolledUnder(target.networkId) == target.deviceClientId
+        (searchWindow || wakeWindow || fillWindow) && records.enrolledUnder(target.networkId) == target.deviceClientId
 
     private fun startSession(target: SidecarAccount<D>, kind: SidecarSessionKind) {
         generation += 1
@@ -456,6 +470,7 @@ class SidecarLifecycle<D : Any>(
                         opened.checkClock()
                         readState()
                     }
+                    SidecarSessionKind.FILL_WINDOW -> onFillWindowSessionChanged(opened)
                     SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(opened)
                     SidecarSessionKind.WAKE_WINDOW -> onWakeWindowSessionChanged(opened)
                 }
@@ -603,6 +618,7 @@ class SidecarLifecycle<D : Any>(
             closeSettling(opened, instance)
             when (kind) {
                 SidecarSessionKind.APP -> onSessionChanged(null)
+                SidecarSessionKind.FILL_WINDOW -> onFillWindowSessionChanged(null)
                 SidecarSessionKind.SEARCH_WINDOW -> onWindowSessionChanged(null)
                 SidecarSessionKind.WAKE_WINDOW -> onWakeWindowSessionChanged(null)
             }

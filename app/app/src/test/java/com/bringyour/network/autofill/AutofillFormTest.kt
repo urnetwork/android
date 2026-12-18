@@ -92,7 +92,7 @@ class AutofillFormTest {
     }
 
     @Test
-    fun aNewPasswordFieldIsNeverFilledAndMarksTheForm() {
+    fun aSeparateNewPasswordAndAddressOfferSignUp() {
         val signUp = AutofillNode<String>(
             webDomain = "shop.example",
             webScheme = "https",
@@ -103,7 +103,11 @@ class AutofillFormTest {
         )
         val parsed = form(signUp)
         assertTrue(parsed.asksNewPassword)
-        assertEquals(listOf(AutofillField("email", AutofillRole.USERNAME)), parsed.fields)
+        assertTrue(parsed.signUp)
+        assertEquals(
+            listOf(AutofillField("email", AutofillRole.USERNAME), AutofillField("new", AutofillRole.PASSWORD)),
+            parsed.fields,
+        )
     }
 
     @Test

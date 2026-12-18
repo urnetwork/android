@@ -37,9 +37,8 @@ import javax.inject.Inject
  * or code reaches the platform's chooser or an app the fill has not tied to
  * a site, and nothing of the vault stays with Android.
  *
- * Saving a new login (B8's sign-up) asks no save here: no SaveInfo is set,
- * so onSaveRequest is never called. Passkeys (Android 14's credential
- * provider) wait for AN-8.
+ * Sign-up makes a login only after explicit confirmation in the private
+ * activity. No SaveInfo is set. Android 14 passkeys use BurnerCredentialService.
  */
 @AndroidEntryPoint
 class BurnerAutofillService : AutofillService() {
@@ -87,7 +86,7 @@ class BurnerAutofillService : AutofillService() {
             this,
             request.id,
             intent,
-            PendingIntent.FLAG_CANCEL_CURRENT or mutable,
+            PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_ONE_SHOT or mutable,
         )
         val presentation = RemoteViews(packageName, android.R.layout.simple_list_item_1).apply {
             setTextViewText(android.R.id.text1, getString(R.string.burner_autofill_fill))

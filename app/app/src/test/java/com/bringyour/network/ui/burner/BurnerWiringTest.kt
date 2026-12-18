@@ -117,6 +117,8 @@ class BurnerWiringTest {
         assertTrue(lifecycle.contains("viewModel.show()"))
         assertTrue(lifecycle.contains("onPauseOrDispose { viewModel.hide() }"))
         val setup = between(status, "if (current == BurnerIndexerStatus.Setup) {", "\n    }\n")
+        assertTrue(setup.contains("if (burnerStoreAction() != null)"))
+        assertTrue(setup.contains("StoreSetupScreen(onBack = onBack)"))
         assertTrue(setup.contains("BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack)"))
     }
 
