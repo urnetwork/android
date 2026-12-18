@@ -72,11 +72,11 @@ class QuestionCardFixtureTest {
         compose.runOnIdle { active.value = QuestionRow(card.copy(working = false), pending = true) }
         compose.onNodeWithText("Waiting").assertExists()
         compose.runOnIdle {
-            val result = QuestionResolution(card.id, card.agent, card.run, "unattended", listOf(Answer(0, listOf(0))))
-            active.value = QuestionRow(card, resolution = result)
+            val result = QuestionResolution(card.id, card.agent, card.run, "unattended", listOf(Answer(0, listOf(1))))
+            active.value = QuestionRow(card.copy(attended = false), resolution = result)
         }
         compose.onNodeWithText("Decided for you").assertExists()
-        compose.onNodeWithText("Format · Plain").assertExists()
+        compose.onNodeWithText("Format · List").assertExists()
         compose.runOnIdle { assertTrue(sent.isEmpty()) }
     }
 }

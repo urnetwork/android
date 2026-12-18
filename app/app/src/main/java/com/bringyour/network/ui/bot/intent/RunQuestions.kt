@@ -13,6 +13,15 @@ import kotlinx.serialization.json.JsonObject
 @Serializable
 internal data class Option(val label: String, val description: String, val preview: String = "")
 
+private fun String.questionText(limit: Int, multiline: Boolean = false): Boolean {
+    if (isBlank() || codePointCount(0, length) > limit) return false
+    if (multiline && toByteArray().size > limit) return false
+    return none { c ->
+        if (multiline && c in "\r\n\t") false
+        else c.isISOControl() || !multiline && (c == '\u2028' || c == '\u2029')
+    }
+}
+
 @Serializable
 internal data class Question(
     val question: String,
@@ -24,15 +33,16 @@ internal data class Question(
     val order: List<Int> get() = options.indices.sortedBy { it != recommended }
 
     fun valid(): Boolean {
-        if (question.isBlank() || header.isBlank() || options.size !in 2..4) return false
+        if (!question.questionText(300) || !header.questionText(12) || options.size !in 2..4) return false
         if (recommended != null && recommended !in options.indices) return false
         val labels = mutableSetOf("approve", "other")
         return options.all { option ->
             val label = Normalizer.normalize(option.label, Normalizer.Form.NFKC)
                 .replace(Regex("[\\p{Cf}\\uFE00-\\uFE0F]"), "")
                 .trim { !it.isLetterOrDigit() }.lowercase()
-            label.isNotBlank() && labels.add(label) && option.description.isNotBlank() &&
-                botSanitize(option.label) == option.label && option.label.none(Char::isISOControl)
+            label.isNotBlank() && labels.add(label) && option.description.questionText(200) &&
+                botSanitize(option.label) == option.label && option.label.questionText(60) &&
+                (option.preview.isEmpty() || option.preview.questionText(2 * 1024, multiline = true))
         }
     }
 }
@@ -59,13 +69,13 @@ internal data class RunQuestion(
         }.isSuccess
 
     fun response(answers: List<Answer>): String? {
-        if (answers.size != questions.size) return null
+        if (!attended || answers.size != questions.size) return null
         for ((index, answer) in answers.withIndex()) {
             val source = questions[index]
             if (answer.question != index) return null
             val other = answer.other
             if (other != null) {
-                if (other.isBlank() || other.toByteArray().size > 2 * 1024 || answer.choices.isNotEmpty()) return null
+                if (!other.questionText(2 * 1024, multiline = true) || answer.choices.isNotEmpty()) return null
             } else {
                 if (answer.choices.isEmpty() || !source.multiple && answer.choices.size != 1) return null
                 if (answer.choices.distinct().size != answer.choices.size || answer.choices.any { it !in source.options.indices }) return null
@@ -77,7 +87,7 @@ internal data class RunQuestion(
     companion object {
         fun pending(pair: BotWorkPair, raw: String): List<RunQuestion> {
             val rows = SidecarJson.decodeFromString<List<RunQuestion>>(raw)
-            require(rows.all { it.valid(pair) } && rows.distinctBy { it.id }.size == rows.size)
+            require(rows.all { it.attended && it.valid(pair) } && rows.distinctBy { it.id }.size == rows.size)
             return rows
         }
     }
@@ -98,7 +108,24 @@ internal data class QuestionResolution(
     val answers: List<Answer> = emptyList(),
     val why: String = "",
 ) {
-    fun matches(card: RunQuestion): Boolean = card.id == id && agent == card.agent && run == card.run
+    // A claim of an automatic choice is meaningful only against that exact
+    // question and its original recommendation, including a missing default.
+    fun matches(card: RunQuestion): Boolean {
+        if (card.id != id || agent != card.agent || run != card.run) return false
+        if (source != "withdrawn" && why.isNotEmpty()) return false
+        return when (source) {
+            "person" -> card.response(answers) != null
+            "withdrawn" -> card.attended && why.questionText(300) && answers.isEmpty()
+            "canceled" -> card.attended && answers.isEmpty()
+            "unattended", "timeout" -> {
+                if (card.attended != (source == "timeout")) return false
+                answers == card.questions.mapIndexed { index, question ->
+                    Answer(index, listOfNotNull(question.recommended))
+                }
+            }
+            else -> false
+        }
+    }
 
     fun words(card: RunQuestion): List<String> = if (matches(card)) {
         answers.mapNotNull { answer ->
@@ -156,6 +183,7 @@ internal class RunQuestions(
     private var revision = 0L
     private val known = linkedMapOf<String, QuestionRow>()
     private val settled = mutableSetOf<String>()
+    private val early = mutableMapOf<String, QuestionResolution>()
     private fun current() = !closed && source.current()
 
     fun visible(): List<QuestionRow> = if (current()) {
@@ -167,22 +195,28 @@ internal class RunQuestions(
         source.release()
         known.clear()
         settled.clear()
+        early.clear()
     }
 
     fun update(event: QuestionSignal) {
         if (event.pair != pair || !current()) return
         val result = event.result
         if (result != null) {
-            settled.add(result.id)
+            if (result.id !in known && result.id !in early) early[result.id] = result
             known[result.id]?.let { row ->
-                if (result.matches(row.card)) {
+                if (row.resolution == null && result.matches(row.card)) {
+                    settled.add(result.id)
                     known[result.id] = row.copy(resolution = result, pending = false, sending = false, failed = false)
                 }
             }
         }
         event.request?.takeIf { it.id !in settled }?.let { row ->
             val prior = known[row.id]
-            if (prior == null) known[row.id] = QuestionRow(row, event.enclave)
+            val answer = early.remove(row.id)?.takeIf { it.matches(row) }
+            if (answer != null) {
+                settled.add(row.id)
+                known[row.id] = QuestionRow(row, event.enclave, answer)
+            } else if (prior == null) known[row.id] = QuestionRow(row, event.enclave)
             else if (prior.card == row && event.enclave != null) known[row.id] = prior.copy(enclave = event.enclave)
         }
         refresh()
@@ -194,7 +228,10 @@ internal class RunQuestions(
         source.pending { reply ->
             post {
                 if (!current() || revision != version) return@post
-                val offered = reply.orEmpty().filter { it.valid(pair) && it.id !in settled }.associateBy { it.id }
+                val verified = reply.orEmpty().takeIf { rows ->
+                    rows.all { it.attended && it.valid(pair) } && rows.distinctBy { it.id }.size == rows.size
+                }.orEmpty()
+                val offered = verified.filter { it.id !in settled && it.id !in early }.associateBy { it.id }
                 for ((id, row) in known.toMap()) {
                     if (row.pending && offered[id] != row.card) known[id] = row.copy(pending = false)
                 }

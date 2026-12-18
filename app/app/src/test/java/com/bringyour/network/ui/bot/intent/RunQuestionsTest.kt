@@ -110,6 +110,54 @@ class RunQuestionsTest {
     }
 
     @Test
+    fun automaticDecisionsMustMatchTheExactOriginalRecommendation() {
+        val unattended = card.copy(attended = false)
+        val decision = QuestionResolution(id, pair.agent, pair.run, "unattended", listOf(Answer(0, listOf(1))))
+        assertFalse(decision.matches(card))
+        assertTrue(decision.matches(unattended))
+        assertFalse(decision.copy(answers = listOf(Answer(0, listOf(0)))).matches(unattended))
+        assertFalse(decision.copy(source = "person").matches(unattended))
+        assertFalse(decision.copy(source = "withdrawn").matches(card))
+        assertTrue(decision.copy(source = "timeout").matches(card))
+        assertNull(unattended.response(listOf(Answer(0, listOf(1)))))
+        val noDefault = unattended.copy(questions = listOf(card.questions.single().copy(recommended = null)))
+        assertFalse(decision.matches(noDefault))
+        val blank = decision.copy(answers = listOf(Answer(0)))
+        assertTrue(blank.matches(noDefault))
+        assertTrue(blank.words(noDefault).isEmpty())
+    }
+
+    @Test
+    fun replayedQuestionsCannotReopenOrReplaceAnEarlierVerifiedAnswer() {
+        val result = QuestionResolution(id, pair.agent, pair.run, "person", listOf(Answer(0, listOf(0))))
+        book.update(QuestionSignal(pair, null, result, null))
+        source.reads.removeFirst()(listOf(card))
+        assertTrue(book.visible().isEmpty())
+        book.update(QuestionSignal(pair, card, null, null))
+        source.reads.removeFirst()(listOf(card))
+        book.update(QuestionSignal(pair, null, result.copy(answers = listOf(Answer(0, listOf(1)))), null))
+        source.reads.removeFirst()(listOf(card))
+        assertEquals(result, book.visible().single().resolution)
+        assertFalse(book.visible().single().pending)
+        assertTrue(source.calls.isEmpty())
+    }
+
+    @Test
+    fun invalidTextAndDuplicateOrUnauthorizedReadsOfferNoAction() {
+        val q = card.questions.single()
+        assertFalse(q.copy(header = "x".repeat(13)).valid())
+        assertFalse(q.copy(question = "x".repeat(301)).valid())
+        assertFalse(q.copy(options = q.options + Option("Extra", "One", "α".repeat(1025))).valid())
+        assertFalse(q.copy(options = q.options + Option("Extra", "Two\nlines")).valid())
+        assertNull(card.response(listOf(Answer(0, other = "bad\u0000answer"))))
+        for (rows in listOf(listOf(card, card), listOf(card.copy(attended = false)))) {
+            book.refresh()
+            source.reads.removeFirst()(rows)
+            assertTrue(book.visible().isEmpty())
+        }
+    }
+
+    @Test
     fun oneReplyForEachQuestionAndOnlyExplicitOtherText() {
         val multi = card.copy(questions = card.questions + card.questions.single().copy(multiple = true))
         val first = Answer(0, other = "Different")
