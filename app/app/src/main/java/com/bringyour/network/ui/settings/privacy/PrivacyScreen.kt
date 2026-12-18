@@ -96,6 +96,8 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             } else {
                 if (data.deviceOnly) Text(stringResource(R.string.private_local))
                 if (data.rewritePending) Text(stringResource(R.string.private_copies))
+                if (data.rescanPending) Text(stringResource(R.string.private_rescan))
+                if (data.teamDeliveryPending) Text(stringResource(R.string.private_team_pending))
                 Text(stringResource(R.string.private_redacted), style = MaterialTheme.typography.titleLarge)
                 if (data.listUnavailable) {
                     Text(stringResource(R.string.sidecar_state_unavailable))
@@ -243,6 +245,9 @@ internal fun RunPrivacy(
                         val place = preview.places.get(i)
                         Text(place.kind + " · " + timeLabel(place.firstSeenMs))
                     }
+                }
+                for (i in 0L until preview.fileRepositories.len()) {
+                    Text(stringResource(R.string.private_repository, preview.fileRepositories.get(i)))
                 }
                 PriorCopies(preview.caveats)
                 Text(stringResource(R.string.private_local))
