@@ -244,8 +244,11 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
         }
     }
 
-    fun task(task: ModelTask) {
-        if (!ui.saving) ui = ui.copy(task = task, settings = false, detail = null, comparison = null, confirm = null, reset = false)
+    /** Only explicit choices in the personal picker affect the next session. */
+    fun task(task: ModelTask, save: ((ModelTask) -> Unit)? = null) {
+        if (ui.saving) return
+        ui = ui.copy(task = task, settings = false, detail = null, comparison = null, confirm = null, reset = false)
+        if (ui.program == null) save?.invoke(task)
     }
 
     fun all() {

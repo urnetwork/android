@@ -164,6 +164,7 @@ import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
@@ -1889,7 +1890,9 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 composable<Route.BotHome> { home ->
-                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", "chat").collectAsState()
+                    val history = rememberModelTaskHistory()
+                    val initialTask = remember(home) { history.read().id }
+                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
                     BotHomeScreen(
                         pickerTask = pickerTask,
                         onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
@@ -1909,7 +1912,10 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
-                    val from = rememberSaveable { navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task").orEmpty() }
+                    val history = rememberModelTaskHistory()
+                    val from = rememberSaveable {
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read().id
+                    }
                     ModelsScreen(
                         initialTask = from,
                         taskChanged = { id ->

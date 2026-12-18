@@ -17,6 +17,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** The complete SDK reply, including a hidden provider and a device-first row. */
@@ -28,6 +29,19 @@ class ModelPickerFrameTest {
 
     private fun golden(name: String) = checkNotNull(javaClass.getResourceAsStream("/sdk/testdata/app/models/$name.json"))
         .bufferedReader().use { it.readText() }
+
+    @Test
+    fun nextComposerUsesTheLastPersonalTaskWithoutSavingProgramEdits() {
+        val app: Application = RuntimeEnvironment.getApplication()
+        val history = ModelTaskHistory(app)
+        val model = ModelPickerModel { it() }
+        assertEquals(ModelTask.CHAT, history.read())
+        model.task(ModelTask.FILES, history::save)
+        assertEquals(ModelTask.FILES, ModelTaskHistory(app).read())
+        model.target(ModelPickerProgram("fixture", "version", "chat", "local")) {}
+        model.task(ModelTask.OPS, history::save)
+        assertEquals(ModelTask.FILES, ModelTaskHistory(app).read())
+    }
 
     @Test
     fun sdkRowsKeepTheDeviceVisibleAndTheHiddenRowDisabled() {

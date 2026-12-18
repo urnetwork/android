@@ -72,6 +72,7 @@ private fun PickerHeading(text: String) {
 @Composable
 internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog, plans: (() -> Unit)? = null) {
     val ui = model.ui
+    val history = rememberModelTaskHistory()
     if (ui.failed) {
         Text(stringResource(id = R.string.models_change_failed), color = Amber)
         TextButton(onClick = model::refresh) { Text(stringResource(id = R.string.try_again)) }
@@ -82,7 +83,7 @@ internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog,
             FilterChip(
                 selected = ui.task == task,
                 enabled = !ui.saving,
-                onClick = { model.task(task) },
+                onClick = { model.task(task, history::save) },
                 label = { Text(task.title()) },
             )
         }
@@ -140,7 +141,7 @@ internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog,
                 val fallback = if (catalog.recommended.isEmpty()) "—" else "${botSanitize(catalog.recommended)} · ${stringResource(id = R.string.picker_free)}"
                 PickerHeading(task.title())
                 Text(view.row(view.pick)?.let { botSanitize(it.name) } ?: fallback)
-                TextButton(onClick = { model.task(task) }) { Text(stringResource(id = R.string.change)) }
+                TextButton(onClick = { model.task(task, history::save) }) { Text(stringResource(id = R.string.change)) }
             }
             if (plans != null) {
                 TextButton(onClick = plans) { Text(stringResource(id = R.string.account_plans)) }
