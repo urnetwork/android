@@ -795,6 +795,16 @@ internal class BotRunScreenModel<S : Any>(
         val current = deadlineCard ?: return
         if (closed || deadlinePending || harness != Harness.Open || session != action.pair.agent ||
             workPair != action.pair || current.pair != action.pair || current.revision != action.revision) return
+        if (action.choice == BotDeadlineAction.Choice.MOVE) {
+            val move = action.move ?: return
+            if (move.workRevision != current.workRevision) return
+            val permitted = if (move.restore) {
+                current.move(move.step) == action
+            } else {
+                current.movable.indices.any { current.move(move.step, it) == action }
+            }
+            if (!permitted) return
+        }
         deadlinePending = true
         deadlineError = null
         val epoch = generation

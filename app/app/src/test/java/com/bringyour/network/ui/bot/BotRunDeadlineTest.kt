@@ -65,4 +65,27 @@ class BotRunDeadlineTest {
         assertNull(BotEvents.decode("""{"type":"first_pass","agent":"$agent","withheld":true}"""))
         assertEquals(BotEvent.CardChanged(agent), BotEvents.decode("""{"type":"deadline","agent":"$agent","stop":true}"""))
     }
+
+    @Test
+    fun aDragUsesTheNextPendingIdAndARestoreRequiresTheExactCut() {
+        fun step(id: String, later: Boolean = true, state: String = "todo") =
+            BotDeadlineCard.Step(id, 2L, later, false, id, state)
+
+        val active = BotDeadlineJson.decode(agent, card).copy(
+            phase = "first pass",
+            workRevision = 44,
+            steps = listOf(step("main", false), step("a"), step("running", state = "doing"), step("OAuth"), step("z")),
+        )
+        assertEquals(listOf("a", "OAuth", "z"), active.movable.map { it.id })
+        assertEquals(BotDeadlineAction.PlanMove(44, "a", "z", false), active.move("a", 1)?.move)
+        assertEquals(BotDeadlineAction.PlanMove(44, "a", "", false), active.move("a", 2)?.move)
+        assertEquals(BotDeadlineAction.PlanMove(44, "z", "a", false), active.move("z", 0)?.move)
+        assertEquals(BotDeadlineAction.PlanMove(44, "OAuth", "", true), active.move("OAuth")?.move)
+        assertNull(active.move("running", 0))
+        assertNull(active.move("a"))
+        assertNull(active.move("main", 0))
+        assertNull(active.move("z", 2))
+        assertNull(active.copy(ready = Instant.EPOCH).move("OAuth"))
+        assertNull(active.copy(workRevision = 0).move("OAuth"))
+    }
 }
