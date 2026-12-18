@@ -279,13 +279,13 @@ private sealed interface BotWorkPlanFocus {
 }
 
 @Composable
-private fun BotWorkPlanStepList(
+internal fun BotWorkPlanStepList(
     steps: List<BotWorkStep>,
     compact: Boolean,
     labels: BotWorkPlanLabels,
     layout: BotWorkPlanLayout,
-    links: Map<String, PlanLinks>,
-    openItems: ((BotWorkStep) -> Unit)?,
+    links: Map<String, PlanLinks> = emptyMap(),
+    openItems: ((BotWorkStep) -> Unit)? = null,
 ) {
     val narrowed = compactBotWorkPlanSteps(steps, layout.work.tiers, layout.compactTodoLimit)
     val stepFocus = remember(steps.map { it.id }) { steps.associate { it.id to FocusRequester() } }
