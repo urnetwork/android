@@ -1,9 +1,11 @@
 package com.bringyour.network.ui.bot.programs
 
-import com.bringyour.sdk.SidecarPrograms
+import com.bringyour.sdk.Sidecar
 
 /** Reads the same authenticated page that offered the update. All SDK calls are on the Programs worker. */
-internal class SdkTemplateGateway(private val programs: SidecarPrograms) : TemplateGateway {
+internal class SdkTemplateGateway(sidecar: Sidecar) : TemplateGateway {
+    private val programs by lazy { sidecar.programs() }
+
     override fun templates(): String = programs.templates()
 
     override fun installedVersion(upgrade: TemplateUpgrade): String {
