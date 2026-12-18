@@ -137,7 +137,7 @@ internal object TemplateReview {
     private val slug = Regex("[a-z][a-z0-9-]*")
     private val version = Regex("(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*")
 
-    private fun digest(text: String): Boolean = hash.matches(text) && text.any { it != '0' }
+    fun digest(text: String): Boolean = hash.matches(text) && text.any { it != '0' }
 
     private fun plain(text: String): Boolean =
         text.isNotBlank() && text.trim() == text && text.none { it.isISOControl() } && botSanitize(text) == text
@@ -147,7 +147,7 @@ internal object TemplateReview {
             part.isNotBlank() && part == part.trim() && !part.endsWith('.') && !part.equals(".git", true)
         }
 
-    private fun id(value: String): Boolean = runCatching {
+    fun id(value: String): Boolean = runCatching {
         val parsed = UUID.fromString(value)
         parsed.toString() == value && parsed != UUID(0, 0)
     }.getOrDefault(false)

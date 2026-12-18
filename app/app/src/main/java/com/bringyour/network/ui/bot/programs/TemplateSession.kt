@@ -6,6 +6,10 @@ internal interface TemplateGateway {
     fun installedVersion(upgrade: TemplateUpgrade): String
     fun preview(request: String): String
     fun install(request: String): String
+    fun checks(id: String): String
+    fun report(id: String): String
+    fun mark(request: String)
+    fun resume(request: String)
 }
 
 /**
@@ -26,6 +30,7 @@ internal class TemplateSession(
     @Volatile private var closed = false
     private var cards: List<TemplateCard> = emptyList()
     private var current: Current? = null
+    private var checks: TemplateResults? = null
 
     private fun live() {
         check(!closed && verified() && !closed)
@@ -33,6 +38,7 @@ internal class TemplateSession(
 
     fun list(): List<TemplateCard> {
         current = null
+        checks = null
         cards = emptyList()
         live()
         val result = TemplateReview.cards(gateway.templates())
@@ -47,6 +53,7 @@ internal class TemplateSession(
         upgrade: TemplateUpgrade? = null,
     ): TemplatePreview {
         current = null
+        checks = null
         require(cards.any { it === card } && card.id == selection.template)
         require(selection.digest == null && selection.update == (upgrade != null))
         if (upgrade != null) {
@@ -68,6 +75,7 @@ internal class TemplateSession(
     fun confirm(reviewed: TemplatePreview): TemplateReceipt {
         val selected = checkNotNull(current)
         current = null
+        checks = null
         check(reviewed === selected.preview && reviewed.canInstall && !reviewed.proposal)
         live()
         selected.upgrade?.let { check(gateway.installedVersion(it) == reviewed.previous) }
@@ -78,13 +86,45 @@ internal class TemplateSession(
         return result
     }
 
+    fun checks(id: String): TemplateResults {
+        discard()
+        require(TemplateReview.id(id))
+        live()
+        val result = TemplateResults.read(id, gateway.checks(id))
+        live()
+        checks = result
+        return result
+    }
+
+    fun report(id: String): TemplateReport {
+        discard()
+        require(TemplateReview.id(id))
+        live()
+        val result = TemplateReport.read(id, gateway.report(id))
+        live()
+        return result
+    }
+
+    /** Consume the displayed version before attempting either write, even on an uncertain result. */
+    fun change(view: TemplateResults, row: TemplateCheckResult, finding: TemplateFinding?): TemplateResults {
+        val shown = checks
+        discard()
+        require(view === shown)
+        val request = view.change(row, finding)
+        live()
+        if (finding == null) gateway.resume(request) else gateway.mark(request)
+        return checks(view.programId)
+    }
+
     fun discard() {
         current = null
+        checks = null
     }
 
     override fun close() {
         closed = true
         current = null
+        checks = null
         cards = emptyList()
     }
 }

@@ -55,6 +55,10 @@ class TemplateReviewTest {
         var read: () -> Unit = {}
         var afterWrite: () -> Unit = {}
 
+        override fun checks(id: String): String = error("unexpected check request")
+        override fun report(id: String): String = error("unexpected report request")
+        override fun mark(request: String) = error("unexpected mark")
+        override fun resume(request: String) = error("unexpected resume")
         override fun templates() = gallery
         override fun installedVersion(upgrade: TemplateUpgrade) = installed
         override fun preview(request: String): String {

@@ -21,6 +21,8 @@ internal sealed interface TemplatePage {
         val upgrade: TemplateUpgrade?,
     ) : TemplatePage
     class Review(val choice: Choice, val plan: TemplatePreview) : TemplatePage
+    class Checks(val result: TemplateResults) : TemplatePage
+    class Report(val result: TemplateReport) : TemplatePage
     class Result(val receipt: TemplateReceipt) : TemplatePage
 }
 
@@ -75,6 +77,30 @@ internal class TemplatePageModel(private val post: (() -> Unit) -> Unit) {
                 TemplatePage.Review(choice, session.preview(card, selection, upgrade))
             }
         }
+    }
+
+    /** Open a private sheet in a new session for the member currently reading T14. */
+    fun checks(id: String) {
+        if (page != null) return
+        current = controller?.openTemplateSession() ?: return
+        request { TemplatePage.Checks(it.checks(id)) }
+    }
+
+    fun report(id: String) {
+        if (page != null) return
+        current = controller?.openTemplateSession() ?: return
+        request { TemplatePage.Report(it.report(id)) }
+    }
+
+    /** The displayed object is also the one-shot button identity. */
+    fun mark(shown: TemplatePage.Checks, row: TemplateCheckResult, finding: TemplateFinding) {
+        if (page !== shown || !finding.canMark) return
+        request { TemplatePage.Checks(it.change(shown.result, row, finding)) }
+    }
+
+    fun resume(shown: TemplatePage.Checks, row: TemplateCheckResult) {
+        if (page !== shown || !row.canResume) return
+        request { TemplatePage.Checks(it.change(shown.result, row, null)) }
     }
 
     fun choose(card: TemplateCard) {

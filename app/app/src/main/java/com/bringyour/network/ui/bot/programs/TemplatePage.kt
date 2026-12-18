@@ -104,6 +104,8 @@ internal fun TemplateScreen(page: TemplatePage, owner: TemplatePageModel) {
                     }
                 }
             }
+            is TemplatePage.Checks -> templateChecks(page, owner)
+            is TemplatePage.Report -> templateReport(page.result)
             is TemplatePage.Result -> item {
                 val receipt = page.receipt
                 when {
@@ -164,7 +166,7 @@ private fun TemplateCardText(card: TemplateCard) {
 
 /** Keep repository text, including every line of the before and after versions, visually distinct. */
 @Composable
-private fun TemplateDiff(change: TemplateChange) {
+internal fun TemplateDiff(change: TemplateChange) {
     val label = when (change.action) {
         "adopt" -> R.string.templates_kept
         "new" -> R.string.templates_new
@@ -183,12 +185,12 @@ private fun TemplateDiff(change: TemplateChange) {
 }
 
 @Composable
-private fun TemplateHeading(label: Int) {
+internal fun TemplateHeading(label: Int) {
     Text(stringResource(label), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
 }
 
 @Composable
-private fun TemplateField(label: Int, value: String) {
+internal fun TemplateField(label: Int, value: String) {
     if (value.isBlank()) return
     Column(Modifier.padding(vertical = 4.dp)) {
         Text(stringResource(label), style = MaterialTheme.typography.labelLarge)
@@ -197,7 +199,7 @@ private fun TemplateField(label: Int, value: String) {
 }
 
 @Composable
-private fun TemplateCode(value: String) {
+internal fun TemplateCode(value: String) {
     Text(
         value,
         modifier = Modifier.fillMaxWidth().border(1.dp, MaterialTheme.colorScheme.outline).padding(8.dp),

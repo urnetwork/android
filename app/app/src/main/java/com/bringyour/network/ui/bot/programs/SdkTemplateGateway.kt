@@ -20,4 +20,9 @@ internal class SdkTemplateGateway(sidecar: Sidecar) : TemplateGateway {
 
     override fun preview(request: String): String = programs.preview(request)
     override fun install(request: String): String = programs.install(request)
+
+    override fun checks(id: String): String = programs.templateChecks(id)
+    override fun report(id: String): String = programs.templateReport(id)
+    override fun mark(request: String) = programs.templateFinding(request)
+    override fun resume(request: String) = programs.resumeTemplateCheck(request)
 }
