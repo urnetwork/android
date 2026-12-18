@@ -380,6 +380,31 @@ class BetaScreenTest {
     }
 
     @Test
+    fun theExplainerCountsEachAreaOnceWhileItsStateChanges() {
+        val sdk = FakeSdk()
+        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
+        val viewModel = BetaViewModel(access)
+        val area = androidx.compose.runtime.mutableStateOf(BetaArea.BURNER)
+        access.beginPlanRead()!!(EarlyAccessState(EarlyAccessView.GUEST))
+        compose.setContent {
+            URNetworkTheme {
+                BetaExplainerScreen(area.value, viewModel, readPlan = {}, openCreateAccount = {})
+            }
+        }
+        compose.waitForIdle()
+        assertEquals(listOf(BetaEvent.CardShown), sdk.events)
+        for (state in listOf(EarlyAccessView.REQUEST, EarlyAccessView.WAITING, EarlyAccessView.PAUSED)) {
+            compose.runOnIdle { access.beginPlanRead()!!(EarlyAccessState(state)) }
+            compose.waitForIdle()
+            assertEquals(listOf(BetaEvent.CardShown), sdk.events)
+        }
+        compose.runOnIdle { area.value = BetaArea.BOT }
+        compose.waitForIdle()
+        assertEquals(listOf(BetaEvent.CardShown, BetaEvent.CardShown), sdk.events)
+    }
+
+    @Test
     fun aMembersLeaveTurnsBurnerAndBotOffAndDeletesNothing() {
         val sdk = FakeSdk()
         val store = Store()

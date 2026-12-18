@@ -44,16 +44,12 @@ fun BetaExplainerScreen(
     val explainer by viewModel.explainer.collectAsState()
     val action by viewModel.action.collectAsState()
     val ui = explainer
-    // the request card's events count a presentation, not a redraw
-    LaunchedEffect(ui is BetaExplainerUi.Request, area) {
-        if (ui is BetaExplainerUi.Request) {
-            viewModel.cardShown()
-        }
-    }
     if (ui == null) {
         // the tab is leaving the bar (TopLevelTabs): nothing to draw meanwhile
         return
     }
+    val owner by viewModel.activeSignIn.collectAsState()
+    LaunchedEffect(owner, area) { viewModel.cardShown(owner) }
     BetaExplainerFrame(
         area = area,
         ui = ui,
