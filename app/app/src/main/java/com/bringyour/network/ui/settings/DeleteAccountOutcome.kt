@@ -17,7 +17,9 @@ sealed interface DeleteAccountOutcome {
      * The account was not deleted. [serverMessage] is the server's reason,
      * or null when it gave none (transport error, empty result).
      */
-    data class Failed(val serverMessage: String?) : DeleteAccountOutcome
+    data class OwnerTransfer(val networkId: String, val networkName: String)
+
+    data class Failed(val serverMessage: String?, val ownerTransfer: OwnerTransfer? = null) : DeleteAccountOutcome
 
     companion object {
 
@@ -31,12 +33,18 @@ sealed interface DeleteAccountOutcome {
             resultPresent: Boolean,
             resultHasError: Boolean,
             resultErrorMessage: String?,
+            resultErrorCode: String? = null,
+            teamNetworkId: String? = null,
+            teamNetworkName: String? = null,
         ): DeleteAccountOutcome {
             if (exception != null || !resultPresent) {
                 return Failed(null)
             }
             if (resultHasError) {
-                return Failed(resultErrorMessage?.trim()?.takeIf { it.isNotEmpty() })
+                val transfer = if (resultErrorCode == "last_team_owner" && !teamNetworkName.isNullOrBlank() &&
+                    teamNetworkId != null && com.bringyour.network.ui.account.team.isTeamMemberId(teamNetworkId)
+                ) OwnerTransfer(teamNetworkId, teamNetworkName) else null
+                return Failed(resultErrorMessage?.trim()?.takeIf { it.isNotEmpty() }, transfer)
             }
             return Deleted
         }

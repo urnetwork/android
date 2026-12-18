@@ -3319,6 +3319,13 @@ class MainApplication : Application(), Configuration.Provider {
         return true
     }
 
+    /** The server committed this exact Team deletion. The Owner's account still exists. */
+    internal fun deletedTeam(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
+        if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return
+        com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, networkId)
+        if (logout(signedOutDevice)) openSignInScreen()
+    }
+
     fun logout() {
         // the sign-out acts on the restored session: in a process just
         // started, it runs once the startup has restored it
