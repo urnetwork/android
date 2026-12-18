@@ -59,7 +59,9 @@ class BittensorKeyModel(
         data class Read(val active: Boolean, val coldkeySs58: String, val fromEpoch: Long) : ConsentInput()
     }
 
-    private var flow: BittensorKeyFlowing? = null
+    private var binding: PayoutKeyOwner? = null
+    private var installed: BittensorKeyFlowing? = null
+    private val flow: BittensorKeyFlowing? get() = installed?.takeIf { binding?.current?.invoke() == true }
     private var networkId: String = ""
     // counts the flows asked for, so one made for an earlier network is dropped
     private var flowGeneration = 0
@@ -108,29 +110,29 @@ class BittensorKeyModel(
      * any phrase in memory with it. The sdk reads the store as it makes the
      * new flow, so that happens off the main thread.
      */
-    fun reset(api: Api?, networkId: String?) {
+    internal fun reset(api: Api?, owner: PayoutKeyOwner?) {
         closeFlow()
-        this.networkId = networkId.orEmpty()
+        binding = owner
+        this.networkId = owner?.networkId.orEmpty()
         consent = ConsentInput.Unread
         currentEpoch = 0
         earnings = null
         top200Registered = false
         publishEmpty()
         val id = this.networkId
-        if (id.isEmpty()) {
-            return
-        }
+        if (owner == null || !owner.current()) return
         val generation = flowGeneration
+        val scoped = OwnerPayoutKeyStore(owner, store)
         scope.launch {
             val made = try {
-                withContext(io) { makeFlow(api, id, store) }
+                withContext(io) { makeFlow(api, id, scoped) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 // no flow: the card stays the wallet card
                 return@launch
             }
-            if (generation != flowGeneration) {
+            if (generation != flowGeneration || !owner.current()) {
                 made.close()
                 return@launch
             }
@@ -146,8 +148,9 @@ class BittensorKeyModel(
 
     private fun closeFlow() {
         flowGeneration += 1
-        val old = flow
-        flow = null
+        val old = installed
+        installed = null
+        binding = null
         _ready.value = false
         copiedJob?.cancel()
         // ends a consent on its way and lets the phrase go; it reads no store
@@ -155,10 +158,10 @@ class BittensorKeyModel(
     }
 
     private fun install(made: BittensorKeyFlowing) {
-        flow = made
+        installed = made
         observedLinkGeneration = made.card.linkGeneration
         made.onChange {
-            scope.launch { refresh() }
+            scope.launch { if (flow === made) refresh() }
         }
         made.setGuest(guest)
         made.setTop200Registered(top200Registered)
@@ -204,9 +207,10 @@ class BittensorKeyModel(
         _card.value = card
         if (reminderEnded) {
             val id = networkId
+            val owner = binding ?: return
             scope.launch {
                 withContext(io) {
-                    reminderNotice.apply(current.reminder(0, 0, 0, false), current, id)
+                    if (owner.current()) reminderNotice.apply(current.reminder(0, 0, 0, false), current, id, owner.storageId)
                 }
             }
         }
@@ -269,6 +273,7 @@ class BittensorKeyModel(
     // the flow says what the one reminder needs now, and the notice does it
     private fun remind(current: BittensorKeyFlowing, schedule: SnEpochScheduleState?, claimable: Boolean) {
         val id = networkId
+        val owner = binding ?: return
         scope.launch {
             withContext(io) {
                 val reminder = current.reminder(
@@ -277,7 +282,7 @@ class BittensorKeyModel(
                     schedule?.epochBlocks ?: 0,
                     claimable,
                 )
-                reminderNotice.apply(reminder, current, id)
+                if (owner.current()) reminderNotice.apply(reminder, current, id, owner.storageId)
             }
         }
     }
@@ -360,6 +365,7 @@ class BittensorKeyModel(
     suspend fun tapToReveal(authenticator: BittensorDeviceAuthenticating) {
         val current = flow ?: return
         val authenticated = if (_screen.value.needsAuthentication) authenticator.authenticate() else false
+        if (flow !== current) return
         withContext(io) { current.reveal(authenticated) }
         refresh()
     }
@@ -449,7 +455,7 @@ class BittensorKeyModel(
                 return
             }
         }
-        current.submitWords(first, second, authenticated)
+        if (flow === current) current.submitWords(first, second, authenticated)
     }
 
     fun retry() {

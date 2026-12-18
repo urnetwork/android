@@ -185,7 +185,7 @@ class BittensorKeyClipboard(context: Context) : BittensorKeyPasteboarding {
 
 fun interface BittensorKeyReminderPosting {
     /** Does what the flow's reminder says, and tells the flow what happened. */
-    fun apply(reminder: BittensorKeyReminderInfo, flow: BittensorKeyFlowing, networkId: String)
+    fun apply(reminder: BittensorKeyReminderInfo, flow: BittensorKeyFlowing, networkId: String, ownerId: String)
 }
 
 /**
@@ -202,7 +202,8 @@ class BittensorKeyReminderNotice(context: Context) : BittensorKeyReminderPosting
 
     private val context = context.applicationContext
 
-    override fun apply(reminder: BittensorKeyReminderInfo, flow: BittensorKeyFlowing, networkId: String) {
+    override fun apply(reminder: BittensorKeyReminderInfo, flow: BittensorKeyFlowing, networkId: String, ownerId: String) {
+        val owner = PayoutKeyOwner.active(context, networkId)?.takeIf { it.storageId == ownerId } ?: return
         when (reminder.action) {
             Sdk.BittensorLocalKeyReminderCancel -> withdraw(context)
             Sdk.BittensorLocalKeyReminderSchedule -> {
@@ -215,7 +216,10 @@ class BittensorKeyReminderNotice(context: Context) : BittensorKeyReminderPosting
                     ExistingWorkPolicy.REPLACE,
                     OneTimeWorkRequestBuilder<BittensorKeyReminderWorker>()
                         .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
-                        .setInputData(workDataOf(BittensorKeyReminderWorker.NETWORK_ID to networkId))
+                        .setInputData(workDataOf(
+                            BittensorKeyReminderWorker.NETWORK_ID to networkId,
+                            BittensorKeyReminderWorker.KEY_OWNER to owner.storageId,
+                        ))
                         .build(),
                 )
                 flow.reminderScheduled(reminder.atMillis)
@@ -302,7 +306,9 @@ class BittensorKeyReminderWorker(
 
     override suspend fun doWork(): Result {
         val networkId = inputData.getString(NETWORK_ID) ?: return Result.success()
-        if (AndroidBittensorLocalKeyStore.shared(applicationContext).needsBackup(networkId)) {
+        val owner = PayoutKeyOwner.active(applicationContext, networkId) ?: return Result.success()
+        if (owner.storageId != inputData.getString(KEY_OWNER)) return Result.success()
+        if (AndroidBittensorLocalKeyStore.shared(applicationContext).needsBackup(owner.storageId) && owner.current()) {
             BittensorKeyReminderNotice.post(applicationContext)
         }
         return Result.success()
@@ -310,5 +316,6 @@ class BittensorKeyReminderWorker(
 
     companion object {
         const val NETWORK_ID = "network_id"
+        const val KEY_OWNER = "key_owner"
     }
 }

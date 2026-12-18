@@ -73,8 +73,10 @@ object BittensorKeySignOut {
         (context.applicationContext as? MainApplication)?.deviceManager?.jwtFlow?.value?.networkId?.toString().orEmpty()
 
     /** The network has a key on this device whose phrase is not known to be saved: the sdk says. */
-    fun needsBackup(context: Context, networkId: String = networkId(context)): Boolean =
-        AndroidBittensorLocalKeyStore.shared(context).needsBackup(networkId)
+    fun needsBackup(context: Context, networkId: String = networkId(context)): Boolean {
+        val owner = PayoutKeyOwner.active(context, networkId) ?: return false
+        return AndroidBittensorLocalKeyStore.shared(context).needsBackup(owner.storageId) && owner.current()
+    }
 
     /**
      * After an account deletion: the key and its notes go with the network,
@@ -86,8 +88,10 @@ object BittensorKeySignOut {
         return removed
     }
 
-    internal fun reviewDeletion(context: Context, networkId: String): PayoutKeyDeletion? =
-        AndroidBittensorLocalKeyStore.shared(context).reviewDeletion(networkId)
+    internal fun reviewDeletion(context: Context, networkId: String): PayoutKeyDeletion? {
+        val owner = PayoutKeyOwner.active(context, networkId) ?: return null
+        return AndroidBittensorLocalKeyStore.shared(context).reviewDeletion(owner)
+    }
 }
 
 /**

@@ -24,7 +24,8 @@ import javax.crypto.spec.GCMParameterSpec
 
 /*
  * The sdk's secret store for the payout key (sdk BittensorLocalKeyStore,
- * apple/BTEASY.md, Storage), on Android: one file per network id in the
+ * apple/BTEASY.md, Storage), on Android. The app's owner-bound adapter passes a
+ * distinct local id for each network and user. One file per local id in the
  * app's no-backup directory, with the address in the clear and the phrase
  * sealed by an AES-256-GCM key that lives in the Android Keystore and never
  * leaves it, one Keystore key per network id. The Keystore key asks for no
@@ -34,7 +35,7 @@ import javax.crypto.spec.GCMParameterSpec
  *
  * A logout leaves the file, the Keystore key and the notes alone (the sdk's
  * local state, which a logout clears, lives elsewhere), so the key comes back
- * when its network signs in again. Another network on the device asks for
+ * when its owner signs in again. Another user or network on the device asks for
  * another file and finds none. Only this app's user id can read the
  * directory or use the Keystore key.
  *
@@ -217,18 +218,20 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
         }.getOrNull()
     }
 
-    internal fun reviewDeletion(networkId: String): PayoutKeyDeletion? {
-        if (networkId.isBlank()) return null
-        val fingerprint = keyFingerprint(networkId) ?: return null
-        val review = PayoutKeyDeletion(networkId, fingerprint, needsBackup(networkId))
-        return review.takeIf { it.matches(networkId, keyFingerprint(networkId)) }
+    internal fun reviewDeletion(owner: PayoutKeyOwner): PayoutKeyDeletion? {
+        if (!owner.current()) return null
+        val fingerprint = keyFingerprint(owner.storageId) ?: return null
+        val review = PayoutKeyDeletion(owner.networkId, fingerprint, needsBackup(owner.storageId), owner)
+        return review.takeIf { owner.current() && it.matches(owner.networkId, keyFingerprint(owner.storageId)) }
     }
 
     /** Reserve this exact item across the SDK's delete, readback and note cleanup callbacks. */
     internal fun forgetNetwork(review: PayoutKeyDeletion): Boolean {
-        val networkId = review.networkId
+        val owner = review.owner ?: return false
+        val networkId = owner.storageId
         synchronized(stateLock) {
-            if (!review.matches(networkId, keyFingerprint(networkId)) || !deletingNetworks.add(networkId)) return false
+            if (!owner.current() || !review.matches(owner.networkId, keyFingerprint(networkId))) return false
+            if (!deletingNetworks.add(networkId)) return false
         }
         // Native callbacks may run on a different thread. No Java lock spans a call to the SDK.
         try {

@@ -5,6 +5,7 @@ internal class PayoutKeyDeletion(
     val networkId: String,
     fingerprint: ByteArray,
     val needsBackup: Boolean,
+    val owner: PayoutKeyOwner? = null,
 ) {
     private val expected = fingerprint.copyOf()
 
