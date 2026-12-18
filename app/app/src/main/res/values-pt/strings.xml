@@ -325,6 +325,7 @@
     <string name="bot_agents_you">Você</string>
     <string name="bot_deadline_cpu">CPU a %1$d%% em %2$d máquinas</string>
     <string name="bot_deadline_cut">%1$s adiado para mais tarde</string>
+    <string name="bot_deadline_datetime">Data e hora (%1$s)</string>
     <string name="bot_deadline_default">Prazo padrão</string>
     <string name="bot_deadline_delivered">Entregue às %1$s</string>
     <string name="bot_deadline_due">Prazo às %1$s</string>
@@ -333,14 +334,17 @@
     <string name="bot_deadline_first">Primeira etapa</string>
     <string name="bot_deadline_later">Mais tarde</string>
     <string name="bot_deadline_maximum">Prazo máximo que um agente pode propor</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Voltar a incluir</string>
     <string name="bot_deadline_none">Sem prazo</string>
     <string name="bot_deadline_notify">Avisar quando a primeira etapa estiver pronta</string>
     <string name="bot_deadline_overdue">Atraso de %1$s</string>
+    <string name="bot_deadline_processor">CPU a %1$d%%</string>
     <string name="bot_deadline_ready">Primeira etapa pronta</string>
     <string name="bot_deadline_reviewed">Revisto</string>
     <string name="bot_deadline_skeleton">A estrutura básica funciona</string>
     <string name="bot_deadline_stop">Parar agora</string>
+    <string name="bot_deadline_storage">Armazenamento %1$s / %2$s</string>
     <string name="bot_deadline_tried">Testado e descartado</string>
     <string name="bot_harness_measured">Medido</string>
     <string name="bot_harness_strength_explanation">Mais estrutura para modelos menores, menos para os mais potentes.</string>

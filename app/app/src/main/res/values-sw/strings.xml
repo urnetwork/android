@@ -325,6 +325,7 @@
     <string name="bot_agents_you">Wewe</string>
     <string name="bot_deadline_cpu">CPU %1$d%% kwenye seva %2$d</string>
     <string name="bot_deadline_cut">%1$s imeahirishwa</string>
+    <string name="bot_deadline_datetime">Tarehe na saa (%1$s)</string>
     <string name="bot_deadline_default">Kikomo cha muda cha kawaida</string>
     <string name="bot_deadline_delivered">Imewasilishwa saa %1$s</string>
     <string name="bot_deadline_due">Mwisho %1$s</string>
@@ -333,14 +334,17 @@
     <string name="bot_deadline_first">Awamu ya kwanza</string>
     <string name="bot_deadline_later">Baadaye</string>
     <string name="bot_deadline_maximum">Muda mrefu zaidi ambao wakala anaweza kupendekeza</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Rudisha</string>
     <string name="bot_deadline_none">Hakuna kikomo cha muda</string>
     <string name="bot_deadline_notify">Nijulishe awamu ya kwanza ikiwa tayari</string>
     <string name="bot_deadline_overdue">Imechelewa kwa %1$s</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Awamu ya kwanza iko tayari</string>
     <string name="bot_deadline_reviewed">Imekaguliwa</string>
     <string name="bot_deadline_skeleton">Muundo msingi unafanya kazi</string>
     <string name="bot_deadline_stop">Simamisha sasa</string>
+    <string name="bot_deadline_storage">Hifadhi %1$s / %2$s</string>
     <string name="bot_deadline_tried">Imejaribiwa, haikuhifadhiwa</string>
     <string name="bot_harness_measured">Imepimwa</string>
     <string name="bot_harness_strength_explanation">Muundo zaidi kwa miundo midogo, na kidogo kwa yenye nguvu.</string>

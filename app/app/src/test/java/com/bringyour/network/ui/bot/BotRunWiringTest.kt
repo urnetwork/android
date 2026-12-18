@@ -109,7 +109,7 @@ class BotRunWiringTest {
         val waits = used.filter { it.startsWith("bot_wait_") }
         assertEquals(8, waits.size)
         val deadlines = used.filter { it.startsWith("bot_deadline_") }
-        assertEquals(16, deadlines.size)
+        assertEquals(20, deadlines.size)
         // and the app's shared words, with the Models pill's T4 title and the agent pill's before its count is read,
         // the session pill's T9 title and the programs pill's T13 one
         assertEquals(

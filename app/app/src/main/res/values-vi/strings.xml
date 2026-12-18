@@ -325,6 +325,7 @@
     <string name="bot_agents_you">Bạn</string>
     <string name="bot_deadline_cpu">CPU %1$d%% trên %2$d máy</string>
     <string name="bot_deadline_cut">Chuyển %1$s sang sau</string>
+    <string name="bot_deadline_datetime">Ngày và giờ (%1$s)</string>
     <string name="bot_deadline_default">Thời hạn mặc định</string>
     <string name="bot_deadline_delivered">Đã giao lúc %1$s</string>
     <string name="bot_deadline_due">Hạn %1$s</string>
@@ -333,14 +334,17 @@
     <string name="bot_deadline_first">Lượt đầu</string>
     <string name="bot_deadline_later">Để sau</string>
     <string name="bot_deadline_maximum">Thời hạn dài nhất tác nhân có thể đề xuất</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Chuyển lại</string>
     <string name="bot_deadline_none">Không có hạn</string>
     <string name="bot_deadline_notify">Báo khi lượt đầu sẵn sàng</string>
     <string name="bot_deadline_overdue">Quá hạn %1$s</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Lượt đầu đã sẵn sàng</string>
     <string name="bot_deadline_reviewed">Đã xem</string>
     <string name="bot_deadline_skeleton">Phần cơ bản hoạt động</string>
     <string name="bot_deadline_stop">Dừng ngay</string>
+    <string name="bot_deadline_storage">Bộ nhớ lưu trữ %1$s / %2$s</string>
     <string name="bot_deadline_tried">Đã thử, không giữ</string>
     <string name="bot_harness_measured">Đã đo</string>
     <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>

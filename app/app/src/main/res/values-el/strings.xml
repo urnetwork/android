@@ -325,6 +325,7 @@
     <string name="bot_agents_you">Εσείς</string>
     <string name="bot_deadline_cpu">CPU %1$d%% σε %2$d υπολογιστές</string>
     <string name="bot_deadline_cut">Το %1$s μετατέθηκε για αργότερα</string>
+    <string name="bot_deadline_datetime">Ημερομηνία και ώρα (%1$s)</string>
     <string name="bot_deadline_default">Προεπιλεγμένη προθεσμία</string>
     <string name="bot_deadline_delivered">Παραδόθηκε στις %1$s</string>
     <string name="bot_deadline_due">Προθεσμία %1$s</string>
@@ -333,14 +334,17 @@
     <string name="bot_deadline_first">Πρώτο πέρασμα</string>
     <string name="bot_deadline_later">Αργότερα</string>
     <string name="bot_deadline_maximum">Μέγιστη προθεσμία που μπορεί να προτείνει ένας βοηθός</string>
+    <string name="bot_deadline_memory">Μνήμη RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Επαναφορά</string>
     <string name="bot_deadline_none">Χωρίς προθεσμία</string>
     <string name="bot_deadline_notify">Ειδοποίηση όταν το πρώτο πέρασμα είναι έτοιμο</string>
     <string name="bot_deadline_overdue">Καθυστέρηση %1$s</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Το πρώτο πέρασμα είναι έτοιμο</string>
     <string name="bot_deadline_reviewed">Ελέγχθηκε</string>
     <string name="bot_deadline_skeleton">Ο σκελετός λειτουργεί</string>
     <string name="bot_deadline_stop">Διακοπή τώρα</string>
+    <string name="bot_deadline_storage">Αποθηκευτικός χώρος %1$s / %2$s</string>
     <string name="bot_deadline_tried">Δοκιμάστηκε, δεν κρατήθηκε</string>
     <string name="bot_harness_measured">Μετρήθηκε</string>
     <string name="bot_harness_strength_explanation">Περισσότερη δομή για μικρότερα μοντέλα, λιγότερη για ισχυρά.</string>
