@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.attached.AttachedSessions
 import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
@@ -139,6 +140,15 @@ fun BotRunScreen(
         openPrograms = openPrograms,
         limits = viewModel.limits.ui,
         limitActions = planLimitActions(viewModel.limits),
+        sessions = {
+            val ui = viewModel.ui
+            if (ui.ready) {
+                AttachedSessions(
+                    ui.canonicalModel, ui.deadline, ui.deadlinePending, ui.deadlineError,
+                    viewModel.actions::deadline,
+                )
+            }
+        },
     )
 }
 
@@ -159,6 +169,7 @@ internal fun BotRunContent(
     // T23's cards, a plan's limit each, where given
     limits: PlanLimitUi = PlanLimitUi(),
     limitActions: PlanLimitActions? = null,
+    sessions: @Composable () -> Unit = {},
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -180,6 +191,7 @@ internal fun BotRunContent(
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
         BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+        sessions()
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {

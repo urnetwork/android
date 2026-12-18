@@ -130,6 +130,20 @@
     <string name="are_you_sure_delete_account">Are you sure you want to delete your account?</string>
     <string name="are_you_sure_you_want_to_remove">Are you sure you want to remove %1$s as a sign-in method?</string>
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
+    <string name="attached_away">%1$s is away</string>
+    <string name="attached_busy">Busy</string>
+    <string name="attached_failed">The request couldn’t be confirmed. Check the session before trying again.</string>
+    <string name="attached_left_open">Left open</string>
+    <string name="attached_no_session">No session is open for this model.</string>
+    <string name="attached_no_stop">Can’t be stopped from here</string>
+    <string name="attached_position">Position %1$d</string>
+    <string name="attached_queued">Queued</string>
+    <string name="attached_switch_now">Start now instead</string>
+    <string name="attached_switch_queue">Queue instead</string>
+    <string name="attached_title">Attached sessions</string>
+    <string name="attached_turn">Goes in after this turn</string>
+    <string name="attached_wait">Waiting at the prompt on %1$s</string>
+    <string name="attached_withdraw">Withdraw</string>
     <string name="auth_code">Auth code</string>
     <string name="auth_code_create_failed">We couldn\'t create an auth code. Try again.</string>
     <string name="auth_code_create_outcome_unknown">We couldn\'t confirm the code was created. Create another: a code that isn\'t used expires on its own.</string>
