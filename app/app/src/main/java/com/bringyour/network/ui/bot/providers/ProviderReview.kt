@@ -58,6 +58,7 @@ internal data class DirectProvider(
     val sinceAnswer: Long,
     val charges: List<ChargeOverrun>,
     val impact: StopPreview?,
+    val open: Boolean = question || state == ProviderState.PAUSED,
 ) {
     val outstanding get() = question || state == ProviderState.PAUSED
 
@@ -65,6 +66,7 @@ internal data class DirectProvider(
         if (id.isBlank() || name.isBlank() || revision < 0 || count < 0 || totalOverNanoUsd < 0 || sinceAnswer < 0) return false
         if ((count == 0L) != (totalOverNanoUsd == 0L)) return false
         if ((state == ProviderState.KEPT || state == ProviderState.STOPPED) != (answered != null)) return false
+        if (open && answered != null || !open && (question || state == ProviderState.PAUSED)) return false
         if (answered != null && (question || answered.by?.isBlank() == true)) return false
         if (state != ProviderState.KEPT && sinceAnswer != 0L) return false
         if (charges.any { !it.valid() } || charges.distinctBy { it.id }.size != charges.size) return false

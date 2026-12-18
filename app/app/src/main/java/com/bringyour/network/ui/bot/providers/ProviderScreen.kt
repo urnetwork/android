@@ -165,9 +165,14 @@ private fun ProviderCard(
             }
         }
     }
-    preview?.let { decision ->
+    val requested = page.stop?.takeIf { open == null && it.row == row }
+    (requested ?: preview)?.let { decision ->
+        val dismiss: () -> Unit = {
+            if (requested != null) page.dismissStop()
+            preview = null
+        }
         AlertDialog(
-            onDismissRequest = { preview = null },
+            onDismissRequest = dismiss,
             title = { Text(row.name) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -187,12 +192,12 @@ private fun ProviderCard(
             },
             confirmButton = {
                 TextButton(onClick = {
-                    preview = null
+                    dismiss()
                     pages.answer(page, decision)
                 }) { Text(stringResource(choiceLabel(decision.choice))) }
             },
             dismissButton = {
-                TextButton(onClick = { preview = null }) { Text(stringResource(R.string.cancel)) }
+                TextButton(onClick = dismiss) { Text(stringResource(R.string.cancel)) }
             },
         )
     }

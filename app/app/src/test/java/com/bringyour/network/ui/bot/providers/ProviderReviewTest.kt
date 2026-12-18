@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.providers
 
+import com.bringyour.network.sidecar.SidecarHostEvent
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -56,6 +57,61 @@ class ProviderReviewTest {
         assertEquals("$0.000000001", providerMoney(1, Locale.US))
         val marked = read(data.replace("plain", "marked"))
         assertNull(marked.pending().single().charges.single().agent)
+    }
+
+    @Test
+    fun repeatedOrStaleHintsNeverSupplyActionsOrACharge() {
+        var live = true
+        val source = Fake(review)
+        val alerts = ProviderAlerts(4, "binding", { live }, source)
+        val event = SidecarHostEvent("compute_overrun", mapOf("outcome" to "saygm", "amount" to "invented"), 4)
+        assertNull(alerts.receive(event.copy(generation = 3)))
+        assertNull(alerts.receive(event.copy(kind = "topic")))
+        assertNull(alerts.receive(event.copy(fields = mapOf("outcome" to "unknown"))))
+        val alert = checkNotNull(alerts.receive(event))
+        assertFalse(alert.offerStop)
+        assertNull(alerts.receive(event))
+        assertNull(alerts.open(alert, true))
+        val target = checkNotNull(alerts.open(alert, false))
+        assertEquals(provider, target.row)
+        assertNull(target.stop)
+        assertNull(alerts.open(alert, false))
+        assertTrue(source.sent.isEmpty())
+        val member = read(data.replace("can_answer\":true", "can_answer\":false"))
+        val previous = member.direct.last()
+        assertNull(member.copy(direct = listOf(previous.copy(open = false))).notice(ProviderWake("binding", "saygm")))
+        source.latest = member.copy(direct = listOf(previous.copy(revision = 9)))
+        val second = checkNotNull(alerts.receive(event))
+        assertFalse(second.offerStop)
+        live = false
+        assertNull(alerts.open(second, false))
+        alerts.close()
+        live = true
+        assertNull(alerts.receive(event))
+    }
+
+    @Test
+    fun aKeptProviderOffersOneStopPreviewEachUtcDay() {
+        val charge = provider.charges.single()
+        fun kept(revision: Long, seconds: Long) = review.copy(direct = listOf(provider.copy(
+            revision = revision, state = ProviderState.KEPT, open = false, question = false,
+            answered = ProviderAnswer("Ana", charge.at.minusSeconds(1)), sinceAnswer = 1,
+            charges = listOf(charge.copy(at = charge.at.plusSeconds(seconds), id = "charge-$revision")),
+        )))
+        val source = Fake(kept(10, 0))
+        val event = SidecarHostEvent("compute_overrun", mapOf("outcome" to "saygm"), 5)
+        val alerts = ProviderAlerts(5, "binding", { true }, source)
+        val first = checkNotNull(alerts.receive(event))
+        assertTrue(first.offerStop)
+        source.latest = kept(11, 1)
+        assertNull(alerts.receive(event))
+        source.latest = kept(12, 86400)
+        val second = checkNotNull(alerts.receive(event))
+        assertNull(alerts.open(first, true))
+        val target = checkNotNull(alerts.open(second, true))
+        assertEquals(ProviderChoice.STOP, target.stop?.choice)
+        assertTrue(source.sent.isEmpty())
+        assertNull(alerts.open(second, true))
     }
 
     @Test

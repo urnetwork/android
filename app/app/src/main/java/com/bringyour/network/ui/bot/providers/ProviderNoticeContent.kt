@@ -25,7 +25,8 @@ internal fun ProviderNotice.words(context: Context): ProviderNoticeContent {
         providerMoney(charge.reservedNanoUsd, locale),
     )
     val choice = when {
-        again -> context.getString(R.string.overrun_stop)
+        again && ProviderChoice.STOP in row.choices(access) -> context.getString(R.string.overrun_stop)
+        again -> context.getString(R.string.overrun_title)
         member -> context.getString(R.string.overrun_asked, row.name)
         else -> context.getString(R.string.overrun_question, row.name)
     }

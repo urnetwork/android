@@ -167,6 +167,7 @@ internal fun readProviders(
             id, directProviders.getValue(id).second, row.revision,
             state, row.open && initial.canAnswer, answer, row.count, row.sum, row.since,
             charges[id].orEmpty(), if (initial.canAnswer && state != ProviderState.STOPPED) row.impact() else null,
+            row.open,
         )
     }
     check(verified())

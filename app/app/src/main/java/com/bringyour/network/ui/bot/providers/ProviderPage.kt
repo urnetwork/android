@@ -19,7 +19,16 @@ internal fun providerMoney(nanoUsd: Long, locale: Locale): String =
 internal sealed interface ProviderPage {
     data object Loading : ProviderPage
     data object Unavailable : ProviderPage
-    class Current(val review: ProviderReview, val result: ProviderOutcome? = null) : ProviderPage
+    class Current(
+        val review: ProviderReview,
+        val result: ProviderOutcome? = null,
+        requestedStop: ProviderDecision? = null,
+    ) : ProviderPage {
+        var stop by mutableStateOf(requestedStop)
+            private set
+
+        fun dismissStop() { stop = null }
+    }
 }
 
 /** T7, Needs you and T60 share an authenticated read. Observations expire on every target change. */
@@ -36,6 +45,22 @@ internal class ProviderPages(private val dispatch: (() -> ProviderPage, (Provide
     }
 
     fun refresh() = request(null)
+
+    fun open(alerts: ProviderAlerts, alert: ProviderAlert, stop: Boolean) {
+        val controller = source ?: return
+        if (!alerts.boundTo(controller)) return
+        val active = Any()
+        ticket = active
+        page = ProviderPage.Loading
+        dispatch(
+            {
+                val target = if (active === ticket) alerts.open(alert, stop) else null
+                if (target == null) ProviderPage.Unavailable
+                else ProviderPage.Current(target.data, requestedStop = target.stop)
+            },
+            { response -> if (ticket === active) page = response },
+        )
+    }
 
     fun answer(shown: ProviderPage.Current, decision: ProviderDecision) {
         if (page !== shown || shown.review !== decision.shown) return
@@ -88,7 +113,7 @@ internal fun ProviderReview.notice(wake: ProviderWake): ProviderNotice? {
     if (row.state == ProviderState.KEPT) {
         val answer = row.answered ?: return null
         if (access == ProviderAccess.MEMBER || row.sinceAnswer <= 0 || !charge.at.isAfter(answer.at)) return null
-    } else if (!row.outstanding && access != ProviderAccess.MEMBER) {
+    } else if (!row.open || !row.outstanding && access != ProviderAccess.MEMBER) {
         return null
     }
     return ProviderNotice(row, charge, access, row.state == ProviderState.KEPT)

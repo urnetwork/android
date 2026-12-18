@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.sidecar.SidecarHostEvent
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -47,7 +48,7 @@ class ProvidersFixtureTest {
             require(before == data && id == example.id)
             sent += choice
             data = data.copy(direct = listOf(example.copy(
-                state = ProviderState.STOPPED, question = false, revision = 8,
+                state = ProviderState.STOPPED, question = false, open = false, revision = 8,
                 answered = ProviderAnswer("Ana", now),
             )))
             return ProviderOutcome.ACCEPTED
@@ -105,7 +106,7 @@ class ProvidersFixtureTest {
         compose.onNodeWithText("Keep using").performScrollTo().performClick()
         compose.runOnIdle {
             data = data.copy(direct = listOf(example.copy(
-                state = ProviderState.KEPT, question = false, revision = 8,
+                state = ProviderState.KEPT, question = false, open = false, revision = 8,
                 answered = ProviderAnswer("Ben", now),
             )))
         }
@@ -113,6 +114,24 @@ class ProvidersFixtureTest {
         compose.onNodeWithText("Already answered").assertExists()
         compose.onNodeWithText("Keep using").assertDoesNotExist()
         compose.runOnIdle { assertTrue(sent.isEmpty()) }
+    }
+
+    @Test
+    fun tappingStopOnANoticeOpensTheCurrentImpactWithoutWriting() {
+        data = data.copy(direct = listOf(example.copy(
+            state = ProviderState.KEPT, open = false, question = false, revision = 8,
+            answered = ProviderAnswer("Ben", now.minusSeconds(1)), sinceAnswer = 1,
+        )))
+        show()
+        val alerts = ProviderAlerts(2, "me", { true }, source)
+        val event = SidecarHostEvent("compute_overrun", mapOf("outcome" to "saygm"), 2)
+        val notice = checkNotNull(alerts.receive(event))
+        compose.runOnIdle { pages.open(alerts, notice, true) }
+        compose.onNodeWithText("deepseek-r2 moves to Engy").assertExists()
+        compose.onNodeWithText("unused stops").assertExists()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.runOnIdle { assertTrue(sent.isEmpty()) }
+        compose.onNodeWithText("unused stops").assertDoesNotExist()
     }
 
     @Test
