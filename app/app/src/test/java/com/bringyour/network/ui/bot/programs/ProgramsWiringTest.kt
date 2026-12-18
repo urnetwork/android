@@ -57,7 +57,8 @@ class ProgramsWiringTest {
         val requests = File(ui, "bot/programs/ProgramRequests.kt").readText()
         assertTrue(viewModel.contains("ProgramRequests(context, sidecar, harnesses, ::current).execute(request)"))
         assertTrue(requests.contains("check(verified())"))
-        for (act in listOf("stop", "favorite", "run", "show", "reviewTrust", "trustVersion", "reviewImport",
+        assertTrue(requests.contains("request.start(System.currentTimeMillis(), programs::run, programs::runBy)"))
+        for (act in listOf("stop", "favorite", "show", "reviewTrust", "trustVersion", "reviewImport",
             "import_", "reviewEditor", "proposeExport", "decideExport", "decideExportWithPlans", "reviewExport", "export", "reviewShare", "share", "unshare", "reviewSchedule", "schedule", "unschedule")) {
             assertTrue(act, requests.contains("programs.$act("))
         }
