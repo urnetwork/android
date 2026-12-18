@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.sidecar.SidecarJson
+import java.util.Locale
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -50,6 +51,18 @@ class TemplateResultsTest {
         }
 
         fun open() = TemplateSession(this) { valid }
+    }
+
+    @Test
+    fun percentagesWaitForTheFirstMeasuredWindow() {
+        val early = TemplateHistory("Go/lint", 19, 7, 2, measured = false, paused = false, holds = false)
+        assertNull(early.rates(Locale.US))
+        val measured = TemplateResults.read(program, checks).rows.single().health
+        val rates = checkNotNull(measured.rates(Locale.US))
+        assertEquals("35% · 7/20", rates.actedOn)
+        assertEquals("15% · 3/20", rates.notUseful)
+        val later = TemplateHistory("Go/lint", 50, 8, 2, measured = true, paused = false, holds = false)
+        assertEquals("4% · 2/50", later.rates(Locale.US)!!.notUseful)
     }
 
     @Test

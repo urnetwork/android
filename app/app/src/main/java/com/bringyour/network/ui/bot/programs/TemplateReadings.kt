@@ -56,10 +56,9 @@ internal fun LazyListScope.templateChecks(page: TemplatePage.Checks, owner: Temp
                     TemplateField(R.string.templates_per_fix, money + " · " + row.millisPerFix + " ms")
                 }
             }
-            val window = row.health
-            if (window.reported > 0) {
-                TemplateField(R.string.templates_action_rate, share(window.actedOn, window.reported, locale))
-                TemplateField(R.string.templates_not_useful, share(window.notUseful, window.reported, locale))
+            row.health.rates(locale)?.let { rates ->
+                TemplateField(R.string.templates_action_rate, rates.actedOn)
+                TemplateField(R.string.templates_not_useful, rates.notUseful)
             }
             if (row.canResume) {
                 TextButton(onClick = { owner.resume(page, row) }, modifier = Modifier.testTag("resume-check")) {
@@ -174,6 +173,14 @@ private fun TemplateVerdict(
     TemplateField(R.string.templates_margin, percent(margin, locale))
     TemplateField(R.string.templates_minimum, percent(minimum / 100.0, locale))
     TemplateField(R.string.templates_spread, percent(spread, locale))
+}
+
+/** Use the controller's measurement flag for both rates. Earlier counts remain available for the last run. */
+internal class TemplateRates(val actedOn: String, val notUseful: String)
+
+internal fun TemplateHistory.rates(locale: Locale): TemplateRates? {
+    if (!measured || reported == 0) return null
+    return TemplateRates(share(actedOn, reported, locale), share(notUseful, reported, locale))
 }
 
 private fun share(count: Int, total: Int, locale: Locale): String =
