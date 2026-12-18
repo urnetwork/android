@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">ตามค่าเริ่มต้น คุณจะได้รับ %1$s ทุกวัน</string>
     <string name="delete">ลบ</string>
     <string name="delete_account">ลบบัญชี</string>
+    <string name="delete_account_action">ลบบัญชีของฉัน</string>
+    <string name="delete_account_effect">คุณจะสูญเสียสิทธิ์เข้าสู่ระบบ สมาชิกภาพในทุกทีม และเครือข่ายส่วนตัวหากมี ทีมจะยังคงอยู่</string>
+    <string name="delete_account_last_owner">เปิด %1$s (%2$s) แล้วตั้งสมาชิกคนอื่นเป็นเจ้าของก่อนลบบัญชี</string>
     <string name="delete_account_subscription_app_store">การสมัครสมาชิก App Store ของคุณจะต่ออายุในวันที่ %1$s</string>
     <string name="delete_account_subscription_cancelled">การลบบัญชีจะยกเลิกการสมัครสมาชิกนี้ และเวลาที่เหลือจะหายไป</string>
     <string name="delete_account_subscription_google_play">การสมัครสมาชิก Google Play ของคุณจะต่ออายุในวันที่ %1$s</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">ในแพ็กเกจ Community อุปกรณ์แต่ละเครื่องจะใช้พื้นที่จัดเก็บของตัวเองต่อไปจนกว่าจะย้ายไปยังพื้นที่จัดเก็บที่โฮสต์ของ Team เสร็จสิ้น</string>
     <string name="team_create_upgrade">อัปเกรดเป็น Team</string>
     <string name="team_custom_domain">โดเมนที่กำหนดเอง</string>
+    <string name="team_delete_action">ลบทีม</string>
+    <string name="team_delete_effect">การลบ %1$s จะลบข้อมูลและยุติสิทธิ์เข้าถึงของสมาชิกทุกคน ทุกคนยังมีบัญชีของตนเอง</string>
+    <string name="team_delete_failed">ยืนยันการลบทีมไม่ได้ ตรวจสอบสิทธิ์เข้าถึงก่อนลองอีกครั้ง</string>
+    <string name="team_delete_key_warning">การลบทีมจะลบคีย์ Bittensor ที่ยังไม่ได้สำรองจากอุปกรณ์นี้ URnetwork กู้คืนไม่ได้</string>
     <string name="team_domain_options">เพิ่ม ยืนยัน หรือลบโดเมน และดูระเบียน DNS TXT ของโดเมน</string>
     <string name="team_identity_provider">ผู้ให้บริการข้อมูลประจำตัว</string>
     <string name="team_idp_options">การลงชื่อเข้าใช้ OIDC โทเค็น SCIM การเปลี่ยนแปลงไดเรกทอรี และบทบาทของกลุ่ม</string>

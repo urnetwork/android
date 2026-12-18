@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Standaard krijg je elke dag %1$s.</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_account">Verwijder Account</string>
+    <string name="delete_account_action">Mijn account verwijderen</string>
+    <string name="delete_account_effect">Je verliest je toegang, je lidmaatschap van alle teams en je persoonlijke netwerk als je dat hebt. De teams blijven bestaan.</string>
+    <string name="delete_account_last_owner">Open %1$s (%2$s) en maak een ander lid eigenaar voordat je je account verwijdert.</string>
     <string name="delete_account_subscription_app_store">Je App Store-abonnement wordt verlengd op %1$s.</string>
     <string name="delete_account_subscription_cancelled">Als je je account verwijdert, wordt dit abonnement opgezegd en vervalt de resterende tijd.</string>
     <string name="delete_account_subscription_google_play">Je Google Play-abonnement wordt verlengd op %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Bij Community gebruikt elk apparaat zijn eigen opslag tot de overstap naar de gehoste Team-opslag voor dat apparaat is voltooid.</string>
     <string name="team_create_upgrade">Upgraden naar Team</string>
     <string name="team_custom_domain">Aangepast domein</string>
+    <string name="team_delete_action">Team verwijderen</string>
+    <string name="team_delete_effect">Als je %1$s verwijdert, verdwijnen alle teamgegevens en verliezen alle leden hun toegang. Iedereen houdt het eigen account.</string>
+    <string name="team_delete_failed">Verwijdering van het team kon niet worden bevestigd. Controleer je toegang en probeer het opnieuw.</string>
+    <string name="team_delete_key_warning">Als je het team verwijdert, verdwijnt de Bittensor-sleutel zonder reservekopie van dit apparaat. URnetwork kan deze niet herstellen.</string>
     <string name="team_domain_options">Een domein toevoegen, verifiëren of verwijderen en het DNS-TXT-record bekijken</string>
     <string name="team_identity_provider">Identiteitsprovider</string>
     <string name="team_idp_options">OIDC-aanmelding, SCIM-tokens, directorywijzigingen en groepsrollen</string>

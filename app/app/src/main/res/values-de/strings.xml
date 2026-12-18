@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Standardmäßig erhältst du jeden Tag %1$s.</string>
     <string name="delete">Löschen</string>
     <string name="delete_account">Konto löschen</string>
+    <string name="delete_account_action">Mein Konto löschen</string>
+    <string name="delete_account_effect">Du verlierst deinen Zugang, alle Teammitgliedschaften und dein persönliches Netzwerk, falls vorhanden. Die Teams bleiben bestehen.</string>
+    <string name="delete_account_last_owner">Öffne %1$s (%2$s) und mache vor dem Löschen deines Kontos ein anderes Mitglied zum Inhaber.</string>
     <string name="delete_account_subscription_app_store">Dein App-Store-Abo verlängert sich am %1$s.</string>
     <string name="delete_account_subscription_cancelled">Wenn du dein Konto löschst, wird dieses Abo gekündigt, und die verbleibende Zeit verfällt.</string>
     <string name="delete_account_subscription_google_play">Dein Google-Play-Abo verlängert sich am %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Bei Community nutzt jedes Gerät seinen eigenen Speicher weiter, bis sein Umzug in den gehosteten Team-Speicher abgeschlossen ist.</string>
     <string name="team_create_upgrade">Auf Team upgraden</string>
     <string name="team_custom_domain">Eigene Domain</string>
+    <string name="team_delete_action">Team löschen</string>
+    <string name="team_delete_effect">Wenn du %1$s löschst, gehen die Daten des Teams verloren und alle Mitglieder verlieren den Zugriff. Alle behalten ihr eigenes Konto.</string>
+    <string name="team_delete_failed">Das Löschen des Teams ließ sich nicht bestätigen. Prüfe deinen Zugriff, bevor du es erneut versuchst.</string>
+    <string name="team_delete_key_warning">Beim Löschen des Teams wird sein ungesicherter Bittensor-Schlüssel von diesem Gerät entfernt. URnetwork kann ihn nicht wiederherstellen.</string>
     <string name="team_domain_options">Domain hinzufügen, verifizieren oder entfernen und ihren DNS-TXT-Eintrag anzeigen</string>
     <string name="team_identity_provider">Identitätsanbieter</string>
     <string name="team_idp_options">OIDC-Anmeldung, SCIM-Tokens, Verzeichnisänderungen und Gruppenrollen</string>

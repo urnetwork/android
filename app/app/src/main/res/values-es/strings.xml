@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">De forma predeterminada, recibes %1$s cada día.</string>
     <string name="delete">Eliminar</string>
     <string name="delete_account">Eliminar cuenta</string>
+    <string name="delete_account_action">Eliminar mi cuenta</string>
+    <string name="delete_account_effect">Perderás el acceso a tu cuenta, la pertenencia a todos los equipos y tu red personal si la tienes. Los equipos seguirán existiendo.</string>
+    <string name="delete_account_last_owner">Abre %1$s (%2$s) y nombra propietario a otro miembro antes de eliminar tu cuenta.</string>
     <string name="delete_account_subscription_app_store">Su suscripción del App Store se renueva el %1$s.</string>
     <string name="delete_account_subscription_cancelled">Eliminar su cuenta cancela esta suscripción y se pierde el tiempo que le quede.</string>
     <string name="delete_account_subscription_google_play">Su suscripción de Google Play se renueva el %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">En Community, cada dispositivo sigue usando su propio almacenamiento hasta que termina de migrar al almacenamiento alojado de Team.</string>
     <string name="team_create_upgrade">Cambiar al plan Team</string>
     <string name="team_custom_domain">Dominio personalizado</string>
+    <string name="team_delete_action">Eliminar equipo</string>
+    <string name="team_delete_effect">Al eliminar %1$s, se borrarán sus datos y todos los miembros perderán el acceso. Cada uno conservará su cuenta.</string>
+    <string name="team_delete_failed">No se pudo confirmar la eliminación del equipo. Comprueba tu acceso antes de volver a intentarlo.</string>
+    <string name="team_delete_key_warning">Al eliminar el equipo se borrará de este dispositivo su clave de Bittensor sin respaldar. URnetwork no puede recuperarla.</string>
     <string name="team_domain_options">Añadir, verificar o eliminar un dominio y ver su registro DNS TXT</string>
     <string name="team_identity_provider">Proveedor de identidad</string>
     <string name="team_idp_options">Inicio de sesión con OIDC, tokens SCIM, cambios en el directorio y roles de grupo</string>

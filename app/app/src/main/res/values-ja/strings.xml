@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">デフォルトでは、毎日 %1$s を受け取れます。</string>
     <string name="delete">削除</string>
     <string name="delete_account">アカウントを削除</string>
+    <string name="delete_account_action">自分のアカウントを削除</string>
+    <string name="delete_account_effect">サインインできなくなり、すべてのチームから退会し、個人ネットワークがあれば削除されます。チームは残ります。</string>
+    <string name="delete_account_last_owner">アカウントを削除する前に %1$s（%2$s）を開き、他のメンバーをオーナーにしてください。</string>
     <string name="delete_account_subscription_app_store">App Store のサブスクリプションは %1$s に更新されます。</string>
     <string name="delete_account_subscription_cancelled">アカウントを削除すると、このサブスクリプションは解約され、残りの期間は失われます。</string>
     <string name="delete_account_subscription_google_play">Google Play のサブスクリプションは %1$s に更新されます。</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Community では、Team のホスト型ストレージへの移行が完了するまで、各端末は自身のストレージを使い続けます。</string>
     <string name="team_create_upgrade">Team にアップグレード</string>
     <string name="team_custom_domain">カスタムドメイン</string>
+    <string name="team_delete_action">チームを削除</string>
+    <string name="team_delete_effect">%1$s を削除するとデータが消え、全員がアクセスできなくなります。各メンバーのアカウントは残ります。</string>
+    <string name="team_delete_failed">チームの削除を確認できませんでした。アクセス権を確認してからやり直してください。</string>
+    <string name="team_delete_key_warning">チームを削除すると、バックアップしていない Bittensor キーがこの端末から削除されます。URnetwork では復元できません。</string>
     <string name="team_domain_options">ドメインの追加、検証、削除と DNS TXT レコードの表示</string>
     <string name="team_identity_provider">ID プロバイダー</string>
     <string name="team_idp_options">OIDC ログイン、SCIM トークン、ディレクトリの変更、グループのロール</string>

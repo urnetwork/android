@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Varsayılan olarak her gün %1$s alırsınız.</string>
     <string name="delete">Sil</string>
     <string name="delete_account">Hesabı sil</string>
+    <string name="delete_account_action">Hesabımı sil</string>
+    <string name="delete_account_effect">Oturum açma hakkınızı, tüm ekip üyeliklerinizi ve varsa kişisel ağınızı kaybedersiniz. Ekipler kalır.</string>
+    <string name="delete_account_last_owner">Hesabınızı silmeden önce %1$s (%2$s) ekibini açıp başka bir üyeyi Sahip yapın.</string>
     <string name="delete_account_subscription_app_store">App Store aboneliğiniz %1$s tarihinde yenilenecek.</string>
     <string name="delete_account_subscription_cancelled">Hesabınızı silmek bu aboneliği iptal eder ve kalan süre kaybolur.</string>
     <string name="delete_account_subscription_google_play">Google Play aboneliğiniz %1$s tarihinde yenilenecek.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Community planında her cihaz, Team’in barındırılan depolamasına taşınması tamamlanana kadar kendi depolamasını kullanır.</string>
     <string name="team_create_upgrade">Team planına yükselt</string>
     <string name="team_custom_domain">Özel alan adı</string>
+    <string name="team_delete_action">Ekibi sil</string>
+    <string name="team_delete_effect">%1$s silindiğinde verileri kaldırılır ve tüm üyelerin erişimi sona erer. Herkes kendi hesabını korur.</string>
+    <string name="team_delete_failed">Ekibin silindiği doğrulanamadı. Yeniden denemeden önce erişiminizi kontrol edin.</string>
+    <string name="team_delete_key_warning">Bu ekibi silmek, yedeklenmemiş Bittensor anahtarını bu cihazdan kaldırır. URnetwork bunu geri getiremez.</string>
     <string name="team_domain_options">Alan adı ekleme, doğrulama veya kaldırma ve DNS TXT kaydını görüntüleme</string>
     <string name="team_identity_provider">Kimlik sağlayıcısı</string>
     <string name="team_idp_options">OIDC ile oturum açma, SCIM belirteçleri, dizin değişiklikleri ve grup rolleri</string>

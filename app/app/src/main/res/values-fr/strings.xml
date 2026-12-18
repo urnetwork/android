@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Par défaut, vous recevez %1$s chaque jour.</string>
     <string name="delete">Supprimer</string>
     <string name="delete_account">Supprimer le compte</string>
+    <string name="delete_account_action">Supprimer mon compte</string>
+    <string name="delete_account_effect">Vous perdrez votre accès, votre appartenance à toutes les équipes et votre éventuel réseau personnel. Les équipes resteront en place.</string>
+    <string name="delete_account_last_owner">Ouvrez %1$s (%2$s) et désignez un autre membre comme propriétaire avant de supprimer votre compte.</string>
     <string name="delete_account_subscription_app_store">Votre abonnement App Store sera renouvelé le %1$s.</string>
     <string name="delete_account_subscription_cancelled">Supprimer votre compte annule cet abonnement, et le temps restant est perdu.</string>
     <string name="delete_account_subscription_google_play">Votre abonnement Google Play sera renouvelé le %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Avec Community, chaque appareil continue d’utiliser son propre stockage jusqu’à la fin de son transfert vers le stockage hébergé de Team.</string>
     <string name="team_create_upgrade">Passer au forfait Team</string>
     <string name="team_custom_domain">Domaine personnalisé</string>
+    <string name="team_delete_action">Supprimer l’équipe</string>
+    <string name="team_delete_effect">La suppression de %1$s efface ses données et met fin à l’accès de tous les membres. Chacun conserve son compte.</string>
+    <string name="team_delete_failed">Impossible de confirmer la suppression de l’équipe. Vérifiez votre accès avant de réessayer.</string>
+    <string name="team_delete_key_warning">La suppression de cette équipe efface sa clé Bittensor non sauvegardée de cet appareil. URnetwork ne peut pas la récupérer.</string>
     <string name="team_domain_options">Ajouter, vérifier ou retirer un domaine et afficher son enregistrement DNS TXT</string>
     <string name="team_identity_provider">Fournisseur d’identité</string>
     <string name="team_idp_options">Connexion OIDC, jetons SCIM, modifications de l’annuaire et rôles des groupes</string>

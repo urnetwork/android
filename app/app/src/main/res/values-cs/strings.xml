@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Ve výchozím nastavení dostáváte každý den %1$s.</string>
     <string name="delete">Odstranit</string>
     <string name="delete_account">Odstranit účet</string>
+    <string name="delete_account_action">Smazat můj účet</string>
+    <string name="delete_account_effect">Přijdete o přihlášení, členství ve všech týmech a případnou osobní síť. Týmy zůstanou zachovány.</string>
+    <string name="delete_account_last_owner">Otevřete %1$s (%2$s) a před smazáním účtu určete jako vlastníka dalšího člena.</string>
     <string name="delete_account_subscription_app_store">Vaše předplatné v App Storu se obnoví %1$s.</string>
     <string name="delete_account_subscription_cancelled">Smazáním účtu se toto předplatné zruší a zbývající čas propadne.</string>
     <string name="delete_account_subscription_google_play">Vaše předplatné v Google Play se obnoví %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">V tarifu Community každé zařízení používá vlastní úložiště až do dokončení přesunu do hostovaného úložiště Team.</string>
     <string name="team_create_upgrade">Upgradovat na Team</string>
     <string name="team_custom_domain">Vlastní doména</string>
+    <string name="team_delete_action">Smazat tým</string>
+    <string name="team_delete_effect">Smazání týmu %1$s odstraní jeho data a ukončí přístup všech členů. Osobní účty zůstanou zachovány.</string>
+    <string name="team_delete_failed">Smazání týmu nelze potvrdit. Před dalším pokusem zkontrolujte přístup.</string>
+    <string name="team_delete_key_warning">Smazáním týmu se ze zařízení odstraní jeho nezálohovaný klíč Bittensor. URnetwork jej nedokáže obnovit.</string>
     <string name="team_domain_options">Přidání, ověření nebo odebrání domény a zobrazení jejího DNS záznamu TXT</string>
     <string name="team_identity_provider">Poskytovatel identity</string>
     <string name="team_idp_options">Přihlášení OIDC, tokeny SCIM, změny adresáře a role skupin</string>

@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">به‌طور پیش‌فرض، هر روز %1$s دریافت می‌کنید.</string>
     <string name="delete">حذف</string>
     <string name="delete_account">حذف حساب</string>
+    <string name="delete_account_action">حذف حساب من</string>
+    <string name="delete_account_effect">دسترسی به حساب، عضویت در همهٔ تیم‌ها و شبکهٔ شخصی خود را در صورت وجود از دست می‌دهید. تیم‌ها باقی می‌مانند.</string>
+    <string name="delete_account_last_owner">پیش از حذف حساب، %1$s (%2$s) را باز کنید و عضو دیگری را مالک کنید.</string>
     <string name="delete_account_subscription_app_store">اشتراک App Store شما در %1$s تمدید می‌شود.</string>
     <string name="delete_account_subscription_cancelled">حذف حساب این اشتراک را لغو می‌کند و زمان باقی‌ماندهٔ آن از بین می‌رود.</string>
     <string name="delete_account_subscription_google_play">اشتراک Google Play شما در %1$s تمدید می‌شود.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">در طرح Community هر دستگاه تا پایان انتقال به فضای ذخیره‌سازی میزبانی‌شدهٔ Team از فضای خودش استفاده می‌کند.</string>
     <string name="team_create_upgrade">ارتقا به Team</string>
     <string name="team_custom_domain">دامنهٔ سفارشی</string>
+    <string name="team_delete_action">حذف تیم</string>
+    <string name="team_delete_effect">حذف %1$s داده‌های تیم و دسترسی همهٔ اعضا را از بین می‌برد. حساب هر نفر باقی می‌ماند.</string>
+    <string name="team_delete_failed">حذف تیم تأیید نشد. پیش از تلاش دوباره، دسترسی خود را بررسی کنید.</string>
+    <string name="team_delete_key_warning">با حذف تیم، کلید ذخیره‌نشدهٔ Bittensor آن از این دستگاه پاک می‌شود. URnetwork نمی‌تواند آن را بازیابی کند.</string>
     <string name="team_domain_options">افزودن، تأیید یا حذف دامنه و مشاهدهٔ رکورد DNS TXT آن</string>
     <string name="team_identity_provider">ارائه‌دهندهٔ هویت</string>
     <string name="team_idp_options">ورود با OIDC، توکن‌های SCIM، تغییرات دایرکتوری و نقش‌های گروه</string>

@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Por padrão, você recebe %1$s todos os dias.</string>
     <string name="delete">Excluir</string>
     <string name="delete_account">Excluir conta</string>
+    <string name="delete_account_action">Excluir minha conta</string>
+    <string name="delete_account_effect">Você perderá o acesso à conta, a participação em todas as equipes e sua rede pessoal, se houver. As equipes permanecerão.</string>
+    <string name="delete_account_last_owner">Abra %1$s (%2$s) e torne outro membro proprietário antes de excluir sua conta.</string>
     <string name="delete_account_subscription_app_store">Sua assinatura da App Store renova em %1$s.</string>
     <string name="delete_account_subscription_cancelled">Excluir sua conta cancela esta assinatura, e o tempo restante é perdido.</string>
     <string name="delete_account_subscription_google_play">Sua assinatura do Google Play renova em %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">No plano Community, cada dispositivo continua usando seu próprio armazenamento até concluir a migração para o armazenamento hospedado do Team.</string>
     <string name="team_create_upgrade">Mudar para o Team</string>
     <string name="team_custom_domain">Domínio personalizado</string>
+    <string name="team_delete_action">Excluir equipe</string>
+    <string name="team_delete_effect">Excluir %1$s remove seus dados e encerra o acesso de todos os membros. Cada um conserva a própria conta.</string>
+    <string name="team_delete_failed">Não foi possível confirmar a exclusão da equipe. Confira seu acesso antes de tentar novamente.</string>
+    <string name="team_delete_key_warning">Excluir a equipe apaga deste dispositivo a chave Bittensor sem cópia de segurança. A URnetwork não pode recuperá-la.</string>
     <string name="team_domain_options">Adicionar, verificar ou remover um domínio e ver seu registro DNS TXT</string>
     <string name="team_identity_provider">Provedor de identidade</string>
     <string name="team_idp_options">Login OIDC, tokens SCIM, alterações no diretório e funções dos grupos</string>

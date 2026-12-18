@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">기본적으로 매일 %1$s를 받습니다.</string>
     <string name="delete">삭제</string>
     <string name="delete_account">계정 삭제</string>
+    <string name="delete_account_action">내 계정 삭제</string>
+    <string name="delete_account_effect">로그인할 수 없게 되고 모든 팀에서 탈퇴하며 개인 네트워크가 있다면 삭제됩니다. 팀은 유지됩니다.</string>
+    <string name="delete_account_last_owner">계정을 삭제하기 전에 %1$s(%2$s)을 열고 다른 멤버를 소유자로 지정하세요.</string>
     <string name="delete_account_subscription_app_store">App Store 구독이 %1$s에 갱신됩니다.</string>
     <string name="delete_account_subscription_cancelled">계정을 삭제하면 이 구독이 취소되며 남은 기간은 사라집니다.</string>
     <string name="delete_account_subscription_google_play">Google Play 구독이 %1$s에 갱신됩니다.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Community에서는 각 기기가 Team 호스팅 저장소로 이전을 마칠 때까지 자체 저장소를 계속 사용합니다.</string>
     <string name="team_create_upgrade">Team으로 업그레이드</string>
     <string name="team_custom_domain">사용자 지정 도메인</string>
+    <string name="team_delete_action">팀 삭제</string>
+    <string name="team_delete_effect">%1$s을 삭제하면 팀 데이터가 사라지고 모든 멤버의 접근 권한이 종료됩니다. 각자의 계정은 유지됩니다.</string>
+    <string name="team_delete_failed">팀 삭제를 확인할 수 없습니다. 접근 권한을 확인한 후 다시 시도하세요.</string>
+    <string name="team_delete_key_warning">이 팀을 삭제하면 백업되지 않은 팀의 Bittensor 키가 이 기기에서 삭제됩니다. URnetwork는 복구할 수 없습니다.</string>
     <string name="team_domain_options">도메인을 추가, 확인 또는 삭제하고 DNS TXT 레코드 보기</string>
     <string name="team_identity_provider">ID 공급자</string>
     <string name="team_idp_options">OIDC 로그인, SCIM 토큰, 디렉터리 변경 사항 및 그룹 역할</string>

@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">默认情况下，您每天可获得 %1$s。</string>
     <string name="delete">删除</string>
     <string name="delete_account">删除账户</string>
+    <string name="delete_account_action">删除我的账户</string>
+    <string name="delete_account_effect">你将无法登录，并失去所有团队成员资格和个人网络（如有）。各团队将保留。</string>
+    <string name="delete_account_last_owner">删除账户前，请打开 %1$s（%2$s）并将其他成员设为所有者。</string>
     <string name="delete_account_subscription_app_store">你的 App Store 订阅将于 %1$s 续订。</string>
     <string name="delete_account_subscription_cancelled">删除账户会取消此订阅，剩余时长将作废。</string>
     <string name="delete_account_subscription_google_play">你的 Google Play 订阅将于 %1$s 续订。</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">使用 Community 套餐时，每台设备都会继续使用自己的存储空间，直到迁移到 Team 托管存储完成。</string>
     <string name="team_create_upgrade">升级到 Team</string>
     <string name="team_custom_domain">自定义域名</string>
+    <string name="team_delete_action">删除团队</string>
+    <string name="team_delete_effect">删除 %1$s 会移除团队数据和所有成员的访问权限。每个人的账户都会保留。</string>
+    <string name="team_delete_failed">无法确认团队是否已删除。请先检查访问权限再重试。</string>
+    <string name="team_delete_key_warning">删除团队会从此设备移除其未备份的 Bittensor 密钥。URnetwork 无法恢复该密钥。</string>
     <string name="team_domain_options">添加、验证或移除域名并查看其 DNS TXT 记录</string>
     <string name="team_identity_provider">身份提供商</string>
     <string name="team_idp_options">OIDC 登录、SCIM 令牌、目录更改和组角色</string>

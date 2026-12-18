@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Theo mặc định, bạn nhận được %1$s mỗi ngày.</string>
     <string name="delete">Xóa</string>
     <string name="delete_account">Xóa tài khoản</string>
+    <string name="delete_account_action">Xóa tài khoản của tôi</string>
+    <string name="delete_account_effect">Bạn sẽ mất quyền đăng nhập, tư cách thành viên trong mọi nhóm và mạng cá nhân nếu có. Các nhóm vẫn tồn tại.</string>
+    <string name="delete_account_last_owner">Mở %1$s (%2$s) và chỉ định thành viên khác làm chủ sở hữu trước khi xóa tài khoản.</string>
     <string name="delete_account_subscription_app_store">Gói đăng ký App Store của bạn sẽ gia hạn vào %1$s.</string>
     <string name="delete_account_subscription_cancelled">Xóa tài khoản sẽ hủy gói đăng ký này, và thời gian còn lại sẽ mất.</string>
     <string name="delete_account_subscription_google_play">Gói đăng ký Google Play của bạn sẽ gia hạn vào %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Với gói Community, mỗi thiết bị vẫn dùng bộ nhớ riêng cho đến khi chuyển xong sang bộ lưu trữ được lưu trữ trên máy chủ của Team.</string>
     <string name="team_create_upgrade">Nâng cấp lên Team</string>
     <string name="team_custom_domain">Tên miền tùy chỉnh</string>
+    <string name="team_delete_action">Xóa nhóm</string>
+    <string name="team_delete_effect">Xóa %1$s sẽ xóa dữ liệu nhóm và chấm dứt quyền truy cập của mọi thành viên. Mỗi người vẫn giữ tài khoản riêng.</string>
+    <string name="team_delete_failed">Không thể xác nhận việc xóa nhóm. Kiểm tra quyền truy cập trước khi thử lại.</string>
+    <string name="team_delete_key_warning">Xóa nhóm này sẽ xóa khóa Bittensor chưa sao lưu của nhóm khỏi thiết bị. URnetwork không thể khôi phục khóa đó.</string>
     <string name="team_domain_options">Thêm, xác minh hoặc xóa tên miền và xem bản ghi DNS TXT của tên miền</string>
     <string name="team_identity_provider">Nhà cung cấp danh tính</string>
     <string name="team_idp_options">Đăng nhập OIDC, mã thông báo SCIM, thay đổi thư mục và vai trò nhóm</string>

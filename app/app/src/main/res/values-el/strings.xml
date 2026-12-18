@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">Από προεπιλογή, λαμβάνετε %1$s κάθε μέρα.</string>
     <string name="delete">Διαγραφή</string>
     <string name="delete_account">Διαγραφή λογαριασμού</string>
+    <string name="delete_account_action">Διαγραφή του λογαριασμού μου</string>
+    <string name="delete_account_effect">Θα χάσετε τη σύνδεσή σας, τη συμμετοχή σας σε όλες τις ομάδες και το προσωπικό σας δίκτυο, αν έχετε. Οι ομάδες θα παραμείνουν.</string>
+    <string name="delete_account_last_owner">Ανοίξτε το %1$s (%2$s) και ορίστε άλλο μέλος ως κάτοχο πριν διαγράψετε τον λογαριασμό σας.</string>
     <string name="delete_account_subscription_app_store">Η συνδρομή σας στο App Store ανανεώνεται στις %1$s.</string>
     <string name="delete_account_subscription_cancelled">Η διαγραφή του λογαριασμού σας ακυρώνει αυτή τη συνδρομή και ο υπόλοιπος χρόνος της χάνεται.</string>
     <string name="delete_account_subscription_google_play">Η συνδρομή σας στο Google Play ανανεώνεται στις %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">Στο πρόγραμμα Community κάθε συσκευή συνεχίζει να χρησιμοποιεί τον δικό της χώρο αποθήκευσης μέχρι να ολοκληρωθεί η μεταφορά της στον φιλοξενούμενο χώρο του Team.</string>
     <string name="team_create_upgrade">Αναβάθμιση σε Team</string>
     <string name="team_custom_domain">Προσαρμοσμένος τομέας</string>
+    <string name="team_delete_action">Διαγραφή ομάδας</string>
+    <string name="team_delete_effect">Η διαγραφή της ομάδας %1$s αφαιρεί τα δεδομένα της και την πρόσβαση όλων των μελών. Καθένας διατηρεί τον λογαριασμό του.</string>
+    <string name="team_delete_failed">Δεν επιβεβαιώθηκε η διαγραφή της ομάδας. Ελέγξτε την πρόσβασή σας πριν δοκιμάσετε ξανά.</string>
+    <string name="team_delete_key_warning">Η διαγραφή της ομάδας αφαιρεί το μη αποθηκευμένο κλειδί Bittensor από τη συσκευή. Το URnetwork δεν μπορεί να το ανακτήσει.</string>
     <string name="team_domain_options">Προσθήκη, επαλήθευση ή αφαίρεση τομέα και προβολή της εγγραφής DNS TXT</string>
     <string name="team_identity_provider">Πάροχος ταυτότητας</string>
     <string name="team_idp_options">Σύνδεση OIDC, διακριτικά SCIM, αλλαγές καταλόγου και ρόλοι ομάδων</string>

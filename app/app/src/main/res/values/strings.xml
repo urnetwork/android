@@ -1088,6 +1088,9 @@
     <string name="default_daily_data">By default, you get %1$s every day.</string>
     <string name="delete">Delete</string>
     <string name="delete_account">Delete Account</string>
+    <string name="delete_account_action">Delete my account</string>
+    <string name="delete_account_effect">You’ll lose your sign-in, your membership in every Team and your personal network if you have one. The Teams will remain.</string>
+    <string name="delete_account_last_owner">Open %1$s (%2$s) and make another member an Owner before deleting your account.</string>
     <string name="delete_account_subscription_app_store">Your App Store subscription renews on %1$s.</string>
     <string name="delete_account_subscription_cancelled">Deleting your account cancels this subscription, and any time left on it is lost.</string>
     <string name="delete_account_subscription_google_play">Your Google Play subscription renews on %1$s.</string>
@@ -2731,6 +2734,10 @@
     <string name="team_create_storage">On Community, each device keeps using its own storage until its move to hosted Team storage finishes.</string>
     <string name="team_create_upgrade">Upgrade to Team</string>
     <string name="team_custom_domain">Custom domain</string>
+    <string name="team_delete_action">Delete Team</string>
+    <string name="team_delete_effect">Deleting %1$s removes its data and ends access for every member. Everyone keeps their own account.</string>
+    <string name="team_delete_failed">Couldn’t confirm Team deletion. Check your access before trying again.</string>
+    <string name="team_delete_key_warning">Deleting this Team removes its unsaved Bittensor key from this device. URnetwork can’t recover it.</string>
     <string name="team_domain_options">Add, verify or remove a domain and view its DNS TXT record</string>
     <string name="team_identity_provider">Identity provider</string>
     <string name="team_idp_options">OIDC sign-in, SCIM tokens, directory changes and group roles</string>

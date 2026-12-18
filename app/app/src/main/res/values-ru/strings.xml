@@ -1081,6 +1081,9 @@
     <string name="default_daily_data">По умолчанию вы получаете %1$s каждый день.</string>
     <string name="delete">Удалить</string>
     <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_action">Удалить мой аккаунт</string>
+    <string name="delete_account_effect">Вы потеряете вход в аккаунт, членство во всех командах и личную сеть, если она есть. Команды останутся.</string>
+    <string name="delete_account_last_owner">Откройте %1$s (%2$s) и назначьте другого владельца перед удалением аккаунта.</string>
     <string name="delete_account_subscription_app_store">Продление вашей подписки в App Store: %1$s.</string>
     <string name="delete_account_subscription_cancelled">Удаление аккаунта отменяет эту подписку, а оставшееся время сгорает.</string>
     <string name="delete_account_subscription_google_play">Продление вашей подписки в Google Play: %1$s.</string>
@@ -2706,6 +2709,10 @@
     <string name="team_create_storage">На тарифе Community каждое устройство использует своё хранилище до завершения переноса в размещённое на сервере хранилище Team.</string>
     <string name="team_create_upgrade">Перейти на Team</string>
     <string name="team_custom_domain">Свой домен</string>
+    <string name="team_delete_action">Удалить команду</string>
+    <string name="team_delete_effect">Удаление команды %1$s сотрёт её данные и закроет доступ всем участникам. Личные аккаунты останутся.</string>
+    <string name="team_delete_failed">Не удалось подтвердить удаление команды. Проверьте доступ перед повторной попыткой.</string>
+    <string name="team_delete_key_warning">Удаление команды сотрёт с устройства её ключ Bittensor без резервной копии. URnetwork не сможет его восстановить.</string>
     <string name="team_domain_options">Добавление, проверка или удаление домена и просмотр его DNS-записи TXT</string>
     <string name="team_identity_provider">Поставщик удостоверений</string>
     <string name="team_idp_options">Вход через OIDC, токены SCIM, изменения каталога и роли групп</string>
