@@ -514,6 +514,8 @@
     <string name="burner_all">All</string>
     <string name="burner_all_inboxes">All inboxes</string>
     <string name="burner_all_inboxes_line">Every inbox and group. Categories keep their own.</string>
+    <string name="burner_approval_creates">Approving creates this address.</string>
+    <string name="burner_approval_sends">Approving sends this message.</string>
     <string name="burner_archive">Archive</string>
     <string name="burner_attachment">Attachment</string>
     <string name="burner_attachments_coming">Opening attachments is coming soon.</string>

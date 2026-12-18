@@ -5,6 +5,7 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHostEvent
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerPendingApproval
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerTimer
 import org.junit.Assert.assertEquals
@@ -30,6 +31,16 @@ class BurnerSendsModelTest {
         val sends = ArrayDeque<Pair<BurnerDraft, (SidecarAnswer) -> Unit>>()
         val results = ArrayDeque<Pair<String, (BurnerRead<List<BurnerDomainOutcome>>) -> Unit>>()
         var closed = false
+        lateinit var approval: (BurnerPendingApproval) -> Unit
+
+        override fun send(
+            draft: BurnerDraft,
+            pending: (BurnerPendingApproval) -> Unit,
+            answer: (SidecarAnswer) -> Unit,
+        ) {
+            approval = pending
+            send(draft, answer)
+        }
 
         override fun send(draft: BurnerDraft, answer: (SidecarAnswer) -> Unit) = sends.addLast(draft to answer)
 
@@ -143,6 +154,69 @@ class BurnerSendsModelTest {
         send(id)
         done()
         assertTrue(only().stage is BurnerSendStage.Sent)
+    }
+
+    @Test
+    fun aLiveApprovalHoldsTheMessageAndCompletesOnlyTheOriginalPress() {
+        open()
+        val id = send()
+        controller.approval(BurnerPendingApproval { false })
+        runPosted()
+        assertEquals(BurnerSendStage.AwaitingApproval, only().stage)
+        model.edit(id)
+        model.discard(id)
+        send(id)
+        assertEquals(BurnerSendStage.AwaitingApproval, only().stage)
+        assertEquals(1, controller.sends.size)
+        val finish = controller.sends.removeFirst().second
+        finish(SidecarAnswer.Done("send-1"))
+        finish(SidecarAnswer.Done("send-2"))
+        runPosted()
+        assertEquals("send-1", (only().stage as BurnerSendStage.Sent).sendId)
+        assertEquals("send-1", controller.results.single().first)
+    }
+
+    @Test
+    fun editingWithdrawsAndLateAnswersCannotFinishAnotherAttempt() {
+        open()
+        val id = send()
+        var withdrawals = 0
+        controller.approval(BurnerPendingApproval {
+            withdrawals += 1
+            true
+        })
+        runPosted()
+        model.edit(id)
+        assertEquals(1, withdrawals)
+        assertEquals(BurnerSendStage.Draft, only().stage)
+        send(id, form.copy(subject = "changed"))
+        done("stale")
+        assertEquals(BurnerSendStage.Sending, only().stage)
+        assertTrue(controller.results.isEmpty())
+        controller.approval(BurnerPendingApproval { false })
+        runPosted()
+        answer(SidecarAnswer.Refused(code = "EVS_HOLDER_OFFLINE", message = "synthetic"))
+        assertEquals("changed", only().form.subject)
+        assertTrue(only().stage is BurnerSendStage.Refused)
+        assertTrue(controller.sends.isEmpty())
+    }
+
+    @Test
+    fun aLateWaitAfterAnOwnerChangeIsWithdrawn() {
+        open()
+        send()
+        val previous = controller
+        open("b")
+        var withdrawn = false
+        previous.approval(BurnerPendingApproval {
+            withdrawn = true
+            true
+        })
+        previous.sends.removeFirst().second(SidecarAnswer.Done("other-owner"))
+        runPosted()
+        assertTrue(withdrawn)
+        assertTrue(model.ui.sends.isEmpty())
+        assertTrue(controller.results.isEmpty())
     }
 
     @Test

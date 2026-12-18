@@ -8,6 +8,7 @@ import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHostEvent
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.BurnerFailure
+import com.bringyour.network.ui.burner.BurnerPendingApproval
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSchedule
 import com.bringyour.network.ui.burner.BurnerSession
@@ -38,6 +39,9 @@ internal sealed interface BurnerSendStage {
 
     // a person has to approve it on another device: nothing was sent
     data object Waiting : BurnerSendStage
+
+    // The SDK holds the exact message until the person decides or withdraws.
+    data object AwaitingApproval : BurnerSendStage
 
     // it did not go, or the sdk cannot say whether it did; the sdk's message
     data class Refused(val message: String) : BurnerSendStage
@@ -74,11 +78,9 @@ internal fun interface BurnerSendsWatcher {
  * on. Main-thread confined; BurnerSends binds it to the host, its events and
  * the open Sidecar.
  *
- * Each send is asked of the sdk once, for a press of the person's. One that
- * waits for approval has sent nothing, and the very same message asked again
- * after the approval goes out, so it is kept as it is. The person asks again
- * until the core sends an approved message by itself (QD-1750, AN-75). Where
- * the sdk cannot say whether a message went, it is never called not sent.
+ * Each send is asked once. An explicit local wait completes on approval,
+ * and must be withdrawn before editing. Older hosts ask for another press.
+ * A message whose outcome is unknown keeps its warning.
  *
  * What became of a message is read as it is sent, as the sdk's mail_send
  * event names it, and as the Sidecar opens again, since a background hears no
@@ -123,6 +125,11 @@ internal class BurnerSendsModel<S : Any>(
     )
 
     private val watchers = mutableListOf<BurnerSendsWatcher>()
+
+    // Each press owns its own terminal reply, even when a later edit reuses the draft's id.
+    private class Attempt(var waiting: BurnerPendingApproval? = null)
+
+    private val attempts = mutableMapOf<String, Attempt>()
 
     // the messages whose outcomes are being read, and those to read once more after
     private val reading = mutableSetOf<String>()
@@ -170,7 +177,7 @@ internal class BurnerSendsModel<S : Any>(
             return ""
         }
         val held = find(id)
-        if (held != null && (held.stage == BurnerSendStage.Sending || held.stage is BurnerSendStage.Sent)) {
+        if (held != null && (held.id in attempts || held.stage == BurnerSendStage.Sending || held.stage is BurnerSendStage.Sent)) {
             return held.id
         }
         val send = BurnerSend(
@@ -183,13 +190,23 @@ internal class BurnerSendsModel<S : Any>(
             maybeSent = held?.maybeSent == true,
         )
         lastFrom = draft.from
+        val attempt = Attempt()
+        attempts[send.id] = attempt
         put(send)
-        val asked = session.act<SidecarAnswer>(
-            { opened, answer -> opened.send(draft, answer) },
-            { answer -> end(send.id, answer) },
+        val asked = session.mailAction(
+            { opened, pending, answer -> opened.send(draft, pending, answer) },
+            { pending ->
+                if (attempts[send.id] !== attempt) {
+                    pending.withdraw()
+                } else if (attempt.waiting == null) {
+                    attempt.waiting = pending
+                    put(send.copy(stage = BurnerSendStage.AwaitingApproval))
+                }
+            },
+            { answer -> end(send.id, attempt, answer) },
         )
         if (!asked) {
-            end(send.id, SidecarAnswer.Refused(code = BurnerFailure.CODE_NO_MAIL, message = ""))
+            end(send.id, attempt, SidecarAnswer.Refused(code = BurnerFailure.CODE_NO_MAIL, message = ""))
         }
         return send.id
     }
@@ -209,21 +226,30 @@ internal class BurnerSendsModel<S : Any>(
             BurnerSendStage.Draft, is BurnerSendStage.Refused -> if (held.form != form) {
                 put(held.copy(form = form, stage = BurnerSendStage.Draft, outside = null))
             }
-            BurnerSendStage.Sending, BurnerSendStage.Waiting, is BurnerSendStage.Sent -> Unit
+            BurnerSendStage.Sending, BurnerSendStage.Waiting, BurnerSendStage.AwaitingApproval, is BurnerSendStage.Sent -> Unit
         }
     }
 
     /** The person changes a message that waits for an approval: what they asked for is another message's now. */
     fun edit(id: String) {
         val held = find(id) ?: return
-        if (held.stage == BurnerSendStage.Waiting) {
+        if (held.stage == BurnerSendStage.AwaitingApproval && !withdraw(id)) return
+        if (held.stage == BurnerSendStage.Waiting || held.stage == BurnerSendStage.AwaitingApproval) {
             put(held.copy(stage = BurnerSendStage.Draft, outside = null))
         }
+    }
+
+    // A claimed use must finish before the person can replace its message.
+    private fun withdraw(id: String): Boolean {
+        if (attempts[id]?.waiting?.withdraw() != true) return false
+        attempts.remove(id)
+        return true
     }
 
     /** The person throws a message away, or is done with one that went. One on its way is not taken back. */
     fun discard(id: String) {
         val held = find(id) ?: return
+        if (held.stage == BurnerSendStage.AwaitingApproval && !withdraw(id)) return
         if (held.stage != BurnerSendStage.Sending) {
             change(ui.sends.filter { it.id != id })
         }
@@ -255,9 +281,10 @@ internal class BurnerSendsModel<S : Any>(
         watchers.toList().forEach { it.onSends() }
     }
 
-    private fun end(id: String, answer: SidecarAnswer) {
-        // a sign-out between dropped it
-        val held = find(id)?.takeIf { it.stage == BurnerSendStage.Sending } ?: return
+    private fun end(id: String, attempt: Attempt, answer: SidecarAnswer) {
+        if (attempts[id] !== attempt) return
+        attempts.remove(id)
+        val held = find(id) ?: return
         when (answer) {
             is SidecarAnswer.Done -> {
                 put(held.copy(stage = BurnerSendStage.Sent(answer.value, BurnerOutcomes.Loading)))
@@ -312,6 +339,9 @@ internal class BurnerSendsModel<S : Any>(
     }
 
     private fun forget() {
+        val pending = attempts.values.mapNotNull { it.waiting }
+        attempts.clear()
+        pending.forEach { it.withdraw() }
         reading.clear()
         readAgain.clear()
         lastFrom = ""

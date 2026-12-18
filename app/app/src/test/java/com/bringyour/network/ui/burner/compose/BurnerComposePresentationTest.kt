@@ -263,6 +263,14 @@ class BurnerComposePresentationTest {
         assertTrue(waiting.canSend)
         assertTrue(waiting.canDiscard)
         assertFalse(waiting.maybeSent)
+
+        val completing = view(facts(send = send(BurnerSendStage.AwaitingApproval)))
+        assertEquals(BurnerSendResult.AwaitingApproval, completing.result)
+        assertTrue(completing.locked)
+        assertFalse(completing.canSend)
+        assertFalse(completing.canDiscard)
+        assertEquals(BurnerOutboxState.AWAITING_APPROVAL, burnerOutboxState(send(BurnerSendStage.AwaitingApproval)))
+        assertEquals(R.string.waiting_for_approval, burnerOutboxWord(BurnerOutboxState.AWAITING_APPROVAL))
     }
 
     @Test

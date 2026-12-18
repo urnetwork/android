@@ -191,6 +191,7 @@ internal fun burnerOutboxWord(state: BurnerOutboxState): Int = when (state) {
     BurnerOutboxState.MAYBE_SENT -> R.string.burner_state_maybe_sent
     BurnerOutboxState.PROBLEM -> R.string.burner_state_problem
     BurnerOutboxState.WAITING -> R.string.burner_waiting
+    BurnerOutboxState.AWAITING_APPROVAL -> R.string.waiting_for_approval
     BurnerOutboxState.DRAFT -> R.string.burner_state_draft
     BurnerOutboxState.SENDING -> R.string.burner_state_sending
     BurnerOutboxState.ON_WAY -> R.string.burner_state_on_way
@@ -199,6 +200,7 @@ internal fun burnerOutboxWord(state: BurnerOutboxState): Int = when (state) {
 
 private fun burnerOutboxColor(state: BurnerOutboxState): Color = when (state) {
     BurnerOutboxState.NOT_SENT, BurnerOutboxState.PROBLEM -> Red
+    BurnerOutboxState.AWAITING_APPROVAL,
     BurnerOutboxState.MAYBE_SENT, BurnerOutboxState.WAITING, BurnerOutboxState.ON_WAY -> Amber
     BurnerOutboxState.DRAFT, BurnerOutboxState.SENDING -> TextMuted
     BurnerOutboxState.SENT -> Green

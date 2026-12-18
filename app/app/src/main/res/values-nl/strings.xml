@@ -510,6 +510,8 @@
     <string name="burner_all">Alle</string>
     <string name="burner_all_inboxes">Alle inboxen</string>
     <string name="burner_all_inboxes_line">Elke inbox en groep. Categorieën houden hun eigen.</string>
+    <string name="burner_approval_creates">Na goedkeuring wordt dit adres aangemaakt.</string>
+    <string name="burner_approval_sends">Na goedkeuring wordt dit bericht verzonden.</string>
     <string name="burner_archive">Archiveren</string>
     <string name="burner_attachment">Bijlage</string>
     <string name="burner_attachments_coming">Bijlagen openen komt binnenkort.</string>

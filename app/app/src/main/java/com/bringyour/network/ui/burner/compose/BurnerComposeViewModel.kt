@@ -16,7 +16,9 @@ import com.bringyour.network.ui.burner.BurnerJson
 import com.bringyour.network.ui.burner.BurnerMailJson
 import com.bringyour.network.ui.burner.BurnerMessage
 import com.bringyour.network.ui.burner.BurnerRead
+import com.bringyour.network.ui.burner.BurnerPendingApproval
 import com.bringyour.network.ui.burner.SdkBurnerMail
+import com.bringyour.network.ui.burner.approvalListener
 import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.burnerSchedule
 import com.bringyour.sdk.Sdk
@@ -196,6 +198,16 @@ private class SdkBurnerSendsController(
                 runCatching { answer(sidecarAnswerOf(result, error)) }
             }
         }
+
+    override fun send(
+        draft: BurnerDraft,
+        pending: (BurnerPendingApproval) -> Unit,
+        answer: (SidecarAnswer) -> Unit,
+    ) = sdk.ask(refuse = { answer(SidecarAnswer.Refused(code = it.code, message = it.message)) }) { mail ->
+        mail.sendOnApproval(sidecarDraft(draft), mail.approvalListener(pending)) { result, error ->
+            runCatching { answer(sidecarAnswerOf(result, error)) }
+        }
+    }
 
     override fun result(sendId: String, answer: (BurnerRead<List<BurnerDomainOutcome>>) -> Unit) =
         sdk.ask(refuse = { answer(BurnerRead.Failed(it)) }) { mail ->

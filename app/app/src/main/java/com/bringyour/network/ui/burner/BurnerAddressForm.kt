@@ -28,6 +28,9 @@ internal sealed interface BurnerCreateResult {
     // another device has to approve it: nothing was made yet
     data object Waiting : BurnerCreateResult
 
+    // The exact personal name will be created on approval without a second press.
+    data object AwaitingApproval : BurnerCreateResult
+
     // refused: our words, and the sdk's where the code is one we have none for
     data class Refused(@StringRes val lineId: Int, val message: String) : BurnerCreateResult
 
@@ -46,7 +49,8 @@ internal data class BurnerAddressForm(
     val result: BurnerCreateResult? = null,
 ) {
     // the button works: the name is free, or a try waits to be asked again
-    val canCreate: Boolean get() = !creating && check == BurnerCheck.Available
+    val canCreate: Boolean
+        get() = !creating && result != BurnerCreateResult.AwaitingApproval && check == BurnerCheck.Available
 }
 
 /** Runs a block later. [cancel] drops one that has not run. */
@@ -65,16 +69,19 @@ internal typealias BurnerSchedule = (delayMillis: Long, block: () -> Unit) -> Bu
  * for an earlier name is dropped. Create works only for the very name the sdk
  * said is free, and CreateAddress checks it again.
  *
- * A create that waits for another device's approval has made nothing. The
- * sdk finishes it when the same call is asked again after the approval, so
- * the form keeps the name and offers to try again; each try is the person's.
+ * A live approval completes the original call. Editing first withdraws it.
+ * Older hosts keep their second press and the form holds the name for it.
  */
 internal class BurnerAddressFormModel(
     private val settings: BurnerHomeSettings,
     private val schedule: BurnerSchedule,
     // asks; false where nothing can be asked now
     private val check: (localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) -> Boolean,
-    private val create: (localPart: String, answer: (SidecarAnswer) -> Unit) -> Boolean,
+    private val create: (
+        localPart: String,
+        pending: (BurnerPendingApproval) -> Unit,
+        answer: (SidecarAnswer) -> Unit,
+    ) -> Boolean,
     // an answer came that may have made the address: the book is to be read
     private val onAnswered: (made: Boolean) -> Unit,
     private val onChanged: () -> Unit,
@@ -92,6 +99,7 @@ internal class BurnerAddressFormModel(
 
     // counts each try, and each reset: a try's answer is dropped after a reset
     private var tries = 0L
+    private var pending: BurnerPendingApproval? = null
 
     /** The person typed. */
     fun edit(text: String) {
@@ -99,8 +107,10 @@ internal class BurnerAddressFormModel(
         if (form.creating) {
             return
         }
+        val next = burnerNameText(text, settings)
+        if (next != form.text && !withdraw()) return
         edited = true
-        setText(burnerNameText(text, settings))
+        setText(next)
     }
 
     /** Fills a name in for the person, unless they typed or it is filled already. */
@@ -135,8 +145,21 @@ internal class BurnerAddressFormModel(
         tries += 1
         val asked = tries
         form = form.copy(creating = true, result = null)
-        val started = create(name) { answer ->
+        val started = create(
+            name,
+            { wait ->
+                if (asked != tries) {
+                    wait.withdraw()
+                } else if (pending == null) {
+                    pending = wait
+                    form = form.copy(creating = false, result = BurnerCreateResult.AwaitingApproval)
+                    onChanged()
+                }
+            },
+        ) { answer ->
             if (asked == tries) {
+                tries += 1
+                pending = null
                 onAnswer(name, answer)
             }
         }
@@ -153,11 +176,26 @@ internal class BurnerAddressFormModel(
         }
     }
 
-    /** Empties the form. A create already asked still happens, and its answer is dropped. */
-    fun reset() = start(BurnerAddressForm(suffix = form.suffix))
+    // A claim has won the race when withdrawal fails. Its result still belongs to this name.
+    private fun withdraw(): Boolean {
+        val wait = pending ?: return true
+        if (!wait.withdraw()) return false
+        tries += 1
+        pending = null
+        return true
+    }
 
-    /** Forgets the person: the name, its domain and what is on its way. */
-    fun forget() = start(BurnerAddressForm())
+    /** A pending name can be reset only before the core claims it. */
+    fun reset() {
+        if (withdraw()) start(BurnerAddressForm(suffix = form.suffix))
+    }
+
+    /** A change of owner drops the name and its handle even if it is already committed. */
+    fun forget() {
+        pending?.withdraw()
+        pending = null
+        start(BurnerAddressForm())
+    }
 
     // the address was made and the book does not list it yet
     private var made = false
@@ -234,6 +272,7 @@ internal class BurnerAddressFormModel(
             is SidecarAnswer.Done -> {
                 // the form stays as it is until the book lists the address
                 made = true
+                form = form.copy(creating = true, result = null)
             }
             is SidecarAnswer.ApprovalPending, is SidecarAnswer.CosignsPending ->
                 form = form.copy(creating = false, result = BurnerCreateResult.Waiting)

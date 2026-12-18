@@ -23,6 +23,7 @@ class BurnerAddressFormTest {
     private val checks = ArrayDeque<Pair<String, (BurnerRead<BurnerAddressCheck>) -> Unit>>()
     private val creates = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
     private val answered = mutableListOf<Boolean>()
+    private lateinit var approval: (BurnerPendingApproval) -> Unit
     private var changes = 0
 
     // nothing can be asked while false: the app is in the background
@@ -43,7 +44,8 @@ class BurnerAddressFormTest {
             if (open) checks.addLast(name to answer)
             open
         },
-        create = { name, answer ->
+        create = { name, pending, answer ->
+            approval = pending
             if (open) creates.addLast(name to answer)
             open
         },
@@ -303,6 +305,66 @@ class BurnerAddressFormTest {
         assertEquals(BurnerCreateResult.Waiting, form.result)
         model.edit("samuel")
         assertNull(form.result)
+    }
+
+    @Test
+    fun aLocalAddressFinishesOnceWithoutAnotherPress() {
+        typed()
+        model.create()
+        approval(BurnerPendingApproval { false })
+        assertEquals(BurnerCreateResult.AwaitingApproval, form.result)
+        assertFalse(form.canCreate)
+        model.create()
+        model.edit("changed")
+        assertEquals("sam", form.text)
+        assertEquals(1, creates.size)
+        val finish = creates.removeFirst().second
+        finish(SidecarAnswer.Done("sam@net.example"))
+        finish(SidecarAnswer.Done("sam@net.example"))
+        assertEquals(listOf(true), answered)
+        assertTrue(form.creating)
+        model.settle()
+        assertEquals("", form.text)
+    }
+
+    @Test
+    fun editsWithdrawTheNameAndAStaleAnswerCannotReplaceIt() {
+        typed()
+        model.create()
+        var withdrawals = 0
+        approval(BurnerPendingApproval {
+            withdrawals += 1
+            true
+         })
+        model.edit("samantha")
+        assertEquals(1, withdrawals)
+        answerCreate(SidecarAnswer.Done("sam@net.example"))
+        assertTrue(answered.isEmpty())
+        assertEquals("samantha", form.text)
+        runTimers()
+        answerCheck()
+        model.create()
+        approval(BurnerPendingApproval {
+            withdrawals += 1
+            true
+         })
+        model.forget()
+        answerCreate(SidecarAnswer.Done("samantha@net.example"))
+        assertEquals(2, withdrawals)
+        assertTrue(answered.isEmpty())
+        assertEquals("", form.text)
+    }
+
+    @Test
+    fun aRefusedLiveAddressKeepsItsNameAndCanBeTriedManually() {
+        typed()
+        model.create()
+        approval(BurnerPendingApproval { false })
+        answerCreate(SidecarAnswer.Refused(code = "MAIL_REFUSED", message = "synthetic"))
+        assertTrue(form.canCreate)
+        assertEquals("sam", form.text)
+        assertEquals(listOf(false), answered)
+        assertTrue(creates.isEmpty())
     }
 
     @Test

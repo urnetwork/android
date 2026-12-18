@@ -7,6 +7,7 @@ import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarComponentsListener
 import com.bringyour.sdk.SidecarMail
+import com.bringyour.sdk.SidecarMailApprovalListener
 import com.bringyour.sdk.SidecarMailBookListener
 import com.bringyour.sdk.SidecarMailInboxListener
 import java.util.concurrent.ExecutorService
@@ -132,3 +133,11 @@ internal class SdkBurnerMail(
         return mail
     }
 }
+
+/** The approval id stays in the adapter. The core resolves withdrawal under its local claim lock. */
+internal fun SidecarMail.approvalListener(pending: (BurnerPendingApproval) -> Unit) =
+    SidecarMailApprovalListener { id ->
+        runCatching {
+            pending(BurnerPendingApproval { runCatching { withdrawApproval(id) }.getOrDefault(false) })
+        }.onFailure { runCatching { withdrawApproval(id) } }
+    }

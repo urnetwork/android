@@ -510,6 +510,8 @@
     <string name="burner_all">الكل</string>
     <string name="burner_all_inboxes">كل صناديق الوارد</string>
     <string name="burner_all_inboxes_line">كل صندوق وارد ومجموعة. وتحتفظ الفئات ببريدها.</string>
+    <string name="burner_approval_creates">ستؤدي الموافقة إلى إنشاء هذا العنوان.</string>
+    <string name="burner_approval_sends">ستؤدي الموافقة إلى إرسال هذه الرسالة.</string>
     <string name="burner_archive">أرشفة</string>
     <string name="burner_attachment">مرفق</string>
     <string name="burner_attachments_coming">فتح المرفقات قريبًا.</string>

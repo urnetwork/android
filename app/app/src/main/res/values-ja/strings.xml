@@ -510,6 +510,8 @@
     <string name="burner_all">すべて</string>
     <string name="burner_all_inboxes">すべての受信トレイ</string>
     <string name="burner_all_inboxes_line">すべての受信トレイとグループ。カテゴリのメールは別です。</string>
+    <string name="burner_approval_creates">承認すると、このアドレスが作成されます。</string>
+    <string name="burner_approval_sends">承認すると、このメッセージが送信されます。</string>
     <string name="burner_archive">アーカイブする</string>
     <string name="burner_attachment">添付ファイル</string>
     <string name="burner_attachments_coming">添付ファイルを開く機能は近日対応予定です。</string>

@@ -365,7 +365,7 @@ private fun ColumnScope.BurnerComposeBar(view: BurnerComposeView, actions: Burne
         val again = view.result == BurnerSendResult.Waiting || view.maybeSent
         Text(stringResource(id = if (again) R.string.burner_send_again else R.string.burner_send), style = style)
     }
-    if (view.result == BurnerSendResult.Waiting) {
+    if (view.result == BurnerSendResult.Waiting || view.result == BurnerSendResult.AwaitingApproval) {
         TextButton(onClick = actions::editWaiting, modifier = Modifier.align(Alignment.CenterHorizontally)) {
             Text(stringResource(id = R.string.burner_edit_message))
         }
@@ -417,6 +417,11 @@ private fun BurnerComposeLines(view: BurnerComposeView, actions: BurnerComposeAc
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         when (val result = view.result) {
+            BurnerSendResult.AwaitingApproval -> BurnerComposeLine(
+                text = stringResource(id = R.string.waiting_for_approval),
+                color = Amber,
+                message = stringResource(id = R.string.burner_approval_sends),
+            )
             BurnerSendResult.Waiting -> BurnerComposeLine(
                 text = stringResource(id = R.string.burner_waiting),
                 color = Amber,

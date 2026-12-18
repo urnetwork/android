@@ -152,6 +152,8 @@ internal data class BurnerCheckFailure(
 internal sealed interface BurnerSendResult {
     data object Waiting : BurnerSendResult
 
+    data object AwaitingApproval : BurnerSendResult
+
     // the sdk's message
     data class Refused(val message: String) : BurnerSendResult
 }
@@ -279,7 +281,8 @@ internal fun burnerComposeView(
     val form = facts.form
     val stage = facts.send?.stage
     val sending = stage == BurnerSendStage.Sending
-    val locked = sending || stage == BurnerSendStage.Waiting
+    val completing = stage == BurnerSendStage.AwaitingApproval
+    val locked = sending || completing || stage == BurnerSendStage.Waiting
     val recipients = form.recipients
     // what is still being typed is not called wrong yet
     val entered = (form.to.entered + form.cc.entered + form.bcc.entered).distinct()
@@ -296,13 +299,14 @@ internal fun burnerComposeView(
         checkFailure = facts.check.failure?.takeIf { !locked && !facts.waitsForMail }?.let { burnerCheckFailure(it) },
         result = when (stage) {
             BurnerSendStage.Waiting -> BurnerSendResult.Waiting
+            BurnerSendStage.AwaitingApproval -> BurnerSendResult.AwaitingApproval
             is BurnerSendStage.Refused -> BurnerSendResult.Refused(stage.message)
             BurnerSendStage.Draft, BurnerSendStage.Sending, is BurnerSendStage.Sent, null -> null
         },
         maybeSent = facts.send?.maybeSent == true && !sending,
         sending = sending,
-        canSend = facts.open && facts.owned && !sending && burnerDraft(form, settings) != null,
-        canDiscard = !sending && (facts.written || facts.send != null),
+        canSend = facts.open && facts.owned && !sending && !completing && burnerDraft(form, settings) != null,
+        canDiscard = !sending && !completing && (facts.written || facts.send != null),
         leavesFiles = facts.kind == BurnerComposeKind.FORWARD && facts.message?.attachments.orEmpty().isNotEmpty(),
     )
 }
@@ -416,6 +420,7 @@ internal enum class BurnerOutboxState {
     // it went, and at least one domain did not take it
     PROBLEM,
     WAITING,
+    AWAITING_APPROVAL,
     DRAFT,
     SENDING,
     ON_WAY,
@@ -426,6 +431,7 @@ internal fun burnerOutboxState(send: BurnerSend): BurnerOutboxState = when (val 
     BurnerSendStage.Draft -> if (send.maybeSent) BurnerOutboxState.MAYBE_SENT else BurnerOutboxState.DRAFT
     BurnerSendStage.Sending -> BurnerOutboxState.SENDING
     BurnerSendStage.Waiting -> BurnerOutboxState.WAITING
+    BurnerSendStage.AwaitingApproval -> BurnerOutboxState.AWAITING_APPROVAL
     is BurnerSendStage.Refused -> if (send.maybeSent) BurnerOutboxState.MAYBE_SENT else BurnerOutboxState.NOT_SENT
     is BurnerSendStage.Sent -> {
         val domains = (stage.outcomes as? BurnerOutcomes.Read)?.domains.orEmpty()

@@ -510,6 +510,8 @@
     <string name="burner_all">Vše</string>
     <string name="burner_all_inboxes">Všechny schránky</string>
     <string name="burner_all_inboxes_line">Všechny schránky a skupiny. Kategorie mají vlastní.</string>
+    <string name="burner_approval_creates">Schválením tuto adresu vytvoříte.</string>
+    <string name="burner_approval_sends">Schválením tuto zprávu odešlete.</string>
     <string name="burner_archive">Archivovat</string>
     <string name="burner_attachment">Příloha</string>
     <string name="burner_attachments_coming">Otevírání příloh přijde brzy.</string>

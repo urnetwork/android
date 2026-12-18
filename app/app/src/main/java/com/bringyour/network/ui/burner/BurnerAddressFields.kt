@@ -419,6 +419,8 @@ private fun BurnerCreateResultLine(result: BurnerCreateResult) {
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
     ) {
         when (result) {
+            BurnerCreateResult.AwaitingApproval ->
+                BurnerCheckText(stringResource(id = R.string.burner_approval_creates), Amber)
             BurnerCreateResult.Waiting ->
                 BurnerCheckText(stringResource(id = R.string.burner_waiting), Amber)
             BurnerCreateResult.Unreadable ->

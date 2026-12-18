@@ -510,6 +510,8 @@
     <string name="burner_all">Tất cả</string>
     <string name="burner_all_inboxes">Tất cả hộp thư</string>
     <string name="burner_all_inboxes_line">Mọi hộp thư và nhóm. Danh mục có hộp thư riêng.</string>
+    <string name="burner_approval_creates">Khi bạn phê duyệt, địa chỉ này sẽ được tạo.</string>
+    <string name="burner_approval_sends">Khi bạn phê duyệt, thư này sẽ được gửi.</string>
     <string name="burner_archive">Lưu trữ</string>
     <string name="burner_attachment">Tệp đính kèm</string>
     <string name="burner_attachments_coming">Sắp có tính năng mở tệp đính kèm.</string>

@@ -510,6 +510,8 @@
     <string name="burner_all">Все</string>
     <string name="burner_all_inboxes">Все ящики</string>
     <string name="burner_all_inboxes_line">Все ящики и группы. У категорий — свои.</string>
+    <string name="burner_approval_creates">После одобрения этот адрес будет создан.</string>
+    <string name="burner_approval_sends">После одобрения это сообщение будет отправлено.</string>
     <string name="burner_archive">В архив</string>
     <string name="burner_attachment">Вложение</string>
     <string name="burner_attachments_coming">Открытие вложений скоро появится.</string>

@@ -351,10 +351,14 @@ internal class BurnerHomeScreenModel<S : Any>(
         check = { name, answer ->
             session.visible && session.call({ opened, checked -> opened.checkAddress(name, checked) }, answer)
         },
-        create = { name, answer ->
+        create = { name, pending, answer ->
             // a background between closes the controller, and the answer
             // still says what became of the address
-            session.act({ opened, created -> opened.createAddress(name, created) }, answer)
+            session.mailAction(
+                { opened, waiting, created -> opened.createAddress(name, waiting, created) },
+                pending,
+                answer,
+            )
         },
         onAnswered = onAnswered,
         onChanged = { render() },

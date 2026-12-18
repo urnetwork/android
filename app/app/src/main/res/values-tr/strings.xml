@@ -510,6 +510,8 @@
     <string name="burner_all">Tümü</string>
     <string name="burner_all_inboxes">Tüm gelen kutuları</string>
     <string name="burner_all_inboxes_line">Her gelen kutusu ve grup. Kategorilerin kendi kutuları var.</string>
+    <string name="burner_approval_creates">Onayladığınızda bu adres oluşturulur.</string>
+    <string name="burner_approval_sends">Onayladığınızda bu ileti gönderilir.</string>
     <string name="burner_archive">Arşivle</string>
     <string name="burner_attachment">Ek</string>
     <string name="burner_attachments_coming">Ekleri açma yakında.</string>

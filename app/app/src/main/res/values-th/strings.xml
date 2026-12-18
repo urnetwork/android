@@ -510,6 +510,8 @@
     <string name="burner_all">ทั้งหมด</string>
     <string name="burner_all_inboxes">กล่องจดหมายทั้งหมด</string>
     <string name="burner_all_inboxes_line">ทุกกล่องจดหมายและกลุ่ม ส่วนหมวดหมู่มีกล่องของตัวเอง</string>
+    <string name="burner_approval_creates">เมื่ออนุมัติแล้ว ระบบจะสร้างที่อยู่นี้</string>
+    <string name="burner_approval_sends">เมื่ออนุมัติแล้ว ระบบจะส่งข้อความนี้</string>
     <string name="burner_archive">เก็บถาวร</string>
     <string name="burner_attachment">ไฟล์แนบ</string>
     <string name="burner_attachments_coming">การเปิดไฟล์แนบจะมาเร็ว ๆ นี้</string>

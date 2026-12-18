@@ -510,6 +510,8 @@
     <string name="burner_all">Zote</string>
     <string name="burner_all_inboxes">Vikasha vyote</string>
     <string name="burner_all_inboxes_line">Kila kikasha na kikundi. Aina zina vyake.</string>
+    <string name="burner_approval_creates">Ukiidhinisha, anwani hii itaundwa.</string>
+    <string name="burner_approval_sends">Ukiidhinisha, ujumbe huu utatumwa.</string>
     <string name="burner_archive">Weka kumbukumbu</string>
     <string name="burner_attachment">Kiambatisho</string>
     <string name="burner_attachments_coming">Kufungua viambatisho kunakuja hivi karibuni.</string>

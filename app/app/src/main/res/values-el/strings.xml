@@ -510,6 +510,8 @@
     <string name="burner_all">Όλα</string>
     <string name="burner_all_inboxes">Όλα τα εισερχόμενα</string>
     <string name="burner_all_inboxes_line">Όλα τα εισερχόμενα και οι ομάδες. Οι κατηγορίες έχουν τα δικά τους.</string>
+    <string name="burner_approval_creates">Με την έγκριση θα δημιουργηθεί αυτή η διεύθυνση.</string>
+    <string name="burner_approval_sends">Με την έγκριση θα σταλεί αυτό το μήνυμα.</string>
     <string name="burner_archive">Αρχειοθέτηση</string>
     <string name="burner_attachment">Συνημμένο</string>
     <string name="burner_attachments_coming">Το άνοιγμα συνημμένων έρχεται σύντομα.</string>

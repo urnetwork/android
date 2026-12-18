@@ -1,11 +1,17 @@
 package com.bringyour.network.ui.burner
 
+import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+/** A local one-use approval can be withdrawn until the core claims the action. */
+internal fun interface BurnerPendingApproval {
+    fun withdraw(): Boolean
+}
 
 /**
  * What a Burner screen's hold on the sdk's mail is held to (QD-702). Its
@@ -105,6 +111,8 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
 
     // counts up at each open and close: an answer of an earlier one is dropped
     private var generation = 0L
+    // A background keeps the same owner. Sign-out ends the request even on a later sign-in by that person.
+    private var ownerEpoch = 0L
 
     // a read found no mail since everything was last read: the sdk's next
     // attachment, or mail that another read finds, reads everything again
@@ -234,6 +242,23 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
         return true
     }
 
+    /** A local mail action can report one live approval before its terminal answer. Drop old answers,
+     * and withdraw a wait that first reached the app after the original owner was forgotten. */
+    fun mailAction(
+        ask: (C, (BurnerPendingApproval) -> Unit, (SidecarAnswer) -> Unit) -> Unit,
+        pending: (BurnerPendingApproval) -> Unit,
+        take: (SidecarAnswer) -> Unit,
+    ): Boolean {
+        val opened = controller ?: return false
+        val epoch = ownerEpoch
+        ask(
+            opened,
+            { wait -> post { if (!closed && epoch == ownerEpoch) pending(wait) else wait.withdraw() } },
+            { answer -> post { if (!closed && epoch == ownerEpoch) take(answer) } },
+        )
+        return true
+    }
+
     /** One kind of read: at most one at a time, and one more after it where it was asked meanwhile. */
     fun <T> reads(
         ask: (opened: C, answer: (BurnerRead<T>) -> Unit) -> Unit,
@@ -308,6 +333,7 @@ internal class BurnerSession<S : Any, C : BurnerSource>(
 
     // drops all that is held of the person, and holds [nextOwner]'s from now
     private fun forget(nextOwner: String) {
+        ownerEpoch += 1
         owner = nextOwner
         screen.forget()
     }
