@@ -82,6 +82,8 @@ import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
 import com.bringyour.network.ui.bot.limit.planLimitActions
 import com.bringyour.network.ui.bot.intent.QuestionCard
+import com.bringyour.network.ui.bot.intent.WhatIUnderstood
+import com.bringyour.network.ui.bot.intent.confirmedIntent
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -225,7 +227,9 @@ internal fun BotRunContent(
                     }
                     OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.try_again)) }
                 }
-                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow, work)
+                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow, work) {
+                    focusComposer = true
+                }
             }
         }
         // T23: a plan's limit stopped the run; nothing runs or is charged until the person picks
@@ -457,6 +461,7 @@ private fun BotTerminalList(
     state: LazyListState,
     following: MutableState<Boolean>,
     work: BotWorkUi,
+    steer: () -> Unit,
 ) {
     val terminal = ui.terminal
     // the list follows the newest output until the person scrolls up from
@@ -471,7 +476,9 @@ private fun BotTerminalList(
         }
     }
     val questions = if (work is BotWorkUi.Current || work is BotWorkUi.Closed) ui.questions else emptyList()
-    val lastIndex = terminal.entries.size + questions.size
+    val deadline = ui.deadline?.takeIf { it.pair == ui.planOpens }
+    val intent = deadline?.confirmedIntent(work)
+    val lastIndex = terminal.entries.size + questions.size + if (intent == null) 0 else 1
     LaunchedEffect(lastIndex, terminal.entries.lastOrNull(), questions.lastOrNull()?.card?.id) {
         if (follow && lastIndex > 0) {
             state.scrollToItem(lastIndex)
@@ -504,6 +511,14 @@ private fun BotTerminalList(
         }
         items(terminal.entries, key = { it.key }) { entry ->
             BotTerminalEntryRow(entry, ui, settings, actions, openLink, workLabels)
+        }
+        if (deadline != null && intent != null) {
+            item(key = "intent") {
+                WhatIUnderstood(
+                    intent, deadline, ui.deadlinePending,
+                    steer.takeIf { ui.ready && terminal.running && !ui.sending }, actions::deadline,
+                )
+            }
         }
         items(questions, key = { it.card.id }) { row ->
             ui.questionOwner?.let { owner -> QuestionCard(row, owner::send) }

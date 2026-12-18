@@ -144,7 +144,7 @@ internal fun BotRunDeadline(
 
 /** A wall clock change names its zone. A skipped or repeated time cannot be saved. */
 @Composable
-private fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (BotDeadlineAction) -> Unit) {
+internal fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (BotDeadlineAction) -> Unit) {
     val zone = ZoneId.systemDefault()
     val locale = LocalConfiguration.current.locales[0]
     val enabled = !pending && card.phase != "stop"
