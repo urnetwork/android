@@ -33,6 +33,59 @@ class ProviderReviewTest {
     private val review = read()
     private val provider = review.pending().single()
 
+    @Test
+    fun aSingleHandleConsumesItsOwnDisplayedPolicyAndNoSupersededRead() {
+        val writes = mutableListOf<Pair<String, String>>()
+        var wire = data
+        var live = true
+        lateinit var source: ProviderController
+        source = ProviderController("binding", false, { live }, { wire }, { error("unexpected cursor") }) { id, choice ->
+            // A change listener may immediately ask for a fresh copy, even before the SDK returns.
+            assertNull(source.read())
+            writes += id to choice
+        }
+        val first = checkNotNull(source.read())
+        val second = checkNotNull(source.read())
+        assertEquals(first, second)
+        assertEquals(ProviderOutcome.REFUSED, source.answer(first, "saygm", ProviderChoice.STOP))
+        assertEquals(ProviderOutcome.ACCEPTED, source.answer(second, "saygm", ProviderChoice.STOP))
+        assertEquals(ProviderOutcome.REFUSED, source.answer(second, "saygm", ProviderChoice.STOP))
+        val beforeFailure = checkNotNull(source.read())
+        wire = "{}"
+        assertNull(source.read())
+        assertEquals(ProviderOutcome.REFUSED, source.answer(beforeFailure, "saygm", ProviderChoice.KEEP))
+        wire = data.replace("stop_preview", "unavailable")
+        val noRoutes = checkNotNull(source.read())
+        assertEquals(ProviderOutcome.REFUSED, source.answer(noRoutes, "saygm", ProviderChoice.STOP))
+        val beforeSwitch = checkNotNull(source.read())
+        live = false
+        assertEquals(ProviderOutcome.REFUSED, source.answer(beforeSwitch, "saygm", ProviderChoice.KEEP))
+        assertNull(source.read())
+        assertEquals(listOf("saygm" to "stop"), writes)
+    }
+
+    @Test
+    fun aPageCannotConfirmAChangedPolicyOrDispatchTwice() {
+        var wire = data
+        val writes = mutableListOf<Pair<String, String>>()
+        val source = ProviderController("binding", false, { true }, { wire }, { error("unexpected cursor") }) { id, choice ->
+            writes += id to choice
+        }
+        val pages = ProviderPages { work, done -> done(work()) }
+        pages.bind(source)
+        val first = pages.page as ProviderPage.Current
+        wire = data.replace("policy-1", "policy-2")
+        pages.answer(first, ProviderDecision(first.review, provider, ProviderChoice.STOP))
+        val fresh = pages.page as ProviderPage.Current
+        assertEquals(ProviderOutcome.REFUSED, fresh.result)
+        assertTrue(writes.isEmpty())
+        val decision = ProviderDecision(fresh.review, fresh.review.pending().single(), ProviderChoice.STOP)
+        pages.answer(fresh, decision)
+        pages.answer(fresh, decision)
+        assertEquals(ProviderOutcome.ACCEPTED, (pages.page as ProviderPage.Current).result)
+        assertEquals(listOf("saygm" to "stop"), writes)
+    }
+
     private class Fake(var latest: ProviderReview?) : ProviderSource {
         val sent = mutableListOf<Pair<String, String>>()
         override fun read() = latest
