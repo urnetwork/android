@@ -122,7 +122,7 @@ internal class BurnerStoreCandidate(
     }
 }
 
-/** The storage SDK checks live Community ownership on each call, before probing or designating. */
+/** The storage SDK checks live Owner standing on a local store on each call, before probing or designating. */
 internal class BurnerStoreVisit(
     private val sidecar: Sidecar,
     private val enrollment: SidecarMemberEnrollment,
