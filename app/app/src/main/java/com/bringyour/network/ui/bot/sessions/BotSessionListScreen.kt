@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot.sessions
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,6 +107,8 @@ internal interface BotSessionListRunActions {
 
     // T1 takes [agentId], an agent of this device's Harness, as its session
     fun select(agentId: String)
+
+    fun file(path: String, agent: String) = Unit
 }
 
 /**
@@ -126,6 +130,18 @@ internal fun BotSessionListPage(
         onPauseOrDispose { viewModel.hide(BotSessionListScreenModel.PAGE_LIST) }
     }
     LaunchedEffect(viewModel, currentAgent) { viewModel.setCurrent(currentAgent) }
+    val searching = remember(viewModel) { mutableStateOf(false) }
+    if (searching.value) {
+        BotSessionsRoute(
+            owner = viewModel.searchOwner,
+            onBack = { searching.value = false },
+            onFile = { path, agent ->
+                run.file(path, agent)
+                onBack()
+            },
+        )
+        return
+    }
     val ui = viewModel.model.ui
     val selected = ui.selected
     LaunchedEffect(selected) {
@@ -141,6 +157,10 @@ internal fun BotSessionListPage(
         settings = viewModel.settings,
         actions = viewModel.actions,
         onBack = onBack,
+        onSearch = {
+            viewModel.searchOwner.refresh()
+            searching.value = true
+        },
         onCompact = {
             run.compact()
             onBack()
@@ -177,6 +197,7 @@ internal fun BotSessionListFrame(
     onCompact: () -> Unit,
     onNewSession: () -> Unit,
     zone: ZoneId = ZoneId.systemDefault(),
+    onSearch: () -> Unit = {},
 ) {
     val host = ui.host
     Scaffold(
@@ -203,8 +224,9 @@ internal fun BotSessionListFrame(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // searching sessions is coming (AN-18; the member-bound search, AN-109)
-            item(key = "search") { BotSessionsComingRow(Icons.Outlined.Search, R.string.bot_sessions_search_field) }
+            item(key = "search") {
+                TextButton(onClick = onSearch) { Text(stringResource(R.string.bot_sessions_search_field)) }
+            }
             when (val sessions = ui.sessions) {
                 BotSessionPart.Loading -> item(key = "loading") { BotSessionsProgress() }
                 BotSessionPart.NoHarness -> item(key = "no-harness") { BotSessionsQuiet(stringResource(id = R.string.bot_sessions_no_harness)) }

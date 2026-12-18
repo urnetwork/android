@@ -12,6 +12,7 @@ internal data class BotSessionMatch(
     val agentId: String?,
     val agentLabel: String?,
     val lastMillis: Long,
+    val filePaths: List<String> = emptyList(),
 ) {
     override fun toString(): String = "BotSessionMatch"
 }
@@ -48,6 +49,7 @@ private class BotSessionsRunFields(
     val agent: String? = null,
     @SerialName("agent_label") val agentLabel: String? = null,
     @SerialName("last_millis") val lastMillis: Long,
+    @SerialName("file_paths") val filePaths: List<String> = emptyList(),
 )
 
 @Serializable
@@ -75,6 +77,9 @@ internal fun decodeBotSessions(reply: BotSessionsReply): BotSessionsResult {
                 agentId = run.agent,
                 agentLabel = run.agentLabel?.let(::burnerLine)?.takeIf { it.isNotBlank() },
                 lastMillis = run.lastMillis,
+                filePaths = run.filePaths.filter { path ->
+                    botSessionFileName(path, run.agent != null)
+                }.distinct(),
             )
         }
         val coverage = when {

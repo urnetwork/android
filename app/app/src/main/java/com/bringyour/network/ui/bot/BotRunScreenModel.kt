@@ -149,6 +149,7 @@ internal class BotRunScreenModel<S : Any>(
     private val decode: (String) -> BotEvent?,
     private val post: (() -> Unit) -> Unit,
     private val settings: BotRunSettings,
+    private val openFile: (String, String) -> Unit = { _, _ -> },
 ) {
     var ui by mutableStateOf(BotRunUi())
         private set
@@ -276,6 +277,7 @@ internal class BotRunScreenModel<S : Any>(
     /** A slash command from the row above the composer. */
     fun command(slash: BotSlash) {
         when (slash) {
+            is BotSlash.Open -> openFile(slash.words, session.orEmpty())
             BotSlash.New -> {
                 session = null
                 idleTerminal = BotTerminal()

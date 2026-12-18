@@ -91,6 +91,10 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     run?.actions?.command(BotSlash.Compact(""))
                 }
 
+                override fun file(path: String, agent: String) {
+                    run?.openFile(path, agent)
+                }
+
                 override fun newSession() {
                     run?.actions?.command(BotSlash.New)
                 }

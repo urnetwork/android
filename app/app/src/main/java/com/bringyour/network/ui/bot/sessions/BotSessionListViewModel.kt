@@ -54,6 +54,7 @@ class BotSessionListViewModel @Inject constructor(
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-sessions") }
 
     internal val settings = BotSessionListSettings.default()
+    internal val searchOwner = BotSessionSearchOwner(host, access, harnesses)
 
     internal val model = BotSessionListScreenModel(post = { block -> viewModelScope.launch { block() } })
 
@@ -85,6 +86,7 @@ class BotSessionListViewModel @Inject constructor(
     internal fun openRun(runId: String, label: String) = model.openRun(runId, label)
 
     private fun bind() {
+        searchOwner.refresh()
         val state = host.state.value
         val sidecar = access.sidecar.value
         val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
@@ -108,6 +110,7 @@ class BotSessionListViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        searchOwner.clear()
         model.close()
         worker.shutdown()
         super.onCleared()

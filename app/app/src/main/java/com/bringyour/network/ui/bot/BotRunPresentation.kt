@@ -17,6 +17,9 @@ internal sealed interface BotSlash {
     // the model of the session, or of the next one; "" opens the list
     data class Model(val name: String) : BotSlash
 
+    // A selection is opened by the person's slash command alone.
+    data class Open(val words: String) : BotSlash
+
     // a command this screen does not have
     data class Unknown(val command: String) : BotSlash
 }
@@ -31,6 +34,7 @@ internal fun botSlash(text: String): BotSlash? {
     val rest = trimmed.removePrefix(command).trim()
     return when (command.lowercase()) {
         "/new" -> BotSlash.New
+        "/open" -> BotSlash.Open(rest)
         "/compact" -> BotSlash.Compact(rest)
         "/model" -> BotSlash.Model(rest)
         else -> BotSlash.Unknown(command)

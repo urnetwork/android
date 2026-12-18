@@ -1,10 +1,14 @@
 package com.bringyour.network.ui.bot
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.sidecar.SidecarHost
@@ -12,7 +16,11 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarAnswerOf
+import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
+import com.bringyour.network.ui.bot.files.BotFileHost
+import com.bringyour.network.ui.bot.files.BotFileScreenModel
+import com.bringyour.network.ui.bot.files.BotFileSdk
 import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitScreenModel
@@ -31,6 +39,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -46,6 +55,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class BotRunViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val deviceManager: DeviceManager,
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
     private val harnesses: BotHarnessHolder,
@@ -55,7 +65,43 @@ class BotRunViewModel @Inject constructor(
 
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-run") }
 
+    // File operations and draft state belong to the bound SDK device.
+    internal val fileHost = BotFileHost(context)
+    internal val files = BotFileScreenModel()
+    private val removeFileDeviceListener = deviceManager.addDeviceChangeListener {
+        viewModelScope.launch { bindFiles() }
+    }
+    private var fileAccess by mutableStateOf<BotFileSdk?>(null)
+
+    /** Only a running enrollment on this exact app sign-in may retain an editor. */
+    private fun bindFiles() {
+        if (fileAccess?.current() == true) return
+        files.bind(null)
+        fileAccess = null
+        val device = deviceManager.device ?: return
+        val sidecar = access.sidecar.value ?: return
+        val signIn = access.teamSignIn(sidecar) ?: return
+        val enrollment = access.memberEnrollment(sidecar) ?: return
+        val bound = runCatching { BotFileSdk(
+            device, sidecar, fileHost,
+            observation = {
+                deviceManager.device === device && access.sidecar.value === sidecar && signIn.current && enrollment.observationCurrent &&
+                    sidecarSurfaceRuns(host.state.value)
+            },
+            member = enrollment::verifiedForRead,
+        ) }.getOrNull() ?: return
+        if (bound.current()) {
+            fileAccess = bound
+            files.bind(bound)
+        } else bound.close()
+    }
+
+    internal fun openFile(path: String, agent: String) {
+        files.show(path, agent, exact = true)
+    }
+
     private val model = BotRunScreenModel<Sidecar>(
+        openFile = { words, agent -> files.show(words, agent) },
         openController = { sidecar, listener ->
             SdkBotRunController(
                 sidecar = sidecar,
@@ -91,6 +137,11 @@ class BotRunViewModel @Inject constructor(
         override fun queue() = model.queue()
         override fun abort() = model.abort()
         override fun command(slash: BotSlash) = model.command(slash)
+        override val fileCards: BotFileSdk? get() = fileAccess
+
+        override fun file(path: String, agent: String) {
+            if (ui.sessionAgent.orEmpty() == agent) openFile(path, agent)
+        }
         override fun dismissNotice() = model.dismissNotice()
         override fun editCompactFocus(text: String) = model.editCompactFocus(text)
         override fun compact() = model.compact()
@@ -109,6 +160,10 @@ class BotRunViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
+        viewModelScope.launch {
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
+                .collect { bindFiles() }
+        }
         viewModelScope.launch {
             access.sidecar.collect {
                 model.setSidecar(it)
@@ -130,6 +185,8 @@ class BotRunViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        files.bind(null)
+        removeFileDeviceListener()
         model.close()
         limits.close()
         boundLimits?.close()
@@ -152,6 +209,8 @@ internal interface BotRunActions {
     fun queue()
     fun abort()
     fun command(slash: BotSlash)
+    val fileCards: BotFileSdk? get() = null
+    fun file(path: String, agent: String) = Unit
     fun dismissNotice()
     fun editCompactFocus(text: String)
     fun compact()

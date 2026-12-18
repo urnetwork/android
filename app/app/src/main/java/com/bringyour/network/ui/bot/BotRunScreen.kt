@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bringyour.network.ui.bot.files.BotFileScreen
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -113,6 +115,11 @@ fun BotRunScreen(
     openPrograms: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
+    val fileUi by viewModel.files.ui.collectAsStateWithLifecycle()
+    if (fileUi.selection != null) {
+        BotFileScreen(fileUi, viewModel.files, viewModel.fileHost)
+        return
+    }
     // T23: a plan's limit that arrived while the run was away is read when it shows again
     LifecycleResumeEffect(viewModel) {
         viewModel.limits.setVisible(true)
@@ -531,7 +538,7 @@ private fun BotQueueLines(terminal: BotTerminal) {
 }
 
 // the commands as they are typed, the same in every language
-private val slashCommands = listOf(BotSlash.New to "/new", BotSlash.Compact("") to "/compact", BotSlash.Model("") to "/model")
+private val slashCommands = listOf(BotSlash.New to "/new", BotSlash.Compact("") to "/compact", BotSlash.Model("") to "/model", BotSlash.Open("") to "/open")
 
 @Composable
 private fun BotSlashRow(enabled: Boolean, actions: BotRunActions) {
