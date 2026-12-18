@@ -264,6 +264,10 @@ private class SdkBotRunController(
     override fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) = act(answer) {
         val pair = action.pair
         when (action.choice) {
+            BotDeadlineAction.Choice.MOVE -> {
+                val move = requireNotNull(action.move)
+                opened().movePlanStep(pair.agent, pair.run, action.revision, move.workRevision, move.step, move.before, move.restore)
+            }
             BotDeadlineAction.Choice.REVIEW -> opened().reviewFirstPass(pair.agent, pair.run, action.revision)
             else -> opened().changeDeadline(pair.agent, pair.run, action.json())
         }

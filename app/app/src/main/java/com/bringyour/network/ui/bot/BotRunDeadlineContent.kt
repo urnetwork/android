@@ -5,6 +5,7 @@ import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.text.format.Formatter
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,11 +24,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotDeadlineAction.Choice
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -39,6 +48,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlin.math.abs
 
 /** Include the date on a different day. */
 @Composable
@@ -117,7 +127,10 @@ internal fun BotRunDeadline(
                                 show = false
                                 send(action)
                             }
-                            BotDeadlineEvidence(card)
+                            BotDeadlineEvidence(card, pending) { action ->
+                                show = false
+                                send(action)
+                            }
                         }
                     },
                     confirmButton = {
@@ -178,7 +191,13 @@ private fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (B
 
 /** A check result, review or step title is evidence and has no action parser. */
 @Composable
-internal fun BotDeadlineEvidence(card: BotDeadlineCard) {
+internal fun BotDeadlineEvidence(
+    card: BotDeadlineCard,
+    pending: Boolean = false,
+    send: ((BotDeadlineAction) -> Unit)? = null,
+) {
+    val centers = remember(card.pair, card.workRevision) { mutableMapOf<String, Float>() }
+    val movable = if (pending || send == null) emptyList() else card.movable
     val context = LocalContext.current
     if (card.skeleton) Text(stringResource(R.string.bot_deadline_skeleton))
     for (later in listOf(false, true)) {
@@ -190,13 +209,23 @@ internal fun BotDeadlineEvidence(card: BotDeadlineCard) {
         )
         for (step in steps) {
             val title = if (step.skeleton) "◆ " + step.title else step.title
-            if (step.estimate > 0) {
-                Text(stringResource(R.string.bot_work_parts, title, botWaitDuration(step.estimate * 60_000)))
-            } else Text(title)
+            val label = if (step.estimate > 0) {
+                stringResource(R.string.bot_work_parts, title, botWaitDuration(step.estimate * 60_000))
+            } else title
+            val index = movable.indexOf(step)
+            if (send != null && index >= 0 && movable.size > 1) {
+                BotDraggableStep(card, label, movable, index, centers, send)
+            } else Text(label)
         }
     }
     for (cut in card.cuts) {
         Text(stringResource(R.string.bot_work_parts, stringResource(R.string.bot_deadline_cut, cut.step), cut.why))
+        val restore = card.move(cut.step)
+        if (restore != null && send != null) {
+            TextButton(enabled = !pending, onClick = { send(restore) }) {
+                Text(stringResource(R.string.bot_deadline_move_back))
+            }
+        }
     }
     for (result in card.results) {
         val label = when {
@@ -217,4 +246,56 @@ internal fun BotDeadlineEvidence(card: BotDeadlineCard) {
         Text("RAM " + bytes(host.used) + " / " + bytes(host.total))
         for ((used, total) in host.volumes) Text("▤ " + bytes(used) + " / " + bytes(total))
     }
+}
+
+/** Use measured row centers so wrapped titles and large fonts do not change the destination. */
+@Composable
+private fun BotDraggableStep(
+    card: BotDeadlineCard,
+    title: String,
+    rows: List<BotDeadlineCard.Step>,
+    index: Int,
+    centers: MutableMap<String, Float>,
+    send: (BotDeadlineAction) -> Unit,
+) {
+    val id = rows[index].id
+    var offset by remember(card.pair, card.workRevision, id) { mutableStateOf(0f) }
+    val actions = listOf(index - 1, index + 1).mapNotNull { destination ->
+        val action = card.move(id, destination) ?: return@mapNotNull null
+        val arrow = if (destination < index) "↑ " else "↓ "
+        CustomAccessibilityAction(arrow + rows[destination].title) {
+            send(action)
+            true
+        }
+    }
+    Text(
+        "≡  $title",
+        modifier = Modifier
+            .fillMaxWidth()
+            .onGloballyPositioned { box ->
+                centers[id] = box.positionInRoot().y + box.size.height / 2f
+            }
+            .zIndex(if (offset == 0f) 0f else 1f)
+            .semantics { customActions = actions }
+            .pointerInput(card.pair, card.revision, card.workRevision, id) {
+                detectDragGesturesAfterLongPress(
+                    onDragCancel = { offset = 0f },
+                    onDragEnd = {
+                        val end = centers[id]?.plus(offset)
+                        offset = 0f
+                        if (end != null) {
+                            val nearest = rows.indices.minByOrNull { target ->
+                                centers[rows[target].id]?.let { abs(end - it) } ?: Float.MAX_VALUE
+                            }
+                            if (nearest != null) card.move(id, nearest)?.let(send)
+                        }
+                    },
+                ) { change, amount ->
+                    change.consume()
+                    offset += amount.y
+                }
+            }
+            .graphicsLayer { translationY = offset }
+            .padding(vertical = 12.dp),
+    )
 }

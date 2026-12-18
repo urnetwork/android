@@ -23,8 +23,10 @@ internal data class BotDeadlineAction(
     val revision: Long,
     val choice: Choice,
     val due: Instant? = null,
+    val move: PlanMove? = null,
 ) {
-    enum class Choice { ADD_QUARTER, ADD_HOUR, CHANGE, REMOVE, STOP, REVIEW }
+    enum class Choice { ADD_QUARTER, ADD_HOUR, CHANGE, REMOVE, STOP, REVIEW, MOVE }
+    data class PlanMove(val workRevision: Long, val step: String, val before: String, val restore: Boolean)
 
     fun json(): String = buildJsonObject {
         require(pair.valid() && revision > 0)
@@ -35,7 +37,7 @@ internal data class BotDeadlineAction(
             Choice.CHANGE -> put("due", requireNotNull(due).toString())
             Choice.REMOVE -> put("remove", true)
             Choice.STOP -> put("stop", true)
-            Choice.REVIEW -> error("Review has a separate method")
+            Choice.REVIEW, Choice.MOVE -> error("Plan and review actions have separate methods")
         }
     }.toString()
 }
@@ -68,9 +70,17 @@ internal data class BotDeadlineCard(
     val steps: List<Step>,
     val results: List<Result>,
     val hosts: List<Host>,
+    val workRevision: Long = 0,
 ) {
     data class Cut(val step: String, val why: String)
-    data class Step(val title: String, val estimate: Long, val later: Boolean, val skeleton: Boolean)
+    data class Step(
+        val title: String,
+        val estimate: Long,
+        val later: Boolean,
+        val skeleton: Boolean,
+        val id: String = "",
+        val state: String = "",
+    )
     data class Result(val index: Long, val stage: String, val check: String, val detail: String, val review: String)
     data class Host(val id: String, val load: Double, val cores: Double, val used: Long, val total: Long, val volumes: List<Pair<Long, Long>>)
 
@@ -86,6 +96,30 @@ internal data class BotDeadlineCard(
             if (totalCores == 0.0) return null
             return Math.round(100 * hosts.sumOf { it.load * it.cores } / totalCores).toInt()
         }
+
+    /** Only pending items in the current plan are drag targets. */
+    val movable: List<Step>
+        get() = if (ready == null && workRevision > 0 && phase !in listOf("stop", "Overdue", "wrap-up")) {
+            steps.filter { it.later && it.state == "todo" && it.id.isNotBlank() }
+        } else emptyList()
+
+    /** Keep the target id stable even when the source moves downward. */
+    fun move(step: String, destination: Int? = null): BotDeadlineAction? {
+        val rows = movable
+        val index = rows.indexOfFirst { it.id == step }
+        if (index < 0 || rows.count { it.id == step } != 1) return null
+        val before = if (destination == null) {
+            if (cuts.none { it.step == step }) return null
+            ""
+        } else {
+            if (destination !in rows.indices || destination == index) return null
+            rows.getOrNull(if (destination > index) destination + 1 else destination)?.id.orEmpty()
+        }
+        return BotDeadlineAction(
+            pair, revision, BotDeadlineAction.Choice.MOVE,
+            move = BotDeadlineAction.PlanMove(workRevision, step, before, destination == null),
+        )
+    }
 
     fun action(choice: BotDeadlineAction.Choice, instant: Instant? = null) = BotDeadlineAction(pair, revision, choice, instant)
 }
@@ -105,7 +139,10 @@ internal object BotDeadlineJson {
         val pair = BotWorkPair(objectValue.str("agent"), clock.str("run"))
         require(pair.valid() && pair.agent == agentId && clock.number("revision") > 0)
         val steps = objectValue.rows("steps").map {
-            BotDeadlineCard.Step(it.str("title"), it.number("estimate"), it.flag("later"), it.flag("skeleton"))
+            BotDeadlineCard.Step(
+                it.str("title"), it.number("estimate"), it.flag("later"), it.flag("skeleton"),
+                it.str("id"), it.str("state"),
+            )
         }
         val results = objectValue.rows("results").map {
             BotDeadlineCard.Result(it.number("index"), it.str("stage"), it.str("checks"), it.str("detail"), it.str("review"))
@@ -146,6 +183,7 @@ internal object BotDeadlineJson {
             steps = steps,
             results = results,
             hosts = hosts,
+            workRevision = objectValue.number("work_revision"),
         )
     }
 }
