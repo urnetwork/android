@@ -70,7 +70,11 @@ internal data class ModelsCatalog(
     // why the list holds no local model, or no remote one, "" where it does not say
     val localUnavailable: String,
     val remoteUnavailable: String,
+    val cacheShares: List<ModelCacheShare> = emptyList(),
 )
+
+/** Input measured on this device over the router's 30-day window. */
+internal data class ModelCacheShare(val model: String, val input: Long, val cached: Long, val writes: Long)
 
 /** The person's models key (§16.4). */
 internal data class ModelsSettings(

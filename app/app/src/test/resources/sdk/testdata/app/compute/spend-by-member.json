@@ -1,0 +1,357 @@
+{
+  "by": "member",
+  "days": [
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "window_start": "2026-12-13T00:00:00Z",
+  "window_end": "2026-12-16T00:00:00Z",
+  "first_charge_day": "2026-10-02",
+  "update_time": "2026-12-15T09:00:00Z",
+  "held_nano_usd": 250000000,
+  "lines": [
+    {
+      "service": "inference",
+      "kind": 1,
+      "total": {
+        "amount_nano_usd": 84000000,
+        "refunded_nano_usd": 0,
+        "count": 40,
+        "units": {
+          "input_tokens": 12000,
+          "output_tokens": 3000,
+          "cached_tokens": 2000,
+          "cache_write_tokens": 400,
+          "cache_write_long_tokens": 100,
+          "seconds": 0,
+          "egress_bytes": 0,
+          "searches": 0
+        }
+      },
+      "days": [
+        {
+          "amount_nano_usd": 0,
+          "refunded_nano_usd": 0,
+          "count": 0,
+          "units": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 0
+          }
+        },
+        {
+          "amount_nano_usd": 4200000,
+          "refunded_nano_usd": 0,
+          "count": 2,
+          "units": {
+            "input_tokens": 12000,
+            "output_tokens": 3000,
+            "cached_tokens": 2000,
+            "cache_write_tokens": 400,
+            "cache_write_long_tokens": 100,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 0
+          }
+        },
+        {
+          "amount_nano_usd": 2100000,
+          "refunded_nano_usd": 0,
+          "count": 1,
+          "units": {
+            "input_tokens": 12000,
+            "output_tokens": 3000,
+            "cached_tokens": 2000,
+            "cache_write_tokens": 400,
+            "cache_write_long_tokens": 100,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 0
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "text": "Priya",
+            "trust": "plain"
+          },
+          "row": {
+            "provider": null,
+            "catalog_id": null,
+            "enclave_id": null,
+            "member_id": "019b1c2d-3e4f-7a5b-8c6d-7e8f9a0b4001",
+            "agent_id": null,
+            "total": {
+              "amount_nano_usd": 84000000,
+              "refunded_nano_usd": 0,
+              "count": 40,
+              "units": {
+                "input_tokens": 12000,
+                "output_tokens": 3000,
+                "cached_tokens": 2000,
+                "cache_write_tokens": 400,
+                "cache_write_long_tokens": 100,
+                "seconds": 0,
+                "egress_bytes": 0,
+                "searches": 0
+              }
+            },
+            "days": [
+              {
+                "amount_nano_usd": 0,
+                "refunded_nano_usd": 0,
+                "count": 0,
+                "units": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 0
+                }
+              },
+              {
+                "amount_nano_usd": 4200000,
+                "refunded_nano_usd": 0,
+                "count": 2,
+                "units": {
+                  "input_tokens": 12000,
+                  "output_tokens": 3000,
+                  "cached_tokens": 2000,
+                  "cache_write_tokens": 400,
+                  "cache_write_long_tokens": 100,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 0
+                }
+              },
+              {
+                "amount_nano_usd": 2100000,
+                "refunded_nano_usd": 0,
+                "count": 1,
+                "units": {
+                  "input_tokens": 12000,
+                  "output_tokens": 3000,
+                  "cached_tokens": 2000,
+                  "cache_write_tokens": 400,
+                  "cache_write_long_tokens": 100,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "web_search",
+      "kind": 6,
+      "total": {
+        "amount_nano_usd": 36000000,
+        "refunded_nano_usd": 12000000,
+        "count": 4,
+        "units": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "seconds": 0,
+          "egress_bytes": 0,
+          "searches": 4
+        }
+      },
+      "days": [
+        {
+          "amount_nano_usd": 0,
+          "refunded_nano_usd": 0,
+          "count": 0,
+          "units": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 0
+          }
+        },
+        {
+          "amount_nano_usd": 0,
+          "refunded_nano_usd": 0,
+          "count": 0,
+          "units": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 0
+          }
+        },
+        {
+          "amount_nano_usd": 36000000,
+          "refunded_nano_usd": 12000000,
+          "count": 4,
+          "units": {
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "seconds": 0,
+            "egress_bytes": 0,
+            "searches": 4
+          }
+        }
+      ],
+      "rows": [
+        {
+          "name": {
+            "text": "network",
+            "trust": "plain"
+          },
+          "row": {
+            "provider": null,
+            "catalog_id": null,
+            "enclave_id": null,
+            "member_id": null,
+            "agent_id": null,
+            "total": {
+              "amount_nano_usd": 36000000,
+              "refunded_nano_usd": 12000000,
+              "count": 4,
+              "units": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "seconds": 0,
+                "egress_bytes": 0,
+                "searches": 4
+              }
+            },
+            "days": [
+              {
+                "amount_nano_usd": 0,
+                "refunded_nano_usd": 0,
+                "count": 0,
+                "units": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 0
+                }
+              },
+              {
+                "amount_nano_usd": 0,
+                "refunded_nano_usd": 0,
+                "count": 0,
+                "units": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 0
+                }
+              },
+              {
+                "amount_nano_usd": 36000000,
+                "refunded_nano_usd": 12000000,
+                "count": 4,
+                "units": {
+                  "input_tokens": 0,
+                  "output_tokens": 0,
+                  "cached_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "seconds": 0,
+                  "egress_bytes": 0,
+                  "searches": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "all_total": {
+    "amount_nano_usd": 120000000,
+    "refunded_nano_usd": 12000000,
+    "count": 44,
+    "units": {
+      "input_tokens": 12000,
+      "output_tokens": 3000,
+      "cached_tokens": 2000,
+      "cache_write_tokens": 400,
+      "cache_write_long_tokens": 100,
+      "seconds": 0,
+      "egress_bytes": 0,
+      "searches": 4
+    }
+  },
+  "all_days": [
+    {
+      "amount_nano_usd": 0,
+      "refunded_nano_usd": 0,
+      "count": 0,
+      "units": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "seconds": 0,
+        "egress_bytes": 0,
+        "searches": 0
+      }
+    },
+    {
+      "amount_nano_usd": 4200000,
+      "refunded_nano_usd": 0,
+      "count": 2,
+      "units": {
+        "input_tokens": 12000,
+        "output_tokens": 3000,
+        "cached_tokens": 2000,
+        "cache_write_tokens": 400,
+        "cache_write_long_tokens": 100,
+        "seconds": 0,
+        "egress_bytes": 0,
+        "searches": 0
+      }
+    },
+    {
+      "amount_nano_usd": 38100000,
+      "refunded_nano_usd": 12000000,
+      "count": 5,
+      "units": {
+        "input_tokens": 12000,
+        "output_tokens": 3000,
+        "cached_tokens": 2000,
+        "cache_write_tokens": 400,
+        "cache_write_long_tokens": 100,
+        "seconds": 0,
+        "egress_bytes": 0,
+        "searches": 4
+      }
+    }
+  ],
+  "without_charge": [
+    "web_fetch",
+    "calendar",
+    "connected_services"
+  ]
+}

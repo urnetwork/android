@@ -68,6 +68,11 @@ class BotRunScreenModelTest {
             calls += "abort $agentId"
         }
 
+        override fun modelSwitchCost(agentId: String, model: String, answer: (BotRead<BotModelSwitch>) -> Unit) {
+            calls += "quote $agentId $model"
+            answer(BotRead.Ok(BotModelSwitch("chutes-qwen3.8-27b-medium", model, 79_360, 80, 0, 1_000)))
+        }
+
         override fun setModel(agentId: String, model: String, answer: (BotRead<Unit>) -> Unit) {
             calls += "setModel $agentId $model"
             sends += answer
@@ -335,6 +340,12 @@ class BotRunScreenModelTest {
 
         model.editDraft("/model local-gemma-4-e2b-off")
         model.send()
+        assertEquals("quote a1 local-gemma-4-e2b-off", controller.calls.last())
+        run()
+        val switch = (model.ui.sheet as BotRunSheet.Models).quote!!
+        assertEquals(80, switch.cached)
+        assertEquals(79_360L, switch.tokens)
+        model.chooseModel(switch.to)
         assertEquals("setModel a1 local-gemma-4-e2b-off", controller.calls.last())
         controller.sends.removeFirst()(BotRead.Ok(Unit))
         run()

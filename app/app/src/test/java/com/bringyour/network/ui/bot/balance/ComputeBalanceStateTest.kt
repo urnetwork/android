@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.balance
 
 import com.bringyour.network.sidecar.SidecarHostState
+import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -19,6 +20,15 @@ class ComputeBalanceStateTest {
             ComputeBalanceAmounts(Long.MIN_VALUE, Long.MAX_VALUE),
             readComputeBalance(reply(Long.MIN_VALUE, Long.MAX_VALUE)),
         )
+    }
+
+    @Test
+    fun accountUsesTheLedgersCreditExpiryWhenPresent() {
+        val expiry = "2027-12-17T09:00:00Z"
+        val source = """{"balance_nano_usd":20,"available_nano_usd":10,"credit_expire_time":"$expiry"}"""
+        assertEquals(Instant.parse(expiry), readComputeBalance(source)?.creditExpiry)
+        assertNull(readComputeBalance(source.replace(expiry, ""))?.creditExpiry)
+        assertNull(readComputeBalance(source.replace(expiry, "invalid"))?.creditExpiry)
     }
 
     @Test

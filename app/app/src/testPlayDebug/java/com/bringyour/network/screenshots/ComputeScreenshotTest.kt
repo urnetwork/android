@@ -32,6 +32,7 @@ import com.bringyour.network.ui.bot.balance.ComputeUi
 import com.bringyour.network.ui.bot.balance.ComputeWindow
 import com.bringyour.network.ui.bot.balance.computeThresholdCheck
 import com.bringyour.network.ui.theme.SheetBackground
+import java.time.LocalDate
 import java.util.Locale
 import java.util.TimeZone
 import org.junit.After
@@ -42,7 +43,7 @@ import org.robolectric.annotation.Config
 /**
  * The Bot tab's compute balance (T7) at each window size, over a sample as
  * the design draws it: the balance with what is held and the promotional
- * credit apart, auto-renew on, Add credit and Redeem, the 7 days' spend by
+ * credit apart, Redeem, and the 30 days of spend by
  * service with its chart, by agent and by model, and the web search clause
  * for an Owner to accept. The content is drawn from a fixed state in UTC, not
  * the sdk: the view model's Compute() is the ScreenModel tests' to cover. At
@@ -121,10 +122,14 @@ class ComputeScreenshotTest : ScreenshotTest() {
         override fun acceptTerms() = Unit
     }
 
-    private val days = listOf("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08")
+    private val days = List(30) { LocalDate.of(2026, 11, 9).plusDays(it.toLong()).toString() }
 
-    // each day's amount in cents
-    private fun daily(vararg cents: Long) = cents.map { ComputeFigures(amountNanoUsd = it * CENT, count = if (it == 0L) 0 else 1) }
+    // The last seven days contain activity. The earlier days still have a slot on the monthly chart.
+    private fun month(recent: List<ComputeFigures>) = List(days.size - recent.size) { ComputeFigures() } + recent
+
+    private fun daily(vararg cents: Long) = month(
+        cents.map { ComputeFigures(amountNanoUsd = it * CENT, count = if (it == 0L) 0 else 1) },
+    )
 
     private val enclaves = ComputeSpendLine(
         service = ComputeService.ENCLAVES,
@@ -137,13 +142,15 @@ class ComputeScreenshotTest : ScreenshotTest() {
         service = ComputeService.WEB_SEARCH,
         total = ComputeFigures(amountNanoUsd = 6 * CENT, count = 12, searches = 12),
         // each day's searches at half a cent: the week's 12 make the total's 6 cents
-        days = listOf(0L, 2, 4, 0, 0, 4, 2).map { ComputeFigures(amountNanoUsd = it * CENT / 2, count = it, searches = it) },
+        days = month(
+            listOf(0L, 2, 4, 0, 0, 4, 2).map { ComputeFigures(amountNanoUsd = it * CENT / 2, count = it, searches = it) },
+        ),
         rows = listOf(),
     )
 
     private val byModel = ComputeSpend(
         days = days,
-        firstChargeDay = "2026-11-20",
+        firstChargeDay = "2026-10-20",
         heldNanoUsd = 0,
         lines = listOf(
             ComputeSpendLine(
@@ -218,7 +225,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
                 searchCurrent = false,
             ),
         ),
-        window = ComputeWindow.WEEK,
+        window = ComputeWindow.RECENT,
     )
 
     // the balance near its end: auto-renew turned itself off, two enclaves would stop, and the monthly plan is Play's

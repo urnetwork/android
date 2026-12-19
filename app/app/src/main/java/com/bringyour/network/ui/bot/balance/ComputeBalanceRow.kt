@@ -1,12 +1,17 @@
 package com.bringyour.network.ui.bot.balance
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.theme.TextMuted
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * Account's Compute balance row's amount (A1), from ComputeBalanceViewModel:
@@ -31,12 +36,22 @@ internal fun computeBalanceRowValue(state: ComputeBalanceState): (@Composable ()
     is ComputeBalanceState.Ready -> {
         {
             val locale = LocalConfiguration.current.locales[0]
-            Text(
-                computeBalanceMoney(state.amounts.balanceNanoUsd, locale),
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextMuted,
-                maxLines = 1,
-            )
+            Column {
+                Text(
+                    computeBalanceMoney(state.amounts.balanceNanoUsd, locale),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                    maxLines = 1,
+                )
+                state.amounts.creditExpiry?.let {
+                    val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date.from(it))
+                    Text(
+                        stringResource(R.string.expires) + " · " + date,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = TextMuted,
+                    )
+                }
+            }
         }
     }
 }

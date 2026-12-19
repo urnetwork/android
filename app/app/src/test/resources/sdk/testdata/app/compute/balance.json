@@ -1,0 +1,36 @@
+{
+  "storage_reserve": {
+    "amount_nano_usd": 4931506850,
+    "held_bytes": 100000000000,
+    "target_nano_usd": 4931506850,
+    "funded": true
+  },
+  "reserves": [
+    {
+      "reserve_id": "019b1c2d-3e4f-7a5b-8c6d-7e8f9a0b1e02",
+      "enclave_id": "019b1c2d-3e4f-7a5b-8c6d-7e8f9a0b1e03",
+      "period_start_ms": 1795564800000,
+      "period_end_ms": 1798156800000,
+      "amount_nano_usd": 4320000000,
+      "drawn_nano_usd": 0,
+      "returned_nano_usd": 0,
+      "left_nano_usd": 4320000000,
+      "source": "person",
+      "renew": true,
+      "open": true
+    }
+  ],
+  "available_nano_usd": 4500000000,
+  "held_nano_usd": 500000000,
+  "balance_nano_usd": 5000000000,
+  "promo_nano_usd": 0,
+  "state": "active",
+  "version": 7,
+  "auto_renew": null,
+  "may_buy": false,
+  "sales_open": true,
+  "at_risk_enclave_ids": [],
+  "indexer_days_left": 12,
+  "update_time": "2026-11-25T12:00:00Z",
+  "credit_expire_time": "2027-12-16T00:00:00Z"
+}

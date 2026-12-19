@@ -409,14 +409,16 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * SubscriptionStateTracker reads the same details for the trial and keeps
      * them to itself. Main thread.
      */
-    private var proWindows: List<com.bringyour.network.ProWindow>? = null
+    private val proDetails = MutableStateFlow<List<com.bringyour.network.ProWindow>?>(null)
+    internal val computeProWindows = proDetails.asStateFlow()
+    private val proWindows get() = proDetails.value
     private var proDetailsStores = ""
     private var proDetailsReadMillis = 0L
     private var proDetailsRetryAtMillis = 0L
     private var proDetailsReading = false
 
     private fun resetProDetails() {
-        proWindows = null
+        proDetails.value = null
         proDetailsStores = ""
         proDetailsReadMillis = 0L
         proDetailsRetryAtMillis = 0L
@@ -456,7 +458,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 proDetailsReadMillis = System.currentTimeMillis()
                 proDetailsStores = storesKey
                 val windows = com.bringyour.network.proWindows(result)
-                proWindows = windows
+                proDetails.value = windows
                 if (_hasActiveSubscription.value) {
                     dataPlanAlerts.proDetailsRead(windows)
                 }

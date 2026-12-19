@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.balance.ComputeRequestInbox
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -76,6 +77,7 @@ internal fun PendingApprovalsScreen(viewModel: PendingApprovalsViewModel, onBack
             }
             is ApprovalsPage.Inbox -> if (review == null) {
                 LazyColumn(pane, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    item { ComputeRequestInbox() }
                     if (model.changed) item { Text(stringResource(R.string.settings_approvals_changed)) }
                     item { Text(stringResource(R.string.settings_approvals_record_unavailable)) }
                     item { Text(stringResource(when (page.inventory.directory) {

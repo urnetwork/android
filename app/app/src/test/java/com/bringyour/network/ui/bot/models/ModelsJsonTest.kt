@@ -13,6 +13,20 @@ import org.junit.Test
 class ModelsJsonTest {
 
     @Test
+    fun cacheSharesComeFromThisDevicesModelCatalogOnly() {
+        val device = checkNotNull(javaClass.getResourceAsStream("/sdk/testdata/app/models/catalog-device.json"))
+            .bufferedReader().use { it.readText() }
+        val shares = ModelsJson.catalog(device).cacheShares
+        assertEquals(listOf(ModelCacheShare("chutes-qwen3.8-27b-tee", 10_000, 7_800, 600)), shares)
+        assertEquals(emptyList<ModelCacheShare>(), ModelsJson.catalog("""{"entries":[]}""").cacheShares)
+        val invalid = """{"cache_shares":[
+            {"model":"over","input_tokens":12,"cached_tokens":13},
+            {"model":"overwrites","input_tokens":12,"cached_tokens":10,"cache_write_tokens":3},
+            {"model":"empty","input_tokens":0}]}"""
+        assertEquals(emptyList<ModelCacheShare>(), ModelsJson.catalog(invalid).cacheShares)
+    }
+
+    @Test
     fun theCatalogReadsEachEntrysModeLabelFileAndPrices() {
         val json = """{
             "entries":[

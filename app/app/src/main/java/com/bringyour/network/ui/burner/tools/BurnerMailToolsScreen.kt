@@ -94,6 +94,11 @@ internal fun BurnerMailToolsScreen(
                     .background(MainTintedBackgroundBase),
             ) {
                 Text(
+                    text = stringResource(R.string.team_custom_domain) + " · " + stringResource(R.string.included),
+                    modifier = Modifier.padding(16.dp),
+                )
+                HorizontalDivider()
+                Text(
                     stringResource(R.string.burner_cleanup_from_list),
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.bodyMedium,

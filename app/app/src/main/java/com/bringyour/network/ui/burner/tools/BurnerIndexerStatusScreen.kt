@@ -75,6 +75,7 @@ internal fun BurnerIndexerStatusScreen(
             return
         }
         BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack) {
+            com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = true)
             if (onOwnCloud != null) {
                 Spacer(modifier = Modifier.height(24.dp))
                 CloudSetupEntry(onOpen = onOwnCloud)
@@ -120,6 +121,7 @@ internal fun BurnerIndexerStatusScreen(
                     IndexerStatusUnavailable(R.string.burner_indexer_unknown, viewModel::retry)
                 }
                 is BurnerIndexerStatus.Standing -> {
+                    item { com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = true) }
                     item {
                         IndexerStatusCard {
                             Text(

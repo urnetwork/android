@@ -97,12 +97,18 @@ internal data class ComputeFigures(
     val refundedNanoUsd: Long = 0,
     val count: Long = 0,
     val searches: Long = 0,
+    val input: Long = 0,
+    val cached: Long = 0,
+    val writes: Long = 0,
 ) {
     operator fun plus(other: ComputeFigures) = ComputeFigures(
         amountNanoUsd = amountNanoUsd + other.amountNanoUsd,
         refundedNanoUsd = refundedNanoUsd + other.refundedNanoUsd,
         count = count + other.count,
         searches = searches + other.searches,
+        input = input + other.input,
+        cached = cached + other.cached,
+        writes = writes + other.writes,
     )
 }
 

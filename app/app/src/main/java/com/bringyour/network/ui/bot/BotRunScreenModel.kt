@@ -58,6 +58,8 @@ internal sealed interface BotRunSheet {
         val choices: List<BotModelEntry>,
         // the session's model, or the next session's
         val current: String,
+        val quote: BotModelSwitch? = null,
+        val agent: String? = null,
         val choosing: Boolean = false,
         val error: String? = null,
     ) : BotRunSheet
@@ -429,9 +431,29 @@ internal class BotRunScreenModel<S : Any>(
         if (shown?.choosing == true) {
             return
         }
+        val asked = generation
+        val current = currentModel()
+        val quote = shown?.quote
+        if (current != model && (quote?.to != model || quote.from != current || shown?.agent != agent)) {
+            val asking = BotRunSheet.Models(choices = known?.choices.orEmpty(), current = current, agent = agent, choosing = true)
+            sheet = asking
+            render()
+            opened.modelSwitchCost(agent, model) { reply ->
+                post {
+                    val now = sheet as? BotRunSheet.Models
+                    if (asked == generation && session == agent && now?.agent == agent && now.choosing && currentModel() == current) {
+                        sheet = when (reply) {
+                            is BotRead.Ok -> now.copy(choosing = false, quote = reply.value, current = reply.value.from)
+                            is BotRead.Failed -> now.copy(choosing = false, error = reply.message)
+                        }
+                        render()
+                    }
+                }
+            }
+            return
+        }
         sheet = shown?.copy(choosing = true, error = null)
         render()
-        val asked = generation
         opened.setModel(agent, model) { answer ->
             post {
                 if (asked == generation) {

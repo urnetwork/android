@@ -299,7 +299,12 @@ private data class RedemptionJson(
 )
 
 @Serializable
-private data class UnitsJson(val searches: Long = 0)
+private data class UnitsJson(
+    val searches: Long = 0,
+    @SerialName("input_tokens") val input: Long = 0,
+    @SerialName("cached_tokens") val cached: Long = 0,
+    @SerialName("cache_write_tokens") val writes: Long = 0,
+)
 
 @Serializable
 private data class FiguresJson(
@@ -313,6 +318,9 @@ private data class FiguresJson(
         refundedNanoUsd = refundedNanoUsd,
         count = count,
         searches = units.searches,
+        input = units.input,
+        cached = units.cached,
+        writes = units.writes, // Long writes are a subset of the total.
     )
 }
 

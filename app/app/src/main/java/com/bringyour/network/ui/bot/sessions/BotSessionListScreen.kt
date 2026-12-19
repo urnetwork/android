@@ -805,14 +805,29 @@ private fun BotThisHarness(harness: BotSessionPart<BotHarnessSummary>, actions: 
     }
 }
 
-/**
- * A Bot page the sdk does not serve yet (T3's Create remote harness, AN-17;
- * T13's programs, AN-19): its name, that it is coming, and one line on what
- * it will do, with nothing on it that looks like data or a control.
- */
-@OptIn(ExperimentalMaterial3Api::class)
+/** T3 opens the signed launch review on the current enrolled device. */
+@Composable
+internal fun BotCreateHarnessFrame(@StringRes titleId: Int, @StringRes lineId: Int, onBack: () -> Unit) {
+    BotSessionsPage(titleId, onBack) {
+        Text(stringResource(id = lineId), style = MaterialTheme.typography.bodyLarge, color = TextMuted)
+        Spacer(modifier = Modifier.height(8.dp))
+        com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = false)
+    }
+}
+
+/** Keep the existing placeholder for sections whose controls have yet to arrive. */
 @Composable
 internal fun BotComingFrame(@StringRes titleId: Int, @StringRes lineId: Int, onBack: () -> Unit) {
+    BotSessionsPage(titleId, onBack) {
+        Text(stringResource(id = R.string.coming_soon), style = MaterialTheme.typography.labelLarge, color = Pink)
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(stringResource(id = lineId), style = MaterialTheme.typography.bodyLarge, color = TextMuted)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BotSessionsPage(@StringRes titleId: Int, onBack: () -> Unit, body: @Composable () -> Unit) {
     Scaffold(
         containerColor = PageBackground,
         topBar = { BotSessionsTopBar(titleId, onBack) },
@@ -825,9 +840,7 @@ internal fun BotComingFrame(@StringRes titleId: Int, @StringRes lineId: Int, onB
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
-            Text(stringResource(id = R.string.coming_soon), style = MaterialTheme.typography.labelLarge, color = Pink)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(stringResource(id = lineId), style = MaterialTheme.typography.bodyLarge, color = TextMuted)
+            body()
         }
     }
 }

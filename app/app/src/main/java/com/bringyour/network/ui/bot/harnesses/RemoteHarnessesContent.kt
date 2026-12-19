@@ -69,6 +69,7 @@ internal fun RemoteHarnessesSection(ui: RemoteHarnessesUi, actions: RemoteHarnes
         }
         for (row in ui.rows) RemoteHarnessRowView(row)
         if (ui.status == RemoteHarnessesStatus.Loaded) {
+            com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = false)
             // a probe, the agents there and attach are not built in the sdk (AN-18)
             RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_attach_coming))
         }

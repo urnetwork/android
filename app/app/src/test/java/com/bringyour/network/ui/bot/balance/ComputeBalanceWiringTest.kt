@@ -1,10 +1,34 @@
 package com.bringyour.network.ui.bot.balance
 
+import com.bringyour.network.R
 import java.io.File
+import java.time.LocalDate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ComputeBalanceWiringTest {
+    @Test
+    fun theLabelsFollowTheRecentDaysEachSpendReadReturned() {
+        fun read(count: Int): ComputeSpend {
+            val last = LocalDate.of(2026, 12, 8)
+            val days = (count - 1 downTo 0).joinToString { "\"${last.minusDays(it.toLong())}\"" }
+            return (ComputeJson.spend("""{"days":[$days]}""") as ComputeRead.Ok).value
+        }
+        val month = read(30)
+        val week = read(7)
+        assertEquals(R.string.compute_window_month, computeRecentWindowLabel(null))
+        assertEquals(R.string.compute_window_month, computeRecentWindowLabel(month))
+        assertEquals(R.string.compute_window_week, computeRecentWindowLabel(week))
+        assertNull(computeAgentWindowLabel(ComputeWindow.RECENT, month, month))
+        assertNull(computeAgentWindowLabel(ComputeWindow.RECENT, week, week))
+        assertEquals(R.string.compute_by_agent_week, computeAgentWindowLabel(ComputeWindow.RECENT, month, week))
+        assertEquals(R.string.compute_by_agent_month, computeAgentWindowLabel(ComputeWindow.RECENT, week, month))
+        assertEquals(R.string.compute_by_agent_week, computeAgentWindowLabel(ComputeWindow.ALL, week, week))
+        assertEquals(R.string.compute_by_agent_month, computeAgentWindowLabel(ComputeWindow.ALL, month, month))
+    }
+
     @Test
     fun accountOpensTheBalanceScreenThroughTheSidecarGate() {
         val account = source("account/AccountSidecarRows.kt")

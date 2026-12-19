@@ -16,7 +16,7 @@ import java.util.Locale
 
 /*
  * T7's words and figures from the spend view (DESIGN-COMPUTE §9.13), as pure
- * functions: amounts to the cent ("< $0.01" below one), the 7 UTC days with
+ * functions: amounts to the cent ("< $0.01" below one), the recent UTC days with
  * their bounds in local time beside, each service's figures, net of refunds,
  * and each breakdown's rows, the largest first; and auto-renew's amounts as
  * the person types them (§9.8), read and checked against their bounds.
@@ -36,7 +36,7 @@ internal data class ComputeBreakdownRow(val name: ComputeRowName, val figures: C
 /** The services T7 always lists, in the mockup's order; adjustments and the rest show only where charged. */
 private val listedServices = listOf(ComputeService.ENCLAVES, ComputeService.INFERENCE, ComputeService.WEB_SEARCH)
 
-/** A line's figures in window: since the first charge, or the 7 days the view holds. */
+/** A line's figures in window: since the first charge, or the days the view holds. */
 internal fun computeLineFigures(line: ComputeSpendLine, window: ComputeWindow): ComputeFigures =
     if (window == ComputeWindow.ALL) line.total else line.days.fold(ComputeFigures(), ComputeFigures::plus)
 
@@ -69,7 +69,7 @@ internal fun computeServices(spend: ComputeSpend, window: ComputeWindow): List<C
  * A breakdown's rows in window, each key's rows across the lines added up,
  * the largest first. A row that names no key (a charge of no model, a call no
  * agent made) counts in the totals only. A row with no total, as an agent's,
- * counts its days in either window: the caller says the 7 days.
+ * counts its recent days in either window.
  */
 internal fun computeBreakdown(lines: List<ComputeSpendLine>, window: ComputeWindow): List<ComputeBreakdownRow> {
     val rows = linkedMapOf<String, ComputeBreakdownRow>()
@@ -239,3 +239,10 @@ private val decimalSigns = setOf('.', ',', '٫')
 
 private const val NANO_USD_PER_DOLLAR = 1_000_000_000L
 private const val NANO_USD_PER_CENT = NANO_USD_PER_DOLLAR / 100
+
+/** Calculate a single ratio over all of this model's input in the window. */
+internal fun computeCacheShare(figures: ComputeFigures, locale: Locale): String? {
+    if (figures.input <= 0 || figures.cached !in 0..figures.input || figures.writes < 0) return null
+    val share = BigDecimal.valueOf(figures.cached).divide(BigDecimal.valueOf(figures.input), 4, java.math.RoundingMode.DOWN)
+    return NumberFormat.getPercentInstance(locale).apply { maximumFractionDigits = 2 }.format(share)
+}
