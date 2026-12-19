@@ -210,7 +210,12 @@ internal class ProgramDetail(
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
                 monthSavingNanoUsd = monthSaving(page, saved, schedule),
-                deliveryReviewer = if (exactOwner && row.trusted && "schedule" in actions && page.exact("entry") != null) {
+                deliveryReviewer = if (
+                    exactOwner && row.trusted && "schedule" in actions && page.exact("entry") != null &&
+                    saved.exact("kind") in setOf("prompt", "derived", "imported") && saved.exact("kind") == row.kind &&
+                    "template_origin" !in saved && "template" !in saved &&
+                    page.keys.none { it == "template" || it.startsWith("template_") }
+                ) {
                     (page["delivery_reviewer"] as? JsonObject)?.let(ProgramReviewer::read)
                 } else null,
                 attempts = ProgramAttempts.forOwner(

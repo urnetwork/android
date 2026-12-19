@@ -70,5 +70,14 @@ class ProgramReviewTermsTest {
         assertNull(ProgramDetail.read(id, page.replace("favorite\",\"", "share\",\"")).deliveryReviewer)
         assertNull(ProgramDetail.read(id, page.replace("true", "false")).deliveryReviewer)
         assertNull(ProgramDetail.read(id, page.replace("delivery_reviewer", "other")).deliveryReviewer)
+        for (kind in listOf("template", "unknown", "Template")) {
+            assertNull(runCatching { ProgramDetail.read(id, page.replace("imported", kind)).deliveryReviewer }.getOrNull())
+        }
+        for (key in listOf("template", "template_update", "template_drafts")) {
+            val forged = """{"$key":{},${page.drop(1)}"""
+            assertNull(ProgramDetail.read(id, forged).deliveryReviewer)
+        }
+        val origin = page.replace(""""kind":"imported"""", """"kind":"imported","template_origin":"personal"""")
+        assertNull(ProgramDetail.read(id, origin).deliveryReviewer)
     }
 }
