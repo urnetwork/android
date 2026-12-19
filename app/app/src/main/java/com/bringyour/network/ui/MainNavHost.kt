@@ -1996,6 +1996,7 @@ fun MainNavContent(
                         },
                         onBack = { navController.popBackStack() },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                        openGoogle = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
                         settingsRequested = requested,
                     )
                 }
@@ -2569,6 +2570,23 @@ fun MainNavContent(
                         PlansScreen(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+
+                composable<Route.GooglePlans>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        PlansScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            googleOnly = true,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

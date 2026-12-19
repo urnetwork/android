@@ -84,6 +84,7 @@ internal fun ModelPickerContent(
     plans: (() -> Unit)? = null,
     settings: ModelsSettings? = null,
     onAttachedTask: ((String) -> Unit)? = null,
+    openGoogle: (() -> Unit)? = null,
 ) {
     val ui = model.ui
     val history = rememberModelTaskHistory()
@@ -114,6 +115,13 @@ internal fun ModelPickerContent(
     }
     if (ui.personal && settings != null) {
         AttachedPickerRows(model, rows.filter { it.session }, settings, onAttachedTask)
+    }
+    if (ui.personal && ui.all && openGoogle != null && !ui.failed) {
+        val generation = model.generation
+        PickerHeading(stringResource(R.string.google_plan_title))
+        TextButton(onClick = { model.googlePlans(listing, generation, openGoogle) }, enabled = !ui.saving) {
+            Text(stringResource(R.string.plans_connect))
+        }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = ui.all, onClick = model::all, label = { Text(stringResource(id = R.string.bot_agents_show_all)) })

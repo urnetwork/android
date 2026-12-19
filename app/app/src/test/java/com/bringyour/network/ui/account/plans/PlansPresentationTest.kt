@@ -139,6 +139,12 @@ class PlansPresentationTest {
         val route = between(host, "composable<Route.Plans>(", "\n                composable<")
         assertTrue(between(route, "if (sidecarShell) {", "} else {").contains("PlansScreen("))
         assertTrue(route.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        val google = between(host, "composable<Route.GooglePlans>(", "\n                composable<")
+        assertTrue("openGoogle = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null" in host)
+        val current = between(google, "if (sidecarShell) {", "} else {")
+        assertTrue("PlansScreen(" in current && "googleOnly = true" in current)
+        assertTrue("LaunchedEffect(navController) { navController.popBackStack() }" in google)
+        assertTrue("named(Route.GooglePlans, Route.GooglePlans.serializer())" in source("ui/RouteLookup.kt"))
         val viewModel = source("ui/account/plans/PlansViewModel.kt")
         for (text in listOf(
             "memberEnrollment(sidecar)", "access.sidecar.value === sidecar", "enrollment.verifiedForRead()",

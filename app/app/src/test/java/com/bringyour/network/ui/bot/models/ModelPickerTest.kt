@@ -92,6 +92,44 @@ class ModelPickerTest {
     }
 
     @Test
+    fun onlyTheCurrentExpandedPersonalListCanOpenGooglePlans() {
+        val host = PickerTestHost()
+        val model = ModelPickerModel { it() }
+        var opened = 0
+        model.bind(host)
+        model.show(true)
+        host.deliver(listing)
+        val first = checkNotNull(model.ui.listing)
+        val at = model.generation
+        val press = { model.googlePlans(first, at) { opened++ } }
+        press()
+        assertEquals(0, opened)
+        model.all()
+        press()
+        assertEquals(1, opened)
+        model.refresh()
+        press()
+        host.deliver(listing.copy(pick = own.id))
+        press()
+        model.bind(null)
+        press()
+        model.bind(host)
+        host.deliver(listing)
+        model.all()
+        model.googlePlans(checkNotNull(model.ui.listing), at) { opened++ }
+        model.target(null, { error("not a model choice") }) {}
+        host.deliver(listing)
+        model.all()
+        model.googlePlans(checkNotNull(model.ui.listing), model.generation) { opened++ }
+        model.target(ModelPickerProgram("project", "version", "files", own.id)) {}
+        host.deliver(listing)
+        model.all()
+        model.googlePlans(checkNotNull(model.ui.listing), model.generation) { opened++ }
+        assertEquals(1, opened)
+        assertTrue(host.writes.isEmpty() && host.programs.isEmpty() && host.resets == 0)
+    }
+
+    @Test
     fun refusedRowsAndLostChoicesNeverSend() {
         val host = PickerTestHost()
         val model = ModelPickerModel { it() }

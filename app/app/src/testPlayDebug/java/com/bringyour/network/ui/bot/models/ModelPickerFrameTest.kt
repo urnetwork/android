@@ -93,6 +93,33 @@ class ModelPickerFrameTest {
     }
 
     @Test
+    fun showAllConnectOpensAReviewAndDoesNotSetTheNextModel() {
+        val host = PickerTestHost()
+        val model = ModelPickerModel { it() }
+        val catalog = ModelsJson.catalog(golden("catalog"))
+        var opened = 0
+        model.bind(host)
+        model.show(true)
+        host.deliver(PickerListing.read(golden("picker"), ModelTask.FILES))
+        model.task(ModelTask.FILES)
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ModelPickerContent(model, catalog, openGoogle = { opened++ })
+                }
+            }
+        }
+        compose.onNodeWithText("Connect").assertDoesNotExist()
+        compose.onNodeWithText("Show all").performScrollTo().performClick()
+        compose.onNodeWithText("Google AI").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Connect").performScrollTo().performClick()
+        compose.runOnIdle {
+            assertEquals(1, opened)
+            assertEquals(0, host.writes.size + host.programs.size + host.resets)
+        }
+    }
+
+    @Test
     fun sdkRowsKeepTheDeviceVisibleAndTheHiddenRowDisabled() {
         val view = PickerListing.read(golden("picker"), ModelTask.FILES)
         val entries = ModelsJson.catalog(golden("catalog"))

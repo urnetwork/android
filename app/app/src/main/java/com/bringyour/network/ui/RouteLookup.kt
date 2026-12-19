@@ -96,6 +96,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.Bridge, Route.Bridge.serializer()),
     named(Route.ConnectedApps, Route.ConnectedApps.serializer()),
     named(Route.Plans, Route.Plans.serializer()),
+    named(Route.GooglePlans, Route.GooglePlans.serializer()),
     named(Route.Storage, Route.Storage.serializer()),
     named(Route.Beta, Route.Beta.serializer()),
     named(Route.BetaBurner, Route.BetaBurner.serializer()),

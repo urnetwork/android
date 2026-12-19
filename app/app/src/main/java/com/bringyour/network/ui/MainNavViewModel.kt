@@ -211,6 +211,8 @@ sealed class Route {
     @Serializable object Bridge : Route()
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()
+    // T4 opens T61 without carrying an account, machine, offer, code or URL.
+    @Serializable object GooglePlans : Route()
     @Serializable object Storage : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
     // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name
