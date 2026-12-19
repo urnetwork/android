@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Rekordy do naprawy · %1$s</string>
     <string name="burner_records_fixed">Naprawione przez URnetwork</string>
     <string name="burner_records_history">Zmiany z ostatnich 30 dni</string>
+    <string name="burner_records_history_bogus">Weryfikacja DNSSEC nie powiodła się</string>
+    <string name="burner_records_history_pending">Oczekiwanie na rozpropagowanie zmian DNS</string>
+    <string name="burner_records_history_unreachable">Serwer DNS był nieosiągalny</string>
+    <string name="burner_records_history_weakened">Wykryto słabsze zasady DMARC</string>
     <string name="burner_records_hold">Zasady pozostają na poziomie %1$s</string>
     <string name="burner_records_manage">Zarządzaj za mnie</string>
     <string name="burner_records_manage_note">Skieruj DMARC do URnetwork. Zaostrzymy zasady, gdy raporty potwierdzą podpisy wiadomości. Nigdy ich nie złagodzimy. Możesz przerwać w każdej chwili.</string>

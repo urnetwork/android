@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">修正が必要なレコード · %1$s 件</string>
     <string name="burner_records_fixed">URnetwork が修正</string>
     <string name="burner_records_history">過去 30 日間の変更</string>
+    <string name="burner_records_history_bogus">DNSSEC の検証に失敗しました</string>
+    <string name="burner_records_history_pending">DNS の変更の反映待ち</string>
+    <string name="burner_records_history_unreachable">DNS に接続できませんでした</string>
+    <string name="burner_records_history_weakened">以前より弱い DMARC ポリシーを検出しました</string>
     <string name="burner_records_hold">ポリシーを %1$s に維持</string>
     <string name="burner_records_manage">管理を任せる</string>
     <string name="burner_records_manage_note">DMARC を URnetwork に向けます。署名済みメールがレポートで確認されるとポリシーを強化します。緩和はしません。いつでも停止できます。</string>

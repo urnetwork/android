@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Düzeltilecek kayıtlar · %1$s</string>
     <string name="burner_records_fixed">URnetwork tarafından düzeltildi</string>
     <string name="burner_records_history">Son 30 gündeki değişiklikler</string>
+    <string name="burner_records_history_bogus">DNSSEC doğrulaması başarısız oldu</string>
+    <string name="burner_records_history_pending">DNS değişikliklerinin yayılması bekleniyor</string>
+    <string name="burner_records_history_unreachable">DNS sunucusuna ulaşılamadı</string>
+    <string name="burner_records_history_weakened">Daha zayıf bir DMARC politikası algılandı</string>
     <string name="burner_records_hold">İlke %1$s düzeyinde tutuldu</string>
     <string name="burner_records_manage">Benim için yönet</string>
     <string name="burner_records_manage_note">DMARC kaydını URnetwork’e yönlendirin. Raporlar imzalı postayı doğruladıkça ilkeyi sıkılaştırırız. Asla gevşetmeyiz. İstediğiniz zaman durdurabilirsiniz.</string>

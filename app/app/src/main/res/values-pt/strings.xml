@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Registos a corrigir · %1$s</string>
     <string name="burner_records_fixed">Corrigido pela URnetwork</string>
     <string name="burner_records_history">Alterações nos últimos 30 dias</string>
+    <string name="burner_records_history_bogus">A validação DNSSEC falhou</string>
+    <string name="burner_records_history_pending">A aguardar a propagação das alterações de DNS</string>
+    <string name="burner_records_history_unreachable">Não foi possível contactar o DNS</string>
+    <string name="burner_records_history_weakened">Detetada uma política DMARC menos rigorosa</string>
     <string name="burner_records_hold">Política mantida em %1$s</string>
     <string name="burner_records_manage">Gerir por mim</string>
     <string name="burner_records_manage_note">Aponte o DMARC para a URnetwork. Reforçamos a política quando os relatórios confirmarem mensagens assinadas. Nunca a enfraquecemos. Pode parar quando quiser.</string>

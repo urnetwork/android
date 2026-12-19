@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">ระเบียนที่ต้องแก้ไข · %1$s</string>
     <string name="burner_records_fixed">แก้ไขโดย URnetwork</string>
     <string name="burner_records_history">การเปลี่ยนแปลงใน 30 วันที่ผ่านมา</string>
+    <string name="burner_records_history_bogus">การตรวจสอบ DNSSEC ไม่สำเร็จ</string>
+    <string name="burner_records_history_pending">กำลังรอให้การเปลี่ยนแปลง DNS กระจายทั่วถึง</string>
+    <string name="burner_records_history_unreachable">ไม่สามารถเข้าถึง DNS ได้</string>
+    <string name="burner_records_history_weakened">ตรวจพบนโยบาย DMARC ที่อ่อนลง</string>
     <string name="burner_records_hold">คงนโยบายไว้ที่ %1$s</string>
     <string name="burner_records_manage">จัดการให้ฉัน</string>
     <string name="burner_records_manage_note">ชี้ DMARC ไปที่ URnetwork เราจะเพิ่มความเข้มงวดเมื่อตรวจพบอีเมลลงนามในรายงาน เราจะไม่ลดความเข้มงวด คุณหยุดได้ทุกเมื่อ</string>

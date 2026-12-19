@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">待修复的记录 · %1$s</string>
     <string name="burner_records_fixed">已由 URnetwork 修复</string>
     <string name="burner_records_history">过去 30 天的更改</string>
+    <string name="burner_records_history_bogus">DNSSEC 验证失败</string>
+    <string name="burner_records_history_pending">等待 DNS 更改生效</string>
+    <string name="burner_records_history_unreachable">无法连接到 DNS</string>
+    <string name="burner_records_history_weakened">检测到更宽松的 DMARC 策略</string>
     <string name="burner_records_hold">策略保持在 %1$s</string>
     <string name="burner_records_manage">代我管理</string>
     <string name="burner_records_manage_note">将 DMARC 指向 URnetwork。报告确认邮件有签名后，我们会加强策略，绝不会降低强度。你可以随时停止。</string>

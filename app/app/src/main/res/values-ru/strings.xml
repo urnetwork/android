@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Записи для исправления · %1$s</string>
     <string name="burner_records_fixed">Исправлено URnetwork</string>
     <string name="burner_records_history">Изменения за последние 30 дней</string>
+    <string name="burner_records_history_bogus">Проверка DNSSEC не пройдена</string>
+    <string name="burner_records_history_pending">Ожидание распространения изменений DNS</string>
+    <string name="burner_records_history_unreachable">Сервер DNS был недоступен</string>
+    <string name="burner_records_history_weakened">Обнаружена менее строгая политика DMARC</string>
     <string name="burner_records_hold">Политика сохранена на уровне %1$s</string>
     <string name="burner_records_manage">Управлять за меня</string>
     <string name="burner_records_manage_note">Направьте DMARC на URnetwork. Мы ужесточим политику, когда отчёты подтвердят подписи писем. Никогда не будем её ослаблять. Остановите в любой момент.</string>
