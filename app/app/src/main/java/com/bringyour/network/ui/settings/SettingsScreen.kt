@@ -216,6 +216,7 @@ fun SettingsScreen(
     openConnectedServices: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
+    openPrivacy: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
     productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
@@ -550,6 +551,7 @@ fun SettingsScreen(
         openConnectedServices = openConnectedServices,
         openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
+        openPrivacy = openPrivacy,
         openPersonalDisclosures = openPersonalDisclosures,
         openNetworkDisclosures = openNetworkDisclosures,
         openOtherDevices = openOtherDevices,
@@ -870,6 +872,7 @@ private fun SettingsScreen(
     openConnectedServices: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
+    openPrivacy: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
     openNetworkDisclosures: (() -> Unit)? = null,
     openOtherDevices: (() -> Unit)? = null,
@@ -1191,6 +1194,9 @@ private fun SettingsScreen(
             }
             if (openAutomaticApprovals != null) {
                 SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)
+            }
+            if (openPrivacy != null) {
+                SidecarSettingsRow(R.string.private_title, onClick = openPrivacy)
             }
             if (openPersonalDisclosures != null) {
                 SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)

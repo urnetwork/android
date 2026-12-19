@@ -159,7 +159,7 @@ class SidecarPresenceTest {
 
     @Test
     fun noPromptWithoutAPresenceKeyRegisteredHere() {
-        // the app's binding today: AN-137 has no answer, so nothing is registered
+        // A new device has no registration yet.
         val authenticator = FakeAuthenticator { assertion() }
         val encoder = FakeEncoder()
         assertEquals("", signing(authenticator, encoder, keys = NoRegisteredPresenceKeys).signWithPresence(messageBase64))
@@ -280,6 +280,9 @@ class SidecarPresenceTest {
         assertTrue(play.contains("SidecarPresenceAuthenticatorFactory { Fido2PresenceAuthenticator(applicationContext) }"))
         assertTrue(play.contains("Fido.getFido2ApiClient(context).getSignPendingIntent(options)"))
         assertTrue(play.contains(".setRpId(request.rpId)"))
+        assertTrue(play.contains(".getRegisterPendingIntent(options)"))
+        assertTrue(play.contains(".setAttestationConveyancePreference(AttestationConveyancePreference.NONE)"))
+        assertTrue(play.contains("credential.response as? AuthenticatorAttestationResponse ?: return null"))
         assertTrue(play.contains(".setChallenge(request.challenge)"))
         // shown only while the process is in the foreground, one at a time
         assertTrue(play.contains("isAtLeast(Lifecycle.State.STARTED)"))
@@ -303,17 +306,92 @@ class SidecarPresenceTest {
     }
 
     @Test
-    fun theHostsSourceIsTheDefaultsWithNoRegisteredKeyAndTheSdksEncoder() {
+    fun theHostUsesOnlyTrustedDefaultsAndLiveNativeRegistrations() {
         val host = moduleFile("src/main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt").readText()
         val source = host.substringAfter("private val presenceSigners = SidecarPresenceSignerSource(").substringBefore("\n    )\n")
-        assertTrue(source.contains("settings = SidecarPresenceSettings.default(),"))
-        assertTrue(source.contains("appOrigin = { appSigningOrigin(context) },"))
+        assertTrue(host.contains("private val presenceSettings = SidecarPresenceSettings.default()"))
+        assertTrue(source.contains("settings = presenceSettings,"))
+        assertTrue(source.contains("appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) }"))
         assertTrue(source.contains("authenticators = sidecarPresenceAuthenticators(context),"))
-        assertTrue(source.contains("keys = NoRegisteredPresenceKeys,"))
+        assertTrue(source.contains("keys = SidecarPresenceKeys(::registeredPresenceKeys),"))
+        assertTrue(host.contains("opened.sidecar.registeredPresenceKeyIds("))
+        assertTrue(host.contains("if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null"))
+        assertTrue(host.contains("enrollment.observationCurrent && enrollment.verifiedForRead()"))
         assertTrue(source.contains("Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)"))
         assertTrue(host.contains("presenceSigner = { instance -> presenceSigners.signingFor(instance)?.let(::PlayPresenceSigner) },"))
-        // the signer registers nothing: GetAttestation answers "" until AN-137
+        // Registration is separate from the standing signer.
         val signer = moduleFile("src/main/java/com/bringyour/network/sidecar/PlayPresenceSigner.kt").readText()
         assertTrue(signer.contains("override fun getAttestation(): String = \"\""))
+    }
+
+    @Test
+    fun aStagedCredentialCanOnlyProveItsOwnRegistrationOnce() {
+        var creates = 0
+        var gets = 0
+        val challenge = ByteArray(32) { it.toByte() }
+        val handle = ByteArray(32) { (it + 1).toByte() }
+        val platform = object : SidecarPresenceAuthenticator {
+            override fun create(request: SidecarPresenceCreationRequest): SidecarPresenceCreation {
+                creates++
+                assertEquals("ur.io", request.rpId)
+                assertArrayEquals(challenge, request.challenge)
+                assertArrayEquals(handle, request.userHandle)
+                return SidecarPresenceCreation(keyId, byteArrayOf(1), byteArrayOf(2))
+            }
+
+            override fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion {
+                gets++
+                assertArrayEquals(keyId, request.allowedKeyIds.single())
+                assertArrayEquals(MessageDigest.getInstance("SHA-256").digest(message), request.challenge)
+                return assertion()
+            }
+        }
+        val signer = signing(platform, keys = NoRegisteredPresenceKeys)
+        val callback = SidecarPresenceEnrollment(signer, { true }) { base64(it.keyId) }
+        assertEquals("", callback.proveCredential(keyId, messageBase64))
+        assertEquals(base64(keyId), callback.createCredential(challenge, handle))
+        assertEquals("", callback.createCredential(challenge, handle))
+        assertEquals("", signer.signWithPresence(messageBase64))
+        assertEquals("ZXZpZGVuY2U=", callback.proveCredential(keyId, messageBase64))
+        assertEquals("", callback.proveCredential(keyId, messageBase64))
+        assertEquals("", signer.signWithPresence(messageBase64))
+        assertEquals(1, creates)
+        assertEquals(1, gets)
+    }
+
+    @Test
+    fun aRefusedOrStaleCeremonyCannotRegisterOrAuthorizeAnything() {
+        var current = true
+        var gets = 0
+        val platform = object : SidecarPresenceAuthenticator {
+            override fun create(request: SidecarPresenceCreationRequest) =
+                SidecarPresenceCreation(keyId, byteArrayOf(1), byteArrayOf(2))
+
+            override fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion {
+                gets++
+                current = false
+                return assertion()
+            }
+        }
+        val signer = signing(platform, keys = { if (current) listOf(keyId) else emptyList() })
+        fun staged() = SidecarPresenceEnrollment(signer, { current }) { base64(it.keyId) }.also {
+            assertEquals(base64(keyId), it.createCredential(message, keyId))
+        }
+        val wrongKey = staged()
+        assertEquals("", wrongKey.proveCredential(otherKeyId, messageBase64))
+        assertEquals("", wrongKey.proveCredential(keyId, messageBase64))
+        val stale = staged()
+        current = false
+        assertEquals("", stale.proveCredential(keyId, messageBase64))
+        assertEquals(0, gets)
+        current = true
+        assertEquals("", staged().proveCredential(keyId, messageBase64))
+        assertEquals(1, gets)
+        current = true
+        assertEquals("", signer.signWithPresence(messageBase64))
+        assertEquals(2, gets)
+        val noCreate = SidecarPresenceEnrollment(signing(FakeAuthenticator { assertion() }), { true }) { "create" }
+        assertEquals("", noCreate.createCredential(message, keyId))
+        assertEquals("", noCreate.proveCredential(keyId, messageBase64))
     }
 }

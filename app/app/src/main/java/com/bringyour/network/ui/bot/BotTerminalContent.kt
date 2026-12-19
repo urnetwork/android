@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.settings.privacy.RunSelectableText
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -91,7 +93,7 @@ private fun BotPromptRow(entry: BotTerminalEntry.Prompt) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Text("›", style = MaterialTheme.typography.bodyMedium, color = BlueMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.width(8.dp))
-        Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, fontWeight = FontWeight.Medium)
+        RunSelectableText(entry.text, TextOnBackground, strong = true)
     }
 }
 
@@ -117,7 +119,7 @@ private fun BotAnswerRow(entry: BotTerminalEntry.Assistant, settings: BotRunSett
             }
         }
         if (entry.text.isNotEmpty()) {
-            Text(entry.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+            RunSelectableText(entry.text, TextOnBackground)
         }
         if (entry.writing) {
             CircularProgressIndicator(modifier = Modifier.padding(top = 4.dp).size(12.dp), strokeWidth = 1.5.dp, color = TextMuted)
@@ -205,7 +207,7 @@ private fun BotToolCard(entry: BotTerminalEntry.Tool, ui: BotRunUi, settings: Bo
                     Text("…", style = MaterialTheme.typography.bodySmall, color = TextFaint)
                 }
                 shown.forEach { line ->
-                    Text(line, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace, color = TextMuted)
+                    RunSelectableText(line, TextMuted)
                 }
             }
             if (folded) {

@@ -49,6 +49,9 @@ interface SidecarSdkAccess {
 
     /** The signed-in device's committed enrollment once its generation is runnable on this Sidecar. */
     fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment?
+
+    /** One confirmed enrollment action on this app session. No action on unsupported hosts. */
+    fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? = null
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */
