@@ -140,7 +140,9 @@ private fun PersonalDefaults(prefs: AgentPreferences, review: (PreferenceChange)
         value = text,
         onValueChange = { text = it },
         label = { Text(stringResource(R.string.agent_prefs_instructions)) },
-        supportingText = { Text("${text.toByteArray().size} / ${original.bytes} B") },
+        supportingText = {
+            Text(stringResource(R.string.agent_prefs_byte_count, text.toByteArray().size, original.bytes))
+        },
         readOnly = !original.writable,
         isError = text != original.text && !original.accepts(text),
         minLines = 3,

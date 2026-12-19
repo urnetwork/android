@@ -122,7 +122,7 @@ internal fun ComputeTierSheet(ui: ComputePlanUi, actions: ComputePlanActions, di
                 ui.estimatedBytes?.let { bytes ->
                     val amount = NumberFormat.getNumberInstance(LocalConfiguration.current.locales[0])
                         .format(BigDecimal.valueOf(bytes, 9))
-                    Text(stringResource(R.string.account_storage) + " · " + amount + " GB")
+                    Text(stringResource(R.string.account_storage) + " · " + stringResource(R.string.compute_tier_gigabytes, amount))
                 }
                 Text(stringResource(R.string.compute_tier_storage, credits(it.reserve)))
                 Text(stringResource(R.string.compute_tier_monthly, credits(it.month)))
@@ -274,17 +274,18 @@ private fun ComputeComparison(plans: ComputePlans) {
     TextButton(onClick = { showing = !showing }) { Text(stringResource(R.string.compute_tier_compare)) }
     if (!showing) return
     Text(stringResource(R.string.compute_tier_shared))
-    Text("Community · Pro")
+    Text(stringResource(R.string.compute_tier_community_pro))
     Text(stringResource(R.string.compute_tier_local))
     Text(plans.plans.filter { it.tier.isNotEmpty() }.joinToString(" · ") { it.name })
     Text(stringResource(R.string.compute_tier_includes))
     Text(stringResource(R.string.compute_tier_team))
     if (plans.prices.search > 0) Text(stringResource(R.string.compute_service_web_search) + " · " + money(plans.prices.search))
     if (plans.prices.storage > 0) {
-        Text(stringResource(R.string.account_storage) + " · " + stringResource(R.string.compute_per_month, money(plans.prices.storage) + "/GB"))
+        val rate = stringResource(R.string.compute_tier_per_gigabyte, money(plans.prices.storage))
+        Text(stringResource(R.string.account_storage) + " · " + stringResource(R.string.compute_per_month, rate))
     }
     plans.prices.summary?.firstOrNull { it.shape == "cpu-1" }?.let {
-        Text("cpu-1 · " + stringResource(R.string.compute_per_month, money(it.month)))
+        Text(it.shape + " · " + stringResource(R.string.compute_per_month, money(it.month)))
     }
 }
 
@@ -360,7 +361,8 @@ internal fun ComputePlanSummaryBody(
     ui.reservations?.storage?.let {
         Text(stringResource(R.string.compute_tier_storage, credits(it.amount)))
         if (storageOnly) {
-            Text(NumberFormat.getIntegerInstance().format(it.bytes) + " B")
+            val bytes = NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0]).format(it.bytes)
+            Text(stringResource(R.string.compute_tier_bytes, bytes))
             Text(stringResource(R.string.compute_tier_retention))
         }
         if (!it.funded) {
@@ -523,7 +525,8 @@ internal fun ComputeEnclaveQuote(
             val cloud = item.offer
             OutlinedButton(onClick = { open?.invoke(indexer) }, enabled = open != null) {
                 Column {
-                    Text(cloud.label + " · " + cloud.holder + " · " + money(cloud.hour) + "/h")
+                    val rate = stringResource(R.string.compute_tier_per_hour, money(cloud.hour))
+                    Text(cloud.label + " · " + cloud.holder + " · " + rate)
                     Text(stringResource(R.string.compute_holder_claim, cloud.claim))
                     Text(if (cloud.cloud == "aws") stringResource(R.string.cloud_region_holder) else cloud.disclosure)
                     Text(stringResource(R.string.cloud_setup_entry))
@@ -535,7 +538,7 @@ internal fun ComputeEnclaveQuote(
         Row(Modifier.fillMaxWidth().selectable(row == seller, role = Role.RadioButton) { seller = row }, verticalAlignment = Alignment.CenterVertically) {
             RadioButton(row == seller, onClick = null)
             Column(Modifier.padding(8.dp)) {
-                Text(row.provider + " · " + money(row.hour) + "/h")
+                Text(row.provider + " · " + stringResource(R.string.compute_tier_per_hour, money(row.hour)))
                 row.machine?.let { ComputeHolder(it.provider, it.label, it.claim, indexer) }
                 val minimum = rows.first().hour * 720L
                 if (row.reserve > minimum) {
@@ -565,7 +568,7 @@ private fun ComputeReview(ui: ComputePlanUi, actions: ComputePlanActions) {
     Text(stringResource(if (terms.role == "indexer") R.string.cloud_kind_indexer_enclave else R.string.cloud_kind_agents_enclave))
     Text(listOf(terms.shape, terms.provider, terms.egress).filter { it.isNotEmpty() }.joinToString(" · "))
     ComputeHolder(terms.provider, terms.label, terms.regionClaim, terms.role == "indexer")
-    Text(money(terms.hour) + "/h")
+    Text(stringResource(R.string.compute_tier_per_hour, money(terms.hour)))
     Text(stringResource(R.string.compute_tier_reserve, money(terms.amount)))
     val shown = ui.disclosure
     if (shown != null) {

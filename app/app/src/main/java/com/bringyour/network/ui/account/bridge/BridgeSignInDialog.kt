@@ -69,7 +69,9 @@ internal fun BridgeSignInDialog(page: BridgeSignInPage, close: () -> Unit) {
                                     is BridgeSignInResult.Pending -> R.string.waiting_for_approval
                                     BridgeSignInResult.Saved -> R.string.bridge_visitor_saved
                                 }))
-                                if (result is BridgeSignInResult.Pending) Text("ur approve · " + result.approvalId)
+                                if (result is BridgeSignInResult.Pending) {
+                                    Text(stringResource(R.string.bridge_visitor_approval_command, result.approvalId))
+                                }
                             }
                             if (shown != null) BridgeSignInForm(shown, page)
                             else if (page.result == null) CircularProgressIndicator()

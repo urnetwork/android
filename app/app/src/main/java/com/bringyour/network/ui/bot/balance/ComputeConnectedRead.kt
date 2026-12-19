@@ -15,7 +15,7 @@ internal suspend fun connectedEnclavePrices(
 ): List<ComputeConnected> {
     verify()
     val answer = CompletableDeferred<String?>()
-    val text = try {
+    val offersJson = try {
         val spec = SidecarCloudSpec().apply {
             kind = if (indexer) "indexer_enclave" else "agents_enclave"
             size = shape
@@ -33,5 +33,5 @@ internal suspend fun connectedEnclavePrices(
         answer.cancel()
     }
     verify()
-    return connectedPrices(text, shape)
+    return connectedPrices(offersJson, shape)
 }

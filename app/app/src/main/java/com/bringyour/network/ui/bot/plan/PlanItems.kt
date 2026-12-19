@@ -82,6 +82,7 @@ private fun PlanItemStrip(
                     labels.stepState(state) + " " + n
                 }
                 val range = (cell.range.first + 1).toString() + "–" + (cell.range.last + 1)
+                val spokenRange = stringResource(R.string.bot_work_parts, range, words)
                 var focused by remember { mutableStateOf(false) }
                 val outline = if (selected == cell.range || focused) {
                     Modifier.border(2.dp, MaterialTheme.colorScheme.primary)
@@ -90,7 +91,7 @@ private fun PlanItemStrip(
                     Modifier.weight(1f).sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .onFocusChanged { focused = it.isFocused }
                         .then(outline)
-                        .semantics { contentDescription = range + " · " + words }
+                        .semantics { contentDescription = spokenRange }
                         .clickable { select(cell.range.takeUnless { it == selected }) }
                         .padding(2.dp),
                     contentAlignment = Alignment.Center,
