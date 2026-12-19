@@ -183,7 +183,7 @@ fun IntroTraveller(
                     .size(CONNECTOR_SIZE_DP.dp)
                     .introConnectorHero(connector)
             ) {
-                if (connector == null || !connector.floating) {
+                if (connector == null || connector.flight.holder == IntroConnectorHolder.ROUTE) {
                     IntroConnectorMark(modifier = Modifier.size(CONNECTOR_SIZE_DP.dp))
                 }
             }
