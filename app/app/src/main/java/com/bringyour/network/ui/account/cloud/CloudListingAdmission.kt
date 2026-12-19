@@ -40,6 +40,7 @@ internal class CloudListingAdmission<D : Any>(
     private val signIn: (D) -> SidecarSignInBinding<*>?,
     private val enrollment: (D) -> SidecarMemberEnrollment?,
     private val changes: CloudListingChanges<D>? = null,
+    private val regions: ((D, RegionChoice, (String?) -> Unit) -> Unit)? = null,
 ) {
     private val owner = CloudListingVisitOwner(::publish, worker)
     private class Opening(val current: () -> Boolean)
@@ -48,6 +49,9 @@ internal class CloudListingAdmission<D : Any>(
     private var observer: Job? = null
 
     val ui: CloudSetupUi get() = owner.ui
+
+    fun compare(row: CloudRow, request: RegionChoice, answer: (List<CloudRegionPrice>?) -> Unit) =
+        owner.compare(row, request, answer)
 
     fun next(row: CloudRow): CloudNext? = owner.next(row)
 
@@ -131,6 +135,9 @@ internal class CloudListingAdmission<D : Any>(
                             sameObservation = { current() && member.observationCurrent && current() },
                             verifiedForRead = member::verifiedForRead,
                             read = { copied -> read(captured, copied) },
+                            regionRead = regions?.let { operation ->
+                                { request, copied -> operation(captured, request, copied) }
+                            },
                         )
                     }
                 } catch (_: Exception) {

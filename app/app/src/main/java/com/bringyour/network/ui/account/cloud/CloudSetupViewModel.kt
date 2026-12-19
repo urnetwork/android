@@ -63,6 +63,9 @@ class CloudSetupViewModel @Inject constructor(
         }
     }
 
+    internal fun compare(row: CloudRow, request: RegionChoice, answer: (List<CloudRegionPrice>?) -> Unit) =
+        admission.compare(row, request, answer)
+
     internal fun retry() {
         entry?.let(::open)
     }

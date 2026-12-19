@@ -10,6 +10,20 @@ import org.junit.Test
  * sidecar_compute.go and sidecar_compute_terms.go), and the requests it sends.
  */
 class ComputeJsonTest {
+    @Test
+    fun onlyPositiveLocalSettlementInAnUnrefundedWindowMayNameASaving() {
+        val json = """{"days":["2026-12-01"],"saved_by_waiting_nano_usd":4,
+            "lines":[{"kind":1,"total":{"count":1,"amount_nano_usd":6},
+            "days":[{"count":1,"amount_nano_usd":6,"refunded_nano_usd":0}]}]}"""
+        fun amount(text: String) = (ComputeJson.spend(text) as ComputeRead.Ok).value.localRecentSaving
+        assertEquals(4L, amount(json))
+        assertNull(amount(json.replace(":4,", ":0,")))
+        assertNull(amount(json.replace(":4,", """:"4",""")))
+        assertNull(amount(json.replace(":0}", ":1}")))
+        assertNull(amount(json.replace("saved_by_waiting_nano_usd", "absent")))
+        assertNull(amount(json.replace(":1,", ":6,")))
+    }
+
 
     @Test
     fun onlyTheCurrentSdkWarningOffersTheWizardAndAvailableCredit() {

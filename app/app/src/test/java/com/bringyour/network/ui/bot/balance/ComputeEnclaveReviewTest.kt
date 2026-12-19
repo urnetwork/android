@@ -6,8 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ComputeEnclaveReviewTest {
-    private val seller = ComputeSeller("cpu-1", "cathedral", 6_000_000, 4_320_000_000)
-    private val prices = ComputePrices(enclaves = listOf(seller))
+    private val machine = ComputeMachine("cpu-1", "cathedral", hour = 6_000_000)
+    private val base = ComputeSeller("cpu-1", "cathedral", 6_000_000, 4_320_000_000)
+    private val seller = base.copy(machine = machine)
+    private val prices = ComputePrices(enclaves = listOf(base), machines = listOf(machine))
     private val original = """{
         "spec":{"name":"mail-indexer","provider":"cathedral","reserve_month":true},
         "review":{"name":"mail-indexer","enclave_id":"a","incarnation":1,"shape":"cpu-1","role":"indexer",
@@ -51,8 +53,10 @@ class ComputeEnclaveReviewTest {
 
     @Test
     fun newIndexerUsesTheReviewedRoomAndRefusesAMissingOrChangedShape() {
-        val larger = seller.copy(shape = "cpu-2s", hour = 12_000_000, reserve = 8_640_000_000)
-        val catalog = ComputePrices(enclaves = listOf(seller, larger))
+        val largerRoom = machine.copy(shape = "cpu-2s", hour = 12_000_000)
+        val largerPrice = base.copy(shape = "cpu-2s", hour = 12_000_000, reserve = 8_640_000_000)
+        val larger = largerPrice.copy(machine = largerRoom)
+        val catalog = ComputePrices(enclaves = listOf(base, largerPrice), machines = listOf(machine, largerRoom))
         val offer = original.replace("cpu-1", "cpu-2s").replace("6000000", "12000000").replace("4320000000", "8640000000")
         val review = catalog.preview("mail-indexer", larger, true, true, null, "cpu-2s") { spec ->
             assertTrue(spec.contains(""""shape":"cpu-2s""""))
@@ -74,7 +78,7 @@ class ComputeEnclaveReviewTest {
         val reply = original.replace(""""incarnation":1""", """"incarnation":2""")
             .replace(""""keeper":false""", """"keeper":true""").replace(""""reserve_month":true""", """"reserve_month":false""")
             .replace("4320000000", "0")
-        val review = prices.preview(card.name, seller, true, false, card) {
+        val review = prices.preview(card.name, base, true, false, card) {
             assertTrue(it.contains(""""start_id":"a""""))
             assertFalse(it.contains("provider"))
             assertFalse(it.contains("shape"))
@@ -86,7 +90,7 @@ class ComputeEnclaveReviewTest {
             """{"enclave_id":"a"}"""
         })
         for (changed in listOf(card.copy(state = "running"), card.copy(incarnation = 2), card.copy(provider = "other"))) {
-            assertTrue(runCatching { prices.preview(changed.name, seller, true, false, changed) { reply } }.isFailure)
+            assertTrue(runCatching { prices.preview(changed.name, base, true, false, changed) { reply } }.isFailure)
         }
     }
 

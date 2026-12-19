@@ -143,6 +143,7 @@ internal data class ComputeSpend(
     val firstChargeDay: String,
     val heldNanoUsd: Long,
     val lines: List<ComputeSpendLine>,
+    val localRecentSaving: Long? = null,
 )
 
 /** Who accepted the web search clause, at which version and when. */

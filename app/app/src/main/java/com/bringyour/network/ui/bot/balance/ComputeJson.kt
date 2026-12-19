@@ -177,6 +177,7 @@ internal object ComputeJson {
         return ComputeRead.Ok(
             ComputeSpend(
                 days = read.days,
+                localRecentSaving = read.recentSaving(),
                 firstChargeDay = read.firstChargeDay,
                 heldNanoUsd = read.heldNanoUsd,
                 lines = read.lines.map { line ->
@@ -355,7 +356,21 @@ private data class SpendJson(
     @SerialName("first_charge_day") val firstChargeDay: String = "",
     @SerialName("held_nano_usd") val heldNanoUsd: Long = 0,
     val lines: List<LineJson> = listOf(),
-)
+    @SerialName("saved_by_waiting_nano_usd") val localSaving: JsonPrimitive? = null,
+) {
+    // The admitted device computed this amount after settlement. A
+    // missing, incomplete or refunded view must leave the line absent.
+    fun recentSaving(): Long? {
+        val saved = localSaving?.takeUnless { it.isString }?.contentOrNull?.toLongOrNull() ?: return null
+        if (saved <= 0 || days.isEmpty()) return null
+        val charged = lines.singleOrNull { it.kind == 1 } ?: return null
+        if (charged.days.size != days.size || charged.total?.refundedNanoUsd != 0L ||
+            charged.days.any { it == null || it.refundedNanoUsd != 0L } ||
+            charged.days.none { it != null && it.count > 0 && it.amountNanoUsd > 0 }
+        ) return null
+        return saved
+    }
+}
 
 @Serializable
 private data class ClauseJson(val version: Long = 0, val text: String = "")

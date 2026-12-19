@@ -65,9 +65,8 @@ internal const val CLOUD_ROW_TAG = "cloud-row"
  * CL1, Choose a cloud (DESIGN-UI CL1): the clouds this device's app can set
  * up an indexer or an enclave in, each with what it makes for [entry] and
  * the lines every signing-in or pricing step keeps, read from the sdk's
- * CloudSetup().Clouds. Read only: CL2 (Google's sign-in) and CL3 to CL10
- * are not built, which a coming line under the cards says, so a card is no
- * control.
+ * CloudSetup().Clouds. The separate CL5 control can compare regional
+ * prices and times on request. No setup, sign-in or creation starts here.
  */
 @Composable
 internal fun CloudSetupScreen(viewModel: CloudSetupViewModel, entry: CloudEntry, onBack: () -> Unit) {
@@ -76,7 +75,7 @@ internal fun CloudSetupScreen(viewModel: CloudSetupViewModel, entry: CloudEntry,
         viewModel.setVisible(entry)
         onPauseOrDispose { viewModel.setVisible(null) }
     }
-    CloudSetupFrame(ui = viewModel.ui, host = host, onRetry = viewModel::retry, onBack = onBack)
+    CloudSetupFrame(ui = viewModel.ui, host = host, onRetry = viewModel::retry, onBack = onBack, compare = viewModel::compare)
 }
 
 /** The page for one state, apart from the view model, so a fixture draws it. */
@@ -87,6 +86,7 @@ internal fun CloudSetupFrame(
     host: SidecarHostState,
     onRetry: () -> Unit,
     onBack: () -> Unit,
+    compare: CompareCloudRegions? = null,
 ) {
     Scaffold(
         containerColor = PageBackground,
@@ -129,10 +129,14 @@ internal fun CloudSetupFrame(
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         )
+                        if (compare != null) Text(stringResource(R.string.cloud_region_unavailable))
                     }
                 }
                 is CloudSetupUi.Choices -> {
-                    items(ui.rows, key = { it.provider.name }) { row -> CloudRowCard(row) }
+                    items(ui.rows, key = { it.provider.name }) { row ->
+                        CloudRowCard(row)
+                        if (compare != null) CloudRegionPanel(row, compare)
+                    }
                     item(key = "next-coming") {
                         Text(
                             stringResource(R.string.cloud_setup_next_coming),
