@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Нужно одно изменение у поставщика DNS. Мы займёмся DKIM, MTA-STS и отчётами TLS. MX и DMARC останутся у вас.</string>
     <string name="burner_records_delivery">Доставка · направляет почту получателю</string>
     <string name="burner_records_device">Откройте sidecar на %1$s для восстановления ключа. Почта продолжает поступать.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Почтовых доменов пока нет</string>
     <string name="burner_records_enable">Включить почту</string>
     <string name="burner_records_enable_note">Будет создан почтовый ящик и опубликованы почтовые записи сети.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Направьте DMARC на URnetwork. Мы ужесточим политику, когда отчёты подтвердят подписи писем. Никогда не будем её ослаблять. Остановите в любой момент.</string>
     <string name="burner_records_managed">Под управлением URnetwork · %1$s</string>
     <string name="burner_records_missing">Отсутствует</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Действий не требуется</string>
     <string name="burner_records_on">Почта включена</string>
     <string name="burner_records_only">Изменятся только эти записи. Нажмите на каждую для просмотра старого и нового значения.</string>

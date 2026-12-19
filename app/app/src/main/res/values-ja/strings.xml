@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">DNS 事業者で一度設定します。DKIM、MTA-STS、TLS レポートは当社が維持します。MX と DMARC は引き続きご自身で管理できます。</string>
     <string name="burner_records_delivery">配信 · メールを受信先に送る</string>
     <string name="burner_records_device">%1$s で sidecar を開き、鍵を復元してください。メールは引き続き届きます。</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">表示できるメールドメインはまだありません</string>
     <string name="burner_records_enable">メールを有効にする</string>
     <string name="burner_records_enable_note">メールボックスを作成し、ネットワークのメールレコードを公開します。</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">DMARC を URnetwork に向けます。署名済みメールがレポートで確認されるとポリシーを強化します。緩和はしません。いつでも停止できます。</string>
     <string name="burner_records_managed">URnetwork が管理 · %1$s</string>
     <string name="burner_records_missing">見つかりません</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">操作は不要です</string>
     <string name="burner_records_on">メールは有効です</string>
     <string name="burner_records_only">以下のレコードのみ変更します。タップすると変更前後の値を確認できます。</string>

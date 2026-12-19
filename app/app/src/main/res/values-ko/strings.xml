@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">DNS 제공업체에서 한 번만 변경하세요. DKIM, MTA-STS 및 TLS 보고서는 저희가 관리하며 MX와 DMARC는 직접 관리합니다.</string>
     <string name="burner_records_delivery">전송 · 메일을 수신자에게 전달</string>
     <string name="burner_records_device">%1$s에서 sidecar를 열어 키를 복원하세요. 메일은 계속 수신됩니다.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">표시할 메일 도메인이 없습니다</string>
     <string name="burner_records_enable">메일 켜기</string>
     <string name="burner_records_enable_note">메일함을 만들고 네트워크의 메일 레코드를 게시합니다.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">DMARC가 URnetwork를 가리키도록 설정하세요. 보고서로 메일 서명이 확인되면 정책을 강화하며 완화하지 않습니다. 언제든 중지할 수 있습니다.</string>
     <string name="burner_records_managed">URnetwork에서 관리 · %1$s</string>
     <string name="burner_records_missing">누락됨</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">조치 불필요</string>
     <string name="burner_records_on">메일 켜짐</string>
     <string name="burner_records_only">아래 레코드만 변경됩니다. 각각 탭해 이전 값과 새 값을 확인하세요.</string>

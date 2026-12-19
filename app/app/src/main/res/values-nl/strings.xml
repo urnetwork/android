@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Pas één instelling aan bij je DNS-provider. Wij onderhouden DKIM, MTA-STS en TLS-rapporten. MX en DMARC beheer je zelf.</string>
     <string name="burner_records_delivery">Bezorging · stuurt e-mail naar de ontvanger</string>
     <string name="burner_records_device">Open sidecar op %1$s om de sleutel te herstellen. Je blijft e-mail ontvangen.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Nog geen e-maildomeinen</string>
     <string name="burner_records_enable">E-mail inschakelen</string>
     <string name="burner_records_enable_note">Hiermee maak je de mailbox aan en publiceer je de e-mailrecords van het netwerk.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Verwijs DMARC naar URnetwork. We scherpen het beleid aan zodra rapporten ondertekende e-mail bevestigen. We versoepelen het nooit. Je kunt altijd stoppen.</string>
     <string name="burner_records_managed">Beheerd door URnetwork · %1$s</string>
     <string name="burner_records_missing">Ontbreekt</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Geen actie nodig</string>
     <string name="burner_records_on">E-mail is ingeschakeld</string>
     <string name="burner_records_only">Alleen deze records veranderen. Tik erop om de oude en nieuwe waarden te zien.</string>

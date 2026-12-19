@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">अपने DNS प्रदाता के यहाँ एक बदलाव करें। हम DKIM, MTA-STS और TLS रिपोर्ट सँभालेंगे। MX और DMARC आपके नियंत्रण में रहेंगे।</string>
     <string name="burner_records_delivery">डिलीवरी · मेल को रिसीवर तक पहुँचाती है</string>
     <string name="burner_records_device">कुंजी बहाल करने के लिए %1$s पर sidecar खोलें। आपका मेल आता रहेगा।</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">अभी कोई मेल डोमेन नहीं है</string>
     <string name="burner_records_enable">मेल चालू करें</string>
     <string name="burner_records_enable_note">इससे मेलबॉक्स बनेगा और नेटवर्क के मेल रिकॉर्ड प्रकाशित होंगे।</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">DMARC को URnetwork की ओर इंगित करें। रिपोर्ट में हस्ताक्षर की पुष्टि होने पर हम नीति सख्त करेंगे। इसे कभी कमज़ोर नहीं करेंगे। कभी भी रोकें।</string>
     <string name="burner_records_managed">URnetwork द्वारा प्रबंधित · %1$s</string>
     <string name="burner_records_missing">मौजूद नहीं</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">कुछ करने की ज़रूरत नहीं है</string>
     <string name="burner_records_on">मेल चालू है</string>
     <string name="burner_records_only">केवल नीचे के रिकॉर्ड बदलेंगे। पुराने और नए मान देखने के लिए हर एक पर टैप करें।</string>

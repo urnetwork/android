@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Haz un cambio en tu proveedor DNS. Mantendremos DKIM, MTA-STS y los informes TLS. MX y DMARC seguirán en tus manos.</string>
     <string name="burner_records_delivery">Entrega · dirige el correo al receptor</string>
     <string name="burner_records_device">Abre sidecar en %1$s para restaurar su clave. El correo sigue llegando.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Aún no hay dominios de correo</string>
     <string name="burner_records_enable">Activar correo</string>
     <string name="burner_records_enable_note">Se creará el buzón y se publicarán los registros de correo de la red.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Apunta DMARC a URnetwork. Reforzaremos la política cuando los informes confirmen correo firmado. Nunca la reduciremos. Puedes parar cuando quieras.</string>
     <string name="burner_records_managed">Gestionado por URnetwork · %1$s</string>
     <string name="burner_records_missing">Falta</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">No se requiere ninguna acción</string>
     <string name="burner_records_on">Correo activado</string>
     <string name="burner_records_only">Solo cambiarán estos registros. Toca cada uno para ver los valores anterior y nuevo.</string>

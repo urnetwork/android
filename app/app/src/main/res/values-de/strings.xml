@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Eine Änderung beim DNS-Anbieter reicht. Wir pflegen DKIM, MTA-STS und TLS-Berichte. MX und DMARC bleiben bei dir.</string>
     <string name="burner_records_delivery">Zustellung · leitet E-Mails zum Empfänger</string>
     <string name="burner_records_device">Öffne sidecar auf %1$s, um den Schlüssel wiederherzustellen. E-Mails kommen weiter an.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Noch keine E-Mail-Domains</string>
     <string name="burner_records_enable">E-Mail aktivieren</string>
     <string name="burner_records_enable_note">Das Postfach wird erstellt und die E-Mail-Einträge des Netzwerks werden veröffentlicht.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Verweise DMARC auf URnetwork. Wir verschärfen die Richtlinie, sobald Berichte signierte E-Mails bestätigen. Wir lockern sie nie. Du kannst jederzeit aufhören.</string>
     <string name="burner_records_managed">Von URnetwork verwaltet · %1$s</string>
     <string name="burner_records_missing">Fehlt</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Keine Aktion erforderlich</string>
     <string name="burner_records_on">E-Mail ist aktiv</string>
     <string name="burner_records_only">Nur die folgenden Einträge ändern sich. Tippe auf einen Eintrag, um den alten und neuen Wert zu sehen.</string>

@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Une modification chez votre hébergeur DNS suffit. Nous gérons DKIM, MTA-STS et les rapports TLS. MX et DMARC restent sous votre contrôle.</string>
     <string name="burner_records_delivery">Distribution · dirige le courrier vers le récepteur</string>
     <string name="burner_records_device">Ouvrez sidecar sur %1$s pour restaurer sa clé. Vos courriels arrivent toujours.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Aucun domaine de messagerie à afficher</string>
     <string name="burner_records_enable">Activer la messagerie</string>
     <string name="burner_records_enable_note">La boîte aux lettres sera créée et les enregistrements de messagerie du réseau seront publiés.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Pointez DMARC vers URnetwork. Nous renforcerons la politique lorsque les rapports confirmeront les signatures, sans jamais l’affaiblir. Arrêtez à tout moment.</string>
     <string name="burner_records_managed">Géré par URnetwork · %1$s</string>
     <string name="burner_records_missing">Manquant</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Aucune action requise</string>
     <string name="burner_records_on">Messagerie activée</string>
     <string name="burner_records_only">Seuls ces enregistrements changeront. Touchez chacun pour voir les anciennes et nouvelles valeurs.</string>

@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">يلزم تغيير واحد لدى موفر DNS. سنتولى DKIM وMTA-STS وتقارير TLS. يبقى MX وDMARC تحت إدارتك.</string>
     <string name="burner_records_delivery">التسليم · يوجه البريد إلى المستلم</string>
     <string name="burner_records_device">افتح sidecar على %1$s لاستعادة مفتاحه. ما زال بريدك يصل.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">لا توجد نطاقات بريد لعرضها بعد</string>
     <string name="burner_records_enable">تشغيل البريد</string>
     <string name="burner_records_enable_note">يؤدي هذا إلى إنشاء صندوق البريد ونشر سجلات بريد الشبكة.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">وجّه DMARC إلى URnetwork. سنشدد السياسة عندما تؤكد التقارير توقيع البريد. لن نخففها أبدًا. يمكنك التوقف في أي وقت.</string>
     <string name="burner_records_managed">تديرها URnetwork · %1$s</string>
     <string name="burner_records_missing">مفقود</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">لا يلزم إجراء</string>
     <string name="burner_records_on">البريد مفعّل</string>
     <string name="burner_records_only">ستتغير السجلات أدناه فقط. اضغط على كل منها لعرض القيم القديمة والجديدة.</string>
