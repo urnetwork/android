@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 
 /** Bound to one Sidecar. The controller rechecks this session before each SDK request. */
 internal interface BotThreadSource {
+    /** A synchronous check of the existing sign-in observation. The worker verifies every read. */
+    fun observed(): Boolean
     fun watch(change: (String) -> Unit)
     fun read(complete: (String?) -> Unit)
     fun preview(choice: String, complete: (String?) -> Unit)
@@ -55,24 +57,60 @@ internal class BotThreadModel {
 
     fun open() = refresh(null, null)
 
+    /** Keep navigation on the exact member viewed by T14. A stale callback cannot leave
+     * Programs or transfer a selection to a new device. The open re-reads the full review. */
+    fun problemRoute(leave: () -> Unit): ((String, String) -> Unit)? {
+        if (ui.review == null) return null
+        val controller = source?.takeIf { it.observed() } ?: return null
+        return { program, thread ->
+            if (source === controller && controller.observed() && ui.review?.problem(program, thread) != null) {
+                openProblem(program, thread)
+                leave()
+            }
+        }
+    }
+
     /** Only the still counted problem of that exact program may be selected from T14. */
     fun openProblem(programId: String, threadId: String) = refresh(programId, threadId)
 
-    private fun refresh(program: String?, thread: String?) {
+    /** Capture this owner while T29 is displayed. The initiating run must still be selected. */
+    fun workRoute(current: (BotWorkPair) -> Boolean): ((BotWorkPair, String) -> Unit)? {
+        if (ui.review == null) return null
+        val controller = source?.takeIf { it.observed() } ?: return null
+        return { pair, thread ->
+            if (source === controller && controller.observed() && current(pair)) {
+                openWork(pair, thread)
+            }
+        }
+    }
+
+    /** T29 names the signed-in run and agent plus one work id. The fresh T35
+     * lookup grants no action and does not acknowledge unrelated notices. */
+    fun openWork(pair: BotWorkPair, threadId: String) = refresh(null, threadId, pair)
+
+    private fun refresh(program: String?, thread: String?, pair: BotWorkPair? = null) {
         val controller = source
         val generation = ++request
         ui = BotThreadState(review = ui.review, showing = true, busy = controller != null, failed = controller == null)
         controller?.read { raw ->
             if (source !== controller || generation != request) return@read
             val review = raw?.let { runCatching { BotThreadJson.review(it) }.getOrNull() }
-            val selected = if (program != null && thread != null) review?.problem(program, thread) else null
+            if (thread != null && !controller.observed()) {
+                ui = BotThreadState(showing = true, failed = true)
+                return@read
+            }
+            val selected = when {
+                pair != null && thread != null -> review?.work(pair, thread)
+                program != null && thread != null -> review?.problem(program, thread)
+                else -> null
+            }
             ui = BotThreadState(
                 review = review,
                 showing = true,
                 selected = selected,
-                failed = review == null || program != null && selected == null,
+                failed = review == null || thread != null && selected == null,
             )
-            if (program == null) review?.digest?.let { controller.acknowledge(it.id) }
+            if (thread == null) review?.digest?.let { controller.acknowledge(it.id) }
         }
     }
 
@@ -126,7 +164,9 @@ internal class BotThreadModel {
         if (choice.id != null) {
             val selected = ui.selected ?: return false
             val row = review.rows.singleOrNull { it.id == choice.id } ?: return false
-            if (row.id != selected.id || row.revision != selected.revision || !row.actionable) return false
+            if (row.id != selected.id || row.revision != selected.revision || !row.actionable ||
+                row.sourceRunId != selected.sourceRunId || row.sourceAgentId != selected.sourceAgentId
+            ) return false
             return when (choice.verb) {
                 "restore" -> row.state == "dropped" && row.restoreUntilMillis > 0L
                 "finish" -> row.open

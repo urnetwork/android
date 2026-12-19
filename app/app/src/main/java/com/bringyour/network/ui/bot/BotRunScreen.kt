@@ -154,7 +154,11 @@ fun BotRunScreen(
         onPauseOrDispose { viewModel.limits.setVisible(false) }
     }
     if (viewModel.threads.ui.showing) {
-        BotThreadScreen(viewModel.threads, privacy = openThreadPrivacy, editor = openThreadDraft)
+        BotThreadScreen(
+            viewModel.threads,
+            privacy = openThreadPrivacy,
+            editor = openThreadDraft ?: viewModel::openThreadDraft,
+        )
         return
     }
     RunPrivacy(
@@ -187,6 +191,10 @@ fun BotRunScreen(
             openSessions = openSessions,
             openHarnesses = openHarnesses,
             openPrograms = openPrograms,
+            openThreadWork = viewModel.threads.workRoute { pair ->
+                val current = viewModel.ui
+                pair == current.terminal.resultOwner && pair == current.planOpens && pair.agent == current.sessionAgent
+            },
             limits = viewModel.limits.ui,
             limitActions = planLimitActions(viewModel.limits),
             sessions = {

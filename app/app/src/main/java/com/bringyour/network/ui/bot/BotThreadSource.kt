@@ -22,9 +22,13 @@ internal class SdkBotThreadSource(
     private val subs = SidecarSubs()
     // Take one proof on the worker for this whole binding. A later enrollment on a
     // reused Sidecar cannot be substituted into a request from the previous page.
-    private val membership by lazy { access.memberEnrollment(owner) }
+    private val binding = lazy { access.memberEnrollment(owner) }
+    private val membership by binding
     @Volatile private var closed = false
     private fun current() = !closed && access.sidecar.value === owner && currentBinding()
+
+    override fun observed(): Boolean =
+        current() && binding.isInitialized() && membership?.observationCurrent == true
 
     private fun enrolled(): SidecarMemberEnrollment? {
         if (!current()) return null

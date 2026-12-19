@@ -103,6 +103,27 @@ class BotRunViewModel @Inject constructor(
         } else bound.close()
     }
 
+    /** The thread page re-read the selected row. The editor also checks its own current
+     * native device, active session and exact card before exposing this one draft. */
+    internal fun openThreadDraft(id: String) {
+        val bound = fileAccess ?: return
+        val row = threads.ui.review?.rows?.singleOrNull {
+            it.id == id && it.kind == "work" && it.open && it.what == "editor draft" && !it.unverified
+        } ?: return
+        val path = row.paths.singleOrNull()?.takeIf { it.isNotBlank() && it == it.trim() } ?: return
+        val agent = if (path.startsWith("ur://")) "" else ui.sessionAgent?.takeIf { it.isNotBlank() } ?: return
+        val current = {
+            bound === fileAccess && bound.current() && threads.ui.showing &&
+                (agent.isEmpty() || agent == ui.sessionAgent) &&
+                threads.ui.review?.rows?.singleOrNull { it.id == id } == row
+        }
+        viewModelScope.launch {
+            if (current() && bound.previewDraft(path, agent, row.device, id) && current()) {
+                files.openDraft(path, agent, id, current)
+            }
+        }
+    }
+
     internal fun openFile(path: String, agent: String) {
         files.show(path, agent, exact = true)
     }
