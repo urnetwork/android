@@ -108,6 +108,8 @@ class BotRunWiringTest {
         assertEquals(31, work.size)
         val harness = used.filter { it.startsWith("bot_harness_") }
         assertEquals(5, harness.size)
+        val waits = used.filter { it.startsWith("bot_wait_") }
+        assertEquals(8, waits.size)
         // and the app's shared words, with the Models pill's T4 title and the agent pill's before its count is read,
         // the session pill's T9 title and the programs pill's T13 one
         assertEquals(
@@ -115,7 +117,7 @@ class BotRunWiringTest {
                 "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
                 "close", "off", "on", "send", "settings", "support_agents", "try_again", "yes",
             ),
-            used - own.toSet() - work.toSet() - harness.toSet(),
+            used - own.toSet() - work.toSet() - harness.toSet() - waits.toSet(),
         )
         val base = catalogs.getValue("values")
         for (id in used) {

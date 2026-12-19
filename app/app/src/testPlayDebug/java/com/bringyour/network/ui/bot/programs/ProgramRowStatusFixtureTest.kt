@@ -104,6 +104,7 @@ class ProgramRowStatusFixtureTest {
             compose.runOnIdle { width = size }
             val group = compose.onNode(hasContentDescription(PROGRAM_FIXTURE_GOAL, substring = true) and progressRange(0.6f))
                 .assertIsDisplayed()
+            compose.onNodeWithText("2 waiting on you", useUnmergedTree = true).assertIsDisplayed()
             val announcement = group.fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
             var previous = -1
             for (part in listOf(

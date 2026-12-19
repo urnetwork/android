@@ -36,6 +36,7 @@ internal sealed interface BotEvent {
     data class Problems(
         override val agent: String,
         val issues: List<Problem>,
+        val longWaits: List<BotLongWait> = emptyList(),
     ) : BotEvent
 
     // the run settled: stopped, aborted, or failed with the message
@@ -225,7 +226,11 @@ internal object BotEvents {
                     if (title.isEmpty()) return@mapNotNull null
                     BotEvent.Problem(title, thread.flag("untrusted"))
                 }
-                if (issues.isEmpty()) null else BotEvent.Problems(agent, issues)
+                val waits = (event["longWaits"] as? JsonArray).orEmpty().mapNotNull { item ->
+                    val wait = item as? JsonObject ?: return@mapNotNull null
+                    botLongWait(wait.text("on"), wait.text("call"), wait.number("duration_ms"))
+                }
+                if (issues.isEmpty() && waits.isEmpty()) null else BotEvent.Problems(agent, issues, waits)
             }
             "agent_settled" -> BotEvent.Settled(
                 agent = agent,
@@ -428,4 +433,15 @@ internal object BotEvents {
     }
 
     private fun JsonObject.obj(name: String): JsonObject? = this[name] as? JsonObject
+}
+
+/** A final result names waits that lasted at least two minutes. */
+internal data class BotLongWait(val target: String, val durationMs: Long)
+
+/** Ignore an incomplete or short wait, including one from a malformed older result. */
+internal fun botLongWait(on: String, call: String, durationMs: Long?): BotLongWait? {
+    val name = botSanitize(on).trim()
+    if (name.isEmpty() || durationMs == null || durationMs < 120_000L) return null
+    val id = botSanitize(call).trim()
+    return BotLongWait(if (id.isEmpty()) name else "$name · $id", durationMs)
 }
