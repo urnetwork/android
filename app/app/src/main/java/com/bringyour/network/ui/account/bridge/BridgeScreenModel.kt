@@ -46,6 +46,12 @@ internal class BridgeScreenModel(initialHost: SidecarHostState, private val inac
         return true
     }
 
+    fun offersSignIn(source: BridgeScope, target: BridgeTarget): Boolean {
+        if (!accepts(source) || !displays(target)) return false
+        val loaded = state as? BridgeState.Loaded ?: return false
+        return !loaded.reloadFailed && loaded.overview.signInTarget(target)
+    }
+
     fun endpoint(source: BridgeScope, target: BridgeTarget, action: BridgeEndpointAction): String? {
         if (!accepts(source)) return null
         if (!displays(target)) return null

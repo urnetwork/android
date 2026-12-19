@@ -12,6 +12,8 @@ import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.account.connected.ConnectedAppsSession
+import com.bringyour.sdk.SidecarTlsSignInListener
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sidecar
@@ -92,6 +94,20 @@ class BridgeViewModel @Inject constructor(
         }
     }
 
+    internal var signInPage by mutableStateOf<BridgeSignInPage?>(null)
+        private set
+
+    internal fun signIn(target: BridgeTarget) {
+        val current = session ?: return
+        if (!visible || signInPage != null || !model.offersSignIn(current, target)) return
+        signInPage = BridgeSignInPage(target, current, viewModelScope).also { it.observe() }
+    }
+
+    internal fun closeName() {
+        signInPage?.close()
+        signInPage = null
+    }
+
     internal var localPage by mutableStateOf<BridgeLocalPage?>(null)
         private set
 
@@ -153,6 +169,7 @@ class BridgeViewModel @Inject constructor(
     }
 
     private fun retirePage() {
+        closeName()
         localPage?.close()
         localPage = null
         endpointJob?.cancel()
@@ -196,6 +213,7 @@ class BridgeViewModel @Inject constructor(
                 val before = model.place
                 if (!model.publish(current, snapshot)) break
                 if (model.place != before) retirePage()
+                signInPage?.let { if (!model.offersSignIn(current, it.target)) closeName() }
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -205,6 +223,7 @@ class BridgeViewModel @Inject constructor(
             current.retire()
             if (session === current) {
                 model.unavailable(current)
+                closeName()
                 localPage?.close()
                 localPage = null
                 publishing.bind(null, locale)
@@ -232,7 +251,7 @@ class BridgeViewModel @Inject constructor(
 private class BridgeOwner(
     val sidecar: Sidecar,
     private val device: DeviceLocal,
-    private val signIn: SidecarSignInBinding<Api>,
+    val signIn: SidecarSignInBinding<Api>,
     private val networkId: String,
     private val stillOpen: () -> Boolean,
 ) {
@@ -255,7 +274,7 @@ private class BridgeOwner(
 }
 
 /** Coalesces requests from the visible screen over the host's Sidecar. */
-private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: () -> Boolean) : BridgePublishingSource, BridgeLocalSource {
+private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: () -> Boolean) : BridgePublishingSource, BridgeLocalSource, BridgeSignInSource {
     val requests = Channel<Unit>(Channel.CONFLATED).also { it.trySend(Unit) }
 
     @Volatile private var retired = false
@@ -276,6 +295,42 @@ private class BridgeReadSession(val owner: BridgeOwner, private val hostRuns: ()
     fun admit(enrollment: SidecarMemberEnrollment): Boolean {
         this.enrollment = enrollment
         return verified()
+    }
+
+    override fun listenToNames(notify: () -> Unit): () -> Unit {
+        check(verified())
+        val names = owner.sidecar.tlsSignIn()
+        val listener = names.addListener(SidecarTlsSignInListener { notify() })
+        try {
+            names.refresh()
+        } catch (failure: Exception) {
+            listener.close()
+            throw failure
+        }
+        return { listener.close() }
+    }
+
+    override fun readName(target: BridgeTarget): BridgeSignInState? {
+        if (read()?.signInTarget(target) != true || !verified()) return null
+        val json = owner.sidecar.tlsSignIn().state()
+        return BridgeSignInState.read(target.entry, json)?.takeIf { verified() }
+    }
+
+    override fun saveName(request: BridgeSignInRequest): BridgeSignInResult {
+        if (!verified()) return BridgeSignInResult.Lost
+        val names = owner.sidecar.tlsSignIn()
+        val attached = if (request.part == BridgeSignInPart.SIGN_IN && request.pays == "off") {
+            // QD-1868. The SDK ends charges with Connected apps' network credential.
+            // Only an explicit Off operation, including resuming a pending cutover, needs it.
+            ConnectedAppsSession(owner.sidecar, owner.signIn, ::current)
+        } else null
+        try {
+            if (attached != null && !attached.open(requireNotNull(enrollment), listen = false)) return BridgeSignInResult.Lost
+            if (!verified()) return BridgeSignInResult.Lost
+            return request.send(names::setSignIn, names::setRoutes, names::setInvites)
+        } finally {
+            attached?.close()
+        }
     }
 
     fun read(): BridgeOverview? {

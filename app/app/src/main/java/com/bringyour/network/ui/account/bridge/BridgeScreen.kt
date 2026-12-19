@@ -102,6 +102,7 @@ internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
         onPauseOrDispose { viewModel.hide() }
     }
     BridgePublishingDialog(viewModel.publishing)
+    viewModel.signInPage?.let { BridgeSignInDialog(it, viewModel::closeName) }
     Scaffold(
         containerColor = PageBackground,
         topBar = {
@@ -357,9 +358,10 @@ private fun BridgeEndpointDetails(overview: BridgeOverview, device: BridgeDevice
                 Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
                 BridgeIdentifier(value, MaterialTheme.typography.bodySmall)
             }
-        if (entry.kind == "tls") {
-            Text(stringResource(R.string.sign_in) + " · " + stringResource(R.string.coming_soon),
-                style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        if (overview.signInTarget(target)) {
+            TextButton(onClick = { viewModel.signIn(target) }) {
+                Text(stringResource(R.string.bridge_visitor_sign_in))
+            }
         }
         var failed by remember(target, viewModel.model.scrollVersion) { mutableStateOf(false) }
         if (failed) BridgeStatusLine(R.string.something_went_wrong)

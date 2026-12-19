@@ -20,8 +20,10 @@ internal class ConnectedAppsScreenModel(
         private set
 
     private var source: ConnectedAppsScope? = null
+    val changes = ConnectedAppsChanges({ state }, { source?.current() == true })
 
     fun replace(source: ConnectedAppsScope?, state: ConnectedAppsState) {
+        changes.reset()
         this.source = source
         this.state = state
     }
@@ -38,6 +40,7 @@ internal class ConnectedAppsScreenModel(
             return false
         }
         state = read
+        changes.observe()
         return when (read) {
             is ConnectedAppsState.Host, ConnectedAppsState.WrongNetwork -> false
             else -> true
@@ -45,6 +48,9 @@ internal class ConnectedAppsScreenModel(
     }
 
     fun release(source: ConnectedAppsScope) {
-        if (this.source === source) this.source = null
+        if (this.source === source) {
+            this.source = null
+            changes.reset()
+        }
     }
 }

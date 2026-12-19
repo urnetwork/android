@@ -64,6 +64,15 @@ class ConnectedAppsViewModel @Inject constructor(
         if (current == null) bind() else current.refresh()
     }
 
+    internal fun confirm(shown: ConnectedAppChange) {
+        val current = session ?: return
+        if (!visible || !current.current()) {
+            bind()
+            return
+        }
+        model.changes.submit(shown) { current.schedule(it) }
+    }
+
     private fun bind() {
         session?.retire()
         observer?.cancel()
@@ -105,8 +114,14 @@ class ConnectedAppsViewModel @Inject constructor(
                 return
             }
             for (signal in current.changed) {
-                val read = withContext(Dispatchers.IO) { current.read() }
+                val change = current.takeChange()
+                val (confirmed, read) = withContext(Dispatchers.IO) {
+                    val confirmed = change != null && runCatching { current.apply(change) }.getOrDefault(false)
+                    if (change != null && !confirmed) current.refresh()
+                    confirmed to current.read()
+                }
                 if (!model.publish(current, read)) break
+                if (change != null) model.changes.finish(change, confirmed)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -135,7 +150,7 @@ class ConnectedAppsViewModel @Inject constructor(
 }
 
 /** The native controller belongs to the Sidecar. This lease owns only its API attachment and listener. */
-private class ConnectedAppsSession(
+internal class ConnectedAppsSession(
     val sidecar: Sidecar,
     private val signIn: SidecarSignInBinding<Api>,
     private val sameHost: () -> Boolean,
@@ -143,6 +158,7 @@ private class ConnectedAppsSession(
     val changed = Channel<Unit>(Channel.CONFLATED)
     private val refreshRequested = AtomicBoolean()
     private var apps: SidecarConnectedApps? = null
+    private var scheduled: ConnectedAppChange? = null
     private var subscription: Sub? = null
     @Volatile private var enrollment: SidecarMemberEnrollment? = null
 
@@ -155,7 +171,7 @@ private class ConnectedAppsSession(
 
     private fun verified(): Boolean = authorizedHost && enrollment?.verifiedForRead() == true && authorizedHost
 
-    fun open(enrollment: SidecarMemberEnrollment): Boolean {
+    fun open(enrollment: SidecarMemberEnrollment, listen: Boolean = true): Boolean {
         this.enrollment = enrollment
         if (!verified()) return false
         val api = signIn.api() ?: return false
@@ -171,8 +187,10 @@ private class ConnectedAppsSession(
             // Force a fresh snapshot even if this sign-in reuses the same native API object.
             controller.setApi(null)
             controller.setApi(api)
-            subscription = controller.addListener(SidecarConnectedAppsListener { changed.trySend(Unit) })
-            changed.trySend(Unit)
+            if (listen) {
+                subscription = controller.addListener(SidecarConnectedAppsListener { changed.trySend(Unit) })
+                changed.trySend(Unit)
+            }
             verified()
         }
     }
@@ -186,12 +204,32 @@ private class ConnectedAppsSession(
         retired = true
     }
 
+    // Schedule and take on the main thread. Use the same worker for reads and writes.
+    fun schedule(change: ConnectedAppChange) {
+        scheduled = change
+        changed.trySend(Unit)
+    }
+
+    fun takeChange(): ConnectedAppChange? = scheduled.also { scheduled = null }
+
+    fun apply(change: ConnectedAppChange): Boolean {
+        val controller = apps ?: return false
+        val memberId = enrollment?.expectedMemberId ?: return false
+        val before = read()
+        if (!verified() || !change.current(before, System.currentTimeMillis())) return false
+        // No lock spans a network request. The SDK binds this exact member, controller
+        // attachment and site snapshot through dispatch and suppresses stale replies.
+        val confirmed = change.dispatch(memberId, controller::revokeForMember, controller::forgetForMember)
+        return verified() && confirmed
+    }
+
     fun read(): ConnectedAppsState {
         val controller = apps ?: return connectedAppsUnavailable
         val json = synchronized(owners) {
             if (owners[sidecar] !== this || !verified()) return connectedAppsUnavailable
             if (refreshRequested.getAndSet(false)) controller.refresh()
-            controller.state()
+            val memberId = enrollment?.expectedMemberId ?: return connectedAppsUnavailable
+            controller.stateForMember(memberId)
         }
         val decoded = decodeConnectedApps(json)
         return if (verified()) decoded else connectedAppsUnavailable

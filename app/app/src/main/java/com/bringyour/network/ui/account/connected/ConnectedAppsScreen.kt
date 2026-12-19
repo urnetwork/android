@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
@@ -111,7 +112,7 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
         val nowMillis by produceState(System.currentTimeMillis(), sites) {
             value = System.currentTimeMillis()
             val expiries = sites.mapNotNull { site ->
-                site.charge?.takeIf { !site.acceptsCharge && it.activeAt(value) }
+                site.charge?.takeIf { it.activeAt(value) }
                     ?.expiresAtMillis
             }.distinct().sorted()
             for (expiry in expiries) {
@@ -119,6 +120,8 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
                 value = System.currentTimeMillis()
             }
         }
+        LaunchedEffect(nowMillis) { model.changes.observe() }
+        ConnectedAppConfirmation(model.changes, viewModel::confirm)
         LazyColumn(
             modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
             state = if (sites.isNotEmpty()) listScroll else statusScroll,
@@ -126,8 +129,16 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (sites.isNotEmpty()) {
+                if (model.changes.failed) {
+                    item { ConnectedAppsMessage(R.string.connected_apps_unconfirmed, viewModel::refresh) }
+                }
                 itemsIndexed(sites, key = { _, site -> site.origin }) { index, site ->
-                    ConnectedAppCard(first = index == 0) { ConnectedAppDetails(site, nowMillis) }
+                    ConnectedAppCard(first = index == 0) {
+                        ConnectedAppDetails(site, nowMillis)
+                        if ((state as? ConnectedAppsState.Loaded)?.confirmationScope != null) {
+                            ConnectedAppControls(site, nowMillis, model.changes)
+                        }
+                    }
                 }
             } else {
                 item {
