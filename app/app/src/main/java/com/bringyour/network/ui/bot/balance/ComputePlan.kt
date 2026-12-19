@@ -4,6 +4,7 @@ import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 
@@ -41,6 +42,7 @@ internal data class ComputeSeller(
     val provider: String,
     @SerialName("hour_nano_usd") val hour: Long,
     @SerialName("reserve_nano_usd") val reserve: Long,
+    @Transient val machine: ComputeMachine? = null,
 )
 
 /** The comparison page uses an average month. Launch holds cover exactly 30 days. */
@@ -54,6 +56,7 @@ internal data class ComputeShapePrice(
 internal data class ComputePrices(
     val credits: ComputeCreditLimits? = null,
     @SerialName("enclave_offers") val enclaves: List<ComputeSeller>? = null,
+    @Transient val machines: List<ComputeMachine> = emptyList(),
     @SerialName("enclaves") val summary: List<ComputeShapePrice>? = null,
     @SerialName("storage_gb_month_nano_usd") val storage: Long = 0,
     @SerialName("search_nano_usd") val search: Long = 0,

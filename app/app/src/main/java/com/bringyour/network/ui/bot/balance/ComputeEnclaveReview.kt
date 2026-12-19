@@ -60,6 +60,7 @@ internal data class ComputeEnclaveTerms(
     @SerialName("reserve_nano_usd") val amount: Long,
     @SerialName("disclosure_version") val version: Long,
     @SerialName("needs_disclosure") val needsDisclosure: Boolean,
+    @SerialName("region_claim") val regionClaim: String = "",
 ) {
     override fun toString() = "ComputeEnclaveTerms"
 }
@@ -94,7 +95,8 @@ internal fun ComputePrices.preview(
     launchPlan: (String) -> String,
 ): ComputeEnclaveReview {
     require(name.isNotBlank() && name == botSanitize(name))
-    require(sellers(seller.shape).singleOrNull { it.provider == seller.provider } == seller)
+    val verified = if (card == null) offeredMachines(seller.shape) else sellers(seller.shape)
+    require(verified.singleOrNull { it.provider == seller.provider } == seller)
     val role = if (indexer) "indexer" else "agents"
     val spec = if (card != null) {
         require(card.restartable && card.name == name && card.shape == seller.shape && card.provider == seller.provider && card.role == role)
@@ -109,7 +111,11 @@ internal fun ComputePrices.preview(
     check(terms.provider == seller.provider && terms.hour == seller.hour && terms.version > 0)
     check(terms.reserve == reserve && terms.amount == if (reserve) seller.reserve else 0L)
     check(terms.keeper == (card?.keeper != null) && terms.egress.isNotBlank())
-    if (card == null) check(terms.incarnation == 1L && terms.egress == "auto")
+    if (card == null) {
+        val selected = checkNotNull(seller.machine)
+        check(terms.incarnation == 1L && terms.egress == "auto")
+        check(terms.label == selected.label && terms.regionClaim == selected.claim)
+    }
     else check(terms.incarnation == card.incarnation + 1 && terms.id == card.id)
     check(if (terms.provider == "cathedral") terms.label.isEmpty() && terms.version >= 2 else terms.label.isNotBlank())
     return ComputeEnclaveReview(terms, original, card != null)

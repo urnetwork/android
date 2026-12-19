@@ -229,6 +229,12 @@ internal class ComputePlanViewModel @Inject constructor(
                 verify()
                 device.enclaves().indexerShape().also { check(it.isNotBlank()) }
             } else null
+            val withOffers = if (sheet == "task" || sheet == "enclave" && cards.isEmpty()) {
+                verify()
+                val machines = readComputeMachines { device.enclaves().machines() }
+                verify()
+                catalog.copy(prices = catalog.prices.copy(machines = machines))
+            } else catalog
             val current = if (cards.any { it.running }) {
                 verify()
                 val balance = compute.balance()
@@ -236,7 +242,7 @@ internal class ComputePlanViewModel @Inject constructor(
                 SidecarJson.decodeFromString<ComputeReservations>(balance)
             } else reservations
             val next = prompt.takeIf { it.sheet.isNotEmpty() } ?: this.prompt?.takeIf { it.sheet == "storage" }
-            copy(catalog = catalog, reservations = current, action = action, prompt = next,
+            copy(catalog = withOffers, reservations = current, action = action, prompt = next,
                 cards = cards, indexerShape = room, review = null, disclosure = null, disclosureOpened = false)
         }
     }
@@ -338,7 +344,13 @@ internal class ComputePlanViewModel @Inject constructor(
                 verify()
                 device.enclaves().indexerShape().also { check(it == indexerShape) }
             } else null
-            val preview = fresh.prices.preview(name, seller, indexer, reserve, card, room) {
+            val currentPrices = if (card == null) {
+                verify()
+                val machines = readComputeMachines { device.enclaves().machines() }
+                verify()
+                fresh.prices.copy(machines = machines)
+            } else fresh.prices
+            val preview = currentPrices.preview(name, seller, indexer, reserve, card, room) {
                 verify()
                 device.enclaves().launchPlan(it)
             }

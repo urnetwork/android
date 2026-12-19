@@ -424,7 +424,7 @@ internal fun ComputeRequestInbox() {
 @Composable
 private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer: Boolean, actions: ComputePlanActions) {
     val shapes = if (indexer) listOfNotNull(ui.indexerShape) else plans.prices.enclaves.orEmpty().map { it.shape }
-        .distinct().filter { plans.prices.sellers(it).isNotEmpty() }
+        .distinct().filter { plans.prices.offeredMachines(it).isNotEmpty() }
     val stopped = ui.cards.filter { it.restartable }
     var selected by remember(indexer, ui.cards) { mutableStateOf(if (indexer) stopped.firstOrNull() else null) }
     val card = selected
@@ -491,9 +491,9 @@ internal fun ComputeEnclaveQuote(
     enabled: Boolean,
     onStart: (ComputeSeller, Boolean) -> Unit,
 ) {
-    val offers = plans.prices.sellers(shape)
+    val offers = if (card == null) plans.prices.offeredMachines(shape) else plans.prices.sellers(shape)
     val sellers = offers.filter { card == null || card.provider == it.provider }
-    var seller by remember(sellers, card) { mutableStateOf(sellers.firstOrNull()) }
+    var seller by remember(sellers, card) { mutableStateOf(initialEnclaveChoice(sellers, card)) }
     var reserve by remember(indexer, card) { mutableStateOf(indexer || card?.keeper != null) }
     Text(shape, style = MaterialTheme.typography.titleLarge)
     for (row in sellers) {
@@ -501,6 +501,7 @@ internal fun ComputeEnclaveQuote(
             RadioButton(row == seller, onClick = null)
             Column(Modifier.padding(8.dp)) {
                 Text(row.provider + " · " + money(row.hour) + "/h")
+                row.machine?.let { ComputeHolder(it.provider, it.label, it.claim, indexer) }
                 if (row.reserve > offers.first().reserve) {
                     Text(stringResource(R.string.compute_tier_more, money(row.reserve - offers.first().reserve)))
                 }
@@ -509,7 +510,7 @@ internal fun ComputeEnclaveQuote(
     }
     val quote = seller
     if (quote == null) {
-        Text(stringResource(R.string.compute_sales_closed))
+        if (sellers.isEmpty()) Text(stringResource(R.string.compute_sales_closed))
         return
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -526,7 +527,8 @@ private fun ComputeReview(ui: ComputePlanUi, actions: ComputePlanActions) {
     val terms = preview.terms
     Text(terms.name, style = MaterialTheme.typography.titleLarge)
     Text(stringResource(if (terms.role == "indexer") R.string.cloud_kind_indexer_enclave else R.string.cloud_kind_agents_enclave))
-    Text(listOf(terms.shape, terms.provider, terms.label, terms.egress).filter { it.isNotEmpty() }.joinToString(" · "))
+    Text(listOf(terms.shape, terms.provider, terms.egress).filter { it.isNotEmpty() }.joinToString(" · "))
+    ComputeHolder(terms.provider, terms.label, terms.regionClaim, terms.role == "indexer")
     Text(money(terms.hour) + "/h")
     Text(stringResource(R.string.compute_tier_reserve, money(terms.amount)))
     val shown = ui.disclosure
@@ -581,4 +583,17 @@ internal fun ComputeSwitchCost(cost: com.bringyour.network.ui.bot.BotModelSwitch
     Text(cost.from + " → " + cost.to, style = MaterialTheme.typography.titleMedium)
     val share = NumberFormat.getPercentInstance().format(BigDecimal.valueOf(cost.cached.toLong(), 2))
     Text(stringResource(R.string.compute_tier_switch, cost.tokens.toString(), money(cost.write), money(cost.read), share))
+}
+
+/** The on-device disclosure still requires its own exact version and acknowledgment. */
+@Composable
+private fun ComputeHolder(provider: String, label: String, region: String, indexer: Boolean) {
+    if (provider == "cathedral") {
+        Text(stringResource(R.string.compute_holder_cathedral))
+    } else {
+        Text(label + " · " + stringResource(R.string.models_holder))
+        Text(stringResource(R.string.compute_holder_notice))
+        if (indexer) Text(stringResource(R.string.compute_holder_indexer))
+    }
+    if (region.isNotEmpty()) Text(stringResource(R.string.compute_holder_claim, region))
 }
