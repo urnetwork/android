@@ -16,6 +16,7 @@ internal data class ProgramReviewer(
 ) {
     val key get() = if (choice == "named") requireNotNull(model) else choice
     val hold get() = 2L * price
+    val fallback get() = choice == "auto" && sameFamily
 
     companion object {
         fun read(raw: JsonObject): ProgramReviewer {

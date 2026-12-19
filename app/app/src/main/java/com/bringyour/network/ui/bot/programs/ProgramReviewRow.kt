@@ -74,7 +74,7 @@ internal fun ProgramReviewCost(card: ProgramReviewer, accepted: Boolean = false,
     }
     Text(listOfNotNull(stringResource(R.string.delivery_review_title), label, card.model, card.label).joinToString(" · "))
     if (card.choice != "none") {
-        if (card.sameFamily) ProgramsQuiet(stringResource(R.string.programs_review_same_family))
+        if (card.fallback) ProgramsQuiet(stringResource(R.string.programs_review_same_family))
         Text(stringResource(R.string.delivery_review_check) + " · " + money(card.price))
         Text(stringResource(R.string.programs_review_hold, money(card.hold)))
     }
