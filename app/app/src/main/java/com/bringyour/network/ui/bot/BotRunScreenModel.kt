@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.NewAgentChoices
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -125,6 +127,7 @@ internal data class BotRunUi(
     val planOpens: BotWorkPair? = null,
     // the session's agent, which the sessions (T9) mark current, null with no session
     val sessionAgent: String? = null,
+    val choices: NewAgentChoices = NewAgentChoices(),
     val canonicalModel: String = "",
     val deadline: BotDeadlineCard? = null,
     val deadlinePending: Boolean = false,
@@ -198,6 +201,7 @@ internal class BotRunScreenModel<S : Any>(
     private var session: String? = null
     // the model /model chose for the next session, "" for the default
     private var nextModel = ""
+    private var options = NewAgentChoices()
     private var pickerTask = "chat"
 
     /** A model named with /model still takes precedence. The SDK resolves all implicit choices. */
@@ -281,7 +285,14 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
-    /** Send: a slash command, the session's first message, or one to the agent at work (steer). */
+    /** Keep choices local until this person starts a new session. */
+    fun nextSession(next: NewAgentChoices) {
+        if (session != null || closed || sending || controller == null || harness != Harness.Open) return
+        options = next
+        render()
+    }
+
+    /** Send a slash command, a first message or a message to steer the active agent. */
     fun send() = deliver(queue = false)
 
     /** Queue: delivered once the agent's work is done (FollowUp). */
@@ -350,6 +361,7 @@ internal class BotRunScreenModel<S : Any>(
             forgetDeadline()
             session = agentId
             nextModel = ""
+            options = NewAgentChoices()
             terminals.getOrPut(agentId) { BotTerminal() }
             boundTerminals()
             idleTerminal = BotTerminal()
@@ -598,13 +610,14 @@ internal class BotRunScreenModel<S : Any>(
         render()
         val asked = generation
         if (agent == null) {
-            opened.newAgent(nextModel, pickerTask) { answer ->
+            opened.newAgent(nextModel, pickerTask, options) { answer ->
                 post {
                     if (asked == generation) {
                         when (answer) {
                             is BotRead.Ok -> {
                                 session = answer.value
                                 nextModel = ""
+                                options = NewAgentChoices()
                                 terminals.getOrPut(answer.value) { BotTerminal() }
                                 boundTerminals()
                                 idleTerminal = BotTerminal()
@@ -756,6 +769,7 @@ internal class BotRunScreenModel<S : Any>(
         pickerTask = "chat"
         session = null
         nextModel = ""
+        options = NewAgentChoices()
         terminals.clear()
         idleTerminal = BotTerminal()
         models = null
@@ -852,7 +866,13 @@ internal class BotRunScreenModel<S : Any>(
                 event is BotEvent.WorkUpdate || event is BotEvent.Settled)) {
             refreshDeadline()
         }
-        terminals[agent] = terminalOf(agent).apply(event, settings)
+        val next = terminalOf(agent).apply(event, settings)
+        terminals[agent] = if (event is BotEvent.Problems && event.result != null) {
+            val pair = workSource?.pair?.takeIf {
+                it.valid() && it.agent == event.agent && it.agent == session && it == workPair
+            }
+            next.copy(resultOwner = pair)
+        } else next
         boundTerminals()
         when (event) {
             is BotEvent.ApprovalPending -> read(Read.APPROVALS)
@@ -1062,7 +1082,8 @@ internal class BotRunScreenModel<S : Any>(
                     harnessSettings = it.harnessSettings,
                 )
             },
-            terminal = terminal,
+            terminal = terminal.takeIf { it.resultOwner == null || it.resultOwner == workSource?.pair }
+                ?: terminal.copy(result = null, resultOwner = null),
             sending = sending,
             sheet = sheet,
             notice = notice,
@@ -1075,6 +1096,7 @@ internal class BotRunScreenModel<S : Any>(
             plan = plan?.view,
             planOpens = workSource?.pair,
             sessionAgent = agent,
+            choices = options,
             canonicalModel = modelName,
             deadline = deadlineCard?.takeIf { it.pair.agent == agent && it.pair == workPair },
             deadlinePending = deadlinePending,

@@ -69,8 +69,15 @@ internal class ProgramRequests(
         val id = requireNotNull(request.programId)
         when (action) {
             ProgramAction.TRUST -> return reviewed(programs.reviewTrust(id))
-            ProgramAction.SHOW -> {
-                val page = ProgramDetail.read(id, programs.show(id))
+            ProgramAction.SHOW, ProgramAction.ATTEMPTS -> {
+                fun read(target: String) = ProgramDetail.read(target, programs.show(target))
+                val page = if (action == ProgramAction.ATTEMPTS) {
+                    requireNotNull(request.attempts).confirm(
+                        id, verified, read = ::read,
+                        setting = { it.attempts },
+                        write = programs::setSingleAttempt,
+                    )
+                } else read(id)
                 if ("schedule" in page.actions && verified()) {
                     val devices = sidecar.getApprovals()?.getDevices()
                     if (devices != null) {

@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.NewAgentChoices
+
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.sidecar.checkedSidecarReply
 import kotlinx.serialization.SerialName
@@ -118,7 +120,9 @@ internal object BotRunJson {
         }
 
     /** NewAgent's spec: a name the Harness's config gives, on the model ("" takes the config's default). */
-    fun agentSpec(model: String, task: String = ""): String = buildJsonObject {
+    fun agentSpec(model: String, task: String = "", options: NewAgentChoices = NewAgentChoices()): String = buildJsonObject {
+        if (!options.parallel) put("single_attempt", true)
+        if (options.fallback.isNotBlank()) put("fallback", options.fallback)
         if (task.isNotEmpty()) put("task", task)
         if (model.isNotEmpty()) {
             put("model", model)

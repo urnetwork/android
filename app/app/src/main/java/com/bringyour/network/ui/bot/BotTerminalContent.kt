@@ -340,6 +340,7 @@ private fun BotStatusRow(entry: BotTerminalEntry.Status) {
         if (0 < entry.runNanoUsd) {
             add(stringResource(id = R.string.bot_run_cost_run, botUsd(entry.runNanoUsd)))
         }
+        entry.meter?.let { addAll(com.bringyour.network.ui.bot.amplifiers.meterWords(it)) }
     }
     if (parts.isNotEmpty()) {
         Text(

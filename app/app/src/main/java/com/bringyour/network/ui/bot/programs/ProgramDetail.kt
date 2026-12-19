@@ -4,6 +4,7 @@ import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.BotWorkReport
 import com.bringyour.network.ui.bot.BotWorkTierSettings
+import com.bringyour.network.ui.bot.amplifiers.ProgramAttempts
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.models.ModelPickerProgram
 import kotlinx.serialization.json.JsonArray
@@ -76,6 +77,7 @@ internal class ProgramDetail(
     private val work: BotWorkReport? = null,
     val templateUpdate: ProgramTemplateUpdate? = null,
     val manualDeadline: Boolean = false,
+    val attempts: ProgramAttempts? = null,
 ) {
     var runners: List<ProgramRunner> = emptyList()
     var deadline: BotDeadlineCard? = null
@@ -164,7 +166,8 @@ internal class ProgramDetail(
                 ProgramProblem(id, problem.words("title").orEmpty(), problem.words("why"),
                     problem.strings("problemRunIds").filter(ProgramsJson::validId).distinct().size)
             }.distinctBy { it.id }
-            val pick = (page["pick"] as? JsonObject)?.let {
+            val sourcePick = page["pick"] as? JsonObject
+            val pick = sourcePick?.let {
                 val version = it.id("version") ?: return@let null
                 val id = it.exact("id") ?: return@let null
                 ModelPickerProgram(programId, version, it.exact("task").orEmpty(), id)
@@ -179,12 +182,21 @@ internal class ProgramDetail(
             val refinement = (page["refinement"] as? JsonObject)?.let {
                 SidecarJson.decodeFromJsonElement<ProgramRefinement>(it).also { value -> require(value.program == programId) }
             }
+            val actions = page.strings("actions").toSet()
+            val saved = page.getValue("program") as JsonObject
+            val exactOwner = (page["actions"] as? JsonArray)?.contains(JsonPrimitive("favorite")) == true
+            val recordedTask = sourcePick?.get("task") as? JsonPrimitive
             return ProgramDetail(
                 row, page.words("description"), status?.let { ProgramStatusRead.Known(it) } ?: ProgramStatusRead.Unavailable,
-                nodes, edges, inputs, runs, page.strings("actions").toSet(), shares, schedule, problems,
+                nodes, edges, inputs, runs, actions, shares, schedule, problems,
                 pick, refinement, page.objects("unavailable").mapNotNull { it.exact("source") }.toSet(),
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
+                attempts = ProgramAttempts.forOwner(
+                    exactOwner, saved.exact("name"), page.exact("entry"),
+                    pick?.takeIf { recordedTask?.isString == true && recordedTask.content == it.task },
+                    sourcePick?.flag("single_attempt"), saved.flag("trusted"), saved.flag("favorite"),
+                ),
                 manualDeadline = "item_deadline_seconds" !in page && when {
                     "open_ended" in page -> page.flag("open_ended") == false
                     else -> (page.number("deadline_seconds") ?: 0) > 0

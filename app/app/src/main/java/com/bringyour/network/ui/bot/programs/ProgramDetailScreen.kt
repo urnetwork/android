@@ -1,5 +1,10 @@
 package com.bringyour.network.ui.bot.programs
 
+import com.bringyour.network.ui.bot.amplifiers.BuiltInAmplifiers
+import com.bringyour.network.ui.bot.amplifiers.DeliveredChecks
+import com.bringyour.network.ui.bot.amplifiers.ProgramAttemptSwitch
+import com.bringyour.network.ui.bot.amplifiers.ProgramModelControls
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +50,7 @@ internal fun programActionTitle(action: ProgramAction, row: ProgramRow?): String
     when (action) {
         ProgramAction.SHOW -> R.string.bot_programs_title
         ProgramAction.DEADLINE -> R.string.programs_deadline
+        ProgramAction.ATTEMPTS -> R.string.amp_parallel
         ProgramAction.FAVORITE -> if (row?.favorite == true) R.string.remove_from_favorites else R.string.add_to_favorites
         ProgramAction.STOP -> R.string.bot_run_stop
         ProgramAction.RUN -> R.string.bot_wait_holds_run
@@ -171,6 +177,7 @@ private fun ProgramPageContent(
     ProgramsQuiet(programsRowFacts(row, locale))
     val deadline = page.deadline
     if (deadline != null && deadline.pair.run == run) {
+        DeliveredChecks(deadline)
         BotRunDeadline(deadline, selection.busy, null) { action -> programs.deadline(selection, action) }
     } else {
         page.deadlineSeconds?.let { ProgramsQuiet(stringResource(R.string.programs_deadline) + " · " + it + " s") }
@@ -179,10 +186,14 @@ private fun ProgramPageContent(
     if (page.unavailable.isNotEmpty()) {
         ProgramsFailed(stringResource(R.string.programs_partial)) { programs.refresh(selection) }
     }
+    BuiltInAmplifiers()
     page.pick?.takeIf { page.owner }?.let { pick ->
-        var changing by remember(pick.version) { mutableStateOf(false) }
-        Text(listOf(pick.initialTask.id, pick.id).joinToString(" · "))
-        TextButton(onClick = { changing = true }) { Text(stringResource(R.string.change)) }
+        Text(stringResource(R.string.amp_mentor_line))
+        var changing by remember(pick) { mutableStateOf(false) }
+        ProgramModelControls(pick.initialTask.id, pick.id, R.string.amp_add) { changing = true }
+        page.attempts?.let { setting ->
+            ProgramAttemptSwitch(setting) { programs.confirmAttempts(selection, setting) }
+        }
         if (changing) {
             val close = {
                 changing = false

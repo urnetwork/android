@@ -3,6 +3,10 @@ package com.bringyour.network.ui.bot
 import com.bringyour.network.ui.settings.privacy.RunPrivacy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.ui.bot.files.BotFileScreen
+import com.bringyour.network.ui.bot.amplifiers.AmplifierEntry
+import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
+import com.bringyour.network.ui.bot.amplifiers.RunCheckCard
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
@@ -212,6 +216,7 @@ internal fun BotRunContent(
     limitActions: PlanLimitActions? = null,
     threads: BotThreadModel? = null,
     sessions: @Composable () -> Unit = {},
+    openThreadWork: ((BotWorkPair, String) -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -235,6 +240,20 @@ internal fun BotRunContent(
         )
         BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
         sessions()
+        if (ui.ready && !ui.sending) {
+            AmplifierScope.forRun(ui.sessionAgent, ui.session?.name, ui.canonicalModel, ui.modelTask)?.let { scope ->
+                AmplifierEntry(scope, ui.choices.takeIf { ui.sessionAgent == null }, actions::nextSession)
+            }
+        }
+        ui.terminal.result?.let { check ->
+            Column(Modifier.heightIn(max = 184.dp).verticalScroll(rememberScrollState())) {
+                val owner = ui.terminal.resultOwner?.takeIf { it == ui.planOpens && it.agent == ui.sessionAgent }
+                val preview: ((String) -> Unit)? = if (owner != null && openThreadWork != null) {
+                    { id -> openThreadWork(owner, id) }
+                } else null
+                RunCheckCard(check, retry = { actions.command(BotSlash.Model("")) }, openThreadWork = preview)
+            }
+        }
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {

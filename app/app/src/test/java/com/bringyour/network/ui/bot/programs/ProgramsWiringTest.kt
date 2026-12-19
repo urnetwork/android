@@ -58,6 +58,7 @@ class ProgramsWiringTest {
         assertTrue(viewModel.contains("ProgramRequests(context, sidecar, harnesses, ::current).execute(request)"))
         assertTrue(requests.contains("check(verified())"))
         assertTrue(requests.contains("request.start(System.currentTimeMillis(), programs::run, programs::runBy)"))
+        assertTrue(requests.contains("write = programs::setSingleAttempt"))
         for (act in listOf("stop", "favorite", "show", "reviewTrust", "trustVersion", "reviewImport",
             "import_", "reviewEditor", "proposeExport", "decideExport", "decideExportWithPlans", "reviewExport", "export", "reviewShare", "share", "unshare", "reviewSchedule", "schedule", "unschedule")) {
             assertTrue(act, requests.contains("programs.$act("))
@@ -102,7 +103,7 @@ class ProgramsWiringTest {
         // Shared words and local page words go through the same per-locale checks below.
         assertEquals(
             setOf(
-                "add", "add_to_favorites", "back", "bot_agent_model", "bot_agents_title",
+                "add", "add_to_favorites", "amp_add", "amp_mentor_line", "amp_parallel", "back", "bot_agent_model", "bot_agents_title",
                 "bot_deadline_datetime", "bot_deadline_default", "bot_programs_title", "bot_run_approval_title",
                 "bot_run_cost_run", "bot_run_stop",
                 "bot_run_tool_running", "bot_run_untrusted_text", "bot_runs", "bot_wait_holds_run",

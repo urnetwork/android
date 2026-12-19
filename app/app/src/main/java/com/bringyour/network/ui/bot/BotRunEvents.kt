@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.bot
 
+import com.bringyour.network.ui.bot.amplifiers.AmplifierMeter
+import com.bringyour.network.ui.bot.amplifiers.RunCheck
+
 import com.bringyour.network.sidecar.SidecarJson
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -40,6 +43,7 @@ internal sealed interface BotEvent {
         override val agent: String,
         val issues: List<Problem>,
         val longWaits: List<BotLongWait> = emptyList(),
+        val result: RunCheck? = null,
     ) : BotEvent
 
     // the run settled: stopped, aborted, or failed with the message
@@ -151,6 +155,7 @@ internal sealed interface BotEvent {
         val model: String,
         val chargeNanoUsd: Long,
         val runNanoUsd: Long,
+        val meter: AmplifierMeter? = null,
     ) : BotEvent
 
     data class Spawned(override val agent: String, val child: String, val name: String) : BotEvent
@@ -233,7 +238,9 @@ internal object BotEvents {
                     val wait = item as? JsonObject ?: return@mapNotNull null
                     botLongWait(wait.text("on"), wait.text("call"), wait.number("duration_ms"))
                 }
-                if (issues.isEmpty() && waits.isEmpty()) null else BotEvent.Problems(agent, issues, waits)
+                val result = RunCheck.read(event)
+                if (issues.isEmpty() && waits.isEmpty() && result == null) null
+                else BotEvent.Problems(agent, issues, waits, result)
             }
             "agent_settled" -> BotEvent.Settled(
                 agent = agent,
@@ -326,6 +333,7 @@ internal object BotEvents {
                 model = event.text("model"),
                 chargeNanoUsd = event.number("chargeNanoUsd") ?: 0,
                 runNanoUsd = event.number("runNanoUsd") ?: 0,
+                meter = AmplifierMeter.read(event.obj("turnMeter")),
             )
             "agent_spawned" -> BotEvent.Spawned(agent, event.text("child"), event.text("name"))
             "agent_exited" -> BotEvent.Exited(agent, event.text("child"), event.text("name"))
