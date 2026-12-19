@@ -62,6 +62,7 @@ internal data class PickerMember(
     @SerialName("refused_by") val refusedBy: String = "",
 ) {
     val session get() = kind == "attached" || attached != null || name.startsWith("harness/") || provider.startsWith("harness:")
+    val taskRefused get() = refusedBy.isNotEmpty() || unavailable == "model_refused"
 }
 
 @Serializable
@@ -107,7 +108,7 @@ internal data class PickerRow(
     fun taskAllowed(settings: ModelsSettings): Boolean {
         if (settings.unreadable || settings.readRule != null || settings.teeOnly) return false
         val member = worker ?: return false
-        if (member.refusedBy.isNotEmpty() || member.unavailable == "model_refused") return false
+        if (member.taskRefused) return false
         return settings.allow?.any { it == "*" || it == "harness:*" || it == member.provider } ?: true
     }
 
@@ -126,8 +127,8 @@ internal data class PickerRow(
         return offer.id.takeIf { offer.available(now) }
     }
 
-    private companion object {
-        val OFFER_ID = Regex("[0-9a-f]{64}")
+    companion object {
+        private val OFFER_ID = Regex("[0-9a-f]{64}")
     }
 
     val signed: Boolean
@@ -159,8 +160,13 @@ internal data class PickerListing(
     }
 
     fun visible(all: Boolean) = rows.filter { row ->
-        if (row.session) all || row.worker?.attached?.closed == true || (row.disabled.isEmpty() && row.worker?.refusedBy.isNullOrEmpty())
-        else all || row.own || row.id == pick || row.enabled
+        val member = row.worker
+        when {
+            all -> true
+            !row.session -> row.own || row.id == pick || row.enabled
+            member == null || member.taskRefused -> false
+            else -> member.attached?.closed == true || (row.disabled.isEmpty() && member.unavailable.isEmpty())
+        }
     }
 
     fun row(id: String) = rows.firstOrNull { it.id == id }

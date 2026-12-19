@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.models
 
+import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.attached.HarnessOffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -37,6 +38,7 @@ class AttachedPickerTest {
     fun onlyTheVisibleCurrentPersonalOfferOpensAReviewAndNeverWrites() {
         val one = read(rawRow)
         val row = one.rows.single()
+        assertEquals(row, SidecarJson.decodeFromString(PickerRow.serializer(), rawRow))
         val host = PickerTestHost()
         val model = ModelPickerModel { it() }
         val reviews = mutableListOf<String>()
@@ -119,6 +121,14 @@ class AttachedPickerTest {
             assertEquals(listOf(refused), full.visible(true))
             assertNull(refused.taskOffer(now))
             assertFalse(refused.taskAllowed(settings))
+            val stale = refused.copy(worker = requireNotNull(refused.worker).copy(attached = offer.copy(closed = true)))
+            val staleListing = one.copy(rows = listOf(stale))
+            assertTrue(staleListing.visible(false).isEmpty())
+            assertEquals(listOf(stale), staleListing.visible(true))
+            assertFalse(stale.taskAllowed(settings))
+            assertNull(stale.taskOffer(now))
         }
+        val unknownRule = closed.copy(worker = requireNotNull(closed.worker).copy(unavailable = "model_refused"))
+        assertTrue(one.copy(rows = listOf(unknownRule)).visible(false).isEmpty())
     }
 }
