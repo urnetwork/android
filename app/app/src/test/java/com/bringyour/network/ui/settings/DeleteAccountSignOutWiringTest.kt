@@ -39,12 +39,18 @@ class DeleteAccountSignOutWiringTest {
         assertFalse(deleteAccount.contains("teamDelete("))
     }
 
+    private fun deletionSuccess(screen: String): String? {
+        val lines = screen.lines().map { it.trim() }
+        val start = lines.indices.singleOrNull { lines[it] == "deleteAccount(" } ?: return null
+        val end = lines.indices.singleOrNull { it > start && lines[it] == "{ failed ->" } ?: return null
+        if (lines[start + 1] != "{ signedOutDevice, committedNetworkId ->" || lines[end - 1] != "},") return null
+        return lines.subList(start + 1, end).joinToString("\n")
+    }
+
     @Test
     fun theDeletionSignsOutOnlyItsDevice() {
         val screen = source("ui/settings/SettingsScreen.kt")
-        val from = screen.indexOf("                                    deleteAccount(")
-        assertTrue(0 <= from)
-        val call = screen.substring(from, screen.indexOf("{ failed ->", from))
+        val call = checkNotNull(deletionSuccess(screen)) { "Expected one confirmed account deletion callback" }
         assertTrue(call, call.contains("application?.logout(signedOutDevice)"))
         assertFalse(call, call.contains("application?.logout()"))
         val proof = call.indexOf("deletedPayoutKey(keyReview.networkId, committedNetworkId)")
