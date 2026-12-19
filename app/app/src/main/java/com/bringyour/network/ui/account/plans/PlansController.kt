@@ -3,8 +3,7 @@ package com.bringyour.network.ui.account.plans
 /*
  * A6's seam (DESIGN-UI A6, DESIGN-COMPUTE §30.4 to §30.10 and §15.4, CO-54):
  * the person's own ChatGPT and Grok plans in the app's own types, so the
- * state machine and its tests load nothing of the sdk. The sdk answers none
- * yet (AN-136): Plans() is PLAN-M12-16's, in track plan-m12-15. No type here
+ * state machine and its tests load nothing of the sdk. No type here
  * can hold a login's token: the sdk keeps them, and every call to OpenAI or
  * xAI is the sdk's (§30.6, §30.7).
  */
@@ -80,6 +79,8 @@ internal data class Plan(
     // reported one (off at first, §30.10)
     val gateway: List<PlanGatewaySwitch>,
     val disclosure: PlanDisclosure,
+    val grokNotice: String? = null,
+    val signInAvailable: Boolean = true,
 )
 
 /** The plans, or none yet. */
@@ -99,6 +100,10 @@ internal sealed interface PlanSignIn {
     // Grok: a short code the person types at xAI's address, in any browser,
     // before expiresAtMillis (RFC 8628's user code, made to be shown)
     data class DeviceCode(val code: String, val address: String, val expiresAtMillis: Long) : PlanSignIn
+
+    // The returned account differs from the standing one. Each answer
+    // belongs to this pair and this sign-in alone.
+    class ChangeAccount(val standing: String, val next: String, val approve: () -> Unit) : PlanSignIn
 }
 
 /** An answer of the sdk's: done, or refused with its code and its words for a person. */
@@ -118,6 +123,7 @@ internal data class PlanSignInShown(
     val disclosureVersion: Long,
     val disclosureRevision: Long,
     val disclosureLocale: String,
+    val grokNotice: String? = null,
 )
 
 /** Told when a plan's state changes, on this device or another of the person's. */
@@ -140,7 +146,7 @@ internal interface PlansController {
      * for either unless shown names the plan's current disclosure.
      */
     fun connect(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
@@ -148,14 +154,14 @@ internal interface PlansController {
 
     /** Ends the login at the company on every device, then signs in again as connect does (§30.6's Replace). */
     fun replace(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     )
 
     /** Ends the login at the company on every device and removes it (§30.6's sign out). */
-    fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit)
+    fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit)
 
     /** Stops a sign-in still waiting for the company; its answer then says so. */
     fun cancelSignIn(provider: PlanProvider)
@@ -174,20 +180,20 @@ internal class ComingPlansController : PlansController {
     override fun plans(answer: (PlanAnswer<PlansList>) -> Unit) = answer(PlanAnswer.Done(PlansList.Coming))
 
     override fun connect(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     ) = answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
     override fun replace(
-        provider: PlanProvider,
+        plan: Plan,
         shown: PlanSignInShown,
         progress: (PlanSignIn) -> Unit,
         answer: (PlanAnswer<Unit>) -> Unit,
     ) = answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
-    override fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit) =
+    override fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit) =
         answer(PlanAnswer.Refused(PLANS_NOT_BUILT, ""))
 
     override fun cancelSignIn(provider: PlanProvider) = Unit

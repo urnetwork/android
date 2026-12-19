@@ -117,6 +117,7 @@ internal interface ComputeActions {
 internal fun ComputeBalanceScreen(
     onBack: () -> Unit,
     viewModel: ComputeViewModel = hiltViewModel(),
+    providerRows: @Composable (() -> Unit)? = null,
 ) {
     LifecycleResumeEffect(viewModel) {
         viewModel.setVisible(true)
@@ -132,13 +133,21 @@ internal fun ComputeBalanceScreen(
             model.urlOpened()
         }
     }
-    ComputeFrame(model.ui, computeActions(model), onBack)
+    ComputeFrame(model.ui, computeActions(model), onBack) {
+        if (providerRows != null) providerRows()
+        else com.bringyour.network.ui.bot.providers.ProviderCards()
+    }
 }
 
 /** T7 in its frame, the top bar with Back over the body, drawn from state alone. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ComputeFrame(ui: ComputeUi, actions: ComputeActions, onBack: () -> Unit) {
+internal fun ComputeFrame(
+    ui: ComputeUi,
+    actions: ComputeActions,
+    onBack: () -> Unit,
+    providerRows: @Composable (() -> Unit)? = null,
+) {
     Scaffold(
         containerColor = PageBackground,
         topBar = {
@@ -153,7 +162,7 @@ internal fun ComputeFrame(ui: ComputeUi, actions: ComputeActions, onBack: () -> 
             )
         },
     ) { padding ->
-        ComputeContent(ui, actions, Modifier.padding(padding))
+        ComputeContent(ui, actions, Modifier.padding(padding), providerRows)
     }
 }
 
@@ -186,7 +195,12 @@ private fun openCheckout(context: Context, url: String) {
 
 /** T7's body over ui, drawn from state alone. */
 @Composable
-internal fun ComputeContent(ui: ComputeUi, actions: ComputeActions, modifier: Modifier = Modifier) {
+internal fun ComputeContent(
+    ui: ComputeUi,
+    actions: ComputeActions,
+    modifier: Modifier = Modifier,
+    providerRows: @Composable (() -> Unit)? = null,
+) {
     val locale = LocalConfiguration.current.locales[0]
     Column(
         modifier = modifier
@@ -203,6 +217,7 @@ internal fun ComputeContent(ui: ComputeUi, actions: ComputeActions, modifier: Mo
             if (words.message.isNotBlank()) Text(words.message)
             if (!sidecarSurfaceShows(host)) return@Column
         }
+        providerRows?.invoke()
         ComputeBalanceCard(computeCardState(ui.account), onRetry = actions::retry, held = ui.account.heldAndPromo())
         val account = (ui.account as? ComputePart.Ready)?.value
         if (account != null) {

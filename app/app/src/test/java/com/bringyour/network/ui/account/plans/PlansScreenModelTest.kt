@@ -25,29 +25,29 @@ class PlansScreenModelTest {
         }
 
         override fun connect(
-            provider: PlanProvider,
+            plan: Plan,
             shown: PlanSignInShown,
             progress: (PlanSignIn) -> Unit,
             answer: (PlanAnswer<Unit>) -> Unit,
         ) {
-            calls += "connect:${provider.id}:$shown"
+            calls += "connect:${plan.provider.id}:$shown"
             progresses.addLast(progress)
             actAnswers.addLast(answer)
         }
 
         override fun replace(
-            provider: PlanProvider,
+            plan: Plan,
             shown: PlanSignInShown,
             progress: (PlanSignIn) -> Unit,
             answer: (PlanAnswer<Unit>) -> Unit,
         ) {
-            calls += "replace:${provider.id}:$shown"
+            calls += "replace:${plan.provider.id}:$shown"
             progresses.addLast(progress)
             actAnswers.addLast(answer)
         }
 
-        override fun disconnect(provider: PlanProvider, answer: (PlanAnswer<Unit>) -> Unit) {
-            calls += "disconnect:${provider.id}"
+        override fun disconnect(plan: Plan, answer: (PlanAnswer<Unit>) -> Unit) {
+            calls += "disconnect:${plan.provider.id}"
             actAnswers.addLast(answer)
         }
 
@@ -115,6 +115,35 @@ class PlansScreenModelTest {
 
     private fun shownWord(provider: PlanProvider, noticeShown: Boolean, version: Long = 1) =
         PlanSignInShown(noticeShown, "plan:${provider.id}", version, 0, "en")
+
+    @Test
+    fun theCurrentSdkNoticeMustBeReadBeforeContinuing() {
+        shown(grokNew.copy(grokNotice = "First"))
+        model.connect(PlanProvider.GROK)
+        model.noticeRead()
+        plans.told!!.onPlansChanged()
+        plans.answerPlans(PlanAnswer.Done(PlansList.Ready(listOf(grokNew.copy(grokNotice = "Second")))))
+        drain()
+        model.disclosureAccepted()
+        assertEquals(PlanStep.Notice(PlanProvider.GROK, PlanAct.CONNECT, "Second"), model.ui.step)
+        assertEquals(listOf("plans", "plans"), plans.calls)
+        model.noticeRead()
+        model.disclosureAccepted()
+        val latest = shownWord(PlanProvider.GROK, true).copy(grokNotice = "Second")
+        assertEquals("connect:grok:$latest", plans.calls.last())
+    }
+
+    @Test
+    fun theDisplayedLoginCannotBeReplacedUnderAnOpenDisconnectDialog() {
+        shown(chatgptActive)
+        model.disconnect(PlanProvider.CHATGPT)
+        plans.told!!.onPlansChanged()
+        plans.answerPlans(PlanAnswer.Done(PlansList.Ready(listOf(chatgptActive.copy(account = "Another")))))
+        drain()
+        assertNull(model.ui.step)
+        model.confirm()
+        assertEquals(listOf("plans", "plans"), plans.calls)
+    }
 
     @Test
     fun grokShowsItsNoticeBeforeAnythingElseAndSendsNothingUntilThePersonGoesOnPastBoth() {
@@ -348,9 +377,9 @@ class PlansScreenModelTest {
         val coming = ComingPlansController()
         val answers = mutableListOf<PlanAnswer<Unit>>()
         val shown = shownWord(PlanProvider.GROK, noticeShown = true)
-        coming.connect(PlanProvider.GROK, shown, progress = { error("no sign-in starts") }) { answers += it }
-        coming.replace(PlanProvider.CHATGPT, shown, progress = { error("no sign-in starts") }) { answers += it }
-        coming.disconnect(PlanProvider.CHATGPT) { answers += it }
+        coming.connect(grokNew, shown, progress = { error("no sign-in starts") }) { answers += it }
+        coming.replace(chatgptActive, shown, progress = { error("no sign-in starts") }) { answers += it }
+        coming.disconnect(chatgptActive) { answers += it }
         assertEquals(List(3) { PlanAnswer.Refused(PLANS_NOT_BUILT, "") }, answers)
     }
 
@@ -422,6 +451,7 @@ class PlansScreenModelTest {
             PlanGatewaySwitch::class.java,
             PlanDisclosure::class.java,
             PlanSignIn.DeviceCode::class.java,
+            PlanSignIn.ChangeAccount::class.java,
             PlanSignInShown::class.java,
             PlanAnswer.Done::class.java,
             PlanAnswer.Refused::class.java,

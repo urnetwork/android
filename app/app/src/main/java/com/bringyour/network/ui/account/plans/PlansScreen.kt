@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.plans
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -31,9 +32,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -64,18 +69,40 @@ import java.time.ZoneId
 /**
  * Account › Plans (A6): ChatGPT and Grok, each with Connect, or the
  * account's name, its limit and reset, the switches the person's computers
- * reported for other harnesses, Replace and Disconnect. While the sdk offers
- * no Plans() the screen is its area's coming state (AN-136).
+ * reported for other harnesses, Replace and Disconnect. Google's Connect
+ * opens T61 on the same enrollment with a separate machine directory.
  */
 @Composable
-internal fun PlansScreen(viewModel: PlansViewModel, onBack: () -> Unit) {
+internal fun PlansScreen(
+    viewModel: PlansViewModel,
+    onBack: () -> Unit,
+    managedPlans: @Composable (() -> Unit)? = null,
+    googleOnly: Boolean = false,
+) {
     val host by viewModel.hostState.collectAsState()
+    DisposableEffect(viewModel) {
+        onDispose { viewModel.clearBinding() }
+    }
     LifecycleResumeEffect(viewModel) {
         viewModel.setVisible(true)
         onPauseOrDispose { viewModel.setVisible(false) }
     }
     val model = viewModel.model
-    val ui = model.ui
+    val machines = viewModel.machines
+    var google by remember(machines) { mutableStateOf(googleOnly) }
+    if (machines != null && google && sidecarSurfaceShows(host)) {
+        val close: () -> Unit = {
+            if (googleOnly) onBack() else {
+                google = false
+                machines.reload()
+            }
+        }
+        BackHandler(onBack = close)
+        val presentation = rememberMachinePresentation(machines) { viewModel.held(machines) }
+        GooglePlansScreen(machines, presentation, close)
+        return
+    }
+    val ui = if (machines == null) PlansUi(PlansPart.Failed("")) else model.ui
     if (ui.plans == PlansPart.Coming) {
         ComingScreen(area = SidecarArea.PLANS, onBack = onBack)
         return
@@ -93,9 +120,19 @@ internal fun PlansScreen(viewModel: PlansViewModel, onBack: () -> Unit) {
             disclosureAccepted = model::disclosureAccepted,
             cancel = model::cancel,
             dismissRefusal = model::dismissRefusal,
-            retry = model::retry,
+            retry = viewModel::retry,
         ),
         onBack = onBack,
+        managedPlans = managedPlans ?: {
+            if (machines != null) {
+                GooglePlansAccountRow(machines) {
+                    if (viewModel.held(machines)) {
+                        google = true
+                        machines.reload()
+                    }
+                }
+            }
+        },
     )
 }
 
@@ -114,12 +151,13 @@ internal class PlansActions(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlansContent(
+internal fun PlansContent(
     ui: PlansUi,
     hostShows: Boolean,
     hostLine: Int,
     actions: PlansActions,
     onBack: () -> Unit,
+    managedPlans: @Composable (() -> Unit)? = null,
 ) {
     Scaffold(
         containerColor = PageBackground,
@@ -180,6 +218,9 @@ private fun PlansContent(
                             actions = actions,
                         )
                     }
+                    if (managedPlans != null && ui.step == null) {
+                        item(key = "plan:google") { managedPlans() }
+                    }
                 }
             }
         }
@@ -235,7 +276,7 @@ private fun PlanDetails(
             CircularProgressIndicator(modifier = Modifier.size(24.dp))
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (act in planActs(plan)) {
+                for (act in planButtons(plan)) {
                     val label = stringResource(planActLabel(plan, act))
                     val onClick = when (act) {
                         PlanAct.CONNECT -> { { actions.connect(plan.provider) } }
@@ -247,7 +288,7 @@ private fun PlanDetails(
                             Text(label)
                         }
                     } else {
-                        OutlinedButton(onClick = onClick, enabled = actsEnabled, modifier = Modifier.focusRing(shape = CircleShape)) {
+                        OutlinedButton(onClick = onClick, enabled = actsEnabled && plan.signInAvailable, modifier = Modifier.focusRing(shape = CircleShape)) {
                             Text(label)
                         }
                     }
@@ -280,7 +321,11 @@ private fun PlanGateway(plan: Plan) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        stringResource(R.string.plans_gateway_row, switch.harness, switch.device),
+                        stringResource(
+                            R.string.plans_gateway_row,
+                            switch.harness,
+                            switch.device.ifBlank { stringResource(R.string.bot_sessions_another_device) },
+                        ),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )
@@ -306,7 +351,7 @@ private fun PlanGateway(plan: Plan) {
 
 /** The step's dialog: a confirmation, Grok's notice, the disclosure, a sign-in waiting, or a refusal. */
 @Composable
-private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
+internal fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
     val name = planName(step.provider)
     val company = planCompany(step.provider)
     when (step) {
@@ -327,7 +372,7 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
         is PlanStep.Notice -> FoldSafeAlertDialog(
             onDismissRequest = actions.cancel,
             title = { Text(name) },
-            text = { Text(stringResource(R.string.plans_grok_notice)) },
+            text = { Text(step.text ?: stringResource(R.string.plans_grok_notice)) },
             confirmButton = { TextButton(onClick = actions.noticeRead) { Text(stringResource(R.string.continue_txt)) } },
             dismissButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
         )
@@ -350,6 +395,21 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
                 title = { Text(name) },
                 text = { Text(stringResource(R.string.plans_signing_in_browser, company)) },
                 confirmButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
+            )
+            is PlanSignIn.ChangeAccount -> FoldSafeAlertDialog(
+                onDismissRequest = actions.cancel,
+                title = { Text(stringResource(R.string.plans_replace_title, name)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(stringResource(R.string.plans_change_from, signIn.standing))
+                        Text(stringResource(R.string.plans_change_to, signIn.next))
+                        Text(stringResource(R.string.plans_disconnect_body, company))
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = signIn.approve) { Text(stringResource(R.string.plans_replace)) }
+                },
+                dismissButton = { TextButton(onClick = actions.cancel) { Text(stringResource(R.string.cancel)) } },
             )
             is PlanSignIn.DeviceCode -> FoldSafeAlertDialog(
                 onDismissRequest = {},
@@ -380,7 +440,7 @@ private fun PlanStepDialog(step: PlanStep, actions: PlansActions) {
 
 /** The disclosure, whole, in the language the signed text was given in. */
 @Composable
-private fun PlanDisclosureText(disclosure: PlanDisclosure) {
+internal fun PlanDisclosureText(disclosure: PlanDisclosure) {
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),

@@ -1188,6 +1188,9 @@ private fun SettingsScreen(
 
             if (openPendingApprovals != null) {
                 SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
+                com.bringyour.network.ui.bot.providers.ProviderSettingsRow { open ->
+                    SidecarSettingsRow(R.string.overrun_title, onClick = open)
+                }
             }
             if (openAutomaticApprovals != null) {
                 SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)

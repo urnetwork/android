@@ -134,16 +134,39 @@ class PlansPresentationTest {
     }
 
     @Test
-    fun plansOpensFromAccountInTheShellOverTheComingControllerAndNeverReachesTheSdk() {
+    fun plansOpensFromAccountInTheShellAndRequiresCurrentMemberAndRegisteredReturn() {
         val host = source("ui/MainNavHost.kt")
         val route = between(host, "composable<Route.Plans>(", "\n                composable<")
         assertTrue(between(route, "if (sidecarShell) {", "} else {").contains("PlansScreen("))
         assertTrue(route.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
-        // until the sdk offers Plans() (AN-136) the screen's controller is the coming one
         val viewModel = source("ui/account/plans/PlansViewModel.kt")
-        assertTrue(viewModel.contains("private val controller: PlansController = ComingPlansController()"))
+        for (text in listOf(
+            "memberEnrollment(sidecar)", "access.sidecar.value === sidecar", "enrollment.verifiedForRead()",
+            "enrollment.observationCurrent", "route: PlanBrowserRoute? = null", "PhonePlansController(",
+            "flow.bind(SdkGooglePlans(source))", "model.setTarget(phone)", "controller?.close()",
+        )) assertTrue(text, text in viewModel)
+        val personal = source("ui/account/plans/SdkPlans.kt")
+        for (text in listOf(
+            "sidecar.plans()", "route?.bound(sidecar) == true", "signInAvailable = available",
+            "host.present(session)", "handle.acceptGrokNotice()", "handle.replace(provider.id)",
+            "handle.setAppScheme(scheme)", "handle.connect(provider.id, \"\")",
+            "plans.cancelSignIn(provider.id)", "sidecar.ackDisclosureShown(",
+            "it.disconnect(provider.id)", "plans.addListener(",
+        )) assertTrue(text, text in personal)
+        assertFalse(".setGateway(" in personal)
+        assertFalse(".setConnectHost(" in personal)
+        val managed = source("ui/account/plans/SdkGooglePlans.kt")
+        for (text in listOf(
+            "it.machines()", "it.list()", "current.matches(machine)", "handle.addMachineListener(",
+            "handle.setupMachine(\"google\", machine.id)", "handle.connect(\"google\", machine.id)",
+            "it.sendCode(\"google\", machineId, value)", "it.disconnectMachine(\"google\", machineId)",
+            "it.setMachineSandbox(\"google\", machineId, enabled)", "subscription.close()",
+        )) assertTrue(text, text in managed)
+        val screen = source("ui/account/plans/PlansScreen.kt")
+        assertTrue("GooglePlansScreen(machines, presentation, close)" in screen)
+        assertTrue("GooglePlansAccountRow(machines)" in screen)
         assertTrue(source("ui/account/plans/PlansScreen.kt").contains("ComingScreen(area = SidecarArea.PLANS, onBack = onBack)"))
-        // nothing of A6 names an sdk type, so a JVM test loads none of its gomobile classes
+        // Keep direct SDK types out of the presentation and model.
         for (file in listOf("PlansController.kt", "PlansScreenModel.kt", "PlansPresentation.kt", "PlansViewModel.kt", "PlansScreen.kt")) {
             assertFalse(file, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source("ui/account/plans/$file")))
         }

@@ -27,7 +27,11 @@ internal fun planCompany(provider: PlanProvider): String = when (provider) {
  * Replace and Disconnect with one; only Disconnect, for a login the policy
  * turned off; nothing else.
  */
-internal fun planActs(plan: Plan): List<PlanAct> = when (plan.status) {
+internal fun planActs(plan: Plan): List<PlanAct> = planButtons(plan).filter {
+    plan.signInAvailable || it == PlanAct.DISCONNECT
+}
+
+internal fun planButtons(plan: Plan): List<PlanAct> = when (plan.status) {
     PlanStatus.NotConnected,
     PlanStatus.WaitingForCopy -> listOf(PlanAct.CONNECT)
     PlanStatus.Active,
