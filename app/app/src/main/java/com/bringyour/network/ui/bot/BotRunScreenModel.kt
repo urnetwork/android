@@ -125,6 +125,7 @@ internal data class BotRunUi(
     val planOpens: BotWorkPair? = null,
     // the session's agent, which the sessions (T9) mark current, null with no session
     val sessionAgent: String? = null,
+    val canonicalModel: String = "",
     val deadline: BotDeadlineCard? = null,
     val deadlinePending: Boolean = false,
     val deadlineError: String? = null,
@@ -1074,6 +1075,7 @@ internal class BotRunScreenModel<S : Any>(
             plan = plan?.view,
             planOpens = workSource?.pair,
             sessionAgent = agent,
+            canonicalModel = modelName,
             deadline = deadlineCard?.takeIf { it.pair.agent == agent && it.pair == workPair },
             deadlinePending = deadlinePending,
             deadlineError = deadlineError?.takeIf { agent != null },
