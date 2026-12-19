@@ -40,6 +40,22 @@ internal class ProgramTemplateUpdate private constructor(
             return false
         }
 
+        /** A fresh personal page can open a settings review. Never infer the program version. */
+        fun drafts(row: ProgramRow, page: JsonObject): TemplateUpgrade? {
+            if (row.kind != "template" || !row.trusted || row.source != null || row.schedulePaused) return null
+            if ("favorite" !in page.strings("actions") || "schedule" !in page.strings("actions")) return null
+            val origin = row.templateOrigin ?: return null
+            val value = page["template_drafts"] as? JsonObject ?: return null
+            if (value.id("program_id") != row.programId) return null
+            val entry = value.id("entry_id") ?: return null
+            val version = value.exact("version") ?: return null
+            if (versionParts(version) == null || !origin.endsWith(" $version, unchanged")) return null
+            val repository = value.exact("repository") ?: return null
+            val model = if ("draft_model" in value) value.exact("draft_model") ?: return null else null
+            if (model == "auto" || model == "none" || model?.any(Char::isWhitespace) == true) return null
+            return TemplateUpgrade(row.programId, entry, "evals", repository, version, false, true, model)
+        }
+
         fun read(row: ProgramRow, page: JsonObject): ProgramTemplateUpdate? {
             if (row.kind != "template" || "favorite" !in page.strings("actions")) return null
             val origin = row.templateOrigin ?: return null

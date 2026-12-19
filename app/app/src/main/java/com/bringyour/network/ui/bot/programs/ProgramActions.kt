@@ -51,6 +51,7 @@ internal fun ProgramRequest.start(
 internal sealed interface ProgramAnswer {
     class Detail(val page: ProgramDetail) : ProgramAnswer
     class Reviewed(val review: ProgramReview) : ProgramAnswer
+    class Pack(val archive: SkillArchive) : ProgramAnswer
     class Edited(val editor: ProgramEditor) : ProgramAnswer
     class Pending(val review: ProgramReview) : ProgramAnswer
     class Completed(val programId: String, val shareLink: String? = null) : ProgramAnswer
@@ -85,6 +86,7 @@ internal class ProgramActions(
     private val changed: () -> Unit,
     private val reload: () -> Unit,
     private val clock: () -> Long,
+    private val receive: ((SkillArchive) -> Unit)? = null,
 ) {
     private var commands: ProgramCommands? = null
     private var active = false
@@ -166,6 +168,15 @@ internal class ProgramActions(
 
     fun refresh(shown: ProgramSelection) {
         if (active && shown === selection && !shown.busy && shown.id != null) load(shown.id, ProgramAction.SHOW)
+    }
+
+    fun previewDraftSettings(shown: ProgramSelection, open: (TemplateUpgrade) -> Unit) {
+        if (!active || shown !== selection || shown === listening || shown.busy || shown.failed) return
+        if (shown.action != ProgramAction.SHOW) return
+        val page = shown.page ?: return
+        val offer = page.templateDrafts ?: return
+        if (!page.owner || shown.id != page.row.programId || offer.programId != shown.id) return
+        open(offer)
     }
 
     fun previewTemplate(shown: ProgramSelection, open: OpenTemplateUpdate) {
@@ -335,6 +346,14 @@ internal class ProgramActions(
                     is ProgramAnswer.Edited -> {
                         if (result.editor.accepted) reload()
                         replace(shown.copy(editor = result.editor, failed = false))
+                    }
+                    is ProgramAnswer.Pack -> {
+                        if (receive == null || !active || request.action != ProgramAction.IMPORT || request.review != null) {
+                            replace(shown.copy(failed = true))
+                        } else {
+                            replace(null)
+                            receive(result.archive)
+                        }
                     }
                     is ProgramAnswer.Reviewed -> replace(shown.copy(review = result.review, failed = false))
                     is ProgramAnswer.Pending -> replace(shown.copy(review = result.review, pending = true, failed = false))

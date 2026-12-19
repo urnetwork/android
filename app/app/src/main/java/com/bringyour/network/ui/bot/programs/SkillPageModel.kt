@@ -14,6 +14,11 @@ internal interface SkillController {
 internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
     var page by mutableStateOf<SkillPage?>(null)
         private set
+    var imports by mutableStateOf<List<SkillPage.Detail>>(emptyList())
+        private set
+    var reach by mutableStateOf("")
+        private set
+    private var refresh: Request? = null
     private var controller: SkillController? = null
     private var session: SkillSession? = null
     private class Request {
@@ -24,11 +29,33 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
     fun bind(owner: SkillController?) {
         if (controller !== owner) {
             close()
+            refresh?.cancelled = true
+            refresh = null
+            imports = emptyList()
             controller = owner
         }
     }
 
-    fun open(link: String? = null) {
+    /** Keep warnings on transient read errors, never across enrollment changes. */
+    fun refreshImports() {
+        val owner = controller ?: return
+        refresh?.cancelled = true
+        val token = Request()
+        refresh = token
+        owner.onSkillWorker {
+            if (token.cancelled) return@onSkillWorker
+            val rows = runCatching { owner.openSkillSession().use { it.installed() } }.getOrNull()
+            post {
+                if (refresh === token && controller === owner) {
+                    refresh = null
+                    if (rows != null) imports = rows
+                }
+            }
+        }
+    }
+
+    fun open(link: String? = null, installed: SkillPage.Detail? = null, archive: SkillArchive? = null) {
+        if (installed != null && imports.none { it === installed }) return
         val owner = controller ?: return
         if (page != null) return
         val token = Request()
@@ -41,8 +68,14 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
                 val live = owner.openSkillSession()
                 opened = live
                 check(!token.cancelled)
-                val gallery = live.gallery()
-                if (link == null) gallery else live.link(gallery, link)
+                when {
+                    archive != null -> live.receive(archive.preview, archive.digest)
+                    installed != null -> live.detail(checkNotNull(installed.state.reference))
+                    else -> {
+                        val gallery = live.gallery()
+                        if (link == null) gallery else live.link(gallery, link)
+                    }
+                }
             } catch (_: Exception) {
                 opened?.close()
                 opened = null
@@ -53,6 +86,7 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
                     opened?.close()
                 } else {
                     session = opened
+                    reach = opened?.reach.orEmpty()
                     request = null
                     page = shown
                 }
@@ -78,7 +112,9 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
             post {
                 if (!token.cancelled && request === token && session === current && controller === owner) {
                     request = null
+                    reach = current.reach
                     page = result
+                    if (result is SkillPage.Done || result is SkillPage.Result) refreshImports()
                 }
             }
         }
@@ -87,7 +123,7 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
     fun back() {
         when (val current = page) {
             is SkillPage.Compare -> act(current) { backToChanges(current) }
-            is SkillPage.Review, is SkillPage.Link, is SkillPage.Detail, is SkillPage.Notices,
+            is SkillPage.Raise, is SkillPage.Edit, is SkillPage.Control, is SkillPage.Review, is SkillPage.Link, is SkillPage.Detail, is SkillPage.Notices,
             is SkillPage.Removal, is SkillPage.Keep, is SkillPage.Changes -> {
                 close()
                 open()
@@ -100,6 +136,7 @@ internal class SkillPageModel(private val post: (() -> Unit) -> Unit) {
         request?.cancelled = true
         session?.close()
         session = null
+        reach = ""
         request = null
         page = null
     }

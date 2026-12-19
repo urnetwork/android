@@ -24,6 +24,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.components.tabletReadableColumn
+import java.math.BigDecimal
+import java.text.NumberFormat
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Currency
+import java.util.Locale
+import java.util.TimeZone
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
@@ -51,6 +59,15 @@ internal fun SkillScreen(
     talk: ((String) -> Unit)? = null,
 ) {
     BackHandler(onBack = owner::back)
+    if (page is SkillPage.Talk) {
+        LaunchedEffect(page) {
+            if (owner.page === page) {
+                owner.close()
+                talk?.invoke(page.agent)
+            }
+        }
+        return
+    }
     val locale = LocalConfiguration.current.locales[0]
     val wide = LocalConfiguration.current.screenWidthDp >= 720
     var query by remember(page) { mutableStateOf("") }
@@ -69,12 +86,59 @@ internal fun SkillScreen(
                 is SkillPage.Changes, is SkillPage.Compare -> R.string.update
                 is SkillPage.Removal -> R.string.remove
                 is SkillPage.Keep -> R.string.skills_keep
+                is SkillPage.Edit -> R.string.change
+                is SkillPage.Raise, is SkillPage.Raised -> R.string.skills_limit
+                is SkillPage.Control -> page.effect.title()
                 is SkillPage.Detail, is SkillPage.Review, is SkillPage.Result -> R.string.skills_import
                 else -> R.string.skills_featured
             }
             Text(stringResource(header), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
         }
         when (page) {
+            is SkillPage.Talk -> Unit
+            is SkillPage.Edit -> item { SkillSettings(page, owner) }
+            is SkillPage.Raise -> item {
+                Text(botSanitize(checkNotNull(page.detail.state.reference).name))
+                Text(skillMonth(page.budget.period, locale))
+                Text(preciseUsd(page.budget.limit, locale) + " → " + preciseUsd(page.amount, locale))
+                Button(onClick = { owner.act(page) { raise(page) } }, modifier = Modifier.testTag("skill-month-send")) {
+                    Text(stringResource(R.string.send))
+                }
+                TextButton(onClick = owner::back) { Text(stringResource(R.string.cancel)) }
+            }
+            is SkillPage.Raised -> item {
+                Text(stringResource(if (page.pending) R.string.team_people_pending else R.string.done))
+                Text(skillMonth(page.current.period, locale) + " · " + preciseUsd(page.current.limit, locale))
+            }
+            is SkillPage.Control -> {
+                val current = checkNotNull(page.detail.state.reference)
+                item {
+                    Text(botSanitize(current.name + " · " + current.enclave))
+                    Text(botSanitize(current.values.commit), fontFamily = FontFamily.Monospace)
+                    SkillValuesView(current, null)
+                    page.detail.state.live?.price?.let { Text(computeBalanceMoney(it, locale) + " · " + stringResource(R.string.skills_hour)) }
+                    if (page.effect.action == "stop") Text(stringResource(R.string.skills_snapshot))
+                    if (page.effect.action == "retry") Text(stringResource(R.string.skills_retry))
+                }
+                page.effect.pull?.let { proposal ->
+                    item {
+                        Text(proposal.repository)
+                        Text(proposal.branch + " → " + proposal.target)
+                        Text(proposal.base + " → " + proposal.head, fontFamily = FontFamily.Monospace)
+                        Text(proposal.title, style = MaterialTheme.typography.titleMedium)
+                        Text(proposal.body)
+                    }
+                    items(proposal.commits) { Text(it, fontFamily = FontFamily.Monospace) }
+                    items(proposal.messages) { Text(it) }
+                    items(proposal.files) { Text(it, fontFamily = FontFamily.Monospace) }
+                }
+                item {
+                    Button(onClick = { owner.act(page) { confirm(page) } }, modifier = Modifier.testTag("skill-control-confirm")) {
+                        Text(stringResource(page.effect.title()))
+                    }
+                    TextButton(onClick = owner::back) { Text(stringResource(R.string.cancel)) }
+                }
+            }
             SkillPage.Busy -> item { CircularProgressIndicator() }
             SkillPage.Failed -> item {
                 Text(stringResource(R.string.programs_failed))
@@ -121,6 +185,7 @@ internal fun SkillScreen(
                 }
                 items(page.installed) { state ->
                     val ref = checkNotNull(state.reference)
+                    owner.imports.singleOrNull { it.state.reference?.wire == ref.wire }?.warning?.let { WarningText(it) }
                     TextButton(onClick = { owner.act(page) { detail(page, state) } }) {
                         Text(botSanitize(ref.name + " · " + state.phase))
                     }
@@ -167,7 +232,13 @@ internal fun SkillScreen(
                         if (folder.notice.isNotBlank()) Text(botSanitize(folder.notice))
                     }
                 }
-                item { SkillValuesView(review.reference, review.offer) }
+                item {
+                    if (page.original != null) Text(stringResource(R.string.skills_copy))
+                    page.archive?.let { Text(it, fontFamily = FontFamily.Monospace) }
+                    Text(botSanitize(owner.reach))
+                    SkillValuesView(review.reference, review.offer)
+                    if (page.archive == null) ChangeButton(page, owner)
+                }
                 items(review.notices.orEmpty()) { Text(botSanitize(it)) }
                 items(review.reasons.orEmpty().toList()) { (host, reason) -> Text(botSanitize(host + " · " + reason)) }
                 items(review.items.orEmpty()) { choice ->
@@ -177,7 +248,7 @@ internal fun SkillScreen(
                             Text(botSanitize(choice.path), fontFamily = FontFamily.Monospace)
                             if (choice.reason.isNotEmpty()) Text(botSanitize(choice.reason))
                         }
-                        Switch(checked = choice.enabled, enabled = !choice.blocked && page.card == null, onCheckedChange = { enable ->
+                        Switch(checked = choice.enabled, enabled = !choice.blocked && page.card == null && page.archive == null, onCheckedChange = { enable ->
                             val choices = review.items.orEmpty().filterNot { it.blocked }.associate {
                                 it.path to JsonPrimitive(when {
                                     it.path == choice.path -> enable
@@ -199,22 +270,51 @@ internal fun SkillScreen(
             }
             is SkillPage.Detail -> {
                 val ref = checkNotNull(page.state.reference)
+                val live = page.state.live
                 item {
-                    Text(botSanitize(page.state.phase))
-                    Text(computeBalanceMoney(page.state.spent, locale))
-                    SkillValuesView(ref, null)
-                    if (talk != null && page.state.phase in setOf("ready", "stopped")) {
-                        Button(onClick = { talk(ref.name) }) { Text(stringResource(R.string.skills_talk)) }
+                    Text(botSanitize(ref.name + " · " + page.state.phase))
+                    page.warning?.let { WarningText(it) }
+                    live?.step?.let { Text(botSanitize(it)) }
+                    live?.log?.let { Text(botSanitize(it), fontFamily = FontFamily.Monospace) }
+                    if (talk != null && live?.talk == true) {
+                        Button(onClick = { owner.act(page) { this.talk(page) } }, modifier = Modifier.testTag("skill-talk")) {
+                            Text(stringResource(R.string.skills_talk))
+                        }
                     }
-                }
-                page.warning?.withdrawal?.let { warning ->
-                    item {
-                        Text(botSanitize(warning.date + " · " + warning.reason), color = MaterialTheme.colorScheme.error)
-                        Text(botSanitize(warning.advice))
+                    live?.commands?.forEach { (key, value) -> Text(botSanitize(key + " · " + value)) }
+                    live?.price?.let { Text(computeBalanceMoney(it, locale) + " · " + stringResource(R.string.skills_hour)) }
+                    val budget = live?.budget
+                    val limit = budget?.limit ?: ref.values.budget
+                    Text(stringResource(R.string.skills_spent) + " · " + computeBalanceMoney(page.state.spent, locale) +
+                        " / " + computeBalanceMoney(limit, locale))
+                    if (budget != null) {
+                        Text(skillMonth(budget.period, locale))
+                        if (budget.canRequest) {
+                            var usd by remember(page) { mutableStateOf("") }
+                            OutlinedTextField(usd, onValueChange = { usd = it }, singleLine = true,
+                                label = { Text(stringResource(R.string.programs_month_budget)) })
+                            val amount = skillUsd(usd)
+                            Button(enabled = amount != null && amount > limit, onClick = {
+                                if (amount != null) owner.act(page) { reviewLimit(page, amount) }
+                            }) { Text(stringResource(R.string.migration_bar_review)) }
+                        }
+                    }
+                    Text(botSanitize(owner.reach))
+                    SkillValuesView(ref, null, limit)
+                    if (page.warning != null) {
                         TextButton(onClick = { owner.act(page) { reviewKeep(page) } }) { Text(stringResource(R.string.skills_keep)) }
                     }
                 }
+                items(live?.actions.orEmpty()) { action ->
+                    action.branch?.let { Text(botSanitize(it)) }
+                    action.pull?.let { Text(it.title) }
+                    TextButton(onClick = { owner.act(page) { propose(page, action) } },
+                        modifier = Modifier.testTag("skill-propose-" + action.action)) {
+                        Text(stringResource(action.title()))
+                    }
+                }
                 item {
+                    ChangeButton(page, owner)
                     TextButton(onClick = { owner.act(page) { changes(page) } }) { Text(stringResource(R.string.update)) }
                     TextButton(onClick = { owner.act(page) { removal(page) } }) { Text(stringResource(R.string.remove)) }
                 }
@@ -225,6 +325,16 @@ internal fun SkillScreen(
                     SkillValuesView(update.before, null)
                     HorizontalDivider()
                     SkillValuesView(update.after.reference, update.after.offer)
+                }
+                items(update.after.notices.orEmpty()) { Text(botSanitize(it)) }
+                items(update.after.reasons.orEmpty().toList()) { (host, reason) -> Text(botSanitize(host + " · " + reason)) }
+                items(update.after.items.orEmpty()) { choice ->
+                    val before = choice.path in update.before.values.on
+                    val previous = if (before) R.string.on else R.string.off
+                    val next = if (choice.enabled) R.string.on else R.string.off
+                    Text(botSanitize(choice.kind + " · " + choice.path))
+                    Text(stringResource(previous) + " → " + stringResource(next))
+                    if (choice.reason.isNotEmpty()) Text(botSanitize(choice.reason))
                 }
                 items(update.commits.orEmpty()) { commit ->
                     Text(botSanitize(commit.commit + " · " + commit.date + " · " + commit.author))
@@ -295,7 +405,7 @@ private fun SkillTile(card: SkillCard, page: SkillPage.Gallery, owner: SkillPage
 }
 
 @Composable
-private fun SkillValuesView(reference: SkillReference, offer: SkillOffer?) {
+private fun SkillValuesView(reference: SkillReference, offer: SkillOffer?, limit: Long = reference.values.budget) {
     val v = reference.values
     val locale = LocalConfiguration.current.locales[0]
     Text(botSanitize(reference.name), style = MaterialTheme.typography.titleMedium)
@@ -303,12 +413,72 @@ private fun SkillValuesView(reference: SkillReference, offer: SkillOffer?) {
     Text(botSanitize(v.commit), fontFamily = FontFamily.Monospace)
     Text(botSanitize(v.formats.joinToString()))
     Text(botSanitize(v.harness + " · " + v.model + " · " + v.size))
+    if (v.harness == "claude" && !v.model.startsWith("anthropic/")) {
+        Text(stringResource(R.string.skills_claude))
+    }
     if (offer != null) {
         Text(botSanitize(offer.provider + " · " + offer.label))
         Text(computeBalanceMoney(offer.price, locale) + " · " + stringResource(R.string.skills_hour))
+        Text(stringResource(R.string.models_price, preciseUsd(offer.rate.input, locale), preciseUsd(offer.rate.output, locale)))
+        Text(stringResource(R.string.skills_cached) + " · " + preciseUsd(offer.rate.cached, locale))
     }
-    Text(stringResource(R.string.skills_limit) + " · " + computeBalanceMoney(v.budget, locale))
-    Text(botSanitize(v.repo + " · " + v.egress + " · " + v.runtimeHosts.joinToString()))
+    Text(stringResource(R.string.skills_limit) + " · " + computeBalanceMoney(limit, locale))
+    Text(stringResource(R.string.skills_idle) + " · " + v.idleMinutes)
+    Text(stringResource(R.string.programs_repository) + " · " + botSanitize(v.repo))
+    Text(stringResource(R.string.network) + " · " + botSanitize(v.egress))
+    v.runtimeHosts.forEach { Text(stringResource(R.string.skills_runtime) + " · " + botSanitize(it)) }
+    v.setupHosts.forEach { Text(stringResource(R.string.skills_setup) + " · " + botSanitize(it)) }
+    v.on.forEach { Text(stringResource(R.string.on) + " · " + botSanitize(it)) }
+    v.off.forEach { Text(stringResource(R.string.off) + " · " + botSanitize(it)) }
     v.env.forEach { Text(botSanitize(it.name + "=" + it.value), fontFamily = FontFamily.Monospace) }
     v.licences.forEach { Text(stringResource(R.string.skills_licence) + " · " + botSanitize(it.path + " · " + it.spdx)) }
+}
+
+internal fun skillMonth(period: String, locale: Locale): String {
+    val whenBilled = YearMonth.parse(period).format(DateTimeFormatter.ofPattern("LLLL uuuu", locale))
+    val zone = TimeZone.getTimeZone("UTC").getDisplayName(false, TimeZone.SHORT, locale)
+    return whenBilled + " · " + zone
+}
+
+/** The person approves an exact amount, including charges below a cent. */
+internal fun preciseUsd(amount: Long, locale: Locale): String =
+    NumberFormat.getCurrencyInstance(locale).apply {
+        currency = Currency.getInstance("USD")
+        minimumFractionDigits = 2
+        maximumFractionDigits = 9
+    }.format(BigDecimal.valueOf(amount, 9))
+
+private fun SkillEffect.title(): Int = when (action) {
+    "stop" -> R.string.bot_run_stop
+    "retry" -> R.string.retry
+    "pull" -> R.string.skills_pull
+    else -> error("Unsupported import action")
+}
+
+@Composable
+private fun ChangeButton(page: SkillPage, owner: SkillPageModel) {
+    TextButton(onClick = { owner.act(page) { change(page) } }, modifier = Modifier.testTag("skill-change")) {
+        Text(stringResource(R.string.change))
+    }
+}
+
+@Composable
+private fun WarningText(warning: SkillWarning) {
+    val item = warning.withdrawal
+    Text(stringResource(R.string.skills_withdrawn) + " · " + botSanitize(item.name), color = MaterialTheme.colorScheme.error)
+    Text(botSanitize(item.date + " · " + item.reason), color = MaterialTheme.colorScheme.error)
+    Text(botSanitize(item.advice))
+}
+
+/** T2 and T13 show only rows re-read under this controller. A tap verifies the exact installation again. */
+@Composable
+internal fun InstalledSkills(owner: SkillPageModel) {
+    for (detail in owner.imports) {
+        Column {
+            detail.warning?.let { WarningText(it) }
+            TextButton(onClick = { owner.open(installed = detail) }, modifier = Modifier.testTag("skill-installed")) {
+                Text(botSanitize(checkNotNull(detail.state.reference).name + " · " + detail.state.phase))
+            }
+        }
+    }
 }

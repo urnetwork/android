@@ -127,6 +127,9 @@ internal fun ProgramDetailScreen(
     pickFile: (ProgramSelection) -> Unit,
     openProblem: ((programId: String, threadId: String) -> Unit)?,
     openTemplateUpdate: OpenTemplateUpdate? = null,
+    openTemplateChecks: ((String) -> Unit)? = null,
+    openTemplateReport: ((String) -> Unit)? = null,
+    openTemplateDrafts: ((TemplateUpgrade) -> Unit)? = null,
 ) {
     key(selection.id, selection.action, selection.review, selection.editor) {
         Column(
@@ -148,7 +151,10 @@ internal fun ProgramDetailScreen(
             } else if (page != null) {
                 val row = (list as? ProgramsPart.Ready)?.sections?.asSequence()?.flatMap { it.rows }
                     ?.firstOrNull { it.row.programId == page.row.programId }
-                ProgramPageContent(page, selection, programs, row, zone, onRun, onAgent, openProblem, openTemplateUpdate)
+                ProgramPageContent(
+                    page, selection, programs, row, zone, onRun, onAgent, openProblem, openTemplateUpdate,
+                    openTemplateChecks, openTemplateReport, openTemplateDrafts,
+                )
             }
         }
     }
@@ -165,6 +171,9 @@ private fun ProgramPageContent(
     onAgent: (String) -> Unit,
     openProblem: ((programId: String, threadId: String) -> Unit)?,
     openTemplateUpdate: OpenTemplateUpdate?,
+    openTemplateChecks: ((String) -> Unit)?,
+    openTemplateReport: ((String) -> Unit)?,
+    openTemplateDrafts: ((TemplateUpgrade) -> Unit)?,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val now = System.currentTimeMillis()
@@ -215,6 +224,30 @@ private fun ProgramPageContent(
         Text(stringResource(if (edge.launches) R.string.programs_launches else R.string.programs_messages, edge.from, edge.to))
     }
     ProgramSource(row)
+    if (row.templateOrigin == page.row.templateOrigin && row.trusted == page.row.trusted) {
+        if ("template_checks" in page.actions && openTemplateChecks != null) {
+            TextButton(
+                onClick = { openTemplateChecks(programId) },
+                modifier = Modifier.testTag("program_template_checks"),
+            ) { Text(stringResource(R.string.templates_checks)) }
+        }
+        if ("template_report" in page.actions && openTemplateReport != null) {
+            TextButton(
+                onClick = { openTemplateReport(programId) },
+                modifier = Modifier.testTag("program_template_report"),
+            ) { Text(stringResource(R.string.templates_evaluation)) }
+        }
+    }
+    val drafts = page.templateDrafts
+    if (drafts != null && page.owner && row.trusted && !row.schedulePaused && row.templateOrigin == page.row.templateOrigin) {
+        TextButton(
+            enabled = openTemplateDrafts != null,
+            onClick = { openTemplateDrafts?.let { programs.previewDraftSettings(selection, it) } },
+            modifier = Modifier.testTag("program_template_drafts"),
+        ) {
+            Text(stringResource(R.string.templates_drafts) + " · " + (drafts.priorDraftModel ?: stringResource(R.string.off)))
+        }
+    }
     ProgramDeliverySwitch(programs, selection)
     val update = page.templateUpdate
     if (update != null && row.templateOrigin == page.row.templateOrigin && row.trusted == page.row.trusted) {

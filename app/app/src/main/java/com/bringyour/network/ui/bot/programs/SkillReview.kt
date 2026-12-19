@@ -4,9 +4,12 @@ import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.botSanitize
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 
 /** Cards are release data. No card, URL or archive is a command. */
@@ -49,6 +52,15 @@ internal class SkillOffer(
     val provider: String,
     val label: String,
     @SerialName("price_per_hour") val price: Long,
+    @SerialName("model_price") val rate: SkillModelPrice,
+)
+
+@Serializable
+internal class SkillModelPrice(
+    val model: String,
+    @SerialName("input_nano_usd_per_million") val input: Long,
+    @SerialName("output_nano_usd_per_million") val output: Long,
+    @SerialName("cached_input_nano_usd_per_million") val cached: Long,
 )
 
 @Serializable
@@ -60,6 +72,15 @@ internal class SkillReference(
     val snapshot: String = "",
     val removed: Boolean = false,
 ) {
+    // Pin the original JSON including future review fields and integers too large for a Double.
+    @Transient internal var wire: JsonObject? = null
+        private set
+
+    internal fun bind(raw: JsonObject) {
+        check(wire == null)
+        wire = raw
+    }
+
     override fun toString() = "SkillReference"
 }
 
@@ -127,6 +148,7 @@ internal class SkillProgress(
     val phase: String,
     @SerialName("month_spent_nano_usd") val spent: Long,
     val reference: SkillReference? = null,
+    val live: SkillLive? = null,
 ) {
     override fun toString() = "SkillProgress"
 }
@@ -175,8 +197,12 @@ internal class SkillWithdrawal(
 @Serializable
 internal class SkillRemoval(val name: String, val commit: String, val enclave: String, val digest: String)
 
+internal class SkillArchive(val preview: SkillPreview, val digest: String)
+
 /** Preserve the complete native reference, including values unknown to this app. */
 internal class SkillPreview(val data: SkillReview, private val wire: JsonObject) {
+    val reference: JsonObject get() = wire.getValue("reference").jsonObject
+
     fun confirmation(): String = buildJsonObject {
         put("reference", wire.getValue("reference"))
         put("offer", wire.getValue("offer"))
@@ -228,7 +254,10 @@ internal object SkillReplies {
         checkReference(data.reference, false)
         identity(data.offer.provider)
         identity(data.offer.label)
+        val rate = data.offer.rate
+        require(rate.model == data.reference.values.model && rate.input > 0 && rate.output > 0 && rate.cached in 0..rate.input)
         require(data.offer.price > 0 && data.items.orEmpty().none { it.enabled && it.blocked })
+        require(data.items.orEmpty().map { it.path }.distinct().size == data.items.orEmpty().size)
     }
 
     fun preview(json: String, card: SkillCard?): SkillPreview {
@@ -236,6 +265,7 @@ internal object SkillReplies {
         val data = SidecarJson.decodeFromJsonElement<SkillReview>(wire)
         review(data)
         val ref = data.reference
+        ref.bind(wire.getValue("reference").jsonObject)
         val v = ref.values
         require(v.previous.isEmpty())
         if (card == null) {
@@ -251,23 +281,48 @@ internal object SkillReplies {
         return SkillPreview(data, wire)
     }
 
-    fun progress(json: String): SkillProgress = SidecarJson.decodeFromString<SkillProgress>(json).also {
-        require(it.spent >= 0 && it.phase.isNotBlank())
-        if (it.phase == "ready") checkReference(checkNotNull(it.reference), true)
+    /** T17 pack archives have no generic import token or Trust path. */
+    fun archive(json: String): SkillArchive? {
+        val raw = SidecarJson.parseToJsonElement(json).jsonObject
+        if (raw["file_kind"] != JsonPrimitive("import")) {
+            require("reference" !in raw && "offer" !in raw)
+            return null
+        }
+        require(raw.keys.all { it in setOf(
+            "file_kind", "review_id", "trusted", "name", "sha256", "reference", "offer", "items", "notices", "setup_host_reasons",
+        ) })
+        require(raw["review_id"] == JsonPrimitive("") && raw["trusted"] == JsonPrimitive(false))
+        val digest = (raw.getValue("sha256") as JsonPrimitive).also { require(it.isString) }.content
+        verifiedDigest(digest)
+        val checked = preview(json, null)
+        require(raw["name"] == JsonPrimitive(checked.data.reference.name))
+        return SkillArchive(checked, digest)
+    }
+
+    fun progress(json: String): SkillProgress = progress(SidecarJson.parseToJsonElement(json).jsonObject, false)
+
+    private fun progress(raw: JsonObject, installed: Boolean): SkillProgress {
+        val state = SidecarJson.decodeFromJsonElement<SkillProgress>(raw)
+        require(state.spent >= 0)
+        identity(state.phase)
+        if (installed || state.phase == "ready" || state.live != null) checkReference(checkNotNull(state.reference), true)
+        state.reference?.bind(raw.getValue("reference").jsonObject)
+        state.live?.verify(state.phase, state.spent)
+        return state
     }
 
     fun installed(json: String): List<SkillProgress> {
-        val rows = SidecarJson.decodeFromString<List<SkillProgress>?>(json).orEmpty()
+        if (json.trim() == "null") return emptyList()
+        val rows = SidecarJson.parseToJsonElement(json).jsonArray.map { progress(it.jsonObject, true) }
         require(rows.distinctBy { it.reference?.name }.size == rows.size)
-        rows.forEach {
-            checkReference(checkNotNull(it.reference), true)
-            require(it.spent >= 0 && it.phase.isNotBlank())
-        }
         return rows
     }
 
     fun update(json: String, current: SkillReference, path: String? = null): SkillUpdate {
-        val data = SidecarJson.decodeFromString<SkillUpdate>(json)
+        val raw = SidecarJson.parseToJsonElement(json).jsonObject
+        val data = SidecarJson.decodeFromJsonElement<SkillUpdate>(raw)
+        data.before.bind(raw.getValue("before").jsonObject)
+        data.after.reference.bind(raw.getValue("after").jsonObject.getValue("reference").jsonObject)
         checkReference(data.before, true)
         review(data.after)
         val next = data.after.reference
@@ -280,6 +335,8 @@ internal object SkillReplies {
     }
 
     fun same(a: SkillReference, b: SkillReference): Boolean =
-        a.name == b.name && a.enclave == b.enclave && a.snapshot == b.snapshot &&
-            a.values.source == b.values.source && a.values.commit == b.values.commit && a.values.tree == b.values.tree
+        a.wire != null && a.wire == b.wire
+
+    fun matchesReceipt(shown: SkillReference, actual: SkillReference): Boolean =
+        shown.wire != null && shown.wire == actual.wire?.filterKeys { it != "enclave" && it != "snapshot" }
 }

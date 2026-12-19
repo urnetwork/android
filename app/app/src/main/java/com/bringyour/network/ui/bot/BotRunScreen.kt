@@ -84,6 +84,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.programs.PersonalGalleryPage
+import com.bringyour.network.ui.bot.programs.PersonalGallery
 import com.bringyour.network.ui.bot.models.ModelTask
 import com.bringyour.network.ui.bot.models.title
 import com.bringyour.network.ui.bot.attached.AttachedSessions
@@ -161,6 +163,28 @@ fun BotRunScreen(
         )
         return
     }
+    val gallery = remember(viewModel) { mutableStateOf<PersonalGallery?>(null) }
+    val shown = gallery.value
+    if (shown != null) {
+        PersonalGalleryPage(shown, onBack = { gallery.value = null }, onTalk = { agent ->
+            gallery.value = null
+            viewModel.selectSession(agent)
+        })
+        return
+    }
+    val composer = remember(viewModel) {
+        object : BotRunActions by viewModel.actions {
+            override fun send() {
+                val target = when (viewModel.draft.trim()) {
+                    "/skills" -> PersonalGallery.Skills
+                    "/templates" -> PersonalGallery.Templates
+                    else -> return viewModel.actions.send()
+                }
+                viewModel.actions.editDraft("")
+                gallery.value = target
+            }
+        }
+    }
     RunPrivacy(
         run = viewModel.ui.planOpens?.run,
         revision = viewModel.ui.terminal.entries.lastOrNull()?.key,
@@ -172,7 +196,7 @@ fun BotRunScreen(
             work = viewModel.work,
             draft = viewModel.draft,
             settings = viewModel.settings,
-            actions = viewModel.actions,
+            actions = composer,
             // a search result's link opens only when the person taps it, in their browser
             openLink = { url ->
                 val uri = Uri.parse(url)

@@ -5,9 +5,12 @@ import com.bringyour.network.ui.settings.disclosures.PersonalDisclosure
 import com.bringyour.network.ui.settings.disclosures.PersonalDisclosureReceipt
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
-/** Mobile operations on the current enrollment. Only the four acts below can write an import. */
+/** Mobile operations on the current enrollment. Opening Talk never supplies a message. */
 internal interface SkillGateway {
     fun featured(): String
     fun installed(name: String): String
@@ -19,6 +22,9 @@ internal interface SkillGateway {
     fun remove(request: String)
     fun warning(name: String): String
     fun keep(request: String)
+    fun talk(request: String): String
+    fun raise(request: String): String
+    fun control(request: String): String
     fun disclosures(): PersonalDisclosureReceipt
 }
 
@@ -34,7 +40,14 @@ internal sealed interface SkillPage {
         val card: SkillCard?,
         val preview: SkillPreview,
         val settings: JsonObject,
+        val original: SkillReference? = null,
+        val archive: String? = null,
     ) : SkillPage
+    class Edit(val shown: SkillReference, val source: String, val original: SkillReference?, val settings: JsonObject) : SkillPage
+    class Control(val detail: Detail, val effect: SkillEffect) : SkillPage
+    class Talk(val agent: String) : SkillPage
+    class Raise(val detail: Detail, val budget: SkillBudget, val amount: Long) : SkillPage
+    class Raised(val current: SkillBudget, val pending: Boolean) : SkillPage
     class Detail(val state: SkillProgress, val warning: SkillWarning?) : SkillPage
     class Changes(val update: SkillUpdate) : SkillPage
     class Compare(val changes: Changes, val file: SkillComparison) : SkillPage
@@ -55,6 +68,8 @@ internal class SkillSession(
 ) : AutoCloseable {
     @Volatile private var closed = false
     private var current: SkillPage? = null
+    var reach: String = ""
+        private set
 
     private fun active(): Boolean = !closed && verified() && !closed
     private fun live() = check(active())
@@ -88,23 +103,93 @@ internal class SkillSession(
     /** The reference comes back from the native detector. The only editable values are options. */
     fun detect(page: SkillPage, source: String, card: SkillCard?, settings: JsonObject = JsonObject(emptyMap())): SkillPage {
         take(page)
+        val original = (page as? SkillPage.Review)?.original
         when (page) {
             is SkillPage.Gallery -> {
                 require(card != null && card.skill.name == source && page.cards.any { it === card })
                 require(page.installed.none { it.reference?.name == source })
             }
             is SkillPage.Link -> require(card == null)
-            is SkillPage.Review -> require(page.card === card && page.source == source)
+            is SkillPage.Review -> require(page.card === card && page.source == source && page.archive == null)
             else -> error("Review no longer available")
         }
+        return review(source, card, settings, original, (page as? SkillPage.Review)?.preview?.data?.reference)
+    }
+
+    fun receive(archive: SkillPreview, digest: String): SkillPage {
+        live()
+        require(archive.data.reference.values.featured == null && current == null)
+        SkillReplies.verifiedDigest(digest)
+        return withNotices(SkillPage.Review(archive.data.reference.values.source, null, archive, JsonObject(emptyMap()), archive = digest))
+    }
+
+    fun change(page: SkillPage): SkillPage.Edit {
+        take(page)
+        val empty = JsonObject(emptyMap())
+        val edit = when (page) {
+            is SkillPage.Review -> {
+                require(page.archive == null)
+                val shown = page.preview.data.reference
+                if (page.card != null) SkillPage.Edit(shown, shown.name, shown, empty)
+                else SkillPage.Edit(shown, page.source, page.original, page.settings)
+            }
+            is SkillPage.Detail -> {
+                val shown = checkNotNull(page.state.reference)
+                requireCurrent(shown)
+                SkillPage.Edit(shown, shown.name, shown, empty)
+            }
+            else -> error("No editable import")
+        }
+        return show(edit)
+    }
+
+    fun revise(page: SkillPage.Edit, settings: JsonObject): SkillPage {
+        take(page)
+        return review(page.source, null, settings, page.original, page.shown)
+    }
+
+    private fun review(
+        source: String,
+        card: SkillCard?,
+        settings: JsonObject,
+        original: SkillReference?,
+        prior: SkillReference?,
+    ): SkillPage {
         SkillReplies.identity(source)
         require(source.length <= 4096 && (card == null || settings.isEmpty()))
+        if (original != null) {
+            val name = settings.getValue("name").jsonPrimitive.content
+            require(source == original.name && name != original.name && validSkillName(name))
+            if (original.enclave.isNotEmpty()) requireCurrent(original)
+        }
         val request = buildJsonObject {
             put("input", source)
+            if (original != null) put("copy", checkNotNull(original.wire))
             if (settings.isNotEmpty()) put("options", settings)
         }
+        live()
         val preview = SkillReplies.preview(gateway.detect(request.toString()), card)
-        return withNotices(SkillPage.Review(source, card, preview, settings))
+        val next = preview.data.reference
+        if (prior != null) {
+            val before = prior.values
+            val after = next.values
+            require(before.source == after.source && before.commit == after.commit && before.tree == after.tree)
+        }
+        settings["name"]?.let { require(next.name == it.jsonPrimitive.content) }
+        val choices = settings["items"]?.jsonObject.orEmpty()
+        val items = preview.data.items.orEmpty()
+        for ((path, enabled) in choices) {
+            require(items.single { it.path == path }.enabled == enabled.jsonPrimitive.boolean)
+        }
+        if (original != null) {
+            require(next.values.featured == null)
+            require(items.filter { it.enabled }.map { it.path }.toSet() == next.values.on.toSet())
+            for (item in items.filter { it.enabled }) {
+                if (item.kind == "skill" && item.path in original.values.on) continue
+                require(choices[item.path]?.jsonPrimitive?.boolean == true)
+            }
+        }
+        return withNotices(SkillPage.Review(source, card, preview, settings, original))
     }
 
     private fun required(page: SkillPage): List<String> {
@@ -128,6 +213,7 @@ internal class SkillSession(
         live()
         val receipt = gateway.disclosures()
         val pending = missing(page, receipt)
+        reach = receipt.catalogue.rows.single { it.id == "import:enclave" }.summary
         if (pending.isEmpty()) return show(page)
         return show(SkillPage.Notices(page, receipt, pending))
     }
@@ -149,28 +235,51 @@ internal class SkillSession(
     fun get(page: SkillPage.Review): SkillPage.Result {
         take(page)
         require(missing(page, gateway.disclosures()).isEmpty())
+        page.original?.takeIf { it.enclave.isNotEmpty() }?.let { requireCurrent(it) }
         val request = page.preview.confirmation()
         live()
         val result = SkillReplies.progress(gateway.get(request))
         result.reference?.let {
             val expected = page.preview.data.reference
-            require(it.name == expected.name && it.values.commit == expected.values.commit && it.values.tree == expected.values.tree)
+            require(SkillReplies.matchesReceipt(expected, it))
         }
         return show(SkillPage.Result(result))
     }
 
-    private fun requireCurrent(ref: SkillReference) {
+    private fun requireCurrent(ref: SkillReference): SkillProgress {
         live()
         val latest = SkillReplies.installed(gateway.installed(ref.name)).single()
         require(SkillReplies.same(ref, checkNotNull(latest.reference)))
         live()
+        return latest
     }
 
     fun detail(page: SkillPage.Gallery, state: SkillProgress): SkillPage.Detail {
         take(page)
         require(page.installed.any { it === state })
         val ref = checkNotNull(state.reference)
-        requireCurrent(ref)
+        return detail(ref)
+    }
+
+    fun detail(ref: SkillReference): SkillPage.Detail {
+        current = null
+        val latest = requireCurrent(ref)
+        val warning = warning(ref)
+        live()
+        reach = gateway.disclosures().catalogue.rows.single { it.id == "import:enclave" }.summary
+        return show(SkillPage.Detail(latest, warning))
+    }
+
+    /** A failed warning read fails this refresh as a whole. Retain verified rows for the same owner. */
+    fun installed(): List<SkillPage.Detail> {
+        live()
+        return SkillReplies.installed(gateway.installed("")).map { state ->
+            SkillPage.Detail(state, warning(checkNotNull(state.reference)))
+        }.also { live() }
+    }
+
+    private fun warning(ref: SkillReference): SkillWarning? {
+        live()
         val warning = if (ref.values.featured != null) {
             SidecarJson.decodeFromString<SkillWarning?>(gateway.warning(ref.name))
         } else null
@@ -181,7 +290,87 @@ internal class SkillSession(
             SkillReplies.identity(item.reason)
             SkillReplies.verifiedDigest(warning.digest)
         }
-        return show(SkillPage.Detail(state, warning))
+        return warning
+    }
+
+    fun talk(page: SkillPage.Detail): SkillPage.Talk {
+        take(page)
+        val ref = checkNotNull(page.state.reference)
+        val allowed = checkNotNull(page.state.live)
+        require(allowed.talk)
+        val latest = checkNotNull(requireCurrent(ref).live)
+        require(latest.talk && latest.review == allowed.review && latest.session == allowed.session)
+        val request = buildJsonObject {
+            put("input", ref.name)
+            put("session", checkNotNull(allowed.session))
+            put("review", checkNotNull(allowed.review))
+        }
+        live()
+        val agent = gateway.talk(request.toString())
+        require(ProgramsJson.validId(agent))
+        return show(SkillPage.Talk(agent))
+    }
+
+    fun reviewLimit(page: SkillPage.Detail, amount: Long): SkillPage.Raise {
+        take(page)
+        val shown = checkNotNull(page.state.live?.budget)
+        require(shown.canRequest && amount > shown.limit)
+        require(requireCurrent(checkNotNull(page.state.reference)).live?.budget == shown)
+        return show(SkillPage.Raise(page, shown, amount))
+    }
+
+    /** A successful filing changes no visible limit until a fresh installation read confirms it. */
+    fun raise(page: SkillPage.Raise): SkillPage.Raised {
+        take(page)
+        val ref = checkNotNull(page.detail.state.reference)
+        val budget = checkNotNull(requireCurrent(ref).live?.budget)
+        require(page.budget == budget && budget.canRequest && page.amount > budget.limit)
+        val request = buildJsonObject {
+            put("agent_id", checkNotNull(budget.agent))
+            put("period", "month")
+            put("amount_nano_usd", page.amount)
+            put("current_nano_usd", budget.limit)
+        }
+        live()
+        val receipt = SidecarJson.decodeFromString<SkillRaiseReceipt>(gateway.raise(request.toString()))
+        val pending = when (receipt.outcome) {
+            "approval_pending" -> {
+                require(ProgramsJson.validId(checkNotNull(receipt.approval)))
+                true
+            }
+            "done" -> {
+                require(receipt.approval == null)
+                false
+            }
+            else -> error("No budget decision")
+        }
+        val latest = checkNotNull(requireCurrent(ref).live?.budget)
+        require(latest.period == budget.period)
+        return show(SkillPage.Raised(latest, pending))
+    }
+
+    fun propose(page: SkillPage.Detail, effect: SkillEffect): SkillPage.Control {
+        take(page)
+        require(page.state.live?.actions?.any { it === effect } == true)
+        val ref = checkNotNull(page.state.reference)
+        require(effect in requireCurrent(ref).live?.actions.orEmpty())
+        return show(SkillPage.Control(page, effect))
+    }
+
+    fun confirm(page: SkillPage.Control): SkillPage.Result {
+        take(page)
+        val ref = checkNotNull(page.detail.state.reference)
+        val current = requireCurrent(ref)
+        require(page.effect in current.live?.actions.orEmpty())
+        val request = buildJsonObject {
+            put("input", ref.name)
+            put("action", page.effect.action)
+            put("review", page.effect.review)
+        }
+        live()
+        val result = SkillReplies.progress(gateway.control(request.toString()))
+        require(SkillReplies.same(ref, checkNotNull(result.reference)))
+        return show(SkillPage.Result(result))
     }
 
     fun changes(page: SkillPage.Detail): SkillPage {
@@ -227,7 +416,7 @@ internal class SkillSession(
         live()
         val result = SkillReplies.progress(gateway.update(request.toString()))
         val after = checkNotNull(result.reference)
-        require(after.name == change.before.name && after.values.commit == change.after.reference.values.commit)
+        require(SkillReplies.matchesReceipt(change.after.reference, after))
         require(after.enclave != change.before.enclave && result.phase == "ready")
         return show(SkillPage.Result(result))
     }

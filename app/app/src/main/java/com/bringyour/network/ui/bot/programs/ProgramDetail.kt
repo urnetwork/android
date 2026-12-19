@@ -77,6 +77,7 @@ internal class ProgramDetail(
     private val work: BotWorkReport? = null,
     val templateUpdate: ProgramTemplateUpdate? = null,
     val manualDeadline: Boolean = false,
+    val templateDrafts: TemplateUpgrade? = null,
     val attempts: ProgramAttempts? = null,
     val monthSavingNanoUsd: Long? = null,
     val deliveryReviewer: ProgramReviewer? = null,
@@ -209,6 +210,7 @@ internal class ProgramDetail(
                 pick, refinement, page.objects("unavailable").mapNotNull { it.exact("source") }.toSet(),
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
+                templateDrafts = ProgramTemplateUpdate.drafts(row, page),
                 monthSavingNanoUsd = monthSaving(page, saved, schedule),
                 deliveryReviewer = if (
                     exactOwner && row.trusted && "schedule" in actions && page.exact("entry") != null &&

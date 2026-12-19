@@ -65,7 +65,10 @@ internal class ProgramsScreenModel(
     var ui by mutableStateOf(ProgramsUi())
         private set
 
-    val programs = ProgramActions(post, changed = ::render, reload = ::readList, clock = clock)
+    val templates = TemplatePageModel(post)
+    val skills = SkillPageModel(post)
+    val programs = ProgramActions(post, changed = ::render, reload = ::readList, clock = clock,
+        receive = { skills.open(archive = it) })
 
     private var key: Any? = null
     private var controller: ProgramsController? = null
@@ -110,6 +113,8 @@ internal class ProgramsScreenModel(
             forget()
         }
         programs.bind(controller as? ProgramCommands, running && showing)
+        templates.bind(if (running && showing) controller as? TemplateController else null)
+        skills.bind(if (running && showing) controller as? SkillController else null)
         if (running && !was && showing) {
             readList()
         }
@@ -122,6 +127,8 @@ internal class ProgramsScreenModel(
         if (showing) return
         showing = true
         programs.bind(controller as? ProgramCommands, running)
+        templates.bind(if (running) controller as? TemplateController else null)
+        skills.bind(if (running) controller as? SkillController else null)
         readList()
         listen()
         render()
@@ -132,6 +139,8 @@ internal class ProgramsScreenModel(
         if (!showing) return
         showing = false
         programs.bind(controller as? ProgramCommands, false)
+        templates.bind(null)
+        skills.bind(null)
         listen()
     }
 
@@ -147,6 +156,8 @@ internal class ProgramsScreenModel(
     }
 
     fun close() {
+        templates.bind(null)
+        skills.bind(null)
         controller?.close()
         controller = null
         key = null
@@ -162,6 +173,7 @@ internal class ProgramsScreenModel(
             return
         }
         reading = true
+        skills.refreshImports()
         val askedAt = heard
         val at = generation
         controller.list { answer ->

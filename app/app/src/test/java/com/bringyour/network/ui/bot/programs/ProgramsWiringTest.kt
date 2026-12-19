@@ -38,9 +38,27 @@ class ProgramsWiringTest {
     }
 
     @Test
+    fun everyInstalledSkillRouteHasTheVerifiedOpener() {
+        val t1 = File(ui, "bot/BotRunScreen.kt").readText()
+        val sessions = File(ui, "bot/sessions/BotSessionsNavigation.kt").readText()
+        val routes = File(ui, "bot/sessions/BotSessionListScreen.kt").readText()
+        assertTrue(t1.contains("viewModel.selectSession(agent)"))
+        assertEquals(2, sessions.split("onTalk = skillTalk(navController)").size - 1)
+        assertTrue(routes.contains("SkillScreen(page, skills, onTalk)"))
+        assertTrue(File(ui, "bot/programs/ProgramsScreen.kt").readText().contains("SkillScreen(skillPage, skills, onTalk)"))
+        assertTrue(File(ui, "bot/programs/PersonalGalleryPage.kt").readText().contains("SkillScreen(skills, model.skills, onTalk)"))
+    }
+
+    @Test
     fun onlyVerifiedProgramAdaptersReachTheSdk() {
         val reaching = programsSources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
-        assertEquals(listOf("ProgramRefinement.kt", "ProgramRequests.kt", "ProgramsViewModel.kt"), reaching)
+        assertEquals(
+            listOf(
+                "ProgramRefinement.kt", "ProgramRequests.kt", "ProgramsViewModel.kt",
+                "SdkSkillGateway.kt", "SdkTemplateGateway.kt",
+            ),
+            reaching,
+        )
         val refinement = programsSources.filter { it.readText().contains(".refine(") }
         assertEquals(listOf("ProgramRefinement.kt"), refinement.map { it.name })
         assertTrue(refinement.single().readText().contains("sidecar.programs().refine(choice.programId, choice.on, choice.model, review)"))
@@ -54,6 +72,29 @@ class ProgramsWiringTest {
         // every read and every live update is checked against the sign-in and the member's enrollment
         assertTrue(viewModel.contains("enrollment?.verifiedForRead() == true"))
         assertTrue(viewModel.contains("private fun live(): Boolean = !closed && listening && verified()"))
+        assertTrue(viewModel.contains("TemplateSession(SdkTemplateGateway(sidecar), ::current)"))
+        assertTrue(viewModel.contains("currentHarness = { if (current()) harnesses.harnessOf(sidecar) else null }"))
+        assertTrue(viewModel.contains("if (view.template && current()) confirmed(view.choice.key, view.quote)"))
+        for (file in listOf("ProgramsScreen.kt", "PersonalGalleryPage.kt")) {
+            assertTrue(File(ui, "bot/programs/" + file).readText().contains("initialTask = task, onModelChosen = choose"))
+        }
+        val templates = File(ui, "bot/programs/SdkTemplateGateway.kt").readText()
+        for (method in listOf("templates", "preview", "install", "templateChecks", "templateReport", "templateFinding", "resumeTemplateCheck")) {
+            assertTrue(method, templates.contains("programs.$method("))
+        }
+        assertTrue(viewModel.contains("openSdkSkillSession("))
+        val skills = File(ui, "bot/programs/SdkSkillGateway.kt").readText()
+        assertTrue(skills.contains("enrollment.verifiedForRead()"))
+        assertTrue(skills.contains("access.sidecar.value === sidecar"))
+        for (method in listOf(
+            "featured", "installedPacks", "detect", "get", "reviewPackUpdate", "update",
+            "reviewPackRemoval", "remove", "packWarning", "keepPack", "controlPack",
+        )) {
+            assertTrue(method, skills.contains("programs.$method("))
+        }
+        assertTrue(skills.contains("current.talkPack(request)"))
+        assertTrue(skills.contains("compute.raiseBudget(request)"))
+        assertFalse(skills.contains(".attach("))
         val requests = File(ui, "bot/programs/ProgramRequests.kt").readText()
         assertTrue(viewModel.contains("ProgramRequests(context, sidecar, harnesses, ::current).execute(request)"))
         assertTrue(requests.contains("check(verified())"))
@@ -90,7 +131,9 @@ class ProgramsWiringTest {
     private fun uses(kind: String): Set<String> =
         programsSources.flatMap { Regex("""R\.$kind\.(\w+)""").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
 
-    private fun ownWord(id: String) = id.startsWith("programs_") || id.startsWith("program_status_")
+    private fun ownWord(id: String) =
+        id.startsWith("programs_") || id.startsWith("program_status_") || id == "templates" ||
+            id.startsWith("templates_") || id.startsWith("skills_")
 
     @Test
     fun everyWordOfTheProgramsIsInEveryCatalogWithItsPlaceholders() {
@@ -103,15 +146,20 @@ class ProgramsWiringTest {
         // Shared words and local page words go through the same per-locale checks below.
         assertEquals(
             setOf(
-                "add", "add_to_favorites", "amp_add", "amp_mentor_line", "amp_parallel", "auto", "back", "bot_agent_model", "bot_agents_title",
+                "name_label", "bot_agent_harness", "network", "settings", "models_price", "on", "send",
+                "add", "add_to_favorites", "amp_add", "amp_mentor_line", "amp_parallel",
+                "app_language", "auto", "back", "bot_agent_model", "bot_agents_title",
+                "bot_agents_show_all", "bot_run_exposed", "bot_run_private", "bot_sessions_search_action",
+                "burner_paused", "continue_txt", "done", "migration_bar_review", "not_now", "off", "widget_open",
+                "settings_calendar_before", "support_preview", "support_status_fixed", "team_people_pending",
                 "bot_deadline_datetime", "bot_deadline_default", "bot_programs_title", "bot_run_approval_title",
                 "bot_run_cost_run", "bot_run_stop",
                 "bot_run_tool_running", "bot_run_untrusted_text", "bot_runs", "bot_wait_holds_run",
-                "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "clear", "delivery_review_check",
-                "delivery_review_title", "device",
-                "epoch_history", "manage_devices_last_seen", "off", "other_device_review", "remote", "remove", "remove_from_favorites",
+                "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "clear", "device",
+                "delivery_review_check", "delivery_review_title", "sidecar_state_unavailable",
+                "epoch_history", "manage_devices_last_seen", "other_device_review", "remote", "remove", "remove_from_favorites",
                 "retry", "save", "settings_approvals_details_unavailable", "settings_auto_approval_review",
-                "settings_calendar_zone", "share", "sidecar_state_unavailable", "update", "vless_copy_link",
+                "settings_calendar_zone", "share", "update", "vless_copy_link",
             ),
             used.filterNot(::ownWord).toSet(),
         )

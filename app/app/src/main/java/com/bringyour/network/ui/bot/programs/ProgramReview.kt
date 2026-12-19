@@ -72,6 +72,7 @@ internal class ProgramReview private constructor(
             when (request.action) {
                 ProgramAction.IMPORT -> {
                     require(request.programId == null && body.flag("trusted") == false)
+                    require(body.exact("file_kind") != "import" && "reference" !in body)
                     require(body.exact("sha256")?.matches(Regex("[0-9a-f]{64}")) == true)
                     val history = body.getValue("history") as JsonObject
                     require(history.flag("untrusted") == true && history.flag("imported") == false)

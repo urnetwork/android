@@ -10,12 +10,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The only evidence displayed or acted on is a fresh answer for the chosen program. */
-class TemplateResultsTest {
-    private val program = "66cf0efa-c74c-4f66-94c4-056e0f2f38d2"
-    private val entry = "c69aee64-e371-449d-ad28-7def0848ab0d"
-    private val finding = "5112fb17-2132-41a4-beae-50f91619636d"
-    private val checks = """
+/** Shared sealed answers for the T52 and T53 presenter and screen cases. */
+internal open class TemplateResultsExamples {
+    val program = "66cf0efa-c74c-4f66-94c4-056e0f2f38d2"
+    val entry = "c69aee64-e371-449d-ad28-7def0848ab0d"
+    val finding = "5112fb17-2132-41a4-beae-50f91619636d"
+    val checks = """
         {"program_id":"$program","entry_id":"$entry","rows":[
         {"language":"Go","tool":"lint","state":"paused","fixed":1,"left":0,"can_resume":true,
         "health":{"rule":"Go/lint","reported":20,"acted_on":7,"not_useful":3,"measured":true,"paused":true,"holds":false},
@@ -26,7 +26,7 @@ class TemplateResultsTest {
         "open":{"pull":"#7","ci":"green"},"changes":{"pull":"#6","ci":"pending"}}
     """.trimIndent()
 
-    private inner class Reader : TemplateGateway {
+    inner class Reader : TemplateGateway {
         val changes = mutableListOf<String>()
         var valid = true
         var failure = false
@@ -51,6 +51,43 @@ class TemplateResultsTest {
         }
 
         fun open() = TemplateSession(this) { valid }
+    }
+
+    val scores = """{"pass":0.5,"pass_all":0.3,"nano_usd_per_pass":12}"""
+    private fun arm(text: String) = """
+        {"text":"$text","pass_all":0.3,"metrics":{"success":0.5,"nano_usd_per_pass":12,"minutes_per_pass":1.5}}
+    """.trimIndent()
+
+    val report = """
+        {"program_id":"$program","entry_id":"$entry","report":{
+        "preview":{"path":"rules.md","rule_sha256":"${"a".repeat(64)}","model":"model","cli_version":"1.0",
+        "tasks":2,"arms":3,"runs":3,"total_runs":18,"margin":0.05,"minimum_points":198},
+        "tasks":["task A","task B"],"arms":[${arm("")},${arm("rule")},${arm("alternative")}],
+        "gain":0,"low":-1,"high":1,"wording_spread":0,"verdict":"no detectable difference"},
+        "drafts":[{"model":"draft model","change":{"path":"rules.md","action":"update","before":"rule","after":"draft"},
+        "before":$scores,"after":$scores,"report":{
+        "preview":{"draftedFrom":["task A"],"measuredOn":["task B"],"margin":0.05,"minimumPoints":281},
+        "scope":"how the agents work","gain":0,"low":-1,"high":1,"wordingSpread":0,
+        "verdict":"no detectable difference"}}]}
+    """.trimIndent()
+}
+
+internal class TemplateResultsTest : TemplateResultsExamples() {
+    @Test
+    fun aSealedPauseDoesNotImplyACompletedRun() {
+        val summary = """
+            {"program_id":"$program","entry_id":"$entry","rows":[
+            {"language":"Go","tool":"lint","state":"paused","fixed":0,"left":0,"can_resume":false,
+            "health":{"rule":"Go/lint","reported":20,"acted_on":7,"not_useful":3,"measured":true,"paused":true,"holds":false}}]}
+        """.trimIndent()
+        val view = TemplateResults.read(program, summary)
+        val row = view.rows.single()
+        assertTrue(row.health.paused)
+        assertFalse(row.canResume)
+        assertFalse(row.hasRunCounts)
+        assertEquals("15% · 3/20", row.health.rates(Locale.US)!!.notUseful)
+        assertTrue(runCatching { view.change(row, null) }.isFailure)
+        assertTrue(TemplateResults.read(program, checks).rows.single().hasRunCounts)
     }
 
     @Test
@@ -143,24 +180,6 @@ class TemplateResultsTest {
             assertTrue(runCatching { TemplateResults.read(program, other) }.isFailure)
         }
     }
-
-    private val scores = """{"pass":0.5,"pass_all":0.3,"nano_usd_per_pass":12}"""
-    private fun arm(text: String) = """
-        {"text":"$text","pass_all":0.3,"metrics":{"success":0.5,"nano_usd_per_pass":12,"minutes_per_pass":1.5}}
-    """.trimIndent()
-
-    private val report = """
-        {"program_id":"$program","entry_id":"$entry","report":{
-        "preview":{"path":"rules.md","rule_sha256":"${"a".repeat(64)}","model":"model","cli_version":"1.0",
-        "tasks":2,"arms":3,"runs":3,"total_runs":18,"margin":0.05,"minimum_points":198},
-        "tasks":["task A","task B"],"arms":[${arm("")},${arm("rule")},${arm("alternative")}],
-        "gain":0,"low":-1,"high":1,"wording_spread":0,"verdict":"no detectable difference"},
-        "drafts":[{"model":"draft model","change":{"path":"rules.md","action":"update","before":"rule","after":"draft"},
-        "before":$scores,"after":$scores,"report":{
-        "preview":{"draftedFrom":["task A"],"measuredOn":["task B"],"margin":0.05,"minimumPoints":281},
-        "scope":"how the agents work","gain":0,"low":-1,"high":1,"wordingSpread":0,
-        "verdict":"no detectable difference"}}]}
-    """.trimIndent()
 
     @Test
     fun retainThePlannedEffectAndTheDraftPartition() {

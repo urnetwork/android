@@ -10,6 +10,7 @@ import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sidecar
 import java.io.File
+import java.security.MessageDigest
 import java.util.UUID
 import kotlinx.serialization.json.JsonObject
 
@@ -64,7 +65,10 @@ internal class ProgramRequests(
         }
         fun reviewed(json: String) = ProgramAnswer.Reviewed(ProgramReview.read(request, json, System.currentTimeMillis()))
         if (action == ProgramAction.IMPORT) {
-            return file(request, writing = false) { path -> reviewed(programs.reviewImport(path)) }
+            return file(request, writing = false) { path ->
+                val reply = programs.reviewImport(path)
+                SkillReplies.archive(reply)?.let { ProgramAnswer.Pack(it) } ?: reviewed(reply)
+            }
         }
         val id = requireNotNull(request.programId)
         when (action) {
@@ -141,6 +145,7 @@ internal class ProgramRequests(
         check(directory.mkdir())
         val archive = File(directory, "program.agentx")
         try {
+            val digest = MessageDigest.getInstance("SHA-256")
             if (!writing) {
                 requireNotNull(resolver.openInputStream(uri)).use { input ->
                     archive.outputStream().use { output ->
@@ -151,6 +156,7 @@ internal class ProgramRequests(
                             if (count < 0) break
                             size += count
                             require(size <= 64L * 1024 * 1024) // ProgramSettings.CompressedMaxByteCount
+                            digest.update(buffer, 0, count)
                             output.write(buffer, 0, count)
                         }
                     }
@@ -158,6 +164,10 @@ internal class ProgramRequests(
             }
             check(verified())
             val result = withPath(archive.absolutePath)
+            if (result is ProgramAnswer.Pack) {
+                check(!writing && verified())
+                require(result.archive.digest == digest.digest().joinToString("") { "%02x".format(it) })
+            }
             if (writing) {
                 check(verified() && archive.isFile)
                 requireNotNull(resolver.openOutputStream(uri, "wt")).use { output ->

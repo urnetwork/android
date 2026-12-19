@@ -11,6 +11,13 @@ internal class SdkTemplateGateway(sidecar: Sidecar) : TemplateGateway {
     override fun installedVersion(upgrade: TemplateUpgrade): String {
         val id = upgrade.programId
         val page = ProgramDetail.read(id, programs.show(id))
+        if (upgrade.draftChange) {
+            val shown = checkNotNull(page.templateDrafts)
+            check(page.owner && shown.programId == id && shown.entryId == upgrade.entryId)
+            check(shown.template == upgrade.template && shown.repository == upgrade.repository)
+            check(shown.version == upgrade.version && shown.priorDraftModel == upgrade.priorDraftModel)
+            return shown.version
+        }
         val offer = checkNotNull(page.templateUpdate)
         check(offer.entryId == upgrade.entryId && offer.template == upgrade.template)
         check(offer.repository == upgrade.repository && offer.version == upgrade.version)

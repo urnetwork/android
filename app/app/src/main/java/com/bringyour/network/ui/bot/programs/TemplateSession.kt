@@ -31,6 +31,7 @@ internal class TemplateSession(
     private var cards: List<TemplateCard> = emptyList()
     private var current: Current? = null
     private var checks: TemplateResults? = null
+    private var waiting: Pair<Current, TemplateReceipt>? = null
 
     private fun live() {
         check(!closed && verified() && !closed)
@@ -39,6 +40,7 @@ internal class TemplateSession(
     fun list(): List<TemplateCard> {
         current = null
         checks = null
+        waiting = null
         cards = emptyList()
         live()
         val result = TemplateReview.cards(gateway.templates())
@@ -55,10 +57,13 @@ internal class TemplateSession(
         current = null
         checks = null
         require(cards.any { it === card } && card.id == selection.template)
-        require(selection.digest == null && selection.update == (upgrade != null))
+        waiting = null
+        require(selection.digest == null && (selection.update || selection.draftChange) == (upgrade != null))
         if (upgrade != null) {
             require(upgrade.template == card.id && upgrade.version == card.version)
-            require(upgrade.entryId == selection.entryId && upgrade.repository == selection.repository)
+            require(upgrade.entryId == selection.entryId && upgrade.draftChange == selection.draftChange)
+            if (upgrade.draftChange) require(upgrade.programId == selection.programId)
+            else require(upgrade.repository == selection.repository)
         }
         val request = TemplateReview.request(selection)
         live()
@@ -66,7 +71,7 @@ internal class TemplateSession(
         live()
         val result = TemplateReview.preview(gateway.preview(request), card, selection, upgrade)
         live()
-        require(result.previous == installed)
+        require((if (result.draftChange) result.version else result.previous) == installed)
         if (result.canInstall) current = Current(selection, upgrade, result)
         return result
     }
@@ -78,11 +83,31 @@ internal class TemplateSession(
         checks = null
         check(reviewed === selected.preview && reviewed.canInstall && !reviewed.proposal)
         live()
-        selected.upgrade?.let { check(gateway.installedVersion(it) == reviewed.previous) }
-        val request = TemplateReview.request(selected.selection.copy(digest = reviewed.digest))
+        selected.upgrade?.let {
+            val version = if (reviewed.draftChange) reviewed.version else reviewed.previous
+            check(gateway.installedVersion(it) == version)
+        }
+        return send(selected, null)
+    }
+
+    /** Re-present precisely the held action after the person independently approves it. */
+    fun retry(receipt: TemplateReceipt): TemplateReceipt {
+        val (selected, prior) = checkNotNull(waiting)
+        waiting = null
+        check(receipt === prior && receipt.draftChange && receipt.pending != null)
+        return send(selected, receipt.pending)
+    }
+
+    private fun send(selected: Current, pending: String?): TemplateReceipt {
+        val reviewed = selected.preview
+        val request = TemplateReview.request(selected.selection.copy(digest = reviewed.digest, pending = pending))
         live()
         val result = TemplateReview.receipt(gateway.install(request), reviewed, selected.upgrade)
         live()
+        if (result.draftChange && result.pending != null) {
+            check(pending == null || pending == result.pending)
+            waiting = selected to result
+        }
         return result
     }
 
@@ -117,12 +142,14 @@ internal class TemplateSession(
     }
 
     fun discard() {
+        waiting = null
         current = null
         checks = null
     }
 
     override fun close() {
         closed = true
+        waiting = null
         current = null
         checks = null
         cards = emptyList()

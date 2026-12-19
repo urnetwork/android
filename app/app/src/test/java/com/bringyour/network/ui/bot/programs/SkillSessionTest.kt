@@ -12,12 +12,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class SkillSessionTest {
+/** Same personal replies for the session tests and the complete Compose flow. */
+internal class SkillFixtureSource : SkillGateway {
     private val pin = "a".repeat(40)
     private val next = "b".repeat(40)
     private val digest = "d".repeat(64)
     private val tree = Base64.getEncoder().encodeToString(ByteArray(32) { 1 })
-    private val offer = """{"provider":"hippius","label":"AP","price_per_hour":120000000}"""
+    private val offer = """{"provider":"hippius","label":"AP","price_per_hour":120000000,"model_price":{"model":"test","input_nano_usd_per_million":800100,"output_nano_usd_per_million":2023143,"cached_input_nano_usd_per_million":100000}}"""
     private val catalogue = """
         [{"skill":{"name":"sample","repo":"test/sample","commit":"$pin","tree_sha256":"${"01".repeat(32)}",
          "category":"Engineering","date":"2026-12-01","summary":"Check changes","detail":"A test fixture.",
@@ -33,99 +34,133 @@ class SkillSessionTest {
             {"name":"sample","task":"build"$local,"values":{"source":"https://github.com/test/sample",
              "commit":"${if (updating) next else pin}","tree_sha256":"$tree","formats":["skill"],
              "harness":"claude","model":"test","size":"cpu-2","repo":"ask","egress":"default",
-             "idle_stop":30,"budget_month":20000000000$official$previous}}
+             "opaque_new":9007199254740993,"idle_stop":30,"budget_month":20000000000$official$previous}}
         """.trimIndent()
     }
 
-    private inner class Source : SkillGateway {
-        var active = true
-        var old = false
-        var official = true
-        var actualOffer = offer
-        var installed = false
-        var shownReason = "Moved"
-        var reviewed = digest
-        var receiptVersion = 1L
-        val acknowledgments = mutableSetOf<String>()
-        val writes = mutableListOf<String>()
-        val scope = listOf("import:enclave", "enclave:hippius")
-        val session = SkillSession(this) { active }
-        val known get() = reference(true, official)
+    var active = true
+    var live = ""
+    var phase = "ready"
+    var spent = 2
+    var failedWarning = false
+    var previewOverride: String? = null
+    var lastRequest: String? = null
+    var agent = "e8938d69-a625-4151-b6bd-935ead92745f"
+    var sessionId = "f68facee-23bb-4120-84a7-354b13bcfd15"
+    var controlAnswer = ""
+    var raiseAnswer = ""
+    override fun raise(request: String): String {
+        writes += request
+        return raiseAnswer
+    }
 
-        override fun featured() = if (official) catalogue else "[]"
-        override fun installed(name: String): String {
-            if (!installed) return "null"
-            val ref = if (old) known.replace("snapshot\":\"snapshot", "snapshot\":\"changed") else known
-            return """[{"phase":"ready","month_spent_nano_usd":2,"reference":$ref}]"""
-        }
+    val opens = mutableListOf<String>()
 
-        override fun detect(request: String): String =
-            """{"reference":${reference(false, official)},"offer":$actualOffer,"items":[],"notices":[]}"""
+    fun liveSession() {
+        installed = true
+        phase = "running"
+        live = ""","live":{"talk":true,"talk_session":"$sessionId","talk_review":"$reviewed","price_per_hour":12345,"commands":{"/check":"Check work"},"actions":[{"action":"stop","review":"$reviewed"}]}"""
+    }
 
-        override fun disclosures(): PersonalDisclosureReceipt {
-            val notices = scope.map { id ->
-                PersonalDisclosure(
-                    id = id, version = receiptVersion, revision = 1, locale = "en", scope = "person", asks = true,
-                    asksText = "Before use", summary = "Read before use", exposed = listOf("Public"),
-                    privateLines = listOf("Private"), acknowledged = if (id in acknowledgments) receiptVersion else 0,
-                    covered = id in acknowledgments, changed = false,
-                )
-            }
-            return PersonalDisclosureReceipt(
-                PersonalDisclosures(notices, false, 1UL),
-                open = { row, live -> check(live() && row.version == receiptVersion) },
-                acknowledge = { row, live ->
-                    check(live() && row.version == receiptVersion)
-                    acknowledgments += row.id
-                },
+    override fun talk(request: String): String {
+        opens += request
+        return agent
+    }
+
+    override fun control(request: String): String {
+        writes += request
+        return controlAnswer
+    }
+    var old = false
+    var official = true
+    var actualOffer = offer
+    var installed = false
+    var shownReason = "Moved"
+    var reviewed = digest
+    var receiptVersion = 1L
+    val acknowledgments = mutableSetOf<String>()
+    val writes = mutableListOf<String>()
+    val scope = listOf("import:enclave", "enclave:hippius")
+    val session = SkillSession(this) { active }
+    val known get() = reference(true, official)
+
+    override fun featured() = if (official) catalogue else "[]"
+    override fun installed(name: String): String {
+        if (!installed) return "null"
+        val ref = if (old) known.replace("snapshot\":\"snapshot", "snapshot\":\"changed") else known
+        return """[{"phase":"$phase","month_spent_nano_usd":$spent,"reference":$ref$live}]"""
+    }
+
+    override fun detect(request: String): String {
+        lastRequest = request
+        return previewOverride ?: """{"reference":${reference(false, official)},"offer":$actualOffer,"items":[],"notices":[]}"""
+    }
+
+    override fun disclosures(): PersonalDisclosureReceipt {
+        val notices = scope.map { id ->
+            PersonalDisclosure(
+                id = id, version = receiptVersion, revision = 1, locale = "en", scope = "person", asks = true,
+                asksText = "Before use", summary = "Read before use", exposed = listOf("Public"),
+                privateLines = listOf("Private"), acknowledged = if (id in acknowledgments) receiptVersion else 0,
+                covered = id in acknowledgments, changed = false,
             )
         }
-
-        override fun get(request: String): String {
-            writes += request
-            return """{"phase":"approval","month_spent_nano_usd":0}"""
-        }
-
-        override fun reviewUpdate(request: String): String {
-            val path = SidecarJson.parseToJsonElement(request).jsonObject["path"]?.jsonPrimitive?.content
-            val detail = if (path == null) "" else ""","file":{"path":"$path","binary":false,"before":"old","after":"new"}"""
-            return """
-                {"before":$known,"after":{"reference":${reference(false, false, true)},"offer":$offer},
-                 "files":[{"path":"LICENSE","area":"file","before":"a","after":"b"}],
-                 "licences":[{"folder":"skills","before":"MIT","after":"Apache-2.0"}],
-                 "needs_licence_review":true,"digest":"$reviewed"$detail}
-            """.trimIndent()
-        }
-
-        override fun update(request: String): String {
-            writes += request
-            val ref = known.replace(pin, next).replace("\"one\"", "\"two\"")
-            return """{"phase":"ready","month_spent_nano_usd":1,"reference":$ref}"""
-        }
-
-        override fun reviewRemoval(name: String) =
-            """{"name":"sample","commit":"$pin","enclave":"one","digest":"$reviewed"}"""
-        override fun remove(request: String) { writes += request }
-        override fun warning(name: String) = """
-            {"withdrawal":{"name":"sample","code":"ownership","reason":"$shownReason","advice":"Review it",
-             "date":"2026-12-01","commits":["$pin"]},"commit":"$pin","digest":"$reviewed"}
-        """.trimIndent()
-        override fun keep(request: String) { writes += request }
-
-        fun card(): SkillPage {
-            val gallery = session.gallery()
-            return session.detect(gallery, "sample", gallery.cards.single())
-        }
-
-        fun detail(): SkillPage.Detail {
-            installed = true
-            val gallery = session.gallery()
-            return session.detail(gallery, gallery.installed.single())
-        }
+        return PersonalDisclosureReceipt(
+            PersonalDisclosures(notices, false, 1UL),
+            open = { row, live -> check(live() && row.version == receiptVersion) },
+            acknowledge = { row, live ->
+                check(live() && row.version == receiptVersion)
+                acknowledgments += row.id
+            },
+        )
     }
 
+    override fun get(request: String): String {
+        writes += request
+        return """{"phase":"approval","month_spent_nano_usd":0}"""
+    }
+
+    override fun reviewUpdate(request: String): String {
+        val path = SidecarJson.parseToJsonElement(request).jsonObject["path"]?.jsonPrimitive?.content
+        val detail = if (path == null) "" else ""","file":{"path":"$path","binary":false,"before":"old","after":"new"}"""
+        return """
+            {"before":$known,"after":{"reference":${reference(false, false, true)},"offer":$offer},
+             "files":[{"path":"LICENSE","area":"file","before":"a","after":"b"}],
+             "licences":[{"folder":"skills","before":"MIT","after":"Apache-2.0"}],
+             "needs_licence_review":true,"digest":"$reviewed"$detail}
+        """.trimIndent()
+    }
+
+    override fun update(request: String): String {
+        writes += request
+        val ref = reference(true, false, updating = true).replace("\"one\"", "\"two\"")
+        return """{"phase":"ready","month_spent_nano_usd":1,"reference":$ref}"""
+    }
+
+    override fun reviewRemoval(name: String) =
+        """{"name":"sample","commit":"$pin","enclave":"one","digest":"$reviewed"}"""
+    override fun remove(request: String) { writes += request }
+    override fun warning(name: String) = if (failedWarning) error("pending") else """
+        {"withdrawal":{"name":"sample","code":"ownership","reason":"$shownReason","advice":"Review it",
+         "date":"2026-12-01","commits":["$pin"]},"commit":"$pin","digest":"$reviewed"}
+    """.trimIndent()
+    override fun keep(request: String) { writes += request }
+
+    fun card(): SkillPage {
+        val gallery = session.gallery()
+        return session.detect(gallery, "sample", gallery.cards.single())
+    }
+
+    fun detail(): SkillPage.Detail {
+        installed = true
+        val gallery = session.gallery()
+        return session.detail(gallery, gallery.installed.single())
+    }
+}
+
+class SkillSessionTest {
     @Test fun firstUseShowsBothNoticesAndKeepsConfirmationSeparate() {
-        val source = Source()
+        val source = SkillFixtureSource()
         val first = source.card() as SkillPage.Notices
         assertEquals(source.scope, first.shown.map { it.id })
         val review = source.session.acknowledge(first) as SkillPage.Review
@@ -139,7 +174,8 @@ class SkillSessionTest {
     }
 
     @Test fun changedOfferPolicyOrMemberRefusesTheOldGesture() {
-        val source = Source()
+        val source = SkillFixtureSource()
+        val offer = source.actualOffer
         source.actualOffer = offer.replace("120000000", "900000000")
         assertTrue(runCatching { source.card() }.isFailure)
         source.actualOffer = offer
@@ -154,7 +190,7 @@ class SkillSessionTest {
     }
 
     @Test fun linkDoesNotInheritFeaturedAuthority() {
-        val source = Source()
+        val source = SkillFixtureSource()
         val page = source.session.link(source.session.gallery())
         assertTrue(runCatching { source.session.detect(page, "test/sample", null) }.isFailure)
         source.official = false
@@ -168,7 +204,7 @@ class SkillSessionTest {
     }
 
     @Test fun removalAndKeepAreBoundToThisInstallationAndReason() {
-        val source = Source()
+        val source = SkillFixtureSource()
         val keep = source.session.reviewKeep(source.detail())
         source.shownReason = "Another reason"
         assertTrue(runCatching { source.session.keep(keep) }.isFailure)
@@ -185,7 +221,7 @@ class SkillSessionTest {
     }
 
     @Test fun onlyTheShownFileAndLicenceDecisionCanReachTheReplacement() {
-        val source = Source()
+        val source = SkillFixtureSource()
         source.official = false
         source.acknowledgments += source.scope
         fun review() = source.session.changes(source.detail()) as SkillPage.Changes
@@ -205,7 +241,7 @@ class SkillSessionTest {
     }
 
     @Test fun leavingDiscardsPendingPagesAndWithdrawsQueuedConfirmation() {
-        val source = Source()
+        val source = SkillFixtureSource()
         source.acknowledgments += source.scope
         val jobs = ArrayDeque<() -> Unit>()
         val posts = ArrayDeque<() -> Unit>()

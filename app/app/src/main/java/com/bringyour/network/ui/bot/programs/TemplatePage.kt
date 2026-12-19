@@ -30,13 +30,19 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
 import com.bringyour.network.ui.components.tabletReadableColumn
 
 /** The verified release supplies every card. An absent measurement never becomes a marketing claim. */
 @Composable
-internal fun TemplateScreen(page: TemplatePage, owner: TemplatePageModel) {
+internal fun TemplateScreen(
+    page: TemplatePage,
+    owner: TemplatePageModel,
+    picker: @Composable (task: String, onBack: () -> Unit, onModelChosen: (String) -> Unit) -> Unit,
+) {
     BackHandler(onBack = owner::close)
     LazyColumn(
         modifier = Modifier.fillMaxSize().tabletReadableColumn().testTag("program-templates"),
@@ -59,49 +65,35 @@ internal fun TemplateScreen(page: TemplatePage, owner: TemplatePageModel) {
                 }
             }
             is TemplatePage.Choice -> item { TemplateForm(page, owner) }
-            is TemplatePage.Review -> {
-                val plan = page.plan
-                item {
-                    TemplateCardText(page.choice.card)
-                    TemplateField(R.string.programs_repository, plan.repository)
-                    TemplateCode(plan.base)
-                    TemplateField(R.string.app_language, plan.languages.orEmpty().joinToString())
-                    TemplateField(R.string.templates_unsupported, plan.unsupported.orEmpty().joinToString())
-                    TemplateField(R.string.templates_missing_pins, plan.missingPins.orEmpty().joinToString())
-                    TemplateHeading(R.string.templates_checks)
+            is TemplatePage.DraftSettings -> item {
+                val shown = page.upgrade
+                TemplateHeading(R.string.templates_drafts)
+                TemplateField(R.string.programs_repository, shown.repository)
+                TemplateField(R.string.bot_agent_model, shown.priorDraftModel ?: stringResource(R.string.off))
+                Text(stringResource(R.string.templates_draft_settings))
+                var choosing by remember(page) { mutableStateOf(false) }
+                if (shown.priorDraftModel != null) {
+                    TextButton(onClick = { owner.drafts(page, null) }) { Text(stringResource(R.string.off)) }
                 }
-                items(plan.checks.orEmpty()) { check ->
-                    Text(listOf(check.tool, check.version, check.language, check.licence).joinToString(" · "))
-                    TemplateCode(check.command.joinToString(" "))
-                    plan.pins?.get(check.tool + "@" + check.version)?.let { TemplateCode(it) }
-                }
-                items(plan.files.orEmpty()) { TemplateDiff(it) }
-                items(plan.changes.orEmpty()) { TemplateDiff(it) }
-                item {
-                    TemplateField(R.string.templates_baseline, plan.baseline)
-                    for ((name, hash) in plan.lockfiles.orEmpty()) {
-                        TemplateCode(name)
-                        TemplateCode(hash)
-                    }
-                    TemplateField(R.string.programs_goal, plan.instructions)
-                    TemplateField(R.string.templates_runner, plan.runner.ifBlank { stringResource(R.string.templates_unavailable) })
-                    TemplateField(R.string.programs_schedule, plan.trigger + " · " + plan.zone)
-                    TemplateField(R.string.bot_agent_model, listOf(plan.task, plan.model).joinToString(" · "))
-                    val locale = LocalConfiguration.current.locales[0]
-                    TemplateField(R.string.programs_run_budget, computeBalanceMoney(plan.runNanoUsd, locale))
-                    TemplateField(R.string.programs_month_budget, computeBalanceMoney(plan.monthNanoUsd, locale))
-                    TemplateField(R.string.templates_branch, plan.prefix)
-                    Text(stringResource(R.string.programs_template))
-                    TemplateCode(plan.digest)
-                    if (plan.proposal) Text(stringResource(R.string.templates_proposal))
-                    if (!plan.proposal && !plan.canInstall) Text(stringResource(R.string.templates_unavailable))
-                    TextButton(onClick = { owner.edit(page) }) { Text(stringResource(R.string.programs_edit)) }
-                    if (plan.canInstall && !plan.proposal) {
-                        val label = if (page.choice.upgrade != null) R.string.update else R.string.templates_install
-                        Button(onClick = { owner.confirm(page) }, modifier = Modifier.testTag("confirm-template")) {
-                            Text(stringResource(label))
+                TextButton(onClick = { choosing = true }) { Text(stringResource(R.string.bot_agent_model)) }
+                if (choosing) {
+                    val back = { choosing = false }
+                    Dialog(onDismissRequest = back, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                        picker("research", back) { model ->
+                            if (choosing) {
+                                choosing = false
+                                owner.drafts(page, model)
+                            }
                         }
                     }
+                }
+            }
+            is TemplatePage.Review -> {
+                val plan = page.plan
+                if (plan.draftChange) {
+                    item { TemplateSettingsReview(page, owner, picker) }
+                } else {
+                    installDetails(page, owner, picker)
                 }
             }
             is TemplatePage.Checks -> templateChecks(page, owner)
@@ -115,6 +107,181 @@ internal fun TemplateScreen(page: TemplatePage, owner: TemplatePageModel) {
                 }
                 receipt.branch?.let { TemplateField(R.string.templates_branch, it) }
                 receipt.pending?.let { TemplateCode(it) }
+                if (receipt.pending != null && receipt.draftChange) {
+                    TextButton(onClick = { owner.retry(page) }) { Text(stringResource(R.string.retry)) }
+                }
+            }
+        }
+    }
+}
+
+/** These controls cannot open an install, change the reviewer or reset the run clock. */
+@Composable
+private fun TemplateSettingsReview(
+    page: TemplatePage.Review,
+    owner: TemplatePageModel,
+    picker: @Composable (task: String, onBack: () -> Unit, onModelChosen: (String) -> Unit) -> Unit,
+) {
+    val plan = page.plan
+    val locale = LocalConfiguration.current.locales[0]
+    TemplateHeading(R.string.templates_drafts)
+    Text(stringResource(R.string.templates_draft_settings))
+    TemplateCode(plan.name + " · " + plan.version)
+    TemplateCode(plan.sha256)
+    TemplateField(R.string.programs_repository, plan.repository)
+    TemplateField(R.string.templates_runner, plan.runner)
+    TemplateField(R.string.programs_schedule, plan.trigger + " · " + plan.zone)
+    TemplateField(R.string.bot_agent_model, plan.model)
+    TemplateDrafts(page, owner, picker)
+    TemplateReviewers(page, owner, picker)
+    TemplateField(R.string.programs_run_budget, computeBalanceMoney(plan.runNanoUsd, locale))
+    TemplateField(R.string.programs_month_budget, computeBalanceMoney(plan.monthNanoUsd, locale))
+    TemplateCode(plan.digest)
+    if (plan.canInstall) {
+        Button(onClick = { owner.confirm(page) }, modifier = Modifier.testTag("confirm-draft-change")) {
+            Text(stringResource(R.string.save))
+        }
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.installDetails(
+    page: TemplatePage.Review,
+    owner: TemplatePageModel,
+    picker: @Composable (task: String, onBack: () -> Unit, onModelChosen: (String) -> Unit) -> Unit,
+) {
+    val plan = page.plan
+    item {
+        TemplateCardText(page.choice.card)
+        TemplateField(R.string.programs_repository, plan.repository)
+        TemplateCode(plan.base)
+        TemplateField(R.string.app_language, plan.languages.orEmpty().joinToString())
+        TemplateField(R.string.templates_unsupported, plan.unsupported.orEmpty().joinToString())
+        TemplateField(R.string.templates_missing_pins, plan.missingPins.orEmpty().joinToString())
+        TemplateHeading(R.string.templates_checks)
+    }
+    items(plan.checks.orEmpty()) { check ->
+        Text(listOf(check.tool, check.version, check.language, check.licence).joinToString(" · "))
+        TemplateCode(check.command.joinToString(" "))
+        plan.pins?.get(check.tool + "@" + check.version)?.let { TemplateCode(it) }
+    }
+    items(plan.files.orEmpty()) { TemplateDiff(it) }
+    items(plan.changes.orEmpty()) { TemplateDiff(it) }
+    item {
+        TemplateField(R.string.templates_baseline, plan.baseline)
+        for ((name, hash) in plan.lockfiles.orEmpty()) {
+            TemplateCode(name)
+            TemplateCode(hash)
+        }
+        TemplateField(R.string.programs_goal, plan.instructions)
+        TemplateField(R.string.templates_runner, plan.runner.ifBlank { stringResource(R.string.templates_unavailable) })
+        TemplateField(R.string.programs_schedule, plan.trigger + " · " + plan.zone)
+        TemplateField(R.string.bot_agent_model, listOf(plan.task, plan.model).joinToString(" · "))
+        val locale = LocalConfiguration.current.locales[0]
+        if (plan.template == "evals") TemplateDrafts(page, owner, picker)
+        if (!plan.proposal) TemplateReviewers(page, owner, picker)
+        TemplateField(R.string.programs_run_budget, computeBalanceMoney(plan.runNanoUsd, locale))
+        TemplateField(R.string.programs_month_budget, computeBalanceMoney(plan.monthNanoUsd, locale))
+        TemplateField(R.string.templates_branch, plan.prefix)
+        Text(stringResource(R.string.programs_template))
+        TemplateCode(plan.digest)
+        if (plan.proposal) Text(stringResource(R.string.templates_proposal))
+        if (!plan.proposal && !plan.canInstall) Text(stringResource(R.string.templates_unavailable))
+        TextButton(onClick = { owner.edit(page) }) { Text(stringResource(R.string.programs_edit)) }
+        if (plan.canInstall && !plan.proposal) {
+            val label = if (page.choice.upgrade != null) R.string.update else R.string.templates_install
+            Button(onClick = { owner.confirm(page) }, modifier = Modifier.testTag("confirm-template")) {
+                Text(stringResource(label))
+            }
+        }
+    }
+}
+
+/** T69 stages an independent choice. Only a new T51 preview may be approved. */
+@Composable
+private fun TemplateReviewers(
+    page: TemplatePage.Review,
+    owner: TemplatePageModel,
+    picker: @Composable (task: String, onBack: () -> Unit, onModelChosen: (String) -> Unit) -> Unit,
+) {
+    val terms = page.plan.reviewers
+    val locale = LocalConfiguration.current.locales[0]
+    val host = owner.reviewer
+    var selecting by remember(page) { mutableStateOf(false) }
+    var selected by remember(page) { mutableStateOf<String?>(null) }
+    val active = terms.values.map { it.key }.distinct().singleOrNull()
+    val available = (terms.values.map { it.model } + listOfNotNull(selected, page.plan.model))
+        .filter { it.isNotBlank() }.distinct()
+    if (!page.plan.draftChange && host != null) {
+        host.Reviewer(page.draftKey, active, available) { model, quote ->
+            owner.changeReviewer(page, model, quote)
+        }
+        TextButton(onClick = { selecting = true }) { Text(stringResource(R.string.bot_agent_model)) }
+    } else if (!page.plan.draftChange) {
+        Text(stringResource(R.string.templates_unavailable))
+    }
+    for ((agent, card) in terms.toSortedMap()) {
+        val mode = when (card.choice) {
+            "none" -> stringResource(R.string.off)
+            "auto" -> stringResource(R.string.auto)
+            else -> card.model
+        }
+        TemplateCode(listOf(agent, mode, card.model, card.label).filter { it.isNotBlank() }.distinct().joinToString(" · "))
+        if (card.choice != "none") {
+            TemplateField(R.string.templates_review_hold, computeBalanceMoney(2L * card.worstCaseNanoUsd, locale))
+        }
+        if (card.sameFamily) Text(stringResource(R.string.templates_same_family))
+        if (card.disclosureId.isNotEmpty()) {
+            TemplateCode(card.disclosureId + " · " + card.disclosureVersion)
+        }
+    }
+    if (selecting) {
+        val back = { selecting = false }
+        Dialog(onDismissRequest = back, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            picker(page.plan.task, back) { model ->
+                if (selecting) {
+                    selecting = false
+                    selected = model
+                }
+            }
+        }
+    }
+}
+
+/** The selection-only picker never changes the worker. The new private quote comes from the host. */
+@Composable
+private fun TemplateDrafts(
+    page: TemplatePage.Review,
+    owner: TemplatePageModel,
+    picker: @Composable (task: String, onBack: () -> Unit, onModelChosen: (String) -> Unit) -> Unit,
+) {
+    val quote = page.plan.drafts
+    var choosing by remember(page) { mutableStateOf(false) }
+    TemplateField(R.string.templates_drafts, quote?.model ?: stringResource(R.string.off))
+    if (quote == null) {
+        Text(stringResource(R.string.templates_draft_hint))
+    } else {
+        val locale = LocalConfiguration.current.locales[0]
+        TemplateField(R.string.templates_draft_cost, computeBalanceMoney(quote.extraNanoUsd, locale))
+        TemplateCode(quote.label)
+        if (quote.disclosureId.isNotEmpty()) {
+            TemplateCode(quote.disclosureId + " · " + quote.disclosureVersion)
+        }
+        TextButton(onClick = { owner.drafts(page, null) }) { Text(stringResource(R.string.off)) }
+    }
+    TextButton(onClick = { choosing = true }, modifier = Modifier.testTag("template-draft-picker")) {
+        Text(stringResource(R.string.bot_agent_model))
+    }
+    if (choosing) {
+        val back = { choosing = false }
+        Dialog(
+            onDismissRequest = back,
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            picker("research", back) { model ->
+                if (choosing) {
+                    choosing = false
+                    owner.drafts(page, model)
+                }
             }
         }
     }

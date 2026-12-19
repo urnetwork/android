@@ -74,6 +74,16 @@ internal fun BotSessionOpener(
     ui.switch?.let { BotSwitchSheet(it, ui.models, viewModel.settings, viewModel.actions) }
 }
 
+/** Only the agent already opened by the verified TalkPack call. Never create or send. */
+@Composable
+private fun skillTalk(navController: NavHostController): ((String) -> Unit)? {
+    val run = botRunViewModel(navController) ?: return null
+    return { agent ->
+        run.selectSession(agent)
+        navController.popBackStack(Route.BotHome, inclusive = false)
+    }
+}
+
 /** The routes of T9, T2, T3 and T13, in the Bot tab's graph. */
 internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController) {
     composable<BotSessionListRoute>(
@@ -116,6 +126,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         BotHarnessesPage(
             viewModel = hiltViewModel(),
             remote = hiltViewModel(),
+            programs = hiltViewModel(),
+            onTalk = skillTalk(navController),
             onBack = { navController.popBackStack() },
             onCreate = { navController.navigate(BotCreateHarnessRoute) },
         )
@@ -141,6 +153,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                 viewModel = hiltViewModel(),
                 onBack = { navController.popBackStack() },
                 onRun = open,
+                onTalk = skillTalk(navController),
                 onAgent = { name -> navController.navigate(BotAgentCardRoute(name)) },
             )
         }

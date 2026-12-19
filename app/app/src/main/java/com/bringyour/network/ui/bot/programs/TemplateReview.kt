@@ -31,6 +31,8 @@ internal class TemplateUpgrade(
     val repository: String,
     val version: String,
     val proposal: Boolean,
+    val draftChange: Boolean = false,
+    val priorDraftModel: String? = null,
 ) {
     override fun toString() = "TemplateUpgrade"
 }
@@ -43,7 +45,13 @@ internal data class TemplateSelection(
     val trigger: String = "",
     val zone: String = "",
     val update: Boolean = false,
+    @SerialName("draft_model") val draftModel: String? = null,
+    @SerialName("reviewer_model") val reviewerModel: String? = null,
+    @SerialName("reviewer_quote") val reviewerQuote: String? = null,
     @SerialName("entry_id") val entryId: String? = null,
+    @SerialName("draft_change") val draftChange: Boolean = false,
+    @SerialName("program_id") val programId: String? = null,
+    val pending: String? = null,
     @SerialName("preview_sha256") val digest: String? = null,
 ) {
     override fun toString() = "TemplateSelection"
@@ -77,6 +85,34 @@ internal class TemplateCheck(
     override fun toString() = "TemplateCheck"
 }
 
+/** A separate recipient and the additional ceiling for the draft sessions and comparisons. */
+@Serializable
+internal class TemplateDraftQuote(
+    val model: String,
+    val label: String,
+    @SerialName("extra_nano_usd") val extraNanoUsd: Long,
+    @SerialName("disclosure_id") val disclosureId: String = "",
+    @SerialName("disclosure_version") val disclosureVersion: Long = 0,
+) {
+    override fun toString() = "TemplateDraftQuote"
+}
+
+/** The approval's exact reviewer. Off carries no recipient or reserve. */
+@Serializable
+internal class TemplateReviewer(
+    val choice: String,
+    val model: String = "",
+    val label: String = "",
+    @SerialName("disclosure_id") val disclosureId: String = "",
+    @SerialName("disclosure_version") val disclosureVersion: Long = 0,
+    @SerialName("worst_case_nano_usd") val worstCaseNanoUsd: Long = 0,
+    @SerialName("same_family") val sameFamily: Boolean = false,
+) {
+    val key: String get() = if (choice == "named") model else choice
+
+    override fun toString() = "TemplateReviewer"
+}
+
 /** The named runner, full plan and budgets are fixed by the SDK, never recalculated by the app. */
 @Serializable
 internal class TemplatePreview(
@@ -98,6 +134,8 @@ internal class TemplatePreview(
     val zone: String,
     val model: String,
     val task: String,
+    val drafts: TemplateDraftQuote? = null,
+    val reviewers: Map<String, TemplateReviewer> = emptyMap(),
     @SerialName("run_nano_usd") val runNanoUsd: Long,
     @SerialName("month_nano_usd") val monthNanoUsd: Long,
     @SerialName("runner_id") val runnerId: String,
@@ -110,6 +148,11 @@ internal class TemplatePreview(
     @SerialName("tool_pins") val pins: Map<String, String>? = null,
     @SerialName("can_install") val canInstall: Boolean,
     @SerialName("previous_entry_id") val previousEntry: String? = null,
+    @SerialName("draft_change") val draftChange: Boolean = false,
+    @SerialName("program_id") val programId: String? = null,
+    @SerialName("schedule_id") val scheduleId: String? = null,
+    @SerialName("schedule_entry_id") val scheduleEntryId: String? = null,
+    @SerialName("prior_action") val priorAction: String? = null,
     val previous: String? = null,
     val proposal: Boolean = false,
     @SerialName("preview_sha256") val digest: String,
@@ -127,6 +170,7 @@ internal class TemplateReceipt(
     val parked: Boolean,
     val draft: Boolean,
     val findings: Int,
+    @SerialName("draft_change") val draftChange: Boolean = false,
 ) {
     override fun toString() = "TemplateReceipt"
 }
@@ -165,13 +209,58 @@ internal object TemplateReview {
     }
 
     fun request(selection: TemplateSelection): String {
-        require(slug.matches(selection.template) && path(selection.repository))
-        require(selection.update == (selection.entryId != null))
+        require(slug.matches(selection.template))
+        if (selection.draftChange) {
+            require(selection.template == "evals" && !selection.update && selection.repository.isEmpty())
+            require(selection.trigger.isEmpty() && selection.zone.isEmpty() && selection.entryId != null)
+            require(selection.programId != null && id(selection.programId))
+            require(selection.reviewerModel == null && selection.reviewerQuote == null)
+            selection.pending?.let { require(id(it) && selection.digest != null) }
+        } else {
+            require(path(selection.repository) && selection.programId == null && selection.pending == null)
+            require(selection.update == (selection.entryId != null))
+        }
         require(selection.trigger.isEmpty() || plain(selection.trigger))
         require(selection.zone.isEmpty() || plain(selection.zone))
+        selection.draftModel?.let {
+            require(selection.template == "evals" && plain(it) && it.none(Char::isWhitespace) && it != "auto" && it != "none")
+        }
+        require((selection.reviewerModel == null) == (selection.reviewerQuote == null))
+        selection.reviewerModel?.let { require(plain(it) && it.none(Char::isWhitespace)) }
+        selection.reviewerQuote?.let { require(digest(it)) }
         selection.entryId?.let { require(id(it)) }
         selection.digest?.let { require(digest(it)) }
         return SidecarJson.encodeToString(selection)
+    }
+
+    /** Leave room for both reviews and any other explicitly selected drafting recipient. */
+    private fun reviewers(result: TemplatePreview, choice: TemplateSelection) {
+        if (result.reviewers.isEmpty()) {
+            require(!result.canInstall && result.proposal)
+            return
+        }
+        var room = minOf(result.runNanoUsd, result.monthNanoUsd) - (result.drafts?.extraNanoUsd ?: 0L)
+        val selected = choice.reviewerModel ?: if (choice.update || choice.draftChange) null else "auto"
+        for ((agent, reviewer) in result.reviewers) {
+            require(plain(agent) && reviewer.choice in setOf("auto", "none", "named"))
+            require(selected == null || reviewer.key == selected)
+            require(reviewer.worstCaseNanoUsd in 0L..(room / 2L))
+            if (reviewer.choice == "none") {
+                require(reviewer.model.isEmpty() && reviewer.label.isEmpty() && !reviewer.sameFamily)
+                require(reviewer.worstCaseNanoUsd == 0L)
+            } else {
+                require(plain(reviewer.model) && reviewer.model.none(Char::isWhitespace))
+                require(reviewer.model !in setOf("auto", "none"))
+                require(reviewer.label in setOf("AP", "A1", "A2", "local", "none"))
+            }
+            if (reviewer.label == "none") {
+                require(reviewer.disclosureId.startsWith("inference:") && plain(reviewer.disclosureId.substringAfter(':')))
+                require(reviewer.disclosureVersion in 1L..4_294_967_295L)
+            } else {
+                require(reviewer.disclosureId.isEmpty() && reviewer.disclosureVersion == 0L)
+            }
+            room -= 2L * reviewer.worstCaseNanoUsd
+        }
     }
 
     fun preview(
@@ -185,22 +274,54 @@ internal object TemplateReview {
         val result = SidecarJson.decodeFromString<TemplatePreview>(json)
         require(card.id == selection.template && result.template == card.id && result.version == card.version)
         require(result.sha256 == card.sha256 && result.name == card.name && result.task == card.task)
-        require(result.repository == selection.repository && result.prefix == "ur/" + card.id + "/")
-        require(result.previousEntry == selection.entryId && selection.update == (upgrade != null))
+        require(result.draftChange == selection.draftChange && result.draftChange == (upgrade?.draftChange == true))
+        require(result.previousEntry == selection.entryId && (selection.update || selection.draftChange) == (upgrade != null))
         require(result.proposal == (upgrade?.proposal == true))
-        if (upgrade != null) {
+        if (result.draftChange) {
+            require(upgrade != null && !upgrade.proposal && upgrade.template == "evals" && upgrade.version == card.version)
+            require(upgrade.programId == result.programId && upgrade.programId == selection.programId)
+            require(upgrade.entryId == result.previousEntry && result.previous == null)
+            require(path(result.repository) && result.repository == upgrade.repository && result.prefix.isEmpty())
+            require(result.scheduleId?.let(::id) == true && result.scheduleEntryId?.let(::id) == true)
+            require(result.priorAction?.let(::digest) == true)
+        } else {
+            require(result.repository == selection.repository && result.prefix == "ur/" + card.id + "/")
+            require(result.programId == null && result.scheduleId == null && result.scheduleEntryId == null && result.priorAction == null)
+        }
+        if (upgrade != null && !upgrade.draftChange) {
             require(id(upgrade.programId) && id(upgrade.entryId) && upgrade.entryId == result.previousEntry)
             require(upgrade.template == card.id && upgrade.repository == result.repository)
             require(upgrade.version == result.version && result.previous != null && version.matches(result.previous))
-        } else {
+        } else if (upgrade == null) {
             require(result.previous == null && selection.entryId == null)
         }
         require(selection.trigger.isEmpty() || result.trigger == selection.trigger)
         require(selection.zone.isEmpty() || result.zone == selection.zone)
-        require(digest(result.digest) && path(result.baseline) && plain(result.base))
+        require(digest(result.digest) && plain(result.base))
         require(result.runNanoUsd > 0 && result.monthNanoUsd >= result.runNanoUsd)
-        require(result.instructions.isNotBlank() && botSanitize(result.instructions) == result.instructions)
+        require(selection.draftModel == result.drafts?.model)
+        result.drafts?.let { quote ->
+            require(result.template == "evals" && quote.extraNanoUsd in 0L..result.runNanoUsd)
+            if (quote.label == "none") {
+                require(quote.disclosureId.startsWith("inference:") && plain(quote.disclosureId.substringAfter(':')))
+                require(quote.disclosureVersion in 1L..4_294_967_295L)
+            } else {
+                require(quote.label in setOf("AP", "A1", "A2", "local"))
+                require(quote.disclosureId.isEmpty() && quote.disclosureVersion == 0L)
+            }
+        }
+        reviewers(result, selection)
         require(plain(result.zone) && plain(result.trigger) && result.createPriceNanoUsd >= 0)
+        if (result.draftChange) {
+            require(id(result.runnerId) && plain(result.runner) && plain(result.model))
+            require(result.createPriceNanoUsd == 0L && !result.hosted && !result.actions)
+            require(result.instructions.isEmpty() && result.baseline.isEmpty())
+            require(result.files.isNullOrEmpty() && result.changes.isNullOrEmpty() && result.checks.isNullOrEmpty())
+            require(result.lockfiles.isNullOrEmpty() && result.pins.isNullOrEmpty() && result.missingPins.isNullOrEmpty())
+            require(result.languages.isNullOrEmpty() && result.unsupported.isNullOrEmpty())
+            return result
+        }
+        require(path(result.baseline) && result.instructions.isNotBlank() && botSanitize(result.instructions) == result.instructions)
         require(result.baseline == ".ur/" + card.id + "/baseline.json")
         require(result.lockfiles.orEmpty().all { (name, pin) ->
             name in setOf("go.sum", "package-lock.json") && digest(pin)
@@ -247,7 +368,13 @@ internal object TemplateReview {
         val result = SidecarJson.decodeFromString<TemplateReceipt>(json)
         require(id(result.program) && id(result.schedule))
         if (upgrade != null) require(result.program == upgrade.programId)
-        require(preview.canInstall && result.findings >= 0)
+        require(preview.canInstall && result.findings >= 0 && result.draftChange == preview.draftChange)
+        if (result.draftChange) {
+            require(result.program == preview.programId && result.schedule == preview.scheduleId)
+            require(result.branch == null && !result.draft && !result.parked && result.findings == 0)
+            result.pending?.let { require(id(it)) }
+            return result
+        }
         if (result.pending != null) {
             require(id(result.pending) && result.branch == null && !result.draft && !result.parked && result.findings == 0)
         } else {

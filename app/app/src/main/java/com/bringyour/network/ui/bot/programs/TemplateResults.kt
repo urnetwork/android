@@ -50,6 +50,10 @@ internal class TemplateCheckResult(
     val findings: List<TemplateFinding> = emptyList(),
     @SerialName("can_resume") val canResume: Boolean,
 ) {
+    // The signed window can reach this device without any last-run details.
+    val hasRunCounts: Boolean
+        get() = state == "passing" || findings.isNotEmpty()
+
     fun validate() {
         require(templateLabel(language) && templateLabel(tool))
         require(templateLabel(health.rule))

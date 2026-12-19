@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.programs
 
 import android.content.Context
+import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -10,12 +11,13 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
-import com.bringyour.network.ui.bot.review.DeliveryChoice
 import com.bringyour.network.ui.bot.review.DeliveryController
 import com.bringyour.network.ui.bot.review.DeliveryQuote
 import com.bringyour.network.ui.bot.review.DeliveryReviewTarget
 import com.bringyour.network.ui.bot.review.SdkDeliveryController
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
+import com.bringyour.network.ui.bot.review.DeliveryChoice
+import com.bringyour.network.ui.bot.review.DeliveryReviewDraftRow
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarProgramStatusListener
 import com.bringyour.sdk.SidecarProgramsListener
@@ -93,7 +95,7 @@ class ProgramsViewModel @Inject constructor(
             // The credential read crosses the native boundary. Pin one observed enrollment
             // on the first worker call. Never let a new observation revive this controller.
             val saved = AtomicReference<SidecarMemberEnrollment?>()
-            SdkProgramsController(context, sidecar, harnesses, worker, listener) {
+            SdkProgramsController(context, sidecar, harnesses, worker, listener, access) {
                 if (saved.get() == null) saved.compareAndSet(null, access.memberEnrollment(sidecar))
                 val enrollment = saved.get()
                 access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
@@ -132,8 +134,9 @@ private class SdkProgramsController(
     private val harnesses: BotHarnessHolder,
     private val worker: ExecutorService,
     private val listener: ProgramsListener,
+    private val access: SidecarSdkAccess,
     private val verified: () -> Boolean,
-) : ProgramsController, ProgramCommands, ProgramDeliveryHost {
+) : ProgramsController, ProgramCommands, TemplateController, TemplateReviewerHost, SkillController, ProgramDeliveryHost {
     // the live updates while the page shows, added and closed on the worker under the lock
     private val lock = Any()
     private var subs: MutableList<Sub>? = null
@@ -145,6 +148,40 @@ private class SdkProgramsController(
     private var listening = false
 
     private fun current(): Boolean = !closed && verified()
+
+    override fun openSkillSession() = openSdkSkillSession(
+        sidecar, access, { if (current()) harnesses.harnessOf(sidecar) else null },
+        { context.resources.configuration.locales[0].toLanguageTag() }, ::current,
+    )
+
+    override fun onSkillWorker(block: () -> Unit) = worker.executeOrDrop(block)
+
+    override fun openTemplateSession() = TemplateSession(SdkTemplateGateway(sidecar), ::current)
+
+    override fun onTemplateWorker(block: () -> Unit) = worker.executeOrDrop(block)
+
+    /** Reuse only the verified holder. Never open a Harness from composition. */
+    @Composable
+    override fun Reviewer(
+        draftKey: String,
+        currentKey: String?,
+        available: List<String>,
+        confirmed: (model: String, quote: String) -> Unit,
+    ) {
+        val choice = currentKey?.let {
+            if (it == "none") DeliveryChoice("auto", false) else DeliveryChoice(it, true)
+        }
+        DeliveryReviewDraftRow(
+            draftKey = draftKey,
+            current = choice,
+            available = available,
+            worker = worker,
+            currentHarness = { if (current()) harnesses.harnessOf(sidecar) else null },
+            onConfirmed = { view ->
+                if (view.template && current()) confirmed(view.choice.key, view.quote)
+            },
+        )
+    }
 
     override val refinement by lazy { ProgramRefineController(sidecar, ::current) }
 

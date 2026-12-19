@@ -49,6 +49,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
+import com.bringyour.network.ui.bot.models.ModelsScreen
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -76,6 +77,7 @@ internal fun ProgramsPage(
     onBack: () -> Unit,
     onRun: (String, String) -> Unit,
     onAgent: (String) -> Unit,
+    onTalk: ((String) -> Unit)?,
     openProblem: ((programId: String, threadId: String) -> Unit)? = null,
     openTemplateUpdate: OpenTemplateUpdate? = null,
 ) {
@@ -83,9 +85,32 @@ internal fun ProgramsPage(
         viewModel.show()
         onPauseOrDispose { viewModel.hide() }
     }
+    val skills = viewModel.model.skills
+    val skillPage = skills.page
+    if (skillPage != null) {
+        SkillScreen(skillPage, skills, onTalk)
+        return
+    }
+    val templates = viewModel.model.templates
+    val page = templates.page
+    if (page != null) {
+        TemplateScreen(page, templates) { task, back, choose ->
+            ModelsScreen(onBack = back, initialTask = task, onModelChosen = choose)
+        }
+        return
+    }
     ProgramsFrame(
         viewModel.model.ui, viewModel.actions, onBack, onRun = onRun, onAgent = onAgent,
-        openProblem = openProblem, openTemplateUpdate = openTemplateUpdate,
+        openProblem = openProblem,
+        openTemplateUpdate = openTemplateUpdate ?: { program, entry, template, repository, version, proposal ->
+            templates.open(TemplateUpgrade(program, entry, template, repository, version, proposal))
+        },
+        openTemplates = { templates.open() },
+        openSkills = { skills.open() },
+        imports = skills,
+        openTemplateDrafts = { templates.open(it) },
+        openTemplateChecks = templates::checks,
+        openTemplateReport = templates::report,
     )
 }
 
@@ -101,6 +126,12 @@ internal fun ProgramsFrame(
     onAgent: (String) -> Unit = {},
     openProblem: ((programId: String, threadId: String) -> Unit)? = null,
     openTemplateUpdate: OpenTemplateUpdate? = null,
+    openTemplates: (() -> Unit)? = null,
+    openSkills: (() -> Unit)? = null,
+    openTemplateChecks: ((String) -> Unit)? = null,
+    openTemplateReport: ((String) -> Unit)? = null,
+    openTemplateDrafts: ((TemplateUpgrade) -> Unit)? = null,
+    imports: SkillPageModel? = null,
 ) {
     val programs = actions.programs
     val selection = ui.selection
@@ -137,7 +168,7 @@ internal fun ProgramsFrame(
         if (selection != null) {
             ProgramDetailScreen(
                 selection, programs, ui.list, zone, onRun, onAgent, body.tabletReadableColumn(), pickFile,
-                openProblem, openTemplateUpdate,
+                openProblem, openTemplateUpdate, openTemplateChecks, openTemplateReport, openTemplateDrafts,
             )
             return@Scaffold
         }
@@ -146,12 +177,25 @@ internal fun ProgramsFrame(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            if (imports != null && imports.imports.isNotEmpty()) {
+                item(key = "installed-imports") { InstalledSkills(imports) }
+            }
             when (val list = ui.list) {
                 ProgramsPart.Loading -> item(key = "loading") { ProgramsProgress() }
                 ProgramsPart.Failed -> item(key = "failed") {
                     ProgramsFailed(stringResource(id = R.string.programs_failed), actions::retry)
                 }
                 is ProgramsPart.Ready -> {
+                    if (openTemplates != null) {
+                        item(key = "templates") {
+                            TextButton(onClick = openTemplates) { Text(stringResource(R.string.templates)) }
+                        }
+                    }
+                    if (openSkills != null) {
+                        item(key = "skills") {
+                            TextButton(onClick = openSkills) { Text(stringResource(R.string.skills_featured)) }
+                        }
+                    }
                     item(key = "import") {
                         TextButton(onClick = programs::importFile) { Text(stringResource(R.string.programs_import)) }
                     }

@@ -68,6 +68,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.programs.InstalledSkills
+import com.bringyour.network.ui.bot.programs.ProgramsViewModel
+import com.bringyour.network.ui.bot.programs.SkillPageModel
+import com.bringyour.network.ui.bot.programs.SkillScreen
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.BotModelEntry
@@ -688,6 +692,8 @@ private fun BotSwitchWhy(icon: ImageVector, tint: Color, @StringRes textId: Int)
 internal fun BotHarnessesPage(
     viewModel: BotSessionListViewModel,
     remote: RemoteHarnessesViewModel,
+    programs: ProgramsViewModel,
+    onTalk: ((String) -> Unit)?,
     onBack: () -> Unit,
     onCreate: () -> Unit,
 ) {
@@ -699,7 +705,20 @@ internal fun BotHarnessesPage(
             remote.hide()
         }
     }
-    BotHarnessesFrame(viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model, viewModel.remoteKey)
+    LifecycleResumeEffect(programs) {
+        programs.show()
+        onPauseOrDispose { programs.hide() }
+    }
+    val skills = programs.model.skills
+    val page = skills.page
+    if (page != null) {
+        SkillScreen(page, skills, onTalk)
+        return
+    }
+    BotHarnessesFrame(
+        viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model,
+        viewModel.remoteKey, openSkills = { skills.open() }, imports = skills,
+    )
 }
 
 /** T2 in its frame, drawn from state alone. */
@@ -713,17 +732,26 @@ internal fun BotHarnessesFrame(
     remote: RemoteHarnessesUi = RemoteHarnessesUi(),
     remoteActions: RemoteHarnessesActions = RemoteHarnessesActions {},
     remoteKey: BotHarnessKeyModel? = null,
+    openSkills: (() -> Unit)? = null,
+    imports: SkillPageModel? = null,
 ) {
     val host = ui.host
     Scaffold(
         containerColor = PageBackground,
         topBar = { BotSessionsTopBar(R.string.bot_harnesses_title, onBack) },
         bottomBar = {
-            OutlinedButton(
-                onClick = onCreate,
-                modifier = Modifier.tabletReadableColumn().fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
-            ) {
-                Text(stringResource(id = R.string.bot_harnesses_create))
+            Column {
+                if (host == null && openSkills != null) {
+                    TextButton(onClick = openSkills, modifier = Modifier.tabletReadableColumn().fillMaxWidth()) {
+                        Text(stringResource(R.string.skills_featured))
+                    }
+                }
+                OutlinedButton(
+                    onClick = onCreate,
+                    modifier = Modifier.tabletReadableColumn().fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                ) {
+                    Text(stringResource(id = R.string.bot_harnesses_create))
+                }
             }
         },
     ) { padding ->
@@ -737,6 +765,7 @@ internal fun BotHarnessesFrame(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BotThisHarness(ui.harness, actions)
+            if (imports != null) InstalledSkills(imports)
             if (remoteKey != null) BotHarnessKeyRegistration(remoteKey, (ui.harness as? BotSessionPart.Ready)?.value?.open == true)
             RemoteHarnessesSection(remote, remoteActions)
             if (!remote.enclavesListed) {

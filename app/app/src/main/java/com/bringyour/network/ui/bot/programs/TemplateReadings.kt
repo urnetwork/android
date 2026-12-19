@@ -48,7 +48,7 @@ internal fun LazyListScope.templateChecks(page: TemplatePage.Checks, owner: Temp
             }
             TemplateHeading(stateRes)
             TemplateCode(row.health.rule)
-            if (row.state != "unavailable") {
+            if (row.hasRunCounts) {
                 TemplateField(R.string.support_status_fixed, row.fixed.toString())
                 TemplateField(R.string.templates_left, row.left.toString())
                 if (row.fixed > 0) {
