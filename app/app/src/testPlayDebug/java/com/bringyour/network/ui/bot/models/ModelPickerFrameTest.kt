@@ -54,7 +54,7 @@ class ModelPickerFrameTest {
         val worker = PickerMember("worker", "direct", true, harness = "weak", disclosure = "Worker reads the task")
         val mentor = PickerMember("expert", "plan", true, harness = "strong", disclosure = "Mentor reads the review")
         val pair = PickerRow(
-            id = "worker+review:expert",
+            id = "worker+mentor:expert",
             name = "Worker with Expert",
             group = "Remote",
             price = "Your plan",

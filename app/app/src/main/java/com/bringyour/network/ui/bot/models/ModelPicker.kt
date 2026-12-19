@@ -102,7 +102,14 @@ internal data class PickerRow(
     val session get() = id.startsWith("attached+") || worker?.session == true || mentor?.session == true
 
     val enabled: Boolean
-        get() = !session && worker != null && disabled.isEmpty() && !tag.disabled
+        get() {
+            val primary = worker ?: return false
+            if (session || disabled.isNotEmpty() || tag.disabled) return false
+            if (wholeTask) return mentor == null && '+' !in id
+            val paired = mentor ?: return '+' !in id
+            if (primary.name == paired.name || '+' in primary.name || '+' in paired.name) return false
+            return id == "${primary.name}+mentor:${paired.name}" || id == "${primary.name}+fallback:${paired.name}"
+        }
 
     /** A newer settings answer can remove a choice before the next catalog arrives. */
     fun taskAllowed(settings: ModelsSettings): Boolean {
