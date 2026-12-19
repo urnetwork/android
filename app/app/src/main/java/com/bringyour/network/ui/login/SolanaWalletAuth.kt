@@ -47,10 +47,15 @@ private class SolanaWalletNoAccountException : IllegalStateException("Wallet did
  * SIWS wraps the message in a multi-field canonical format that the
  * server's strict challenge parser does not accept.
  *
- * Call this fresh for every login or create-network attempt.
+ * Call this fresh for every login, create-network or add attempt.
  * The server marks a challenge used the moment it is checked, whether
  * the check succeeds or fails, so a signed message/signature pair must
  * never be reused across two server calls.
+ *
+ * `purpose` is empty for sign-in and create-network. Adding the wallet as a
+ * sign-in method passes Sdk.BittensorWalletPurposeAdd on the signed-in
+ * network's api: the server issues an add challenge only to the network
+ * whose credential asks for it, and /auth/add-auth takes no other challenge.
  *
  * A wallet that did not sign is read by the sdk (Sdk.solanaWalletFailureFor),
  * as on every app: no wallet app answered is the app's no_wallet, a wallet
@@ -61,10 +66,13 @@ private class SolanaWalletNoAccountException : IllegalStateException("Wallet did
 suspend fun requestAndSignSolanaChallenge(
     activityResultSender: ActivityResultSender,
     api: Api,
+    purpose: String = "",
 ): SolanaChallengeSignResult {
 
     val challengeArgs = AuthWalletChallengeArgs()
     challengeArgs.blockchain = "solana"
+    // empty is left out of the request (omitempty): a sign-in challenge as before
+    challengeArgs.purpose = purpose
 
     var challengeFetchFailureCause: String? = null
 

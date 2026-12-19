@@ -592,7 +592,10 @@ fun AddAuthMethodSheet(
                                                             return@launch
                                                         }
                                                         isConnectingWallet = true
-                                                        when (val result = requestAndSignSolanaChallenge(sender, api)) {
+                                                        // an add challenge, asked with this signed-in network's
+                                                        // credential: the server issues one only to the network
+                                                        // that asks, and /auth/add-auth takes no other
+                                                        when (val result = requestAndSignSolanaChallenge(sender, api, Sdk.BittensorWalletPurposeAdd)) {
                                                             is SolanaChallengeSignResult.Success -> {
                                                                 val walletAuth = WalletAuthArgs()
                                                                 walletAuth.publicKey = result.signed.publicKey
