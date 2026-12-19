@@ -62,30 +62,28 @@ internal class DeliveryNotifications(
         fun verified() = current() && enrollment.verifiedForRead() && current()
         if (!verified()) return
         val approvals = sidecar.approvals
-        val subscription = approvals.addPendingListener(
-            SidecarApprovalListener { items ->
-                worker.executeOrDrop {
-                    val rows = runCatching {
-                        require(verified() && items != null)
-                        val notices = (0L until items.len()).mapNotNull { index ->
-                            val item = items.get(index) ?: return@mapNotNull null
-                            if (item.action != DELIVERY_REVIEW) return@mapNotNull null
-                            DeliveryRequest.read(item, approvals, worker, ::verified) ?: return@mapNotNull null
-                            val choices = item.decisions ?: return@mapNotNull null
-                            if (!choices.contains("approve") && !choices.contains("deny")) return@mapNotNull null
-                            val id = item.approvalId?.idStr ?: return@mapNotNull null
-                            DeliveryNotice(id, item.raisedMillis)
-                        }
-                        require(verified())
-                        notices
-                    }.getOrNull()
-                    post {
-                        val valid = rows != null && runCatching { current() }.getOrDefault(false)
-                        alerts.update(token, valid, rows.orEmpty(), System.currentTimeMillis())
-                    }
+        val reads = DeliveryAlertReads(
+            worker = { action -> worker.executeOrDrop { action() } },
+            post = post,
+            current = ::current,
+            read = {
+                require(verified())
+                val items = requireNotNull(approvals.pending)
+                val notices = (0L until items.len()).mapNotNull { index ->
+                    val item = items.get(index) ?: return@mapNotNull null
+                    if (item.action != DELIVERY_REVIEW) return@mapNotNull null
+                    DeliveryRequest.read(item, approvals, worker, ::verified) ?: return@mapNotNull null
+                    val choices = item.decisions ?: return@mapNotNull null
+                    if (!choices.contains("approve") && !choices.contains("deny")) return@mapNotNull null
+                    val id = item.approvalId?.idStr ?: return@mapNotNull null
+                    DeliveryNotice(id, item.raisedMillis)
                 }
+                require(verified())
+                notices
             },
+            deliver = { valid, rows -> alerts.update(token, valid, rows, System.currentTimeMillis()) },
         )
+        val subscription = approvals.addPendingListener(SidecarApprovalListener { reads.changed() })
         unsubscribe = { subscription.close() }
         if (!verified()) {
             unsubscribe = null

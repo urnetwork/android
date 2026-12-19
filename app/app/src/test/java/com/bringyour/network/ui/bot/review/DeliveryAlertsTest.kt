@@ -57,4 +57,58 @@ class DeliveryAlertsTest {
         alerts.update(stamp, true, emptyList(), now)
         assertNull(timeout)
     }
+
+    @Test
+    fun aCallbackOnlySchedulesAFreshReadAndWithdrawalWinsWhilePosting() {
+        val workers = ArrayDeque<() -> Unit>()
+        val posts = ArrayDeque<() -> Unit>()
+        val one = listOf(DeliveryNotice("one", 42))
+        var rows = one
+        var current = true
+        var count = 0
+        val delivered = mutableListOf<Pair<Boolean, List<DeliveryNotice>>>()
+        val reader = DeliveryAlertReads(
+            worker = { workers.add(it) },
+            post = { posts.add(it) },
+            current = { current },
+            read = {
+                count++
+                rows
+            },
+            deliver = { active, pending -> delivered.add(active to pending) },
+        )
+        reader.changed()
+        rows = emptyList()
+        workers.removeFirst()()
+        posts.removeFirst()()
+        assertEquals(listOf(true to emptyList<DeliveryNotice>()), delivered)
+        rows = one
+        reader.changed()
+        workers.removeFirst()()
+        rows = emptyList()
+        reader.changed()
+        posts.removeFirst()()
+        assertEquals(1, delivered.size)
+        workers.removeFirst()()
+        posts.removeFirst()()
+        assertEquals(true to emptyList<DeliveryNotice>(), delivered.last())
+        rows = one
+        reader.changed()
+        reader.changed()
+        repeat(2) { workers.removeFirst()() }
+        repeat(2) { posts.removeFirst()() }
+        assertEquals(4, count)
+        assertEquals(3, delivered.size)
+        assertEquals(true to one, delivered.last())
+        reader.changed()
+        workers.removeFirst()()
+        current = false
+        posts.removeFirst()()
+        assertEquals(false to emptyList<DeliveryNotice>(), delivered.last())
+        reader.changed()
+        workers.removeFirst()()
+        posts.removeFirst()()
+        assertEquals(5, count)
+        assertEquals(false to emptyList<DeliveryNotice>(), delivered.last())
+    }
 }

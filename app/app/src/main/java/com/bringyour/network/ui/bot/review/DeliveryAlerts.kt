@@ -39,3 +39,33 @@ internal class DeliveryAlerts(
         }
     }
 }
+
+/** A callback is an invalidation only. Another callback, including a withdrawal,
+ * may arrive while the authenticated read or its main-thread delivery is queued. */
+internal class DeliveryAlertReads(
+    private val worker: (() -> Unit) -> Unit,
+    private val post: (() -> Unit) -> Unit,
+    private val current: () -> Boolean,
+    private val read: () -> List<DeliveryNotice>,
+    private val deliver: (Boolean, List<DeliveryNotice>) -> Unit,
+) {
+    @Volatile
+    private var latest: Any? = null
+
+    fun changed() {
+        val stamp = Any()
+        latest = stamp
+        worker {
+            val rows = runCatching {
+                require(latest === stamp && current())
+                read()
+            }.getOrNull()
+            post {
+                if (latest === stamp) {
+                    val valid = runCatching { current() }.getOrDefault(false)
+                    deliver(valid, if (valid) rows.orEmpty() else emptyList())
+                }
+            }
+        }
+    }
+}

@@ -89,7 +89,9 @@ class SidecarPushHost @Inject constructor(
             return
         }
         started = true
-        DeliveryNotifications(context, host, worker, post).start(scope)
+        // A pending approval read must never occupy the timed vendor wake worker.
+        val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-delivery") }
+        DeliveryNotifications(context, host, deliveryWorker, post).start(scope)
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {
             host.state.collect { state ->
