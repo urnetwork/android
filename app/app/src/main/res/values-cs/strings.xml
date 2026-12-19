@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Záznamy k opravě · %1$s</string>
     <string name="burner_records_fixed">Opravil URnetwork</string>
     <string name="burner_records_history">Změny za posledních 30 dní</string>
+    <string name="burner_records_history_bogus">Ověření DNSSEC se nezdařilo</string>
+    <string name="burner_records_history_pending">Čeká se na rozšíření změny DNS</string>
+    <string name="burner_records_history_unreachable">DNS nebylo dostupné</string>
+    <string name="burner_records_history_weakened">Zjištěna slabší zásada DMARC</string>
     <string name="burner_records_hold">Zásady zůstávají na %1$s</string>
     <string name="burner_records_manage">Spravovat za mě</string>
     <string name="burner_records_manage_note">Nasměrujte DMARC na URnetwork. Po potvrzení podepsané pošty v hlášeních zpřísníme zásady. Nikdy je nezmírníme. Správu můžete kdykoli ukončit.</string>

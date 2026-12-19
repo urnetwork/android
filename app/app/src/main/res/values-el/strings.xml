@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Εγγραφές για διόρθωση · %1$s</string>
     <string name="burner_records_fixed">Διορθώθηκε από το URnetwork</string>
     <string name="burner_records_history">Αλλαγές τελευταίων 30 ημερών</string>
+    <string name="burner_records_history_bogus">Η επικύρωση DNSSEC απέτυχε</string>
+    <string name="burner_records_history_pending">Αναμονή διάδοσης της αλλαγής DNS</string>
+    <string name="burner_records_history_unreachable">Δεν ήταν δυνατή η πρόσβαση στο DNS</string>
+    <string name="burner_records_history_weakened">Εντοπίστηκε ασθενέστερη πολιτική DMARC</string>
     <string name="burner_records_hold">Η πολιτική παραμένει στο %1$s</string>
     <string name="burner_records_manage">Διαχείριση για μένα</string>
     <string name="burner_records_manage_note">Κατευθύνετε το DMARC στο URnetwork. Θα ενισχύσουμε την πολιτική μόλις οι αναφορές επιβεβαιώσουν τις υπογραφές. Δεν τη χαλαρώνουμε ποτέ. Διακόψτε όποτε θέλετε.</string>

@@ -1032,6 +1032,10 @@
     <string name="burner_records_fix_count">Mail records to fix · %1$s</string>
     <string name="burner_records_fixed">Fixed by URnetwork</string>
     <string name="burner_records_history">Changes in the last 30 days</string>
+    <string name="burner_records_history_bogus">DNSSEC validation failed</string>
+    <string name="burner_records_history_pending">Waiting for DNS changes to spread</string>
+    <string name="burner_records_history_unreachable">DNS was unreachable</string>
+    <string name="burner_records_history_weakened">Weaker DMARC policy detected</string>
     <string name="burner_records_hold">Policy held at %1$s</string>
     <string name="burner_records_manage">Manage for me</string>
     <string name="burner_records_manage_note">Point DMARC at URnetwork. We’ll tighten the policy as reports confirm signed mail. We never lower it. Stop any time.</string>

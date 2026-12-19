@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">سجلات تحتاج إلى إصلاح · %1$s</string>
     <string name="burner_records_fixed">تم الإصلاح بواسطة URnetwork</string>
     <string name="burner_records_history">تغييرات آخر 30 يومًا</string>
+    <string name="burner_records_history_bogus">فشل التحقق باستخدام DNSSEC</string>
+    <string name="burner_records_history_pending">بانتظار انتشار تحديث DNS</string>
+    <string name="burner_records_history_unreachable">تعذّر الوصول إلى DNS</string>
+    <string name="burner_records_history_weakened">اكتُشفت سياسة DMARC أضعف</string>
     <string name="burner_records_hold">بقيت السياسة عند %1$s</string>
     <string name="burner_records_manage">تولّ الإدارة نيابة عني</string>
     <string name="burner_records_manage_note">وجّه DMARC إلى URnetwork. سنشدد السياسة عندما تؤكد التقارير توقيع البريد. لن نخففها أبدًا. يمكنك التوقف في أي وقت.</string>

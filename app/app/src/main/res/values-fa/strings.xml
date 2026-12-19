@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">رکوردهای نیازمند اصلاح · %1$s</string>
     <string name="burner_records_fixed">URnetwork اصلاح کرد</string>
     <string name="burner_records_history">تغییرات ۳۰ روز گذشته</string>
+    <string name="burner_records_history_bogus">اعتبارسنجی DNSSEC ناموفق بود</string>
+    <string name="burner_records_history_pending">در انتظار انتشار تغییرات DNS</string>
+    <string name="burner_records_history_unreachable">دسترسی به DNS ممکن نبود</string>
+    <string name="burner_records_history_weakened">سیاست ضعیف‌تر DMARC شناسایی شد</string>
     <string name="burner_records_hold">سیاست در سطح %1$s باقی ماند</string>
     <string name="burner_records_manage">برایم مدیریت کن</string>
     <string name="burner_records_manage_note">DMARC را به URnetwork هدایت کنید. با تأیید ایمیل امضاشده در گزارش‌ها سیاست را سخت‌گیرانه‌تر می‌کنیم. هرگز آن را ضعیف نمی‌کنیم. هر زمان خواستید متوقف کنید.</string>

@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Te herstellen records · %1$s</string>
     <string name="burner_records_fixed">Hersteld door URnetwork</string>
     <string name="burner_records_history">Wijzigingen van de afgelopen 30 dagen</string>
+    <string name="burner_records_history_bogus">DNSSEC-validatie mislukt</string>
+    <string name="burner_records_history_pending">Wachten tot de DNS-wijzigingen zijn verspreid</string>
+    <string name="burner_records_history_unreachable">DNS was onbereikbaar</string>
+    <string name="burner_records_history_weakened">Zwakker DMARC-beleid gedetecteerd</string>
     <string name="burner_records_hold">Beleid blijft op %1$s</string>
     <string name="burner_records_manage">Voor mij beheren</string>
     <string name="burner_records_manage_note">Verwijs DMARC naar URnetwork. We scherpen het beleid aan zodra rapporten ondertekende e-mail bevestigen. We versoepelen het nooit. Je kunt altijd stoppen.</string>

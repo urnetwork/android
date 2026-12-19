@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Zu korrigierende Einträge · %1$s</string>
     <string name="burner_records_fixed">Von URnetwork behoben</string>
     <string name="burner_records_history">Änderungen der letzten 30 Tage</string>
+    <string name="burner_records_history_bogus">DNSSEC-Prüfung fehlgeschlagen</string>
+    <string name="burner_records_history_pending">DNS-Änderung wird noch verteilt</string>
+    <string name="burner_records_history_unreachable">DNS war nicht erreichbar</string>
+    <string name="burner_records_history_weakened">Schwächere DMARC-Richtlinie erkannt</string>
     <string name="burner_records_hold">Richtlinie bleibt bei %1$s</string>
     <string name="burner_records_manage">Für mich verwalten</string>
     <string name="burner_records_manage_note">Verweise DMARC auf URnetwork. Wir verschärfen die Richtlinie, sobald Berichte signierte E-Mails bestätigen. Wir lockern sie nie. Du kannst jederzeit aufhören.</string>

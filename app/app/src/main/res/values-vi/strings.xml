@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Bản ghi cần sửa · %1$s</string>
     <string name="burner_records_fixed">URnetwork đã sửa</string>
     <string name="burner_records_history">Thay đổi trong 30 ngày qua</string>
+    <string name="burner_records_history_bogus">Xác thực DNSSEC không thành công</string>
+    <string name="burner_records_history_pending">Đang chờ thay đổi DNS lan truyền</string>
+    <string name="burner_records_history_unreachable">Không thể kết nối với DNS</string>
+    <string name="burner_records_history_weakened">Phát hiện chính sách DMARC yếu hơn</string>
     <string name="burner_records_hold">Giữ chính sách ở mức %1$s</string>
     <string name="burner_records_manage">Quản lý giúp tôi</string>
     <string name="burner_records_manage_note">Trỏ DMARC đến URnetwork. Chúng tôi sẽ siết chính sách khi báo cáo xác nhận thư đã ký. Chúng tôi không bao giờ nới lỏng. Bạn có thể dừng bất cứ lúc nào.</string>

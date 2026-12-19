@@ -411,6 +411,7 @@ private fun ZoneDetails(
     cancel: () -> Unit,
     change: (MailDomainAction) -> Unit,
 ) {
+    val history = zone.visibleHistory(admin, System.currentTimeMillis())
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text(zone.domain, style = MaterialTheme.typography.titleLarge)
@@ -442,12 +443,10 @@ private fun ZoneDetails(
         }
         if (zone.departed == 0L) {
             item { TextButton(onClick = check) { Text(stringResource(R.string.burner_records_check)) } }
-            if (zone.history.isNotEmpty()) {
+            if (history.isNotEmpty()) {
                 item { Text(stringResource(R.string.burner_records_history), style = MaterialTheme.typography.titleMedium) }
-                items(zone.history) { event ->
-                    if (event.action == "repair" || admin) {
-                        Text(event.owner + " " + event.type + " · " + eventText(event) + " · " + whenChecked(event.time))
-                    }
+                items(history) { event ->
+                    Text(event.owner + " " + event.type + " · " + eventText(event) + " · " + whenChecked(event.time))
                 }
             }
         }
@@ -534,6 +533,15 @@ private fun eventText(event: RecordHistory): String {
     val change = event.action.substringBefore('.')
     val stage = event.action.substringAfter('.', "")
     return when (change) {
+        "check" -> stringResource(
+            when (stage) {
+                "propagating" -> R.string.burner_records_history_pending
+                "unreachable" -> R.string.burner_records_history_unreachable
+                "bogus" -> R.string.burner_records_history_bogus
+                "dmarc_weakened" -> R.string.burner_records_history_weakened
+                else -> stateText(stage)
+            },
+        )
         "repair" -> stringResource(R.string.burner_records_fixed)
         "manage", "step", "resume" -> stringResource(R.string.burner_records_managed, stage)
         "leave", "stop" -> stringResource(R.string.burner_records_stopped)

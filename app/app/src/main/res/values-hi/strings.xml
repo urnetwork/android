@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">ठीक करने वाले रिकॉर्ड · %1$s</string>
     <string name="burner_records_fixed">URnetwork ने ठीक किया</string>
     <string name="burner_records_history">पिछले 30 दिनों के बदलाव</string>
+    <string name="burner_records_history_bogus">DNSSEC सत्यापन विफल रहा</string>
+    <string name="burner_records_history_pending">DNS में हुए बदलाव लागू होने की प्रतीक्षा है</string>
+    <string name="burner_records_history_unreachable">DNS से संपर्क नहीं हो सका</string>
+    <string name="burner_records_history_weakened">कमज़ोर DMARC नीति मिली</string>
     <string name="burner_records_hold">नीति %1$s पर बनी रही</string>
     <string name="burner_records_manage">मेरे लिए प्रबंधित करें</string>
     <string name="burner_records_manage_note">DMARC को URnetwork की ओर इंगित करें। रिपोर्ट में हस्ताक्षर की पुष्टि होने पर हम नीति सख्त करेंगे। इसे कभी कमज़ोर नहीं करेंगे। कभी भी रोकें।</string>

@@ -987,6 +987,10 @@
     <string name="burner_records_fix_count">Rekodi za kurekebisha · %1$s</string>
     <string name="burner_records_fixed">Imerekebishwa na URnetwork</string>
     <string name="burner_records_history">Mabadiliko ya siku 30 zilizopita</string>
+    <string name="burner_records_history_bogus">Uthibitishaji wa DNSSEC haukufaulu</string>
+    <string name="burner_records_history_pending">Inasubiri mabadiliko ya DNS yasambae</string>
+    <string name="burner_records_history_unreachable">DNS haikufikiwa</string>
+    <string name="burner_records_history_weakened">Sera dhaifu zaidi ya DMARC imegunduliwa</string>
     <string name="burner_records_hold">Sera imebaki katika %1$s</string>
     <string name="burner_records_manage">Nisimamie</string>
     <string name="burner_records_manage_note">Elekeza DMARC kwa URnetwork. Tutaimarisha sera ripoti zikithibitisha barua zilizosainiwa. Hatutailegeza kamwe. Acha wakati wowote.</string>
