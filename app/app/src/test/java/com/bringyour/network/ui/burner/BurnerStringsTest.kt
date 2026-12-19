@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.burner
 
+import com.bringyour.network.ui.kotlinResourceIds
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -53,12 +54,12 @@ class BurnerStringsTest {
             .associate { it.name to catalog(File(it, "strings.xml")) }
     }
 
-    // the ids Burner's sources use: the tab's, and its autofill service's (B8's sign-in)
+    // The tab, autofill service and credential provider all display Burner words.
     private fun used(kind: String): Set<String> =
-        listOf("src/main/java/com/bringyour/network/ui/burner", "src/main/java/com/bringyour/network/autofill")
-            .flatMap { moduleDirectory(it).walkTopDown().toList() }
-            .filter { it.extension == "kt" }
-            .flatMap { Regex("""R\.$kind\.(\w+)""").findAll(it.readText()).map { match -> match.groupValues[1] } }
+        listOf("ui/burner", "autofill", "credential")
+            .flatMap { moduleDirectory("src/main/java/com/bringyour/network/$it").walkTopDown().toList() }
+            .filter { it.isFile && it.extension == "kt" }
+            .flatMap { it.kotlinResourceIds(kind) }
             .toSet()
 
     private fun placeholders(text: String) = Regex("""%\d+\$[ds]""").findAll(text).map { it.value }.toSortedSet().toList()
