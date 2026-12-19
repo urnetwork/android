@@ -88,9 +88,11 @@ class ComputePlanTest {
             val receipt = computePurchase(plans, direct, 100, asset) { amount, method ->
                 assertEquals(100L, amount)
                 assertEquals(asset, method)
-                """{"asset":"$asset","network":"test","amount":"0.2","address":"fixture","network_warning":"test","expires_at":"2027-01-01T00:00:00Z"}"""
+                """{"intent_id":"test","asset":"$asset","quantity":20,"uri":"fixture","memo":"memo","network":"test","amount":"0.2","address":"fixture","network_warning":"test","expires_at":"2027-01-01T00:00:00Z"}"""
             }
             assertEquals(asset, receipt.invoice?.asset)
+            assertEquals(100L, receipt.invoice?.credits)
+            assertEquals("memo", receipt.invoice?.memo)
             assertNull(receipt.url)
         }
         var calls = 0
@@ -103,6 +105,23 @@ class ComputePlanTest {
         }
         assertEquals(0, calls)
         assertTrue(runCatching { computeCheckoutReceipt("http://checkout.example/") }.isFailure)
+    }
+
+    @Test
+    fun invoiceMatchesTheReviewedStepsAndRequiresTheChainWarning() {
+        val plans = ComputePlans.decode(tiers)
+        val invoice = """{"intent_id":"test","asset":"btc","quantity":2,"network":"test","amount":"0.2","address":"fixture","network_warning":"test","expires_at":"2027-01-01T00:00:00Z"}"""
+        for (body in listOf(
+            invoice.replace("\"quantity\":2", "\"quantity\":1"),
+            invoice.replace("network_warning", "unknown"),
+            invoice.replace("btc", "eth"),
+            invoice.dropLast(1) + ""","refund_code":"private"}""",
+            invoice.dropLast(1) + ""","status":{"token":"private"}}""",
+            invoice.dropLast(1) + ""","status_token":"private"}""",
+        )) {
+            val failure = runCatching { computePurchase(plans, direct, 10L, "btc") { _, _ -> body } }.exceptionOrNull()
+            assertTrue(failure is IllegalArgumentException && !failure.message.orEmpty().contains("private"))
+        }
     }
 
     @Test

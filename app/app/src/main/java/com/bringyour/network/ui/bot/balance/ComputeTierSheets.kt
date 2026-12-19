@@ -308,6 +308,7 @@ private fun ComputeCreditPurchase(plans: ComputePlans, actions: ComputePlanActio
 @Composable
 private fun ComputeInvoice(invoice: ComputeCoinInvoice) {
     Text(invoice.network, style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.compute_tier_credits, invoice.credits.toString()))
     Text(invoice.warning)
     SelectionContainer {
         Column {

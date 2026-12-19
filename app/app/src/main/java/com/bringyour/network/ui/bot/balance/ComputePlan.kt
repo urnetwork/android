@@ -4,8 +4,10 @@ import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 /** Display data for T63–T67. Only a complete ordered catalog can offer a purchase. */
 @Serializable
@@ -183,15 +185,31 @@ internal data class ComputeStorageEstimate(
     @SerialName("month_nano_usd") val month: Long,
 )
 
+/** The device quote has a fixed set of fields and no payment credentials. */
 @Serializable
-internal data class ComputeCoinInvoice(
+private data class ComputeInvoiceWire(
+    @SerialName("intent_id") val id: String,
+    val quantity: Long,
     val asset: String,
     val network: String,
     @SerialName("network_warning") val warning: String,
     val amount: String,
     val address: String,
     val memo: String = "",
+    val uri: String = "",
     @SerialName("expires_at") val expiry: String,
+)
+
+/** Keep only the checked display values in the sheet. */
+internal data class ComputeCoinInvoice(
+    val credits: Long,
+    val asset: String,
+    val network: String,
+    val warning: String,
+    val amount: String,
+    val address: String,
+    val memo: String,
+    val expiry: String,
 )
 
 @Serializable
@@ -230,10 +248,30 @@ internal fun computePurchase(
     if (method == "card") {
         return computeCheckoutReceipt(SidecarJson.decodeFromString<ComputePlanCheckout>(result).url)
     }
-    val invoice = SidecarJson.decodeFromString<ComputeCoinInvoice>(result)
-    require(invoice.asset == method && invoice.network.isNotBlank() && invoice.amount.isNotBlank() &&
-        invoice.address.isNotBlank() && invoice.expiry.isNotBlank())
-    return ComputeReceipt(invoice = invoice)
+    val invoice = try {
+        Json.decodeFromString<ComputeInvoiceWire>(result)
+    } catch (_: SerializationException) {
+        // A decoder exception can contain fragments of the prior response.
+        throw IllegalArgumentException()
+    }
+    // Amount is an accepted credit offer, so its nano-USD value is
+    // exactly divisible by the positive step in this reviewed catalog.
+    val step = requireNotNull(catalog.prices.credits).step
+    require(invoice.id.isNotBlank() && invoice.quantity == computeCreditsNanoUsd(amount) / step)
+    require(invoice.asset == method && invoice.network.isNotBlank() && invoice.warning.isNotBlank() &&
+        invoice.amount.isNotBlank() && invoice.address.isNotBlank() && invoice.expiry.isNotBlank())
+    return ComputeReceipt(
+        invoice = ComputeCoinInvoice(
+            credits = amount,
+            asset = invoice.asset,
+            network = invoice.network,
+            warning = invoice.warning,
+            amount = invoice.amount,
+            address = invoice.address,
+            memo = invoice.memo,
+            expiry = invoice.expiry,
+        ),
+    )
 }
 
 internal data class ComputeReceipt(val url: String? = null, val invoice: ComputeCoinInvoice? = null)
