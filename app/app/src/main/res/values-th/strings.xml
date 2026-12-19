@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">เปลี่ยนการตั้งค่าที่ผู้ให้บริการ DNS ครั้งเดียว เราจะดูแล DKIM, MTA-STS และรายงาน TLS ส่วน MX และ DMARC ยังอยู่ในการควบคุมของคุณ</string>
     <string name="burner_records_delivery">การนำส่ง · ส่งอีเมลไปยังตัวรับ</string>
     <string name="burner_records_device">เปิด sidecar บน %1$s เพื่อกู้คืนคีย์ คุณยังได้รับอีเมลตามปกติ</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">ยังไม่มีโดเมนอีเมลให้แสดง</string>
     <string name="burner_records_enable">เปิดอีเมล</string>
     <string name="burner_records_enable_note">ระบบจะสร้างกล่องจดหมายและเผยแพร่ระเบียนอีเมลของเครือข่าย</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">ชี้ DMARC ไปที่ URnetwork เราจะเพิ่มความเข้มงวดเมื่อตรวจพบอีเมลลงนามในรายงาน เราจะไม่ลดความเข้มงวด คุณหยุดได้ทุกเมื่อ</string>
     <string name="burner_records_managed">จัดการโดย URnetwork · %1$s</string>
     <string name="burner_records_missing">ไม่พบ</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">ไม่ต้องดำเนินการ</string>
     <string name="burner_records_on">เปิดอีเมลแล้ว</string>
     <string name="burner_records_only">เฉพาะระเบียนด้านล่างจะเปลี่ยน แตะแต่ละรายการเพื่อดูค่าเดิมและค่าใหม่</string>

@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">DNS sağlayıcınızda bir değişiklik yapın. DKIM, MTA-STS ve TLS raporlarını biz yönetiriz. MX ve DMARC sizde kalır.</string>
     <string name="burner_records_delivery">Teslim · postayı alıcıya yönlendirir</string>
     <string name="burner_records_device">Anahtarı geri yüklemek için %1$s üzerinde sidecar uygulamasını açın. Postanız gelmeye devam eder.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Henüz posta alan adı yok</string>
     <string name="burner_records_enable">Postayı etkinleştir</string>
     <string name="burner_records_enable_note">Posta kutusu oluşturulur ve ağın posta kayıtları yayımlanır.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">DMARC kaydını URnetwork’e yönlendirin. Raporlar imzalı postayı doğruladıkça ilkeyi sıkılaştırırız. Asla gevşetmeyiz. İstediğiniz zaman durdurabilirsiniz.</string>
     <string name="burner_records_managed">URnetwork yönetiyor · %1$s</string>
     <string name="burner_records_missing">Eksik</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">İşlem gerekmiyor</string>
     <string name="burner_records_on">Posta açık</string>
     <string name="burner_records_only">Yalnızca aşağıdaki kayıtlar değişir. Eski ve yeni değerleri görmek için dokunun.</string>

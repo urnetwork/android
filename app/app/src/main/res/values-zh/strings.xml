@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">只需在 DNS 服务商处更改一次。我们会维护 DKIM、MTA-STS 和 TLS 报告，MX 和 DMARC 仍由你管理。</string>
     <string name="burner_records_delivery">投递 · 将邮件发送给接收端</string>
     <string name="burner_records_device">在 %1$s 上打开 sidecar 以恢复其密钥。你仍能收到邮件。</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">暂无可显示的邮件域名</string>
     <string name="burner_records_enable">启用邮件</string>
     <string name="burner_records_enable_note">这将创建邮箱并发布网络的邮件记录。</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">将 DMARC 指向 URnetwork。报告确认邮件有签名后，我们会加强策略，绝不会降低强度。你可以随时停止。</string>
     <string name="burner_records_managed">由 URnetwork 管理 · %1$s</string>
     <string name="burner_records_missing">缺失</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">无需操作</string>
     <string name="burner_records_on">邮件已启用</string>
     <string name="burner_records_only">只会更改以下记录。点按各项可查看更改前后的值。</string>

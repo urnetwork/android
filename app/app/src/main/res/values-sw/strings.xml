@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Fanya badiliko moja kwa mtoa huduma wa DNS. Tutatunza DKIM, MTA-STS na ripoti za TLS. MX na DMARC zitabaki kwako.</string>
     <string name="burner_records_delivery">Uwasilishaji · huelekeza barua kwa mpokeaji</string>
     <string name="burner_records_device">Fungua sidecar kwenye %1$s urejeshe ufunguo wake. Barua bado zinafika.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Bado hakuna vikoa vya barua</string>
     <string name="burner_records_enable">Washa barua</string>
     <string name="burner_records_enable_note">Hii huunda kisanduku cha barua na kuchapisha rekodi za barua za mtandao.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Elekeza DMARC kwa URnetwork. Tutaimarisha sera ripoti zikithibitisha barua zilizosainiwa. Hatutailegeza kamwe. Acha wakati wowote.</string>
     <string name="burner_records_managed">Inasimamiwa na URnetwork · %1$s</string>
     <string name="burner_records_missing">Haipo</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Hakuna hatua inayohitajika</string>
     <string name="burner_records_on">Barua zimewashwa</string>
     <string name="burner_records_only">Rekodi hizi pekee zitabadilika. Gusa kila moja uone thamani ya zamani na mpya.</string>

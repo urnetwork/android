@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">فقط یک تغییر در میزبان DNS لازم است. ما DKIM، MTA-STS و گزارش‌های TLS را مدیریت می‌کنیم. MX و DMARC در اختیار شما می‌مانند.</string>
     <string name="burner_records_delivery">تحویل · ایمیل را به گیرنده هدایت می‌کند</string>
     <string name="burner_records_device">برای بازیابی کلید، sidecar را روی %1$s باز کنید. ایمیل همچنان می‌رسد.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">هنوز دامنه ایمیلی برای نمایش نیست</string>
     <string name="burner_records_enable">فعال کردن ایمیل</string>
     <string name="burner_records_enable_note">صندوق ایجاد و رکوردهای ایمیل شبکه منتشر می‌شود.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">DMARC را به URnetwork هدایت کنید. با تأیید ایمیل امضاشده در گزارش‌ها سیاست را سخت‌گیرانه‌تر می‌کنیم. هرگز آن را ضعیف نمی‌کنیم. هر زمان خواستید متوقف کنید.</string>
     <string name="burner_records_managed">مدیریت با URnetwork · %1$s</string>
     <string name="burner_records_missing">موجود نیست</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">اقدامی لازم نیست</string>
     <string name="burner_records_on">ایمیل فعال است</string>
     <string name="burner_records_only">فقط رکوردهای زیر تغییر می‌کنند. برای مشاهده مقدار قبلی و جدید روی هرکدام بزنید.</string>

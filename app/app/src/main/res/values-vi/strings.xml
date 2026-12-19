@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Thay đổi một lần tại nhà cung cấp DNS. Chúng tôi quản lý DKIM, MTA-STS và báo cáo TLS. Bạn giữ quyền quản lý MX và DMARC.</string>
     <string name="burner_records_delivery">Chuyển thư · chuyển đến máy nhận</string>
     <string name="burner_records_device">Mở sidecar trên %1$s để khôi phục khóa. Bạn vẫn nhận được thư.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Chưa có miền thư</string>
     <string name="burner_records_enable">Bật thư</string>
     <string name="burner_records_enable_note">Thao tác này tạo hộp thư và công bố các bản ghi thư của mạng.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Trỏ DMARC đến URnetwork. Chúng tôi sẽ siết chính sách khi báo cáo xác nhận thư đã ký. Chúng tôi không bao giờ nới lỏng. Bạn có thể dừng bất cứ lúc nào.</string>
     <string name="burner_records_managed">URnetwork quản lý · %1$s</string>
     <string name="burner_records_missing">Thiếu</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Không cần thao tác</string>
     <string name="burner_records_on">Đã bật thư</string>
     <string name="burner_records_only">Chỉ các bản ghi bên dưới thay đổi. Chạm để xem giá trị cũ và mới.</string>

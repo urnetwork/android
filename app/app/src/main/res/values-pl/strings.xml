@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Wystarczy jedna zmiana u dostawcy DNS. Zajmiemy się DKIM, MTA-STS i raportami TLS. MX i DMARC pozostają pod Twoją kontrolą.</string>
     <string name="burner_records_delivery">Dostarczanie · kieruje pocztę do odbiorcy</string>
     <string name="burner_records_device">Otwórz sidecar na %1$s, aby przywrócić klucz. Poczta nadal dociera.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Brak domen poczty do wyświetlenia</string>
     <string name="burner_records_enable">Włącz pocztę</string>
     <string name="burner_records_enable_note">Tworzy skrzynkę i publikuje rekordy poczty dla sieci.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Skieruj DMARC do URnetwork. Zaostrzymy zasady, gdy raporty potwierdzą podpisy wiadomości. Nigdy ich nie złagodzimy. Możesz przerwać w każdej chwili.</string>
     <string name="burner_records_managed">Zarządza URnetwork · %1$s</string>
     <string name="burner_records_missing">Brak</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Nie wymaga działania</string>
     <string name="burner_records_on">Poczta włączona</string>
     <string name="burner_records_only">Zmienią się tylko te rekordy. Dotknij każdego, by zobaczyć stare i nowe wartości.</string>

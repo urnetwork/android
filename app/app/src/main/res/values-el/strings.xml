@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Αλλάξτε μία ρύθμιση στον πάροχο DNS. Θα φροντίσουμε για DKIM, MTA-STS και αναφορές TLS. Τα MX και DMARC παραμένουν δικά σας.</string>
     <string name="burner_records_delivery">Παράδοση · κατευθύνει την αλληλογραφία στον παραλήπτη</string>
     <string name="burner_records_device">Ανοίξτε το sidecar στο %1$s για επαναφορά του κλειδιού. Τα μηνύματα φτάνουν κανονικά.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Δεν υπάρχουν ακόμη τομείς αλληλογραφίας</string>
     <string name="burner_records_enable">Ενεργοποίηση αλληλογραφίας</string>
     <string name="burner_records_enable_note">Δημιουργεί τη θυρίδα και δημοσιεύει τις εγγραφές αλληλογραφίας του δικτύου.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Κατευθύνετε το DMARC στο URnetwork. Θα ενισχύσουμε την πολιτική μόλις οι αναφορές επιβεβαιώσουν τις υπογραφές. Δεν τη χαλαρώνουμε ποτέ. Διακόψτε όποτε θέλετε.</string>
     <string name="burner_records_managed">Διαχείριση από URnetwork · %1$s</string>
     <string name="burner_records_missing">Λείπει</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Δεν απαιτείται ενέργεια</string>
     <string name="burner_records_on">Η αλληλογραφία είναι ενεργή</string>
     <string name="burner_records_only">Αλλάζουν μόνο οι παρακάτω εγγραφές. Πατήστε καθεμία για τις παλιές και νέες τιμές.</string>

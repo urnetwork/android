@@ -978,6 +978,7 @@
     <string name="burner_records_delegate">Stačí jedna změna u poskytovatele DNS. Postaráme se o DKIM, MTA-STS a hlášení TLS. MX a DMARC zůstanou ve vaší správě.</string>
     <string name="burner_records_delivery">Doručení · směruje poštu k příjemci</string>
     <string name="burner_records_device">Otevřete sidecar na %1$s a obnovte klíč. Pošta dál přichází.</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">Zatím žádné poštovní domény</string>
     <string name="burner_records_enable">Zapnout poštu</string>
     <string name="burner_records_enable_note">Vytvoří schránku a zveřejní poštovní záznamy sítě.</string>
@@ -991,6 +992,7 @@
     <string name="burner_records_manage_note">Nasměrujte DMARC na URnetwork. Po potvrzení podepsané pošty v hlášeních zpřísníme zásady. Nikdy je nezmírníme. Správu můžete kdykoli ukončit.</string>
     <string name="burner_records_managed">Spravuje URnetwork · %1$s</string>
     <string name="burner_records_missing">Chybí</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">Není potřeba žádná akce</string>
     <string name="burner_records_on">Pošta je zapnutá</string>
     <string name="burner_records_only">Změní se jen tyto záznamy. Klepnutím zobrazíte původní a nové hodnoty.</string>

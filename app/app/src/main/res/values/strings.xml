@@ -1023,7 +1023,7 @@
     <string name="burner_records_delegate">Your DNS host needs one change. We’ll maintain DKIM, MTA-STS and TLS reports. MX and DMARC stay yours.</string>
     <string name="burner_records_delivery">Delivery · directs mail to the receiver</string>
     <string name="burner_records_device">Open sidecar on %1$s to restore its key. Your mail still arrives.</string>
-    <string name="burner_records_dmarc" translatable="false">DMARC</string>
+    <string name="burner_records_dmarc">DMARC</string>
     <string name="burner_records_empty">No mail domains to show yet</string>
     <string name="burner_records_enable">Turn on mail</string>
     <string name="burner_records_enable_note">This creates the mailbox and publishes the network’s mail records.</string>
@@ -1037,7 +1037,7 @@
     <string name="burner_records_manage_note">Point DMARC at URnetwork. We’ll tighten the policy as reports confirm signed mail. We never lower it. Stop any time.</string>
     <string name="burner_records_managed">Managed by URnetwork · %1$s</string>
     <string name="burner_records_missing">Missing</string>
-    <string name="burner_records_mx_action" translatable="false">MX · %1$s</string>
+    <string name="burner_records_mx_action">MX · %1$s</string>
     <string name="burner_records_note">No action needed</string>
     <string name="burner_records_on">Mail is on</string>
     <string name="burner_records_only">Only the records below will change. Tap each for the old and new values.</string>
