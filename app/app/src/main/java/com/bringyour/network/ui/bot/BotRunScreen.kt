@@ -322,6 +322,22 @@ internal fun BotRunContent(
             )
         }
         BotNoticeLine(ui.notice, actions)
+        ui.attachedHold?.let { shown ->
+            val reasonResId = when (shown.reason) {
+                AttachedHold.REVIEW -> R.string.attached_title
+                AttachedHold.TEAM -> R.string.models_team_tee_floor
+                AttachedHold.TEE_ONLY -> R.string.models_tee_only_active
+                AttachedHold.REFUSED -> R.string.models_not_allowed
+            }
+            Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp)) {
+                Text(stringResource(reasonResId), color = TextOnBackground)
+                shown.local?.let { name ->
+                    TextButton(enabled = ui.ready && !ui.sending, onClick = { actions.chooseLocal(shown) }) {
+                        Text("${stringResource(R.string.bot_run_this_device)} · ${botSanitize(name)}")
+                    }
+                }
+            }
+        }
         BotQueueLines(ui.terminal)
         BotSlashRow(enabled = ui.ready && !ui.sending, actions = actions)
         val composer = remember { FocusRequester() }
@@ -716,21 +732,23 @@ private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions, com
             )
         }
         if (running) {
-            TextButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::queue) {
+            TextButton(enabled = ui.ready && !ui.sending && ui.attachedHold == null && draft.isNotBlank(), onClick = actions::queue) {
                 Text(stringResource(id = R.string.bot_run_queue), color = TextMuted)
             }
             IconButton(onClick = actions::abort) {
                 Icon(Icons.Filled.Stop, contentDescription = stringResource(id = R.string.bot_run_stop), tint = Red)
             }
         }
-        IconButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::send) {
+        val canSend = ui.ready && !ui.sending && draft.isNotBlank() &&
+            (ui.attachedHold == null || botSlash(draft.trim()) != null)
+        IconButton(enabled = canSend, onClick = actions::send) {
             if (ui.sending) {
                 CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
             } else {
                 Icon(
                     Icons.Filled.ArrowUpward,
                     contentDescription = stringResource(id = if (running) R.string.bot_run_steer else R.string.send),
-                    tint = if (draft.isNotBlank() && ui.ready) BlueMedium else TextFaint,
+                    tint = if (canSend) BlueMedium else TextFaint,
                 )
             }
         }

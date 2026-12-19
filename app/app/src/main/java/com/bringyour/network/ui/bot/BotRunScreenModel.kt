@@ -135,6 +135,7 @@ internal data class BotRunUi(
     val sessionAgent: String? = null,
     val choices: NewAgentChoices = NewAgentChoices(),
     val canonicalModel: String = "",
+    val attachedHold: BotAttachedHold? = null,
     val deadline: BotDeadlineCard? = null,
     val deadlinePending: Boolean = false,
     val deadlineError: String? = null,
@@ -199,6 +200,8 @@ internal class BotRunScreenModel<S : Any>(
     private val readAgain = mutableSetOf<Read>()
 
     private var models: BotModels? = null
+    private var pendingLocal: BotAttachedHold? = null
+    private var modelsCurrent = false
     private var agentCount: BotAgentCount? = null
     private var balance: BotBalance? = null
     private var harnessAgents: List<BotHarnessAgent> = listOf()
@@ -416,11 +419,20 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
+    /** Re-read this device's model files and effective policy before honoring an explicit local choice. */
+    fun chooseLocal(shown: BotAttachedHold) {
+        if (ui.attachedHold !== shown || shown.local == null || !ui.ready || ui.sending ||
+            controller == null || Read.MODELS in reading || pendingLocal != null
+        ) return
+        pendingLocal = shown
+        read(Read.MODELS)
+    }
+
     /** A model chosen on the /model sheet, or named after /model. */
     fun chooseModel(name: String) {
         val known = models
         val entry = known?.entry(name)
-        if (known != null && entry == null) {
+        if (name.isAttachedModel() || entry?.attached == true || (known != null && entry == null)) {
             notice = BotRunNotice.UnknownModel(name)
             render()
             return
@@ -636,6 +648,8 @@ internal class BotRunScreenModel<S : Any>(
             command(slash)
             return
         }
+        // A harness session needs its own task review. Never fall through to an ordinary model or a queued turn.
+        if (attachedHold(currentModel()) != null) return
         val agent = session
         notice = null
         sending = true
@@ -768,6 +782,8 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     private fun closeController() {
+        pendingLocal = null
+        modelsCurrent = false
         val opened = controller ?: return
         forgetDeadline()
         controller = null
@@ -960,8 +976,23 @@ internal class BotRunScreenModel<S : Any>(
         val agent = session
         return harnessAgents.firstOrNull { it.agent == agent }?.model?.takeIf { agent != null }
             ?: nextModel.ifEmpty {
-                models?.picks?.get(pickerTask)?.substringBefore('+') ?: models?.defaultModel.orEmpty()
+                models?.picks?.get(pickerTask)?.let { if (it.isAttachedModel()) it else it.substringBefore('+') }
+                    ?: models?.defaultModel.orEmpty()
             }
+    }
+
+    private fun attachedHold(modelName: String): BotAttachedHold? {
+        val current = models
+        val entry = current?.entry(modelName)
+        if (!modelName.isAttachedModel() && entry?.attached != true) return null
+        val reason = when {
+            current == null || !modelsCurrent || current.unreadable -> AttachedHold.REFUSED
+            current.teamFloor || entry?.refusedBy == "floor" -> AttachedHold.TEAM
+            current.teeOnly || entry?.refusedBy == "tee_only" -> AttachedHold.TEE_ONLY
+            entry == null || entry.unavailable.isNotEmpty() -> AttachedHold.REFUSED
+            else -> AttachedHold.REVIEW
+        }
+        return BotAttachedHold(modelName, session, reason, current?.takeIf { modelsCurrent }?.localOffer())
     }
 
     // one read of each kind at a time; a change while one is under way reads again after it
@@ -999,10 +1030,16 @@ internal class BotRunScreenModel<S : Any>(
             }
             Read.MODELS -> opened.models { answer ->
                 done {
+                    val reviewed = pendingLocal
+                    pendingLocal = null
+                    modelsCurrent = answer is BotRead.Ok && Read.MODELS !in readAgain
                     if (answer is BotRead.Ok) {
                         models = answer.value
                         (sheet as? BotRunSheet.Models)?.let { shown ->
                             sheet = shown.copy(choices = answer.value.choices)
+                        }
+                        if (modelsCurrent && reviewed?.local != null && reviewed == attachedHold(currentModel()) && !sending) {
+                            chooseModel(reviewed.local)
                         }
                     }
                 }
@@ -1142,6 +1179,7 @@ internal class BotRunScreenModel<S : Any>(
             sessionAgent = agent,
             choices = options,
             canonicalModel = modelName,
+            attachedHold = attachedHold(modelName),
             deadline = deadlineCard?.takeIf { it.pair.agent == agent && it.pair == workPair },
             deadlinePending = deadlinePending,
             deadlineError = deadlineError?.takeIf { agent != null },

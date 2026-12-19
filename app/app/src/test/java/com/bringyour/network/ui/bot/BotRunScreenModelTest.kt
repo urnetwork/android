@@ -222,6 +222,75 @@ class BotRunScreenModelTest {
         run()
     }
 
+    private fun attachedModels() = BotRunJson.models(
+        """{"default":"harness/claude/opus","tee_only":true,"mcp_read_rule":"tee_only"}""",
+        """{
+            "entries":[
+                {"name":"harness/claude/opus","label":"none","kind":"attached","provider":"harness:claude"},
+                {"name":"local-gemma-off","label":"local","kind":"local","signed":true,"local":{"state":"whole"}}
+            ],
+            "recommended":"local-gemma-off"
+        }""",
+    )
+
+    private fun changedModels(next: BotModels) {
+        controller.listener.onModelsChanged()
+        run()
+        controller.modelsAsked.removeFirst()(BotRead.Ok(next))
+        run()
+    }
+
+    @Test
+    fun attachedPillDoesNotDispatchOrReplaceTheChosenModelWithoutASeparateTap() {
+        openRun()
+        val held = attachedModels()
+        changedModels(held)
+        val shown = requireNotNull(model.ui.attachedHold)
+        assertEquals(AttachedHold.TEE_ONLY, shown.reason)
+        assertEquals("local-gemma-off", shown.local)
+        assertEquals(listOf(shown.local), held.choices.map { it.name })
+        model.editDraft("Fix this locally")
+        model.send()
+        model.queue()
+        run()
+        assertEquals("Fix this locally", model.draft)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+        val current = requireNotNull(model.ui.attachedHold)
+        model.chooseLocal(current)
+        controller.modelsAsked.removeFirst()(BotRead.Ok(held))
+        run()
+        assertEquals("local-gemma-off", model.ui.canonicalModel)
+        assertEquals("Fix this locally", model.draft)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+        model.send()
+        run()
+        assertEquals("newAgent chat local-gemma-off", controller.calls.last())
+    }
+
+    @Test
+    fun attachedPillRechecksLocalAvailabilityAndKeepsDraftPrivateAcrossOwnerChanges() {
+        openRun()
+        val held = attachedModels().copy(teeOnly = false, teamFloor = true)
+        changedModels(held)
+        val shown = requireNotNull(model.ui.attachedHold)
+        assertEquals(AttachedHold.TEAM, shown.reason)
+        model.chooseLocal(shown)
+        controller.modelsAsked.removeFirst()(BotRead.Ok(held.copy(allow = emptyList())))
+        run()
+        assertTrue(model.ui.attachedHold?.local == null)
+        assertEquals(held.defaultModel, model.ui.canonicalModel)
+        changedModels(held)
+        model.editDraft("Keep on the original device")
+        model.chooseLocal(requireNotNull(model.ui.attachedHold))
+        val late = controller.modelsAsked.removeFirst()
+        model.setSidecar(FakeSidecar("owner-2"))
+        late(BotRead.Ok(held))
+        run()
+        assertEquals("", model.draft)
+        assertTrue(model.ui.attachedHold == null)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+    }
+
     @Test
     fun itOpensTheHarnessInTheForegroundAndFillsThePills() {
         openRun()

@@ -39,6 +39,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
@@ -62,6 +63,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.exits.ModelExitChoice
 import com.bringyour.network.ui.bot.exits.ModelExitsActions
 import com.bringyour.network.ui.bot.exits.ModelExitsRow
@@ -94,6 +96,7 @@ import java.util.Locale
 internal interface ModelsActions {
     val picker: ModelPickerModel? get() = null
     val plans: (() -> Unit)? get() = null
+    val attachedTask: ((String) -> Unit)? get() = null
     fun retry()
     fun setMode(mode: ModelsMode)
     fun choose(name: String)
@@ -128,6 +131,8 @@ internal fun ModelsScreen(
     onModelChosen: ((String) -> Unit)? = null,
 ) {
     val selectionOnly = onModelChosen != null
+    // An offer stays in this composition, scoped to the exact visible owner. Never save it as a route or a pick.
+    val review = remember(viewModel, program, selectionOnly) { mutableStateOf<Pair<Long, String>?>(null) }
     val chosen = rememberUpdatedState(onModelChosen)
     val saved = rememberUpdatedState(onProgramSaved)
     LifecycleResumeEffect(viewModel, program, selectionOnly) {
@@ -135,6 +140,7 @@ internal fun ModelsScreen(
         viewModel.model.picker.target(program, choose) { saved.value() }
         viewModel.setVisible(true)
         onPauseOrDispose {
+            review.value = null
             viewModel.setVisible(false)
             viewModel.model.picker.detach()
         }
@@ -160,7 +166,18 @@ internal fun ModelsScreen(
             settingsPending.value = false
         }
     }
-    ModelsFrame(model.ui, modelsActions(model, openPlans), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable, delivery = viewModel.delivery)
+    val generation = model.picker.generation
+    val onAttachedTask: ((String) -> Unit)? =
+        if (model.picker.ui.personal && !settingsRequested) ({ id -> review.value = generation to id }) else null
+    ModelsFrame(model.ui, modelsActions(model, openPlans, onAttachedTask), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable, delivery = viewModel.delivery)
+    val current = review.value
+    if (current != null) {
+        if (generation == current.first && onAttachedTask != null && model.ui.host == null) {
+            AttachedTask(current.second) { review.value = null }
+        } else {
+            LaunchedEffect(current) { review.value = null }
+        }
+    }
 }
 
 /** T4 in its frame, the top bar with Back over the body, drawn from state alone. */
@@ -213,8 +230,13 @@ private fun ModelsExitsSheetOf(
 }
 
 /** The screen's actions, the state machine's. */
-internal fun modelsActions(model: ModelsScreenModel, openPlans: (() -> Unit)? = null): ModelsActions = object : ModelsActions {
+internal fun modelsActions(
+    model: ModelsScreenModel,
+    openPlans: (() -> Unit)? = null,
+    onAttachedTask: ((String) -> Unit)? = null,
+): ModelsActions = object : ModelsActions {
     override val plans = openPlans
+    override val attachedTask = onAttachedTask
     override val picker = model.picker
     override fun retry() = model.retry()
     override fun setMode(mode: ModelsMode) = model.setMode(mode)
@@ -282,7 +304,9 @@ internal fun ModelsContent(
             Text(stringResource(id = R.string.models_unreadable), style = MaterialTheme.typography.bodySmall, color = Amber)
         }
         if (host == null && !settings.unreadable) {
-            actions.picker?.let { ModelPickerContent(it, catalog, actions.plans) }
+            actions.picker?.let {
+                ModelPickerContent(it, catalog, actions.plans, settings, actions.attachedTask.takeUnless { ui.changing })
+            }
         }
         if (actions.picker?.ui?.personal == false) return@Column
         ModelsTeeOnly(settings, ui.changing, actions)
@@ -335,12 +359,9 @@ internal fun ModelsContent(
         if (sections.isEmpty()) {
             Text(stringResource(id = R.string.bot_run_models_empty), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
-        // what the sdk does not list yet: web search's row (AN-15) and the harnesses' models (CO-52)
+        // The search row awaits its separate listing (AN-15).
         if (ui.mode == ModelsMode.ALL || ui.mode == ModelsMode.DIRECT) {
             ModelsComing(R.string.compute_service_web_search, R.string.models_web_search_coming)
-        }
-        if (ui.mode == ModelsMode.ALL) {
-            ModelsComing(R.string.models_harnesses, R.string.models_harnesses_coming)
         }
     }
     ui.confirmRemove?.let { name -> ModelsRemoveDialog(name, catalog = (ui.catalog as? ModelsPart.Ready)?.value, actions) }
@@ -368,7 +389,11 @@ private fun ModelsTeeOnly(settings: ModelsSettings, changing: Boolean, actions: 
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(id = R.string.models_tee_only), style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
-                Text(stringResource(id = R.string.models_tee_only_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+                if (settings.readRule == ModelsReadRule.TEAM) {
+                    Text(stringResource(id = R.string.models_team_tee_floor), style = MaterialTheme.typography.bodySmall, color = TextOnBackground)
+                }
+                val scopeResId = if (settings.readRule != null) R.string.models_tee_only_scope else R.string.models_tee_only_line
+                Text(stringResource(id = scopeResId), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
             URSwitch(checked = settings.teeOnly, enabled = !changing) { actions.setTeeOnly(!settings.teeOnly) }
         }

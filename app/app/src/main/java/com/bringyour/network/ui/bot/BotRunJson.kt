@@ -72,6 +72,10 @@ internal object BotRunJson {
             picks = settings.picks,
             allow = settings.allow,
             teeOnly = settings.teeOnly,
+            recommended = catalog.recommended,
+            teamFloor = settings.readRule == "floor",
+            unreadable = settings.unreadable || settings.readRule !in listOf("", "floor", "tee_only") ||
+                (settings.readRule == "tee_only" && !settings.teeOnly),
             entries = catalog.entries.map {
                 BotModelEntry(
                     name = it.name,
@@ -85,6 +89,9 @@ internal object BotRunJson {
                     contextWindow = it.contextWindow,
                     unavailable = botSanitize(it.unavailable),
                     disclosureLine = botSanitize(it.disclosureLine),
+                    localReady = it.kind == "local" && it.signed && it.local?.state == "whole",
+                    attached = it.kind == "attached" || it.name.isAttachedModel() || it.provider.startsWith("harness:"),
+                    refusedBy = it.refusedBy,
                 )
             },
         )
@@ -169,14 +176,23 @@ internal object BotRunJson {
         // null for every model, [] for none
         val allow: List<String>? = null,
         @SerialName("tee_only") val teeOnly: Boolean = false,
+        @SerialName("mcp_read_rule") val readRule: String = "",
+        val unreadable: Boolean = false,
     )
 
     @Serializable
-    private data class ModelsCatalogJson(val entries: List<ModelEntryJson> = listOf())
+    private data class ModelsCatalogJson(val entries: List<ModelEntryJson> = listOf(), val recommended: String = "")
+
+    @Serializable
+    private data class LocalFileJson(val state: String = "")
 
     @Serializable
     private data class ModelEntryJson(
         val name: String,
+        val kind: String = "",
+        val signed: Boolean = false,
+        val local: LocalFileJson? = null,
+        @SerialName("refused_by") val refusedBy: String = "",
         val names: List<String> = listOf(),
         val alias: String = "",
         val provider: String = "",

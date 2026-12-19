@@ -18,6 +18,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
@@ -29,6 +32,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.attached.HarnessOffer
 import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.focusRing
@@ -38,6 +42,7 @@ import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun ModelTask.title() = stringResource(
@@ -73,7 +78,13 @@ private fun PickerHeading(text: String) {
 /** T4 keeps the type on this screen. A pick affects future runs only. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog, plans: (() -> Unit)? = null) {
+internal fun ModelPickerContent(
+    model: ModelPickerModel,
+    catalog: ModelsCatalog,
+    plans: (() -> Unit)? = null,
+    settings: ModelsSettings? = null,
+    onAttachedTask: ((String) -> Unit)? = null,
+) {
     val ui = model.ui
     val history = rememberModelTaskHistory()
     if (ui.failed) {
@@ -96,9 +107,13 @@ internal fun ModelPickerContent(model: ModelPickerModel, catalog: ModelsCatalog,
     listing.recommendations.forEach { id ->
         listing.row(id)?.let { row -> PickerChoice(model, row, catalog, true) }
     }
-    listing.visible(ui.all).groupBy { it.group }.forEach { (group, rows) ->
+    val rows = listing.visible(ui.all)
+    rows.filterNot { it.session }.groupBy { it.group }.forEach { (group, rows) ->
         PickerHeading(botSanitize(group))
         rows.forEach { row -> PickerChoice(model, row, catalog, false) }
+    }
+    if (ui.personal && settings != null) {
+        AttachedPickerRows(model, rows.filter { it.session }, settings, onAttachedTask)
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = ui.all, onClick = model::all, label = { Text(stringResource(id = R.string.bot_agents_show_all)) })
@@ -211,6 +226,65 @@ private fun PickerDisclosure(row: PickerRow) {
             Text(botSanitize("$strength · $source"))
         }
         if (member.disclosure.isNotBlank()) Text(botSanitize(member.disclosure))
+    }
+}
+
+/** Both the host's listing and the current settings must permit the task. Refresh the age while the picker is visible. */
+@Composable
+private fun AttachedPickerRows(
+    model: ModelPickerModel,
+    rows: List<PickerRow>,
+    settings: ModelsSettings,
+    onAttachedTask: ((String) -> Unit)?,
+) {
+    if (rows.isEmpty()) return
+    val now = remember(rows) { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(rows) {
+        while (true) {
+            delay(1_000L)
+            now.longValue = System.currentTimeMillis()
+        }
+    }
+    val shown = rows.filter { row ->
+        row.worker?.attached?.visible(now.longValue) == true && (model.ui.all || row.taskAllowed(settings))
+    }
+    if (shown.isEmpty()) return
+    PickerHeading(stringResource(R.string.attached_title))
+    for (row in shown) {
+        val worker = row.worker ?: continue
+        val offer = worker.attached ?: continue
+        val active = onAttachedTask != null && !model.ui.saving && row.taskAllowed(settings) && row.taskOffer(now.longValue) != null
+        val statusResId = when {
+            settings.readRule == ModelsReadRule.TEAM || worker.refusedBy == "floor" -> R.string.models_team_tee_floor
+            settings.teeOnly || worker.refusedBy == "tee_only" -> R.string.models_tee_only_active
+            worker.refusedBy == "provider" -> R.string.models_team_unsupported_harness
+            !row.taskAllowed(settings) -> R.string.models_not_allowed
+            offer.closed || now.longValue - offer.updated >= HarnessOffer.OFFER_LIFETIME -> R.string.bot_agent_status_offline
+            !active -> R.string.sidecar_state_unavailable
+            offer.busy -> R.string.attached_busy
+            else -> R.string.bot_agent_status_idle
+        }
+        Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = PageBackground,
+            modifier = Modifier.fillMaxWidth().focusRing(shape = MaterialTheme.shapes.medium)
+                .clickable(enabled = active, role = Role.Button) {
+                    if (onAttachedTask != null) model.openTask(row, settings, System.currentTimeMillis(), onAttachedTask)
+                },
+        ) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(botSanitize(row.name), color = if (active) TextOnBackground else TextMuted, style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(id = R.string.models_unsigned), color = Amber)
+                Text(stringResource(R.string.models_section_plan, botSanitize(offer.harness)))
+                Text(botSanitize("${offer.effort} · ${offer.path}"), color = TextMuted)
+                val statusText = if (statusResId == R.string.models_team_unsupported_harness) {
+                    stringResource(id = statusResId, botSanitize(offer.harness))
+                } else {
+                    stringResource(id = statusResId)
+                }
+                Text(statusText, color = if (active) BlueMedium else TextMuted)
+            }
+        }
     }
 }
 

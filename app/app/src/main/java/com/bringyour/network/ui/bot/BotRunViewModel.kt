@@ -158,6 +158,7 @@ class BotRunViewModel @Inject constructor(
         override fun editCompactFocus(text: String) = model.editCompactFocus(text)
         override fun compact() = model.compact()
         override fun chooseModel(name: String) = model.chooseModel(name)
+        override fun chooseLocal(shown: BotAttachedHold) = model.chooseLocal(shown)
         override fun dismissSheet() = model.dismissSheet()
         override fun decide(approvalId: String, approve: Boolean) = model.decide(approvalId, approve)
         override fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) =
@@ -246,6 +247,7 @@ internal interface BotRunActions {
     fun editCompactFocus(text: String)
     fun compact()
     fun chooseModel(name: String)
+    fun chooseLocal(shown: BotAttachedHold) = Unit
     fun dismissSheet()
     fun decide(approvalId: String, approve: Boolean)
     fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) = Unit

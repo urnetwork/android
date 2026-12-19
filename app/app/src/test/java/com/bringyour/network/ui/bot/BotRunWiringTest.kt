@@ -121,6 +121,7 @@ class BotRunWiringTest {
                 "delivery_review_major", "delivery_review_minor", "delivery_review_passed", "delivery_review_reading",
                 "delivery_review_send_anyway", "retry",
                 "change", "close", "continue_txt", "off", "on", "save", "send", "settings", "support_agents", "try_again", "yes",
+                "attached_title", "models_team_tee_floor", "models_tee_only_active", "models_not_allowed",
             ),
             used - own.toSet() - work.toSet() - harness.toSet() - waits.toSet() - deadlines.toSet(),
         )

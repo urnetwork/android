@@ -77,6 +77,7 @@ class ModelPickerTest {
         assertFalse(managed.copy(id = "google-agent+review:expert").enabled)
         val missingOffer = own.copy(wholeTask = true, id = "attached+" + "a".repeat(64))
         assertFalse(missingOffer.enabled)
+        assertNull(missingOffer.taskOffer(0))
     }
 
     @Test

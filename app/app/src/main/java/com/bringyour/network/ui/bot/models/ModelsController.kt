@@ -97,7 +97,11 @@ internal data class ModelsSettings(
     val anySeller: Set<String> = emptySet(),
     val cacheLonger: String = "",
     val cacheLongerLine: String = "",
+    // The current host's verified restriction. Omission on an older host grants no access.
+    val readRule: ModelsReadRule? = null,
 )
+
+internal enum class ModelsReadRule { PERSONAL, TEAM }
 
 /** A change to the models key, the person's own act. */
 internal sealed interface ModelsChange {
