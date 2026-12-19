@@ -147,7 +147,9 @@ class BotRunScreenModelTest {
     // posted blocks run in order when the test says, as the main thread would
     private val posted = ArrayDeque<() -> Unit>()
 
+    private val files = mutableListOf<Pair<String, String>>()
     private val model = BotRunScreenModel<FakeSidecar>(
+        openFile = { words, agent -> files.add(words to agent) },
         openController = { sidecar, listener -> FakeController(sidecar.owner, listener).also { opened += it } },
         decode = BotEvents::decode,
         post = { posted += it },
@@ -288,6 +290,19 @@ class BotRunScreenModelTest {
         assertFalse(model.ui.terminal.running)
         model.send()
         assertEquals("prompt a1 then open a PR", controller.calls.last())
+    }
+
+    @Test
+    fun openUsesTheCurrentWorkspaceWithoutPromptingTheModel() {
+        openRun()
+        startSession()
+        val before = controller.calls.toList()
+        model.editDraft("/open budget notes")
+        model.send()
+        assertEquals(listOf("budget notes" to "a1"), files)
+        assertEquals("", model.draft)
+        assertEquals(before, controller.calls)
+        assertEquals("a1", model.ui.sessionAgent)
     }
 
     @Test

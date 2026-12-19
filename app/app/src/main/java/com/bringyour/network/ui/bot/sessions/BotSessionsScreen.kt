@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot.sessions
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import android.text.BidiFormatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.focusable
@@ -101,6 +103,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+private val LocalSessionFile = staticCompositionLocalOf<((String, String) -> Unit)?> { null }
+
 internal const val BOT_SESSIONS_STATUS_CARD_TAG = "bot_sessions_status_card"
 
 private val botSessionsNotices = mapOf(
@@ -117,6 +121,7 @@ internal fun BotSessionsRoute(
     owner: BotSessionsOwner,
     onBack: () -> Unit,
     viewModel: BotSessionsViewModel = hiltViewModel(),
+    onFile: ((String, String) -> Unit)? = null,
 ) {
     val ownerKey = BotSessionsOwnerKey(owner)
     var visit by remember(ownerKey, viewModel) { mutableStateOf<BotSessionsVisit?>(null) }
@@ -132,7 +137,13 @@ internal fun BotSessionsRoute(
     val close = presentation.onBack
     key(ownerKey, presentation.inputIdentity) {
         BackHandler(enabled = close != null) { close?.invoke() }
-        BotSessionsScreen(presentation)
+        // Back's lease check also rejects a stale file tap from the previous member.
+        val open = onFile?.let { action ->
+            { path: String, agent: String ->
+                if (close?.invoke() == true) action(path, agent)
+            }
+        }
+        CompositionLocalProvider(LocalSessionFile provides open) { BotSessionsScreen(presentation) }
     }
 }
 
@@ -318,6 +329,11 @@ private fun BotSessionsList(
                         match.isSelected(ui.selected),
                         fixedStatusSpace = match == firstPlainMatch,
                     )
+                    LocalSessionFile.current?.let { open ->
+                        match.filePaths.forEach { path ->
+                            TextButton(onClick = { open(path, match.agentId.orEmpty()) }) { Text(path) }
+                        }
+                    }
                 }
             }
         }

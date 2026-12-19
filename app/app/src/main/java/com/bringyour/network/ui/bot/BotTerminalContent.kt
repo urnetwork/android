@@ -20,6 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,7 +30,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +48,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.files.BotFileCard
+import com.bringyour.network.ui.bot.files.BotFileDetails
+import com.bringyour.network.ui.bot.files.botFileMentions
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -72,7 +80,7 @@ internal fun BotTerminalEntryRow(
 ) {
     when (entry) {
         is BotTerminalEntry.Prompt -> BotPromptRow(entry)
-        is BotTerminalEntry.Assistant -> BotAnswerRow(entry, settings)
+        is BotTerminalEntry.Assistant -> BotAnswerRow(entry, settings, actions, ui.sessionAgent.orEmpty())
         is BotTerminalEntry.Tool -> BotToolCard(entry, ui, settings, openLink)
         is BotTerminalEntry.Status -> BotStatusRow(entry)
         is BotTerminalEntry.Approval -> BotApprovalCard(entry, ui, actions)
@@ -98,7 +106,12 @@ private fun BotPromptRow(entry: BotTerminalEntry.Prompt) {
 }
 
 @Composable
-private fun BotAnswerRow(entry: BotTerminalEntry.Assistant, settings: BotRunSettings) {
+private fun BotAnswerRow(
+    entry: BotTerminalEntry.Assistant,
+    settings: BotRunSettings,
+    actions: BotRunActions,
+    agent: String,
+) {
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         if (entry.thinking.isNotEmpty()) {
             var shown by rememberSaveable(entry.key) { mutableStateOf(false) }
@@ -120,6 +133,34 @@ private fun BotAnswerRow(entry: BotTerminalEntry.Assistant, settings: BotRunSett
         }
         if (entry.text.isNotEmpty()) {
             RunSelectableText(entry.text, TextOnBackground)
+            if (!entry.writing) {
+                val mentions = remember(entry.text, settings.searchResultMaxCount) {
+                    botFileMentions(entry.text, settings.searchResultMaxCount)
+                }
+                val source = actions.fileCards
+                if (source != null) mentions.forEach { path ->
+                    key(source, agent, path) {
+                        val open = {
+                            if (source === actions.fileCards && source.current()) actions.file(path, agent)
+                        }
+                        val standalone = remember(entry.text, path) {
+                            entry.text.lineSequence().any { it.trim().removeSurrounding("`") == path }
+                        }
+                        if (standalone) {
+                            val card by produceState<BotFileCard?>(null, source, agent, path) {
+                                value = source.preview(path, agent)
+                            }
+                            card?.let { current ->
+                                Card(onClick = open, modifier = Modifier.fillMaxWidth()) {
+                                    Column(Modifier.padding(12.dp)) { BotFileDetails(current) }
+                                }
+                            }
+                        } else {
+                            AssistChip(onClick = open, label = { Text(path) })
+                        }
+                    }
+                }
+            }
         }
         if (entry.writing) {
             CircularProgressIndicator(modifier = Modifier.padding(top = 4.dp).size(12.dp), strokeWidth = 1.5.dp, color = TextMuted)

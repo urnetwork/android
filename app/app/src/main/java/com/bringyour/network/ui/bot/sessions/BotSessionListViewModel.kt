@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
@@ -13,10 +14,13 @@ import com.bringyour.network.ui.bot.BotRead
 import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarHarness
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -54,6 +58,7 @@ class BotSessionListViewModel @Inject constructor(
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-sessions") }
 
     internal val settings = BotSessionListSettings.default()
+    internal val searchOwner = BotSessionSearchOwner(host, access, harnesses)
 
     internal val model = BotSessionListScreenModel(post = { block -> viewModelScope.launch { block() } })
 
@@ -85,6 +90,7 @@ class BotSessionListViewModel @Inject constructor(
     internal fun openRun(runId: String, label: String) = model.openRun(runId, label)
 
     private fun bind() {
+        searchOwner.refresh()
         val state = host.state.value
         val sidecar = access.sidecar.value
         val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
@@ -108,6 +114,7 @@ class BotSessionListViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        searchOwner.clear()
         model.close()
         worker.shutdown()
         super.onCleared()
@@ -195,5 +202,66 @@ private class SdkBotSessionListController(
             }
             runCatching { answer(result) }
         }
+    }
+}
+
+/** A T9 search borrows T1's foreground harness. The app binding is
+ * checked on both sides of the SDK's separate signed membership check.
+ */
+internal class BotSessionSearchOwner(
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
+    private val harnesses: BotHarnessHolder,
+) : BotSessionsOwner {
+    private val current = MutableStateFlow<BotSessionsOwnerState?>(null)
+    override val state = current.asStateFlow()
+
+    private class Borrow(
+        val sidecar: Sidecar,
+        val harness: SidecarHarness,
+        val enrollment: SidecarMemberEnrollment,
+        val scope: BotSessionsScope,
+        val signedIn: () -> Boolean,
+    )
+
+    @Volatile private var borrow: Borrow? = null
+
+    /** Bind only while the app can prove this exact sign-in and enrollment. */
+    fun refresh() {
+        if (borrow?.let { isCurrent(it.scope) } == true) return
+        clear()
+        val sidecar = access.sidecar.value ?: return
+        val signIn = access.teamSignIn(sidecar) ?: return
+        val network = access.teamNetworkId(sidecar) ?: return
+        val enrollment = access.memberEnrollment(sidecar) ?: return
+        val harness = harnesses.harnessOf(sidecar) ?: return
+        val scope = BotSessionsScope(sidecar, network, enrollment.expectedMemberId, enrollment.generation, harness)
+        borrow = Borrow(sidecar, harness, enrollment, scope) { signIn.current }
+        if (isCurrent(scope)) current.value = BotSessionsOwnerState(scope) else clear()
+    }
+
+    fun clear() {
+        borrow = null
+        current.value = null
+    }
+
+    override fun isCurrent(scope: BotSessionsScope): Boolean {
+        val active = borrow ?: return false
+        return active.scope === scope && access.sidecar.value === active.sidecar &&
+            active.signedIn() && active.enrollment.observationCurrent &&
+            sidecarSurfaceRuns(host.state.value) && harnesses.harnessOf(active.sidecar) === active.harness &&
+            borrow === active
+    }
+
+    override fun searchVerified(scope: BotSessionsScope, queryJson: String): BotSessionsReply {
+        val active = borrow ?: return BotSessionsReply.Refused
+        if (active.scope !== scope || !isCurrent(scope) || !active.enrollment.verifiedForRead()) {
+            return BotSessionsReply.Refused
+        }
+        val reply = runCatching {
+            active.harness.searchRunsForMember(scope.networkId, scope.memberId, queryJson)
+        }.getOrNull() ?: return BotSessionsReply.Refused
+        return if (active.enrollment.verifiedForRead() && isCurrent(scope)) BotSessionsReply.Json(reply)
+        else BotSessionsReply.Refused
     }
 }

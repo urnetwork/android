@@ -46,12 +46,16 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -105,6 +109,8 @@ internal interface BotSessionListRunActions {
 
     // T1 takes [agentId], an agent of this device's Harness, as its session
     fun select(agentId: String)
+
+    fun file(path: String, agent: String) = Unit
 }
 
 /**
@@ -126,6 +132,18 @@ internal fun BotSessionListPage(
         onPauseOrDispose { viewModel.hide(BotSessionListScreenModel.PAGE_LIST) }
     }
     LaunchedEffect(viewModel, currentAgent) { viewModel.setCurrent(currentAgent) }
+    val searching = remember(viewModel) { mutableStateOf(false) }
+    if (searching.value) {
+        BotSessionsRoute(
+            owner = viewModel.searchOwner,
+            onBack = { searching.value = false },
+            onFile = { path, agent ->
+                run.file(path, agent)
+                onBack()
+            },
+        )
+        return
+    }
     val ui = viewModel.model.ui
     val selected = ui.selected
     LaunchedEffect(selected) {
@@ -141,6 +159,10 @@ internal fun BotSessionListPage(
         settings = viewModel.settings,
         actions = viewModel.actions,
         onBack = onBack,
+        onSearch = {
+            viewModel.searchOwner.refresh()
+            searching.value = true
+        },
         onCompact = {
             run.compact()
             onBack()
@@ -177,6 +199,7 @@ internal fun BotSessionListFrame(
     onCompact: () -> Unit,
     onNewSession: () -> Unit,
     zone: ZoneId = ZoneId.systemDefault(),
+    onSearch: () -> Unit = {},
 ) {
     val host = ui.host
     Scaffold(
@@ -203,8 +226,7 @@ internal fun BotSessionListFrame(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // searching sessions is coming (AN-18; the member-bound search, AN-109)
-            item(key = "search") { BotSessionsComingRow(Icons.Outlined.Search, R.string.bot_sessions_search_field) }
+            item(key = "search") { BotSessionSearchRow(onSearch) }
             when (val sessions = ui.sessions) {
                 BotSessionPart.Loading -> item(key = "loading") { BotSessionsProgress() }
                 BotSessionPart.NoHarness -> item(key = "no-harness") { BotSessionsQuiet(stringResource(id = R.string.bot_sessions_no_harness)) }
@@ -260,6 +282,28 @@ private fun BotSessionsHostWords(host: SidecarHostState, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+    }
+}
+
+// The whole row opens the member's session and file search.
+@Composable
+private fun BotSessionSearchRow(onSearch: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .focusRing(shape)
+            .clip(shape)
+            .border(1.dp, MainBorderBase, shape)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(role = Role.Button, onClick = onSearch)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Outlined.Search, contentDescription = null, tint = TextOnBackground, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(stringResource(R.string.bot_sessions_search_field), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
     }
 }
 
