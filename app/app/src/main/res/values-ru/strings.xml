@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Разрешить все модели</string>
     <string name="models_allow_line">Отметьте модели, которые нужно разрешить. Для отмеченной модели разрешён любой уровень усилий.</string>
     <string name="models_allow_none">Ни одной модели</string>
+    <string name="models_any_seller">Любой проверенный продавец</string>
+    <string name="models_cache_longer">Хранить кеш дольше, когда это выгодно</string>
     <string name="models_change_failed">Изменение не сохранено. Повторите попытку.</string>
     <string name="models_default">По умолчанию</string>
     <string name="models_downloaded">На этом телефоне</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Путь, который приложение пока не умеет показать</string>
     <string name="models_harnesses">В ваших оболочках</string>
     <string name="models_harnesses_coming">Модели ваших оболочек появятся здесь, когда приложение сможет их показать.</string>
+    <string name="models_holder">анонимный держатель</string>
     <string name="models_mode_all">Все</string>
     <string name="models_mode_direct">Прямые</string>
     <string name="models_mode_local">Локальные</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Модель не удалена. Повторите попытку.</string>
     <string name="models_remove_line">Его файлы будут удалены с телефона. Вы сможете скачать модель снова.</string>
     <string name="models_remove_title">Удалить %1$s?</string>
+    <string name="models_residency">Где могут работать модели</string>
+    <string name="models_residency_anywhere">Где угодно</string>
+    <string name="models_residency_custodian">Только на машинах, которыми владеет компания с известным названием</string>
+    <string name="models_residency_home">Моя страна</string>
+    <string name="models_residency_line">Ограничения исключают анонимных держателей и поставщиков без TEE. Слова продавца о местоположении его машин никогда не служат доказательством.</string>
     <string name="models_section_direct">Прямые · вне TEE</string>
     <string name="models_section_local">Локальные · на этом телефоне · бесплатно</string>
     <string name="models_section_plan">Ваш тариф %1$s</string>

@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">อนุญาตทุกโมเดล</string>
     <string name="models_allow_line">เลือกโมเดลที่จะอนุญาต ทุกระดับความพยายามของโมเดลที่เลือกจะได้รับอนุญาต</string>
     <string name="models_allow_none">ไม่มีโมเดล</string>
+    <string name="models_any_seller">ผู้ขายที่ตรวจสอบแล้วรายใดก็ได้</string>
+    <string name="models_cache_longer">เก็บแคชนานขึ้นเมื่อช่วยประหยัด</string>
     <string name="models_change_failed">บันทึกการเปลี่ยนแปลงไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="models_default">ค่าเริ่มต้น</string>
     <string name="models_downloaded">อยู่บนโทรศัพท์นี้</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">เส้นทางที่แอปนี้ยังแสดงไม่ได้</string>
     <string name="models_harnesses">ใน harness ของคุณ</string>
     <string name="models_harnesses_coming">โมเดลที่ harness ของคุณใช้จะแสดงที่นี่เมื่อแอปนี้แสดงรายการได้</string>
+    <string name="models_holder">ผู้ถือครองที่ไม่ระบุชื่อ</string>
     <string name="models_mode_all">ทั้งหมด</string>
     <string name="models_mode_direct">โดยตรง</string>
     <string name="models_mode_local">ในเครื่อง</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">ลบโมเดลไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="models_remove_line">ไฟล์ของโมเดลจะถูกลบจากโทรศัพท์นี้ คุณดาวน์โหลดใหม่ได้</string>
     <string name="models_remove_title">ลบ %1$s ไหม</string>
+    <string name="models_residency">สถานที่ที่อนุญาตให้เรียกใช้โมเดล</string>
+    <string name="models_residency_anywhere">ที่ใดก็ได้</string>
+    <string name="models_residency_custodian">เฉพาะบนเครื่องที่บริษัทซึ่งระบุชื่อถือครอง</string>
+    <string name="models_residency_home">ประเทศของฉัน</string>
+    <string name="models_residency_line">ข้อจำกัดจะไม่รวมผู้ถือครองที่ไม่ระบุชื่อและผู้ให้บริการที่ไม่มี TEE คำกล่าวของผู้ขายเกี่ยวกับสถานที่ตั้งเครื่องของตนไม่ถือเป็นหลักฐาน</string>
     <string name="models_section_direct">โดยตรง · ไม่ได้อยู่ใน TEE</string>
     <string name="models_section_local">ในเครื่อง · บนโทรศัพท์นี้ · ฟรี</string>
     <string name="models_section_plan">แพ็กเกจ %1$s ของคุณ</string>

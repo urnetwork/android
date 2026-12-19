@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Zezwól na wszystkie modele</string>
     <string name="models_allow_line">Zaznacz modele, na które pozwalasz. Każdy poziom wysiłku zaznaczonego modelu jest dozwolony.</string>
     <string name="models_allow_none">Żaden model</string>
+    <string name="models_any_seller">Dowolny zweryfikowany sprzedawca</string>
+    <string name="models_cache_longer">Dłuższe przechowywanie w pamięci podręcznej, gdy to opłacalne</string>
     <string name="models_change_failed">Zmiana nie została zapisana. Spróbuj ponownie.</string>
     <string name="models_default">Domyślny</string>
     <string name="models_downloaded">Na tym telefonie</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Trasa, której ta aplikacja nie umie jeszcze pokazać</string>
     <string name="models_harnesses">W twoich harnessach</string>
     <string name="models_harnesses_coming">Modele używane przez twoje harnessy pojawią się tutaj, gdy ta aplikacja będzie mogła je wyświetlić.</string>
+    <string name="models_holder">anonimowy posiadacz</string>
     <string name="models_mode_all">Wszystkie</string>
     <string name="models_mode_direct">Bezpośrednie</string>
     <string name="models_mode_local">Lokalne</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Model nie został usunięty. Spróbuj ponownie.</string>
     <string name="models_remove_line">Jego pliki zostaną usunięte z telefonu. Możesz pobrać go ponownie.</string>
     <string name="models_remove_title">Usunąć %1$s?</string>
+    <string name="models_residency">Gdzie mogą działać modele</string>
+    <string name="models_residency_anywhere">Wszędzie</string>
+    <string name="models_residency_custodian">Tylko na maszynach w posiadaniu firmy znanej z nazwy</string>
+    <string name="models_residency_home">Mój kraj</string>
+    <string name="models_residency_line">Ograniczenia wykluczają anonimowych posiadaczy i dostawców bez TEE. Samo zapewnienie sprzedawcy o lokalizacji jego maszyn nigdy nie jest dowodem.</string>
     <string name="models_section_direct">Bezpośrednie · poza TEE</string>
     <string name="models_section_local">Lokalne · na tym telefonie · za darmo</string>
     <string name="models_section_plan">Twój plan %1$s</string>

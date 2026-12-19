@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">السماح بكل النماذج</string>
     <string name="models_allow_line">حدّد النماذج التي تريد السماح بها. يُسمح بكل مستويات الجهد للنموذج المحدد.</string>
     <string name="models_allow_none">لا نموذج</string>
+    <string name="models_any_seller">أي بائع تم التحقق منه</string>
+    <string name="models_cache_longer">احتفظ بذاكرة التخزين المؤقت مدة أطول عند التوفير</string>
     <string name="models_change_failed">لم يُحفظ التغيير. حاول مرة أخرى.</string>
     <string name="models_default">الافتراضي</string>
     <string name="models_downloaded">على هذا الهاتف</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">طريقة لا يستطيع هذا التطبيق عرضها بعد</string>
     <string name="models_harnesses">في أدوات التشغيل لديك</string>
     <string name="models_harnesses_coming">تظهر هنا النماذج التي تستخدمها أدوات التشغيل لديك عندما يتمكن هذا التطبيق من عرضها.</string>
+    <string name="models_holder">حائز مجهول</string>
     <string name="models_mode_all">الكل</string>
     <string name="models_mode_direct">مباشر</string>
     <string name="models_mode_local">محلي</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">لم تتم إزالة النموذج. حاول مرة أخرى.</string>
     <string name="models_remove_line">ستُحذف ملفاته من هذا الهاتف. يمكنك تنزيله مرة أخرى.</string>
     <string name="models_remove_title">إزالة %1$s؟</string>
+    <string name="models_residency">أين يمكن تشغيل النماذج</string>
+    <string name="models_residency_anywhere">في أي مكان</string>
+    <string name="models_residency_custodian">فقط على أجهزة تحتفظ بها شركة معلومة الاسم</string>
+    <string name="models_residency_home">بلدي</string>
+    <string name="models_residency_line">تستبعد القيود الأجهزة مجهولة الحائز ومقدّمي الخدمة بلا بيئة تنفيذ موثوقة. لا يكفي قول البائع وحده لإثبات موقع أجهزته.</string>
     <string name="models_section_direct">مباشر · ليس داخل TEE</string>
     <string name="models_section_local">محلي · على هذا الهاتف · مجانًا</string>
     <string name="models_section_plan">خطة %1$s الخاصة بك</string>

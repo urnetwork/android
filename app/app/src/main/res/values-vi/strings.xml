@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Cho phép mọi mô hình</string>
     <string name="models_allow_line">Đánh dấu các mô hình được phép. Mọi mức nỗ lực của mô hình đã đánh dấu đều được phép.</string>
     <string name="models_allow_none">Không mô hình nào</string>
+    <string name="models_any_seller">Bất kỳ người bán đã xác minh nào</string>
+    <string name="models_cache_longer">Giữ bộ nhớ đệm lâu hơn khi có lợi</string>
     <string name="models_change_failed">Chưa lưu được thay đổi. Hãy thử lại.</string>
     <string name="models_default">Mặc định</string>
     <string name="models_downloaded">Trên điện thoại này</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Một đường mà ứng dụng này chưa thể hiển thị</string>
     <string name="models_harnesses">Trong harness của bạn</string>
     <string name="models_harnesses_coming">Các mô hình harness của bạn dùng sẽ hiện ở đây khi ứng dụng này có thể liệt kê chúng.</string>
+    <string name="models_holder">bên nắm giữ ẩn danh</string>
     <string name="models_mode_all">Tất cả</string>
     <string name="models_mode_direct">Trực tiếp</string>
     <string name="models_mode_local">Cục bộ</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Chưa xóa được mô hình. Hãy thử lại.</string>
     <string name="models_remove_line">Các tệp của mô hình sẽ bị xóa khỏi điện thoại này. Bạn có thể tải xuống lại.</string>
     <string name="models_remove_title">Xóa %1$s?</string>
+    <string name="models_residency">Nơi mô hình có thể chạy</string>
+    <string name="models_residency_anywhere">Bất cứ đâu</string>
+    <string name="models_residency_custodian">Chỉ trên máy do công ty có tên cụ thể nắm giữ</string>
+    <string name="models_residency_home">Quốc gia của tôi</string>
+    <string name="models_residency_line">Các hạn chế loại trừ bên nắm giữ ẩn danh và nhà cung cấp không có TEE. Lời người bán về vị trí máy của họ không bao giờ được coi là bằng chứng.</string>
     <string name="models_section_direct">Trực tiếp · không trong TEE</string>
     <string name="models_section_local">Cục bộ · trên điện thoại này · miễn phí</string>
     <string name="models_section_plan">Gói %1$s của bạn</string>

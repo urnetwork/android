@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Να επιτρέπονται όλα τα μοντέλα</string>
     <string name="models_allow_line">Επιλέξτε τα μοντέλα που επιτρέπονται. Κάθε επίπεδο προσπάθειας ενός επιλεγμένου μοντέλου επιτρέπεται.</string>
     <string name="models_allow_none">Κανένα μοντέλο</string>
+    <string name="models_any_seller">Οποιοσδήποτε επαληθευμένος πωλητής</string>
+    <string name="models_cache_longer">Μεγαλύτερη διάρκεια προσωρινής αποθήκευσης όταν συμφέρει</string>
     <string name="models_change_failed">Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
     <string name="models_default">Προεπιλογή</string>
     <string name="models_downloaded">Σε αυτό το τηλέφωνο</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Μια διαδρομή που η εφαρμογή δεν μπορεί ακόμη να εμφανίσει</string>
     <string name="models_harnesses">Στα harness σας</string>
     <string name="models_harnesses_coming">Τα μοντέλα των harness σας θα εμφανιστούν εδώ όταν η εφαρμογή μπορεί να τα παρουσιάσει.</string>
+    <string name="models_holder">ανώνυμος κάτοχος</string>
     <string name="models_mode_all">Όλα</string>
     <string name="models_mode_direct">Άμεσα</string>
     <string name="models_mode_local">Τοπικά</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Το μοντέλο δεν αφαιρέθηκε. Δοκιμάστε ξανά.</string>
     <string name="models_remove_line">Τα αρχεία του θα διαγραφούν από το τηλέφωνο. Μπορείτε να το κατεβάσετε ξανά.</string>
     <string name="models_remove_title">Αφαίρεση του %1$s;</string>
+    <string name="models_residency">Πού μπορούν να εκτελούνται τα μοντέλα</string>
+    <string name="models_residency_anywhere">Οπουδήποτε</string>
+    <string name="models_residency_custodian">Μόνο σε μηχανήματα που κατέχει κατονομασμένη εταιρεία</string>
+    <string name="models_residency_home">Η χώρα μου</string>
+    <string name="models_residency_line">Οι περιορισμοί αποκλείουν ανώνυμους κατόχους και παρόχους χωρίς TEE. Η δήλωση του πωλητή για την τοποθεσία των μηχανημάτων του δεν αποτελεί ποτέ απόδειξη.</string>
     <string name="models_section_direct">Άμεσα · όχι σε TEE</string>
     <string name="models_section_local">Τοπικά · σε αυτό το τηλέφωνο · δωρεάν</string>
     <string name="models_section_plan">Το πρόγραμμά σας %1$s</string>

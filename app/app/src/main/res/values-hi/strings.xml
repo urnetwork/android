@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">सभी मॉडल की अनुमति दें</string>
     <string name="models_allow_line">जिन मॉडल की अनुमति देनी है उन्हें चुनें। चुने गए मॉडल का हर प्रयास स्तर अनुमत है।</string>
     <string name="models_allow_none">कोई मॉडल नहीं</string>
+    <string name="models_any_seller">कोई भी सत्यापित विक्रेता</string>
+    <string name="models_cache_longer">बचत होने पर अधिक समय तक कैश रखें</string>
     <string name="models_change_failed">बदलाव सहेजा नहीं गया। फिर से कोशिश करें।</string>
     <string name="models_default">डिफ़ॉल्ट</string>
     <string name="models_downloaded">इस फ़ोन पर</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">एक रास्ता जिसे यह ऐप अभी नहीं दिखा सकता</string>
     <string name="models_harnesses">आपके हार्नेस में</string>
     <string name="models_harnesses_coming">जब यह ऐप उन्हें सूचीबद्ध कर पाएगा, आपके हार्नेस के मॉडल यहां दिखेंगे।</string>
+    <string name="models_holder">अज्ञात धारक</string>
     <string name="models_mode_all">सभी</string>
     <string name="models_mode_direct">सीधे</string>
     <string name="models_mode_local">स्थानीय</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">मॉडल हटाया नहीं गया। फिर से कोशिश करें।</string>
     <string name="models_remove_line">इसकी फ़ाइलें इस फ़ोन से हट जाएंगी। आप इसे फिर से डाउनलोड कर सकते हैं।</string>
     <string name="models_remove_title">%1$s हटाएं?</string>
+    <string name="models_residency">मॉडल कहाँ चल सकते हैं</string>
+    <string name="models_residency_anywhere">कहीं भी</string>
+    <string name="models_residency_custodian">केवल उन मशीनों पर जो किसी नामित कंपनी के पास हैं</string>
+    <string name="models_residency_home">मेरा देश</string>
+    <string name="models_residency_line">पाबंदियाँ अज्ञात धारकों और बिना TEE वाले प्रदाताओं को बाहर कर देती हैं। मशीनों की जगह के बारे में सिर्फ़ विक्रेता की बात को कभी सबूत नहीं माना जाता।</string>
     <string name="models_section_direct">सीधे · TEE में नहीं</string>
     <string name="models_section_local">स्थानीय · इस फ़ोन पर · मुफ़्त</string>
     <string name="models_section_plan">आपका %1$s प्लान</string>

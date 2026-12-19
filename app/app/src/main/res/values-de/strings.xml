@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Alle Modelle erlauben</string>
     <string name="models_allow_line">Hake die Modelle an, die erlaubt sein sollen. Jede Aufwandsstufe eines angehakten Modells ist erlaubt.</string>
     <string name="models_allow_none">Kein Modell</string>
+    <string name="models_any_seller">Jeder verifizierte Verkäufer</string>
+    <string name="models_cache_longer">Länger speichern, wenn es sich lohnt</string>
     <string name="models_change_failed">Die Änderung wurde nicht gespeichert. Versuche es erneut.</string>
     <string name="models_default">Standard</string>
     <string name="models_downloaded">Auf diesem Telefon</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Ein Weg, den diese App noch nicht anzeigen kann</string>
     <string name="models_harnesses">In deinen Harnesses</string>
     <string name="models_harnesses_coming">Die Modelle deiner Harnesses erscheinen hier, sobald diese App sie auflisten kann.</string>
+    <string name="models_holder">Anonymer Halter</string>
     <string name="models_mode_all">Alle</string>
     <string name="models_mode_direct">Direkt</string>
     <string name="models_mode_local">Lokal</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Das Modell wurde nicht entfernt. Versuche es erneut.</string>
     <string name="models_remove_line">Seine Dateien werden von diesem Telefon gelöscht. Du kannst es erneut herunterladen.</string>
     <string name="models_remove_title">%1$s entfernen?</string>
+    <string name="models_residency">Wo Modelle laufen dürfen</string>
+    <string name="models_residency_anywhere">Überall</string>
+    <string name="models_residency_custodian">Nur auf Rechnern im Besitz eines namentlich genannten Unternehmens</string>
+    <string name="models_residency_home">Mein Land</string>
+    <string name="models_residency_line">Einschränkungen schließen anonyme Halter und Anbieter ohne TEE aus. Die eigene Standortangabe des Verkäufers gilt nie als Nachweis.</string>
     <string name="models_section_direct">Direkt · nicht in einer TEE</string>
     <string name="models_section_local">Lokal · auf diesem Telefon · kostenlos</string>
     <string name="models_section_plan">Ihr %1$s-Abo</string>

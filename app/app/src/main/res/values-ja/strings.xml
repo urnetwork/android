@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">すべてのモデルを許可</string>
     <string name="models_allow_line">許可するモデルにチェックを入れます。チェックしたモデルはどの推論レベルでも許可されます。</string>
     <string name="models_allow_none">なし</string>
+    <string name="models_any_seller">認証済みの販売者すべて</string>
+    <string name="models_cache_longer">節約になる場合にキャッシュを延長</string>
     <string name="models_change_failed">変更を保存できませんでした。もう一度お試しください。</string>
     <string name="models_default">デフォルト</string>
     <string name="models_downloaded">このスマートフォンにあります</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">このアプリではまだ表示できない経路</string>
     <string name="models_harnesses">あなたのハーネス内</string>
     <string name="models_harnesses_coming">このアプリで表示できるようになると、ハーネスが使うモデルがここに表示されます。</string>
+    <string name="models_holder">匿名の保有者</string>
     <string name="models_mode_all">すべて</string>
     <string name="models_mode_direct">直接</string>
     <string name="models_mode_local">ローカル</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">モデルを削除できませんでした。もう一度お試しください。</string>
     <string name="models_remove_line">ファイルはこのスマートフォンから削除されます。後でもう一度ダウンロードできます。</string>
     <string name="models_remove_title">%1$s を削除しますか？</string>
+    <string name="models_residency">モデルを実行できる場所</string>
+    <string name="models_residency_anywhere">どこでも</string>
+    <string name="models_residency_custodian">社名が明示された企業が保有するマシンのみ</string>
+    <string name="models_residency_home">自分の国</string>
+    <string name="models_residency_line">制限すると匿名の保有者や TEE のないプロバイダーは利用できません。マシンの所在地に関する販売者自身の申告は証拠として認められません。</string>
     <string name="models_section_direct">直接 · TEE の外</string>
     <string name="models_section_local">ローカル · このスマートフォン上 · 無料</string>
     <string name="models_section_plan">あなたの %1$s プラン</string>

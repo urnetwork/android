@@ -1750,6 +1750,8 @@
     <string name="models_allow_every_action">Allow every model</string>
     <string name="models_allow_line">Check the models to allow. Each effort of a checked model is allowed.</string>
     <string name="models_allow_none">No model</string>
+    <string name="models_any_seller">Any verified seller</string>
+    <string name="models_cache_longer">Longer cache where it pays</string>
     <string name="models_change_failed">The change wasn\'t saved. Try again.</string>
     <string name="models_default">Default</string>
     <string name="models_downloaded">On this phone</string>
@@ -1777,6 +1779,7 @@
     <string name="models_exits_unknown">A way this app can\'t show yet</string>
     <string name="models_harnesses">In your harnesses</string>
     <string name="models_harnesses_coming">The models your harnesses use show here once this app can list them.</string>
+    <string name="models_holder">anonymous holder</string>
     <string name="models_mode_all">All</string>
     <string name="models_mode_direct">Direct</string>
     <string name="models_mode_local">Local</string>
@@ -1795,6 +1798,11 @@
     <string name="models_remove_failed">The model wasn\'t removed. Try again.</string>
     <string name="models_remove_line">Its files leave this phone. You can download it again.</string>
     <string name="models_remove_title">Remove %1$s?</string>
+    <string name="models_residency">Where models may run</string>
+    <string name="models_residency_anywhere">Anywhere</string>
+    <string name="models_residency_custodian">Only on machines a named company holds</string>
+    <string name="models_residency_home">My country</string>
+    <string name="models_residency_line">Restrictions turn off anonymous holders and providers without a TEE. A seller\'s own word about where its machines are never counts.</string>
     <string name="models_section_direct">Direct · not in a TEE</string>
     <string name="models_section_local">Local · on this phone · free</string>
     <string name="models_section_plan">Your %1$s plan</string>

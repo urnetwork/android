@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">모든 모델 허용</string>
     <string name="models_allow_line">허용할 모델을 선택하세요. 선택한 모델은 모든 추론 수준이 허용됩니다.</string>
     <string name="models_allow_none">없음</string>
+    <string name="models_any_seller">모든 검증된 판매자</string>
+    <string name="models_cache_longer">비용이 절감될 때 캐시 연장</string>
     <string name="models_change_failed">변경 사항을 저장하지 못했습니다. 다시 시도하세요.</string>
     <string name="models_default">기본값</string>
     <string name="models_downloaded">이 휴대폰에 있음</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">이 앱에서 아직 표시할 수 없는 경로</string>
     <string name="models_harnesses">내 하네스에서</string>
     <string name="models_harnesses_coming">이 앱에서 표시할 수 있게 되면 하네스가 쓰는 모델이 여기에 나타납니다.</string>
+    <string name="models_holder">익명 보유자</string>
     <string name="models_mode_all">전체</string>
     <string name="models_mode_direct">직접</string>
     <string name="models_mode_local">로컬</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">모델을 삭제하지 못했습니다. 다시 시도하세요.</string>
     <string name="models_remove_line">파일이 이 휴대폰에서 삭제됩니다. 다시 다운로드할 수 있습니다.</string>
     <string name="models_remove_title">%1$s을(를) 삭제할까요?</string>
+    <string name="models_residency">모델을 실행할 수 있는 위치</string>
+    <string name="models_residency_anywhere">어디에서나</string>
+    <string name="models_residency_custodian">이름이 명시된 회사가 보유한 기기에서만</string>
+    <string name="models_residency_home">내 국가</string>
+    <string name="models_residency_line">제한을 적용하면 익명 보유자 및 TEE가 없는 제공업체는 제외됩니다. 기기의 위치에 대한 판매자 자신의 주장은 증거로 인정되지 않습니다.</string>
     <string name="models_section_direct">직접 · TEE 밖</string>
     <string name="models_section_local">로컬 · 이 휴대폰에서 · 무료</string>
     <string name="models_section_plan">내 %1$s 요금제</string>

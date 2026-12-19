@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Permitir todos os modelos</string>
     <string name="models_allow_line">Marque os modelos a permitir. Cada nível de esforço de um modelo marcado é permitido.</string>
     <string name="models_allow_none">Nenhum modelo</string>
+    <string name="models_any_seller">Qualquer vendedor verificado</string>
+    <string name="models_cache_longer">Manter o cache por mais tempo quando compensar</string>
     <string name="models_change_failed">A alteração não foi salva. Tente novamente.</string>
     <string name="models_default">Padrão</string>
     <string name="models_downloaded">Neste celular</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Um caminho que este app ainda não consegue mostrar</string>
     <string name="models_harnesses">Nos seus harnesses</string>
     <string name="models_harnesses_coming">Os modelos dos seus harnesses aparecem aqui quando este app puder listá-los.</string>
+    <string name="models_holder">detentor anônimo</string>
     <string name="models_mode_all">Todos</string>
     <string name="models_mode_direct">Diretos</string>
     <string name="models_mode_local">Locais</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">O modelo não foi removido. Tente novamente.</string>
     <string name="models_remove_line">Os arquivos saem deste celular. Você pode baixá-lo novamente.</string>
     <string name="models_remove_title">Remover %1$s?</string>
+    <string name="models_residency">Onde os modelos podem ser executados</string>
+    <string name="models_residency_anywhere">Em qualquer lugar</string>
+    <string name="models_residency_custodian">Somente em máquinas na posse de uma empresa identificada</string>
+    <string name="models_residency_home">Meu país</string>
+    <string name="models_residency_line">As restrições excluem detentores anônimos e fornecedores sem TEE. A palavra do vendedor sobre a localização das máquinas nunca serve de prova.</string>
     <string name="models_section_direct">Diretos · fora de um TEE</string>
     <string name="models_section_local">Locais · neste celular · grátis</string>
     <string name="models_section_plan">Seu plano do %1$s</string>

@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Ruhusu modeli zote</string>
     <string name="models_allow_line">Weka alama kwenye modeli za kuruhusu. Kila kiwango cha juhudi cha modeli iliyowekwa alama kinaruhusiwa.</string>
     <string name="models_allow_none">Hakuna modeli</string>
+    <string name="models_any_seller">Muuzaji yeyote aliyethibitishwa</string>
+    <string name="models_cache_longer">Hifadhi akiba kwa muda mrefu zaidi inapofaa</string>
     <string name="models_change_failed">Mabadiliko hayakuhifadhiwa. Jaribu tena.</string>
     <string name="models_default">Chaguo-msingi</string>
     <string name="models_downloaded">Kwenye simu hii</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Njia ambayo programu hii haiwezi kuonyesha bado</string>
     <string name="models_harnesses">Kwenye harness zako</string>
     <string name="models_harnesses_coming">Modeli zinazotumiwa na harness zako zitaonekana hapa programu hii ikiweza kuziorodhesha.</string>
+    <string name="models_holder">mshikaji asiyejulikana</string>
     <string name="models_mode_all">Zote</string>
     <string name="models_mode_direct">Moja kwa moja</string>
     <string name="models_mode_local">Za ndani</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Modeli haikuondolewa. Jaribu tena.</string>
     <string name="models_remove_line">Faili zake zitaondolewa kwenye simu hii. Unaweza kuipakua tena.</string>
     <string name="models_remove_title">Ondoa %1$s?</string>
+    <string name="models_residency">Mahali modeli zinaweza kuendeshwa</string>
+    <string name="models_residency_anywhere">Popote</string>
+    <string name="models_residency_custodian">Kwenye mashine zinazoshikiliwa na kampuni iliyotajwa pekee</string>
+    <string name="models_residency_home">Nchi yangu</string>
+    <string name="models_residency_line">Vizuizi huondoa washikaji wasiojulikana na watoa huduma wasio na TEE. Neno la muuzaji kuhusu mahali mashine zake zilipo halihesabiwi kamwe kama ushahidi.</string>
     <string name="models_section_direct">Moja kwa moja · nje ya TEE</string>
     <string name="models_section_local">Za ndani · kwenye simu hii · bure</string>
     <string name="models_section_plan">Mpango wako wa %1$s</string>

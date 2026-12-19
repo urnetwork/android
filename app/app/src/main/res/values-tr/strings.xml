@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Tüm modellere izin ver</string>
     <string name="models_allow_line">İzin verilecek modelleri işaretleyin. İşaretli bir modelin her çaba düzeyine izin verilir.</string>
     <string name="models_allow_none">Hiçbir model</string>
+    <string name="models_any_seller">Doğrulanmış herhangi bir satıcı</string>
+    <string name="models_cache_longer">Tasarruf sağladığında önbellek süresini uzat</string>
     <string name="models_change_failed">Değişiklik kaydedilmedi. Tekrar dene.</string>
     <string name="models_default">Varsayılan</string>
     <string name="models_downloaded">Bu telefonda</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Bu uygulamanın henüz gösteremediği bir yol</string>
     <string name="models_harnesses">Harness\'lerinizde</string>
     <string name="models_harnesses_coming">Harness\'lerinizin kullandığı modeller, bu uygulama listeleyebildiğinde burada görünür.</string>
+    <string name="models_holder">anonim makine sahibi</string>
     <string name="models_mode_all">Tümü</string>
     <string name="models_mode_direct">Doğrudan</string>
     <string name="models_mode_local">Yerel</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Model kaldırılamadı. Tekrar dene.</string>
     <string name="models_remove_line">Dosyaları bu telefondan silinir. Yeniden indirebilirsiniz.</string>
     <string name="models_remove_title">%1$s kaldırılsın mı?</string>
+    <string name="models_residency">Modellerin çalışabileceği yerler</string>
+    <string name="models_residency_anywhere">Her yerde</string>
+    <string name="models_residency_custodian">Yalnızca adı belirtilen bir şirketin elindeki makinelerde</string>
+    <string name="models_residency_home">Ülkem</string>
+    <string name="models_residency_line">Kısıtlamalar anonim makine sahiplerini ve TEE bulunmayan sağlayıcıları dışlar. Satıcının makinelerinin konumuna dair kendi beyanı asla kanıt sayılmaz.</string>
     <string name="models_section_direct">Doğrudan · TEE dışında</string>
     <string name="models_section_local">Yerel · bu telefonda · ücretsiz</string>
     <string name="models_section_plan">%1$s planınız</string>

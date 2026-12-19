@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Alle modellen toestaan</string>
     <string name="models_allow_line">Vink de modellen aan die zijn toegestaan. Elk inspanningsniveau van een aangevinkt model is toegestaan.</string>
     <string name="models_allow_none">Geen model</string>
+    <string name="models_any_seller">Elke geverifieerde verkoper</string>
+    <string name="models_cache_longer">Langer cachen als dat bespaart</string>
     <string name="models_change_failed">De wijziging is niet opgeslagen. Probeer het opnieuw.</string>
     <string name="models_default">Standaard</string>
     <string name="models_downloaded">Op deze telefoon</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Een route die deze app nog niet kan tonen</string>
     <string name="models_harnesses">In je harnesses</string>
     <string name="models_harnesses_coming">De modellen van je harnesses verschijnen hier zodra deze app ze kan tonen.</string>
+    <string name="models_holder">anonieme houder</string>
     <string name="models_mode_all">Alle</string>
     <string name="models_mode_direct">Direct</string>
     <string name="models_mode_local">Lokaal</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Het model is niet verwijderd. Probeer het opnieuw.</string>
     <string name="models_remove_line">De bestanden verdwijnen van deze telefoon. Je kunt het opnieuw downloaden.</string>
     <string name="models_remove_title">%1$s verwijderen?</string>
+    <string name="models_residency">Waar modellen mogen draaien</string>
+    <string name="models_residency_anywhere">Overal</string>
+    <string name="models_residency_custodian">Alleen op machines in handen van een bij naam genoemd bedrijf</string>
+    <string name="models_residency_home">Mijn land</string>
+    <string name="models_residency_line">Beperkingen sluiten anonieme houders en aanbieders zonder TEE uit. De eigen opgave van de verkoper over de locatie van zijn machines geldt nooit als bewijs.</string>
     <string name="models_section_direct">Direct · niet in een TEE</string>
     <string name="models_section_local">Lokaal · op deze telefoon · gratis</string>
     <string name="models_section_plan">Je %1$s-abonnement</string>

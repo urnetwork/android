@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">Povolit všechny modely</string>
     <string name="models_allow_line">Zaškrtněte modely, které chcete povolit. U zaškrtnutého modelu je povolena každá úroveň úsilí.</string>
     <string name="models_allow_none">Žádný model</string>
+    <string name="models_any_seller">Kterýkoli ověřený prodejce</string>
+    <string name="models_cache_longer">Delší ukládání do mezipaměti, když se vyplatí</string>
     <string name="models_change_failed">Změna nebyla uložena. Zkuste to znovu.</string>
     <string name="models_default">Výchozí</string>
     <string name="models_downloaded">V tomto telefonu</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">Cesta, kterou tato aplikace zatím neumí zobrazit</string>
     <string name="models_harnesses">Ve vašich harnessech</string>
     <string name="models_harnesses_coming">Modely, které používají vaše harnessy, se tu zobrazí, až je tato aplikace bude umět vypsat.</string>
+    <string name="models_holder">anonymní držitel</string>
     <string name="models_mode_all">Vše</string>
     <string name="models_mode_direct">Přímé</string>
     <string name="models_mode_local">Místní</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">Model nebyl odebrán. Zkuste to znovu.</string>
     <string name="models_remove_line">Jeho soubory z telefonu zmizí. Můžete ho stáhnout znovu.</string>
     <string name="models_remove_title">Odebrat %1$s?</string>
+    <string name="models_residency">Kde mohou modely běžet</string>
+    <string name="models_residency_anywhere">Kdekoli</string>
+    <string name="models_residency_custodian">Jen na strojích v držení jmenované firmy</string>
+    <string name="models_residency_home">Moje země</string>
+    <string name="models_residency_line">Omezení vyloučí anonymní držitele a poskytovatele bez TEE. Samotné tvrzení prodejce o poloze jeho strojů se nikdy nepočítá.</string>
     <string name="models_section_direct">Přímé · ne v TEE</string>
     <string name="models_section_local">Místní · v tomto telefonu · zdarma</string>
     <string name="models_section_plan">Váš tarif %1$s</string>

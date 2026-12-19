@@ -1739,6 +1739,8 @@
     <string name="models_allow_every_action">允许所有模型</string>
     <string name="models_allow_line">勾选要允许的模型。已勾选模型的每个推理强度都被允许。</string>
     <string name="models_allow_none">无</string>
+    <string name="models_any_seller">任何已验证的卖家</string>
+    <string name="models_cache_longer">有助于省钱时延长缓存时间</string>
     <string name="models_change_failed">未能保存更改。请重试。</string>
     <string name="models_default">默认</string>
     <string name="models_downloaded">已在此手机上</string>
@@ -1765,6 +1767,7 @@
     <string name="models_exits_unknown">此应用尚无法显示的方式</string>
     <string name="models_harnesses">在你的 harness 中</string>
     <string name="models_harnesses_coming">当此应用可以列出时，你的 harness 所用的模型会显示在这里。</string>
+    <string name="models_holder">匿名持有者</string>
     <string name="models_mode_all">全部</string>
     <string name="models_mode_direct">直连</string>
     <string name="models_mode_local">本地</string>
@@ -1783,6 +1786,11 @@
     <string name="models_remove_failed">未能移除模型。请重试。</string>
     <string name="models_remove_line">其文件将从此手机中删除。你可以再次下载。</string>
     <string name="models_remove_title">移除 %1$s？</string>
+    <string name="models_residency">模型可以运行的位置</string>
+    <string name="models_residency_anywhere">任何地方</string>
+    <string name="models_residency_custodian">仅限由具名公司持有的机器</string>
+    <string name="models_residency_home">我的国家或地区</string>
+    <string name="models_residency_line">限制会排除匿名持有者以及没有 TEE 的提供商。卖家自己声称的机器位置绝不能作为证据。</string>
     <string name="models_section_direct">直连 · 不在 TEE 中</string>
     <string name="models_section_local">本地 · 在此手机上 · 免费</string>
     <string name="models_section_plan">你的 %1$s 方案</string>
