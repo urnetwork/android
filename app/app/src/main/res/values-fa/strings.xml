@@ -953,6 +953,7 @@
     <string name="compute_state_grace">موجودی تمام شد: فراخوانی‌های جدید مدل و جست‌وجوها رد می‌شوند و انکلیوهای در حال اجرا به‌تدریج متوقف می‌شوند.</string>
     <string name="compute_state_low">موجودی کم است.</string>
     <string name="compute_state_suspended">محاسبات معلق است: مدل‌های راه‌دور رد می‌شوند و انکلیوها تا افزودن اعتبار متوقف می‌مانند.</string>
+    <string name="compute_storage_move_files">این فایل‌ها فقط خواندنی هستند. برای انتقال آن‌ها به فضاهای ذخیره‌سازی محلی مجزا، دستور %1$s را در رایانه اجرا کنید.</string>
     <string name="compute_window_all">از ابتدا</string>
     <string name="compute_window_days">%1$s – %2$s، روزهای UTC</string>
     <string name="compute_window_local">%1$s تا %2$s به وقت شما</string>
@@ -3083,6 +3084,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d جست‌وجو</item>
         <item quantity="other">%1$d جست‌وجو</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">فایل‌های میزبانی‌شده تا %1$d روز دیگر حذف می‌شوند.</item>
+        <item quantity="other">فایل‌های میزبانی‌شده تا %1$d روز دیگر حذف می‌شوند.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">متصل به %1$d ارائه‌دهنده</item>

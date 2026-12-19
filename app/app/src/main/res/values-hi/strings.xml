@@ -953,6 +953,7 @@
     <string name="compute_state_grace">बैलेंस खत्म हो गया: नए मॉडल कॉल और खोजें अस्वीकार होती हैं, और चल रहे एन्क्लेव धीरे-धीरे बंद होते हैं।</string>
     <string name="compute_state_low">बैलेंस कम है।</string>
     <string name="compute_state_suspended">कंप्यूट निलंबित है: क्रेडिट जुड़ने तक रिमोट मॉडल अस्वीकार होते हैं और एन्क्लेव रुके रहते हैं।</string>
+    <string name="compute_storage_move_files">ये फ़ाइलें सिर्फ़ पढ़ी जा सकती हैं। इन्हें स्थानीय स्टोरेज आइलैंड पर ले जाने के लिए अपने कंप्यूटर पर %1$s चलाएँ।</string>
     <string name="compute_window_all">अब तक</string>
     <string name="compute_window_days">%1$s – %2$s, UTC दिन</string>
     <string name="compute_window_local">आपके समय से %1$s से %2$s</string>
@@ -3083,6 +3084,10 @@
     <plurals name="compute_searches">
         <item quantity="one">%1$d खोज</item>
         <item quantity="other">%1$d खोज</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">होस्ट की गई फ़ाइलें %1$d दिन में मिट जाएँगी।</item>
+        <item quantity="other">होस्ट की गई फ़ाइलें %1$d दिन में मिट जाएँगी।</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">%1$d प्रदाता से कनेक्ट किया गया</item>

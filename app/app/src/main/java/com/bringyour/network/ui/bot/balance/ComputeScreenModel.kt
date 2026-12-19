@@ -119,8 +119,8 @@ internal data class ComputeUi(
  * dropped.
  *
  * The screen reads everything each time it shows, and again after each act
- * of the person's; Compute() has no change listener (AN-7), so a purchase
- * completed in the browser shows when the person comes back.
+ * of the person's. The SDK's change listener refreshes the current balance
+ * while the screen is open, including after a top-up from another device.
  */
 internal class ComputeScreenModel(
     private val post: (() -> Unit) -> Unit,
@@ -153,6 +153,7 @@ internal class ComputeScreenModel(
             ui = ComputeUi(window = ui.window)
         }
         if (!sidecarSurfaceRuns(host) || next == null) {
+            clearStorageWarning()
             ui = if (sidecarSurfaceForgets(host) || !sidecarSurfaceShows(host)) {
                 ComputeUi(host = host, window = ui.window)
             } else {
@@ -168,7 +169,24 @@ internal class ComputeScreenModel(
     fun setVisible(next: Boolean) {
         if (visible == next) return
         visible = next
-        if (next) readAll()
+        if (next) readAll() else clearStorageWarning()
+    }
+
+    /** Invalidate any prompt immediately, then fetch the latest choices. */
+    fun balanceChanged() {
+        if (visible) read(Read.BALANCE)
+    }
+
+    /** A timer for a previous warning cannot refresh a different account or reopen a hidden view. */
+    fun refreshStorageWarning(shown: ComputeStorageWarning) {
+        if (readyAccount()?.storageWarning == shown) balanceChanged()
+    }
+
+    private fun clearStorageWarning() {
+        val account = readyAccount() ?: return
+        if (account.storageWarning != null) {
+            ui = ui.copy(account = ComputePart.Ready(account.copy(storageWarning = null)))
+        }
     }
 
     /** Try again: what failed is read again. */
@@ -468,6 +486,7 @@ internal class ComputeScreenModel(
     private fun read(kind: Read) {
         val opened = controller ?: return
         if (ui.host != null) return
+        if (kind == Read.BALANCE) clearStorageWarning()
         if (!reading.add(kind)) {
             readAgain.add(kind)
             return
@@ -485,6 +504,7 @@ internal class ComputeScreenModel(
                 if (asked != generation) return@post
                 reading.remove(kind)
                 ui = apply(answer.part())
+                if (kind == Read.BALANCE && (!visible || ui.host != null || kind in readAgain)) clearStorageWarning()
                 if (readAgain.remove(kind)) read(kind)
             }
         }

@@ -100,6 +100,82 @@ class ComputeScreenModelTest {
     }
 
     @Test
+    fun countdownReadsOnlyTheVisibleBalanceAtDayBoundariesAndExpiry() {
+        val compute = FakeCompute()
+        val deadline = 1_800_000_000_000L
+        val day = java.util.concurrent.TimeUnit.DAYS.toMillis(1)
+        val warning = ComputeStorageWarning(deadline, 2, true)
+        val suspended = account().copy(state = ComputeAccountState.SUSPENDED, storageWarning = warning)
+        ready(compute, suspended)
+        assertEquals(day, warning.refreshDelayMillis(deadline - 2 * day))
+        assertEquals(1L, warning.refreshDelayMillis(deadline - day - 1))
+        assertEquals(0L, warning.refreshDelayMillis(deadline - day))
+        val last = warning.copy(daysLeft = 1)
+        model.refreshStorageWarning(last)
+        assertEquals(emptyList<String>(), compute.calls)
+        model.refreshStorageWarning(warning)
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        compute.answer("balance", ComputeRead.Ok(suspended.copy(storageWarning = last)))
+        drain()
+        assertEquals(1L, last.refreshDelayMillis(deadline - 1))
+        assertEquals(0L, last.refreshDelayMillis(deadline))
+        model.refreshStorageWarning(last)
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        model.setVisible(false)
+        model.refreshStorageWarning(last)
+        assertEquals(listOf("balance", "balance"), compute.calls)
+        assertNull(model.ui.openUrl)
+        assertNull(model.ui.sheet)
+    }
+
+    @Test
+    fun billingWarningsDisappearDuringRefreshAndNeverStartAnAct() {
+        val compute = FakeCompute()
+        val warning = ComputeStorageWarning(1_800_000_000_000L, 7, false)
+        val suspended = account(salesOpen = false).copy(state = ComputeAccountState.SUSPENDED, storageWarning = warning)
+        ready(compute, suspended)
+        assertEquals(ComputePart.Ready(suspended), model.ui.account)
+        assertNull(model.ui.sheet)
+        assertNull(model.ui.openUrl)
+
+        model.balanceChanged()
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        // A later event overtakes the pending reply, which cannot restore the old warning.
+        model.balanceChanged()
+        compute.answer("balance", ComputeRead.Ok(suspended))
+        drain()
+        assertEquals(ComputePart.Ready(suspended.copy(storageWarning = null)), model.ui.account)
+        compute.answer("balance", ComputeRead.Ok(account()))
+        drain()
+        assertEquals(ComputePart.Ready(account()), model.ui.account)
+        assertEquals(listOf("balance", "balance"), compute.calls)
+        assertNull(model.ui.sheet)
+        assertNull(model.ui.openUrl)
+    }
+
+    @Test
+    fun anOldDevicesBillingWarningCannotFollowAnAccountChange() {
+        val first = FakeCompute()
+        val second = FakeCompute()
+        val suspended = account().copy(
+            state = ComputeAccountState.SUSPENDED,
+            storageWarning = ComputeStorageWarning(1_800_000_000_000L, 1, true),
+        )
+        ready(first, suspended)
+        model.balanceChanged()
+        model.setTarget(SidecarHostState.Online, second)
+        first.answer("balance", ComputeRead.Ok(suspended))
+        drain()
+        assertEquals(ComputePart.Loading, model.ui.account)
+        second.answer("balance", ComputeRead.Ok(account(mayBuy = false)))
+        drain()
+        assertEquals(ComputePart.Ready(account(mayBuy = false)), model.ui.account)
+        assertEquals(listOf("balance", "spend:model", "spend:agent", "terms"), second.calls)
+        assertNull(model.ui.openUrl)
+        assertNull(model.ui.sheet)
+    }
+
+    @Test
     fun readsEverythingOnlyWhileItShowsAndAgainAtEachAppearance() {
         val compute = FakeCompute()
         model.setTarget(SidecarHostState.Online, compute)

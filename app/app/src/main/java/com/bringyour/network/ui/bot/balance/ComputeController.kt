@@ -46,6 +46,16 @@ internal enum class ComputeMarket { STRIPE, APP_STORE, GOOGLE_PLAY, OTHER }
 /** §9.8's monthly plan: M credits a month, billed through market. */
 internal data class ComputeMonthly(val on: Boolean, val credits: Long, val market: ComputeMarket = ComputeMarket.STRIPE)
 
+/** The SDK's countdown and choices for an eligible billing contact (§48.11). */
+internal data class ComputeStorageWarning(val deleteTimeMs: Long, val daysLeft: Int, val addCredit: Boolean) {
+    /** The rounded-up count changes one full day before each subsequent boundary, ending at deletion. */
+    fun refreshDelayMillis(nowMs: Long): Long {
+        if (daysLeft <= 0 || nowMs >= deleteTimeMs) return 0L
+        val day = java.util.concurrent.TimeUnit.DAYS.toMillis(1)
+        return (deleteTimeMs - nowMs - (daysLeft - 1) * day).coerceIn(0L, day)
+    }
+}
+
 /** The network's balance as the person may see it (§9.7, §9.10). */
 internal data class ComputeAccount(
     val balanceNanoUsd: Long,
@@ -59,6 +69,7 @@ internal data class ComputeAccount(
     val mayBuy: Boolean,
     val salesOpen: Boolean,
     val atRiskEnclaveCount: Int,
+    val storageWarning: ComputeStorageWarning? = null,
 )
 
 /** One product Packs offers: a pack of credits, or a monthly plan of them. */

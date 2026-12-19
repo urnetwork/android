@@ -953,6 +953,7 @@
     <string name="compute_state_grace">Saldo się wyczerpało: nowe wywołania modeli i wyszukiwania są odrzucane, a działające enklawy stopniowo się zatrzymują.</string>
     <string name="compute_state_low">Saldo jest niskie.</string>
     <string name="compute_state_suspended">Obliczenia są wstrzymane: zdalne modele są odrzucane, a enklawy zatrzymane do czasu dodania środków.</string>
+    <string name="compute_storage_move_files">Te pliki są tylko do odczytu. Aby przenieść je na lokalne wyspy pamięci, uruchom polecenie %1$s na komputerze.</string>
     <string name="compute_window_all">Od początku</string>
     <string name="compute_window_days">%1$s – %2$s, dni UTC</string>
     <string name="compute_window_local">Od %1$s do %2$s czasu lokalnego</string>
@@ -3137,6 +3138,12 @@
         <item quantity="few">%1$d wyszukiwania</item>
         <item quantity="many">%1$d wyszukiwań</item>
         <item quantity="other">%1$d wyszukiwania</item>
+    </plurals>
+    <plurals name="compute_storage_delete_days">
+        <item quantity="one">Pliki na serwerze zostaną usunięte za %1$d dzień.</item>
+        <item quantity="few">Pliki na serwerze zostaną usunięte za %1$d dni.</item>
+        <item quantity="many">Pliki na serwerze zostaną usunięte za %1$d dni.</item>
+        <item quantity="other">Pliki na serwerze zostaną usunięte za %1$d dnia.</item>
     </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Połączono z %1$d dostawcą</item>

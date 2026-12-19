@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.balance
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.text.BidiFormatter
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -89,7 +91,11 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import kotlinx.coroutines.delay
+import java.time.Instant
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /** What T7 lets the person do. */
@@ -124,6 +130,13 @@ internal fun ComputeBalanceScreen(
     }
     val context = LocalContext.current
     val model = viewModel.model
+    val warning = (model.ui.account as? ComputePart.Ready)?.value?.storageWarning
+    LaunchedEffect(model, warning) {
+        if (warning != null) {
+            delay(warning.refreshDelayMillis(System.currentTimeMillis()))
+            model.refreshStorageWarning(warning)
+        }
+    }
     // Checkout's url opens once, in a Custom Tab on every flavor
     val url = model.ui.openUrl
     LaunchedEffect(url) {
@@ -372,12 +385,33 @@ private fun ComputeAccountLines(account: ComputeAccount, ui: ComputeUi, actions:
             color = Amber,
         )
     }
+    account.storageWarning?.let { warning ->
+        val deadline = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+            .withLocale(locale).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(warning.deleteTimeMs))
+        Text(
+            pluralStringResource(R.plurals.compute_storage_delete_days, warning.daysLeft, warning.daysLeft),
+            style = MaterialTheme.typography.titleSmall,
+            color = Red,
+        )
+        Text(deadline, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+        // The existing wizard on the computer asks for confirmation. The
+        // command can be copied, and drawing it cannot start a migration.
+        SelectionContainer {
+            Text(
+                stringResource(R.string.compute_storage_move_files, BidiFormatter.getInstance(locale).unicodeWrap("ur storage migrate")),
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextOnBackground,
+            )
+        }
+    }
     val buys = account.mayBuy && account.salesOpen
     ComputeAutoRenew(account, buys, ui.changingAutoRenew, actions, locale)
     if (buys) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            URButton(onClick = actions::openAddCredit, modifier = Modifier.weight(1f)) { style ->
-                Text(stringResource(id = R.string.compute_add_credit), style = style, maxLines = 1)
+            if (account.storageWarning?.addCredit != false) {
+                URButton(onClick = actions::openAddCredit, modifier = Modifier.weight(1f)) { style ->
+                    Text(stringResource(id = R.string.compute_add_credit), style = style, maxLines = 1)
+                }
             }
             OutlinedButton(onClick = actions::openRedeem, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Text(stringResource(id = R.string.compute_redeem_code), maxLines = 1)
