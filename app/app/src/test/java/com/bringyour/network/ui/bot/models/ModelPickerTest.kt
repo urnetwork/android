@@ -54,7 +54,7 @@ class ModelPickerTest {
         worker = PickerMember("local", "local", true),
     )
     private val pair = own.copy(
-        id = "local+review:expert", free = false, own = false, acknowledge = true,
+        id = "local+mentor:expert", free = false, own = false, acknowledge = true,
         mentor = PickerMember("expert", "none", true, disclosure = "OpenAI sees what it reviews"),
         tag = PickerTag(display = "3.2× · projected", projected = true, recommended = true),
     )
@@ -62,6 +62,16 @@ class ModelPickerTest {
         task = "files", title = "Recommended for Files and data", recommendations = listOf(pair.id),
         rows = listOf(own, pair, own.copy(id = "other", own = false, disabled = "Not allowed")),
     )
+
+    @Test
+    fun onlyDeclaredPairRolesAreSelectable() {
+        assertTrue(pair.enabled)
+        assertTrue(pair.copy(id = "local+fallback:expert").enabled)
+        assertFalse(pair.copy(id = "local+review:expert").enabled)
+        assertFalse(pair.copy(id = "local+reviewer:expert").enabled)
+        assertFalse(pair.copy(id = "local+mentor:other").enabled)
+        assertFalse(pair.copy(mentor = null).enabled)
+    }
 
     @Test
     fun everyProjectedBadgeUsesTheDeviceLanguage() {
