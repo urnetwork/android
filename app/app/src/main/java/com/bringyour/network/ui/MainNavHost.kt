@@ -520,6 +520,9 @@ private fun MainNavHostContent(
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
     val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+    if (sidecarShell && widgetApp != null) {
+        com.bringyour.network.ui.bot.providers.ProviderDialog(widgetApp.providerInbox)
+    }
 
     // carries out where a link lands (linkLanding, ui/shell/TopLevelTabs.kt)
     val openLinkLanding: (LinkLanding) -> Unit = { landing ->
@@ -563,6 +566,10 @@ private fun MainNavHostContent(
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
+        if (route.startsWith(com.bringyour.network.ui.bot.providers.ProviderRoutes.PREFIX)) {
+            if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
+            return@LaunchedEffect
+        }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) {
             // a device's join notification, tapped: the Hotspot proxy screen,
             // over Settings. From the account root, so a tab restored with
