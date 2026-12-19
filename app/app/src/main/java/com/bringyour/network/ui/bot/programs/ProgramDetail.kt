@@ -78,6 +78,7 @@ internal class ProgramDetail(
     val templateUpdate: ProgramTemplateUpdate? = null,
     val manualDeadline: Boolean = false,
     val attempts: ProgramAttempts? = null,
+    val monthSavingNanoUsd: Long? = null,
 ) {
     var runners: List<ProgramRunner> = emptyList()
     var deadline: BotDeadlineCard? = null
@@ -117,6 +118,21 @@ internal class ProgramDetail(
                     steps = work.steps.map { it.copy(title = it.title?.let(::botSanitize), note = it.note?.let(::botSanitize)) },
                 ).also { require(it.hasCompleteSteps() && it.goal.isNotBlank()) }
             }.getOrNull()
+        }
+
+        // Only the local core publishes this field after verifying the activation.
+        // A second or changed schedule cannot borrow the primary schedule's amount.
+        private fun monthSaving(page: JsonObject, saved: JsonObject, schedule: JsonObject?): Long? {
+            val actions = page["actions"] as? JsonArray ?: return null
+            if (JsonPrimitive("favorite") !in actions || JsonPrimitive("schedule") !in actions ||
+                saved.flag("trusted") != true || saved.number("spend_today_nano_usd") == null) return null
+            val row = schedule ?: return null
+            val listed = saved["schedule"] as? JsonObject ?: return null
+            val key = "saved_by_waiting_nano_usd"
+            if (row.id("schedule_id") == null || row.id("runner") == null || row.flag("paused") != false ||
+                row.exact("state") != "active" || row.exact("trigger") == null || row.exact("zone") == null ||
+                row - key != listed) return null
+            return row.number(key)?.takeIf { it > 0 && JsonPrimitive(it) == row[key] }
         }
 
         fun read(programId: String, json: String): ProgramDetail {
@@ -192,6 +208,7 @@ internal class ProgramDetail(
                 pick, refinement, page.objects("unavailable").mapNotNull { it.exact("source") }.toSet(),
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
+                monthSavingNanoUsd = monthSaving(page, saved, schedule),
                 attempts = ProgramAttempts.forOwner(
                     exactOwner, saved.exact("name"), page.exact("entry"),
                     pick?.takeIf { recordedTask?.isString == true && recordedTask.content == it.task },
