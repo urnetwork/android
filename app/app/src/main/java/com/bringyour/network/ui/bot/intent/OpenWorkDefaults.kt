@@ -18,12 +18,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import java.text.NumberFormat
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
+
+@Composable
+private fun FolderProgress(coverage: FolderCoverage) {
+    when (coverage) {
+        FolderCoverage.Unavailable -> Text(stringResource(R.string.agent_prefs_index_unavailable))
+        FolderCoverage.Indexing -> Text(stringResource(R.string.agent_prefs_indexing))
+        is FolderCoverage.Ready -> {
+            val numbers = NumberFormat.getIntegerInstance()
+            Text(
+                stringResource(
+                    R.string.agent_prefs_index_totals,
+                    numbers.format(coverage.files),
+                    numbers.format(coverage.repositories),
+                ),
+            )
+            when (coverage.warning) {
+                FolderCoverage.Warning.Periodic -> Text(stringResource(R.string.agent_prefs_index_periodic))
+                FolderCoverage.Warning.Cache -> Text(stringResource(R.string.agent_prefs_index_cache))
+                null -> Unit
+            }
+        }
+    }
+}
 
 @Composable
 internal fun OpenWorkDefaults(
@@ -37,11 +61,13 @@ internal fun OpenWorkDefaults(
     shown.folders?.let { folders ->
         for (folder in folders) {
             Text(folder)
-            // A mobile registration carries no repository count, file count or proof of a live index.
-            Text(stringResource(R.string.agent_prefs_index_unavailable))
+            FolderProgress(shown.coverage[folder] ?: FolderCoverage.Unavailable)
             TextButton(onClick = { review(OpenWorkChange.Remove(folder)) }) {
                 Text(stringResource(R.string.remove))
             }
+        }
+        if (folders.isNotEmpty()) {
+            TextButton(onClick = retry) { Text(stringResource(R.string.refresh)) }
         }
         var choosing by remember { mutableStateOf(false) }
         TextButton(onClick = { choosing = !choosing }, enabled = candidates.isNotEmpty()) {

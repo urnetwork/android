@@ -135,11 +135,17 @@ private class SettingsSource(
 
     private fun personal() = checked { AgentPreferences.read(preferences.instructions()) }
 
-    private fun openWork() = OpenWorkPreferences(
-        runCatching { checked { OpenWorkPreferences.readDigest(threads.list()) } }.getOrNull(),
-        runCatching { checked { OpenWorkPreferences.readPolicies(threads.policies()) } }.getOrNull(),
-        runCatching { checked { OpenWorkPreferences.readFolders(threads.folders()) } }.getOrNull(),
-    )
+    private fun openWork(): OpenWorkPreferences {
+        val digest = runCatching { checked { OpenWorkPreferences.readDigest(threads.list()) } }.getOrNull()
+        val policies = runCatching { checked { OpenWorkPreferences.readPolicies(threads.policies()) } }.getOrNull()
+        val registered = runCatching {
+            RegisteredFolders.load(
+                registrations = { checked { threads.folders() } },
+                snapshot = { checked { threads.folderCoverage() } },
+            )
+        }.getOrNull()
+        return OpenWorkPreferences(digest, policies, registered?.paths, registered?.coverage.orEmpty())
+    }
 
     fun page(current: () -> Boolean): SettingsPage.Ready = checked {
         val personal = runCatching { personal() }.getOrNull()
