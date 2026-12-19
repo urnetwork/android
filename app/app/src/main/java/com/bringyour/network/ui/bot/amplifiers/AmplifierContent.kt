@@ -171,6 +171,20 @@ internal fun Toggle(label: Int, checked: Boolean, toggle: ((Boolean) -> Unit)?) 
     }
 }
 
+/** Open the same version-bound picker for pairing and removal. The shown state follows the next SDK read. */
+@Composable
+internal fun ProgramModelControls(task: String, pick: String, mentorLabel: Int, choose: () -> Unit) {
+    val models = ProgramModels.read(pick)
+    Text(botSanitize(task + " · " + (models?.worker ?: pick)))
+    if (models != null) {
+        Toggle(mentorLabel, models.reviewer != null) { choose() }
+        models.reviewer?.let { Text(botSanitize(it)) }
+        val fallback = models.fallback?.let(::botSanitize) ?: stringResource(R.string.none)
+        Text(stringResource(R.string.amp_fallback) + " · " + fallback)
+    }
+    TextButton(onClick = choose) { Text(stringResource(R.string.change)) }
+}
+
 @Composable
 internal fun BuiltInAmplifiers() {
     Heading(stringResource(R.string.amp_title))

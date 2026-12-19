@@ -27,8 +27,8 @@ class AmplifierDataTest {
     private val worker = PickerMember("small", "tee", true)
     private val mentor = PickerMember("large", "none", true)
     private val plain = PickerRow("small", "Small", "local", "", "tee", true, true, PickerTag(),
-        worker, suggestion = PickerSuggestion("small+large", "Improve the result", "Bench figures"))
-    private val pair = plain.copy(id = "small+large", mentor = mentor, tag = PickerTag(display = "19×", projected = true))
+        worker, suggestion = PickerSuggestion("small+review:large", "Improve the result", "Bench figures"))
+    private val pair = plain.copy(id = "small+review:large", mentor = mentor, tag = PickerTag(display = "19×", projected = true))
     private val other = plain.copy(id = "large", worker = mentor, suggestion = null)
     private val listing = PickerListing("chat", "", recommendations = emptyList(), rows = listOf(plain, pair, other))
 
@@ -87,12 +87,34 @@ class AmplifierDataTest {
     }
 
     @Test
+    fun programRolesStayDistinctAndOnlyAReviewCanBeSuggestedAsAMentor() {
+        val saved = requireNotNull(ProgramModels.read("small+review:large"))
+        assertEquals("small", saved.worker)
+        assertEquals("large", saved.reviewer)
+        assertNull(saved.fallback)
+        val backup = requireNotNull(ProgramModels.read("small+fallback:large"))
+        assertEquals("large", backup.fallback)
+        assertNull(backup.reviewer)
+        assertNull(requireNotNull(ProgramModels.read("small")).reviewer)
+        for (id in listOf("small+large", "small+review:", "small+review:small", "small+review:large+fallback:third")) {
+            assertNull(ProgramModels.read(id))
+        }
+        for (id in listOf("small+fallback:large", "other+review:large", "small+review:other")) {
+            val wrong = plain.copy(suggestion = PickerSuggestion(id, "Reason"))
+            assertNull(wrong.pair(listing.copy(rows = listOf(wrong, pair.copy(id = id)))))
+        }
+    }
+
+    @Test
     fun suggestedPairIsSignedAndFiguresRequireMeasuredEvidence() {
         assertEquals(pair, plain.pair(listing))
         assertEquals("19× · projected", pair.badgeText("projected"))
         assertNull(plain.testsFor(pair))
-        val tested = pair.copy(tag = PickerTag(display = "11×", measured = "2026-10-09"))
-        assertEquals("Bench figures", plain.testsFor(tested))
+        val tested = pair.copy(tag = PickerTag(display = "11×", measured = "2026-10-09", source = "bench"))
+        assertNull(plain.testsFor(tested))
+        val measured = plain.copy(tag = PickerTag(measured = "2026-10-09", source = "bench"))
+        assertEquals("Bench figures", measured.testsFor(tested))
+        assertNull(measured.testsFor(tested.copy(tag = tested.tag.copy(source = "another"))))
         assertNull(plain.pair(listing.copy(rows = listOf(pair.copy(mentor = mentor.copy(signed = false))))))
         assertNull(plain.pair(listing.copy(rows = listOf(pair.copy(disabled = "unavailable")))))
         assertNull(plain.pair(listing.copy(rows = listOf(pair.copy(worker = mentor)))))

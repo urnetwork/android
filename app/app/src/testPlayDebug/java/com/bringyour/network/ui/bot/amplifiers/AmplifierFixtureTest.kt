@@ -3,9 +3,12 @@ package com.bringyour.network.ui.bot.amplifiers
 import android.app.Application
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.bringyour.network.R
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -19,6 +22,23 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h800dp")
 class AmplifierFixtureTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun theFallbackStaysDistinctUntilThePersonChoosesAReviewer() {
+        var reviews = 0
+        compose.setContent {
+            URNetworkTheme {
+                Column {
+                    ProgramModelControls("build", "small+fallback:large", R.string.amp_add) { reviews++ }
+                }
+            }
+        }
+        compose.onNodeWithText("build · small").assertIsDisplayed()
+        compose.onNodeWithText("Fallback model · large").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Add a mentor").assertIsOff().performClick()
+        compose.runOnIdle { assertEquals(1, reviews) }
+        compose.onNodeWithContentDescription("Add a mentor").assertIsOff()
+    }
 
     @Test
     fun failedResultOpensTheEvidenceAndRequestsAnotherModelOnlyOnTap() {

@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.ui.bot.amplifiers.BuiltInAmplifiers
 import com.bringyour.network.ui.bot.amplifiers.DeliveredChecks
+import com.bringyour.network.ui.bot.amplifiers.ProgramModelControls
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -186,10 +187,8 @@ private fun ProgramPageContent(
     BuiltInAmplifiers()
     page.pick?.takeIf { page.owner }?.let { pick ->
         Text(stringResource(R.string.amp_mentor_line))
-        var changing by remember(pick.version) { mutableStateOf(false) }
-        Text(listOf(pick.initialTask.id, pick.id).joinToString(" · "))
-        TextButton(onClick = { changing = true }) { Text(stringResource(R.string.amp_add)) }
-        TextButton(onClick = { changing = true }) { Text(stringResource(R.string.change)) }
+        var changing by remember(pick) { mutableStateOf(false) }
+        ProgramModelControls(pick.initialTask.id, pick.id, R.string.amp_add) { changing = true }
         if (changing) {
             val close = {
                 changing = false

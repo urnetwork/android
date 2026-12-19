@@ -87,19 +87,49 @@ internal data class MentorChoices(val default: String = "", val agents: Map<Stri
     fun choice(agent: String) = if (agent.isEmpty()) default else agents[agent].orEmpty()
 }
 
+/** The entry agent's saved program pick. Only a newly reviewed catalog row can change it. */
+internal class ProgramModels private constructor(
+    val worker: String,
+    val reviewer: String? = null,
+    val fallback: String? = null,
+) {
+    companion object {
+        fun read(id: String): ProgramModels? {
+            if (id.isEmpty() || id.any(Char::isWhitespace)) return null
+            val worker = id.substringBefore('+')
+            if (worker == id) return ProgramModels(worker)
+            val pair = id.substringAfter('+')
+            val other = pair.substringAfter(':', "")
+            if (worker.isEmpty() || other.isEmpty() || worker == other || '+' in pair) return null
+            return when (pair.substringBefore(':')) {
+                "review" -> ProgramModels(worker, reviewer = other)
+                "fallback" -> ProgramModels(worker, fallback = other)
+                else -> null
+            }
+        }
+    }
+}
+
 /** A single model or a declared, enabled combination. Never infer consent from a model name. */
 internal fun PickerRow.pair(listing: PickerListing): PickerRow? {
     val original = worker ?: return null
-    val id = suggestion?.combination?.takeIf { it.isNotBlank() } ?: return null
-    return listing.row(id)?.takeIf { row ->
-        row.signed && row.enabled && row.worker?.name == original.name && row.mentor != null &&
-            row.mentor.name.isNotBlank() && row.mentor.name != original.name
+    if (!signed || !enabled || mentor != null) return null
+    val combination = suggestion?.combination ?: return null
+    val models = ProgramModels.read(combination) ?: return null
+    val reviewer = models.reviewer ?: return null
+    if (models.worker != id) return null
+    return listing.row(combination)?.takeIf { row ->
+        val other = row.mentor ?: return@takeIf false
+        row.signed && row.enabled && row.worker?.name == original.name &&
+            other.name.isNotBlank() && other.name != original.name &&
+            (reviewer == other.name || reviewer in other.names.orEmpty())
     }
 }
 
 internal fun PickerRow.testsFor(pair: PickerRow): String? = suggestion?.tests?.takeIf {
     it.isNotBlank() && suggestion.combination == pair.id && !pair.tag.projected &&
-        !pair.tag.disabled && pair.enabled && pair.signed && pair.tag.measured.isNotBlank()
+        !pair.tag.disabled && pair.enabled && pair.signed && pair.tag.measured.isNotBlank() &&
+        !tag.projected && tag.measured.isNotBlank() && tag.source == pair.tag.source
 }
 
 internal class MentorChoice(val agent: String, val model: String, val acknowledge: Boolean)
