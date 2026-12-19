@@ -205,6 +205,7 @@ class SdkSidecarHost @Inject constructor(
         val generation = opened.verifiedMemberGeneration() ?: return null
         return SidecarMemberEnrollment(
             expectedMemberId = claim.memberId ?: claim.userId,
+            personal = claim.memberId == null,
             generation = generation,
             isCurrent = {
                 lifecycle.isCurrentSession(opened) && signIn.current &&

@@ -42,6 +42,7 @@ internal object BurnerMailJson {
             },
             labelStatement = read.tlsStatement,
             replyFrom = read.replyFrom,
+            listMail = read.listMail,
         )
     }
 
@@ -136,6 +137,7 @@ private class ReadJson(
 // a list's message, and Read's, which adds the fields at its end
 @Serializable
 private class MailJson(
+    @SerialName("list_mail") val listMail: Boolean = false,
     val id: String = "",
     @SerialName("repo_id") val repoId: String? = null,
     val address: String = "",

@@ -147,6 +147,7 @@ internal data class BurnerMessage(
     val labelStatement: String,
     // the address a reply goes out from, "" for none
     val replyFrom: String,
+    val listMail: Boolean = false,
 ) {
     override fun toString(): String = "BurnerMessage"
 }
