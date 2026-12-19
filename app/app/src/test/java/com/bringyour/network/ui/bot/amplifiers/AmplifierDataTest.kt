@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.amplifiers
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotEvent
 import com.bringyour.network.ui.bot.BotEvents
+import com.bringyour.network.ui.bot.BotHarnessAgent
 import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.BotRunSettings
 import com.bringyour.network.ui.bot.BotTerminal
@@ -30,6 +31,28 @@ class AmplifierDataTest {
     private val pair = plain.copy(id = "small+large", mentor = mentor, tag = PickerTag(display = "19×", projected = true))
     private val other = plain.copy(id = "large", worker = mentor, suggestion = null)
     private val listing = PickerListing("chat", "", recommendations = emptyList(), rows = listOf(plain, pair, other))
+
+    @Test
+    fun aSelectedSessionCannotEditTheMemberDefaultWhileItsNameIsLoading() {
+        assertNull(AmplifierScope.forRun("a", null, "small", "chat"))
+        assertNull(AmplifierScope.forRun("a", " ", "small", "chat"))
+        assertNull(AmplifierScope.forRun(null, "writing", "small", "chat"))
+        val fresh = requireNotNull(AmplifierScope.forRun(null, null, "small", "chat"))
+        assertEquals("", fresh.agent)
+        assertNull(fresh.sessionAgent)
+    }
+
+    @Test
+    fun aMentorChangeRequiresTheSameNamedSessionAndModel() {
+        val shown = requireNotNull(AmplifierScope.forRun("a", "writing", "small", "chat"))
+        val row = BotHarnessAgent("a", "writing", "small", "r", false, false, 1, 2)
+        assertEquals(row, shown.currentAgent(listOf(row)))
+        assertNull(shown.currentAgent(listOf(row.copy(agent = "b"))))
+        assertNull(shown.currentAgent(listOf(row.copy(name = "billing"))))
+        assertNull(shown.currentAgent(listOf(row.copy(model = "large"))))
+        assertNull(shown.currentAgent(listOf(row, row.copy(agent = "b"))))
+        assertFalse(shown == AmplifierScope.forRun("b", "writing", "small", "chat"))
+    }
 
     @Test
     fun memoryOperationsCarryTheDisplayedVersionAndOnlyOneOperation() {

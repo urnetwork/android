@@ -206,11 +206,9 @@ internal fun BotRunContent(
         )
         BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
         if (ui.ready && !ui.sending) {
-            AmplifierEntry(
-                AmplifierScope(ui.session?.name.orEmpty(), ui.canonicalModel, ui.modelTask),
-                ui.choices.takeIf { ui.sessionAgent == null },
-                actions::nextSession,
-            )
+            AmplifierScope.forRun(ui.sessionAgent, ui.session?.name, ui.canonicalModel, ui.modelTask)?.let { scope ->
+                AmplifierEntry(scope, ui.choices.takeIf { ui.sessionAgent == null }, actions::nextSession)
+            }
         }
         ui.terminal.result?.let { check ->
             Column(Modifier.heightIn(max = 184.dp).verticalScroll(rememberScrollState())) {

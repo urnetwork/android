@@ -23,7 +23,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Settings reads memory without starting an agent. Mentors use the run's existing harness. */
+/** Settings reads preferences without starting an agent. A run keeps its original harness. */
 @HiltViewModel
 internal class AmplifiersViewModel @Inject constructor(
     private val host: SidecarHost,
@@ -115,6 +115,12 @@ internal class AmplifiersViewModel @Inject constructor(
                         } else if (choice != null) {
                             shown.check(choice)
                             check(mentors() == shown.mentors && picker() == shown.listing)
+                            if (target.sessionAgent != null) {
+                                guard()
+                                val source = checkNotNull(harness)
+                                checkNotNull(target.currentAgent(BotRunJson.harnessAgents(source.agents())))
+                                check(harnesses.harnessOf(sidecar) === source)
+                            }
                             guard()
                             check(shown.current())
                             prefs.setMentor(choice.agent, choice.model, choice.acknowledge, true)
@@ -123,7 +129,7 @@ internal class AmplifiersViewModel @Inject constructor(
                     val deadline = runCatching {
                         if (target.agent.isBlank() || harness == null) return@runCatching null
                         guard()
-                        val agent = BotRunJson.harnessAgents(harness.agents()).single { it.name == target.agent }
+                        val agent = checkNotNull(target.currentAgent(BotRunJson.harnessAgents(harness.agents())))
                         guard()
                         BotDeadlineJson.decode(agent.agent, harness.runCard(agent.agent)).takeIf {
                             it.pair.agent == agent.agent && it.pair.run == agent.run && it.pair.valid()

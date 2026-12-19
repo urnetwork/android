@@ -284,13 +284,14 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
-    /** Send: a slash command, the session's first message, or one to the agent at work (steer). */
+    /** Keep choices local until this person starts a new session. */
     fun nextSession(next: NewAgentChoices) {
         if (session != null || closed || sending || controller == null || harness != Harness.Open) return
         options = next
         render()
     }
 
+    /** Send a slash command, a first message or a message to steer the active agent. */
     fun send() = deliver(queue = false)
 
     /** Queue: delivered once the agent's work is done (FollowUp). */

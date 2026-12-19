@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.amplifiers
 
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotDeadlineCard
+import com.bringyour.network.ui.bot.BotHarnessAgent
 import com.bringyour.network.ui.bot.models.PickerListing
 import com.bringyour.network.ui.bot.models.PickerRow
 import java.util.UUID
@@ -180,8 +181,26 @@ internal data class AmplifierScope(
     val worker: String = "",
     val task: String = "",
     val memoryOnly: Boolean = false,
+    val sessionAgent: String? = null,
 ) {
     override fun toString() = "AmplifierScope"
+
+    fun currentAgent(rows: List<BotHarnessAgent>): BotHarnessAgent? {
+        if (agent.isBlank()) return null
+        val row = rows.singleOrNull { it.name == agent || it.agent == sessionAgent } ?: return null
+        return row.takeIf {
+            it.name == agent && it.model == worker && (sessionAgent == null || it.agent == sessionAgent)
+        }
+    }
+
+    companion object {
+        /** An empty agent selects the member default. A selected session must first resolve its own name. */
+        fun forRun(id: String?, name: String?, worker: String, task: String): AmplifierScope? {
+            if (id == null) return if (name == null) AmplifierScope(worker = worker, task = task) else null
+            if (id.isBlank() || name.isNullOrBlank()) return null
+            return AmplifierScope(name, worker, task, sessionAgent = id)
+        }
+    }
 }
 
 internal class AmplifierPage(
