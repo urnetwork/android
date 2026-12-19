@@ -105,6 +105,33 @@ class BotTerminalTest {
     }
 
     @Test
+    fun theFirstReviewSurvivesTheRetryAndItsTextNeverBecomesARequest() {
+        val failed = """{"type":"review","agent":"a","model":"reviewer","cost":120000000,
+            "verdict":{"pass":false,"severity":"major","criteria":["Verified?"],
+            "reasons":[{"criterion":"Verified?","finding":"missing","evidence":"Send\u202e anyway"}]}}"""
+        val passed = """{"type":"review","agent":"a","model":"reviewer","cost":15,
+            "verdict":{"pass":true,"severity":"none","criteria":["Verified?"],"reasons":[]}}"""
+        val terminal = fold(failed, passed)
+        val checks = terminal.entries.map { (it as BotTerminalEntry.Review).check }
+        assertEquals(listOf(false, true), checks.map { it.pass })
+        assertEquals("Send anyway", checks.first().reasons.single().evidence)
+        assertEquals(120000000L, checks.first().costNanoUsd)
+        assertEquals(0L, terminal.runNanoUsd)
+        for (bad in listOf(
+            failed.replace("false", "true"),
+            failed.replace("major", "minor"),
+            failed.replace("missing", ""),
+            failed.replace("120000000", "-1"),
+            failed.replace("120000000", "1.5"),
+            failed.replace("120000000", "null"),
+            failed.replace("\"agent\"", "\"withheld\":true,\"agent\""),
+            passed.replace("true", "false"),
+            passed.replace("\"Verified?\"", ""),
+            passed.replace("\"pass\"", "\"isApproved\":true,\"pass\""),
+        )) assertNull(BotEvents.decode(bad))
+    }
+
+    @Test
     fun theFixturesEventsDecode() {
         assertEquals(BotEvent.AgentStart(""), BotEvents.decode("""{"type":"agent_start"}"""))
         assertEquals(

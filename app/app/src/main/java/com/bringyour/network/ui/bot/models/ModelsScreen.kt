@@ -70,6 +70,8 @@ import com.bringyour.network.ui.bot.exits.ModelExitsUi
 import com.bringyour.network.ui.bot.exits.modelExitProviders
 import com.bringyour.network.ui.bot.exits.modelExitsActions
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.bot.review.DeliveryReviewModel
+import com.bringyour.network.ui.bot.review.DeliveryReviewRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.focusRing
@@ -155,7 +157,7 @@ internal fun ModelsScreen(
             settingsPending.value = false
         }
     }
-    ModelsFrame(model.ui, modelsActions(model, openPlans), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
+    ModelsFrame(model.ui, modelsActions(model, openPlans), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable, delivery = viewModel.delivery)
 }
 
 /** T4 in its frame, the top bar with Back over the body, drawn from state alone. */
@@ -170,6 +172,7 @@ internal fun ModelsFrame(
     exits: ModelExitsUi = ModelExitsUi(),
     exitsActions: ModelExitsActions? = null,
     exitChoosable: (ModelExitChoice) -> Boolean = { false },
+    delivery: DeliveryReviewModel? = null,
 ) {
     Scaffold(
         containerColor = PageBackground,
@@ -185,7 +188,7 @@ internal fun ModelsFrame(
             )
         },
     ) { padding ->
-        ModelsContent(ui, actions, choosable, Modifier.padding(padding), exitsActions)
+        ModelsContent(ui, actions, choosable, Modifier.padding(padding), exitsActions, delivery)
     }
     val settings = (ui.settings as? ModelsPart.Ready)?.value
     val catalog = (ui.catalog as? ModelsPart.Ready)?.value
@@ -235,6 +238,7 @@ internal fun ModelsContent(
     choosable: (ModelEntry) -> Boolean,
     modifier: Modifier = Modifier,
     exitsActions: ModelExitsActions? = null,
+    delivery: DeliveryReviewModel? = null,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     Column(
@@ -275,6 +279,12 @@ internal fun ModelsContent(
         }
         if (actions.picker?.ui?.personal == false) return@Column
         ModelsTeeOnly(settings, ui.changing, actions)
+        if (host == null && delivery != null && !settings.unreadable) {
+            val allowed = catalog.entries.filter { entry ->
+                entry.signed && entry.unavailable.isEmpty() && choosable(entry)
+            }.flatMap { it.names }
+            DeliveryReviewRow(delivery, allowed)
+        }
         ModelsAllow(catalog, settings, ui, actions)
         // T24: where remote calls leave, for every remote model or one provider
         if (exitsActions != null && ui.mode != ModelsMode.LOCAL) {

@@ -60,6 +60,8 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_EARNINGS_KEY = "earnings_key"
         /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
         const val ROUTE_SUBSCRIPTION = "subscription"
+        /** Open the current user's Needs you list without passing a request or decision. */
+        const val ROUTE_NEEDS_YOU = "needs_you"
         /** A support reply's notification, tapped: the Support tab's conversation (SupportReplyNotification). */
         const val ROUTE_SUPPORT = "support"
         /** A hotspot proxy devices link, a join notification's tap: Settings > Hotspot proxy (HotspotProxyLinks). */

@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SdkSupportWakeSurface
 import com.bringyour.network.ui.support.SupportReplyNotification
 import com.bringyour.network.ui.support.SupportWakeHandler
@@ -88,6 +89,9 @@ class SidecarPushHost @Inject constructor(
             return
         }
         started = true
+        // A pending approval read must never occupy the timed vendor wake worker.
+        val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-delivery") }
+        DeliveryNotifications(context, host, deliveryWorker, post).start(scope)
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {
             host.state.collect { state ->

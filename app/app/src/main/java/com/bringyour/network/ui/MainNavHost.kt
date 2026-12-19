@@ -525,6 +525,10 @@ private fun MainNavHostContent(
                 selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
                 landing.push.forEach { route -> navController.navigate(route) }
             }
+            LinkLanding.NeedsYou -> {
+                selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
+                navController.navigate(BotAgentsFeedRoute) { launchSingleTop = true }
+            }
             // a support reply's notification: the conversation's tab
             LinkLanding.SupportTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)
             // the Get Pro screen, which shows the welcome offer while it is active

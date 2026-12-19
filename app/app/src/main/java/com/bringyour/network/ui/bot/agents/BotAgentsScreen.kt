@@ -131,6 +131,7 @@ internal fun BotAgentsFeedPage(
     onBack: (() -> Unit)?,
     onAgent: (name: String, from: String) -> Unit,
     modifier: Modifier = Modifier,
+    openDelivery: ((String) -> Unit)? = null,
 ) {
     LifecycleResumeEffect(viewModel, page) {
         viewModel.show(page)
@@ -144,6 +145,7 @@ internal fun BotAgentsFeedPage(
         nowMillis = rememberBotAgentsNow(viewModel.settings),
         onBack = onBack,
         onAgent = onAgent,
+        openDelivery = openDelivery,
         modifier = modifier,
     )
 }
@@ -160,11 +162,12 @@ internal fun BotAgentsFrame(
     onBack: (() -> Unit)?,
     onAgent: (name: String, from: String) -> Unit,
     modifier: Modifier = Modifier,
+    openDelivery: ((String) -> Unit)? = null,
 ) {
     if (onBack == null) {
         Column(modifier = modifier.fillMaxSize().background(PageBackground).imePadding()) {
             BotAgentsHeading(ui, actions, Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp))
-            BotAgentsBody(ui, composer, actions, settings, nowMillis, onAgent)
+            BotAgentsBody(ui, composer, actions, settings, nowMillis, onAgent, openDelivery)
         }
         return
     }
@@ -185,7 +188,7 @@ internal fun BotAgentsFrame(
         },
     ) { padding ->
         Column(modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
-            BotAgentsBody(ui, composer, actions, settings, nowMillis, onAgent)
+            BotAgentsBody(ui, composer, actions, settings, nowMillis, onAgent, openDelivery)
         }
     }
 }
@@ -243,6 +246,7 @@ private fun BotAgentsBody(
     settings: BotAgentsSettings,
     nowMillis: Long,
     onAgent: (name: String, from: String) -> Unit,
+    openDelivery: ((String) -> Unit)?,
 ) {
     val host = ui.host
     if (host != null && !sidecarSurfaceShows(host)) {
@@ -330,7 +334,7 @@ private fun BotAgentsBody(
             )
         }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            BotAgentsFeedList(ui, feedState, stripState, settings, nowMillis, requester, actions, onAgent)
+            BotAgentsFeedList(ui, feedState, stripState, settings, nowMillis, requester, actions, onAgent, openDelivery)
         }
         BotAgentsComposerBar(composer, live = host == null, actions, settings)
     }
@@ -410,6 +414,7 @@ private fun BotAgentsFeedList(
     requester: (String) -> FocusRequester,
     actions: BotAgentsActions,
     onAgent: (name: String, from: String) -> Unit,
+    openDelivery: ((String) -> Unit)?,
 ) {
     LazyColumn(
         state = state,
@@ -472,7 +477,7 @@ private fun BotAgentsFeedList(
                         body = item.task,
                         settings = settings,
                     )
-                    is BotAgentsFeedItem.Approval -> BotApprovalItem(item, ui.deciding, settings, nowMillis, actions)
+                    is BotAgentsFeedItem.Approval -> BotApprovalItem(item, ui.deciding, settings, nowMillis, actions, openDelivery)
                     is BotAgentsFeedItem.Conversation -> BotConversationItem(item, settings, nowMillis)
                 }
             }
@@ -617,8 +622,35 @@ private fun BotApprovalItem(
     settings: BotAgentsSettings,
     nowMillis: Long,
     actions: BotAgentsActions,
+    openDelivery: ((String) -> Unit)?,
 ) {
     val approval = item.approval
+    val review = approval.review
+    val busy = approval.approvalId in deciding
+    if (review != null) {
+        // The ordinary feed row elides long text. A delivery must show the complete render.
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.delivery_review_failed), style = MaterialTheme.typography.titleMedium)
+            Text(approval.text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+            if (DECISION_APPROVE in approval.decisions) {
+                OutlinedButton(enabled = !busy, onClick = { actions.decideDelivery(approval.approvalId, review, true) }) {
+                    Text(stringResource(R.string.delivery_review_send_anyway))
+                }
+            }
+            if (DECISION_DENY in approval.decisions) {
+                TextButton(enabled = !busy, onClick = { actions.decideDelivery(approval.approvalId, review, false) }) {
+                    Text(stringResource(R.string.delivery_review_dont_send))
+                }
+            }
+            if (openDelivery != null) {
+                TextButton(enabled = !busy, onClick = { openDelivery(review.run) }) {
+                    Text(stringResource(R.string.delivery_review_open))
+                }
+            }
+            if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
+        }
+        return
+    }
     BotFeedRow(
         avatar = "",
         avatarColor = Amber,
@@ -631,7 +663,6 @@ private fun BotApprovalItem(
         // the sdk does not say which agent asks (AN-106), so no agent's avatar
         icon = Icons.Outlined.PendingActions,
     )
-    val busy = approval.approvalId in deciding
     Row(
         modifier = Modifier.padding(start = 42.dp, top = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
