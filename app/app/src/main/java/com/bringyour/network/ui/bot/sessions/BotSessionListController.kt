@@ -38,6 +38,9 @@ internal interface BotSessionListController {
      */
     fun continueRun(spec: BotSessionSpec, answer: (BotRead<BotSessionContinued?>) -> Unit)
 
+    /** A separate link for this exact held run, never a management connection. */
+    fun join(run: String, holder: String): BotSessionLink? = null
+
     /** No answer comes after this; what is under way is dropped. */
     fun close()
 }
@@ -57,6 +60,7 @@ internal data class BotSessionRun(
     val lastMillis: Long,
     // open in this device's Harness now
     val open: Boolean,
+    val claim: BotSessionClaim = BotSessionClaim.Unknown,
 ) {
     // a session's ids and names stay out of logs and crash reports
     override fun toString(): String = "BotSessionRun"

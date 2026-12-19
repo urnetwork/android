@@ -43,6 +43,11 @@ class BotSessionListScreenModelTest {
         override fun continueRun(spec: BotSessionSpec, answer: (BotRead<BotSessionContinued?>) -> Unit) =
             hold("continue:${spec.runId}:${spec.model}", answer)
 
+        override fun join(run: String, holder: String): BotSessionLink? {
+            calls += "join:$run:$holder"
+            return null
+        }
+
         override fun close() {
             closed = true
             calls += "close"
@@ -75,6 +80,7 @@ class BotSessionListScreenModelTest {
         firstMillis = 0,
         lastMillis = last,
         open = false,
+        claim = BotSessionClaim.Free,
     )
 
     private fun agent(id: String, run: String, running: Boolean = false) = BotHarnessAgent(
@@ -574,7 +580,7 @@ class BotSessionListScreenModelTest {
     }
 
     @Test
-    fun anOpenedRunTheHistoryDoesNotListOpensSwitchForItself() {
+    fun aMissingHistoryRowCannotSupplyAFreeClaimOrAnIndirectSwitch() {
         bind()
         model.openRun("r7", "limiter-fix")
         fake.answer("runs", BotRead.Ok(listOf(run("r1"))))
@@ -584,14 +590,21 @@ class BotSessionListScreenModelTest {
         assertFalse(sheet.resolving)
         assertEquals(BotSessionSpec("r7"), sheet.spec)
         assertEquals("limiter-fix", sheet.label)
-        assertTrue(fake.calls.containsAll(listOf("models", "plan:r7:")))
+        assertEquals("", sheet.refusal)
+        assertFalse(sheet.canSwitch)
+        model.toggleModels()
+        model.chooseModel("other")
+        model.switch()
+        drain()
+        assertEquals(0, fake.waiting("models"))
+        assertFalse(fake.calls.any { it.startsWith("plan:") || it.startsWith("continue:") })
     }
 
     @Test
     fun theSheetSaysWhereThePlanSaysTheSessionLastRan() {
         bind()
         model.openRun("r7", "limiter-fix")
-        fake.answer("runs", BotRead.Ok(listOf<BotSessionRun>()))
+        fake.answer("runs", BotRead.Ok(listOf(run("r7", label = "limiter-fix"))))
         fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
         drain()
         assertFalse(model.ui.switch!!.here)
@@ -668,5 +681,33 @@ class BotSessionListScreenModelTest {
         fake.answer("agents", BotRead.Ok(listOf<BotHarnessAgent>()))
         drain()
         assertEquals(BotSessionPart.Loading, model.ui.sessions)
+    }
+
+    @Test
+    fun heldClaimsCannotBeSwitchedOrPromotedThroughAnotherCard() {
+        bind()
+        model.show(BotSessionListScreenModel.PAGE_LIST)
+        val holder = "device:$elsewhere"
+        val held = run("r3").copy(claim = BotSessionClaim.Held(holder))
+        fake.answer("runs", BotRead.Ok(listOf(held)))
+        fake.answer("agents", BotRead.Ok(emptyList<BotHarnessAgent>()))
+        drain()
+        val displayed = row("r3")
+        assertEquals(BotSessionAction.JOIN, displayed.action)
+        model.choose(displayed.copy(action = BotSessionAction.SWITCH))
+        model.choose(displayed.copy(holder = "device:$here"))
+        assertNull(model.ui.switch)
+        assertNull(model.ui.joined)
+        model.choose(displayed)
+        assertTrue(model.ui.joined!!.ended)
+        model.hide(BotSessionListScreenModel.PAGE_LIST)
+        assertNull(model.ui.joined)
+        assertEquals(listOf("runs", "agents", "join:r3:$holder"), fake.calls)
+        model.openRun("r3", "agent")
+        fake.answer("runs", BotRead.Ok(listOf(held)))
+        fake.answer("agents", BotRead.Ok(emptyList<BotHarnessAgent>()))
+        drain()
+        assertFalse(model.ui.switch!!.canSwitch)
+        assertFalse(fake.calls.any { it.startsWith("plan:") || it.startsWith("continue:") })
     }
 }

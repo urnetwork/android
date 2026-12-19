@@ -15,6 +15,8 @@ import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarHarness
+import com.bringyour.sdk.SidecarHarnessListener
+import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -32,6 +34,8 @@ internal interface BotSessionListActions {
     fun chooseModel(name: String)
     fun dismissSwitch()
     fun switch()
+    fun leaveJoin() = Unit
+    fun sendJoin(text: String) = Unit
 }
 
 /**
@@ -55,10 +59,17 @@ class BotSessionListViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
     private val harnesses: BotHarnessHolder,
 ) : ViewModel() {
+    private val joinWorker = Executors.newSingleThreadExecutor { Thread(it, "bot-session-join") }
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-sessions") }
 
     internal val settings = BotSessionListSettings.default()
     internal val searchOwner = BotSessionSearchOwner(host, access, harnesses)
+
+    internal val remoteKey = BotHarnessKeyModel(
+        open = searchOwner::remoteKey,
+        worker = { joinWorker.executeOrDrop(it) },
+        post = { block -> viewModelScope.launch { block() } },
+    )
 
     internal val model = BotSessionListScreenModel(post = { block -> viewModelScope.launch { block() } })
 
@@ -69,6 +80,8 @@ class BotSessionListViewModel @Inject constructor(
         override fun chooseModel(name: String) = model.chooseModel(name)
         override fun dismissSwitch() = model.dismissSwitch()
         override fun switch() = model.switch()
+        override fun leaveJoin() = model.leaveJoin()
+        override fun sendJoin(text: String) = model.sendJoin(text)
     }
 
     init {
@@ -78,9 +91,15 @@ class BotSessionListViewModel @Inject constructor(
         }
     }
 
-    internal fun show(page: String) = model.show(page)
+    internal fun show(page: String) {
+        bind()
+        model.show(page)
+    }
 
-    internal fun hide(page: String) = model.hide(page)
+    internal fun hide(page: String) {
+        if (page == BotSessionListScreenModel.PAGE_HARNESSES) remoteKey.clear()
+        model.hide(page)
+    }
 
     internal fun setCurrent(agentId: String?) = model.setCurrent(agentId)
 
@@ -90,7 +109,12 @@ class BotSessionListViewModel @Inject constructor(
     internal fun openRun(runId: String, label: String) = model.openRun(runId, label)
 
     private fun bind() {
+        val old = searchOwner.state.value?.scope
         searchOwner.refresh()
+        if (old !== searchOwner.state.value?.scope) {
+            remoteKey.clear()
+            model.leaveJoin()
+        }
         val state = host.state.value
         val sidecar = access.sidecar.value
         val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
@@ -104,8 +128,8 @@ class BotSessionListViewModel @Inject constructor(
             model.setTarget(target, null, null)
             return
         }
-        model.setTarget(target, Binding(sidecar, signIn)) {
-            SdkBotSessionListController(sidecar, worker, harnesses) {
+        model.setTarget(target, Binding(sidecar, signIn, searchOwner.state.value?.scope)) {
+            SdkBotSessionListController(sidecar, worker, harnesses, joinWorker, searchOwner) {
                 access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
                     access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
                     access.sidecar.value === sidecar && signIn.current
@@ -114,15 +138,17 @@ class BotSessionListViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        remoteKey.clear()
         searchOwner.clear()
         model.close()
+        joinWorker.shutdown()
         worker.shutdown()
         super.onCleared()
     }
 
     /** A Sidecar under one sign-in, the same only for the same two objects. */
-    private class Binding(val sidecar: Sidecar, val signIn: Any) {
-        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn
+    private class Binding(val sidecar: Sidecar, val signIn: Any, val scope: BotSessionsScope?) {
+        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn && other.scope === scope
 
         override fun hashCode(): Int = System.identityHashCode(sidecar) * 31 + System.identityHashCode(signIn)
     }
@@ -138,6 +164,8 @@ private class SdkBotSessionListController(
     private val sidecar: Sidecar,
     private val worker: ExecutorService,
     private val harnesses: BotHarnessHolder,
+    private val joinWorker: ExecutorService,
+    private val owner: BotSessionSearchOwner,
     private val verified: () -> Boolean,
 ) : BotSessionListController {
     @Volatile
@@ -181,6 +209,13 @@ private class SdkBotSessionListController(
             }
             runCatching { answer(result) }
         }
+    }
+
+    override fun join(run: String, holder: String): BotSessionLink? {
+        val scope = owner.state.value?.scope ?: return null
+        val harness = harnesses.harnessOf(sidecar) ?: return null
+        if (scope.harness !== harness || scope.foregroundSidecar !== sidecar || !owner.isCurrent(scope)) return null
+        return SdkBotSessionLink(joinWorker, harness, run, holder, { !closed && owner.isCurrent(scope) }, verified)
     }
 
     override fun close() {
@@ -253,6 +288,30 @@ internal class BotSessionSearchOwner(
             borrow === active
     }
 
+    /** T2 borrows exactly the owner's signed-in enrollment and already open Harness. */
+    fun remoteKey(): BotHarnessKeySource? {
+        val active = borrow ?: return null
+        if (!isCurrent(active.scope)) return null
+        return object : BotHarnessKeySource {
+            override val network get() = active.scope.networkId
+            override val device get() = active.sidecar.sidecarId?.idStr.orEmpty()
+            override val current get() = isCurrent(active.scope)
+
+            override fun preview(): String {
+                check(current && active.enrollment.verifiedForRead() && current)
+                val raw = active.harness.previewRemoteKey()
+                check(current && active.enrollment.verifiedForRead() && current)
+                return raw
+            }
+
+            override fun register(reference: String, confirmed: Boolean) {
+                check(current && active.enrollment.verifiedForRead() && current)
+                active.harness.registerRemoteKey(reference, confirmed)
+                check(current && active.enrollment.verifiedForRead() && current)
+            }
+        }
+    }
+
     override fun searchVerified(scope: BotSessionsScope, queryJson: String): BotSessionsReply {
         val active = borrow ?: return BotSessionsReply.Refused
         if (active.scope !== scope || !isCurrent(scope) || !active.enrollment.verifiedForRead()) {
@@ -263,5 +322,62 @@ internal class BotSessionSearchOwner(
         }.getOrNull() ?: return BotSessionsReply.Refused
         return if (active.enrollment.verifiedForRead() && isCurrent(scope)) BotSessionsReply.Json(reply)
         else BotSessionsReply.Refused
+    }
+}
+
+/** A single worker orders release before opening another joined view. */
+private class SdkBotSessionLink(
+    private val worker: ExecutorService,
+    private val harness: SidecarHarness,
+    private val run: String,
+    private val holder: String,
+    private val active: () -> Boolean,
+    private val verified: () -> Boolean,
+) : BotSessionLink {
+    @Volatile private var closed = false
+    private var agent: String? = null
+    private var subscription: Sub? = null
+
+    override val current: Boolean get() = !closed && active()
+
+    override fun begin(receive: (BotJoinEvent) -> Unit) {
+        worker.executeOrDrop {
+            val connected = runCatching {
+                check(current && verified() && current)
+                val id = harness.join(holder, run).orEmpty()
+                agent = id
+                check(BotSessionListJson.isRunId(id) && current && verified() && current)
+                subscription = checkNotNull(harness.addListener(SidecarHarnessListener { raw ->
+                    if (current) botJoinEvent(raw.orEmpty(), holder, id)?.let(receive)
+                    else if (!closed) receive(BotJoinEvent.Ended)
+                }))
+                check(current)
+                harness.watch(holder, """{"agents":["$id"]}""")
+                check(current && verified() && current)
+            }.isSuccess
+            receive(if (connected) BotJoinEvent.Attached else BotJoinEvent.Ended)
+        }
+    }
+
+    override fun prompt(text: String, sent: (Boolean) -> Unit) {
+        worker.executeOrDrop {
+            sent(runCatching {
+                val id = checkNotNull(agent)
+                check(current && verified() && current)
+                harness.prompt(id, text)
+                check(current && verified() && current)
+            }.isSuccess)
+        }
+    }
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        worker.executeOrDrop {
+            runCatching { subscription?.close() }
+            if (agent != null) runCatching { harness.unmanage(holder) }
+            agent = null
+            subscription = null
+        }
     }
 }

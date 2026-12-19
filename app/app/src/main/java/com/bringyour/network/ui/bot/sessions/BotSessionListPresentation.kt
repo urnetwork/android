@@ -45,7 +45,11 @@ internal enum class BotSessionAction {
     // a session this device's Harness holds: it becomes the current one, nothing moves
     OPEN,
 
-    // a session no agent of this device's Harness runs: T10, ContinuePlan's answer first
+    // Only a currently verified, remote lease permits joining.
+    JOIN,
+    UNAVAILABLE,
+
+    // Only a verified free run can enter T10 from the list.
     SWITCH,
 }
 
@@ -66,6 +70,7 @@ internal data class BotSessionRow(
     val contextTokens: Long,
     val contextWindow: Long,
     val action: BotSessionAction,
+    val holder: String? = null,
 ) {
     // open in this device's Harness: this harness is using it now
     val inUseHere: Boolean get() = agentId != null
@@ -93,13 +98,15 @@ internal fun botSessionRows(
     val unlisted = agents.filter { it.run.isNotEmpty() && it.run !in listed }.map { agent ->
         botSessionRow(agent.run, agent.name, here = true, lastMillis = null, agent = agent, currentAgent = currentAgent)
     }
-    val history = runs.filter { it.runId !in continued || it.runId in byRun }.map { run ->
+    val history = runs.filter { it.runId !in continued || it.runId in byRun || it.claim is BotSessionClaim.Held }.map { run ->
         val agent = byRun[run.runId]
         botSessionRow(
             runId = run.runId,
             label = run.agentLabel.ifEmpty { agent?.name.orEmpty() },
             here = device.isNotEmpty() && run.device == device,
             lastMillis = run.lastMillis,
+            claim = run.claim,
+            localDevice = device,
             agent = agent,
             currentAgent = currentAgent,
         )
@@ -137,6 +144,8 @@ private fun botSessionRow(
     lastMillis: Long?,
     agent: BotHarnessAgent?,
     currentAgent: String?,
+    claim: BotSessionClaim = BotSessionClaim.Unknown,
+    localDevice: String = "",
 ): BotSessionRow {
     val current = agent != null && agent.agent == currentAgent
     return BotSessionRow(
@@ -149,11 +158,15 @@ private fun botSessionRow(
         contextPercent = agent?.takeIf { current }?.let { botContextPercent(it.contextTokens, it.contextWindow) },
         contextTokens = agent?.contextTokens ?: 0,
         contextWindow = agent?.contextWindow ?: 0,
+        holder = (claim as? BotSessionClaim.Held)?.harness,
         action = when {
+            claim is BotSessionClaim.Held && claim.harness != "device:$localDevice" ->
+                if (agent == null && localDevice.isNotEmpty()) BotSessionAction.JOIN else BotSessionAction.UNAVAILABLE
             current && agent.running -> BotSessionAction.WORKING
             current -> BotSessionAction.COMPACT
             agent != null -> BotSessionAction.OPEN
-            else -> BotSessionAction.SWITCH
+            claim == BotSessionClaim.Free -> BotSessionAction.SWITCH
+            else -> BotSessionAction.UNAVAILABLE
         },
     )
 }

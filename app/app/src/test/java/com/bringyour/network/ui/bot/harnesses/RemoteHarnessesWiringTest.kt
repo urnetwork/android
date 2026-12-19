@@ -10,9 +10,9 @@ import org.w3c.dom.Element
 
 /**
  * T2's remote section, read from its sources: T2's page shows it, only its
- * view model reaches the sdk, and only through ListForMember for the member
+ * view model reaches the sdk, and only through member-bound reads and updates for the member
  * the verified enrollment names (never Attach, Manage or the member-less
- * List, which the sdk doesn't build), and each word it shows is in every
+ * List or unscoped listener), and each word it shows is in every
  * catalog the app ships.
  */
 class RemoteHarnessesWiringTest {
@@ -44,6 +44,8 @@ class RemoteHarnessesWiringTest {
         val viewModel = File(ui, "bot/harnesses/RemoteHarnessesViewModel.kt").readText()
         assertTrue(viewModel.contains("sidecar.remoteHarnesses().listForMember(enrollment.expectedMemberId)"))
         assertTrue(viewModel.contains("enrollment.verifiedForRead()"))
+        assertTrue(viewModel.contains("sidecar.remoteHarnesses().addListenerForMember("))
+        assertTrue(viewModel.contains("observer?.close()"))
         for (unbuilt in listOf(".attach(", ".manage(", ".list()", ".addListener(")) {
             assertTrue(unbuilt, sources.none { it.readText().contains(unbuilt) })
         }
@@ -65,7 +67,7 @@ class RemoteHarnessesWiringTest {
             .associate { it.name to catalog(File(it, "strings.xml")) }
         assertEquals(22, catalogs.size)
         val used = sources.flatMap { Regex("""R\.string\.(\w+)""").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
-        assertTrue(used.containsAll(listOf("remote_harnesses_devices", "remote_harnesses_none", "remote_harnesses_attach_coming")))
+        assertTrue(used.containsAll(listOf("remote_harnesses_devices", "remote_harnesses_none", "remote_harnesses_join_hint")))
         for (id in used) {
             for ((name, catalog) in catalogs) {
                 val text = catalog.strings[id]

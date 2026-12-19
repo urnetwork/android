@@ -37,11 +37,8 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 
 /**
- * T2's section for the member's other devices (and, once the sdk lists them,
- * enclaves): a heading, then each row with its name and state, or the read's
- * own words while it loads, fails, is refused or the sidecar doesn't run. No
- * row offers attach: the sdk reads every reach as unknown and builds no attach
- * yet, so the section ends with what is coming.
+ * Show the member's current device and enclave observations. A listing
+ * gives no permission to attach. Only a verified T9 session can open Join.
  */
 @Composable
 internal fun RemoteHarnessesSection(ui: RemoteHarnessesUi, actions: RemoteHarnessesActions) {
@@ -70,8 +67,7 @@ internal fun RemoteHarnessesSection(ui: RemoteHarnessesUi, actions: RemoteHarnes
         for (row in ui.rows) RemoteHarnessRowView(row)
         if (ui.status == RemoteHarnessesStatus.Loaded) {
             com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = false)
-            // a probe, the agents there and attach are not built in the sdk (AN-18)
-            RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_attach_coming))
+            RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_join_hint))
         }
     }
 }
@@ -104,10 +100,24 @@ private fun RemoteHarnessRowView(row: RemoteHarnessRow) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                stringResource(id = remoteHarnessStateWords(row.state)),
+                stringResource(id = if (row.reach == RemoteHarnessReach.DENIED) R.string.bot_run_denied else remoteHarnessStateWords(row.state)),
                 style = MaterialTheme.typography.labelSmall,
                 color = TextMuted,
             )
+            row.agents.forEach { card ->
+                val stateId = when (card.status) {
+                    RemoteAgentStatus.WORKING -> R.string.bot_agent_status_working
+                    RemoteAgentStatus.WAITING -> R.string.bot_agent_status_waiting
+                    RemoteAgentStatus.IDLE -> R.string.bot_agent_status_idle
+                    RemoteAgentStatus.BLOCKED -> R.string.bot_agent_status_blocked
+                    RemoteAgentStatus.OFFLINE -> R.string.bot_agent_status_offline
+                }
+                Text(
+                    listOf(card.name, card.model, stringResource(id = stateId)).filter { it.isNotEmpty() }.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextOnBackground,
+                )
+            }
         }
     }
 }
@@ -133,6 +143,8 @@ private fun RemoteHarnessesAgain(@StringRes textId: Int, actions: RemoteHarnesse
 /** A row's state in words (QD-1416). */
 @StringRes
 internal fun remoteHarnessStateWords(state: RemoteHarnessState): Int = when (state) {
+    RemoteHarnessState.UNAVAILABLE -> R.string.bot_harnesses_not_ready
+    RemoteHarnessState.RUNNING -> R.string.remote_harnesses_state_reachable
     RemoteHarnessState.UNKNOWN -> R.string.remote_harnesses_state_unknown
     RemoteHarnessState.REACHABLE -> R.string.remote_harnesses_state_reachable
     RemoteHarnessState.NOT_ANSWERING -> R.string.remote_harnesses_state_not_answering
