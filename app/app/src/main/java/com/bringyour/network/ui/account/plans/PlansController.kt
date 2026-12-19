@@ -3,8 +3,7 @@ package com.bringyour.network.ui.account.plans
 /*
  * A6's seam (DESIGN-UI A6, DESIGN-COMPUTE §30.4 to §30.10 and §15.4, CO-54):
  * the person's own ChatGPT and Grok plans in the app's own types, so the
- * state machine and its tests load nothing of the sdk. The sdk answers none
- * yet (AN-136): Plans() is PLAN-M12-16's, in track plan-m12-15. No type here
+ * state machine and its tests load nothing of the sdk. No type here
  * can hold a login's token: the sdk keeps them, and every call to OpenAI or
  * xAI is the sdk's (§30.6, §30.7).
  */
@@ -81,6 +80,7 @@ internal data class Plan(
     val gateway: List<PlanGatewaySwitch>,
     val disclosure: PlanDisclosure,
     val grokNotice: String? = null,
+    val signInAvailable: Boolean = true,
 )
 
 /** The plans, or none yet. */

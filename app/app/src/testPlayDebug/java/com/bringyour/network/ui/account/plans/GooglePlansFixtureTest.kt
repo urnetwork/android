@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.R
 import com.bringyour.network.ui.theme.URNetworkTheme
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -137,6 +138,39 @@ class GooglePlansFixtureTest {
         compose.runOnIdle { assertTrue(actions.isEmpty()) }
         compose.onNode(hasText("Set up") and hasAnyAncestor(isDialog())).performClick()
         compose.runOnIdle { assertEquals(listOf("set up"), actions) }
+    }
+
+    @Test
+    fun aMissingPhoneHostDisablesBothLoginPathsAndKeepsDisconnectSeparate() {
+        val login = Plan(
+            PlanProvider.CHATGPT, PlanStatus.Active, "Existing account", emptyList(),
+            terms.copy(id = "plan:chatgpt"), signInAvailable = false,
+        )
+        val grok = Plan(
+            PlanProvider.GROK, PlanStatus.NotConnected, "", emptyList(),
+            terms.copy(id = "plan:grok"), grokNotice = "Notice", signInAvailable = false,
+        )
+        compose.setContent {
+            URNetworkTheme {
+                PlansContent(
+                    PlansUi(PlansPart.Ready(listOf(login, grok))),
+                    hostShows = true,
+                    hostLine = R.string.sidecar_state_unavailable,
+                    actions = PlansActions(
+                        connect = { actions += "connect" },
+                        replace = { actions += "replace" },
+                        disconnect = { actions += "review" },
+                    ),
+                    onBack = {},
+                )
+            }
+        }
+        compose.onNodeWithText("Existing account").assertExists()
+        compose.onNodeWithText("Connect").assertIsNotEnabled()
+        compose.onNodeWithText("Replace").assertIsNotEnabled()
+        compose.runOnIdle { assertTrue(actions.isEmpty()) }
+        compose.onNodeWithText("Disconnect").performClick()
+        compose.runOnIdle { assertEquals(listOf("review"), actions) }
     }
 
     @Test

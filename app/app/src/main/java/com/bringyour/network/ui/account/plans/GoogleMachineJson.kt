@@ -129,3 +129,40 @@ internal fun relayPresentation(
     val event = SidecarJson.decodeFromString<ChallengeWire>(raw)
     GoogleChallenge.receive(owner, chosen, event.host, event.code, event.url, event.install)
 }.getOrNull()
+
+/** Scope even a synchronously returned challenge to its reviewed machine and current enrollment. */
+internal class GoogleMachineReply(
+    private val shown: GoogleMachines,
+    private val machine: GoogleMachine,
+    private val setup: Boolean,
+) {
+    private var value: String? = null
+    private var refused = false
+    private var finished = false
+
+    @Synchronized
+    fun receive(raw: String) {
+        if (finished || value != null) {
+            refused = true
+            return
+        }
+        value = raw
+    }
+
+    @Synchronized
+    fun finish(current: GoogleMachines): GoogleChallenge? {
+        check(!finished)
+        finished = true
+        val raw = value
+        value = null
+        check(!refused && current.valid() && current.accepted && shown.matches(machine))
+        check(current.observation == shown.observation && current.disclosure == shown.disclosure)
+        check(machine.allows(if (setup) MachineAction.SETUP else MachineAction.CONNECT))
+        val next = current.machines.single { it.id == machine.id }
+        check(machine.incarnation == next.incarnation && machine.enclave == next.enclave)
+        if (raw == null) return null
+        if (!setup) check(machine == next)
+        val owner = if (setup) current else shown
+        return checkNotNull(relayPresentation(owner, next, raw))
+    }
+}

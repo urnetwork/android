@@ -66,6 +66,38 @@ class GoogleMachineFlowTest {
     }
 
     @Test
+    fun oneChallengeForTheObservedHolderAndMachineOnly() {
+        val reply = """{"host":"$laptop","url":"$address","needs_code":true}"""
+        fun fresh() = GoogleMachineReply(machines, chosen, false).apply { receive(reply) }
+        val single = fresh()
+        assertEquals(address, single.finish(machines)?.address)
+        assertTrue(runCatching { single.finish(machines) }.isFailure)
+        val duplicate = fresh().apply { receive(reply) }
+        assertTrue(runCatching { duplicate.finish(machines) }.isFailure)
+        val wrong = GoogleMachineReply(machines, chosen, false).apply { receive(reply.replace(laptop, other)) }
+        assertTrue(runCatching { wrong.finish(machines) }.isFailure)
+        for (changed in listOf(
+            machines.copy(observation = "next"),
+            machines.copy(accepted = false),
+            machines.copy(disclosure = terms.copy(revision = 3L)),
+            machines.copy(machines = emptyList()),
+            machines.copy(machines = listOf(chosen.copy(version = "1.9.0"))),
+        )) assertTrue(runCatching { fresh().finish(changed) }.isFailure)
+    }
+
+    @Test
+    fun setupMayChangeStatusButNeverTheEnclaveIncarnation() {
+        val fresh = machines.machines.last()
+        val missing = fresh.copy(status = GooglePresence.MISSING, canSetup = true)
+        val shown = machines.copy(machines = listOf(missing))
+        val reply = """{"host":"$other","url":"$address","needs_code":true}"""
+        fun ready() = GoogleMachineReply(shown, missing, true).apply { receive(reply) }
+        assertEquals(fresh, ready().finish(machines)?.machine)
+        val changed = machines.copy(machines = listOf(fresh.copy(incarnation = laptop)))
+        assertTrue(runCatching { ready().finish(changed) }.isFailure)
+    }
+
+    @Test
     fun noInstallCommandFromAnOfferAndNoSetupOnAnOrdinaryComputer() {
         val missing = laptopJson.replace("signed_out", "not_found")
             .replace("\"version\"", "\"install\":\"unknown command\",\"version\"")

@@ -48,6 +48,18 @@ class PersonalPlanJsonTest {
     }
 
     @Test
+    fun aMissingReturnHostHoldsBothLoginsWithoutBlockingAConfirmedSignOut() {
+        val plans = personalPlans("[$login]", terms, "Notice") { null }.plans
+            .map { it.copy(signInAvailable = false) }
+        val connected = plans.single { it.provider == PlanProvider.CHATGPT }
+        assertEquals(listOf(PlanAct.REPLACE, PlanAct.DISCONNECT), planButtons(connected))
+        assertEquals(listOf(PlanAct.DISCONNECT), planActs(connected))
+        val empty = plans.single { it.provider == PlanProvider.GROK }
+        assertEquals(listOf(PlanAct.CONNECT), planButtons(empty))
+        assertTrue(planActs(empty).isEmpty())
+    }
+
+    @Test
     fun rejectIncompleteOrMismatchedLoginProof() {
         for (bad in listOf(
             "$login,$login",
