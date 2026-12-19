@@ -124,6 +124,9 @@ private fun ThreadGroups(model: BotThreadModel, review: BotThreadReview) {
         item {
             Column {
                 BotThreadBadge(review)
+                if (selected == null && query.isEmpty()) {
+                    com.bringyour.network.ui.bot.providers.ProviderCards(needsYouOnly = true)
+                }
                 if (listing.large) {
                     OutlinedTextField(
                         value = query,
