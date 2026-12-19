@@ -28,6 +28,7 @@ import com.bringyour.network.ui.components.tunnelLevelDepths
 import com.bringyour.network.ui.components.tunnelLevelIcon
 import com.bringyour.network.ui.connect.transportDelayUi
 import com.bringyour.network.ui.connection_region.CantReachPrompt
+import com.bringyour.network.ui.device_clock.DeviceClockMessage
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sdk
@@ -149,7 +150,8 @@ import com.bringyour.network.ui.theme.DarkURColors
     private var windowMinSatisfied: Boolean = false
     private var windowFailed: Boolean = false
     // the window's last diagnosis (WindowStatus.stallReason), for the sdk's
-    // can't-reach rule on a signed-in connect (CantReachPrompt.reportStall)
+    // can't-reach and device clock rules on a signed-in connect
+    // (CantReachPrompt.reportStall, DeviceClockMessage.reportWindowStatus)
     private var windowStallReason: String = ""
     /** Refreshes the notification when the tunnel starts or stops. */
     private var tunnelChangeSub: Sub? = null
@@ -496,6 +498,16 @@ import com.bringyour.network.ui.theme.DarkURColors
             // support inbox 7956, 7973). Once per turn, never the region itself.
             val stallReason = windowStatus.stallReason ?: ""
             CantReachPrompt.shared.reportStall(windowStallReason, stallReason)
+            // On a device whose clock is wrong the diagnosis is device-clock-wrong
+            // instead: the device clock message shows in the prompt's place, once
+            // per turn (the sdk's DeviceClockWrongOnStall), and connected, as a
+            // banner while the window status says the clock is wrong
+            DeviceClockMessage.shared.reportWindowStatus(
+                windowStallReason,
+                stallReason,
+                windowStatus.deviceClockWrong,
+                windowStatus.deviceClockSkewMillis,
+            )
             windowStallReason = stallReason
             connected = 0 < providerCount
             // connected: URnetwork was reached, and any can't-reach prompt is over
@@ -1148,6 +1160,8 @@ import com.bringyour.network.ui.theme.DarkURColors
         }
         // not connected: the next connection that connects ends a prompt again
         CantReachPrompt.shared.noteConnection(false, "")
+        // the window is gone, and its device clock message with it
+        DeviceClockMessage.shared.windowGone()
         windowStatusChangeSub?.close()
         windowStatusChangeSub = null
         windowStallReason = ""

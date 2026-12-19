@@ -635,6 +635,8 @@
     <string name="developer_description">Ferramentas para diagnosticar bloqueios da ligação. Atuam sobre a ligação ativa.</string>
     <string name="developer_disconnected">Ligue-se para usar estas ferramentas.</string>
     <string name="device">Dispositivo</string>
+    <string name="device_clock_ahead">O relógio deste dispositivo está %1$s adiantado. Ative o ajuste automático de data e hora e depois conecte-se de novo.</string>
+    <string name="device_clock_behind">O relógio deste dispositivo está %1$s atrasado. Ative o ajuste automático de data e hora e depois conecte-se de novo.</string>
     <string name="device_discoverable">Este dispositivo é detetável</string>
     <string name="device_discoverable_as">Este dispositivo é detetável como %1$s</string>
     <string name="device_name_label">Nome</string>

@@ -635,6 +635,8 @@
     <string name="developer_description">연결 멈춤을 진단하는 도구입니다. 현재 연결에 바로 적용됩니다.</string>
     <string name="developer_disconnected">이 도구를 사용하려면 연결하세요.</string>
     <string name="device">기기</string>
+    <string name="device_clock_ahead">이 기기의 시계가 %1$s 빠릅니다. 날짜 및 시간 자동 설정을 켠 다음 다시 연결하세요.</string>
+    <string name="device_clock_behind">이 기기의 시계가 %1$s 느립니다. 날짜 및 시간 자동 설정을 켠 다음 다시 연결하세요.</string>
     <string name="device_discoverable">이 기기는 검색될 수 있습니다</string>
     <string name="device_discoverable_as">이 기기는 %1$s(으)로 검색될 수 있습니다</string>
     <string name="device_name_label">이름</string>

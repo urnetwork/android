@@ -635,6 +635,8 @@
     <string name="developer_description">用于诊断连接卡顿的工具。这些工具会作用于当前连接。</string>
     <string name="developer_disconnected">连接后即可使用这些工具。</string>
     <string name="device">设备</string>
+    <string name="device_clock_ahead">此设备的时钟快了 %1$s。请开启自动设置日期和时间，然后重新连接。</string>
+    <string name="device_clock_behind">此设备的时钟慢了 %1$s。请开启自动设置日期和时间，然后重新连接。</string>
     <string name="device_discoverable">此设备可被发现</string>
     <string name="device_discoverable_as">此设备可被发现，名称为 %1$s</string>
     <string name="device_name_label">名称</string>

@@ -635,6 +635,8 @@
     <string name="developer_description">कनेक्शन फ़्रीज़ का निदान करने वाले टूल। ये लाइव कनेक्शन पर काम करते हैं।</string>
     <string name="developer_disconnected">इन टूल का इस्तेमाल करने के लिए कनेक्ट करें।</string>
     <string name="device">डिवाइस</string>
+    <string name="device_clock_ahead">इस डिवाइस की घड़ी %1$s आगे है। तारीख और समय अपने-आप सेट होने की सेटिंग चालू करें, फिर दोबारा कनेक्ट करें।</string>
+    <string name="device_clock_behind">इस डिवाइस की घड़ी %1$s पीछे है। तारीख और समय अपने-आप सेट होने की सेटिंग चालू करें, फिर दोबारा कनेक्ट करें।</string>
     <string name="device_discoverable">यह डिवाइस खोजा जा सकता है</string>
     <string name="device_discoverable_as">यह डिवाइस %1$s के रूप में खोजा जा सकता है</string>
     <string name="device_name_label">नाम</string>

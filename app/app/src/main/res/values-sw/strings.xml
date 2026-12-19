@@ -635,6 +635,8 @@
     <string name="developer_description">Zana za kuchunguza miunganisho inayokwama. Zinafanya kazi kwenye muunganisho unaotumika.</string>
     <string name="developer_disconnected">Unganisha ili kutumia zana hizi.</string>
     <string name="device">Kifaa</string>
+    <string name="device_clock_ahead">Saa ya kifaa hiki iko mbele kwa %1$s. Washa mpangilio wa tarehe na saa kiotomatiki, kisha unganisha tena.</string>
+    <string name="device_clock_behind">Saa ya kifaa hiki iko nyuma kwa %1$s. Washa mpangilio wa tarehe na saa kiotomatiki, kisha unganisha tena.</string>
     <string name="device_discoverable">Kifaa hiki kinaweza kupatikana</string>
     <string name="device_discoverable_as">Kifaa hiki kinaweza kupatikana kama %1$s</string>
     <string name="device_name_label">Jina</string>

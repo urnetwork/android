@@ -635,6 +635,8 @@
     <string name="developer_description">เครื่องมือวินิจฉัยการเชื่อมต่อที่ค้าง เครื่องมือเหล่านี้ทำงานกับการเชื่อมต่อที่ใช้งานอยู่</string>
     <string name="developer_disconnected">เชื่อมต่อเพื่อใช้เครื่องมือเหล่านี้</string>
     <string name="device">อุปกรณ์</string>
+    <string name="device_clock_ahead">นาฬิกาของอุปกรณ์นี้เร็วไป %1$s เปิดการตั้งวันที่และเวลาอัตโนมัติ แล้วเชื่อมต่ออีกครั้ง</string>
+    <string name="device_clock_behind">นาฬิกาของอุปกรณ์นี้ช้าไป %1$s เปิดการตั้งวันที่และเวลาอัตโนมัติ แล้วเชื่อมต่ออีกครั้ง</string>
     <string name="device_discoverable">อุปกรณ์นี้สามารถถูกค้นพบได้</string>
     <string name="device_discoverable_as">อุปกรณ์นี้สามารถถูกค้นพบในชื่อ %1$s</string>
     <string name="device_name_label">ชื่อ</string>

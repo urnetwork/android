@@ -60,6 +60,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.connectDrawerExpandedHeight
+import com.bringyour.network.ui.device_clock.DeviceClockNotice
 import com.bringyour.network.ui.components.dataInfoShowsFreeRefresh
 import com.bringyour.network.ui.components.mainPaneWidth
 import com.bringyour.network.ui.components.sideBySideSplit
@@ -476,6 +477,10 @@ fun ConnectScreen(
                 pickAnotherLocation = { presentSelectProvider(true) },
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
             )
+            // connected, the window status says the device clock is wrong: how
+            // far, and to set the date and time automatically (sdk
+            // device_clock.go); a tap opens the system date and time settings
+            DeviceClockNotice(connected = displayConnectStatus == ConnectStatus.CONNECTED)
             // the network's client limit holds the device off: what to do
             ClientLimitNotice(navController = navController)
             // the network's proxies use Pro features it does not have
