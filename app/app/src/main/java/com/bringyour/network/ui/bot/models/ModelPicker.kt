@@ -90,7 +90,14 @@ internal data class PickerRow(
     }
 
     val enabled: Boolean
-        get() = worker != null && disabled.isEmpty() && !tag.disabled
+        get() {
+            val primary = worker ?: return false
+            if (disabled.isNotEmpty() || tag.disabled) return false
+            if (wholeTask) return mentor == null
+            val paired = mentor ?: return '+' !in id
+            if (primary.name == paired.name || '+' in primary.name || '+' in paired.name) return false
+            return id == "${primary.name}+mentor:${paired.name}" || id == "${primary.name}+fallback:${paired.name}"
+        }
 
     val signed: Boolean
         get() = worker?.signed == true && mentor?.signed != false
