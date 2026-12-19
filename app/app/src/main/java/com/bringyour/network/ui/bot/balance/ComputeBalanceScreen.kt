@@ -591,6 +591,13 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
         computeWindowLocalBounds(spend, locale, ZoneId.systemDefault())?.let { (start, end) ->
             Text(stringResource(id = R.string.compute_window_local, start, end), style = MaterialTheme.typography.labelSmall, color = TextFaint)
         }
+        spend.localRecentSaving?.let { amount ->
+            Text(
+                stringResource(R.string.compute_local_wait_saving) + " " + computeBalanceMoney(amount, locale),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextOnBackground,
+            )
+        }
         ComputeDailyChart(spend, locale)
     } else {
         Text(
