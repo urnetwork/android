@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Editor darf Verlauf lesen</string>
     <string name="programs_branch">Quellbranch</string>
     <string name="programs_catch">Nach Offlinezeit nachholen (Min.)</string>
+    <string name="programs_cheapest_by">Am günstigsten bis zur Frist · %1$s ab Start · etwa %2$s weniger pro Lauf</string>
     <string name="programs_choose_plan_model">%1$s im Rahmen meines Abos für %2$s in %3$s verwenden</string>
     <string name="programs_day">Tag</string>
     <string name="programs_deadline">Frist</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Verlauf in Datei aufnehmen</string>
     <string name="programs_launches">%1$s startet %2$s</string>
     <string name="programs_link_warning">Wer den Link hat, sieht die Beschreibung. Angemeldete Personen können importieren, solange ein verifiziertes Gerät den Link bereitstellt.</string>
+    <string name="programs_local_month_saving">Diesen Monat (UTC) durch Warten auf diesem Gerät %1$s gespart</string>
     <string name="programs_manifest">Nur Programm und Anweisungen</string>
     <string name="programs_merge">Zusammenführen und pushen</string>
     <string name="programs_messages">%1$s schreibt an %2$s</string>
     <string name="programs_month">Monat</string>
     <string name="programs_month_budget">USD pro Monat</string>
     <string name="programs_narrows">Dies schränkt die bestehende Freigabe ein.</string>
+    <string name="programs_on_time">Pünktlich</string>
     <string name="programs_open_problems">Offene Probleme</string>
     <string name="programs_partial">Einige Angaben zu deinen Programmen konnten nicht gelesen werden.</string>
     <string name="programs_pause">Auf Freigabe warten (Min.)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Ein geplanter Lauf wartet auf deine Freigabe.</string>
     <string name="programs_removed">Entfernte Geheimnisse</string>
     <string name="programs_repository">Repository</string>
+    <string name="programs_review_hold">Für zwei Prüfungen werden %1$s reserviert</string>
+    <string name="programs_review_same_family">Dieselbe Modellfamilie wie beim Arbeitsmodell. Keine andere ist zulässig.</string>
     <string name="programs_revoke">Link widerrufen</string>
     <string name="programs_row_next_run">Nächster Lauf %1$s</string>
     <string name="programs_row_schedule_paused">Zeitplan pausiert</string>

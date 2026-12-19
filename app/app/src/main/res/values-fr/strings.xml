@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Autoriser l’éditeur à lire l’historique</string>
     <string name="programs_branch">Branche source</string>
     <string name="programs_catch">Rattrapage après déconnexion (min)</string>
+    <string name="programs_cheapest_by">Le moins cher avant l’échéance · %1$s après le début · environ %2$s de moins par exécution</string>
     <string name="programs_choose_plan_model">Utiliser %1$s pour %2$s dans %3$s avec mon abonnement</string>
     <string name="programs_day">Jour</string>
     <string name="programs_deadline">Délai</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Inclure l’historique dans le fichier</string>
     <string name="programs_launches">%1$s lance %2$s</string>
     <string name="programs_link_warning">Toute personne disposant du lien peut lire la description. Une fois connectée, elle peut importer tant qu’un appareil vérifié sert le lien.</string>
+    <string name="programs_local_month_saving">Économie de %1$s en attendant sur cet appareil ce mois-ci (UTC)</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
     <string name="programs_merge">Fusionner et envoyer</string>
     <string name="programs_messages">%1$s écrit à %2$s</string>
     <string name="programs_month">Mois</string>
     <string name="programs_month_budget">USD par mois</string>
     <string name="programs_narrows">Cette modification réduit l’autorisation actuelle.</string>
+    <string name="programs_on_time">À l’heure</string>
     <string name="programs_open_problems">Problèmes en cours</string>
     <string name="programs_partial">Certains détails de vos programmes n\'ont pas pu être lus.</string>
     <string name="programs_pause">Attente d’autorisation (min)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Une exécution planifiée attend votre approbation.</string>
     <string name="programs_removed">Secrets supprimés</string>
     <string name="programs_repository">Dépôt</string>
+    <string name="programs_review_hold">Deux vérifications réservent %1$s</string>
+    <string name="programs_review_same_family">Même famille que le modèle de travail. Aucune autre n’est autorisée ici.</string>
     <string name="programs_revoke">Révoquer le lien</string>
     <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
     <string name="programs_row_schedule_paused">Planification en pause</string>

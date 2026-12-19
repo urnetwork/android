@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Cho phép trình chỉnh sửa đọc lịch sử</string>
     <string name="programs_branch">Nhánh nguồn</string>
     <string name="programs_catch">Chạy bù sau khi ngoại tuyến (phút)</string>
+    <string name="programs_cheapest_by">Rẻ nhất trước hạn · %1$s từ khi bắt đầu · giảm khoảng %2$s mỗi lần chạy</string>
     <string name="programs_choose_plan_model">Dùng %1$s cho %2$s trong %3$s với gói của tôi</string>
     <string name="programs_day">Ngày</string>
     <string name="programs_deadline">Thời hạn</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Đưa lịch sử vào tệp</string>
     <string name="programs_launches">%1$s khởi chạy %2$s</string>
     <string name="programs_link_warning">Ai có liên kết cũng đọc được mô tả. Người đã đăng nhập có thể nhập khi thiết bị đã xác minh cung cấp liên kết.</string>
+    <string name="programs_local_month_saving">Đã tiết kiệm %1$s nhờ chờ trên thiết bị này trong tháng này (UTC)</string>
     <string name="programs_manifest">Chỉ chương trình và hướng dẫn</string>
     <string name="programs_merge">Hợp nhất và đẩy</string>
     <string name="programs_messages">%1$s nhắn tin cho %2$s</string>
     <string name="programs_month">Tháng</string>
     <string name="programs_month_budget">USD mỗi tháng</string>
     <string name="programs_narrows">Thao tác này thu hẹp phê duyệt hiện tại.</string>
+    <string name="programs_on_time">Đúng giờ</string>
     <string name="programs_open_problems">Sự cố chưa giải quyết</string>
     <string name="programs_partial">Không thể đọc một số chi tiết về chương trình của bạn.</string>
     <string name="programs_pause">Chờ phê duyệt (phút)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Lần chạy theo lịch sẽ chờ bạn phê duyệt.</string>
     <string name="programs_removed">Bí mật đã xóa</string>
     <string name="programs_repository">Kho mã</string>
+    <string name="programs_review_hold">Dành trước %1$s cho hai lần kiểm tra</string>
+    <string name="programs_review_same_family">Cùng họ với mô hình thực thi. Không được dùng họ khác ở đây.</string>
     <string name="programs_revoke">Thu hồi liên kết</string>
     <string name="programs_row_next_run">Lần chạy tiếp theo %1$s</string>
     <string name="programs_row_schedule_paused">Lịch đã tạm dừng</string>

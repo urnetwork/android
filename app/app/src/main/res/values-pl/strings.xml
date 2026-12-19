@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Pozwól edytorowi czytać historię</string>
     <string name="programs_branch">Gałąź źródłowa</string>
     <string name="programs_catch">Nadrób po rozłączeniu (min)</string>
+    <string name="programs_cheapest_by">Najtaniej przed terminem · %1$s od rozpoczęcia · około %2$s mniej za uruchomienie</string>
     <string name="programs_choose_plan_model">Użyj modelu %1$s dla agenta %2$s w programie %3$s w ramach mojego planu</string>
     <string name="programs_day">Dzień</string>
     <string name="programs_deadline">Termin</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Dołącz historię do pliku</string>
     <string name="programs_launches">%1$s uruchamia %2$s</string>
     <string name="programs_link_warning">Każdy z linkiem może przeczytać opis. Zalogowani mogą importować, gdy zweryfikowane urządzenie udostępnia link.</string>
+    <string name="programs_local_month_saving">Oszczędność dzięki czekaniu na tym urządzeniu w tym miesiącu (UTC) wynosi %1$s</string>
     <string name="programs_manifest">Tylko program i instrukcje</string>
     <string name="programs_merge">Scal i wypchnij</string>
     <string name="programs_messages">%1$s wysyła wiadomość do %2$s</string>
     <string name="programs_month">Miesiąc</string>
     <string name="programs_month_budget">USD miesięcznie</string>
     <string name="programs_narrows">To zawęża bieżącą zgodę.</string>
+    <string name="programs_on_time">Na czas</string>
     <string name="programs_open_problems">Otwarte problemy</string>
     <string name="programs_partial">Nie udało się odczytać niektórych szczegółów Twoich programów.</string>
     <string name="programs_pause">Czekaj na zgodę (min)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Zaplanowane uruchomienie czeka na zatwierdzenie.</string>
     <string name="programs_removed">Usunięte tajne dane</string>
     <string name="programs_repository">Repozytorium</string>
+    <string name="programs_review_hold">Na dwie kontrole zarezerwowano %1$s</string>
+    <string name="programs_review_same_family">Ta sama rodzina co model roboczy. Inne rodziny są niedozwolone.</string>
     <string name="programs_revoke">Unieważnij link</string>
     <string name="programs_row_next_run">Następne uruchomienie: %1$s</string>
     <string name="programs_row_schedule_paused">Harmonogram wstrzymany</string>

@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Umožnit editoru číst historii</string>
     <string name="programs_branch">Zdrojová větev</string>
     <string name="programs_catch">Dohnat po odpojení (min)</string>
+    <string name="programs_cheapest_by">Nejlevněji do termínu · %1$s od spuštění · úspora asi %2$s na běh</string>
     <string name="programs_choose_plan_model">Použít %1$s pro agenta %2$s v programu %3$s v rámci mého tarifu</string>
     <string name="programs_day">Den</string>
     <string name="programs_deadline">Termín</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Zahrnout historii do souboru</string>
     <string name="programs_launches">%1$s spouští %2$s</string>
     <string name="programs_link_warning">Kdokoli s odkazem může číst popis. Přihlášení mohou importovat, dokud odkaz poskytuje ověřené zařízení.</string>
+    <string name="programs_local_month_saving">Úspora čekáním na tomto zařízení tento měsíc (UTC) je %1$s</string>
     <string name="programs_manifest">Pouze program a pokyny</string>
     <string name="programs_merge">Sloučit a odeslat</string>
     <string name="programs_messages">%1$s píše %2$s</string>
     <string name="programs_month">Měsíc</string>
     <string name="programs_month_budget">USD za měsíc</string>
     <string name="programs_narrows">Omezí se stávající schválení.</string>
+    <string name="programs_on_time">Včas</string>
     <string name="programs_open_problems">Otevřené problémy</string>
     <string name="programs_partial">Některé podrobnosti o vašich programech se nepodařilo načíst.</string>
     <string name="programs_pause">Čekat na schválení (min)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Naplánovaný běh čeká na vaše schválení.</string>
     <string name="programs_removed">Odstraněné tajné údaje</string>
     <string name="programs_repository">Repozitář</string>
+    <string name="programs_review_hold">Na dvě kontroly se rezervuje %1$s</string>
+    <string name="programs_review_same_family">Stejná rodina jako u pracovního modelu. Jiná není povolena.</string>
     <string name="programs_revoke">Zrušit odkaz</string>
     <string name="programs_row_next_run">Další spuštění %1$s</string>
     <string name="programs_row_schedule_paused">Plán je pozastaven</string>

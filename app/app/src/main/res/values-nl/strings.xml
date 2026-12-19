@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Editor mag geschiedenis lezen</string>
     <string name="programs_branch">Bronbranch</string>
     <string name="programs_catch">Inhalen na offline tijd (min.)</string>
+    <string name="programs_cheapest_by">Goedkoopst vóór de deadline · %1$s vanaf de start · ongeveer %2$s minder per uitvoering</string>
     <string name="programs_choose_plan_model">Gebruik %1$s voor %2$s in %3$s met mijn abonnement</string>
     <string name="programs_day">Dag</string>
     <string name="programs_deadline">Deadline</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Geschiedenis in bestand opnemen</string>
     <string name="programs_launches">%1$s start %2$s</string>
     <string name="programs_link_warning">Iedereen met de link kan de beschrijving lezen. Na aanmelding is importeren mogelijk zolang een geverifieerd apparaat de link aanbiedt.</string>
+    <string name="programs_local_month_saving">Deze maand (UTC) %1$s bespaard door te wachten op dit apparaat</string>
     <string name="programs_manifest">Alleen programma en instructies</string>
     <string name="programs_merge">Samenvoegen en pushen</string>
     <string name="programs_messages">%1$s stuurt berichten naar %2$s</string>
     <string name="programs_month">Maand</string>
     <string name="programs_month_budget">USD per maand</string>
     <string name="programs_narrows">Dit beperkt de bestaande toestemming.</string>
+    <string name="programs_on_time">Op tijd</string>
     <string name="programs_open_problems">Openstaande problemen</string>
     <string name="programs_partial">Sommige gegevens van je programma\'s konden niet worden gelezen.</string>
     <string name="programs_pause">Wachten op goedkeuring (min.)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Een geplande uitvoering wacht op je goedkeuring.</string>
     <string name="programs_removed">Verwijderde geheimen</string>
     <string name="programs_repository">Opslagplaats</string>
+    <string name="programs_review_hold">Voor twee controles wordt %1$s gereserveerd</string>
+    <string name="programs_review_same_family">Dezelfde familie als het werkmodel. Andere families zijn hier niet toegestaan.</string>
     <string name="programs_revoke">Link intrekken</string>
     <string name="programs_row_next_run">Volgende run %1$s</string>
     <string name="programs_row_schedule_paused">Schema gepauzeerd</string>

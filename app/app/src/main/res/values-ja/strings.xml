@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">エディタに履歴の読み取りを許可</string>
     <string name="programs_branch">ソースブランチ</string>
     <string name="programs_catch">オフライン後の実行猶予（分）</string>
+    <string name="programs_cheapest_by">期限までに最安で実行 · 開始から %1$s · 1 回あたり約 %2$s 節約</string>
     <string name="programs_choose_plan_model">自分のプランで %3$s の %2$s に %1$s を使用</string>
     <string name="programs_day">日</string>
     <string name="programs_deadline">締め切り</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">ファイルに履歴を含める</string>
     <string name="programs_launches">%1$s が %2$s を起動</string>
     <string name="programs_link_warning">リンクを持つ人は誰でも説明を読めます。確認済み端末がリンクを提供している間、サインインした人がインポートできます。</string>
+    <string name="programs_local_month_saving">今月（UTC）このデバイスで待機して %1$s を節約しました</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
     <string name="programs_merge">マージしてプッシュ</string>
     <string name="programs_messages">%1$s が %2$s にメッセージを送信</string>
     <string name="programs_month">月</string>
     <string name="programs_month_budget">月ごとの米ドル</string>
     <string name="programs_narrows">既存の承認範囲を狭めます。</string>
+    <string name="programs_on_time">定刻どおり</string>
     <string name="programs_open_problems">未解決の問題</string>
     <string name="programs_partial">プログラムの一部の詳細を読み取れませんでした。</string>
     <string name="programs_pause">承認待ち（分）</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">スケジュールされた実行は承認を待ちます。</string>
     <string name="programs_removed">削除された機密情報</string>
     <string name="programs_repository">リポジトリ</string>
+    <string name="programs_review_hold">2 回の確認に %1$s を確保します</string>
+    <string name="programs_review_same_family">実行モデルと同じ系列です。他の系列は許可されていません。</string>
     <string name="programs_revoke">リンクを無効化</string>
     <string name="programs_row_next_run">次回の実行 %1$s</string>
     <string name="programs_row_schedule_paused">スケジュールは一時停止中</string>

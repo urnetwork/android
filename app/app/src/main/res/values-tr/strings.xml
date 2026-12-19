@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">Düzenleyicinin geçmişi okumasına izin ver</string>
     <string name="programs_branch">Kaynak dal</string>
     <string name="programs_catch">Çevrimdışı kaldıktan sonra telafi (dk.)</string>
+    <string name="programs_cheapest_by">Son tarihe kadar en ucuzu · başlangıçtan itibaren %1$s · çalıştırma başına yaklaşık %2$s daha az</string>
     <string name="programs_choose_plan_model">%3$s içinde %2$s için %1$s modelini kendi planımla kullan</string>
     <string name="programs_day">Gün</string>
     <string name="programs_deadline">Son tarih</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">Geçmişi dosyaya ekle</string>
     <string name="programs_launches">%1$s, %2$s aracısını başlatır</string>
     <string name="programs_link_warning">Bağlantıya sahip herkes açıklamayı okuyabilir. Doğrulanmış bir cihaz bağlantıyı sunarken oturum açanlar içe aktarabilir.</string>
+    <string name="programs_local_month_saving">Bu ay (UTC) bu cihazda bekleyerek %1$s tasarruf ettiniz</string>
     <string name="programs_manifest">Yalnız program ve talimatlar</string>
     <string name="programs_merge">Birleştir ve gönder</string>
     <string name="programs_messages">%1$s, %2$s aracısına ileti gönderir</string>
     <string name="programs_month">Ay</string>
     <string name="programs_month_budget">Aylık USD</string>
     <string name="programs_narrows">Bu işlem mevcut onayı daraltır.</string>
+    <string name="programs_on_time">Zamanında</string>
     <string name="programs_open_problems">Açık sorunlar</string>
     <string name="programs_partial">Programlarınızın bazı ayrıntıları okunamadı.</string>
     <string name="programs_pause">Onay bekleme (dk.)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">Zamanlanmış çalıştırma onayınızı bekler.</string>
     <string name="programs_removed">Kaldırılan gizli bilgiler</string>
     <string name="programs_repository">Depo</string>
+    <string name="programs_review_hold">İki kontrol için %1$s ayrılır</string>
+    <string name="programs_review_same_family">Çalışan modelle aynı aileden. Burada başka bir aileye izin verilmiyor.</string>
     <string name="programs_revoke">Bağlantıyı iptal et</string>
     <string name="programs_row_next_run">Sonraki çalıştırma: %1$s</string>
     <string name="programs_row_schedule_paused">Zamanlama duraklatıldı</string>

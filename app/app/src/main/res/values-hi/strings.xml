@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">एडिटर को इतिहास पढ़ने दें</string>
     <string name="programs_branch">सोर्स ब्रांच</string>
     <string name="programs_catch">ऑफ़लाइन रहने के बाद भरपाई (मिनट)</string>
+    <string name="programs_cheapest_by">समय सीमा तक सबसे सस्ता · शुरू होने से %1$s · हर बार लगभग %2$s कम</string>
     <string name="programs_choose_plan_model">मेरे प्लान से %3$s में %2$s के लिए %1$s का इस्तेमाल करें</string>
     <string name="programs_day">दिन</string>
     <string name="programs_deadline">समय सीमा</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">फ़ाइल में इतिहास शामिल करें</string>
     <string name="programs_launches">%1$s ने %2$s को शुरू किया</string>
     <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति विवरण पढ़ सकता है। सत्यापित डिवाइस से लिंक उपलब्ध होने पर साइन इन करके आयात किया जा सकता है।</string>
+    <string name="programs_local_month_saving">इस महीने (UTC) इस डिवाइस पर इंतज़ार करके %1$s बचाए</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
     <string name="programs_merge">मर्ज करें और पुश करें</string>
     <string name="programs_messages">%1$s ने %2$s को संदेश भेजा</string>
     <string name="programs_month">महीना</string>
     <string name="programs_month_budget">प्रति माह USD</string>
     <string name="programs_narrows">इससे मौजूदा मंज़ूरी सीमित होती है।</string>
+    <string name="programs_on_time">समय पर</string>
     <string name="programs_open_problems">अनसुलझी समस्याएँ</string>
     <string name="programs_partial">आपके प्रोग्रामों के कुछ विवरण पढ़े नहीं जा सके।</string>
     <string name="programs_pause">मंज़ूरी की प्रतीक्षा (मिनट)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">शेड्यूल किया गया रन आपकी मंज़ूरी का इंतज़ार करता है।</string>
     <string name="programs_removed">हटाई गई गोपनीय जानकारी</string>
     <string name="programs_repository">रिपॉज़िटरी</string>
+    <string name="programs_review_hold">दो जाँच के लिए %1$s आरक्षित हैं</string>
+    <string name="programs_review_same_family">काम करने वाले मॉडल वाला ही परिवार। यहाँ कोई दूसरा परिवार मान्य नहीं है।</string>
     <string name="programs_revoke">लिंक रद्द करें</string>
     <string name="programs_row_next_run">अगला रन %1$s</string>
     <string name="programs_row_schedule_paused">शेड्यूल रुका हुआ है</string>

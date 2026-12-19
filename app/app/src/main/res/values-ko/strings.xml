@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">편집기가 기록을 읽도록 허용</string>
     <string name="programs_branch">소스 브랜치</string>
     <string name="programs_catch">오프라인 후 실행 유예(분)</string>
+    <string name="programs_cheapest_by">기한 내 최저가 · 시작 후 %1$s · 실행당 약 %2$s 절약</string>
     <string name="programs_choose_plan_model">내 요금제로 %3$s의 %2$s에 %1$s 사용</string>
     <string name="programs_day">일</string>
     <string name="programs_deadline">마감 시간</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">파일에 기록 포함</string>
     <string name="programs_launches">%1$s에서 %2$s 실행</string>
     <string name="programs_link_warning">링크가 있는 사람은 누구나 설명을 읽을 수 있습니다. 확인된 기기가 링크를 제공하는 동안 로그인한 사용자는 가져올 수 있습니다.</string>
+    <string name="programs_local_month_saving">이번 달(UTC)에 이 기기에서 기다려 %1$s을 절약했습니다</string>
     <string name="programs_manifest">프로그램 및 지침만</string>
     <string name="programs_merge">병합 및 푸시</string>
     <string name="programs_messages">%1$s에서 %2$s에게 메시지 전송</string>
     <string name="programs_month">월</string>
     <string name="programs_month_budget">월별 USD</string>
     <string name="programs_narrows">기존 승인 범위가 줄어듭니다.</string>
+    <string name="programs_on_time">정시</string>
     <string name="programs_open_problems">미해결 문제</string>
     <string name="programs_partial">프로그램의 일부 정보를 읽을 수 없습니다.</string>
     <string name="programs_pause">승인 대기(분)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">예약된 실행은 승인을 기다립니다.</string>
     <string name="programs_removed">삭제된 비밀 정보</string>
     <string name="programs_repository">저장소</string>
+    <string name="programs_review_hold">검사 2회에 %1$s을 확보합니다</string>
+    <string name="programs_review_same_family">작업 모델과 같은 계열입니다. 다른 계열은 허용되지 않습니다.</string>
     <string name="programs_revoke">링크 취소</string>
     <string name="programs_row_next_run">다음 실행 %1$s</string>
     <string name="programs_row_schedule_paused">일정 일시중지됨</string>

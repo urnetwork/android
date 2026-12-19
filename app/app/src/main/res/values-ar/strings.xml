@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">السماح للمحرر بقراءة السجل</string>
     <string name="programs_branch">الفرع المصدر</string>
     <string name="programs_catch">التعويض بعد انقطاع الاتصال (دقيقة)</string>
+    <string name="programs_cheapest_by">الأرخص قبل الموعد النهائي · %1$s من البدء · توفير نحو %2$s لكل تشغيل</string>
     <string name="programs_choose_plan_model">استخدام %1$s للوكيل %2$s في %3$s ضمن خطتي</string>
     <string name="programs_day">اليوم</string>
     <string name="programs_deadline">الموعد النهائي</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">تضمين السجل في الملف</string>
     <string name="programs_launches">يشغّل %1$s الوكيل %2$s</string>
     <string name="programs_link_warning">يمكن لكل من لديه الرابط قراءة الوصف. يمكن للمستخدمين المسجلين الاستيراد ما دام جهاز موثّق يخدم الرابط.</string>
+    <string name="programs_local_month_saving">وفّر الانتظار على هذا الجهاز %1$s هذا الشهر (UTC)</string>
     <string name="programs_manifest">البرنامج والتعليمات فقط</string>
     <string name="programs_merge">دمج ودفع التغييرات</string>
     <string name="programs_messages">يراسل %1$s الوكيل %2$s</string>
     <string name="programs_month">الشهر</string>
     <string name="programs_month_budget">دولار شهريًا</string>
     <string name="programs_narrows">يقلل هذا نطاق الموافقة الحالية.</string>
+    <string name="programs_on_time">في الموعد</string>
     <string name="programs_open_problems">المشكلات المفتوحة</string>
     <string name="programs_partial">تعذّرت قراءة بعض تفاصيل برامجك.</string>
     <string name="programs_pause">انتظار الموافقة (دقيقة)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">ينتظر التشغيل المجدول موافقتك.</string>
     <string name="programs_removed">أسرار أزيلت</string>
     <string name="programs_repository">المستودع</string>
+    <string name="programs_review_hold">يُحجز %1$s لفحصين</string>
+    <string name="programs_review_same_family">من عائلة نموذج العامل نفسها. لا يُسمح بعائلة أخرى.</string>
     <string name="programs_revoke">إلغاء الرابط</string>
     <string name="programs_row_next_run">التشغيل التالي %1$s</string>
     <string name="programs_row_schedule_paused">الجدول متوقف مؤقتًا</string>

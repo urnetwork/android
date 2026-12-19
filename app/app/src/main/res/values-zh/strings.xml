@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">允许编辑器读取历史记录</string>
     <string name="programs_branch">源分支</string>
     <string name="programs_catch">离线后补运行（分钟）</string>
+    <string name="programs_cheapest_by">截止前最低价 · 从开始计 %1$s · 每次运行约省 %2$s</string>
     <string name="programs_choose_plan_model">使用我的套餐为 %3$s 中的 %2$s 选用 %1$s</string>
     <string name="programs_day">日</string>
     <string name="programs_deadline">截止时间</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">在文件中包含历史记录</string>
     <string name="programs_launches">%1$s 启动 %2$s</string>
     <string name="programs_link_warning">任何拥有链接的人都可以阅读说明。已验证的设备提供链接服务时，登录用户可以导入。</string>
+    <string name="programs_local_month_saving">本月（UTC）在此设备上等待节省了 %1$s</string>
     <string name="programs_manifest">仅程序和指令</string>
     <string name="programs_merge">合并并推送</string>
     <string name="programs_messages">%1$s 向 %2$s 发送消息</string>
     <string name="programs_month">月</string>
     <string name="programs_month_budget">每月（美元）</string>
     <string name="programs_narrows">这会缩小现有批准的范围。</string>
+    <string name="programs_on_time">按时</string>
     <string name="programs_open_problems">未解决的问题</string>
     <string name="programs_partial">无法读取你的程序的部分详情。</string>
     <string name="programs_pause">等待批准（分钟）</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">计划运行会等待你批准。</string>
     <string name="programs_removed">已移除的机密信息</string>
     <string name="programs_repository">代码仓库</string>
+    <string name="programs_review_hold">为两次检查预留 %1$s</string>
+    <string name="programs_review_same_family">与执行模型同系列。此处不允许其他系列。</string>
     <string name="programs_revoke">撤销链接</string>
     <string name="programs_row_next_run">下次运行 %1$s</string>
     <string name="programs_row_schedule_paused">排程已暂停</string>

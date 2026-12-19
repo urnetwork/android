@@ -2173,6 +2173,7 @@
     <string name="programs_allow_history">ให้ตัวแก้ไขอ่านประวัติ</string>
     <string name="programs_branch">สาขาต้นทาง</string>
     <string name="programs_catch">ชดเชยหลังออฟไลน์ (นาที)</string>
+    <string name="programs_cheapest_by">ถูกที่สุดภายในกำหนด · %1$s นับจากเริ่ม · ประหยัดประมาณ %2$s ต่อครั้ง</string>
     <string name="programs_choose_plan_model">ใช้ %1$s สำหรับ %2$s ใน %3$s ด้วยแพ็กเกจของฉัน</string>
     <string name="programs_day">วัน</string>
     <string name="programs_deadline">กำหนดส่ง</string>
@@ -2192,12 +2193,14 @@
     <string name="programs_include_history">รวมประวัติไว้ในไฟล์</string>
     <string name="programs_launches">%1$s เริ่ม %2$s</string>
     <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
+    <string name="programs_local_month_saving">ประหยัด %1$s จากการรอบนอุปกรณ์นี้ในเดือนนี้ (UTC)</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
     <string name="programs_merge">รวมและส่ง</string>
     <string name="programs_messages">%1$s ส่งข้อความถึง %2$s</string>
     <string name="programs_month">เดือน</string>
     <string name="programs_month_budget">USD ต่อเดือน</string>
     <string name="programs_narrows">การดำเนินการนี้ลดขอบเขตการอนุมัติเดิม</string>
+    <string name="programs_on_time">ตรงเวลา</string>
     <string name="programs_open_problems">ปัญหาที่ยังไม่ได้แก้ไข</string>
     <string name="programs_partial">อ่านรายละเอียดบางส่วนของโปรแกรมของคุณไม่ได้</string>
     <string name="programs_pause">รอการอนุมัติ (นาที)</string>
@@ -2217,6 +2220,8 @@
     <string name="programs_refine_scheduled">การทำงานตามกำหนดเวลาจะรอการอนุมัติจากคุณ</string>
     <string name="programs_removed">ข้อมูลลับที่นำออก</string>
     <string name="programs_repository">ที่เก็บโค้ด</string>
+    <string name="programs_review_hold">กันเงิน %1$s สำหรับการตรวจสอบสองครั้ง</string>
+    <string name="programs_review_same_family">ตระกูลเดียวกับโมเดลทำงาน ที่นี่ไม่อนุญาตให้ใช้ตระกูลอื่น</string>
     <string name="programs_revoke">เพิกถอนลิงก์</string>
     <string name="programs_row_next_run">เรียกใช้ครั้งถัดไป %1$s</string>
     <string name="programs_row_schedule_paused">หยุดกำหนดเวลาชั่วคราว</string>
