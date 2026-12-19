@@ -635,6 +635,8 @@
     <string name="developer_description">Nástroje pro diagnostiku zamrzání připojení. Působí na aktivní připojení.</string>
     <string name="developer_disconnected">Pro použití těchto nástrojů se připojte.</string>
     <string name="device">Zařízení</string>
+    <string name="device_clock_ahead">Hodiny tohoto zařízení jdou napřed, rozdíl je %1$s. Zapněte automatické nastavení data a času a pak se znovu připojte.</string>
+    <string name="device_clock_behind">Hodiny tohoto zařízení jdou pozadu, rozdíl je %1$s. Zapněte automatické nastavení data a času a pak se znovu připojte.</string>
     <string name="device_discoverable">Toto zařízení je viditelné pro ostatní</string>
     <string name="device_discoverable_as">Toto zařízení je viditelné jako %1$s</string>
     <string name="device_name_label">Název</string>

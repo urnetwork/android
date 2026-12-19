@@ -635,6 +635,8 @@
     <string name="developer_description">Narzędzia do diagnozowania zawieszeń połączenia. Działają na aktywnym połączeniu.</string>
     <string name="developer_disconnected">Połącz się, aby używać tych narzędzi.</string>
     <string name="device">Urządzenie</string>
+    <string name="device_clock_ahead">Zegar tego urządzenia spieszy się – różnica to %1$s. Włącz automatyczne ustawianie daty i godziny, a potem połącz się ponownie.</string>
+    <string name="device_clock_behind">Zegar tego urządzenia spóźnia się – różnica to %1$s. Włącz automatyczne ustawianie daty i godziny, a potem połącz się ponownie.</string>
     <string name="device_discoverable">To urządzenie jest wykrywalne</string>
     <string name="device_discoverable_as">To urządzenie jest wykrywalne jako %1$s</string>
     <string name="device_name_label">Nazwa</string>

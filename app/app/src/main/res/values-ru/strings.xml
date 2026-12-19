@@ -635,6 +635,8 @@
     <string name="developer_description">Инструменты для диагностики зависаний соединения. Они воздействуют на активное соединение.</string>
     <string name="developer_disconnected">Подключитесь, чтобы использовать эти инструменты.</string>
     <string name="device">Устройство</string>
+    <string name="device_clock_ahead">Часы этого устройства спешат, разница — %1$s. Включите автоматическую установку даты и времени, затем подключитесь снова.</string>
+    <string name="device_clock_behind">Часы этого устройства отстают, разница — %1$s. Включите автоматическую установку даты и времени, затем подключитесь снова.</string>
     <string name="device_discoverable">Это устройство доступно для обнаружения</string>
     <string name="device_discoverable_as">Это устройство доступно для обнаружения как %1$s</string>
     <string name="device_name_label">Имя</string>

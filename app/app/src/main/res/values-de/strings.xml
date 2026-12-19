@@ -635,6 +635,8 @@
     <string name="developer_description">Werkzeuge zur Diagnose von Verbindungshängern. Diese wirken direkt auf die aktive Verbindung.</string>
     <string name="developer_disconnected">Verbinde dich, um diese Werkzeuge zu nutzen.</string>
     <string name="device">Gerät</string>
+    <string name="device_clock_ahead">Die Uhr dieses Geräts geht %1$s vor. Schalte die automatische Einstellung von Datum und Uhrzeit ein und verbinde dich dann erneut.</string>
+    <string name="device_clock_behind">Die Uhr dieses Geräts geht %1$s nach. Schalte die automatische Einstellung von Datum und Uhrzeit ein und verbinde dich dann erneut.</string>
     <string name="device_discoverable">Dieses Gerät ist auffindbar</string>
     <string name="device_discoverable_as">Dieses Gerät ist auffindbar als %1$s</string>
     <string name="device_name_label">Name</string>

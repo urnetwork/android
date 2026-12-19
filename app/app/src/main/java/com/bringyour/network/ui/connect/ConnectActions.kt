@@ -62,6 +62,7 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.UsageBar
 import com.bringyour.network.ui.components.dataInfoShowsFreeRefresh
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.device_clock.DeviceClockNotice
 import com.bringyour.network.ui.components.rememberFreeRefreshCountdown
 import com.bringyour.network.ui.navigateToUpgradeForBalanceBlock
 import com.bringyour.network.ui.shared.models.ConnectStatus
@@ -289,6 +290,11 @@ internal fun ConnectActions(
                     pickAnotherLocation = { presentSelectProvider(true) },
                     turnOffPostQuantum = turnOffPostQuantum,
                 )
+
+                // connected, the window status says the device clock is wrong:
+                // how far, and to set the date and time automatically (sdk
+                // device_clock.go); a tap opens the system date and time settings
+                DeviceClockNotice(connected = connectStatus == ConnectStatus.CONNECTED)
 
                 // the network's client limit holds the device off: what to
                 // do, above the fold with the other alerts

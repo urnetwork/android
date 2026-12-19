@@ -41,6 +41,8 @@ import androidx.lifecycle.ViewModel
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.device_clock.DeviceClockMessage
+import com.bringyour.network.ui.device_clock.DeviceClockPrompt
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -204,16 +206,25 @@ fun ConnectionRegionSettingsRow(
 /**
  * "Can't reach URnetwork — choose where you're connecting from", shown after a
  * network-level api failure. Opens the picker; never switches the region itself.
+ *
+ * The device clock message a stall raised (DeviceClockMessage.prompt) shows in
+ * its place: no connection region helps a wrong clock.
  */
 @Composable
 fun CantReachRegionPrompt(
     prompt: CantReachPrompt = CantReachPrompt.shared,
+    deviceClock: DeviceClockMessage = DeviceClockMessage.shared,
     viewModel: ConnectionRegionViewModel = hiltViewModel(),
 ) {
     val visible by prompt.visible.collectAsState()
     var showPicker by rememberSaveable { mutableStateOf(false) }
+    val deviceClockPrompt by deviceClock.prompt.collectAsState()
+    val deviceClockSkewMillis by deviceClock.skewMillis.collectAsState()
+    val deviceClockSkew = deviceClockSkewMillis?.takeIf { deviceClockPrompt }
 
-    if (visible && !showPicker) {
+    if (deviceClockSkew != null) {
+        DeviceClockPrompt(skewMillis = deviceClockSkew, dismiss = { deviceClock.dismiss() })
+    } else if (visible && !showPicker) {
         FoldSafeAlertDialog(
             onDismissRequest = { prompt.dismiss() },
             text = { Text(stringResource(id = R.string.cant_reach_urnetwork_choose_region)) },

@@ -635,6 +635,8 @@
     <string name="developer_description">ابزارهایی برای عیب‌یابی هنگ کردن اتصال. این ابزارها مستقیماً روی اتصال فعال عمل می‌کنند.</string>
     <string name="developer_disconnected">برای استفاده از این ابزارها متصل شوید.</string>
     <string name="device">دستگاه</string>
+    <string name="device_clock_ahead">ساعت این دستگاه %1$s جلو است. تنظیم خودکار تاریخ و زمان را روشن کنید، سپس دوباره متصل شوید.</string>
+    <string name="device_clock_behind">ساعت این دستگاه %1$s عقب است. تنظیم خودکار تاریخ و زمان را روشن کنید، سپس دوباره متصل شوید.</string>
     <string name="device_discoverable">این دستگاه قابل‌مشاهده است</string>
     <string name="device_discoverable_as">این دستگاه با نام %1$s قابل‌مشاهده است</string>
     <string name="device_name_label">نام</string>

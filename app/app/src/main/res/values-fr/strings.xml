@@ -635,6 +635,8 @@
     <string name="developer_description">Outils pour diagnostiquer les blocages de connexion. Ils agissent sur la connexion en cours.</string>
     <string name="developer_disconnected">Connectez-vous pour utiliser ces outils.</string>
     <string name="device">Appareil</string>
+    <string name="device_clock_ahead">L’horloge de cet appareil avance de %1$s. Activez le réglage automatique de la date et de l’heure, puis reconnectez-vous.</string>
+    <string name="device_clock_behind">L’horloge de cet appareil retarde de %1$s. Activez le réglage automatique de la date et de l’heure, puis reconnectez-vous.</string>
     <string name="device_discoverable">Cet appareil est détectable</string>
     <string name="device_discoverable_as">Cet appareil est détectable sous le nom %1$s</string>
     <string name="device_name_label">Nom</string>

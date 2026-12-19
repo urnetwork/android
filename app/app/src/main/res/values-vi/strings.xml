@@ -635,6 +635,8 @@
     <string name="developer_description">Công cụ chẩn đoán kết nối bị treo. Chúng tác động lên kết nối đang hoạt động.</string>
     <string name="developer_disconnected">Hãy kết nối để dùng các công cụ này.</string>
     <string name="device">Thiết bị</string>
+    <string name="device_clock_ahead">Đồng hồ của thiết bị này đang nhanh %1$s. Hãy bật cài đặt ngày và giờ tự động, rồi kết nối lại.</string>
+    <string name="device_clock_behind">Đồng hồ của thiết bị này đang chậm %1$s. Hãy bật cài đặt ngày và giờ tự động, rồi kết nối lại.</string>
     <string name="device_discoverable">Thiết bị này có thể được phát hiện</string>
     <string name="device_discoverable_as">Thiết bị này có thể được phát hiện với tên %1$s</string>
     <string name="device_name_label">Tên</string>

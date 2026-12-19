@@ -635,6 +635,8 @@
     <string name="developer_description">أدوات لتشخيص تجمّد الاتصال. تعمل هذه الأدوات على الاتصال الحالي.</string>
     <string name="developer_disconnected">اتصل لاستخدام هذه الأدوات.</string>
     <string name="device">الجهاز</string>
+    <string name="device_clock_ahead">ساعة هذا الجهاز متقدمة بمقدار %1$s. فعّل ضبط التاريخ والوقت تلقائيًا، ثم اتصل مجددًا.</string>
+    <string name="device_clock_behind">ساعة هذا الجهاز متأخرة بمقدار %1$s. فعّل ضبط التاريخ والوقت تلقائيًا، ثم اتصل مجددًا.</string>
     <string name="device_discoverable">هذا الجهاز قابل للاكتشاف</string>
     <string name="device_discoverable_as">هذا الجهاز قابل للاكتشاف باسم %1$s</string>
     <string name="device_name_label">الاسم</string>
