@@ -20,6 +20,13 @@ internal data class BotThreadReview(
     val total get() = questions + work + problems
     val rows get() = groups.orEmpty().flatMap { it.rows }
 
+    fun work(pair: BotWorkPair, threadId: String): BotThreadRow? =
+        rows.singleOrNull {
+            pair.valid() && it.id == threadId && it.id.any { ch -> ch != '0' } &&
+                it.sourceRunId == pair.run && it.sourceAgentId == pair.agent &&
+                it.kind == "work" && it.open && it.actionable
+        }
+
     fun problem(programId: String, threadId: String): BotThreadRow? =
         rows.singleOrNull {
             programId.isNotBlank() && it.id == threadId && it.message == programId &&
@@ -65,6 +72,8 @@ internal data class BotThreadRow(
     val restoreUntilMillis: Long = 0L,
     val question: BotThreadCard? = null,
     val problemRunIds: List<String> = emptyList(),
+    val sourceRunId: String = "",
+    val sourceAgentId: String = "",
 ) {
     val open get() = state in setOf("open", "gone unmerged", "finishing")
     val actionable get() = !unverified && state != "finishing" && what !in setOf("redacted", "editor draft", "unreadable")

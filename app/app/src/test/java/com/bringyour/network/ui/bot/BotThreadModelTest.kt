@@ -30,6 +30,8 @@ internal class BotThreadFixture : BotThreadSource {
     val requests = mutableListOf<String>()
     val notices = mutableListOf<String>()
     var closed = false
+    var signedIn = true
+    override fun observed() = !closed && signedIn
     var hold = false
     var pending: ((String?) -> Unit)? = null
     fun grouped(count: Int): BotThreadReview {
@@ -88,6 +90,83 @@ class BotThreadModelTest {
         model.bind(null)
         assertNull(model.ui.review)
         assertTrue(source.closed)
+    }
+
+    @Test fun losingTheObservedMemberInvalidatesBothRoutesBeforeRebinding() {
+        model.bind(source)
+        val pair = BotWorkPair("00000000-0000-4000-8000-0000000000ab", "00000000-0000-4000-8000-0000000000cd")
+        val open = requireNotNull(model.problemRoute { error("Programs must remain visible") })
+        val work = requireNotNull(model.workRoute { it == pair })
+        source.signedIn = false
+        open(source.program, source.thread)
+        work(pair, source.thread)
+        assertNull(model.problemRoute {})
+        assertNull(model.workRoute { true })
+        assertFalse(model.ui.showing)
+        assertTrue(source.requests.isEmpty() && source.actions.isEmpty() && source.notices.isEmpty())
+    }
+
+    @Test fun aRunActionCannotFollowANewRunOrAnotherMember() {
+        model.bind(source)
+        val pair = BotWorkPair("00000000-0000-4000-8000-0000000000ab", "00000000-0000-4000-8000-0000000000cd")
+        val work = requireNotNull(model.workRoute { it == pair })
+        work(pair.copy(run = pair.agent), source.thread)
+        assertFalse(model.ui.showing)
+        model.bind(BotThreadFixture())
+        work(pair, source.thread)
+        assertFalse(model.ui.showing)
+    }
+
+    @Test fun onlyAnExactObservedWorkRowCanOpenFromTheCurrentRun() {
+        val pair = BotWorkPair("00000000-0000-4000-8000-0000000000ab", "00000000-0000-4000-8000-0000000000cd")
+        val work = source.row.copy(
+            kind = "work", what = "child branch", message = "", source = "Run " + pair.run,
+            sourceRunId = pair.run, sourceAgentId = pair.agent, problemRunIds = emptyList(),
+        )
+        fun reading(row: BotThreadRow) = source.review.copy(
+            work = 1, problems = 0, groups = listOf(BotThreadGroup("repository", "Project", listOf(row))),
+        )
+        source.current = source.wire(reading(work))
+        model.bind(source)
+        for (stale in listOf(pair.copy(agent = pair.run), pair.copy(run = pair.agent), pair.copy(run = pair.run.uppercase()))) {
+            model.openWork(stale, work.id)
+            assertNull(model.ui.selected)
+            assertTrue(model.ui.failed)
+        }
+        for (row in listOf(work.copy(sourceAgentId = ""), work.copy(sourceRunId = ""), work.copy(unverified = true),
+            work.copy(state = "finishing"), work.copy(what = "editor draft"))) {
+            source.current = source.wire(reading(row))
+            model.openWork(pair, work.id)
+            assertNull(model.ui.selected)
+            assertTrue(model.ui.failed)
+        }
+        source.current = source.wire(reading(work))
+        model.openWork(pair, "a".repeat(32))
+        assertNull(model.ui.selected)
+        requireNotNull(model.workRoute { it == pair })(pair, work.id)
+        assertEquals(work, model.ui.selected)
+        assertTrue(source.requests.isEmpty() && source.actions.isEmpty() && source.notices.isEmpty())
+        model.preview(BotThreadChoice("finish", work.id))
+        val sheet = checkNotNull(model.ui.preview)
+        source.changed(reading(work.copy(sourceAgentId = pair.run)))
+        model.confirm(sheet)
+        assertTrue(source.actions.isEmpty())
+    }
+
+    @Test fun aProgramLinkCannotCrossAccountsOrOpenAnUnrelatedProblem() {
+        model.bind(source)
+        var leaves = 0
+        val open = requireNotNull(model.problemRoute { leaves++ })
+        open("other", source.thread)
+        open(source.program, "0".repeat(32))
+        assertEquals(0, leaves)
+        model.bind(BotThreadFixture())
+        open(source.program, source.thread)
+        assertFalse(model.ui.showing)
+        val fresh = requireNotNull(model.problemRoute { leaves++ })
+        fresh(source.program, source.thread)
+        assertEquals(1, leaves)
+        assertEquals(source.thread, model.ui.selected?.id)
     }
 
     @Test fun onlyExactCurrentProblemOpensAndOneDigestResolvesAllReports() {

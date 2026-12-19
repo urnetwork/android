@@ -151,6 +151,18 @@ internal class BotFileSdk(
         result?.takeIf { it.path == path && !closed && verified() }
     }
 
+    /** Owner and originating device are both required. The card must name the draft
+     * independently of any text or address supplied by the thread. */
+    suspend fun previewDraft(path: String, agent: String, device: String, id: String): Boolean =
+        withContext(Dispatchers.IO) {
+            if (!verified() || !Regex("[0-9a-f]{32}").matches(device)) return@withContext false
+            val local = runCatching { sidecar.sidecarId?.idStr }.getOrNull() ?: return@withContext false
+            if (local != device && local != device.substring(0, 8) + "-" + device.substring(8, 12) + "-" +
+                device.substring(12, 16) + "-" + device.substring(16, 20) + "-" + device.substring(20)
+            ) return@withContext false
+            preview(path, agent)?.drafts?.count { it == id } == 1 && verified()
+        }
+
     override fun observe(draw: (BotFileUi) -> Unit) {
         sub = controller.addListener(object : FileEditorListener {
             override fun onFileEditorChanged() {

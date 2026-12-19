@@ -134,8 +134,10 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         popEnterTransition = NavigationAnimations.popEnterTransition(),
         popExitTransition = NavigationAnimations.popExitTransition(),
     ) {
+        val run = botRunViewModel(navController)
         BotSessionOpener(navController) { open ->
             ProgramsPage(
+                openProblem = run?.threads?.problemRoute { navController.popBackStack() },
                 viewModel = hiltViewModel(),
                 onBack = { navController.popBackStack() },
                 onRun = open,

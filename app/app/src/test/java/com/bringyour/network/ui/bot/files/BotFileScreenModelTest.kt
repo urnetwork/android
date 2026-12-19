@@ -17,7 +17,8 @@ class BotFileScreenModelTest {
         override fun observe(draw: (BotFileUi) -> Unit) { send = draw }
         override fun show(words: String, agent: String, exact: Boolean) = Unit
         override fun search(words: String, namesOnly: Boolean) = Unit
-        override fun choose(path: String, draft: String) = Unit
+        val choices = mutableListOf<Pair<String, String>>()
+        override fun choose(path: String, draft: String) { choices += path to draft }
         override fun edit(text: String, cursor: Int) { lastEdit = text }
         override fun history(forward: Boolean) = Unit
         override fun find(query: String, advance: Boolean) = Unit
@@ -25,6 +26,36 @@ class BotFileScreenModelTest {
         override fun export(share: Boolean) { exports++ }
         override fun back(discard: Boolean) = Unit
         override fun checkpoint() = Unit
+    }
+
+    @Test
+    fun onlyAFreshExactCardCanOpenAThreadDraft() {
+        val id = "a".repeat(32)
+        val card = BotFileCard("file", "file", "", 0, 0, "", "", "", "", listOf(id))
+        val exact = BotFileUi(
+            version = 4, selection = BotFileSelection(path = "file", agent = "agent"),
+            cards = BotFileCards(listOf(card)),
+        )
+        fun attempt(view: BotFileUi, stale: Boolean = false, switched: Boolean = false): Int {
+            val model = BotFileScreenModel()
+            val port = Port()
+            model.bind(port)
+            var current = true
+            model.openDraft("file", "agent", id) { current }
+            current = !stale
+            if (switched) model.bind(Port())
+            port.send(exact.copy(busy = true, version = 2))
+            port.send(view)
+            port.send(view)
+            return port.choices.size
+        }
+        assertEquals(1, attempt(exact))
+        assertEquals(0, attempt(exact, stale = true))
+        assertEquals(0, attempt(exact, switched = true))
+        assertEquals(0, attempt(exact.copy(selection = BotFileSelection(path = "file", agent = "other"))))
+        assertEquals(0, attempt(exact.copy(cards = BotFileCards(listOf(card, card)))))
+        assertEquals(0, attempt(exact.copy(cards = BotFileCards(listOf(card.copy(drafts = listOf("other")))))))
+        assertEquals(0, attempt(exact.copy(failed = true)))
     }
 
     @Test
