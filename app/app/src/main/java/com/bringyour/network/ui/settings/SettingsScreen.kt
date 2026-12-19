@@ -214,6 +214,7 @@ fun SettingsScreen(
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
     openConnectedServices: (() -> Unit)? = null,
+    openModelsSettings: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
@@ -548,6 +549,7 @@ fun SettingsScreen(
         openRateUrnetwork = openRateUrnetwork,
         openCalendarLinks = openCalendarLinks,
         openConnectedServices = openConnectedServices,
+        openModelsSettings = openModelsSettings,
         openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
         openPersonalDisclosures = openPersonalDisclosures,
@@ -868,6 +870,7 @@ private fun SettingsScreen(
     openRateUrnetwork: (() -> Unit)? = null,
     openCalendarLinks: (() -> Unit)? = null,
     openConnectedServices: (() -> Unit)? = null,
+    openModelsSettings: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPersonalDisclosures: (() -> Unit)? = null,
@@ -1206,6 +1209,9 @@ private fun SettingsScreen(
             }
             if (openCalendarLinks != null) {
                 SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
+            }
+            if (openModelsSettings != null) {
+                SidecarSettingsRow(R.string.models_title, onClick = openModelsSettings)
             }
             if (openConnectedServices != null) {
                 SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)

@@ -44,8 +44,8 @@ class BotRunScreenModelTest {
             agentsAsked += answer
         }
 
-        override fun newAgent(model: String, answer: (BotRead<String>) -> Unit) {
-            calls += "newAgent $model"
+        override fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit) {
+            calls += "newAgent $task $model".trim()
             newAgents += answer
         }
 
@@ -109,6 +109,17 @@ class BotRunScreenModelTest {
             acks += answer
         }
 
+        val cards = mutableListOf<(BotRead<BotDeadlineCard>) -> Unit>()
+        val edits = mutableListOf<Pair<BotDeadlineAction, (BotRead<Unit>) -> Unit>>()
+
+        override fun runCard(agentId: String, answer: (BotRead<BotDeadlineCard>) -> Unit) {
+            cards.add(answer)
+        }
+
+        override fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) {
+            edits.add(action to answer)
+        }
+
         val workAsked = ArrayDeque<Pair<BotWorkPair, (BotRunWorkSource?) -> Unit>>()
 
         override fun work(pair: BotWorkPair, answer: (BotRunWorkSource?) -> Unit) {
@@ -147,11 +158,13 @@ class BotRunScreenModelTest {
     // posted blocks run in order when the test says, as the main thread would
     private val posted = ArrayDeque<() -> Unit>()
 
+    private var firstPassNotices = 0
     private val model = BotRunScreenModel<FakeSidecar>(
         openController = { sidecar, listener -> FakeController(sidecar.owner, listener).also { opened += it } },
         decode = BotEvents::decode,
         post = { posted += it },
         settings = settings,
+        firstPass = { firstPassNotices++ },
     )
 
     private fun run() {
@@ -202,6 +215,75 @@ class BotRunScreenModelTest {
         run()
     }
 
+    private fun attachedModels() = BotRunJson.models(
+        """{"default":"harness/claude/opus","tee_only":true,"mcp_read_rule":"tee_only"}""",
+        """{
+            "entries":[
+                {"name":"harness/claude/opus","label":"none","kind":"attached","provider":"harness:claude"},
+                {"name":"local-gemma-off","label":"local","kind":"local","signed":true,"local":{"state":"whole"}}
+            ],
+            "recommended":"local-gemma-off"
+        }""",
+    )
+
+    private fun changedModels(next: BotModels) {
+        controller.listener.onModelsChanged()
+        run()
+        controller.modelsAsked.removeFirst()(BotRead.Ok(next))
+        run()
+    }
+
+    @Test
+    fun attachedPillDoesNotDispatchOrReplaceTheChosenModelWithoutASeparateTap() {
+        openRun()
+        val held = attachedModels()
+        changedModels(held)
+        val shown = requireNotNull(model.ui.attachedHold)
+        assertEquals(AttachedHold.TEE_ONLY, shown.reason)
+        assertEquals("local-gemma-off", shown.local)
+        assertEquals(listOf(shown.local), held.choices.map { it.name })
+        model.editDraft("Fix this locally")
+        model.send()
+        model.queue()
+        run()
+        assertEquals("Fix this locally", model.draft)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+        val current = requireNotNull(model.ui.attachedHold)
+        model.chooseLocal(current)
+        controller.modelsAsked.removeFirst()(BotRead.Ok(held))
+        run()
+        assertEquals("local-gemma-off", model.ui.canonicalModel)
+        assertEquals("Fix this locally", model.draft)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+        model.send()
+        run()
+        assertEquals("newAgent chat local-gemma-off", controller.calls.last())
+    }
+
+    @Test
+    fun attachedPillRechecksLocalAvailabilityAndKeepsDraftPrivateAcrossOwnerChanges() {
+        openRun()
+        val held = attachedModels().copy(teeOnly = false, teamFloor = true)
+        changedModels(held)
+        val shown = requireNotNull(model.ui.attachedHold)
+        assertEquals(AttachedHold.TEAM, shown.reason)
+        model.chooseLocal(shown)
+        controller.modelsAsked.removeFirst()(BotRead.Ok(held.copy(allow = emptyList())))
+        run()
+        assertTrue(model.ui.attachedHold?.local == null)
+        assertEquals(held.defaultModel, model.ui.canonicalModel)
+        changedModels(held)
+        model.editDraft("Keep on the original device")
+        model.chooseLocal(requireNotNull(model.ui.attachedHold))
+        val late = controller.modelsAsked.removeFirst()
+        model.setSidecar(FakeSidecar("owner-2"))
+        late(BotRead.Ok(held))
+        run()
+        assertEquals("", model.draft)
+        assertTrue(model.ui.attachedHold == null)
+        assertTrue(controller.newAgents.isEmpty() && controller.sends.isEmpty())
+    }
+
     @Test
     fun itOpensTheHarnessInTheForegroundAndFillsThePills() {
         openRun()
@@ -230,11 +312,11 @@ class BotRunScreenModelTest {
     }
 
     @Test
-    fun theFirstMessageStartsAnAgentOnTheDefaultModelThenPrompts() {
+    fun theFirstMessageResolvesTheChatPickOnTheHostThenPrompts() {
         openRun()
         startSession()
         assertEquals(
-            listOf("newAgent chutes-qwen3.8-27b-medium", "prompt a1 Fix the flaky limiter test"),
+            listOf("newAgent chat", "prompt a1 Fix the flaky limiter test"),
             controller.calls.drop(2),
         )
         assertEquals("", model.draft)
@@ -332,7 +414,7 @@ class BotRunScreenModelTest {
         assertEquals(BotRunNotice.NoSession, model.ui.notice)
         model.editDraft("hello")
         model.send()
-        assertEquals("newAgent local-gemma-4-e2b-off", controller.calls.last())
+        assertEquals("newAgent chat local-gemma-4-e2b-off", controller.calls.last())
     }
 
     @Test
@@ -438,7 +520,7 @@ class BotRunScreenModelTest {
         assertEquals(BotLineKind.ENDED, (model.ui.terminal.entries.last() as BotTerminalEntry.Line).kind)
         model.editDraft("again")
         model.send()
-        assertEquals("newAgent chutes-qwen3.8-27b-medium", controller.calls.last())
+        assertEquals("newAgent chat", controller.calls.last())
     }
 
     @Test
@@ -490,6 +572,86 @@ class BotRunScreenModelTest {
         progress = BotWorkProgress(BotWorkKind.Steps, done = 1, failed = 0, skipped = 0, open = 1, total = 2, fraction = 0.5),
         activity = BotWorkActivity(BotWorkBusy.Working, "running go test"),
     )
+
+    @Test
+    fun deliveryHintRequiresTheExactCheckedCardAndCurrentOwnerBeforeNotifyingOnce() {
+        openRun()
+        val hint = """{"type":"first_pass","agent":"$workAgent","run":"$workRun"}"""
+        val card = BotDeadlineJson.decode(workAgent, """{
+            "agent":"$workAgent","clock":{"run":"$workRun","revision":18,"first_ready":"2026-04-01T11:59:00Z"},
+            "fit":{},"at":"2026-04-01T12:00:00Z","results":[{"at":"2026-04-01T11:59:00Z","stage":"delivered","checks":"passed","notice":true}]
+        }""")
+        val result = card.results.single()
+        assertTrue(card.canNotify(workPair))
+        assertFalse(card.copy(ready = null).canNotify(workPair))
+        assertFalse(card.copy(ready = card.observed).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result, result)).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(delivered = null))).canNotify(workPair))
+        assertFalse(card.copy(reviewed = true).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(check = "failed"))).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(index = 1))).canNotify(workPair))
+        assertFalse(card.copy(results = listOf(result.copy(stage = "checked"))).canNotify(workPair))
+        controller.emit("""{"type":"first_pass","agent":"$workAgent","run":"$workRun","withheld":true}""")
+        run()
+        assertTrue(controller.cards.isEmpty())
+        controller.emit(hint)
+        run()
+        controller.cards.last()(BotRead.Ok(card.copy(results = listOf(result.copy(notice = false)))))
+        controller.emit(hint)
+        run()
+        controller.cards.last()(BotRead.Ok(card.copy(pair = BotWorkPair(workAgent, workAgent))))
+        run()
+        assertEquals(0, firstPassNotices)
+        controller.emit(hint)
+        run()
+        val stale = controller.cards.last()
+        model.setSidecar(null)
+        openRun(owner = "owner-2")
+        stale(BotRead.Ok(card))
+        run()
+        assertEquals(0, firstPassNotices)
+        controller.emit(hint)
+        controller.emit(hint)
+        run()
+        controller.cards.forEach { it(BotRead.Ok(card)) }
+        run()
+        controller.emit(hint)
+        run()
+        assertEquals(1, firstPassNotices)
+    }
+
+    @Test
+    fun changesUseTheFreshRevisionAndLateResultsCannotReopenAPreviousOwnersCard() {
+        openRun()
+        startWorkSession()
+        val card = BotDeadlineJson.decode(workAgent, """{
+            "agent":"$workAgent","clock":{"run":"$workRun","revision":18},
+            "fit":{},"at":"2026-04-01T12:00:00Z"
+        }""")
+        controller.emit("""{"type":"deadline","agent":"$workAgent"}""")
+        run()
+        val first = controller.cards.last()
+        controller.emit("""{"type":"first_pass","agent":"$workAgent"}""")
+        run()
+        val now = card.copy(revision = 19)
+        controller.cards.last()(BotRead.Ok(now))
+        first(BotRead.Ok(card))
+        run()
+        assertEquals(now, model.ui.deadline)
+        model.deadline(card.action(BotDeadlineAction.Choice.STOP))
+        assertTrue(controller.edits.isEmpty())
+        val edit = now.action(BotDeadlineAction.Choice.ADD_QUARTER)
+        model.deadline(edit)
+        model.deadline(edit)
+        assertEquals(edit, controller.edits.single().first)
+        assertTrue(model.ui.deadlinePending)
+        model.select("another-agent")
+        controller.edits.single().second(BotRead.Failed("stale failure"))
+        run()
+        assertNull(model.ui.deadline)
+        assertNull(model.ui.deadlineError)
+        assertFalse(model.ui.deadlinePending)
+    }
 
     @Test
     fun aRunWhoseIdsAreNotTheSdksReadsNoWork() {
@@ -692,5 +854,19 @@ class BotRunScreenModelTest {
         openRun()
         model.select("")
         assertNull(model.ui.sessionAgent)
+    }
+
+    @Test
+    fun aNewTaskStartsOnTheHostWithoutSendingTheDefaultAsAnOverride() {
+        openRun()
+        model.resumePicker("files")
+        assertEquals("files", model.ui.modelTask)
+        model.editDraft("Sort the table")
+        model.send()
+        assertEquals("newAgent files", controller.calls.last())
+        controller.newAgents.removeFirst()(BotRead.Failed("Pick a model to start"))
+        run()
+        assertEquals("Sort the table", model.draft)
+        assertTrue(controller.calls.none { it.startsWith("prompt ") })
     }
 }

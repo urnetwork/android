@@ -14,6 +14,60 @@ import org.junit.Test
  */
 class BotTerminalTest {
 
+    @Test
+    fun resultKeepsProblemsAndOnlyLongMeasuredWaits() {
+        val terminal = fold(
+            """{"type":"agent_end","leftOpen":[{"kind":"problem","title":"Try again"}],"longWaits":[
+                {"on":"brief","duration_ms":119999},
+                {"on":"approval","call":"push","duration_ms":240000},
+                {"on":"provider","duration_ms":120000},
+                {"on":"","duration_ms":360000}
+            ]}""",
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.PROBLEM, "Try again"),
+                BotTerminalEntry.Line(1, BotLineKind.WAITED, "approval · push", 240000),
+                BotTerminalEntry.Line(2, BotLineKind.WAITED, "provider", 120000),
+            ),
+            terminal.entries,
+        )
+    }
+
+    @Test
+    fun theRunKeepsProblemTitlesAndTheUntrustedMarker() {
+        val terminal = fold(
+            """{"type":"agent_end","leftOpen":[{"kind":"question","title":"Pick one"},{"kind":"problem","title":"Go missing","untrusted":true},{"kind":"problem","title":"Broken test"}]}""",
+            """{"type":"agent_settled"}""",
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.UNTRUSTED_PROBLEM, "Go missing"),
+                BotTerminalEntry.Line(1, BotLineKind.PROBLEM, "Broken test"),
+            ),
+            terminal.entries,
+        )
+    }
+
+    @Test
+    fun commandsShowTheAdmittedHandlerAndKeepTheirLineOffTheCard() {
+        val event = BotEvents.decode(
+            """{"type":"tool_execution_start","toolCallId":"c","toolName":"ur","commandTool":"evs_write","args":{"command":"ur evs write file","stdin":"content"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("evs_write", event.toolName)
+        assertTrue(event.args.isEmpty())
+        val refused = BotEvents.decode(
+            """{"type":"tool_execution_start","toolName":"ur","args":{"command":"unknown"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("ur", refused.toolName)
+        assertTrue(refused.args.isEmpty())
+        val typed = BotEvents.decode(
+            """{"type":"tool_execution_start","toolName":"read","commandTool":"other","args":{"path":"file"}}""",
+        ) as BotEvent.ToolStart
+        assertEquals("read", typed.toolName)
+        assertEquals(mapOf("path" to "file"), typed.args)
+    }
+
     private val settings = BotRunSettings.default().copy(terminalEntryMaxCount = 40, toolOutputMaxLineCount = 3)
 
     private fun fold(vararg lines: String, from: BotTerminal = BotTerminal()): BotTerminal =
@@ -21,6 +75,34 @@ class BotTerminalTest {
             val event = BotEvents.decode(line)
             if (event == null) terminal else terminal.apply(event, settings)
         }
+
+    @Test
+    fun aRepeatedStartShowsOneModelAdvisoryAndNoUserMessage() {
+        val start = """{"type":"agent_start","agent":"writer","pick_warning":"Not recommended for hard bugs"}"""
+        val terminal = fold(start, start)
+        val line = terminal.entries.single() as BotTerminalEntry.Line
+        assertTrue(terminal.running)
+        assertEquals(BotLineKind.PICK_WARNING, line.kind)
+        assertEquals("Not recommended for hard bugs", line.text)
+    }
+
+    @Test
+    fun modelAdviceAndUntrustedProblemReportsKeepSeparateLines() {
+        val start = """{"type":"agent_start","agent":"writer","pick_warning":"Check the model"}"""
+        val terminal = fold(
+            start,
+            """{"type":"agent_end","leftOpen":[{"kind":"problem","title":"Missing file","untrusted":true}]}""",
+            """{"type":"agent_settled"}""",
+            start,
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.PICK_WARNING, "Check the model"),
+                BotTerminalEntry.Line(1, BotLineKind.UNTRUSTED_PROBLEM, "Missing file"),
+            ),
+            terminal.entries,
+        )
+    }
 
     @Test
     fun theFixturesEventsDecode() {

@@ -28,10 +28,14 @@ internal interface BotRunController {
     fun setForeground(foreground: Boolean)
 
     // the Harness's agents: the session pill's name and context share
+    fun runCard(agentId: String, answer: (BotRead<BotDeadlineCard>) -> Unit) = answer(BotRead.Failed(""))
+
+    fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) = answer(BotRead.Failed(""))
+
     fun harnessAgents(answer: (BotRead<List<BotHarnessAgent>>) -> Unit)
 
     // starts an agent on the model: its id
-    fun newAgent(model: String, answer: (BotRead<String>) -> Unit)
+    fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit)
 
     // the person's text as a new run, refused while the agent runs
     fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit)
@@ -114,6 +118,22 @@ internal data class BotHarnessAgent(
     // 0 where the sdk gave none
     val contextTokens: Long,
     val contextWindow: Long,
+    val task: String = "",
+    val strength: String = "",
+    val harnessSettings: Map<String, String> = emptyMap(),
+)
+
+/** None of these display names may be passed to the inference agent API. */
+internal fun String.isAttachedModel() = startsWith("harness/") || startsWith("harness:") || startsWith("attached+")
+
+internal enum class AttachedHold { REVIEW, TEAM, TEE_ONLY, REFUSED }
+
+/** Scoped to one current model and session. Choosing the displayed local model never submits the draft. */
+internal data class BotAttachedHold(
+    val model: String,
+    val agent: String?,
+    val reason: AttachedHold,
+    val local: String?,
 )
 
 /** One model as the catalog lists it. */
@@ -131,6 +151,11 @@ internal data class BotModelEntry(
     val unavailable: String,
     // the summary line of its disclosure in the signed policy, "" for none
     val disclosureLine: String,
+    val strength: String = "",
+    val measured: Boolean = false,
+    val localReady: Boolean = false,
+    val attached: Boolean = false,
+    val refusedBy: String = "",
 ) {
     fun answers(model: String): Boolean = model.isNotEmpty() && (model == name || model == alias || model in names)
 
@@ -149,15 +174,27 @@ internal data class BotModels(
     val allow: List<String>?,
     val teeOnly: Boolean,
     val entries: List<BotModelEntry>,
+    val picks: Map<String, String> = emptyMap(),
+    val recommended: String = "",
+    val teamFloor: Boolean = false,
+    val unreadable: Boolean = false,
 ) {
     fun entry(model: String): BotModelEntry? = entries.firstOrNull { it.answers(model) }
 
     // what /model offers: the usable entries the person allows, tee_only a floor of AP as the core's gate keeps it
     val choices: List<BotModelEntry>
         get() = entries.filter { entry ->
-            entry.unavailable.isEmpty() && (allow == null || allow.any(entry::allowedBy)) &&
+            !unreadable && !entry.attached && entry.unavailable.isEmpty() && (allow == null || allow.any(entry::allowedBy)) &&
                 (!teeOnly || entry.label == LABEL_AP || entry.label == LABEL_A1 || entry.label == LABEL_A2 || entry.label == LABEL_LOCAL)
         }
+
+    /** Only a local model this host has installed and recommends can be offered as an alternative. */
+    fun localOffer(): String? {
+        if (recommended.isEmpty()) return null
+        return choices.singleOrNull {
+            it.localReady && it.label == LABEL_LOCAL && it.name == recommended
+        }?.name
+    }
 
     companion object {
         const val LABEL_NONE = "none"

@@ -37,6 +37,7 @@ internal data class ProgramRow(
     // its schedule's next run, null for none; a paused schedule waits on the person
     val nextRunMillis: Long?,
     val schedulePaused: Boolean,
+    val problemCount: Int = 0,
 ) {
     // a program's name stays out of logs and crash reports
     override fun toString(): String = "ProgramRow"

@@ -75,6 +75,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.models.ModelTask
+import com.bringyour.network.ui.bot.models.title
+import com.bringyour.network.ui.bot.attached.AttachedSessions
 import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
@@ -111,8 +114,21 @@ fun BotRunScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    pickerTask: String = "chat",
+    onPickerTask: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
+    LifecycleResumeEffect(viewModel, pickerTask) {
+        viewModel.resumePicker(pickerTask)
+        onPauseOrDispose { }
+    }
+    val failure = viewModel.ui.notice as? BotRunNotice.Failed
+    LaunchedEffect(failure) {
+        if (failure?.kind == BotFailure.NEW_AGENT && failure.message.contains("Pick a model to start") && openModels != null) {
+            viewModel.actions.dismissNotice()
+            openModels()
+        }
+    }
     // T23: a plan's limit that arrived while the run was away is read when it shows again
     LifecycleResumeEffect(viewModel) {
         viewModel.limits.setVisible(true)
@@ -131,7 +147,12 @@ fun BotRunScreen(
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
             }
         },
-        openModels = openModels,
+        openModels = openModels?.let { open ->
+            {
+                onPickerTask(viewModel.ui.modelTask.ifEmpty { pickerTask })
+                open()
+            }
+        },
         openBalance = openBalance,
         openAgents = openAgents,
         openSessions = openSessions,
@@ -139,6 +160,15 @@ fun BotRunScreen(
         openPrograms = openPrograms,
         limits = viewModel.limits.ui,
         limitActions = planLimitActions(viewModel.limits),
+        sessions = {
+            val ui = viewModel.ui
+            if (ui.ready) {
+                AttachedSessions(
+                    ui.canonicalModel, ui.deadline, ui.deadlinePending, ui.deadlineError,
+                    viewModel.actions::deadline,
+                )
+            }
+        },
     )
 }
 
@@ -159,6 +189,7 @@ internal fun BotRunContent(
     // T23's cards, a plan's limit each, where given
     limits: PlanLimitUi = PlanLimitUi(),
     limitActions: PlanLimitActions? = null,
+    sessions: @Composable () -> Unit = {},
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -166,7 +197,12 @@ internal fun BotRunContent(
     val follow = remember { mutableStateOf(true) }
     val plan = ui.plan
     if (plan != null) {
-        BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
+        Column(Modifier.fillMaxSize().background(PageBackground)) {
+            if (plan.target == null && ui.deadline != null && ui.deadline.pair == ui.planOpens) {
+                BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+            }
+            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
+        }
         return
     }
     Column(modifier = Modifier.fillMaxSize().background(PageBackground).imePadding()) {
@@ -174,6 +210,9 @@ internal fun BotRunContent(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
+        BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+        sessions()
+        ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -217,6 +256,22 @@ internal fun BotRunContent(
             )
         }
         BotNoticeLine(ui.notice, actions)
+        ui.attachedHold?.let { shown ->
+            val reasonResId = when (shown.reason) {
+                AttachedHold.REVIEW -> R.string.attached_title
+                AttachedHold.TEAM -> R.string.models_team_tee_floor
+                AttachedHold.TEE_ONLY -> R.string.models_tee_only_active
+                AttachedHold.REFUSED -> R.string.models_not_allowed
+            }
+            Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp)) {
+                Text(stringResource(reasonResId), color = TextOnBackground)
+                shown.local?.let { name ->
+                    TextButton(enabled = ui.ready && !ui.sending, onClick = { actions.chooseLocal(shown) }) {
+                        Text("${stringResource(R.string.bot_run_this_device)} · ${botSanitize(name)}")
+                    }
+                }
+            }
+        }
         BotQueueLines(ui.terminal)
         BotSlashRow(enabled = ui.ready && !ui.sending, actions = actions)
         BotComposer(ui, draft, actions)
@@ -257,10 +312,12 @@ private fun BotPills(
                 Text(stringResource(id = R.string.bot_run_this_device), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
             val model = ui.model
+            val task = ModelTask.entries.firstOrNull { it.id == ui.modelTask }
+            val suffix = if (task == null) "" else " · " + task.title()
             if (model == null && openModels != null) {
                 // no model yet: the pill still opens Models (T4)
                 BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
-                    Text(stringResource(id = R.string.models_title), style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
+                    Text(stringResource(id = R.string.models_title) + suffix, style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
                 }
             }
             if (model != null) {
@@ -271,7 +328,7 @@ private fun BotPills(
                         else -> Unit
                     }
                 }) {
-                    Text(model.name, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
+                    Text(model.name + suffix, style = MaterialTheme.typography.labelMedium, color = TextOnBackground, maxLines = 1)
                 }
             }
             val agentCount = ui.agents
@@ -576,21 +633,23 @@ private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
             )
         }
         if (running) {
-            TextButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::queue) {
+            TextButton(enabled = ui.ready && !ui.sending && ui.attachedHold == null && draft.isNotBlank(), onClick = actions::queue) {
                 Text(stringResource(id = R.string.bot_run_queue), color = TextMuted)
             }
             IconButton(onClick = actions::abort) {
                 Icon(Icons.Filled.Stop, contentDescription = stringResource(id = R.string.bot_run_stop), tint = Red)
             }
         }
-        IconButton(enabled = ui.ready && !ui.sending && draft.isNotBlank(), onClick = actions::send) {
+        val canSend = ui.ready && !ui.sending && draft.isNotBlank() &&
+            (ui.attachedHold == null || botSlash(draft.trim()) != null)
+        IconButton(enabled = canSend, onClick = actions::send) {
             if (ui.sending) {
                 CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = TextMuted)
             } else {
                 Icon(
                     Icons.Filled.ArrowUpward,
                     contentDescription = stringResource(id = if (running) R.string.bot_run_steer else R.string.send),
-                    tint = if (draft.isNotBlank() && ui.ready) BlueMedium else TextFaint,
+                    tint = if (canSend) BlueMedium else TextFaint,
                 )
             }
         }
@@ -689,6 +748,65 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
     }
 }
 
+/** The SDK supplies the running session’s own strength separately from the current catalog. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun BotHarnessStrength(
+    strength: String,
+    measured: Boolean? = null,
+    settings: Map<String, String> = emptyMap(),
+) {
+    val strengthResId = when (strength) {
+        "strong" -> R.string.bot_harness_strong
+        "weak" -> R.string.bot_harness_weak
+        else -> return
+    }
+    val status = when (measured) {
+        true -> stringResource(id = R.string.bot_harness_measured)
+        false -> stringResource(id = R.string.bot_harness_unmeasured)
+        null -> null
+    }
+    Column {
+        Text(
+            listOfNotNull(stringResource(id = strengthResId), status).joinToString(" · "),
+            style = MaterialTheme.typography.labelMedium,
+            color = TextOnBackground,
+        )
+        Text(stringResource(id = R.string.bot_harness_strength_explanation), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        if (settings.isNotEmpty()) {
+            var open by remember(settings) { mutableStateOf(false) }
+            TextButton(onClick = { open = true }) {
+                Text(stringResource(id = R.string.settings))
+            }
+            if (open) {
+                FoldSafeModalBottomSheet(onDismissRequest = { open = false }, containerColor = SheetBackground) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(stringResource(id = strengthResId), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
+                        settings["measured_on"]?.let {
+                            Text(stringResource(id = R.string.bot_harness_measured) + " · " + it, color = TextMuted)
+                        }
+                        for ((key, value) in settings) {
+                            if (key == "measured_on") continue
+                            val shown = when (value) {
+                                "true" -> stringResource(id = R.string.on)
+                                "false" -> stringResource(id = R.string.off)
+                                else -> value
+                            }
+                            Text("$key = $shown", color = TextOnBackground)
+                        }
+                        TextButton(onClick = { open = false }) {
+                            Text(stringResource(id = R.string.close))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
     Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
@@ -715,6 +833,7 @@ private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
                     style = MaterialTheme.typography.labelSmall,
                     color = TextMuted,
                 )
+                BotHarnessStrength(entry.strength, entry.measured)
                 if (entry.disclosureLine.isNotEmpty()) {
                     Text(entry.disclosureLine, style = MaterialTheme.typography.labelSmall, color = TextFaint)
                 }

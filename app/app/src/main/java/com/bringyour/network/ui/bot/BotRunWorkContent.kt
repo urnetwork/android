@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -122,7 +123,11 @@ internal fun BotRunWorkStrip(
         }
         activity?.needsYou?.takeIf { 0 < it }?.let { count ->
             Text(
-                labels.needsYou(count),
+                if (activity.displayBusy == BotWorkBusy.Working) {
+                    stringResource(R.string.bot_wait_waiting_on_you, count)
+                } else {
+                    labels.needsYou(count)
+                },
                 modifier = Modifier
                     .clip(RoundedCornerShape(layout.cardRadius))
                     .background(Amber.copy(alpha = 0.16f))

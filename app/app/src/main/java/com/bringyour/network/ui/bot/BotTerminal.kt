@@ -81,6 +81,9 @@ internal enum class BotToolState { RUNNING, DONE, FAILED }
 
 /** A line of its own in the terminal. */
 internal enum class BotLineKind {
+    // Advisory from the chosen worker's capability check, visible once in this run.
+    PICK_WARNING,
+
     // the context is being compacted
     COMPACTING,
 
@@ -92,6 +95,13 @@ internal enum class BotLineKind {
 
     // the person stopped the run
     ABORTED,
+
+    // A problem from the run's structured result. Its title remains data.
+    PROBLEM,
+    UNTRUSTED_PROBLEM,
+
+    // A measured wait on the result. The target is untrusted text.
+    WAITED,
 
     // text: the error the run ended on
     FAILED,
@@ -129,6 +139,7 @@ internal data class BotTerminal(
     val trimmed: Long = 0,
     // the last plan report of the agent's run, the next plan card's baseline; null before its first
     val work: BotWorkCursor? = null,
+    val pickWarningShown: Boolean = false,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -140,7 +151,27 @@ internal data class BotTerminal(
 
     /** The terminal after [event]. */
     fun apply(event: BotEvent, settings: BotRunSettings): BotTerminal = when (event) {
-        is BotEvent.AgentStart -> copy(running = true)
+        is BotEvent.AgentStart -> if (pickWarningShown || event.pickWarning.isBlank()) {
+            copy(running = true)
+        } else {
+            copy(running = true, pickWarningShown = true).add(settings) {
+                BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
+            }
+        }
+        is BotEvent.Problems -> event.issues.fold(finishWriting()) { terminal, problem ->
+            val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
+            terminal.add(settings) {
+                BotTerminalEntry.Line(it, kind, botKeepEnd(problem.title, settings.blockMaxCharCount))
+            }
+        }.let { reported ->
+            event.longWaits.fold(reported) { terminal, wait ->
+                terminal.add(settings) {
+                    BotTerminalEntry.Line(
+                        it, BotLineKind.WAITED, botKeepEnd(wait.target, settings.blockMaxCharCount), wait.durationMs,
+                    )
+                }
+            }
+        }
         is BotEvent.Settled -> {
             var next = finishWriting().copy(running = false, steering = listOf(), followUp = listOf())
             if (event.aborted) {
@@ -265,6 +296,7 @@ internal data class BotTerminal(
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
         is BotEvent.WorkUpdate -> changePlan(event, settings)
+        is BotEvent.CardChanged -> this
     }
 
     // a card for a report that follows the last one seen of the same run, the run's first report among them;

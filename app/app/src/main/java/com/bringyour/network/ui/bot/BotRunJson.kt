@@ -17,6 +17,32 @@ import kotlinx.serialization.json.put
  */
 internal object BotRunJson {
 
+    // Only show known settings with the signed policy's values. Skip unknown fields from newer agents.
+    private val switches = setOf(
+        "step_checks", "fresh_retries", "parse_gates", "command_syntax", "fresh_sessions", "refuse_later",
+        "step_reviews", "typed_tools", "summary_reminders", "plan_reminders", "batch_reminders",
+        "deadline_reminders", "require_intent", "require_asks", "require_passes", "taught_prompt",
+        "guards", "teacher_pack", "tuned_prompt", "memory", "phase_steers",
+    )
+
+    private fun measuredSettings(settings: JsonObject?): Map<String, String> {
+        val rows = sortedMapOf<String, String>()
+        for ((key, raw) in settings.orEmpty()) {
+            val field = raw as? JsonPrimitive ?: continue
+            val value = field.content
+            val accepted = when (key) {
+                "measured_on" -> field.isString && Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}").matches(value)
+                "effort" -> field.isString && value in setOf("off", "minimal", "low", "medium", "high", "xhigh", "max")
+                "question_cap", "cost_stop_nano_usd", "no_progress_turns" ->
+                    !field.isString && (value.toULongOrNull() ?: 0uL) > 0uL
+                in switches -> !field.isString && (value == "true" || value == "false")
+                else -> false
+            }
+            if (accepted) rows[key] = value
+        }
+        return rows
+    }
+
     /** The Harness's Agents(). */
     fun harnessAgents(json: String): List<BotHarnessAgent> =
         SidecarJson.decodeFromString<List<HarnessAgentJson>>(json).map {
@@ -24,8 +50,11 @@ internal object BotRunJson {
                 agent = it.agent,
                 name = botSanitize(it.name),
                 model = it.model,
+                strength = it.harness,
+                harnessSettings = measuredSettings(it.harnessSettings),
                 run = it.run,
                 running = it.running,
+                task = it.task,
                 tainted = it.tainted,
                 contextTokens = it.contextTokens.coerceAtLeast(0),
                 contextWindow = it.contextWindow.coerceAtLeast(0),
@@ -38,8 +67,13 @@ internal object BotRunJson {
         val catalog = SidecarJson.decodeFromString<ModelsCatalogJson>(catalogJson)
         return BotModels(
             defaultModel = settings.default,
+            picks = settings.picks,
             allow = settings.allow,
             teeOnly = settings.teeOnly,
+            recommended = catalog.recommended,
+            teamFloor = settings.readRule == "floor",
+            unreadable = settings.unreadable || settings.readRule !in listOf("", "floor", "tee_only") ||
+                (settings.readRule == "tee_only" && !settings.teeOnly),
             entries = catalog.entries.map {
                 BotModelEntry(
                     name = it.name,
@@ -48,9 +82,14 @@ internal object BotRunJson {
                     provider = it.provider,
                     label = it.label,
                     efforts = it.efforts,
+                    strength = it.harness,
+                    measured = it.measured,
                     contextWindow = it.contextWindow,
                     unavailable = botSanitize(it.unavailable),
                     disclosureLine = botSanitize(it.disclosureLine),
+                    localReady = it.kind == "local" && it.signed && it.local?.state == "whole",
+                    attached = it.kind == "attached" || it.name.isAttachedModel() || it.provider.startsWith("harness:"),
+                    refusedBy = it.refusedBy,
                 )
             },
         )
@@ -86,7 +125,8 @@ internal object BotRunJson {
         }
 
     /** NewAgent's spec: a name the Harness's config gives, on the model ("" takes the config's default). */
-    fun agentSpec(model: String): String = buildJsonObject {
+    fun agentSpec(model: String, task: String = ""): String = buildJsonObject {
+        if (task.isNotEmpty()) put("task", task)
         if (model.isNotEmpty()) {
             put("model", model)
         }
@@ -115,8 +155,11 @@ internal object BotRunJson {
         val agent: String,
         val name: String = "",
         val model: String = "",
+        val harness: String = "",
+        @SerialName("harness_settings") val harnessSettings: JsonObject? = null,
         val run: String = "",
         val running: Boolean = false,
+        val task: String = "",
         val tainted: Boolean = false,
         @SerialName("context_tokens") val contextTokens: Long = 0,
         @SerialName("context_window") val contextWindow: Long = 0,
@@ -125,22 +168,34 @@ internal object BotRunJson {
     @Serializable
     private data class ModelsSettingsJson(
         val default: String = "",
+        val picks: Map<String, String> = emptyMap(),
         // null for every model, [] for none
         val allow: List<String>? = null,
         @SerialName("tee_only") val teeOnly: Boolean = false,
+        @SerialName("mcp_read_rule") val readRule: String = "",
+        val unreadable: Boolean = false,
     )
 
     @Serializable
-    private data class ModelsCatalogJson(val entries: List<ModelEntryJson> = listOf())
+    private data class ModelsCatalogJson(val entries: List<ModelEntryJson> = listOf(), val recommended: String = "")
+
+    @Serializable
+    private data class LocalFileJson(val state: String = "")
 
     @Serializable
     private data class ModelEntryJson(
         val name: String,
+        val kind: String = "",
+        val signed: Boolean = false,
+        val local: LocalFileJson? = null,
+        @SerialName("refused_by") val refusedBy: String = "",
         val names: List<String> = listOf(),
         val alias: String = "",
         val provider: String = "",
         val label: String = "",
         val efforts: List<String> = listOf(),
+        val harness: String = "",
+        val measured: Boolean = false,
         @SerialName("context_window") val contextWindow: Long = 0,
         val unavailable: String = "",
         @SerialName("disclosure_line") val disclosureLine: String = "",

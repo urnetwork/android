@@ -30,7 +30,13 @@ internal sealed interface BotRunBody {
 internal data class BotModelPill(val name: String, val assurance: BotAssurance)
 
 /** The session pill: the session's name and how much of the model's window its context holds. */
-internal data class BotSessionPill(val name: String, val percent: Int?, val warn: Boolean)
+internal data class BotSessionPill(
+    val name: String,
+    val percent: Int?,
+    val warn: Boolean,
+    val strength: String = "",
+    val harnessSettings: Map<String, String> = emptyMap(),
+)
 
 /** A sheet over the run. */
 internal sealed interface BotRunSheet {
@@ -119,6 +125,12 @@ internal data class BotRunUi(
     val planOpens: BotWorkPair? = null,
     // the session's agent, which the sessions (T9) mark current, null with no session
     val sessionAgent: String? = null,
+    val modelTask: String = "",
+    val canonicalModel: String = "",
+    val attachedHold: BotAttachedHold? = null,
+    val deadline: BotDeadlineCard? = null,
+    val deadlinePending: Boolean = false,
+    val deadlineError: String? = null,
 )
 
 /**
@@ -149,7 +161,9 @@ internal class BotRunScreenModel<S : Any>(
     private val decode: (String) -> BotEvent?,
     private val post: (() -> Unit) -> Unit,
     private val settings: BotRunSettings,
+    private val firstPass: () -> Unit = {},
 ) {
+    private val deliveredNotices = mutableSetOf<BotWorkPair>()
     var ui by mutableStateOf(BotRunUi())
         private set
 
@@ -174,6 +188,8 @@ internal class BotRunScreenModel<S : Any>(
     private val readAgain = mutableSetOf<Read>()
 
     private var models: BotModels? = null
+    private var pendingLocal: BotAttachedHold? = null
+    private var modelsCurrent = false
     private var agentCount: BotAgentCount? = null
     private var balance: BotBalance? = null
     private var harnessAgents: List<BotHarnessAgent> = listOf()
@@ -184,12 +200,24 @@ internal class BotRunScreenModel<S : Any>(
     private var session: String? = null
     // the model /model chose for the next session, "" for the default
     private var nextModel = ""
+    private var pickerTask = "chat"
+
+    /** A model named with /model still takes precedence. The SDK resolves all implicit choices. */
+    fun resumePicker(task: String) {
+        pickerTask = com.bringyour.network.ui.bot.models.ModelTask.entries.firstOrNull { it.id == task }?.id ?: "chat"
+        if (controller != null) read(Read.MODELS)
+        render()
+    }
     // each agent's terminal, the oldest first
     private val terminals = LinkedHashMap<String, BotTerminal>()
     // what shows with no session: empty, or the session that ended
     private var idleTerminal = BotTerminal()
 
     private var sending = false
+    private var deadlineCard: BotDeadlineCard? = null
+    private var deadlineRequest = 0L
+    private var deadlinePending = false
+    private var deadlineError: String? = null
     private var sheet: BotRunSheet? = null
     private var notice: BotRunNotice? = null
     private var deciding = setOf<String>()
@@ -215,6 +243,7 @@ internal class BotRunScreenModel<S : Any>(
 
     /** The open Sidecar, or null while none is. */
     fun setSidecar(next: S?) {
+        if (sidecar !== next) deliveredNotices.clear()
         sidecar = next
         reconcile()
     }
@@ -277,6 +306,7 @@ internal class BotRunScreenModel<S : Any>(
     fun command(slash: BotSlash) {
         when (slash) {
             BotSlash.New -> {
+                forgetDeadline()
                 session = null
                 idleTerminal = BotTerminal()
                 notice = null
@@ -318,6 +348,7 @@ internal class BotRunScreenModel<S : Any>(
             return
         }
         if (session != agentId) {
+            forgetDeadline()
             session = agentId
             nextModel = ""
             terminals.getOrPut(agentId) { BotTerminal() }
@@ -327,6 +358,7 @@ internal class BotRunScreenModel<S : Any>(
             notice = null
         }
         read(Read.AGENTS)
+        refreshDeadline()
         render()
     }
 
@@ -363,11 +395,20 @@ internal class BotRunScreenModel<S : Any>(
         }
     }
 
+    /** Re-read this device's model files and effective policy before honoring an explicit local choice. */
+    fun chooseLocal(shown: BotAttachedHold) {
+        if (ui.attachedHold !== shown || shown.local == null || !ui.ready || ui.sending ||
+            controller == null || Read.MODELS in reading || pendingLocal != null
+        ) return
+        pendingLocal = shown
+        read(Read.MODELS)
+    }
+
     /** A model chosen on the /model sheet, or named after /model. */
     fun chooseModel(name: String) {
         val known = models
         val entry = known?.entry(name)
-        if (known != null && entry == null) {
+        if (name.isAttachedModel() || entry?.attached == true || (known != null && entry == null)) {
             notice = BotRunNotice.UnknownModel(name)
             render()
             return
@@ -561,13 +602,15 @@ internal class BotRunScreenModel<S : Any>(
             command(slash)
             return
         }
+        // A harness session needs its own task review. Never fall through to an ordinary model or a queued turn.
+        if (attachedHold(currentModel()) != null) return
         val agent = session
         notice = null
         sending = true
         render()
         val asked = generation
         if (agent == null) {
-            opened.newAgent(nextModel.ifEmpty { models?.defaultModel.orEmpty() }) { answer ->
+            opened.newAgent(nextModel, pickerTask) { answer ->
                 post {
                     if (asked == generation) {
                         when (answer) {
@@ -692,7 +735,10 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     private fun closeController() {
+        pendingLocal = null
+        modelsCurrent = false
         val opened = controller ?: return
+        forgetDeadline()
         controller = null
         openSidecar = null
         generation += 1
@@ -720,6 +766,8 @@ internal class BotRunScreenModel<S : Any>(
     // another person's sidecar, or none: nothing of the last one stays
     private fun forget(nextOwner: String) {
         owner = nextOwner
+        pickerTask = "chat"
+        forgetDeadline()
         session = null
         nextModel = ""
         terminals.clear()
@@ -736,8 +784,88 @@ internal class BotRunScreenModel<S : Any>(
         releaseWork()
     }
 
+    private fun forgetDeadline() {
+        deadlineRequest++
+        deadlineCard = null
+        deadlinePending = false
+        deadlineError = null
+    }
+
+    private fun refreshDeadline() {
+        val opened = controller ?: return
+        val agent = session ?: return
+        val displayed = workPair ?: return
+        if (displayed.agent != agent || closed || deadlinePending || harness != Harness.Open) return
+        val request = ++deadlineRequest
+        val epoch = generation
+        opened.runCard(agent) { answer ->
+            post {
+                if (epoch == generation && request == deadlineRequest && agent == session && controller === opened) {
+                    val card = (answer as? BotRead.Ok)?.value
+                    deadlineCard = card?.takeIf { it.pair == displayed && displayed == workPair }
+                    render()
+                }
+            }
+        }
+    }
+
+    /** A double tap, a late callback or a different session cannot repeat a change. */
+    fun deadline(action: BotDeadlineAction) {
+        val opened = controller ?: return
+        val current = deadlineCard ?: return
+        if (closed || deadlinePending || harness != Harness.Open || session != action.pair.agent ||
+            workPair != action.pair || current.pair != action.pair || current.revision != action.revision) return
+        if (action.choice == BotDeadlineAction.Choice.MOVE) {
+            val move = action.move ?: return
+            if (move.workRevision != current.workRevision) return
+            val permitted = if (move.restore) {
+                current.move(move.step) == action
+            } else {
+                current.movable.indices.any { current.move(move.step, it) == action }
+            }
+            if (!permitted) return
+        }
+        deadlinePending = true
+        deadlineError = null
+        val epoch = generation
+        val request = ++deadlineRequest
+        render()
+        opened.changeDeadline(action) { result ->
+            post {
+                if (epoch == generation && request == deadlineRequest && controller === opened && session == action.pair.agent) {
+                    deadlinePending = false
+                    deadlineCard = null
+                    deadlineError = (result as? BotRead.Failed)?.message
+                    refreshDeadline()
+                    render()
+                }
+            }
+        }
+    }
+
+    /** An event is a hint only. Confirm permission and the exact delivery on this account. */
+    private fun confirmFirstPass(event: BotEvent.CardChanged) {
+        val opened = controller ?: return
+        val pair = BotWorkPair(event.agent, event.firstPassRun)
+        if (!pair.valid() || closed || harness != Harness.Open || pair in deliveredNotices) return
+        val epoch = generation
+        opened.runCard(pair.agent) { answer ->
+            post {
+                if (!closed && generation == epoch && controller === opened && harness == Harness.Open &&
+                    (answer as? BotRead.Ok)?.value?.canNotify(pair) == true && deliveredNotices.add(pair)) {
+                    firstPass()
+                }
+            }
+        }
+    }
+
     private fun onEvent(event: BotEvent) {
+        if (event is BotEvent.CardChanged && event.firstPassRun.isNotEmpty()) confirmFirstPass(event)
         val agent = event.agent.ifEmpty { session ?: return }
+        if (agent == session && (event is BotEvent.CardChanged || event is BotEvent.AgentStart ||
+                event is BotEvent.WorkUpdate || event is BotEvent.Settled)) {
+            refreshDeadline()
+        }
         terminals[agent] = terminalOf(agent).apply(event, settings)
         boundTerminals()
         when (event) {
@@ -785,7 +913,24 @@ internal class BotRunScreenModel<S : Any>(
     private fun currentModel(): String {
         val agent = session
         return harnessAgents.firstOrNull { it.agent == agent }?.model?.takeIf { agent != null }
-            ?: nextModel.ifEmpty { models?.defaultModel.orEmpty() }
+            ?: nextModel.ifEmpty {
+                models?.picks?.get(pickerTask)?.let { if (it.isAttachedModel()) it else it.substringBefore('+') }
+                    ?: models?.defaultModel.orEmpty()
+            }
+    }
+
+    private fun attachedHold(modelName: String): BotAttachedHold? {
+        val current = models
+        val entry = current?.entry(modelName)
+        if (!modelName.isAttachedModel() && entry?.attached != true) return null
+        val reason = when {
+            current == null || !modelsCurrent || current.unreadable -> AttachedHold.REFUSED
+            current.teamFloor || entry?.refusedBy == "floor" -> AttachedHold.TEAM
+            current.teeOnly || entry?.refusedBy == "tee_only" -> AttachedHold.TEE_ONLY
+            entry == null || entry.unavailable.isNotEmpty() -> AttachedHold.REFUSED
+            else -> AttachedHold.REVIEW
+        }
+        return BotAttachedHold(modelName, session, reason, current?.takeIf { modelsCurrent }?.localOffer())
     }
 
     // one read of each kind at a time; a change while one is under way reads again after it
@@ -823,10 +968,16 @@ internal class BotRunScreenModel<S : Any>(
             }
             Read.MODELS -> opened.models { answer ->
                 done {
+                    val reviewed = pendingLocal
+                    pendingLocal = null
+                    modelsCurrent = answer is BotRead.Ok && Read.MODELS !in readAgain
                     if (answer is BotRead.Ok) {
                         models = answer.value
                         (sheet as? BotRunSheet.Models)?.let { shown ->
                             sheet = shown.copy(choices = answer.value.choices)
+                        }
+                        if (modelsCurrent && reviewed?.local != null && reviewed == attachedHold(currentModel()) && !sending) {
+                            chooseModel(reviewed.local)
                         }
                     }
                 }
@@ -861,8 +1012,11 @@ internal class BotRunScreenModel<S : Any>(
         if (pair == workPair && !(again && workUnread)) {
             return
         }
+        val changed = workPair != pair
+        if (changed) forgetDeadline()
         releaseWork()
         workPair = pair
+        if (changed) refreshDeadline()
         val opened = controller ?: return
         pair ?: return
         val asked = generation
@@ -939,6 +1093,8 @@ internal class BotRunScreenModel<S : Any>(
                     name = it.name,
                     percent = percent,
                     warn = percent != null && settings.contextWarnPercent <= percent,
+                    strength = it.strength,
+                    harnessSettings = it.harnessSettings,
                 )
             },
             terminal = terminal,
@@ -954,6 +1110,12 @@ internal class BotRunScreenModel<S : Any>(
             plan = plan?.view,
             planOpens = workSource?.pair,
             sessionAgent = agent,
+            modelTask = if (row == null) pickerTask else row.task.ifEmpty { "chat" },
+            canonicalModel = modelName,
+            attachedHold = attachedHold(modelName),
+            deadline = deadlineCard?.takeIf { it.pair.agent == agent && it.pair == workPair },
+            deadlinePending = deadlinePending,
+            deadlineError = deadlineError?.takeIf { agent != null },
         )
     }
 

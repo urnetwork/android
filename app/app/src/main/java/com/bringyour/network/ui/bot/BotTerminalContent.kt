@@ -479,12 +479,17 @@ private fun BotRequestInput(request: BotUiRequest, answering: Boolean, actions: 
 }
 
 @Composable
-private fun BotLineRow(entry: BotTerminalEntry.Line) {
+internal fun BotLineRow(entry: BotTerminalEntry.Line) {
     val text = when (entry.kind) {
         BotLineKind.COMPACTING -> stringResource(id = R.string.bot_run_compacting)
         BotLineKind.COMPACTED -> stringResource(id = R.string.bot_run_compacted, entry.first, entry.second)
         BotLineKind.COMPACT_FAILED -> stringResource(id = R.string.bot_run_compact_failed) + "\n" + entry.text
+        BotLineKind.PROBLEM -> stringResource(id = R.string.bot_run_problem_reported) + "\n" + entry.text
+        BotLineKind.UNTRUSTED_PROBLEM -> stringResource(id = R.string.bot_run_problem_reported) + " · " +
+            stringResource(id = R.string.bot_run_untrusted_text) + "\n" + entry.text
+        BotLineKind.WAITED -> stringResource(R.string.bot_wait_waited, botWaitDuration(entry.first), entry.text)
         BotLineKind.ABORTED -> stringResource(id = R.string.bot_run_stopped)
+        BotLineKind.PICK_WARNING -> entry.text
         BotLineKind.FAILED -> stringResource(id = R.string.bot_run_run_failed) + "\n" + entry.text
         BotLineKind.RETRYING -> stringResource(id = R.string.bot_run_retrying, entry.first, entry.second)
         BotLineKind.SPAWNED -> stringResource(id = R.string.bot_run_spawned, entry.text)

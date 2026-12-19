@@ -29,7 +29,18 @@ internal sealed interface BotEvent {
     // the agent it is of, "" for none
     val agent: String
 
-    data class AgentStart(override val agent: String) : BotEvent
+    data class AgentStart(override val agent: String, val pickWarning: String = "") : BotEvent
+
+    // A refresh hint only. All data comes from the current local owner.
+    data class CardChanged(override val agent: String, val firstPassRun: String = "") : BotEvent
+
+    data class Problem(val title: String, val untrusted: Boolean)
+
+    data class Problems(
+        override val agent: String,
+        val issues: List<Problem>,
+        val longWaits: List<BotLongWait> = emptyList(),
+    ) : BotEvent
 
     // the run settled: stopped, aborted, or failed with the message
     data class Settled(
@@ -209,7 +220,21 @@ internal object BotEvents {
         val event = runCatching { SidecarJson.parseToJsonElement(json) }.getOrNull() as? JsonObject ?: return null
         val agent = event.text("agent")
         return when (event.text("type")) {
-            "agent_start" -> BotEvent.AgentStart(agent)
+            "agent_start" -> BotEvent.AgentStart(agent, event.text("pick_warning"))
+            "agent_end" -> {
+                val issues = (event["leftOpen"] as? JsonArray).orEmpty().mapNotNull { item ->
+                    val thread = item as? JsonObject ?: return@mapNotNull null
+                    if (thread.text("kind") != "problem") return@mapNotNull null
+                    val title = thread.text("title").trim()
+                    if (title.isEmpty()) return@mapNotNull null
+                    BotEvent.Problem(title, thread.flag("untrusted"))
+                }
+                val waits = (event["longWaits"] as? JsonArray).orEmpty().mapNotNull { item ->
+                    val wait = item as? JsonObject ?: return@mapNotNull null
+                    botLongWait(wait.text("on"), wait.text("call"), wait.number("duration_ms"))
+                }
+                if (issues.isEmpty() && waits.isEmpty()) null else BotEvent.Problems(agent, issues, waits)
+            }
             "agent_settled" -> BotEvent.Settled(
                 agent = agent,
                 aborted = event.flag("aborted"),
@@ -242,8 +267,9 @@ internal object BotEvents {
             "tool_execution_start" -> BotEvent.ToolStart(
                 agent = agent,
                 callId = event.text("toolCallId"),
-                toolName = event.text("toolName"),
-                args = event.obj("args")?.let(::flatArgs) ?: mapOf(),
+                toolName = event.cardTool(),
+                // A command can carry the entire contents of a write. Never repeat that line on its card.
+                args = if (event.text("toolName") == "ur") emptyMap() else event.obj("args")?.let(::flatArgs).orEmpty(),
             )
             "tool_execution_update" -> BotEvent.ToolUpdate(
                 agent = agent,
@@ -256,7 +282,7 @@ internal object BotEvents {
                 BotEvent.ToolEnd(
                     agent = agent,
                     callId = event.text("toolCallId"),
-                    toolName = event.text("toolName"),
+                    toolName = event.cardTool(),
                     output = result?.let { contentText(it["content"], "text") }.orEmpty(),
                     isError = event.flag("isError"),
                     durationMs = event.number("durationMs") ?: -1,
@@ -318,6 +344,9 @@ internal object BotEvents {
             )
             "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
             "work_update" -> workUpdate(agent, event)
+            "first_pass" -> if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent, event.text("run"))
+            "deadline", "later_step", "plan_cut", "skeleton", "hosts" ->
+                if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent)
             else -> null
         }
     }
@@ -364,6 +393,12 @@ internal object BotEvents {
     }
 
     // a tool call's arguments, the scalar ones, as the summary line reads them
+    // Only the Harness knows which handler admitted the command.
+    private fun JsonObject.cardTool(): String {
+        val name = text("toolName")
+        return if (name == "ur") text("commandTool").ifBlank { name } else name
+    }
+
     private fun flatArgs(args: JsonObject): Map<String, String> = args.entries.mapNotNull { (name, value) ->
         val primitive = value as? JsonPrimitive ?: return@mapNotNull null
         if (primitive is JsonNull) null else name to botSanitize(primitive.content)
@@ -404,4 +439,15 @@ internal object BotEvents {
     }
 
     private fun JsonObject.obj(name: String): JsonObject? = this[name] as? JsonObject
+}
+
+/** A final result names waits that lasted at least two minutes. */
+internal data class BotLongWait(val target: String, val durationMs: Long)
+
+/** Ignore an incomplete or short wait, including one from a malformed older result. */
+internal fun botLongWait(on: String, call: String, durationMs: Long?): BotLongWait? {
+    val name = botSanitize(on).trim()
+    if (name.isEmpty() || durationMs == null || durationMs < 120_000L) return null
+    val id = botSanitize(call).trim()
+    return BotLongWait(if (id.isEmpty()) name else "$name · $id", durationMs)
 }
