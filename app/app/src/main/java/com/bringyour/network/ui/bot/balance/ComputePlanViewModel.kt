@@ -233,7 +233,14 @@ internal class ComputePlanViewModel @Inject constructor(
                 verify()
                 val machines = readComputeMachines { device.enclaves().machines() }
                 verify()
-                catalog.copy(prices = catalog.prices.copy(machines = machines))
+                val shapes = if (sheet == "enclave") listOfNotNull(room) else
+                    (catalog.prices.enclaves.orEmpty().map { it.shape } + catalog.prices.summary.orEmpty().map { it.shape })
+                        .distinct().filter { it.isNotBlank() }
+                val connected = shapes.flatMap { shape ->
+                    connectedEnclavePrices(device, sheet == "enclave", shape, verify)
+                }
+                verify()
+                catalog.copy(prices = catalog.prices.copy(machines = machines, connected = connected))
             } else catalog
             val current = if (cards.any { it.running }) {
                 verify()

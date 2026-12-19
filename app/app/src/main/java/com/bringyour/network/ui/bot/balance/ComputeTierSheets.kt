@@ -54,6 +54,7 @@ import java.util.Date
 import java.util.Locale
 
 /** Descendants can request a sheet only inside the enrolled shell. */
+private val LocalCloudSetup = staticCompositionLocalOf<((Boolean) -> Unit)?> { null }
 private val LocalStore = staticCompositionLocalOf<ComputePlanStore?> { null }
 private val LocalProWindows = staticCompositionLocalOf<List<ProWindow>> { emptyList() }
 internal val LocalComputePlans = staticCompositionLocalOf<ComputePlanViewModel?> { null }
@@ -64,6 +65,7 @@ internal fun ComputePlanHost(
     enabled: Boolean,
     balance: SubscriptionBalanceViewModel,
     switchTab: (Boolean) -> Unit,
+    openCloud: (Boolean) -> Unit,
     content: @Composable () -> Unit,
 ) {
     val plans = if (enabled) hiltViewModel<ComputePlanViewModel>() else null
@@ -93,7 +95,13 @@ internal fun ComputePlanHost(
     }
     if (ui.prompt != null) {
         ModalBottomSheet(onDismissRequest = plans::dismiss) {
-            CompositionLocalProvider(LocalStore provides store, LocalProWindows provides pro.orEmpty()) {
+            val setup: (Boolean) -> Unit = { indexer ->
+                if (!ui.busy) {
+                    plans.dismiss()
+                    openCloud(indexer)
+                }
+            }
+            CompositionLocalProvider(LocalStore provides store, LocalProWindows provides pro.orEmpty(), LocalCloudSetup provides setup) {
                 ComputeTierSheet(ui, plans, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
             }
         }
@@ -423,8 +431,9 @@ internal fun ComputeRequestInbox() {
 /** Restarts retain saved terms. The SDK chooses a new indexer's room from the verified mailbox count. */
 @Composable
 private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer: Boolean, actions: ComputePlanActions) {
-    val shapes = if (indexer) listOfNotNull(ui.indexerShape) else plans.prices.enclaves.orEmpty().map { it.shape }
-        .distinct().filter { plans.prices.offeredMachines(it).isNotEmpty() }
+    val shapes = if (indexer) listOfNotNull(ui.indexerShape) else
+        (plans.prices.enclaves.orEmpty().map { it.shape } + plans.prices.connected.map { it.shape })
+            .distinct().filter { plans.prices.comparison(it, null).isNotEmpty() }
     val stopped = ui.cards.filter { it.restartable }
     var selected by remember(indexer, ui.cards) { mutableStateOf(if (indexer) stopped.firstOrNull() else null) }
     val card = selected
@@ -444,7 +453,15 @@ private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer
             }
         }
     }
-    if (indexer && shapes.isEmpty() && stopped.isEmpty()) return
+    LocalCloudSetup.current?.let { setup ->
+        OutlinedButton(onClick = { setup(indexer) }, enabled = !ui.busy) {
+            Text(stringResource(R.string.cloud_setup_entry))
+        }
+    }
+    if (indexer && shapes.isEmpty() && stopped.isEmpty()) {
+        Text(stringResource(R.string.compute_cloud_price_unavailable))
+        return
+    }
     if (stopped.isNotEmpty()) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (shapes.isNotEmpty()) {
@@ -491,26 +508,44 @@ internal fun ComputeEnclaveQuote(
     enabled: Boolean,
     onStart: (ComputeSeller, Boolean) -> Unit,
 ) {
-    val offers = if (card == null) plans.prices.offeredMachines(shape) else plans.prices.sellers(shape)
-    val sellers = offers.filter { card == null || card.provider == it.provider }
+    val rows = plans.prices.comparison(shape, card)
+    val sellers = rows.filterIsInstance<ComputeEnclavePrice.Broker>().map { it.seller }
+    val open = LocalCloudSetup.current
     var seller by remember(sellers, card) { mutableStateOf(initialEnclaveChoice(sellers, card)) }
     var reserve by remember(indexer, card) { mutableStateOf(indexer || card?.keeper != null) }
     Text(shape, style = MaterialTheme.typography.titleLarge)
-    for (row in sellers) {
+    if (card == null && rows.none { it is ComputeEnclavePrice.Cloud }) {
+        Text(stringResource(R.string.compute_cloud_price_unavailable))
+    }
+    for (item in rows) {
+        if (item is ComputeEnclavePrice.Cloud) {
+            val cloud = item.offer
+            OutlinedButton(onClick = { open?.invoke(indexer) }, enabled = open != null) {
+                Column {
+                    Text(cloud.label + " · " + cloud.holder + " · " + money(cloud.hour) + "/h")
+                    Text(stringResource(R.string.compute_holder_claim, cloud.claim))
+                    Text(if (cloud.cloud == "aws") stringResource(R.string.cloud_region_holder) else cloud.disclosure)
+                    Text(stringResource(R.string.cloud_setup_entry))
+                }
+            }
+            continue
+        }
+        val row = (item as ComputeEnclavePrice.Broker).seller
         Row(Modifier.fillMaxWidth().selectable(row == seller, role = Role.RadioButton) { seller = row }, verticalAlignment = Alignment.CenterVertically) {
             RadioButton(row == seller, onClick = null)
             Column(Modifier.padding(8.dp)) {
                 Text(row.provider + " · " + money(row.hour) + "/h")
                 row.machine?.let { ComputeHolder(it.provider, it.label, it.claim, indexer) }
-                if (row.reserve > offers.first().reserve) {
-                    Text(stringResource(R.string.compute_tier_more, money(row.reserve - offers.first().reserve)))
+                val minimum = rows.first().hour * 720L
+                if (row.reserve > minimum) {
+                    Text(stringResource(R.string.compute_tier_more, money(row.reserve - minimum)))
                 }
             }
         }
     }
     val quote = seller
     if (quote == null) {
-        if (sellers.isEmpty()) Text(stringResource(R.string.compute_sales_closed))
+        if (rows.isEmpty()) Text(stringResource(R.string.compute_sales_closed))
         return
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

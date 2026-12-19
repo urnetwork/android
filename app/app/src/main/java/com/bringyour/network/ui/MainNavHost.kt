@@ -1206,6 +1206,10 @@ private fun MainNavHostContent(
                             com.bringyour.network.ui.bot.balance.ComputePlanHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
+                                openCloud = { indexer ->
+                                    val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
+                                    navController.navigate(Route.CloudSetup(entry.name))
+                                },
                                 switchTab = { burner ->
                                     selectTopLevelRoute(
                                         if (burner) TopLevelScaffoldRoutes.BURNER_CONTAINER else TopLevelScaffoldRoutes.BOT_CONTAINER,

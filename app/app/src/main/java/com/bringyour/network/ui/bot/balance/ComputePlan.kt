@@ -60,6 +60,7 @@ internal data class ComputePrices(
     @SerialName("enclaves") val summary: List<ComputeShapePrice>? = null,
     @SerialName("storage_gb_month_nano_usd") val storage: Long = 0,
     @SerialName("search_nano_usd") val search: Long = 0,
+    @Transient val connected: List<ComputeConnected> = emptyList(),
 ) {
     /** A quote must agree with the full 30 days named on the approval. */
     fun sellers(shape: String): List<ComputeSeller> = enclaves.orEmpty().filter {
