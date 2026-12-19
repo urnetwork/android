@@ -7,6 +7,7 @@ import java.time.OffsetDateTime
 import java.util.UUID
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -50,6 +51,11 @@ internal object ProgramsJson {
         val id: String? = null,
         val name: String? = null,
         val favorite: Boolean? = null,
+        val kind: String? = null,
+        val source: String? = null,
+        val parent: String? = null,
+        val trusted: Boolean? = null,
+        @SerialName("template_origin") val templateOrigin: String? = null,
         @SerialName("problem_count") val problemCount: Int? = null,
         @SerialName("agents_running") val agentsRunning: Int? = null,
         @SerialName("agents_total") val agentsTotal: Int? = null,
@@ -63,7 +69,17 @@ internal object ProgramsJson {
     private data class Unavailable(val source: String? = null, val reason: String? = null)
 
     @Serializable
+    private data class External(
+        val name: String? = null,
+        val harness: String? = null,
+        val model: String? = null,
+        val running: Boolean? = null,
+        val place: Place? = null,
+    )
+
+    @Serializable
     private data class View(
+        val external: List<External>? = null,
         val running: List<Row>? = null,
         val scheduled: List<Row>? = null,
         val favorites: List<Row>? = null,
@@ -105,6 +121,13 @@ internal object ProgramsJson {
             sections = sections,
             partial = view.unavailable.orEmpty().any { it.reason == SOURCE_UNAVAILABLE },
             statuses = statuses,
+            external = view.external.orEmpty().mapNotNull { agent ->
+                val name = agent.name?.takeIf { it.isNotBlank() && botSanitize(it) == it } ?: return@mapNotNull null
+                ExternalAgent(
+                    name, agent.harness?.let(::botSanitize), agent.model?.let(::botSanitize),
+                    agent.running ?: return@mapNotNull null, agent.place?.let(::place),
+                )
+            }.distinctBy { it.name },
         )
     }
 
@@ -112,7 +135,7 @@ internal object ProgramsJson {
     fun status(statusJson: String): ProgramStatusReport? =
         status(SidecarJson.parseToJsonElement(statusJson))
 
-    private fun status(element: JsonElement): ProgramStatusReport? {
+    fun status(element: JsonElement): ProgramStatusReport? {
         val status = element as? JsonObject ?: return null
         val programId = status.text("program")?.takeIf(::validId) ?: return null
         val run = status["run"]
@@ -130,7 +153,7 @@ internal object ProgramsJson {
         )
     }
 
-    private fun progress(progress: JsonObject): ProgramStatusProgressReport = ProgramStatusProgressReport(
+    fun progress(progress: JsonObject): ProgramStatusProgressReport = ProgramStatusProgressReport(
         kind = progress.text("kind"),
         goal = progress.text("goal")?.let(::botSanitize),
         done = progress.longOf("done"),
@@ -145,6 +168,9 @@ internal object ProgramsJson {
         ended = progress.text("ended"),
     )
 
+    fun row(element: JsonElement): ProgramRow =
+        requireNotNull(rowOf(SidecarJson.decodeFromJsonElement<Row>(element)))
+
     private fun rowOf(row: Row): ProgramRow? {
         val programId = row.id?.takeIf(::validId) ?: return null
         val name = row.name?.let(::botSanitize)?.takeIf { it.isNotBlank() } ?: return null
@@ -155,6 +181,10 @@ internal object ProgramsJson {
             programId = programId,
             name = name,
             favorite = row.favorite == true,
+            kind = row.kind,
+            source = (row.source ?: row.parent?.takeIf(::validId))?.let(::botSanitize),
+            templateOrigin = row.templateOrigin?.takeIf { row.kind == "template" && it.isNotBlank() && botSanitize(it) == it },
+            trusted = row.trusted == true,
             problemCount = row.problemCount?.coerceAtLeast(0) ?: 0,
             agentsRunning = running,
             agentsTotal = total,
@@ -185,11 +215,11 @@ internal object ProgramsJson {
     private fun JsonObject.longOf(key: String): Long? = (get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
 
     // a canonical id, never the zero one
-    private fun validId(value: String): Boolean = runCatching { UUID.fromString(value) }.getOrNull()?.let { id ->
+    fun validId(value: String): Boolean = runCatching { UUID.fromString(value) }.getOrNull()?.let { id ->
         id.toString() == value && (id.mostSignificantBits != 0L || id.leastSignificantBits != 0L)
     } == true
 
-    private fun millisOf(time: String): Long? =
+    fun millisOf(time: String): Long? =
         runCatching { OffsetDateTime.parse(time).toInstant().toEpochMilli() }.getOrNull()
             ?: runCatching { Instant.parse(time).toEpochMilli() }.getOrNull()
 }

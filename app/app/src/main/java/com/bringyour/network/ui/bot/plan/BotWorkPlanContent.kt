@@ -251,7 +251,7 @@ private sealed interface BotWorkPlanFocus {
 }
 
 @Composable
-private fun BotWorkPlanStepList(
+internal fun BotWorkPlanStepList(
     steps: List<BotWorkStep>,
     compact: Boolean,
     labels: BotWorkPlanLabels,

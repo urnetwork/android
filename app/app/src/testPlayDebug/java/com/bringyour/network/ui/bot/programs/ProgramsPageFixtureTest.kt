@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
@@ -54,8 +55,18 @@ class ProgramsPageFixtureTest {
 
     private fun speech(fragment: String) = compose.onNodeWithContentDescription(fragment, substring = true)
 
-    private class TextPrograms(private val answers: ArrayDeque<BotRead<ProgramsList>>) : ProgramsController {
+    private class TextPrograms(private val answers: ArrayDeque<BotRead<ProgramsList>>) : ProgramsController, ProgramCommands {
         var reads = 0
+        override val refinement: ProgramRefineController? = null
+        override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+            check(request.action == ProgramAction.SHOW)
+            val id = requireNotNull(request.programId)
+            val page = """{"program":{"id":"$id","name":"Repo migration","agents_running":1,"agents_total":1},
+                "description":"Move the selected repos","actions":["favorite","stop","export","share","schedule"],
+                "nodes":[{"name":"worker","model":"example"}]}"""
+            answer(BotRead.Ok(ProgramAnswer.Detail(ProgramDetail.read(id, page))))
+        }
+
 
         override fun list(answer: (BotRead<ProgramsList>) -> Unit) {
             reads += 1
@@ -73,11 +84,13 @@ class ProgramsPageFixtureTest {
         val model = ProgramsScreenModel(post = { it() }, clock = { goldenNow })
         model.setTarget(SidecarHostState.Online, "sidecar under one sign-in") { programs }
         model.show()
+        retried.model = model
         return model to programs
     }
 
     private val retried = object : ProgramsActions {
         var model: ProgramsScreenModel? = null
+        override val programs get() = requireNotNull(model).programs
 
         override fun retry() {
             model?.retry()
@@ -111,8 +124,15 @@ class ProgramsPageFixtureTest {
         speech("No goal").assertIsDisplayed()
         speech("Idle").assertIsDisplayed()
         speech("Stopped at 12 of 20").assertIsDisplayed()
-        // a read-only row: nothing in it is a control until T14 and the acts are built
-        compose.onAllNodes(hasClickAction() and hasText("Repo migration")).assertCountEquals(0)
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000101")
+        compose.onNode(hasClickAction() and hasText("Repo migration")).performClick()
+        compose.onNodeWithTag("program_detail").assertIsDisplayed()
+        compose.onNodeWithText("Move the selected repos").assertIsDisplayed()
+        compose.onNodeWithText("worker").assertIsDisplayed()
+        compose.onNodeWithText("Export").performClick()
+        compose.onNodeWithText("Review").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Move the selected repos").assertIsDisplayed()
     }
 
     @Test

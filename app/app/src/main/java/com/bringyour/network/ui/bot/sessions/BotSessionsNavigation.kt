@@ -13,6 +13,7 @@ import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.BotSlash
+import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.programs.ProgramsPage
 import kotlinx.serialization.Serializable
 
@@ -28,7 +29,7 @@ internal data object BotHarnessesRoute
 @Serializable
 internal data object BotCreateHarnessRoute
 
-/** T13, opened from T1's programs pill (ProgramsPage; a program's page and its acts are coming, AN-19). */
+/** T13, opened from T1's programs pill (ProgramsPage and its review pages). */
 @Serializable
 internal data object BotProgramsRoute
 
@@ -133,6 +134,13 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         popEnterTransition = NavigationAnimations.popEnterTransition(),
         popExitTransition = NavigationAnimations.popExitTransition(),
     ) {
-        ProgramsPage(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+        BotSessionOpener(navController) { open ->
+            ProgramsPage(
+                viewModel = hiltViewModel(),
+                onBack = { navController.popBackStack() },
+                onRun = open,
+                onAgent = { name -> navController.navigate(BotAgentCardRoute(name)) },
+            )
+        }
     }
 }

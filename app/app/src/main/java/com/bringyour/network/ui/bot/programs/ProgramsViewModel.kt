@@ -1,26 +1,33 @@
 package com.bringyour.network.ui.bot.programs
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarProgramStatusListener
 import com.bringyour.sdk.SidecarProgramsListener
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** What T13 lets the person do. */
 internal interface ProgramsActions {
+    val programs: ProgramActions
     fun retry()
 }
 
@@ -34,7 +41,9 @@ internal interface ProgramsActions {
  */
 @HiltViewModel
 class ProgramsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val host: SidecarHost,
+    private val harnesses: BotHarnessHolder,
     private val access: SidecarSdkAccess,
 ) : ViewModel() {
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-programs") }
@@ -45,13 +54,15 @@ class ProgramsViewModel @Inject constructor(
     )
 
     internal val actions: ProgramsActions = object : ProgramsActions {
+        override val programs = model.programs
         override fun retry() = model.retry()
     }
 
     init {
         viewModelScope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
-                .collect { bind() }
+            val observations = access.memberEnrollmentChanges.map { Any() }
+            combine(host.state, access.sidecar, access.teamSignInChanges, observations) { _, _, _, observation -> observation }
+                .collect { bind(it) }
         }
     }
 
@@ -59,7 +70,7 @@ class ProgramsViewModel @Inject constructor(
 
     internal fun hide() = model.hide()
 
-    private fun bind() {
+    private fun bind(observation: Any) {
         val state = host.state.value
         val sidecar = access.sidecar.value
         val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
@@ -73,10 +84,15 @@ class ProgramsViewModel @Inject constructor(
             model.setTarget(target, null, null)
             return
         }
-        model.setTarget(target, Binding(sidecar, signIn)) { listener ->
-            SdkProgramsController(sidecar, worker, listener) {
+        model.setTarget(target, Binding(sidecar, signIn, observation)) { listener ->
+            // The credential read crosses the native boundary. Pin one observed enrollment
+            // on the first worker call. Never let a new observation revive this controller.
+            val saved = AtomicReference<SidecarMemberEnrollment?>()
+            SdkProgramsController(context, sidecar, harnesses, worker, listener) {
+                if (saved.get() == null) saved.compareAndSet(null, access.memberEnrollment(sidecar))
+                val enrollment = saved.get()
                 access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
-                    access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
+                    enrollment?.verifiedForRead() == true && enrollment.observationCurrent &&
                     access.sidecar.value === sidecar && signIn.current
             }
         }
@@ -89,8 +105,9 @@ class ProgramsViewModel @Inject constructor(
     }
 
     /** A Sidecar under one sign-in, the same only for the same two objects. */
-    private class Binding(val sidecar: Sidecar, val signIn: Any) {
-        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn
+    private class Binding(val sidecar: Sidecar, val signIn: Any, val observation: Any) {
+        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn &&
+            other.observation === observation
 
         override fun hashCode(): Int = System.identityHashCode(sidecar) * 31 + System.identityHashCode(signIn)
     }
@@ -105,11 +122,13 @@ class ProgramsViewModel @Inject constructor(
  * enrollment no longer holds.
  */
 private class SdkProgramsController(
+    private val context: Context,
     private val sidecar: Sidecar,
+    private val harnesses: BotHarnessHolder,
     private val worker: ExecutorService,
     private val listener: ProgramsListener,
     private val verified: () -> Boolean,
-) : ProgramsController {
+) : ProgramsController, ProgramCommands {
     // the live updates while the page shows, added and closed on the worker under the lock
     private val lock = Any()
     private var subs: MutableList<Sub>? = null
@@ -119,6 +138,24 @@ private class SdkProgramsController(
 
     @Volatile
     private var listening = false
+
+    private fun current(): Boolean = !closed && verified()
+
+    override val refinement by lazy { ProgramRefineController(sidecar, ::current) }
+
+    override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
+        worker.executeOrDrop {
+            val result = try {
+                check(current())
+                val value = ProgramRequests(context, sidecar, harnesses, ::current).execute(request)
+                check(current())
+                BotRead.Ok(value)
+            } catch (_: Exception) {
+                BotRead.Failed("")
+            }
+            if (!closed) runCatching { answer(result) }
+        }
+    }
 
     override fun list(answer: (BotRead<ProgramsList>) -> Unit) {
         worker.executeOrDrop {
