@@ -34,6 +34,7 @@ internal data class OpenWorkPreferences(
     val digest: Digest?,
     val policies: List<FinishPolicy>?,
     val folders: List<String>?,
+    val coverage: Map<String, FolderCoverage> = emptyMap(),
 ) {
     override fun toString() = "OpenWorkPreferences"
 
@@ -61,7 +62,8 @@ internal data class OpenWorkPreferences(
 }
 
 private fun displayablePath(path: String): Boolean =
-    path.isNotBlank() && path.none(Char::isISOControl) && File(path).isAbsolute && path != "/"
+    path.none(Char::isISOControl) && File(path).isAbsolute &&
+        path.drop(1).split('/').all { it.isNotEmpty() && it != "." && it != ".." }
 
 /** Never infer access from a document URI or request a wider grant. Resolve on the read worker only. */
 internal fun accessibleDirectory(path: String, roots: List<File>): Boolean = runCatching {
