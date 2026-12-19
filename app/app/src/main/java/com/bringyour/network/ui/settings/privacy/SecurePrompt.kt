@@ -3,6 +3,7 @@ package com.bringyour.network.ui.settings.privacy
 import android.content.Context
 import android.os.Build
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
@@ -47,9 +48,11 @@ internal class PrivateEditText(context: Context) : EditText(context) {
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         isSaveEnabled = false
         isSaveFromParentEnabled = false
-        isLongClickable = false
         setTextIsSelectable(false)
         setSingleLine(true)
+        // Single-line mode installs its own transformation. Apply the password mask last.
+        transformationMethod = PasswordTransformationMethod.getInstance()
+        isLongClickable = false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             imeOptions = imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_YES
