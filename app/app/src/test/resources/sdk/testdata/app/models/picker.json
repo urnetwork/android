@@ -1,0 +1,149 @@
+{
+  "task": "files",
+  "title": "Recommended for Files and data",
+  "pick": "local-gemma-4-e2b-off",
+  "recommendations": [],
+  "rows": [
+    {
+      "id": "local-gemma-4-e2b-off",
+      "name": "local-gemma-4-e2b-off",
+      "group": "On this device",
+      "worker": {
+        "name": "local-gemma-4-e2b-off",
+        "names": [
+          "local-gemma-4-e2b-off"
+        ],
+        "provider": "local",
+        "kind": "local",
+        "label": "local",
+        "efforts": [
+          "off"
+        ],
+        "default_effort": "off",
+        "context_window": 32768,
+        "max_output": 8192,
+        "tools": false,
+        "harness": "strong",
+        "measured": false,
+        "structured_output": false,
+        "modalities": [
+          "text"
+        ],
+        "disclosure_id": "inference:local",
+        "local": {
+          "file": "gemma-4-e2b.litertlm",
+          "byte_count": 1073741824,
+          "state": "absent",
+          "min_memory_byte_count": 4294967296
+        },
+        "signed": true
+      },
+      "local": true,
+      "free": true,
+      "own": true,
+      "privacy": "on this device",
+      "price": "Local · free",
+      "tag": {
+        "task": "files",
+        "combination": "local-gemma-4-e2b-off",
+        "baseline": "",
+        "price_date": "",
+        "status": "No tag yet",
+        "projected": false,
+        "disabled": false,
+        "recommended": false,
+        "ratio": 0,
+        "combination_metrics": {
+          "goodput": 0,
+          "behavioral": 0,
+          "success": 0,
+          "nano_usd": 0,
+          "nano_usd_per_pass": 0,
+          "minutes_per_pass": 0
+        },
+        "baseline_metrics": {
+          "goodput": 0,
+          "behavioral": 0,
+          "success": 0,
+          "nano_usd": 0,
+          "nano_usd_per_pass": 0,
+          "minutes_per_pass": 0
+        }
+      },
+      "suggested_mentor": {
+        "reason": "No eligible mentor has a tag for this task."
+      }
+    },
+    {
+      "id": "chutes-qwen3.8-27b-tee-high",
+      "name": "chutes-qwen3.8-27b-tee-high",
+      "group": "In verified hardware",
+      "worker": {
+        "name": "chutes-qwen3.8-27b-tee-high",
+        "names": [
+          "chutes-qwen3.8-27b-tee-high"
+        ],
+        "alias": "chutes-qwen3.8-27b-tee",
+        "provider": "chutes",
+        "kind": "tee",
+        "label": "AP",
+        "efforts": [
+          "high"
+        ],
+        "default_effort": "high",
+        "context_window": 131072,
+        "max_output": 0,
+        "tools": false,
+        "harness": "weak",
+        "measured": true,
+        "measured_on": "2026-12-14",
+        "structured_output": false,
+        "modalities": [
+          "text"
+        ],
+        "unavailable": "Unavailable under the current team policy",
+        "disclosure_id": "inference:chutes",
+        "disclosure_line": "Chutes runs this model in a TEE it attests.",
+        "remote": {
+          "provider_model_id": "qwen3.8-27b",
+          "input_nano_usd_per_million": 45000000,
+          "output_nano_usd_per_million": 300000000,
+          "cached_input_nano_usd_per_million": 0
+        },
+        "signed": true
+      },
+      "local": false,
+      "free": false,
+      "privacy": "In a TEE at chutes · AP",
+      "price": "per token · $0.045 in / $0.3 out per M",
+      "disabled": "Unavailable under the current team policy",
+      "tag": {
+        "task": "files",
+        "combination": "chutes-qwen3.8-27b-tee-high",
+        "baseline": "",
+        "price_date": "",
+        "status": "No tag yet",
+        "projected": false,
+        "disabled": false,
+        "recommended": false,
+        "ratio": 0,
+        "combination_metrics": {
+          "goodput": 0,
+          "behavioral": 0,
+          "success": 0,
+          "nano_usd": 0,
+          "nano_usd_per_pass": 0,
+          "minutes_per_pass": 0
+        },
+        "baseline_metrics": {
+          "goodput": 0,
+          "behavioral": 0,
+          "success": 0,
+          "nano_usd": 0,
+          "nano_usd_per_pass": 0,
+          "minutes_per_pass": 0
+        }
+      }
+    }
+  ]
+}
