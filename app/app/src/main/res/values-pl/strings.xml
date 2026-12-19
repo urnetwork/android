@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Wymaż wszystko</string>
     <string name="amp_failed">Kontrola nieudana</string>
     <string name="amp_fallback">Model zapasowy</string>
+    <string name="amp_future_runs">Zapisuje nową wersję na kolejne uruchomienia. Równoległe próby wymagają testu wybierającego wynik i budżetu na wszystkie próby.</string>
     <string name="amp_goal">Najpierw mówi, co zrozumiał, pyta tylko o Twoje decyzje i porównuje wynik z celem.</string>
     <string name="amp_guardrails">Wykrywa błędne wywołania narzędzi i pętle, zanim wygenerują koszt.</string>
     <string name="amp_left_open">Nadal otwarte</string>

@@ -91,6 +91,7 @@
     <string name="amp_erase_all">सब मिटाएँ</string>
     <string name="amp_failed">जाँच विफल</string>
     <string name="amp_fallback">वैकल्पिक मॉडल</string>
+    <string name="amp_future_runs">आगे के रन के लिए नया वर्शन सेव होगा। एक साथ कई प्रयास करने के लिए नतीजा चुनने वाली जाँच और सभी प्रयासों के लिए पर्याप्त बजट चाहिए।</string>
     <string name="amp_goal">पहले बताता है कि क्या समझा, सिर्फ़ आपके फ़ैसले पूछता है और लक्ष्य से नतीजा मिलाता है।</string>
     <string name="amp_guardrails">खर्च से पहले गलत टूल कॉल और लूप पहचानता है।</string>
     <string name="amp_left_open">खुला रह गया</string>

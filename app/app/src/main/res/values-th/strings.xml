@@ -91,6 +91,7 @@
     <string name="amp_erase_all">ลบทั้งหมด</string>
     <string name="amp_failed">ตรวจสอบไม่ผ่าน</string>
     <string name="amp_fallback">โมเดลสำรอง</string>
+    <string name="amp_future_runs">บันทึกเวอร์ชันใหม่สำหรับการเรียกใช้ครั้งต่อไป การลองหลายวิธีพร้อมกันต้องมีการทดสอบเพื่อเลือกผลลัพธ์และมีงบประมาณเพียงพอสำหรับทุกครั้งที่ลอง</string>
     <string name="amp_goal">บอกสิ่งที่เข้าใจก่อนเริ่ม ถามเฉพาะเรื่องที่คุณต้องเลือก และเทียบผลกับเป้าหมาย</string>
     <string name="amp_guardrails">ตรวจจับการเรียกเครื่องมือผิดและการวนซ้ำก่อนเสียเงิน</string>
     <string name="amp_left_open">ยังเปิดอยู่</string>

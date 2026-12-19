@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.amplifiers
 import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.BotHarnessAgent
+import com.bringyour.network.ui.bot.models.ModelPickerProgram
 import com.bringyour.network.ui.bot.models.PickerListing
 import com.bringyour.network.ui.bot.models.PickerRow
 import java.util.UUID
@@ -106,6 +107,61 @@ internal class ProgramModels private constructor(
                 "fallback" -> ProgramModels(worker, fallback = other)
                 else -> null
             }
+        }
+    }
+}
+
+/** One entry agent of one reviewed program version. A new page always needs a new decision. */
+internal class ProgramAttempts private constructor(
+    val name: String,
+    val entry: String,
+    val pick: ModelPickerProgram,
+    val parallel: Boolean,
+    private val trusted: Boolean,
+    private val favorite: Boolean,
+) {
+    val requestedParallel get() = !parallel
+
+    private fun sameProgram(other: ProgramAttempts) =
+        name == other.name && entry == other.entry && trusted == other.trusted && favorite == other.favorite &&
+            other.pick.copy(version = pick.version) == pick
+
+    // Enabling parallel attempts clears single_attempt.
+    fun <T> confirm(
+        programId: String,
+        verified: () -> Boolean,
+        read: (String) -> T,
+        setting: (T) -> ProgramAttempts?,
+        write: (String, String, Boolean, Boolean) -> Unit,
+    ): T {
+        require(programId == pick.programId)
+        check(verified())
+        val before = checkNotNull(setting(read(programId)))
+        check(sameProgram(before) && before.pick.version == pick.version && before.parallel == parallel)
+        check(verified())
+        write(programId, pick.version, !requestedParallel, true)
+        check(verified())
+        val result = read(programId)
+        val after = checkNotNull(setting(result))
+        check(sameProgram(after) && after.pick.version != pick.version && after.parallel == requestedParallel)
+        check(verified())
+        return result
+    }
+
+    companion object {
+        fun forOwner(
+            owner: Boolean,
+            name: String?,
+            entry: String?,
+            pick: ModelPickerProgram?,
+            singleAttempt: Boolean?,
+            trusted: Boolean?,
+            favorite: Boolean?,
+        ): ProgramAttempts? {
+            if (!owner || pick == null || singleAttempt == null || name.isNullOrBlank() || entry.isNullOrBlank()) return null
+            if (trusted == null || favorite == null) return null
+            if (!validId(pick.programId) || !validId(pick.version) || ProgramModels.read(pick.id) == null) return null
+            return ProgramAttempts(name, entry, pick, !singleAttempt, trusted, favorite)
         }
     }
 }

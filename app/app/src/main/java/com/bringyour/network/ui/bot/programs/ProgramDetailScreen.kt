@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.ui.bot.amplifiers.BuiltInAmplifiers
 import com.bringyour.network.ui.bot.amplifiers.DeliveredChecks
+import com.bringyour.network.ui.bot.amplifiers.ProgramAttemptSwitch
 import com.bringyour.network.ui.bot.amplifiers.ProgramModelControls
 
 import androidx.compose.foundation.clickable
@@ -49,6 +50,7 @@ internal fun programActionTitle(action: ProgramAction, row: ProgramRow?): String
     when (action) {
         ProgramAction.SHOW -> R.string.bot_programs_title
         ProgramAction.DEADLINE -> R.string.programs_deadline
+        ProgramAction.ATTEMPTS -> R.string.amp_parallel
         ProgramAction.FAVORITE -> if (row?.favorite == true) R.string.remove_from_favorites else R.string.add_to_favorites
         ProgramAction.STOP -> R.string.bot_run_stop
         ProgramAction.RUN -> R.string.bot_wait_holds_run
@@ -189,6 +191,9 @@ private fun ProgramPageContent(
         Text(stringResource(R.string.amp_mentor_line))
         var changing by remember(pick) { mutableStateOf(false) }
         ProgramModelControls(pick.initialTask.id, pick.id, R.string.amp_add) { changing = true }
+        page.attempts?.let { setting ->
+            ProgramAttemptSwitch(setting) { programs.confirmAttempts(selection, setting) }
+        }
         if (changing) {
             val close = {
                 changing = false

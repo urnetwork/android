@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Tout effacer</string>
     <string name="amp_failed">Échec du contrôle</string>
     <string name="amp_fallback">Modèle de secours</string>
+    <string name="amp_future_runs">Enregistre une nouvelle version pour les prochaines exécutions. Les essais en parallèle nécessitent un test pour choisir le résultat et un budget suffisant pour tous les essais.</string>
     <string name="amp_goal">Explique d’abord ce qu’il a compris, ne demande que vos choix et compare le résultat à votre objectif.</string>
     <string name="amp_guardrails">Détecte les appels d’outils erronés et les boucles avant qu’ils vous coûtent.</string>
     <string name="amp_left_open">Reste ouvert</string>

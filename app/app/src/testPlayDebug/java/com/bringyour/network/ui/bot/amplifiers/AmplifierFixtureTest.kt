@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.amplifiers
 
 import android.app.Application
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.models.ModelPickerProgram
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -22,6 +24,32 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w840dp-h800dp")
 class AmplifierFixtureTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun parallelAttemptsRequireANamedConfirmationThatExpiresWithThePage() {
+        val pick = ModelPickerProgram(
+            "00000000-0000-4000-8000-000000000101", "00000000-0000-4000-8000-000000000102",
+            "files", "small+review:large",
+        )
+        val setting = mutableStateOf(requireNotNull(ProgramAttempts.forOwner(true, "Report", "writer", pick, true, trusted = false, favorite = false)))
+        var confirmed = 0
+        compose.setContent { URNetworkTheme { ProgramAttemptSwitch(setting.value) { confirmed++ } } }
+        val control = compose.onNodeWithContentDescription("Parallel attempts")
+        control.assertIsOff().performClick()
+        compose.onNodeWithText("Report · writer").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        control.assertIsOff().performClick()
+        compose.runOnIdle {
+            val changed = pick.copy(version = "00000000-0000-4000-8000-000000000103")
+            setting.value = requireNotNull(ProgramAttempts.forOwner(true, "Report", "writer", changed, true, trusted = false, favorite = false))
+        }
+        compose.onNodeWithText("Save").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(0, confirmed) }
+        control.assertIsOff().performClick()
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle { assertEquals(1, confirmed) }
+        control.assertIsOff()
+    }
 
     @Test
     fun theFallbackStaysDistinctUntilThePersonChoosesAReviewer() {

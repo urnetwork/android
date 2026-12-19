@@ -91,6 +91,7 @@
     <string name="amp_erase_all">محو الكل</string>
     <string name="amp_failed">فشل الفحص</string>
     <string name="amp_fallback">النموذج الاحتياطي</string>
+    <string name="amp_future_runs">يُحفظ إصدار جديد للتشغيلات القادمة. تتطلب المحاولات المتوازية اختبارًا لاختيار النتيجة وميزانية تكفي لكل المحاولات.</string>
     <string name="amp_goal">يوضح ما فهمه أولًا ويسألك فقط عن خياراتك ويفحص النتيجة وفق هدفك.</string>
     <string name="amp_guardrails">يكتشف استدعاءات الأدوات الخاطئة والحلقات قبل أن تكلفك.</string>
     <string name="amp_left_open">ما زال مفتوحًا</string>

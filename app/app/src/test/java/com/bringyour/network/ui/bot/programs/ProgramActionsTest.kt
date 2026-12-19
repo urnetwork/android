@@ -195,6 +195,77 @@ class ProgramActionsTest {
         assertEquals(listOf(ProgramAction.SHOW), calls.map { it.action })
     }
 
+    private fun attemptPage(setting: String, owner: Boolean = true, version: String = other): ProgramDetail {
+        val available = if (owner) """"favorite"""" else """"run""""
+        return ProgramDetail.read(id, """{
+            "program":$row, "entry":"writer", "actions":[$available],
+            "pick":{"version":"$version","task":"files","id":"small+review:large","single_attempt":$setting}
+        }""")
+    }
+
+    @Test
+    fun theSwitchRequiresAnExplicitBooleanOnTheCurrentOwnerPage() {
+        assertNull(page.attempts)
+        assertNull(attemptPage("false", owner = false).attempts)
+        assertNull(attemptPage("\"false\"").attempts)
+        assertNull(attemptPage("null").attempts)
+        assertNull(attemptPage("false", version = "old").attempts)
+        assertEquals(true, attemptPage("false").attempts?.parallel)
+        assertEquals(false, attemptPage("true").attempts?.parallel)
+    }
+
+    @Test
+    fun onlyTheCurrentReviewCanCommitAndTheSwitchWaitsForReadback() {
+        actions.open(program)
+        val original = attemptPage("false")
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(original)))
+        val selection = requireNotNull(actions.selection)
+        val setting = requireNotNull(original.attempts)
+        actions.confirmAttempts(selection, requireNotNull(attemptPage("false").attempts))
+        assertEquals(1, calls.size)
+        actions.confirmAttempts(selection, setting)
+        actions.confirmAttempts(selection, setting)
+        assertSame(setting, calls.last().attempts)
+        assertTrue(requireNotNull(actions.selection).busy)
+        assertEquals(true, actions.selection?.page?.attempts?.parallel)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(attemptPage("true", version = run))))
+        assertEquals(false, actions.selection?.page?.attempts?.parallel)
+        actions.confirmAttempts(selection, setting)
+        assertEquals(listOf(ProgramAction.SHOW, ProgramAction.ATTEMPTS), calls.map { it.action })
+    }
+
+    @Test
+    fun liveRefreshAndReplacementSignInInvalidateTheOpenSwitchConfirmation() {
+        actions.open(program)
+        val original = attemptPage("false")
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(original)))
+        val first = requireNotNull(actions.selection)
+        actions.live()
+        actions.confirmAttempts(first, requireNotNull(original.attempts))
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(attemptPage("true", version = run))))
+        actions.confirmAttempts(first, requireNotNull(original.attempts))
+        val fresh = requireNotNull(actions.selection)
+        actions.bind(controller(), true)
+        actions.confirmAttempts(fresh, requireNotNull(fresh.page?.attempts))
+        assertNull(actions.selection)
+        assertEquals(listOf(ProgramAction.SHOW, ProgramAction.SHOW), calls.map { it.action })
+    }
+
+    @Test
+    fun uncertainWriteLeavesNoStaleSwitchOrAutomaticRetry() {
+        actions.open(program)
+        val offered = attemptPage("true")
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(offered)))
+        val selection = requireNotNull(actions.selection)
+        val attempts = requireNotNull(offered.attempts)
+        actions.confirmAttempts(selection, attempts)
+        answers.removeFirst()(BotRead.Failed(""))
+        actions.confirmAttempts(selection, attempts)
+        assertNull(actions.selection?.page)
+        assertTrue(requireNotNull(actions.selection).failed)
+        assertEquals(listOf(ProgramAction.SHOW, ProgramAction.ATTEMPTS), calls.map { it.action })
+    }
+
     @Test
     fun noMutationBeforeConfirmationAndNoReplayAfterASignInChange() {
         val favorite = open(ProgramAction.FAVORITE)

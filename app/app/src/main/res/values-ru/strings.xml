@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Стереть всё</string>
     <string name="amp_failed">Проверка не пройдена</string>
     <string name="amp_fallback">Запасная модель</string>
+    <string name="amp_future_runs">Новая версия сохранится для следующих запусков. Для параллельных попыток нужен тест, который выберет результат, и бюджет на все попытки.</string>
     <string name="amp_goal">Сначала поясняет задачу, спрашивает только о ваших решениях и сверяет результат с целью.</string>
     <string name="amp_guardrails">Обнаруживает ошибочные вызовы инструментов и циклы до возникновения расходов.</string>
     <string name="amp_left_open">Осталось открытым</string>

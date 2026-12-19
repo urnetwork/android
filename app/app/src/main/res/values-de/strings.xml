@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Alles löschen</string>
     <string name="amp_failed">Prüfung fehlgeschlagen</string>
     <string name="amp_fallback">Ersatzmodell</string>
+    <string name="amp_future_runs">Speichert eine neue Version für künftige Läufe. Parallele Versuche erfordern einen Test zur Auswahl des Ergebnisses und genug Budget für alle Versuche.</string>
     <string name="amp_goal">Fasst zuerst die Aufgabe zusammen, fragt nur bei deinen Entscheidungen und prüft das Ergebnis anhand deines Ziels.</string>
     <string name="amp_guardrails">Erkennt falsche Werkzeugaufrufe und Schleifen, bevor sie etwas kosten.</string>
     <string name="amp_left_open">Noch offen</string>

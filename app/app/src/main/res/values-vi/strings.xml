@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Xóa tất cả</string>
     <string name="amp_failed">Kiểm tra thất bại</string>
     <string name="amp_fallback">Mô hình dự phòng</string>
+    <string name="amp_future_runs">Lưu phiên bản mới cho các lần chạy sau. Để thử song song, cần có phép kiểm tra để chọn kết quả và đủ ngân sách cho mọi lần thử.</string>
     <string name="amp_goal">Nói rõ điều đã hiểu trước khi bắt đầu, chỉ hỏi khi bạn cần chọn và đối chiếu kết quả với mục tiêu.</string>
     <string name="amp_guardrails">Phát hiện lệnh gọi công cụ sai và vòng lặp trước khi phát sinh chi phí.</string>
     <string name="amp_left_open">Còn mở</string>

@@ -91,6 +91,7 @@
     <string name="amp_erase_all">모두 지우기</string>
     <string name="amp_failed">검사 실패</string>
     <string name="amp_fallback">대체 모델</string>
+    <string name="amp_future_runs">다음 실행을 위해 새 버전을 저장합니다. 병렬로 시도하려면 결과를 선택할 테스트와 모든 시도에 충분한 예산이 필요합니다.</string>
     <string name="amp_goal">시작하기 전에 이해한 내용을 설명하고 사용자의 선택만 물으며 결과가 목표에 맞는지 검사합니다.</string>
     <string name="amp_guardrails">잘못된 도구 호출과 반복을 비용이 발생하기 전에 감지합니다.</string>
     <string name="amp_left_open">열려 있는 항목</string>

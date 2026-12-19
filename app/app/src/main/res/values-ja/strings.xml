@@ -91,6 +91,7 @@
     <string name="amp_erase_all">すべて消去</string>
     <string name="amp_failed">チェック失敗</string>
     <string name="amp_fallback">代替モデル</string>
+    <string name="amp_future_runs">次回以降の実行用に新しいバージョンを保存します。並行して試行するには、結果を選ぶためのテストとすべての試行をまかなえる予算が必要です。</string>
     <string name="amp_goal">開始前に理解した内容を示し、あなたの判断だけを求め、結果と目標を照合します。</string>
     <string name="amp_guardrails">費用がかかる前に誤ったツール呼び出しやループを検出します。</string>
     <string name="amp_left_open">未完了の項目</string>

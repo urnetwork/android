@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Borrar todo</string>
     <string name="amp_failed">Comprobación fallida</string>
     <string name="amp_fallback">Modelo alternativo</string>
+    <string name="amp_future_runs">Se guarda una nueva versión para futuras ejecuciones. Los intentos en paralelo requieren una prueba que elija el resultado y presupuesto para todos los intentos.</string>
     <string name="amp_goal">Primero explica lo que entendió, pregunta solo por tus decisiones y compara el resultado con tu objetivo.</string>
     <string name="amp_guardrails">Detecta llamadas incorrectas a herramientas y bucles antes de que te cuesten dinero.</string>
     <string name="amp_left_open">Queda pendiente</string>

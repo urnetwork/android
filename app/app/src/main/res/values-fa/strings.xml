@@ -91,6 +91,7 @@
     <string name="amp_erase_all">پاک کردن همه</string>
     <string name="amp_failed">بررسی ناموفق بود</string>
     <string name="amp_fallback">مدل جایگزین</string>
+    <string name="amp_future_runs">نسخه‌ای جدید برای اجراهای بعدی ذخیره می‌شود. تلاش‌های موازی به آزمونی برای انتخاب نتیجه و بودجهٔ کافی برای همهٔ تلاش‌ها نیاز دارند.</string>
     <string name="amp_goal">ابتدا برداشت خود را می‌گوید، فقط برای انتخاب شما می‌پرسد و نتیجه را با هدف می‌سنجد.</string>
     <string name="amp_guardrails">فراخوانی نادرست ابزار و حلقه‌ها را پیش از ایجاد هزینه تشخیص می‌دهد.</string>
     <string name="amp_left_open">باز مانده</string>

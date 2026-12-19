@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.programs
 
 import com.bringyour.network.ui.bot.BotDeadlineAction
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.amplifiers.ProgramAttempts
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.serialization.json.JsonObject
@@ -11,6 +12,7 @@ import kotlinx.serialization.json.JsonPrimitive
 internal enum class ProgramAction(val wire: String) {
     SHOW(""), DEADLINE("run"), TRUST("trust"), FAVORITE("favorite"), STOP("stop"), RUN("run"), EXPORT("export"),
     SHARE("share"), IMPORT("import"), SCHEDULE("schedule"), UNSCHEDULE("schedule"), REVOKE("share"),
+    ATTEMPTS("single_attempt"),
 }
 
 internal class ProgramRequest(
@@ -25,6 +27,7 @@ internal class ProgramRequest(
     val step: EditorStep? = null,
     val editor: ProgramEditor? = null,
     val due: Instant? = null,
+    val attempts: ProgramAttempts? = null,
 )
 
 /** An explicit manual deadline is separate from the program's inputs and its stored schedule. */
@@ -104,7 +107,7 @@ internal class ProgramActions(
     }
 
     fun open(row: ProgramRow, action: ProgramAction = ProgramAction.SHOW) {
-        if (!active || selection != null || action == ProgramAction.IMPORT || commands == null) return
+        if (!active || selection != null || action == ProgramAction.IMPORT || action == ProgramAction.ATTEMPTS || commands == null) return
         load(row.programId, action)
     }
 
@@ -185,9 +188,18 @@ internal class ProgramActions(
             ProgramAction.SCHEDULE -> page.row.trusted
             ProgramAction.UNSCHEDULE -> page.schedule != null
             ProgramAction.STOP -> page.row.agentsRunning > 0
-            ProgramAction.IMPORT -> false
+            ProgramAction.IMPORT, ProgramAction.ATTEMPTS -> false
             else -> true
         }
+
+    /** Only the confirmation for this still-current page can submit the reviewed switch. */
+    fun confirmAttempts(shown: ProgramSelection, reviewed: ProgramAttempts) {
+        if (!active || shown !== selection || shown === listening || shown.busy || shown.failed) return
+        if (shown.action != ProgramAction.SHOW || shown.id != reviewed.pick.programId) return
+        val page = shown.page ?: return
+        if (!page.owner || page.attempts !== reviewed || page.pick != reviewed.pick) return
+        ask(shown, ProgramRequest(ProgramAction.ATTEMPTS, shown.id, attempts = reviewed))
+    }
 
     fun deadline(shown: ProgramSelection, action: BotDeadlineAction) {
         if (shown !== selection || !active || shown.busy || shown.action != ProgramAction.SHOW) return
@@ -286,6 +298,7 @@ internal class ProgramActions(
                             replace(shown.copy(failed = true))
                         } else if (allowed(page, shown.action)) {
                             replace(shown.copy(page = page))
+                            if (request.action == ProgramAction.ATTEMPTS) reload()
                         } else {
                             replace(ProgramSelection(shown.id, ProgramAction.SHOW, page, failed = true))
                         }
@@ -304,6 +317,8 @@ internal class ProgramActions(
                         // The SDK may have consumed the review. No automatic retry or stale confirmation.
                         if (request.action == ProgramAction.DEADLINE) {
                             load(requireNotNull(request.programId), ProgramAction.SHOW)
+                        } else if (request.action == ProgramAction.ATTEMPTS) {
+                            replace(ProgramSelection(shown.id, ProgramAction.SHOW, failed = true))
                         } else {
                             replace(shown.copy(failed = true, review = null, pending = false, editor = null))
                         }

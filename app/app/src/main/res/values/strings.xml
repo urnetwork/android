@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Erase all</string>
     <string name="amp_failed">Check failed</string>
     <string name="amp_fallback">Fallback model</string>
+    <string name="amp_future_runs">Saves a new version for future runs. Parallel attempts need a test to choose the result and enough budget for every attempt.</string>
     <string name="amp_goal">Says what it understood before it starts, asks only when a choice is yours, and checks the result against your goal.</string>
     <string name="amp_guardrails">Catches wrong tool calls and loops before they cost you.</string>
     <string name="amp_left_open">Left open</string>

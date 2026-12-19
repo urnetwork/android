@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Tümünü sil</string>
     <string name="amp_failed">Denetim başarısız</string>
     <string name="amp_fallback">Yedek model</string>
+    <string name="amp_future_runs">Sonraki çalıştırmalar için yeni bir sürüm kaydeder. Paralel denemeler için sonucu seçecek bir test ve tüm denemelere yetecek bütçe gerekir.</string>
     <string name="amp_goal">Önce ne anladığını söyler, yalnızca sizin kararlarınızı sorar ve sonucu hedefle karşılaştırır.</string>
     <string name="amp_guardrails">Hatalı araç çağrılarını ve döngüleri masraf çıkarmadan yakalar.</string>
     <string name="amp_left_open">Açık kalanlar</string>

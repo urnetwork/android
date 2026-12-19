@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Alles wissen</string>
     <string name="amp_failed">Controle mislukt</string>
     <string name="amp_fallback">Reservemodel</string>
+    <string name="amp_future_runs">Slaat een nieuwe versie op voor toekomstige uitvoeringen. Voor parallelle pogingen is een test nodig die het resultaat kiest en voldoende budget voor alle pogingen.</string>
     <string name="amp_goal">Vertelt eerst wat het begreep, vraagt alleen om jouw keuzes en toetst het resultaat aan je doel.</string>
     <string name="amp_guardrails">Vangt onjuiste gereedschapsaanroepen en lussen op voordat ze geld kosten.</string>
     <string name="amp_left_open">Nog open</string>

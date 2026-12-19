@@ -91,6 +91,7 @@
     <string name="amp_erase_all">全部清除</string>
     <string name="amp_failed">检查失败</string>
     <string name="amp_fallback">备用模型</string>
+    <string name="amp_future_runs">为后续运行保存新版本。并行尝试需要通过测试来选择结果，而且预算要足够覆盖所有尝试。</string>
     <string name="amp_goal">开始前先说明理解的内容，仅在需要你决定时询问，并对照目标检查结果。</string>
     <string name="amp_guardrails">在产生费用前发现错误的工具调用和循环。</string>
     <string name="amp_left_open">尚未完成</string>

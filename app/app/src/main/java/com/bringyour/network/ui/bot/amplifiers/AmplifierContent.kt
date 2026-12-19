@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotDeadlineCard
 import com.bringyour.network.ui.bot.botSanitize
@@ -183,6 +184,41 @@ internal fun ProgramModelControls(task: String, pick: String, mentorLabel: Int, 
         Text(stringResource(R.string.amp_fallback) + " · " + fallback)
     }
     TextButton(onClick = choose) { Text(stringResource(R.string.change)) }
+}
+
+/** Wait for the newly read program version before changing the displayed state. */
+@Composable
+internal fun ProgramAttemptSwitch(setting: ProgramAttempts, confirm: () -> Unit) {
+    var reviewing by remember(setting) { mutableStateOf(false) }
+    LifecycleResumeEffect(setting) {
+        onPauseOrDispose { reviewing = false }
+    }
+    Toggle(R.string.amp_parallel, setting.parallel) { next ->
+        if (next == setting.requestedParallel) reviewing = true
+    }
+    if (reviewing) {
+        AlertDialog(
+            onDismissRequest = { reviewing = false },
+            title = { Heading(stringResource(R.string.amp_parallel)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(botSanitize(setting.name + " · " + setting.entry))
+                    Text(botSanitize(setting.pick.id))
+                    Toggle(R.string.amp_parallel, setting.requestedParallel, null)
+                    Text(stringResource(R.string.amp_future_runs))
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    if (reviewing) {
+                        reviewing = false
+                        confirm()
+                    }
+                }) { Text(stringResource(R.string.save)) }
+            },
+            dismissButton = { TextButton(onClick = { reviewing = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
 }
 
 @Composable

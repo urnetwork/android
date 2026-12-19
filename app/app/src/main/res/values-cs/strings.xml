@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Vymazat vše</string>
     <string name="amp_failed">Kontrola selhala</string>
     <string name="amp_fallback">Záložní model</string>
+    <string name="amp_future_runs">Uloží se nová verze pro příští spuštění. Souběžné pokusy vyžadují test pro výběr výsledku a dostatek prostředků na všechny pokusy.</string>
     <string name="amp_goal">Nejdřív shrne zadání, ptá se jen na vaše rozhodnutí a výsledek porovná s cílem.</string>
     <string name="amp_guardrails">Odhalí špatná volání nástrojů a smyčky, než vás začnou něco stát.</string>
     <string name="amp_left_open">Zůstalo otevřeno</string>

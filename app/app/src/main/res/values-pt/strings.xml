@@ -91,6 +91,7 @@
     <string name="amp_erase_all">Apagar tudo</string>
     <string name="amp_failed">Falha na verificação</string>
     <string name="amp_fallback">Modelo alternativo</string>
+    <string name="amp_future_runs">Salva uma nova versão para as próximas execuções. Tentativas em paralelo exigem um teste para escolher o resultado e orçamento suficiente para todas as tentativas.</string>
     <string name="amp_goal">Primeiro explica o que entendeu, pergunta só pelas suas decisões e compara o resultado com o objetivo.</string>
     <string name="amp_guardrails">Deteta chamadas erradas de ferramentas e ciclos antes de gerarem custos.</string>
     <string name="amp_left_open">Ainda em aberto</string>
