@@ -142,7 +142,14 @@ internal fun BotRunWorkStrip(
 
 /** T25 over the run: the bar's plan as it stands, or a card's goal while it is still the run's goal. */
 @Composable
-internal fun BotRunPlanContent(plan: BotRunPlan, labels: BotWorkPlanLabels, tiers: BotWorkTierSettings, onBack: () -> Unit) {
+internal fun BotRunPlanContent(
+    plan: BotRunPlan,
+    labels: BotWorkPlanLabels,
+    tiers: BotWorkTierSettings,
+    onBack: () -> Unit,
+    onSteer: (() -> Unit)? = null,
+    evidence: (@Composable (ULong) -> Unit)? = null,
+) {
     val live by plan.owner.live.collectAsStateWithLifecycle()
     val current = (live.state as? BotWorkUi.Current)?.snapshot
     val currentPlan = current?.work?.let { BotWorkPlanRef(current.pair, it.goalRevision, current.revision) }
@@ -160,6 +167,10 @@ internal fun BotRunPlanContent(plan: BotRunPlan, labels: BotWorkPlanLabels, tier
             labels = labels,
             onBack = onBack,
             layout = BotWorkPlanLayout(work = BotWorkLayout(tiers = tiers)),
+            pages = plan.pages,
+            onSteer = onSteer,
+            evidence = evidence,
+            earlier = target?.goalRevision?.takeIf { current != null && it != currentPlan?.goalRevision },
         )
     }
 }

@@ -67,6 +67,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -89,6 +91,9 @@ import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
 import com.bringyour.network.ui.bot.limit.PlanLimitUi
 import com.bringyour.network.ui.bot.limit.planLimitActions
+import com.bringyour.network.ui.bot.intent.QuestionCard
+import com.bringyour.network.ui.bot.intent.WhatIUnderstood
+import com.bringyour.network.ui.bot.intent.confirmedIntent
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -223,12 +228,24 @@ internal fun BotRunContent(
     val terminalState = rememberLazyListState()
     val follow = remember { mutableStateOf(true) }
     val plan = ui.plan
+    var focusComposer by remember(ui.planOpens) { mutableStateOf(false) }
     if (plan != null) {
         Column(Modifier.fillMaxSize().background(PageBackground)) {
-            if (plan.target == null && ui.deadline != null && ui.deadline.pair == ui.planOpens) {
-                BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
+            val steer: (() -> Unit)? = if (ui.ready && ui.terminal.running && ui.planOpens == plan.owner.pair) {
+                {
+                    focusComposer = true
+                    actions.closePlan()
+                }
+            } else null
+            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan, steer) { revision ->
+                val card = ui.deadline
+                if (card != null && card.pair == ui.planOpens && card.pair == plan.owner.pair &&
+                    card.workRevision >= 0 && card.workRevision.toULong() == revision) {
+                    BotRunDeadline(card, ui.deadlinePending, ui.deadlineError, actions::deadline)
+                    card.ready?.let { Text(stringResource(R.string.bot_deadline_delivered, botClockTime(it, card.observed))) }
+                    BotDeadlineEvidence(card.copy(hosts = emptyList(), results = emptyList()), ui.deadlinePending, actions::deadline)
+                }
             }
-            BotRunPlanContent(plan, rememberBotWorkPlanLabels(workLabels), settings.workTiers, actions::closePlan)
         }
         return
     }
@@ -289,7 +306,9 @@ internal fun BotRunContent(
                     }
                     OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.try_again)) }
                 }
-                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow)
+                BotRunBody.Open -> BotTerminalList(ui, settings, actions, openLink, workLabels, terminalState, follow, work) {
+                    focusComposer = true
+                }
             }
         }
         // T23: a plan's limit stopped the run; nothing runs or is charged until the person picks
@@ -305,7 +324,14 @@ internal fun BotRunContent(
         BotNoticeLine(ui.notice, actions)
         BotQueueLines(ui.terminal)
         BotSlashRow(enabled = ui.ready && !ui.sending, actions = actions)
-        BotComposer(ui, draft, actions)
+        val composer = remember { FocusRequester() }
+        BotComposer(ui, draft, actions, composer)
+        LaunchedEffect(focusComposer) {
+            if (focusComposer) {
+                focusComposer = false
+                if (ui.ready && ui.terminal.running && !ui.sending) composer.requestFocus()
+            }
+        }
     }
     BotSheet(ui, settings, actions)
 }
@@ -523,6 +549,8 @@ private fun BotTerminalList(
     workLabels: BotWorkLabels,
     state: LazyListState,
     following: MutableState<Boolean>,
+    work: BotWorkUi,
+    steer: () -> Unit,
 ) {
     val terminal = ui.terminal
     // the list follows the newest output until the person scrolls up from
@@ -536,13 +564,17 @@ private fun BotTerminalList(
             }
         }
     }
-    LaunchedEffect(terminal.entries.size, terminal.entries.lastOrNull()) {
-        if (follow && terminal.entries.isNotEmpty()) {
-            state.scrollToItem(terminal.entries.size)
+    val questions = if (work is BotWorkUi.Current || work is BotWorkUi.Closed) ui.questions else emptyList()
+    val deadline = ui.deadline?.takeIf { it.pair == ui.planOpens }
+    val intent = deadline?.confirmedIntent(work)
+    val lastIndex = terminal.entries.size + questions.size + if (intent == null) 0 else 1
+    LaunchedEffect(lastIndex, terminal.entries.lastOrNull(), questions.lastOrNull()?.card?.id) {
+        if (follow && lastIndex > 0) {
+            state.scrollToItem(lastIndex)
             // an entry taller than the view shows its end, where its newest lines are
             val info = state.layoutInfo
             val last = info.visibleItemsInfo.lastOrNull()
-            if (last != null && last.index == terminal.entries.size) {
+            if (last != null && last.index == lastIndex) {
                 val overflow = last.offset + last.size - info.viewportEndOffset
                 if (0 < overflow) {
                     state.scrollBy(overflow.toFloat())
@@ -557,7 +589,7 @@ private fun BotTerminalList(
         item(key = "head") {
             if (0 < terminal.trimmed) {
                 Text(stringResource(id = R.string.bot_run_trimmed), style = MaterialTheme.typography.labelSmall, color = TextFaint)
-            } else if (terminal.entries.isEmpty()) {
+            } else if (lastIndex == 0) {
                 Text(
                     stringResource(id = R.string.bot_run_empty),
                     modifier = Modifier.padding(vertical = 24.dp),
@@ -568,6 +600,17 @@ private fun BotTerminalList(
         }
         items(terminal.entries, key = { it.key }) { entry ->
             BotTerminalEntryRow(entry, ui, settings, actions, openLink, workLabels)
+        }
+        if (deadline != null && intent != null) {
+            item(key = "intent") {
+                WhatIUnderstood(
+                    intent, deadline, ui.deadlinePending,
+                    steer.takeIf { ui.ready && terminal.running && !ui.sending }, actions::deadline,
+                )
+            }
+        }
+        items(questions, key = { it.card.id }) { row ->
+            ui.questionOwner?.let { owner -> QuestionCard(row, owner::send) }
         }
     }
 }
@@ -648,7 +691,7 @@ private fun BotSlashRow(enabled: Boolean, actions: BotRunActions) {
 }
 
 @Composable
-private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
+private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions, composer: FocusRequester) {
     val running = ui.terminal.running && ui.session != null
     val name = ui.session?.name.orEmpty()
     Row(
@@ -662,6 +705,7 @@ private fun BotComposer(ui: BotRunUi, draft: String, actions: BotRunActions) {
             BotTextField(
                 value = draft,
                 onValueChange = actions::editDraft,
+                modifier = Modifier.focusRequester(composer),
                 placeholder = if (name.isEmpty()) {
                     stringResource(id = R.string.bot_run_placeholder)
                 } else {
@@ -701,6 +745,7 @@ internal fun BotTextField(
     placeholder: String,
     enabled: Boolean,
     singleLine: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     BasicTextField(
         value = value,
@@ -710,7 +755,7 @@ internal fun BotTextField(
         maxLines = if (singleLine) 1 else 6,
         textStyle = MaterialTheme.typography.bodyMedium.copy(color = TextOnBackground),
         cursorBrush = SolidColor(BlueMedium),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             // a touch target of its own, as a button beside it has
             .heightIn(min = 48.dp)

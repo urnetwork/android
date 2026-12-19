@@ -108,6 +108,8 @@ internal data class BotWorkItemStates(
     val failed: Long = 0,
     val skipped: Long = 0,
     val blocked: Long = 0,
+    val todo: Long = 0,
+    val doing: Long = 0,
 ) {
     // In a supplied native count object a zero tally is omitted. The entire object can also be absent.
     val finished: Long? get() = reportedFinished(done, failed, skipped)
@@ -128,12 +130,19 @@ internal data class BotWorkStep(
     val note: String? = null,
     val count: BotWorkBatch? = null,
     val items: BotWorkItems? = null,
+    val after: List<String> = emptyList(),
 ) {
     val filledShare: Float get() = when (state) {
         BotWorkStepState.Done, BotWorkStepState.Failed, BotWorkStepState.Skipped -> 1f
         else -> if (items != null) botWorkShare(items.counts?.finished, items.total) else botWorkShare(count?.done, count?.total)
     }
 }
+
+@Serializable
+internal data class BotWorkGraph(
+    @SerialName("critical_path") val criticalPath: List<String>? = null,
+    @SerialName("blocked_by") val blockedBy: Map<String, String>? = null,
+)
 
 @Serializable
 internal data class BotWorkReport(
@@ -143,6 +152,7 @@ internal data class BotWorkReport(
     val steps: List<BotWorkStep>,
     val truncated: Boolean = false,
     @SerialName("omitted_steps") val omittedSteps: Int = 0,
+    val graph: BotWorkGraph? = null,
 ) {
     fun hasCompleteSteps(): Boolean = !truncated && omittedSteps == 0 && steps.all { !it.title.isNullOrBlank() }
 }
@@ -412,7 +422,11 @@ internal class BotWorkPresenter(private val post: (() -> Unit) -> Unit) {
     }
 }
 
-internal data class BotWorkTierSettings(val smallPlanSteps: Int = 12, val maximumPlanSteps: Int = 100)
+internal data class BotWorkTierSettings(
+    val smallPlanSteps: Int = 12,
+    val maximumPlanSteps: Int = 100,
+    val maximumKnownItems: Int = 10_000,
+)
 
 internal data class BotWorkPlanRef(val pair: BotWorkPair, val goalRevision: ULong, val reportRevision: ULong)
 
@@ -440,6 +454,7 @@ internal data class BotWorkChangeCardModel(
     // the plan's goal, and whether this report began it: a new goal shows whole, with no counts of what changed
     val goal: String = "",
     val newGoal: Boolean = false,
+    val runningTogether: Int = 0,
 )
 
 /** The current-view presenter makes no cards. This projection requires separately supplied change evidence. */
@@ -454,7 +469,10 @@ internal fun projectBotWorkChange(
         work.revision != plan.reportRevision || work.steps.size !in 1..settings.maximumPlanSteps ||
         !work.steps.map { it.id }.containsAll(change.changedStepIds)) return null
     val rows = if (work.steps.size <= settings.smallPlanSteps) work.steps else work.steps.filter { it.id in change.changedStepIds }
-    return BotWorkChangeCardModel(change.target, change.counts, rows.toList())
+    return BotWorkChangeCardModel(
+        change.target, change.counts, rows.toList(),
+        runningTogether = work.steps.count { it.state == BotWorkStepState.Doing }.takeIf { it > 1 } ?: 0,
+    )
 }
 
 /** Native wait rows from the member's own Work subscription. */

@@ -4,6 +4,7 @@ import com.bringyour.network.ui.bot.amplifiers.AmplifierMeter
 import com.bringyour.network.ui.bot.amplifiers.RunCheck
 
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.bot.intent.QuestionSignal
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -34,8 +35,14 @@ internal sealed interface BotEvent {
 
     data class AgentStart(override val agent: String, val pickWarning: String = "") : BotEvent
 
-    // A refresh hint only. All data comes from the current local owner.
-    data class CardChanged(override val agent: String, val firstPassRun: String = "") : BotEvent
+    data class Questions(override val agent: String, val signal: QuestionSignal) : BotEvent
+
+    // A refresh hint. The recorded reason for a cut can also be shown as text.
+    data class CardChanged(
+        override val agent: String,
+        val firstPassRun: String = "",
+        val cut: BotDeadlineCard.Cut? = null,
+    ) : BotEvent
 
     data class Problem(val title: String, val untrusted: Boolean)
 
@@ -352,8 +359,24 @@ internal object BotEvents {
             )
             "ui_response" -> BotEvent.UiResponse(agent, event.text("id").ifEmpty { return null })
             "work_update" -> workUpdate(agent, event)
+            "question", "question_answered" -> {
+                if (event.flag("withheld")) return null
+                val asking = event.text("type") == "question"
+                val request = if (asking) event.obj("question") else null
+                val result = if (asking) null else event.obj("answer")
+                val signal = QuestionSignal.read(agent, request, result, event.text("enclave")) ?: return null
+                BotEvent.Questions(agent, signal)
+            }
             "first_pass" -> if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent, event.text("run"))
-            "deadline", "later_step", "plan_cut", "skeleton", "hosts" ->
+            "plan_cut" -> {
+                if (event.flag("withheld") || agent.isEmpty()) return null
+                val detail = event.obj("cut")
+                val step = detail?.text("step").orEmpty()
+                val why = detail?.text("why").orEmpty()
+                val cut = if (step.isNotBlank() && why.isNotBlank()) BotDeadlineCard.Cut(step, why) else null
+                BotEvent.CardChanged(agent, cut = cut)
+            }
+            "deadline", "later_step", "skeleton", "hosts" ->
                 if (event.flag("withheld") || agent.isEmpty()) null else BotEvent.CardChanged(agent)
             else -> null
         }

@@ -161,6 +161,8 @@ import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.agents.BotAgentsPane
+import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
+import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
 import com.bringyour.network.ui.bot.sessions.BotProgramsRoute
@@ -2281,8 +2283,23 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openAgentSettings = if (sidecarShell) {
+                            { navController.navigate(AgentSettingsRoute) }
+                        } else null,
                         productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
                     )
+                }
+                composable<AgentSettingsRoute>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition(),
+                ) {
+                    if (sidecarShell) {
+                        AgentSettingsScreen(onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.AutomaticApprovals>(
                     enterTransition = NavigationAnimations.enterTransition(),

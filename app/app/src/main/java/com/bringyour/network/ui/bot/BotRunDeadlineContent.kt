@@ -52,7 +52,7 @@ import kotlin.math.abs
 
 /** Include the date on a different day. */
 @Composable
-private fun botClockTime(value: Instant, at: Instant): String {
+internal fun botClockTime(value: Instant, at: Instant): String {
     val zone = ZoneId.systemDefault()
     val rendered = value.atZone(zone)
     val format = if (rendered.toLocalDate() == at.atZone(zone).toLocalDate()) {
@@ -144,7 +144,7 @@ internal fun BotRunDeadline(
 
 /** A wall clock change names its zone. A skipped or repeated time cannot be saved. */
 @Composable
-private fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (BotDeadlineAction) -> Unit) {
+internal fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (BotDeadlineAction) -> Unit) {
     val zone = ZoneId.systemDefault()
     val locale = LocalConfiguration.current.locales[0]
     val enabled = !pending && card.phase != "stop"

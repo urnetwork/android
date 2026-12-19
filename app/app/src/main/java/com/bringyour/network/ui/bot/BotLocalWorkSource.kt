@@ -5,9 +5,12 @@ import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.bot.intent.QuestionSource
+import com.bringyour.network.ui.bot.intent.RunQuestion
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarHarness
+import com.bringyour.sdk.SidecarHarnessWork
 import com.bringyour.sdk.SidecarHarnessWorkListener
 import com.bringyour.sdk.Sub
 import java.util.concurrent.atomic.AtomicBoolean
@@ -34,6 +37,39 @@ internal class BotLocalWorkSource private constructor(
 ) : BotRunWorkSource {
     private val retired = AtomicBoolean(false)
 
+    override val questions = object : QuestionSource {
+        private val released = AtomicBoolean(false)
+
+        override fun current(): Boolean = !released.get() && this@BotLocalWorkSource.current()
+
+        override fun release() {
+            released.set(true)
+        }
+
+        override fun pending(done: (List<RunQuestion>?) -> Unit) {
+            scope.launch(Dispatchers.IO) {
+                val reply = runCatching {
+                    check(verified() && current())
+                    RunQuestion.pending(pair, harness.pendingQuestions(pair.agent, pair.run))
+                }.getOrNull()
+                if (isActive) done(reply?.takeIf { verified() })
+            }
+        }
+
+        override fun answer(card: RunQuestion, response: String, done: (Boolean) -> Unit) {
+            scope.launch(Dispatchers.IO) {
+                val accepted = runCatching {
+                    check(card.pair == pair && verified() && current())
+                    val pending = RunQuestion.pending(pair, harness.pendingQuestions(pair.agent, pair.run))
+                    check(card in pending && verified() && isActive && current())
+                    harness.respondQuestion(pair.agent, pair.run, response)
+                    verified()
+                }.getOrDefault(false)
+                if (isActive) done(accepted)
+            }
+        }
+    }
+
     private fun inScope(): Boolean = !retired.get() && account.current && onOriginalSession()
 
     override fun current(): Boolean = runCatching {
@@ -43,6 +79,37 @@ internal class BotLocalWorkSource private constructor(
     private fun verified(): Boolean = runCatching {
         inScope() && enrollment.verifiedForRead() && inScope()
     }.getOrDefault(false)
+
+    override val pages = object : BotWorkPages {
+        override suspend fun items(reference: BotWorkPlanRef, query: String) =
+            readPage(reference) { it.items(query) }
+
+        override suspend fun earlierGoals(before: String) = readPage(null) { it.earlierGoals(before) }
+    }
+
+    // Items is a read of a step in the current plan. A later plan may reuse both the step and its title.
+    private suspend fun readPage(reference: BotWorkPlanRef?, read: (SidecarHarnessWork) -> String?): String? =
+        withContext(Dispatchers.IO) {
+            if (!verified() || !scope.isActive) return@withContext null
+            try {
+                val source = harness.work(pair.agent, pair.run) ?: return@withContext null
+                fun matches(): Boolean {
+                    if (reference == null) return true
+                    val snapshot = (decodeBotWorkMessage(source.state().orEmpty()) as? BotWorkMessage.Snapshot)?.value
+                        ?: return false
+                    val report = snapshot.work ?: return false
+                    return pair == reference.pair && snapshot.pair == pair &&
+                        snapshot.revision == reference.reportRevision &&
+                        report.goalRevision == reference.goalRevision && report.revision == reference.reportRevision
+                }
+                if (!matches() || !verified()) return@withContext null
+                read(source)?.takeIf { isActive && scope.isActive && verified() && matches() && verified() }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                null
+            }
+        }
 
     override fun subscribe(deliver: (BotWorkMessage) -> Unit): AutoCloseable = observe { update, _ -> deliver(update) }
 

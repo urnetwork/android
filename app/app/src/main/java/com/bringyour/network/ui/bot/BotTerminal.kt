@@ -75,6 +75,7 @@ internal sealed interface BotTerminalEntry {
         val text: String = "",
         val first: Long = 0,
         val second: Long = 0,
+        val detail: String = "",
     ) : BotTerminalEntry
 
     // the agent changed its plan (T26): what changed, or a new goal whole
@@ -87,6 +88,7 @@ internal enum class BotToolState { RUNNING, DONE, FAILED }
 internal enum class BotLineKind {
     // Advisory from the chosen worker's capability check, visible once in this run.
     PICK_WARNING,
+    PLAN_CUT,
 
     // the context is being compacted
     COMPACTING,
@@ -311,7 +313,16 @@ internal data class BotTerminal(
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
         is BotEvent.WorkUpdate -> changePlan(event, settings)
-        is BotEvent.CardChanged -> this
+        is BotEvent.Questions -> this
+        is BotEvent.CardChanged -> event.cut?.let { cut ->
+            finishWriting().add(settings) {
+                BotTerminalEntry.Line(
+                    it, BotLineKind.PLAN_CUT,
+                    botKeepEnd(cut.step, settings.blockMaxCharCount),
+                    detail = botKeepEnd(cut.why, settings.blockMaxCharCount),
+                )
+            }
+        } ?: this
     }
 
     // a card for a report that follows the last one seen of the same run, the run's first report among them;

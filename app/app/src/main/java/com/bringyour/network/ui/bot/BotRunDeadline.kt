@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarJson
+import com.bringyour.network.ui.bot.intent.PlanIntent
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -71,6 +72,7 @@ internal data class BotDeadlineCard(
     val results: List<Result>,
     val hosts: List<Host>,
     val workRevision: Long = 0,
+    val intent: PlanIntent? = null,
 ) {
     data class Cut(val step: String, val why: String)
     data class Step(
@@ -201,6 +203,7 @@ internal object BotDeadlineJson {
             results = results,
             hosts = hosts,
             workRevision = objectValue.number("work_revision"),
+            intent = PlanIntent.read(objectValue),
         )
     }
 }

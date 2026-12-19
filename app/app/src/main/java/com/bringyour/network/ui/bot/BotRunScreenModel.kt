@@ -13,6 +13,8 @@ import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.bot.plan.BotWorkPlanOwner
+import com.bringyour.network.ui.bot.intent.QuestionRow
+import com.bringyour.network.ui.bot.intent.RunQuestions
 
 /** What the run screen's body is. */
 internal sealed interface BotRunBody {
@@ -79,6 +81,7 @@ internal class BotRunPlan(
     val owner: BotWorkPlanOwner,
     // the goal a card showed, null for the bar's current plan
     val target: BotWorkPlanRef?,
+    val pages: BotWorkPages? = null,
 )
 
 /** What failed. */
@@ -135,6 +138,8 @@ internal data class BotRunUi(
     val deadlinePending: Boolean = false,
     val deadlineError: String? = null,
     val modelTask: String = "",
+    val questions: List<QuestionRow> = emptyList(),
+    val questionOwner: RunQuestions? = null,
 )
 
 /**
@@ -219,6 +224,7 @@ internal class BotRunScreenModel<S : Any>(
 
     private var sending = false
     private var deadlineCard: BotDeadlineCard? = null
+    private var questions: RunQuestions? = null
     private var deadlineRequest = 0L
     private var deadlinePending = false
     private var deadlineError: String? = null
@@ -264,6 +270,7 @@ internal class BotRunScreenModel<S : Any>(
         if (next) {
             read(Read.BALANCE)
             read(Read.MEMBER_AGENTS)
+            questions?.refresh()
         }
     }
 
@@ -592,7 +599,7 @@ internal class BotRunScreenModel<S : Any>(
             observation = runCatching { source.subscribeStates(onState, onWithdraw) }.getOrNull()
         }
         val opened = observation ?: return
-        plan = OpenPlan(BotRunPlan(owner, target), opened)
+        plan = OpenPlan(BotRunPlan(owner, target, source.pages), opened)
         render()
     }
 
@@ -882,6 +889,14 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     private fun onEvent(event: BotEvent) {
+        if (event is BotEvent.Questions) {
+            if (event.agent == session) {
+                questions?.update(event.signal)
+                if (event.signal.pair != workPair) read(Read.AGENTS)
+                render()
+            }
+            return
+        }
         if (event is BotEvent.CardChanged && event.firstPassRun.isNotEmpty()) confirmFirstPass(event)
         val agent = event.agent.ifEmpty { session ?: return }
         if (agent == session && (event is BotEvent.CardChanged || event is BotEvent.AgentStart ||
@@ -1034,6 +1049,8 @@ internal class BotRunScreenModel<S : Any>(
                     if (source != null && source.pair == pair) {
                         workSource = source
                         workPresenter.bind(source)
+                        questions = source.questions?.let { RunQuestions(pair, it, post, ::render) }
+                        questions?.refresh()
                         // the bar and the cards open the plan from now on
                         render()
                     } else {
@@ -1045,6 +1062,8 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     private fun releaseWork() {
+        questions?.close()
+        questions = null
         // an answer to an earlier ask is dropped
         workAsk += 1
         workPair = null
@@ -1124,6 +1143,8 @@ internal class BotRunScreenModel<S : Any>(
             deadlinePending = deadlinePending,
             deadlineError = deadlineError?.takeIf { agent != null },
             modelTask = if (row == null) pickerTask else row.task.ifEmpty { "chat" },
+            questions = questions?.visible().orEmpty(),
+            questionOwner = questions,
         )
     }
 

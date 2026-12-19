@@ -218,6 +218,7 @@ fun SettingsScreen(
     openCalendarLinks: (() -> Unit)? = null,
     openConnectedServices: (() -> Unit)? = null,
     openModelsSettings: (() -> Unit)? = null,
+    openAgentSettings: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPrivacy: (() -> Unit)? = null,
@@ -554,6 +555,7 @@ fun SettingsScreen(
         openCalendarLinks = openCalendarLinks,
         openConnectedServices = openConnectedServices,
         openModelsSettings = openModelsSettings,
+        openAgentSettings = openAgentSettings,
         openAutomaticApprovals = openAutomaticApprovals,
         openPendingApprovals = openPendingApprovals,
         openPrivacy = openPrivacy,
@@ -876,6 +878,7 @@ private fun SettingsScreen(
     openCalendarLinks: (() -> Unit)? = null,
     openConnectedServices: (() -> Unit)? = null,
     openModelsSettings: (() -> Unit)? = null,
+    openAgentSettings: (() -> Unit)? = null,
     openAutomaticApprovals: (() -> Unit)? = null,
     openPendingApprovals: (() -> Unit)? = null,
     openPrivacy: (() -> Unit)? = null,
@@ -1225,6 +1228,9 @@ private fun SettingsScreen(
             }
             if (openConnectedServices != null) {
                 SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
+            }
+            if (openAgentSettings != null) {
+                SidecarSettingsRow(R.string.bot_agents_title, onClick = openAgentSettings)
             }
 
             Spacer(modifier = Modifier.height(32.dp))

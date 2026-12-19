@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,6 +50,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -62,6 +64,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bringyour.network.R
+import com.bringyour.network.ui.bot.BotWorkPages
+import com.bringyour.network.ui.bot.botSanitize
 import com.bringyour.network.ui.bot.BotWorkDot
 import com.bringyour.network.ui.bot.BotWorkIndicatorText
 import com.bringyour.network.ui.bot.BotWorkLabels
@@ -108,6 +113,10 @@ internal fun BotWorkPlanContent(
     modifier: Modifier = Modifier,
     retained: BotWorkPlanObservation? = null,
     layout: BotWorkPlanLayout = BotWorkPlanLayout(),
+    pages: BotWorkPages? = null,
+    earlier: ULong? = null,
+    onSteer: (() -> Unit)? = null,
+    evidence: (@Composable (ULong) -> Unit)? = null,
 ) {
     val live by request.owner.live.collectAsStateWithLifecycle()
     val ui = remember(request, currentOwner, retained, layout.work.tiers, live) {
@@ -123,6 +132,14 @@ internal fun BotWorkPlanContent(
     // a newer report of the same goal keeps the place, the open groups and the focus; another goal starts afresh
     key(request.owner, request.reference?.pair, request.reference?.goalRevision) {
         val scroll = rememberScrollState()
+        val reference = request.reference
+        var opened by remember(reference) { mutableStateOf<BotWorkStep?>(null) }
+        val selected = opened
+        val current = ui is BotWorkPlanUi.Ready && !ui.lastObserved && retained == null
+        if (selected != null && pages != null && reference != null && current && ui is BotWorkPlanUi.Ready) {
+            PlanItems(pages, reference, selected, ui.snapshot.activity, labels, layout.work.tiers) { opened = null }
+            return@key
+        }
         Column(modifier.tabletReadableColumn().fillMaxWidth()) {
             IconButton(
                 onClick = onBack,
@@ -154,9 +171,20 @@ internal fun BotWorkPlanContent(
                         }
                     }
                     BotRunWaitRows(ui.snapshot)
-                    ui.snapshot.work?.let {
-                        BotWorkPlanStepList(it.steps, compact, labels, layout)
+                    if (current) evidence?.invoke(ui.snapshot.revision)
+                    if (current && onSteer != null) {
+                        TextButton(onClick = onSteer) { Text(stringResource(R.string.plan_steer)) }
                     }
+                    ui.snapshot.work?.let { report ->
+                        val links = remember(report) { report.links() }
+                        BotWorkPlanStepList(
+                            report.steps, compact, labels, layout, links,
+                            if (pages != null && current) { step -> opened = step } else null,
+                        )
+                    }
+                }
+                if (pages != null && (current || earlier != null)) {
+                    EarlierPlanGoals(pages, labels, earlier)
                 }
             }
         }
@@ -256,6 +284,8 @@ internal fun BotWorkPlanStepList(
     compact: Boolean,
     labels: BotWorkPlanLabels,
     layout: BotWorkPlanLayout,
+    links: Map<String, PlanLinks> = emptyMap(),
+    openItems: ((BotWorkStep) -> Unit)? = null,
 ) {
     val narrowed = compactBotWorkPlanSteps(steps, layout.work.tiers, layout.compactTodoLimit)
     val stepFocus = remember(steps.map { it.id }) { steps.associate { it.id to FocusRequester() } }
@@ -283,7 +313,11 @@ internal fun BotWorkPlanStepList(
     val showSteps: @Composable (List<BotWorkStep>) -> Unit = { rows ->
         rows.forEach { step ->
             key(step.id) {
-                BotWorkPlanStepRow(step, labels, layout, stepFocus.getValue(step.id)) {
+                BotWorkPlanStepRow(
+                    step, labels, layout, stepFocus.getValue(step.id), links.getValue(step.id),
+                    if (links.values.any { it.after.isNotEmpty() }) steps.indexOf(step) + 1 else null,
+                    openItems,
+                ) {
                     focused = BotWorkPlanFocus.Step(step.id)
                 }
             }
@@ -317,18 +351,32 @@ private fun BotWorkPlanStepRow(
     labels: BotWorkPlanLabels,
     layout: BotWorkPlanLayout,
     requester: FocusRequester,
+    links: PlanLinks,
+    number: Int?,
+    openItems: ((BotWorkStep) -> Unit)?,
     onFocus: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val tap = if (step.items != null && openItems != null) {
+        Modifier.clickable(role = Role.Button) { openItems(step) }
+    } else Modifier.focusable()
     Column(
         Modifier.fillMaxWidth().focusRequester(requester).onFocusChanged {
             focused = it.isFocused
             if (focused) onFocus()
-        }.focusable().botWorkPlanFocusBorder(focused, layout)
+        }.then(tap).botWorkPlanFocusBorder(focused, layout)
             .semantics(mergeDescendants = true) {}.padding(layout.work.rowPadding),
         verticalArrangement = Arrangement.spacedBy(layout.work.spacing),
     ) {
-        Text(step.title.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+        Text(
+            (number?.let { "$it. " } ?: "") + botSanitize(step.title.orEmpty()),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (links.after.isNotEmpty()) Text(stringResource(R.string.plan_after) + " " + links.after.joinToString())
+        if (links.critical) Text(stringResource(R.string.plan_critical_path), style = MaterialTheme.typography.labelMedium)
+        links.blockedBy?.let { Text(labels.work.stepState(BotWorkStepState.Blocked) + " · " + botSanitize(it)) }
         Text(
             labels.work.stepState(step.state),
             color = if (step.state == BotWorkStepState.Failed) {
@@ -340,7 +388,7 @@ private fun BotWorkPlanStepRow(
         )
         labels.work.stepCounts(step)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (step.state == BotWorkStepState.Blocked) {
-            step.note?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            step.note?.takeIf { it.isNotBlank() }?.let { Text(botSanitize(it), style = MaterialTheme.typography.bodySmall) }
         }
     }
 }
