@@ -109,6 +109,9 @@ class BotRunWiringTest {
         assertEquals(
             setOf(
                 "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
+                "delivery_review_blocker", "delivery_review_check", "delivery_review_dont_send", "delivery_review_failed",
+                "delivery_review_major", "delivery_review_minor", "delivery_review_passed", "delivery_review_reading",
+                "delivery_review_send_anyway", "retry",
                 "send", "support_agents", "try_again", "yes",
             ),
             used - own.toSet() - work.toSet(),
