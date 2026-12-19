@@ -191,7 +191,7 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
                 val recent = card.runs
                 if (recent is BotAgentsPart.Ready) {
                     recent.value?.firstOrNull { it.open && it.strength.isNotEmpty() }?.let {
-                        BotHarnessStrength(it.strength)
+                        BotHarnessStrength(it.strength, settings = it.harnessSettings)
                     }
                 }
             }

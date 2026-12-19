@@ -434,6 +434,7 @@
     <string name="bot_run_opening">Getting this device ready…</string>
     <string name="bot_run_placeholder">Message the agent</string>
     <string name="bot_run_private">Private</string>
+    <string name="bot_run_problem_reported">Problem reported</string>
     <string name="bot_run_queue">Queue</string>
     <string name="bot_run_read_notice">Read it</string>
     <string name="bot_run_reply_to">Reply to %1$s</string>
@@ -458,6 +459,7 @@
     <string name="bot_run_understand">I understand</string>
     <string name="bot_run_unknown_command">%1$s isn’t a command here</string>
     <string name="bot_run_unknown_model">No model is named %1$s</string>
+    <string name="bot_run_untrusted_text">Untrusted text</string>
     <string name="bot_run_waiting_to_go">Waiting to go: %1$s</string>
     <string name="bot_runs">Runs</string>
     <string name="bot_sessions_agent">Agent %1$s</string>
@@ -2172,6 +2174,7 @@
     <string name="programs_empty">No programs yet</string>
     <string name="programs_failed">Couldn\'t load your programs.</string>
     <string name="programs_favorite">Favorite</string>
+    <string name="programs_open_problems">Open problems</string>
     <string name="programs_partial">Some details of your programs couldn\'t be read.</string>
     <string name="programs_place_device">Another device</string>
     <string name="programs_place_enclave">Enclave</string>

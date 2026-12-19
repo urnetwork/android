@@ -391,6 +391,7 @@
     <string name="bot_run_opening">이 기기를 준비하는 중…</string>
     <string name="bot_run_placeholder">에이전트에게 메시지 보내기</string>
     <string name="bot_run_private">비공개</string>
+    <string name="bot_run_problem_reported">문제가 보고됨</string>
     <string name="bot_run_queue">대기열에 추가</string>
     <string name="bot_run_read_notice">읽기</string>
     <string name="bot_run_reply_to">%1$s에 답장</string>
@@ -415,6 +416,7 @@
     <string name="bot_run_understand">이해했습니다</string>
     <string name="bot_run_unknown_command">%1$s은(는) 여기에서 쓸 수 있는 명령이 아닙니다</string>
     <string name="bot_run_unknown_model">%1$s(이)라는 모델이 없습니다</string>
+    <string name="bot_run_untrusted_text">신뢰할 수 없는 텍스트</string>
     <string name="bot_run_waiting_to_go">전송 대기 중: %1$s</string>
     <string name="bot_runs">실행</string>
     <string name="bot_sessions_agent">에이전트 %1$s</string>
@@ -2113,6 +2115,7 @@
     <string name="programs_empty">아직 프로그램이 없습니다</string>
     <string name="programs_failed">프로그램을 불러올 수 없습니다.</string>
     <string name="programs_favorite">즐겨찾기</string>
+    <string name="programs_open_problems">미해결 문제</string>
     <string name="programs_partial">프로그램의 일부 정보를 읽을 수 없습니다.</string>
     <string name="programs_place_device">다른 기기</string>
     <string name="programs_place_enclave">엔클레이브</string>

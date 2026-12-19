@@ -183,7 +183,7 @@ internal fun BotRunContent(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
         )
-        ui.session?.let { BotHarnessStrength(it.strength) }
+        ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (val body = ui.body) {
                 is BotRunBody.Host -> BotCentered {
@@ -700,8 +700,13 @@ private fun BotCompactSheet(sheet: BotRunSheet.Compact, settings: BotRunSettings
 }
 
 /** The SDK supplies the running session’s own strength separately from the current catalog. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BotHarnessStrength(strength: String, measured: Boolean? = null) {
+internal fun BotHarnessStrength(
+    strength: String,
+    measured: Boolean? = null,
+    settings: Map<String, String> = emptyMap(),
+) {
     val strengthResId = when (strength) {
         "strong" -> R.string.bot_harness_strong
         "weak" -> R.string.bot_harness_weak
@@ -719,6 +724,37 @@ internal fun BotHarnessStrength(strength: String, measured: Boolean? = null) {
             color = TextOnBackground,
         )
         Text(stringResource(id = R.string.bot_harness_strength_explanation), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        if (settings.isNotEmpty()) {
+            var open by remember(settings) { mutableStateOf(false) }
+            TextButton(onClick = { open = true }) {
+                Text(stringResource(id = R.string.settings))
+            }
+            if (open) {
+                FoldSafeModalBottomSheet(onDismissRequest = { open = false }, containerColor = SheetBackground) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(stringResource(id = strengthResId), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
+                        settings["measured_on"]?.let {
+                            Text(stringResource(id = R.string.bot_harness_measured) + " · " + it, color = TextMuted)
+                        }
+                        for ((key, value) in settings) {
+                            if (key == "measured_on") continue
+                            val shown = when (value) {
+                                "true" -> stringResource(id = R.string.on)
+                                "false" -> stringResource(id = R.string.off)
+                                else -> value
+                            }
+                            Text("$key = $shown", color = TextOnBackground)
+                        }
+                        TextButton(onClick = { open = false }) {
+                            Text(stringResource(id = R.string.close))
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

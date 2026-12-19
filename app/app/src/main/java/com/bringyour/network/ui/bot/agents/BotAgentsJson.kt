@@ -260,6 +260,7 @@ internal object BotAgentsJson {
         json: String,
         name: String,
         strengths: Map<String, String> = emptyMap(),
+        settings: Map<String, Map<String, String>> = emptyMap(),
     ): List<BotAgentRun> =
         SidecarJson.decodeFromString<RunsJson>(requireKey(json, "runs")).runs.orEmpty()
             .filter { it.agentLabel == name && it.run.isNotBlank() }
@@ -272,6 +273,7 @@ internal object BotAgentsJson {
                     nodeCount = it.nodeCount.coerceAtLeast(0),
                     open = it.open,
                     strength = if (it.open) strengths[it.run].orEmpty() else "",
+                    harnessSettings = if (it.open) settings[it.run].orEmpty() else emptyMap(),
                 )
             }
             .sortedByDescending { it.firstMillis }

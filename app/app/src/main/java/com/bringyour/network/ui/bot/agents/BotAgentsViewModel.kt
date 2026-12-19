@@ -197,7 +197,8 @@ private class SdkBotAgentsController(
         harnesses.harnessOf(sidecar)?.let { harness ->
             val agents = runCatching { BotRunJson.harnessAgents(harness.agents()) }.getOrDefault(listOf())
             val strengths = agents.associate { it.run to it.strength }
-            BotAgentsJson.runs(harness.runs(BotAgentsJson.runsRequest(name)), name, strengths)
+            val settings = agents.associate { it.run to it.harnessSettings }
+            BotAgentsJson.runs(harness.runs(BotAgentsJson.runsRequest(name)), name, strengths, settings)
         }
     }
 

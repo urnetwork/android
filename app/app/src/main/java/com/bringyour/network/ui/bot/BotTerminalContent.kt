@@ -486,6 +486,9 @@ private fun BotLineRow(entry: BotTerminalEntry.Line) {
         BotLineKind.COMPACTING -> stringResource(id = R.string.bot_run_compacting)
         BotLineKind.COMPACTED -> stringResource(id = R.string.bot_run_compacted, entry.first, entry.second)
         BotLineKind.COMPACT_FAILED -> stringResource(id = R.string.bot_run_compact_failed) + "\n" + entry.text
+        BotLineKind.PROBLEM -> stringResource(id = R.string.bot_run_problem_reported) + "\n" + entry.text
+        BotLineKind.UNTRUSTED_PROBLEM -> stringResource(id = R.string.bot_run_problem_reported) + " · " +
+            stringResource(id = R.string.bot_run_untrusted_text) + "\n" + entry.text
         BotLineKind.ABORTED -> stringResource(id = R.string.bot_run_stopped)
         BotLineKind.FAILED -> stringResource(id = R.string.bot_run_run_failed) + "\n" + entry.text
         BotLineKind.RETRYING -> stringResource(id = R.string.bot_run_retrying, entry.first, entry.second)

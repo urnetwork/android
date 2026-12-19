@@ -391,6 +391,7 @@
     <string name="bot_run_opening">Připravuje se toto zařízení…</string>
     <string name="bot_run_placeholder">Napište agentovi</string>
     <string name="bot_run_private">Soukromé</string>
+    <string name="bot_run_problem_reported">Nahlášen problém</string>
     <string name="bot_run_queue">Zařadit</string>
     <string name="bot_run_read_notice">Přečíst</string>
     <string name="bot_run_reply_to">Odpovědět: %1$s</string>
@@ -415,6 +416,7 @@
     <string name="bot_run_understand">Rozumím</string>
     <string name="bot_run_unknown_command">%1$s tu není příkaz</string>
     <string name="bot_run_unknown_model">Žádný model se nejmenuje %1$s</string>
+    <string name="bot_run_untrusted_text">Nedůvěryhodný text</string>
     <string name="bot_run_waiting_to_go">Čeká na odeslání: %1$s</string>
     <string name="bot_runs">Běhy</string>
     <string name="bot_sessions_agent">Agent %1$s</string>
@@ -2113,6 +2115,7 @@
     <string name="programs_empty">Zatím žádné programy</string>
     <string name="programs_failed">Vaše programy se nepodařilo načíst.</string>
     <string name="programs_favorite">Oblíbený</string>
+    <string name="programs_open_problems">Otevřené problémy</string>
     <string name="programs_partial">Některé podrobnosti o vašich programech se nepodařilo načíst.</string>
     <string name="programs_place_device">Jiné zařízení</string>
     <string name="programs_place_enclave">Enkláva</string>

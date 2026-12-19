@@ -391,6 +391,7 @@
     <string name="bot_run_opening">Подготовка устройства…</string>
     <string name="bot_run_placeholder">Сообщение агенту</string>
     <string name="bot_run_private">Конфиденциально</string>
+    <string name="bot_run_problem_reported">Сообщение о проблеме</string>
     <string name="bot_run_queue">В очередь</string>
     <string name="bot_run_read_notice">Прочитать</string>
     <string name="bot_run_reply_to">Ответ для %1$s</string>
@@ -415,6 +416,7 @@
     <string name="bot_run_understand">Понятно</string>
     <string name="bot_run_unknown_command">%1$s здесь не команда</string>
     <string name="bot_run_unknown_model">Нет модели с именем %1$s</string>
+    <string name="bot_run_untrusted_text">Недоверенный текст</string>
     <string name="bot_run_waiting_to_go">Ожидает отправки: %1$s</string>
     <string name="bot_runs">Запуски</string>
     <string name="bot_sessions_agent">Агент %1$s</string>
@@ -2113,6 +2115,7 @@
     <string name="programs_empty">Программ пока нет</string>
     <string name="programs_failed">Не удалось загрузить ваши программы.</string>
     <string name="programs_favorite">Избранное</string>
+    <string name="programs_open_problems">Открытые проблемы</string>
     <string name="programs_partial">Не удалось прочитать некоторые сведения о ваших программах.</string>
     <string name="programs_place_device">Другое устройство</string>
     <string name="programs_place_enclave">Анклав</string>

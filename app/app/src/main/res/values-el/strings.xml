@@ -391,6 +391,7 @@
     <string name="bot_run_opening">Προετοιμασία αυτής της συσκευής…</string>
     <string name="bot_run_placeholder">Μήνυμα στον πράκτορα</string>
     <string name="bot_run_private">Ιδιωτικά</string>
+    <string name="bot_run_problem_reported">Αναφέρθηκε πρόβλημα</string>
     <string name="bot_run_queue">Σε αναμονή</string>
     <string name="bot_run_read_notice">Ανάγνωση</string>
     <string name="bot_run_reply_to">Απάντηση στο %1$s</string>
@@ -415,6 +416,7 @@
     <string name="bot_run_understand">Κατανοώ</string>
     <string name="bot_run_unknown_command">Το %1$s δεν είναι εντολή εδώ</string>
     <string name="bot_run_unknown_model">Κανένα μοντέλο δεν ονομάζεται %1$s</string>
+    <string name="bot_run_untrusted_text">Μη αξιόπιστο κείμενο</string>
     <string name="bot_run_waiting_to_go">Σε αναμονή: %1$s</string>
     <string name="bot_runs">Εκτελέσεις</string>
     <string name="bot_sessions_agent">Πράκτορας %1$s</string>
@@ -2113,6 +2115,7 @@
     <string name="programs_empty">Δεν υπάρχουν ακόμη προγράμματα</string>
     <string name="programs_failed">Δεν ήταν δυνατή η φόρτωση των προγραμμάτων σας.</string>
     <string name="programs_favorite">Αγαπημένο</string>
+    <string name="programs_open_problems">Ανοιχτά προβλήματα</string>
     <string name="programs_partial">Δεν ήταν δυνατή η ανάγνωση ορισμένων λεπτομερειών των προγραμμάτων σας.</string>
     <string name="programs_place_device">Άλλη συσκευή</string>
     <string name="programs_place_enclave">Enclave</string>

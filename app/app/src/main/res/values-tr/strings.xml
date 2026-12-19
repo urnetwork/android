@@ -391,6 +391,7 @@
     <string name="bot_run_opening">Bu cihaz hazırlanıyor…</string>
     <string name="bot_run_placeholder">Ajana mesaj yazın</string>
     <string name="bot_run_private">Gizli</string>
+    <string name="bot_run_problem_reported">Sorun bildirildi</string>
     <string name="bot_run_queue">Sıraya al</string>
     <string name="bot_run_read_notice">Oku</string>
     <string name="bot_run_reply_to">%1$s oturumuna yanıt ver</string>
@@ -415,6 +416,7 @@
     <string name="bot_run_understand">Anladım</string>
     <string name="bot_run_unknown_command">%1$s burada bir komut değil</string>
     <string name="bot_run_unknown_model">%1$s adında bir model yok</string>
+    <string name="bot_run_untrusted_text">Güvenilmeyen metin</string>
     <string name="bot_run_waiting_to_go">Gönderilmeyi bekliyor: %1$s</string>
     <string name="bot_runs">Çalıştırmalar</string>
     <string name="bot_sessions_agent">Aracı %1$s</string>
@@ -2113,6 +2115,7 @@
     <string name="programs_empty">Henüz program yok</string>
     <string name="programs_failed">Programlarınız yüklenemedi.</string>
     <string name="programs_favorite">Favori</string>
+    <string name="programs_open_problems">Açık sorunlar</string>
     <string name="programs_partial">Programlarınızın bazı ayrıntıları okunamadı.</string>
     <string name="programs_place_device">Başka bir cihaz</string>
     <string name="programs_place_enclave">Enclave</string>

@@ -102,6 +102,7 @@ internal data class BotAgentRun(
     // open in this device's Harness now
     val open: Boolean,
     val strength: String = "",
+    val harnessSettings: Map<String, String> = emptyMap(),
 )
 
 /** An agent's newest summary, or why there is none to show. */
