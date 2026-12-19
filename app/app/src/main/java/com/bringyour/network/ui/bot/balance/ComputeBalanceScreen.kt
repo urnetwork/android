@@ -529,12 +529,24 @@ private fun ComputeNoticeLine(notice: ComputeNotice, actions: ComputeActions, lo
     }
 }
 
+// The SDK asks for 30 days. An older server or paired daemon can still answer with seven.
+internal fun computeRecentWindowLabel(spend: ComputeSpend?): Int =
+    if (spend?.days?.size == 7) R.string.compute_window_week else R.string.compute_window_month
+
+// Agent figures only cover their own recent days. Their read can negotiate a different width.
+internal fun computeAgentWindowLabel(window: ComputeWindow, spend: ComputeSpend, agents: ComputeSpend): Int? = when {
+    window == ComputeWindow.RECENT && spend.days.size == agents.days.size -> null
+    agents.days.size == 7 -> R.string.compute_by_agent_week
+    else -> R.string.compute_by_agent_month
+}
+
 /** Where the credit went (§9.13): the window's total, its days, each service, each agent and each model. */
 @Composable
 private fun ComputeSpendCard(ui: ComputeUi, actions: ComputeActions, locale: Locale) {
     Surface(shape = RoundedCornerShape(12.dp), color = MainTintedBackgroundBase, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val windows = listOf(ComputeWindow.MONTH to R.string.compute_window_month, ComputeWindow.ALL to R.string.compute_window_all)
+            val recent = computeRecentWindowLabel((ui.spendByModel as? ComputePart.Ready)?.value)
+            val windows = listOf(ComputeWindow.RECENT to recent, ComputeWindow.ALL to R.string.compute_window_all)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 windows.forEachIndexed { index, (window, label) ->
                     SegmentedButton(
@@ -572,7 +584,7 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
             color = TextMuted,
         )
     }
-    if (window == ComputeWindow.MONTH) {
+    if (window == ComputeWindow.RECENT) {
         computeWindowDays(spend, locale)?.let { (first, last) ->
             Text(stringResource(id = R.string.compute_window_days, first, last), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
@@ -603,11 +615,10 @@ private fun ComputeSpendBody(spend: ComputeSpend, ui: ComputeUi, locale: Locale)
         ComputePart.Loading -> Box(Modifier.fillMaxWidth().height(24.dp).clip(RoundedCornerShape(6.dp)).background(MainBorderBase).skeletonShimmer())
         is ComputePart.Failed -> Text(stringResource(id = R.string.sidecar_state_unavailable), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         is ComputePart.Ready -> {
-            // an agent's figures hold its 30 days alone (§9.13)
-            if (window == ComputeWindow.ALL) {
-                Text(stringResource(id = R.string.compute_by_agent_month), style = MaterialTheme.typography.labelSmall, color = TextFaint)
+            computeAgentWindowLabel(window, spend, agents.value)?.let { label ->
+                Text(stringResource(id = label), style = MaterialTheme.typography.labelSmall, color = TextFaint)
             }
-            ComputeBreakdownRows(computeBreakdown(agents.value.lines, ComputeWindow.MONTH), locale)
+            ComputeBreakdownRows(computeBreakdown(agents.value.lines, ComputeWindow.RECENT), locale)
         }
     }
     ComputeHeading(R.string.compute_by_model)
@@ -682,7 +693,7 @@ private fun ComputeBreakdownRows(rows: List<ComputeBreakdownRow>, locale: Locale
     }
 }
 
-/** The 30 days' bars, every service together, each read aloud with its day and amount. */
+/** The recent days' bars, every service together, each read aloud with its day and amount. */
 @Composable
 private fun ComputeDailyChart(spend: ComputeSpend, locale: Locale) {
     val amounts = computeDailyAmounts(spend)

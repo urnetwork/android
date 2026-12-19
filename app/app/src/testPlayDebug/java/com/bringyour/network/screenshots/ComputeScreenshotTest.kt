@@ -225,7 +225,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
                 searchCurrent = false,
             ),
         ),
-        window = ComputeWindow.MONTH,
+        window = ComputeWindow.RECENT,
     )
 
     // the balance near its end: auto-renew turned itself off, two enclaves would stop, and the monthly plan is Play's

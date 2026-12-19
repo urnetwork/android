@@ -42,8 +42,8 @@ internal sealed interface ComputePart<out T> {
     data class Ready<T>(val value: T) : ComputePart<T>
 }
 
-/** Which spend the totals and breakdowns show: the 30 days the view holds, or since the first charge. */
-internal enum class ComputeWindow { MONTH, ALL }
+/** Which spend the totals and breakdowns show: the recent days the view holds, or since the first charge. */
+internal enum class ComputeWindow { RECENT, ALL }
 
 /** A sheet over T7. */
 internal sealed interface ComputeSheet {
@@ -101,7 +101,7 @@ internal data class ComputeUi(
     val spendByModel: ComputePart<ComputeSpend> = ComputePart.Loading,
     val spendByAgent: ComputePart<ComputeSpend> = ComputePart.Loading,
     val terms: ComputePart<ComputeTerms> = ComputePart.Loading,
-    val window: ComputeWindow = ComputeWindow.MONTH,
+    val window: ComputeWindow = ComputeWindow.RECENT,
     val sheet: ComputeSheet? = null,
     val notice: ComputeNotice? = null,
     val changingAutoRenew: Boolean = false,
@@ -114,7 +114,7 @@ internal data class ComputeUi(
 /**
  * T7's state machine (DESIGN-UI T7, DESIGN-COMPUTE §15.4), main-thread
  * confined: the balance, auto-renew and its amounts, Add credit and Redeem
- * for one who may buy, the spend view for the 30 days the sdk answers or since
+ * for one who may buy, the spend view for the days the sdk answers or since
  * the first charge, and the web search clause for an Owner or Admin. [post]
  * brings each answer to the main thread; an answer for an earlier target is
  * dropped.
