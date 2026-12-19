@@ -361,6 +361,13 @@ internal class ModelPickerModel(private val post: (() -> Unit) -> Unit) {
         if (ui.personal) ui = ui.copy(settings = show)
     }
 
+    /** T4 can open an independent account review. No model preference changes. */
+    fun googlePlans(shown: PickerListing, at: Long, open: () -> Unit) {
+        if (!visible || host == null || generation != at || reading || pending || ui.saving) return
+        if (!ui.personal || ui.listing !== shown || !ui.all || ui.failed || ui.confirm != null) return
+        open()
+    }
+
     fun cancel() {
         ui = ui.copy(confirm = null, reset = false)
     }

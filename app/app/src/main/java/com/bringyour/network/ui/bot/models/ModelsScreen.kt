@@ -94,6 +94,7 @@ import java.util.Locale
 internal interface ModelsActions {
     val picker: ModelPickerModel? get() = null
     val plans: (() -> Unit)? get() = null
+    val googlePlans: (() -> Unit)? get() = null
     val attachedTask: ((String) -> Unit)? get() = null
     fun retry()
     fun setMode(mode: ModelsMode)
@@ -124,6 +125,7 @@ internal fun ModelsScreen(
     program: ModelPickerProgram? = null,
     onProgramSaved: () -> Unit = onBack,
     onModelChosen: ((String) -> Unit)? = null,
+    openGoogle: (() -> Unit)? = null,
 ) {
     val selectionOnly = onModelChosen != null
     // An offer stays in this composition, scoped to the exact visible owner. Never save it as a route or a pick.
@@ -164,7 +166,8 @@ internal fun ModelsScreen(
     val generation = model.picker.generation
     val onAttachedTask: ((String) -> Unit)? =
         if (model.picker.ui.personal && !settingsRequested) ({ id -> review.value = generation to id }) else null
-    ModelsFrame(model.ui, modelsActions(model, openPlans, onAttachedTask), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
+    val actions = modelsActions(model, openPlans, onAttachedTask, openGoogle.takeIf { model.ui.host == null })
+    ModelsFrame(model.ui, actions, model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
     val current = review.value
     if (current != null) {
         if (generation == current.first && onAttachedTask != null && model.ui.host == null) {
@@ -228,8 +231,10 @@ internal fun modelsActions(
     model: ModelsScreenModel,
     openPlans: (() -> Unit)? = null,
     onAttachedTask: ((String) -> Unit)? = null,
+    openGoogle: (() -> Unit)? = null,
 ): ModelsActions = object : ModelsActions {
     override val plans = openPlans
+    override val googlePlans = openGoogle
     override val attachedTask = onAttachedTask
     override val picker = model.picker
     override fun retry() = model.retry()
@@ -294,7 +299,10 @@ internal fun ModelsContent(
         }
         if (host == null && !settings.unreadable) {
             actions.picker?.let {
-                ModelPickerContent(it, catalog, actions.plans, settings, actions.attachedTask.takeUnless { ui.changing })
+                ModelPickerContent(
+                    it, catalog, actions.plans, settings, actions.attachedTask.takeUnless { ui.changing },
+                    actions.googlePlans.takeUnless { ui.changing },
+                )
             }
         }
         if (actions.picker?.ui?.personal == false) return@Column
