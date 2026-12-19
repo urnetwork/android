@@ -231,12 +231,26 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
 
     suspend fun admin() = visit.canChangeMailDomain()
 
-    suspend fun change(zone: MailDnsZone, action: MailDomainAction): MailDomainChange? {
+    fun policy(zone: MailDnsZone, visible: () -> Boolean) =
+        MailPolicyCheck(zone, { visit.current() && visible() }, visit::domain)
+
+    suspend fun change(
+        zone: MailDnsZone,
+        action: MailDomainAction,
+        policy: MailPolicyCheck?,
+    ): MailDomainChange? {
         if (!zone.custom || zone.departed != 0L || zone.prompt == "ask_admin") return null
         if (action in setOf(MailDomainAction.DelegateDelivery, MailDomainAction.Delivery) && !zone.canIncludeMx) return null
         if (action == MailDomainAction.ManagedConsent) return null
-        val text = visit.domain(domainRequest(zone.domain, action)) ?: return null
+        val request = domainRequest(zone.domain, action)
+        val text = if (action.delegates) {
+            if (policy == null || !policy.recheck(zone)) return null
+            visit.domain(request, policy::visible)
+        } else visit.domain(request)
+        if (text == null) return null
         val result = domainAnswer(zone.domain, action, text, visit.recordSettings) ?: return null
+        if (action.delegates) return result.takeIf { policy?.permits(it) == true }
+        if (result.records.any { it.owner == "mta-sts." + zone.domain + "." }) return null
         if (action != MailDomainAction.Manage) return result
 
         // First commit the explicit management choice and publish the backing policy.

@@ -998,6 +998,9 @@
     <string name="burner_records_only">Solo cambiarán estos registros. Toca cada uno para ver los valores anterior y nuevo.</string>
     <string name="burner_records_ours">Lo estamos solucionando. No tienes que hacer nada.</string>
     <string name="burner_records_policy">DMARC · protege contra direcciones falsificadas</string>
+    <string name="burner_records_policy_allow">Permitir el modo débil para este host</string>
+    <string name="burner_records_policy_allowed">Modo débil aprobado para este host</string>
+    <string name="burner_records_policy_disclosure">El modo débil dirige este host a la zona de URnetwork mediante un CNAME. La búsqueda de CAA sigue el CNAME, por lo que URnetwork podría publicar allí un registro CAA que autorice su propia cuenta en una autoridad de certificación y obtener certificados para este host.</string>
     <string name="burner_records_policy_note">Aprueba cada cambio. Mantenemos tu política y añadimos adkim=s cuando haga falta.</string>
     <string name="burner_records_provider">Configurar con %1$s</string>
     <string name="burner_records_ready">Tus registros de correo están configurados</string>

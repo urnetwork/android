@@ -998,6 +998,9 @@
     <string name="burner_records_only">فقط رکوردهای زیر تغییر می‌کنند. برای مشاهده مقدار قبلی و جدید روی هرکدام بزنید.</string>
     <string name="burner_records_ours">در حال رفع مشکل هستیم. کاری لازم نیست.</string>
     <string name="burner_records_policy">DMARC · جلوگیری از جعل نشانی</string>
+    <string name="burner_records_policy_allow">اجازه دادن به حالت ضعیف برای این میزبان</string>
+    <string name="burner_records_policy_allowed">حالت ضعیف برای این میزبان تأیید شد</string>
+    <string name="burner_records_policy_disclosure">حالت ضعیف این میزبان را با CNAME به ناحیهٔ URnetwork هدایت می‌کند. جست‌وجوی CAA از CNAME پیروی می‌کند، بنابراین URnetwork می‌تواند در آنجا رکورد CAA منتشر کند که به حساب خودش نزد مرجع صدور گواهی اجازه می‌دهد و برای این میزبان گواهی بگیرد.</string>
     <string name="burner_records_policy_note">هر تغییر را تأیید کنید. سیاست حفظ می‌شود و در صورت نیاز adkim=s را اضافه می‌کنیم.</string>
     <string name="burner_records_provider">راه‌اندازی با %1$s</string>
     <string name="burner_records_ready">رکوردهای ایمیل تنظیم شده‌اند</string>

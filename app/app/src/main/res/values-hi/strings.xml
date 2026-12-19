@@ -998,6 +998,9 @@
     <string name="burner_records_only">केवल नीचे के रिकॉर्ड बदलेंगे। पुराने और नए मान देखने के लिए हर एक पर टैप करें।</string>
     <string name="burner_records_ours">हम इसे ठीक कर रहे हैं। आपको कुछ नहीं करना है।</string>
     <string name="burner_records_policy">DMARC · नकली पतों से बचाता है</string>
+    <string name="burner_records_policy_allow">इस होस्ट के लिए कमज़ोर मोड की अनुमति दें</string>
+    <string name="burner_records_policy_allowed">इस होस्ट के लिए कमज़ोर मोड की अनुमति दी गई</string>
+    <string name="burner_records_policy_disclosure">कमज़ोर मोड में यह होस्ट CNAME के ज़रिए URnetwork के ज़ोन की ओर इशारा करता है। CAA की खोज CNAME का अनुसरण करती है। इसलिए URnetwork वहाँ ऐसा CAA रिकॉर्ड प्रकाशित कर सकता है जो प्रमाणपत्र प्राधिकरण में उसके अपने खाते को अनुमति देता है और इस होस्ट के लिए प्रमाणपत्र प्राप्त कर सकता है।</string>
     <string name="burner_records_policy_note">हर बदलाव को मंज़ूरी दें। हम आपकी नीति बनाए रखते हैं और ज़रूरत पड़ने पर adkim=s जोड़ते हैं।</string>
     <string name="burner_records_provider">%1$s के साथ सेट अप करें</string>
     <string name="burner_records_ready">आपके मेल रिकॉर्ड सेट हो गए हैं</string>

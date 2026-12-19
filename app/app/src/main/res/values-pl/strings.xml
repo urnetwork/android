@@ -998,6 +998,9 @@
     <string name="burner_records_only">Zmienią się tylko te rekordy. Dotknij każdego, by zobaczyć stare i nowe wartości.</string>
     <string name="burner_records_ours">Naprawiamy problem. Nie musisz nic robić.</string>
     <string name="burner_records_policy">DMARC · chroni przed podszywaniem się pod adresy</string>
+    <string name="burner_records_policy_allow">Zezwól na tryb słaby dla tego hosta</string>
+    <string name="burner_records_policy_allowed">Zatwierdzono tryb słaby dla tego hosta</string>
+    <string name="burner_records_policy_disclosure">W trybie słabym ten host wskazuje strefę URnetwork za pomocą rekordu CNAME. Wyszukiwanie CAA podąża za CNAME, więc URnetwork może tam opublikować rekord CAA zezwalający na użycie własnego konta w urzędzie certyfikacji i uzyskać certyfikaty dla tego hosta.</string>
     <string name="burner_records_policy_note">Zatwierdzaj każdą zmianę. Zachowamy zasady i w razie potrzeby dodamy adkim=s.</string>
     <string name="burner_records_provider">Skonfiguruj z %1$s</string>
     <string name="burner_records_ready">Rekordy poczty są ustawione</string>

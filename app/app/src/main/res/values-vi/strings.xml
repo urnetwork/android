@@ -998,6 +998,9 @@
     <string name="burner_records_only">Chỉ các bản ghi bên dưới thay đổi. Chạm để xem giá trị cũ và mới.</string>
     <string name="burner_records_ours">Chúng tôi đang sửa. Bạn không cần làm gì.</string>
     <string name="burner_records_policy">DMARC · chống giả mạo địa chỉ</string>
+    <string name="burner_records_policy_allow">Cho phép chế độ yếu cho máy chủ này</string>
+    <string name="burner_records_policy_allowed">Đã phê duyệt chế độ yếu cho máy chủ này</string>
+    <string name="burner_records_policy_disclosure">Chế độ yếu trỏ máy chủ này đến vùng của URnetwork qua CNAME. Quá trình tra cứu CAA đi theo CNAME nên URnetwork có thể công bố tại đó một bản ghi CAA cho phép dùng chính tài khoản của mình tại tổ chức chứng thực và lấy chứng chỉ cho máy chủ này.</string>
     <string name="burner_records_policy_note">Phê duyệt từng thay đổi. Chúng tôi giữ chính sách và thêm adkim=s khi cần.</string>
     <string name="burner_records_provider">Thiết lập với %1$s</string>
     <string name="burner_records_ready">Đã thiết lập bản ghi thư</string>

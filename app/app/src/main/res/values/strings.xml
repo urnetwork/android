@@ -1043,6 +1043,9 @@
     <string name="burner_records_only">Only the records below will change. Tap each for the old and new values.</string>
     <string name="burner_records_ours">We’re fixing this. Nothing for you to do.</string>
     <string name="burner_records_policy">DMARC · protects against forged addresses</string>
+    <string name="burner_records_policy_allow">Allow weak mode for this host</string>
+    <string name="burner_records_policy_allowed">Weak mode approved for this host</string>
+    <string name="burner_records_policy_disclosure">Weak mode points this host into URnetwork\'s zone by CNAME. CAA discovery follows the CNAME, so URnetwork could publish a CAA record there admitting its own certificate authority account and obtain certificates for this host.</string>
     <string name="burner_records_policy_note">Approve each change. We keep your policy and add adkim=s where needed.</string>
     <string name="burner_records_provider">Set up with %1$s</string>
     <string name="burner_records_ready">Your mail records are set</string>
