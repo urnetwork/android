@@ -87,6 +87,27 @@ class ProvidersFixtureTest {
     }
 
     @Test
+    fun threadInboxClearsThePendingQuestionOnRebindWithoutShowingMemberCharges() {
+        pages.bind(source)
+        compose.setContent {
+            URNetworkTheme { Column { BalanceOverruns(pages, {}, needsYouOnly = true) } }
+        }
+        compose.onNodeWithText("Keep using SayGM?").assertExists()
+        compose.runOnIdle {
+            pages.bind(null)
+            data = data.copy(
+                access = ProviderAccess.MEMBER,
+                direct = listOf(example.copy(question = false, impact = null)),
+            )
+            pages.bind(source)
+        }
+        compose.onNodeWithText("Keep using SayGM?").assertDoesNotExist()
+        compose.onNodeWithText("Served deepseek-r2 · Declared deepseek-v4.1-flash").assertDoesNotExist()
+        compose.onNodeWithText("Stop using").assertDoesNotExist()
+        compose.runOnIdle { assertTrue(sent.isEmpty()) }
+    }
+
+    @Test
     fun memberSeesOnlyTheirRoleFilteredCallAndHasNoDecision() {
         data = data.copy(access = ProviderAccess.MEMBER, direct = listOf(example.copy(question = false, impact = null)))
         var selected: String? = null
