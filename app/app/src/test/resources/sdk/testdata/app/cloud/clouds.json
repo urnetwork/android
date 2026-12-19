@@ -25,6 +25,11 @@
       "cpu-4",
       "cpu-8"
     ],
+    "machine_types": {
+      "cpu-2": "m6a.large",
+      "cpu-4": "m6a.xlarge",
+      "cpu-8": "m6a.2xlarge"
+    },
     "sign_in": true
   },
   {
@@ -59,6 +64,11 @@
       "cpu-4",
       "cpu-8"
     ],
+    "machine_types": {
+      "cpu-2": "n2d-standard-2",
+      "cpu-4": "n2d-standard-4",
+      "cpu-8": "n2d-standard-8"
+    },
     "sign_in": true
   }
 ]
