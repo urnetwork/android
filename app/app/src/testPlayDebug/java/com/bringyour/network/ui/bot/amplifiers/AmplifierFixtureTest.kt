@@ -29,7 +29,7 @@ class AmplifierFixtureTest {
     fun parallelAttemptsRequireANamedConfirmationThatExpiresWithThePage() {
         val pick = ModelPickerProgram(
             "00000000-0000-4000-8000-000000000101", "00000000-0000-4000-8000-000000000102",
-            "files", "small+review:large",
+            "files", "small+mentor:large",
         )
         val setting = mutableStateOf(requireNotNull(ProgramAttempts.forOwner(true, "Report", "writer", pick, true, trusted = false, favorite = false)))
         var confirmed = 0
@@ -52,7 +52,19 @@ class AmplifierFixtureTest {
     }
 
     @Test
-    fun theFallbackStaysDistinctUntilThePersonChoosesAReviewer() {
+    fun anObsoletePairProvidesNoSwitchOrPickerAction() {
+        compose.setContent {
+            URNetworkTheme {
+                ProgramModelControls("build", "small+review:large", R.string.amp_add) { error("Obsolete pair") }
+            }
+        }
+        compose.onNodeWithText("Not allowed").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Add a mentor").assertDoesNotExist()
+        compose.onNodeWithText("Change").assertDoesNotExist()
+    }
+
+    @Test
+    fun theFallbackStaysDistinctUntilThePersonChoosesAMentor() {
         var reviews = 0
         compose.setContent {
             URNetworkTheme {

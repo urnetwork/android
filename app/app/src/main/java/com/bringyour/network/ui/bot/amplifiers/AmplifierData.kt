@@ -91,7 +91,7 @@ internal data class MentorChoices(val default: String = "", val agents: Map<Stri
 /** The entry agent's saved program pick. Only a newly reviewed catalog row can change it. */
 internal class ProgramModels private constructor(
     val worker: String,
-    val reviewer: String? = null,
+    val mentor: String? = null,
     val fallback: String? = null,
 ) {
     companion object {
@@ -103,7 +103,7 @@ internal class ProgramModels private constructor(
             val other = pair.substringAfter(':', "")
             if (worker.isEmpty() || other.isEmpty() || worker == other || '+' in pair) return null
             return when (pair.substringBefore(':')) {
-                "review" -> ProgramModels(worker, reviewer = other)
+                "mentor" -> ProgramModels(worker, mentor = other)
                 "fallback" -> ProgramModels(worker, fallback = other)
                 else -> null
             }
@@ -172,18 +172,19 @@ internal fun PickerRow.pair(listing: PickerListing): PickerRow? {
     if (!signed || !enabled || mentor != null) return null
     val combination = suggestion?.combination ?: return null
     val models = ProgramModels.read(combination) ?: return null
-    val reviewer = models.reviewer ?: return null
+    val mentorName = models.mentor ?: return null
     if (models.worker != id) return null
     return listing.row(combination)?.takeIf { row ->
         val other = row.mentor ?: return@takeIf false
         row.signed && row.enabled && row.worker?.name == original.name &&
             other.name.isNotBlank() && other.name != original.name &&
-            (reviewer == other.name || reviewer in other.names.orEmpty())
+            (mentorName == other.name || mentorName in other.names.orEmpty())
     }
 }
 
 internal fun PickerRow.testsFor(pair: PickerRow): String? = suggestion?.tests?.takeIf {
-    it.isNotBlank() && suggestion.combination == pair.id && !pair.tag.projected &&
+    it.isNotBlank() && suggestion.combination == pair.id && ProgramModels.read(pair.id)?.mentor != null &&
+        !pair.tag.projected &&
         !pair.tag.disabled && pair.enabled && pair.signed && pair.tag.measured.isNotBlank() &&
         !tag.projected && tag.measured.isNotBlank() && tag.source == pair.tag.source
 }

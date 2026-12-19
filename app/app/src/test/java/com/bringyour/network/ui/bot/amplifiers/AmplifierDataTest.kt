@@ -27,8 +27,8 @@ class AmplifierDataTest {
     private val worker = PickerMember("small", "tee", true)
     private val mentor = PickerMember("large", "none", true)
     private val plain = PickerRow("small", "Small", "local", "", "tee", true, true, PickerTag(),
-        worker, suggestion = PickerSuggestion("small+review:large", "Improve the result", "Bench figures"))
-    private val pair = plain.copy(id = "small+review:large", mentor = mentor, tag = PickerTag(display = "19×", projected = true))
+        worker, suggestion = PickerSuggestion("small+mentor:large", "Improve the result", "Bench figures"))
+    private val pair = plain.copy(id = "small+mentor:large", mentor = mentor, tag = PickerTag(display = "19×", projected = true))
     private val other = plain.copy(id = "large", worker = mentor, suggestion = null)
     private val listing = PickerListing("chat", "", recommendations = emptyList(), rows = listOf(plain, pair, other))
 
@@ -87,22 +87,33 @@ class AmplifierDataTest {
     }
 
     @Test
-    fun programRolesStayDistinctAndOnlyAReviewCanBeSuggestedAsAMentor() {
-        val saved = requireNotNull(ProgramModels.read("small+review:large"))
+    fun programRolesStayDistinctAndOnlyAMentorPairCanBeSuggested() {
+        val saved = requireNotNull(ProgramModels.read("small+mentor:large"))
         assertEquals("small", saved.worker)
-        assertEquals("large", saved.reviewer)
+        assertEquals("large", saved.mentor)
         assertNull(saved.fallback)
         val backup = requireNotNull(ProgramModels.read("small+fallback:large"))
         assertEquals("large", backup.fallback)
-        assertNull(backup.reviewer)
-        assertNull(requireNotNull(ProgramModels.read("small")).reviewer)
-        for (id in listOf("small+large", "small+review:", "small+review:small", "small+review:large+fallback:third")) {
+        assertNull(backup.mentor)
+        assertNull(requireNotNull(ProgramModels.read("small")).mentor)
+        for (id in listOf("small+large", "small+mentor:", "small+mentor:small", "small+mentor:large+fallback:third")) {
             assertNull(ProgramModels.read(id))
         }
-        for (id in listOf("small+fallback:large", "other+review:large", "small+review:other")) {
+        for (id in listOf("small+fallback:large", "other+mentor:large", "small+mentor:other")) {
             val wrong = plain.copy(suggestion = PickerSuggestion(id, "Reason"))
             assertNull(wrong.pair(listing.copy(rows = listOf(wrong, pair.copy(id = id)))))
         }
+    }
+
+    @Test
+    fun aLegacyReviewRoleCannotSelectAMentorOrShowItsBenchNumbers() {
+        val id = "small+review:large"
+        val evidence = PickerTag(display = "11×", measured = "2026-10-09", source = "bench")
+        val legacy = pair.copy(id = id, tag = evidence)
+        val worker = plain.copy(suggestion = PickerSuggestion(id, "Reason", "Bench figures"), tag = evidence)
+        assertNull(ProgramModels.read(id))
+        assertNull(worker.pair(listing.copy(rows = listOf(worker, legacy))))
+        assertNull(worker.testsFor(legacy))
     }
 
     @Test

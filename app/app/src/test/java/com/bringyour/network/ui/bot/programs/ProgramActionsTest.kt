@@ -199,7 +199,7 @@ class ProgramActionsTest {
         val available = if (owner) """"favorite"""" else """"run""""
         return ProgramDetail.read(id, """{
             "program":$row, "entry":"writer", "actions":[$available],
-            "pick":{"version":"$version","task":"files","id":"small+review:large","single_attempt":$setting}
+            "pick":{"version":"$version","task":"files","id":"small+mentor:large","single_attempt":$setting}
         }""")
     }
 

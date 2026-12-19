@@ -12,7 +12,7 @@ class ProgramAttemptsTest {
     private val program = "00000000-0000-4000-8000-000000000101"
     private val old = "00000000-0000-4000-8000-000000000102"
     private val next = "00000000-0000-4000-8000-000000000103"
-    private val pick = ModelPickerProgram(program, old, "files", "small+review:large")
+    private val pick = ModelPickerProgram(program, old, "files", "small+mentor:large")
 
     private fun read(
         source: ModelPickerProgram = pick,
@@ -31,6 +31,13 @@ class ProgramAttemptsTest {
         assertNull(ProgramAttempts.forOwner(true, "Report", "writer", null, true, trusted = false, favorite = false))
         assertNull(ProgramAttempts.forOwner(true, "Report", "writer", pick.copy(version = ""), false, trusted = false, favorite = false))
         assertNull(ProgramAttempts.forOwner(true, "Report", "writer", pick.copy(id = "small+other:large"), true, trusted = false, favorite = false))
+    }
+
+    @Test
+    fun aLegacyReviewerIsNotAnAliasForTheSignedMentorPair() {
+        val legacy = pick.copy(id = "small+review:large")
+        assertNull(ProgramAttempts.forOwner(true, "Report", "writer", legacy, true, trusted = true, favorite = false))
+        assertEquals("large", ProgramModels.read(pick.id)?.mentor)
     }
 
     @Test
