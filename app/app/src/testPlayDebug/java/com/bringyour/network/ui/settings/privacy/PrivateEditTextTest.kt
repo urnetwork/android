@@ -6,6 +6,7 @@ import android.text.InputType
 import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.FrameLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,6 +23,7 @@ class PrivateEditTextTest {
     @Test
     fun masksInputAndRejectsCopyCutAndPaste() {
         val input = PrivateEditText(RuntimeEnvironment.getApplication())
+        FrameLayout(input.context).addView(input)
         input.setText("synthetic")
         assertProtected(input)
         assertTrue(input.requestFocus())
