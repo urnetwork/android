@@ -54,7 +54,7 @@ class CloudSetupWiringTest {
     }
 
     @Test
-    fun onlyTheViewModelAndTheSeamReachTheSdkAndOnlyToListTheClouds() {
+    fun onlyTheViewModelAndTheSeamReachTheSdkForListingsAndExplicitRegionReads() {
         val sources = File(ui, "account/cloud").listFiles()!!.filter { it.name.endsWith(".kt") }
         val reaching = sources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
         assertEquals(
@@ -66,9 +66,12 @@ class CloudSetupWiringTest {
         val read = between(model, "private fun readClouds(", "\n}\n")
         assertTrue(read.contains("sidecar.cloudSetup()"))
         assertTrue(read.contains("setup.clouds(callback)"))
-        // the read is the page's only sdk call: no sign-in, plan or create from CL1
+        val native = File(ui, "account/cloud/SdkCloudListingAdmission.kt").readText()
+        assertTrue(native.contains("setup.regions(spec, sdkCloudListingCallback(copied))"))
+        assertFalse(read.contains(".regions("))
+        // Both reads keep sign-in, plan and create out of this visit.
         for (call in listOf(".signIn(", ".plan(", ".create(", ".start(", ".stop(", ".resize(", ".delete(")) {
-            assertFalse(call, model.contains(call))
+            assertFalse(call, model.contains(call) || native.contains(call))
         }
     }
 }

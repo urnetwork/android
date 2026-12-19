@@ -4,6 +4,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarBytesCallback
+import com.bringyour.sdk.SidecarCloudSpec
 import java.util.concurrent.Executor
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.CoroutineScope
@@ -28,6 +29,20 @@ internal class SdkCloudListingAdmission(
         network = access::teamNetworkId,
         signIn = access::teamSignIn,
         enrollment = access::memberEnrollment,
+        regions = { device, request, copied ->
+            val setup = device.cloudSetup() ?: throw IllegalStateException("no CloudSetup")
+            val spec = SidecarCloudSpec().apply {
+                cloud = "aws"
+                kind = when (request.kind) {
+                    CloudKind.AGENTS_ENCLAVE -> "agents_enclave"
+                    CloudKind.INDEXER_ENCLAVE -> "indexer_enclave"
+                    CloudKind.INDEXER -> error("expected an enclave")
+                }
+                size = request.shape
+                diskByteCount = request.diskGiB * 1_073_741_824L
+            }
+            setup.regions(spec, sdkCloudListingCallback(copied))
+        },
         changes = CloudListingChanges(
             scope = scope,
             main = Dispatchers.Main,
@@ -39,6 +54,9 @@ internal class SdkCloudListingAdmission(
     )
 
     val ui: CloudSetupUi get() = admission.ui
+
+    fun compare(row: CloudRow, request: RegionChoice, answer: (List<CloudRegionPrice>?) -> Unit) =
+        admission.compare(row, request, answer)
 
     fun next(row: CloudRow): CloudNext? = admission.next(row)
 

@@ -15,6 +15,7 @@ internal class CloudListingBinding(
     val sameObservation: () -> Boolean,
     val verifiedForRead: () -> Boolean,
     val read: ((String?) -> Unit) -> Unit,
+    val regionRead: ((RegionChoice, (String?) -> Unit) -> Unit)? = null,
 )
 
 /** Show, hide, ui and next belong to main. Both queues must dispatch asynchronously.
@@ -29,6 +30,19 @@ internal class CloudListingVisitOwner(
     val ui: CloudSetupUi get() = model.ui
 
     fun next(row: CloudRow): CloudNext? = model.next(row)
+
+    fun compare(row: CloudRow, request: RegionChoice, answer: (List<CloudRegionPrice>?) -> Unit) {
+        val opened = visit ?: return
+        if (next(row) != CloudNext.MACHINE_CHOICES || request.shape !in row.shapes) return
+        val offered = row.kinds.singleOrNull { it.kind == request.kind } ?: return
+        if (!request.valid()) return
+        opened.compare(request) { text ->
+            val checked = cloudRegionPrices(text, offered.regions)
+            post {
+                if (opened === visit && opened.current() && next(row) == CloudNext.MACHINE_CHOICES) answer(checked)
+            }
+        }
+    }
 
     fun show(entry: CloudEntry, binding: CloudListingBinding?) {
         hide()
@@ -69,7 +83,14 @@ internal class CloudListingVisitOwner(
 
         private fun verified(): Boolean = current() && checkScope(binding.verifiedForRead) && current()
 
-        override fun clouds(answer: (String?) -> Unit) {
+        override fun clouds(answer: (String?) -> Unit) = checkedRead(binding.read, answer)
+
+        fun compare(request: RegionChoice, answer: (String?) -> Unit) {
+            val read = binding.regionRead ?: return answer(null)
+            checkedRead({ copied -> read(request, copied) }, answer)
+        }
+
+        private fun checkedRead(read: ((String?) -> Unit) -> Unit, answer: (String?) -> Unit) {
             val completed = AtomicBoolean()
             fun copied(text: String?) {
                 // The native callback can race retirement, duplicates and a synchronous error.
@@ -81,7 +102,7 @@ internal class CloudListingVisitOwner(
             enqueue(answer) {
                 if (verified()) {
                     try {
-                        binding.read(::copied)
+                        read(::copied)
                     } catch (_: Exception) {
                         copied(null)
                     }
