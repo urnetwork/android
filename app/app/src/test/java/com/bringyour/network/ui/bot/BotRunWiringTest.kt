@@ -117,7 +117,7 @@ class BotRunWiringTest {
         assertEquals(
             setOf(
                 "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
-                "change", "close", "off", "on", "save", "send", "settings", "support_agents", "try_again", "yes",
+                "change", "close", "continue_txt", "off", "on", "save", "send", "settings", "support_agents", "try_again", "yes",
             ),
             used - own.toSet() - work.toSet() - harness.toSet() - waits.toSet() - deadlines.toSet(),
         )
