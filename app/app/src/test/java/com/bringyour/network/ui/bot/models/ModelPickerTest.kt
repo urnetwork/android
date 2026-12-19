@@ -71,6 +71,8 @@ class ModelPickerTest {
         assertFalse(pair.copy(id = "local+reviewer:expert").enabled)
         assertFalse(pair.copy(id = "local+mentor:other").enabled)
         assertFalse(pair.copy(mentor = null).enabled)
+        assertFalse(pair.copy(wholeTask = true).enabled)
+        assertTrue(own.copy(wholeTask = true, id = "attached+" + "a".repeat(64)).enabled)
     }
 
     @Test
