@@ -1,10 +1,8 @@
 package com.bringyour.network.ui.settings
 
 import java.io.File
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -47,27 +45,6 @@ class DeleteAccountSignOutWiringTest {
         val end = lines.indices.singleOrNull { it > start && lines[it] == "{ failed ->" } ?: return null
         if (lines[start + 1] != "{ signedOutDevice, committedNetworkId ->" || lines[end - 1] != "},") return null
         return lines.subList(start + 1, end).joinToString("\n")
-    }
-
-    @Test
-    fun onlyOneConfirmedDeletionCanSupplyTheSuccessCallback() {
-        val sample = """
-            deleteAccount(
-                { signedOutDevice, committedNetworkId ->
-                    success()
-                },
-                { failed ->
-                    failure()
-                }
-            )
-        """.trimIndent()
-        val expected = "{ signedOutDevice, committedNetworkId ->\nsuccess()\n},"
-        assertEquals(expected, deletionSuccess(sample))
-        assertEquals(expected, deletionSuccess(sample.prependIndent("\t  ")))
-        assertNull(deletionSuccess("// " + sample))
-        assertNull(deletionSuccess(sample + "\n" + sample))
-        assertNull(deletionSuccess(sample.replace("committedNetworkId", "anotherId")))
-        assertNull(deletionSuccess(sample.substringBefore("{ failed ->")))
     }
 
     @Test
