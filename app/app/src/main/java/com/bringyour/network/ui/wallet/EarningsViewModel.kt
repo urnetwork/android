@@ -357,12 +357,9 @@ class EarningsViewModel @Inject constructor(
                 keyModel.consentRead(it)
             }
         }
-        // the key is the signed-in network's, whose id comes with the jwt, which
-        // can settle after the device does
+        // Replacing a sign-in also retires the prior user's words on the same Team and device.
         viewModelScope.launch {
-            deviceManager.jwtFlow.map { it?.networkId?.toString().orEmpty() }.distinctUntilChanged().drop(1).collect {
-                resetKeyModel(byDevice)
-            }
+            deviceManager.jwtFlow.collect { resetKeyModel(byDevice) }
         }
         // a consent the key's flow got accepted: read it again, with everything it changes
         keyModel.onLinked = {
@@ -558,9 +555,8 @@ class EarningsViewModel @Inject constructor(
     // ---- the payout key
 
     private fun resetKeyModel(device: DeviceLocal?) {
-        val networkId = deviceManager.jwtFlow.value?.networkId?.toString()
-        // no device, no session to sign the consent with: no key's flow
-        keyModel.reset(device?.api, if (device == null) null else networkId)
+        val owner = if (device != null && deviceManager.device === device) PayoutKeyOwner.active(deviceManager) else null
+        keyModel.reset(device?.api, owner)
     }
 
     /**

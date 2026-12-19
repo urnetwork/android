@@ -7,6 +7,8 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import com.bringyour.network.ui.settings.HotspotProxyLinks
+import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
+import com.bringyour.network.ui.wallet.PayoutKeyOwner
 import com.bringyour.sdk.Sdk
 
 /**
@@ -58,6 +60,7 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_UPGRADE = "upgrade"
         /** The payout key's reminder, tapped: Earnings with its Key screen (BittensorKeyReminderNotice). */
         const val ROUTE_EARNINGS_KEY = "earnings_key"
+        internal const val EXTRA_PAYOUT_OWNER = "payout_key_owner"
         /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
         const val ROUTE_SUBSCRIPTION = "subscription"
         /** A support reply's notification, tapped: the Support tab's conversation (SupportReplyNotification). */
@@ -97,7 +100,14 @@ class QuickConnectActivity : Activity() {
         if (action == ACTION_OPEN) {
             // a widget tap: hand the screen to the app and open it through its
             // normal entry (LoginActivity decides between sign-in and MainActivity)
-            app.widgetRoute.value = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_CONNECT
+            val route = intent?.getStringExtra(EXTRA_ROUTE) ?: ROUTE_CONNECT
+            if (route != ROUTE_EARNINGS_KEY || BittensorKeyScreenRequests.prepareReminder(
+                    PayoutKeyOwner.active(app.deviceManager),
+                    intent?.getStringExtra(EXTRA_PAYOUT_OWNER),
+                )
+            ) {
+                app.widgetRoute.value = route
+            }
             // a connection reminder's tap: the sdk records the open
             ReengageReminderNotification.opened(intent)?.let { opened ->
                 app.reengage.reminderOpened(opened.day, opened.highlight)

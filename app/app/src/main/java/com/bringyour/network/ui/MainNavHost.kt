@@ -531,7 +531,7 @@ private fun MainNavHostContent(
                 navController.navigateToUpgradeForBalanceBlock()
             }
             // the payout key's reminder, tapped: Earnings with its Key screen
-            LinkLanding.EarningsKey -> BittensorKeyScreenRequests.request()
+            LinkLanding.EarningsKey -> BittensorKeyScreenRequests.openReminder()
             // the trial reminder (Settings, where the plan row shows the trial)
             // and the campaign email links to the widgets page and the feedback
             // survey, with the email's rating or reason pre-filled
@@ -600,10 +600,9 @@ private fun MainNavHostContent(
     // Earnings, which opens its Key screen once the key's flow is ready
     val pendingKeyScreenNavigation by BittensorKeyScreenRequests.navigation.collectAsState()
     LaunchedEffect(pendingKeyScreenNavigation) {
-        if (!pendingKeyScreenNavigation) {
+        if (!BittensorKeyScreenRequests.consumeNavigation(pendingKeyScreenNavigation)) {
             return@LaunchedEffect
         }
-        BittensorKeyScreenRequests.consumeNavigation()
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         // the account stack it restores may already end on Earnings: that one
         // opens the Key screen, rather than a second Earnings on top of it

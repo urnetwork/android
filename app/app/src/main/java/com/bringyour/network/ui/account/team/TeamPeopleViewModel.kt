@@ -1,11 +1,15 @@
 package com.bringyour.network.ui.account.team
 
+import android.content.Context
+import androidx.core.content.ContextCompat
 import androidx.compose.runtime.getValue
+import com.bringyour.network.ui.wallet.PayoutKeyDeletion
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.MainApplication
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarCredentialScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -19,6 +23,7 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.Sidecar
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +42,7 @@ internal class TeamPeopleViewModel @Inject constructor(
     private val access: SidecarSdkAccess,
     private val deviceManager: DeviceManager,
     gate: SidecarAppGate,
+    @ApplicationContext private val context: Context,
 ) : ViewModel(), TeamScreenController {
     val shellOpen = gate.open
 
@@ -54,6 +60,48 @@ internal class TeamPeopleViewModel @Inject constructor(
     private var adminProof by mutableStateOf<TeamPeopleProof?>(null)
     override val hasAdminStanding: Boolean get() = adminProof?.current() == true
     private var reader: Job? = null
+
+    override val teamDeletion = TeamDeletion(
+        current = { destinationCurrent() && home.section == TeamSection.Overview && hasAdminStanding },
+        recheck = { granted ->
+            val check = standing
+            if (check == null) withdrawAdmin() else check.refresh(granted)
+        },
+        send = ::deleteTeam,
+    )
+
+    private fun deleteTeam(
+        target: TeamDeleteTarget,
+        keyReview: PayoutKeyDeletion?,
+        finish: (TeamDeleteFailure?) -> Unit,
+    ) {
+        val source = origin
+        val device = deviceManager.device
+        val application = context as? MainApplication
+        val proof = adminProof
+        if (source == null || device == null || application == null || proof == null ||
+            !target.sameOwner(proof.owner) || !proof.current() || !destinationCurrent()
+        ) {
+            finish(TeamDeleteFailure(null))
+            return
+        }
+        val generation = deviceManager.deviceGeneration
+        val signIn = deviceManager.jwtFlow.value
+        val main = ContextCompat.getMainExecutor(context)
+        source.deleteTeam(target) { failure ->
+            main.execute {
+                // A dismissed screen cannot retain a deleted Team. A new login must never be signed out.
+                if (deviceManager.device !== device || generation != deviceManager.deviceGeneration ||
+                    signIn !== deviceManager.jwtFlow.value || !source.sameSignIn()
+                ) {
+                    finish(TeamDeleteFailure(null))
+                } else {
+                    if (failure == null) application.deletedTeam(device, target.networkId, keyReview)
+                    finish(failure)
+                }
+            }
+        }
+    }
 
     override val ui: TeamPeopleUi get() = model.ui
 
@@ -135,7 +183,12 @@ internal class TeamPeopleViewModel @Inject constructor(
             val proof = withContext(Dispatchers.IO) { source.adminStanding(access, scope) }
             proof?.takeIf { origin === source && destinationCurrent() && it.current() }
         }, publish = { proof ->
-            if (proof == null) withdrawAdmin() else adminProof = proof
+            if (proof == null) {
+                withdrawAdmin()
+            } else {
+                adminProof = proof
+                teamDeletion.observe(proof.owner)
+            }
         }, visible = {
             destinationCurrent() && (home.section == TeamSection.Overview || overview.ui.needsAdmin)
         })
@@ -143,6 +196,7 @@ internal class TeamPeopleViewModel @Inject constructor(
 
     private fun withdrawAdmin() {
         adminProof = null
+        teamDeletion.observe(null)
         if (overview.ui.needsAdmin) {
             overview.leaveAdmin()
             waitingJob?.cancel()
@@ -303,6 +357,7 @@ internal class TeamPeopleViewModel @Inject constructor(
         standing?.close()
         standing = null
         adminProof = null
+        teamDeletion.observe(null)
         waitingJob?.cancel()
         waitingJob = null
         admissions.clear()
@@ -329,7 +384,11 @@ private class TeamPeopleRead(
     val proof: TeamPeopleProof? = null,
 )
 
-private class TeamPeopleProof(val origin: TeamPeopleOrigin, val enrollment: SidecarMemberEnrollment) {
+private class TeamPeopleProof(
+    val origin: TeamPeopleOrigin,
+    val enrollment: SidecarMemberEnrollment,
+    val owner: TeamDeleteTarget? = null,
+) {
     // B11 R4 supplies the host's already-published observation without reading durable enrollment.
     val observationCurrent: Boolean get() = origin.current() && enrollment.observationCurrent
 
@@ -382,7 +441,33 @@ private class TeamPeopleOrigin(
 
     fun adminStanding(access: SidecarSdkAccess, expected: SidecarCredentialScope): TeamPeopleProof? {
         val proof = memberProof(access, expected) ?: return null
-        return proof.takeIf { signedAdmin(expected) && verified(it, expected) }
+        if (!signedAdmin(expected) || !verified(proof, expected)) return null
+        val member = expected.memberId ?: return null
+        val claim = credential() as? TeamPeopleCredential.Network ?: return null
+        val owner = if (claim.claim == expected && claim.networkName.isNotBlank() && runCatching {
+                sidecar.team().isOwnerForMemberWithApi(api, networkId, member)
+            }.getOrDefault(false)
+        ) {
+            TeamDeleteTarget(signIn, networkId, claim.networkName, member)
+        } else null
+        if (!verified(proof, expected)) return null
+        return TeamPeopleProof(this, proof.enrollment, owner)
+    }
+
+    fun sameSignIn(): Boolean = signIn.current
+
+    fun deleteTeam(target: TeamDeleteTarget, complete: (TeamDeleteFailure?) -> Unit) {
+        if (!current() || !hasCurrentCredential()) {
+            complete(TeamDeleteFailure(null))
+            return
+        }
+        api.teamDelete(target.networkId, target.networkName, target.memberId) { result, exception ->
+            complete(when {
+                exception != null || result == null -> TeamDeleteFailure(null)
+                result.error != null -> TeamDeleteFailure(result.error.message?.trim()?.takeIf { it.isNotEmpty() })
+                else -> null
+            })
+        }
     }
 
     private fun signedAdmin(expected: SidecarCredentialScope): Boolean =

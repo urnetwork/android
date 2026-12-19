@@ -139,6 +139,7 @@ internal interface TeamScreenController {
     val home: TeamOverviewUi
     val waiting: TeamAdmissionsUi
     val hasAdminStanding: Boolean
+    val teamDeletion: TeamDeletion? get() = null
     fun openAdmin(section: TeamSection)
     fun openPeople()
     fun openWaiting()
@@ -170,6 +171,11 @@ internal fun TeamScreenContent(
         }
     }
     BackHandler(enabled = home.section != TeamSection.Overview, onBack = back)
+
+    val deletion = viewModel.teamDeletion?.takeIf {
+        home.section == TeamSection.Overview && viewModel.hasAdminStanding && home.account is TeamOverviewAccount.Member
+    }
+    if (deletion != null) TeamDeletionDialog(deletion)
 
     val people = stringResource(R.string.team_people)
     val page = ui.page
@@ -257,7 +263,10 @@ internal fun TeamScreenContent(
                                 }
                             }
                             item {
-                                TeamPeopleStatusText(R.string.team_people_role_unavailable)
+                                TeamPeopleStatusText(
+                                    if (deletion?.available == true) R.string.team_people_role_owner
+                                    else R.string.team_people_role_unavailable
+                                )
                                 TeamComingRow(R.string.plan)
                             }
                             item {
@@ -294,6 +303,20 @@ internal fun TeamScreenContent(
                             item { TeamComingRow(R.string.team_oauth_clients) }
                             item { TeamComingRow(R.string.team_roles_rules) }
                             item { TeamComingRow(R.string.team_audit_log) }
+                            deletion?.failure?.let { failure ->
+                                item {
+                                    Text(
+                                        listOfNotNull(stringResource(R.string.team_delete_failed), failure.message).joinToString("\n"),
+                                        modifier = Modifier.semantics {
+                                            liveRegion = LiveRegionMode.Polite
+                                            isSensitiveData = true
+                                        },
+                                    )
+                                }
+                            }
+                            if (deletion?.available == true) {
+                                item { TeamPeopleButton(R.string.team_delete_action, deletion::open, !deletion.checking) }
+                            }
                             if (viewModel.hasAdminStanding) {
                                 item {
                                     TeamPeopleButton(R.string.team_plan_services, {

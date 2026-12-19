@@ -184,7 +184,7 @@ fun EarningsScreen(
     // key's flow is ready
     val keyScreenRequested by BittensorKeyScreenRequests.screen.collectAsState()
     LaunchedEffect(keyScreenRequested, keyReady) {
-        if (keyScreenRequested && keyReady && BittensorKeyScreenRequests.take()) {
+        if (keyReady && BittensorKeyScreenRequests.take(keyScreenRequested)) {
             keyModel.openKeyScreen()
         }
     }

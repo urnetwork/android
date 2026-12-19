@@ -812,7 +812,7 @@ private fun SettingsScreen(
     planAccountName: String = "",
     setShowDeleteAccountDialog: (Boolean) -> Unit = {},
     showDeleteAccountDialog: Boolean,
-    deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit) -> Unit,
+    deleteAccount: (onSuccess: (signedOutDevice: com.bringyour.sdk.DeviceLocal, deletedNetworkId: String?) -> Unit, onFailure: (DeleteAccountOutcome.Failed) -> Unit) -> Unit,
     isDeletingAccount: Boolean,
     // the delete dialog's warning about store subscriptions, the sdk's
     // (DeleteAccountWarning), and each subscription's cancel page
@@ -2294,7 +2294,7 @@ private fun SettingsScreen(
                     style = ButtonStyle.WARNING
                 ) { buttonTextStyle ->
                     Text(
-                        stringResource(id = R.string.delete_account),
+                        stringResource(id = R.string.delete_account_action),
                         style = buttonTextStyle
                     )
                 }
@@ -2305,15 +2305,21 @@ private fun SettingsScreen(
         if (showDeleteAccountDialog) {
             // scoped to the dialog: closing it discards the entry, so the
             // next open starts empty rather than pre-confirmed
-            var deleteConfirmText by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
+            var deleteConfirmText by remember(networkName) { mutableStateOf(TextFieldValue("")) }
             val requiresTypedName = DeleteAccountConfirmation.requiresTypedName(networkName)
             val deleteConfirmed = DeleteAccountConfirmation.confirms(networkName, deleteConfirmText.text)
             val deleteAccountFailedText = stringResource(id = R.string.error_deleting_account)
-            // the network the dialog deletes, and whether its payout key on this
-            // device is unsaved: the phrase can't be recovered once the key goes
-            // with the account
-            val deletedNetworkId = remember { BittensorKeySignOut.networkId(context) }
-            val keyNeedsBackup = remember { BittensorKeySignOut.needsBackup(context, deletedNetworkId) }
+            // Only a successful check of the active personal scope can authorize this warning.
+            val signIn = remember { application?.deviceManager?.jwtFlow?.value }
+            val keyNetworkId = personalPayoutKey(
+                signIn?.networkId?.idStr,
+                member = signIn?.memberId != null,
+                checkedPersonalScope = !deleteAccountWarning.checking && !deleteAccountWarning.checkFailed,
+            )
+            val keyReview = remember(keyNetworkId) {
+                keyNetworkId?.let { BittensorKeySignOut.reviewDeletion(context, it) }
+            }
+            val keyNeedsBackup = keyReview?.needsBackup == true
 
             FoldSafeBasicAlertDialog(
                 onDismissRequest = {
@@ -2331,7 +2337,7 @@ private fun SettingsScreen(
 
                     Row {
                         Text(
-                            stringResource(id = R.string.delete_account),
+                            stringResource(id = R.string.delete_account_action),
                             style = MaterialTheme.typography.headlineMedium
                         )
                     }
@@ -2349,7 +2355,7 @@ private fun SettingsScreen(
 
                     Row {
                         Text(
-                            stringResource(id = R.string.are_you_sure_delete_account),
+                            stringResource(id = R.string.delete_account_effect),
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
@@ -2411,7 +2417,7 @@ private fun SettingsScreen(
                         URButton(
                             onClick = {
                                 setShowDeleteAccountDialog(false)
-                                BittensorKeyScreenRequests.request()
+                                BittensorKeyScreenRequests.request(keyReview?.owner)
                             },
                             enabled = !isDeletingAccount,
                             modifier = Modifier
@@ -2436,6 +2442,7 @@ private fun SettingsScreen(
                                 setShowDeleteAccountDialog(false)
                             },
                             style = ButtonStyle.OUTLINE,
+                            enabled = !isDeletingAccount,
                             modifier = Modifier.weight(1f)
                         ) { buttonTextStyle ->
                             Text(
@@ -2448,12 +2455,12 @@ private fun SettingsScreen(
                             onClick = {
 
                                 deleteAccount(
-                                    { signedOutDevice ->
+                                    { signedOutDevice, committedNetworkId ->
                                         setShowDeleteAccountDialog(false)
 
-                                        // the network is gone, and so is its payout key
-                                        // on this device, with its reminder
-                                        BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)
+                                        if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) {
+                                            BittensorKeySignOut.forgetNetwork(context, keyReview)
+                                        }
 
                                         // only the deleted account signs out: by the
                                         // server's answer it may be signed out already,
@@ -2469,7 +2476,10 @@ private fun SettingsScreen(
                                     { failed ->
                                         // the account still exists: stay signed in, say why
                                         setShowDeleteAccountDialog(false)
-                                        val message = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
+                                        val reason = DeleteAccountOutcome.failureMessage(deleteAccountFailedText, failed)
+                                        val message = failed.ownerTransfer?.let {
+                                            reason + "\n" + context.getString(R.string.delete_account_last_owner, it.networkName, it.networkId)
+                                        } ?: reason
                                         deleteAccountScope.launch {
                                             snackbarHostState.showSnackbar(
                                                 message = message,
@@ -2487,7 +2497,7 @@ private fun SettingsScreen(
                             modifier = Modifier.weight(1f)
                         ) { buttonTextStyle ->
                             Text(
-                                stringResource(id = R.string.delete_account),
+                                stringResource(id = R.string.delete_account_action),
                                 style = buttonTextStyle
                             )
                         }

@@ -120,12 +120,9 @@ class SettingsViewModel @Inject constructor(
     val showDeleteAccountDialog: StateFlow<Boolean> = _showDeleteAccountDialog
 
     val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->
-        _showDeleteAccountDialog.value = show
-        // the warning's controller runs while the dialog shows
-        if (show) {
-            openAccountDeletion()
-        } else {
-            closeAccountDeletion()
+        if (!_isDeletingAccount.value) {
+            _showDeleteAccountDialog.value = show
+            if (show) openAccountDeletion() else closeAccountDeletion()
         }
     }
 
@@ -139,6 +136,19 @@ class SettingsViewModel @Inject constructor(
     // snapshots (DeleteAccountWarning), and its delete button waits while it
     // checks.
     private var accountDeletionVc: AccountDeletionViewController? = null
+    private var accountDeletionSession: AccountDeletionSession<DeviceLocal, com.bringyour.sdk.ByJwt>? = null
+
+    private fun deletionCurrent(): Boolean = accountDeletionSession?.current(
+        deviceManager.device, deviceManager.deviceGeneration, deviceManager.jwtFlow.value,
+    ) == true
+
+    private fun dismissStaleDeletion() {
+        if (_showDeleteAccountDialog.value && !deletionCurrent()) {
+            _showDeleteAccountDialog.value = false
+            _isDeletingAccount.value = false
+            closeAccountDeletion()
+        }
+    }
     private var accountDeletionSub: Sub? = null
     private var accountDeletionReadings: ConflatedSnapshot<DeleteAccountWarning>? = null
 
@@ -153,13 +163,19 @@ class SettingsViewModel @Inject constructor(
      */
     private fun openAccountDeletion() {
         closeAccountDeletion()
-        val api = deviceManager.device?.api
-        if (api == null) {
-            _deleteAccountWarning.value = DeleteAccountWarning(checking = false, checkFailed = true)
+        val device = deviceManager.device
+        val generation = deviceManager.deviceGeneration
+        val signIn = deviceManager.jwtFlow.value
+        val api = device?.api
+        if (device == null || signIn == null || api == null || !api.hasNetworkCredential()) {
+            _showDeleteAccountDialog.value = false
             return
         }
         val opened = api.openAccountDeletionViewController()
         accountDeletionVc = opened
+        accountDeletionSession = AccountDeletionSession(device, generation, signIn) {
+            accountDeletionVc === opened && opened.current()
+        }
         // each reading, the opening one too, is read off the main thread
         // (factury crash/android A12), and drawn while it is still the controller
         accountDeletionReadings = openLiveReadings(
@@ -168,7 +184,7 @@ class SettingsViewModel @Inject constructor(
             read = { DeleteAccountWarning.of(opened.snapshot) },
             publish = { warning ->
                 if (accountDeletionVc === opened) {
-                    _deleteAccountWarning.value = warning
+                    if (deletionCurrent()) _deleteAccountWarning.value = warning else dismissStaleDeletion()
                 }
             },
             subscribe = { request ->
@@ -186,6 +202,7 @@ class SettingsViewModel @Inject constructor(
         accountDeletionReadings = null
         accountDeletionVc?.close()
         accountDeletionVc = null
+        accountDeletionSession = null
         _deleteAccountWarning.value = DeleteAccountWarning()
     }
 
@@ -197,12 +214,15 @@ class SettingsViewModel @Inject constructor(
      */
     val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
         val vc = accountDeletionVc
-        if (vc == null) {
+        if (vc == null || !deletionCurrent()) {
+            dismissStaleDeletion()
             onPage(null)
         } else {
             vc.cancelPage(store) { url, errorId ->
                 viewModelScope.launch {
-                    onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
+                    if (accountDeletionVc === vc && deletionCurrent()) {
+                        onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
+                    } else dismissStaleDeletion()
                 }
             }
         }
@@ -571,37 +591,42 @@ class SettingsViewModel @Inject constructor(
      * with the failed outcome, and the user stays signed in and may retry.
      */
     val deleteAccount: (
-            onSuccess: (signedOutDevice: DeviceLocal) -> Unit,
-            onFailure: (DeleteAccountOutcome.Failed) -> Unit
-            ) -> Unit = { onSuccess, onFailure ->
-
-                _isDeletingAccount.value = true
-
+        onSuccess: (signedOutDevice: DeviceLocal, deletedNetworkId: String?) -> Unit,
+        onFailure: (DeleteAccountOutcome.Failed) -> Unit,
+    ) -> Unit = delete@{ onSuccess, onFailure ->
         val signedOutDevice = deviceManager.device
-        signedOutDevice?.api?.networkDelete { result, exception ->
-
+        val session = accountDeletionSession
+        if (!_showDeleteAccountDialog.value || session == null || signedOutDevice == null ||
+            !session.begin(signedOutDevice, deviceManager.deviceGeneration, deviceManager.jwtFlow.value, _deleteAccountWarning.value.checking)
+        ) {
+            dismissStaleDeletion()
+            return@delete
+        }
+        _isDeletingAccount.value = true
+        signedOutDevice.api.networkDelete { result, exception ->
+            val error = result?.error
             val outcome = DeleteAccountOutcome.of(
                 exception = exception,
                 resultPresent = result != null,
-                resultHasError = result?.error != null,
-                resultErrorMessage = result?.error?.message,
+                resultHasError = error != null,
+                resultErrorMessage = error?.message,
+                resultErrorCode = error?.code,
+                teamNetworkId = error?.teamNetworkId,
+                teamNetworkName = error?.teamNetworkName,
             )
-
+            val deletedNetworkId = result?.deletedNetworkId
             viewModelScope.launch {
-
-                when (outcome) {
-                    is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice)
-                    is DeleteAccountOutcome.Failed -> {
-                        Log.i(TAG, "Error deleting account: ${exception?.message ?: outcome.serverMessage}")
-                        onFailure(outcome)
-                    }
+                if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
+                if (!deletionCurrent()) {
+                    dismissStaleDeletion()
+                    return@launch
                 }
                 _isDeletingAccount.value = false
-
+                when (outcome) {
+                    is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
+                    is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                }
             }
-        } ?: run {
-            _isDeletingAccount.value = false
-            onFailure(DeleteAccountOutcome.Failed(null))
         }
     }
 
@@ -937,8 +962,12 @@ class SettingsViewModel @Inject constructor(
         controllerOwner.setForeground(
             processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
         )
+        viewModelScope.launch {
+            deviceManager.jwtFlow.collect { dismissStaleDeletion() }
+        }
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             viewModelScope.launch {
+                dismissStaleDeletion()
                 _routeLocal.value = device?.routeLocal ?: true
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
@@ -953,6 +982,7 @@ class SettingsViewModel @Inject constructor(
     override fun onStart(owner: LifecycleOwner) {
         controllerOwner.setForeground(true)
         // back from a store's page with the delete dialog open: check again
+        dismissStaleDeletion()
         accountDeletionVc?.refresh()
     }
 

@@ -27,9 +27,9 @@ import com.bringyour.network.ui.theme.TextPrimary
  * The payout key outside Earnings (apple/BTEASY.md, Edge cases): a sign out
  * or an account deletion while the network's key isn't saved warns first,
  * with Back up first, which opens Earnings with the Key screen, as the key's
- * one notification does. The key survives a sign out, kept by network id, and
- * comes back when that network signs in again; an account deletion takes it
- * with the account. With no unsaved key a sign out asks nothing, as before.
+ * one notification does. The key survives sign out and comes back for the
+ * same person on the same network. Deletion requires matching committed
+ * network evidence and the exact reviewed local item.
  */
 
 const val ACCOUNT_LOGOUT_BACK_UP_FIRST_TAG = "acceptance.account.logout.backUpFirst"
@@ -41,27 +41,46 @@ const val ACCOUNT_LOGOUT_KEY_WARNING_TAG = "acceptance.account.logout.keyWarning
  * host goes to Earnings once per request, and Earnings opens the Key screen
  * once its flow is ready. Held for the process, like the consent's returns.
  */
-object BittensorKeyScreenRequests {
-    private val _navigation = MutableStateFlow(false)
-    val navigation: StateFlow<Boolean> = _navigation.asStateFlow()
+internal class PayoutKeyScreenRequest(val owner: PayoutKeyOwner)
 
-    private val _screen = MutableStateFlow(false)
-    val screen: StateFlow<Boolean> = _screen.asStateFlow()
+internal object BittensorKeyScreenRequests {
+    private val reminder = MutableStateFlow<PayoutKeyOwner?>(null)
+    private val _navigation = MutableStateFlow<PayoutKeyScreenRequest?>(null)
+    val navigation: StateFlow<PayoutKeyScreenRequest?> = _navigation.asStateFlow()
 
-    fun request() {
-        _screen.value = true
-        _navigation.value = true
+    private val _screen = MutableStateFlow<PayoutKeyScreenRequest?>(null)
+    val screen: StateFlow<PayoutKeyScreenRequest?> = _screen.asStateFlow()
+
+    fun prepareReminder(active: PayoutKeyOwner?, expected: String?): Boolean {
+        val owner = active?.takeIf { it.storageId == expected && it.current() }
+        reminder.value = owner
+        return owner != null
     }
 
-    fun consumeNavigation() {
-        _navigation.value = false
+    fun openReminder() {
+        val pending = reminder.value ?: return
+        if (reminder.compareAndSet(pending, null)) request(pending)
     }
 
-    /** The waiting request for the Key screen, taken once. */
-    fun take(): Boolean {
-        val requested = _screen.value
-        _screen.value = false
-        return requested
+    fun request(owner: PayoutKeyOwner?) {
+        if (owner == null || !owner.current()) return
+        _screen.value = null
+        _navigation.value = PayoutKeyScreenRequest(owner)
+    }
+
+    fun consumeNavigation(request: PayoutKeyScreenRequest?): Boolean {
+        if (request == null || !_navigation.compareAndSet(request, null) || !request.owner.current()) return false
+        _screen.value = request
+        return true
+    }
+
+    fun take(request: PayoutKeyScreenRequest?): Boolean =
+        request != null && _screen.compareAndSet(request, null) && request.owner.current()
+
+    fun clear() {
+        reminder.value = null
+        _navigation.value = null
+        _screen.value = null
     }
 }
 
@@ -73,16 +92,24 @@ object BittensorKeySignOut {
         (context.applicationContext as? MainApplication)?.deviceManager?.jwtFlow?.value?.networkId?.toString().orEmpty()
 
     /** The network has a key on this device whose phrase is not known to be saved: the sdk says. */
-    fun needsBackup(context: Context, networkId: String = networkId(context)): Boolean =
-        AndroidBittensorLocalKeyStore.shared(context).needsBackup(networkId)
+    fun needsBackup(context: Context, networkId: String = networkId(context)): Boolean {
+        val owner = PayoutKeyOwner.active(context, networkId) ?: return false
+        return AndroidBittensorLocalKeyStore.shared(context).needsBackup(owner.storageId) && owner.current()
+    }
 
     /**
      * After an account deletion: the key and its notes go with the network,
      * and its reminder with them. False if the key could not be shown gone.
      */
-    fun forgetNetwork(context: Context, networkId: String): Boolean {
-        BittensorKeyReminderNotice.withdraw(context)
-        return AndroidBittensorLocalKeyStore.shared(context).forgetNetwork(networkId)
+    internal fun forgetNetwork(context: Context, review: PayoutKeyDeletion): Boolean {
+        val removed = AndroidBittensorLocalKeyStore.shared(context).forgetNetwork(review)
+        if (removed) BittensorKeyReminderNotice.withdraw(context)
+        return removed
+    }
+
+    internal fun reviewDeletion(context: Context, networkId: String): PayoutKeyDeletion? {
+        val owner = PayoutKeyOwner.active(context, networkId) ?: return null
+        return AndroidBittensorLocalKeyStore.shared(context).reviewDeletion(owner)
     }
 }
 

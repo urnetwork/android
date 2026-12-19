@@ -24,7 +24,8 @@ import javax.crypto.spec.GCMParameterSpec
 
 /*
  * The sdk's secret store for the payout key (sdk BittensorLocalKeyStore,
- * apple/BTEASY.md, Storage), on Android: one file per network id in the
+ * apple/BTEASY.md, Storage), on Android. The app's owner-bound adapter passes a
+ * distinct local id for each network and user. One file per local id in the
  * app's no-backup directory, with the address in the clear and the phrase
  * sealed by an AES-256-GCM key that lives in the Android Keystore and never
  * leaves it, one Keystore key per network id. The Keystore key asks for no
@@ -34,7 +35,7 @@ import javax.crypto.spec.GCMParameterSpec
  *
  * A logout leaves the file, the Keystore key and the notes alone (the sdk's
  * local state, which a logout clears, lives elsewhere), so the key comes back
- * when its network signs in again. Another network on the device asks for
+ * when its owner signs in again. Another user or network on the device asks for
  * another file and finds none. Only this app's user id can read the
  * directory or use the Keystore key.
  *
@@ -53,6 +54,7 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
     private val notes: SharedPreferences =
         context.applicationContext.getSharedPreferences(NOTES, Context.MODE_PRIVATE)
     private val stateLock = Any()
+    private val deletingNetworks = mutableSetOf<String>()
 
     /** The item as its file holds it: the address, and the sealed phrase with its nonce. */
     private class Item(val address: String, val iv: ByteArray, val sealed: ByteArray)
@@ -65,7 +67,7 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
             return try {
                 val target = itemFile(networkId)
                 // an add never replaces an item
-                if (target.exists()) {
+                if (networkId in deletingNetworks || target.exists()) {
                     return false
                 }
                 directory.mkdirs()
@@ -205,16 +207,42 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
         }
     }
 
-    /** Removes the key and the notes after an account deletion. False if the key could not be shown gone. */
-    fun forgetNetwork(networkId: String?): Boolean {
-        if (networkId.isNullOrEmpty()) {
-            return false
+    /** A fingerprint of the sealed file. An empty array means no file, null means unknown. */
+    private fun keyFingerprint(networkId: String): ByteArray? = synchronized(stateLock) {
+        runCatching {
+            val file = itemFile(networkId)
+            if (!file.exists()) return@synchronized ByteArray(0)
+            val data = file.readBytes()
+            if (decode(data) == null) return@synchronized null
+            MessageDigest.getInstance("SHA-256").digest(data)
+        }.getOrNull()
+    }
+
+    internal fun reviewDeletion(owner: PayoutKeyOwner): PayoutKeyDeletion? {
+        if (!owner.current()) return null
+        val fingerprint = keyFingerprint(owner.storageId) ?: return null
+        val review = PayoutKeyDeletion(owner.networkId, fingerprint, needsBackup(owner.storageId), owner)
+        return review.takeIf { owner.current() && it.matches(owner.networkId, keyFingerprint(owner.storageId)) }
+    }
+
+    /** Reserve this exact item across the SDK's delete, readback and note cleanup callbacks. */
+    internal fun forgetNetwork(review: PayoutKeyDeletion): Boolean {
+        val owner = review.owner ?: return false
+        val networkId = owner.storageId
+        synchronized(stateLock) {
+            if (!owner.current() || !review.matches(owner.networkId, keyFingerprint(networkId))) return false
+            if (!deletingNetworks.add(networkId)) return false
         }
-        val flow = Sdk.newBittensorLocalKeyFlow(null, networkId, this) ?: return false
-        return try {
-            flow.forgetNetwork()
+        // Native callbacks may run on a different thread. No Java lock spans a call to the SDK.
+        try {
+            val flow = Sdk.newBittensorLocalKeyFlow(null, networkId, this) ?: return false
+            return try {
+                flow.forgetNetwork()
+            } finally {
+                flow.close()
+            }
         } finally {
-            flow.close()
+            synchronized(stateLock) { deletingNetworks.remove(networkId) }
         }
     }
 

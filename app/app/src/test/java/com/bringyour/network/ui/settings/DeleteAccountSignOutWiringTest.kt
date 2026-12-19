@@ -30,9 +30,13 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(0 <= from)
         val deleteAccount = viewModel.substring(from, viewModel.indexOf("\n    }\n", from))
         val capture = deleteAccount.indexOf("val signedOutDevice = deviceManager.device")
-        val ask = deleteAccount.indexOf("signedOutDevice?.api?.networkDelete")
+        val ask = deleteAccount.indexOf("signedOutDevice.api.networkDelete")
         assertTrue(deleteAccount, 0 <= capture && capture < ask)
-        assertTrue(deleteAccount.contains("onSuccess(signedOutDevice)"))
+        val check = deleteAccount.indexOf("!session.begin(signedOutDevice")
+        assertTrue(check in (capture + 1) until ask)
+        assertTrue(deleteAccount.contains("accountDeletionSession !== session"))
+        assertTrue(deleteAccount.contains("onSuccess(signedOutDevice, deletedNetworkId)"))
+        assertFalse(deleteAccount.contains("teamDelete("))
     }
 
     @Test
@@ -43,5 +47,23 @@ class DeleteAccountSignOutWiringTest {
         val call = screen.substring(from, screen.indexOf("{ failed ->", from))
         assertTrue(call, call.contains("application?.logout(signedOutDevice)"))
         assertFalse(call, call.contains("application?.logout()"))
+        val proof = call.indexOf("deletedPayoutKey(keyReview.networkId, committedNetworkId)")
+        val cleanup = call.indexOf("BittensorKeySignOut.forgetNetwork(context, keyReview)")
+        assertTrue(call, proof >= 0 && cleanup > proof)
+        assertTrue(screen.contains("R.string.delete_account_last_owner, it.networkName, it.networkId"))
+    }
+
+    @Test
+    fun teamDeletionHasItsOwnSignedRoleAndExactTuple() {
+        val screen = source("ui/account/team/TeamPeopleScreen.kt")
+        val controller = source("ui/account/team/TeamPeopleViewModel.kt")
+        assertTrue(screen.contains("TeamDeletionDialog(deletion)"))
+        assertTrue(controller.contains("sidecar.team().isOwnerForMemberWithApi(api, networkId, member)"))
+        assertTrue(controller.contains("api.teamDelete(target.networkId, target.networkName, target.memberId)"))
+        assertTrue(controller.contains("application.deletedTeam(device, target.networkId, keyReview)"))
+        assertFalse(controller.contains("networkDelete("))
+        assertFalse(controller.contains(".setApi("))
+        val application = source("MainApplication.kt")
+        assertTrue(application.contains("if (logout(signedOutDevice)) openSignInScreen()"))
     }
 }

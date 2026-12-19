@@ -3322,6 +3322,19 @@ class MainApplication : Application(), Configuration.Provider {
         return true
     }
 
+    /** The server committed this exact Team deletion. The Owner's account still exists. */
+    internal fun deletedTeam(
+        signedOutDevice: com.bringyour.sdk.DeviceLocal,
+        networkId: String,
+        keyReview: com.bringyour.network.ui.wallet.PayoutKeyDeletion?,
+    ) {
+        if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return
+        if (keyReview?.networkId == networkId) {
+            com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, keyReview)
+        }
+        if (logout(signedOutDevice)) openSignInScreen()
+    }
+
     fun logout() {
         // the sign-out acts on the restored session: in a process just
         // started, it runs once the startup has restored it
@@ -3350,6 +3363,10 @@ class MainApplication : Application(), Configuration.Provider {
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()
+        com.bringyour.network.ui.wallet.BittensorKeyScreenRequests.clear()
+        androidx.core.app.NotificationManagerCompat.from(this).cancel(
+            com.bringyour.network.ui.wallet.BittensorKeyReminderNotice.NOTIFICATION_ID
+        )
         // from here no connect is admitted on the signed-out device, and its
         // connects still queued never run; its disconnects still do
         device?.let { connectCommands.signOutStarted(it) }
