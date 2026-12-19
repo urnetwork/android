@@ -250,18 +250,21 @@ internal class ProgramActions(
         ask(shown.copy(review = null), ProgramRequest(shown.action, id, options = options))
     }
 
+    private fun reviewerPage(shown: ProgramSelection): Boolean {
+        val page = shown.page ?: return false
+        return active && shown === selection && !shown.pending && !shown.busy && !shown.failed &&
+            shown.action in setOf(ProgramAction.SHOW, ProgramAction.SCHEDULE) &&
+            page.owner && page.row.trusted && page.deliveryReviewer != null && page.row.programId == shown.id
+    }
+
     fun deliveryCommands(shown: ProgramSelection): ProgramCommands? {
-        val page = shown.page ?: return null
-        if (!active || shown !== selection || shown.pending || shown.busy || shown.failed ||
-            shown.action !in setOf(ProgramAction.SHOW, ProgramAction.SCHEDULE) ||
-            !page.owner || !page.row.trusted || page.deliveryReviewer == null || page.row.programId != shown.id
-        ) return null
-        if (shown.review?.matches(shown.action, shown.id, clock()) == false) return null
+        if (!reviewerPage(shown) || shown.review?.matches(shown.action, shown.id, clock()) == false) return null
         return commands
     }
 
+    // A completed edit invalidates the old sheet even if its timer expired while saving.
     fun deliveryChanged(shown: ProgramSelection) {
-        if (deliveryCommands(shown) == null) return
+        if (!reviewerPage(shown)) return
         reload()
         load(requireNotNull(shown.id), ProgramAction.SHOW)
     }

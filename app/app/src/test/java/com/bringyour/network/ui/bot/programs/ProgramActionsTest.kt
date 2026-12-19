@@ -349,6 +349,43 @@ class ProgramActionsTest {
     }
 
     @Test
+    fun aReviewerSavedAtExpiryDiscardsThatSheetButNeverReopensItAfterLeaving() {
+        val card = """{"choice":"auto","model":"editor","label":"A1","worst_case_nano_usd":3}"""
+        val owned = row.replace("trusted\":false", "trusted\":true")
+        val detail = ProgramDetail.read(id, """{"program":$owned,"actions":["favorite","schedule"],
+            "entry":"writer","delivery_reviewer":$card}""")
+        actions.open(detail.row, ProgramAction.SCHEDULE)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(detail)))
+        val setup = requireNotNull(actions.selection)
+        val options = buildJsonObject {
+            put("trigger", "daily 07:00 due 07:30")
+            put("zone", "UTC")
+            put("runner", other)
+        }
+        actions.submit(setup, options)
+        val expires = Instant.ofEpochMilli(now + 5000)
+        val sheet = """{"review_id":"shot","expires":"$expires","approval":{
+            "schedule":{"schedule_id":"$run","program_entry_id":"$other","program_id":"$id",
+            "runner_sidecar_id":"$other","trigger":"daily 07:00 due 07:30","zone":"UTC"},
+            "scope":{},"run_budget":{"amount":12},"month_budget":{"amount":30},
+            "agents":[{"name":"writer","model":"editor","label":"A1","reviewer":$card}]}}"""
+        val quoted = ProgramReview.read(calls.last(), sheet, now)
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Reviewed(quoted)))
+        val shown = requireNotNull(actions.selection)
+        assertTrue(actions.deliveryCommands(shown) != null)
+        now = expires.toEpochMilli()
+        assertNull(actions.deliveryCommands(shown))
+        actions.deliveryChanged(shown)
+        assertNull(actions.selection?.review)
+        assertEquals(listOf(ProgramAction.SHOW, ProgramAction.SCHEDULE, ProgramAction.SHOW), calls.map { it.action })
+        answers.removeFirst()(BotRead.Ok(ProgramAnswer.Detail(detail)))
+        actions.back(requireNotNull(actions.selection))
+        actions.deliveryChanged(shown)
+        assertNull(actions.selection)
+        assertEquals(3, calls.size)
+    }
+
+    @Test
     fun budgetsNeverRoundUpAndReviewedDraftKeepsTheWholeTrigger() {
         val fields = mapOf("run" to "0.000000001", "month" to "2.5", "catch" to "360", "pause" to "60",
             "zone" to "America/Chicago", "trigger" to "daily 07:00 due 07:30")

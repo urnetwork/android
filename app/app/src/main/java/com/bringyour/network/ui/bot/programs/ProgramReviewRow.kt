@@ -56,11 +56,12 @@ internal fun ProgramDeliverySwitch(programs: ProgramActions, shown: ProgramSelec
     if (ui.host == null && catalog != null && settings?.unreadable == false) {
         val names = catalog.entries.filter { it.signed && models.model.choosable(it) }.flatMap { it.names }
         DeliveryReviewRow(editor, names)
+        val current = editor.ui
+        if (!current.failed && !current.reading && current.current?.key == reviewer.key) ProgramReviewCost(reviewer)
     } else {
         Text(stringResource(R.string.delivery_review_title))
         ProgramsQuiet(stringResource(R.string.sidecar_state_unavailable))
     }
-    ProgramReviewCost(reviewer)
 }
 
 /** A reviewer disclosure is separate from a worker using the same provider. */
