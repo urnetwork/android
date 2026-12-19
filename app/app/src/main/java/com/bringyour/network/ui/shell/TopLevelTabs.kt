@@ -33,18 +33,58 @@ object TopLevelTabs {
         TopLevelScaffoldRoutes.ACCOUNT_CONTAINER,
     )
 
-    /** The tabs the bar shows, in order. */
-    fun forGate(gateOpen: Boolean): List<TopLevelScaffoldRoutes> = if (gateOpen) open else closed
+    /**
+     * The beta's Play testing build, while the signed-in account is offered
+     * the Burner and Bot beta and is not in it (ui/account/beta, BetaStatus's
+     * preview; spec §4's "Burner and Bot tabs show the explainer"): the
+     * shell's order with Burner and Bot drawing the explainer, today's
+     * Support tab (the survey: the conversation needs the sidecar, which stays
+     * off, Q1) and Leaderboard moved into Account as in the shell. Never in a
+     * production build (Q15).
+     */
+    val betaPreviewTabs: List<TopLevelScaffoldRoutes> = listOf(
+        TopLevelScaffoldRoutes.CONNECT_CONTAINER,
+        TopLevelScaffoldRoutes.BETA_BURNER,
+        TopLevelScaffoldRoutes.BETA_BOT,
+        TopLevelScaffoldRoutes.SUPPORT,
+        TopLevelScaffoldRoutes.ACCOUNT_CONTAINER,
+    )
 
-    /** Whether each tab shows its title under its icon: the shell's alone. */
-    fun titled(gateOpen: Boolean): Boolean = gateOpen
+    /** The tabs the bar shows, in order: the gate's set, or the beta preview's while the gate is closed. */
+    fun forGate(gateOpen: Boolean, betaPreview: Boolean = false): List<TopLevelScaffoldRoutes> = when {
+        gateOpen -> open
+        betaPreview -> betaPreviewTabs
+        else -> closed
+    }
+
+    /** Whether each tab shows its title under its icon: the shell's and the beta preview's. */
+    fun titled(gateOpen: Boolean, betaPreview: Boolean = false): Boolean = gateOpen || betaPreview
 
     /**
-     * The tab to show after the gate opened or closed: the same one where the
-     * new set has it, else Connect, the first tab of both.
+     * The tab to show after the gate opened or closed (or the beta preview
+     * came or went): the same one where the new set has it, Burner or Bot
+     * for its explainer and the other way round, else Connect, the first tab
+     * of every set.
      */
-    fun afterGateChange(current: TopLevelScaffoldRoutes, gateOpen: Boolean): TopLevelScaffoldRoutes =
-        if (current in forGate(gateOpen)) current else TopLevelScaffoldRoutes.CONNECT_CONTAINER
+    fun afterGateChange(
+        current: TopLevelScaffoldRoutes,
+        gateOpen: Boolean,
+        betaPreview: Boolean = false,
+    ): TopLevelScaffoldRoutes {
+        val tabs = forGate(gateOpen, betaPreview)
+        val counterpart = when (current) {
+            TopLevelScaffoldRoutes.BURNER_CONTAINER -> TopLevelScaffoldRoutes.BETA_BURNER
+            TopLevelScaffoldRoutes.BETA_BURNER -> TopLevelScaffoldRoutes.BURNER_CONTAINER
+            TopLevelScaffoldRoutes.BOT_CONTAINER -> TopLevelScaffoldRoutes.BETA_BOT
+            TopLevelScaffoldRoutes.BETA_BOT -> TopLevelScaffoldRoutes.BOT_CONTAINER
+            else -> null
+        }
+        return when {
+            current in tabs -> current
+            counterpart != null && counterpart in tabs -> counterpart
+            else -> TopLevelScaffoldRoutes.CONNECT_CONTAINER
+        }
+    }
 }
 
 /** What a tap on a tab does. */
@@ -91,6 +131,8 @@ fun tabForDestination(route: Route?): TopLevelScaffoldRoutes? = when (route) {
     Route.BurnerHome -> TopLevelScaffoldRoutes.BURNER_CONTAINER
     Route.BotHome -> TopLevelScaffoldRoutes.BOT_CONTAINER
     Route.SupportConversation -> TopLevelScaffoldRoutes.SUPPORT_CONVERSATION
+    Route.BetaBurner -> TopLevelScaffoldRoutes.BETA_BURNER
+    Route.BetaBot -> TopLevelScaffoldRoutes.BETA_BOT
     else -> null
 }
 

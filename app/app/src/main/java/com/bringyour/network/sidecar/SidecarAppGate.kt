@@ -2,7 +2,7 @@ package com.bringyour.network.sidecar
 
 import android.content.Context
 import androidx.core.content.edit
-import com.bringyour.network.BuildConfig
+import com.bringyour.network.ui.account.beta.BetaChannel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,9 +25,9 @@ interface SidecarGateStore {
 }
 
 /**
- * The four-tab app stays closed to Sidecar until the sdk reports availability
- * for this sign-in (AN-2). A debug build also lets the developer open the
- * five-tab shell locally. Only the developer preference is persisted.
+ * QD-2136. Play testing requires admission and positive availability through
+ * BetaAccess. Ordinary builds use the signed-in network's availability from
+ * the host (AN-2). Only ordinary debug builds permit a manual preview.
  *
  * The switch is read once, at the first read of [open] or [developerShell],
  * never at construction: the application is injected before credential
@@ -38,19 +38,21 @@ interface SidecarGateStore {
 class SidecarAppGate(
     private val developerSwitchAllowed: Boolean,
     private val store: SidecarGateStore,
+    internal val testChannel: Boolean = false,
 ) {
     @Inject
     constructor(
         @ApplicationContext context: Context,
     ) : this(
-        developerSwitchAllowed = BuildConfig.DEBUG,
+        developerSwitchAllowed = BetaChannel.developerShellAllowed,
         store = PreferencesSidecarGateStore(context),
+        testChannel = BetaChannel.testChannel,
     )
 
     // a store that cannot be read keeps the gate closed
     private val developerShellState by lazy {
         MutableStateFlow(
-            developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false)
+            !testChannel && developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false)
         )
     }
 
@@ -62,10 +64,25 @@ class SidecarAppGate(
     private var available = false
     private var owner: SidecarSignInBinding<*>? = null
     private var pendingRead: Any? = null
+    private var betaOwner: (() -> Boolean)? = null
     private val openState by lazy { MutableStateFlow(developerShellState.value) }
 
-    /** Whether the five-tab shell shows. */
+    /** Whether the five-tab shell shows and the sidecar host may run. */
     val open: StateFlow<Boolean> by lazy { openState.asStateFlow() }
+
+    // QD-2136. Only BetaAccess can approve a Play testing sign-in. Its
+    // admission and availability must belong to the same live credential.
+    internal fun setBetaMember(member: Boolean, current: () -> Boolean) {
+        if (!testChannel) return
+        betaOwner = if (member) current else null
+        refreshBetaMember()
+    }
+
+    internal fun refreshBetaMember() {
+        if (!testChannel) return
+        if (betaOwner?.invoke() != true) betaOwner = null
+        openState.value = betaOwner != null
+    }
 
     private fun publish() {
         openState.value = available || developerShellState.value
@@ -81,6 +98,10 @@ class SidecarAppGate(
         signIn: SidecarSignInBinding<A>?,
         read: (A, (Boolean) -> Unit) -> Unit,
     ) {
+        if (testChannel) {
+            refreshBetaMember()
+            return
+        }
         val request = Any()
         pendingRead = request
         if (available && owner?.current != true) {
@@ -109,7 +130,7 @@ class SidecarAppGate(
      * does not allow the switch, so a release build never writes or opens it.
      */
     fun setDeveloperShell(on: Boolean) {
-        if (!developerSwitchAllowed) {
+        if (testChannel || !developerSwitchAllowed) {
             return
         }
         if (developerShellState.value == on) {

@@ -250,4 +250,67 @@ class SidecarAppGateTest {
         assertEquals(0, store.writes)
         assertFalse(gate.open.value)
     }
+
+    @Test
+    fun onlyTheCurrentBetaMemberOpensPlayTestingEvenWithAStoredDeveloperSwitch() {
+        val store = Store(stored = true)
+        val gate = SidecarAppGate(developerSwitchAllowed = true, store = store, testChannel = true)
+        gate.setDeveloperShell(true)
+        assertFalse(gate.developerShell.value)
+        assertFalse(gate.open.value)
+        var current = true
+        gate.setBetaMember(true) { current }
+        assertTrue(gate.open.value)
+        current = false
+        gate.refreshBetaMember()
+        assertFalse(gate.open.value)
+        gate.setBetaMember(true) { false }
+        assertFalse(gate.open.value)
+        gate.setBetaMember(true) { true }
+        gate.setBetaMember(false) { true }
+        assertFalse(gate.open.value)
+        assertEquals(0, store.reads)
+        assertEquals(0, store.writes)
+    }
+
+    @Test
+    fun ordinaryAvailabilityCannotOverrideAPlayDecision() {
+        val sdk = Availability()
+        val gate = SidecarAppGate(true, Store(stored = true), testChannel = true)
+        sdk.refresh(gate)
+        assertTrue(sdk.answers.isEmpty())
+        assertFalse(gate.open.value)
+        val binding = checkNotNull(sdk.binding())
+        gate.setBetaMember(true) { binding.current }
+        sdk.refresh(gate)
+        assertTrue(gate.open.value)
+        sdk.signIns.set(sdk.device)
+        sdk.refresh(gate)
+        assertTrue(sdk.answers.isEmpty())
+        assertFalse(gate.open.value)
+    }
+
+    @Test
+    fun ordinaryBuildsIgnoreBetaAnswers() {
+        for (debug in listOf(true, false)) {
+            val gate = SidecarAppGate(developerSwitchAllowed = debug, store = Store())
+            gate.setBetaMember(true) { true }
+            assertFalse(gate.open.value)
+            gate.setDeveloperShell(true)
+            gate.setBetaMember(false) { true }
+            assertEquals(debug, gate.open.value)
+        }
+    }
+
+    @Test
+    fun aNonMemberAnswerReadsNothingAtConstructionTime() {
+        // BetaAccess answers false as soon as it follows the account, which
+        // may be before credential storage unlocks
+        val store = Store(stored = true)
+        val gate = SidecarAppGate(developerSwitchAllowed = true, store = store)
+
+        gate.setBetaMember(false) { false }
+
+        assertEquals(0, store.reads)
+    }
 }

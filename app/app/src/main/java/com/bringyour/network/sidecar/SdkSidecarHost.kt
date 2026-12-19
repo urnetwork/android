@@ -97,6 +97,10 @@ class SdkSidecarHost @Inject constructor(
 
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val teamSignIns = SidecarSignIns<DeviceLocal>()
+    private val betaSignInState = MutableStateFlow<BetaSignIn?>(null)
+    internal val betaSignIn = betaSignInState.asStateFlow()
+
+    internal class BetaSignIn(val networkId: String, val binding: SidecarSignInBinding<Api>)
 
     private val windowSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeWindowSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -345,31 +349,41 @@ class SdkSidecarHost @Inject constructor(
     /** A vendor wake's window the OS granted opened, or ended (§18.7's wake pushes). Main thread. */
     internal fun setWakeWindow(open: Boolean) = lifecycle.setWakeWindow(open)
 
-    // Read availability on the signed-in API before a Sidecar exists. The sdk
-    // authenticates the network and validates the answer. Its callback can
-    // reach the main thread after a sign-out or a replacement device.
+    // A network can be signed in again on another device, client, or
+    // generation of the same device. Fence the old gate before the handover.
     private fun updateAccount() {
         val account = currentAccount()
-        val signIn = account?.let {
-            teamSignIns.bind(
-                device = account.device,
-                stillOpen = {
-                    val current = currentAccount()
-                    current?.device === account.device && account.isSameSignIn(current)
-                },
-                api = { it.api },
-            )
-        }
-        gate.refreshAvailability(signIn) { api, answer ->
-            api.getSidecarAvailability { result, error ->
-                val available = error == null && runCatching { result?.available == true }.getOrDefault(false)
-                mainHandler.post { answer(available) }
+        if (gate.testChannel) {
+            if (betaSignInState.value?.binding?.current != true) {
+                gate.refreshBetaMember()
+                betaSignInState.value = account?.let { signedIn ->
+                    bindAccount(signedIn)?.let { BetaSignIn(signedIn.networkId, it) }
+                }
+            }
+        } else {
+            val signIn = account?.let(::bindAccount)
+            gate.refreshAvailability(signIn) { api, answer ->
+                api.getSidecarAvailability { result, error ->
+                    val available = error == null && runCatching { result?.available == true }.getOrDefault(false)
+                    mainHandler.post { answer(available) }
+                }
             }
         }
-        // A collector may still have the former gate value. Never hand a new
-        // account to the host under the previous network's permission.
         lifecycle.setGateOpen(gate.open.value)
         lifecycle.setAccount(account)
+    }
+
+    private fun bindAccount(account: SidecarAccount<DeviceLocal>): SidecarSignInBinding<Api>? {
+        val generation = deviceManager.deviceGeneration
+        return teamSignIns.bind(
+            device = account.device,
+            stillOpen = {
+                val current = currentAccount()
+                generation == deviceManager.deviceGeneration &&
+                    current?.device === account.device && account.isSameSignIn(current)
+            },
+            api = { it.api },
+        )
     }
 
     private fun currentAccount(): SidecarAccount<DeviceLocal>? = runCatching {

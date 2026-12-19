@@ -44,6 +44,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.ui.account.beta.BetaChannel
 import com.bringyour.network.ui.wallet.EarningsDebugFlags
 import com.bringyour.network.sidecar.SidecarHostDetail
 import com.bringyour.network.sidecar.SidecarHostState
@@ -179,13 +180,9 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         EarningsSampleDataSettings()
     }
 
-    // Debug builds only: the sidecar gate's switch, which shows the five-tab
-    // shell (Connect, Burner, Bot, Support, Account) in place of today's tabs,
-    // and the sidecar's line beneath it: its state in a person's words, the
-    // core's own state and reason, and this sidecar's id. A release build has
-    // no switch and keeps the gate closed (SidecarAppGate), so it runs no
-    // sidecar to show
-    if (BuildConfig.DEBUG) {
+    // Only ordinary debug builds offer the local switch and diagnostics.
+    // Play testing requires active server admission even in a debug build.
+    if (BetaChannel.developerShellAllowed) {
         SidecarShellSetting(
             on = developerViewModel.sidecarShell.collectAsState().value,
             setOn = developerViewModel.setSidecarShell,

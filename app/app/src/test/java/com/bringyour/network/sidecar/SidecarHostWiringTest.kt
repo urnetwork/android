@@ -93,8 +93,12 @@ class SidecarHostWiringTest {
     fun theHostReadsTheCurrentNetworksAvailabilityBeforeHandingOverAnAccount() {
         val host = source("sidecar/SdkSidecarHost.kt")
         val update = between(host, "    private fun updateAccount() {", "\n    }\n")
-        assertTrue(update.contains("teamSignIns.bind("))
-        assertTrue(update.contains("current?.device === account.device && account.isSameSignIn(current)"))
+        val binding = between(host, "    private fun bindAccount(", "\n    }\n")
+        assertTrue(binding.contains("teamSignIns.bind("))
+        assertTrue(binding.contains("generation == deviceManager.deviceGeneration"))
+        assertTrue(binding.contains("current?.device === account.device && account.isSameSignIn(current)"))
+        assertTrue(update.contains("if (gate.testChannel)"))
+        assertTrue(update.contains("val signIn = account?.let(::bindAccount)"))
         assertTrue(update.contains("api.getSidecarAvailability { result, error ->"))
         assertTrue(update.contains("error == null && runCatching { result?.available == true }.getOrDefault(false)"))
         assertTrue(update.contains("mainHandler.post { answer(available) }"))
@@ -136,7 +140,9 @@ class SidecarHostWiringTest {
     @Test
     fun theDevelopersSidecarLineIsADebugBuildsBesideTheSwitch() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        val debug = between(developer, "if (BuildConfig.DEBUG) {\n        SidecarShellSetting(", "\n    }\n")
+        val channel = source("ui/account/beta/BetaAccess.kt")
+        assertTrue(channel.contains("get() = BuildConfig.DEBUG && !testChannel"))
+        val debug = between(developer, "if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting(", "\n    }\n")
         assertTrue(debug.contains("SidecarHostLine("))
         assertTrue(debug.contains("state = developerViewModel.sidecarHostState.collectAsState().value,"))
         assertTrue(debug.contains("detail = developerViewModel.sidecarHostDetail.collectAsState().value,"))

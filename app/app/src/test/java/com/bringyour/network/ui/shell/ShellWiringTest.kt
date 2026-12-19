@@ -48,8 +48,9 @@ class ShellWiringTest {
     fun theBarDrawsTheGatesTabSetWithTitlesOnlyInTheShell() {
         val host = source("ui/MainNavHost.kt")
         val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
-        assertTrue(items.contains("TopLevelTabs.forGate(sidecarShell).forEach { screen ->"))
-        assertTrue(items.contains("val titled = TopLevelTabs.titled(sidecarShell)"))
+        // the beta preview's set is the Play testing build's alone (BetaWiringTest)
+        assertTrue(items.contains("TopLevelTabs.forGate(sidecarShell, betaPreview).forEach { screen ->"))
+        assertTrue(items.contains("val titled = TopLevelTabs.titled(sidecarShell, betaPreview)"))
         // a titled tab's icon says nothing more; today's icons keep their names
         assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
         assertTrue(items.contains("label = if (titled) {"))
@@ -84,7 +85,7 @@ class ShellWiringTest {
         assertTrue(host.contains("when (val selection = tabSelection(currentTopLevelRoute, screen, currentRoute)) {"))
         assertTrue(host.contains("tabForDestination(route)?.let { tab ->"))
         assertTrue(host.contains("openLinkLanding(linkLanding(route, gateOpen = sidecarShell))"))
-        assertTrue(host.contains("val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell)"))
+        assertTrue(host.contains("val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell, betaPreview)"))
         // the welcome-back sheet's Something else opens the survey where the set keeps it
         assertTrue(host.contains("openFeedback = openFeedbackSurvey,"))
         val survey = between(host, "val openFeedbackSurvey: () -> Unit = {", "\n    }\n")
@@ -204,10 +205,12 @@ class ShellWiringTest {
     @Test
     fun theDeveloperSwitchIsADebugBuildsAlone() {
         val developer = source("ui/settings/DeveloperScreen.kt")
-        assertTrue(developer.contains("if (BuildConfig.DEBUG) {\n        SidecarShellSetting("))
+        assertTrue(developer.contains("if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting("))
         assertTrue(developer.contains("setOn = developerViewModel.setSidecarShell,"))
         val gate = source("sidecar/SidecarAppGate.kt")
-        assertTrue(gate.contains("developerSwitchAllowed = BuildConfig.DEBUG,"))
+        assertTrue(gate.contains("developerSwitchAllowed = BetaChannel.developerShellAllowed,"))
+        val beta = source("ui/account/beta/BetaAccess.kt")
+        assertTrue(beta.contains("get() = BuildConfig.DEBUG && !testChannel"))
     }
 
     @Test

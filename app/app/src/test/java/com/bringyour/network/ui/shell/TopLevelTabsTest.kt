@@ -28,6 +28,8 @@ class TopLevelTabsTest {
     private val burner = TopLevelScaffoldRoutes.BURNER_CONTAINER
     private val bot = TopLevelScaffoldRoutes.BOT_CONTAINER
     private val conversation = TopLevelScaffoldRoutes.SUPPORT_CONVERSATION
+    private val betaBurner = TopLevelScaffoldRoutes.BETA_BURNER
+    private val betaBot = TopLevelScaffoldRoutes.BETA_BOT
 
     @Test
     fun theClosedGateShowsTodaysFourTabsInTheirOrderWithoutTitles() {
@@ -147,6 +149,62 @@ class TopLevelTabsTest {
         }
         for (tab in TopLevelTabs.closed) {
             assertEquals(tab, TopLevelTabs.afterGateChange(tab, gateOpen = false))
+        }
+    }
+
+    @Test
+    fun theBetaPreviewShowsBurnerAndBotWithTheExplainerAndTodaysSupport() {
+        // the Play testing build, an account offered the beta and not in it
+        assertEquals(listOf(connect, betaBurner, betaBot, support, account), TopLevelTabs.forGate(false, betaPreview = true))
+        assertTrue(TopLevelTabs.titled(false, betaPreview = true))
+        // the open gate wins: a member gets the shell
+        assertEquals(TopLevelTabs.open, TopLevelTabs.forGate(true, betaPreview = true))
+        // the preview's tabs look like the shell's and open the explainer
+        assertEquals(Route.BetaBurner, betaBurner.route)
+        assertEquals(Route.BetaBurner, betaBurner.root)
+        assertEquals(Route.BetaBot, betaBot.route)
+        assertEquals(burner.descriptionId, betaBurner.descriptionId)
+        assertEquals(bot.descriptionId, betaBot.descriptionId)
+        assertEquals(burner.selectedIcon, betaBurner.selectedIcon)
+        assertEquals(bot.selectedIcon, betaBot.selectedIcon)
+        assertEquals(betaBurner, tabForDestination(Route.BetaBurner))
+        assertEquals(betaBot, tabForDestination(Route.BetaBot))
+        assertNull(tabForDestination(Route.Beta))
+        // Leaderboard moved into Account, as in the shell
+        assertFalse(leaderboard in TopLevelTabs.betaPreviewTabs)
+        // a link's tabs are in the preview too
+        assertTrue(connect in TopLevelTabs.betaPreviewTabs)
+        assertTrue(account in TopLevelTabs.betaPreviewTabs)
+    }
+
+    @Test
+    fun aTapOnAnotherTabGoesToItInTheBetaPreview() {
+        val tabs = TopLevelTabs.betaPreviewTabs
+        for (current in tabs) {
+            for (selected in tabs.filter { it != current }) {
+                assertEquals(TabSelection.Navigate(selected.route), tabSelection(current, selected, current.root))
+            }
+        }
+        assertEquals(TabSelection.Navigate(Route.BetaBurner), tabSelection(betaBurner, betaBurner, Route.BetaBurner))
+    }
+
+    @Test
+    fun admissionAndLeavingKeepBurnerOrBotSelected() {
+        // admitted: the explainer's tab becomes the tab itself
+        assertEquals(burner, TopLevelTabs.afterGateChange(betaBurner, gateOpen = true, betaPreview = false))
+        assertEquals(bot, TopLevelTabs.afterGateChange(betaBot, gateOpen = true, betaPreview = false))
+        // left: the tab becomes its explainer
+        assertEquals(betaBurner, TopLevelTabs.afterGateChange(burner, gateOpen = false, betaPreview = true))
+        assertEquals(betaBot, TopLevelTabs.afterGateChange(bot, gateOpen = false, betaPreview = true))
+        // the shell's conversation gives way; today's Support is the preview's
+        assertEquals(connect, TopLevelTabs.afterGateChange(conversation, gateOpen = false, betaPreview = true))
+        assertEquals(support, TopLevelTabs.afterGateChange(support, gateOpen = false, betaPreview = true))
+        assertEquals(connect, TopLevelTabs.afterGateChange(leaderboard, gateOpen = false, betaPreview = true))
+        // the preview gone (signed out, the program closed): today's four
+        assertEquals(connect, TopLevelTabs.afterGateChange(betaBurner, gateOpen = false, betaPreview = false))
+        assertEquals(support, TopLevelTabs.afterGateChange(support, gateOpen = false, betaPreview = false))
+        for (tab in TopLevelTabs.betaPreviewTabs) {
+            assertEquals(tab, TopLevelTabs.afterGateChange(tab, gateOpen = false, betaPreview = true))
         }
     }
 
