@@ -47,10 +47,14 @@ fun BotHomeScreen(
     openPrograms: (() -> Unit)? = null,
     openThreadPrivacy: (() -> Unit)? = null,
     openThreadDraft: ((String) -> Unit)? = null,
+    pickerTask: String = "chat",
+    onPickerTask: (String) -> Unit = {},
 ) {
     val window = LocalWindowLayout.current
     val run = @Composable {
         BotRunScreen(
+            pickerTask = pickerTask,
+            onPickerTask = onPickerTask,
             openModels = openModels,
             openBalance = openBalance,
             openAgents = openAgents,

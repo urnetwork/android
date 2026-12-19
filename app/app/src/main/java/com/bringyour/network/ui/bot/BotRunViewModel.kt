@@ -128,6 +128,8 @@ class BotRunViewModel @Inject constructor(
     // the open Sidecar's limits, closed with it
     private var boundLimits: PlanLimitController? = null
 
+    internal fun resumePicker(task: String) = model.resumePicker(task)
+
     internal val ui: BotRunUi get() = model.ui
     val draft: String get() = model.draft
     internal val work: BotWorkUi get() = model.work
@@ -320,8 +322,8 @@ private class SdkBotRunController(
         BotRead.Ok(BotRunJson.harnessAgents(opened().agents()))
     }
 
-    override fun newAgent(model: String, answer: (BotRead<String>) -> Unit) = read(answer) {
-        BotRead.Ok(opened().newAgent(BotRunJson.agentSpec(model)))
+    override fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit) = read(answer) {
+        BotRead.Ok(opened().newAgent(BotRunJson.agentSpec(model, task)))
     }
 
     override fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =

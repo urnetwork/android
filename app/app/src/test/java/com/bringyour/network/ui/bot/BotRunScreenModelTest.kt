@@ -44,8 +44,8 @@ class BotRunScreenModelTest {
             agentsAsked += answer
         }
 
-        override fun newAgent(model: String, answer: (BotRead<String>) -> Unit) {
-            calls += "newAgent $model"
+        override fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit) {
+            calls += "newAgent $task $model".trim()
             newAgents += answer
         }
 
@@ -245,11 +245,11 @@ class BotRunScreenModelTest {
     }
 
     @Test
-    fun theFirstMessageStartsAnAgentOnTheDefaultModelThenPrompts() {
+    fun theFirstMessageResolvesTheChatPickOnTheHostThenPrompts() {
         openRun()
         startSession()
         assertEquals(
-            listOf("newAgent chutes-qwen3.8-27b-medium", "prompt a1 Fix the flaky limiter test"),
+            listOf("newAgent chat", "prompt a1 Fix the flaky limiter test"),
             controller.calls.drop(2),
         )
         assertEquals("", model.draft)
@@ -360,7 +360,7 @@ class BotRunScreenModelTest {
         assertEquals(BotRunNotice.NoSession, model.ui.notice)
         model.editDraft("hello")
         model.send()
-        assertEquals("newAgent local-gemma-4-e2b-off", controller.calls.last())
+        assertEquals("newAgent chat local-gemma-4-e2b-off", controller.calls.last())
     }
 
     @Test
@@ -466,7 +466,7 @@ class BotRunScreenModelTest {
         assertEquals(BotLineKind.ENDED, (model.ui.terminal.entries.last() as BotTerminalEntry.Line).kind)
         model.editDraft("again")
         model.send()
-        assertEquals("newAgent chutes-qwen3.8-27b-medium", controller.calls.last())
+        assertEquals("newAgent chat", controller.calls.last())
     }
 
     @Test
@@ -800,5 +800,19 @@ class BotRunScreenModelTest {
         openRun()
         model.select("")
         assertNull(model.ui.sessionAgent)
+    }
+
+    @Test
+    fun aNewTaskStartsOnTheHostWithoutSendingTheDefaultAsAnOverride() {
+        openRun()
+        model.resumePicker("files")
+        assertEquals("files", model.ui.modelTask)
+        model.editDraft("Sort the table")
+        model.send()
+        assertEquals("newAgent files", controller.calls.last())
+        controller.newAgents.removeFirst()(BotRead.Failed("Pick a model to start"))
+        run()
+        assertEquals("Sort the table", model.draft)
+        assertTrue(controller.calls.none { it.startsWith("prompt ") })
     }
 }

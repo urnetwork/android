@@ -81,6 +81,9 @@ internal enum class BotToolState { RUNNING, DONE, FAILED }
 
 /** A line of its own in the terminal. */
 internal enum class BotLineKind {
+    // Advisory from the chosen worker's capability check, visible once in this run.
+    PICK_WARNING,
+
     // the context is being compacted
     COMPACTING,
 
@@ -136,6 +139,7 @@ internal data class BotTerminal(
     val trimmed: Long = 0,
     // the last plan report of the agent's run, the next plan card's baseline; null before its first
     val work: BotWorkCursor? = null,
+    val pickWarningShown: Boolean = false,
 ) {
     /** The approvals still waiting. */
     val pendingApprovals: List<BotTerminalEntry.Approval>
@@ -147,7 +151,13 @@ internal data class BotTerminal(
 
     /** The terminal after [event]. */
     fun apply(event: BotEvent, settings: BotRunSettings): BotTerminal = when (event) {
-        is BotEvent.AgentStart -> copy(running = true)
+        is BotEvent.AgentStart -> if (pickWarningShown || event.pickWarning.isBlank()) {
+            copy(running = true)
+        } else {
+            copy(running = true, pickWarningShown = true).add(settings) {
+                BotTerminalEntry.Line(it, BotLineKind.PICK_WARNING, botKeepEnd(event.pickWarning, settings.blockMaxCharCount))
+            }
+        }
         is BotEvent.Problems -> event.issues.fold(finishWriting()) { terminal, problem ->
             val kind = if (problem.untrusted) BotLineKind.UNTRUSTED_PROBLEM else BotLineKind.PROBLEM
             terminal.add(settings) {

@@ -122,7 +122,7 @@ private class SdkModelsController(
     private val worker: ExecutorService,
     listener: ModelsListener,
     private val verified: () -> Boolean,
-) : ModelsController {
+) : ModelsController, ModelPickerController {
     private val subs = SidecarSubs()
 
     @Volatile
@@ -136,6 +136,32 @@ private class SdkModelsController(
                 )
             }
         }
+    }
+
+    override fun picker(answer: (BotRead<Map<ModelTask, PickerListing>>) -> Unit) = read(answer) { models ->
+        ModelTask.entries.associateWith { task ->
+            PickerListing.read(models.picker(task.id, true), task)
+        }
+    }
+
+    override fun setPick(task: ModelTask, id: String, acknowledged: Boolean, answer: (BotRead<Unit>) -> Unit) =
+        act(answer) { it.setPick(task.id, id, acknowledged) }
+
+    override fun setProgramPick(
+        program: ModelPickerProgram,
+        task: ModelTask,
+        id: String,
+        acknowledged: Boolean,
+        answer: (BotRead<Unit>) -> Unit,
+    ) = act(answer) {
+        sidecar.programs().setPick(program.programId, program.version, task.id, id, acknowledged)
+    }
+
+    override fun resetPicks(reviewed: Map<String, String>, answer: (BotRead<Unit>) -> Unit) = act(answer) {
+        val choices = kotlinx.serialization.json.buildJsonObject {
+            reviewed.forEach { (task, id) -> put(task, kotlinx.serialization.json.JsonPrimitive(id)) }
+        }
+        it.resetPicks(choices.toString(), true)
     }
 
     override fun catalog(answer: (BotRead<ModelsCatalog>) -> Unit) = read(answer) { ModelsJson.catalog(it.catalog()) }

@@ -35,7 +35,7 @@ internal interface BotRunController {
     fun harnessAgents(answer: (BotRead<List<BotHarnessAgent>>) -> Unit)
 
     // starts an agent on the model: its id
-    fun newAgent(model: String, answer: (BotRead<String>) -> Unit)
+    fun newAgent(model: String, task: String, answer: (BotRead<String>) -> Unit)
 
     // the person's text as a new run, refused while the agent runs
     fun prompt(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit)
@@ -118,6 +118,7 @@ internal data class BotHarnessAgent(
     // 0 where the sdk gave none
     val contextTokens: Long,
     val contextWindow: Long,
+    val task: String = "",
     val strength: String = "",
     val harnessSettings: Map<String, String> = emptyMap(),
 )
@@ -157,6 +158,7 @@ internal data class BotModels(
     val allow: List<String>?,
     val teeOnly: Boolean,
     val entries: List<BotModelEntry>,
+    val picks: Map<String, String> = emptyMap(),
 ) {
     fun entry(model: String): BotModelEntry? = entries.firstOrNull { it.answers(model) }
 

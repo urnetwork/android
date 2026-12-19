@@ -170,6 +170,7 @@ import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
 import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
@@ -1931,11 +1932,16 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                composable<Route.BotHome> {
+                composable<Route.BotHome> { home ->
+                    val history = rememberModelTaskHistory()
+                    val initialTask = remember(home) { history.read().id }
+                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
                     BotHomeScreen(
                         openThreadPrivacy = if (sidecarShell) {
                             { navController.navigate(Route.Privacy) }
                         } else null,
+                        pickerTask = pickerTask,
+                        onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
                         openModels = { navController.navigate(Route.BotModels) },
                         openBalance = { navController.navigate(Route.BotBalance) },
                         openAgents = { navController.navigate(BotAgentsFeedRoute) },
@@ -1951,7 +1957,20 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ModelsScreen(onBack = { navController.popBackStack() })
+                    val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
+                    val history = rememberModelTaskHistory()
+                    val from = rememberSaveable {
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read().id
+                    }
+                    ModelsScreen(
+                        initialTask = from,
+                        taskChanged = { id ->
+                            if (!requested) navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", id)
+                        },
+                        onBack = { navController.popBackStack() },
+                        openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                        settingsRequested = requested,
+                    )
                 }
                 composable<Route.BotBalance>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2241,6 +2260,12 @@ fun MainNavContent(
                         } else {
                             null
                         },
+                        openModelsSettings = if (sidecarShell) {
+                            {
+                                navController.navigate(Route.BotModels)
+                                navController.currentBackStackEntry?.savedStateHandle?.set("show_model_settings", true)
+                            }
+                        } else null,
                         openConnectedServices = if (sidecarShell) {
                             { navController.navigate(Route.ConnectedServices) }
                         } else {

@@ -77,6 +77,34 @@ class BotTerminalTest {
         }
 
     @Test
+    fun aRepeatedStartShowsOneModelAdvisoryAndNoUserMessage() {
+        val start = """{"type":"agent_start","agent":"writer","pick_warning":"Not recommended for hard bugs"}"""
+        val terminal = fold(start, start)
+        val line = terminal.entries.single() as BotTerminalEntry.Line
+        assertTrue(terminal.running)
+        assertEquals(BotLineKind.PICK_WARNING, line.kind)
+        assertEquals("Not recommended for hard bugs", line.text)
+    }
+
+    @Test
+    fun modelAdviceAndUntrustedProblemReportsKeepSeparateLines() {
+        val start = """{"type":"agent_start","agent":"writer","pick_warning":"Check the model"}"""
+        val terminal = fold(
+            start,
+            """{"type":"agent_end","leftOpen":[{"kind":"problem","title":"Missing file","untrusted":true}]}""",
+            """{"type":"agent_settled"}""",
+            start,
+        )
+        assertEquals(
+            listOf(
+                BotTerminalEntry.Line(0, BotLineKind.PICK_WARNING, "Check the model"),
+                BotTerminalEntry.Line(1, BotLineKind.UNTRUSTED_PROBLEM, "Missing file"),
+            ),
+            terminal.entries,
+        )
+    }
+
+    @Test
     fun theFixturesEventsDecode() {
         assertEquals(BotEvent.AgentStart(""), BotEvents.decode("""{"type":"agent_start"}"""))
         assertEquals(

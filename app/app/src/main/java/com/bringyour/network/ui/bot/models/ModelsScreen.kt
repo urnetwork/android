@@ -38,6 +38,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -86,6 +90,8 @@ import java.util.Locale
 
 /** What T4 lets the person do. */
 internal interface ModelsActions {
+    val picker: ModelPickerModel? get() = null
+    val plans: (() -> Unit)? get() = null
     fun retry()
     fun setMode(mode: ModelsMode)
     fun choose(name: String)
@@ -108,14 +114,48 @@ internal interface ModelsActions {
 internal fun ModelsScreen(
     onBack: () -> Unit,
     viewModel: ModelsViewModel = hiltViewModel(),
+    openPlans: (() -> Unit)? = null,
+    settingsRequested: Boolean = false,
+    initialTask: String = "",
+    taskChanged: (String) -> Unit = {},
+    program: ModelPickerProgram? = null,
+    onProgramSaved: () -> Unit = onBack,
+    onModelChosen: ((String) -> Unit)? = null,
 ) {
-    LifecycleResumeEffect(viewModel) {
+    val selectionOnly = onModelChosen != null
+    val chosen = rememberUpdatedState(onModelChosen)
+    val saved = rememberUpdatedState(onProgramSaved)
+    LifecycleResumeEffect(viewModel, program, selectionOnly) {
+        val choose: ((String) -> Unit)? = if (selectionOnly) ({ name -> chosen.value?.invoke(name) }) else null
+        viewModel.model.picker.target(program, choose) { saved.value() }
         viewModel.setVisible(true)
-        onPauseOrDispose { viewModel.setVisible(false) }
+        onPauseOrDispose {
+            viewModel.setVisible(false)
+            viewModel.model.picker.detach()
+        }
     }
     val model = viewModel.model
+    if (model.picker.ui.program != program || model.picker.ui.selectionOnly != selectionOnly) return
     val exits = viewModel.exits
-    ModelsFrame(model.ui, modelsActions(model), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
+    val settingsPending = rememberSaveable { mutableStateOf(settingsRequested) }
+    val taskPending = rememberSaveable { mutableStateOf(true) }
+    val listing = model.picker.ui.listing
+    LaunchedEffect(listing, taskPending.value) {
+        if (listing != null) {
+            if (taskPending.value) {
+                taskPending.value = false
+                ModelTask.entries.firstOrNull { it.id == initialTask }?.let { model.picker.task(it) }
+            }
+            if (model.picker.ui.personal) taskChanged(model.picker.ui.task.id)
+        }
+    }
+    LaunchedEffect(listing, settingsPending.value) {
+        if (settingsPending.value && listing != null) {
+            model.picker.settings(true)
+            settingsPending.value = false
+        }
+    }
+    ModelsFrame(model.ui, modelsActions(model, openPlans), model::choosable, onBack, exits.ui, modelExitsActions(exits), exits::choosable)
 }
 
 /** T4 in its frame, the top bar with Back over the body, drawn from state alone. */
@@ -149,7 +189,7 @@ internal fun ModelsFrame(
     }
     val settings = (ui.settings as? ModelsPart.Ready)?.value
     val catalog = (ui.catalog as? ModelsPart.Ready)?.value
-    if (exitsActions != null && settings != null && catalog != null) {
+    if (actions.picker?.ui?.personal != false && exitsActions != null && settings != null && catalog != null) {
         ModelsExitsSheetOf(exits, settings, catalog, exitsActions, exitChoosable)
     }
 }
@@ -167,7 +207,9 @@ private fun ModelsExitsSheetOf(
 }
 
 /** The screen's actions, the state machine's. */
-internal fun modelsActions(model: ModelsScreenModel): ModelsActions = object : ModelsActions {
+internal fun modelsActions(model: ModelsScreenModel, openPlans: (() -> Unit)? = null): ModelsActions = object : ModelsActions {
+    override val plans = openPlans
+    override val picker = model.picker
     override fun retry() = model.retry()
     override fun setMode(mode: ModelsMode) = model.setMode(mode)
     override fun choose(name: String) = model.choose(name)
@@ -228,6 +270,10 @@ internal fun ModelsContent(
         if (settings.unreadable) {
             Text(stringResource(id = R.string.models_unreadable), style = MaterialTheme.typography.bodySmall, color = Amber)
         }
+        if (host == null && !settings.unreadable) {
+            actions.picker?.let { ModelPickerContent(it, catalog, actions.plans) }
+        }
+        if (actions.picker?.ui?.personal == false) return@Column
         ModelsTeeOnly(settings, ui.changing, actions)
         ModelsAllow(catalog, settings, ui, actions)
         // T24: where remote calls leave, for every remote model or one provider
