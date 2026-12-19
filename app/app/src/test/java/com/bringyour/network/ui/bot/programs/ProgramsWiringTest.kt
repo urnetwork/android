@@ -103,14 +103,15 @@ class ProgramsWiringTest {
         // Shared words and local page words go through the same per-locale checks below.
         assertEquals(
             setOf(
-                "add", "add_to_favorites", "amp_add", "amp_mentor_line", "amp_parallel", "back", "bot_agent_model", "bot_agents_title",
+                "add", "add_to_favorites", "amp_add", "amp_mentor_line", "amp_parallel", "auto", "back", "bot_agent_model", "bot_agents_title",
                 "bot_deadline_datetime", "bot_deadline_default", "bot_programs_title", "bot_run_approval_title",
                 "bot_run_cost_run", "bot_run_stop",
                 "bot_run_tool_running", "bot_run_untrusted_text", "bot_runs", "bot_wait_holds_run",
-                "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "clear", "device",
-                "epoch_history", "manage_devices_last_seen", "other_device_review", "remote", "remove", "remove_from_favorites",
+                "bot_wait_waiting_on_you", "bridge_destination", "cancel", "change", "clear", "delivery_review_check",
+                "delivery_review_title", "device",
+                "epoch_history", "manage_devices_last_seen", "off", "other_device_review", "remote", "remove", "remove_from_favorites",
                 "retry", "save", "settings_approvals_details_unavailable", "settings_auto_approval_review",
-                "settings_calendar_zone", "share", "update", "vless_copy_link",
+                "settings_calendar_zone", "share", "sidecar_state_unavailable", "update", "vless_copy_link",
             ),
             used.filterNot(::ownWord).toSet(),
         )

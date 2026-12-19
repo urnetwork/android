@@ -18,6 +18,9 @@ internal class ProgramReview private constructor(
     fun matches(action: ProgramAction, programId: String?, now: Long) =
         this.action == action && this.programId == programId && now < expires
 
+    fun timing(wait: Boolean): JsonObject? =
+        if (action == ProgramAction.SCHEDULE) programTimingDraft(options, body, wait) else null
+
     fun withBinary(selected: Set<String>): JsonObject? {
         if (options.flag("history") != true) return null
         if (!body.objects("binary").mapNotNull { it.exact("id") }.containsAll(selected)) return null
@@ -101,7 +104,7 @@ internal class ProgramReview private constructor(
                     require(schedule.id("runner_sidecar_id") != null && schedule.id("runner_sidecar_id") == request.options.id("runner"))
                     require(schedule.exact("trigger") == request.options.exact("trigger") &&
                         schedule.exact("zone") == request.options.exact("zone"))
-                    require(approval.objects("agents").isNotEmpty())
+                    checkProgramTerms(request.options, body, approval, schedule)
                     approval.objects("agents").forEach {
                         require(it.exact("name") != null && it.exact("model") != null && it.exact("label") != null)
                         if (it.exact("label") == "none") {

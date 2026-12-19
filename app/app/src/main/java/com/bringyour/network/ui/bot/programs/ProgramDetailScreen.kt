@@ -215,6 +215,7 @@ private fun ProgramPageContent(
         Text(stringResource(if (edge.launches) R.string.programs_launches else R.string.programs_messages, edge.from, edge.to))
     }
     ProgramSource(row)
+    ProgramDeliverySwitch(programs, selection)
     val update = page.templateUpdate
     if (update != null && row.templateOrigin == page.row.templateOrigin && row.trusted == page.row.trusted) {
         TextButton(
@@ -257,6 +258,9 @@ private fun ProgramPageContent(
         ProgramTitle(stringResource(R.string.programs_schedule))
         Text(listOfNotNull(it.words("trigger"), it.words("zone"), it.words("runner"), it.words("state")).joinToString(" · "))
         programsScheduleWords(row, locale, zone)?.let { words -> ProgramsQuiet(words) }
+        page.monthSavingNanoUsd?.let { amount ->
+            ProgramsQuiet(stringResource(R.string.programs_local_month_saving, computeBalanceMoney(amount, locale)))
+        }
     }
     selection.shared?.let { ProgramSharedLink(it) }
     page.shares.forEach { link ->

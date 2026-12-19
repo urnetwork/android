@@ -24,7 +24,7 @@ import kotlinx.serialization.json.put
 
 internal class ProgramRunner(val id: String, val name: String)
 
-private fun money(amount: Long) = "USD " + BigDecimal.valueOf(amount, 9).stripTrailingZeros().toPlainString()
+internal fun money(amount: Long) = "USD " + BigDecimal.valueOf(amount, 9).stripTrailingZeros().toPlainString()
 
 @Composable
 internal fun ProgramImportBudget(budget: JsonObject) {
@@ -120,11 +120,13 @@ internal fun ProgramScheduleForm(page: ProgramDetail, zone: ZoneId): JsonObject?
 }
 
 @Composable
-internal fun ProgramScheduleReview(body: JsonObject): Boolean {
+internal fun ProgramScheduleReview(body: JsonObject, timing: ((Boolean) -> Unit)?): Boolean {
     val approval = body.getValue("approval") as JsonObject
     val schedule = approval.getValue("schedule") as JsonObject
     val scope = approval.getValue("scope") as JsonObject
-    val accepted = remember { mutableStateMapOf<Int, Boolean>() }
+    val accepted = remember(body) { mutableStateMapOf<Int, Boolean>() }
+    val reviewers = remember(body) { mutableStateMapOf<Int, Boolean>() }
+    ProgramTimingControl(body, schedule.flag("cheapest_by") == true, timing)
     Text(listOfNotNull(schedule.words("trigger"), schedule.words("zone")).joinToString(" · "))
     Text(listOfNotNull(schedule.words("runner_name"), schedule.id("runner_sidecar_id")).joinToString(" · "))
     Text(stringResource(R.string.programs_catch) + " · " + schedule.number("catch_up_minutes"))
@@ -134,6 +136,8 @@ internal fun ProgramScheduleReview(body: JsonObject): Boolean {
     val agents = approval.objects("agents")
     agents.forEachIndexed { index, agent ->
         ProgramAgentLine(agent)
+        val reviewer = ProgramReviewer.read(agent.getValue("reviewer") as JsonObject)
+        ProgramReviewCost(reviewer, accepted = reviewers[index] == true) { reviewers[index] = it }
         if (agent.exact("label") == "none") {
             Row {
                 Checkbox(checked = accepted[index] == true, onCheckedChange = { accepted[index] = it })
@@ -163,5 +167,9 @@ internal fun ProgramScheduleReview(body: JsonObject): Boolean {
     Text(stringResource(R.string.programs_month_budget) + " · " + money(requireNotNull(month.number("amount"))))
     ProgramsQuiet(stringResource(R.string.programs_schedule_notice))
     val reviewed = FinishScopeReview(scope)
-    return reviewed && agents.indices.all { agents[it].exact("label") != "none" || accepted[it] == true }
+    return reviewed && agents.indices.all {
+        val reviewer = agents[it].getValue("reviewer") as JsonObject
+        (agents[it].exact("label") != "none" || accepted[it] == true) &&
+            (reviewer.exact("label") != "none" || reviewers[it] == true)
+    }
 }
