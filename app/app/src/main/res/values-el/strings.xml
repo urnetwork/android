@@ -998,6 +998,9 @@
     <string name="burner_records_only">Αλλάζουν μόνο οι παρακάτω εγγραφές. Πατήστε καθεμία για τις παλιές και νέες τιμές.</string>
     <string name="burner_records_ours">Το διορθώνουμε. Δεν χρειάζεται να κάνετε τίποτα.</string>
     <string name="burner_records_policy">DMARC · προστασία από πλαστές διευθύνσεις</string>
+    <string name="burner_records_policy_allow">Να επιτραπεί η ασθενής λειτουργία για αυτόν τον υπολογιστή</string>
+    <string name="burner_records_policy_allowed">Η ασθενής λειτουργία εγκρίθηκε για αυτόν τον υπολογιστή</string>
+    <string name="burner_records_policy_disclosure">Η ασθενής λειτουργία παραπέμπει αυτό το όνομα υπολογιστή στη ζώνη του URnetwork μέσω CNAME. Η αναζήτηση CAA ακολουθεί το CNAME, οπότε το URnetwork θα μπορούσε να δημοσιεύσει εκεί μια εγγραφή CAA που επιτρέπει τον δικό του λογαριασμό σε αρχή πιστοποίησης και να λάβει πιστοποιητικά για αυτό το όνομα.</string>
     <string name="burner_records_policy_note">Εγκρίνετε κάθε αλλαγή. Διατηρούμε την πολιτική σας και προσθέτουμε adkim=s όπου χρειάζεται.</string>
     <string name="burner_records_provider">Ρύθμιση με %1$s</string>
     <string name="burner_records_ready">Οι εγγραφές αλληλογραφίας έχουν ρυθμιστεί</string>

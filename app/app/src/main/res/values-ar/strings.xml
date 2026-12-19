@@ -998,6 +998,9 @@
     <string name="burner_records_only">ستتغير السجلات أدناه فقط. اضغط على كل منها لعرض القيم القديمة والجديدة.</string>
     <string name="burner_records_ours">نعالج المشكلة. ليس عليك فعل شيء.</string>
     <string name="burner_records_policy">DMARC · يحمي من انتحال العناوين</string>
+    <string name="burner_records_policy_allow">السماح بالوضع الضعيف لهذا المضيف</string>
+    <string name="burner_records_policy_allowed">تمت الموافقة على الوضع الضعيف لهذا المضيف</string>
+    <string name="burner_records_policy_disclosure">يوجّه الوضع الضعيف هذا المضيف إلى نطاق URnetwork عبر سجل CNAME. يتبع البحث عن CAA سجل CNAME، لذا يمكن أن تنشر URnetwork هناك سجل CAA يسمح بحسابها لدى جهة إصدار الشهادات وتحصل على شهادات لهذا المضيف.</string>
     <string name="burner_records_policy_note">وافق على كل تغيير. نحافظ على سياستك ونضيف adkim=s عند الحاجة.</string>
     <string name="burner_records_provider">الإعداد مع %1$s</string>
     <string name="burner_records_ready">تم إعداد سجلات البريد</string>

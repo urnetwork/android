@@ -998,6 +998,9 @@
     <string name="burner_records_only">Seuls ces enregistrements changeront. Touchez chacun pour voir les anciennes et nouvelles valeurs.</string>
     <string name="burner_records_ours">Nous réglons le problème. Vous n’avez rien à faire.</string>
     <string name="burner_records_policy">DMARC · protège contre l’usurpation d’adresse</string>
+    <string name="burner_records_policy_allow">Autoriser le mode faible pour cet hôte</string>
+    <string name="burner_records_policy_allowed">Mode faible approuvé pour cet hôte</string>
+    <string name="burner_records_policy_disclosure">Le mode faible fait pointer cet hôte vers la zone d’URnetwork via un CNAME. La recherche CAA suit le CNAME. URnetwork pourrait donc y publier un enregistrement CAA autorisant son propre compte auprès d’une autorité de certification et obtenir des certificats pour cet hôte.</string>
     <string name="burner_records_policy_note">Approuvez chaque modification. Nous conservons votre politique et ajoutons adkim=s si nécessaire.</string>
     <string name="burner_records_provider">Configurer avec %1$s</string>
     <string name="burner_records_ready">Vos enregistrements de messagerie sont configurés</string>

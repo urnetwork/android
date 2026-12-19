@@ -998,6 +998,9 @@
     <string name="burner_records_only">Yalnızca aşağıdaki kayıtlar değişir. Eski ve yeni değerleri görmek için dokunun.</string>
     <string name="burner_records_ours">Sorunu düzeltiyoruz. Bir şey yapmanız gerekmiyor.</string>
     <string name="burner_records_policy">DMARC · sahte adreslere karşı korur</string>
+    <string name="burner_records_policy_allow">Bu ana makine için zayıf moda izin ver</string>
+    <string name="burner_records_policy_allowed">Bu ana makine için zayıf mod onaylandı</string>
+    <string name="burner_records_policy_disclosure">Zayıf mod, bu ana makineyi CNAME üzerinden URnetwork bölgesine yönlendirir. CAA sorgusu CNAME kaydını takip eder. Bu nedenle URnetwork, sertifika yetkilisindeki kendi hesabına izin veren bir CAA kaydını orada yayımlayabilir ve bu ana makine için sertifika alabilir.</string>
     <string name="burner_records_policy_note">Her değişikliği onaylayın. İlkeniz korunur ve gerekirse adkim=s eklenir.</string>
     <string name="burner_records_provider">%1$s ile ayarla</string>
     <string name="burner_records_ready">Posta kayıtlarınız ayarlandı</string>

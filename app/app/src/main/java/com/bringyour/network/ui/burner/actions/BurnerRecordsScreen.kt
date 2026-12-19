@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
@@ -156,7 +157,7 @@ private fun RecordsDialog(
 ) {
     val source = remember(visit) { BurnerRecords(visit) }
     val scope = rememberCoroutineScope()
-    var snapshot by remember(visit) { mutableStateOf<MailDnsSnapshot?>(null) }
+    var publication by remember(visit) { mutableStateOf(MailRecordRead(null)) }
     val start = domain?.let { RecordPage.Zone(it) } ?: RecordPage.List
     var screen by remember(visit, domain) { mutableStateOf<RecordPage>(start) }
     var busy by remember(visit) { mutableStateOf(false) }
@@ -164,6 +165,12 @@ private fun RecordsDialog(
     var status by remember(visit) { mutableStateOf<String?>(null) }
     var failed by remember(visit) { mutableStateOf(false) }
     var poll by remember(visit) { mutableStateOf(false) }
+
+    var foreground by remember(visit) { mutableStateOf<Any?>(null) }
+    LifecycleResumeEffect(visit) {
+        foreground = Any()
+        onPauseOrDispose { foreground = null }
+    }
 
     fun submit(action: suspend () -> Boolean) {
         if (busy || !visit.current()) return
@@ -179,13 +186,13 @@ private fun RecordsDialog(
     fun open() = submit {
         admin = source.admin()
         if (domain == null) status = source.state()
-        snapshot = source.read(refresh = true)
-        snapshot != null || domain == null && status == "off"
+        publication = MailRecordRead(source.read(refresh = true))
+        publication.snapshot != null || domain == null && status == "off"
     }
 
     fun check() = submit {
         val answer = source.check() ?: return@submit false
-        snapshot = answer
+        publication = MailRecordRead(answer)
         poll = true
         true
     }
@@ -205,14 +212,14 @@ private fun RecordsDialog(
 
     fun approve(review: MailDnsSnapshot, row: MailDnsRow?) = submit {
         val changed = if (row == null) source.apply(review) else source.replace(review, row)
-        snapshot = changed ?: return@submit false
+        publication = MailRecordRead(changed ?: return@submit false)
         navigate(start)
         poll = true
         true
     }
 
-    fun change(zone: MailDnsZone, action: MailDomainAction) = submit {
-        val answer = source.change(zone, action) ?: return@submit false
+    fun change(zone: MailDnsZone, action: MailDomainAction, policy: MailPolicyCheck?) = submit {
+        val answer = source.change(zone, action, policy) ?: return@submit false
         navigate(RecordPage.Copy(answer, action))
         true
     }
@@ -225,12 +232,17 @@ private fun RecordsDialog(
             if (!poll || !visit.current()) return@LaunchedEffect
             val latest = source.read()
             if (!poll || !visit.current()) return@LaunchedEffect
-            if (latest != null) snapshot = latest
+            if (latest != null) publication = MailRecordRead(latest)
         }
         poll = false
     }
 
-    MailActionPanel(R.string.burner_records_title, close) {
+    fun dismiss() {
+        foreground = null
+        close()
+    }
+
+    MailActionPanel(R.string.burner_records_title, ::dismiss) {
         val current = screen
         if (current != start) {
             TextButton(enabled = !busy, onClick = {
@@ -250,7 +262,28 @@ private fun RecordsDialog(
             }
             else -> key(current) {
                 if (poll) Text(stringResource(R.string.burner_records_checking))
-                val zones = snapshot?.domains.orEmpty().filter { domain == null || it.custom && it.domain == domain }
+                val read = publication
+                val zones = read.snapshot?.domains.orEmpty().filter { domain == null || it.custom && it.domain == domain }
+                val activeDomain = when (current) {
+                    is RecordPage.Zone -> current.name
+                    is RecordPage.Copy -> current.answer.domain.takeIf { current.action.delegates }
+                    else -> null
+                }
+                val zone = zones.singleOrNull { it.domain == activeDomain }
+                val session = foreground
+                val policy = remember(source, current, read, session, admin) {
+                    if (session != null && admin && zone != null && zone.custom && zone.departed == 0L &&
+                        zone.prompt != "ask_admin"
+                    ) source.policy(zone) {
+                        foreground === session && screen === current && publication === read && admin
+                    } else null
+                }
+                var review by remember(policy) { mutableStateOf<MailPolicyCheck.View?>(null) }
+                var loading by remember(policy) { mutableStateOf(policy != null) }
+                LaunchedEffect(policy) {
+                    review = policy?.preview()
+                    loading = false
+                }
                 when (current) {
                     RecordPage.List -> ZoneList(
                         zones, status, admin, indexer, ::check,
@@ -259,18 +292,29 @@ private fun RecordsDialog(
                                 if (source.state() != "off" || !source.admin()) return@submit false
                                 status = source.enable()
                                 if (status != "on") return@submit false
-                                snapshot = source.read(refresh = true)
+                                publication = MailRecordRead(source.read(refresh = true))
                                 true
                             }
                         },
                         select = { navigate(RecordPage.Zone(it.domain)) },
                     )
                     is RecordPage.Zone -> {
-                        val zone = zones.singleOrNull { it.domain == current.name }
                         if (zone == null) {
                             Text(stringResource(R.string.burner_unavailable))
                         } else {
-                            ZoneDetails(zone, admin, ::check, ::preview) { change(zone, it) }
+                            ZoneDetails(
+                                zone, admin, ::check, ::preview, review, loading,
+                                retry = ::open,
+                                accept = { shown ->
+                                    submit {
+                                        if (policy?.accept(shown) != true) return@submit false
+                                        foreground = Any()
+                                        true
+                                    }
+                                },
+                                cancel = ::dismiss,
+                                change = { change(zone, it, policy) },
+                            )
                         }
                     }
                     is RecordPage.Preview -> FixPreview(current.offered) { approve(current.offered, it) }
@@ -279,6 +323,8 @@ private fun RecordsDialog(
                         current.action,
                         zones.singleOrNull { it.domain == current.answer.domain },
                         ::check,
+                        allowed = !current.action.delegates || review?.ready == true && policy?.permits(current.answer) == true,
+                        loading = loading,
                     )
                 }
             }
@@ -358,6 +404,11 @@ private fun ZoneDetails(
     admin: Boolean,
     check: () -> Unit,
     preview: () -> Unit,
+    review: MailPolicyCheck.View?,
+    loading: Boolean,
+    retry: () -> Unit,
+    accept: (MailPolicyCheck.View) -> Unit,
+    cancel: () -> Unit,
     change: (MailDomainAction) -> Unit,
 ) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -370,12 +421,25 @@ private fun ZoneDetails(
         }
         if (zone.custom && zone.departed == 0L) {
             if (admin && zone.prompt != "ask_admin") {
-                item { DomainOptions(zone, change) }
+                item {
+                    when {
+                        loading -> CircularProgressIndicator()
+                        review == null -> {
+                            Text(stringResource(R.string.burner_unavailable))
+                            TextButton(onClick = retry) { Text(stringResource(R.string.retry)) }
+                        }
+                        review.state != "strict" -> PolicyHost(review, accept, cancel)
+                    }
+                }
+                item { DomainOptions(zone, review?.ready == true, change) }
             } else {
                 item { Text(stringResource(R.string.burner_records_admin)) }
             }
         }
-        items(zone.rows) { row -> RecordRow(row, zone.custom && admin, zone.departed > 0) }
+        items(zone.rows) { row ->
+            val copy = zone.custom && admin && zone.canCopy(row, review)
+            RecordRow(row, copy, zone.departed > 0)
+        }
         if (zone.departed == 0L) {
             item { TextButton(onClick = check) { Text(stringResource(R.string.burner_records_check)) } }
             if (zone.history.isNotEmpty()) {
@@ -391,11 +455,31 @@ private fun ZoneDetails(
 }
 
 @Composable
-private fun DomainOptions(zone: MailDnsZone, change: (MailDomainAction) -> Unit) {
+private fun PolicyHost(review: MailPolicyCheck.View, accept: (MailPolicyCheck.View) -> Unit, cancel: () -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.burner_records_secure), style = MaterialTheme.typography.titleMedium)
+            Text(
+                review.host + " → " + review.owner,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+            )
+            if (review.ready) {
+                Text(stringResource(R.string.burner_records_policy_allowed))
+            } else {
+                Text(stringResource(R.string.burner_records_policy_disclosure))
+                Button(onClick = { accept(review) }) { Text(stringResource(R.string.burner_records_policy_allow)) }
+                TextButton(onClick = cancel) { Text(stringResource(R.string.cancel)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DomainOptions(zone: MailDnsZone, canDelegate: Boolean, change: (MailDomainAction) -> Unit) {
     var manage by remember(zone) { mutableStateOf(false) }
     var includeDelivery by remember(zone) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (zone.needsDelegation) {
+        if (zone.needsDelegation && canDelegate) {
             Text(stringResource(R.string.burner_consent_setup, zone.domain))
             Text(stringResource(R.string.burner_records_delegate))
             if (zone.canIncludeMx) {
@@ -553,6 +637,8 @@ private fun CopyRecords(
     action: MailDomainAction,
     zone: MailDnsZone?,
     check: () -> Unit,
+    allowed: Boolean,
+    loading: Boolean,
 ) {
     val browser = LocalUriHandler.current
     var failed by remember(change) { mutableStateOf(false) }
@@ -563,6 +649,10 @@ private fun CopyRecords(
             check()
         }
         onPauseOrDispose { }
+    }
+    if (!allowed) {
+        if (loading) CircularProgressIndicator() else Text(stringResource(R.string.burner_unavailable))
+        return
     }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(change.domain, style = MaterialTheme.typography.titleMedium) }

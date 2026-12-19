@@ -998,6 +998,9 @@
     <string name="burner_records_only">Změní se jen tyto záznamy. Klepnutím zobrazíte původní a nové hodnoty.</string>
     <string name="burner_records_ours">Problém řešíme. Nemusíte nic dělat.</string>
     <string name="burner_records_policy">DMARC · chrání před podvrženými adresami</string>
+    <string name="burner_records_policy_allow">Povolit slabý režim pro tohoto hostitele</string>
+    <string name="burner_records_policy_allowed">Slabý režim byl pro tohoto hostitele schválen</string>
+    <string name="burner_records_policy_disclosure">Slabý režim nasměruje tohoto hostitele pomocí CNAME do zóny URnetwork. Vyhledávání CAA sleduje CNAME, takže URnetwork by tam mohla zveřejnit záznam CAA povolující její vlastní účet u certifikační autority a získat certifikáty pro tohoto hostitele.</string>
     <string name="burner_records_policy_note">Schvalujte každou změnu. Zásady zachováme a podle potřeby přidáme adkim=s.</string>
     <string name="burner_records_provider">Nastavit s %1$s</string>
     <string name="burner_records_ready">Poštovní záznamy jsou nastavené</string>

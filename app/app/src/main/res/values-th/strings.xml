@@ -998,6 +998,9 @@
     <string name="burner_records_only">เฉพาะระเบียนด้านล่างจะเปลี่ยน แตะแต่ละรายการเพื่อดูค่าเดิมและค่าใหม่</string>
     <string name="burner_records_ours">เรากำลังแก้ไข คุณไม่ต้องทำอะไร</string>
     <string name="burner_records_policy">DMARC · ป้องกันการปลอมแปลงที่อยู่</string>
+    <string name="burner_records_policy_allow">อนุญาตโหมดอ่อนสำหรับโฮสต์นี้</string>
+    <string name="burner_records_policy_allowed">อนุมัติโหมดอ่อนสำหรับโฮสต์นี้แล้ว</string>
+    <string name="burner_records_policy_disclosure">โหมดอ่อนจะชี้โฮสต์นี้ไปยังโซนของ URnetwork ผ่าน CNAME การค้นหา CAA จะตาม CNAME ไป ดังนั้น URnetwork จึงอาจเผยแพร่ระเบียน CAA ที่อนุญาตบัญชีของตนเองกับผู้ออกใบรับรองในโซนนั้น และรับใบรับรองสำหรับโฮสต์นี้ได้</string>
     <string name="burner_records_policy_note">อนุมัติการเปลี่ยนแปลงทีละรายการ เราจะคงนโยบายเดิมและเพิ่ม adkim=s เมื่อจำเป็น</string>
     <string name="burner_records_provider">ตั้งค่าผ่าน %1$s</string>
     <string name="burner_records_ready">ตั้งค่าระเบียนอีเมลแล้ว</string>

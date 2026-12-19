@@ -998,6 +998,9 @@
     <string name="burner_records_only">Rekodi hizi pekee zitabadilika. Gusa kila moja uone thamani ya zamani na mpya.</string>
     <string name="burner_records_ours">Tunarekebisha hili. Huhitaji kufanya lolote.</string>
     <string name="burner_records_policy">DMARC · hulinda dhidi ya anwani bandia</string>
+    <string name="burner_records_policy_allow">Ruhusu hali dhaifu kwa seva pangishi hii</string>
+    <string name="burner_records_policy_allowed">Hali dhaifu imeidhinishwa kwa seva pangishi hii</string>
+    <string name="burner_records_policy_disclosure">Hali dhaifu huelekeza seva pangishi hii kwenye eneo la URnetwork kupitia CNAME. Utafutaji wa CAA hufuata CNAME, hivyo URnetwork inaweza kuchapisha rekodi ya CAA hapo inayoruhusu akaunti yake yenyewe katika mamlaka ya vyeti na kupata vyeti vya seva pangishi hii.</string>
     <string name="burner_records_policy_note">Idhinisha kila badiliko. Tunahifadhi sera yako na kuongeza adkim=s ikihitajika.</string>
     <string name="burner_records_provider">Sanidi kwa %1$s</string>
     <string name="burner_records_ready">Rekodi zako za barua zimesanidiwa</string>

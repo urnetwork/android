@@ -998,6 +998,9 @@
     <string name="burner_records_only">Nur die folgenden Einträge ändern sich. Tippe auf einen Eintrag, um den alten und neuen Wert zu sehen.</string>
     <string name="burner_records_ours">Wir beheben das Problem. Du musst nichts tun.</string>
     <string name="burner_records_policy">DMARC · schützt vor gefälschten Adressen</string>
+    <string name="burner_records_policy_allow">Schwachen Modus für diesen Host erlauben</string>
+    <string name="burner_records_policy_allowed">Schwacher Modus für diesen Host genehmigt</string>
+    <string name="burner_records_policy_disclosure">Im schwachen Modus verweist dieser Host per CNAME auf die Zone von URnetwork. Die CAA-Abfrage folgt dem CNAME. Daher könnte URnetwork dort einen CAA-Eintrag veröffentlichen, der das eigene Konto bei einer Zertifizierungsstelle zulässt, und Zertifikate für diesen Host erhalten.</string>
     <string name="burner_records_policy_note">Bestätige jede Änderung. Wir behalten deine Richtlinie bei und ergänzen bei Bedarf adkim=s.</string>
     <string name="burner_records_provider">Mit %1$s einrichten</string>
     <string name="burner_records_ready">Deine E-Mail-Einträge sind eingerichtet</string>

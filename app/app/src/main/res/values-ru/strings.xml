@@ -998,6 +998,9 @@
     <string name="burner_records_only">Изменятся только эти записи. Нажмите на каждую для просмотра старого и нового значения.</string>
     <string name="burner_records_ours">Мы исправляем проблему. Вам ничего не нужно делать.</string>
     <string name="burner_records_policy">DMARC · защита от подделки адресов</string>
+    <string name="burner_records_policy_allow">Разрешить слабый режим для этого хоста</string>
+    <string name="burner_records_policy_allowed">Слабый режим для этого хоста одобрен</string>
+    <string name="burner_records_policy_disclosure">В слабом режиме этот хост указывает на зону URnetwork через CNAME. Поиск CAA следует за CNAME, поэтому URnetwork может опубликовать там запись CAA, разрешающую использовать собственную учётную запись в центре сертификации, и получить сертификаты для этого хоста.</string>
     <string name="burner_records_policy_note">Одобряйте каждое изменение. Мы сохраним политику и при необходимости добавим adkim=s.</string>
     <string name="burner_records_provider">Настроить через %1$s</string>
     <string name="burner_records_ready">Почтовые записи настроены</string>

@@ -998,6 +998,9 @@
     <string name="burner_records_only">아래 레코드만 변경됩니다. 각각 탭해 이전 값과 새 값을 확인하세요.</string>
     <string name="burner_records_ours">문제를 해결 중입니다. 조치할 필요가 없습니다.</string>
     <string name="burner_records_policy">DMARC · 주소 위조 방지</string>
+    <string name="burner_records_policy_allow">이 호스트에 약한 모드 허용</string>
+    <string name="burner_records_policy_allowed">이 호스트에 약한 모드가 승인됨</string>
+    <string name="burner_records_policy_disclosure">약한 모드는 CNAME을 통해 이 호스트가 URnetwork 영역을 가리키도록 합니다. CAA 조회는 CNAME을 따라가므로 URnetwork는 해당 영역에 인증 기관의 자사 계정을 허용하는 CAA 레코드를 게시하고 이 호스트의 인증서를 받을 수 있습니다.</string>
     <string name="burner_records_policy_note">변경할 때마다 승인하세요. 기존 정책을 유지하고 필요할 때 adkim=s를 추가합니다.</string>
     <string name="burner_records_provider">%1$s에서 설정</string>
     <string name="burner_records_ready">메일 레코드가 설정되었습니다</string>

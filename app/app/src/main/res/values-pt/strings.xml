@@ -998,6 +998,9 @@
     <string name="burner_records_only">Só estes registos vão mudar. Toque em cada um para ver o valor antigo e o novo.</string>
     <string name="burner_records_ours">Estamos a corrigir o problema. Não precisa de fazer nada.</string>
     <string name="burner_records_policy">DMARC · protege contra a falsificação de endereços</string>
+    <string name="burner_records_policy_allow">Permitir o modo fraco para este anfitrião</string>
+    <string name="burner_records_policy_allowed">Modo fraco aprovado para este anfitrião</string>
+    <string name="burner_records_policy_disclosure">No modo fraco, este anfitrião aponta para a zona da URnetwork através de um CNAME. A pesquisa CAA segue o CNAME, pelo que a URnetwork poderá publicar nessa zona um registo CAA que autorize a sua própria conta numa autoridade de certificação e obter certificados para este anfitrião.</string>
     <string name="burner_records_policy_note">Aprove cada alteração. Mantemos a política e adicionamos adkim=s se necessário.</string>
     <string name="burner_records_provider">Configurar com %1$s</string>
     <string name="burner_records_ready">Os registos de correio estão configurados</string>

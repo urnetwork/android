@@ -998,6 +998,9 @@
     <string name="burner_records_only">以下のレコードのみ変更します。タップすると変更前後の値を確認できます。</string>
     <string name="burner_records_ours">修正中です。操作は不要です。</string>
     <string name="burner_records_policy">DMARC · アドレスのなりすましを防ぐ</string>
+    <string name="burner_records_policy_allow">このホストの弱いモードを許可</string>
+    <string name="burner_records_policy_allowed">このホストの弱いモードを承認済み</string>
+    <string name="burner_records_policy_disclosure">弱いモードでは、CNAME でこのホストを URnetwork のゾーンに向けます。CAA の検索は CNAME をたどるため、URnetwork はそのゾーンで認証局の自社アカウントを許可する CAA レコードを公開し、このホストの証明書を取得できるようになります。</string>
     <string name="burner_records_policy_note">変更ごとに承認します。ポリシーは保持し、必要に応じて adkim=s を追加します。</string>
     <string name="burner_records_provider">%1$s で設定</string>
     <string name="burner_records_ready">メールレコードは設定済みです</string>

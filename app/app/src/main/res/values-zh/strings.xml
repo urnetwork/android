@@ -998,6 +998,9 @@
     <string name="burner_records_only">只会更改以下记录。点按各项可查看更改前后的值。</string>
     <string name="burner_records_ours">我们正在修复。你无需操作。</string>
     <string name="burner_records_policy">DMARC · 防止地址伪造</string>
+    <string name="burner_records_policy_allow">允许此主机使用弱模式</string>
+    <string name="burner_records_policy_allowed">已批准此主机使用弱模式</string>
+    <string name="burner_records_policy_disclosure">弱模式通过 CNAME 将此主机指向 URnetwork 的区域。CAA 查询会沿用 CNAME，因此 URnetwork 可以在那里发布一条 CAA 记录，授权其自己在证书颁发机构的账户，并获取此主机的证书。</string>
     <string name="burner_records_policy_note">逐项批准更改。我们会保留你的策略，并在需要时添加 adkim=s。</string>
     <string name="burner_records_provider">通过 %1$s 设置</string>
     <string name="burner_records_ready">邮件记录已设置</string>

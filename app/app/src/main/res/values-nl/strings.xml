@@ -998,6 +998,9 @@
     <string name="burner_records_only">Alleen deze records veranderen. Tik erop om de oude en nieuwe waarden te zien.</string>
     <string name="burner_records_ours">We lossen dit op. Je hoeft niets te doen.</string>
     <string name="burner_records_policy">DMARC · beschermt tegen vervalste adressen</string>
+    <string name="burner_records_policy_allow">Zwakke modus toestaan voor deze host</string>
+    <string name="burner_records_policy_allowed">Zwakke modus goedgekeurd voor deze host</string>
+    <string name="burner_records_policy_disclosure">In de zwakke modus verwijst deze host via een CNAME naar de zone van URnetwork. Bij het opzoeken van CAA wordt de CNAME gevolgd. URnetwork kan daar dus een CAA-record publiceren dat het eigen account bij een certificeringsinstantie toestaat en zo certificaten voor deze host verkrijgen.</string>
     <string name="burner_records_policy_note">Keur elke wijziging goed. We behouden je beleid en voegen zo nodig adkim=s toe.</string>
     <string name="burner_records_provider">Instellen met %1$s</string>
     <string name="burner_records_ready">Je e-mailrecords zijn ingesteld</string>
