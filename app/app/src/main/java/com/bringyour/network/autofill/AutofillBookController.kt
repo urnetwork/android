@@ -3,20 +3,13 @@ package com.bringyour.network.autofill
 import com.bringyour.network.sidecar.SidecarAnswers
 import com.bringyour.network.ui.burner.BurnerCode
 import com.bringyour.network.ui.burner.BurnerFailure
-import com.bringyour.network.ui.burner.BurnerJson
 import com.bringyour.network.ui.burner.BurnerRead
 
-/**
- * The sdk's Book calls a fill makes, as JSON text: SidecarMailBook's State,
- * Entry and Codes, which block while they read the sealed store. The app's is
- * the sdk's book; a test's answers the sdk's own fixtures.
- */
+/** Only bounded, site-scoped Book calls are available to the fill controller. */
 internal interface AutofillBook {
-    fun state(): String
+    fun fillLogins(requestJson: String): String
 
-    fun entry(entryId: String): String
-
-    fun codes(sinceMillis: Long): String
+    fun fillCredential(requestJson: String): String
 }
 
 /**
@@ -37,15 +30,23 @@ internal class AutofillBookController(
 ) : AutofillFillController {
     override fun watchComponents(changed: () -> Unit) = watch(changed)
 
-    override fun logins(answer: (BurnerRead<List<AutofillLogin>>) -> Unit) =
-        read(answer) { AutofillJson.logins(it.state()) }
+    override fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit) =
+        read(answer) { book ->
+            val request = AutofillJson.query(target, limit)
+            AutofillJson.logins(book.fillLogins(request), target, limit)
+        }
 
-    override fun secret(entryId: String, answer: (BurnerRead<AutofillSecret>) -> Unit) =
-        read(answer) { AutofillJson.secret(it.entry(entryId), entryId) }
+    override fun secret(entryId: String, site: AutofillSite, answer: (BurnerRead<AutofillSecret>) -> Unit) =
+        read(answer) { book ->
+            val request = AutofillJson.selection(entryId, site, code = false)
+            AutofillJson.secret(book.fillCredential(request), entryId, site)
+        }
 
-    // every code the core keeps: the login's own is the one it makes now
-    override fun codes(answer: (BurnerRead<List<BurnerCode>>) -> Unit) =
-        read(answer) { BurnerJson.codes(it.codes(0)) }
+    override fun codes(entryId: String, site: AutofillSite, answer: (BurnerRead<List<BurnerCode>>) -> Unit) =
+        read(answer) { book ->
+            val request = AutofillJson.selection(entryId, site, code = true)
+            AutofillJson.code(book.fillCredential(request), entryId, site)
+        }
 
     override fun close() = onClose()
 

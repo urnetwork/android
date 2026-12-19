@@ -14,8 +14,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.LaunchedEffect
 import com.bringyour.network.R
+import com.bringyour.network.credential.showProvider
+import com.bringyour.network.sidecar.SdkSidecarHost
+import com.bringyour.network.sidecar.SidecarFillActivity
 import com.bringyour.network.ui.theme.URNetworkTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
  * The authentication of BurnerAutofillService's Fill with Burner: Android
@@ -24,17 +28,22 @@ import dagger.hilt.android.AndroidEntryPoint
  * service did, fills [AutofillFillModel]'s values into this form's fields
  * alone, and returns them as the dataset Android fills; anything else
  * returns nothing. For a native app the values come only once the picked
- * login's site has named the app (QD-1828). While it shows the app is open,
- * so the app's Sidecar runs, and it closes as the activity ends (owner
- * decision 197, QD-1705).
+ * login's site has named the app (QD-1828). The fill alone holds a cold
+ * Sidecar open when no app session is running (QD-1705).
  */
 @AndroidEntryPoint
-class BurnerAutofillActivity : ComponentActivity() {
+class BurnerAutofillActivity : ComponentActivity(), SidecarFillActivity {
+    @Inject lateinit var host: SdkSidecarHost
     private val viewModel: AutofillFillViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED)
+        val generation = runCatching { intent.getStringExtra(EXTRA_BURNER_FILL_GENERATION) }.getOrNull()
+        if (generation == null || host.fillSignIn()?.acceptsFill(generation) != true) {
+            finish()
+            return
+        }
         val settings = autofillAppSettings(this)
         val structure = assistStructureOf(intent)
         if (structure == null) {
@@ -57,7 +66,23 @@ class BurnerAutofillActivity : ComponentActivity() {
             return
         }
         val form = parse.form
-        viewModel.start(target, form.roles, settings)
+        if (form.signUp) {
+            if (savedInstanceState != null) {
+                finish()
+                return
+            }
+            showProvider(
+                host = host,
+                generation = generation,
+                settings = settings,
+                browserSite = (target as? AutofillSiteCheck.Verified)?.site?.host,
+                requester = (target as? AutofillSiteCheck.App)?.requester,
+                passkey = null,
+                onPassword = { fill -> deliver(form, fill) },
+            )
+            return
+        }
+        viewModel.start(target, form.roles, settings, generation)
         val model = viewModel.model
         if (model == null) {
             finish()
@@ -69,7 +94,7 @@ class BurnerAutofillActivity : ComponentActivity() {
                 LaunchedEffect(ui) {
                     when (ui) {
                         is AutofillFillUi.Filled -> {
-                            deliver(form, ui.fill)
+                            if (viewModel.canDeliver(ui)) deliver(form, ui.fill)
                             model.delivered()
                             finish()
                         }

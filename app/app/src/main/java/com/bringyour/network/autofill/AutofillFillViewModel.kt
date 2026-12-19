@@ -2,8 +2,8 @@ package com.bringyour.network.autofill
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bringyour.network.sidecar.SidecarHost
-import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SdkSidecarHost
+import com.bringyour.network.sidecar.SidecarFillWindow
 import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.ui.burner.burnerSchedule
@@ -17,24 +17,24 @@ import java.util.concurrent.Executors
 import javax.inject.Inject
 
 /**
- * The fill's view model: [AutofillFillModel] over the app's open Sidecar
- * (SidecarSdkAccess), whose book it reads on a thread of its own, and a
+ * [AutofillFillModel] over one fill window, reading its book on a
+ * thread of its own and a
  * native app's Digital Asset Links, fetched on another so a slow site holds
  * up no read. It starts once the activity has checked the request
  * ([start]); until then nothing is read or fetched.
  */
 @HiltViewModel
 class AutofillFillViewModel @Inject constructor(
-    private val host: SidecarHost,
-    private val access: SidecarSdkAccess,
+    private val host: SdkSidecarHost,
 ) : ViewModel() {
+    private var request: SidecarFillWindow? = null
     private val worker = Executors.newSingleThreadExecutor { Thread(it, "burner-autofill") }
     private val fetcher = Executors.newSingleThreadExecutor { Thread(it, "burner-autofill-links") }
     internal var model: AutofillFillModel<Sidecar>? = null
         private set
 
     /** Fills [roles] for [target] under [settings]. Once; a second call keeps the first fill. */
-    internal fun start(target: AutofillTarget, roles: Set<AutofillRole>, settings: AutofillSettings) {
+    internal fun start(target: AutofillTarget, roles: Set<AutofillRole>, settings: AutofillSettings, generation: String) {
         if (model != null) {
             return
         }
@@ -47,14 +47,33 @@ class AutofillFillViewModel @Inject constructor(
             schedule = burnerSchedule(viewModelScope),
             nowMillis = System::currentTimeMillis,
             settings = settings,
+            release = { request?.close() },
         )
         model = started
         started.start()
+        val window = host.beginFill(settings.fillWindowMillis, generation)
+        if (window == null) {
+            started.cancel()
+            return
+        }
+        request = window
         viewModelScope.launch { host.state.collect { started.setHost(it) } }
-        viewModelScope.launch { access.sidecar.collect { started.setSidecar(it) } }
+        viewModelScope.launch {
+            window.state.collect { state ->
+                when (state) {
+                    SidecarFillWindow.State.Waiting -> Unit
+                    SidecarFillWindow.State.Ended -> started.cancel()
+                    is SidecarFillWindow.State.Ready -> started.setSidecar(state.sidecar, state.cold)
+                }
+            }
+        }
     }
 
+    internal fun canDeliver(answer: AutofillFillUi.Filled): Boolean =
+        model?.ui === answer && request?.isCurrent() == true
+
     override fun onCleared() {
+        request?.close()
         model?.close()
         worker.shutdown()
         // a fetch under way ends within its settings' time; its answer is dropped
@@ -79,9 +98,7 @@ private fun sdkAutofillController(sidecar: Sidecar, worker: ExecutorService): Au
 
 /** The sdk's book, whose calls throw an sdk error as an exception. */
 private class SdkAutofillBook(private val book: SidecarMailBook) : AutofillBook {
-    override fun state(): String = book.state()
+    override fun fillLogins(requestJson: String): String = book.fillLogins(requestJson)
 
-    override fun entry(entryId: String): String = book.entry(entryId)
-
-    override fun codes(sinceMillis: Long): String = book.codes(sinceMillis)
+    override fun fillCredential(requestJson: String): String = book.fillCredential(requestJson)
 }

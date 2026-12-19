@@ -87,7 +87,7 @@ fun checkAutofillSite(
         is AutofillParse.Refused -> return AutofillSiteCheck.Refused(AutofillRefusal.TOO_LARGE)
         is AutofillParse.Form -> parse.form
     }
-    if (form.asksNewPassword) {
+    if (form.asksNewPassword && !form.signUp) {
         return AutofillSiteCheck.Refused(AutofillRefusal.ASKS_NEW_PASSWORD)
     }
     if (form.fields.isEmpty()) {

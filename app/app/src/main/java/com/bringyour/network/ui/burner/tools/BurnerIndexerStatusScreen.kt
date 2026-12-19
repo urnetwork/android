@@ -70,6 +70,10 @@ internal fun BurnerIndexerStatusScreen(
 
     val current = status
     if (current == BurnerIndexerStatus.Setup) {
+        if (burnerStoreAction() != null) {
+            StoreSetupScreen(onBack = onBack)
+            return
+        }
         BurnerComingScreen(route = BurnerRoute.Indexer, onBack = onBack) {
             if (onOwnCloud != null) {
                 Spacer(modifier = Modifier.height(24.dp))

@@ -3,8 +3,10 @@ package com.bringyour.network.autofill
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Looper
 import android.util.Log
+import com.bringyour.network.credential.BurnerCredentialService
 import com.bringyour.network.sidecar.SidecarAppGate
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +42,13 @@ class AutofillServiceSwitch @Inject constructor(
     }
 
     private fun setEnabled(enabled: Boolean) {
-        val component = ComponentName(context, BurnerAutofillService::class.java)
+        setComponent(ComponentName(context, BurnerAutofillService::class.java), enabled)
+        if (Build.VERSION.SDK_INT >= 34) {
+            setComponent(ComponentName(context, BurnerCredentialService::class.java), enabled)
+        }
+    }
+
+    private fun setComponent(component: ComponentName, enabled: Boolean) {
         val state = if (enabled) {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED
         } else {

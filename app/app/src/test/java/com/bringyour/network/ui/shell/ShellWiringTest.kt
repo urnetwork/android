@@ -129,7 +129,7 @@ class ShellWiringTest {
         assertTrue(openBridge.contains("onBack = { navController.popBackStack() }"))
         assertTrue(bridge.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
-        assertTrue(storage.contains("StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })"))
+        assertTrue(storage.contains("StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())"))
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")

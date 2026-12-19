@@ -14,8 +14,14 @@ import android.service.autofill.SaveRequest
 import android.util.Log
 import android.widget.RemoteViews
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
@@ -37,14 +43,21 @@ import javax.inject.Inject
  * or code reaches the platform's chooser or an app the fill has not tied to
  * a site, and nothing of the vault stays with Android.
  *
- * Saving a new login (B8's sign-up) asks no save here: no SaveInfo is set,
- * so onSaveRequest is never called. Passkeys (Android 14's credential
- * provider) wait for AN-8.
+ * Sign-up makes a login only after explicit confirmation in the private
+ * activity. No SaveInfo is set. Android 14 passkeys use BurnerCredentialService.
  */
 @AndroidEntryPoint
 class BurnerAutofillService : AutofillService() {
     @Inject
     lateinit var gate: SidecarAppGate
+
+    @Inject lateinit var host: SdkSidecarHost
+    private val chooser = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    override fun onDestroy() {
+        chooser.cancel()
+        super.onDestroy()
+    }
 
     private val settings by lazy { autofillAppSettings(this) }
 
@@ -53,14 +66,24 @@ class BurnerAutofillService : AutofillService() {
         cancellationSignal: CancellationSignal,
         callback: FillCallback,
     ) {
-        val response = try {
-            respond(request)
-        } catch (e: Throwable) {
-            // nothing of the form, the site or the error's words is logged
-            Log.i(TAG, "[autofill]no answer: ${e.javaClass.simpleName}")
-            null
+        val signIn = host.fillSignIn()
+        chooser.launch {
+            val response = try {
+                if (signIn != null && awaitAutofillAvailability(
+                        gate.open, { signIn.current }, { cancellationSignal.isCanceled }, settings,
+                    )
+                ) respond(request, signIn.fillGeneration) else null
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (e: Throwable) {
+                // No form details, site or error message reach the log.
+                Log.i(TAG, "[autofill]no answer: ${e.javaClass.simpleName}")
+                null
+            }
+            if (!cancellationSignal.isCanceled) {
+                callback.onSuccess(response.takeIf { gate.open.value && signIn?.current == true })
+            }
         }
-        callback.onSuccess(response)
     }
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) {
@@ -68,7 +91,7 @@ class BurnerAutofillService : AutofillService() {
         callback.onSuccess()
     }
 
-    private fun respond(request: FillRequest): FillResponse? {
+    private fun respond(request: FillRequest, generation: String): FillResponse? {
         if (!gate.open.value) {
             return null
         }
@@ -81,13 +104,14 @@ class BurnerAutofillService : AutofillService() {
         }
         val form = (parse as AutofillParse.Form).form
         val intent = Intent(this, BurnerAutofillActivity::class.java)
+            .putExtra(EXTRA_BURNER_FILL_GENERATION, generation)
         val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
         // the platform adds the structure to the intent: it must stay mutable
         val pending = PendingIntent.getActivity(
             this,
             request.id,
             intent,
-            PendingIntent.FLAG_CANCEL_CURRENT or mutable,
+            PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_ONE_SHOT or mutable,
         )
         val presentation = RemoteViews(packageName, android.R.layout.simple_list_item_1).apply {
             setTextViewText(android.R.id.text1, getString(R.string.burner_autofill_fill))

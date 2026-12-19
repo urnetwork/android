@@ -3,6 +3,15 @@ package com.bringyour.network.autofill
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerTimer
+import com.bringyour.network.ui.burner.BurnerRead
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -12,7 +21,7 @@ import org.junit.Test
  * The fill's first path end to end, as far as a JVM reaches: a trusted
  * browser's sign-in form on https://shop.example, as AssistStructure reports
  * it, through the request's check, the app's Sidecar opening, the sdk's
- * Book answers as JSON text (State, Entry, Codes in the sdk's shapes) read
+ * Book answers as JSON text (FillLogins and FillCredential) read
  * through the app's own controller and decoders, the person's pick of one
  * of two logins for the site, to the values for exactly that form's fields;
  * and a native app's form (QD-1828) through the vault's search, the picked
@@ -46,19 +55,58 @@ class AutofillFirstPathTest {
     private class FixtureBook(private val now: () -> Long) : AutofillBook {
         val calls = mutableListOf<String>()
 
-        override fun state(): String {
-            calls.add("state")
-            return AutofillFixtures.state
+        override fun fillLogins(requestJson: String): String {
+            val request = Json.parseToJsonElement(requestJson).jsonObject
+            val origin = request["origin"]?.jsonPrimitive?.content
+            require((origin == null) == (request["app"]?.jsonPrimitive?.boolean == true))
+            require(request.getValue("max").jsonPrimitive.content.toInt() > 0)
+            calls.add("summaries")
+            val all = (AutofillLegacyFixtureDecoder.logins(AutofillFixtures.state) as BurnerRead.Ok).value
+            return buildJsonObject {
+                put("ok", true)
+                putJsonObject("accounts") {
+                    put("more", false)
+                    putJsonArray("logins") {
+                        for (login in all) {
+                            val site = "https://${autofillStoredHostsOf(login.urls).first()}"
+                            if (origin != null && site != origin) continue
+                            add(buildJsonObject {
+                                put("entry_id", login.entryId)
+                                put("title", login.title)
+                                put("username", login.username)
+                                putJsonArray("urls") { add(kotlinx.serialization.json.JsonPrimitive(site)) }
+                                put("has_password", login.hasPassword)
+                                put("has_totp", login.hasCode)
+                            })
+                        }
+                    }
+                }
+            }.toString()
         }
 
-        override fun entry(entryId: String): String {
-            calls.add("entry $entryId")
-            return AutofillFixtures.entry(entryId)
-        }
-
-        override fun codes(sinceMillis: Long): String {
-            calls.add("codes $sinceMillis")
-            return AutofillFixtures.codes(now())
+        override fun fillCredential(requestJson: String): String {
+            val request = Json.parseToJsonElement(requestJson).jsonObject
+            val entryId = request.getValue("entry_id").jsonPrimitive.content
+            val origin = request.getValue("origin").jsonPrimitive.content
+            val code = request.getValue("code").jsonPrimitive.boolean
+            val entry = (AutofillLegacyFixtureDecoder.secret(AutofillFixtures.entry(entryId), entryId) as BurnerRead.Ok).value
+            require(origin == "https://${autofillStoredHostsOf(entry.urls).first()}")
+            calls.add(if (code) "code $entryId" else "entry $entryId")
+            return buildJsonObject {
+                put("ok", true)
+                putJsonObject("credential") {
+                    put("entry_id", entryId)
+                    put("origin", origin)
+                    if (code) {
+                        require(entryId == AutofillFixtures.shopOtter)
+                        put("one_time_code", "418207")
+                        put("until_ms", now() + 20_000)
+                    } else {
+                        put("username", entry.username)
+                        put("password", entry.password)
+                    }
+                }
+            }.toString()
         }
     }
 
@@ -145,12 +193,12 @@ class AutofillFirstPathTest {
             ),
             run.model.ui,
         )
-        assertEquals(listOf("state"), run.book.calls)
+        assertEquals(listOf("summaries"), run.book.calls)
 
         run.model.choose(AutofillFixtures.shopHeron)
         run.settle()
         // only the picked login's entry was read; no code, since the form has no code field
-        assertEquals(listOf("state", "entry ${AutofillFixtures.shopHeron}"), run.book.calls)
+        assertEquals(listOf("summaries", "entry ${AutofillFixtures.shopHeron}"), run.book.calls)
         val ui = run.model.ui
         assertTrue("$ui", ui is AutofillFillUi.Filled)
         val values = autofillValues(form, (ui as AutofillFillUi.Filled).fill)
@@ -182,7 +230,7 @@ class AutofillFirstPathTest {
         run.settle()
         run.model.choose(AutofillFixtures.shopOtter)
         run.settle()
-        assertEquals(listOf("state", "entry ${AutofillFixtures.shopOtter}", "codes 0"), run.book.calls)
+        assertEquals(listOf("summaries", "entry ${AutofillFixtures.shopOtter}", "code ${AutofillFixtures.shopOtter}"), run.book.calls)
         val values = autofillValues(form, (run.model.ui as AutofillFillUi.Filled).fill)
         // the login's live code, not the message's code to its address nor the one that ended
         assertEquals(
@@ -250,11 +298,11 @@ class AutofillFirstPathTest {
         )
         run.model.choose(AutofillFixtures.mainLogin)
         assertEquals(AutofillFillUi.Checking("bank.example"), run.model.ui)
-        assertEquals(listOf("state"), run.book.calls)
+        assertEquals(listOf("summaries"), run.book.calls)
         run.settle()
         // one fetch, of the picked login's site alone, then its entry alone
         assertEquals(listOf("https://bank.example/.well-known/assetlinks.json"), run.fetched)
-        assertEquals(listOf("state", "entry ${AutofillFixtures.mainLogin}"), run.book.calls)
+        assertEquals(listOf("summaries", "entry ${AutofillFixtures.mainLogin}"), run.book.calls)
         val values = autofillValues(form, (run.model.ui as AutofillFillUi.Filled).fill)
         assertEquals(mapOf("user" to "sam@net.example", "pass" to "a synthetic bank password"), values)
     }
@@ -267,7 +315,7 @@ class AutofillFirstPathTest {
         run.settle()
         assertEquals(listOf("https://bank.example/.well-known/assetlinks.json"), run.fetched)
         assertEquals(AutofillFillUi.AppNotLinked("bank.example"), run.model.ui)
-        assertEquals(listOf("state"), run.book.calls)
+        assertEquals(listOf("summaries"), run.book.calls)
         assertTrue(run.closed)
     }
 
@@ -277,12 +325,10 @@ class AutofillFirstPathTest {
         val form = (parse as AutofillParse.Form).form
         val run = Run(settings, form, AutofillSiteCheck.Verified(AutofillSite("shop.example")))
         run.mail = object : AutofillBook {
-            override fun state() =
-                """{"coverage":"none","addresses":[],"groups":[],"categories":[],"people":[],"unavailable":[{"part":"vault","code":"MAIL_NOT_CONSENTED","message":"not one of the owner's consented devices"}]}"""
+            override fun fillLogins(requestJson: String) =
+                """{"ok":false,"code":"MAIL_NOT_CONSENTED","message":"not one of the owner's consented devices"}"""
 
-            override fun entry(entryId: String): String = error("no entry is read")
-
-            override fun codes(sinceMillis: Long): String = error("no code is read")
+            override fun fillCredential(requestJson: String): String = error("no credential is read")
         }
         run.model.setHost(SidecarHostState.Online)
         run.model.setSidecar("alice")
