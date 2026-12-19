@@ -62,6 +62,7 @@ class BotRunViewModel @Inject constructor(
 ) : ViewModel() {
 
     internal val settings = BotRunSettings.default()
+    internal val threads = BotThreadModel()
 
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-run") }
 
@@ -159,6 +160,20 @@ class BotRunViewModel @Inject constructor(
     internal fun selectSession(agentId: String) = model.select(agentId)
 
     init {
+        viewModelScope.launch {
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
+                .collect {
+                    val owner = access.sidecar.value
+                    val signIn = owner?.let { access.teamSignIn(it) }
+                    if (owner == null || signIn == null || !signIn.current || !sidecarSurfaceRuns(host.state.value)) {
+                        threads.bind(null)
+                    } else {
+                        threads.bind(SdkBotThreadSource(owner, access, {
+                            signIn.current && sidecarSurfaceRuns(host.state.value)
+                        }, worker, viewModelScope))
+                    }
+                }
+        }
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch {
             combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
@@ -187,6 +202,7 @@ class BotRunViewModel @Inject constructor(
     override fun onCleared() {
         files.bind(null)
         removeFileDeviceListener()
+        threads.bind(null)
         model.close()
         limits.close()
         boundLimits?.close()
