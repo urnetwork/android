@@ -116,6 +116,7 @@ class BotRunViewModel @Inject constructor(
                 harnesses = harnesses,
             )
         },
+        firstPass = { showBotFirstPass(context) },
         decode = BotEvents::decode,
         post = { block -> viewModelScope.launch { block() } },
         settings = settings,
@@ -137,6 +138,7 @@ class BotRunViewModel @Inject constructor(
         override fun send() = model.send()
         override fun queue() = model.queue()
         override fun abort() = model.abort()
+        override fun deadline(action: BotDeadlineAction) = model.deadline(action)
         override fun command(slash: BotSlash) = model.command(slash)
         override val fileCards: BotFileSdk? get() = fileAccess
 
@@ -224,6 +226,7 @@ internal interface BotRunActions {
     fun send()
     fun queue()
     fun abort()
+    fun deadline(action: BotDeadlineAction) = Unit
     fun command(slash: BotSlash)
     val fileCards: BotFileSdk? get() = null
     fun file(path: String, agent: String) = Unit
@@ -329,6 +332,22 @@ private class SdkBotRunController(
 
     override fun followUp(agentId: String, text: String, answer: (BotRead<Unit>) -> Unit) =
         act(answer) { opened().followUp(agentId, text) }
+
+    override fun runCard(agentId: String, answer: (BotRead<BotDeadlineCard>) -> Unit) = read(answer) {
+        BotRead.Ok(BotDeadlineJson.decode(agentId, opened().runCard(agentId)))
+    }
+
+    override fun changeDeadline(action: BotDeadlineAction, answer: (BotRead<Unit>) -> Unit) = act(answer) {
+        val pair = action.pair
+        when (action.choice) {
+            BotDeadlineAction.Choice.MOVE -> {
+                val move = requireNotNull(action.move)
+                opened().movePlanStep(pair.agent, pair.run, action.revision, move.workRevision, move.step, move.before, move.restore)
+            }
+            BotDeadlineAction.Choice.REVIEW -> opened().reviewFirstPass(pair.agent, pair.run, action.revision)
+            else -> opened().changeDeadline(pair.agent, pair.run, action.json())
+        }
+    }
 
     override fun abort(agentId: String) {
         worker.executeOrDrop { runCatching { harness?.abort(agentId) } }
