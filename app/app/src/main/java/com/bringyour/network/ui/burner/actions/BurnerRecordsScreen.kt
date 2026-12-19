@@ -409,9 +409,11 @@ private fun DomainOptions(zone: MailDnsZone, change: (MailDomainAction) -> Unit)
             }) { Text(stringResource(R.string.burner_records_setup)) }
         }
         if (!zone.needsDelegation && zone.canIncludeMx) {
-            TextButton(onClick = { change(MailDomainAction.Delivery) }) { Text("MX · " + stringResource(R.string.copy)) }
+            TextButton(onClick = { change(MailDomainAction.Delivery) }) {
+                Text(stringResource(R.string.burner_records_mx_action, stringResource(R.string.copy)))
+            }
         }
-        Text("DMARC", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.burner_records_dmarc), style = MaterialTheme.typography.titleMedium)
         if (zone.managed || zone.management == "leaving") {
             Text(stringResource(R.string.burner_records_managed, zone.stage))
             if (zone.since > 0) Text(whenChecked(zone.since))
