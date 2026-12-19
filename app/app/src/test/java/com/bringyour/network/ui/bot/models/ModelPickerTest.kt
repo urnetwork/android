@@ -72,7 +72,11 @@ class ModelPickerTest {
         assertFalse(pair.copy(id = "local+mentor:other").enabled)
         assertFalse(pair.copy(mentor = null).enabled)
         assertFalse(pair.copy(wholeTask = true).enabled)
-        assertTrue(own.copy(wholeTask = true, id = "attached+" + "a".repeat(64)).enabled)
+        val managed = own.copy(id = "google-agent", worker = PickerMember("google-agent", "none", true), wholeTask = true)
+        assertTrue(managed.enabled)
+        assertFalse(managed.copy(id = "google-agent+review:expert").enabled)
+        val missingOffer = own.copy(wholeTask = true, id = "attached+" + "a".repeat(64))
+        assertFalse(missingOffer.enabled)
     }
 
     @Test
