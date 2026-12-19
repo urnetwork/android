@@ -3,11 +3,13 @@ package com.bringyour.network.ui.bot.agents
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 
 /** One part of T5 or T8, read on its own. */
 internal sealed interface BotAgentsPart<out T> {
@@ -269,14 +271,15 @@ internal class BotAgentsScreenModel(
     }
 
     /** Approve or Deny, on a request this device may decide. */
-    fun decide(approvalId: String, approve: Boolean) {
+    fun decide(approvalId: String, approve: Boolean, review: DeliveryRequest? = null) {
         val opened = controller?.takeIf { running } ?: return
         val item = approvals.firstOrNull { it.approvalId == approvalId } ?: return
+        if (review !== item.review) return
         val decision = if (approve) DECISION_APPROVE else DECISION_DENY
         if (approvalId in ui.deciding || decision !in item.decisions) return
         val asked = generation
         ui = ui.copy(deciding = ui.deciding + approvalId, notice = null)
-        opened.decide(approvalId, decision) { answer ->
+        val complete: (BotRead<Unit>) -> Unit = { answer ->
             post {
                 if (asked != generation) return@post
                 ui = ui.copy(
@@ -285,6 +288,13 @@ internal class BotAgentsScreenModel(
                 )
                 read(Read.APPROVALS)
             }
+        }
+        if (review != null) {
+            review.decide(decision) { answer ->
+                complete(if (answer is SidecarAnswer.Done) BotRead.Ok(Unit) else BotRead.Failed(""))
+            }
+        } else {
+            opened.decide(approvalId, decision, complete)
         }
     }
 

@@ -78,6 +78,8 @@ internal sealed interface BotTerminalEntry {
         val detail: String = "",
     ) : BotTerminalEntry
 
+    data class Review(override val key: Long, val check: BotEvent.Review) : BotTerminalEntry
+
     // the agent changed its plan (T26): what changed, or a new goal whole
     data class Plan(override val key: Long, val card: BotWorkChangeCardModel) : BotTerminalEntry
 }
@@ -312,6 +314,9 @@ internal data class BotTerminal(
         is BotEvent.UiResponse -> copy(entries = entries.map { entry ->
             if (entry is BotTerminalEntry.Request && entry.request.id == event.id) entry.copy(open = false) else entry
         })
+        // Keep both the first verdict and the retry. The separate usage event
+        // owns the running total, even when this check includes a malformed call.
+        is BotEvent.Review -> finishWriting().add(settings) { BotTerminalEntry.Review(it, event) }
         is BotEvent.WorkUpdate -> changePlan(event, settings)
         is BotEvent.Questions -> this
         is BotEvent.CardChanged -> event.cut?.let { cut ->

@@ -28,6 +28,8 @@ import com.bringyour.network.ui.bot.files.BotFileSdk
 import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitScreenModel
+import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAgentsListener
@@ -158,6 +160,8 @@ class BotRunViewModel @Inject constructor(
         override fun chooseModel(name: String) = model.chooseModel(name)
         override fun dismissSheet() = model.dismissSheet()
         override fun decide(approvalId: String, approve: Boolean) = model.decide(approvalId, approve)
+        override fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) =
+            model.decide(approvalId, approve, review)
         override fun answer(requestId: String, answer: BotUiAnswer) = model.answer(requestId, answer)
         override fun openDisclosure(requestId: String) = model.openDisclosure(requestId)
         override fun acknowledge() = model.acknowledge()
@@ -244,6 +248,7 @@ internal interface BotRunActions {
     fun chooseModel(name: String)
     fun dismissSheet()
     fun decide(approvalId: String, approve: Boolean)
+    fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) = Unit
     fun answer(requestId: String, answer: BotUiAnswer)
     fun openDisclosure(requestId: String)
     fun acknowledge()
@@ -393,14 +398,24 @@ private class SdkBotRunController(
     }
 
     override fun pendingApprovals(answer: (BotRead<List<BotPendingApproval>>) -> Unit) = read(answer) {
-        val list = sidecar.approvals.pending
+        val approvals = sidecar.approvals
+        val list = approvals.pending
         BotRead.Ok(
             (0L until list.len()).mapNotNull { i ->
                 val item = list.get(i) ?: return@mapNotNull null
                 val id = item.approvalId?.idStr ?: return@mapNotNull null
+                val review = if (item.action == DELIVERY_REVIEW) {
+                    val signed = access.teamSignIn(sidecar)?.takeIf { it.current } ?: return@mapNotNull null
+                    val enrollment = access.memberEnrollment(sidecar) ?: return@mapNotNull null
+                    DeliveryRequest.read(item, approvals, worker) {
+                        !closed && access.sidecar.value === sidecar && signed.current && enrollment.observationCurrent &&
+                            enrollment.verifiedForRead() && access.sidecar.value === sidecar && signed.current
+                    } ?: return@mapNotNull null
+                } else null
                 val decisions = item.decisions
                 BotPendingApproval(
                     approvalId = id,
+                    review = review,
                     kind = item.kind.orEmpty(),
                     text = botSanitize(item.text.orEmpty()),
                     decisions = if (decisions == null) setOf() else (0L until decisions.len()).map { decisions.get(it) }.toSet(),

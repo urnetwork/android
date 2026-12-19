@@ -157,6 +157,16 @@ internal sealed interface BotEvent {
         val label: String,
     ) : BotEvent
 
+    // A completed independent check. It has no approval or dialog id.
+    data class Review(
+        override val agent: String,
+        val model: String,
+        val costNanoUsd: Long,
+        val pass: Boolean,
+        val severity: String,
+        val reasons: List<BotReviewReason>,
+    ) : BotEvent
+
     data class Usage(
         override val agent: String,
         val model: String,
@@ -183,6 +193,9 @@ internal sealed interface BotEvent {
         val work: BotWorkReport?,
     ) : BotEvent
 }
+
+/** The reviewer's own reading. All three fields are untrusted text. */
+internal data class BotReviewReason(val criterion: String, val finding: String, val evidence: String)
 
 /** A dialog a run asks of the person (ui_request). */
 internal data class BotUiRequest(
@@ -335,6 +348,7 @@ internal object BotEvents {
                 automatic = event.obj("auto") != null,
             )
             "attestation" -> BotEvent.Attestation(agent, event.text("model"), event.text("label"))
+            "review" -> review(agent, event)
             "usage" -> BotEvent.Usage(
                 agent = agent,
                 model = event.text("model"),
@@ -381,6 +395,45 @@ internal object BotEvents {
             else -> null
         }
     }
+
+    // The closed §49.7 verdict emitted by harness_reviewer_event.go. Skip
+    // incomplete cards, in particular if a view was denied the reasons.
+    private fun review(agent: String, event: JsonObject): BotEvent? {
+        if (event.flag("withheld") || agent.isBlank()) return null
+        val model = event.text("model").takeUnless { it.isBlank() } ?: return null
+        val cost = (event["cost"] as? JsonPrimitive)?.takeUnless { it.isString }
+            ?.longOrNull?.takeIf { it >= 0 } ?: return null
+        val verdict = event.obj("verdict") ?: return null
+        if (verdict.keys != setOf("pass", "severity", "criteria", "reasons")) return null
+        val pass = (verdict["pass"] as? JsonPrimitive)?.takeUnless { it.isString }?.booleanOrNull ?: return null
+        val severity = verdict.text("severity")
+        when (severity) {
+            "none", "minor" -> if (!pass) return null
+            "major", "blocker" -> if (pass) return null
+            else -> return null
+        }
+        val criteria = verdict["criteria"] as? JsonArray ?: return null
+        if (criteria.size !in 1..12 || criteria.any {
+                it !is JsonPrimitive || !it.isString || !criterionValid(botSanitize(it.content))
+            }
+        ) return null
+        val reasons = verdict["reasons"] as? JsonArray ?: return null
+        if (reasons.size > 10 || (!pass && reasons.isEmpty())) return null
+        val readings = reasons.map {
+            val reason = it as? JsonObject ?: return null
+            if (reason.keys != setOf("criterion", "finding", "evidence")) return null
+            val criterion = reason.text("criterion")
+            val finding = reason.text("finding")
+            val evidence = reason.text("evidence")
+            if (!criterionValid(criterion) || finding.isBlank() || finding.codePointCount(0, finding.length) > 500 ||
+                evidence.isBlank()
+            ) return null
+            BotReviewReason(criterion, finding, evidence)
+        }
+        return BotEvent.Review(agent, model, cost, pass, severity, readings)
+    }
+
+    private fun criterionValid(text: String): Boolean = text.isNotBlank() && text.codePointCount(0, text.length) <= 200
 
     // a plan as the core reported it (HarnessWorkUpdate): an exact report, or none. A view the person may not
     // read has it withheld, and one that does not hold together is skipped, never guessed at

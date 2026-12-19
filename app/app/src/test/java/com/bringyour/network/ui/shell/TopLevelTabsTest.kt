@@ -236,6 +236,13 @@ class TopLevelTabsTest {
     }
 
     @Test
+    fun aDeliveryAlertCanOnlyOpenTheCurrentListWhenTheShellIsAvailable() {
+        val route = QuickConnectActivity.ROUTE_NEEDS_YOU
+        assertEquals(LinkLanding.NeedsYou, linkLanding(route, gateOpen = true))
+        assertEquals(LinkLanding.ConnectTab, linkLanding(route, gateOpen = false))
+    }
+
+    @Test
     fun theFeedbackLinkOpensTheSurveyWhereEachSetKeepsIt() {
         val feedback = OnboardingLink.ROUTE_PREFIX + OnboardingLink.STEP_FEEDBACK
         // today: from Account, the Support tab's survey

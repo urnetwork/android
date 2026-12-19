@@ -154,6 +154,9 @@ sealed interface LinkLanding {
     // the Account tab, then Get Pro as the campaign email's link opens it
     data object EmailOffer : LinkLanding
 
+    // The authenticated Bot list, with a fresh read of pending decisions.
+    data object NeedsYou : LinkLanding
+
     // the shell's Support tab, at the conversation (S1)
     data object SupportTab : LinkLanding
 
@@ -185,6 +188,9 @@ fun linkLanding(route: String, gateOpen: Boolean): LinkLanding {
     if (route == QuickConnectActivity.ROUTE_SUBSCRIPTION) {
         // the trial reminder: Settings, where the plan row shows the trial
         return LinkLanding.Account(listOf(Route.Settings))
+    }
+    if (route == QuickConnectActivity.ROUTE_NEEDS_YOU) {
+        return if (gateOpen) LinkLanding.NeedsYou else LinkLanding.ConnectTab
     }
     if (route == QuickConnectActivity.ROUTE_SUPPORT) {
         return if (gateOpen) LinkLanding.SupportTab else LinkLanding.ConnectTab
