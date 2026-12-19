@@ -79,6 +79,7 @@ internal class ProgramDetail(
     val manualDeadline: Boolean = false,
     val attempts: ProgramAttempts? = null,
     val monthSavingNanoUsd: Long? = null,
+    val deliveryReviewer: ProgramReviewer? = null,
 ) {
     var runners: List<ProgramRunner> = emptyList()
     var deadline: BotDeadlineCard? = null
@@ -209,6 +210,9 @@ internal class ProgramDetail(
                 page.number("deadline_seconds"), page.number("item_deadline_seconds"), report(page),
                 ProgramTemplateUpdate.read(row, page),
                 monthSavingNanoUsd = monthSaving(page, saved, schedule),
+                deliveryReviewer = if (exactOwner && row.trusted && "schedule" in actions && page.exact("entry") != null) {
+                    (page["delivery_reviewer"] as? JsonObject)?.let(ProgramReviewer::read)
+                } else null,
                 attempts = ProgramAttempts.forOwner(
                     exactOwner, saved.exact("name"), page.exact("entry"),
                     pick?.takeIf { recordedTask?.isString == true && recordedTask.content == it.task },

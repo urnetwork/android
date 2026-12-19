@@ -215,6 +215,7 @@ private fun ProgramPageContent(
         Text(stringResource(if (edge.launches) R.string.programs_launches else R.string.programs_messages, edge.from, edge.to))
     }
     ProgramSource(row)
+    ProgramDeliverySwitch(programs, selection)
     val update = page.templateUpdate
     if (update != null && row.templateOrigin == page.row.templateOrigin && row.trusted == page.row.trusted) {
         TextButton(

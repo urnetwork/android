@@ -72,6 +72,7 @@ internal fun ProgramSheet(
     val action = selection.action
     val title = programActionTitle(action, selection.page?.row)
     val review = selection.review
+    if (action == ProgramAction.SCHEDULE && !selection.pending) ProgramDeliverySwitch(programs, selection)
     val page = selection.page
     var ready = true
     var due: Instant? = null
@@ -87,7 +88,12 @@ internal fun ProgramSheet(
         body.words("source")?.let { ProgramsQuiet(it) }
         body.words("sha256")?.let { ProgramsQuiet(it) }
         when (action) {
-            ProgramAction.SCHEDULE -> ready = ProgramScheduleReview(body)
+            ProgramAction.SCHEDULE -> {
+                val timing: ((Boolean) -> Unit)? = if (selection.pending) null else { wait ->
+                    programs.reviewTiming(selection, wait)
+                }
+                ready = ProgramScheduleReview(body, timing)
+            }
             ProgramAction.IMPORT -> {
                 body.words("template_origin")?.takeIf { it.isNotBlank() }?.let { ProgramTemplateOrigin(it) }
                 val choices = ProgramImportReview(body)

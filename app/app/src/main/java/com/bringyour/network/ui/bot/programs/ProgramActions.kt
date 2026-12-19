@@ -250,6 +250,32 @@ internal class ProgramActions(
         ask(shown.copy(review = null), ProgramRequest(shown.action, id, options = options))
     }
 
+    fun deliveryCommands(shown: ProgramSelection): ProgramCommands? {
+        val page = shown.page ?: return null
+        if (!active || shown !== selection || shown.pending || shown.busy || shown.failed ||
+            shown.action !in setOf(ProgramAction.SHOW, ProgramAction.SCHEDULE) ||
+            !page.owner || !page.row.trusted || page.deliveryReviewer == null || page.row.programId != shown.id
+        ) return null
+        if (shown.review?.matches(shown.action, shown.id, clock()) == false) return null
+        return commands
+    }
+
+    fun deliveryChanged(shown: ProgramSelection) {
+        if (deliveryCommands(shown) == null) return
+        reload()
+        load(requireNotNull(shown.id), ProgramAction.SHOW)
+    }
+
+    fun reviewTiming(shown: ProgramSelection, wait: Boolean) {
+        val review = shown.review ?: return
+        val id = shown.id ?: return
+        if (!active || shown !== selection || shown.busy || shown.pending || shown.action != ProgramAction.SCHEDULE ||
+            !review.matches(ProgramAction.SCHEDULE, id, clock()) || shown.page?.owner != true || !shown.page.row.trusted
+        ) return
+        val options = review.timing(wait) ?: return
+        ask(shown.copy(review = null), ProgramRequest(ProgramAction.SCHEDULE, id, options = options))
+    }
+
     fun canStartBy(due: Instant): Boolean = due.validProgramDeadline(clock())
 
     fun submit(

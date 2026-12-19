@@ -10,6 +10,11 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.review.DeliveryChoice
+import com.bringyour.network.ui.bot.review.DeliveryController
+import com.bringyour.network.ui.bot.review.DeliveryQuote
+import com.bringyour.network.ui.bot.review.DeliveryReviewTarget
+import com.bringyour.network.ui.bot.review.SdkDeliveryController
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarProgramStatusListener
@@ -128,7 +133,7 @@ private class SdkProgramsController(
     private val worker: ExecutorService,
     private val listener: ProgramsListener,
     private val verified: () -> Boolean,
-) : ProgramsController, ProgramCommands {
+) : ProgramsController, ProgramCommands, ProgramDeliveryHost {
     // the live updates while the page shows, added and closed on the worker under the lock
     private val lock = Any()
     private var subs: MutableList<Sub>? = null
@@ -142,6 +147,39 @@ private class SdkProgramsController(
     private fun current(): Boolean = !closed && verified()
 
     override val refinement by lazy { ProgramRefineController(sidecar, ::current) }
+
+    override fun delivery(page: ProgramDetail): DeliveryController {
+        val id = page.row.programId
+        val source = SdkDeliveryController(worker) { if (current()) harnesses.harnessOf(sidecar) else null }
+        val reviewer = requireNotNull(page.deliveryReviewer)
+        return object : DeliveryController {
+            private fun ready(target: DeliveryReviewTarget, proceed: () -> Unit, failed: () -> Unit) {
+                worker.executeOrDrop {
+                    val matches = runCatching {
+                        require(target.program == id && target.agent.isEmpty() && this@SdkProgramsController.current())
+                        val refreshed = ProgramDetail.read(id, sidecar.programs().show(id))
+                        refreshed.deliveryReviewer == reviewer && this@SdkProgramsController.current()
+                    }.getOrDefault(false)
+                    if (matches) proceed() else failed()
+                }
+            }
+
+            override fun current(target: DeliveryReviewTarget, answer: (BotRead<DeliveryChoice?>) -> Unit) {
+                ready(target, {
+                    val model = if (reviewer.choice == "named") requireNotNull(reviewer.model) else "auto"
+                    answer(BotRead.Ok(DeliveryChoice(model, reviewer.choice != "none")))
+                }, { answer(BotRead.Failed("")) })
+            }
+
+            override fun preview(target: DeliveryReviewTarget, model: String, answer: (BotRead<DeliveryQuote>) -> Unit) {
+                ready(target, { source.preview(target, model, answer) }, { answer(BotRead.Failed("")) })
+            }
+
+            override fun save(target: DeliveryReviewTarget, review: DeliveryQuote, answer: (BotRead<Unit>) -> Unit) {
+                ready(target, { source.save(target, review, answer) }, { answer(BotRead.Failed("")) })
+            }
+        }
+    }
 
     override fun request(request: ProgramRequest, answer: (BotRead<ProgramAnswer>) -> Unit) {
         worker.executeOrDrop {
