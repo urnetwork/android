@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +14,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotAgentCount
@@ -49,6 +53,7 @@ import com.bringyour.network.ui.bot.sessions.BotSwitchUi
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
 import java.time.ZoneOffset
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -62,7 +67,7 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * The Bot's sessions (T9) at each window size, over sample sessions as the
  * design draws them: the current one with Compact and its context, one this
  * device's harness holds, others last run here or on another device, one
- * with no agent name; searching and Join coming. At the medium width, a long
+ * with no agent name and a working search row. At the medium width, a long
  * list grouped by when each ran. At the compact width alone: Switch (T10)
  * with what carries over, Switch where the old model can't run here with the
  * models offered, and Switch refused while the agent works, each drawn in
@@ -206,16 +211,31 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         ),
     )
 
+    // Tapping the search control opens one search without choosing or switching a session.
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun searchOpensOnce() {
+        var searches = 0
+        showList(sample) { searches++ }
+        val label = ApplicationProvider.getApplicationContext<Application>().getString(R.string.bot_sessions_search_field)
+        compose.onNodeWithText(label).performClick()
+        compose.runOnIdle { assertEquals(1, searches) }
+    }
+
     private fun list(name: String, ui: BotSessionListUi = sample) {
+        showList(ui) {}
+        compose.captureWindow(name)
+    }
+
+    private fun showList(ui: BotSessionListUi, onSearch: () -> Unit) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotSessionListFrame(
                     ui = ui, nowMillis = now, settings = settings, actions = noActions, onBack = {}, onCompact = {},
-                    onNewSession = {}, zone = ZoneOffset.UTC,
+                    onNewSession = {}, zone = ZoneOffset.UTC, onSearch = onSearch,
                 )
             }
         }
-        compose.captureWindow(name)
     }
 
     private val otherDevice = "9f805276-7182-4394-a5a6-1a2b3c4d5e6f"
