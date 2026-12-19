@@ -167,7 +167,7 @@ internal fun BotDeadlineChanges(card: BotDeadlineCard, pending: Boolean, send: (
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                label = { Text("YYYY-MM-DD HH:mm · $zone") },
+                label = { Text(stringResource(R.string.bot_deadline_datetime, zone.id)) },
                 singleLine = true,
             )
             val instant = botDeadlineDate(text, zone)
@@ -241,10 +241,12 @@ internal fun BotDeadlineEvidence(
     if (cpu != null && card.hosts.size > 1) Text(stringResource(R.string.bot_deadline_cpu, cpu, card.hosts.size))
     for (host in card.hosts) {
         val percent = Math.round(100 * host.load)
-        Text(stringResource(R.string.bot_work_parts, host.id, "CPU $percent%"))
+        Text(stringResource(R.string.bot_work_parts, host.id, stringResource(R.string.bot_deadline_processor, percent)))
         fun bytes(n: Long): String = Formatter.formatShortFileSize(context, n)
-        Text("RAM " + bytes(host.used) + " / " + bytes(host.total))
-        for ((used, total) in host.volumes) Text("▤ " + bytes(used) + " / " + bytes(total))
+        Text(stringResource(R.string.bot_deadline_memory, bytes(host.used), bytes(host.total)))
+        for ((used, total) in host.volumes) {
+            Text(stringResource(R.string.bot_deadline_storage, bytes(used), bytes(total)))
+        }
     }
 }
 

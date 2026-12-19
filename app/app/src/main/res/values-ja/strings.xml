@@ -348,6 +348,7 @@
     <string name="bot_agents_you">あなた</string>
     <string name="bot_deadline_cpu">%2$d 台のホストで CPU %1$d%%</string>
     <string name="bot_deadline_cut">%1$s を後回しにしました</string>
+    <string name="bot_deadline_datetime">日付と時刻（%1$s）</string>
     <string name="bot_deadline_default">既定の期限</string>
     <string name="bot_deadline_delivered">%1$s に納品</string>
     <string name="bot_deadline_due">期限 %1$s</string>
@@ -356,14 +357,17 @@
     <string name="bot_deadline_first">初回作業</string>
     <string name="bot_deadline_later">後で</string>
     <string name="bot_deadline_maximum">エージェントが提案できる最長の期限</string>
+    <string name="bot_deadline_memory">メモリ %1$s / %2$s</string>
     <string name="bot_deadline_move_back">元に戻す</string>
     <string name="bot_deadline_none">期限なし</string>
     <string name="bot_deadline_notify">初回作業が完了したら知らせる</string>
     <string name="bot_deadline_overdue">%1$s 超過</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">初回作業が完了</string>
     <string name="bot_deadline_reviewed">確認済み</string>
     <string name="bot_deadline_skeleton">基本構成が動作中</string>
     <string name="bot_deadline_stop">今すぐ停止</string>
+    <string name="bot_deadline_storage">ストレージ %1$s / %2$s</string>
     <string name="bot_deadline_tried">試行後に破棄</string>
     <string name="bot_harness_measured">測定済み</string>
     <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>

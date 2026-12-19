@@ -348,6 +348,7 @@
     <string name="bot_agents_you">คุณ</string>
     <string name="bot_deadline_cpu">CPU %1$d%% บนโฮสต์ %2$d เครื่อง</string>
     <string name="bot_deadline_cut">เลื่อน %1$s ไปภายหลัง</string>
+    <string name="bot_deadline_datetime">วันที่และเวลา (%1$s)</string>
     <string name="bot_deadline_default">กำหนดส่งเริ่มต้น</string>
     <string name="bot_deadline_delivered">ส่งเมื่อ %1$s</string>
     <string name="bot_deadline_due">กำหนดส่ง %1$s</string>
@@ -356,14 +357,17 @@
     <string name="bot_deadline_first">รอบแรก</string>
     <string name="bot_deadline_later">ภายหลัง</string>
     <string name="bot_deadline_maximum">กำหนดส่งนานที่สุดที่เอเจนต์เสนอได้</string>
+    <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">ย้ายกลับ</string>
     <string name="bot_deadline_none">ไม่มีกำหนดส่ง</string>
     <string name="bot_deadline_notify">แจ้งเมื่อรอบแรกพร้อม</string>
     <string name="bot_deadline_overdue">เกินกำหนด %1$s</string>
+    <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">รอบแรกพร้อมแล้ว</string>
     <string name="bot_deadline_reviewed">ตรวจสอบแล้ว</string>
     <string name="bot_deadline_skeleton">โครงสร้างพื้นฐานทำงานได้</string>
     <string name="bot_deadline_stop">หยุดเดี๋ยวนี้</string>
+    <string name="bot_deadline_storage">พื้นที่เก็บข้อมูล %1$s / %2$s</string>
     <string name="bot_deadline_tried">ลองแล้วแต่ไม่เก็บไว้</string>
     <string name="bot_harness_measured">วัดแล้ว</string>
     <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>

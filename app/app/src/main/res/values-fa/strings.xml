@@ -348,6 +348,7 @@
     <string name="bot_agents_you">شما</string>
     <string name="bot_deadline_cpu">پردازنده %1$d%% روی %2$d میزبان</string>
     <string name="bot_deadline_cut">انتقال %1$s به بعد</string>
+    <string name="bot_deadline_datetime">تاریخ و ساعت (%1$s)</string>
     <string name="bot_deadline_default">مهلت پیش‌فرض</string>
     <string name="bot_deadline_delivered">تحویل در %1$s</string>
     <string name="bot_deadline_due">مهلت تا %1$s</string>
@@ -356,14 +357,17 @@
     <string name="bot_deadline_first">مرحلهٔ اول</string>
     <string name="bot_deadline_later">بعداً</string>
     <string name="bot_deadline_maximum">طولانی‌ترین مهلتی که عامل می‌تواند پیشنهاد کند</string>
+    <string name="bot_deadline_memory">رم %1$s / %2$s</string>
     <string name="bot_deadline_move_back">بازگرداندن</string>
     <string name="bot_deadline_none">بدون مهلت</string>
     <string name="bot_deadline_notify">وقتی مرحلهٔ اول آماده شد خبرم کن</string>
     <string name="bot_deadline_overdue">تأخیر %1$s</string>
+    <string name="bot_deadline_processor">پردازنده %1$d%%</string>
     <string name="bot_deadline_ready">مرحلهٔ اول آماده است</string>
     <string name="bot_deadline_reviewed">بررسی شد</string>
     <string name="bot_deadline_skeleton">ساختار پایه کار می‌کند</string>
     <string name="bot_deadline_stop">توقف فوری</string>
+    <string name="bot_deadline_storage">فضای ذخیره‌سازی %1$s / %2$s</string>
     <string name="bot_deadline_tried">امتحان شد و کنار گذاشته شد</string>
     <string name="bot_harness_measured">اندازه‌گیری شده</string>
     <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
