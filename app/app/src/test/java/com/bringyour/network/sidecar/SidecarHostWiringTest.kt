@@ -85,7 +85,24 @@ class SidecarHostWiringTest {
         assertTrue(start.contains("lifecycle.setForeground(false)"))
         assertTrue(start.contains("deviceManager.addDeviceChangeListener"))
         assertTrue(start.contains("deviceManager.jwtFlow.collect"))
+        assertTrue(start.contains("teamSignIns.changes.collect { updateAccount() }"))
         assertTrue(start.contains("gate.open.collect { open -> lifecycle.setGateOpen(open) }"))
+    }
+
+    @Test
+    fun theHostReadsTheCurrentNetworksAvailabilityBeforeHandingOverAnAccount() {
+        val host = source("sidecar/SdkSidecarHost.kt")
+        val update = between(host, "    private fun updateAccount() {", "\n    }\n")
+        assertTrue(update.contains("teamSignIns.bind("))
+        assertTrue(update.contains("current?.device === account.device && account.isSameSignIn(current)"))
+        assertTrue(update.contains("api.getSidecarAvailability { result, error ->"))
+        assertTrue(update.contains("error == null && runCatching { result?.available == true }.getOrDefault(false)"))
+        assertTrue(update.contains("mainHandler.post { answer(available) }"))
+        assertFalse(update.contains("enroll", ignoreCase = true))
+        val read = update.indexOf("gate.refreshAvailability(signIn)")
+        val gate = update.indexOf("lifecycle.setGateOpen(gate.open.value)")
+        val handover = update.indexOf("lifecycle.setAccount(account)")
+        assertTrue(0 <= read && read < gate && gate < handover)
     }
 
     @Test

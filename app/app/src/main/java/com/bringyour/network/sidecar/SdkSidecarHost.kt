@@ -268,6 +268,7 @@ class SdkSidecarHost @Inject constructor(
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
+                updateAccount()
                 lifecycle.setForeground(true)
             }
 
@@ -287,6 +288,10 @@ class SdkSidecarHost @Inject constructor(
         scope.launch {
             deviceManager.jwtFlow.collect { updateAccount() }
         }
+        // Sign-out and reauthentication can precede a change of device or jwt.
+        scope.launch {
+            teamSignIns.changes.collect { updateAccount() }
+        }
         scope.launch {
             gate.open.collect { open -> lifecycle.setGateOpen(open) }
         }
@@ -298,27 +303,42 @@ class SdkSidecarHost @Inject constructor(
     /** A vendor wake's window the OS granted opened, or ended (§18.7's wake pushes). Main thread. */
     internal fun setWakeWindow(open: Boolean) = lifecycle.setWakeWindow(open)
 
-    // the account the signed-in device carries: its network, as its own local
-    // state's jwt names it, and its client, both read off the one device, so
-    // a network's instance never runs on another network's device
+    // Read availability on the signed-in API before a Sidecar exists. The sdk
+    // authenticates the network and validates the answer. Its callback can
+    // reach the main thread after a sign-out or a replacement device.
     private fun updateAccount() {
-        val signedIn = device
-        if (signedIn == null) {
-            lifecycle.setAccount(null)
-            return
+        val account = currentAccount()
+        val signIn = account?.let {
+            teamSignIns.bind(
+                device = account.device,
+                stillOpen = {
+                    val current = currentAccount()
+                    current?.device === account.device && account.isSameSignIn(current)
+                },
+                api = { it.api },
+            )
         }
-        val networkId = runCatching {
-            signedIn.networkSpace?.asyncLocalState?.localState?.parseByJwt()?.networkId?.idStr
-        }.getOrNull()
-        val deviceClientId = runCatching { signedIn.clientId?.idStr }.getOrNull()
-        lifecycle.setAccount(
-            if (networkId.isNullOrEmpty() || deviceClientId.isNullOrEmpty()) {
-                null
-            } else {
-                SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
-            },
-        )
+        gate.refreshAvailability(signIn) { api, answer ->
+            api.getSidecarAvailability { result, error ->
+                val available = error == null && runCatching { result?.available == true }.getOrDefault(false)
+                mainHandler.post { answer(available) }
+            }
+        }
+        // A collector may still have the former gate value. Never hand a new
+        // account to the host under the previous network's permission.
+        lifecycle.setGateOpen(gate.open.value)
+        lifecycle.setAccount(account)
     }
+
+    private fun currentAccount(): SidecarAccount<DeviceLocal>? = runCatching {
+        val signedIn = device?.takeIf { deviceManager.device === it } ?: return null
+        val auth = signedIn.networkSpace?.asyncLocalState?.localState?.authStateSnapshot ?: return null
+        if (auth.accountSignInRequired) return null
+        val networkId = auth.parseByJwt()?.networkId?.idStr ?: return null
+        val deviceClientId = signedIn.clientId?.idStr ?: return null
+        if (networkId.isEmpty() || deviceClientId.isEmpty()) return null
+        SidecarAccount(networkId = networkId, deviceClientId = deviceClientId, device = signedIn)
+    }.getOrNull()
 
     // the application state, and so this start, comes after the user's unlock,
     // but a start before it waits for ACTION_USER_UNLOCKED

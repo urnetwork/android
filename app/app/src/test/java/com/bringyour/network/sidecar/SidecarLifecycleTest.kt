@@ -187,6 +187,50 @@ class SidecarLifecycleTest {
     }
 
     @Test
+    fun releaseWaitsForTheCurrentNetworkBeforeOpeningOrSettingUp() {
+        val gate = SidecarAppGate(false, object : SidecarGateStore {
+            override fun readDeveloperShell() = true
+            override fun writeDeveloperShell(open: Boolean) = Unit
+        })
+        val host = Host()
+        val signIns = SidecarSignIns<Device>()
+        val device = Device("phone")
+        val answers = mutableListOf<(Boolean) -> Unit>()
+        fun update(network: String) {
+            val binding = signIns.bind(device, { true }, { it })
+            gate.refreshAvailability(binding) { _, answer -> answers.add(answer) }
+            host.lifecycle.setGateOpen(gate.open.value)
+            host.lifecycle.setAccount(account(device, network))
+        }
+        fun answer(index: Int, available: Boolean) {
+            answers[index](available)
+            host.lifecycle.setGateOpen(gate.open.value)
+        }
+
+        host.lifecycle.setUserUnlocked(true)
+        host.lifecycle.setForeground(true)
+        signIns.set(device)
+        update(networkId)
+        assertTrue(host.opens.isEmpty())
+        answer(0, false)
+        assertTrue(host.opens.isEmpty())
+        assertTrue(host.records.enrolled.isEmpty())
+
+        update(networkId)
+        answer(1, true)
+        assertEquals(networkId, host.opens.single().account.networkId)
+        val first = host.answerOpen(online)
+        update(networkId)
+        signIns.set(device)
+        update(otherNetworkId)
+        assertTrue(first.closed)
+        answer(2, true)
+        answer(3, false)
+        assertEquals(1, host.opens.size)
+        assertEquals(SidecarHostState.Off, host.state)
+    }
+
+    @Test
     fun eachNetworkRunsItsOwnInstanceNamedFromItsId() {
         val host = Host()
         val device = Device("phone")
