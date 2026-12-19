@@ -166,37 +166,35 @@ class SkillControlTest {
     @Test fun monthRaiseRequiresFreshEvidenceAndNeverAppliesTheRequestedAmountLocally() {
         val source = SkillFixtureSource()
         source.spent = 20
-        val agent = source.agent
         assertTrue(skillMonth("2026-12", Locale.FRANCE).contains("décembre", ignoreCase = true))
         assertTrue(preciseUsd(20L, Locale.US).contains("0.00000002"))
         assertEquals(20L, skillUsd("0.00000002"))
         assertTrue(skillUsd("0.0000000001") == null)
-        fun budget(id: String, period: String = "2026-12") {
-            source.live = ""","live":{"talk":false,"budget":{"limit_nano_usd":20,"spent_nano_usd":20,"period":"$period","billing_agent_id":"$id"}}"""
-        }
         val session = source.session
-        budget(agent)
+        source.live = source.budgetView()
         val first = session.reviewLimit(source.detail(), 30)
         assertTrue(source.writes.isEmpty())
-        budget(source.sessionId)
+        source.live = source.budgetView(digest = "c".repeat(64))
         assertTrue(runCatching { session.raise(first) }.isFailure)
-        budget(agent)
         val stale = session.reviewLimit(source.detail(), 30)
-        budget(agent, "2027-01")
+        source.live = source.budgetView(period = "2027-01")
         assertTrue(runCatching { session.raise(stale) }.isFailure)
+        source.live = source.budgetView()
         assertTrue(runCatching { session.reviewLimit(source.detail(), 20) }.isFailure)
         assertTrue(source.writes.isEmpty())
         val review = session.reviewLimit(source.detail(), 30)
-        source.raiseAnswer = """{"outcome":"approval_pending","approval_id":"$agent"}"""
+        source.answerRaise("approval_pending", 20)
         val result = session.raise(review)
         assertTrue(result.pending)
         assertEquals(20L, result.current.limit)
         val request = SidecarJson.parseToJsonElement(source.writes.single()).jsonObject
-        assertEquals(setOf("agent_id", "period", "amount_nano_usd", "current_nano_usd"), request.keys)
-        assertEquals(agent, request.getValue("agent_id").jsonPrimitive.content)
-        assertEquals("month", request.getValue("period").jsonPrimitive.content)
+        assertEquals(setOf("input", "action", "review", "amount_nano_usd"), request.keys)
+        assertEquals("sample", request.getValue("input").jsonPrimitive.content)
+        assertEquals("raise", request.getValue("action").jsonPrimitive.content)
+        assertEquals(source.reviewed, request.getValue("review").jsonPrimitive.content)
         assertEquals("30", request.getValue("amount_nano_usd").jsonPrimitive.content)
-        assertEquals("20", request.getValue("current_nano_usd").jsonPrimitive.content)
+        assertTrue(!request.getValue("amount_nano_usd").jsonPrimitive.isString)
+        assertTrue(runCatching { session.raise(review) }.isFailure)
         source.live = ""
         assertTrue(runCatching { session.reviewLimit(source.detail(), 35) }.isFailure)
         assertEquals(1, source.writes.size)

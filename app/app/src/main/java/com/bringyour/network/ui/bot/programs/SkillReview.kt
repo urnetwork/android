@@ -301,8 +301,25 @@ internal object SkillReplies {
 
     fun progress(json: String): SkillProgress = progress(SidecarJson.parseToJsonElement(json).jsonObject, false)
 
-    private fun progress(raw: JsonObject, installed: Boolean): SkillProgress {
+    fun raiseResponse(json: String): SkillProgress =
+        progress(SidecarJson.parseToJsonElement(json).jsonObject, installed = true, raise = true)
+
+    private fun progress(raw: JsonObject, installed: Boolean, raise: Boolean = false): SkillProgress {
         val state = SidecarJson.decodeFromJsonElement<SkillProgress>(raw)
+        val live = state.live
+        if (live != null) {
+            val view = raw.getValue("live").jsonObject
+            require(("raise_outcome" in view) == raise)
+            if (live.raise != null) {
+                val actions = view.getValue("actions").jsonArray
+                val action = actions.single { it.jsonObject["action"] == JsonPrimitive("raise") }
+                require(action.jsonObject.keys == setOf("action", "review"))
+            }
+            if (live.budget != null) {
+                require(view.getValue("budget").jsonObject.keys == setOf("limit_nano_usd", "spent_nano_usd", "period"))
+            }
+        }
+        if (raise) require(live?.raiseOutcome != null)
         require(state.spent >= 0)
         identity(state.phase)
         if (installed || state.phase == "ready" || state.live != null) checkReference(checkNotNull(state.reference), true)

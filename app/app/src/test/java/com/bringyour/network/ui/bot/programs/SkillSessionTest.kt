@@ -48,10 +48,23 @@ internal class SkillFixtureSource : SkillGateway {
     var agent = "e8938d69-a625-4151-b6bd-935ead92745f"
     var sessionId = "f68facee-23bb-4120-84a7-354b13bcfd15"
     var controlAnswer = ""
-    var raiseAnswer = ""
-    override fun raise(request: String): String {
-        writes += request
-        return raiseAnswer
+    var onControl: (() -> Unit)? = null
+
+    fun budgetView(
+        limit: Long = 20,
+        period: String = "2026-12",
+        digest: String? = reviewed,
+        outcome: String? = null,
+    ): String {
+        val action = digest?.let { ""","actions":[{"action":"raise","review":"$it"}]""" }.orEmpty()
+        val answer = outcome?.let { ""","raise_outcome":"$it"""" }.orEmpty()
+        return ""","live":{"talk":false,"budget":{"limit_nano_usd":$limit,"spent_nano_usd":$spent,"period":"$period"}$action$answer}"""
+    }
+
+    fun answerRaise(outcome: String, limit: Long) {
+        val receipt = budgetView(limit, digest = null, outcome = outcome)
+        controlAnswer = """{"phase":"$phase","month_spent_nano_usd":$spent,"reference":$known$receipt}"""
+        onControl = { live = budgetView(limit, digest = null) }
     }
 
     val opens = mutableListOf<String>()
@@ -69,6 +82,7 @@ internal class SkillFixtureSource : SkillGateway {
 
     override fun control(request: String): String {
         writes += request
+        onControl?.invoke()
         return controlAnswer
     }
     var old = false

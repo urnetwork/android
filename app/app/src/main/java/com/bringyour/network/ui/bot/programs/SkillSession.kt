@@ -23,7 +23,6 @@ internal interface SkillGateway {
     fun warning(name: String): String
     fun keep(request: String)
     fun talk(request: String): String
-    fun raise(request: String): String
     fun control(request: String): String
     fun disclosures(): PersonalDisclosureReceipt
 }
@@ -311,47 +310,58 @@ internal class SkillSession(
         return show(SkillPage.Talk(agent))
     }
 
-    fun reviewLimit(page: SkillPage.Detail, amount: Long): SkillPage.Raise {
-        take(page)
-        val shown = checkNotNull(page.state.live?.budget)
-        require(shown.canRequest && amount > shown.limit)
-        require(requireCurrent(checkNotNull(page.state.reference)).live?.budget == shown)
-        return show(SkillPage.Raise(page, shown, amount))
+    /** Both taps require the exact installation, month, usage and enrolled service review. */
+    private fun currentRaise(page: SkillPage.Detail, amount: Long): SkillEffect {
+        val shown = checkNotNull(page.state.live)
+        val budget = checkNotNull(shown.budget)
+        val offer = checkNotNull(shown.raise)
+        require(amount > budget.limit && budget.spent >= budget.limit)
+        val current = checkNotNull(requireCurrent(checkNotNull(page.state.reference)).live)
+        require(current.budget == budget && current.raise == offer)
+        return offer
     }
 
-    /** A successful filing changes no visible limit until a fresh installation read confirms it. */
+    fun reviewLimit(page: SkillPage.Detail, amount: Long): SkillPage.Raise {
+        take(page)
+        currentRaise(page, amount)
+        return show(SkillPage.Raise(page, checkNotNull(page.state.live?.budget), amount))
+    }
+
+    /** Only the enrolled service can identify this installation's billing subject. */
     fun raise(page: SkillPage.Raise): SkillPage.Raised {
         take(page)
         val ref = checkNotNull(page.detail.state.reference)
-        val budget = checkNotNull(requireCurrent(ref).live?.budget)
-        require(page.budget == budget && budget.canRequest && page.amount > budget.limit)
+        val offer = currentRaise(page.detail, page.amount)
         val request = buildJsonObject {
-            put("agent_id", checkNotNull(budget.agent))
-            put("period", "month")
+            put("input", ref.name)
+            put("action", offer.action)
+            put("review", offer.review)
             put("amount_nano_usd", page.amount)
-            put("current_nano_usd", budget.limit)
         }
         live()
-        val receipt = SidecarJson.decodeFromString<SkillRaiseReceipt>(gateway.raise(request.toString()))
-        val pending = when (receipt.outcome) {
-            "approval_pending" -> {
-                require(ProgramsJson.validId(checkNotNull(receipt.approval)))
-                true
-            }
-            "done" -> {
-                require(receipt.approval == null)
-                false
-            }
+        val receipt = SkillReplies.raiseResponse(gateway.control(request.toString()))
+        require(SkillReplies.same(ref, checkNotNull(receipt.reference)))
+        val result = checkNotNull(receipt.live)
+        val pending = when (result.raiseOutcome) {
+            "approval_pending" -> true
+            "done" -> false
             else -> error("No budget decision")
         }
-        val latest = checkNotNull(requireCurrent(ref).live?.budget)
-        require(latest.period == budget.period)
-        return show(SkillPage.Raised(latest, pending))
+        val effective = if (pending) page.budget.limit else page.amount
+        fun checkedBudget(view: SkillLive): SkillBudget {
+            require(view.actions.none { it.review == offer.review })
+            val current = checkNotNull(view.budget)
+            require(current.period == page.budget.period && current.limit == effective)
+            return current
+        }
+        checkedBudget(result)
+        val refreshed = checkedBudget(checkNotNull(requireCurrent(ref).live))
+        return show(SkillPage.Raised(refreshed, pending))
     }
 
     fun propose(page: SkillPage.Detail, effect: SkillEffect): SkillPage.Control {
         take(page)
-        require(page.state.live?.actions?.any { it === effect } == true)
+        require(effect.action != "raise" && page.state.live?.actions?.any { it === effect } == true)
         val ref = checkNotNull(page.state.reference)
         require(effect in requireCurrent(ref).live?.actions.orEmpty())
         return show(SkillPage.Control(page, effect))
@@ -361,7 +371,7 @@ internal class SkillSession(
         take(page)
         val ref = checkNotNull(page.detail.state.reference)
         val current = requireCurrent(ref)
-        require(page.effect in current.live?.actions.orEmpty())
+        require(page.effect.action != "raise" && page.effect in current.live?.actions.orEmpty())
         val request = buildJsonObject {
             put("input", ref.name)
             put("action", page.effect.action)

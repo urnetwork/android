@@ -16,7 +16,10 @@ internal class SkillLive(
     val log: String? = null,
     val actions: List<SkillEffect> = emptyList(),
     val budget: SkillBudget? = null,
+    @SerialName("raise_outcome") val raiseOutcome: String? = null,
 ) {
+    val raise: SkillEffect? get() = actions.singleOrNull { it.action == "raise" }
+
     fun verify(phase: String, spent: Long) {
         budget?.let { it.verify(spent) }
         require(phase in setOf("ready", "running", "stopped", "failed", "waking", "stopping"))
@@ -27,6 +30,8 @@ internal class SkillLive(
         require(price == null || price > 0)
         require(actions.map { it.review }.distinct().size == actions.size)
         actions.forEach { it.verify(phase) }
+        require(actions.count { it.action == "raise" } <= 1)
+        if (raise != null) require(budget != null && budget.spent >= budget.limit)
     }
 
     override fun toString() = "SkillLive"
@@ -47,7 +52,8 @@ internal data class SkillEffect(
             proposal.verify()
             require(branch == null || branch == proposal.branch)
         } else {
-            require(pull == null && action in setOf("stop", "retry"))
+            require(pull == null && action in setOf("stop", "retry", "raise"))
+            if (action == "raise") require(branch == null)
             if (action == "retry") require(phase == "failed")
         }
     }
@@ -78,26 +84,17 @@ internal data class SkillPull(
     override fun toString() = "SkillPull"
 }
 
-/** Current private UTC accounting. Only the native reader can identify a dedicated billing agent. */
+/** Current private UTC accounting. The service resolves the billing subject. */
 @Serializable
 internal data class SkillBudget(
     @SerialName("limit_nano_usd") val limit: Long,
     @SerialName("spent_nano_usd") val spent: Long,
     val period: String,
-    @SerialName("billing_agent_id") val agent: String? = null,
 ) {
     fun verify(reported: Long) {
         require(spent == reported && spent >= 0 && limit > 0)
         require(period.matches(Regex("[0-9]{4}-(0[1-9]|1[0-2])")))
-        require(agent == null || ProgramsJson.validId(agent))
     }
 
-    val canRequest: Boolean get() = agent != null && spent >= limit
     override fun toString() = "SkillBudget"
 }
-
-@Serializable
-internal class SkillRaiseReceipt(
-    val outcome: String,
-    @SerialName("approval_id") val approval: String? = null,
-)

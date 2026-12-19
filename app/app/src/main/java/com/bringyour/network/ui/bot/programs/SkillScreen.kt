@@ -98,8 +98,11 @@ internal fun SkillScreen(
             is SkillPage.Talk -> Unit
             is SkillPage.Edit -> item { SkillSettings(page, owner) }
             is SkillPage.Raise -> item {
-                Text(botSanitize(checkNotNull(page.detail.state.reference).name))
+                val ref = checkNotNull(page.detail.state.reference)
+                Text(botSanitize(ref.name + " · " + ref.enclave))
+                Text(botSanitize(ref.values.commit), fontFamily = FontFamily.Monospace)
                 Text(skillMonth(page.budget.period, locale))
+                Text(stringResource(R.string.skills_spent) + " · " + preciseUsd(page.budget.spent, locale))
                 Text(preciseUsd(page.budget.limit, locale) + " → " + preciseUsd(page.amount, locale))
                 Button(onClick = { owner.act(page) { raise(page) } }, modifier = Modifier.testTag("skill-month-send")) {
                     Text(stringResource(R.string.send))
@@ -115,7 +118,7 @@ internal fun SkillScreen(
                 item {
                     Text(botSanitize(current.name + " · " + current.enclave))
                     Text(botSanitize(current.values.commit), fontFamily = FontFamily.Monospace)
-                    SkillValuesView(current, null)
+                    SkillValuesView(current, null, page.detail.state.live?.budget?.limit ?: current.values.budget)
                     page.detail.state.live?.price?.let { Text(computeBalanceMoney(it, locale) + " · " + stringResource(R.string.skills_hour)) }
                     if (page.effect.action == "stop") Text(stringResource(R.string.skills_snapshot))
                     if (page.effect.action == "retry") Text(stringResource(R.string.skills_retry))
@@ -287,9 +290,9 @@ internal fun SkillScreen(
                     val limit = budget?.limit ?: ref.values.budget
                     Text(stringResource(R.string.skills_spent) + " · " + computeBalanceMoney(page.state.spent, locale) +
                         " / " + computeBalanceMoney(limit, locale))
-                    if (budget != null) {
-                        Text(skillMonth(budget.period, locale))
-                        if (budget.canRequest) {
+                    if (live?.budget != null) {
+                        Text(skillMonth(live.budget.period, locale))
+                        if (live.raise != null) {
                             var usd by remember(page) { mutableStateOf("") }
                             OutlinedTextField(usd, onValueChange = { usd = it }, singleLine = true,
                                 label = { Text(stringResource(R.string.programs_month_budget)) })
@@ -305,7 +308,7 @@ internal fun SkillScreen(
                         TextButton(onClick = { owner.act(page) { reviewKeep(page) } }) { Text(stringResource(R.string.skills_keep)) }
                     }
                 }
-                items(live?.actions.orEmpty()) { action ->
+                items(live?.actions.orEmpty().filterNot { it.action == "raise" }) { action ->
                     action.branch?.let { Text(botSanitize(it)) }
                     action.pull?.let { Text(it.title) }
                     TextButton(onClick = { owner.act(page) { propose(page, action) } },

@@ -93,7 +93,11 @@ class ProgramsWiringTest {
             assertTrue(method, skills.contains("programs.$method("))
         }
         assertTrue(skills.contains("current.talkPack(request)"))
-        assertTrue(skills.contains("compute.raiseBudget(request)"))
+        assertFalse(skills.contains(".raiseBudget("))
+        assertFalse(skills.contains("sidecar.compute("))
+        val session = File(ui, "bot/programs/SkillSession.kt").readText()
+        assertFalse(session.contains("agent_id"))
+        assertTrue(session.contains("SkillReplies.raiseResponse(gateway.control("))
         assertFalse(skills.contains(".attach("))
         val requests = File(ui, "bot/programs/ProgramRequests.kt").readText()
         assertTrue(viewModel.contains("ProgramRequests(context, sidecar, harnesses, ::current).execute(request)"))
