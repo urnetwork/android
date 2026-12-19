@@ -60,6 +60,8 @@ private data class ChargeWire(
 }
 
 private val directProviders = mapOf("saygm" to (3 to "SayGM"), "engy" to (2 to "Engy"))
+
+internal fun directProviderIds(): Set<String> = directProviders.keys
 private val modelPart = Regex("[a-z0-9.-]+")
 private val modelEfforts = setOf("off", "minimal", "low", "medium", "high", "xhigh", "max")
 
@@ -91,6 +93,8 @@ private class StopWire(
     class Move(val model: String, val destination: JsonElement)
 
     fun review(id: String): StopPreview {
+        require(revision.matches(Regex("[0-9A-Fa-f]{64}")))
+        require(models == models.sorted() && models == moves.map { it.model })
         val inventory = models.toSet()
         require(inventory.size == models.size && models.all { canonicalOn(id, it) })
         val dispositions = moves.map {

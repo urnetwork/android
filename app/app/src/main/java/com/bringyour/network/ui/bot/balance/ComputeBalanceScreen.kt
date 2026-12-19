@@ -133,7 +133,10 @@ internal fun ComputeBalanceScreen(
             model.urlOpened()
         }
     }
-    ComputeFrame(model.ui, computeActions(model), onBack, providerRows)
+    ComputeFrame(model.ui, computeActions(model), onBack) {
+        if (providerRows != null) providerRows()
+        else com.bringyour.network.ui.bot.providers.ProviderCards()
+    }
 }
 
 /** T7 in its frame, the top bar with Back over the body, drawn from state alone. */

@@ -9,13 +9,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProviderReviewTest {
+    private val revision = "ab".repeat(32)
+    private val replacement = "cd".repeat(32)
     private val data = """{
         "can_answer":true,
         "verified_hardware":["Chutes"],
         "providers":[
             {"provider":"engy","state":"in_use","open":false,"revision":0,"count":0,"overrun_nano_usd":0},
             {"provider":"saygm","state":"in_use","open":true,"revision":7,"count":1,"overrun_nano_usd":1950000000,
-             "stop_preview":{"policy_revision":"policy-1","models":["saygm-glm-5.2-high","saygm-glm-5.2-low"],
+             "stop_preview":{"policy_revision":"$revision","models":["saygm-glm-5.2-high","saygm-glm-5.2-low"],
              "moves":[{"model":"saygm-glm-5.2-high","destination":"engy"},{"model":"saygm-glm-5.2-low","destination":null}]}}
         ],
         "overruns":[{"charge_id":"00000000-0000-4000-8000-000000000001","provider":3,"provider_slug":"saygm",
@@ -24,7 +26,7 @@ class ProviderReviewTest {
             "overrun_nano_usd":1950000000,"settle_time_ms":1797436800000}]
     }"""
     private val preview = StopPreview(
-        "policy-1", setOf("saygm-glm-5.2-high", "saygm-glm-5.2-low"),
+        revision, setOf("saygm-glm-5.2-high", "saygm-glm-5.2-low"),
         listOf(ProviderMove("saygm-glm-5.2-high", "Engy"), ProviderMove("saygm-glm-5.2-low", null)),
     )
     private fun read(json: String = data, personal: Boolean = false): ProviderReview =
@@ -74,7 +76,7 @@ class ProviderReviewTest {
         val pages = ProviderPages { work, done -> done(work()) }
         pages.bind(source)
         val first = pages.page as ProviderPage.Current
-        wire = data.replace("policy-1", "policy-2")
+        wire = data.replace(revision, replacement)
         pages.answer(first, ProviderDecision(first.review, provider, ProviderChoice.STOP))
         val fresh = pages.page as ProviderPage.Current
         assertEquals(ProviderOutcome.REFUSED, fresh.result)
@@ -168,6 +170,30 @@ class ProviderReviewTest {
     }
 
     @Test
+    fun notificationTapsCarryOnlyALiveSingleUseReference() {
+        var nonce = 0
+        val routes = ProviderRoutes { (++nonce).toString() }
+        val notice = checkNotNull(review.notice(ProviderWake("binding", "saygm")))
+        val original = ProviderAlert(notice)
+        val first = routes.keep(original).single()
+        assertEquals("overrun/1", first)
+        val again = ProviderAlert(notice.copy(again = true))
+        val pair = routes.keep(again)
+        assertEquals(listOf("overrun/2", "overrun/3"), pair)
+        assertNull(routes.take(first))
+        assertNull(routes.take("overrun/saygm"))
+        val stop = checkNotNull(routes.take(pair.last()))
+        assertTrue(stop.alert === again && stop.stop)
+        assertNull(routes.take(pair.first()))
+        assertNull(routes.take(pair.last()))
+        val retired = routes.keep(original).single()
+        routes.clear()
+        assertNull(routes.take(retired))
+        val member = ProviderAlert(notice.copy(access = ProviderAccess.MEMBER, again = true))
+        assertFalse(checkNotNull(routes.take(routes.keep(member).single())).stop)
+    }
+
+    @Test
     fun ownerAndPersonalAnswersRequireOneExactConfirmedChoice() {
         for (access in listOf(ProviderAccess.NETWORK_ADMIN, ProviderAccess.PERSONAL)) {
             val current = read(personal = access == ProviderAccess.PERSONAL)
@@ -193,7 +219,11 @@ class ProviderReviewTest {
         assertEquals(preview, provider.impact)
         for (invalid in listOf(
             data.replace("stop_preview", "other_preview"),
-            data.replace("policy-1", ""),
+            data.replace(revision, ""),
+            data.replace(revision, "xz".repeat(32)),
+            data.replace(revision, revision.dropLast(1)),
+            data.replace("saygm-glm-5.2-low", "saygm-a-low"),
+            data.replace(""""saygm-glm-5.2-high","saygm-glm-5.2-low"""", """"saygm-glm-5.2-low","saygm-glm-5.2-high""""),
             data.replace(",\"destination\":null", ""),
             data.replace(""""destination":"engy"""", """"destination":"unknown""""),
             data.replace(""""destination":"engy"""", """"destination":"saygm""""),
@@ -275,7 +305,7 @@ class ProviderReviewTest {
         assertEquals(2, joined.pending().single().charges.size)
         for (bad in listOf(
             page, data, second.replace("\"revision\":7", "\"revision\":8"), second.replace("saygm", "unknown"),
-            second.replace("policy-1", "policy-2"), second.replace("Chutes", "Unexpected"),
+            second.replace(revision, replacement), second.replace("Chutes", "Unexpected"),
         )) {
             assertTrue(runCatching { readProviders("binding", false, { true }, { page }, { bad }) }.isFailure)
         }
