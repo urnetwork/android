@@ -509,6 +509,15 @@ class LocalizedUiTextTest {
     }
 }
 
+/** Count resource references in code, including template expressions. Ignore comments and literal text. */
+internal fun File.kotlinResourceIds(kind: String): Set<String> {
+    val source = KotlinSource(path, readText())
+    return Regex("""\bR\.$kind\.(\w+)""").findAll(source.text)
+        .filter { source.isCode(it.range.first) }
+        .map { it.groupValues[1] }
+        .toSet()
+}
+
 /** How a source character reads: code, part of a string literal (quotes and template text included), or ignored. */
 private enum class Kind { CODE, STRING, IGNORED }
 
