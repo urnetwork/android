@@ -9,9 +9,13 @@ import com.bringyour.network.sidecar.SidecarSubs
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.agents.BotHarnessHolder
 import com.bringyour.network.ui.bot.exits.ComingModelExitsController
 import com.bringyour.network.ui.bot.exits.ModelExitsController
 import com.bringyour.network.ui.bot.exits.ModelExitsScreenModel
+import com.bringyour.network.ui.bot.review.DeliveryReviewModel
+import com.bringyour.network.ui.bot.review.DeliveryReviewTarget
+import com.bringyour.network.ui.bot.review.SdkDeliveryController
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarModels
 import com.bringyour.sdk.SidecarModelsListener
@@ -34,10 +38,13 @@ import kotlinx.coroutines.launch
 class ModelsViewModel @Inject constructor(
     private val host: SidecarHost,
     private val access: SidecarSdkAccess,
+    private val harnesses: BotHarnessHolder,
 ) : ViewModel() {
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "models") }
 
     internal val model = ModelsScreenModel(post = { block -> viewModelScope.launch { block() } }, settings = ModelsScreenSettings.default())
+
+    internal val delivery = DeliveryReviewModel(DeliveryReviewTarget()) { block -> viewModelScope.launch { block() } }
 
     // T24's sheet: the ways stay coming until the sdk lists them (AN-132), the saved way shows from the models key
     internal val exits = ModelExitsScreenModel(post = { block -> viewModelScope.launch { block() } })
@@ -54,7 +61,10 @@ class ModelsViewModel @Inject constructor(
         }
     }
 
-    internal fun setVisible(next: Boolean) = model.setVisible(next)
+    internal fun setVisible(next: Boolean) {
+        model.setVisible(next)
+        delivery.visible(next)
+    }
 
     private fun bind() {
         val state = host.state.value
@@ -72,19 +82,21 @@ class ModelsViewModel @Inject constructor(
                 bound = null
             }
             model.setTarget(target, bound)
+            delivery.bind(null)
             bindExits(null)
             return
         }
         val held = bound
         if (held == null || held.sidecar !== sidecar || held.signIn !== signIn) {
             held?.close()
-            bound = SdkModelsController(sidecar, signIn, worker, model.listener) {
+            bound = SdkModelsController(sidecar, signIn, worker, model.listener, harnesses) {
                 access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
                     access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
                     access.sidecar.value === sidecar && signIn.current
             }
         }
         model.setTarget(target, bound)
+        delivery.bind(bound?.delivery)
         bindExits(bound)
     }
 
@@ -102,6 +114,7 @@ class ModelsViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        delivery.bind(null)
         model.close()
         exits.close()
         boundExits?.close()
@@ -121,12 +134,17 @@ private class SdkModelsController(
     val signIn: Any,
     private val worker: ExecutorService,
     listener: ModelsListener,
+    harnesses: BotHarnessHolder,
     private val verified: () -> Boolean,
 ) : ModelsController {
     private val subs = SidecarSubs()
 
     @Volatile
     private var closed = false
+
+    val delivery = SdkDeliveryController(worker) {
+        if (!closed && verified()) harnesses.harnessOf(sidecar) else null
+    }
 
     init {
         worker.executeOrDrop {

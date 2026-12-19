@@ -76,12 +76,48 @@ internal fun BotTerminalEntryRow(
         is BotTerminalEntry.Approval -> BotApprovalCard(entry, ui, actions)
         is BotTerminalEntry.Request -> BotRequestCard(entry, ui, actions)
         is BotTerminalEntry.Line -> BotLineRow(entry)
+        is BotTerminalEntry.Review -> BotReviewCard(entry.check)
         is BotTerminalEntry.Plan -> BotPlanCardRow(
             entry = entry,
             labels = workLabels,
             opens = entry.card.target.pair == ui.planOpens,
             onOpen = actions::openPlan,
             tiers = settings.workTiers,
+        )
+    }
+}
+
+// No interactive text or interpretation of the reviewer's fields. Only
+// the separately issued, pending select request can answer the core.
+@Composable
+private fun BotReviewCard(check: BotEvent.Review) {
+    val title = if (check.pass) R.string.delivery_review_passed else R.string.delivery_review_failed
+    val severity = when (check.severity) {
+        "minor" -> R.string.delivery_review_minor
+        "major" -> R.string.delivery_review_major
+        "blocker" -> R.string.delivery_review_blocker
+        else -> null
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+            .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp)).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = if (check.pass) Green else Red)
+        Text(check.model, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+        if (severity != null) Text(stringResource(severity), style = MaterialTheme.typography.labelMedium, color = TextMuted)
+        if (check.reasons.isNotEmpty()) {
+            Text(stringResource(R.string.delivery_review_reading), style = MaterialTheme.typography.labelMedium, color = TextMuted)
+            check.reasons.forEach { reason ->
+                Text(reason.criterion, style = MaterialTheme.typography.titleSmall, color = TextOnBackground)
+                Text(reason.finding, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+                Text(reason.evidence, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            }
+        }
+        Text(
+            stringResource(R.string.delivery_review_check) + " · " + botUsd(check.costNanoUsd),
+            style = MaterialTheme.typography.labelMedium,
+            color = TextMuted,
         )
     }
 }
@@ -413,7 +449,16 @@ private fun BotRequestCard(entry: BotTerminalEntry.Request, ui: BotRunUi, action
             BotUiRequest.SELECT -> FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 request.options.forEach { option ->
                     OutlinedButton(enabled = !answering, onClick = { actions.answer(request.id, BotUiAnswer(value = option)) }) {
-                        Text(option)
+                        val review = request.id.startsWith("delivery_review/") &&
+                            (request.options == listOf("Stop", "Send anyway") ||
+                                request.options == listOf("Stop", "Send anyway", "Retry"))
+                        val label = if (!review) null else when (option) {
+                            "Stop" -> R.string.bot_run_stop
+                            "Send anyway" -> R.string.delivery_review_send_anyway
+                            "Retry" -> R.string.retry
+                            else -> null
+                        }
+                        Text(if (label == null) option else stringResource(label))
                     }
                 }
                 TextButton(enabled = !answering, onClick = { actions.answer(request.id, BotUiAnswer(cancelled = true)) }) {
