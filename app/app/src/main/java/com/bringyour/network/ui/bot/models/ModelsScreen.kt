@@ -99,6 +99,9 @@ internal interface ModelsActions {
     fun choose(name: String)
     fun setEffort(effort: String)
     fun setTeeOnly(on: Boolean)
+    fun setResidency(rule: ModelResidency)
+    fun setSeller(name: String, on: Boolean)
+    fun setCacheLonger(mode: String)
     fun editAllow()
     fun toggleAllow(name: String)
     fun saveAllow()
@@ -218,6 +221,9 @@ internal fun modelsActions(model: ModelsScreenModel, openPlans: (() -> Unit)? = 
     override fun choose(name: String) = model.choose(name)
     override fun setEffort(effort: String) = model.setEffort(effort)
     override fun setTeeOnly(on: Boolean) = model.setTeeOnly(on)
+    override fun setResidency(rule: ModelResidency) = model.setResidency(rule)
+    override fun setSeller(name: String, on: Boolean) = model.setSeller(name, on)
+    override fun setCacheLonger(mode: String) = model.setCacheLonger(mode)
     override fun editAllow() = model.editAllow()
     override fun toggleAllow(name: String) = model.toggleAllow(name)
     override fun saveAllow() = model.saveAllow()
@@ -280,6 +286,7 @@ internal fun ModelsContent(
         }
         if (actions.picker?.ui?.personal == false) return@Column
         ModelsTeeOnly(settings, ui.changing, actions)
+        ModelsPlacement(catalog, settings, ui.changing, actions, locale)
         if (host == null && delivery != null && !settings.unreadable) {
             val allowed = catalog.entries.filter { entry ->
                 entry.signed && entry.unavailable.isEmpty() && choosable(entry)
@@ -527,6 +534,13 @@ private fun ModelRow(
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
         )
+        if (entry.kind == ModelKind.TEE) {
+            Text(
+                entry.holderLine.ifEmpty { stringResource(id = R.string.models_holder) },
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+            )
+        }
         entry.remote?.takeIf { entry.kind != ModelKind.PLAN }?.let { prices ->
             Text(
                 stringResource(
