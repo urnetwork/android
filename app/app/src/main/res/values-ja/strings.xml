@@ -986,6 +986,10 @@
     <string name="burner_records_fix">修正</string>
     <string name="burner_records_fix_count">修正が必要なレコード · %1$s 件</string>
     <string name="burner_records_fixed">URnetwork が修正</string>
+    <string name="burner_records_guided_approve">承認して TXT の値をコピー</string>
+    <string name="burner_records_guided_done">TXT の値をコピーしました。変更を適用するには、DNS ホストでレコードを更新してください。</string>
+    <string name="burner_records_guided_quarantine">監視から隔離に切り替えますか？ DMARC の検証に失敗したメールは迷惑メールに振り分けられることがあります。</string>
+    <string name="burner_records_guided_reject">隔離から拒否に切り替えますか？ 受信サーバーが DMARC の検証に失敗したメールを拒否することがあります。</string>
     <string name="burner_records_history">過去 30 日間の変更</string>
     <string name="burner_records_history_bogus">DNSSEC の検証に失敗しました</string>
     <string name="burner_records_history_pending">DNS の変更の反映待ち</string>

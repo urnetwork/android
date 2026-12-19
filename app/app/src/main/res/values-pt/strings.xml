@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Corrigir</string>
     <string name="burner_records_fix_count">Registos a corrigir · %1$s</string>
     <string name="burner_records_fixed">Corrigido pela URnetwork</string>
+    <string name="burner_records_guided_approve">Aprovar e copiar o valor TXT</string>
+    <string name="burner_records_guided_done">Valor TXT copiado. Atualize o registo no seu fornecedor de DNS para aplicar a alteração.</string>
+    <string name="burner_records_guided_quarantine">Passar da monitorização para a quarentena? As mensagens que falharem a verificação DMARC podem ir para o correio não solicitado.</string>
+    <string name="burner_records_guided_reject">Passar da quarentena para a rejeição? Os servidores de destino podem recusar mensagens que falhem a verificação DMARC.</string>
     <string name="burner_records_history">Alterações nos últimos 30 dias</string>
     <string name="burner_records_history_bogus">A validação DNSSEC falhou</string>
     <string name="burner_records_history_pending">A aguardar a propagação das alterações de DNS</string>

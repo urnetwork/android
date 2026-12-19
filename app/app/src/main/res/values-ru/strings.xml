@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Исправить</string>
     <string name="burner_records_fix_count">Записи для исправления · %1$s</string>
     <string name="burner_records_fixed">Исправлено URnetwork</string>
+    <string name="burner_records_guided_approve">Подтвердить и скопировать значение TXT</string>
+    <string name="burner_records_guided_done">Значение TXT скопировано. Чтобы применить изменение, обновите запись у своего провайдера DNS.</string>
+    <string name="burner_records_guided_quarantine">Перейти от наблюдения к карантину? Письма, не прошедшие проверку DMARC, могут попасть в спам.</string>
+    <string name="burner_records_guided_reject">Перейти от карантина к отклонению? Принимающие серверы могут отклонять письма, не прошедшие проверку DMARC.</string>
     <string name="burner_records_history">Изменения за последние 30 дней</string>
     <string name="burner_records_history_bogus">Проверка DNSSEC не пройдена</string>
     <string name="burner_records_history_pending">Ожидание распространения изменений DNS</string>

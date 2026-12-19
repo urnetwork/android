@@ -986,6 +986,10 @@
     <string name="burner_records_fix">แก้ไข</string>
     <string name="burner_records_fix_count">ระเบียนที่ต้องแก้ไข · %1$s</string>
     <string name="burner_records_fixed">แก้ไขโดย URnetwork</string>
+    <string name="burner_records_guided_approve">อนุมัติและคัดลอกค่า TXT</string>
+    <string name="burner_records_guided_done">คัดลอกค่า TXT แล้ว อัปเดตระเบียนที่โฮสต์ DNS เพื่อใช้การเปลี่ยนแปลง</string>
+    <string name="burner_records_guided_quarantine">เปลี่ยนจากการตรวจสอบเป็นการกักกันไหม ข้อความที่ไม่ผ่านการตรวจสอบ DMARC อาจไปอยู่ในจดหมายขยะ</string>
+    <string name="burner_records_guided_reject">เปลี่ยนจากการกักกันเป็นการปฏิเสธไหม เซิร์ฟเวอร์ปลายทางอาจปฏิเสธข้อความที่ไม่ผ่านการตรวจสอบ DMARC</string>
     <string name="burner_records_history">การเปลี่ยนแปลงใน 30 วันที่ผ่านมา</string>
     <string name="burner_records_history_bogus">การตรวจสอบ DNSSEC ไม่สำเร็จ</string>
     <string name="burner_records_history_pending">กำลังรอให้การเปลี่ยนแปลง DNS กระจายทั่วถึง</string>

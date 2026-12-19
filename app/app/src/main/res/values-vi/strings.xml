@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Sửa</string>
     <string name="burner_records_fix_count">Bản ghi cần sửa · %1$s</string>
     <string name="burner_records_fixed">URnetwork đã sửa</string>
+    <string name="burner_records_guided_approve">Phê duyệt và sao chép giá trị TXT</string>
+    <string name="burner_records_guided_done">Đã sao chép giá trị TXT. Cập nhật bản ghi tại nhà cung cấp DNS để áp dụng thay đổi.</string>
+    <string name="burner_records_guided_quarantine">Chuyển từ theo dõi sang cách ly? Thư không vượt qua kiểm tra DMARC có thể bị đưa vào thư rác.</string>
+    <string name="burner_records_guided_reject">Chuyển từ cách ly sang từ chối? Máy chủ nhận có thể từ chối thư không vượt qua kiểm tra DMARC.</string>
     <string name="burner_records_history">Thay đổi trong 30 ngày qua</string>
     <string name="burner_records_history_bogus">Xác thực DNSSEC không thành công</string>
     <string name="burner_records_history_pending">Đang chờ thay đổi DNS lan truyền</string>

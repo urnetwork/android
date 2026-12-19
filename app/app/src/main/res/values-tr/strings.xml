@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Düzelt</string>
     <string name="burner_records_fix_count">Düzeltilecek kayıtlar · %1$s</string>
     <string name="burner_records_fixed">URnetwork tarafından düzeltildi</string>
+    <string name="burner_records_guided_approve">Onayla ve TXT değerini kopyala</string>
+    <string name="burner_records_guided_done">TXT değeri kopyalandı. Değişikliği uygulamak için DNS sağlayıcınızdaki kaydı güncelleyin.</string>
+    <string name="burner_records_guided_quarantine">İzlemeden karantinaya geçilsin mi? DMARC denetiminden geçemeyen iletiler istenmeyen postaya düşebilir.</string>
+    <string name="burner_records_guided_reject">Karantinadan reddetmeye geçilsin mi? Alıcı sunucular DMARC denetiminden geçemeyen iletileri reddedebilir.</string>
     <string name="burner_records_history">Son 30 gündeki değişiklikler</string>
     <string name="burner_records_history_bogus">DNSSEC doğrulaması başarısız oldu</string>
     <string name="burner_records_history_pending">DNS değişikliklerinin yayılması bekleniyor</string>

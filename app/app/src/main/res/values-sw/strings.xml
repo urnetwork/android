@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Rekebisha</string>
     <string name="burner_records_fix_count">Rekodi za kurekebisha · %1$s</string>
     <string name="burner_records_fixed">Imerekebishwa na URnetwork</string>
+    <string name="burner_records_guided_approve">Idhinisha na unakili thamani ya TXT</string>
+    <string name="burner_records_guided_done">Thamani ya TXT imenakiliwa. Sasisha rekodi kwa mtoa huduma wako wa DNS ili kutumia mabadiliko.</string>
+    <string name="burner_records_guided_quarantine">Ubadilishe kutoka ufuatiliaji hadi karantini? Ujumbe usiopita ukaguzi wa DMARC unaweza kupelekwa kwenye barua taka.</string>
+    <string name="burner_records_guided_reject">Ubadilishe kutoka karantini hadi kukataa? Seva zinazopokea zinaweza kukataa ujumbe usiopita ukaguzi wa DMARC.</string>
     <string name="burner_records_history">Mabadiliko ya siku 30 zilizopita</string>
     <string name="burner_records_history_bogus">Uthibitishaji wa DNSSEC haukufaulu</string>
     <string name="burner_records_history_pending">Inasubiri mabadiliko ya DNS yasambae</string>

@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Διόρθωση</string>
     <string name="burner_records_fix_count">Εγγραφές για διόρθωση · %1$s</string>
     <string name="burner_records_fixed">Διορθώθηκε από το URnetwork</string>
+    <string name="burner_records_guided_approve">Έγκριση και αντιγραφή τιμής TXT</string>
+    <string name="burner_records_guided_done">Η τιμή TXT αντιγράφηκε. Ενημερώστε την εγγραφή στον πάροχο DNS για να εφαρμόσετε την αλλαγή.</string>
+    <string name="burner_records_guided_quarantine">Μετάβαση από παρακολούθηση σε καραντίνα; Τα μηνύματα που αποτυγχάνουν στον έλεγχο DMARC μπορεί να καταλήξουν στα ανεπιθύμητα.</string>
+    <string name="burner_records_guided_reject">Μετάβαση από καραντίνα σε απόρριψη; Οι διακομιστές λήψης μπορεί να απορρίψουν μηνύματα που αποτυγχάνουν στον έλεγχο DMARC.</string>
     <string name="burner_records_history">Αλλαγές τελευταίων 30 ημερών</string>
     <string name="burner_records_history_bogus">Η επικύρωση DNSSEC απέτυχε</string>
     <string name="burner_records_history_pending">Αναμονή διάδοσης της αλλαγής DNS</string>

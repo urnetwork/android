@@ -986,6 +986,10 @@
     <string name="burner_records_fix">수정</string>
     <string name="burner_records_fix_count">수정할 레코드 · %1$s개</string>
     <string name="burner_records_fixed">URnetwork에서 수정</string>
+    <string name="burner_records_guided_approve">승인하고 TXT 값 복사</string>
+    <string name="burner_records_guided_done">TXT 값이 복사되었습니다. 변경 사항을 적용하려면 DNS 호스트에서 레코드를 업데이트하세요.</string>
+    <string name="burner_records_guided_quarantine">모니터링에서 격리로 전환할까요? DMARC 검사를 통과하지 못한 메일은 스팸으로 분류될 수 있습니다.</string>
+    <string name="burner_records_guided_reject">격리에서 거부로 전환할까요? 수신 서버에서 DMARC 검사를 통과하지 못한 메일을 거부할 수 있습니다.</string>
     <string name="burner_records_history">지난 30일간의 변경 사항</string>
     <string name="burner_records_history_bogus">DNSSEC 검증 실패</string>
     <string name="burner_records_history_pending">DNS 변경 사항 전파 대기 중</string>

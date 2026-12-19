@@ -986,6 +986,10 @@
     <string name="burner_records_fix">ठीक करें</string>
     <string name="burner_records_fix_count">ठीक करने वाले रिकॉर्ड · %1$s</string>
     <string name="burner_records_fixed">URnetwork ने ठीक किया</string>
+    <string name="burner_records_guided_approve">स्वीकृति दें और TXT मान कॉपी करें</string>
+    <string name="burner_records_guided_done">TXT मान कॉपी किया गया। बदलाव लागू करने के लिए अपने DNS होस्ट पर रिकॉर्ड अपडेट करें।</string>
+    <string name="burner_records_guided_quarantine">निगरानी से क्वारंटीन पर जाएँ? DMARC जाँच में विफल संदेश स्पैम में जा सकते हैं।</string>
+    <string name="burner_records_guided_reject">क्वारंटीन से अस्वीकार करने पर जाएँ? प्राप्तकर्ता के सर्वर DMARC जाँच में विफल संदेशों को अस्वीकार कर सकते हैं।</string>
     <string name="burner_records_history">पिछले 30 दिनों के बदलाव</string>
     <string name="burner_records_history_bogus">DNSSEC सत्यापन विफल रहा</string>
     <string name="burner_records_history_pending">DNS में हुए बदलाव लागू होने की प्रतीक्षा है</string>

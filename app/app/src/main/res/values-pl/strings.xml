@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Napraw</string>
     <string name="burner_records_fix_count">Rekordy do naprawy · %1$s</string>
     <string name="burner_records_fixed">Naprawione przez URnetwork</string>
+    <string name="burner_records_guided_approve">Zatwierdź i skopiuj wartość TXT</string>
+    <string name="burner_records_guided_done">Skopiowano wartość TXT. Aby zastosować zmianę, zaktualizuj rekord u dostawcy DNS.</string>
+    <string name="burner_records_guided_quarantine">Przejść z monitorowania do kwarantanny? Wiadomości, które nie przejdą kontroli DMARC, mogą trafić do spamu.</string>
+    <string name="burner_records_guided_reject">Przejść z kwarantanny do odrzucania? Serwery odbiorcze mogą odrzucić wiadomości, które nie przejdą kontroli DMARC.</string>
     <string name="burner_records_history">Zmiany z ostatnich 30 dni</string>
     <string name="burner_records_history_bogus">Weryfikacja DNSSEC nie powiodła się</string>
     <string name="burner_records_history_pending">Oczekiwanie na rozpropagowanie zmian DNS</string>

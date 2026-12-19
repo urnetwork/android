@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Beheben</string>
     <string name="burner_records_fix_count">Zu korrigierende Einträge · %1$s</string>
     <string name="burner_records_fixed">Von URnetwork behoben</string>
+    <string name="burner_records_guided_approve">Genehmigen und TXT-Wert kopieren</string>
+    <string name="burner_records_guided_done">TXT-Wert kopiert. Aktualisiere den Eintrag bei deinem DNS-Anbieter, um die Änderung anzuwenden.</string>
+    <string name="burner_records_guided_quarantine">Von Überwachung zu Quarantäne wechseln? Nachrichten, die die DMARC-Prüfung nicht bestehen, können im Spam landen.</string>
+    <string name="burner_records_guided_reject">Von Quarantäne zu Ablehnung wechseln? Empfangsserver können Nachrichten ablehnen, die die DMARC-Prüfung nicht bestehen.</string>
     <string name="burner_records_history">Änderungen der letzten 30 Tage</string>
     <string name="burner_records_history_bogus">DNSSEC-Prüfung fehlgeschlagen</string>
     <string name="burner_records_history_pending">DNS-Änderung wird noch verteilt</string>
