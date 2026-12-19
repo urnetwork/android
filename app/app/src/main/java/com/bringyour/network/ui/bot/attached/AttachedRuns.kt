@@ -105,8 +105,8 @@ internal data class AttachedRun(
             it.text.isNotBlank() && it.deadline > now
     }
 
-    private companion object {
-        val PROMPT_ID = Regex("[0-9a-f]{32}")
+    companion object {
+        private val PROMPT_ID = Regex("[0-9a-f]{32}")
     }
 }
 
