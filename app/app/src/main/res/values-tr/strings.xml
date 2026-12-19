@@ -162,6 +162,14 @@
     <string name="become_supporter">UR Pro\'ya geç</string>
     <string name="best_available_provider">En iyi kullanılabilir sağlayıcı</string>
     <string name="best_value">En avantajlı</string>
+    <string name="beta_channel_line">Beta sürümleri iPhone, iPad ve Mac\'te TestFlight, Android\'de Google Play testi ve web üzerinden gelir.</string>
+    <string name="beta_join_title">Betaya katılın</string>
+    <string name="beta_place_bar_front">Sıranın başı</string>
+    <string name="beta_place_bar_newest">En yeni talep</string>
+    <string name="beta_place_note">Önünüzdeki kişiler katıldıkça sıranız ilerler. Her gün birkaç kişi rastgele seçilir, bu yüzden daha erken katılabilirsiniz.</string>
+    <string name="beta_place_position_label">Sıradaki yeriniz</string>
+    <string name="beta_place_waiting_label">Bekleme listesinde</string>
+    <string name="beta_request">Beta erişimi iste</string>
     <string name="bittensor_choose_wallet">Bittensor cüzdanınızı seçin</string>
     <string name="bittensor_continue_in_browser">Tarayıcınızda devam edin ve isteği %1$s uzantısında onaylayın.</string>
     <string name="bittensor_error_address_not_in_wallet">%1$s cüzdanınızda girdiğiniz adres bulunmuyor. O hesabı cüzdanda ekleyin veya bağlayın ya da cüzdanda bulunan bir adres girin.</string>

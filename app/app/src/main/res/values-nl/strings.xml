@@ -162,6 +162,14 @@
     <string name="become_supporter">UR Pro nemen</string>
     <string name="best_available_provider">Beste beschikbare aanbieder</string>
     <string name="best_value">Beste deal</string>
+    <string name="beta_channel_line">Bètaversies komen via TestFlight op iPhone, iPad en Mac, via Google Play-tests op Android, en via het web.</string>
+    <string name="beta_join_title">Doe mee aan de bèta</string>
+    <string name="beta_place_bar_front">Begin van de rij</string>
+    <string name="beta_place_bar_newest">Nieuwste aanvraag</string>
+    <string name="beta_place_note">Je plek schuift op naarmate mensen voor je worden toegelaten. Elke dag worden een paar mensen willekeurig gekozen, dus je kunt ook eerder aan de beurt zijn.</string>
+    <string name="beta_place_position_label">Jouw plek in de rij</string>
+    <string name="beta_place_waiting_label">Op de wachtlijst</string>
+    <string name="beta_request">Bèta aanvragen</string>
     <string name="bittensor_choose_wallet">Kies je Bittensor-wallet</string>
     <string name="bittensor_continue_in_browser">Ga verder in je browser en keur het verzoek goed in de %1$s-extensie.</string>
     <string name="bittensor_error_address_not_in_wallet">Je %1$s-wallet bevat het ingevoerde adres niet. Voeg dat account in de wallet toe of koppel het, of voer een adres in dat de wallet wel bevat.</string>

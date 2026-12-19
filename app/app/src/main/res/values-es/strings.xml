@@ -162,6 +162,14 @@
     <string name="become_supporter">Obtener UR Pro</string>
     <string name="best_available_provider">Mejor proveedor disponible</string>
     <string name="best_value">Mejor oferta</string>
+    <string name="beta_channel_line">Las versiones beta llegan por TestFlight en iPhone, iPad y Mac, por las pruebas de Google Play en Android y por la web.</string>
+    <string name="beta_join_title">Únete a la beta</string>
+    <string name="beta_place_bar_front">Principio de la fila</string>
+    <string name="beta_place_bar_newest">Solicitud más reciente</string>
+    <string name="beta_place_note">Tu lugar avanza a medida que entran las personas que están delante de ti. Cada día se eligen unas pocas personas al azar, así que podrías entrar antes.</string>
+    <string name="beta_place_position_label">Tu lugar en la fila</string>
+    <string name="beta_place_waiting_label">En la lista de espera</string>
+    <string name="beta_request">Solicitar la beta</string>
     <string name="bittensor_choose_wallet">Elige tu billetera de Bittensor</string>
     <string name="bittensor_continue_in_browser">Continúa en tu navegador y aprueba la solicitud en la extensión de %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Tu billetera %1$s no tiene la dirección que introdujiste. Añade o conecta esa cuenta en la billetera, o introduce una dirección que tenga.</string>

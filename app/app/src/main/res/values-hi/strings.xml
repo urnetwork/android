@@ -162,6 +162,14 @@
     <string name="become_supporter">UR Pro प्राप्त करें</string>
     <string name="best_available_provider">सर्वश्रेष्ठ उपलब्ध प्रदाता</string>
     <string name="best_value">सबसे किफ़ायती</string>
+    <string name="beta_channel_line">बीटा बिल्ड iPhone, iPad और Mac पर TestFlight से, Android पर Google Play टेस्टिंग से, और वेब पर मिलते हैं।</string>
+    <string name="beta_join_title">बीटा में शामिल हों</string>
+    <string name="beta_place_bar_front">कतार की शुरुआत</string>
+    <string name="beta_place_bar_newest">सबसे नया अनुरोध</string>
+    <string name="beta_place_note">आपसे आगे के लोग जैसे-जैसे शामिल होते हैं, आपकी जगह आगे बढ़ती है। हर दिन कुछ लोग बेतरतीब ढंग से चुने जाते हैं, इसलिए आप जल्दी भी शामिल हो सकते हैं।</string>
+    <string name="beta_place_position_label">कतार में आपकी जगह</string>
+    <string name="beta_place_waiting_label">प्रतीक्षा सूची में</string>
+    <string name="beta_request">बीटा के लिए अनुरोध करें</string>
     <string name="bittensor_choose_wallet">अपना Bittensor वॉलेट चुनें</string>
     <string name="bittensor_continue_in_browser">अपने ब्राउज़र में जारी रखें और %1$s एक्सटेंशन में अनुरोध को मंज़ूरी दें।</string>
     <string name="bittensor_error_address_not_in_wallet">आपके %1$s वॉलेट में वह पता नहीं है जो आपने दर्ज किया है। उस खाते को वॉलेट में जोड़ें या कनेक्ट करें, या ऐसा पता दर्ज करें जो वॉलेट में हो।</string>

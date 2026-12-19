@@ -162,6 +162,14 @@
     <string name="become_supporter">Получить UR Pro</string>
     <string name="best_available_provider">Лучший доступный провайдер</string>
     <string name="best_value">Выгоднее всего</string>
+    <string name="beta_channel_line">Бета-версии приходят через TestFlight на iPhone, iPad и Mac, через тестирование в Google Play на Android и в веб-версии.</string>
+    <string name="beta_join_title">Присоединиться к бета-тестированию</string>
+    <string name="beta_place_bar_front">Начало очереди</string>
+    <string name="beta_place_bar_newest">Самая новая заявка</string>
+    <string name="beta_place_note">Ваше место продвигается, когда люди впереди вас получают доступ. Каждый день несколько человек выбирают случайным образом, так что вы можете попасть раньше.</string>
+    <string name="beta_place_position_label">Ваше место в очереди</string>
+    <string name="beta_place_waiting_label">В списке ожидания</string>
+    <string name="beta_request">Запросить бета-доступ</string>
     <string name="bittensor_choose_wallet">Выберите кошелек Bittensor</string>
     <string name="bittensor_continue_in_browser">Продолжите в браузере и подтвердите запрос в расширении %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">В вашем кошельке %1$s нет адреса, который вы ввели. Добавьте или подключите этот аккаунт в кошельке либо введите адрес, который в нём есть.</string>

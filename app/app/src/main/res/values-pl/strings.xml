@@ -162,6 +162,14 @@
     <string name="become_supporter">Zdobądź UR Pro</string>
     <string name="best_available_provider">Najlepszy dostępny dostawca</string>
     <string name="best_value">Najlepsza oferta</string>
+    <string name="beta_channel_line">Wersje beta są dostępne przez TestFlight na iPhonie, iPadzie i Macu, przez testy w Google Play na Androidzie oraz w wersji webowej.</string>
+    <string name="beta_join_title">Dołącz do bety</string>
+    <string name="beta_place_bar_front">Początek kolejki</string>
+    <string name="beta_place_bar_newest">Najnowsze zgłoszenie</string>
+    <string name="beta_place_note">Twoje miejsce przesuwa się do przodu, gdy osoby przed Tobą dostają dostęp. Każdego dnia kilka osób jest wybieranych losowo, więc możesz dostać się wcześniej.</string>
+    <string name="beta_place_position_label">Twoje miejsce w kolejce</string>
+    <string name="beta_place_waiting_label">Na liście oczekujących</string>
+    <string name="beta_request">Poproś o betę</string>
     <string name="bittensor_choose_wallet">Wybierz portfel Bittensor</string>
     <string name="bittensor_continue_in_browser">Kontynuuj w przeglądarce i zatwierdź żądanie w rozszerzeniu %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Twój portfel %1$s nie zawiera wprowadzonego adresu. Dodaj lub połącz to konto w portfelu albo wprowadź adres, który się w nim znajduje.</string>
