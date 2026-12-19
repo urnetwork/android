@@ -46,6 +46,28 @@ class ModelsViewModel @Inject constructor(
 
     internal val delivery = DeliveryReviewModel(DeliveryReviewTarget()) { block -> viewModelScope.launch { block() } }
 
+    private var agentReview: DeliveryReviewModel? = null
+    private var deliverySource: SdkDeliveryController? = null
+
+    internal fun reviewer(name: String) = DeliveryReviewModel(DeliveryReviewTarget(agent = name)) { block ->
+        viewModelScope.launch { block() }
+    }
+
+    internal fun showAgentReview(active: DeliveryReviewModel?) {
+        agentReview?.visible(false)
+        agentReview?.bind(null)
+        agentReview = active
+        model.setVisible(active != null)
+        active?.bind(deliverySource)
+        active?.visible(true)
+    }
+
+    private fun bindReview(source: SdkDeliveryController?) {
+        deliverySource = source
+        delivery.bind(source)
+        agentReview?.bind(source)
+    }
+
     // T24's sheet: the ways stay coming until the sdk lists them (AN-132), the saved way shows from the models key
     internal val exits = ModelExitsScreenModel(post = { block -> viewModelScope.launch { block() } })
 
@@ -82,7 +104,7 @@ class ModelsViewModel @Inject constructor(
                 bound = null
             }
             model.setTarget(target, bound)
-            delivery.bind(null)
+            bindReview(null)
             bindExits(null)
             return
         }
@@ -96,7 +118,7 @@ class ModelsViewModel @Inject constructor(
             }
         }
         model.setTarget(target, bound)
-        delivery.bind(bound?.delivery)
+        bindReview(bound?.delivery)
         bindExits(bound)
     }
 
@@ -114,7 +136,7 @@ class ModelsViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        delivery.bind(null)
+        bindReview(null)
         model.close()
         exits.close()
         boundExits?.close()

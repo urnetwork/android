@@ -356,6 +356,7 @@ internal fun botBadgeId(assurance: BotAssurance): Int? = when (assurance) {
 @Composable
 private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, actions: BotRunActions) {
     val item = ui.decidable[entry.approvalId]
+    val review = item?.review
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -367,7 +368,7 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            stringResource(id = R.string.bot_run_approval_title),
+            stringResource(id = if (review != null) R.string.delivery_review_failed else R.string.bot_run_approval_title),
             style = MaterialTheme.typography.titleSmall,
             color = if (entry.state.isEmpty()) Amber else TextMuted,
         )
@@ -379,6 +380,19 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
             fontFamily = FontFamily.Monospace,
         )
         when {
+            entry.state.isEmpty() && item != null && review != null -> {
+                val deciding = entry.approvalId in ui.deciding
+                if (BotRunScreenModel.DECISION_APPROVE in item.decisions) {
+                    OutlinedButton(enabled = !deciding, onClick = { actions.decideDelivery(entry.approvalId, review, true) }) {
+                        Text(stringResource(R.string.delivery_review_send_anyway))
+                    }
+                }
+                if (BotRunScreenModel.DECISION_DENY in item.decisions) {
+                    TextButton(enabled = !deciding, onClick = { actions.decideDelivery(entry.approvalId, review, false) }) {
+                        Text(stringResource(R.string.delivery_review_dont_send), color = TextMuted)
+                    }
+                }
+            }
             entry.state.isEmpty() && item != null -> {
                 val deciding = entry.approvalId in ui.deciding
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

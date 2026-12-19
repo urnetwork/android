@@ -32,6 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,11 +43,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.bot.models.ModelsPart
+import com.bringyour.network.ui.bot.models.ModelsViewModel
+import com.bringyour.network.ui.bot.review.DeliveryReviewRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -82,7 +87,13 @@ internal fun BotAgentCardPage(
     name: String,
     onBack: () -> Unit,
     actions: BotAgentCardActions,
+    reviewModels: ModelsViewModel = hiltViewModel(),
 ) {
+    val reviewer = remember(reviewModels, name) { reviewModels.reviewer(name) }
+    LifecycleResumeEffect(reviewer) {
+        reviewModels.showAgentReview(reviewer)
+        onPauseOrDispose { reviewModels.showAgentReview(null) }
+    }
     LifecycleResumeEffect(viewModel, name) {
         viewModel.show(BotAgentsPages.CARD)
         viewModel.openAgent(name)
@@ -98,6 +109,15 @@ internal fun BotAgentCardPage(
         nowMillis = rememberBotAgentsNow(viewModel.settings),
         onBack = onBack,
         actions = actions,
+        review = {
+            val ui = reviewModels.model.ui
+            val catalog = (ui.catalog as? ModelsPart.Ready)?.value
+            val settings = (ui.settings as? ModelsPart.Ready)?.value
+            if (ui.host == null && catalog != null && settings?.unreadable == false) {
+                val allowed = catalog.entries.filter { it.signed && reviewModels.model.choosable(it) }.flatMap { it.names }
+                DeliveryReviewRow(reviewer, allowed)
+            }
+        },
     )
 }
 
@@ -111,6 +131,7 @@ internal fun BotAgentCardFrame(
     nowMillis: Long,
     onBack: () -> Unit,
     actions: BotAgentCardActions,
+    review: (@Composable () -> Unit)? = null,
 ) {
     val hidden = host != null && !sidecarSurfaceShows(host)
     val ready = (card as? BotAgentCardUi.Ready)?.takeIf { !hidden && it.graph.agent.name == name }
@@ -145,7 +166,7 @@ internal fun BotAgentCardFrame(
                 val words = sidecarStateWords(host)
                 Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
             }
-            ready != null -> BotAgentCardBody(ready, nowMillis, actions, body)
+            ready != null -> BotAgentCardBody(ready, nowMillis, actions, body, if (host == null && !ready.graph.agent.retired) review else null)
             card is BotAgentCardUi.Failed && card.name == name -> BotCardMessage(body) {
                 Text(stringResource(id = R.string.something_went_wrong), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
                 OutlinedButton(onClick = actions::retry) { Text(stringResource(id = R.string.retry)) }
@@ -173,7 +194,7 @@ private fun BotCardMessage(modifier: Modifier, content: @Composable () -> Unit) 
 }
 
 @Composable
-private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, actions: BotAgentCardActions, modifier: Modifier) {
+private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, actions: BotAgentCardActions, modifier: Modifier, review: (@Composable () -> Unit)?) {
     val graph = card.graph
     val agent = graph.agent
     LazyColumn(
@@ -190,6 +211,7 @@ private fun BotAgentCardBody(card: BotAgentCardUi.Ready, nowMillis: Long, action
             }
         }
         // its IP, email address and public TLS names, and the program it belongs to: not the sdk's yet (AN-14)
+        if (review != null) item(key = "independent-review") { review() }
         item(key = "addresses") {
             BotCardSection(R.string.bot_agent_addresses) { BotCardComing() }
         }

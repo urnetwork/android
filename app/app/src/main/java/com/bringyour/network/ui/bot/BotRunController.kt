@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot
 
 import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.ui.bot.models.modelsGlobMatch
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 
 /**
  * What the Bot's run screen (T1) asks of one open Sidecar: this device's
@@ -186,6 +187,7 @@ internal data class BotPendingApproval(
     val text: String,
     // approve, deny or revoke: what this device may decide
     val decisions: Set<String>,
+    val review: DeliveryRequest? = null,
 )
 
 /** A disclosure as Disclosures() has it in the app's language. */

@@ -11,6 +11,7 @@ import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.bot.plan.BotWorkPlanOwner
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 
 /** What the run screen's body is. */
 internal sealed interface BotRunBody {
@@ -424,9 +425,10 @@ internal class BotRunScreenModel<S : Any>(
     }
 
     /** Approve or Deny, on an approval this device may decide. */
-    fun decide(approvalId: String, approve: Boolean) {
+    fun decide(approvalId: String, approve: Boolean, review: DeliveryRequest? = null) {
         val opened = controller ?: return
         val item = pending[approvalId] ?: return
+        if (review !== item.review) return
         val decision = if (approve) DECISION_APPROVE else DECISION_DENY
         if (approvalId in deciding || decision !in item.decisions) {
             return
@@ -434,7 +436,7 @@ internal class BotRunScreenModel<S : Any>(
         deciding = deciding + approvalId
         render()
         val asked = generation
-        opened.decide(approvalId, decision) { answer ->
+        val complete: (SidecarAnswer) -> Unit = { answer ->
             post {
                 if (asked == generation) {
                     deciding = deciding - approvalId
@@ -447,6 +449,7 @@ internal class BotRunScreenModel<S : Any>(
                 }
             }
         }
+        if (review != null) review.decide(decision, complete) else opened.decide(approvalId, decision, complete)
     }
 
     /** The person's answer to a dialog the run asked: a choice, yes or no, text, or Cancel. */

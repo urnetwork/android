@@ -12,6 +12,8 @@ import com.bringyour.network.sidecar.sidecarAnswerOf
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
 import com.bringyour.network.ui.bot.botSanitize
+import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAgentsListener
@@ -31,6 +33,7 @@ internal interface BotAgentsActions {
     fun choose(choice: BotMentionChoice)
     fun send()
     fun decide(approvalId: String, approve: Boolean)
+    fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) = Unit
     fun dismissNotice()
     fun returnFocusTaken()
 }
@@ -69,6 +72,8 @@ class BotAgentsViewModel @Inject constructor(
         override fun choose(choice: BotMentionChoice) = model.choose(choice)
         override fun send() = model.send()
         override fun decide(approvalId: String, approve: Boolean) = model.decide(approvalId, approve)
+        override fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) =
+            model.decide(approvalId, approve, review)
         override fun dismissNotice() = model.dismissNotice()
         override fun returnFocusTaken() = model.returnFocusTaken()
     }
@@ -167,12 +172,16 @@ private class SdkBotAgentsController(
     }
 
     override fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit) = read(answer) {
-        val list = sidecar.approvals.pending ?: throw IllegalStateException()
+        val approvals = sidecar.approvals
+        val list = approvals.pending ?: throw IllegalStateException()
         (0L until list.len()).mapNotNull { i ->
             val item = list.get(i) ?: return@mapNotNull null
             val id = item.approvalId?.idStr ?: return@mapNotNull null
             // an agent's request this device may decide; the device approvals are Account's
             if (item.kind != KIND_REQUEST || !item.refused.isNullOrEmpty()) return@mapNotNull null
+            val review = if (item.action == DELIVERY_REVIEW) {
+                DeliveryRequest.read(item, approvals, worker) { !closed && verified() } ?: return@mapNotNull null
+            } else null
             val offered = item.decisions
             val decisions = (if (offered == null) listOf() else (0L until offered.len()).mapNotNull { offered.get(it) })
                 .filter { it == DECISION_APPROVE || it == DECISION_DENY }
@@ -180,6 +189,7 @@ private class SdkBotAgentsController(
             if (decisions.isEmpty()) return@mapNotNull null
             BotAgentsApproval(
                 approvalId = id,
+                review = review,
                 action = botAgentsLine(item.action.orEmpty()),
                 text = botSanitize(item.text.orEmpty()),
                 raisedMillis = item.raisedMillis.takeIf { 0 < it },

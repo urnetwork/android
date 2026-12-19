@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.agents
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavGraphBuilder
@@ -10,6 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import androidx.window.core.layout.WindowSizeClass
+import com.bringyour.network.R
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.sessions.BotSessionOpener
@@ -50,15 +52,19 @@ internal fun NavGraphBuilder.botAgentsScreens(navController: NavHostController) 
         popExitTransition = NavigationAnimations.popExitTransition(),
     ) {
         val viewModel = botAgentsViewModel(navController)
-        BotAgentsFeedPage(
-            viewModel = viewModel,
-            page = BotAgentsPages.FEED,
-            onBack = { navController.popBackStack() },
-            onAgent = { name, from ->
-                viewModel.returnTo(from)
-                navController.navigate(BotAgentCardRoute(name))
-            },
-        )
+        val label = stringResource(R.string.delivery_review_failed)
+        BotSessionOpener(navController) { open ->
+            BotAgentsFeedPage(
+                viewModel = viewModel,
+                page = BotAgentsPages.FEED,
+                onBack = { navController.popBackStack() },
+                onAgent = { name, from ->
+                    viewModel.returnTo(from)
+                    navController.navigate(BotAgentCardRoute(name))
+                },
+                openDelivery = { run -> open(run, label) },
+            )
+        }
     }
     composable<BotAgentCardRoute>(
         enterTransition = NavigationAnimations.enterTransition(),
@@ -101,14 +107,18 @@ internal fun NavGraphBuilder.botAgentsScreens(navController: NavHostController) 
 @Composable
 internal fun BotAgentsPane(navController: NavHostController, modifier: Modifier = Modifier) {
     val viewModel = botAgentsViewModel(navController)
-    BotAgentsFeedPage(
-        viewModel = viewModel,
-        page = BotAgentsPages.PANE,
-        onBack = null,
-        onAgent = { name, from ->
-            viewModel.returnTo(from)
-            navController.navigate(BotAgentCardRoute(name))
-        },
-        modifier = modifier,
-    )
+    val label = stringResource(R.string.delivery_review_failed)
+    BotSessionOpener(navController) { open ->
+        BotAgentsFeedPage(
+            viewModel = viewModel,
+            page = BotAgentsPages.PANE,
+            onBack = null,
+            onAgent = { name, from ->
+                viewModel.returnTo(from)
+                navController.navigate(BotAgentCardRoute(name))
+            },
+            modifier = modifier,
+            openDelivery = { run -> open(run, label) },
+        )
+    }
 }

@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.agents
 
 import com.bringyour.network.ui.bot.BotRead
+import com.bringyour.network.ui.bot.review.DeliveryRequest
 
 /*
  * T5, T6 and T8's seam (DESIGN-UI T5, T6, T8; DESIGN-COMPUTE §20.5-§20.8):
@@ -89,6 +90,7 @@ internal data class BotAgentsApproval(
     val raisedMillis: Long?,
     // approve and deny, those this device may decide
     val decisions: Set<String>,
+    val review: DeliveryRequest? = null,
 )
 
 /** One of an agent's runs in the network's history. */
