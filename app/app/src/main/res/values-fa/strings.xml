@@ -986,6 +986,10 @@
     <string name="burner_records_fix">رفع مشکل</string>
     <string name="burner_records_fix_count">رکوردهای نیازمند اصلاح · %1$s</string>
     <string name="burner_records_fixed">URnetwork اصلاح کرد</string>
+    <string name="burner_records_guided_approve">تأیید و کپی مقدار TXT</string>
+    <string name="burner_records_guided_done">مقدار TXT کپی شد. برای اعمال تغییر، رکورد را نزد میزبان DNS خود به‌روزرسانی کنید.</string>
+    <string name="burner_records_guided_quarantine">از نظارت به قرنطینه بروید؟ پیام‌هایی که بررسی DMARC را پشت سر نگذارند ممکن است به هرزنامه بروند.</string>
+    <string name="burner_records_guided_reject">از قرنطینه به رد پیام بروید؟ سرورهای دریافت‌کننده ممکن است پیام‌هایی را که بررسی DMARC را پشت سر نگذارند رد کنند.</string>
     <string name="burner_records_history">تغییرات ۳۰ روز گذشته</string>
     <string name="burner_records_history_bogus">اعتبارسنجی DNSSEC ناموفق بود</string>
     <string name="burner_records_history_pending">در انتظار انتشار تغییرات DNS</string>

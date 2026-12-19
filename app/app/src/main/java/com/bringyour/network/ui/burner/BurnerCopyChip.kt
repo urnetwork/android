@@ -77,7 +77,7 @@ internal fun rememberBurnerCopier(code: String, shownMillis: Long, labelId: Int 
  * extra is a plain string, which keyboards on earlier versions read too.
  */
 @SuppressLint("InlinedApi")
-private fun sensitiveCodeClip(label: String, code: String): ClipData =
+internal fun sensitiveCodeClip(label: String, code: String): ClipData =
     ClipData.newPlainText(label, code).apply {
         description.extras = PersistableBundle().apply {
             putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)

@@ -986,6 +986,10 @@
     <string name="burner_records_fix">修复</string>
     <string name="burner_records_fix_count">待修复的记录 · %1$s</string>
     <string name="burner_records_fixed">已由 URnetwork 修复</string>
+    <string name="burner_records_guided_approve">批准并复制 TXT 值</string>
+    <string name="burner_records_guided_done">已复制 TXT 值。请在 DNS 服务商处更新记录以应用此更改。</string>
+    <string name="burner_records_guided_quarantine">从监控改为隔离？未通过 DMARC 检查的邮件可能会进入垃圾邮件箱。</string>
+    <string name="burner_records_guided_reject">从隔离改为拒收？接收服务器可能会拒收未通过 DMARC 检查的邮件。</string>
     <string name="burner_records_history">过去 30 天的更改</string>
     <string name="burner_records_history_bogus">DNSSEC 验证失败</string>
     <string name="burner_records_history_pending">等待 DNS 更改生效</string>

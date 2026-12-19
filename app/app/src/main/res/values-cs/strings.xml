@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Opravit</string>
     <string name="burner_records_fix_count">Záznamy k opravě · %1$s</string>
     <string name="burner_records_fixed">Opravil URnetwork</string>
+    <string name="burner_records_guided_approve">Schválit a zkopírovat hodnotu TXT</string>
+    <string name="burner_records_guided_done">Hodnota TXT byla zkopírována. Změnu použijete aktualizací záznamu u poskytovatele DNS.</string>
+    <string name="burner_records_guided_quarantine">Přejít ze sledování na karanténu? Zprávy, které neprojdou kontrolou DMARC, mohou skončit ve spamu.</string>
+    <string name="burner_records_guided_reject">Přejít z karantény na odmítání? Přijímající servery mohou odmítnout zprávy, které neprojdou kontrolou DMARC.</string>
     <string name="burner_records_history">Změny za posledních 30 dní</string>
     <string name="burner_records_history_bogus">Ověření DNSSEC se nezdařilo</string>
     <string name="burner_records_history_pending">Čeká se na rozšíření změny DNS</string>

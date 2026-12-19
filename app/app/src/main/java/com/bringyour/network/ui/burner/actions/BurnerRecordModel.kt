@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.burner.actions
 
+import android.os.SystemClock
 import com.bringyour.sdk.SidecarMail
 import com.bringyour.sdk.SidecarMailRecords
 import com.bringyour.sdk.SidecarMailRecordsCallback
@@ -18,6 +19,7 @@ internal data class BurnerRecordSettings(
     val proofWaitMillis: Long,
     val refreshMillis: Long,
     val refreshCount: Int,
+    val guidedDisplayMillis: Long,
 ) {
     companion object {
         fun default() = BurnerRecordSettings(
@@ -25,6 +27,7 @@ internal data class BurnerRecordSettings(
             proofWaitMillis = 10_000L,
             refreshMillis = 30_000L,
             refreshCount = 20,
+            guidedDisplayMillis = 5 * 60_000L,
         )
     }
 }
@@ -230,6 +233,12 @@ internal class BurnerRecords(private val visit: BurnerMailVisit) {
     suspend fun enable() = status { mail, answer -> mail.enableNetworkMail(answer) }
 
     suspend fun admin() = visit.canChangeMailDomain()
+
+    fun guided(zone: MailDnsZone, visible: () -> Boolean) =
+        GuidedPolicy(
+            zone, { visit.current() && visible() }, SystemClock::elapsedRealtime,
+            visit.recordSettings.guidedDisplayMillis, visit::domain,
+        )
 
     fun policy(zone: MailDnsZone, visible: () -> Boolean) =
         MailPolicyCheck(zone, { visit.current() && visible() }, visit::domain)

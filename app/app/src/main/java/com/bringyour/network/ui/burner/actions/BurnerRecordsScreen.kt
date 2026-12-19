@@ -31,7 +31,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDirection
@@ -40,7 +42,10 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.burner.burnerLine
 import com.bringyour.network.ui.burner.rememberBurnerCopier
+import com.bringyour.network.ui.burner.sensitiveCodeClip
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.net.URI
 
@@ -278,6 +283,13 @@ private fun RecordsDialog(
                         foreground === session && screen === current && publication === read && admin
                     } else null
                 }
+                val guided = remember(source, current, read, session, admin) {
+                    if (current is RecordPage.Zone && session != null && admin && zone?.custom == true &&
+                        zone.departed == 0L && zone.management.isEmpty() && zone.prompt != "ask_admin"
+                    ) source.guided(zone) {
+                        foreground === session && screen === current && publication === read && admin && !busy
+                    } else null
+                }
                 var review by remember(policy) { mutableStateOf<MailPolicyCheck.View?>(null) }
                 var loading by remember(policy) { mutableStateOf(policy != null) }
                 LaunchedEffect(policy) {
@@ -303,7 +315,7 @@ private fun RecordsDialog(
                             Text(stringResource(R.string.burner_unavailable))
                         } else {
                             ZoneDetails(
-                                zone, admin, ::check, ::preview, review, loading,
+                                zone, admin, ::check, ::preview, review, loading, guided,
                                 retry = ::open,
                                 accept = { shown ->
                                     submit {
@@ -406,6 +418,7 @@ private fun ZoneDetails(
     preview: () -> Unit,
     review: MailPolicyCheck.View?,
     loading: Boolean,
+    guided: GuidedPolicy?,
     retry: () -> Unit,
     accept: (MailPolicyCheck.View) -> Unit,
     cancel: () -> Unit,
@@ -432,7 +445,7 @@ private fun ZoneDetails(
                         review.state != "strict" -> PolicyHost(review, accept, cancel)
                     }
                 }
-                item { DomainOptions(zone, review?.ready == true, change) }
+                item { DomainOptions(zone, review?.ready == true, guided, change) }
             } else {
                 item { Text(stringResource(R.string.burner_records_admin)) }
             }
@@ -474,7 +487,12 @@ private fun PolicyHost(review: MailPolicyCheck.View, accept: (MailPolicyCheck.Vi
 }
 
 @Composable
-private fun DomainOptions(zone: MailDnsZone, canDelegate: Boolean, change: (MailDomainAction) -> Unit) {
+private fun DomainOptions(
+    zone: MailDnsZone,
+    canDelegate: Boolean,
+    guided: GuidedPolicy?,
+    change: (MailDomainAction) -> Unit,
+) {
     var manage by remember(zone) { mutableStateOf(false) }
     var includeDelivery by remember(zone) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -520,9 +538,74 @@ private fun DomainOptions(zone: MailDnsZone, canDelegate: Boolean, change: (Mail
                     Text(stringResource(if (choice) R.string.burner_records_manage else R.string.burner_records_approve))
                 }
             }
+            if (!manage && guided != null) GuidedStep(guided) { !manage }
             Text(stringResource(if (manage) R.string.burner_records_manage_note else R.string.burner_records_policy_note))
             Button(onClick = { change(if (manage) MailDomainAction.Manage else MailDomainAction.Policy) }) {
                 Text(stringResource(R.string.continue_txt))
+            }
+        }
+    }
+}
+
+/** A separate decision copies the proposed TXT only. DNS setup and managed policy stay independent. */
+@Composable
+private fun GuidedStep(guided: GuidedPolicy, selected: () -> Boolean) {
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    val label = stringResource(R.string.burner_records_dmarc)
+    var step by remember(guided) { mutableStateOf<GuidedPolicy.Step?>(null) }
+    var copying by remember(guided) { mutableStateOf(false) }
+    var done by remember(guided) { mutableStateOf<Boolean?>(null) }
+    var attempt by remember(guided) { mutableStateOf(0) }
+    LaunchedEffect(guided, attempt) {
+        guided.present({ step = it })
+    }
+    val shown = step
+    if (shown == null && done == null) return
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            when {
+                done == true -> Text(stringResource(R.string.burner_records_guided_done))
+                done == false -> {
+                    Text(stringResource(R.string.burner_unavailable))
+                    TextButton(onClick = {
+                        done = null
+                        attempt++
+                    }) { Text(stringResource(R.string.retry)) }
+                }
+                shown != null -> {
+                    val ltr = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr)
+                    Text(shown.owner, style = ltr)
+                    Text(shown.transition, style = ltr)
+                    Text(stringResource(
+                        if (shown.next == "quarantine") R.string.burner_records_guided_quarantine
+                        else R.string.burner_records_guided_reject,
+                    ))
+                    Button(enabled = !copying, onClick = {
+                        if (!copying && selected() && guided.current(shown)) {
+                            copying = true
+                            scope.launch {
+                                val copied = try {
+                                    guided.copy(shown) { record ->
+                                        val entry = sensitiveCodeClip(label, record).toClipEntry()
+                                        if (!isActive || !selected() || !guided.current(shown)) return@copy false
+                                        clipboard.setClipEntry(entry)
+                                        true
+                                    }
+                                } catch (cancelled: CancellationException) {
+                                    throw cancelled
+                                } catch (_: Exception) {
+                                    false
+                                }
+                                if (step === shown) {
+                                    step = null
+                                    copying = false
+                                    done = copied
+                                }
+                            }
+                        }
+                    }) { Text(stringResource(R.string.burner_records_guided_approve)) }
+                }
             }
         }
     }

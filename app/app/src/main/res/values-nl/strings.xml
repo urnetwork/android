@@ -986,6 +986,10 @@
     <string name="burner_records_fix">Herstellen</string>
     <string name="burner_records_fix_count">Te herstellen records · %1$s</string>
     <string name="burner_records_fixed">Hersteld door URnetwork</string>
+    <string name="burner_records_guided_approve">Goedkeuren en TXT-waarde kopiëren</string>
+    <string name="burner_records_guided_done">TXT-waarde gekopieerd. Werk de record bij je DNS-provider bij om de wijziging toe te passen.</string>
+    <string name="burner_records_guided_quarantine">Van controle naar quarantaine gaan? Berichten die niet door de DMARC-controle komen, kunnen in de spam terechtkomen.</string>
+    <string name="burner_records_guided_reject">Van quarantaine naar weigering gaan? Ontvangende servers kunnen berichten weigeren die niet door de DMARC-controle komen.</string>
     <string name="burner_records_history">Wijzigingen van de afgelopen 30 dagen</string>
     <string name="burner_records_history_bogus">DNSSEC-validatie mislukt</string>
     <string name="burner_records_history_pending">Wachten tot de DNS-wijzigingen zijn verspreid</string>

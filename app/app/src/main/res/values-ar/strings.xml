@@ -986,6 +986,10 @@
     <string name="burner_records_fix">إصلاح</string>
     <string name="burner_records_fix_count">سجلات تحتاج إلى إصلاح · %1$s</string>
     <string name="burner_records_fixed">تم الإصلاح بواسطة URnetwork</string>
+    <string name="burner_records_guided_approve">الموافقة ونسخ قيمة TXT</string>
+    <string name="burner_records_guided_done">نُسخت قيمة TXT. حدّث السجل لدى مضيف DNS لتطبيق التغيير.</string>
+    <string name="burner_records_guided_quarantine">هل تريد الانتقال من المراقبة إلى العزل؟ قد تصل الرسائل التي لا تجتاز فحص DMARC إلى البريد العشوائي.</string>
+    <string name="burner_records_guided_reject">هل تريد الانتقال من العزل إلى الرفض؟ قد ترفض خوادم الاستقبال الرسائل التي لا تجتاز فحص DMARC.</string>
     <string name="burner_records_history">تغييرات آخر 30 يومًا</string>
     <string name="burner_records_history_bogus">فشل التحقق باستخدام DNSSEC</string>
     <string name="burner_records_history_pending">بانتظار انتشار تحديث DNS</string>

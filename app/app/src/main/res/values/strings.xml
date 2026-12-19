@@ -1031,6 +1031,10 @@
     <string name="burner_records_fix">Fix</string>
     <string name="burner_records_fix_count">Mail records to fix · %1$s</string>
     <string name="burner_records_fixed">Fixed by URnetwork</string>
+    <string name="burner_records_guided_approve">Approve and copy TXT value</string>
+    <string name="burner_records_guided_done">TXT value copied. Update the record at your DNS host to apply the change.</string>
+    <string name="burner_records_guided_quarantine">Move from monitoring to quarantine? Messages that fail DMARC may go to spam.</string>
+    <string name="burner_records_guided_reject">Move from quarantine to rejection? Receiving servers may refuse messages that fail DMARC.</string>
     <string name="burner_records_history">Changes in the last 30 days</string>
     <string name="burner_records_history_bogus">DNSSEC validation failed</string>
     <string name="burner_records_history_pending">Waiting for DNS changes to spread</string>
