@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.balance
 
 import android.content.Context
+import com.bringyour.network.ui.upgrade.BUY_DATA_LINK_ALLOWED
 import android.content.Intent
 import android.net.Uri
 import android.text.BidiFormatter
@@ -405,10 +406,10 @@ private fun ComputeAccountLines(account: ComputeAccount, ui: ComputeUi, actions:
         }
     }
     val buys = account.mayBuy && account.salesOpen
-    ComputeAutoRenew(account, buys, ui.changingAutoRenew, actions, locale)
+    if (ui.recurringControls) ComputeAutoRenew(account, buys, ui.changingAutoRenew, actions, locale)
     if (buys) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (account.storageWarning?.addCredit != false) {
+            if (BUY_DATA_LINK_ALLOWED && account.storageWarning?.addCredit != false) {
                 URButton(onClick = actions::openAddCredit, modifier = Modifier.weight(1f)) { style ->
                     Text(stringResource(id = R.string.compute_add_credit), style = style, maxLines = 1)
                 }
@@ -843,20 +844,6 @@ private fun ComputeAddCreditSheet(sheet: ComputeSheet.AddCredit, account: Comput
                 Text(stringResource(id = R.string.compute_packs_none), style = MaterialTheme.typography.bodySmall, color = TextMuted)
             }
             if (once.isNotEmpty()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        stringResource(id = R.string.compute_checkout_threshold),
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextOnBackground,
-                    )
-                    URSwitch(checked = sheet.threshold, enabled = !sheet.opening) { actions.setCheckoutThreshold(!sheet.threshold) }
-                }
-                // the amounts the card paid with tops up at
-                val amounts = sheet.amounts
-                if (sheet.threshold && amounts != null) {
-                    Text(computeThresholdLine(amounts, locale), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-                }
                 ComputePackRow(once, sheet.opening, actions) { computeBalanceMoney(computeCreditsNanoUsd(it.credits), locale) }
             }
             if (monthly.isNotEmpty()) {

@@ -105,6 +105,7 @@ internal data class ComputeUi(
     val sheet: ComputeSheet? = null,
     val notice: ComputeNotice? = null,
     val changingAutoRenew: Boolean = false,
+    val recurringControls: Boolean = false,
     val accepting: Boolean = false,
     // Checkout's url, to open once in a Custom Tab
     val openUrl: String? = null,
@@ -162,7 +163,7 @@ internal class ComputeScreenModel(
             return
         }
         val wasHost = ui.host != null
-        ui = ui.copy(host = null)
+        ui = ui.copy(host = null, recurringControls = next is ComputeRecurringController)
         if (visible && (changed || wasHost)) readAll()
     }
 
@@ -324,7 +325,7 @@ internal class ComputeScreenModel(
      * on, so the purchase saves one.
      */
     fun setThreshold(on: Boolean) {
-        val opened = controller ?: return
+        val opened = controller as? ComputeRecurringController ?: return
         if (ui.changingAutoRenew || !mayBuy()) return
         val asked = generation
         ui = ui.copy(changingAutoRenew = true, notice = null)
@@ -356,7 +357,7 @@ internal class ComputeScreenModel(
      * no top-up starts at amounts the person has not seen.
      */
     fun openAutoRenew(locale: Locale) {
-        if (controller == null || !mayBuy()) return
+        if (controller !is ComputeRecurringController || !mayBuy()) return
         val inForce = amountsInForce()
         val below = inForce?.let { computeAmountText(it.belowNanoUsd, locale) }.orEmpty()
         val pack = inForce?.let { computeAmountText(computeCreditsNanoUsd(it.packCredits), locale) }.orEmpty()
@@ -392,7 +393,7 @@ internal class ComputeScreenModel(
      * on at these amounts, so a purchase saves the person's own card for it.
      */
     fun saveAutoRenew() {
-        val opened = controller ?: return
+        val opened = controller as? ComputeRecurringController ?: return
         val shown = ui.sheet as? ComputeSheet.AutoRenew ?: return
         if (shown.saving || !mayBuy()) return
         val amounts = computeThresholdCheck(shown.below, shown.pack, shown.limit, settings).amounts ?: return
@@ -420,7 +421,7 @@ internal class ComputeScreenModel(
 
     /** Ends the monthly plan: Stripe's alone, since a store's is ended in the store (refused store_subscription). */
     fun stopMonthly() {
-        val opened = controller ?: return
+        val opened = controller as? ComputeRecurringController ?: return
         if (ui.changingAutoRenew || !mayBuy()) return
         if (readyAccount()?.monthly?.market != ComputeMarket.STRIPE) return
         val asked = generation

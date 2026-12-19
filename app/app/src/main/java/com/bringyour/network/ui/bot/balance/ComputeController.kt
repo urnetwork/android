@@ -176,6 +176,14 @@ internal interface ComputeController {
 
     fun redeem(code: String, answer: (ComputeRead<ComputeRedemption>) -> Unit)
 
+    /** Accepts the web search clause at the version shown. */
+    fun acceptTerms(version: Long, answer: (ComputeRead<Unit>) -> Unit)
+
+    fun close()
+}
+
+/** Only a controller that implements the old recurring contract offers its actions. */
+internal interface ComputeRecurringController : ComputeController {
     /** Turns the threshold mode on or off at its amounts as they stand. */
     fun setThreshold(on: Boolean, answer: (ComputeRead<Unit>) -> Unit)
 
@@ -188,9 +196,4 @@ internal interface ComputeController {
 
     /** Turns the monthly plan off. */
     fun stopMonthly(answer: (ComputeRead<Unit>) -> Unit)
-
-    /** Accepts the web search clause at the version shown. */
-    fun acceptTerms(version: Long, answer: (ComputeRead<Unit>) -> Unit)
-
-    fun close()
 }
