@@ -401,4 +401,35 @@ class ModelsScreenModelTest {
         ready(models, settings().copy(unreadable = true))
         assertEquals(listOf<ModelEntry>(), catalog.entries.filter(model::choosable))
     }
+
+    @Test
+    fun olderDaemonOffersNoNewSwitches() {
+        val models = FakeModels()
+        ready(models)
+        model.setResidency(ModelResidency("custodian"))
+        model.setSeller(qwen.name, true)
+        model.setCacheLonger("off")
+        assertTrue(models.calls.isEmpty())
+    }
+
+    @Test
+    fun refuseUnsignedEditsAndKeepWithdrawalAvailable() {
+        val models = FakeModels()
+        ready(models, settings().copy(placement = true, anySeller = setOf("gone-high")))
+        model.setSeller(qwen.name, true)
+        model.setSeller("other", true)
+        model.setSeller("gone-high", false)
+        model.setResidency(ModelResidency("custodian"))
+        assertEquals(listOf("set:${ModelsChange.Seller("gone-high", false)}"), models.calls)
+    }
+
+    @Test
+    fun cacheEditUsesOnlyAdvertisedModes() {
+        val models = FakeModels()
+        ready(models, settings().copy(cacheLonger = "auto", cacheLongerLine = "Where it pays"))
+        model.setCacheLonger("always")
+        model.setCacheLonger("auto")
+        model.setCacheLonger("off")
+        assertEquals(listOf("set:${ModelsChange.CacheLonger("off")}"), models.calls)
+    }
 }

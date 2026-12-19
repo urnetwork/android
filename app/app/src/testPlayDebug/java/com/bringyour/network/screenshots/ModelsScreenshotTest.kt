@@ -9,6 +9,7 @@ import com.bringyour.network.ui.bot.models.ModelLocal
 import com.bringyour.network.ui.bot.models.ModelPrices
 import com.bringyour.network.ui.bot.models.ModelPull
 import com.bringyour.network.ui.bot.models.ModelPullState
+import com.bringyour.network.ui.bot.models.ModelResidency
 import com.bringyour.network.ui.bot.models.ModelsActions
 import com.bringyour.network.ui.bot.models.ModelsAllowOver
 import com.bringyour.network.ui.bot.models.ModelsCatalog
@@ -58,6 +59,9 @@ class ModelsScreenshotTest : ScreenshotTest() {
         override fun choose(name: String) = Unit
         override fun setEffort(effort: String) = Unit
         override fun setTeeOnly(on: Boolean) = Unit
+        override fun setResidency(rule: ModelResidency) = Unit
+        override fun setSeller(name: String, on: Boolean) = Unit
+        override fun setCacheLonger(mode: String) = Unit
         override fun editAllow() = Unit
         override fun toggleAllow(name: String) = Unit
         override fun saveAllow() = Unit

@@ -60,6 +60,8 @@ internal data class ModelEntry(
     val remote: ModelPrices?,
     // a signed source vouches for its name and label
     val signed: Boolean,
+    val holderLine: String = "",
+    val sellerEligible: Boolean = false,
 )
 
 /** Models().Catalog. */
@@ -84,6 +86,13 @@ internal data class ModelsSettings(
     // where remote calls leave (§30.8, T24): the person's explicit choices, by "default" or a provider, each device,
     // auto, auto:<country>, exit:<name> or enclave:<name>; none where the path's own default holds
     val egress: Map<String, String> = mapOf(),
+    // An older daemon cannot answer a placement or cache change.
+    val placement: Boolean = false,
+    val residency: ModelResidency = ModelResidency(),
+    val networkResidency: ModelResidency? = null,
+    val anySeller: Set<String> = emptySet(),
+    val cacheLonger: String = "",
+    val cacheLongerLine: String = "",
 )
 
 /** A change to the models key, the person's own act. */
@@ -91,6 +100,12 @@ internal sealed interface ModelsChange {
     data class Default(val name: String) : ModelsChange
 
     data class TeeOnly(val on: Boolean) : ModelsChange
+
+    data class Residency(val rule: ModelResidency) : ModelsChange
+
+    data class Seller(val name: String, val on: Boolean) : ModelsChange
+
+    data class CacheLonger(val mode: String) : ModelsChange
 
     // the globs allowed; ["*"] allows every model
     data class Allow(val globs: List<String>) : ModelsChange

@@ -5,6 +5,7 @@ import com.bringyour.network.ui.bot.botSanitize
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
@@ -52,6 +53,8 @@ internal object ModelsJson {
                         )
                     },
                     signed = entry.signed,
+                    holderLine = botSanitize(entry.holderLine),
+                    sellerEligible = entry.sellerEligible,
                 )
             },
             recommended = read.recommended,
@@ -67,6 +70,12 @@ internal object ModelsJson {
             allow = read.allow,
             teeOnly = read.teeOnly,
             unreadable = read.unreadable,
+            placement = read.placement && !read.unreadable,
+            residency = ModelResidency.read(read.residency),
+            networkResidency = read.networkResidency?.let { ModelResidency.read(it) },
+            anySeller = read.anySeller.toSet(),
+            cacheLonger = read.cacheLonger,
+            cacheLongerLine = botSanitize(read.cacheLongerLine),
             // a choice the screen shows is the core's own spelling, sanitized; an empty one is no choice
             egress = read.egress.filter { (key, choice) -> key.isNotEmpty() && choice.isNotEmpty() }
                 .mapValues { (_, choice) -> botSanitize(choice) },
@@ -83,6 +92,9 @@ internal object ModelsJson {
         when (change) {
             is ModelsChange.Default -> put("default", change.name)
             is ModelsChange.TeeOnly -> put("tee_only", change.on)
+            is ModelsChange.Residency -> put("residency", change.rule.json())
+            is ModelsChange.Seller -> put(if (change.on) "add_seller" else "remove_seller", change.name)
+            is ModelsChange.CacheLonger -> put("cache_longer", change.mode)
             is ModelsChange.Allow -> putJsonArray("allow") { change.globs.forEach { add(kotlinx.serialization.json.JsonPrimitive(it)) } }
             // the root's InferModelEgressChange
             is ModelsChange.Egress -> put(
@@ -165,6 +177,8 @@ private data class EntryJson(
     val local: LocalJson? = null,
     val remote: RemoteJson? = null,
     val signed: Boolean = false,
+    @SerialName("holder_line") val holderLine: String = "",
+    @SerialName("seller_eligible") val sellerEligible: Boolean = false,
 )
 
 @Serializable
@@ -182,6 +196,12 @@ private data class SettingsJson(
     val allow: List<String>? = null,
     @SerialName("tee_only") val teeOnly: Boolean = false,
     val unreadable: Boolean = false,
+    val placement: Boolean = false,
+    val residency: JsonElement? = null,
+    @SerialName("network_residency") val networkResidency: JsonElement? = null,
+    @SerialName("any_seller") val anySeller: List<String> = emptyList(),
+    @SerialName("cache_longer") val cacheLonger: String = "",
+    @SerialName("cache_longer_line") val cacheLongerLine: String = "",
     // the root's InferModelsSettings.Egress: "default" or a provider to its choice
     val egress: Map<String, String> = mapOf(),
 )

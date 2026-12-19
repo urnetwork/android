@@ -91,6 +91,9 @@ internal interface ModelsActions {
     fun choose(name: String)
     fun setEffort(effort: String)
     fun setTeeOnly(on: Boolean)
+    fun setResidency(rule: ModelResidency)
+    fun setSeller(name: String, on: Boolean)
+    fun setCacheLonger(mode: String)
     fun editAllow()
     fun toggleAllow(name: String)
     fun saveAllow()
@@ -173,6 +176,9 @@ internal fun modelsActions(model: ModelsScreenModel): ModelsActions = object : M
     override fun choose(name: String) = model.choose(name)
     override fun setEffort(effort: String) = model.setEffort(effort)
     override fun setTeeOnly(on: Boolean) = model.setTeeOnly(on)
+    override fun setResidency(rule: ModelResidency) = model.setResidency(rule)
+    override fun setSeller(name: String, on: Boolean) = model.setSeller(name, on)
+    override fun setCacheLonger(mode: String) = model.setCacheLonger(mode)
     override fun editAllow() = model.editAllow()
     override fun toggleAllow(name: String) = model.toggleAllow(name)
     override fun saveAllow() = model.saveAllow()
@@ -229,6 +235,7 @@ internal fun ModelsContent(
             Text(stringResource(id = R.string.models_unreadable), style = MaterialTheme.typography.bodySmall, color = Amber)
         }
         ModelsTeeOnly(settings, ui.changing, actions)
+        ModelsPlacement(catalog, settings, ui.changing, actions, locale)
         ModelsAllow(catalog, settings, ui, actions)
         // T24: where remote calls leave, for every remote model or one provider
         if (exitsActions != null && ui.mode != ModelsMode.LOCAL) {
@@ -470,6 +477,13 @@ private fun ModelRow(
             style = MaterialTheme.typography.labelSmall,
             color = TextMuted,
         )
+        if (entry.kind == ModelKind.TEE) {
+            Text(
+                entry.holderLine.ifEmpty { stringResource(id = R.string.models_holder) },
+                style = MaterialTheme.typography.labelSmall,
+                color = TextMuted,
+            )
+        }
         entry.remote?.takeIf { entry.kind != ModelKind.PLAN }?.let { prices ->
             Text(
                 stringResource(

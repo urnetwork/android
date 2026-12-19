@@ -33,7 +33,7 @@ internal sealed interface ModelsPart<out T> {
 }
 
 /** What the person did that did not take. */
-internal enum class ModelsAct { DEFAULT, TEE_ONLY, ALLOW, PULL, REMOVE }
+internal enum class ModelsAct { DEFAULT, TEE_ONLY, ALLOW, PULL, REMOVE, PLACEMENT, CACHE_LONGER }
 
 /** T4 as the person sees it. */
 internal data class ModelsUi(
@@ -155,6 +155,30 @@ internal class ModelsScreenModel(
     fun setTeeOnly(on: Boolean) {
         val settings = readySettings() ?: return
         if (settings.teeOnly != on) change(ModelsChange.TeeOnly(on), ModelsAct.TEE_ONLY)
+    }
+
+    fun setResidency(rule: ModelResidency) {
+        val settings = readySettings() ?: return
+        if (settings.placement && !settings.unreadable && settings.residency != rule) {
+            change(ModelsChange.Residency(rule), ModelsAct.PLACEMENT)
+        }
+    }
+
+    fun setSeller(name: String, on: Boolean) {
+        val settings = readySettings() ?: return
+        if (!settings.placement || settings.unreadable || (name in settings.anySeller) == on) return
+        if (on) {
+            val entry = entryOf(name) ?: return
+            if (!entry.signed || entry.kind != ModelKind.TEE || !entry.sellerEligible || name !in entry.names || !choosable(entry)) return
+        }
+        change(ModelsChange.Seller(name, on), ModelsAct.PLACEMENT)
+    }
+
+    fun setCacheLonger(mode: String) {
+        val settings = readySettings() ?: return
+        if (settings.canChooseCache && mode in setOf("auto", "off") && mode != settings.cacheLonger) {
+            change(ModelsChange.CacheLonger(mode), ModelsAct.CACHE_LONGER)
+        }
     }
 
     /** Opens the allow list for editing, each model it allows now chosen. */
