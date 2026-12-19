@@ -36,9 +36,14 @@ class ProgramsWiringTest {
     }
 
     @Test
-    fun onlyTheViewModelReachesTheSdkAndOnlyToRead() {
+    fun theProgramsListOnlyReadsAndRefinementUsesItsOwnController() {
         val reaching = programsSources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
-        assertEquals(listOf("ProgramsViewModel.kt"), reaching)
+        assertEquals(listOf("ProgramRefinement.kt", "ProgramsViewModel.kt"), reaching)
+        val refinement = programsSources.filter { it.readText().contains(".refine(") }
+        assertEquals(listOf("ProgramRefinement.kt"), refinement.map { it.name })
+        assertTrue(refinement.single().readText().contains("sidecar.programs().refine(choice.programId, choice.on, choice.model, review)"))
+        val list = programsSources.filterNot { it.name.startsWith("ProgramRefine") }
+        assertFalse(list.any { it.readText().contains("ProgramRefineController(") })
         val viewModel = File(ui, "bot/programs/ProgramsViewModel.kt").readText()
         assertTrue(viewModel.contains("sidecar.programs().list(ProgramsJson.LIST_WITH_STATUS)"))
         assertTrue(viewModel.contains("programs.addListener(object : SidecarProgramsListener"))
@@ -86,8 +91,11 @@ class ProgramsWiringTest {
         assertEquals(22, catalogs.size)
         val base = catalogs.getValue("values")
         val used = uses("string")
-        // the app's shared words beside T13's own: the title, Back, Retry and a device's last seen
-        assertEquals(setOf("back", "bot_programs_title", "manage_devices_last_seen", "retry"), used.filterNot(::ownWord).toSet())
+        // The list and the owner-only refinement section share the run cost and action labels.
+        assertEquals(
+            setOf("back", "bot_programs_title", "bot_run_cost_run", "cancel", "manage_devices_last_seen", "retry", "save"),
+            used.filterNot(::ownWord).toSet(),
+        )
         for (id in used) {
             val english = base.strings[id]
             assertNotNull(id, english)
