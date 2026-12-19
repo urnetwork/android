@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.bot.sessions
 
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,12 +47,16 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -226,9 +228,7 @@ internal fun BotSessionListFrame(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "search") {
-                TextButton(onClick = onSearch) { Text(stringResource(R.string.bot_sessions_search_field)) }
-            }
+            item(key = "search") { BotSessionSearchRow(onSearch) }
             when (val sessions = ui.sessions) {
                 BotSessionPart.Loading -> item(key = "loading") { BotSessionsProgress() }
                 BotSessionPart.NoHarness -> item(key = "no-harness") { BotSessionsQuiet(stringResource(id = R.string.bot_sessions_no_harness)) }
@@ -275,6 +275,28 @@ private fun BotSessionsHostWords(host: SidecarHostState, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+    }
+}
+
+// The whole row opens the member's session and file search.
+@Composable
+private fun BotSessionSearchRow(onSearch: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .focusRing(shape)
+            .clip(shape)
+            .border(1.dp, MainBorderBase, shape)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(role = Role.Button, onClick = onSearch)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Outlined.Search, contentDescription = null, tint = TextOnBackground, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(stringResource(R.string.bot_sessions_search_field), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
     }
 }
 
