@@ -486,7 +486,18 @@ class MainApplication : Application(), Configuration.Provider {
                                     ),
                                 )
                             }
-                            mappedResult to error?.message
+                            // the words the password screen shows for the failed
+                            // call, by its kind (too many tries for the api's
+                            // attempt limit), never its own text
+                            mappedResult to error?.let {
+                                com.bringyour.network.ui.login.signInFailureMessage(
+                                    this@MainApplication,
+                                    it,
+                                    null,
+                                    null,
+                                    getString(R.string.login_error),
+                                )
+                            }
                         }
                         mappedResponse.fold(
                             onSuccess = { (mappedResult, requestError) ->
