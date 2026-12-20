@@ -70,6 +70,7 @@ import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
 import com.bringyour.network.ui.connect.runOnDevice
+import com.bringyour.network.ui.connection_region.platformCountryName
 import com.bringyour.network.ui.theme.AppAppearance
 
 @RequiresApi(Build.VERSION_CODES.S)
@@ -1810,6 +1811,14 @@ class MainApplication : Application(), Configuration.Provider {
         // before any device is built, so a stored selection it hides applies as
         // URnetwork's DNS with the notice that the preset is gone.
         Sdk.setDnsPresetsHideAdBlocking(BuildConfig.BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING)
+
+        // The location searches find a country by the name the lists show
+        // (locationDisplayName): the sdk matches a search against this lookup,
+        // the one the lists and the connection region screens name a country
+        // with. It reads the app's language on each call, so a change of the
+        // per-app language reaches the next search. Process-wide, before any
+        // list opens.
+        Sdk.setCountryNamer { countryCode -> platformCountryName(countryCode) }
 
         // The mobile network's country, before the network space manager
         // builds its spaces: their extender dials front with that country's
