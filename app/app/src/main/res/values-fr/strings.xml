@@ -896,6 +896,9 @@
     <string name="help_pending_title">Que signifie « En attente » ?</string>
     <string name="help_provide_body">La fourniture partage une partie de votre connexion internet avec d’autres membres d’URnetwork : leur trafic peut sortir par votre connexion. Les fournisseurs peuvent gagner des récompenses pour les données qu’ils partagent. Le mode de fourniture définit quand cet appareil fournit, et vous pouvez arrêter à tout moment.</string>
     <string name="help_provide_title">Qu’est-ce que la fourniture ?</string>
+    <string name="hosted_proxy_smtp_warning_message">Le %1$s, un proxy hébergé sur ce réseau a tenté d’envoyer des e-mails via le port SMTP 25. La tentative a été bloquée et votre réseau n’est pas suspendu. L’envoi d’e-mails via des proxys hébergés n’est pas autorisé. Trouvez l’application ou l’outil à l’origine de cette tentative et arrêtez-le avant le %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Si un proxy hébergé sur ce réseau réessaie entre le %1$s et le %2$s, le réseau sera suspendu.</string>
+    <string name="hosted_proxy_smtp_warning_title">Un proxy hébergé a tenté d’envoyer des e-mails</string>
     <string name="hotspot_proxy">Proxy du point d\'accès</string>
     <string name="hotspot_proxy_allow">Autoriser</string>
     <string name="hotspot_proxy_blocked_devices">Appareils bloqués</string>

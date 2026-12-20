@@ -896,6 +896,9 @@
     <string name="help_pending_title">“待处理”是什么意思？</string>
     <string name="help_provide_body">提供是指与其他 URnetwork 成员共享你的一部分网络：他们的流量可以通过你的连接出去。提供者可以凭共享的数据获得奖励。提供模式决定此设备何时提供，你可以随时停止。</string>
     <string name="help_provide_title">什么是提供？</string>
+    <string name="hosted_proxy_smtp_warning_message">%1$s，此网络上的一个托管代理尝试通过 SMTP 端口 25 发送邮件。该连接已被阻止，您的网络没有被停用。不允许通过托管代理发送邮件。请在 %2$s 之前找到并停止这样做的应用或工具。</string>
+    <string name="hosted_proxy_smtp_warning_repeat">如果此网络上的托管代理在 %1$s 至 %2$s 之间再次尝试，该网络将被停用。</string>
+    <string name="hosted_proxy_smtp_warning_title">托管代理尝试发送邮件</string>
     <string name="hotspot_proxy">热点代理</string>
     <string name="hotspot_proxy_allow">允许</string>
     <string name="hotspot_proxy_blocked_devices">已阻止的设备</string>

@@ -896,6 +896,9 @@
     <string name="help_pending_title">ما معنى «معلّق»؟</string>
     <string name="help_provide_body">التوفير يشارك جزءًا من اتصالك بالإنترنت مع أعضاء URnetwork الآخرين: يمكن أن تخرج حركة مرورهم عبر اتصالك. يمكن للموفّرين كسب مكافآت مقابل البيانات التي يشاركونها. يحدد وضع التوفير متى يوفّر هذا الجهاز، ويمكنك التوقف في أي وقت.</string>
     <string name="help_provide_title">ما هو التوفير؟</string>
+    <string name="hosted_proxy_smtp_warning_message">في %1$s، حاول وكيل مستضاف على هذه الشبكة إرسال بريد إلكتروني عبر منفذ SMTP رقم 25. تم حظر المحاولة، ولم يتم تعليق شبكتك. لا يُسمح بإرسال البريد الإلكتروني عبر الوكلاء المستضافين. ابحث عن التطبيق أو الأداة التي قامت بذلك وأوقفها قبل %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">إذا حاول وكيل مستضاف على هذه الشبكة مرة أخرى بين %1$s و%2$s، فسيتم تعليق الشبكة.</string>
+    <string name="hosted_proxy_smtp_warning_title">حاول وكيل مستضاف إرسال بريد إلكتروني</string>
     <string name="hotspot_proxy">وكيل نقطة الاتصال</string>
     <string name="hotspot_proxy_allow">سماح</string>
     <string name="hotspot_proxy_blocked_devices">الأجهزة المحظورة</string>

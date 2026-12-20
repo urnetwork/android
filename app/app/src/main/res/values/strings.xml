@@ -903,6 +903,9 @@
     <string name="help_pending_title">What is Pending?</string>
     <string name="help_provide_body">Providing shares some of your internet with other URnetwork members: their traffic can go out through your connection. Providers can earn rewards for the data they share. Provide mode sets when this device provides, and you can stop at any time.</string>
     <string name="help_provide_title">What is providing?</string>
+    <string name="hosted_proxy_smtp_warning_message">On %1$s, a hosted proxy on this network tried to send email over SMTP port 25. It was blocked, and your network is not suspended. Sending email through hosted proxies isn\'t allowed. Find the app or tool that did it and stop it before %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">If a hosted proxy on this network tries again between %1$s and %2$s, the network will be suspended.</string>
+    <string name="hosted_proxy_smtp_warning_title">A hosted proxy tried to send email</string>
     <string name="hotspot_proxy">Hotspot proxy</string>
     <string name="hotspot_proxy_allow">Allow</string>
     <string name="hotspot_proxy_blocked_devices">Blocked devices</string>

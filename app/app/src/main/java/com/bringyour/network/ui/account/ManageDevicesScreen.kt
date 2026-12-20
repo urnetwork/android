@@ -357,6 +357,13 @@ private fun ManageDevicesList(
             }
         }
 
+        // a hosted proxy tried to send email: shown while the sdk shows it
+        ui.smtpWarning?.let { warning ->
+            item(key = "smtp-warning") {
+                ManageDevicesSmtpWarningNotice(warning = warning)
+            }
+        }
+
         if (store.connecting) {
             item(key = "connecting") {
                 Row(
@@ -509,6 +516,43 @@ private fun ManageDevicesProFeaturesNotice(prompt: String, onUpgrade: (() -> Uni
                 )
             }
         }
+    }
+}
+
+/**
+ * The SMTP warning's words, with no action: the user stops the app or tool
+ * that sent the email. Dates and times in the device's locale.
+ */
+@Composable
+private fun ManageDevicesSmtpWarningNotice(warning: HostedSmtpWarningUi) {
+    val context = LocalContext.current
+    val format = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
+    val warn = DateUtils.formatDateTime(context, warning.warnMillis, format)
+    val start = DateUtils.formatDateTime(context, warning.repeatBanStartMillis, format)
+    val end = DateUtils.formatDateTime(context, warning.repeatBanEndMillis, format)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_title),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_title")
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_message, warn, start),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_notice")
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_repeat, start, end),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_repeat")
+        )
     }
 }
 
