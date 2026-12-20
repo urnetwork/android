@@ -137,7 +137,10 @@ private fun BotPromptRow(entry: BotTerminalEntry.Prompt) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Text("›", style = MaterialTheme.typography.bodyMedium, color = BlueMedium, fontWeight = FontWeight.Bold)
         Spacer(Modifier.width(8.dp))
-        RunSelectableText(entry.text, TextOnBackground, strong = true)
+        RunSelectableText(
+            entry.text, TextOnBackground,
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+        )
     }
 }
 
@@ -284,7 +287,10 @@ private fun BotToolCard(entry: BotTerminalEntry.Tool, ui: BotRunUi, settings: Bo
                     Text("…", style = MaterialTheme.typography.bodySmall, color = TextFaint)
                 }
                 shown.forEach { line ->
-                    RunSelectableText(line, TextMuted)
+                    RunSelectableText(
+                        line, TextMuted,
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                    )
                 }
             }
             if (folded) {
