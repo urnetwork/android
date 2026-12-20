@@ -93,6 +93,7 @@ class PlanItemsFixtureTest {
         compose.onNodeWithText("After 1").assertExists()
         compose.onNodeWithText("1. Read files").performScrollTo().performClick()
         compose.onNodeWithText("Second").assertExists()
+        compose.onNodeWithText("Critical path").assertDoesNotExist()
         compose.onNodeWithText("Failed · 1").performClick()
         compose.onNodeWithText("Second").assertDoesNotExist()
         compose.onNodeWithText("retry").assertExists()
