@@ -1,5 +1,21 @@
 package com.bringyour.network.screenshots
 
+import android.graphics.Typeface
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.core.view.descendants
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotAgentCount
 import com.bringyour.network.ui.bot.BotAssurance
@@ -16,6 +32,7 @@ import com.bringyour.network.ui.bot.BotSessionPill
 import com.bringyour.network.ui.bot.BotSlash
 import com.bringyour.network.ui.bot.BotTerminal
 import com.bringyour.network.ui.bot.BotTerminalEntry
+import com.bringyour.network.ui.bot.BotTerminalEntryRow
 import com.bringyour.network.ui.bot.BotToolState
 import com.bringyour.network.ui.bot.BotUiAnswer
 import com.bringyour.network.ui.bot.BotOutput
@@ -33,6 +50,11 @@ import com.bringyour.network.ui.bot.BotWorkSnapshot
 import com.bringyour.network.ui.bot.BotWorkStep
 import com.bringyour.network.ui.bot.BotWorkStepState
 import com.bringyour.network.ui.bot.BotWorkUi
+import com.bringyour.network.ui.bot.rememberBotWorkLabels
+import com.bringyour.network.ui.settings.privacy.RunSelection
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -61,6 +83,62 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeight() = capture("bot-run-compact-height")
+
+    /** A selectable terminal must keep the same tool columns and prompt emphasis. */
+    @Test
+    @Config(qualifiers = WindowSizes.MEDIUM)
+    fun terminalTypographySurvivesSelection() {
+        val selectable = mutableStateOf(false)
+        val select: (ByteArray) -> Unit = { error("No selection was made") }
+        lateinit var root: ViewGroup
+        lateinit var toolFace: Typeface
+        lateinit var promptFace: Typeface
+        var toolSize = 0f
+        compose.setContent {
+            val labels = rememberBotWorkLabels()
+            val body = MaterialTheme.typography.bodyMedium
+            val fonts = LocalFontFamilyResolver.current
+            toolFace = fonts.resolve(FontFamily.Monospace, FontWeight.Normal).value as Typeface
+            promptFace = fonts.resolve(body.fontFamily, FontWeight.Medium).value as Typeface
+            toolSize = with(LocalDensity.current) { MaterialTheme.typography.bodySmall.fontSize.toPx() }
+            root = LocalView.current.rootView as ViewGroup
+            RunSelection(if (selectable.value) select else null) {
+                Column {
+                    for (index in listOf(0, 2)) {
+                        BotTerminalEntryRow(
+                            sample.terminal.entries[index], sample, BotRunSettings.default(), noActions, {}, labels,
+                        )
+                    }
+                }
+            }
+        }
+        fun layout(text: String): TextLayoutResult {
+            val result = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+                assertTrue(it(result))
+            }
+            return result.single()
+        }
+        val prompt = "Fix the flaky limiter test"
+        val output = "exit status 1"
+        assertEquals(FontWeight.Medium, layout(prompt).layoutInput.style.fontWeight)
+        val line = layout(output).layoutInput.style
+        assertEquals(FontFamily.Monospace, line.fontFamily)
+        assertEquals(toolSize, with(compose.density) { line.fontSize.toPx() }, 0.01f)
+        compose.runOnIdle { selectable.value = true }
+        compose.runOnIdle {
+            val rows = root.descendants.filterIsInstance<TextView>()
+            val tool = rows.single { it.text.toString() == output }
+            val question = rows.single { it.text.toString() == prompt }
+            assertEquals(toolFace, tool.typeface)
+            assertEquals(toolSize, tool.textSize, 0.01f)
+            assertEquals(promptFace, question.typeface)
+            for (row in listOf(tool, question)) {
+                assertTrue(row.isTextSelectable)
+                assertNotNull(row.customSelectionActionModeCallback)
+            }
+        }
+    }
 
     private val noActions = object : BotRunActions {
         override fun retry() = Unit

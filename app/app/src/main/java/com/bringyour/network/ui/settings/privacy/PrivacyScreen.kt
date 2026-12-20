@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings.privacy
 
+import android.graphics.Typeface
 import android.view.ActionMode
 import android.view.Menu
 import android.view.MenuItem
@@ -38,7 +39,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.DialogProperties
@@ -237,6 +241,12 @@ internal fun SavedRow(
 /** The menu acts on this run's visible text, never a clipboard entry. */
 private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?> { null }
 
+/** Install the action for this run without exposing it to other composables. */
+@Composable
+internal fun RunSelection(select: ((ByteArray) -> Unit)?, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalPrivacyAction provides select, content = content)
+}
+
 /** Review all decisions without passing the run, a question or any value into navigation. */
 @Composable
 internal fun RunPrivacyScope(deviceOnly: Boolean, openPrivacy: (() -> Unit)?) {
@@ -274,7 +284,7 @@ internal fun RunPrivacy(
         return
     }
     val select: (ByteArray) -> Unit = { model.preview(displayed, it) }
-    CompositionLocalProvider(LocalPrivacyAction provides select) {
+    RunSelection(select) {
         Column(Modifier.fillMaxSize()) {
             if (data.questions > 0) {
                 var show by remember(run) { mutableStateOf(false) }
@@ -346,18 +356,23 @@ internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArr
     }
 }
 
-/** Preserve standard text selection. Redact hands only the selected
- * range directly to the SDK and never invokes Copy.
+/**
+ * Preserve the row's typography when selection becomes available.
+ * Redact hands only the selected range directly to the SDK without copying.
  */
 @Composable
-internal fun RunSelectableText(text: String, color: Color, strong: Boolean = false) {
+internal fun RunSelectableText(text: String, color: Color, style: TextStyle? = null) {
     val action = LocalPrivacyAction.current
+    val rowStyle = style ?: MaterialTheme.typography.bodyMedium
     if (action == null) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = color)
+        Text(text, style = rowStyle, color = color)
         return
     }
     val onSelected by rememberUpdatedState(action)
-    val size = MaterialTheme.typography.bodyMedium.fontSize.value
+    // Ordinary answers keep the platform face. Resolve explicit prompt and tool styles as Compose does.
+    val face = if (style == null) Typeface.DEFAULT else LocalFontFamilyResolver.current.resolve(
+        style.fontFamily, style.fontWeight ?: FontWeight.Normal,
+    ).value as Typeface
     AndroidView(
         factory = { context ->
             TextView(context).apply {
@@ -387,8 +402,8 @@ internal fun RunSelectableText(text: String, color: Color, strong: Boolean = fal
         update = { view ->
             if (view.text.toString() != text) view.text = text
             view.setTextColor(color.toArgb())
-            view.textSize = size
-            view.paint.isFakeBoldText = strong
+            view.textSize = rowStyle.fontSize.value
+            view.typeface = face
         },
     )
 }
