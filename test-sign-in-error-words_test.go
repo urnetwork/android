@@ -95,8 +95,6 @@ func TestSignInErrorWordsHelpersAreTheSdks(t *testing.T) {
 	const rel = "main/java/com/bringyour/network/ui/login/SignInRefusal.kt"
 	code := signInWordsRead(t, rel)
 	for _, want := range []string{
-		"errorTextOf: (callError: String, refusal: String) -> String = { error, refusal -> Sdk.signInErrorText(error, refusal) },",
-		"): String = errorTextOf(callError ?: \"\", message ?: \"\").ifEmpty { fallback }",
 		"internal fun signInFailureWords(context: Context, err: Exception?, code: String?, message: String?): String? =",
 		"?: Sdk.signInErrorText(err?.let { it.message ?: it.toString() } ?: \"\", message ?: \"\").ifEmpty { null }",
 		"signInFailureWords(context, err, code, message) ?: fallback",
@@ -176,21 +174,21 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 			raws:  []string{"errorMessage = err?.message"},
 		},
 		{
-			rel: "ui/login/LoginPassword.kt",
-			wants: []string{
-				"loginError = if (completion.failure == LoginStartupFailure.PASSWORD_AUTH_REQUEST_FAILED) {",
-				"signInErrorLine(completion.message, null, loginErrMsg)",
-			},
+			// the password step's failed call is worded where its error is
+			// read (MainApplication), never shown as the call's text
+			rel:   "ui/login/LoginPassword.kt",
+			wants: []string{"loginError = completion.message ?: loginErrMsg"},
+			raws:  []string{"signInErrorLine("},
 		},
 		{
 			rel:   "ui/login/LoginPasswordReset.kt",
-			wants: []string{"passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)"},
-			raws:  []string{"passwordResetError = err.message"},
+			wants: []string{"passwordResetError = signInFailureMessage(context, err, null, null, passwordResetErrorMsg)"},
+			raws:  []string{"passwordResetError = err.message", "signInErrorLine("},
 		},
 		{
 			rel:   "ui/login/LoginPasswordResetAfterSend.kt",
-			wants: []string{"passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)"},
-			raws:  []string{"passwordResetError = err.message"},
+			wants: []string{"passwordResetError = signInFailureMessage(context, err, null, null, passwordResetErrorMsg)"},
+			raws:  []string{"passwordResetError = err.message", "signInErrorLine("},
 		},
 		{
 			rel:   "MainApplication.kt",
@@ -209,6 +207,50 @@ func TestSignInErrorWordsSharedScreens(t *testing.T) {
 			if strings.Contains(code, raw) {
 				t.Errorf("%s still shows the raw error: %s", c.rel, raw)
 			}
+		}
+	}
+}
+
+// Support inbox 10236 (monitor alert 229): the api refused a password sign-in
+// with its attempt limit, a 429 with Retry-After shared by the email step, the
+// password step and the reset, and every sign-in screen showed "Something
+// went wrong. Try again.", since a failed call had no words of its own. A
+// failed call is worded by the sdk's kind of its error
+// (Sdk.signInFailureKindForError): too many tries for a 429, could not connect
+// for no answer, busy for a 503, in the verify step's lines; the password
+// step's failed call is worded where its error is read, never by its text.
+func TestSignInFailureWordsReadTheSdksSignInKind(t *testing.T) {
+	refusal := signInWordsRead(t, "main/java/com/bringyour/network/ui/login/SignInRefusal.kt")
+	for _, want := range []string{
+		"?: signInCallFailureLine(context, err)",
+		"err?.let { signInFailureKindLineRes(Sdk.signInFailureKindForError(it)) }?.let { context.getString(it) }",
+		"Sdk.SignInFailureKindTooManyTries -> R.string.account_too_many_tries",
+		"Sdk.SignInFailureKindUnreachable -> R.string.site_payment_error_network",
+		"Sdk.SignInFailureKindBusy -> R.string.api_error_busy",
+	} {
+		if !strings.Contains(refusal, want) {
+			t.Errorf("SignInRefusal.kt has no %q", want)
+		}
+	}
+	application := signInWordsRead(t, "main/java/com/bringyour/network/MainApplication.kt")
+	start := strings.Index(application, "currentApi.authLoginWithPassword(args) { result, error ->")
+	if start < 0 {
+		t.Fatal("MainApplication.kt has no password sign-in call")
+	}
+	password := application[start:]
+	if end := strings.Index(password, "mappedResponse.fold("); 0 < end {
+		password = password[:end]
+	}
+	if strings.Contains(password, "mappedResult to error?.message") {
+		t.Errorf("the password step hands the call's own text to its screen")
+	}
+	for _, want := range []string{
+		"mappedResult to error?.let {",
+		"com.bringyour.network.ui.login.signInFailureMessage(",
+		"getString(R.string.login_error),",
+	} {
+		if !strings.Contains(password, want) {
+			t.Errorf("the password step's failed call has no %q", want)
 		}
 	}
 }
