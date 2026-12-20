@@ -896,6 +896,9 @@
     <string name="help_pending_title">“लंबित” का क्या मतलब है?</string>
     <string name="help_provide_body">प्रदान करने से आपका कुछ इंटरनेट URnetwork के अन्य सदस्यों के साथ साझा होता है: उनका ट्रैफ़िक आपके कनेक्शन से बाहर जा सकता है। प्रदाता साझा किए गए डेटा के लिए पुरस्कार कमा सकते हैं। प्रदान मोड तय करता है कि यह डिवाइस कब प्रदान करे, और आप कभी भी रोक सकते हैं।</string>
     <string name="help_provide_title">प्रदान करना क्या है?</string>
+    <string name="hosted_proxy_smtp_warning_message">%1$s को, इस नेटवर्क की एक होस्ट की गई प्रॉक्सी ने SMTP पोर्ट 25 से ईमेल भेजने की कोशिश की। इसे ब्लॉक कर दिया गया, और आपका नेटवर्क निलंबित नहीं है। होस्ट की गई प्रॉक्सी से ईमेल भेजने की अनुमति नहीं है। जिस ऐप या टूल ने ऐसा किया, उसे ढूँढें और %2$s से पहले बंद करें।</string>
+    <string name="hosted_proxy_smtp_warning_repeat">अगर इस नेटवर्क की कोई होस्ट की गई प्रॉक्सी %1$s और %2$s के बीच फिर से कोशिश करती है, तो नेटवर्क निलंबित कर दिया जाएगा।</string>
+    <string name="hosted_proxy_smtp_warning_title">एक होस्ट की गई प्रॉक्सी ने ईमेल भेजने की कोशिश की</string>
     <string name="hotspot_proxy">हॉटस्पॉट प्रॉक्सी</string>
     <string name="hotspot_proxy_allow">अनुमति दें</string>
     <string name="hotspot_proxy_blocked_devices">ब्लॉक किए गए डिवाइस</string>

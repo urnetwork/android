@@ -896,6 +896,9 @@
     <string name="help_pending_title">“Đang chờ” nghĩa là gì?</string>
     <string name="help_provide_body">Cung cấp là chia sẻ một phần internet của bạn với các thành viên URnetwork khác: lưu lượng của họ có thể đi ra qua kết nối của bạn. Nhà cung cấp có thể nhận phần thưởng cho dữ liệu họ chia sẻ. Chế độ cung cấp quyết định khi nào thiết bị này cung cấp, và bạn có thể dừng bất cứ lúc nào.</string>
     <string name="help_provide_title">Cung cấp là gì?</string>
+    <string name="hosted_proxy_smtp_warning_message">Vào %1$s, một proxy được lưu trữ trong mạng này đã cố gửi email qua cổng SMTP 25. Việc này đã bị chặn và mạng của bạn không bị tạm ngưng. Không được phép gửi email qua proxy được lưu trữ. Hãy tìm ứng dụng hoặc công cụ đã làm việc này và dừng nó trước %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Nếu một proxy được lưu trữ trong mạng này thử lại trong khoảng từ %1$s đến %2$s, mạng sẽ bị tạm ngưng.</string>
+    <string name="hosted_proxy_smtp_warning_title">Một proxy được lưu trữ đã cố gửi email</string>
     <string name="hotspot_proxy">Proxy điểm phát sóng</string>
     <string name="hotspot_proxy_allow">Cho phép</string>
     <string name="hotspot_proxy_blocked_devices">Thiết bị bị chặn</string>

@@ -896,6 +896,9 @@
     <string name="help_pending_title">O que significa “Pendente”?</string>
     <string name="help_provide_body">O fornecimento compartilha parte da sua internet com outros membros da URnetwork: o tráfego deles pode sair pela sua conexão. Os fornecedores podem ganhar recompensas pelos dados que compartilham. O modo de fornecimento define quando este dispositivo fornece, e você pode parar a qualquer momento.</string>
     <string name="help_provide_title">O que é o fornecimento?</string>
+    <string name="hosted_proxy_smtp_warning_message">Em %1$s, um proxy hospedado nesta rede tentou enviar e-mail pela porta SMTP 25. A tentativa foi bloqueada e sua rede não está suspensa. Não é permitido enviar e-mail por proxies hospedados. Encontre e pare o app ou a ferramenta que fez isso antes de %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Se um proxy hospedado nesta rede tentar de novo entre %1$s e %2$s, a rede será suspensa.</string>
+    <string name="hosted_proxy_smtp_warning_title">Um proxy hospedado tentou enviar e-mail</string>
     <string name="hotspot_proxy">Proxy do ponto de acesso</string>
     <string name="hotspot_proxy_allow">Permitir</string>
     <string name="hotspot_proxy_blocked_devices">Dispositivos bloqueados</string>

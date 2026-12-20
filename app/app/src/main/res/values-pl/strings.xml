@@ -896,6 +896,9 @@
     <string name="help_pending_title">Co oznacza „Oczekujące”?</string>
     <string name="help_provide_body">Udostępnianie dzieli część twojego internetu z innymi członkami URnetwork: ich ruch może wychodzić przez twoje połączenie. Dostawcy mogą zdobywać nagrody za udostępniane dane. Tryb udostępniania określa, kiedy to urządzenie udostępnia, a przestać możesz w każdej chwili.</string>
     <string name="help_provide_title">Czym jest udostępnianie?</string>
+    <string name="hosted_proxy_smtp_warning_message">Dnia %1$s hostowany serwer proxy w tej sieci próbował wysłać e-mail przez port SMTP 25. Próba została zablokowana, a Twoja sieć nie jest zawieszona. Wysyłanie e-maili przez hostowane serwery proxy jest niedozwolone. Znajdź aplikację lub narzędzie, które to zrobiło, i zatrzymaj je przed %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Jeśli hostowany serwer proxy w tej sieci spróbuje ponownie między %1$s a %2$s, sieć zostanie zawieszona.</string>
+    <string name="hosted_proxy_smtp_warning_title">Hostowany serwer proxy próbował wysłać e-mail</string>
     <string name="hotspot_proxy">Proxy hotspotu</string>
     <string name="hotspot_proxy_allow">Zezwól</string>
     <string name="hotspot_proxy_blocked_devices">Zablokowane urządzenia</string>

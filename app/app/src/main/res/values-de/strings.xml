@@ -896,6 +896,9 @@
     <string name="help_pending_title">Was bedeutet „Ausstehend“?</string>
     <string name="help_provide_body">Beim Bereitstellen teilst du einen Teil deines Internets mit anderen URnetwork-Mitgliedern: Ihr Datenverkehr kann über deine Verbindung ins Internet gehen. Anbieter können für die geteilten Daten Belohnungen verdienen. Der Bereitstellungsmodus legt fest, wann dieses Gerät bereitstellt, und du kannst jederzeit aufhören.</string>
     <string name="help_provide_title">Was ist Bereitstellen?</string>
+    <string name="hosted_proxy_smtp_warning_message">Am %1$s hat ein gehosteter Proxy in diesem Netzwerk versucht, E-Mails über SMTP-Port 25 zu senden. Das wurde blockiert, und dein Netzwerk ist nicht gesperrt. E-Mails über gehostete Proxys zu senden ist nicht erlaubt. Finde die App oder das Tool, das es getan hat, und stoppe es vor dem %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Versucht es ein gehosteter Proxy in diesem Netzwerk zwischen dem %1$s und dem %2$s erneut, wird das Netzwerk gesperrt.</string>
+    <string name="hosted_proxy_smtp_warning_title">Ein gehosteter Proxy hat versucht, E-Mails zu senden</string>
     <string name="hotspot_proxy">Hotspot-Proxy</string>
     <string name="hotspot_proxy_allow">Erlauben</string>
     <string name="hotspot_proxy_blocked_devices">Blockierte Geräte</string>

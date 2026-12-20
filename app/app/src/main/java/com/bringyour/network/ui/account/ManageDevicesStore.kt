@@ -35,6 +35,19 @@ data class ManagedDeviceUi(
 )
 
 /**
+ * The warning of a hosted proxy that tried to send email over SMTP port 25
+ * (the sdk's ManageDevicesSnapshot.smtpWarning, hosted_smtp_warning.go): the
+ * traffic was blocked and the network warned, not suspended; another try from
+ * a day after the warning until 30 days after it suspends the network. The sdk
+ * decides when it shows. Times in unix milliseconds.
+ */
+data class HostedSmtpWarningUi(
+    val warnMillis: Long,
+    val repeatBanStartMillis: Long,
+    val repeatBanEndMillis: Long,
+)
+
+/**
  * A sign-in the network's client limit refused, with what runs it again: the
  * sign-in's api and network token, and whether the sign-in created the
  * network (MainApplication.offerSignInClientLimit).
@@ -67,6 +80,9 @@ data class ManageDevicesUi(
     // the network's Pro features in use, from the same proxies: a
     // Sdk.ProFeaturesPrompt constant, empty for none
     val proFeaturesPrompt: String = "",
+    // a hosted proxy of the network tried to send email over SMTP port 25:
+    // the warning the list shows, from the same proxies; null for none
+    val smtpWarning: HostedSmtpWarningUi? = null,
 ) {
     val signInRequired: Boolean get() = errorId == Sdk.ManageDevicesErrorSignInRequired
     val loadFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadFailed
@@ -263,5 +279,12 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
         addRetryCount = snapshot.addRetryCount,
         connectingThisDevice = snapshot.connectingThisDevice,
         proFeaturesPrompt = snapshot.proFeatures?.prompt.orEmpty(),
+        smtpWarning = snapshot.smtpWarning?.takeIf { it.show }?.let {
+            HostedSmtpWarningUi(
+                warnMillis = it.warnTime,
+                repeatBanStartMillis = it.repeatBanStartTime,
+                repeatBanEndMillis = it.repeatBanEndTime,
+            )
+        },
     )
 }

@@ -896,6 +896,9 @@
     <string name="help_pending_title">Co znamená „Čekající“?</string>
     <string name="help_provide_body">Poskytování sdílí část vašeho internetu s ostatními členy URnetwork: jejich provoz může odcházet přes vaše připojení. Poskytovatelé mohou za sdílená data získávat odměny. Režim poskytování určuje, kdy toto zařízení poskytuje, a kdykoli můžete přestat.</string>
     <string name="help_provide_title">Co je poskytování?</string>
+    <string name="hosted_proxy_smtp_warning_message">Dne %1$s se hostovaná proxy v této síti pokusila odeslat e-mail přes port SMTP 25. Pokus byl zablokován a vaše síť není pozastavena. Odesílat e-maily přes hostované proxy není dovoleno. Najděte aplikaci nebo nástroj, který to udělal, a zastavte ho do %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Pokud se hostovaná proxy v této síti pokusí znovu mezi %1$s a %2$s, síť bude pozastavena.</string>
+    <string name="hosted_proxy_smtp_warning_title">Hostovaná proxy se pokusila odeslat e-mail</string>
     <string name="hotspot_proxy">Proxy pro hotspot</string>
     <string name="hotspot_proxy_allow">Povolit</string>
     <string name="hotspot_proxy_blocked_devices">Blokovaná zařízení</string>
