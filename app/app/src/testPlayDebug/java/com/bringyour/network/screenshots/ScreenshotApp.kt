@@ -58,6 +58,7 @@ import com.bringyour.network.ui.leaderboard.ProtocolLeaderboardViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.account.beta.BetaAccess
 import com.bringyour.network.ui.account.beta.SdkBetaSdk
@@ -99,6 +100,8 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     private val jwtManager = JwtManager()
     private val networkSpaceManagerProvider = NetworkSpaceManagerProvider()
     private val deviceManager = DeviceManager(jwtManager, networkSpaceManagerProvider)
+    private val sidecarGate = SidecarAppGate(context)
+    private val sidecarHost = SdkSidecarHost(context.applicationContext, deviceManager, sidecarGate)
 
     val connect = keep(ConnectViewModel(deviceManager, context))
     val overlay = keep(OverlayViewModel())
@@ -106,7 +109,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val subscriptionBalance = keep(
         SubscriptionBalanceViewModel(
             deviceManager, jwtManager, context, TrialReminders(context), DataPlanAlerts(context),
-            BetaAccess(SdkBetaSdk(deviceManager), SidecarAppGate(context)),
+            BetaAccess(SdkBetaSdk(sidecarHost), sidecarGate),
         )
     )
     val plan = keep(PlanViewModel(context))

@@ -138,9 +138,7 @@ internal fun BotWorkPlanContent(
         val current = ui is BotWorkPlanUi.Ready && !ui.lastObserved && retained == null
         if (selected != null && pages != null && reference != null && current && ui is BotWorkPlanUi.Ready) {
             PlanItems(pages, reference, selected, ui.snapshot.activity, labels, layout.work.tiers) { opened = null }
-            return@key
-        }
-        Column(modifier.tabletReadableColumn().fillMaxWidth()) {
+        } else Column(modifier.tabletReadableColumn().fillMaxWidth()) {
             IconButton(
                 onClick = onBack,
                 modifier = Modifier.sizeIn(minWidth = layout.work.minimumTarget, minHeight = layout.work.minimumTarget),
