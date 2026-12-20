@@ -26,8 +26,8 @@ internal data class Deadlines(
 ) {
     val valid get() = minutes in 1..MAX_MINUTES && maximum in 1..MAX_MINUTES
 
-    private companion object {
-        const val MAX_MINUTES = Long.MAX_VALUE / 60_000_000_000L
+    companion object {
+        private const val MAX_MINUTES = Long.MAX_VALUE / 60_000_000_000L
     }
 }
 

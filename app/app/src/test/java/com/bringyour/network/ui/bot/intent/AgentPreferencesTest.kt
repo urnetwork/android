@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.intent
 
 import java.io.File
 import java.nio.file.Files
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -82,7 +83,8 @@ class AgentPreferencesTest {
             listOf(vault, """{"hedge":"on","when_busy":"auto"}""", """{"hedge":"auto","when_busy":"new_session"}"""),
             sent.single(),
         )
-        prefs.applyConfirmed(prefs, PreferenceChange.Limit(Deadlines(90, 240, false)), writer)
+        val requested = Deadlines(90, 240, false)
+        prefs.applyConfirmed(prefs, PreferenceChange.Limit(requested), writer)
         assertEquals(
             listOf(
                 vault,
@@ -91,6 +93,9 @@ class AgentPreferencesTest {
             ),
             sent.last(),
         )
+        val (_, before, after) = sent.last()
+        assertEquals(prefs.deadlines, Json.decodeFromString(Deadlines.serializer(), before))
+        assertEquals(requested, Json.decodeFromString(Deadlines.serializer(), after))
     }
 
     private val policy = """{"repository":"pkg","target":"main","remote":"origin","destination":"e/p","practice":"merge","standing":true}"""
