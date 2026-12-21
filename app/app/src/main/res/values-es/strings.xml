@@ -896,9 +896,9 @@
     <string name="help_pending_title">¿Qué significa «Pendiente»?</string>
     <string name="help_provide_body">La provisión comparte parte de tu internet con otros miembros de URnetwork: su tráfico puede salir a través de tu conexión. Los proveedores pueden ganar recompensas por los datos que comparten. El modo de provisión define cuándo provee este dispositivo, y puedes dejar de hacerlo en cualquier momento.</string>
     <string name="help_provide_title">¿Qué es la provisión?</string>
-    <string name="hosted_proxy_smtp_warning_message">El %1$s, un proxy alojado de esta red intentó enviar correo por el puerto SMTP 25. Se bloqueó, y tu red no está suspendida. No se permite enviar correo a través de proxies alojados. Busca la app o herramienta que lo hizo y detenla antes del %2$s.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">Si un proxy alojado de esta red lo intenta de nuevo entre el %1$s y el %2$s, la red será suspendida.</string>
-    <string name="hosted_proxy_smtp_warning_title">Un proxy alojado intentó enviar correo</string>
+    <string name="hosted_proxy_smtp_warning_message">Los proxies alojados bloquean el puerto SMTP 25, el que usan los servidores de correo para entregarse mensajes entre sí. El %1$s, un proxy alojado de esta red se topó con este bloqueo. Es un aviso: tu red no está suspendida. El bloqueo solo comprueba el número de puerto, y solo guardamos la hora de este aviso. Para enviar correo a través de un proxy alojado, usa el puerto de envío de tu proveedor de correo (587 o 465) o un servicio de correo. Haz ese cambio antes del %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Si un proxy alojado de esta red vuelve a toparse con el bloqueo entre el %1$s y el %2$s, la red será suspendida. A partir del %2$s, la próxima vez recibirá un nuevo aviso en su lugar.</string>
+    <string name="hosted_proxy_smtp_warning_title">El puerto 25 está bloqueado en los proxies alojados</string>
     <string name="hotspot_proxy">Proxy del punto de acceso</string>
     <string name="hotspot_proxy_allow">Permitir</string>
     <string name="hotspot_proxy_blocked_devices">Dispositivos bloqueados</string>

@@ -896,9 +896,9 @@
     <string name="help_pending_title">“Beklemede” ne demek?</string>
     <string name="help_provide_body">Sağlama, internetinizin bir kısmını diğer URnetwork üyeleriyle paylaşır: onların trafiği sizin bağlantınız üzerinden dışarı çıkabilir. Sağlayıcılar paylaştıkları veri için ödül kazanabilir. Sağlama modu, bu cihazın ne zaman sağlama yapacağını belirler ve istediğiniz zaman durdurabilirsiniz.</string>
     <string name="help_provide_title">Sağlama nedir?</string>
-    <string name="hosted_proxy_smtp_warning_message">%1$s tarihinde bu ağdaki barındırılan bir proxy, SMTP 25 numaralı bağlantı noktası üzerinden e-posta göndermeye çalıştı. Bu engellendi ve ağınız askıya alınmadı. Barındırılan proxy\'ler üzerinden e-posta göndermeye izin verilmez. Bunu yapan uygulamayı veya aracı bulun ve %2$s tarihinden önce durdurun.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">Bu ağdaki barındırılan bir proxy %1$s ile %2$s arasında yeniden denerse ağ askıya alınır.</string>
-    <string name="hosted_proxy_smtp_warning_title">Barındırılan bir proxy e-posta göndermeye çalıştı</string>
+    <string name="hosted_proxy_smtp_warning_message">Barındırılan proxy\'ler, e-posta sunucularının birbirine posta iletmek için kullandığı SMTP 25 numaralı bağlantı noktasını engeller. %1$s tarihinde bu ağdaki barındırılan bir proxy bu engele takıldı. Bu bir uyarıdır: ağınız askıya alınmadı. Engel yalnızca bağlantı noktası numarasına bakar ve biz yalnızca bu uyarının zamanını saklarız. Barındırılan bir proxy üzerinden e-posta göndermek için e-posta sağlayıcınızın gönderim bağlantı noktasını (587 veya 465) ya da bir e-posta hizmetini kullanın. Lütfen bu değişikliği %2$s tarihinden önce yapın.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Bu ağdaki barındırılan bir proxy %1$s ile %2$s arasında yeniden bu engele takılırsa ağ askıya alınır. %2$s tarihinden itibaren bir sonraki seferde bunun yerine yeni bir uyarı verilir.</string>
+    <string name="hosted_proxy_smtp_warning_title">Barındırılan proxy\'lerde 25 numaralı bağlantı noktası engellidir</string>
     <string name="hotspot_proxy">Hotspot proxy\'si</string>
     <string name="hotspot_proxy_allow">İzin ver</string>
     <string name="hotspot_proxy_blocked_devices">Engellenen cihazlar</string>
