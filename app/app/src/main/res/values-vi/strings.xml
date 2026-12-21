@@ -278,6 +278,7 @@
     <string name="browse_locations">Duyệt vị trí</string>
     <string name="build_right">Xây dựng\ninternet theo\ncách đúng đắn</string>
     <string name="build_right_description">Xây dựng internet theo cách đúng đắn cùng URnetwork</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">Bằng cách đăng ký, bạn đồng ý với [Điều khoản và Dịch vụ](https://ur.io/terms) và [Chính sách Bảo mật](https://ur.io/privacy) của URnetwork</string>
     <string name="bypass_vpn">Bỏ qua VPN</string>
     <string name="camera_permission_needed">Cần quyền truy cập camera để quét mã.</string>
     <string name="cancel">Hủy</string>

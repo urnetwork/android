@@ -278,6 +278,7 @@
     <string name="browse_locations">Standorte durchsuchen</string>
     <string name="build_right">Bau das\nInternet\nrichtig auf</string>
     <string name="build_right_description">Bau das Internet richtig auf mit URnetwork</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">Mit dem Abonnieren stimmst du den [Nutzungsbedingungen](https://ur.io/terms) und der [Datenschutzrichtlinie](https://ur.io/privacy) von URnetwork zu.</string>
     <string name="bypass_vpn">VPN umgehen</string>
     <string name="camera_permission_needed">Zum Scannen eines Codes wird Zugriff auf die Kamera benötigt.</string>
     <string name="cancel">Brich ab</string>

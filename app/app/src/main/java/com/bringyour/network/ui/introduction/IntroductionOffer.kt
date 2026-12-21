@@ -40,6 +40,7 @@ import com.bringyour.network.ui.upgrade.PlanCards
 import com.bringyour.network.ui.upgrade.PlanFinePrintLine
 import com.bringyour.network.ui.upgrade.PlanMethodSlot
 import com.bringyour.network.ui.upgrade.PlanPresentation
+import com.bringyour.network.ui.upgrade.PlanLegalLine
 import com.bringyour.network.ui.upgrade.PlanTermsLine
 import com.bringyour.network.ui.upgrade.formatOfferDeadline
 import com.bringyour.sdk.Sdk
@@ -207,6 +208,8 @@ fun IntroductionOffer(
                     PlanFinePrintLine(alternative.finePrint)
                 } else {
                     PlanTermsLine(presentation = presentation, selectedPlan = PlanType.YEARLY, freeTrialDays = freeTrialDays)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    PlanLegalLine()
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))

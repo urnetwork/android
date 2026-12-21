@@ -278,6 +278,7 @@
     <string name="browse_locations">ロケーションを閲覧</string>
     <string name="build_right">正しい方法で\nインターネットを\n構築する</string>
     <string name="build_right_description">URnetworkで正しい方法でインターネットを構築する</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">サブスクライブすると、URnetworkの[利用規約](https://ur.io/terms)および[プライバシーポリシー](https://ur.io/privacy)に同意したことになります</string>
     <string name="bypass_vpn">VPNを迂回</string>
     <string name="camera_permission_needed">コードをスキャンするにはカメラへのアクセスが必要です。</string>
     <string name="cancel">キャンセル</string>
