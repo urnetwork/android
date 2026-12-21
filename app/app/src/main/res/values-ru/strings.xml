@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Отображать сеть в таблице лидеров</string>
     <string name="dns_blocked_count_floor_note">Некоторые блокировки не учитываются, поэтому реальное число может быть больше.</string>
     <string name="dns_builtin_blocker_label">Блокировщик рекламы URnetwork</string>
-    <string name="dns_builtin_blocker_note">Собственный блокировщик URnetwork. Работает с любым выбранным DNS и проверяет каждое имя первым.</string>
+    <string name="dns_builtin_blocker_note">Собственный блокировщик URnetwork. Работает с любым выбранным DNS и проверяет каждое имя первым. Сайты, которые ваши правила разделения направляют вне VPN, не проверяются.</string>
     <string name="dns_custom_mix_note">Сочетание фильтрующего сервера с серверами по умолчанию не фильтрует: побеждает самый быстрый ответ.</string>
     <string name="dns_group_block_malware">Блокировать вредоносное ПО</string>
     <string name="dns_group_family">Семья</string>

@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">リーダーボードにネットワークを表示</string>
     <string name="dns_blocked_count_floor_note">一部のブロックはカウントされないため、実際の数はこれより多い場合があります。</string>
     <string name="dns_builtin_blocker_label">URnetworkの広告ブロッカー</string>
-    <string name="dns_builtin_blocker_note">URnetwork独自のブロッカーです。どのDNSを選んでも動作し、各名前を最初にチェックします。</string>
+    <string name="dns_builtin_blocker_note">URnetwork独自のブロッカーです。どのDNSを選んでも動作し、各名前を最初にチェックします。分割ルールでVPNの外に送るサイトはチェックされません。</string>
     <string name="dns_custom_mix_note">フィルタリングするサーバーをデフォルトのサーバーと混在させてもフィルタリングされません。最も速い応答が使われるためです。</string>
     <string name="dns_group_block_malware">マルウェアをブロック</string>
     <string name="dns_group_family">ファミリー</string>

@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Wyświetlaj sieć w tablicy wyników</string>
     <string name="dns_blocked_count_floor_note">Niektóre blokady nie są liczone, więc faktyczna liczba może być wyższa.</string>
     <string name="dns_builtin_blocker_label">Blokada reklam URnetwork</string>
-    <string name="dns_builtin_blocker_note">Własna blokada URnetwork. Działa z każdym wybranym DNS i sprawdza każdą nazwę jako pierwsza.</string>
+    <string name="dns_builtin_blocker_note">Własna blokada URnetwork. Działa z każdym wybranym DNS i sprawdza każdą nazwę jako pierwsza. Witryny, które reguły podziału kierują poza VPN, nie są sprawdzane.</string>
     <string name="dns_custom_mix_note">Połączenie filtrującego serwera z serwerami domyślnymi nie filtruje: wygrywa najszybsza odpowiedź.</string>
     <string name="dns_group_block_malware">Blokuj złośliwe oprogramowanie</string>
     <string name="dns_group_family">Rodzina</string>

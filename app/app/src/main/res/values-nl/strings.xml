@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Toon netwerk op het scorebord</string>
     <string name="dns_blocked_count_floor_note">Sommige blokkeringen worden niet geteld, dus het werkelijke aantal kan hoger zijn.</string>
     <string name="dns_builtin_blocker_label">URnetwork-advertentieblokker</string>
-    <string name="dns_builtin_blocker_note">De eigen blokker van URnetwork. Werkt met elke DNS-keuze en controleert elke naam als eerste.</string>
+    <string name="dns_builtin_blocker_note">De eigen blokker van URnetwork. Werkt met elke DNS-keuze en controleert elke naam als eerste. Sites die je splitsregels buiten de VPN om sturen, worden niet gecontroleerd.</string>
     <string name="dns_custom_mix_note">Een filterende server combineren met de standaardservers filtert niet: het snelste antwoord wint.</string>
     <string name="dns_group_block_malware">Malware blokkeren</string>
     <string name="dns_group_family">Gezin</string>

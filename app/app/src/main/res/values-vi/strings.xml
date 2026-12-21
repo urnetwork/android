@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Hiển thị mạng trên bảng xếp hạng</string>
     <string name="dns_blocked_count_floor_note">Một số lượt chặn không được tính, nên con số thực tế có thể cao hơn.</string>
     <string name="dns_builtin_blocker_label">Trình chặn quảng cáo của URnetwork</string>
-    <string name="dns_builtin_blocker_note">Trình chặn riêng của URnetwork. Hoạt động với mọi lựa chọn DNS và kiểm tra từng tên trước tiên.</string>
+    <string name="dns_builtin_blocker_note">Trình chặn riêng của URnetwork. Hoạt động với mọi lựa chọn DNS và kiểm tra từng tên trước tiên. Các trang mà quy tắc tách luồng của bạn gửi ra ngoài VPN sẽ không được kiểm tra.</string>
     <string name="dns_custom_mix_note">Kết hợp máy chủ có lọc với các máy chủ mặc định sẽ không lọc: câu trả lời nhanh nhất được dùng.</string>
     <string name="dns_group_block_malware">Chặn phần mềm độc hại</string>
     <string name="dns_group_family">Gia đình</string>

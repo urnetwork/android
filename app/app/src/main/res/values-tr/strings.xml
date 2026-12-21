@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Ağı lider tablosunda göster</string>
     <string name="dns_blocked_count_floor_note">Bazı engellemeler sayılmaz, bu nedenle gerçek sayı daha yüksek olabilir.</string>
     <string name="dns_builtin_blocker_label">URnetwork reklam engelleyicisi</string>
-    <string name="dns_builtin_blocker_note">URnetwork\'ün kendi engelleyicisi. Her DNS seçimiyle çalışır ve her alan adını ilk önce kontrol eder.</string>
+    <string name="dns_builtin_blocker_note">URnetwork\'ün kendi engelleyicisi. Her DNS seçimiyle çalışır ve her alan adını ilk önce kontrol eder. Bölünmüş tünel kurallarınızın VPN dışına gönderdiği siteler kontrol edilmez.</string>
     <string name="dns_custom_mix_note">Filtreleme yapan bir sunucuyu varsayılan sunucularla birlikte kullanmak filtreleme sağlamaz: en hızlı yanıt kazanır.</string>
     <string name="dns_group_block_malware">Kötü amaçlı yazılımları engelle</string>
     <string name="dns_group_family">Aile</string>

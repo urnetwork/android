@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">리더보드에 네트워크 표시</string>
     <string name="dns_blocked_count_floor_note">일부 차단은 집계되지 않으므로 실제 수는 더 많을 수 있습니다.</string>
     <string name="dns_builtin_blocker_label">URnetwork 광고 차단기</string>
-    <string name="dns_builtin_blocker_note">URnetwork 자체 차단기입니다. 어떤 DNS를 선택해도 작동하며 각 이름을 가장 먼저 확인합니다.</string>
+    <string name="dns_builtin_blocker_note">URnetwork 자체 차단기입니다. 어떤 DNS를 선택해도 작동하며 각 이름을 가장 먼저 확인합니다. 분할 규칙으로 VPN 밖으로 보내는 사이트는 확인하지 않습니다.</string>
     <string name="dns_custom_mix_note">필터링 서버를 기본 서버와 함께 쓰면 필터링되지 않습니다. 가장 빠른 응답이 사용되기 때문입니다.</string>
     <string name="dns_group_block_malware">악성코드 차단</string>
     <string name="dns_group_family">가족</string>

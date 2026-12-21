@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Netzwerk in Bestenliste anzeigen</string>
     <string name="dns_blocked_count_floor_note">Manche Blockierungen werden nicht gezählt, daher kann die tatsächliche Zahl höher sein.</string>
     <string name="dns_builtin_blocker_label">URnetwork-Werbeblocker</string>
-    <string name="dns_builtin_blocker_note">Der eigene Blocker von URnetwork. Er funktioniert mit jeder DNS-Auswahl und prüft jeden Namen zuerst.</string>
+    <string name="dns_builtin_blocker_note">Der eigene Blocker von URnetwork. Er funktioniert mit jeder DNS-Auswahl und prüft jeden Namen zuerst. Websites, die deine Split-Regeln außerhalb des VPN leiten, werden nicht geprüft.</string>
     <string name="dns_custom_mix_note">Ein filternder Server zusammen mit den Standardservern filtert nicht: Die schnellste Antwort gewinnt.</string>
     <string name="dns_group_block_malware">Malware blockieren</string>
     <string name="dns_group_family">Familie</string>

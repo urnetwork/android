@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">लीडरबोर्ड पर नेटवर्क प्रदर्शित करें</string>
     <string name="dns_blocked_count_floor_note">कुछ ब्लॉक गिने नहीं जाते, इसलिए असली संख्या ज़्यादा हो सकती है।</string>
     <string name="dns_builtin_blocker_label">URnetwork ऐड ब्लॉकर</string>
-    <string name="dns_builtin_blocker_note">URnetwork का अपना ब्लॉकर। यह किसी भी DNS के साथ काम करता है और हर नाम को सबसे पहले जाँचता है।</string>
+    <string name="dns_builtin_blocker_note">URnetwork का अपना ब्लॉकर। यह किसी भी DNS के साथ काम करता है और हर नाम को सबसे पहले जाँचता है। जिन साइटों को आपके स्प्लिट नियम VPN के बाहर भेजते हैं, उनकी जाँच नहीं होती।</string>
     <string name="dns_custom_mix_note">फ़िल्टर करने वाले सर्वर को डिफ़ॉल्ट सर्वरों के साथ मिलाने से फ़िल्टरिंग नहीं होती: सबसे तेज़ जवाब ही इस्तेमाल होता है।</string>
     <string name="dns_group_block_malware">मैलवेयर ब्लॉक करें</string>
     <string name="dns_group_family">परिवार</string>
