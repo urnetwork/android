@@ -118,12 +118,11 @@ fun AppSplitRulesScreen(
     }
 
     val queryText = searchQuery.text
-    val shownRows = remember(appSplit.rows) {
-        appSplit.rows.filter { it.shown }
-    }
-    val filteredRows = remember(shownRows, queryText) {
+    // the controller's rows as they are: it lists no built-in default for an
+    // app that is not installed
+    val filteredRows = remember(appSplit.rows, queryText) {
         AppSplitFilter.filterApps(
-            apps = shownRows,
+            apps = appSplit.rows,
             query = queryText,
             labelSelector = { it.name },
             packageSelector = { it.appId },
@@ -133,9 +132,7 @@ fun AppSplitRulesScreen(
     val filteredUnruledApps = remember(filteredRows) { filteredRows.filter { !it.ruled } }
 
     // inclusions take precedence: when any app is included the tunnel runs in
-    // allowlist mode and the bypass rules have no effect. A bypass is drawn as
-    // active only for an app the screen shows (a built-in default for an app
-    // that is not installed is not)
+    // allowlist mode and the bypass rules have no effect
     val includeMode = appSplit.includeNotice
     val excludeMode = !includeMode && blockActionsViewModel.tunnelExcludedAppIds.isNotEmpty()
     // Android's "Block connections without VPN" blocks every app outside the

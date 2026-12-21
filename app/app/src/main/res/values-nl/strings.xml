@@ -278,6 +278,7 @@
     <string name="browse_locations">Locaties bekijken</string>
     <string name="build_right">Bouw het\ninternet op de\njuiste manier</string>
     <string name="build_right_description">Bouw het internet op de juiste manier met URnetwork</string>
+    <string name="bypass_vpn">VPN omzeilen</string>
     <string name="camera_permission_needed">Cameratoegang is nodig om een code te scannen.</string>
     <string name="cancel">Annuleren</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork is niet bereikbaar — kies waarvandaan je verbindt</string>

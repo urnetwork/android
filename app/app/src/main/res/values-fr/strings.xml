@@ -278,6 +278,7 @@
     <string name="browse_locations">Parcourir les emplacements</string>
     <string name="build_right">Construire\nInternet de la\nbonne manière</string>
     <string name="build_right_description">Construisez Internet de la bonne manière avec URnetwork</string>
+    <string name="bypass_vpn">Contourner le VPN</string>
     <string name="camera_permission_needed">L’accès à l’appareil photo est nécessaire pour scanner un code.</string>
     <string name="cancel">Annule</string>
     <string name="cant_reach_urnetwork_choose_region">Impossible de joindre URnetwork — choisissez d\'où vous vous connectez</string>

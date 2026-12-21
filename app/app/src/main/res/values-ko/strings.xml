@@ -278,6 +278,7 @@
     <string name="browse_locations">위치 둘러보기</string>
     <string name="build_right">올바른 방식으로\n인터넷\n구축하기</string>
     <string name="build_right_description">URnetwork로 올바른 방식으로 인터넷 구축하기</string>
+    <string name="bypass_vpn">VPN 우회</string>
     <string name="camera_permission_needed">코드를 스캔하려면 카메라 접근 권한이 필요합니다.</string>
     <string name="cancel">취소</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork에 연결할 수 없습니다 — 연결 위치를 선택하세요</string>

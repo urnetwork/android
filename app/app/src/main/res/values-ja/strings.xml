@@ -278,6 +278,7 @@
     <string name="browse_locations">ロケーションを閲覧</string>
     <string name="build_right">正しい方法で\nインターネットを\n構築する</string>
     <string name="build_right_description">URnetworkで正しい方法でインターネットを構築する</string>
+    <string name="bypass_vpn">VPNを迂回</string>
     <string name="camera_permission_needed">コードをスキャンするにはカメラへのアクセスが必要です。</string>
     <string name="cancel">キャンセル</string>
     <string name="cant_reach_urnetwork_choose_region">URnetworkに接続できません — 接続元を選んでください</string>

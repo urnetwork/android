@@ -278,6 +278,7 @@
     <string name="browse_locations">Konumlara göz at</string>
     <string name="build_right">İnterneti\ndoğru şekilde\ninşa edin</string>
     <string name="build_right_description">URnetwork ile interneti doğru şekilde inşa edin</string>
+    <string name="bypass_vpn">VPN\'i atla</string>
     <string name="camera_permission_needed">Kod taramak için kamera erişimi gerekiyor.</string>
     <string name="cancel">İptal</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork\'e ulaşılamıyor — nereden bağlandığınızı seçin</string>
