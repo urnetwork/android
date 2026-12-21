@@ -12,7 +12,9 @@
 #   3. check that the app keeps no value in state that the sdk binding's
 #      equals cannot tell apart, but those binding-state-allowed.txt names
 #      (sdk tools/androidstatescan)
-#   4. run the pipeline's host gradle build (Play + Solana store flavors), plus
+#   4. check that the compiled copy of the sdk's local destinations
+#      (VpnLocalRoutes.kt) is the sdk's list (sdk tools/localroutescopy)
+#   5. run the pipeline's host gradle build (Play + Solana store flavors), plus
 #      a compile check of the github flavor (its APK is built by
 #      build/all/build-fdroid.sh in the F-Droid buildserver container).
 #
@@ -58,6 +60,12 @@ echo "== binding state scan (the app's state vs the sdk binding's equals)"
 # holder of such a value that binding-state-allowed.txt does not name with its
 # reason, and on an entry no holder needs any more.
 go -C "$root/sdk" run ./tools/androidstatescan "$here/app/app/src" "$here/binding-state-allowed.txt"
+
+echo "== local routes copy check (VpnLocalRoutes.kt vs the sdk's list)"
+# The Always-on guard runs before first unlock, where the sdk cannot load, so
+# it installs a compiled copy of the sdk's local destinations and their
+# complements. Fail when a copy is not the sdk's list in the sdk's order.
+go -C "$root/sdk" run ./tools/localroutescopy android "$here"
 
 echo "== gradle build (pipeline host flavors + github compile check)"
 (cd "$here/app" &&
