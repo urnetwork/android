@@ -278,6 +278,7 @@
     <string name="browse_locations">สำรวจพื้นที่ต่างๆ</string>
     <string name="build_right">ร่วมสร้าง\nอินเทอร์เน็ต\nในแบบที่ควรจะเป็น</string>
     <string name="build_right_description">สร้างโครงข่ายที่ถูกที่ถูกทางด้วย URnetwork</string>
+    <string name="bypass_vpn">ข้าม VPN</string>
     <string name="camera_permission_needed">ต้องใช้สิทธิ์เข้าถึงกล้องเพื่อสแกนรหัส</string>
     <string name="cancel">ยกเลิก</string>
     <string name="cant_reach_urnetwork_choose_region">เชื่อมต่อ URnetwork ไม่ได้ — เลือกตำแหน่งที่คุณเชื่อมต่อ</string>

@@ -278,6 +278,7 @@
     <string name="browse_locations">Vinjari maeneo</string>
     <string name="build_right">Jenga\nmtandao\nkwa njia sahihi</string>
     <string name="build_right_description">Jenga mtandao kwa njia sahihi ukitumia URnetwork</string>
+    <string name="bypass_vpn">Pita VPN</string>
     <string name="camera_permission_needed">Ruhusa ya kamera inahitajika ili kuchanganua msimbo.</string>
     <string name="cancel">Ghairi</string>
     <string name="cant_reach_urnetwork_choose_region">Haiwezi kufikia URnetwork — chagua unakounganisha kutoka wapi</string>

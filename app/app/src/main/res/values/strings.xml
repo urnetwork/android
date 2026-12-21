@@ -281,6 +281,7 @@
     <string name="browse_locations">Browse Locations</string>
     <string name="build_right">Build the\ninternet the\nright way</string>
     <string name="build_right_description">Build the internet the right way with URnetwork</string>
+    <string name="bypass_vpn">Bypass VPN</string>
     <string name="camera_permission_needed">Camera access is needed to scan a code.</string>
     <string name="cancel">Cancel</string>
     <string name="cant_reach_urnetwork_choose_region">Can\'t reach URnetwork — choose where you\'re connecting from</string>

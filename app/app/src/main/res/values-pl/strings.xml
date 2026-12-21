@@ -278,6 +278,7 @@
     <string name="browse_locations">Przeglądaj lokalizacje</string>
     <string name="build_right">Buduj\ninternet we\nwłaściwy sposób</string>
     <string name="build_right_description">Buduj internet we właściwy sposób z URnetwork</string>
+    <string name="bypass_vpn">Omiń VPN</string>
     <string name="camera_permission_needed">Do zeskanowania kodu potrzebny jest dostęp do aparatu.</string>
     <string name="cancel">Anuluj</string>
     <string name="cant_reach_urnetwork_choose_region">Nie można połączyć się z URnetwork — wybierz, skąd się łączysz</string>

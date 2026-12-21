@@ -278,6 +278,7 @@
     <string name="browse_locations">Περιήγηση σε τοποθεσίες</string>
     <string name="build_right">Δημιουργήστε\nτο Διαδίκτυο\nμε τον σωστό τρόπο</string>
     <string name="build_right_description">Δημιουργήστε το Διαδίκτυο με τον σωστό τρόπο με το URnetwork</string>
+    <string name="bypass_vpn">Παράκαμψη VPN</string>
     <string name="camera_permission_needed">Απαιτείται πρόσβαση στην κάμερα για τη σάρωση κωδικού.</string>
     <string name="cancel">Ακύρωση</string>
     <string name="cant_reach_urnetwork_choose_region">Δεν είναι δυνατή η πρόσβαση στο URnetwork — επιλέξτε από πού συνδέεστε</string>

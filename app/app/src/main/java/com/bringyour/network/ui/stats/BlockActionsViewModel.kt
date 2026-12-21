@@ -171,15 +171,6 @@ data class AppSplitRowUi(
 
     val builtInDefault: Boolean
         get() = origin == Sdk.SplitRuleOriginDefault
-
-    /**
-     * The row is drawn: an installed app, or an app the user ruled (kept so
-     * the rule can be changed or removed). The built-in defaults are seeded
-     * for every device, so a default for an app that is not installed is
-     * not shown.
-     */
-    val shown: Boolean
-        get() = installed || (ruled && !builtInDefault)
 }
 
 /** One reading of the app rules controller (AppSplitSnapshot). */
@@ -309,15 +300,19 @@ class BlockActionsViewModel @Inject constructor(
         private set
 
     /**
-     * The apps an include rule puts in the tunnel, drawn ones only (see
-     * [AppSplitRowUi.shown]). While any is included, only they use the VPN
+     * The apps an include rule puts in the tunnel, as the controller's rows
+     * list them. While any is included, only they use the VPN
      */
     val tunnelIncludedAppIds: List<String>
-        get() = appSplit.rows.filter { it.shown && it.mode == Sdk.SplitModeInclude }.map { it.appId }
+        get() = appSplit.rows.filter { it.mode == Sdk.SplitModeInclude }.map { it.appId }
 
-    /** The apps a bypass rule keeps outside the tunnel, drawn ones only. */
+    /**
+     * The apps a bypass rule keeps outside the tunnel, as the controller's
+     * rows list them: once it has the launcher apps it lists no built-in
+     * default for an app that is not installed.
+     */
     val tunnelExcludedAppIds: List<String>
-        get() = appSplit.rows.filter { it.shown && it.mode == Sdk.SplitModeBypass }.map { it.appId }
+        get() = appSplit.rows.filter { it.mode == Sdk.SplitModeBypass }.map { it.appId }
 
     init {
         processLifecycle.addObserver(this)

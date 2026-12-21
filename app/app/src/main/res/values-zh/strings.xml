@@ -278,6 +278,7 @@
     <string name="browse_locations">浏览位置</string>
     <string name="build_right">构建\n互联网\n正确的方式</string>
     <string name="build_right_description">使用 URnetwork 以正确的方式构建互联网</string>
+    <string name="bypass_vpn">绕过 VPN</string>
     <string name="camera_permission_needed">需要相机权限才能扫码。</string>
     <string name="cancel">取消</string>
     <string name="cant_reach_urnetwork_choose_region">无法连接 URnetwork — 请选择你的连接位置</string>

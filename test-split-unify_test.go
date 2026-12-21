@@ -243,3 +243,56 @@ func TestSplitUnifyNoRuleLogicInTheApp(t *testing.T) {
 		t.Error("the app dialog offers modes the sdk does not offer for the row")
 	}
 }
+
+// Phase 1b (sdk 2436f889): the app rules controller lists no built-in default
+// for an app that is not installed, once it has the launcher apps, so no
+// platform filters the defaults itself. Android kept its own filter
+// (AppSplitRowUi.shown) over the rows, the screen's list and the stats panel's
+// counts: a second copy of the rule, which drifts from the sdk's.
+func TestSplitUnifyAppRowsAreTheControllers(t *testing.T) {
+	model := splitUnifyKotlin(t, "ui/stats/BlockActionsViewModel.kt")
+	if strings.Contains(model, "val shown") || strings.Contains(model, "it.shown") {
+		t.Error("the view model filters the controller's app rows itself")
+	}
+	for _, list := range []string{
+		"appSplit.rows.filter { it.mode == Sdk.SplitModeInclude }",
+		"appSplit.rows.filter { it.mode == Sdk.SplitModeBypass }",
+	} {
+		if !strings.Contains(model, list) {
+			t.Errorf("the panel's app ids are not the controller's rows (%s)", list)
+		}
+	}
+	screen := splitUnifyKotlin(t, "ui/stats/AppSplitRulesScreen.kt")
+	if strings.Contains(screen, ".shown") || strings.Contains(screen, "shownRows") {
+		t.Error("the app rules screen filters the controller's rows itself")
+	}
+	if !strings.Contains(screen, "apps = appSplit.rows,") {
+		t.Error("the app rules screen does not list the controller's rows")
+	}
+}
+
+// Phase 1b: a name a host bypass rule decides is answered by the device's own
+// resolver, and the DNS lookups list's row for it has the sdk's source key
+// bypass_vpn. Android drew no text for a key it did not know, so such a row
+// named no source.
+func TestSplitUnifyDnsLookupsDrawTheNativeSource(t *testing.T) {
+	presets := splitUnifyKotlin(t, "ui/stats/DnsPresetsUi.kt")
+	keys := splitUnifySection(t, presets, "fun dnsKeyResId(keyId: String): Int? = when (keyId) {", "\n}\n")
+	if !strings.Contains(keys, "-> R.string.bypass_vpn") {
+		t.Error("the DNS lookups list draws no text for the sdk's native source")
+	}
+	data, err := os.ReadFile(splitUnifyPath(t, "ui/stats/DnsPresetsUi.kt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "\"bypass_vpn\" -> R.string.bypass_vpn") {
+		t.Error("the key bypass_vpn is not mapped to its string")
+	}
+	strings_, err := os.ReadFile(splitUnifyPath(t, "../../../../res/values/strings.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(strings_), "<string name=\"bypass_vpn\">") {
+		t.Error("strings.xml has no bypass_vpn (tag it android in localizations)")
+	}
+}

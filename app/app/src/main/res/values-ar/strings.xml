@@ -278,6 +278,7 @@
     <string name="browse_locations">تصفح المواقع</string>
     <string name="build_right">ابنِ\nالإنترنت\nبالطريقة الصحيحة</string>
     <string name="build_right_description">ابنِ الإنترنت بالطريقة الصحيحة مع URnetwork</string>
+    <string name="bypass_vpn">تجاوز VPN</string>
     <string name="camera_permission_needed">يلزم الوصول إلى الكاميرا لمسح الرمز.</string>
     <string name="cancel">ألغِ</string>
     <string name="cant_reach_urnetwork_choose_region">تعذّر الوصول إلى URnetwork — اختر المكان الذي تتصل منه</string>

@@ -278,6 +278,7 @@
     <string name="browse_locations">Duyệt vị trí</string>
     <string name="build_right">Xây dựng\ninternet theo\ncách đúng đắn</string>
     <string name="build_right_description">Xây dựng internet theo cách đúng đắn cùng URnetwork</string>
+    <string name="bypass_vpn">Bỏ qua VPN</string>
     <string name="camera_permission_needed">Cần quyền truy cập camera để quét mã.</string>
     <string name="cancel">Hủy</string>
     <string name="cant_reach_urnetwork_choose_region">Không thể kết nối URnetwork — hãy chọn nơi bạn đang kết nối</string>

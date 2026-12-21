@@ -278,6 +278,7 @@
     <string name="browse_locations">Procházet lokality</string>
     <string name="build_right">Vytváření internetu\nsprávným způsobem</string>
     <string name="build_right_description">Vytvářejte internet správným způsobem s URnetwork</string>
+    <string name="bypass_vpn">Obejít VPN</string>
     <string name="camera_permission_needed">Ke skenování kódu je potřeba přístup ke kameře.</string>
     <string name="cancel">Zrušit</string>
     <string name="cant_reach_urnetwork_choose_region">URnetwork je nedostupný — vyberte, odkud se připojujete</string>

@@ -94,6 +94,7 @@ class DnsPresetsUiTest {
         "dns_lookup_source_local",
         "fast_dns_on_connect",
         "dns_builtin_blocker_label",
+        "bypass_vpn",
     )
 
     @Test
