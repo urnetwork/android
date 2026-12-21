@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Kết nối ví Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Kết nối ví Bittensor để thêm làm phương thức đăng nhập.</string>
     <string name="connect_options">Tùy chọn kết nối</string>
+    <string name="connect_pill_auto_accessibility">Chế độ kết nối Tự động, dùng nhà cung cấp Chất lượng. Chuyển sang Tốc độ.</string>
+    <string name="connect_pill_post_quantum">Hậu lượng tử</string>
+    <string name="connect_pill_quality">Chất lượng</string>
+    <string name="connect_pill_speed">Tốc độ</string>
+    <string name="connect_pill_speed_accessibility">Chế độ kết nối Tốc độ. Chuyển lại Tự động, chế độ dùng Chất lượng.</string>
+    <string name="connect_pill_toast_auto">Tự động: với thành viên Pro, Tự động dùng nhà cung cấp Chất lượng.</string>
+    <string name="connect_pill_toast_speed">Tốc độ: kết nối với nhiều nhà cung cấp hơn để thiết lập nhanh nhất. Chạm lần nữa để về Tự động.</string>
     <string name="connect_seeker_wallet">Kết nối ví có token Saga Genesis hoặc token đặt trước Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Kết nối ví Solana để thêm làm phương thức đăng nhập.</string>
     <string name="connect_to_location">Kết nối đến %1$s</string>

@@ -112,6 +112,8 @@ internal constructor(
     )
 
     private var connectVc: ConnectController? = null
+    // the pill stack controller opened on connectVc, closed before it
+    private var pillStackVc: ConnectPillStack? = null
     private var viewControllerDevice: ConnectDevice? = null
     // the device last published, also while no controller is presented
     private var currentDevice: ConnectDevice? = null
@@ -148,18 +150,20 @@ internal constructor(
     var postQuantumUnavailableLocationName by mutableStateOf<String?>(null)
         private set
 
-    // the sdk's kill switch notice (ConnectViewController.getKillSwitchNoticeVisible):
-    // the kill switch on while the connection is disconnected (KillSwitchNotice).
-    // False while no controller is presented
-    private val _killSwitchNoticeVisible = MutableStateFlow(false)
-    val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible
+    private val _pillStack = MutableStateFlow(ConnectPillStackUi.None)
 
-    // the sdk's system stop notice (ConnectViewController.getSystemStopNoticeVisible):
-    // Android stopped the VPN from outside the app and the connection is
-    // disconnected (owner decision 2026-12-17, "System stop always wins";
-    // SystemStopNotice). False while no controller is presented
-    private val _systemStopNoticeVisible = MutableStateFlow(false)
-    val systemStopNoticeVisible: StateFlow<Boolean> = _systemStopNoticeVisible
+    /**
+     * The sdk's pill stack (ConnectPillStackViewController, owner 2026-12-21):
+     * the mode pill, the kill switch and system stop notices and the
+     * post-quantum pill the connect screen's top end shows, and the mode
+     * switch's toast (ConnectPillStack). The latest version the presented
+     * controller gave; none while no controller is presented.
+     */
+    internal val pillStack: StateFlow<ConnectPillStackUi> = _pillStack
+
+    // the plan as the screens show it (JwtManager.isPro, the sdk's
+    // SubscriptionProTracker), told to each pill stack controller
+    private var accountPro = false
 
     // the stop the application keeps (MainApplication.vpnSystemStop), handed to
     // each controller it presents; none in a test context with no application
@@ -269,6 +273,27 @@ internal constructor(
             updatePerformanceProfile()
         }
 
+    }
+
+    /**
+     * A tap on the pill stack's mode pill: the sdk switches between Auto and
+     * Speed and shows its toast (ConnectPillStackViewController.ToggleMode),
+     * and the window type it returns is applied through the drawer's own
+     * setter, as a choice there would be, so the drawer stays the profile's
+     * one writer. The pill follows the device's profile. Main thread.
+     */
+    val toggleConnectMode: () -> Unit = {
+        val windowType = pillStackVc?.toggleMode().orEmpty()
+        WindowType.entries.firstOrNull { it.sdkWindowType == windowType }?.let { setSelectedWindowType(it) }
+    }
+
+    /**
+     * The plan is Pro (JwtManager.isPro), at each change: the pill stack's mode
+     * pill is Pro's. Kept for the controllers opened later. Main thread.
+     */
+    val setAccountPro: (Boolean) -> Unit = { pro ->
+        accountPro = pro
+        pillStackVc?.setAccountPro(pro)
     }
 
     private val _contractStatus = MutableStateFlow<ContractStatus?>(null)
@@ -715,29 +740,28 @@ internal constructor(
         addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
     }
 
-    // as the post-quantum notice: the controller's getter takes only its own
-    // state lock, read where the listener reports, applied on the main thread
-    private fun updateKillSwitchNotice() {
-        connectVc?.let {
-            val visible = it.killSwitchNoticeVisible
-            viewModelScope.launch { _killSwitchNoticeVisible.value = visible }
+    /**
+     * Opens the pill stack controller on the presented connect view controller
+     * `vc`: Android's platform and the plan, then its snapshot as it reports.
+     * None on a device with no stack.
+     */
+    private fun openPillStack(device: ConnectDevice, vc: ConnectController) {
+        val stack = device.openConnectPillStackViewController(vc) ?: return
+        pillStackVc = stack
+        subs.add(stack.addListener { takePillStack(stack, it) })
+        stack.setPlatform(Sdk.SplitPlatformAndroid)
+        stack.setAccountPro(accountPro)
+        takePillStack(stack, stack.snapshot)
+    }
+
+    // listeners report on any thread, and a report can arrive after a later
+    // one: on the main thread, the presented controller's latest version only
+    private fun takePillStack(stack: ConnectPillStack, next: ConnectPillStackUi) {
+        viewModelScope.launch {
+            if (pillStackVc === stack && _pillStack.value.version < next.version) {
+                _pillStack.value = next
+            }
         }
-    }
-
-    private val addKillSwitchNoticeListener = {
-        addListener { vc -> vc.addKillSwitchNoticeListener { updateKillSwitchNotice() } }
-    }
-
-    // as the kill switch notice
-    private fun updateSystemStopNotice() {
-        connectVc?.let {
-            val visible = it.systemStopNoticeVisible
-            viewModelScope.launch { _systemStopNoticeVisible.value = visible }
-        }
-    }
-
-    private val addSystemStopNoticeListener = {
-        addListener { vc -> vc.addSystemStopNoticeListener { updateSystemStopNotice() } }
     }
 
     val disconnect: () -> Unit = {
@@ -935,11 +959,11 @@ internal constructor(
         addConnectionStatusListener()
         addSnapshotListener()
         addPostQuantumUnavailableListener()
-        addKillSwitchNoticeListener()
-        addSystemStopNoticeListener()
         // the application's stop as it is now; later changes follow (the
         // stoppedFlow collector in init)
         vpnSystemStop?.let { vc.setVpnSystemStopped(it.stopped) }
+        // the pill stack reads the controller's status and notices
+        openPillStack(device, vc)
         addContractStatusListener()
         addTransportDelayListener()
         vc.start()
@@ -956,8 +980,11 @@ internal constructor(
         // checks its device
         val closingSubs = subs.toList()
         subs.clear()
+        val closingPillStack = if (connectVc === vc) pillStackVc else null
         connectCommands.afterCommands {
             closingSubs.forEach { sub -> sub.close() }
+            // the pill stack follows the controller: it closes first
+            closingPillStack?.let { device.closeConnectPillStackViewController(it) }
             vc.stop()
             device.closeViewController(vc)
         }
@@ -968,10 +995,10 @@ internal constructor(
             providerGridPoints = mapOf()
             windowCurrentSize = 0
             lastGridSignature = ""
-            // the notices are the closing controller's
+            // the notices are the closing controller's, and its pill stack
             postQuantumUnavailableLocationName = null
-            _killSwitchNoticeVisible.value = false
-            _systemStopNoticeVisible.value = false
+            pillStackVc = null
+            _pillStack.value = ConnectPillStackUi.None
             // its listener is closing: never show a stale reading, it is read
             // again when a controller opens
             _transportDelay.value = TransportDelayUi.None
@@ -984,8 +1011,6 @@ internal constructor(
         updateGrid()
         updateConnectionStatus()
         updatePostQuantumUnavailable()
-        updateKillSwitchNotice()
-        updateSystemStopNotice()
     }
 
     override fun onCleared() {

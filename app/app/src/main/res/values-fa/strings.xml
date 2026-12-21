@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">اتصال کیف پول Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">یک کیف پول Bittensor متصل کنید تا آن را به‌عنوان روش ورود اضافه کنید.</string>
     <string name="connect_options">گزینه‌های اتصال</string>
+    <string name="connect_pill_auto_accessibility">حالت اتصال خودکار، با ارائه‌دهندگان کیفیت. تغییر به سرعت.</string>
+    <string name="connect_pill_post_quantum">پساکوانتومی</string>
+    <string name="connect_pill_quality">کیفیت</string>
+    <string name="connect_pill_speed">سرعت</string>
+    <string name="connect_pill_speed_accessibility">حالت اتصال سرعت. بازگشت به خودکار که از کیفیت استفاده می‌کند.</string>
+    <string name="connect_pill_toast_auto">خودکار: به‌عنوان عضو Pro، حالت خودکار از ارائه‌دهندگان کیفیت استفاده می‌کند.</string>
+    <string name="connect_pill_toast_speed">سرعت: برای سریع‌ترین راه‌اندازی به ارائه‌دهندگان بیشتری وصل می‌شود. برای خودکار دوباره ضربه بزنید.</string>
     <string name="connect_seeker_wallet">کیف پولی را متصل کنید که توکن Saga Genesis یا Seeker Pre-Order را دارد</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">یک کیف پول Solana متصل کنید تا آن را به‌عنوان روش ورود اضافه کنید.</string>
     <string name="connect_to_location">اتصال به %1$s</string>

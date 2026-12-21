@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor वॉलेट कनेक्ट करें</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Bittensor वॉलेट को साइन-इन विधि के रूप में जोड़ने के लिए उसे कनेक्ट करें।</string>
     <string name="connect_options">कनेक्शन विकल्प</string>
+    <string name="connect_pill_auto_accessibility">कनेक्शन मोड स्वचालित, गुणवत्ता प्रोवाइडर का उपयोग कर रहा है। स्पीड पर स्विच करें।</string>
+    <string name="connect_pill_post_quantum">पोस्ट-क्वांटम</string>
+    <string name="connect_pill_quality">गुणवत्ता</string>
+    <string name="connect_pill_speed">स्पीड</string>
+    <string name="connect_pill_speed_accessibility">कनेक्शन मोड स्पीड। वापस स्वचालित पर स्विच करें, जो गुणवत्ता का उपयोग करता है।</string>
+    <string name="connect_pill_toast_auto">स्वचालित: Pro सदस्य होने के नाते, स्वचालित गुणवत्ता प्रोवाइडर का उपयोग करता है।</string>
+    <string name="connect_pill_toast_speed">स्पीड: सबसे तेज़ सेटअप के लिए ज़्यादा प्रोवाइडर से जुड़ता है। स्वचालित के लिए फिर से टैप करें।</string>
     <string name="connect_seeker_wallet">सागा जेनेसिस या सीकर प्री-ऑर्डर टोकन के साथ एक वॉलेट कनेक्ट करें</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Solana वॉलेट को साइन-इन विधि के रूप में जोड़ने के लिए उसे कनेक्ट करें।</string>
     <string name="connect_to_location">%1$s से कनेक्ट करें</string>

@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Подключить кошелек Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Подключите кошелек Bittensor, чтобы добавить его как способ входа.</string>
     <string name="connect_options">Параметры подключения</string>
+    <string name="connect_pill_auto_accessibility">Режим подключения: «Авто», с провайдерами уровня «Качество». Переключить на «Скорость».</string>
+    <string name="connect_pill_post_quantum">Постквантовое</string>
+    <string name="connect_pill_quality">Качество</string>
+    <string name="connect_pill_speed">Скорость</string>
+    <string name="connect_pill_speed_accessibility">Режим подключения: «Скорость». Вернуться к «Авто», который использует «Качество».</string>
+    <string name="connect_pill_toast_auto">«Авто»: для участников Pro режим «Авто» использует провайдеров уровня «Качество».</string>
+    <string name="connect_pill_toast_speed">«Скорость»: подключается к большему числу провайдеров для самой быстрой настройки. Нажмите ещё раз, чтобы вернуться к «Авто».</string>
     <string name="connect_seeker_wallet">Подключите кошелек с токеном Saga Genesis или Seeker Pre-Order</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Подключите кошелек Solana, чтобы добавить его как способ входа.</string>
     <string name="connect_to_location">Подключиться к %1$s</string>

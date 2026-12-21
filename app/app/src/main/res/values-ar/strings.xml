@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">ربط محفظة Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">اربط محفظة Bittensor لإضافتها كطريقة لتسجيل الدخول.</string>
     <string name="connect_options">خيارات الاتصال</string>
+    <string name="connect_pill_auto_accessibility">وضع الاتصال تلقائي، باستخدام مزوّدي الجودة. التبديل إلى السرعة.</string>
+    <string name="connect_pill_post_quantum">ما بعد الكمومي</string>
+    <string name="connect_pill_quality">الجودة</string>
+    <string name="connect_pill_speed">السرعة</string>
+    <string name="connect_pill_speed_accessibility">وضع الاتصال السرعة. العودة إلى تلقائي، الذي يستخدم الجودة.</string>
+    <string name="connect_pill_toast_auto">تلقائي: بصفتك عضوًا في Pro، يستخدم الوضع التلقائي مزوّدي الجودة.</string>
+    <string name="connect_pill_toast_speed">السرعة: يتصل بمزيد من المزوّدين لأسرع إعداد. انقر مرة أخرى للعودة إلى تلقائي.</string>
     <string name="connect_seeker_wallet">قم بتوصيل محفظة برمز الطلب المسبق لـ Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">اربط محفظة Solana لإضافتها كطريقة لتسجيل الدخول.</string>
     <string name="connect_to_location">الاتصال بـ %1$s</string>

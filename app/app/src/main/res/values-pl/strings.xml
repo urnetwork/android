@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Połącz portfel Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Połącz portfel Bittensor, aby dodać go jako metodę logowania.</string>
     <string name="connect_options">Opcje połączenia</string>
+    <string name="connect_pill_auto_accessibility">Tryb połączenia Automatycznie, korzysta z dostawców klasy Jakość. Przełącz na Prędkość.</string>
+    <string name="connect_pill_post_quantum">Postkwantowe</string>
+    <string name="connect_pill_quality">Jakość</string>
+    <string name="connect_pill_speed">Prędkość</string>
+    <string name="connect_pill_speed_accessibility">Tryb połączenia Prędkość. Wróć do trybu Automatycznie, który korzysta z klasy Jakość.</string>
+    <string name="connect_pill_toast_auto">Automatycznie: dla członków Pro tryb Automatycznie korzysta z dostawców klasy Jakość.</string>
+    <string name="connect_pill_toast_speed">Prędkość: łączy się z większą liczbą dostawców, aby jak najszybciej nawiązać połączenie. Stuknij ponownie, aby wrócić do trybu Automatycznie.</string>
     <string name="connect_seeker_wallet">Połącz portfel z tokenem Saga Genesis lub tokenem zamówienia przedpremierowego Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Połącz portfel Solana, aby dodać go jako metodę logowania.</string>
     <string name="connect_to_location">Połącz z %1$s</string>

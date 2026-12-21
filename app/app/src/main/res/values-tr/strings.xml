@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor cüzdanı bağla</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Giriş yöntemi olarak eklemek için bir Bittensor cüzdanı bağlayın.</string>
     <string name="connect_options">Bağlantı seçenekleri</string>
+    <string name="connect_pill_auto_accessibility">Bağlantı modu Otomatik, Kalite sağlayıcılarını kullanıyor. Hız moduna geç.</string>
+    <string name="connect_pill_post_quantum">Kuantum sonrası</string>
+    <string name="connect_pill_quality">Kalite</string>
+    <string name="connect_pill_speed">Hız</string>
+    <string name="connect_pill_speed_accessibility">Bağlantı modu Hız. Kalite kullanan Otomatik moda geri dön.</string>
+    <string name="connect_pill_toast_auto">Otomatik: Pro üyesi olarak Otomatik, Kalite sağlayıcılarını kullanır.</string>
+    <string name="connect_pill_toast_speed">Hız: en hızlı kurulum için daha fazla sağlayıcıya bağlanır. Otomatik için tekrar dokunun.</string>
     <string name="connect_seeker_wallet">Saga Genesis veya Seeker Pre-Order Token içeren bir cüzdan bağlayın</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Giriş yöntemi olarak eklemek için bir Solana cüzdanı bağlayın.</string>
     <string name="connect_to_location">%1$s konumuna bağlan</string>

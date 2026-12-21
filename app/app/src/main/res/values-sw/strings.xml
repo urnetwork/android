@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Unganisha pochi ya Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Unganisha pochi ya Bittensor ili kuiongeza kama njia ya kuingia.</string>
     <string name="connect_options">Chaguo za kuunganisha</string>
+    <string name="connect_pill_auto_accessibility">Hali ya muunganisho Moja kwa moja, inatumia watoa huduma wa Ubora. Badilisha kwenda Kasi.</string>
+    <string name="connect_pill_post_quantum">Baada ya kwantamu</string>
+    <string name="connect_pill_quality">Ubora</string>
+    <string name="connect_pill_speed">Kasi</string>
+    <string name="connect_pill_speed_accessibility">Hali ya muunganisho Kasi. Rudi kwenye Moja kwa moja, inayotumia Ubora.</string>
+    <string name="connect_pill_toast_auto">Moja kwa moja: kama mwanachama wa Pro, Moja kwa moja hutumia watoa huduma wa Ubora.</string>
+    <string name="connect_pill_toast_speed">Kasi: inaunganisha na watoa huduma zaidi kwa usanidi wa haraka zaidi. Gusa tena kwa Moja kwa moja.</string>
     <string name="connect_seeker_wallet">Unganisha pochi na Saga Genesis au Tokeni ya Agizo la Mapema la Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Unganisha pochi ya Solana ili kuiongeza kama njia ya kuingia.</string>
     <string name="connect_to_location">Unganisha kwa %1$s</string>
