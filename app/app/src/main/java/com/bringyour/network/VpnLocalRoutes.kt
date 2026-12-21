@@ -11,8 +11,9 @@ package com.bringyour.network
  * where no sdk object may be loaded (MainService.holdDirectBootAlwaysOnGuard),
  * so it cannot ask the sdk for the list; the capturing modes still read the
  * sdk's getters at run time. VpnRoutesTest holds this copy to the sibling
- * sdk's list in order, and the sdk's cross-platform contract test reads it
- * too, so each list stays `val <name> = listOf(...)` of string literals.
+ * sdk's list in order, and build.sh and the nightly run the sdk's
+ * tools/localroutescopy, which reads it too, so each list stays
+ * `val <name> = listOf(...)` of string literals.
  */
 internal object VpnLocalRoutes {
     val excludedRoutesIpv4 = listOf(
