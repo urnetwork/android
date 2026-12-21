@@ -30,21 +30,27 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.theme.TextMuted
 import java.util.Locale
-import kotlin.time.DurationUnit
 
 /**
  * How far the device clock is off, in Android's own duration words for
- * [locale]: ICU's wide unit format over [deviceClockSkewMeasures]
- * ("2 hours, 5 minutes" in English)
+ * [locale]: ICU's wide unit format over [deviceClockSkewMeasures], at most its
+ * two largest units ("8 hours", "1 hour, 12 minutes", "55 years, 11 months" in
+ * English), no new strings
  */
-fun formatDeviceClockSkew(skewMillis: Long, locale: Locale): String {
-    val measures = deviceClockSkewMeasures(skewMillis).map { (count, unit) ->
+fun formatDeviceClockSkew(
+    skewMillis: Long,
+    locale: Locale,
+    fromMillis: Long = System.currentTimeMillis(),
+): String {
+    val measures = deviceClockSkewMeasures(skewMillis, fromMillis).map { (count, unit) ->
         Measure(
             count,
             when (unit) {
-                DurationUnit.DAYS -> MeasureUnit.DAY
-                DurationUnit.HOURS -> MeasureUnit.HOUR
-                else -> MeasureUnit.MINUTE
+                DeviceClockSkewUnit.YEARS -> MeasureUnit.YEAR
+                DeviceClockSkewUnit.MONTHS -> MeasureUnit.MONTH
+                DeviceClockSkewUnit.DAYS -> MeasureUnit.DAY
+                DeviceClockSkewUnit.HOURS -> MeasureUnit.HOUR
+                DeviceClockSkewUnit.MINUTES -> MeasureUnit.MINUTE
             },
         )
     }

@@ -46,13 +46,34 @@ class DeviceClockUiTest {
         shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity?.action
 
     @Test
-    fun `the duration is in Android's wide unit words`() {
+    fun `the duration is in Android's wide unit words, its two largest units`() {
         assertEquals("2 hours, 5 minutes", formatDeviceClockSkew(twoHoursFiveMinutes, Locale.US))
         assertEquals("2 hours, 5 minutes", formatDeviceClockSkew(-twoHoursFiveMinutes, Locale.US))
         assertEquals("1 day, 3 minutes", formatDeviceClockSkew(-(24 * 60 + 3) * 60_000L, Locale.US))
         assertEquals("6 minutes", formatDeviceClockSkew(6 * 60_000L, Locale.US))
         assertEquals("1 hour", formatDeviceClockSkew(3_600_000L, Locale.US))
         assertEquals("2 Stunden, 5 Minuten", formatDeviceClockSkew(twoHoursFiveMinutes, Locale.GERMAN))
+        // the owner's examples (2026-12-19, "Two largest units")
+        assertEquals("8 hours", formatDeviceClockSkew(8 * 3_600_000L, Locale.US))
+        assertEquals("1 hour, 12 minutes", formatDeviceClockSkew(72 * 60_000L, Locale.US))
+        assertEquals("1 day, 2 hours", formatDeviceClockSkew(((24 + 2) * 60 + 3) * 60_000L, Locale.US))
+        val deviceNow = java.time.Instant.parse("1971-01-05T00:00:00Z").toEpochMilli()
+        val platformNow = java.time.Instant.parse("2026-12-21T12:00:00Z").toEpochMilli()
+        assertEquals(
+            "55 years, 11 months",
+            formatDeviceClockSkew(deviceNow - platformNow, Locale.US, fromMillis = deviceNow),
+        )
+        assertEquals(
+            "55 Jahre, 11 Monate",
+            formatDeviceClockSkew(deviceNow - platformNow, Locale.GERMAN, fromMillis = deviceNow),
+        )
+        // the units left out never round the last one up
+        assertEquals("1 day, 23 hours", formatDeviceClockSkew(((24 + 23) * 60 + 45) * 60_000L, Locale.US))
+        val dayShort = java.time.Instant.parse("2027-01-04T23:00:00Z").toEpochMilli()
+        assertEquals(
+            "55 years, 11 months",
+            formatDeviceClockSkew(deviceNow - dayShort, Locale.US, fromMillis = deviceNow),
+        )
     }
 
     @Test

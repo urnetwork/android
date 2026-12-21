@@ -3,8 +3,10 @@ package com.bringyour.network.ui.device_clock
 import androidx.annotation.StringRes
 import com.bringyour.network.R
 import com.bringyour.sdk.Sdk
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
 import kotlin.math.abs
-import kotlin.time.DurationUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -121,19 +123,58 @@ class DeviceClockMessage(
 fun deviceClockMessageId(skewMillis: Long): Int =
     if (0 < skewMillis) R.string.device_clock_ahead else R.string.device_clock_behind
 
+/** The units a clock skew is said in, largest first: Android's wide unit words name each (DeviceClockUi). */
+enum class DeviceClockSkewUnit { YEARS, MONTHS, DAYS, HOURS, MINUTES }
+
 /**
  * How far the clock is off, |skewMillis| to the minute, as the counts the
- * duration says: days, hours and minutes, largest first, the ones that are not
- * zero. The sdk measures more than 5 minutes before it says the clock is wrong,
- * so a count is always there; a skew under a minute is "0 minutes".
+ * duration says: at most the two largest units that are not zero, largest
+ * first, the smaller ones left out (owner 2026-12-19, "Two largest units"):
+ * "8 hours", "1 hour, 12 minutes", "55 years, 11 months". Years and months are
+ * calendar ones in UTC, counted from [fromMillis] forward by the skew, as
+ * Apple's DateComponentsFormatter counts an interval from now; days are 24
+ * hours. The sdk measures more than 5 minutes before it says the clock is
+ * wrong, so a count is always there; a skew under a minute is "0 minutes".
  */
-fun deviceClockSkewMeasures(skewMillis: Long): List<Pair<Long, DurationUnit>> {
+fun deviceClockSkewMeasures(
+    skewMillis: Long,
+    fromMillis: Long = System.currentTimeMillis(),
+): List<Pair<Long, DeviceClockSkewUnit>> {
     val magnitude = if (skewMillis == Long.MIN_VALUE) Long.MAX_VALUE else abs(skewMillis)
     val totalMinutes = magnitude / 60_000L + if (30_000L <= magnitude % 60_000L) 1L else 0L
-    val measures = listOf(
-        totalMinutes / (24L * 60L) to DurationUnit.DAYS,
-        totalMinutes / 60L % 24L to DurationUnit.HOURS,
-        totalMinutes % 60L to DurationUnit.MINUTES,
-    ).filter { (count, _) -> 0L < count }
-    return measures.ifEmpty { listOf(0L to DurationUnit.MINUTES) }
+    val counts = runCatching { calendarCounts(totalMinutes, fromMillis) }.getOrElse {
+        // past the calendar's range: whole days, hours and minutes
+        listOf(
+            totalMinutes / (24L * 60L) to DeviceClockSkewUnit.DAYS,
+            totalMinutes / 60L % 24L to DeviceClockSkewUnit.HOURS,
+            totalMinutes % 60L to DeviceClockSkewUnit.MINUTES,
+        )
+    }
+    val measures = counts.filter { (count, _) -> 0L < count }.take(2)
+    return measures.ifEmpty { listOf(0L to DeviceClockSkewUnit.MINUTES) }
+}
+
+// the years, months, days, hours and minutes from fromMillis (to the minute, UTC)
+// to totalMinutes later, each the whole count left after the larger ones
+private fun calendarCounts(totalMinutes: Long, fromMillis: Long): List<Pair<Long, DeviceClockSkewUnit>> {
+    val start = LocalDateTime.ofEpochSecond(Math.floorDiv(fromMillis, 1000L), 0, ZoneOffset.UTC)
+        .truncatedTo(ChronoUnit.MINUTES)
+    val end = start.plusMinutes(totalMinutes)
+    var at = start
+    val years = ChronoUnit.YEARS.between(at, end)
+    at = at.plusYears(years)
+    val months = ChronoUnit.MONTHS.between(at, end)
+    at = at.plusMonths(months)
+    val days = ChronoUnit.DAYS.between(at, end)
+    at = at.plusDays(days)
+    val hours = ChronoUnit.HOURS.between(at, end)
+    at = at.plusHours(hours)
+    val minutes = ChronoUnit.MINUTES.between(at, end)
+    return listOf(
+        years to DeviceClockSkewUnit.YEARS,
+        months to DeviceClockSkewUnit.MONTHS,
+        days to DeviceClockSkewUnit.DAYS,
+        hours to DeviceClockSkewUnit.HOURS,
+        minutes to DeviceClockSkewUnit.MINUTES,
+    )
 }
