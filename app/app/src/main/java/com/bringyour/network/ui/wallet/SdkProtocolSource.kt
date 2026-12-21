@@ -564,7 +564,7 @@ class SdkProtocolSource private constructor(
                             Result.success(
                                 (0 until n).map { i ->
                                     val e = list.get(i)
-                                    AccountEpoch(e.epoch, e.startMillis, e.endMillis, e.points, e.shareBps)
+                                    AccountEpoch(e.epoch, e.startMillis, e.endMillis, e.points, e.shareBps, e.amountRao)
                                 }
                             )
                         )
@@ -597,7 +597,7 @@ class SdkProtocolSource private constructor(
 
     override fun formatAlpha(rao: Long): String = Sdk.formatAlpha(rao)
 
-    override fun formatShareBps(shareBps: Long): String = Sdk.formatShareBps(shareBps)
+    override fun formatEpochShare(shareBps: Long, amountRao: Long): String = Sdk.formatEpochShare(shareBps, amountRao)
 
     override fun shortSs58(address: String): String = Sdk.shortSs58(address)
 

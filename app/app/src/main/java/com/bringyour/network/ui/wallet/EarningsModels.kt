@@ -124,13 +124,19 @@ data class ClaimsSnapshot(
     val schedule: SnEpochScheduleState? = null,
 )
 
-/** One finalized epoch of the network's points history. */
+/**
+ * One finalized epoch of the network's points history. [amountRao] is a
+ * settlement v2 epoch's amount, 0 for a v1 epoch. The server rounds a v2 share
+ * down to whole basis points, so a share under 0.01% has [shareBps] 0 beside
+ * its amount; the share reads "<0.01%" (the sdk's FormatEpochShare).
+ */
 data class AccountEpoch(
     val epoch: Long,
     val startMillis: Long,
     val endMillis: Long,
     val points: Double,
     val shareBps: Long,
+    val amountRao: Long = 0L,
 )
 
 data class WalletValidation(
@@ -299,30 +305,65 @@ interface EarningsProtocolSource {
 
     fun formatAlpha(rao: Long): String
 
-    fun formatShareBps(shareBps: Long): String
+    /** an epoch's share for the history: "0.71%", "<0.01%" for a share under one basis point that paid, "0%" for none (the sdk's FormatEpochShare) */
+    fun formatEpochShare(shareBps: Long, amountRao: Long): String
 
     fun shortSs58(address: String): String
 
     fun explorerTxUrl(txHash: String): String
 }
 
+/**
+ * The app's copies of the sdk's formatters (sdk sn_util.go), for the previews,
+ * the sample source and the plain JVM tests, which cannot load the sdk. The
+ * device formats through the sdk (SdkProtocolSource). The rules are the
+ * sdk's: a nonzero amount never reads as zero, and a share under one basis
+ * point that paid reads "<0.01%".
+ */
 object EarningsFormat {
     const val RAO_PER_ALPHA = 1_000_000_000.0
+
+    // 1e-4 α, the step of four decimals
+    private const val ALPHA_STEP_RAO = 100_000L
 
     // mirrors the non-translatable `sn_alpha_symbol` store key
     const val ALPHA_SYMBOL = "SN25α"
 
     const val EXPLORER_TX_URL = "https://evm.taostats.io/tx/%s"
 
-    fun alpha(rao: Long): String =
-        String.format(Locale.US, "%.4f %s", rao / RAO_PER_ALPHA, ALPHA_SYMBOL)
+    /**
+     * "0.00004": an amount under 0.0001 α that is not zero, with its exact
+     * digits (1 rao is "0.000000001"), or null for zero and larger amounts
+     */
+    private fun tinyAlphaAmount(rao: Long): String? {
+        if (rao == 0L || rao <= -ALPHA_STEP_RAO || ALPHA_STEP_RAO <= rao) {
+            return null
+        }
+        val digits = String.format(Locale.US, "%09d", kotlin.math.abs(rao)).trimEnd('0')
+        return (if (rao < 0) "-0." else "0.") + digits
+    }
 
-    /** "0.8420" (no symbol): an amount of α for a sentence that names SN25α itself, as sn_claim_relay_claimed does */
+    /** "3.2410 SN25α"; "0.00004 SN25α" under 0.0001 α, never zero for a nonzero amount (the sdk's FormatAlpha) */
+    fun alpha(rao: Long): String = "${alphaAmount(rao)} $ALPHA_SYMBOL"
+
+    /** "0.8420" (no symbol): an amount of α for a sentence that names SN25α itself, as sn_claim_relay_claimed does; "0.00004" under 0.0001 α (the sdk's FormatAlphaAmount) */
     fun alphaAmount(rao: Long): String =
-        String.format(Locale.US, "%.4f", rao / RAO_PER_ALPHA)
+        tinyAlphaAmount(rao) ?: String.format(Locale.US, "%.4f", rao / RAO_PER_ALPHA)
 
     fun shareBps(shareBps: Long): String =
         String.format(Locale.US, "%.2f%%", shareBps / 100.0)
+
+    /**
+     * An epoch's share for the history (the sdk's FormatEpochShare): "0.71%"
+     * from its basis points; "<0.01%" for a share under one basis point that
+     * paid an amount, which the server rounds to 0 basis points; "0%" for no
+     * share, so a true zero reads apart from a tiny one.
+     */
+    fun epochShare(shareBps: Long, amountRao: Long): String = when {
+        0 < shareBps -> this.shareBps(shareBps)
+        0 < amountRao -> "<0.01%"
+        else -> "0%"
+    }
 
     fun points(points: Double): String =
         String.format(Locale.US, "%,.0f", points)
@@ -334,8 +375,9 @@ object EarningsFormat {
     fun taoAmount(rao: Long): String =
         String.format(Locale.US, "%.4f", rao / RAO_PER_ALPHA)
 
-    /** "3", "1.5" or "0.0420" (no symbol): an estimate, as precise as its size needs, for "about 3 SN25α" */
+    /** "3", "1.5" or "0.0420" (no symbol): an estimate, as precise as its size needs, for "about 3 SN25α"; "0.00004" under 0.0001 α */
     fun approx(rao: Long): String {
+        tinyAlphaAmount(rao)?.let { return it }
         val value = rao / RAO_PER_ALPHA
         return when {
             10 <= value -> String.format(Locale.US, "%.0f", value)
@@ -408,7 +450,7 @@ object NoProtocolSource : EarningsProtocolSource {
     override suspend fun accountEpochs(): Result<List<AccountEpoch>> = Result.success(emptyList())
     override suspend fun topMe(): Result<ProtocolTopMe?> = Result.success(null)
     override fun formatAlpha(rao: Long): String = EarningsFormat.alpha(rao)
-    override fun formatShareBps(shareBps: Long): String = EarningsFormat.shareBps(shareBps)
+    override fun formatEpochShare(shareBps: Long, amountRao: Long): String = EarningsFormat.epochShare(shareBps, amountRao)
     override fun shortSs58(address: String): String = Ss58.short(address)
     override fun explorerTxUrl(txHash: String): String = String.format(EarningsFormat.EXPLORER_TX_URL, txHash)
 }
@@ -733,7 +775,7 @@ class SampleProtocolSource(
     }
 
     override fun formatAlpha(rao: Long): String = EarningsFormat.alpha(rao)
-    override fun formatShareBps(shareBps: Long): String = EarningsFormat.shareBps(shareBps)
+    override fun formatEpochShare(shareBps: Long, amountRao: Long): String = EarningsFormat.epochShare(shareBps, amountRao)
     override fun shortSs58(address: String): String = Ss58.short(address)
     override fun explorerTxUrl(txHash: String): String = String.format(EarningsFormat.EXPLORER_TX_URL, txHash)
 

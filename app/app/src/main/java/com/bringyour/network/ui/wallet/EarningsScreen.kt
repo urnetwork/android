@@ -256,7 +256,7 @@ fun EarningsScreen(
         onSeeProtocolBoard = onSeeProtocolBoard,
         reliabilityWindow = reliabilityWindow,
         formatAlpha = earningsViewModel::formatAlpha,
-        formatShareBps = earningsViewModel::formatShareBps,
+        formatEpochShare = earningsViewModel::formatEpochShare,
         shortSs58 = earningsViewModel::shortSs58,
         payoutLine = payoutLine,
         onSetColdkey = { earningsViewModel.connectWithBridge() },
@@ -454,7 +454,7 @@ fun EarningsScreenContent(
     top200: Top200TileState,
     reliabilityWindow: NetworkReliabilityReading?,
     formatAlpha: (Long) -> String,
-    formatShareBps: (Long) -> String,
+    formatEpochShare: (Long, Long) -> String,
     shortSs58: (String) -> String,
     accountPointsFailed: Boolean = false,
     onRetryAccountPoints: () -> Unit = {},
@@ -689,7 +689,7 @@ fun EarningsScreenContent(
                     showAlpha = wallet != null,
                     loaded = epochsLoaded,
                     formatAlpha = formatAlpha,
-                    formatShareBps = formatShareBps
+                    formatEpochShare = formatEpochShare
                 )
 
                 Spacer(modifier = Modifier.height(48.dp))
@@ -1250,7 +1250,7 @@ private fun EarningsScreenNoWalletPreview() {
             top200 = Top200TileState.Hidden,
             reliabilityWindow = null,
             formatAlpha = { EarningsFormat.alpha(it) },
-            formatShareBps = { EarningsFormat.shareBps(it) },
+            formatEpochShare = { shareBps, amountRao -> EarningsFormat.epochShare(shareBps, amountRao) },
             shortSs58 = { Ss58.short(it) },
         )
     }
@@ -1297,7 +1297,7 @@ private fun EarningsScreenWalletPreview() {
             ),
             reliabilityWindow = null,
             formatAlpha = { EarningsFormat.alpha(it) },
-            formatShareBps = { EarningsFormat.shareBps(it) },
+            formatEpochShare = { shareBps, amountRao -> EarningsFormat.epochShare(shareBps, amountRao) },
             shortSs58 = { Ss58.short(it) },
         )
     }

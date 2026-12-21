@@ -376,7 +376,7 @@ class EarningsViewModel @Inject constructor(
 
     fun formatAlpha(rao: Long): String = source.formatAlpha(rao)
 
-    fun formatShareBps(shareBps: Long): String = source.formatShareBps(shareBps)
+    fun formatEpochShare(shareBps: Long, amountRao: Long): String = source.formatEpochShare(shareBps, amountRao)
 
     fun shortSs58(address: String): String = source.shortSs58(address)
 
