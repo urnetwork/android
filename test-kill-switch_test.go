@@ -17,16 +17,17 @@ import (
 // so the kill switch off) and its tests pin it (sdk
 // kill_switch_default_test.go), and the sdk decides the notice
 // (ConnectViewController.getKillSwitchNoticeVisible, sdk
-// connect_view_controller_kill_switch_test.go). The app is Kotlin that can't
-// run here, so these read it, with its comments blanked so prose can't satisfy
-// a check:
+// connect_view_controller_kill_switch_test.go), which its connect pill stack
+// shows (ConnectPillStackViewController, owner 2026-12-21). The app is Kotlin
+// that can't run here, so these read it, with its comments blanked so prose
+// can't satisfy a check:
 //   - every value the app shows or starts from before the device answers is
 //     the kill switch off, and the Settings toggle, the one control of it, is
 //     the only code that turns it on;
 //   - the app never turns on Android's Always-on VPN or its lockdown itself;
-//   - the notice reads the sdk's flag and decides nothing of its own;
-//   - it is the slow internet pill's square box, under the pill when both
-//     show, in the pill's spot alone, and not a button;
+//   - the notice is the sdk's pill stack's, and the app decides nothing of it;
+//   - it is the slow internet pill's square box, in the stack under the pill,
+//     in the pill's spot alone, and not a button;
 //   - its words are in the catalog.
 //
 // No Gradle runs here (owner rule: no app suites).
@@ -373,47 +374,46 @@ func TestKillSwitchAppNeverTurnsOnAlwaysOnOrLockdown(t *testing.T) {
 	killSwitchContainsAll(t, "ReengageInAppOwner", offer, "Settings.ACTION_VPN_SETTINGS")
 }
 
-// The notice is the sdk's: the connect view model reads the controller's flag
-// where its listener reports and when a controller opens, clears it when the
-// controller closes, and computes nothing from the kill switch itself.
-func TestKillSwitchNoticeReadsTheSdkFlag(t *testing.T) {
+// The notice is the sdk's: its pill stack controller reads the connect view
+// controller's notices (KillSwitchNoticeVisible, SystemStopNoticeVisible) and
+// shows them as pills. The connect view model opens that controller on the
+// controller it presents, hands that controller the system stop as before,
+// and keeps no notice flag of its own nor computes one from the kill switch.
+func TestKillSwitchNoticeIsThePillStacks(t *testing.T) {
 	sdk := killSwitchKotlin(t, "ui/connect/ConnectSdk.kt")
 	killSwitchContainsAll(t, "ConnectSdk", sdk,
-		"val killSwitchNoticeVisible: Boolean",
-		"fun addKillSwitchNoticeListener(listener: () -> Unit): Sub",
-		"override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible",
-		"controller.addKillSwitchNoticeListener { listener() }",
+		"device.openConnectPillStackViewController((controller as SdkConnectController).controller)",
+		"override fun setVpnSystemStopped(stopped: Boolean) = controller.setVpnSystemStopped(stopped)",
+	)
+	killSwitchContainsNone(t, "ConnectSdk", sdk,
+		"killSwitchNoticeVisible", "systemStopNoticeVisible",
+		"addKillSwitchNoticeListener", "addSystemStopNoticeListener",
 	)
 
 	model := killSwitchKotlin(t, "ui/connect/ConnectViewModel.kt")
-	killSwitchContainsAll(t, "ConnectViewModel", model,
-		"private val _killSwitchNoticeVisible = MutableStateFlow(false)",
-		"val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible",
-		"vc.addKillSwitchNoticeListener { updateKillSwitchNotice() }",
-	)
-	update := killSwitchBlock(t, model, "private fun updateKillSwitchNotice() {")
-	killSwitchContainsAll(t, "updateKillSwitchNotice", update,
-		"val visible = it.killSwitchNoticeVisible",
-		"_killSwitchNoticeVisible.value = visible",
-	)
 	open := killSwitchBlock(t, model, "private fun openConnectViewController(")
-	killSwitchContainsAll(t, "openConnectViewController", open, "addKillSwitchNoticeListener()", "update()")
-	killSwitchContainsAll(t, "update", killSwitchBlock(t, model, "fun update() {"), "updateKillSwitchNotice()")
-	closing := killSwitchBlock(t, model, "private fun closeConnectViewController(")
-	killSwitchContainsAll(t, "closeConnectViewController", closing, "_killSwitchNoticeVisible.value = false")
+	killSwitchContainsAll(t, "openConnectViewController", open,
+		"vpnSystemStop?.let { vc.setVpnSystemStopped(it.stopped) }",
+		"openPillStack(device, vc)",
+	)
+	killSwitchContainsAll(t, "ConnectViewModel", model,
+		"stop.stoppedFlow.collect { connectVc?.setVpnSystemStopped(stop.stopped) }",
+	)
 	// the rule is the sdk's
-	killSwitchContainsNone(t, "ConnectViewModel", model, "routeLocal", "killSwitchNoticeVisible(")
+	killSwitchContainsNone(t, "ConnectViewModel", model,
+		"routeLocal", "killSwitchNoticeVisible", "systemStopNoticeVisible", "KillSwitchNotice",
+	)
 }
 
-// On the connect screen the notice sits in the top end's stack, after the slow
-// internet pill: the pill leaves the gap under it only while it is drawn, so
-// the notice takes the pill's spot alone. It makes way for the referral toast
-// as the pill does, and shows while the connect controls show disconnected.
+// On the connect screen the notice is a pill of the pill stack, which sits in
+// the top end's column after the slow internet pill: the pill leaves the gap
+// under it only while it is drawn, so the stack takes the pill's spot alone.
+// The stack makes way for the referral toast as the pill does, and draws what
+// the sdk says, with no condition of its own.
 func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 	screen := killSwitchKotlin(t, "ui/connect/ConnectScreen.kt")
 	killSwitchContainsAll(t, "ConnectScreen", screen,
-		"val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()",
-		"private val NoticeStackGap = 8.dp",
+		"val pillStack by connectViewModel.pillStack.collectAsState()",
 	)
 	pillAt := strings.Index(screen, "SlowInternetPill(")
 	if pillAt < 0 {
@@ -429,21 +429,27 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 		".widthIn(max = connectPaneWidth)",
 		"horizontalAlignment = Alignment.End,",
 		"hidden = referralToastVisible,",
-		"stackGap = NoticeStackGap,",
+		"stackGap = PillStackGap,",
 	)
 	pill := strings.Index(stack, "SlowInternetPill(")
-	notice := strings.Index(stack, "KillSwitchNotice(")
+	notice := strings.Index(stack, "ConnectPillStack(")
 	if pill < 0 || notice < 0 || notice < pill {
-		t.Fatalf("the stack's order: pill at %d, notice at %d; want the notice after the pill", pill, notice)
+		t.Fatalf("the stack's order: pill at %d, pill stack at %d; want the pill stack after the pill", pill, notice)
 	}
-	noticeCall := killSwitchCall(t, stack[notice:], "KillSwitchNotice(")
-	killSwitchContainsAll(t, "KillSwitchNotice's call", noticeCall,
-		"visible = killSwitchNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,",
+	stackCall := killSwitchCall(t, stack[notice:], "ConnectPillStack(")
+	killSwitchContainsAll(t, "ConnectPillStack's call", stackCall,
+		"stack = pillStack,",
 		"hidden = referralToastVisible,",
 		"modifier = Modifier.padding(end = 16.dp),",
 	)
-	if strings.Count(screen, "KillSwitchNotice(") != 1 || strings.Count(screen, "SlowInternetPill(") != 1 {
-		t.Error("the connect screen draws the pill and the notice once each, in the stack")
+	killSwitchContainsNone(t, "ConnectPillStack's call", stackCall, "displayConnectStatus", "connectStatus")
+	if strings.Count(screen, "ConnectPillStack(") != 1 || strings.Count(screen, "SlowInternetPill(") != 1 {
+		t.Error("the connect screen draws the pill and the pill stack once each, in the column")
+	}
+	for _, gone := range []string{"KillSwitchNotice(", "SystemStopNotice("} {
+		if strings.Contains(screen, gone) {
+			t.Errorf("the connect screen still draws %s of its own", strings.TrimSuffix(gone, "("))
+		}
 	}
 
 	// the gap goes with the pill: inside its AnimatedVisibility, before its box
@@ -466,24 +472,25 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 // theme, a raised surface in the light one), a 1 dp outline of the pill's 35% amber
 // with no shape (square corners, as the pill's), at least 30 dp tall, the
 // label in the pill's label style in amber on one line. No icon, no second
-// line, and nothing opens from it. The system stop notice (owner 2026-12-17,
-// "System stop always wins") is drawn in the same box (ConnectNoticePill).
+// line, and nothing opens from it. The pill stack draws its notice tone, the
+// kill switch and the system stop (owner 2026-12-17, "System stop always
+// wins") notices, in it (ConnectNoticePill), and fades it as the pill fades.
 func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
-	notice := killSwitchKotlin(t, "ui/connect/KillSwitchNotice.kt")
-	killSwitchContainsAll(t, "KillSwitchNotice", killSwitchBlock(t, notice, "fun KillSwitchNotice("),
-		"ConnectNoticePill(",
-		"label = stringResource(id = R.string.kill_switch_notice),",
-	)
-	killSwitchContainsAll(t, "SystemStopNotice", killSwitchBlock(t, notice, "fun SystemStopNotice("),
-		"ConnectNoticePill(",
-		"label = stringResource(id = R.string.system_stop_notice),",
-	)
-	body := killSwitchBlock(t, notice, "private fun ConnectNoticePill(")
-	killSwitchContainsAll(t, "KillSwitchNotice", body,
-		"visible = visible && !hidden,",
+	source := killSwitchKotlin(t, "ui/connect/ConnectPillStack.kt")
+	stack := killSwitchBlock(t, source, "internal fun ConnectPillStack(")
+	killSwitchContainsAll(t, "ConnectPillStack", stack,
+		"visible = pill.visible && !hidden,",
 		"enter = fadeIn(tween(durationMillis = TUNNEL_FADE_IN_MILLIS)),",
 		"exit = fadeOut(tween(durationMillis = TUNNEL_FADE_OUT_MILLIS)),",
-		".clearAndSetSemantics { contentDescription = label }",
+		"Sdk.ConnectPillToneNotice -> ConnectNoticePill(drawn)",
+	)
+	killSwitchContainsAll(t, "connectPillStringId", killSwitchBlock(t, source, "internal fun connectPillStringId("),
+		`"kill_switch_notice" -> R.string.kill_switch_notice`,
+		`"system_stop_notice" -> R.string.system_stop_notice`,
+	)
+	body := killSwitchBlock(t, source, "private fun ConnectNoticePill(")
+	killSwitchContainsAll(t, "ConnectNoticePill", body,
+		".clearAndSetSemantics { contentDescription = description }",
 		".background(NoticeBackground)",
 		".border(1.dp, SlowInternetPillOutline)",
 		".heightIn(min = 30.dp)",
@@ -493,11 +500,11 @@ func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 		"maxLines = 1,",
 		"overflow = TextOverflow.Ellipsis,",
 	)
-	killSwitchContainsNone(t, "KillSwitchNotice", body,
+	killSwitchContainsNone(t, "ConnectNoticePill", body,
 		"Shape", ".clip(", "shape =", "clickable", "onClick", "Icon(", "Button(",
 	)
 	if strings.Count(body, "Text(") != 1 {
-		t.Errorf("KillSwitchNotice draws %d texts, want the one label", strings.Count(body, "Text("))
+		t.Errorf("ConnectNoticePill draws %d texts, want the one label", strings.Count(body, "Text("))
 	}
 
 	// the shared box is the pill's own, square there too

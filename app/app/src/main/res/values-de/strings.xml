@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor-Wallet verbinden</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Verbinde eine Bittensor-Wallet, um sie als Anmeldemethode hinzuzufügen.</string>
     <string name="connect_options">Verbindungsoptionen</string>
+    <string name="connect_pill_auto_accessibility">Verbindungsmodus Automatisch, nutzt Qualitäts-Anbieter. Zu Geschwindigkeit wechseln.</string>
+    <string name="connect_pill_post_quantum">Post-Quanten</string>
+    <string name="connect_pill_quality">Qualität</string>
+    <string name="connect_pill_speed">Geschwindigkeit</string>
+    <string name="connect_pill_speed_accessibility">Verbindungsmodus Geschwindigkeit. Zurück zu Automatisch wechseln, das Qualität nutzt.</string>
+    <string name="connect_pill_toast_auto">Automatisch: Als Pro-Mitglied nutzt Automatisch Qualitäts-Anbieter.</string>
+    <string name="connect_pill_toast_speed">Geschwindigkeit: verbindet sich mit mehr Anbietern für die schnellste Einrichtung. Tippe erneut für Automatisch.</string>
     <string name="connect_seeker_wallet">Verbinde eine Wallet mit dem Saga Genesis oder Seeker Vorbestellungs-Token</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Verbinde eine Solana-Wallet, um sie als Anmeldemethode hinzuzufügen.</string>
     <string name="connect_to_location">Mit %1$s verbinden</string>

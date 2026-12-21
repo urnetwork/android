@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Σύνδεση πορτοφολιού Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Συνδέστε ένα πορτοφόλι Bittensor για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="connect_options">Επιλογές σύνδεσης</string>
+    <string name="connect_pill_auto_accessibility">Λειτουργία σύνδεσης Αυτόματο, με παρόχους Ποιότητας. Αλλαγή σε Ταχύτητα.</string>
+    <string name="connect_pill_post_quantum">Μετακβαντική</string>
+    <string name="connect_pill_quality">Ποιότητα</string>
+    <string name="connect_pill_speed">Ταχύτητα</string>
+    <string name="connect_pill_speed_accessibility">Λειτουργία σύνδεσης Ταχύτητα. Επιστροφή σε Αυτόματο, που χρησιμοποιεί Ποιότητα.</string>
+    <string name="connect_pill_toast_auto">Αυτόματο: ως μέλος Pro, το Αυτόματο χρησιμοποιεί παρόχους Ποιότητας.</string>
+    <string name="connect_pill_toast_speed">Ταχύτητα: συνδέεται με περισσότερους παρόχους για την ταχύτερη ρύθμιση. Πατήστε ξανά για Αυτόματο.</string>
     <string name="connect_seeker_wallet">Συνδέστε ένα πορτοφόλι με το Saga Genesis ή το Seeker Pre-Order Token</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Συνδέστε ένα πορτοφόλι Solana για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="connect_to_location">Σύνδεση με %1$s</string>

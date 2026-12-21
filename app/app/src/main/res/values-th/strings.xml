@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">เชื่อมต่อกระเป๋าเงิน Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">เชื่อมต่อกระเป๋า Bittensor เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="connect_options">ตัวเลือกการเชื่อมต่อ</string>
+    <string name="connect_pill_auto_accessibility">โหมดการเชื่อมต่ออัตโนมัติ ใช้ผู้ให้บริการระดับคุณภาพ สลับไปที่ความเร็ว</string>
+    <string name="connect_pill_post_quantum">โพสต์ควอนตัม</string>
+    <string name="connect_pill_quality">คุณภาพ</string>
+    <string name="connect_pill_speed">ความเร็ว</string>
+    <string name="connect_pill_speed_accessibility">โหมดการเชื่อมต่อความเร็ว สลับกลับไปที่อัตโนมัติ ซึ่งใช้คุณภาพ</string>
+    <string name="connect_pill_toast_auto">อัตโนมัติ: สำหรับสมาชิก Pro โหมดอัตโนมัติจะใช้ผู้ให้บริการระดับคุณภาพ</string>
+    <string name="connect_pill_toast_speed">ความเร็ว: เชื่อมต่อกับผู้ให้บริการมากขึ้นเพื่อการตั้งค่าที่เร็วที่สุด แตะอีกครั้งเพื่อกลับไปที่อัตโนมัติ</string>
     <string name="connect_seeker_wallet">เชื่อมกระเป๋ากับ Saga Genesis หรือ Seeker Pre-Order Token</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">เชื่อมต่อกระเป๋า Solana เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="connect_to_location">เชื่อมต่อไปที่ %1$s</string>

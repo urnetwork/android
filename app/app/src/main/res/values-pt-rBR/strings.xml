@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Conectar carteira Bittensor</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Conecte uma carteira Bittensor para adicioná-la como método de login.</string>
     <string name="connect_options">Opções de conexão</string>
+    <string name="connect_pill_auto_accessibility">Modo de conexão Automático, com provedores de Qualidade. Mudar para Velocidade.</string>
+    <string name="connect_pill_post_quantum">Pós-quântico</string>
+    <string name="connect_pill_quality">Qualidade</string>
+    <string name="connect_pill_speed">Velocidade</string>
+    <string name="connect_pill_speed_accessibility">Modo de conexão Velocidade. Voltar para Automático, que usa Qualidade.</string>
+    <string name="connect_pill_toast_auto">Automático: como membro Pro, o Automático usa provedores de Qualidade.</string>
+    <string name="connect_pill_toast_speed">Velocidade: conecta a mais provedores para a configuração mais rápida. Toque de novo para Automático.</string>
     <string name="connect_seeker_wallet">Conecte uma carteira com o token Saga Genesis ou o token de pré-venda Seeker</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Conecte uma carteira Solana para adicioná-la como método de login.</string>
     <string name="connect_to_location">Conectar a %1$s</string>

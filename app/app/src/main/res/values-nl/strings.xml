@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor-wallet koppelen</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Koppel een Bittensor-wallet om deze als inlogmethode toe te voegen.</string>
     <string name="connect_options">Verbindingsopties</string>
+    <string name="connect_pill_auto_accessibility">Verbindingsmodus Automatisch, gebruikt Kwaliteitsproviders. Overschakelen naar Snelheid.</string>
+    <string name="connect_pill_post_quantum">Post-quantum</string>
+    <string name="connect_pill_quality">Kwaliteit</string>
+    <string name="connect_pill_speed">Snelheid</string>
+    <string name="connect_pill_speed_accessibility">Verbindingsmodus Snelheid. Terug naar Automatisch, dat Kwaliteit gebruikt.</string>
+    <string name="connect_pill_toast_auto">Automatisch: als Pro-lid gebruikt Automatisch Kwaliteitsproviders.</string>
+    <string name="connect_pill_toast_speed">Snelheid: maakt verbinding met meer providers voor de snelste opzet. Tik nogmaals voor Automatisch.</string>
     <string name="connect_seeker_wallet">Koppel een wallet met het Saga Genesis- of Seeker Pre-Order Token</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Koppel een Solana-wallet om deze als inlogmethode toe te voegen.</string>
     <string name="connect_to_location">Verbind met %1$s</string>

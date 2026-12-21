@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">连接 Bittensor 钱包</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">连接 Bittensor 钱包，将其添加为登录方式。</string>
     <string name="connect_options">连接选项</string>
+    <string name="connect_pill_auto_accessibility">连接模式：自动，使用质量提供者。切换到速度。</string>
+    <string name="connect_pill_post_quantum">后量子</string>
+    <string name="connect_pill_quality">质量</string>
+    <string name="connect_pill_speed">速度</string>
+    <string name="connect_pill_speed_accessibility">连接模式：速度。切换回自动，自动使用质量。</string>
+    <string name="connect_pill_toast_auto">自动：作为 Pro 会员，自动模式使用质量提供者。</string>
+    <string name="connect_pill_toast_speed">速度：连接更多提供者，以最快完成设置。再次轻点可切换回自动。</string>
     <string name="connect_seeker_wallet">连接带有 Saga Genesis 或 Seeker 预售代币的钱包</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">连接 Solana 钱包，将其添加为登录方式。</string>
     <string name="connect_to_location">连接到 %1$s</string>

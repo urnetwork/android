@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor ウォレットを接続</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Bittensor ウォレットを接続して、サインイン方法として追加します。</string>
     <string name="connect_options">接続オプション</string>
+    <string name="connect_pill_auto_accessibility">接続モード: 自動（品質プロバイダーを使用）。速度に切り替えます。</string>
+    <string name="connect_pill_post_quantum">ポスト量子</string>
+    <string name="connect_pill_quality">品質</string>
+    <string name="connect_pill_speed">速度</string>
+    <string name="connect_pill_speed_accessibility">接続モード: 速度。品質を使用する自動に戻します。</string>
+    <string name="connect_pill_toast_auto">自動: Pro メンバーの自動は品質プロバイダーを使用します。</string>
+    <string name="connect_pill_toast_speed">速度: より多くのプロバイダーに接続して最速でセットアップします。もう一度タップすると自動に戻ります。</string>
     <string name="connect_seeker_wallet">Saga Genesisまたはシーカー事前予約トークンでウォレットを接続する</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Solana ウォレットを接続して、サインイン方法として追加します。</string>
     <string name="connect_to_location">%1$sに接続</string>

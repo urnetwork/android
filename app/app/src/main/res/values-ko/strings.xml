@@ -339,6 +339,13 @@
     <string name="connect_bittensor_wallet">Bittensor 지갑 연결</string>
     <string name="connect_bittensor_wallet_to_add_sign_in_method">Bittensor 지갑을 연결하여 로그인 방법으로 추가하세요.</string>
     <string name="connect_options">연결 옵션</string>
+    <string name="connect_pill_auto_accessibility">연결 모드 자동, 품질 제공자 사용 중. 속도로 전환합니다.</string>
+    <string name="connect_pill_post_quantum">포스트 양자</string>
+    <string name="connect_pill_quality">품질</string>
+    <string name="connect_pill_speed">속도</string>
+    <string name="connect_pill_speed_accessibility">연결 모드 속도. 품질을 사용하는 자동으로 되돌립니다.</string>
+    <string name="connect_pill_toast_auto">자동: Pro 회원의 자동 모드는 품질 제공자를 사용합니다.</string>
+    <string name="connect_pill_toast_speed">속도: 더 많은 제공자에 연결해 가장 빠르게 설정합니다. 다시 탭하면 자동으로 돌아갑니다.</string>
     <string name="connect_seeker_wallet">Saga Genesis 또는 Seeker 선주문 토큰으로 지갑을 연결하세요</string>
     <string name="connect_solana_wallet_to_add_sign_in_method">Solana 지갑을 연결하여 로그인 방법으로 추가하세요.</string>
     <string name="connect_to_location">%1$s에 연결</string>
