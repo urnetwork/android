@@ -9,7 +9,10 @@
 #      disappears there — running this locally reproduces that failure mode.
 #   2. check that every Maven runtime dependency is in the SDK's license list
 #      (sdk/license.yml, shown under Account -> Settings -> Licenses)
-#   3. run the pipeline's host gradle build (Play + Solana store flavors), plus
+#   3. check that the app keeps no value in state that the sdk binding's
+#      equals cannot tell apart, but those binding-state-allowed.txt names
+#      (sdk tools/androidstatescan)
+#   4. run the pipeline's host gradle build (Play + Solana store flavors), plus
 #      a compile check of the github flavor (its APK is built by
 #      build/all/build-fdroid.sh in the F-Droid buildserver container).
 #
@@ -47,6 +50,14 @@ echo "== license drift check (gradle runtime classpaths vs sdk/license.yml)"
 # Maven dependency is missing from it (regenerate with `go run ./licenses` in
 # the sdk repo). Runs gradle itself, so it stays out of the gradle build.
 go -C "$root/sdk" run ./licenses -check android
+
+echo "== binding state scan (the app's state vs the sdk binding's equals)"
+# Compose state and state flows keep the value they hold when the next one is
+# equal, and the sdk binding's equals is blind to a list and to a type with no
+# exported field, so such a holder keeps drawing the value before. Fail on a
+# holder of such a value that binding-state-allowed.txt does not name with its
+# reason, and on an entry no holder needs any more.
+go -C "$root/sdk" run ./tools/androidstatescan "$here/app/app/src" "$here/binding-state-allowed.txt"
 
 echo "== gradle build (pipeline host flavors + github compile check)"
 (cd "$here/app" &&
