@@ -124,8 +124,10 @@ fun ManageDevicesScreen(navController: NavController) {
             ManageDevicesList(
                 store = store,
                 message = null,
-                // the upgrade screen every Get Pro opens; Pro raises the client limit
-                onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureClientLimit) },
+                // the upgrade screen every Get Pro opens. The list's only Get Pro
+                // is its Pro features notice (SOCKS, WireGuard and OpenVPN), so
+                // the gate is proxy_protocol, as the main screen's notice says
+                onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol) },
                 modifier = modifier,
             )
         }

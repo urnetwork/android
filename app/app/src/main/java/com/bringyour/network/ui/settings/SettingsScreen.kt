@@ -1918,8 +1918,9 @@ private fun SettingsScreen(
                 }
 
                 if (shownPlan.sellsPro) {
+                    // the free plan's plan row offers Pro in the Get Pro words, not "Change" (owner 2026-12-21)
                     Text(
-                        stringResource(id = R.string.change),
+                        stringResource(id = R.string.get_pro),
                         style = TextStyle(
                             color = BlueMedium
                         ),

@@ -2,7 +2,7 @@ package com.bringyour.network.ui.device_clock
 
 import com.bringyour.network.R
 import com.bringyour.network.ui.connection_region.CantReachPrompt
-import kotlin.time.DurationUnit
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -155,30 +155,87 @@ class DeviceClockTest {
         assertEquals(R.string.device_clock_behind, deviceClockMessageId(0L))
     }
 
+    // owner 2026-12-19, "Two largest units": at most the two largest units
+    // that are not zero, the smaller ones left out
     @Test
-    fun theDurationIsTheSkewsMagnitudeInDaysHoursAndMinutes() {
+    fun theDurationIsTheSkewsMagnitudeInItsTwoLargestUnits() {
+        val from = Instant.parse("2026-12-21T12:00:00Z").toEpochMilli()
+        val measures = { skewMillis: Long -> deviceClockSkewMeasures(skewMillis, from) }
         assertEquals(
-            listOf(2L to DurationUnit.HOURS, 5L to DurationUnit.MINUTES),
-            deviceClockSkewMeasures(twoHoursFiveMinutes),
+            listOf(2L to DeviceClockSkewUnit.HOURS, 5L to DeviceClockSkewUnit.MINUTES),
+            measures(twoHoursFiveMinutes),
         )
         // the sign is ahead or behind, not the duration's
-        assertEquals(deviceClockSkewMeasures(twoHoursFiveMinutes), deviceClockSkewMeasures(-twoHoursFiveMinutes))
-        assertEquals(listOf(6L to DurationUnit.MINUTES), deviceClockSkewMeasures(6 * 60_000L))
-        assertEquals(listOf(3L to DurationUnit.HOURS), deviceClockSkewMeasures(-3 * 3_600_000L))
+        assertEquals(measures(twoHoursFiveMinutes), measures(-twoHoursFiveMinutes))
+        assertEquals(listOf(6L to DeviceClockSkewUnit.MINUTES), measures(6 * 60_000L))
+        assertEquals(listOf(3L to DeviceClockSkewUnit.HOURS), measures(-3 * 3_600_000L))
+        // the owner's examples: "8 hours", "1 hour, 12 minutes"
+        assertEquals(listOf(8L to DeviceClockSkewUnit.HOURS), measures(8 * 3_600_000L))
+        assertEquals(
+            listOf(1L to DeviceClockSkewUnit.HOURS, 12L to DeviceClockSkewUnit.MINUTES),
+            measures(72 * 60_000L),
+        )
         // a zero between is left out
         assertEquals(
-            listOf(1L to DurationUnit.DAYS, 3L to DurationUnit.MINUTES),
-            deviceClockSkewMeasures(-(24 * 60 + 3) * 60_000L),
+            listOf(1L to DeviceClockSkewUnit.DAYS, 3L to DeviceClockSkewUnit.MINUTES),
+            measures(-(24 * 60 + 3) * 60_000L),
         )
+        // never a third unit
         assertEquals(
-            listOf(400L to DurationUnit.DAYS, 23L to DurationUnit.HOURS, 59L to DurationUnit.MINUTES),
-            deviceClockSkewMeasures(((400L * 24 + 23) * 60 + 59) * 60_000L),
+            listOf(1L to DeviceClockSkewUnit.DAYS, 2L to DeviceClockSkewUnit.HOURS),
+            measures(((24 + 2) * 60 + 3) * 60_000L),
+        )
+        // calendar years and months from now: 2026-12-21 12:00 to 2028-01-26 11:59
+        assertEquals(
+            listOf(1L to DeviceClockSkewUnit.YEARS, 1L to DeviceClockSkewUnit.MONTHS),
+            measures(((400L * 24 + 23) * 60 + 59) * 60_000L),
         )
         // the sdk rounds to the minute; so does this, for any other value
-        assertEquals(listOf(1L to DurationUnit.MINUTES), deviceClockSkewMeasures(89_999L))
-        assertEquals(listOf(2L to DurationUnit.MINUTES), deviceClockSkewMeasures(-90_000L))
-        assertEquals(listOf(0L to DurationUnit.MINUTES), deviceClockSkewMeasures(0L))
-        assertTrue(deviceClockSkewMeasures(Long.MIN_VALUE).all { (count, _) -> 0L < count })
+        assertEquals(listOf(1L to DeviceClockSkewUnit.MINUTES), measures(89_999L))
+        assertEquals(listOf(2L to DeviceClockSkewUnit.MINUTES), measures(-90_000L))
+        assertEquals(listOf(0L to DeviceClockSkewUnit.MINUTES), measures(0L))
+        assertTrue(measures(Long.MIN_VALUE).let { it.size in 1..2 && it.all { (count, _) -> 0L < count } })
+    }
+
+    // the owner's "55 years, 11 months": a clock reset to early 1971, read
+    // against 2026-12-21, counted from the device's own now as Apple counts it
+    @Test
+    fun aClockDecadesBehindSaysYearsAndMonths() {
+        val deviceNow = Instant.parse("1971-01-05T00:00:00Z").toEpochMilli()
+        val platformNow = Instant.parse("2026-12-21T12:00:00Z").toEpochMilli()
+        assertEquals(
+            listOf(55L to DeviceClockSkewUnit.YEARS, 11L to DeviceClockSkewUnit.MONTHS),
+            deviceClockSkewMeasures(deviceNow - platformNow, deviceNow),
+        )
+        // the epoch: 1970-01-01 against 2026-12-21 12:00
+        assertEquals(
+            listOf(56L to DeviceClockSkewUnit.YEARS, 11L to DeviceClockSkewUnit.MONTHS),
+            deviceClockSkewMeasures(0L - platformNow, 0L),
+        )
+    }
+
+    // the smaller units are dropped, never rounded into the last one shown:
+    // Apple's formatter rounded, and read "55 years, 12 months" and "1 day, 24 hours"
+    @Test
+    fun theUnitsLeftOutNeverRoundTheLastOneUp() {
+        val from = Instant.parse("2026-12-21T12:00:00Z").toEpochMilli()
+        // 1 day, 23 hours, 45 minutes
+        assertEquals(
+            listOf(1L to DeviceClockSkewUnit.DAYS, 23L to DeviceClockSkewUnit.HOURS),
+            deviceClockSkewMeasures(-((24 + 23) * 60 + 45) * 60_000L, from),
+        )
+        // 1 hour, 12 minutes and 29 seconds is "1 hour, 12 minutes" (the sdk's minute)
+        assertEquals(
+            listOf(1L to DeviceClockSkewUnit.HOURS, 12L to DeviceClockSkewUnit.MINUTES),
+            deviceClockSkewMeasures(72 * 60_000L + 29_000L, from),
+        )
+        // 55 years, 11 months, 30 days and 23 hours: a day short of 56 years
+        val deviceNow = Instant.parse("1971-01-05T00:00:00Z").toEpochMilli()
+        val platformNow = Instant.parse("2027-01-04T23:00:00Z").toEpochMilli()
+        assertEquals(
+            listOf(55L to DeviceClockSkewUnit.YEARS, 11L to DeviceClockSkewUnit.MONTHS),
+            deviceClockSkewMeasures(deviceNow - platformNow, deviceNow),
+        )
     }
 
     private fun source(path: String): String {

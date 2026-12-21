@@ -29,8 +29,15 @@ import com.bringyour.network.widgets.WidgetSnapshotStore
  */
 val LocalUpgradeWaitForRefresh = compositionLocalOf<(() -> Unit)?> { null }
 
+/**
+ * The Get Pro screen's title, then what UR Pro adds (owner 2026-12-21: on
+ * every Get Pro sheet), in the words the Settings plan popup uses
+ * (pro_benefits_tooltip, the owner's benefits sentence). [showsBenefits] is
+ * false where the screen sells no plan: Play's StorePaywallNotice in place of
+ * the plans, which stays as built (owner 2026-12-21).
+ */
 @Composable
-fun UpgradeScreenHeader() {
+fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
     Column {
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -48,10 +55,20 @@ fun UpgradeScreenHeader() {
             modifier = if (waitForRefresh != null) Modifier.testTag("acceptance.out_of_data_free_title") else Modifier
         )
 
-        // No explainer under the title: the screen is the title and the two
-        // plan options. A blocked connect is the exception: what Pro adds,
-        // and since the upgrade must not read as the only way back, when the
-        // free data refreshes, with an offer to wait for it.
+        // Under the title, what Pro adds. A blocked connect says it in the
+        // out-of-data words, and since the upgrade must not read as the only
+        // way back, when the free data refreshes, with an offer to wait for it.
+        if (waitForRefresh == null && showsBenefits) {
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                stringResource(id = R.string.pro_benefits_tooltip),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.testTag("acceptance.upgrade_pro_benefits")
+            )
+        }
+
         if (waitForRefresh != null) {
 
             Spacer(modifier = Modifier.height(8.dp))
