@@ -1954,6 +1954,9 @@
     <plurals name="apps_included_count">
         <item quantity="other">รวมไว้ %1$d แอป</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="other">แพ็กเกจฟรีของคุณเชื่อมต่ออุปกรณ์พร้อมกันได้ %1$d เครื่อง อัปเกรดเป็น UR Pro เพื่อเชื่อมต่อเพิ่ม หรือยกเลิกการเชื่อมต่อ URnetwork บนอุปกรณ์เครื่องอื่น</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">เชื่อมต่อกับผู้ให้บริการ %1$d แล้ว</item>
     </plurals>

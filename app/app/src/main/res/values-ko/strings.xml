@@ -1954,6 +1954,9 @@
     <plurals name="apps_included_count">
         <item quantity="other">포함된 앱 %1$d개</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="other">무료 요금제는 기기 %1$d대를 동시에 연결합니다. 더 많이 연결하려면 UR Pro로 업그레이드하거나 다른 기기에서 URnetwork 연결을 해제하세요.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d개의 제공업체에 연결됨</item>
     </plurals>

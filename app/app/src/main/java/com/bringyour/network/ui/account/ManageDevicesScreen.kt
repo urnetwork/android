@@ -61,7 +61,7 @@ import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.connect.clientLimitMessageId
+import com.bringyour.network.ui.connect.clientLimitMessage
 import com.bringyour.network.ui.connect.proFeaturesMessageId
 import com.bringyour.network.ui.connect.proFeaturesTitleId
 import com.bringyour.network.ui.theme.FaintMark
@@ -194,7 +194,7 @@ fun SignInClientLimitOffer() {
     val retryMessage by application.signInClientLimitRetryMessage.collectAsState()
     val current = limit ?: return
     var listOpen by remember(current.sequence) { mutableStateOf(false) }
-    val message = retryMessage ?: stringResource(id = clientLimitMessageId(current.offersUpgrade))
+    val message = retryMessage ?: clientLimitMessage(current.offersUpgrade)
 
     if (!listOpen) {
         SignInClientLimitDialog(

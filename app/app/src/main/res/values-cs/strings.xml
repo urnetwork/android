@@ -1963,6 +1963,12 @@
         <item quantity="many">%1$d zahrnuté aplikace</item>
         <item quantity="other">Zahrnuté aplikace: %1$d</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
+        <item quantity="few">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
+        <item quantity="many">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
+        <item quantity="other">Váš bezplatný tarif umožňuje připojit najednou %1$d zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Připojení k %1$d poskytovateli</item>
         <item quantity="few">Připojení k %1$d poskytovatelům</item>

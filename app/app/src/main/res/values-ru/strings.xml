@@ -1963,6 +1963,12 @@
         <item quantity="many">%1$d приложений включено</item>
         <item quantity="other">Включено приложений: %1$d</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Бесплатный тариф позволяет подключать одновременно %1$d устройство. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
+        <item quantity="few">Бесплатный тариф позволяет подключать одновременно %1$d устройства. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
+        <item quantity="many">Бесплатный тариф позволяет подключать одновременно %1$d устройств. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
+        <item quantity="other">Бесплатный тариф позволяет подключать одновременно %1$d устройств. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Подключено к %1$d провайдеру</item>
         <item quantity="few">Подключено к %1$d провайдерам</item>

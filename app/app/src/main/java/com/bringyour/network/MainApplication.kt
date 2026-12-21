@@ -409,9 +409,9 @@ class MainApplication : Application(), Configuration.Provider {
                         val failure = resultError?.let { authClientRefusal(it.code, it.clientLimitPrompt) }
                         val failureMessage = when (failure) {
                             LoginStartupFailure.AUTH_CLIENT_UPGRADE_REQUIRED ->
-                                getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
+                                com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = true)
                             LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
-                                getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
+                                com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = false)
                             else -> com.bringyour.network.ui.login.signInFailureWords(
                                 this@MainApplication,
                                 null,
@@ -4808,9 +4808,9 @@ class MainApplication : Application(), Configuration.Provider {
                         if (signInClientLimit.value?.sequence == limit.sequence) {
                             signInClientLimitRetryMessage.value = when (completion.failure) {
                                 LoginStartupFailure.AUTH_CLIENT_UPGRADE_REQUIRED ->
-                                    getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
+                                    com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = true)
                                 LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
-                                    getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
+                                    com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = false)
                                 // a freed client slot does not free a session
                                 else -> com.bringyour.network.ui.login.signInClientFailureMessage(this@MainApplication, completion)
                                     ?: getString(R.string.something_went_wrong)
@@ -4869,7 +4869,7 @@ class MainApplication : Application(), Configuration.Provider {
                     .setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT),
                 android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
             )
-            val message = getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade))
+            val message = com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade)
             val builder = androidx.core.app.NotificationCompat.Builder(
                 this,
                 MainService.NOTIFICATION_CHANNEL_ID,

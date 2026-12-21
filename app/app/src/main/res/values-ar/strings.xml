@@ -1969,6 +1969,14 @@
         <item quantity="many">%1$d تطبيقًا مشمولًا</item>
         <item quantity="other">%1$d تطبيق مشمول</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="zero">تتيح خطتك المجانية توصيل %1$d جهاز في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+        <item quantity="one">تتيح خطتك المجانية توصيل جهاز واحد في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+        <item quantity="two">تتيح خطتك المجانية توصيل جهازين في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+        <item quantity="few">تتيح خطتك المجانية توصيل %1$d أجهزة في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+        <item quantity="many">تتيح خطتك المجانية توصيل %1$d جهازًا في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+        <item quantity="other">تتيح خطتك المجانية توصيل %1$d جهاز في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="zero">متصل بـ %1$d من مزودي الخدمة</item>
         <item quantity="one">متصل بمزود خدمة واحد</item>

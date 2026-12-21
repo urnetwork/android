@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d app inbegrepen</item>
         <item quantity="other">%1$d apps inbegrepen</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Je gratis abonnement verbindt %1$d apparaat tegelijk. Upgrade naar UR Pro om er meer te verbinden, of verbreek URnetwork op een ander apparaat.</item>
+        <item quantity="other">Je gratis abonnement verbindt %1$d apparaten tegelijk. Upgrade naar UR Pro om er meer te verbinden, of verbreek URnetwork op een ander apparaat.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Verbonden met %1$d provider</item>
         <item quantity="other">Verbonden met %1$d providers</item>

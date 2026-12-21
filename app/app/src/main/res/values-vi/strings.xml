@@ -1954,6 +1954,9 @@
     <plurals name="apps_included_count">
         <item quantity="other">%1$d ứng dụng được bao gồm</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="other">Gói miễn phí của bạn kết nối %1$d thiết bị cùng lúc. Nâng cấp lên UR Pro để kết nối thêm, hoặc ngắt kết nối URnetwork trên một thiết bị khác.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">Đã kết nối với %1$d nhà cung cấp</item>
     </plurals>

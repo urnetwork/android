@@ -1954,6 +1954,9 @@
     <plurals name="apps_included_count">
         <item quantity="other">%1$d個のアプリを含める</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="other">無料プランで同時に接続できるデバイスは %1$d 台です。さらに接続するには UR Pro にアップグレードするか、別のデバイスで URnetwork を切断してください。</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d プロバイダーに接続済み</item>
     </plurals>
