@@ -198,20 +198,51 @@ class BurnerWiringTest {
     @Test
     fun aCodeIsCopiedMarkedSensitiveAndNeverDrawnPastItsEnd() {
         val copier = source("ui/burner/BurnerCopyChip.kt")
-        val clip = between(copier, "private fun sensitiveCodeClip(", "\n}\n")
-        assertTrue(clip.contains("putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)"))
-        assertEquals(1, Regex("""newPlainText""").findAll(copier).count())
-        assertTrue(copier.contains("clipboard.setClipEntry(sensitiveCodeClip(clipLabel, code).toClipEntry())"))
-        // no other way puts anything on the clipboard but a link the person
-        // asked to copy
+        val signature = "internal fun sensitiveCodeClip(label: String, code: String): ClipData ="
+        val clip = between(copier, signature, "\n    }\n")
         assertEquals(
-            listOf("BurnerCopyChip.kt", "BurnerMessageScreen.kt"),
-            burnerFiles.filter { it.readText().contains("setClipEntry") }.map { it.name },
+            "sensitive clip",
+            listOf(
+                signature,
+                "ClipData.newPlainText(label, code).apply {",
+                "description.extras = PersistableBundle().apply {",
+                "putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)",
+                "}",
+            ),
+            clip.lines().map { it.trim() }.filter { it.isNotEmpty() },
         )
-        assertTrue(source("ui/burner/BurnerMessageScreen.kt").contains("newPlainText(\"\", link.url)"))
+        assertEquals(1, Regex("""newPlainText""").findAll(copier).count())
+        val copy = between(copier, "internal fun rememberBurnerCopier(", "\n}\n")
+        assertTrue("code copy", copy.contains("clipboard.setClipEntry(sensitiveCodeClip(clipLabel, code).toClipEntry())"))
+
+        // Only a requested link uses a plain clip. A guided record shares the sensitive helper
+        // and must still be selected and current when the copy completes.
+        val records = source("ui/burner/actions/BurnerRecordsScreen.kt")
+        val guided = between(records, "private fun GuidedStep(", "\n}\n")
+        val record = between(guided, "guided.copy(shown) { record ->", "clipboard.setClipEntry(entry)")
+        assertEquals(
+            "guided copy",
+            listOf(
+                "guided.copy(shown) { record ->",
+                "val entry = sensitiveCodeClip(label, record).toClipEntry()",
+                "if (!isActive || !selected() || !guided.current(shown)) return@copy false",
+            ),
+            record.lines().map { it.trim() }.filter { it.isNotEmpty() },
+        )
+        val burner = moduleFile("$SOURCE_DIR/ui/burner")
+        val writes = Regex("""setClipEntry|setPrimaryClip""")
+        assertEquals(
+            listOf("BurnerCopyChip.kt", "BurnerMessageScreen.kt", "actions/BurnerRecordsScreen.kt"),
+            burner.walkTopDown().filter { it.isFile && it.extension == "kt" }.flatMap { file ->
+                writes.findAll(file.readText()).map { file.relativeTo(burner).invariantSeparatorsPath }
+            }.sorted().toList(),
+        )
+        val message = source("ui/burner/BurnerMessageScreen.kt")
+        assertTrue("link copy", message.contains("""clipboard.setClipEntry(android.content.ClipData.newPlainText("", link.url).toClipEntry())"""))
         val screen = source("ui/burner/BurnerHomeScreen.kt")
         val chip = between(screen, "private fun BurnerCodeChipItem(", "\n}\n")
-        assertTrue(chip.contains("if (0 < chip.endMillis && chip.endMillis <= now) {\n        return\n    }"))
+        val beforeDraw = between(chip, "private fun BurnerCodeChipItem(", "BurnerCopyChip(")
+        assertTrue("code expiry", beforeDraw.contains("if (0 < chip.endMillis && chip.endMillis <= now) {\n        return\n    }"))
     }
 
     @Test
