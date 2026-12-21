@@ -896,9 +896,9 @@
     <string name="help_pending_title">Co oznacza „Oczekujące”?</string>
     <string name="help_provide_body">Udostępnianie dzieli część twojego internetu z innymi członkami URnetwork: ich ruch może wychodzić przez twoje połączenie. Dostawcy mogą zdobywać nagrody za udostępniane dane. Tryb udostępniania określa, kiedy to urządzenie udostępnia, a przestać możesz w każdej chwili.</string>
     <string name="help_provide_title">Czym jest udostępnianie?</string>
-    <string name="hosted_proxy_smtp_warning_message">Dnia %1$s hostowany serwer proxy w tej sieci próbował wysłać e-mail przez port SMTP 25. Próba została zablokowana, a Twoja sieć nie jest zawieszona. Wysyłanie e-maili przez hostowane serwery proxy jest niedozwolone. Znajdź aplikację lub narzędzie, które to zrobiło, i zatrzymaj je przed %2$s.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">Jeśli hostowany serwer proxy w tej sieci spróbuje ponownie między %1$s a %2$s, sieć zostanie zawieszona.</string>
-    <string name="hosted_proxy_smtp_warning_title">Hostowany serwer proxy próbował wysłać e-mail</string>
+    <string name="hosted_proxy_smtp_warning_message">Hostowane serwery proxy blokują port SMTP 25, którego serwery pocztowe używają do dostarczania poczty między sobą. Dnia %1$s hostowany serwer proxy w tej sieci natrafił na tę blokadę. To jest ostrzeżenie: Twoja sieć nie jest zawieszona. Blokada sprawdza tylko numer portu, a my przechowujemy tylko czas tego ostrzeżenia. Aby wysyłać e-maile przez hostowany serwer proxy, użyj portu wysyłania swojego dostawcy poczty (587 lub 465) albo usługi e-mail. Wprowadź tę zmianę przed %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Jeśli hostowany serwer proxy w tej sieci ponownie natrafi na blokadę między %1$s a %2$s, sieć zostanie zawieszona. Od %2$s kolejny taki przypadek otrzyma zamiast tego nowe ostrzeżenie.</string>
+    <string name="hosted_proxy_smtp_warning_title">Port 25 jest zablokowany na hostowanych serwerach proxy</string>
     <string name="hotspot_proxy">Proxy hotspotu</string>
     <string name="hotspot_proxy_allow">Zezwól</string>
     <string name="hotspot_proxy_blocked_devices">Zablokowane urządzenia</string>

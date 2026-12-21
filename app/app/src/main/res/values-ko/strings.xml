@@ -896,9 +896,9 @@
     <string name="help_pending_title">‘대기 중’이란 무엇인가요?</string>
     <string name="help_provide_body">제공은 인터넷의 일부를 다른 URnetwork 회원과 공유하는 것입니다. 회원의 트래픽이 사용자의 연결을 통해 나갈 수 있습니다. 제공자는 공유한 데이터에 대해 보상을 받을 수 있습니다. 제공 모드로 이 기기가 제공하는 시점을 정하며, 언제든지 중단할 수 있습니다.</string>
     <string name="help_provide_title">제공이란 무엇인가요?</string>
-    <string name="hosted_proxy_smtp_warning_message">%1$s에 이 네트워크의 호스팅 프록시가 SMTP 포트 25로 이메일을 보내려고 했습니다. 이 시도는 차단되었으며 네트워크는 정지되지 않았습니다. 호스팅 프록시를 통한 이메일 전송은 허용되지 않습니다. %2$s 전에 이를 실행한 앱이나 도구를 찾아 중지하세요.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">%1$s부터 %2$s 사이에 이 네트워크의 호스팅 프록시가 다시 시도하면 네트워크가 정지됩니다.</string>
-    <string name="hosted_proxy_smtp_warning_title">호스팅 프록시가 이메일을 보내려고 했습니다</string>
+    <string name="hosted_proxy_smtp_warning_message">호스팅 프록시는 메일 서버끼리 메일을 전달할 때 쓰는 SMTP 포트 25를 차단합니다. %1$s에 이 네트워크의 호스팅 프록시가 이 차단에 걸렸습니다. 이것은 경고이며, 네트워크는 정지되지 않았습니다. 이 차단은 포트 번호만 확인하며, 저희는 이 경고의 시간만 보관합니다. 호스팅 프록시를 통해 이메일을 보내려면 이메일 제공업체의 제출 포트(587 또는 465)나 이메일 서비스를 사용하세요. %2$s 전에 이렇게 변경해 주세요.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">%1$s부터 %2$s 사이에 이 네트워크의 호스팅 프록시가 다시 차단에 걸리면 네트워크가 정지됩니다. %2$s부터는 대신 새 경고가 발송됩니다.</string>
+    <string name="hosted_proxy_smtp_warning_title">호스팅 프록시에서는 포트 25가 차단됩니다</string>
     <string name="hotspot_proxy">핫스팟 프록시</string>
     <string name="hotspot_proxy_allow">허용</string>
     <string name="hotspot_proxy_blocked_devices">차단된 기기</string>

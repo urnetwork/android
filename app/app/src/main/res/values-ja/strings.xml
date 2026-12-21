@@ -896,9 +896,9 @@
     <string name="help_pending_title">「保留中」とは？</string>
     <string name="help_provide_body">提供とは、インターネット回線の一部を他の URnetwork メンバーと共有することです。メンバーの通信があなたの回線から外部へ出ることがあります。提供者は共有したデータに応じて報酬を得られます。提供モードでこのデバイスが提供するタイミングを設定でき、いつでも停止できます。</string>
     <string name="help_provide_title">提供とは？</string>
-    <string name="hosted_proxy_smtp_warning_message">%1$sに、このネットワークのホスト型プロキシが SMTP ポート 25 でメールを送信しようとしました。この通信はブロックされ、ネットワークは停止されていません。ホスト型プロキシを通じたメール送信は許可されていません。%2$sより前に、これを行ったアプリまたはツールを見つけて止めてください。</string>
-    <string name="hosted_proxy_smtp_warning_repeat">%1$sから%2$sまでの間に、このネットワークのホスト型プロキシが再び試みた場合、ネットワークは停止されます。</string>
-    <string name="hosted_proxy_smtp_warning_title">ホスト型プロキシがメールを送信しようとしました</string>
+    <string name="hosted_proxy_smtp_warning_message">ホスト型プロキシは、メールサーバー同士の配送に使われる SMTP ポート 25 をブロックします。%1$sに、このネットワークのホスト型プロキシがこのブロックの対象になりました。これは警告です。ネットワークは停止されていません。このブロックが確認するのはポート番号だけで、保存するのはこの警告の日時だけです。ホスト型プロキシ経由でメールを送るには、メールプロバイダーの送信用ポート（587 または 465）かメール送信サービスを使ってください。%2$sより前にこの変更を行ってください。</string>
+    <string name="hosted_proxy_smtp_warning_repeat">%1$sから%2$sまでの間に、このネットワークのホスト型プロキシが再びこのブロックの対象になった場合、ネットワークは停止されます。%2$s以降は、代わりに新しい警告が出されます。</string>
+    <string name="hosted_proxy_smtp_warning_title">ホスト型プロキシではポート 25 がブロックされています</string>
     <string name="hotspot_proxy">テザリング プロキシ</string>
     <string name="hotspot_proxy_allow">許可</string>
     <string name="hotspot_proxy_blocked_devices">ブロック中のデバイス</string>

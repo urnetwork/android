@@ -896,9 +896,9 @@
     <string name="help_pending_title">“Inasubiri” inamaanisha nini?</string>
     <string name="help_provide_body">Utoaji hushiriki sehemu ya intaneti yako na wanachama wengine wa URnetwork: trafiki yao inaweza kutoka kupitia muunganisho wako. Watoaji wanaweza kupata zawadi kwa data wanayoshiriki. Hali ya utoaji huamua lini kifaa hiki kinatoa, na unaweza kuacha wakati wowote.</string>
     <string name="help_provide_title">Utoaji ni nini?</string>
-    <string name="hosted_proxy_smtp_warning_message">Tarehe %1$s, proksi iliyopangishwa kwenye mtandao huu ilijaribu kutuma barua pepe kupitia mlango wa SMTP 25. Jaribio hilo lilizuiwa, na mtandao wako haujasimamishwa. Kutuma barua pepe kupitia proksi zilizopangishwa hakuruhusiwi. Tafuta programu au zana iliyofanya hivyo na uisimamishe kabla ya %2$s.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">Ikiwa proksi iliyopangishwa kwenye mtandao huu itajaribu tena kati ya %1$s na %2$s, mtandao utasimamishwa.</string>
-    <string name="hosted_proxy_smtp_warning_title">Proksi iliyopangishwa ilijaribu kutuma barua pepe</string>
+    <string name="hosted_proxy_smtp_warning_message">Proksi zilizopangishwa huzuia mlango wa SMTP 25, mlango ambao seva za barua pepe hutumia kupelekeana barua. Tarehe %1$s, proksi iliyopangishwa kwenye mtandao huu ilikutana na kizuizi hiki. Hili ni onyo: mtandao wako haujasimamishwa. Kizuizi hiki hukagua namba ya mlango pekee, na tunahifadhi muda wa onyo hili pekee. Ili kutuma barua pepe kupitia proksi iliyopangishwa, tumia mlango wa kutuma wa mtoa huduma wako wa barua pepe (587 au 465) au huduma ya barua pepe. Tafadhali fanya mabadiliko hayo kabla ya %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Ikiwa proksi iliyopangishwa kwenye mtandao huu itakutana na kizuizi tena kati ya %1$s na %2$s, mtandao utasimamishwa. Kuanzia %2$s, tukio linalofuata litapata onyo jipya badala yake.</string>
+    <string name="hosted_proxy_smtp_warning_title">Mlango 25 umezuiwa kwenye proksi zilizopangishwa</string>
     <string name="hotspot_proxy">Proksi ya hotspot</string>
     <string name="hotspot_proxy_allow">Ruhusu</string>
     <string name="hotspot_proxy_blocked_devices">Vifaa vilivyozuiwa</string>

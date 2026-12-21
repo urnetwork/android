@@ -896,9 +896,9 @@
     <string name="help_pending_title">Wat betekent ‘In behandeling’?</string>
     <string name="help_provide_body">Bij leveren deel je een deel van je internet met andere URnetwork-leden: hun verkeer kan via jouw verbinding naar buiten gaan. Leveranciers kunnen beloningen verdienen voor de data die ze delen. De leveringsmodus bepaalt wanneer dit apparaat levert, en je kunt op elk moment stoppen.</string>
     <string name="help_provide_title">Wat is leveren?</string>
-    <string name="hosted_proxy_smtp_warning_message">Op %1$s probeerde een gehoste proxy in dit netwerk e-mail te versturen via SMTP-poort 25. Dat is geblokkeerd en je netwerk is niet opgeschort. E-mail versturen via gehoste proxy\'s is niet toegestaan. Zoek de app of tool die dit deed en stop die vóór %2$s.</string>
-    <string name="hosted_proxy_smtp_warning_repeat">Als een gehoste proxy in dit netwerk het tussen %1$s en %2$s opnieuw probeert, wordt het netwerk opgeschort.</string>
-    <string name="hosted_proxy_smtp_warning_title">Een gehoste proxy probeerde e-mail te versturen</string>
+    <string name="hosted_proxy_smtp_warning_message">Gehoste proxy\'s blokkeren SMTP-poort 25, de poort die mailservers gebruiken om elkaar mail te bezorgen. Op %1$s liep een gehoste proxy in dit netwerk tegen deze blokkade aan. Dit is een waarschuwing: je netwerk is niet opgeschort. De blokkade kijkt alleen naar het poortnummer, en we bewaren alleen het tijdstip van deze waarschuwing. Wil je e-mail versturen via een gehoste proxy, gebruik dan de verzendpoort van je e-mailprovider (587 of 465) of een e-maildienst. Breng die wijziging aan vóór %2$s.</string>
+    <string name="hosted_proxy_smtp_warning_repeat">Als een gehoste proxy in dit netwerk tussen %1$s en %2$s opnieuw tegen de blokkade aanloopt, wordt het netwerk opgeschort. Vanaf %2$s volgt in plaats daarvan een nieuwe waarschuwing.</string>
+    <string name="hosted_proxy_smtp_warning_title">Poort 25 is geblokkeerd op gehoste proxy\'s</string>
     <string name="hotspot_proxy">Hotspotproxy</string>
     <string name="hotspot_proxy_allow">Toestaan</string>
     <string name="hotspot_proxy_blocked_devices">Geblokkeerde apparaten</string>
