@@ -161,6 +161,22 @@ func bittensorKeyContainsAll(t *testing.T, what string, source string, lines ...
 	}
 }
 
+// Check each guard once, in order, without relying on the indentation of a dialog.
+func bittensorKeySequence(t *testing.T, what, source string, steps ...string) {
+	t.Helper()
+	code := strings.Join(strings.Fields(bittensorKeyCode(source)), " ")
+	next := 0
+	for _, step := range steps {
+		step = strings.Join(strings.Fields(step), " ")
+		at := strings.Index(code, step)
+		if at < next || strings.Count(code, step) != 1 {
+			t.Errorf("%s: expected exactly one %q in order", what, step)
+			return
+		}
+		next = at + len(step)
+	}
+}
+
 // Every Kotlin file of the app, by path relative to the repo.
 func bittensorKeyAllKotlin(t *testing.T) map[string]string {
 	t.Helper()
@@ -220,10 +236,37 @@ func TestBittensorKeyDecisionsStayInTheSdk(t *testing.T) {
 	model := bittensorKeyWallet(t, "EarningsViewModel.kt")
 	bittensorKeyContainsAll(t, "the earnings view model", model,
 		"store = AndroidBittensorLocalKeyStore.shared(context),",
-		"keyModel.reset(device?.api, if (device == null) null else networkId)",
+		"deviceManager.jwtFlow.collect { resetKeyModel(byDevice) }",
+		"resetKeyModel(device)",
 		"keyModel.consentRead(it)",
 		"keyModel.visit()",
 		"keyModel.close()",
+	)
+	bittensorKeySequence(t, "the active device", bittensorKeyBlock(t, model, "private fun resetKeyModel("),
+		"val owner = if (device != null && deviceManager.device === device) PayoutKeyOwner.active(deviceManager) else null",
+		"keyModel.reset(device?.api, owner)",
+	)
+	// The SDK signs for the network. The local store also identifies the person and rejects a retired login.
+	owner := bittensorKeyWallet(t, "PayoutKeyOwner.kt")
+	bittensorKeySequence(t, "the owner", owner,
+		`val bytes = "urnetwork android payout owner v2\u0000$networkId\u0000$userId".toByteArray(Charsets.UTF_8)`,
+		`return PayoutKeyOwner(networkId, "v2.$name", current).takeIf { current() }`,
+		"create(signIn.networkId?.idStr, signIn.userId?.idStr) {",
+		"manager.deviceGeneration == generation && device.get()?.let { it === manager.device } == true && identity.get()?.let { it === manager.jwtFlow.value } == true",
+		"return active(app.deviceManager)?.takeIf { it.networkId == networkId }",
+		"networkId == owner.networkId && owner.current()",
+		"if (!active(networkId)) return unavailable val result = block(owner.storageId) return if (active(networkId)) result else unavailable",
+		"withOwner(networkId, false) { store.addKey(it, mnemonic, address) }",
+		"withOwner(networkId, Sdk.BittensorLocalKeyStoreUnavailable) { store.keyPhrase(it) }",
+	)
+	key := bittensorKeyWallet(t, "BittensorKeyModel.kt")
+	bittensorKeyContainsAll(t, "the current flow", bittensorKeyCode(key), "installed?.takeIf { binding?.current?.invoke() == true }")
+	bittensorKeySequence(t, "the signed-in SDK flow", bittensorKeyBlock(t, key, "internal fun reset("),
+		"closeFlow() binding = owner this.networkId = owner?.networkId.orEmpty()",
+		"val id = this.networkId if (owner == null || !owner.current()) return",
+		"val generation = flowGeneration val scoped = OwnerPayoutKeyStore(owner, store)",
+		"makeFlow(api, id, scoped)",
+		"if (generation != flowGeneration || !owner.current()) { made.close() return@launch } install(made)",
 	)
 }
 
@@ -247,9 +290,32 @@ func TestBittensorKeyStoreKeepsTheItemOnThisDevice(t *testing.T) {
 	)
 	// an add never replaces an item
 	add := bittensorKeyBlock(t, store, "override fun addKey(")
-	if exists, write := strings.Index(add, "if (target.exists()) {\n                    return false"), strings.Index(add, "FileOutputStream(partial)"); exists < 0 || write < exists {
-		t.Error("an add can write over an item")
+	bittensorKeySequence(t, "add without replacement", add,
+		"synchronized(stateLock) {",
+		"val target = itemFile(networkId) if (networkId in deletingNetworks || target.exists()) { return false }",
+		"val key = newKey(keyAlias(networkId))",
+		"FileOutputStream(partial).use",
+		"Files.move(partial.toPath(), target.toPath())",
+	)
+	if strings.Count(add, "FileOutputStream(") != 1 || strings.Count(add, "Files.move(") != 1 || strings.Count(add, "newKey(") != 1 {
+		t.Error("an add must write only the partial and move it once")
 	}
+	bittensorKeyContainsAll(t, "the sealed fingerprint", bittensorKeyCode(bittensorKeyWallet(t, "PayoutKeyDeletion.kt")),
+		"networkId.isNotBlank() && networkId == active && fingerprint != null && expected.contentEquals(fingerprint)",
+	)
+	bittensorKeySequence(t, "the reviewed item", bittensorKeyBlock(t, store, "internal fun reviewDeletion("),
+		"if (!owner.current()) return null",
+		"val fingerprint = keyFingerprint(owner.storageId) ?: return null",
+		"PayoutKeyDeletion(owner.networkId, fingerprint, needsBackup(owner.storageId), owner)",
+		"return review.takeIf { owner.current() && it.matches(owner.networkId, keyFingerprint(owner.storageId)) }",
+	)
+	bittensorKeySequence(t, "reserve until SDK cleanup finishes", bittensorKeyBlock(t, store, "internal fun forgetNetwork("),
+		"val owner = review.owner ?: return false val networkId = owner.storageId",
+		"synchronized(stateLock) { if (!owner.current() || !review.matches(owner.networkId, keyFingerprint(networkId))) return false if (!deletingNetworks.add(networkId)) return false }",
+		"Sdk.newBittensorLocalKeyFlow(null, networkId, this)",
+		"flow.forgetNetwork()",
+		"finally { synchronized(stateLock) { deletingNetworks.remove(networkId) } }",
+	)
 	for _, forbidden := range []string{
 		"REPLACE_EXISTING", "renameTo(", ".filesDir", "getExternal", "MODE_WORLD", "setUserAuthenticationRequired(true)",
 		"Log.", "println(", "printStackTrace",
@@ -277,6 +343,9 @@ func TestBittensorKeyStoreKeepsTheItemOnThisDevice(t *testing.T) {
 // The phrase's only ways out of the flow are the Key screen and an explicit Copy.
 func TestBittensorKeySourcesHoldNoWayToLeakTheWords(t *testing.T) {
 	sources := bittensorKeySources(t)
+	for _, name := range []string{"PayoutKeyOwner.kt", "PayoutKeyDeletion.kt"} {
+		sources[name] = bittensorKeyCode(bittensorKeyWallet(t, name))
+	}
 	for name, source := range sources {
 		for _, forbidden := range []string{
 			"Log.", "println(", "printStackTrace", "Timber", "ClientEvents", "Firebase", "Crashlytics",
@@ -323,18 +392,40 @@ func TestBittensorKeySourcesHoldNoWayToLeakTheWords(t *testing.T) {
 		".setAllowedAuthenticators(authenticators)",
 		"if (keyguard != null && !keyguard.isDeviceSecure) {",
 	)
-	// nothing outside the key's files and Earnings reaches the store, and a
-	// logout never touches it: the key stays for the network's next sign-in
-	for _, rel := range []string{
-		bittensorKeySourceRoot + "/MainApplication.kt",
-		bittensorKeySourceRoot + "/SignedOutNetworkState.kt",
-		bittensorKeySourceRoot + "/DeviceManager.kt",
-		bittensorKeySourceRoot + "/MainService.kt",
-	} {
-		if strings.Contains(bittensorKeyRead(t, rel), "BittensorLocalKey") || strings.Contains(bittensorKeyRead(t, rel), "BittensorKey") {
+	// Ordinary logout clears only pending navigation and a reminder. A committed Team
+	// deletion may remove exactly the reviewed item before signing its device out.
+	for _, rel := range []string{"MainApplication.kt", "SignedOutNetworkState.kt", "DeviceManager.kt", "MainService.kt"} {
+		code := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/"+rel))
+		if rel == "MainApplication.kt" {
+			const forget = "com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetNetwork(this, keyReview)"
+			const clear = "com.bringyour.network.ui.wallet.BittensorKeyScreenRequests.clear()"
+			const notice = "com.bringyour.network.ui.wallet.BittensorKeyReminderNotice.NOTIFICATION_ID"
+			bittensorKeySequence(t, "committed Team deletion", bittensorKeyBlock(t, code, "internal fun deletedTeam("),
+				"if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return",
+				"if (keyReview?.networkId == networkId) { "+forget+" }",
+				"if (logout(signedOutDevice)) openSignInScreen()",
+			)
+			bittensorKeySequence(t, "logout", bittensorKeyBlock(t, code, "private fun logoutInternal("),
+				clear, "NotificationManagerCompat.from(this).cancel( "+notice+" )",
+			)
+			if strings.Count(code, "deletedTeam(") != 1 {
+				t.Error("logout must not invoke the Team deletion callback")
+			}
+			for _, allowed := range []string{forget, clear, notice} {
+				code = strings.Replace(code, allowed, "", 1)
+			}
+		}
+		if strings.Contains(code, "BittensorLocalKey") || strings.Contains(code, "BittensorKey") || strings.Contains(code, "OwnerPayoutKeyStore") {
 			t.Errorf("%s reaches the payout key: a logout must leave it", rel)
 		}
 	}
+	team := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/account/team/TeamPeopleViewModel.kt")
+	bittensorKeySequence(t, "the original Team sign-in", bittensorKeyBlock(t, team, "private fun deleteTeam("),
+		"!target.sameOwner(proof.owner) || !proof.current() || !destinationCurrent()",
+		"source.deleteTeam(target) { failure ->",
+		"if (deviceManager.device !== device || generation != deviceManager.deviceGeneration || signIn !== deviceManager.jwtFlow.value || !source.sameSignIn() ) { finish(TeamDeleteFailure(null)) } else {",
+		"if (failure == null) application.deletedTeam(device, target.networkId, keyReview)",
+	)
 }
 
 // The two-word fields: nothing the keyboard could learn the words from or suggest
@@ -439,12 +530,15 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		t.Error("the banner and the payout card don't lead Earnings while the key needs action")
 	}
 	bittensorKeyContainsAll(t, "Earnings", earnings,
-		"if (keyScreenRequested && keyReady && BittensorKeyScreenRequests.take()) {\n            keyModel.openKeyScreen()",
+		"val keyScreenRequested by BittensorKeyScreenRequests.screen.collectAsState()",
 		"BittensorKeyScreenDialog(\n        model = keyModel,",
 		"earningsViewModel.keyModel.closeScreen()",
 		"keyModel.setGuest(isGuest)",
 		// a key replaces the payout wallet only behind its warning
 		"if (pendingReplacement != null) {\n        BittensorKeyReplaceDialog(",
+	)
+	bittensorKeySequence(t, "the ready Key screen", bittensorKeyBlock(t, earnings, "LaunchedEffect(keyScreenRequested, keyReady) {"),
+		"if (keyReady && BittensorKeyScreenRequests.take(keyScreenRequested)) { keyModel.openKeyScreen() }",
 	)
 	// The reminder goes through the same shell dispatcher under both tab sets.
 	tabs := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/shell/TopLevelTabs.kt"))
@@ -459,22 +553,42 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	)
 	dispatch := bittensorKeyBlock(t, nav, "val openLinkLanding:")
 	bittensorKeyContainsAll(t, "the key landing", dispatch,
-		"LinkLanding.EarningsKey -> BittensorKeyScreenRequests.request()",
+		"LinkLanding.EarningsKey -> BittensorKeyScreenRequests.openReminder()",
 	)
 	bittensorKeyContainsAll(t, "the nav host", nav,
 		"val pendingKeyScreenNavigation by BittensorKeyScreenRequests.navigation.collectAsState()",
 		"isGuest = isGuestNetwork,",
 	)
-	if !strings.Contains(bittensorKeyBlock(t, nav, "LaunchedEffect(pendingKeyScreenNavigation) {"), "navController.navigate(Route.Earnings)") {
-		t.Error("a request for the Key screen doesn't open Earnings")
-	}
+	bittensorKeySequence(t, "navigate only for the original owner", bittensorKeyBlock(t, nav, "LaunchedEffect(pendingKeyScreenNavigation) {"),
+		"if (!BittensorKeyScreenRequests.consumeNavigation(pendingKeyScreenNavigation)) { return@LaunchedEffect }",
+		"navController.navigate(Route.Earnings)",
+	)
 	switcher := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/AccountSwitcher.kt")
-	bittensorKeyContainsAll(t, "Sign out", switcher,
-		"if (BittensorKeySignOut.needsBackup(context)) {\n                            keySignOutPending = true",
-		"BittensorKeySignOutDialog(",
-		"BittensorKeyScreenRequests.request()",
+	bittensorKeySequence(t, "Sign out", switcher,
+		"val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }",
+		"if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) { keySignOutPending = owner } else { signOut() }",
+		"keySignOutPending?.let { owner -> BittensorKeySignOutDialog(",
+		"onBackUpFirst = { keySignOutPending = null BittensorKeyScreenRequests.request(owner) }",
+		"onSignOut = { keySignOutPending = null if (owner.current()) signOut() }",
 	)
 	signOut := bittensorKeySources(t)["BittensorKeySignOut.kt"]
+	bittensorKeySequence(t, "the current owner's warning", bittensorKeyBlock(t, signOut, "fun needsBackup("),
+		"val owner = PayoutKeyOwner.active(context, networkId) ?: return false",
+		"return AndroidBittensorLocalKeyStore.shared(context).needsBackup(owner.storageId) && owner.current()",
+	)
+	bittensorKeySequence(t, "remove only the reviewed key", bittensorKeyBlock(t, signOut, "internal fun forgetNetwork("),
+		"val removed = AndroidBittensorLocalKeyStore.shared(context).forgetNetwork(review)",
+		"if (removed) BittensorKeyReminderNotice.withdraw(context)",
+		"return removed",
+	)
+	bittensorKeySequence(t, "one owner-bound request", bittensorKeyBlock(t, signOut, "internal object BittensorKeyScreenRequests {"),
+		"val owner = active?.takeIf { it.storageId == expected && it.current() } reminder.value = owner return owner != null",
+		"val pending = reminder.value ?: return if (reminder.compareAndSet(pending, null)) request(pending)",
+		"if (owner == null || !owner.current()) return _screen.value = null _navigation.value = PayoutKeyScreenRequest(owner)",
+		"if (request == null || !_navigation.compareAndSet(request, null) || !request.owner.current()) return false _screen.value = request",
+		"request != null && _screen.compareAndSet(request, null) && request.owner.current()",
+		"fun clear() { reminder.value = null _navigation.value = null _screen.value = null }",
+	)
 	bittensorKeyContainsAll(t, "the sign out warning", bittensorKeyBlock(t, signOut, "fun BittensorKeySignOutDialog("),
 		"R.string.bittensor_key_sign_out_title_2",
 		"R.string.bittensor_key_sign_out_message_2",
@@ -482,14 +596,25 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		"R.string.sign_out",
 	)
 	settings := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/settings/SettingsScreen.kt")
-	bittensorKeyContainsAll(t, "Delete account", settings,
-		"val keyNeedsBackup = remember { BittensorKeySignOut.needsBackup(context, deletedNetworkId) }",
-		"R.string.bittensor_key_delete_account_message_2",
-		"R.string.bittensor_key_back_up_first",
+	scope := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/settings/AccountDeletionSession.kt")
+	bittensorKeyContainsAll(t, "personal account scope", bittensorKeyCode(scope),
+		"networkId?.takeIf { !member && checkedPersonalScope && isTeamMemberId(it) }",
+		"confirmed?.takeIf { isTeamMemberId(it) && it == committed }",
 	)
-	// the deleted network's key goes with it, before the sign out
-	if forget, logout := strings.Index(settings, "BittensorKeySignOut.forgetNetwork(context, deletedNetworkId)"), strings.Index(settings, "application?.logout(signedOutDevice)"); forget < 0 || logout < forget {
-		t.Error("account deletion doesn't forget the key before it signs out")
+	bittensorKeySequence(t, "Delete account", settings,
+		"val keyNetworkId = personalPayoutKey( signIn?.networkId?.idStr, member = signIn?.memberId != null, checkedPersonalScope = !deleteAccountWarning.checking && !deleteAccountWarning.checkFailed, )",
+		"val keyReview = remember(keyNetworkId) { keyNetworkId?.let { BittensorKeySignOut.reviewDeletion(context, it) } }",
+		"val keyNeedsBackup = keyReview?.needsBackup == true",
+		"R.string.bittensor_key_delete_account_message_2",
+		"if (keyNeedsBackup) { URButton( onClick = { setShowDeleteAccountDialog(false) BittensorKeyScreenRequests.request(keyReview?.owner) }",
+		"R.string.bittensor_key_back_up_first",
+		"deleteAccount( { signedOutDevice, committedNetworkId -> setShowDeleteAccountDialog(false)",
+		"if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) { BittensorKeySignOut.forgetNetwork(context, keyReview) }",
+		"if (application?.logout(signedOutDevice) == true)",
+		"{ failed ->",
+	)
+	if strings.Count(settings, "BittensorKeySignOut.forgetNetwork(") != 1 || strings.Count(settings, "application?.logout(") != 1 {
+		t.Error("only the confirmed deletion may forget the reviewed item and sign its device out")
 	}
 	// the sessions screen's sign out of this session adds the older warning
 	sessions := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/account/SessionsScreen.kt")
@@ -513,6 +638,13 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		t.Error("the reminder asks for the notification permission itself")
 	}
 	activity := bittensorKeyRead(t, bittensorKeySourceRoot+"/QuickConnectActivity.kt")
+	bittensorKeyContainsAll(t, "reminder identity", platform,
+		".putExtra(QuickConnectActivity.EXTRA_PAYOUT_OWNER, owner.storageId)",
+		"if (owner.storageId != inputData.getString(KEY_OWNER)) return Result.success()",
+	)
+	bittensorKeySequence(t, "reminder intent", activity,
+		"if (route != ROUTE_EARNINGS_KEY || BittensorKeyScreenRequests.prepareReminder( PayoutKeyOwner.active(app.deviceManager), intent?.getStringExtra(EXTRA_PAYOUT_OWNER), ) ) { app.widgetRoute.value = route }",
+	)
 	if !strings.Contains(activity, `const val ROUTE_EARNINGS_KEY = "earnings_key"`) {
 		t.Error("the app has no route for the Key screen")
 	}
