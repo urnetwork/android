@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d برنامهٔ شامل‌شده</item>
         <item quantity="other">%1$d برنامهٔ شامل‌شده</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">طرح رایگان شما %1$d دستگاه را به‌طور هم‌زمان متصل می‌کند. برای اتصال دستگاه‌های بیشتر به UR Pro ارتقا دهید، یا اتصال URnetwork را در دستگاه دیگری قطع کنید.</item>
+        <item quantity="other">طرح رایگان شما %1$d دستگاه را به‌طور هم‌زمان متصل می‌کند. برای اتصال دستگاه‌های بیشتر به UR Pro ارتقا دهید، یا اتصال URnetwork را در دستگاه دیگری قطع کنید.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">متصل به %1$d ارائه‌دهنده</item>
         <item quantity="other">متصل به %1$d ارائه‌دهنده</item>

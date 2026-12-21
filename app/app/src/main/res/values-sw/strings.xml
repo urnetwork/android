@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d programu imejumuishwa</item>
         <item quantity="other">%1$d programu zimejumuishwa</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Mpango wako wa bure huunganisha kifaa %1$d kwa wakati mmoja. Pandisha hadi UR Pro ili kuunganisha zaidi, au tenganisha URnetwork kwenye kifaa kingine.</item>
+        <item quantity="other">Mpango wako wa bure huunganisha vifaa %1$d kwa wakati mmoja. Pandisha hadi UR Pro ili kuunganisha zaidi, au tenganisha URnetwork kwenye kifaa kingine.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Imeunganishwa na mtoa huduma %1$d</item>
         <item quantity="other">Imeunganishwa na watoa huduma %1$d</item>

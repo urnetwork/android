@@ -1984,6 +1984,10 @@
         <item quantity="one">%1$d app included</item>
         <item quantity="other">%1$d apps included</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Your free plan connects %1$d device at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.</item>
+        <item quantity="other">Your free plan connects %1$d devices at once. Upgrade to UR Pro to connect more, or disconnect URnetwork on another device.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Connected to %1$d provider</item>
         <item quantity="other">Connected to %1$d providers</item>

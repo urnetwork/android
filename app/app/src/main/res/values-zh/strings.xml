@@ -1954,6 +1954,9 @@
     <plurals name="apps_included_count">
         <item quantity="other">已包含 %1$d 个应用</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="other">免费套餐可同时连接 %1$d 台设备。升级到 UR Pro 以连接更多设备，或在另一台设备上断开 URnetwork。</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="other">已连接到 %1$d 个提供商</item>
     </plurals>

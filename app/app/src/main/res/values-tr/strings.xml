@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d uygulama dahil edildi</item>
         <item quantity="other">%1$d uygulama dahil edildi</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Ücretsiz planınızla aynı anda %1$d cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</item>
+        <item quantity="other">Ücretsiz planınızla aynı anda %1$d cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">%1$d sağlayıcıya bağlı</item>
         <item quantity="other">%1$d sağlayıcıya bağlı</item>

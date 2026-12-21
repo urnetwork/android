@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d App eingeschlossen</item>
         <item quantity="other">%1$d Apps eingeschlossen</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Dein kostenloser Tarif verbindet %1$d Gerät gleichzeitig. Upgrade auf UR Pro, um mehr zu verbinden, oder trenne URnetwork auf einem anderen Gerät.</item>
+        <item quantity="other">Dein kostenloser Tarif verbindet %1$d Geräte gleichzeitig. Upgrade auf UR Pro, um mehr zu verbinden, oder trenne URnetwork auf einem anderen Gerät.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Mit %1$d Anbieter verbunden</item>
         <item quantity="other">Mit %1$d Anbietern verbunden</item>

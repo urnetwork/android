@@ -1957,6 +1957,10 @@
         <item quantity="one">%1$d συμπεριλαμβανόμενη εφαρμογή</item>
         <item quantity="other">%1$d συμπεριλαμβανόμενες εφαρμογές</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Το δωρεάν πρόγραμμά σας συνδέει %1$d συσκευή ταυτόχρονα. Αναβαθμίστε σε UR Pro για να συνδέσετε περισσότερες ή αποσυνδέστε το URnetwork σε άλλη συσκευή.</item>
+        <item quantity="other">Το δωρεάν πρόγραμμά σας συνδέει %1$d συσκευές ταυτόχρονα. Αναβαθμίστε σε UR Pro για να συνδέσετε περισσότερες ή αποσυνδέστε το URnetwork σε άλλη συσκευή.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Συνδεδεμένο με %1$d πάροχο</item>
         <item quantity="other">Συνδεδεμένο με %1$d παρόχους</item>

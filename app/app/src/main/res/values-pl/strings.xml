@@ -1963,6 +1963,12 @@
         <item quantity="many">%1$d uwzględnionych aplikacji</item>
         <item quantity="other">Uwzględnione aplikacje: %1$d</item>
     </plurals>
+    <plurals name="client_limit_upgrade_message_count">
+        <item quantity="one">Twój darmowy plan łączy jednocześnie %1$d urządzenie. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
+        <item quantity="few">Twój darmowy plan łączy jednocześnie %1$d urządzenia. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
+        <item quantity="many">Twój darmowy plan łączy jednocześnie %1$d urządzeń. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
+        <item quantity="other">Twój darmowy plan łączy jednocześnie %1$d urządzeń. Przejdź na UR Pro, aby połączyć więcej, albo rozłącz URnetwork na innym urządzeniu.</item>
+    </plurals>
     <plurals name="connected_provider_count">
         <item quantity="one">Połączono z %1$d dostawcą</item>
         <item quantity="few">Połączono z %1$d dostawcami</item>
