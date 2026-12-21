@@ -133,6 +133,8 @@ fun PlanPicker(
             PlanFinePrintLine(alternative.finePrint)
         } else {
             PlanTermsLine(presentation = presentation, selectedPlan = selectedPlan, freeTrialDays = freeTrialDays)
+            Spacer(modifier = Modifier.height(4.dp))
+            PlanLegalLine()
         }
     }
 }

@@ -278,6 +278,7 @@
     <string name="browse_locations">Parcourir les emplacements</string>
     <string name="build_right">Construire\nInternet de la\nbonne manière</string>
     <string name="build_right_description">Construisez Internet de la bonne manière avec URnetwork</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">En vous abonnant, vous acceptez les [Conditions d\'utilisation](https://ur.io/terms) et la [Politique de confidentialité](https://ur.io/privacy) d\'URnetwork</string>
     <string name="bypass_vpn">Contourner le VPN</string>
     <string name="camera_permission_needed">L’accès à l’appareil photo est nécessaire pour scanner un code.</string>
     <string name="cancel">Annule</string>
