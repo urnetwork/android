@@ -7,6 +7,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotModelSwitch
@@ -15,6 +23,7 @@ import com.bringyour.network.ui.bot.balance.ComputeCreditLimits
 import com.bringyour.network.ui.bot.balance.ComputeEnclaveCard
 import com.bringyour.network.ui.bot.balance.ComputeFigures
 import com.bringyour.network.ui.bot.balance.ComputeLaunchDisclosure
+import com.bringyour.network.ui.bot.balance.ComputeMachine
 import com.bringyour.network.ui.bot.balance.ComputePaidPeriod
 import com.bringyour.network.ui.bot.balance.ComputePaygoState
 import com.bringyour.network.ui.bot.balance.ComputePlan
@@ -78,7 +87,7 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
         override fun refresh() = Unit
     }
 
-    private fun capture(name: String, content: @Composable () -> Unit) {
+    private fun capture(name: String, beforeCapture: () -> Unit = {}, content: @Composable () -> Unit) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 Column(
@@ -89,6 +98,7 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
                 }
             }
         }
+        beforeCapture()
         compose.captureWindow("compute-tier-$name")
     }
 
@@ -121,7 +131,11 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
     }
 
     @Test
-    fun enclave() = capture("enclave") {
+    fun enclave() = capture("enclave", beforeCapture = {
+        compose.onNodeWithText("mail · Running").assertIsDisplayed()
+        compose.onNodeWithText("Reserved until", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Prices for your connected clouds are unavailable.").assertDoesNotExist()
+    }) {
         val card = ComputeEnclaveCard("a", "mail", "running", 2, "indexer", "cpu-1", "cathedral")
         val month = ComputeReserveRow("a", period.endMs, 4_320_000_000, renew = true, open = true)
         val balance = ComputeReservations(reserves = listOf(month))
@@ -130,8 +144,29 @@ class ComputeTierScreenshotTest : ScreenshotTest() {
     }
 
     @Test
-    fun task() = capture("task") {
-        ComputeTierSheet(ComputePlanUi(plans, prompt = ComputePrompt("task")), actions, direct)
+    fun task() = capture("task", beforeCapture = {
+        compose.onNodeWithText("Prices for your connected clouds are unavailable.").assertIsDisplayed()
+        val first = compose.onNodeWithText("cathedral · $0.006/h")
+        first.assertIsNotSelected()
+        compose.onNodeWithText("hippius · $0.008/h").assertIsNotSelected()
+        compose.onNodeWithText("AP · anonymous holder").assertExists()
+        compose.onNodeWithText("The seller says it’s in Finland").assertExists()
+        compose.onNodeWithText("$1.44 a month more than the cheapest").assertExists()
+        compose.onNodeWithText("Preview").assertDoesNotExist()
+        first.performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        first.assertIsSelected()
+        compose.onNodeWithText("Reserve this month · $4.32 for 30 days").assertExists()
+        compose.onNode(isToggleable()).assertIsOff()
+        compose.onNodeWithText("Preview").assertIsNotEnabled()
+    }) {
+        val prices = plans.prices.copy(
+            machines = listOf(
+                ComputeMachine("cpu-1", "cathedral", 6_000_000),
+                ComputeMachine("cpu-1", "hippius", 8_000_000, "AP", "Finland"),
+            ),
+        )
+        ComputeTierSheet(ComputePlanUi(plans.copy(prices = prices), prompt = ComputePrompt("task")), actions, direct)
     }
 
     @Test
