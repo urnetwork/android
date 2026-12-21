@@ -462,7 +462,10 @@ private fun ComputeEnclaveChoice(ui: ComputePlanUi, plans: ComputePlans, indexer
         }
     }
     if (indexer && shapes.isEmpty() && stopped.isEmpty()) {
-        Text(stringResource(R.string.compute_cloud_price_unavailable))
+        // A running indexer uses its existing terms. No new prices were requested.
+        if (ui.cards.none { it.indexer && it.running }) {
+            Text(stringResource(R.string.compute_cloud_price_unavailable))
+        }
         return
     }
     if (stopped.isNotEmpty()) {
