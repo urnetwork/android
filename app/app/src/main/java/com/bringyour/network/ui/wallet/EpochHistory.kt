@@ -32,6 +32,11 @@ import java.util.Locale
  * wallet is connected, and only for epochs the vault knows about (not retroactive).
  * An epoch the vault finalized without a payout for this coldkey (the SDK's
  * not-finalized) reads No payout published.
+ *
+ * The share always shows (the sdk's FormatEpochShare): a settlement v2 share under
+ * 0.01% reads "<0.01%", not nothing, since the server rounds it to 0 basis points
+ * beside its amount; a true zero reads "0%". A v2 epoch has no v1 claim, so its alpha
+ * is the epoch's own amount.
  */
 @Composable
 fun EpochHistory(
@@ -40,7 +45,7 @@ fun EpochHistory(
     showAlpha: Boolean,
     loaded: Boolean,
     formatAlpha: (Long) -> String,
-    formatShareBps: (Long) -> String,
+    formatEpochShare: (Long, Long) -> String,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -69,7 +74,7 @@ fun EpochHistory(
                 claim = claimsByEpoch[epoch.epoch],
                 showAlpha = showAlpha,
                 formatAlpha = formatAlpha,
-                formatShareBps = formatShareBps
+                formatEpochShare = formatEpochShare
             )
             if (i < epochs.size - 1) {
                 HorizontalDivider(color = FaintMark)
@@ -84,7 +89,7 @@ fun EpochRow(
     claim: EpochClaim?,
     showAlpha: Boolean,
     formatAlpha: (Long) -> String,
-    formatShareBps: (Long) -> String,
+    formatEpochShare: (Long, Long) -> String,
 ) {
     Row(
         modifier = Modifier
@@ -103,13 +108,12 @@ fun EpochRow(
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted
             )
-            if (0 < epoch.shareBps) {
-                Text(
-                    stringResource(id = R.string.epoch_share_of_block, formatShareBps(epoch.shareBps)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted
-                )
-            }
+            // never hidden: a paid share under 0.01% reads "<0.01%", a true zero "0%"
+            Text(
+                stringResource(id = R.string.epoch_share_of_block, formatEpochShare(epoch.shareBps, epoch.amountRao)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextMuted
+            )
         }
 
         Column(horizontalAlignment = Alignment.End) {
@@ -141,6 +145,12 @@ fun EpochRow(
                         color = color
                     )
                 }
+            } else if (showAlpha && 0 < epoch.amountRao) {
+                // a settlement v2 epoch's amount: no v1 claim, claimed through the ledger
+                Text(
+                    formatAlpha(epoch.amountRao),
+                    style = MaterialTheme.typography.bodyMedium
+                )
             }
         }
     }
@@ -172,7 +182,7 @@ private fun EpochHistoryPreview() {
             showAlpha = true,
             loaded = true,
             formatAlpha = { EarningsFormat.alpha(it) },
-            formatShareBps = { EarningsFormat.shareBps(it) },
+            formatEpochShare = { shareBps, amountRao -> EarningsFormat.epochShare(shareBps, amountRao) },
             modifier = Modifier.padding(16.dp)
         )
     }
