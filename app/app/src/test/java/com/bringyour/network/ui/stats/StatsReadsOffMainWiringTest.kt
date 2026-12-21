@@ -105,18 +105,23 @@ class StatsReadsOffMainWiringTest {
         assertEquals(2, count("readLive(", viewModel))
     }
 
-    /** The split rules are read off the main thread: at the creation, a device change, a report and an edit. */
+    /**
+     * The split rules and app rules are read off the main thread: the sdk's
+     * controllers' snapshots, at their open and at each report.
+     */
     @Test
     fun theSplitRulesAreReadOffTheMainThread() {
         val viewModel = normalized("BlockActionsViewModel.kt")
-        assertTrue(viewModel.contains("private val overridesSnapshot = ConflatedSnapshot( scope = viewModelScope, readContext = Dispatchers.Default, read = { readOverrides() }, publish = { publishOverrides(it) }, )"))
-        assertOnlyIn("deviceManager.blockActionOverrides", viewModel, body(viewModel, "private fun readOverrides("))
-        assertEquals(2, count("readOverrides()", viewModel))
-        val init = body(viewModel, "init ")
-        assertTrue(init, init.contains("overridesSnapshot.request()"))
-        assertTrue(body(viewModel, "private fun setupDevice(").contains("overridesSnapshot.request()"))
-        assertTrue(body(viewModel, "private fun editOverrides(").contains("overridesSnapshot.request()"))
-        assertTrue(body(viewModel, "private fun openLiveUpdates(").contains("device.addBlockActionOverridesChangeListener { overridesSnapshot.request() }"))
+        assertTrue(viewModel.contains("private val splitRulesSnapshot = ConflatedSnapshot( scope = viewModelScope, readContext = Dispatchers.Default, read = { readSplitRules() }, publish = { splitRules = it }, )"))
+        assertTrue(viewModel.contains("private val appSplitSnapshot = ConflatedSnapshot( scope = viewModelScope, readContext = Dispatchers.Default, read = { readAppSplit() }, publish = { appSplit = it }, )"))
+        assertOnlyIn("splitRulesVc?.snapshot", viewModel, body(viewModel, "private fun readSplitRules("))
+        assertOnlyIn("appSplitVc?.snapshot", viewModel, body(viewModel, "private fun readAppSplit("))
+        val open = body(viewModel, "private fun openSplitRules(")
+        assertTrue(open, open.contains("splitRulesSnapshot.request()"))
+        assertTrue(open, open.contains("appSplitSnapshot.request()"))
+        // each report asks for a reading, and nothing else reads them
+        assertTrue(open, open.contains("override fun splitRulesChanged(snapshot: SplitRulesSnapshot?) { splitRulesSnapshot.request() }"))
+        assertTrue(open, open.contains("override fun appSplitChanged(snapshot: AppSplitSnapshot?) { appSplitSnapshot.request() }"))
     }
 
     /** The dns lookups are read off the main thread, at the open, a burst and a scroll to or from the top. */

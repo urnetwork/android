@@ -118,7 +118,6 @@ class VpnStartQueueTest {
             ipv6PrefixLength = 64,
             routes = ROUTES,
             packageName = OWNER,
-            defaultExcludedPackageNames = emptyList(),
         )
         events += "configure on ${thread()}"
         return builder

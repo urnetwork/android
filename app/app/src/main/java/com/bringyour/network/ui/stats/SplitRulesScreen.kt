@@ -36,6 +36,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -71,8 +72,8 @@ import com.bringyour.network.ui.components.InfoIconWithOverlay
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
-import com.bringyour.network.utils.SplitRuleHostError
-import com.bringyour.network.utils.SplitRuleHostInput
+import com.bringyour.network.utils.listToSdkStringList
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
@@ -96,39 +97,45 @@ internal data class RuleEditorTarget(
     val candidates: List<String>,
     val selected: Set<String>,
     val ruleId: String?,
-    // a new rule from the "Route locally" offer: its rule is the sdk's
-    val routeLocally: Boolean = false,
+    // the rule's mode, the sdk's SplitMode: a new rule bypasses the tunnel
+    val mode: String = Sdk.SplitModeBypass,
+    // the activity row the editor opened from, for its quick actions
+    val actionId: String? = null,
 )
 
 /**
- * The editor for "Route locally" on a safety-ruled action: a new local rule
- * with all of the action's host values selected, and the action's "*.<base>"
- * wildcard choices offered unselected after them. Null when the action does
- * not offer it (see [BlockActionUi.offersRouteLocal])
+ * The editor for "Route locally" on a safety-ruled action: a new bypass rule
+ * (the sdk's bypass carries the allow, so the safety drop the kill switch
+ * blocked leaves from this device's address) with all of the action's values
+ * selected, and its "*.<base>" choices offered unselected after them. Null when
+ * the action does not offer it (see [BlockActionUi.offersRouteLocal])
  */
 internal fun routeLocalEditorTarget(
     action: BlockActionUi,
-    wildcardChoices: List<String> = emptyList(),
+    choices: SplitEditorChoicesUi?,
 ): RuleEditorTarget? =
     if (action.offersRouteLocal) {
+        val hosts = choices?.hosts ?: action.hostValues
         RuleEditorTarget(
-            candidates = (action.hostValues + wildcardChoices).distinct(),
-            selected = action.hostValues.toSet(),
+            candidates = (hosts + (choices?.wildcardChoices ?: emptyList())).distinct(),
+            selected = hosts.toSet(),
             ruleId = null,
-            routeLocally = true,
+            mode = Sdk.SplitModeBypass,
+            actionId = action.id,
         )
     } else {
         null
     }
 
 /**
- * Live routing decisions with the split rules pinned on top.
+ * Live routing decisions with the split rules pinned on top, drawn from the
+ * sdk's split rules controller (SplitRulesViewController).
  *
- * Tapping a block action opens the rule editor to add the action's
- * host values as a local exception. Tapping an action whose decision
- * came from a rule edits that rule. While the list is scrolled away
- * from the top it holds its position; new items collect behind a
- * "new" chip.
+ * Tapping a block action opens the rule editor with the action's quick
+ * actions (block or allow, bypass or tunnel) and its values for a new rule
+ * of any mode. Tapping an action whose decision came from a rule edits that
+ * rule. While the list is scrolled away from the top it holds its position;
+ * new items collect behind a "new" chip.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,7 +151,8 @@ fun SplitRulesScreen(
     val editorSheetState = rememberFoldSafeSheetState()
 
     val actions = blockActionsViewModel.blockActions
-    val rules = blockActionsViewModel.splitRules
+    val splitRules = blockActionsViewModel.splitRules
+    val rules = splitRules.rules
 
     // "at the top" tracks the user's intent, not the raw first-visible index: a
     // prepend bumps firstVisibleItemIndex to 1 (Compose anchors to the old first
@@ -190,26 +198,28 @@ fun SplitRulesScreen(
     }
 
     val openEditor = { action: BlockActionUi ->
-        // the action's exact values, then "*.<base>" for each of its sites as
-        // an explicit, unselected choice: a rule holds exactly what is picked
-        val actionCandidates = (action.hostValues + blockActionsViewModel.wildcardChoices(action.hostValues)).distinct()
-        val rule = blockActionsViewModel.splitRule(action.overrideId)
+        // the action's values, then "*.<base>" for each of its sites as an
+        // explicit choice, and the values selected as it opens, the sdk's
+        // (EditorChoicesFor): a rule holds exactly what is picked
+        val choices = blockActionsViewModel.editorChoicesFor(action.id)
+        val actionHosts = choices?.hosts ?: action.hostValues
+        val actionCandidates = (actionHosts + (choices?.wildcardChoices ?: emptyList())).distinct()
+        val rule = rules.firstOrNull { it.id == action.overrideId }
         editorTarget = if (rule != null) {
             // edit the rule that decided this action
-            val candidates = (rule.hosts + actionCandidates).distinct()
             RuleEditorTarget(
-                candidates = candidates,
+                candidates = (rule.hosts + actionCandidates).distinct(),
                 selected = rule.hosts.toSet(),
                 ruleId = rule.id,
+                mode = rule.mode,
+                actionId = action.id,
             )
         } else {
-            // create a rule from the action's host values, all initially unselected:
-            // the common case is picking one or a few server names, so pre-selecting
-            // everything just makes the user uncheck the rest
             RuleEditorTarget(
                 candidates = actionCandidates,
-                selected = emptySet(),
+                selected = (choices?.selected ?: emptyList()).toSet(),
                 ruleId = null,
+                actionId = action.id,
             )
         }
     }
@@ -255,6 +265,28 @@ fun SplitRulesScreen(
                 }
 
                 /**
+                 * Presets: the published ranges of a calling service, as one
+                 * bypass rule
+                 */
+                val presets = splitRules.presets.filter { !it.applied }
+                if (presets.isNotEmpty() && splitRules.canCreateRule) {
+                    item(key = "presets-header") {
+                        SectionHeader(stringResource(id = R.string.split_rules_start_from_preset))
+                    }
+                    itemsIndexed(
+                        presets,
+                        key = { index, preset ->
+                            indexedLazyListKey("split-preset", index, preset.presetId)
+                        }
+                    ) { _, preset ->
+                        PresetRow(
+                            preset = preset,
+                            onClick = { blockActionsViewModel.applyPreset(preset.presetId) }
+                        )
+                    }
+                }
+
+                /**
                  * Pinned split rules
                  */
                 item(key = "rules-header") {
@@ -263,7 +295,7 @@ fun SplitRulesScreen(
 
                 item(key = "add-rule-action") {
                     AddRuleRow(
-                        enabled = blockActionsViewModel.canCreateRule,
+                        enabled = splitRules.canCreateRule,
                         onClick = {
                             editorTarget = RuleEditorTarget(
                                 candidates = emptyList(),
@@ -300,6 +332,7 @@ fun SplitRulesScreen(
                                         candidates = rule.hosts,
                                         selected = rule.hosts.toSet(),
                                         ruleId = rule.id,
+                                        mode = rule.mode,
                                     )
                                 }
                             )
@@ -355,7 +388,7 @@ fun SplitRulesScreen(
                             onRouteLocal = {
                                 routeLocalEditorTarget(
                                     action,
-                                    blockActionsViewModel.wildcardChoices(action.hostValues),
+                                    blockActionsViewModel.editorChoicesFor(action.id),
                                 )?.let { editorTarget = it }
                             },
                         )
@@ -405,14 +438,24 @@ fun SplitRulesScreen(
             sheetState = editorSheetState,
             containerColor = SheetBackground
         ) {
+            // read once as the editor opens, from the rules in force then
+            val quickActions = remember(target) {
+                target.actionId?.let { blockActionsViewModel.quickActionsFor(it) }
+            }
             SplitRuleEditor(
                 target = target,
-                onCreate = { hosts ->
-                    blockActionsViewModel.createLocalRule(hosts, routeLocally = target.routeLocally)
+                editorModes = splitRules.editorModes,
+                quickActions = quickActions,
+                onQuickAction = { kind ->
+                    target.actionId?.let { blockActionsViewModel.runQuickAction(it, kind) }
                     editorTarget = null
                 },
-                onUpdate = { ruleId, hosts ->
-                    blockActionsViewModel.updateRule(ruleId, hosts)
+                onCreate = { hosts, mode ->
+                    blockActionsViewModel.createHostRule(hosts, mode)
+                    editorTarget = null
+                },
+                onUpdate = { ruleId, hosts, mode ->
+                    blockActionsViewModel.updateHostRule(ruleId, hosts, mode)
                     editorTarget = null
                 },
                 onRemove = { ruleId ->
@@ -436,7 +479,8 @@ private fun SectionHeader(text: String) {
 
 /**
  * Informational card, styled like the app-split summary card, explaining that
- * exclusions apply to the whole co-associated network cluster.
+ * a block applies to the whole co-associated network cluster, and every other
+ * rule only to the values it names.
  */
 @Composable
 private fun SplitRulesInfoCard() {
@@ -451,16 +495,17 @@ private fun SplitRulesInfoCard() {
             .padding(16.dp)
     ) {
         Text(
-            stringResource(id = R.string.split_rules_info_note),
+            stringResource(id = R.string.split_rules_info_note_block_cluster),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )
     }
 }
 
-// A split rule (override) row: all of the rule's values as green chips, each
-// exactly as it matches -- an exact host as itself, "*." only for a wildcard the
-// user typed -- with the Local state chip trailing.
+// A split rule row: its preset's name for a preset's rule, all of the rule's
+// values as green chips, each exactly as it matches -- an exact host as
+// itself, "*." only for a wildcard the user typed -- and its mode's state chip
+// trailing.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SplitRuleRow(
@@ -476,28 +521,90 @@ private fun SplitRuleRow(
         verticalAlignment = Alignment.Top
     ) {
 
-        FlowRow(
-            modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            for (name in rule.hostBaseNames) {
-                RuleChip(text = name, matched = true)
+        Column(modifier = Modifier.weight(1f)) {
+            splitPresetName(rule.presetId)?.let { name ->
+                Text(
+                    stringResource(id = name),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextPrimary
+                )
+                Spacer(modifier = Modifier.height(4.dp))
             }
-            for (ip in rule.ipValues) {
-                RuleChip(text = ip, matched = true)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (host in rule.hosts) {
+                    RuleChip(text = host, matched = true)
+                }
             }
         }
 
         Spacer(modifier = Modifier.width(8.dp))
 
         StateChip(
-            text = stringResource(id = R.string.local),
-            color = Green,
+            text = stringResource(id = splitModeChipText(rule.mode)),
+            color = splitModeChipColor(rule.mode),
             highlighted = true
         )
 
     }
+}
+
+/** A preset row: its name and its values, tapped to add its bypass rule. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PresetRow(
+    preset: SplitPresetUi,
+    onClick: () -> Unit,
+) {
+    val name = splitPresetName(preset.presetId) ?: return
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Add,
+            contentDescription = null,
+            tint = Green,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            stringResource(id = name),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextPrimary
+        )
+    }
+}
+
+/** The app's own name for a preset (the sdk's SplitPreset), or null. */
+private fun splitPresetName(presetId: String): Int? = when (presetId) {
+    Sdk.SplitPresetMicrosoftTeams -> R.string.split_rule_preset_microsoft_teams_calls
+    Sdk.SplitPresetGoogleMeet -> R.string.split_rule_preset_google_meet_calls
+    else -> null
+}
+
+/**
+ * A rule's state chip for its mode (the sdk's SplitMode), in the activity
+ * rows' words: a bypass is Local, a tunnel rule Remote
+ */
+private fun splitModeChipText(mode: String): Int = when (mode) {
+    Sdk.SplitModeTunnel -> R.string.remote
+    Sdk.SplitModePin -> R.string.pinned
+    Sdk.SplitModeBlock -> R.string.blocked
+    Sdk.SplitModeAllow -> R.string.allowed
+    else -> R.string.local
+}
+
+private fun splitModeChipColor(mode: String): Color = when (mode) {
+    Sdk.SplitModeBypass -> Green
+    Sdk.SplitModeBlock -> Red
+    Sdk.SplitModeTunnel, Sdk.SplitModePin -> BlueMedium
+    else -> TextMuted
 }
 
 // A block-action row. Chips, in order: the exact hosts/ips an override matched
@@ -714,21 +821,54 @@ fun StateChip(
     )
 }
 
+/** A typed value's check, the sdk's (ValidateSplitRuleHost). */
+private data class SplitHostCheckUi(
+    val normalized: String?,
+    // the sdk's SplitHostError value, "" for none
+    val error: String,
+    val coveredBy: String,
+    val note: String?,
+) {
+    val isAccepted: Boolean
+        get() = normalized != null && error.isEmpty()
+}
+
+private fun checkSplitHost(raw: String, existing: List<String>): SplitHostCheckUi {
+    val validation = Sdk.validateSplitRuleHost(raw, listToSdkStringList(existing))
+    return SplitHostCheckUi(
+        normalized = validation?.normalized?.takeIf { validation.accepted && it.isNotEmpty() },
+        error = validation?.error ?: "",
+        coveredBy = validation?.coveredBy ?: "",
+        note = validation?.note?.takeIf { it.isNotEmpty() },
+    )
+}
+
 /**
- * Create or edit a split rule: select the host values to route locally
+ * Create or edit a split rule: its mode (the sdk's editor modes, and an
+ * existing rule's own mode), and the host values it holds. Opened from an
+ * activity row, the row's quick actions come first.
  */
 @Composable
 private fun SplitRuleEditor(
     target: RuleEditorTarget,
-    onCreate: (List<String>) -> Unit,
-    onUpdate: (String, List<String>) -> Unit,
+    editorModes: List<String>,
+    quickActions: SplitQuickActionsUi?,
+    onQuickAction: (String) -> Unit,
+    onCreate: (List<String>, String) -> Unit,
+    onUpdate: (String, List<String>, String) -> Unit,
     onRemove: (String) -> Unit,
 ) {
 
     var selected by remember { mutableStateOf(target.selected) }
     var addedHosts by remember { mutableStateOf<List<String>>(emptyList()) }
     var newHost by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
+    var mode by remember { mutableStateOf(target.mode) }
     val isEditing = target.ruleId != null
+    // an existing rule keeps its own mode on offer (an allow rule, made from a
+    // blocked connection, is not an editor mode)
+    val modes = remember(editorModes, target.mode) {
+        if (isEditing && target.mode !in editorModes) editorModes + target.mode else editorModes
+    }
 
     val editableCandidates = remember(addedHosts, target.candidates) {
         addedHosts + target.candidates
@@ -738,7 +878,7 @@ private fun SplitRuleEditor(
     // unselected candidate, such as an offered "*.<base>" choice, neither
     // covers a typed host nor makes it a duplicate
     val validation = remember(newHost.text, editableCandidates, selected) {
-        SplitRuleHostInput.validate(newHost.text, existing = editableCandidates.filter { it in selected })
+        checkSplitHost(newHost.text, editableCandidates.filter { it in selected })
     }
 
     // a value already listed is selected where it is
@@ -765,13 +905,38 @@ private fun SplitRuleEditor(
             color = TextPrimary
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        if (quickActions != null && !isEditing) {
+            Spacer(modifier = Modifier.height(8.dp))
+            QuickActionsRow(quickActions = quickActions, onQuickAction = onQuickAction)
+        }
 
-        Text(
-            stringResource(id = R.string.split_rule_description),
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextMuted
-        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        for (option in modes) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { mode = option },
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = mode == option,
+                    onClick = { mode = option }
+                )
+                Column {
+                    Text(
+                        stringResource(id = splitModeTitle(option)),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = TextPrimary
+                    )
+                    Text(
+                        stringResource(id = splitModeDescription(option)),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
+            }
+        }
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -808,9 +973,10 @@ private fun SplitRuleEditor(
             )
         }
 
-        if (validation.error != null) {
+        val errorMessage = splitRuleHostErrorMessage(validation.error, validation.coveredBy)
+        if (errorMessage != null) {
             Text(
-                splitRuleHostErrorMessage(validation.error),
+                errorMessage,
                 style = MaterialTheme.typography.bodySmall,
                 color = Red,
                 modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
@@ -871,12 +1037,12 @@ private fun SplitRuleEditor(
                 val hosts = listOfNotNull(validation.normalized) +
                     editableCandidates.filter { selected.contains(it) }
                 if (isEditing) {
-                    onUpdate(target.ruleId!!, hosts)
+                    onUpdate(target.ruleId!!, hosts, mode)
                 } else {
-                    onCreate(hosts)
+                    onCreate(hosts, mode)
                 }
             },
-            enabled = isEditing || selected.isNotEmpty() || validation.isAccepted
+            enabled = mode in modes && (isEditing || selected.isNotEmpty() || validation.isAccepted)
         ) { buttonTextStyle ->
             Text(
                 stringResource(id = if (isEditing) R.string.update else R.string.create),
@@ -902,6 +1068,69 @@ private fun SplitRuleEditor(
         Spacer(modifier = Modifier.height(16.dp))
 
     }
+}
+
+/**
+ * An activity row's quick actions (the sdk's QuickActionsFor): block or
+ * allow, and bypass or tunnel. Each label names what a press leaves behind;
+ * a filled button removes the rule in force.
+ */
+@Composable
+private fun QuickActionsRow(
+    quickActions: SplitQuickActionsUi,
+    onQuickAction: (String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        for ((kind, quickAction) in listOf(
+            Sdk.SplitQuickKindBlock to quickActions.block,
+            Sdk.SplitQuickKindRoute to quickActions.route,
+        )) {
+            URButton(
+                onClick = { onQuickAction(kind) },
+                style = if (quickAction.active) ButtonStyle.PRIMARY else ButtonStyle.OUTLINE,
+                enabled = quickAction.enabled,
+                modifier = Modifier.weight(1f),
+            ) { buttonTextStyle ->
+                Text(
+                    stringResource(id = splitQuickLabel(quickAction.label)),
+                    style = buttonTextStyle,
+                    maxLines = 2,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * A quick action's words for its label (the sdk's SplitQuickLabel): what a
+ * press leaves behind, so removing a block reads as allowing the host
+ */
+private fun splitQuickLabel(label: String): Int = when (label) {
+    Sdk.SplitQuickLabelBlock, Sdk.SplitQuickLabelRemoveAllow -> R.string.adv_block_host
+    Sdk.SplitQuickLabelAllow, Sdk.SplitQuickLabelRemoveBlock -> R.string.adv_allow_host
+    Sdk.SplitQuickLabelTunnel, Sdk.SplitQuickLabelRemoveBypass -> R.string.adv_always_tunnel
+    else -> R.string.adv_bypass_tunnel
+}
+
+/** The rule editor's title for a mode (the sdk's SplitMode). */
+private fun splitModeTitle(mode: String): Int = when (mode) {
+    Sdk.SplitModeTunnel -> R.string.include_app
+    Sdk.SplitModePin -> R.string.split_rule_mode_pinned_title
+    Sdk.SplitModeBlock -> R.string.split_rule_mode_block_title
+    Sdk.SplitModeAllow -> R.string.allowed
+    else -> R.string.add_local_split_rule
+}
+
+/** The rule editor's description of a mode. */
+private fun splitModeDescription(mode: String): Int = when (mode) {
+    Sdk.SplitModeTunnel -> R.string.split_rule_mode_included_description
+    Sdk.SplitModePin -> R.string.split_rule_mode_pinned_description
+    Sdk.SplitModeBlock -> R.string.split_rule_mode_block_description
+    Sdk.SplitModeAllow -> R.string.split_rule_mode_allow_description
+    else -> R.string.split_rule_mode_excluded_description
 }
 
 @Composable
@@ -931,14 +1160,16 @@ private fun AddRuleRow(
     }
 }
 
+/** The words for a typed value's refusal (the sdk's SplitHostError), or null. */
 @Composable
-private fun splitRuleHostErrorMessage(error: SplitRuleHostError): String {
+private fun splitRuleHostErrorMessage(error: String, coveredBy: String): String? {
     return when (error) {
-        SplitRuleHostError.NotAscii -> stringResource(R.string.split_rule_error_not_ascii)
-        SplitRuleHostError.BadName -> stringResource(R.string.split_rule_error_bad_name)
-        SplitRuleHostError.BadWildcard -> stringResource(R.string.split_rule_error_bad_wildcard)
-        SplitRuleHostError.BadRange -> stringResource(R.string.split_rule_error_bad_range)
-        SplitRuleHostError.Duplicate -> stringResource(R.string.split_rule_error_duplicate)
-        is SplitRuleHostError.Covered -> stringResource(R.string.split_rule_error_covered, error.by)
+        Sdk.SplitHostErrorNotAscii -> stringResource(R.string.split_rule_error_not_ascii)
+        Sdk.SplitHostErrorBadName -> stringResource(R.string.split_rule_error_bad_name)
+        Sdk.SplitHostErrorBadWildcard -> stringResource(R.string.split_rule_error_bad_wildcard)
+        Sdk.SplitHostErrorBadRange -> stringResource(R.string.split_rule_error_bad_range)
+        Sdk.SplitHostErrorDuplicate -> stringResource(R.string.split_rule_error_duplicate)
+        Sdk.SplitHostErrorCovered -> stringResource(R.string.split_rule_error_covered, coveredBy)
+        else -> null
     }
 }

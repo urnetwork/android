@@ -108,7 +108,6 @@ internal fun configureVpnTunnel(
     ipv6PrefixLength: Int,
     routes: VpnTunnelRouteLists,
     packageName: String,
-    defaultExcludedPackageNames: List<String>,
 ) {
     builder.setSession("URnetwork")
     // Matches connect's provider packetizer and keeps one encrypted tunnel
@@ -142,9 +141,10 @@ internal fun configureVpnTunnel(
         }
         VpnPacketFlowMode.DENYLIST -> {
             // denylist mode: everything not the tunnel owner uses the tunnel,
-            // except the default excluded apps and per-app exclusions
+            // except the plan's bypass apps (the user's, and the defaults the
+            // sdk added as rules)
             builder.addDisallowedApplication(packageName)
-            for (excludedPackageName in defaultExcludedPackageNames + configuration.excludedAppIds) {
+            for (excludedPackageName in configuration.excludedAppIds) {
                 try {
                     builder.addDisallowedApplication(excludedPackageName)
                 } catch (_: android.content.pm.PackageManager.NameNotFoundException) {

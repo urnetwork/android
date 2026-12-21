@@ -3,7 +3,6 @@ package com.bringyour.network
 import android.util.Log
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
-import com.bringyour.sdk.BlockActionOverrideList
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.DnsResolverSettings
 import com.bringyour.sdk.LocalState
@@ -11,7 +10,6 @@ import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
-import java.util.concurrent.Executors
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -166,9 +164,6 @@ class DeviceManager @Inject constructor(
     }
 
     private val deviceLock = Any()
-
-    // runs the settings edits that commit to storage, one at a time
-    private val settingsEdits = Executors.newSingleThreadExecutor { Thread(it, "settings-edit") }
 
     // set by the application; fired when the sdk detects the stored auth is
     // no longer valid on the server (e.g. the client was removed) and has
@@ -373,76 +368,6 @@ class DeviceManager @Inject constructor(
         }
 
     /**
-     * The effective overrides: the live device's when there is a device (an
-     * empty list is an answer, not a reason to fall back), else the persisted
-     * list (signed out, or before the device is created)
-     */
-    val blockActionOverrides: BlockActionOverrideList?
-        get() {
-            val liveDevice = device
-            return SplitRulePersistencePolicy.resolveEffective(
-                livePresent = liveDevice != null,
-                live = liveDevice?.blockActionOverrides,
-                stored = asyncLocalState?.localState?.blockActionOverrides,
-            )
-        }
-
-    /**
-     * Applies an overrides edit to exactly one place. A live device persists
-     * its own overrides on the serial local state queue, so a second,
-     * synchronous write from here races that queue: a read-modify-write over
-     * a file the queue has not flushed yet duplicates or resurrects rules.
-     * Without a device the persisted list is edited directly. Holding
-     * [deviceLock] serializes an edit with [buildDevice] handing the persisted
-     * list to a new device, so an edit made while connecting is not lost.
-     *
-     * The device and the local state both commit the edit to storage before
-     * they answer: never on the main thread
-     * ([editBlockActionOverridesInBackground]).
-     *
-     * @return false when there was nowhere to apply the edit
-     */
-    private fun editBlockActionOverrides(
-        live: (DeviceLocal) -> Unit,
-        persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
-    ): Boolean {
-        synchronized(deviceLock) {
-            val writableDevice = writableDeviceLocked()
-            val plan = SplitRulePersistencePolicy.planWrite(isDeviceConnected = writableDevice != null)
-            when {
-                plan.applyLive -> {
-                    val liveDevice = writableDevice ?: return false
-                    live(liveDevice)
-                    return true
-                }
-                else -> {
-                    val localState = asyncLocalState?.localState ?: return false
-                    val next = persisted(localState.blockActionOverrides) ?: return true
-                    return runCatching { localState.blockActionOverrides = next }.isSuccess
-                }
-            }
-        }
-    }
-
-    /**
-     * Applies an overrides edit off the main thread, one at a time in the order
-     * asked for, then runs [done], on the thread the edit ran on. An edit asked
-     * for is applied whatever becomes of the screen it was made on. Play
-     * Android vitals, 60 days to 12-02: the tap that added an app rule waited
-     * for the storage.
-     */
-    fun editBlockActionOverridesInBackground(
-        live: (DeviceLocal) -> Unit,
-        persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
-        done: () -> Unit,
-    ) {
-        settingsEdits.execute {
-            editBlockActionOverrides(live, persisted)
-            done()
-        }
-    }
-
-    /**
      * The effective dns resolver settings: the live device's, else the
      * persisted settings. The device reports none while its dns upgrade mux is
      * disabled, and then the persisted settings show through
@@ -458,8 +383,9 @@ class DeviceManager @Inject constructor(
         }
 
     /**
-     * Applies dns resolver settings to exactly one place; see
-     * [editBlockActionOverrides]. The device persists the settings only when
+     * Applies dns resolver settings to exactly one place: the live device, or
+     * without one the persisted settings, under [deviceLock] so a device being
+     * built reads them ([buildDevice]). The device persists the settings only when
      * it accepts them, and with its dns upgrade mux disabled it accepts none,
      * so in that case they are persisted here for the next device.
      *
@@ -631,6 +557,17 @@ class DeviceManager @Inject constructor(
         val instanceId = localState.instanceId ?: run {
             return failed(DeviceInitFailure.MISSING_INSTANCE_ID)
         }
+        // The split tunnel rules in the sdk's one model before the device reads
+        // them (LocalState.MigrateSplitTunnelRules): the apps Android bypassed
+        // with no rule become default bypass rules, once, which the app rules
+        // screen shows and the user can change; stored rules are never
+        // rewritten. Idempotent. A failed migration leaves the rules as
+        // stored, and the next start tries again.
+        try {
+            localState.migrateSplitTunnelRules(androidSplitTunnelCapabilities(android.os.Build.VERSION.SDK_INT), null)
+        } catch (e: Exception) {
+            Log.w(TAG, "split tunnel rules migration failed", e)
+        }
         val routeLocal = localState.routeLocal
         val connectLocation = localState.connectLocation
         val defaultLocation = localState.defaultLocation // when user selects location, disconnects, restarts app, we want to persist the location
@@ -770,8 +707,8 @@ class DeviceManager @Inject constructor(
                             newDevice.performanceProfile = performanceProfile
                             newDevice.blockerEnabled = localState.blockerEnabled
                             // read under the lock, not with the other snapshots above:
-                            // an edit made without a device (editBlockActionOverrides,
-                            // applyDnsResolverSettings) can land while the device is
+                            // an edit made without a device (applyDnsResolverSettings)
+                            // can land while the device is
                             // being created, and a stale snapshot applied here would
                             // be persisted by the device over that edit. Re-applying
                             // through the setters also dedupes by override id and

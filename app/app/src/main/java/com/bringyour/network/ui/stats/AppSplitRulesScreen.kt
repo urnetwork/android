@@ -34,8 +34,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -52,6 +54,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.SwipeToRevealRow
@@ -67,20 +72,24 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 
 private data class AppRuleEditorTarget(
     val packageName: String,
     val label: String,
-    // null when creating
-    val ruleId: String?,
-    val mode: AppRuleMode,
+    // the app's mode, the sdk's SplitMode; "" for no rule
+    val mode: String,
+    // the modes the sdk offers for the row, besides no rule
+    val modes: List<String>,
 )
 
 /**
- * App split rules: all installed apps, with the overridden apps pinned
- * on top showing their included or local state. Tapping an app opens
- * a dialog to exclude it from the vpn or force it through the vpn.
- * Inclusions take precedence over exclusions.
+ * App split rules, drawn from the sdk's app rules controller
+ * (AppSplitViewController): the apps with a rule on top, with their mode, a
+ * "Default" tag on a built-in default and muted while their rule has no
+ * effect, then the other installed apps. Tapping an app opens a dialog with
+ * the modes the sdk offers for it. Inclusions take precedence over
+ * exclusions.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -95,42 +104,47 @@ fun AppSplitRulesScreen(
     val keyboardController = LocalSoftwareKeyboardController.current
     val context = LocalContext.current
 
-    val appRules = blockActionsViewModel.appRules
+    val appSplit = blockActionsViewModel.appSplit
     val appsByPackage = remember(installedAppsViewModel.installedApps) {
         installedAppsViewModel.installedApps.associateBy { it.packageName }
     }
-    val ruledPackages = remember(appRules) {
-        appRules.map { it.appId }.toSet()
-    }
-    val unruledApps = remember(installedAppsViewModel.installedApps, ruledPackages) {
-        installedAppsViewModel.installedApps.filter { it.packageName !in ruledPackages }
+    // the controller lists the installed apps the screen lists
+    LaunchedEffect(installedAppsViewModel.installedApps) {
+        if (!installedAppsViewModel.isLoading) {
+            blockActionsViewModel.setInstalledApps(
+                installedAppsViewModel.installedApps.map { it.packageName to it.label }
+            )
+        }
     }
 
     val queryText = searchQuery.text
-    val appLabels = remember(appsByPackage) {
-        appsByPackage.mapValues { it.value.label }
+    val shownRows = remember(appSplit.rows) {
+        appSplit.rows.filter { it.shown }
     }
-    val filteredAppRules = remember(appRules, appLabels, queryText) {
-        AppSplitFilter.filterRules(
-            rules = appRules,
-            labelsByPackage = appLabels,
-            query = queryText,
-            appIdSelector = { it.appId },
-        )
-    }
-    val filteredUnruledApps = remember(unruledApps, queryText) {
+    val filteredRows = remember(shownRows, queryText) {
         AppSplitFilter.filterApps(
-            apps = unruledApps,
+            apps = shownRows,
             query = queryText,
-            labelSelector = { it.label },
-            packageSelector = { it.packageName },
+            labelSelector = { it.name },
+            packageSelector = { it.appId },
         )
     }
+    val filteredAppRules = remember(filteredRows) { filteredRows.filter { it.ruled } }
+    val filteredUnruledApps = remember(filteredRows) { filteredRows.filter { !it.ruled } }
 
     // inclusions take precedence: when any app is included the tunnel runs in
-    // allowlist mode and the exclude rules have no distinct effect
-    val includeMode = blockActionsViewModel.isIncludeMode
-    val excludeMode = blockActionsViewModel.isExcludeMode
+    // allowlist mode and the bypass rules have no effect. A bypass is drawn as
+    // active only for an app the screen shows (a built-in default for an app
+    // that is not installed is not)
+    val includeMode = appSplit.includeNotice
+    val excludeMode = !includeMode && blockActionsViewModel.tunnelExcludedAppIds.isNotEmpty()
+    // Android's "Block connections without VPN" blocks every app outside the
+    // tunnel, the ones the rules put there included (MainService.systemLockdownNow)
+    val systemLockdown by produceState(false) {
+        value = withContext(Dispatchers.IO) {
+            (context.applicationContext as? MainApplication)?.service?.get()?.systemLockdownNow() == true
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -190,6 +204,7 @@ fun AppSplitRulesScreen(
                             AppSplitSummary(
                                 includeMode = includeMode,
                                 excludeMode = excludeMode,
+                                systemLockdown = systemLockdown && (includeMode || excludeMode),
                             )
                         }
 
@@ -232,51 +247,45 @@ fun AppSplitRulesScreen(
                                     indexedLazyListKey(
                                         "app-rule",
                                         index,
-                                        "${rule.id}:${rule.appId}"
+                                        rule.appId
                                     )
                                 }
                             ) { _, rule ->
                                 val app = appsByPackage[rule.appId]
-                                // an exclude rule has no effect while include
-                                // mode is active, so render it muted
-                                val ruleActive = blockActionsViewModel.isRuleActive(rule.mode)
                                 SwipeToRevealRow(
-                                    onAction = { blockActionsViewModel.removeAppRule(rule.id) }
+                                    onAction = { blockActionsViewModel.setAppMode(rule.appId, Sdk.SplitModeDefault) }
                                 ) {
                                     AppRow(
-                                        label = app?.label ?: rule.appId,
+                                        label = app?.label ?: rule.name,
                                         packageName = rule.appId,
                                         icon = app?.icon,
                                         trailing = {
+                                            if (rule.builtInDefault) {
+                                                // a built-in default, which the user can change
+                                                StateChip(
+                                                    text = stringResource(id = R.string.default_option),
+                                                    color = TextMuted,
+                                                    highlighted = false
+                                                )
+                                                Spacer(modifier = Modifier.width(6.dp))
+                                            }
+                                            // a bypassing app routes locally: the same Local
+                                            // language as the split rules screen. A pinned app
+                                            // is in the tunnel like any other, held to one exit.
+                                            // Muted while its rule has no effect (the sdk's
+                                            // SplitAppRow.Active)
                                             StateChip(
-                                                // an excluded app routes locally: same Local language
-                                                // as the split rules screen. a pinned app is in the
-                                                // tunnel like any other, just held to one exit
-                                                text = stringResource(
-                                                    id = when (rule.mode) {
-                                                        AppRuleMode.INCLUDED -> R.string.included
-                                                        AppRuleMode.EXCLUDED -> R.string.local
-                                                        AppRuleMode.PINNED -> R.string.pinned
-                                                    }
-                                                ),
-                                                color = if (ruleActive) {
-                                                    when (rule.mode) {
-                                                        AppRuleMode.INCLUDED -> BlueMedium
-                                                        AppRuleMode.EXCLUDED -> Green
-                                                        AppRuleMode.PINNED -> BlueMedium
-                                                    }
-                                                } else {
-                                                    TextMuted
-                                                },
-                                                highlighted = ruleActive
+                                                text = stringResource(id = appModeChipText(rule.mode)),
+                                                color = if (rule.active) appModeChipColor(rule.mode) else TextMuted,
+                                                highlighted = rule.active
                                             )
                                         },
                                         onClick = {
                                             editorTarget = AppRuleEditorTarget(
                                                 packageName = rule.appId,
-                                                label = app?.label ?: rule.appId,
-                                                ruleId = rule.id,
+                                                label = app?.label ?: rule.name,
                                                 mode = rule.mode,
+                                                modes = rule.modes,
                                             )
                                         }
                                     )
@@ -299,22 +308,25 @@ fun AppSplitRulesScreen(
 
                             itemsIndexed(
                                 filteredUnruledApps,
-                                key = { index, app ->
-                                    indexedLazyListKey("app", index, app.packageName)
+                                key = { index, row ->
+                                    indexedLazyListKey("app", index, row.appId)
                                 }
-                            ) { _, app ->
+                            ) { _, row ->
+                                val app = appsByPackage[row.appId]
                                 AppRow(
-                                    label = app.label,
-                                    packageName = app.packageName,
-                                    icon = app.icon,
+                                    label = app?.label ?: row.name,
+                                    packageName = row.appId,
+                                    icon = app?.icon,
                                     trailing = {},
                                     onClick = {
-                                        editorTarget = AppRuleEditorTarget(
-                                            packageName = app.packageName,
-                                            label = app.label,
-                                            ruleId = null,
-                                            mode = AppRuleMode.EXCLUDED,
-                                        )
+                                        if (appSplit.canAddRule) {
+                                            editorTarget = AppRuleEditorTarget(
+                                                packageName = row.appId,
+                                                label = app?.label ?: row.name,
+                                                mode = Sdk.SplitModeDefault,
+                                                modes = row.modes,
+                                            )
+                                        }
                                     }
                                 )
                             }
@@ -352,32 +364,21 @@ fun AppSplitRulesScreen(
     editorTarget?.let { target ->
         AppRuleDialog(
             target = target,
-            onCreate = { mode ->
-                blockActionsViewModel.createAppRule(target.packageName, mode)
-                Toast.makeText(
-                    context,
-                    context.getString(
-                        when (mode) {
-                            AppRuleMode.INCLUDED -> R.string.app_included_toast
-                            AppRuleMode.EXCLUDED -> R.string.app_excluded_toast
-                            AppRuleMode.PINNED -> R.string.app_pinned_toast
-                        },
-                        target.label
-                    ),
-                    Toast.LENGTH_SHORT
-                ).show()
-                editorTarget = null
-            },
-            onUpdate = { mode ->
-                target.ruleId?.let {
-                    blockActionsViewModel.updateAppRule(it, mode)
+            onSave = { mode ->
+                blockActionsViewModel.setAppMode(target.packageName, mode)
+                if (target.mode == Sdk.SplitModeDefault) {
+                    appModeToastText(mode)?.let { text ->
+                        Toast.makeText(
+                            context,
+                            context.getString(text, target.label),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 }
                 editorTarget = null
             },
             onRemove = {
-                target.ruleId?.let {
-                    blockActionsViewModel.removeAppRule(it)
-                }
+                blockActionsViewModel.setAppMode(target.packageName, Sdk.SplitModeDefault)
                 editorTarget = null
             },
             onDismiss = {
@@ -387,6 +388,27 @@ fun AppSplitRulesScreen(
     }
 }
 
+/** The state chip's words for an app's mode (the sdk's SplitMode). */
+private fun appModeChipText(mode: String): Int = when (mode) {
+    Sdk.SplitModeInclude -> R.string.included
+    Sdk.SplitModePin -> R.string.pinned
+    else -> R.string.local
+}
+
+/** The state chip's color for an app's mode while its rule has effect. */
+private fun appModeChipColor(mode: String): Color = when (mode) {
+    Sdk.SplitModeBypass -> Green
+    else -> BlueMedium
+}
+
+/** The toast for a new rule of [mode], or null. */
+private fun appModeToastText(mode: String): Int? = when (mode) {
+    Sdk.SplitModeInclude -> R.string.app_included_toast
+    Sdk.SplitModeBypass -> R.string.app_excluded_toast
+    Sdk.SplitModePin -> R.string.app_pinned_toast
+    else -> null
+}
+
 /**
  * The active app-split behavior, and the include-precedence note.
  */
@@ -394,6 +416,7 @@ fun AppSplitRulesScreen(
 private fun AppSplitSummary(
     includeMode: Boolean,
     excludeMode: Boolean,
+    systemLockdown: Boolean,
 ) {
     val statusColor = when {
         includeMode -> BlueMedium
@@ -442,6 +465,15 @@ private fun AppSplitSummary(
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )
+
+        if (systemLockdown) {
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                stringResource(id = R.string.app_split_lockdown_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = Red
+            )
+        }
     }
 }
 
@@ -496,19 +528,21 @@ private fun AppRow(
 }
 
 /**
- * Choose whether the app is excluded from the vpn or forced through it
+ * Choose the app's mode among the ones the sdk offers for it: bypass the
+ * VPN, pin to one provider (API 29+), or route through the VPN (include)
  */
 @Composable
 private fun AppRuleDialog(
     target: AppRuleEditorTarget,
-    onCreate: (AppRuleMode) -> Unit,
-    onUpdate: (AppRuleMode) -> Unit,
+    onSave: (String) -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit,
 ) {
 
-    var mode by remember { mutableStateOf(target.mode) }
-    val isEditing = target.ruleId != null
+    val isEditing = target.mode != Sdk.SplitModeDefault
+    var mode by remember {
+        mutableStateOf(if (isEditing) target.mode else target.modes.firstOrNull() ?: Sdk.SplitModeDefault)
+    }
 
     URDialog(
         visible = true,
@@ -534,94 +568,54 @@ private fun AppRuleDialog(
 
             Spacer(modifier = Modifier.padding(8.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { mode = AppRuleMode.EXCLUDED },
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = mode == AppRuleMode.EXCLUDED,
-                    onClick = { mode = AppRuleMode.EXCLUDED }
-                )
-                Column {
-                    Text(
-                        stringResource(id = R.string.exclude_app),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextPrimary
-                    )
-                    Text(
-                        stringResource(id = R.string.exclude_app_description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
+            // the modes in the order Android always showed them
+            for (option in listOf(Sdk.SplitModeBypass, Sdk.SplitModePin, Sdk.SplitModeInclude)) {
+                if (option !in target.modes) {
+                    continue
                 }
-            }
-
-            Spacer(modifier = Modifier.padding(4.dp))
-
-            // pin: the app stays in the tunnel, but all of its traffic is
-            // held to one exit so its api and cdn share an egress ip
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { mode = AppRuleMode.PINNED },
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = mode == AppRuleMode.PINNED,
-                    onClick = { mode = AppRuleMode.PINNED }
-                )
-                Column {
-                    Text(
-                        stringResource(id = R.string.pin_app),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextPrimary
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { mode = option },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    RadioButton(
+                        selected = mode == option,
+                        onClick = { mode = option }
                     )
-                    Text(
-                        stringResource(id = R.string.pin_app_description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.padding(4.dp))
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { mode = AppRuleMode.INCLUDED },
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = mode == AppRuleMode.INCLUDED,
-                    onClick = { mode = AppRuleMode.INCLUDED }
-                )
-                Column {
-                    Text(
-                        stringResource(id = R.string.include_app),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextPrimary
-                    )
-                    Text(
-                        stringResource(id = R.string.include_app_description),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.padding(12.dp))
-
-            URButton(
-                onClick = {
-                    if (isEditing) {
-                        onUpdate(mode)
-                    } else {
-                        onCreate(mode)
+                    Column {
+                        Text(
+                            stringResource(
+                                id = when (option) {
+                                    Sdk.SplitModeBypass -> R.string.exclude_app
+                                    Sdk.SplitModePin -> R.string.pin_app
+                                    else -> R.string.include_app
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = TextPrimary
+                        )
+                        Text(
+                            stringResource(
+                                id = when (option) {
+                                    Sdk.SplitModeBypass -> R.string.exclude_app_description
+                                    Sdk.SplitModePin -> R.string.pin_app_description
+                                    else -> R.string.include_app_description
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted
+                        )
                     }
                 }
+                Spacer(modifier = Modifier.padding(4.dp))
+            }
+
+            Spacer(modifier = Modifier.padding(8.dp))
+
+            URButton(
+                onClick = { onSave(mode) },
+                enabled = mode in target.modes
             ) { buttonTextStyle ->
                 Text(
                     stringResource(id = if (isEditing) R.string.update else R.string.create),

@@ -33,13 +33,10 @@ class VpnTunnelBuilderTest {
         private const val IPV6_PREFIX_LENGTH = 64
 
         private const val OWNER = "com.example.tunnel.owner"
-        private const val DEFAULT_EXCLUDED_APP = "com.example.default.excluded"
-        private const val DEFAULT_EXCLUDED_ABSENT_APP = "com.example.default.absent"
         private const val INCLUDED_APP = "com.example.included"
         private const val EXCLUDED_APP = "com.example.excluded"
         private const val ABSENT_APP = "com.example.absent"
-        private val installedPackageNames = setOf(OWNER, DEFAULT_EXCLUDED_APP, INCLUDED_APP, EXCLUDED_APP)
-        private val defaultExcludedPackageNames = listOf(DEFAULT_EXCLUDED_APP, DEFAULT_EXCLUDED_ABSENT_APP)
+        private val installedPackageNames = setOf(OWNER, INCLUDED_APP, EXCLUDED_APP)
 
         // the minimum, below Q (no setMetered), the last below 33, 33 and the target
         private val apiLevels = listOf(26, 28, 29, 32, 33, 36)
@@ -182,7 +179,6 @@ class VpnTunnelBuilderTest {
                 ipv6PrefixLength = IPV6_PREFIX_LENGTH,
                 routes = routes,
                 packageName = OWNER,
-                defaultExcludedPackageNames = defaultExcludedPackageNames,
             )
             return builder
         }
@@ -389,14 +385,17 @@ class VpnTunnelBuilderTest {
         assertTrue(builder.calls.contains("addAllowedApplication $ABSENT_APP"))
     }
 
-    /** Denylist: the owner first, then the default excluded apps and the user's, absent ones skipped. */
+    /**
+     * Denylist: the owner first, then the plan's bypass apps (the user's and
+     * the sdk's default rules alike), absent ones skipped.
+     */
     @Test
-    fun perAppSplitTunnelWithExcludedAppsDisallowsThemWithTheOwnerAndTheDefaults() {
+    fun perAppSplitTunnelWithExcludedAppsDisallowsThemWithTheOwner() {
         val builder = build(capturingModes.first { it.name == "per-app split tunnel with excluded apps" }.configuration, 33)
-        assertEquals(listOf(OWNER, DEFAULT_EXCLUDED_APP, EXCLUDED_APP), builder.disallowedPackageNames)
+        assertEquals(listOf(OWNER, EXCLUDED_APP), builder.disallowedPackageNames)
         assertTrue(builder.allowedPackageNames.isEmpty())
         assertEquals(
-            listOf(OWNER, DEFAULT_EXCLUDED_APP, DEFAULT_EXCLUDED_ABSENT_APP, EXCLUDED_APP, ABSENT_APP),
+            listOf(OWNER, EXCLUDED_APP, ABSENT_APP),
             builder.calls.filter { it.startsWith("addDisallowedApplication ") }.map { it.substringAfter(' ') },
         )
     }
@@ -430,8 +429,6 @@ class VpnTunnelBuilderTest {
                 "setBlocking false",
                 "setUnderlyingNetworks null",
                 "addDisallowedApplication $OWNER",
-                "addDisallowedApplication $DEFAULT_EXCLUDED_APP",
-                "addDisallowedApplication $DEFAULT_EXCLUDED_ABSENT_APP",
             ) + (if (29 <= apiLevel) listOf("setMetered false") else listOf()) + listOf(
                 "allowFamily IPV4",
                 "allowFamily IPV6",

@@ -102,7 +102,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val plan = keep(PlanViewModel(context))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))
-    val blockActions = keep(BlockActionsViewModel(deviceManager))
+    val blockActions = keep(BlockActionsViewModel(context, deviceManager))
     val dnsSettings = keep(DnsSettingsViewModel(deviceManager))
     val blocker = keep(BlockerViewModel(deviceManager))
     val networkPeers = keep(NetworkPeersViewModel(deviceManager))

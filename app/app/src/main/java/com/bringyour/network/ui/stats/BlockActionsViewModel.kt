@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.stats
 
+import android.content.Context
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -14,22 +15,32 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.androidSplitTunnelCapabilities
 import com.bringyour.network.openLiveReadings
-import com.bringyour.network.utils.isIpAddressValue
 import com.bringyour.network.utils.listToSdkStringList
 import com.bringyour.network.utils.sdkStringListToList
-import com.bringyour.sdk.BlockActionOverride
-import com.bringyour.sdk.BlockActionOverrideList
+import com.bringyour.sdk.AppSplitListener
+import com.bringyour.sdk.AppSplitSnapshot
+import com.bringyour.sdk.AppSplitViewController
+import com.bringyour.sdk.BlockAction
 import com.bringyour.sdk.BlockActionViewController
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.RouteOverride
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SplitInstalledApp
+import com.bringyour.sdk.SplitInstalledAppList
+import com.bringyour.sdk.SplitQuickAction
+import com.bringyour.sdk.SplitRulesListener
+import com.bringyour.sdk.SplitRulesSnapshot
+import com.bringyour.sdk.SplitRulesViewController
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 // coalescing window for bursts of block-action updates
@@ -88,46 +99,115 @@ data class BlockActionUi(
 }
 
 /**
- * A host split rule (a block action override with host values)
+ * A host split rule as the sdk's split rules controller draws it
+ * (SplitHostRuleRow)
  */
 @Immutable
 data class SplitRuleUi(
     val id: String,
-    // the raw host values (host names and ips mixed), for the editor
+    // the rule's values exactly as they match (Sdk.collapseHostNames): an exact
+    // host as itself, "*." only for a wildcard the user typed; green chips
     val hosts: List<String>,
-    // the rule's host names exactly as they match (Sdk.collapseHostNames: an exact
-    // host as itself, "*." only for a wildcard the user typed), and its exact ip
-    // values — both rendered as green chips in the row
-    val hostBaseNames: List<String>,
-    val ipValues: List<String>,
+    // the sdk's SplitMode value: bypass, tunnel, pin, block or allow
+    val mode: String,
+    // the sdk's SplitRuleOrigin value, "default" for a built-in default
+    val origin: String,
+    // the preset the rule is, "" for none
+    val presetId: String,
 )
 
-typealias AppRuleMode = AppSplitMode
+/** A preset the split rules screen offers (SplitPresetRow). */
+@Immutable
+data class SplitPresetUi(
+    // the sdk's SplitPreset value; the app shows its own string for it
+    val presetId: String,
+    val hosts: List<String>,
+    // a rule already holds every value
+    val applied: Boolean,
+)
 
-fun AppRuleMode.toRouteOverride(): RouteOverride {
-    val route = RouteOverride()
-    when (this) {
-        AppRuleMode.EXCLUDED -> route.local = true
-        AppRuleMode.INCLUDED -> route.local = false
-        AppRuleMode.PINNED -> {
-            route.local = false
-            route.pin = true
-        }
-    }
-    return route
-}
+/** One of a connection's quick actions (SplitQuickAction). */
+@Immutable
+data class SplitQuickActionUi(
+    val enabled: Boolean,
+    // a rule of this kind covers the connection: a press removes it
+    val active: Boolean,
+    // the sdk's SplitQuickLabel value: what a press leaves behind
+    val label: String,
+)
 
-/**
- * An app split rule (a block action override with app ids); see [AppRuleMode]
- */
-data class AppSplitRuleUi(
-    val id: String,
+/** A connection's two quick actions: block or allow, and bypass or tunnel. */
+@Immutable
+data class SplitQuickActionsUi(
+    val block: SplitQuickActionUi,
+    val route: SplitQuickActionUi,
+)
+
+/** What the rule editor offers for an activity row (SplitEditorChoices). */
+@Immutable
+data class SplitEditorChoicesUi(
+    val hosts: List<String>,
+    val wildcardChoices: List<String>,
+    val selected: List<String>,
+)
+
+/** An app row of the app rules screen (SplitAppRow). */
+@Immutable
+data class AppSplitRowUi(
     val appId: String,
-    val mode: AppRuleMode,
+    val name: String,
+    val installed: Boolean,
+    // the sdk's SplitMode value: bypass, include or pin; "" for no rule
+    val mode: String,
+    // the sdk's SplitRuleOrigin value, "default" for a built-in default
+    val origin: String,
+    // the rule takes effect now (a bypass not while an app is included)
+    val active: Boolean,
+    // the modes this row offers besides no rule
+    val modes: List<String>,
 ) {
-    val includedInTunnel: Boolean
-        get() = mode == AppRuleMode.INCLUDED
+    val ruled: Boolean
+        get() = mode.isNotEmpty()
+
+    val builtInDefault: Boolean
+        get() = origin == Sdk.SplitRuleOriginDefault
+
+    /**
+     * The row is drawn: an installed app, or an app the user ruled (kept so
+     * the rule can be changed or removed). The built-in defaults are seeded
+     * for every device, so a default for an app that is not installed is
+     * not shown.
+     */
+    val shown: Boolean
+        get() = installed || (ruled && !builtInDefault)
 }
+
+/** One reading of the app rules controller (AppSplitSnapshot). */
+@Immutable
+data class AppSplitUi(
+    val loaded: Boolean = false,
+    val canAddRule: Boolean = false,
+    // the platform's app modes, in order
+    val modes: List<String> = emptyList(),
+    // the plan's SplitAppMode value
+    val appMode: String = "none",
+    // only included apps use the VPN: "Included apps take precedence"
+    val includeNotice: Boolean = false,
+    // the apps with a rule first, then the other installed apps
+    val rows: List<AppSplitRowUi> = emptyList(),
+)
+
+/** One reading of the split rules controller (SplitRulesSnapshot). */
+@Immutable
+data class SplitRulesUi(
+    val loaded: Boolean = false,
+    // the host rules, newest first
+    val rules: List<SplitRuleUi> = emptyList(),
+    // the modes the rule editor offers, in order
+    val editorModes: List<String> = emptyList(),
+    val presets: List<SplitPresetUi> = emptyList(),
+    val canCreateRule: Boolean = false,
+)
 
 /** One reading of the block action controller: its actions newest first, with their exits, and its counts. */
 private class BlockActionsReading(
@@ -136,19 +216,16 @@ private class BlockActionsReading(
     val blockedCount: Int,
 )
 
-/** One reading of the overrides in force: the host rules, the app rules, and whether an edit can land. */
-private class BlockActionOverridesReading(
-    val splitRules: List<SplitRuleUi>,
-    val appRules: List<AppSplitRuleUi>,
-    val canCreateRule: Boolean,
-)
-
 /**
- * Publishes the live block action window, block stats, and the block
- * action overrides, split into host rules ("split rules") and app rules.
+ * Publishes the live block action window and block stats, and draws the sdk's
+ * split rules controller (host rules, the rule editor, presets, the activity
+ * rows' quick actions) and app rules controller (SplitRulesViewController,
+ * AppSplitViewController). The rules, their modes and every decision about
+ * them are the sdk's; this gives the controllers Android's capabilities and
+ * its installed apps, publishes their snapshots, and calls their actions.
  *
- * Every reading is the window's actions with their hosts and exits, or the
- * overrides with their hosts collapsed, thousands of calls over JNI, which
+ * Every reading is the window's actions with their hosts and exits, or a
+ * controller's snapshot, many calls over JNI, which
  * the open, each burst and each edit made on the main thread (Play Android
  * vitals: anr-eb145c6b, the main thread in BlockActionViewController's
  * getBlockStats under openLiveUpdates; factury crash/android A12): every one
@@ -157,6 +234,7 @@ private class BlockActionOverridesReading(
  */
 @HiltViewModel
 class BlockActionsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val deviceManager: DeviceManager,
 ) : ViewModel(), DefaultLifecycleObserver {
 
@@ -178,14 +256,39 @@ class BlockActionsViewModel @Inject constructor(
     private var exitAttributionJob: Job? = null
     // the open controller's readings, off the main thread
     private var liveSnapshot: ConflatedSnapshot<BlockActionsReading>? = null
-    // the overrides' readings, off the main thread, for as long as the view
-    // model lives: the rules show whether or not a controller is open
-    private val overridesSnapshot = ConflatedSnapshot(
+    // the split rules and app rules controllers of the current device, open
+    // for as long as the view model has a device: the rules show whether or
+    // not the window is open. Main thread
+    private var splitRulesVc: SplitRulesViewController? = null
+    private var appSplitVc: AppSplitViewController? = null
+    private var splitRulesDevice: DeviceLocal? = null
+    private val splitRulesSubs = mutableListOf<Sub>()
+    // the controllers' readings, off the main thread
+    private val splitRulesSnapshot = ConflatedSnapshot(
         scope = viewModelScope,
         readContext = Dispatchers.Default,
-        read = { readOverrides() },
-        publish = { publishOverrides(it) },
+        read = { readSplitRules() },
+        publish = { splitRules = it },
     )
+    private val appSplitSnapshot = ConflatedSnapshot(
+        scope = viewModelScope,
+        readContext = Dispatchers.Default,
+        read = { readAppSplit() },
+        publish = { appSplit = it },
+    )
+    // the controllers' actions write the device's rules, which commit to
+    // storage before they answer: off the main thread, one at a time in the
+    // order asked (Play Android vitals, 60 days to 12-02: the tap that added
+    // an app rule waited for the storage)
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val ruleEdits = Dispatchers.Default.limitedParallelism(1)
+    // the window's sdk rows by row id, for the controller's actions on a row.
+    // Written by the read thread
+    @Volatile
+    private var sdkBlockActions: Map<String, BlockAction> = emptyMap()
+    // the launcher apps, given to the app rules controller (package, label)
+    @Volatile
+    private var launcherApps: List<Pair<String, String>>? = null
 
     /**
      * newest first
@@ -193,13 +296,10 @@ class BlockActionsViewModel @Inject constructor(
     var blockActions by mutableStateOf<List<BlockActionUi>>(listOf())
         private set
 
-    var splitRules by mutableStateOf<List<SplitRuleUi>>(listOf())
+    var splitRules by mutableStateOf(SplitRulesUi())
         private set
 
-    var appRules by mutableStateOf<List<AppSplitRuleUi>>(listOf())
-        private set
-
-    var canCreateRule by mutableStateOf(false)
+    var appSplit by mutableStateOf(AppSplitUi())
         private set
 
     var allowedCount by mutableIntStateOf(0)
@@ -209,51 +309,17 @@ class BlockActionsViewModel @Inject constructor(
         private set
 
     /**
-     * The app rules partitioned by tunnel membership, recomputed each time
-     * [appRules] changes. Single source of truth for all three membership
-     * views and the include/exclude mode flags; see [AppRulePartition].
-     */
-    private var appRulePartition by mutableStateOf(
-        AppRulePartition(
-            includedAppIds = emptyList(),
-            excludedAppIds = emptyList(),
-            pinnedAppIds = emptyList(),
-        )
-    )
-
-    /**
-     * apps forced through the vpn. when non-empty, they take
-     * precedence and the tunnel runs in allowlist mode
+     * The apps an include rule puts in the tunnel, drawn ones only (see
+     * [AppSplitRowUi.shown]). While any is included, only they use the VPN
      */
     val tunnelIncludedAppIds: List<String>
-        get() = appRulePartition.includedAppIds
+        get() = appSplit.rows.filter { it.shown && it.mode == Sdk.SplitModeInclude }.map { it.appId }
 
-    /**
-     * apps that bypass the vpn. PINNED apps are deliberately absent from both
-     * of these: pinning is exit placement inside the tunnel, not membership,
-     * so a pinned app must neither flip the tunnel into allowlist mode nor
-     * bypass it
-     */
+    /** The apps a bypass rule keeps outside the tunnel, drawn ones only. */
     val tunnelExcludedAppIds: List<String>
-        get() = appRulePartition.excludedAppIds
-
-    /** apps held to a single exit */
-    val pinnedAppIds: List<String>
-        get() = appRulePartition.pinnedAppIds
-
-    /** true when any app is INCLUDED, i.e. the tunnel is in allowlist mode */
-    val isIncludeMode: Boolean
-        get() = appRulePartition.isIncludeMode
-
-    /** true when no app is INCLUDED but at least one is EXCLUDED (denylist mode) */
-    val isExcludeMode: Boolean
-        get() = appRulePartition.isExcludeMode
-
-    /** whether a rule of [mode] has a distinct effect under the current partition */
-    fun isRuleActive(mode: AppRuleMode): Boolean = appRulePartition.isRuleActive(mode)
+        get() = appSplit.rows.filter { it.shown && it.mode == Sdk.SplitModeBypass }.map { it.appId }
 
     init {
-        overridesSnapshot.request()
         processLifecycle.addObserver(this)
         controllerOwner.setForeground(
             processLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
@@ -283,8 +349,73 @@ class BlockActionsViewModel @Inject constructor(
         blockActions = listOf()
         allowedCount = 0
         blockedCount = 0
-        overridesSnapshot.request()
         controllerOwner.setDevice(device)
+        if (device !== splitRulesDevice) {
+            closeSplitRules()
+            device?.let { openSplitRules(it) }
+        }
+    }
+
+    /**
+     * Opens the device's split rules and app rules controllers, with
+     * Android's capabilities and the launcher apps. Main thread.
+     */
+    private fun openSplitRules(device: DeviceLocal) {
+        val capabilities = androidSplitTunnelCapabilities(android.os.Build.VERSION.SDK_INT)
+        val rulesVc = device.openSplitRulesViewController() ?: return
+        val appVc = device.openAppSplitViewController()
+        if (appVc == null) {
+            device.closeViewController(rulesVc)
+            return
+        }
+        rulesVc.setCapabilities(capabilities)
+        appVc.setCapabilities(capabilities)
+        splitRulesDevice = device
+        splitRulesVc = rulesVc
+        appSplitVc = appVc
+        splitRulesSubs.add(rulesVc.addListener(object : SplitRulesListener {
+            override fun splitRulesChanged(snapshot: SplitRulesSnapshot?) {
+                splitRulesSnapshot.request()
+            }
+        }))
+        splitRulesSubs.add(appVc.addListener(object : AppSplitListener {
+            override fun appSplitChanged(snapshot: AppSplitSnapshot?) {
+                appSplitSnapshot.request()
+            }
+        }))
+        rulesVc.start()
+        appVc.start()
+        splitRulesSnapshot.request()
+        appSplitSnapshot.request()
+        val apps = launcherApps
+        if (apps != null) {
+            viewModelScope.launch(ruleEdits) { appVc.setInstalledApps(installedAppList(apps)) }
+        } else {
+            viewModelScope.launch {
+                val loaded = withContext(Dispatchers.IO) { loadLauncherApps(context) }
+                setInstalledApps(loaded)
+            }
+        }
+    }
+
+    /** Closes the split rules controllers. Main thread. */
+    private fun closeSplitRules() {
+        splitRulesSubs.forEach { it.close() }
+        splitRulesSubs.clear()
+        val device = splitRulesDevice
+        splitRulesVc?.let { vc ->
+            vc.stop()
+            device?.closeViewController(vc)
+        }
+        appSplitVc?.let { vc ->
+            vc.stop()
+            device?.closeViewController(vc)
+        }
+        splitRulesVc = null
+        appSplitVc = null
+        splitRulesDevice = null
+        splitRules = SplitRulesUi()
+        appSplit = AppSplitUi()
     }
 
     private fun openLiveUpdates(device: DeviceLocal): BlockActionViewController {
@@ -319,11 +450,9 @@ class BlockActionsViewModel @Inject constructor(
                     }
                 })
                 subs.add(vc.addBlockActionStatsListener { request() })
-                subs.add(device.addBlockActionOverridesChangeListener { overridesSnapshot.request() })
             },
             start = { vc.start() },
         )
-        overridesSnapshot.request()
 
         // keep the exit attribution live: flows re-race and rebind between
         // block-action events, so the join is refreshed on a slow tick as
@@ -401,6 +530,7 @@ class BlockActionsViewModel @Inject constructor(
 
     private fun readBlockActions(vc: BlockActionViewController): List<BlockActionUi> {
         val items = mutableListOf<BlockActionUi>()
+        val sdkActions = mutableMapOf<String, BlockAction>()
         val list = vc.blockActions
         if (list != null) {
             val n = list.len()
@@ -409,9 +539,11 @@ class BlockActionsViewModel @Inject constructor(
                 val unmatchedHosts = sdkStringListToList(action.hosts)
                 val ips = sdkStringListToList(action.ips)
                 val matchedIps = sdkStringListToList(action.matchedIps)
+                val id = action.blockActionId?.idStr ?: "$i-${action.time}"
+                sdkActions[id] = action
                 items.add(
                     BlockActionUi(
-                        id = action.blockActionId?.idStr ?: "$i-${action.time}",
+                        id = id,
                         timeMillis = action.time,
                         hosts = unmatchedHosts,
                         ips = ips,
@@ -431,77 +563,79 @@ class BlockActionsViewModel @Inject constructor(
                 )
             }
         }
+        sdkBlockActions = sdkActions
         // newest first
         return items.reversed()
     }
 
-    /**
-     * One reading of the overrides in force. Off the main thread, one at a
-     * time: the list and each rule's host collapse are calls over JNI.
-     */
-    private fun readOverrides(): BlockActionOverridesReading {
-        // the current device, not viewControllerDevice: during a device swap
-        // that is still the retired device until its controller closes
-        val list = deviceManager.blockActionOverrides
-        val hostRules = mutableListOf<SplitRuleUi>()
-        val appSplitRules = mutableListOf<AppSplitRuleUi>()
-        if (list != null) {
-            val n = list.len()
-            for (i in 0 until n) {
-                val override = list.get(i) ?: continue
-                val overrideId = override.overrideId?.idStr ?: continue
-                val appIds = sdkStringListToList(override.appIds)
-                if (appIds.isNotEmpty()) {
-                    // an app rule: excluded when the route override is local,
-                    // pinned when it carries a pin, else included
-                    val mode = AppRuleMode.of(
-                        local = override.routeOverride?.local ?: false,
-                        pin = override.routeOverride?.pin ?: false,
+    /** One reading of the split rules controller. Off the main thread. */
+    private fun readSplitRules(): SplitRulesUi {
+        val snapshot = splitRulesVc?.snapshot ?: return SplitRulesUi()
+        val rules = mutableListOf<SplitRuleUi>()
+        snapshot.rules?.let { list ->
+            for (i in 0 until list.len()) {
+                val row = list.get(i) ?: continue
+                rules.add(
+                    SplitRuleUi(
+                        id = row.ruleId ?: continue,
+                        hosts = sdkStringListToList(row.hosts),
+                        mode = row.mode ?: "",
+                        origin = row.origin ?: "",
+                        presetId = row.presetId ?: "",
                     )
-                    for (appId in appIds) {
-                        appSplitRules.add(
-                            AppSplitRuleUi(
-                                id = overrideId,
-                                appId = appId,
-                                mode = mode,
-                            )
-                        )
-                    }
-                } else {
-                    val ruleHosts = sdkStringListToList(override.hosts)
-                    val ruleHostNames = ruleHosts.filter { !isIpAddressValue(it) }
-                    val ruleIps = ruleHosts.filter { isIpAddressValue(it) }
-                    hostRules.add(
-                        SplitRuleUi(
-                            id = overrideId,
-                            hosts = ruleHosts,
-                            hostBaseNames = collapseHosts(ruleHostNames),
-                            ipValues = ruleIps,
-                        )
-                    )
-                }
+                )
             }
         }
-        return BlockActionOverridesReading(
-            splitRules = hostRules,
-            appRules = appSplitRules,
-            // wherever an edit can land: the live device, or the persisted
-            // list, which can exist before its first rule does
-            canCreateRule = deviceManager.device != null ||
-                deviceManager.asyncLocalState?.localState != null,
+        val presets = mutableListOf<SplitPresetUi>()
+        snapshot.presets?.let { list ->
+            for (i in 0 until list.len()) {
+                val row = list.get(i) ?: continue
+                presets.add(
+                    SplitPresetUi(
+                        presetId = row.presetId ?: continue,
+                        hosts = sdkStringListToList(row.hosts),
+                        applied = row.applied,
+                    )
+                )
+            }
+        }
+        return SplitRulesUi(
+            loaded = snapshot.loaded,
+            rules = rules,
+            editorModes = sdkStringListToList(snapshot.editorModes),
+            presets = presets,
+            canCreateRule = snapshot.canCreateRule,
         )
     }
 
-    /** A reading of the overrides, on the main thread. */
-    private fun publishOverrides(reading: BlockActionOverridesReading) {
-        splitRules = reading.splitRules
-        appRules = reading.appRules
-        appRulePartition = AppSplitRulePolicy.partition(
-            rules = reading.appRules,
-            appIdSelector = { it.appId },
-            modeSelector = { it.mode },
+    /** One reading of the app rules controller. Off the main thread. */
+    private fun readAppSplit(): AppSplitUi {
+        val snapshot = appSplitVc?.snapshot ?: return AppSplitUi()
+        val rows = mutableListOf<AppSplitRowUi>()
+        snapshot.rows?.let { list ->
+            for (i in 0 until list.len()) {
+                val row = list.get(i) ?: continue
+                rows.add(
+                    AppSplitRowUi(
+                        appId = row.appId ?: continue,
+                        name = row.name ?: row.appId,
+                        installed = row.installed,
+                        mode = row.mode ?: "",
+                        origin = row.origin ?: "",
+                        active = row.active,
+                        modes = sdkStringListToList(row.modes),
+                    )
+                )
+            }
+        }
+        return AppSplitUi(
+            loaded = snapshot.loaded,
+            canAddRule = snapshot.canAddRule,
+            modes = sdkStringListToList(snapshot.modes),
+            appMode = snapshot.appMode ?: Sdk.SplitAppModeNone,
+            includeNotice = snapshot.includeNotice,
+            rows = rows,
         )
-        canCreateRule = reading.canCreateRule
     }
 
     /**
@@ -517,187 +651,103 @@ class BlockActionsViewModel @Inject constructor(
         }
 
     /**
-     * the "*.<base>" wildcards a rule editor opened from activity offers next
-     * to the activity's exact values (Sdk.hostWildcardChoicesList), so covering
-     * a site's future subdomains is an explicit choice
+     * Gives the app rules controller the launcher apps, as the app rules
+     * screen lists them. Main thread.
      */
-    fun wildcardChoices(hostValues: List<String>): List<String> =
-        if (hostValues.isEmpty()) {
-            emptyList()
-        } else {
-            sdkStringListToList(Sdk.hostWildcardChoicesList(listToSdkStringList(hostValues)))
-        }
+    fun setInstalledApps(apps: List<Pair<String, String>>) {
+        launcherApps = apps
+        val vc = appSplitVc ?: return
+        viewModelScope.launch(ruleEdits) { vc.setInstalledApps(installedAppList(apps)) }
+    }
 
-    /**
-     * the split rule matching a block action's applied override, if it still exists
-     */
-    fun splitRule(overrideId: String?): SplitRuleUi? {
-        if (overrideId == null) {
-            return null
+    private fun installedAppList(apps: List<Pair<String, String>>): SplitInstalledAppList {
+        val list = SplitInstalledAppList()
+        for ((packageName, label) in apps) {
+            val app = SplitInstalledApp()
+            app.appId = packageName
+            app.name = label
+            list.add(app)
         }
-        return splitRules.firstOrNull { it.id == overrideId }
+        return list
+    }
+
+    /** Runs a controller action off the main thread, in the order asked. */
+    private fun <T> edit(vc: T?, action: (T) -> Unit) {
+        val target = vc ?: return
+        viewModelScope.launch(ruleEdits) { action(target) }
     }
 
     /**
-     * creates a split rule forcing the selected host values to route local.
-     * From the "Route locally" offer ([routeLocally]) the rule is the sdk's
-     * (Sdk.newRouteLocallyOverride): the hosts routed locally and allowed, so
-     * a safety drop the kill switch blocked leaves from this device's address
-     * (owner 2026-12-08: "User's choice wins"). Any other local rule
-     * un-blocks nothing.
+     * The rule editor's choices for an activity row: its values, its
+     * "*.<base>" choices and the values selected as it opens
+     * (SplitRulesViewController.EditorChoicesFor). Null without the row.
      */
-    fun createLocalRule(hosts: List<String>, routeLocally: Boolean = false) {
-        if (hosts.isEmpty() || !canCreateRule) {
-            return
-        }
-        if (routeLocally) {
-            Sdk.newRouteLocallyOverride(Sdk.newId(), listToSdkStringList(hosts))?.let { addOverride(it) }
-            return
-        }
-        val override = BlockActionOverride()
-        override.overrideId = Sdk.newId()
-        override.hosts = listToSdkStringList(hosts)
-        val route = RouteOverride()
-        route.local = true
-        override.routeOverride = route
-        addOverride(override)
+    fun editorChoicesFor(actionId: String): SplitEditorChoicesUi? {
+        val vc = splitRulesVc ?: return null
+        val action = sdkBlockActions[actionId] ?: return null
+        val choices = vc.editorChoicesFor(action) ?: return null
+        return SplitEditorChoicesUi(
+            hosts = sdkStringListToList(choices.hosts),
+            wildcardChoices = sdkStringListToList(choices.wildcardChoices),
+            selected = sdkStringListToList(choices.selected),
+        )
     }
 
     /**
-     * replaces the host values of an existing split rule
+     * An activity row's quick actions, from the rules in force now
+     * (SplitRulesViewController.QuickActionsFor). Null without the row.
      */
-    fun updateRule(id: String, hosts: List<String>) {
+    fun quickActionsFor(actionId: String): SplitQuickActionsUi? {
+        val vc = splitRulesVc ?: return null
+        val action = sdkBlockActions[actionId] ?: return null
+        val actions = vc.quickActionsFor(action) ?: return null
+        fun ui(quickAction: SplitQuickAction?) = SplitQuickActionUi(
+            enabled = quickAction?.enabled ?: false,
+            active = quickAction?.active ?: false,
+            label = quickAction?.label ?: "",
+        )
+        return SplitQuickActionsUi(block = ui(actions.block), route = ui(actions.route))
+    }
+
+    /**
+     * Presses an activity row's quick action of [kind] (the sdk's
+     * SplitQuickKind): removes the rule in force, or makes the rule of the
+     * inverse polarity
+     */
+    fun runQuickAction(actionId: String, kind: String) {
+        val action = sdkBlockActions[actionId] ?: return
+        edit(splitRulesVc) { it.runQuickAction(action, kind) }
+    }
+
+    /** Makes a host rule of [mode] (the sdk's SplitMode) over [hosts]. */
+    fun createHostRule(hosts: List<String>, mode: String) {
         if (hosts.isEmpty()) {
-            removeRule(id)
             return
         }
-        replaceOverrides { override ->
-            if (override.overrideId?.idStr == id) {
-                copyOverride(override).also { it.hosts = listToSdkStringList(hosts) }
-            } else {
-                override
-            }
-        }
+        edit(splitRulesVc) { it.createHostRule(listToSdkStringList(hosts), mode) }
     }
 
+    /** Changes a host rule's values and mode; no values removes it. */
+    fun updateHostRule(id: String, hosts: List<String>, mode: String) {
+        edit(splitRulesVc) { it.updateHostRule(id, listToSdkStringList(hosts), mode) }
+    }
+
+    /** Removes a rule, host or app. */
     fun removeRule(id: String) {
-        removeOverride(id)
+        edit(splitRulesVc) { it.removeRule(id) }
+    }
+
+    /** Makes a preset's bypass rule (the sdk's SplitPreset value). */
+    fun applyPreset(presetId: String) {
+        edit(splitRulesVc) { it.applyPreset(presetId) }
     }
 
     /**
-     * creates an app split rule in one of the three modes; see [AppRuleMode]
+     * Sets an app's mode (the sdk's SplitMode; no mode removes its rule). The
+     * controller refuses a mode the row does not offer.
      */
-    fun createAppRule(appId: String, mode: AppRuleMode) {
-        val override = BlockActionOverride()
-        override.overrideId = Sdk.newId()
-        val appIds = listToSdkStringList(listOf(appId))
-        override.appIds = appIds
-        override.routeOverride = mode.toRouteOverride()
-        addOverride(override)
-    }
-
-    fun updateAppRule(id: String, mode: AppRuleMode) {
-        replaceOverrides { override ->
-            if (override.overrideId?.idStr == id) {
-                copyOverride(override).also { it.routeOverride = mode.toRouteOverride() }
-            } else {
-                override
-            }
-        }
-    }
-
-    fun removeAppRule(id: String) {
-        removeOverride(id)
-    }
-
-    /**
-     * The mutations below each land in exactly one place, the live device or
-     * the persisted list, off the main thread and in the order made; see
-     * [DeviceManager.editBlockActionOverridesInBackground]
-     */
-    private fun editOverrides(
-        live: (DeviceLocal) -> Unit,
-        persisted: (BlockActionOverrideList?) -> BlockActionOverrideList?,
-    ) {
-        deviceManager.editBlockActionOverridesInBackground(live, persisted) {
-            overridesSnapshot.request()
-        }
-    }
-
-    private fun addOverride(override: BlockActionOverride) {
-        val id = override.overrideId?.idStr
-        editOverrides(
-            live = { device -> device.addBlockActionOverride(override) },
-            // replaces any override with the same id, as the device does
-            persisted = { current ->
-                rebuildOverrides(current) { it.takeIf { existing -> existing.overrideId?.idStr != id } }
-                    .also { it.add(override) }
-            },
-        )
-    }
-
-    private fun removeOverride(id: String) {
-        editOverrides(
-            live = { device ->
-                val list = device.blockActionOverrides
-                val n = list?.len() ?: 0
-                for (i in 0 until n) {
-                    val override = list?.get(i) ?: continue
-                    if (override.overrideId?.idStr == id) {
-                        device.removeBlockActionOverride(override.overrideId)
-                        break
-                    }
-                }
-            },
-            persisted = { current ->
-                current?.let { list ->
-                    rebuildOverrides(list) { it.takeIf { existing -> existing.overrideId?.idStr != id } }
-                }
-            },
-        )
-    }
-
-    private fun replaceOverrides(transform: (BlockActionOverride) -> BlockActionOverride) {
-        editOverrides(
-            live = { device ->
-                device.blockActionOverrides?.let { list ->
-                    device.setBlockActionOverrides(rebuildOverrides(list, transform))
-                }
-            },
-            persisted = { current -> current?.let { rebuildOverrides(it, transform) } },
-        )
-    }
-
-    /**
-     * a new list of the overrides passed through [transform]; a null result
-     * drops the override
-     */
-    private fun rebuildOverrides(
-        list: BlockActionOverrideList?,
-        transform: (BlockActionOverride) -> BlockActionOverride?,
-    ): BlockActionOverrideList {
-        val next = BlockActionOverrideList()
-        val n = list?.len() ?: 0
-        for (i in 0 until n) {
-            val override = list?.get(i) ?: continue
-            transform(override)?.let { next.add(it) }
-        }
-        return next
-    }
-
-    /**
-     * a copy to edit. An override read from a live device is the device's own
-     * object, so setting a field on it edits the device's state outside the
-     * device's lock, before setBlockActionOverrides ever sees the change
-     */
-    private fun copyOverride(override: BlockActionOverride): BlockActionOverride {
-        val copy = BlockActionOverride()
-        copy.overrideId = override.overrideId
-        copy.hosts = override.hosts
-        copy.appIds = override.appIds
-        copy.blockOverride = override.blockOverride
-        copy.routeOverride = override.routeOverride
-        return copy
+    fun setAppMode(appId: String, mode: String) {
+        edit(appSplitVc) { it.setAppMode(appId, mode) }
     }
 
     override fun onCleared() {
@@ -705,6 +755,9 @@ class BlockActionsViewModel @Inject constructor(
         removeDeviceChangeListener = null
         processLifecycle.removeObserver(this)
         controllerOwner.close()
+        splitRulesSnapshot.close()
+        appSplitSnapshot.close()
+        closeSplitRules()
         super.onCleared()
     }
 }

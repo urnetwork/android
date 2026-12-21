@@ -1,7 +1,11 @@
 package com.bringyour.network
 
 /**
- * Deterministic persistence policy for split-tunnel overrides and DNS settings.
+ * Deterministic persistence policy for the settings the app edits with or
+ * without a device: DNS resolver settings and the blocker. Split tunnel
+ * rules are not among them: the sdk's view controllers
+ * write each rule to the device (SplitRulesViewController,
+ * AppSplitViewController).
  *
  * Guarantees:
  * 1. Offline mutations survive: when disconnected (device is null), mutations
@@ -48,9 +52,8 @@ object SplitRulePersistencePolicy {
      * - when [livePresent] is false, the persisted local value is used, else
      *   null.
      *
-     * The [livePresent] flag lets each caller express its original precedence
-     * rule exactly: block action overrides key off "a device exists", while
-     * dns resolver settings key off "the device reported a value".
+     * The [livePresent] flag lets each caller express its precedence rule
+     * exactly: dns resolver settings key off "the device reported a value".
      */
     fun <T> resolveEffective(
         livePresent: Boolean,
