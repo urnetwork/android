@@ -67,7 +67,9 @@ class RemoteHarnessesFirstPathTest {
         compose.onNodeWithText("desk").assertIsDisplayed()
         compose.onNodeWithText("Unnamed device").assertIsDisplayed()
         compose.onAllNodes(hasText("Status unknown")).assertCountEquals(2)
-        compose.onNodeWithText("Coming soon: whether each device answers, its agents, and attaching to it.").assertIsDisplayed()
+        val hint = compose.onNodeWithText("Open Sessions to join an active session.")
+        hint.assertIsDisplayed()
+        hint.assertHasNoClickAction()
         // enclaves are not in the sdk's list yet: their row stays coming
         compose.onNodeWithText("Your enclaves").assertIsDisplayed()
         // no row attaches, switches or opens anything

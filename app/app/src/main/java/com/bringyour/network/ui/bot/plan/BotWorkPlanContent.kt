@@ -282,7 +282,7 @@ internal fun BotWorkPlanStepList(
     compact: Boolean,
     labels: BotWorkPlanLabels,
     layout: BotWorkPlanLayout,
-    links: Map<String, PlanLinks> = emptyMap(),
+    links: Map<String, PlanLinks>,
     openItems: ((BotWorkStep) -> Unit)? = null,
 ) {
     val narrowed = compactBotWorkPlanSteps(steps, layout.work.tiers, layout.compactTodoLimit)
