@@ -98,7 +98,7 @@ class DeviceManagerLockTest {
             "getNetworkSpace", "getAsyncLocalState", "getRouteLocal", "getCanShowRatingDialog",
             "getCanRefer", "getCanPromptIntroFunnel", "getProvideControlMode", "getProvideNetworkMode",
             "getAllowForeground", "getVpnInterfaceWhileOffline", "getBlockerEnabled",
-            "getAlwaysUseExtenders", "getPerformanceProfile", "getBlockActionOverrides",
+            "getAlwaysUseExtenders", "getPerformanceProfile",
             "getDnsResolverSettings", "getDevice",
         )
         assertEquals("getters not found", emptyList<String>(), screenGetters.filter { it !in getters })
@@ -118,6 +118,5 @@ class DeviceManagerLockTest {
         assertTrue(deviceManager.canPromptIntroFunnel)
         assertEquals(false, deviceManager.alwaysUseExtenders)
         assertEquals(false, deviceManager.blockerEnabled)
-        assertEquals(null, deviceManager.blockActionOverrides)
     }
 }

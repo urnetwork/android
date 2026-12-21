@@ -22,6 +22,10 @@
     <string name="add_sign_in_method_2">Add Sign-In Method</string>
     <string name="add_tao_for_gas">Add TAO for gas</string>
     <string name="add_to_favorites">Add to favorites</string>
+    <string name="adv_allow_host">Allow this host</string>
+    <string name="adv_always_tunnel">Always tunnel</string>
+    <string name="adv_block_host">Block this host</string>
+    <string name="adv_bypass_tunnel">Bypass the tunnel</string>
     <string name="advanced">Advanced</string>
     <string name="advanced_backup_exit">Backup exit</string>
     <string name="advanced_carrier">Carrier</string>
@@ -110,6 +114,7 @@
     <string name="app_split_active_exclude">Exclude active — excluded apps bypass the VPN</string>
     <string name="app_split_active_include">Include active — only included apps use the VPN</string>
     <string name="app_split_active_none">No app split — all apps use the VPN</string>
+    <string name="app_split_lockdown_note">Android\'s “Block connections without VPN” setting is on: apps outside the VPN can\'t connect. Turn it off in Android\'s VPN settings to let them connect.</string>
     <string name="app_split_precedence_note">Included apps take precedence: when any app is included, only included apps use the VPN and exclusions have no effect.</string>
     <string name="app_split_rules">App split rules</string>
     <string name="app_split_starter">0 split apps</string>
@@ -458,6 +463,7 @@
     <string name="data_low_title">Most of today\'s free data is used</string>
     <string name="data_usage">Data usage</string>
     <string name="default_daily_data">By default, you get %1$s every day.</string>
+    <string name="default_option">Default</string>
     <string name="delete">Delete</string>
     <string name="delete_account">Delete Account</string>
     <string name="delete_account_subscription_app_store">Your App Store subscription renews on %1$s.</string>
@@ -1691,7 +1697,6 @@
     <string name="solana_wallet_error_session_not_found">The wallet connection wasn\'t found in this browser. Start again to reconnect your wallet.</string>
     <string name="something_went_wrong">Something went wrong.</string>
     <string name="sorry_to_see_you_go">We\'re sorry to see you go!</string>
-    <string name="split_rule_description">Selected hosts are routed locally and bypass the tunnel.</string>
     <string name="split_rule_error_bad_name">Enter a host name like example.com.</string>
     <string name="split_rule_error_bad_range">Enter an IP range like 10.0.0.0/8.</string>
     <string name="split_rule_error_bad_wildcard">A wildcard needs a name after it, like *.example.com.</string>
@@ -1699,11 +1704,21 @@
     <string name="split_rule_error_duplicate">Already in this rule.</string>
     <string name="split_rule_error_not_ascii">Use the ASCII form of the name.</string>
     <string name="split_rule_host_placeholder" translatable="false">example.com, *.example.com, 10.0.0.0/8</string>
+    <string name="split_rule_mode_allow_description">Selected hosts are never blocked, even by a safety rule.</string>
+    <string name="split_rule_mode_block_description">Selected hosts are blocked, with the whole network cluster they belong to.</string>
+    <string name="split_rule_mode_block_title">Block</string>
+    <string name="split_rule_mode_excluded_description">Selected hosts bypass the tunnel.</string>
+    <string name="split_rule_mode_included_description">The default: selected hosts use the tunnel with no pin.</string>
+    <string name="split_rule_mode_pinned_description">Selected hosts hold their provider longer instead of being moved at the first sign of trouble, so the site changes IP addresses less often mid-session.</string>
+    <string name="split_rule_mode_pinned_title">Keep on one provider</string>
+    <string name="split_rule_preset_google_meet_calls">Google Meet calls</string>
+    <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams calls</string>
     <string name="split_rules">Split rules</string>
     <string name="split_rules_activity_hint">Routing activity appears here while connected.</string>
     <string name="split_rules_hint">Tap traffic below to route it locally, bypassing the tunnel.</string>
     <string name="split_rules_host_hint">Add a host above, or tap traffic below to route it locally, bypassing the tunnel.</string>
-    <string name="split_rules_info_note">Exclusions apply to the whole co-associated network cluster, so related traffic is caught together.</string>
+    <string name="split_rules_info_note_block_cluster">A block covers the whole co-associated network cluster, so related traffic is caught together. Other rules apply only to the hosts and addresses they name.</string>
+    <string name="split_rules_start_from_preset">Start from a preset</string>
     <string name="start_earning_join">To start earning, join the network</string>
     <string name="start_free_trial">Start free trial</string>
     <string name="stay">Stay</string>

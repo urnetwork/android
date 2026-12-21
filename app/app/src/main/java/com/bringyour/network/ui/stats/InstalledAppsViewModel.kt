@@ -2,6 +2,7 @@ package com.bringyour.network.ui.stats
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,36 +69,49 @@ class InstalledAppsViewModel @Inject constructor(
 
     private fun loadInstalledApps(): List<InstalledAppUi> {
         val pm = context.packageManager
-
-        // apps the user can launch, excluding this app
-        val launchIntent = Intent(Intent.ACTION_MAIN, null).apply {
-            addCategory(Intent.CATEGORY_LAUNCHER)
-        }
-        val resolveInfos = pm.queryIntentActivities(launchIntent, PackageManager.MATCH_ALL)
-
-        val seen = mutableSetOf<String>()
-        val apps = mutableListOf<InstalledAppUi>()
-        for (resolveInfo in resolveInfos) {
-            val appInfo = resolveInfo.activityInfo?.applicationInfo ?: continue
-            val packageName = appInfo.packageName ?: continue
-            if (packageName == context.packageName) {
-                continue
-            }
-            if (!seen.add(packageName)) {
-                continue
-            }
+        return launcherApplications(context).map { appInfo ->
             val icon = runCatching {
                 appInfo.loadIcon(pm).toBitmap(96, 96).asImageBitmap()
             }.getOrNull()
-            apps.add(
-                InstalledAppUi(
-                    packageName = packageName,
-                    label = appInfo.loadLabel(pm).toString(),
-                    icon = icon,
-                )
+            InstalledAppUi(
+                packageName = appInfo.packageName,
+                label = appInfo.loadLabel(pm).toString(),
+                icon = icon,
             )
-        }
+        }.sortedBy { it.label.lowercase() }
+    }
+}
 
-        return apps.sortedBy { it.label.lowercase() }
+/**
+ * The apps the user can launch, this app left out, each once: the apps the app
+ * rules screen lists. Off the main thread.
+ */
+private fun launcherApplications(context: Context): List<ApplicationInfo> {
+    val pm = context.packageManager
+    val launchIntent = Intent(Intent.ACTION_MAIN, null).apply {
+        addCategory(Intent.CATEGORY_LAUNCHER)
+    }
+    val resolveInfos = pm.queryIntentActivities(launchIntent, PackageManager.MATCH_ALL)
+    val seen = mutableSetOf<String>()
+    val apps = mutableListOf<ApplicationInfo>()
+    for (resolveInfo in resolveInfos) {
+        val appInfo = resolveInfo.activityInfo?.applicationInfo ?: continue
+        val packageName = appInfo.packageName ?: continue
+        if (packageName == context.packageName || !seen.add(packageName)) {
+            continue
+        }
+        apps.add(appInfo)
+    }
+    return apps
+}
+
+/**
+ * The launcher apps as the sdk's app rules controller takes them (package,
+ * label), with no icons. Off the main thread.
+ */
+internal fun loadLauncherApps(context: Context): List<Pair<String, String>> {
+    val pm = context.packageManager
+    return launcherApplications(context).map { appInfo ->
+        appInfo.packageName to appInfo.loadLabel(pm).toString()
     }
 }

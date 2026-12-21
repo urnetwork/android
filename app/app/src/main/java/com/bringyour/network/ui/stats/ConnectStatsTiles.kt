@@ -128,8 +128,8 @@ fun ConnectStatsTiles(
                 Text(
                     pluralStringResource(
                         id = R.plurals.split_rule_count,
-                        count = blockActionsViewModel.splitRules.size,
-                        blockActionsViewModel.splitRules.size,
+                        count = blockActionsViewModel.splitRules.rules.size,
+                        blockActionsViewModel.splitRules.rules.size,
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary

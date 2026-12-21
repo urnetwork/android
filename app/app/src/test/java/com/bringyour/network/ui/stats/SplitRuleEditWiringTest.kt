@@ -10,8 +10,10 @@ import org.junit.Test
 /**
  * A split rule's edit commits to storage before it returns, so no edit runs on
  * the main thread (Play Android vitals, 60 days to 12-02: the tap that added an
- * app rule, in a system call under DeviceLocal.addBlockActionOverride). The sdk
- * is native, so the wiring is read from the source.
+ * app rule, in a system call under DeviceLocal.addBlockActionOverride). The
+ * edits are the sdk's controllers' actions (SplitRulesViewController,
+ * AppSplitViewController). The sdk is native, so the wiring is read from the
+ * source.
  */
 class SplitRuleEditWiringTest {
 
@@ -32,33 +34,36 @@ class SplitRuleEditWiringTest {
     @Test
     fun everyRuleEditRunsInTheBackground() {
         val viewModel = source("ui/stats/BlockActionsViewModel.kt")
-        for (signature in listOf(
-            "    private fun addOverride(",
-            "    private fun removeOverride(",
-            "    private fun replaceOverrides(",
+        // every controller action that writes the device's rules runs in edit,
+        // off the main thread
+        for (call in listOf(
+            "it.runQuickAction(",
+            "it.createHostRule(",
+            "it.updateHostRule(",
+            "it.removeRule(",
+            "it.applyPreset(",
+            "it.setAppMode(",
         )) {
-            val edit = function(viewModel, signature)
-            assertTrue(edit, edit.contains("editOverrides("))
-        }
-        // the edits the device commits are made nowhere else
-        for (call in listOf(".addBlockActionOverride(", ".removeBlockActionOverride(", ".setBlockActionOverrides(")) {
+            val at = viewModel.indexOf(call)
+            assertTrue(call, 0 <= at)
+            val line = viewModel.substring(viewModel.lastIndexOf('\n', at), at)
+            assertTrue(line, line.contains("edit(splitRulesVc) {") || line.contains("edit(appSplitVc) {"))
             assertEquals(call, 1, Regex(Regex.escape(call)).findAll(viewModel).count())
         }
-        val editOverrides = function(viewModel, "    private fun editOverrides(")
-        assertTrue(editOverrides, editOverrides.contains("deviceManager.editBlockActionOverridesInBackground("))
-        // the rules are read again, off the main thread, once the edit is made
-        assertTrue(editOverrides, editOverrides.contains("overridesSnapshot.request()"))
+        // the device's rules are written nowhere else
+        for (call in listOf(".addBlockActionOverride(", ".removeBlockActionOverride(", ".setBlockActionOverrides(")) {
+            assertEquals(call, 0, Regex(Regex.escape(call)).findAll(viewModel).count())
+        }
+        val edit = function(viewModel, "    private fun <T> edit(")
+        assertTrue(edit, edit.contains("viewModelScope.launch(ruleEdits)"))
     }
 
     @Test
     fun theBackgroundIsOneThreadInOrder() {
+        val viewModel = source("ui/stats/BlockActionsViewModel.kt")
+        assertTrue(viewModel.contains("private val ruleEdits = Dispatchers.Default.limitedParallelism(1)"))
+        // the app never edits the stored rules itself: the sdk's controllers do
         val deviceManager = source("DeviceManager.kt")
-        assertTrue(deviceManager.contains("private val settingsEdits = Executors.newSingleThreadExecutor"))
-        val edit = function(deviceManager, "    fun editBlockActionOverridesInBackground(")
-        assertTrue(edit, edit.contains("settingsEdits.execute {"))
-        assertTrue(edit, edit.indexOf("editBlockActionOverrides(live, persisted)") < edit.indexOf("done()"))
-        // nothing else can make an edit on its caller's thread
-        assertTrue(deviceManager.contains("    private fun editBlockActionOverrides("))
-        assertFalse(deviceManager.contains("    fun editBlockActionOverrides("))
+        assertFalse(deviceManager.contains("fun editBlockActionOverrides"))
     }
 }

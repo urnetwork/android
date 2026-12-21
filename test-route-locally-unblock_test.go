@@ -103,36 +103,32 @@ func routeLocallyUnblockSection(t *testing.T, source string, start string, end s
 func TestRouteLocallyOfferOpensTheEditorAsTheOffer(t *testing.T) {
 	screen := routeLocallyUnblockKotlin(t, "SplitRulesScreen.kt")
 	target := routeLocallyUnblockSection(t, screen, "internal data class RuleEditorTarget(", ")")
-	if !strings.Contains(target, "val routeLocally: Boolean = false") {
-		t.Error("RuleEditorTarget does not say whether the offer opened the editor (routeLocally)")
+	if !strings.Contains(target, "val mode: String = Sdk.SplitModeBypass") {
+		t.Error("RuleEditorTarget does not carry the rule's mode, bypass for a new rule")
 	}
 	offer := routeLocallyUnblockSection(t, screen, "internal fun routeLocalEditorTarget(", "} else {")
-	if !strings.Contains(offer, "routeLocally = true") {
-		t.Error("the Route locally offer does not open the editor as the offer")
+	if !strings.Contains(offer, "mode = Sdk.SplitModeBypass") {
+		t.Error("the Route locally offer does not open the editor on the sdk's bypass")
 	}
-	create := routeLocallyUnblockSection(t, screen, "onCreate = { hosts ->", "}")
-	if !strings.Contains(create, "blockActionsViewModel.createLocalRule(hosts, routeLocally = target.routeLocally)") {
-		t.Error("Create does not pass the offer on to the view model")
+	create := routeLocallyUnblockSection(t, screen, "onCreate = { hosts, mode ->", "}")
+	if !strings.Contains(create, "blockActionsViewModel.createHostRule(hosts, mode)") {
+		t.Error("Create does not pass the editor's mode on to the view model")
 	}
 }
 
+// Since the split tunnel rules moved into the sdk (SplitRulesViewController),
+// every bypass host rule is the sdk's canonical bypass, which carries the allow
+// (sdk TestSplitTunnelKillSwitchLetsBypassHostOutAndBlockWins), so the offer and
+// a row tap make the same rule, and the app shapes none.
 func TestRouteLocallyRuleIsTheSdksRule(t *testing.T) {
 	viewModel := routeLocallyUnblockKotlin(t, "BlockActionsViewModel.kt")
-	create := routeLocallyUnblockSection(t, viewModel, "fun createLocalRule(", "\n    fun ")
-	if !strings.Contains(create, "fun createLocalRule(hosts: List<String>, routeLocally: Boolean = false)") {
-		t.Fatal("createLocalRule does not take the offer (routeLocally)")
+	create := routeLocallyUnblockSection(t, viewModel, "fun createHostRule(", "\n    fun ")
+	if !strings.Contains(create, "edit(splitRulesVc) { it.createHostRule(listToSdkStringList(hosts), mode) }") {
+		t.Error("createHostRule does not make the sdk's rule (SplitRulesViewController.CreateHostRule)")
 	}
-	offer := routeLocallyUnblockSection(t, create, "if (routeLocally) {", "return")
-	if !strings.Contains(offer, "Sdk.newRouteLocallyOverride(Sdk.newId(), listToSdkStringList(hosts))") {
-		t.Error("the offer's rule does not come from the sdk (Sdk.newRouteLocallyOverride)")
-	}
-	for _, own := range []string{"BlockOverride", "blockOverride", ".local = "} {
-		if strings.Contains(offer, own) {
-			t.Errorf("the offer's rule is shaped by the app (%s)", own)
+	for _, own := range []string{"BlockActionOverride()", "RouteOverride()", "BlockOverride()", ".blockOverride = ", ".routeOverride = ", ".local = ", "newRouteLocallyOverride"} {
+		if strings.Contains(viewModel, own) {
+			t.Errorf("the view model shapes a rule itself (%s)", own)
 		}
-	}
-	// a row tap's rule is still a plain local rule
-	if !strings.Contains(create, "route.local = true") {
-		t.Error("createLocalRule no longer makes a plain local rule from a row tap")
 	}
 }
