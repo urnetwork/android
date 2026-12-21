@@ -120,7 +120,10 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun expandedTeamDomain() = capture("team-admin-domain-expanded", Fixture(TeamSection.Domain, hasAdminStanding = true))
+    fun expandedTeamDomain() {
+        viewModels.prepareMailDomain()
+        capture("team-admin-domain-expanded", Fixture(TeamSection.Domain, hasAdminStanding = true))
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.MEDIUM)

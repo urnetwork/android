@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -56,8 +57,10 @@ class ProgramReviewFixtureTest {
             "runs":[{"run_id":"$runner","entry":"writer","running":true}],
             "status":{"program":"$program","v":1,"run":"$runner","progress":{"kind":"steps","goal":"Review"}},
             "work":{"goal":"Review","goal_revision":1,"revision":2,"steps":[
-                {"id":"one","title":"Inspect each page","state":"doing"}
-            ]}}""")
+                {"id":"one","title":"Inspect each page","state":"doing",
+                    "items":{"known":2,"total":2,"counts":{"done":1,"failed":1}}},
+                {"id":"two","title":"Publish report","state":"todo","after":["one"]}
+            ],"graph":{"critical_path":["one"]}}}""")
         compose.setContent {
             URNetworkTheme {
                 Column {
@@ -65,12 +68,14 @@ class ProgramReviewFixtureTest {
                 }
             }
         }
-        compose.onNodeWithText("Inspect each page").assertDoesNotExist()
+        compose.onNodeWithText("1. Inspect each page").assertDoesNotExist()
         compose.onNodeWithTag(PROGRAM_ROW_STATUS_TAG).performClick()
         compose.onNodeWithText("Reported by the program").assertExists()
-        compose.onNodeWithText("Inspect each page").assertExists()
+        compose.onNode(hasText("1. Inspect each page") and hasText("Critical path")).assertHasNoClickAction()
+        compose.onNode(hasText("2. Publish report") and hasText("After 1")).assertHasNoClickAction()
         compose.onNodeWithTag(PROGRAM_ROW_STATUS_TAG).performClick()
-        compose.onNodeWithText("Inspect each page").assertDoesNotExist()
+        compose.onNodeWithText("1. Inspect each page").assertDoesNotExist()
+        compose.onNodeWithText("2. Publish report").assertDoesNotExist()
     }
 
     private val calls = mutableListOf<ProgramRequest>()
@@ -319,13 +324,15 @@ class ProgramReviewFixtureTest {
         sheet(ProgramAction.SCHEDULE, """{$review,"approval":{"schedule":{"program_id":"$program",
             "schedule_id":"$schedule","program_entry_id":"$version","runner_sidecar_id":"$runner","trigger":"$trigger",
             "zone":"UTC","catch_up_minutes":360,"pause_limit_minutes":30},"agents":[{"name":"Writer","model":"local",
-            "label":"local"}],"scope":{},"run_budget":{"amount":100},"month_budget":{"amount":500}}}""", buildJsonObject {
+            "label":"local","reviewer":{"choice":"auto","model":"editor","label":"A1","worst_case_nano_usd":3}}],
+            "scope":{},"run_budget":{"amount":100},"month_budget":{"amount":500}}}""", buildJsonObject {
                 put("runner", runner)
                 put("trigger", trigger)
                 put("zone", "UTC")
         })
         compose.onNodeWithText(runner, substring = true).assertExists()
         compose.onNodeWithText(trigger, substring = true).assertExists()
+        compose.onNodeWithText("editor · A1", substring = true).assertExists()
         button("Save").performClick()
         compose.runOnIdle {
             assertEquals("review", calls.last().review?.token)

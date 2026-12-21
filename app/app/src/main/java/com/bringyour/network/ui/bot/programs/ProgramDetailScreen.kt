@@ -36,6 +36,7 @@ import com.bringyour.network.ui.bot.balance.computeBalanceMoney
 import com.bringyour.network.ui.bot.models.ModelsScreen
 import com.bringyour.network.ui.bot.plan.BotWorkPlanLayout
 import com.bringyour.network.ui.bot.plan.BotWorkPlanStepList
+import com.bringyour.network.ui.bot.plan.links
 import com.bringyour.network.ui.bot.rememberBotWorkLabels
 import com.bringyour.network.ui.bot.rememberBotWorkPlanLabels
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -337,6 +338,7 @@ internal fun ProgramEntryPlan(
         Text(labels.reported, style = MaterialTheme.typography.titleSmall)
         BotWorkPlanStepList(
             work.steps, !LocalWindowLayout.current.isMediumWidthOrWider, labels, BotWorkPlanLayout(),
+            links = remember(work) { work.links() },
         )
     }
 }

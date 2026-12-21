@@ -4,10 +4,11 @@ import android.app.Application
 import android.provider.Settings
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -97,32 +98,47 @@ class ProgramsPageFixtureTest {
         }
     }
 
+    // A LazyColumn only composes rows near the viewport. Visit all four keys in the SDK list.
+    private fun assertPrograms(model: ProgramsScreenModel) {
+        val sections = (model.ui.list as ProgramsPart.Ready).sections
+        val headings = listOf("Running", "Favorites", "Recent", "Other programs")
+        val names = listOf("Repo migration", "Weekly report", "Support mail", "Nightly review")
+        assertEquals(headings.size, sections.size)
+        assertEquals(names, sections.map { it.rows.single().row.name })
+        for ((index, section) in sections.withIndex()) {
+            compose.onNode(hasScrollToKeyAction()).performScrollToKey("section-" + section.section.name)
+            compose.onNodeWithText(headings[index]).assertIsDisplayed()
+            compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-" + section.rows.single().row.programId)
+            val title = hasText(names[index])
+            compose.onAllNodes(hasTestTag(PROGRAMS_ROW_TAG) and hasAnyDescendant(title)).assertCountEquals(1)
+            compose.onAllNodes(title).assertCountEquals(1)
+            compose.onNode(title).assertIsDisplayed()
+        }
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000101")
+    }
+
     @Test
     fun theSdksListDrawsEachProgramUnderItsSectionWithItsStatus() {
         val (model, _) = model(BotRead.Ok(ProgramsJson.list(golden("list-status"), withStatus = true)))
         compose.setContent {
             URNetworkTheme { ProgramsFrame(ui = model.ui, actions = retried, onBack = {}, zone = ZoneOffset.UTC) }
         }
-        compose.onAllNodesWithTag(PROGRAMS_ROW_TAG).assertCountEquals(4)
-        for (heading in listOf("Running", "Favorites", "Recent", "Other programs")) {
-            compose.onNodeWithText(heading).assertIsDisplayed()
-        }
-        for (name in listOf("Repo migration", "Weekly report", "Support mail", "Nightly review")) {
-            compose.onAllNodes(hasText(name)).assertCountEquals(1)
-        }
+        assertPrograms(model)
         compose.onNodeWithText("1 of 1 agent running · This device · $0.00 today").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Favorite").assertIsDisplayed()
         // the running program's row status, read as one summary: its goal, its count, Working and Needs you
         speech("Migrate the repos").assertIsDisplayed()
         speech("1 of 2 steps done").assertIsDisplayed()
         speech("Working").assertIsDisplayed()
         speech("Needs you, 1 request").assertIsDisplayed()
         // a favorite with no run seen
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000102")
+        compose.onNodeWithContentDescription("Favorite").assertIsDisplayed()
         compose.onNodeWithText("No runs yet").assertIsDisplayed()
         // idle on another device with no plan, and a run stopped where it stopped
-        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000104")
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000103")
         speech("No goal").assertIsDisplayed()
         speech("Idle").assertIsDisplayed()
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000104")
         speech("Stopped at 12 of 20").assertIsDisplayed()
         compose.onNode(hasScrollToKeyAction()).performScrollToKey("row-00000000-0000-4000-8000-000000000101")
         compose.onNode(hasClickAction() and hasText("Repo migration")).performClick()
@@ -149,6 +165,6 @@ class ProgramsPageFixtureTest {
         compose.onNodeWithText("Retry").performClick()
         compose.waitForIdle()
         assertEquals(2, programs.reads)
-        compose.onAllNodesWithTag(PROGRAMS_ROW_TAG).assertCountEquals(4)
+        assertPrograms(model)
     }
 }
