@@ -664,7 +664,7 @@
     <string name="display_network_on_leaderboard">Display network on leaderboard</string>
     <string name="dns_blocked_count_floor_note">Some blocks aren\'t counted, so the real number may be higher.</string>
     <string name="dns_builtin_blocker_label">URnetwork ad blocker</string>
-    <string name="dns_builtin_blocker_note">URnetwork\'s own blocker. It works with any DNS choice and checks each name first.</string>
+    <string name="dns_builtin_blocker_note">URnetwork\'s own blocker. It works with any DNS choice and checks each name first. Sites your split rules send outside the VPN are not checked.</string>
     <string name="dns_custom_mix_note">Mixing a filtering server with the default servers doesn\'t filter: the fastest answer wins.</string>
     <string name="dns_group_block_malware">Block malware</string>
     <string name="dns_group_family">Family</string>

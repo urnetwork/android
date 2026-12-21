@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">在排行榜上显示网络</string>
     <string name="dns_blocked_count_floor_note">部分拦截未被计入，因此实际数量可能更高。</string>
     <string name="dns_builtin_blocker_label">URnetwork 广告拦截器</string>
-    <string name="dns_builtin_blocker_note">URnetwork 自有的拦截器。适用于任何 DNS 选择，并会最先检查每个域名。</string>
+    <string name="dns_builtin_blocker_note">URnetwork 自有的拦截器。适用于任何 DNS 选择，并会最先检查每个域名。通过分流规则绕过 VPN 的网站不会被检查。</string>
     <string name="dns_custom_mix_note">将过滤服务器与默认服务器混用不会过滤：最快的应答会胜出。</string>
     <string name="dns_group_block_malware">拦截恶意软件</string>
     <string name="dns_group_family">家庭</string>

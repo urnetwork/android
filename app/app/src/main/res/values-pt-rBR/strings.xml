@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Exibir rede no placar de líderes</string>
     <string name="dns_blocked_count_floor_note">Alguns bloqueios não são contados, então o número real pode ser maior.</string>
     <string name="dns_builtin_blocker_label">Bloqueador de anúncios da URnetwork</string>
-    <string name="dns_builtin_blocker_note">O bloqueador da própria URnetwork. Funciona com qualquer escolha de DNS e verifica cada nome primeiro.</string>
+    <string name="dns_builtin_blocker_note">O bloqueador da própria URnetwork. Funciona com qualquer escolha de DNS e verifica cada nome primeiro. Os sites que as regras de divisão enviam para fora da VPN não são verificados.</string>
     <string name="dns_custom_mix_note">Misturar um servidor com filtragem com os servidores padrão não filtra: vence a resposta mais rápida.</string>
     <string name="dns_group_block_malware">Bloquear malware</string>
     <string name="dns_group_family">Família</string>

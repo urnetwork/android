@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Zobrazení sítě na žebříčku</string>
     <string name="dns_blocked_count_floor_note">Některá blokování se nezapočítávají, takže skutečný počet může být vyšší.</string>
     <string name="dns_builtin_blocker_label">Blokátor reklam URnetwork</string>
-    <string name="dns_builtin_blocker_note">Vlastní blokátor URnetwork. Funguje s jakoukoli volbou DNS a každý název kontroluje jako první.</string>
+    <string name="dns_builtin_blocker_note">Vlastní blokátor URnetwork. Funguje s jakoukoli volbou DNS a každý název kontroluje jako první. Weby, které pravidla rozdělení posílají mimo VPN, se nekontrolují.</string>
     <string name="dns_custom_mix_note">Kombinace filtrujícího serveru s výchozími servery nefiltruje: vyhrává nejrychlejší odpověď.</string>
     <string name="dns_group_block_malware">Blokovat malware</string>
     <string name="dns_group_family">Rodina</string>

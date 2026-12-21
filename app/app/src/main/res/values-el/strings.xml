@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Εμφάνιση δικτύου στον πίνακα κατάταξης</string>
     <string name="dns_blocked_count_floor_note">Ορισμένοι αποκλεισμοί δεν μετρώνται, οπότε ο πραγματικός αριθμός μπορεί να είναι μεγαλύτερος.</string>
     <string name="dns_builtin_blocker_label">Αποκλεισμός διαφημίσεων URnetwork</string>
-    <string name="dns_builtin_blocker_note">Ο δικός αποκλειστής του URnetwork. Λειτουργεί με οποιαδήποτε επιλογή DNS και ελέγχει πρώτος κάθε όνομα.</string>
+    <string name="dns_builtin_blocker_note">Ο δικός αποκλειστής του URnetwork. Λειτουργεί με οποιαδήποτε επιλογή DNS και ελέγχει πρώτος κάθε όνομα. Οι ιστότοποι που οι κανόνες διαχωρισμού στέλνουν εκτός VPN δεν ελέγχονται.</string>
     <string name="dns_custom_mix_note">Ο συνδυασμός ενός διακομιστή φιλτραρίσματος με τους προεπιλεγμένους διακομιστές δεν φιλτράρει: κερδίζει η ταχύτερη απάντηση.</string>
     <string name="dns_group_block_malware">Αποκλεισμός κακόβουλου λογισμικού</string>
     <string name="dns_group_family">Οικογένεια</string>

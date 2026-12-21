@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">نمایش شبکه در جدول امتیازات</string>
     <string name="dns_blocked_count_floor_note">برخی موارد مسدودشده شمرده نمی‌شوند، بنابراین تعداد واقعی ممکن است بیشتر باشد.</string>
     <string name="dns_builtin_blocker_label">مسدودکنندهٔ تبلیغات URnetwork</string>
-    <string name="dns_builtin_blocker_note">مسدودکنندهٔ اختصاصی URnetwork. با هر انتخاب DNS کار می‌کند و هر نام دامنه را اول خودش بررسی می‌کند.</string>
+    <string name="dns_builtin_blocker_note">مسدودکنندهٔ اختصاصی URnetwork. با هر انتخاب DNS کار می‌کند و هر نام دامنه را اول خودش بررسی می‌کند. سایت‌هایی که قوانین تونل تفکیکی شما خارج از VPN می‌فرستند بررسی نمی‌شوند.</string>
     <string name="dns_custom_mix_note">اگر یک سرور فیلترکننده را با سرورهای پیش‌فرض ترکیب کنید، فیلتری انجام نمی‌شود: سریع‌ترین پاسخ برنده می‌شود.</string>
     <string name="dns_group_block_malware">مسدود کردن بدافزار</string>
     <string name="dns_group_family">خانواده</string>

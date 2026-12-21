@@ -659,7 +659,7 @@
     <string name="display_network_on_leaderboard">Onyesha mtandao kwenye ubao wa wanaoongoza</string>
     <string name="dns_blocked_count_floor_note">Baadhi ya vizuizi havihesabiwi, kwa hiyo idadi halisi inaweza kuwa kubwa zaidi.</string>
     <string name="dns_builtin_blocker_label">Kizuia matangazo cha URnetwork</string>
-    <string name="dns_builtin_blocker_note">Kizuia cha URnetwork chenyewe. Hufanya kazi na DNS yoyote utakayochagua na hukagua kila jina kwanza.</string>
+    <string name="dns_builtin_blocker_note">Kizuia cha URnetwork chenyewe. Hufanya kazi na DNS yoyote utakayochagua na hukagua kila jina kwanza. Tovuti ambazo sheria zako za mgawanyo hutuma nje ya VPN hazikaguliwi.</string>
     <string name="dns_custom_mix_note">Kuchanganya seva inayochuja na seva chaguo-msingi hakuchuji: jibu la haraka zaidi ndilo hushinda.</string>
     <string name="dns_group_block_malware">Zuia programu hasidi</string>
     <string name="dns_group_family">Familia</string>
