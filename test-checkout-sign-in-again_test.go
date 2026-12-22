@@ -116,12 +116,14 @@ const (
 
 // A payment sheet that got no answer reads the line every screen shares for
 // the sdk's kind of the call's error: sign in again for not_sent, busy for
-// retry_shortly, else the screen's own line. CheckoutRefusal keeps no table of
+// retry_shortly, else that nothing was charged. CheckoutRefusal keeps no table of
 // the kinds of its own, the copy that left not_sent out.
 func TestPaymentSheetNotSentSaysSignInAgain(t *testing.T) {
 	refusal := checkoutSignInAgainKotlin(t, checkoutSignInAgainRefusal)
 	checkoutSignInAgainRequire(t, checkoutSignInAgainRefusal, refusal,
-		`is StripeSheetFailure.NoAnswer -> apiFailureCommonLineRes(ApiFailure(failure.errorKind))?.let(text) ?: screenLine`,
+		`is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind))`,
+		`fun startFailedLine(errorKind: String): Int = apiFailureCommonLineRes(ApiFailure(errorKind)) ?: startUnknownLine`,
+		`val startUnknownLine: Int = R.string.site_payment_error_outcome_unknown`,
 	)
 	for _, own := range []string{"Sdk.ApiErrorKind", "R.string.api_error_busy", "R.string.api_error_sign_in_again"} {
 		if strings.Contains(refusal, own) {
@@ -151,7 +153,7 @@ func TestPaymentSheetFailureIsTheSdksKind(t *testing.T) {
 	} {
 		checkoutSignInAgainRequire(t, rel, checkoutSignInAgainKotlin(t, rel),
 			`StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->`,
-			`failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted`,
+			`failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged`,
 		)
 	}
 }
