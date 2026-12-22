@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Android\'in pil optimizasyonu listesini açmak için dokunun. URnetwork listede yoksa filtreyi “Tüm uygulamalar” olarak değiştirin, ardından URnetwork\'ü seçin ve “Optimize etme” seçeneğini işaretleyin.</string>
     <string name="become_supporter">UR Pro\'ya geç</string>
     <string name="best_available_provider">En iyi kullanılabilir sağlayıcı</string>
-    <string name="best_value">En avantajlı</string>
     <string name="bittensor_choose_wallet">Bittensor cüzdanınızı seçin</string>
     <string name="bittensor_continue_in_browser">Tarayıcınızda devam edin ve isteği %1$s uzantısında onaylayın.</string>
     <string name="bittensor_error_address_not_in_wallet">%1$s cüzdanınızda girdiğiniz adres bulunmuyor. O hesabı cüzdanda ekleyin veya bağlayın ya da cüzdanda bulunan bir adres girin.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">İstemci kimliği kopyalandı</string>
     <string name="client_limit_reached">Cihaz sınırına ulaşıldı</string>
     <string name="client_limit_remove_client_message">Planınızın aynı anda bağlı cihaz sınırına ulaşıldı. Artık kullanmadığınız bir cihazda URnetwork\'ten çıkış yapın, ardından tekrar deneyin.</string>
-    <string name="client_limit_upgrade_message">Ücretsiz planınızla aynı anda sınırlı sayıda cihaz bağlanabilir. Daha fazlasını bağlamak için UR Pro\'ya yükseltin veya başka bir cihazda URnetwork bağlantısını kesin.</string>
     <string name="client_statistics">İstemci istatistikleri</string>
     <string name="clients">İstemciler</string>
     <string name="close">Kapat</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/gün</string>
     <string name="open_nested_link">%1$s konumuna bağlan ve %2$s bağlantısını aç</string>
     <string name="or">veya</string>
+    <string name="other_plan_cancel">Diğer planı iptal et</string>
+    <string name="other_plan_renewal_off">Kripto ödemeniz ulaştı. Diğer Pro planınızın yenilenmesini kapattık, bu yüzden o plan için sizden bir daha ücret alınmayacak.</string>
+    <string name="other_plan_renews_apple">Pro için iki etkin ödemeniz var. Kripto ödemeniz ulaştı ancak App Store planınız hâlâ yenileniyor. Sizden tekrar ücret alınmaması için planı iptal edin.</string>
+    <string name="other_plan_renews_card">Pro için iki etkin ödemeniz var. Kripto ödemeniz ulaştı ancak kartla ödenen planınız hâlâ yenileniyor. Sizden tekrar ücret alınmaması için planı iptal edin.</string>
+    <string name="other_plan_renews_gamma">Pro için iki etkin ödemeniz var. Kripto ödemeniz ulaştı ancak Gamma planınız hâlâ yenileniyor. Sizden tekrar ücret alınmaması için planı iptal edin.</string>
+    <string name="other_plan_renews_google">Pro için iki etkin ödemeniz var. Kripto ödemeniz ulaştı ancak Google Play planınız hâlâ yenileniyor. Sizden tekrar ücret alınmaması için planı iptal edin.</string>
     <string name="out_of_data_buy_data">Veri satın al</string>
     <string name="out_of_data_buy_data_disconnect_note">Sayfanın yüklenebilmesi için bağlantınız kesilecek.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Kill switch açık, bu yüzden bu sayfa burada yüklenemiyor. Ayarlar\'dan kapatın veya ur.io/buy-data adresini başka bir cihazda açın.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/ay · yılda bir kez faturalandırılır</string>
     <string name="plan_price_per_month">%1$s/ay</string>
     <string name="plan_price_per_year">%1$s/yıl</string>
-    <string name="plan_save_percent">%%%1$d tasarruf</string>
     <string name="plan_terms_first_year_price">İlk yılınız için %1$s, ardından %2$s/yıl. İstediğiniz zaman iptal edin.</string>
     <string name="plan_terms_yearly_billed_today">Bugün ve sonrasında her yıl %1$s faturalandırılır. İstediğiniz zaman iptal edin.</string>
     <string name="please_try_again">Lütfen tekrar deneyin.</string>

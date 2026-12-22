@@ -131,6 +131,7 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.rememberUpdatePaymentAction
 import com.bringyour.network.ui.theme.SheetBackground
@@ -564,12 +565,14 @@ fun ConnectScreen(
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
                 refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
                 openManageSubscription = openManageSubscription,
-                // a payment that did not go through, under the plan card's plan
+                // a payment that did not go through, and another plan beside a crypto
+                // payment, under the plan card's plan
                 planNotices = {
                     PaymentPastDueNotice(
                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                         openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                     )
+                    OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                 },
             )
         }
@@ -794,12 +797,14 @@ fun ConnectScreen(
                                 totalReferrals = totalReferrals,
                                 dailyByteCount = dailyByteCount,
                                 onReferralClick = { navController.navigate(Route.Referrals) },
-                                // a payment that did not go through, under the plan
+                                // a payment that did not go through, and another plan
+                                // beside a crypto payment, under the plan
                                 planNotices = {
                                     PaymentPastDueNotice(
                                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                         openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                                     )
+                                    OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                                 },
                             )
 

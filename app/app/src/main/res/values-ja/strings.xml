@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">タップすると Android の電池の最適化リストが開きます。URnetwork が表示されない場合は、フィルタを「すべてのアプリ」に切り替えてから、URnetwork を選んで「最適化しない」を選択してください。</string>
     <string name="become_supporter">UR Proを取得</string>
     <string name="best_available_provider">最適な利用可能プロバイダー</string>
-    <string name="best_value">いちばんお得</string>
     <string name="bittensor_choose_wallet">Bittensor ウォレットを選択</string>
     <string name="bittensor_continue_in_browser">ブラウザで続行し、%1$s 拡張機能でリクエストを承認してください。</string>
     <string name="bittensor_error_address_not_in_wallet">お使いの%1$sウォレットに、入力したアドレスがありません。ウォレットでそのアカウントを追加または接続するか、ウォレットにあるアドレスを入力してください。</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">クライアントIDをコピーしました</string>
     <string name="client_limit_reached">デバイスの上限に達しました</string>
     <string name="client_limit_remove_client_message">プランで同時に接続できるデバイスの上限に達しました。使っていないデバイスで URnetwork からサインアウトしてから、もう一度お試しください。</string>
-    <string name="client_limit_upgrade_message">無料プランで同時に接続できるデバイスの数には上限があります。さらに接続するには UR Pro にアップグレードするか、別のデバイスで URnetwork を切断してください。</string>
     <string name="client_statistics">クライアント統計</string>
     <string name="clients">クライアント</string>
     <string name="close">閉じる</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/日</string>
     <string name="open_nested_link">%1$sに接続してリンク%2$sを開く</string>
     <string name="or">または</string>
+    <string name="other_plan_cancel">もう一方のプランを解約</string>
+    <string name="other_plan_renewal_off">暗号資産でのお支払いを確認しました。もう一方の Pro プランの自動更新を停止したため、そのプランの料金が再び請求されることはありません。</string>
+    <string name="other_plan_renews_apple">Pro のお支払いが 2 件有効になっています。暗号資産でのお支払いは確認しましたが、App Store のプランは引き続き自動更新されます。再び請求されないように、解約してください。</string>
+    <string name="other_plan_renews_card">Pro のお支払いが 2 件有効になっています。暗号資産でのお支払いは確認しましたが、カード払いのプランは引き続き自動更新されます。再び請求されないように、解約してください。</string>
+    <string name="other_plan_renews_gamma">Pro のお支払いが 2 件有効になっています。暗号資産でのお支払いは確認しましたが、Gamma 払いのプランは引き続き自動更新されます。再び請求されないように、解約してください。</string>
+    <string name="other_plan_renews_google">Pro のお支払いが 2 件有効になっています。暗号資産でのお支払いは確認しましたが、Google Play のプランは引き続き自動更新されます。再び請求されないように、解約してください。</string>
     <string name="out_of_data_buy_data">データを購入</string>
     <string name="out_of_data_buy_data_disconnect_note">ページを読み込めるように、接続を切断します。</string>
     <string name="out_of_data_buy_data_kill_switch_note">キルスイッチがオンのため、このページはここでは読み込めません。設定でオフにするか、別のデバイスで ur.io/buy-data を開いてください。</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/月 · 年1回請求</string>
     <string name="plan_price_per_month">%1$s/月</string>
     <string name="plan_price_per_year">%1$s/年</string>
-    <string name="plan_save_percent">%1$d%%お得</string>
     <string name="plan_terms_first_year_price">最初の 1 年は %1$s、その後は %2$s/年。いつでもキャンセルできます。</string>
     <string name="plan_terms_yearly_billed_today">本日 %1$s を請求し、以降は毎年請求します。いつでもキャンセルできます。</string>
     <string name="please_try_again">もう一度お試しください。</string>

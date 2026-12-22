@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Toque para abrir a lista de otimização de bateria do Android. Se o URnetwork não aparecer, mude o filtro para \"Todos os apps\" e depois escolha URnetwork e \"Não otimizar\".</string>
     <string name="become_supporter">Obter UR Pro</string>
     <string name="best_available_provider">Melhor provedor disponível</string>
-    <string name="best_value">Melhor custo-benefício</string>
     <string name="bittensor_choose_wallet">Escolha sua carteira Bittensor</string>
     <string name="bittensor_continue_in_browser">Continue no seu navegador e aprove a solicitação na extensão %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Sua carteira %1$s não tem o endereço que você digitou. Adicione ou conecte essa conta na carteira, ou digite um endereço que ela tenha.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">ID do cliente copiado</string>
     <string name="client_limit_reached">Limite de dispositivos atingido</string>
     <string name="client_limit_remove_client_message">Seu plano atingiu o limite de dispositivos conectados ao mesmo tempo. Saia do URnetwork em um dispositivo que você não usa mais e tente novamente.</string>
-    <string name="client_limit_upgrade_message">Seu plano gratuito conecta um número limitado de dispositivos ao mesmo tempo. Faça upgrade para o UR Pro para conectar mais ou desconecte o URnetwork em outro dispositivo.</string>
     <string name="client_statistics">Estatísticas do cliente</string>
     <string name="clients">Clientes</string>
     <string name="close">Fechar</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/dia</string>
     <string name="open_nested_link">Conectar a %1$s e abrir link %2$s</string>
     <string name="or">ou</string>
+    <string name="other_plan_cancel">Cancelar o outro plano</string>
+    <string name="other_plan_renewal_off">Seu pagamento com cripto chegou. Desativamos a renovação do seu outro plano Pro, então ele não será cobrado novamente.</string>
+    <string name="other_plan_renews_apple">Você tem dois pagamentos ativos do Pro. Seu pagamento com cripto chegou, mas seu plano da App Store continua sendo renovado. Cancele-o para não ser cobrado novamente.</string>
+    <string name="other_plan_renews_card">Você tem dois pagamentos ativos do Pro. Seu pagamento com cripto chegou, mas seu plano no cartão continua sendo renovado. Cancele-o para não ser cobrado novamente.</string>
+    <string name="other_plan_renews_gamma">Você tem dois pagamentos ativos do Pro. Seu pagamento com cripto chegou, mas seu plano com Gamma continua sendo renovado. Cancele-o para não ser cobrado novamente.</string>
+    <string name="other_plan_renews_google">Você tem dois pagamentos ativos do Pro. Seu pagamento com cripto chegou, mas seu plano do Google Play continua sendo renovado. Cancele-o para não ser cobrado novamente.</string>
     <string name="out_of_data_buy_data">Comprar dados</string>
     <string name="out_of_data_buy_data_disconnect_note">A conexão será interrompida para que a página possa carregar.</string>
     <string name="out_of_data_buy_data_kill_switch_note">O Kill switch está ativado, então esta página não pode carregar aqui. Desative-o em Configurações ou abra ur.io/buy-data em outro dispositivo.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mês · cobrado uma vez por ano</string>
     <string name="plan_price_per_month">%1$s/mês</string>
     <string name="plan_price_per_year">%1$s/ano</string>
-    <string name="plan_save_percent">Economize %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s no primeiro ano, depois %2$s/ano. Cancele quando quiser.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoje, depois todo ano. Cancele quando quiser.</string>
     <string name="please_try_again">Por favor, tente novamente.</string>

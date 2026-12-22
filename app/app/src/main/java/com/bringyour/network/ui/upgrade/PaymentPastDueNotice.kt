@@ -88,9 +88,12 @@ fun PaymentPastDueNotice(
     }
 }
 
-/** One of the notice's actions, a link as the notices' actions are; the one that leads in bold. */
+/**
+ * One of a plan notice's actions (this one's, and OtherPlanNotice's), a link as
+ * the notices' actions are; the one that leads in bold.
+ */
 @Composable
-private fun NoticeAction(
+internal fun NoticeAction(
     @StringRes labelId: Int,
     leads: Boolean,
     enabled: Boolean = true,
