@@ -79,8 +79,8 @@ class KitHolderTest {
         controller.changed?.invoke()
         settle()
         assertEquals(1, controller.reads)
-        // each from the version the last one gave
-        assertEquals(listOf(0L, 1L, 200L), controller.since)
+        // each from the version the last one gave; what came during the read is asked for once more
+        assertEquals(listOf(0L, 1L, 200L, 200L), controller.since)
     }
 
     @Test

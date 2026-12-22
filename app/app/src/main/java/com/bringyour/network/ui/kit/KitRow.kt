@@ -257,8 +257,8 @@ private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) 
     }
 }
 
-// a control inside a row keeps its 48dp and takes them from the row's padding, above, below and
-// [atEnd] after it, so its row is as tall as the others and its label ends where theirs do
+// a control inside a row or beside a title keeps its 48dp and takes them from the space above it,
+// below it and [atEnd] after it, so its row is as tall as the others and its label ends where theirs do
 private fun Modifier.reachIntoPadding(atEnd: Dp): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity))
     val height = (placeable.height - 2 * KitSpace.s.roundToPx()).coerceAtLeast(0)
@@ -390,7 +390,8 @@ private fun DrawScope.drawHairline(color: Color, top: Float) {
 internal fun KitSectionTitle(text: String, modifier: Modifier = Modifier, action: KitAction? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = KitType.detail, color = TextMuted, modifier = Modifier.weight(1f).semantics { heading() })
-        if (action != null) KitButton(action, KitWeight.Text)
+        // its words end where the card does, and its 48dp reach into the space around the title
+        if (action != null) KitButton(action, KitWeight.Text, Modifier.reachIntoPadding(KitSpace.s))
     }
 }
 

@@ -1,0 +1,232 @@
+package com.bringyour.network.ui.kit
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.screenshots.ScreenshotTest
+import com.bringyour.network.screenshots.WindowSizes
+import com.bringyour.network.ui.theme.URNetworkTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+/**
+ * What the kit does under a finger and a screen reader: what a tap on a row
+ * is, how a group folds, and where a windowed list stands as its rows come,
+ * go and grow.
+ */
+@Config(qualifiers = WindowSizes.COMPACT)
+class KitBehaviorTest : ScreenshotTest() {
+
+    @Test
+    fun aTapAnywhereOnASwitchRowTurnsIt() {
+        var on by mutableStateOf(false)
+        compose.setContent {
+            URNetworkTheme { KitGroup { KitRow("TEE only", supporting = "Remote models only", end = KitEnd.Switch(on) { on = it }) } }
+        }
+        // one control to a screen reader: the row, a switch with its words
+        compose.onAllNodes(isToggleable()).assertCountEquals(1)
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
+        compose.onNodeWithText("TEE only").performClick()
+        compose.runOnIdle { assertTrue(on) }
+    }
+
+    @Test
+    fun aRowWithOneActionIsThatAction() {
+        var switched = 0
+        compose.setContent {
+            URNetworkTheme { KitGroup { KitRow("notes", supporting = "Another device", end = KitEnd.Act(KitAction("Switch", onClick = { switched++ }))) } }
+        }
+        compose.onAllNodes(hasClickAction()).assertCountEquals(1)
+        compose.onNodeWithText("notes").performClick()
+        compose.runOnIdle { assertEquals(1, switched) }
+    }
+
+    @Test
+    fun aFoldedGroupOpensAtItsName() {
+        val sections = listOf(
+            KitSection("today", "Today", List(10) { "a$it" }),
+            KitSection("earlier", "Earlier", List(10) { "b$it" }),
+        )
+        compose.setContent {
+            URNetworkTheme {
+                val folds = rememberKitFolds(20, wide = false)
+                KitColumn { sections(sections, folds, key = { it }) { KitRow(it) } }
+            }
+        }
+        compose.onAllNodesWithText("b0").assertCountEquals(0)
+        compose.onNodeWithText("Today (10)").performClick()
+        compose.onAllNodesWithText("a0").assertCountEquals(0)
+        compose.onNodeWithText("Earlier (10)").performClick()
+        compose.onNodeWithText("b0").assertExists()
+    }
+
+    @Test
+    fun aPageThatEndsAsksForTheNextOnceShown() {
+        var asked = 0
+        compose.setContent {
+            URNetworkTheme { KitColumn { rows(List(3) { it }, key = { it }) { KitRow("item $it") }; more(KitMore.Ready, "Failed") { asked++ } } }
+        }
+        compose.runOnIdle { assertEquals(1, asked) }
+    }
+
+    private data class Line(val id: Int, val lines: Int = 1) : KitRowValue {
+        override val key get() = "line:$id"
+    }
+
+    private var window by mutableStateOf(KitWindow<Line>(listOf(), KitNewest.Last))
+    private var height by mutableStateOf(600)
+    private var older = 0
+    private var newer = 0
+    private val following = mutableListOf<Boolean>()
+    private lateinit var state: KitWindowState
+
+    private fun lines(range: IntRange) = range.map { Line(it) }
+
+    private fun held(rows: List<Line>, older: KitMore = KitMore.End, newer: KitMore = KitMore.End, newest: KitNewest = KitNewest.Last) =
+        KitWindow(rows, newest, older, newer, version = window.version + 1)
+
+    private fun thread() = compose.setContent {
+        URNetworkTheme {
+            state = rememberKitWindowState()
+            Box(Modifier.fillMaxWidth().height(height.dp)) {
+                KitWindowList(
+                    window, "Older messages couldn’t be read.", { older++ }, { newer++ },
+                    state = state, onFollowing = { following += it }, onCard = false,
+                ) {
+                    Text("line ${it.id}", Modifier.height((it.lines * 60).dp))
+                }
+            }
+        }
+    }
+
+    private fun top(id: Int) = compose.onNodeWithText("line $id").getUnclippedBoundsInRoot().top.value
+
+    private fun list() = compose.onNode(hasScrollAction())
+
+    @Test
+    fun aThreadOpensAtItsNewestAndFollowsIt() {
+        window = held(lines(1..40))
+        thread()
+        compose.onNodeWithText("line 40").assertIsDisplayed()
+        window = held(lines(1..42))
+        compose.onNodeWithText("line 42").assertIsDisplayed()
+        // the newest grows as its text arrives, past the height of the view, and its end stays in view
+        for (grown in listOf(3, 9, 14)) {
+            window = held(lines(1..41) + Line(42, grown))
+            compose.waitForIdle()
+            assertFalse("$grown", state.list.canScrollForward)
+        }
+        // the keyboard takes part of the view
+        height = 300
+        compose.waitForIdle()
+        assertFalse(state.list.canScrollForward)
+        assertTrue(state.following)
+    }
+
+    @Test
+    fun aThreadStaysWhereItIsReadWhileTheNewestArrives() {
+        window = held(lines(1..40))
+        thread()
+        list().performTouchInput { swipeDown() }
+        compose.waitForIdle()
+        assertFalse(state.following)
+        val seen = state.list.layoutInfo.visibleItemsInfo.first { 0 <= it.offset }.key.toString().substringAfter(':').toInt()
+        val at = top(seen)
+        window = held(lines(1..39) + Line(40, 8) + lines(41..45))
+        assertEquals(at, top(seen), 0.5f)
+        // back at the end, it follows again
+        repeat(8) { list().performTouchInput { swipeUp() } }
+        compose.runOnIdle { assertTrue(state.following) }
+        // the controller heard of each: it keeps the rows being read meanwhile
+        assertEquals(listOf(true, false, true), following)
+        window = held(window.rows + lines(46..46))
+        compose.onNodeWithText("line 46").assertIsDisplayed()
+    }
+
+    @Test
+    fun olderRowsComeOverTheOneBeingRead() {
+        window = held(lines(101..140), older = KitMore.Ready)
+        thread()
+        compose.runOnIdle { assertEquals(0, older) }
+        // to the very top, where the line for the older rows is in view
+        repeat(12) { list().performTouchInput { swipeDown() } }
+        compose.runOnIdle { assertEquals(1, older) }
+        val at = top(101)
+        window = window.copy(older = KitMore.Loading)
+        assertEquals(at, top(101), 0.5f)
+        window = held(lines(61..140), older = KitMore.Ready)
+        assertEquals(at, top(101), 0.5f)
+        compose.runOnIdle { assertEquals("not near the top any more", 1, older) }
+        // the controller drops the newest and says so, and the row being read doesn't move
+        window = held(lines(61..120), older = KitMore.Ready, newer = KitMore.Ready)
+        assertEquals(at, top(101), 0.5f)
+        assertFalse(state.following)
+    }
+
+    @Test
+    fun theEndOfAWindowIsNotTheNewest() {
+        window = held(lines(1..40))
+        thread()
+        repeat(4) { list().performTouchInput { swipeDown() } }
+        window = held(lines(1..40), newer = KitMore.Ready)
+        compose.runOnIdle { assertEquals("not near the end", 0, newer) }
+        repeat(12) { list().performTouchInput { swipeUp() } }
+        compose.runOnIdle {
+            assertTrue("asked near the end", 0 < newer)
+            assertFalse(state.following)
+        }
+        val at = top(40)
+        window = held(lines(11..60), newer = KitMore.Ready)
+        assertEquals("the next rows come under it", at, top(40), 0.5f)
+    }
+
+    @Test
+    fun aMailboxFollowsItsTopAndKeepsAReadersPlace() {
+        window = held(lines(1..40), newest = KitNewest.First)
+        thread()
+        assertTrue(state.following)
+        window = held(lines(0..40), newest = KitNewest.First)
+        compose.onNodeWithText("line 0").assertIsDisplayed()
+        list().performScrollToKey("line:20")
+        compose.runOnIdle { assertFalse(state.following) }
+        val at = top(20)
+        window = held(lines(-3..40), newest = KitNewest.First)
+        assertEquals(at, top(20), 0.5f)
+    }
+
+    @Test
+    fun rowsThatCouldNotBeReadLeaveTheOthersAndOfferRetry() {
+        window = held(lines(1..4), older = KitMore.Failed)
+        thread()
+        compose.onNodeWithText("line 1").assertIsDisplayed()
+        compose.runOnIdle { assertEquals("not by itself", 0, older) }
+        compose.onNodeWithText("Retry").performClick()
+        compose.runOnIdle { assertEquals(1, older) }
+    }
+}

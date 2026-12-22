@@ -14,7 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -75,7 +75,7 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * The Bot's sessions (T9) at each window size, over sample sessions as the
  * design draws them: the current one with Compact and its context, one this
  * device's harness holds, others last run here or on another device, one
- * with no agent name and a working search row. At the medium width, a long
+ * with no agent name, and search in the bar. At the medium width, a long
  * list grouped by when each ran. At the compact width alone: Switch (T10)
  * with what carries over, Switch where the old model can't run here with the
  * models offered, and Switch refused while the agent works, each drawn in
@@ -226,7 +226,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         var searches = 0
         showList(sample) { searches++ }
         val label = ApplicationProvider.getApplicationContext<Application>().getString(R.string.bot_sessions_search_field)
-        compose.onNodeWithText(label).performClick()
+        compose.onNodeWithContentDescription(label).performClick()
         compose.runOnIdle { assertEquals(1, searches) }
     }
 

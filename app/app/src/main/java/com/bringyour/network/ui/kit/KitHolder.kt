@@ -48,9 +48,10 @@ internal interface KitController<G : Any, S : Any> {
  * A controller's snapshot as Compose state. The controller runs while a
  * started screen shows it ([shown]) and is closed with the view model that
  * holds it, so a rotation keeps it and a hidden app runs nothing. Every
- * snapshot is read off the main thread and published on it, one read for a
- * burst of changes, each from the version the last one gave. The last one
- * stays through a stop, so a page opens again with its content.
+ * snapshot is read off the main thread and published on it, each from the
+ * version the last one gave, and the changes made during a read share the
+ * next. The last one stays through a stop, so a page opens again with its
+ * content.
  *
  * Main thread, and on [scope]'s, which is the view model's.
  */
