@@ -96,7 +96,9 @@ private const val ADD_AUTH_METHODS_PER_ROW = 3
  * is the stack's button of one look (SsoSignInButton). Single sign-on and
  * wallet sign-ins are added once AddAuth succeeds. An email or phone is added
  * unverified, so the sheet then sends a code and asks for it (AddSignInFlow);
- * `onAdded` runs only after authVerify accepts the code.
+ * `onAdded` runs only after authVerify accepts the code. With [codeUserAuth], an
+ * email or phone added before whose code was never entered, the sheet opens on
+ * the code and sends a new one.
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,6 +113,7 @@ fun AddAuthMethodSheet(
     isAddingAuth: Boolean,
     addAuth: (AddAuthArgs, onSuccess: () -> Unit, onError: (AddAuthRefusal) -> Unit) -> Unit,
     onAdded: () -> Unit,
+    codeUserAuth: String = "",
 ) {
     if (!visible) {
         return
@@ -376,6 +379,15 @@ fun AddAuthMethodSheet(
                 addError = outcome.message ?: context.getString(outcome.messageRes)
             }
             BrowserSignInOutcome.Ignored -> {}
+        }
+    }
+
+    LaunchedEffect(codeUserAuth) {
+        if (codeUserAuth.isNotEmpty()) {
+            flow.resumeCode(codeUserAuth) {
+                Toast.makeText(context, context.getString(R.string.sign_in_method_added_successfully), Toast.LENGTH_SHORT).show()
+                onAdded()
+            }
         }
     }
 

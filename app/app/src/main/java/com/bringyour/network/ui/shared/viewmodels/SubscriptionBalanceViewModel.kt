@@ -50,6 +50,8 @@ import com.bringyour.sdk.SubscriptionBalanceCallback
 import com.bringyour.sdk.SubscriptionBalanceResult
 import com.bringyour.sdk.SubscriptionStateListener
 import com.bringyour.sdk.SubscriptionStateTracker
+import com.bringyour.sdk.BuyProOffer
+import com.bringyour.network.ui.upgrade.BuyProSnapshot
 import com.bringyour.sdk.TrialReminderPlan
 import com.bringyour.sdk.TrialStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -166,6 +168,46 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /** The free trial's status line (TrialStatusLine), null for none: the sdk's SubscriptionState.Trial. */
     val trialStatus: StateFlow<TrialStatusSnapshot?> = _trialStatus.asStateFlow()
 
+    // counts the tracker's changes, and the tracker itself coming and going
+    private val _stateTrackerRevision = MutableStateFlow(0L)
+
+    /**
+     * The Account screen's button that sells Pro beside the plan
+     * (BuyProOffer.kt), null for none: the sdk's BuyProOffer for the plan the
+     * app shows. Before a device is signed in there is Get Pro alone, which no
+     * read can hide.
+     */
+    val buyPro: StateFlow<BuyProSnapshot?> = combine(jwtManager.plan, _stateTrackerRevision) { plan, _ ->
+        val tracker = stateTracker
+        when {
+            tracker != null -> tracker.getBuyProOffer(plan.sdkPlan)?.let { buyProSnapshot(it) }
+            plan == com.bringyour.network.ShownPlan.Pro -> null
+            else -> GET_PRO
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _guestSignInAsked = MutableStateFlow(false)
+
+    /**
+     * A guest that has paid is asked to add a sign-in now (GuestPaidSignInAlert):
+     * the sdk's SubscriptionState.GuestSignIn, right after the payment and again
+     * at every start, until one is added or the user puts it off.
+     */
+    val guestSignInAsked: StateFlow<Boolean> = _guestSignInAsked.asStateFlow()
+
+    /** The user put off adding a sign-in: the sdk asks again at the next start. */
+    fun putOffGuestSignIn() {
+        stateTracker?.putOffGuestSignIn()
+    }
+
+    /**
+     * The email or phone of [user] whose code completes the sign-in, "" for
+     * none: added after the payment, its code never entered. The sdk's
+     * GuestSignInCodeUserAuth.
+     */
+    fun guestSignInCodeUserAuth(user: com.bringyour.sdk.NetworkUser?): String =
+        user?.let { stateTracker?.getGuestSignInCodeUserAuth(it) } ?: ""
+
     /** The Settings switch "Trial reminder", on by default. */
     val trialReminderEnabled: StateFlow<Boolean>
         get() = trialReminders.enabled
@@ -220,6 +262,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 }
             }
         })
+        _stateTrackerRevision.update { it + 1L }
         val answer = _balanceAnswer.value
         if (answer != null && balanceAnswerDevice === device) {
             tracker.updateBalance(answer.result)
@@ -235,9 +278,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
         stateTracker?.close()
         stateTracker = null
         stateTrackerDevice = null
+        _stateTrackerRevision.update { it + 1L }
         _paymentFailed.value = null
         _otherPlan.value = null
         _trialStatus.value = null
+        _guestSignInAsked.value = false
     }
 
     /** A balance read from [device]: to its tracker, when it is the one signed in. Main thread. */
@@ -253,6 +298,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
         _paymentFailed.value = state?.paymentFailed?.let { paymentFailedSnapshot(it) }
         _otherPlan.value = state?.otherPlan?.let { otherPlanSnapshot(it) }
         _trialStatus.value = state?.trial?.let { trialStatusSnapshot(it) }
+        _guestSignInAsked.value = state?.guestSignIn == Sdk.GuestSignInAfterPayment
+        _stateTrackerRevision.update { it + 1L }
         applyTrialReminderPlan()
     }
 
@@ -751,6 +798,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val _serverGuest = MutableStateFlow(false)
     // a balance (and so the server's `guest`) has loaded at least once
     private val _serverGuestLoaded = MutableStateFlow(false)
+    private val _guestCanPay = MutableStateFlow(false)
+
+    /**
+     * The server takes a guest's payment (`guest_can_pay`): the guest pays
+     * first and adds a sign-in after (guestSignInAsked). False until the server
+     * says so, as an older one never does: there the sign-in comes first.
+     */
+    val guestCanPay: StateFlow<Boolean> = _guestCanPay.asStateFlow()
 
     // re-signs the jwt for the same network (a converted guest's guest_mode clears)
     val refreshJwt: () -> Unit = {
@@ -759,8 +814,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
     /**
      * A legacy guest network (GuestAccount): the jwt's guest_mode claim or the
-     * server's `guest`. A guest is never sold a plan; it adds a sign-in method
-     * to this network first.
+     * server's `guest`. While the server refuses its payments (guestCanPay) it
+     * adds a sign-in method to this network before it buys.
      */
     val isGuestNetwork: StateFlow<Boolean> = combine(jwtManager.jwtFlow, _serverGuest) { jwt, serverGuest ->
         GuestAccount.isGuest(guestModeClaim = jwt?.guestMode == true, serverGuest = serverGuest)
@@ -797,6 +852,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     fun guestSignInRequired() {
         _serverGuest.value = true
         _serverGuestLoaded.value = true
+        // refused as a guest, whatever the last balance said
+        _guestCanPay.value = false
         _guestSignInRequiredSequence.update { it + 1L }
     }
 
@@ -969,6 +1026,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
                     _hasActiveSubscription.value = serverIsPro
                     _serverGuest.value = answer.guest
                     _serverGuestLoaded.value = true
+                    _guestCanPay.value = answer.guestCanPay
                     if (serverIsPro) {
                         pendingSolanaPurchase?.let { (plan, amountUsd) ->
                             pendingSolanaPurchase = null
@@ -1320,6 +1378,7 @@ private class BalanceReading(val result: SubscriptionBalanceResult) {
     val isPro: Boolean
     val currentStore: String?
     val guest = result.guest
+    val guestCanPay = result.guestCanPay
     val activeStores: List<String> = result.subscriptions?.let { subscriptions ->
         (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
     } ?: emptyList()
@@ -1384,6 +1443,22 @@ private fun otherPlanSnapshot(notice: OtherPlanNotice): OtherPlanSnapshot = Othe
     renewalOff = notice.renewalOff,
     cancelUrl = notice.cancelUrl ?: "",
     cancelOnUrIo = notice.cancelOnUrIo,
+)
+
+// the button of a network without Pro, before the sdk's tracker is there
+private val GET_PRO = BuyProSnapshot(
+    kind = Sdk.BuyProKindGetPro,
+    labelKey = Sdk.BuyProLabelGetPro,
+    noteKey = "",
+    cryptoOnly = false,
+)
+
+/** The sdk's button that sells Pro as plain values. */
+private fun buyProSnapshot(offer: BuyProOffer): BuyProSnapshot = BuyProSnapshot(
+    kind = offer.kind ?: "",
+    labelKey = offer.labelKey ?: "",
+    noteKey = offer.noteKey ?: "",
+    cryptoOnly = offer.cryptoOnly,
 )
 
 /** The sdk's trial status as plain values. */

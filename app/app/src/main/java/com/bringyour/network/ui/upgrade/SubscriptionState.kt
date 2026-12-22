@@ -14,7 +14,8 @@ import java.util.TimeZone
 /*
  * The subscription state the plan areas show and the trial reminder posts
  * (owner 2026-11-30: "Card check + Radar" and "Emails + in-app status +
- * reminder", and 2026-12-22: the other-plan notice after a crypto payment), as
+ * reminder", and 2026-12-22: the other-plan notice after a payment beside
+ * another plan, and the Account screen's button that sells Pro), as
  * plain values with their words. The sdk decides all of it
  * (SubscriptionStateTracker): whether the payment failed notice, the other-plan
  * notice and the trial's status line show, which words they use, and when the
@@ -45,6 +46,18 @@ data class OtherPlanSnapshot(
     val cancelUrl: String,
     // that page is ur.io's Manage Subscription, which opens signed in
     val cancelOnUrIo: Boolean,
+)
+
+/** The sdk's BuyProOffer, as the Account screen's button shows it (BuyProOffer.kt). */
+data class BuyProSnapshot(
+    // what it opens (Sdk.BuyProKind*)
+    val kind: String,
+    // the button's words (Sdk.BuyProLabel*)
+    val labelKey: String,
+    // the line under it (Sdk.BuyProNote*); "" for none
+    val noteKey: String,
+    // only a coin can pay for it
+    val cryptoOnly: Boolean,
 )
 
 /** The sdk's TrialStatus, as the status line and the reminder show it. */
@@ -109,6 +122,29 @@ object SubscriptionStateText {
         Sdk.OtherPlanMessageRenewsGoogle -> R.string.other_plan_renews_google
         Sdk.OtherPlanMessageRenewsCard -> R.string.other_plan_renews_card
         Sdk.OtherPlanMessageRenewsGamma -> R.string.other_plan_renews_gamma
+        // after a card payment
+        Sdk.OtherPlanCardMessageRenewalOff -> R.string.other_plan_card_renewal_off
+        Sdk.OtherPlanCardMessageRenewsApple -> R.string.other_plan_card_renews_apple
+        Sdk.OtherPlanCardMessageRenewsGoogle -> R.string.other_plan_card_renews_google
+        Sdk.OtherPlanCardMessageRenewsGamma -> R.string.other_plan_card_renews_gamma
+        else -> null
+    }
+
+    /** The words of the Account screen's button that sells Pro; null for a key this app has no words for. */
+    @StringRes
+    fun buyProLabel(labelKey: String): Int? = when (labelKey) {
+        Sdk.BuyProLabelGetPro -> R.string.get_pro
+        Sdk.BuyProLabelRenew -> R.string.crypto_term_renew
+        Sdk.BuyProLabelAddYear -> R.string.buy_pro_add_year
+        Sdk.BuyProLabelChangeToYearly -> R.string.buy_pro_change_to_yearly
+        else -> null
+    }
+
+    /** The line under that button; null for none. */
+    @StringRes
+    fun buyProNote(noteKey: String): Int? = when (noteKey) {
+        Sdk.BuyProNoteNewYear -> R.string.buy_pro_new_year_note
+        Sdk.BuyProNoteDifference -> R.string.buy_pro_difference_note
         else -> null
     }
 

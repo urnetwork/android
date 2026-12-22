@@ -38,6 +38,7 @@ import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.OtherPlanNotice
+import com.bringyour.network.ui.upgrade.ChangeToYearlyScreen
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
@@ -156,6 +157,7 @@ import androidx.navigation.toRoute
 import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.GuestConversionSheet
+import com.bringyour.network.ui.account.GuestPaidSignInAlert
 import com.bringyour.network.ui.account.IntroFunnel
 import com.bringyour.network.ui.account.UpgradeEntry
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
@@ -635,12 +637,30 @@ private fun MainNavHostContent(
 
     // a Play purchase was paid in this session: it cannot be refused, so a network
     // the balance then reads as a legacy guest adds its sign-in method now
+    // (a server that takes a guest's payment says when to ask: the alert below)
     var purchasePaid by rememberSaveable { mutableStateOf(false) }
+    val guestCanPayAfterPurchase by subscriptionBalanceViewModel.guestCanPay.collectAsState()
     LaunchedEffect(purchasePaid, isGuestNetworkForIntro) {
-        if (GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro)) {
+        if (GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro, guestCanPay = guestCanPayAfterPurchase)) {
             purchasePaid = false
             navController.navigate(Route.GuestConversion)
         }
+    }
+
+    // a guest that has paid is asked to add a sign-in: the sdk says when, this
+    // start and every later one until there is one. After the celebration of the
+    // payment, and not over the intro funnel
+    val guestSignInAsked by subscriptionBalanceViewModel.guestSignInAsked.collectAsState()
+    val overlayShowing by overlayViewModel.showing.collectAsState()
+    if (guestSignInAsked && !overlayShowing && !displayIntroFunnel) {
+        GuestPaidSignInAlert(
+            addSignIn = {
+                // asked for this start: closing the sheet without one doesn't ask again
+                subscriptionBalanceViewModel.putOffGuestSignIn()
+                navController.navigate(Route.GuestConversion)
+            },
+            putOff = { subscriptionBalanceViewModel.putOffGuestSignIn() },
+        )
     }
 
     /**
@@ -1760,7 +1780,15 @@ fun MainNavContent(
             }
 
             composable<Route.GuestConversion> {
+                // an email or phone added before, whose code was never entered: its
+                // code, not the choice of a sign-in again. null while it is read
+                var codeUserAuth by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) {
+                    codeUserAuth = subscriptionBalanceViewModel.guestSignInCodeUserAuth(accountViewModel.sdkNetworkUser())
+                }
+                val readCodeUserAuth = codeUserAuth ?: return@composable
                 GuestConversionSheet(
+                    codeUserAuth = readCodeUserAuth,
                     settingsViewModel = settingsViewModel,
                     activityResultSender = activityResultSender,
                     refreshJwt = subscriptionBalanceViewModel.refreshJwt,
@@ -1779,17 +1807,20 @@ fun MainNavContent(
                 popEnterTransition = NavigationAnimations.popEnterTransition(),
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) { backStackEntry ->
+                val guestCanPay by subscriptionBalanceViewModel.guestCanPay.collectAsState()
                 // whether the network is a guest is still being read: the plans
-                // show and sell meanwhile, and the answer is asked for now
+                // show and sell meanwhile, and the answer is asked for now, as is
+                // whether the server takes a guest's payment
                 LaunchedEffect(backStackEntry) {
-                    if (!guestStatusKnown) {
+                    if (!guestStatusKnown || (isGuestNetwork && !guestCanPay)) {
                         subscriptionBalanceViewModel.refreshSubscriptionBalance()
                     }
                 }
-                // every upgrade entry lands here; a guest network has no login to
-                // come back to, so it adds a sign-in method first, unless the answer
-                // that says so arrives while it is paying
-                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, purchaseInProgress = planViewModel.inProgress)) {
+                // every upgrade entry lands here; a guest network pays first and adds
+                // a sign-in after (GuestPaidSignInAlert). Where the server refuses its
+                // payment it adds the sign-in first, unless the answer that says so
+                // arrives while it is paying
+                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestCanPay = guestCanPay, purchaseInProgress = planViewModel.inProgress)) {
                     UpgradeEntry.AddSignInMethod -> {
                         GuestConversionSheet(
                             settingsViewModel = settingsViewModel,
@@ -1879,6 +1910,31 @@ fun MainNavContent(
                         },
                     )
                 }
+            }
+
+            // a monthly card plan changes to yearly (Account's button, BuyProOffer.kt)
+            composable<Route.ChangeToYearly>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                ChangeToYearlyScreen(
+                    close = { changed ->
+                        // the plan, its details and the button beside it are read again
+                        subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                        subscriptionBalanceViewModel.refreshSubscriptionState()
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        if (changed) {
+                            overlayViewModel.launchSunglassesFlight()
+                            overlayViewModel.launch(OverlayMode.Upgrade)
+                        }
+                    },
+                    openPlans = {
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointGetPro)
+                    },
+                )
             }
 
             // the device list, top level like the upgrade: the client limit

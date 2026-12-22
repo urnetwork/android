@@ -26,8 +26,11 @@ import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.ProductDetailsResult
+import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
+import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
+import com.android.billingclient.api.queryPurchasesAsync
 import com.bringyour.network.ui.MainNavHost
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.UpgradeEntry
@@ -38,8 +41,12 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.shared.enums.PlanType
+import com.bringyour.network.ui.upgrade.PlayOwnedPlan
 import com.bringyour.network.ui.upgrade.awaitPurchaseAccount
+import com.bringyour.network.ui.upgrade.playPlanToReplace
 import com.bringyour.network.ui.upgrade.playPurchaseErrorLine
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -454,14 +461,51 @@ class MainActivity: AppCompatActivity() {
 
         buildingFlowParamsBuilder.setObfuscatedAccountId(networkId)
 
+        // Change to yearly (BuyProOffer.kt): the yearly plan takes the place of
+        // this network's monthly one. The year is paid now, and Play adds what is
+        // left of the month to it
+        val changeToYearly = planViewModel.selectedPlan == PlanType.YEARLY &&
+            subscriptionBalanceViewModel.buyPro.value?.kind == Sdk.BuyProKindChangeToYearly
+        if (changeToYearly) {
+            val owned = withContext(Dispatchers.IO) {
+                billingClient?.queryPurchasesAsync(
+                    QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+                )
+            }?.purchasesList.orEmpty().map { purchase ->
+                PlayOwnedPlan(
+                    purchaseToken = purchase.purchaseToken,
+                    products = purchase.products,
+                    purchased = purchase.purchaseState == Purchase.PurchaseState.PURCHASED,
+                    autoRenewing = purchase.isAutoRenewing,
+                    networkId = purchase.accountIdentifiers?.obfuscatedAccountId,
+                )
+            }
+            playPlanToReplace(owned, productDetails.productId, networkId, changeToYearly)?.let { oldPurchaseToken ->
+                buildingFlowParamsBuilder.setSubscriptionUpdateParams(
+                    BillingFlowParams.SubscriptionUpdateParams.newBuilder()
+                        .setOldPurchaseToken(oldPurchaseToken)
+                        .setSubscriptionReplacementMode(
+                            BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.CHARGE_FULL_PRICE
+                        )
+                        .build()
+                )
+            }
+        }
+
         val billingFlowParams = buildingFlowParamsBuilder.build()
 
         // Play takes the money before the server sees the purchase, and the server
-        // cannot refuse it (support inbox 7334): a network known to be a guest adds
-        // a sign-in method first. One not known yet to be one buys, and adds it
-        // right after paying (GuestAccount.asksForSignIn). Every launch passes
-        // here, a purchase or Try again.
-        if (GuestAccount.upgradeEntry(isGuest = subscriptionBalanceViewModel.isGuestNetwork.value) == UpgradeEntry.AddSignInMethod) {
+        // cannot refuse it (support inbox 7334). A guest pays first and adds a
+        // sign-in right after (GuestPaidSignInAlert), once its server takes a
+        // guest's payment; until it says so, a network known to be a guest adds
+        // the sign-in first, and one not known yet to be one right after paying
+        // (GuestAccount.asksForSignIn). Every launch passes here, a purchase or
+        // Try again.
+        if (GuestAccount.upgradeEntry(
+                isGuest = subscriptionBalanceViewModel.isGuestNetwork.value,
+                guestCanPay = subscriptionBalanceViewModel.guestCanPay.value,
+            ) == UpgradeEntry.AddSignInMethod
+        ) {
             planViewModel.endPurchase { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
             planViewModel.setInProgress(false)
             // the add-sign-in sheet, as a refused card purchase opens it

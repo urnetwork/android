@@ -110,6 +110,8 @@ sealed class Route {
     @Serializable object Upgrade: Route()
     // a legacy guest adds a sign-in method to its network (GuestConversionSheet)
     @Serializable object GuestConversion: Route()
+    // Account -> Change to yearly: a monthly card plan (src/cryptoPay's ChangeToYearlyScreen)
+    @Serializable object ChangeToYearly: Route()
     @Serializable object Account : Route()
     @Serializable object Support : Route()
     @Serializable object Profile : Route()

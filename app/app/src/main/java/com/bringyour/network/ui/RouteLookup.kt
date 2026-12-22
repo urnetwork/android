@@ -46,6 +46,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.Leaderboard, Route.Leaderboard.serializer()),
     named(Route.Upgrade, Route.Upgrade.serializer()),
     named(Route.GuestConversion, Route.GuestConversion.serializer()),
+    named(Route.ChangeToYearly, Route.ChangeToYearly.serializer()),
     named(Route.Account, Route.Account.serializer()),
     named(Route.Support, Route.Support.serializer()),
     named(Route.Profile, Route.Profile.serializer()),

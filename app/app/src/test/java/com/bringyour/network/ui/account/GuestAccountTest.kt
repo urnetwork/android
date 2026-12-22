@@ -10,9 +10,10 @@ import org.junit.Test
 /**
  * Legacy guest networks (UPGRADE.md A4 and D8). A guest has no login method; the
  * jwt's guest_mode claim is cleared by every token refresh, so the server's
- * subscription-balance `guest` must still mark it. A guest never reaches
- * checkout, and its conversion adds a sign-in method to the same network
- * instead of signing out.
+ * subscription-balance `guest` must still mark it. A guest pays first and adds a
+ * sign-in after, where the server takes its payment; elsewhere the sign-in comes
+ * first. Its conversion adds a sign-in method to the same network instead of
+ * signing out.
  */
 class GuestAccountTest {
 
@@ -35,7 +36,7 @@ class GuestAccountTest {
         val isGuest = GuestAccount.isGuest(guestModeClaim = false, serverGuest = true)
         assertTrue("refreshed legacy guest not detected", isGuest)
         assertEquals(LoginMode.Guest, GuestAccount.loginMode(jwtParsed = true, isGuest = isGuest))
-        assertEquals(UpgradeEntry.AddSignInMethod, GuestAccount.upgradeEntry(isGuest = isGuest))
+        assertEquals(UpgradeEntry.AddSignInMethod, GuestAccount.upgradeEntry(isGuest = isGuest, guestCanPay = false))
     }
 
     @Test
@@ -50,7 +51,7 @@ class GuestAccountTest {
         val isGuest = GuestAccount.isGuest(guestModeClaim = false, serverGuest = false)
         assertFalse(isGuest)
         assertEquals(LoginMode.Authenticated, GuestAccount.loginMode(jwtParsed = true, isGuest = isGuest))
-        assertEquals(UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = isGuest))
+        assertEquals(UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = isGuest, guestCanPay = false))
     }
 
     /**
@@ -64,15 +65,46 @@ class GuestAccountTest {
         // a refreshed legacy guest, or an account, before its first balance load
         val isGuest = GuestAccount.isGuest(guestModeClaim = false, serverGuest = false)
         assertFalse(GuestAccount.guestStatusKnown(guestModeClaim = false, serverGuestLoaded = false))
-        assertEquals("the plans wait for the guest status", UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = isGuest))
+        assertEquals("the plans wait for the guest status", UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = isGuest, guestCanPay = false))
         // the balance loaded: a guest adds a sign-in method, unless it is paying
-        assertEquals(UpgradeEntry.AddSignInMethod, GuestAccount.upgradeEntry(isGuest = true))
-        assertEquals(UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = true, purchaseInProgress = true))
+        assertEquals(UpgradeEntry.AddSignInMethod, GuestAccount.upgradeEntry(isGuest = true, guestCanPay = false))
+        assertEquals(UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = true, guestCanPay = false, purchaseInProgress = true))
 
         val navHost = java.io.File("src/main/java/com/bringyour/network/ui/MainNavHost.kt").readText()
         val route = navHost.substringAfter("composable<Route.Upgrade>(").substringBefore("composable<Route.")
-        assertTrue(route.contains("GuestAccount.upgradeEntry(isGuest = isGuestNetwork, purchaseInProgress = planViewModel.inProgress)"))
+        assertTrue(route.contains("GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestCanPay = guestCanPay, purchaseInProgress = planViewModel.inProgress)"))
         assertEquals("only a guest leaves the route before the plans", 1, Regex("return@composable").findAll(route.substringBefore("paywallShown(")).count())
+    }
+
+    /**
+     * "Pay first, sign-in after" (owner, 2026-12-22): a guest had to add a
+     * sign-in before any payment. With a server that takes a guest's payment the
+     * checkout opens, on every way to pay, and the sdk says when to ask for the
+     * sign-in, which can be put off but comes back at the next start.
+     */
+    @Test
+    fun aGuestPaysFirstWhereTheServerTakesItsPayment() {
+        assertEquals(UpgradeEntry.Checkout, GuestAccount.upgradeEntry(isGuest = true, guestCanPay = true))
+        // asked once: by the sdk, not by the rule for older servers as well
+        assertFalse(GuestAccount.asksForSignIn(purchased = true, isGuest = true, guestCanPay = true))
+
+        val viewModel = java.io.File("src/main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt").readText()
+        assertTrue(viewModel.contains("_guestCanPay.value = answer.guestCanPay"))
+        assertTrue(viewModel.contains("private val _guestCanPay = MutableStateFlow(false)"))
+        // a refusal as a guest asks for the sign-in, whatever the last balance said
+        assertTrue(viewModel.substringAfter("fun guestSignInRequired() {").substringBefore("\n    }\n").contains("_guestCanPay.value = false"))
+        assertTrue(viewModel.contains("_guestSignInAsked.value = state?.guestSignIn == Sdk.GuestSignInAfterPayment"))
+
+        val navHost = java.io.File("src/main/java/com/bringyour/network/ui/MainNavHost.kt").readText()
+        val ask = navHost.substringAfter("if (guestSignInAsked && !overlayShowing && !displayIntroFunnel) {").substringBefore("\n    }\n")
+        assertTrue(ask.contains("navController.navigate(Route.GuestConversion)"))
+        assertEquals("both ways out put it off until the next start", 2, Regex("putOffGuestSignIn\\(\\)").findAll(ask).count())
+        val alert = java.io.File("src/main/java/com/bringyour/network/ui/account/GuestPaidSignInAlert.kt").readText()
+        for (text in listOf("add_a_sign_in_method", "guest_paid_add_sign_in_body", "not_now")) {
+            assertTrue(text, alert.contains("R.string.$text)"))
+        }
+        // an address added without its code opens on the code
+        assertTrue(navHost.contains("codeUserAuth = subscriptionBalanceViewModel.guestSignInCodeUserAuth(accountViewModel.sdkNetworkUser())"))
     }
 
     /**
@@ -83,13 +115,13 @@ class GuestAccountTest {
      */
     @Test
     fun aGuestThatBoughtAddsItsSignInMethodAfterwards() {
-        assertTrue(GuestAccount.asksForSignIn(purchased = true, isGuest = true))
-        assertFalse(GuestAccount.asksForSignIn(purchased = true, isGuest = false))
-        assertFalse(GuestAccount.asksForSignIn(purchased = false, isGuest = true))
+        assertTrue(GuestAccount.asksForSignIn(purchased = true, isGuest = true, guestCanPay = false))
+        assertFalse(GuestAccount.asksForSignIn(purchased = true, isGuest = false, guestCanPay = false))
+        assertFalse(GuestAccount.asksForSignIn(purchased = false, isGuest = true, guestCanPay = false))
 
         val navHost = java.io.File("src/main/java/com/bringyour/network/ui/MainNavHost.kt").readText()
         val ask = navHost.substringAfter("LaunchedEffect(purchasePaid, isGuestNetworkForIntro) {").substringBefore("\n    }\n")
-        assertTrue(ask.contains("GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro)"))
+        assertTrue(ask.contains("GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro, guestCanPay = guestCanPayAfterPurchase)"))
         assertTrue(ask.contains("navController.navigate(Route.GuestConversion)"))
         // credited, and paid with the credit still on its way
         for (paid in listOf("planViewModel.consumeUpgradeSuccessSequence(sequence)", "planViewModel.consumePurchaseReportDeferredSequence(sequence)")) {

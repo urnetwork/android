@@ -418,6 +418,17 @@ fun rememberPayWithCryptoAction(
     }
 }
 
+/**
+ * The Account button's "Change to yearly" (BuyProOffer.kt): the change of a
+ * monthly card plan ([openChangeToYearly], ChangeToYearlyScreen).
+ */
+@Composable
+fun rememberChangeToYearlyAction(
+    planViewModel: PlanViewModel,
+    openUpgrade: () -> Unit,
+    openChangeToYearly: () -> Unit,
+): () -> Unit = openChangeToYearly
+
 /** A subscription paid once in a coin (the sdk's crypto store family): it never renews. */
 private fun isOneTimeCryptoStore(store: String?): Boolean =
     !store.isNullOrEmpty() && Sdk.classifySubscriptionStore(store) == Sdk.SubscriptionStoreCrypto

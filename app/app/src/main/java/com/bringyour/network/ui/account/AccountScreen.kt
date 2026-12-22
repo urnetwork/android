@@ -82,6 +82,8 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
+import com.bringyour.network.ui.upgrade.BuyProSnapshot
+import com.bringyour.network.ui.upgrade.rememberBuyProAction
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
 import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
@@ -145,6 +147,17 @@ fun AccountScreen(
         Sdk.planAccountName(planAccountNetworkName, planAccountGuest)
     }
 
+    // the button that sells Pro beside the plan: the sdk's (BuyProOffer.kt). A
+    // guest the server takes no payment from yet has Create an account alone
+    val buyPro by subscriptionBalanceViewModel.buyPro.collectAsState()
+    val guestCanPay by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+    val openBuyPro = rememberBuyProAction(
+        planViewModel = planViewModel,
+        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) },
+        openChangeToYearly = { navController.navigate(Route.ChangeToYearly) },
+    )
+
     val refreshState = rememberPullToRefreshState()
 
     val redeemTransferBalanceSheetState = rememberFoldSafeSheetState()
@@ -198,6 +211,8 @@ fun AccountScreen(
                         onPlanLabelTap = { overlayViewModel.launchSunglassesFlight() },
                         shownPlan = shownPlan,
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        buyPro = buyPro?.takeIf { accountViewModel.loginMode != LoginMode.Guest || guestCanPay },
+                        onBuyPro = { buyPro?.let { openBuyPro(it) } },
                         isProcessingUpgrade = subscriptionBalanceViewModel.isPollingSubscriptionBalance,
                         isCheckingSolanaTransaction = subscriptionBalanceViewModel.isCheckingSolanaTransaction.collectAsState().value,
                         isPollingSubscriptionBalance = subscriptionBalanceViewModel.isPolling,
@@ -282,6 +297,9 @@ fun AccountScreenContent(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (currentPlan == Plan.Supporter) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // the button that sells Pro beside the plan (BuyProOffer.kt); null for none
+    buyPro: BuyProSnapshot? = null,
+    onBuyPro: () -> Unit = {},
     isProcessingUpgrade: Boolean, // checking for Stripe, Apple, Play
     isCheckingSolanaTransaction: Boolean, // checking for potential Solana transaction
     isPollingSubscriptionBalance: Boolean,
@@ -347,6 +365,8 @@ fun AccountScreenContent(
                     onPlanLabelTap = onPlanLabelTap,
                     shownPlan = shownPlan,
                     retryPlan = retryPlan,
+                    buyPro = buyPro,
+                    onBuyPro = onBuyPro,
                     currentStore = currentStore,
 //                    scope = scope,
                     // never logs out: that stranded a guest's plan and balance on

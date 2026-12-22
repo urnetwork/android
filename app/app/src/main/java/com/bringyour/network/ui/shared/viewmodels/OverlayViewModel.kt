@@ -23,8 +23,19 @@ class OverlayViewModel @Inject constructor(
     private val overlayRequestChannel = Channel<OverlayMode>(Channel.BUFFERED)
     val overlayRequests: Flow<OverlayMode> = overlayRequestChannel.receiveAsFlow()
 
+    private val _showing = MutableStateFlow(false)
+
     val launch: (OverlayMode) -> Unit = { mode ->
+        _showing.value = true
         overlayRequestChannel.trySend(mode)
+    }
+
+    /** An overlay shows, or was asked for: a request of the app waits until it is closed. */
+    val showing: StateFlow<Boolean> = _showing.asStateFlow()
+
+    /** FullScreenOverlay's back stack changed. */
+    fun setShowing(showing: Boolean) {
+        _showing.value = showing
     }
 
     // The Pro celebration flight (ProSunglassesFlight). Each launch bumps the

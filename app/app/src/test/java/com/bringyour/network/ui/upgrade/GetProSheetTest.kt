@@ -101,9 +101,8 @@ class GetProSheetTest {
 
     @Test
     fun thePlanRowsOfferGetPro() {
-        val rows = flavors.map { "$it/java/com/bringyour/network/ui/account/AccountRootSubscription.kt" } +
-            "main/java/com/bringyour/network/ui/settings/SettingsScreen.kt"
-        for (path in rows) {
+        // the Account row's words are the sdk's (BuyProOfferWiringTest)
+        for (path in listOf("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt")) {
             val text = source(path)
             val sells = Regex("""if \(shownPlan\.sellsPro(?: && ![A-Za-z]+)?\) \{\n\s*// the free plan's plan row[^\n]*\n\s*Text\(\n\s*stringResource\(id = R\.string\.get_pro\),""")
             assertEquals(path, 1, sells.findAll(text).count())
