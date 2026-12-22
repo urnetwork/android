@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">پیوستن با Stripe</string>
     <string name="payment_confirmation_delayed">تأیید بیش از حد انتظار طول کشیده است. طرح شما پس از تأیید به‌طور خودکار به‌روزرسانی می‌شود — نیازی به خرید دوباره نیست.</string>
     <string name="payment_confirmation_processing">در حال تأیید پرداخت شما هستیم. طرح شما به‌طور خودکار به‌روزرسانی می‌شود — لازم نیست کاری انجام دهید.</string>
+    <string name="payment_failed_not_charged">پرداخت شما انجام نشد و هیچ مبلغی از شما دریافت نشد. دوباره تلاش کنید یا به روش دیگری پرداخت کنید.</string>
     <string name="payment_failed_pay_with_crypto">پرداخت با رمزارز</string>
     <string name="payment_failed_retry">تلاش دوباره برای پرداخت</string>
     <string name="payment_failed_trial_notice">دورهٔ آزمایشی رایگان شما به پایان رسید، اما اولین پرداخت انجام نشد. برای حفظ Pro، پرداخت را دوباره امتحان کنید.</string>
-    <string name="payment_not_completed">پرداخت شما تکمیل نشد.</string>
+    <string name="payment_outcome_unknown">نتوانستیم مشخص کنیم که پرداخت شما انجام شده است یا نه. پیش از پرداخت دوباره، چند دقیقهٔ دیگر طرح خود را بررسی کنید.</string>
     <string name="payment_past_due_notice">پرداخت UR Pro شما انجام نشد. برای حفظ Pro، روش پرداخت خود را به‌روزرسانی کنید.</string>
     <string name="payment_past_due_update_payment">به‌روزرسانی روش پرداخت</string>
     <string name="payment_problem">مشکل در پرداخت</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">ارائه‌دهندگان</string>
     <string name="site_payment_error_already_subscribed">شما از قبل Pro دارید، بنابراین هیچ مبلغی کسر نشد. اشتراکتان را از طریق حساب خود مدیریت کنید.</string>
     <string name="site_payment_error_network">اتصال برقرار نشد. اتصال اینترنت خود را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="site_payment_error_outcome_unknown">نتوانستیم تأیید کنیم که پرداخت شروع شده است. هیچ مبلغی دریافت نشد، پس می‌توانید دوباره تلاش کنید.</string>
     <string name="site_payment_error_plan_unavailable">این طرح در حال حاضر در دسترس نیست. بعداً دوباره امتحان کنید.</string>
     <string name="site_save_your_seedphrase">عبارت بازیابی خود را ذخیره کنید</string>
     <string name="site_sub_cancel">لغو اشتراک</string>

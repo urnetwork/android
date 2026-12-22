@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Jiunge na Stripe</string>
     <string name="payment_confirmation_delayed">Uthibitishaji unachukua muda mrefu kuliko ilivyotarajiwa. Mpango wako utasasishwa kiotomatiki mara utakapothibitishwa — hakuna haja ya kununua tena.</string>
     <string name="payment_confirmation_processing">Tunathibitisha malipo yako sasa. Mpango wako utasasishwa kiotomatiki — huhitaji kufanya chochote.</string>
+    <string name="payment_failed_not_charged">Malipo yako hayakufanikiwa, na hujatozwa chochote. Jaribu tena, au lipa kwa njia nyingine.</string>
     <string name="payment_failed_pay_with_crypto">Lipa kwa sarafu za kidijitali</string>
     <string name="payment_failed_retry">Jaribu kulipa tena</string>
     <string name="payment_failed_trial_notice">Jaribio lako la bila malipo limeisha, lakini malipo ya kwanza hayakufanikiwa. Jaribu kulipa tena ili kuendelea na Pro.</string>
-    <string name="payment_not_completed">Malipo yako hayakuweza kukamilishwa.</string>
+    <string name="payment_outcome_unknown">Hatukuweza kujua kama malipo yako yalifanikiwa. Angalia mpango wako baada ya dakika chache kabla ya kulipa tena.</string>
     <string name="payment_past_due_notice">Malipo yako ya UR Pro hayakufanikiwa. Sasisha njia yako ya malipo ili kuendelea na Pro.</string>
     <string name="payment_past_due_update_payment">Sasisha njia ya malipo</string>
     <string name="payment_problem">Tatizo la malipo</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Watoa huduma</string>
     <string name="site_payment_error_already_subscribed">Tayari una Pro, kwa hivyo hukutozwa chochote. Dhibiti usajili wako kutoka kwenye akaunti yako.</string>
     <string name="site_payment_error_network">Imeshindwa kuunganisha. Angalia muunganisho wako wa intaneti kisha ujaribu tena.</string>
+    <string name="site_payment_error_outcome_unknown">Hatukuweza kuthibitisha kuwa malipo yalianza. Hujatozwa chochote, kwa hivyo unaweza kujaribu tena.</string>
     <string name="site_payment_error_plan_unavailable">Mpango huu haupatikani kwa sasa. Jaribu tena baadaye.</string>
     <string name="site_save_your_seedphrase">Hifadhi seedphrase yako</string>
     <string name="site_sub_cancel">Ghairi usajili</string>

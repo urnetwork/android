@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Unirse con Stripe</string>
     <string name="payment_confirmation_delayed">La confirmación está tardando más de lo esperado. Tu plan se actualizará automáticamente en cuanto se confirme — no hace falta volver a comprar.</string>
     <string name="payment_confirmation_processing">Estamos confirmando tu pago. Tu plan se actualizará automáticamente — no tienes que hacer nada.</string>
+    <string name="payment_failed_not_charged">Tu pago no se ha realizado y no se te ha cobrado nada. Inténtalo de nuevo o paga de otra forma.</string>
     <string name="payment_failed_pay_with_crypto">Pagar con criptomonedas</string>
     <string name="payment_failed_retry">Reintentar pago</string>
     <string name="payment_failed_trial_notice">Tu prueba gratuita ha terminado, pero el primer pago no se ha completado. Reintenta el pago para mantener Pro.</string>
-    <string name="payment_not_completed">No se pudo completar tu pago.</string>
+    <string name="payment_outcome_unknown">No hemos podido saber si tu pago se ha realizado. Revisa tu plan dentro de unos minutos antes de volver a pagar.</string>
     <string name="payment_past_due_notice">Tu pago de UR Pro no se ha completado. Actualiza tu método de pago para mantener Pro.</string>
     <string name="payment_past_due_update_payment">Actualizar método de pago</string>
     <string name="payment_problem">Problema con el pago</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Proveedores</string>
     <string name="site_payment_error_already_subscribed">Ya tienes Pro, así que no se te cobró nada. Gestiona tu suscripción desde tu cuenta.</string>
     <string name="site_payment_error_network">No se pudo conectar. Comprueba tu conexión a internet e inténtalo de nuevo.</string>
+    <string name="site_payment_error_outcome_unknown">No pudimos confirmar que se inició el pago. No se cobró nada, así que puedes intentarlo de nuevo.</string>
     <string name="site_payment_error_plan_unavailable">Este plan no está disponible en este momento. Inténtalo más tarde.</string>
     <string name="site_save_your_seedphrase">Guarda tu frase semilla</string>
     <string name="site_sub_cancel">Cancelar suscripción</string>

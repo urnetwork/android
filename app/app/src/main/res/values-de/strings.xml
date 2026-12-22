@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Mit Stripe beitreten</string>
     <string name="payment_confirmation_delayed">Die Bestätigung dauert länger als erwartet. Dein Plan wird automatisch aktualisiert, sobald die Zahlung bestätigt ist — du musst nicht noch einmal kaufen.</string>
     <string name="payment_confirmation_processing">Wir bestätigen gerade deine Zahlung. Dein Plan wird automatisch aktualisiert — du musst nichts tun.</string>
+    <string name="payment_failed_not_charged">Deine Zahlung ist fehlgeschlagen, und es wurde nichts berechnet. Versuche es erneut oder bezahle auf andere Weise.</string>
     <string name="payment_failed_pay_with_crypto">Mit Krypto bezahlen</string>
     <string name="payment_failed_retry">Zahlung wiederholen</string>
     <string name="payment_failed_trial_notice">Deine kostenlose Testphase ist abgelaufen, aber die erste Zahlung ist fehlgeschlagen. Wiederhole die Zahlung, um Pro zu behalten.</string>
-    <string name="payment_not_completed">Deine Zahlung konnte nicht abgeschlossen werden.</string>
+    <string name="payment_outcome_unknown">Wir konnten nicht feststellen, ob deine Zahlung durchgegangen ist. Sieh in ein paar Minuten nach deinem Plan, bevor du noch einmal bezahlst.</string>
     <string name="payment_past_due_notice">Deine Zahlung für UR Pro ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um Pro zu behalten.</string>
     <string name="payment_past_due_update_payment">Zahlungsmethode aktualisieren</string>
     <string name="payment_problem">Zahlungsproblem</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Provider</string>
     <string name="site_payment_error_already_subscribed">Du hast bereits Pro, es wurde nichts berechnet. Verwalte dein Abo in deinem Konto.</string>
     <string name="site_payment_error_network">Keine Verbindung möglich. Prüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="site_payment_error_outcome_unknown">Wir konnten nicht bestätigen, dass der Bezahlvorgang gestartet wurde. Es wurde nichts berechnet, du kannst es also erneut versuchen.</string>
     <string name="site_payment_error_plan_unavailable">Dieser Tarif ist gerade nicht verfügbar. Versuche es später erneut.</string>
     <string name="site_save_your_seedphrase">Sichere deine Seedphrase</string>
     <string name="site_sub_cancel">Abo kündigen</string>

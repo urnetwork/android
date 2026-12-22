@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Tham gia qua Stripe</string>
     <string name="payment_confirmation_delayed">Việc xác nhận đang lâu hơn dự kiến. Gói của bạn sẽ tự động cập nhật ngay khi được xác nhận — không cần mua lại.</string>
     <string name="payment_confirmation_processing">Chúng tôi đang xác nhận thanh toán của bạn. Gói của bạn sẽ tự động cập nhật — bạn không cần làm gì cả.</string>
+    <string name="payment_failed_not_charged">Khoản thanh toán của bạn không thành công và bạn chưa bị tính phí. Hãy thử lại hoặc thanh toán bằng cách khác.</string>
     <string name="payment_failed_pay_with_crypto">Thanh toán bằng tiền mã hóa</string>
     <string name="payment_failed_retry">Thử thanh toán lại</string>
     <string name="payment_failed_trial_notice">Thời gian dùng thử miễn phí của bạn đã kết thúc, nhưng khoản thanh toán đầu tiên không thành công. Hãy thử thanh toán lại để giữ Pro.</string>
-    <string name="payment_not_completed">Không thể hoàn tất thanh toán của bạn.</string>
+    <string name="payment_outcome_unknown">Chúng tôi không xác định được khoản thanh toán của bạn có thành công hay không. Hãy kiểm tra gói của bạn sau vài phút trước khi thanh toán lại.</string>
     <string name="payment_past_due_notice">Thanh toán UR Pro của bạn không thành công. Hãy cập nhật phương thức thanh toán để giữ Pro.</string>
     <string name="payment_past_due_update_payment">Cập nhật phương thức thanh toán</string>
     <string name="payment_problem">Sự cố thanh toán</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Nhà cung cấp</string>
     <string name="site_payment_error_already_subscribed">Bạn đã có Pro nên không bị tính phí. Hãy quản lý gói đăng ký trong tài khoản của bạn.</string>
     <string name="site_payment_error_network">Không thể kết nối. Kiểm tra kết nối internet của bạn rồi thử lại.</string>
+    <string name="site_payment_error_outcome_unknown">Chúng tôi không thể xác nhận rằng quá trình thanh toán đã bắt đầu. Bạn chưa bị tính phí, nên bạn có thể thử lại.</string>
     <string name="site_payment_error_plan_unavailable">Gói này hiện không khả dụng. Hãy thử lại sau.</string>
     <string name="site_save_your_seedphrase">Lưu seedphrase của bạn</string>
     <string name="site_sub_cancel">Hủy đăng ký</string>

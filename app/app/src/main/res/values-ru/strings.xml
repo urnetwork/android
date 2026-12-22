@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Присоединиться через Stripe</string>
     <string name="payment_confirmation_delayed">Подтверждение занимает больше времени, чем ожидалось. Ваш тариф обновится автоматически, как только оплата будет подтверждена, — покупать повторно не нужно.</string>
     <string name="payment_confirmation_processing">Мы подтверждаем ваш платёж. Ваш тариф обновится автоматически — ничего делать не нужно.</string>
+    <string name="payment_failed_not_charged">Платёж не прошёл, и ничего не списано. Попробуйте ещё раз или оплатите другим способом.</string>
     <string name="payment_failed_pay_with_crypto">Оплатить криптовалютой</string>
     <string name="payment_failed_retry">Повторить оплату</string>
     <string name="payment_failed_trial_notice">Ваш бесплатный пробный период закончился, но первый платёж не прошёл. Повторите оплату, чтобы сохранить Pro.</string>
-    <string name="payment_not_completed">Не удалось завершить платёж.</string>
+    <string name="payment_outcome_unknown">Нам не удалось узнать, прошёл ли платёж. Через несколько минут проверьте свой тариф, прежде чем платить снова.</string>
     <string name="payment_past_due_notice">Платёж за UR Pro не прошёл. Обновите способ оплаты, чтобы сохранить Pro.</string>
     <string name="payment_past_due_update_payment">Обновить способ оплаты</string>
     <string name="payment_problem">Проблема с оплатой</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Провайдеры</string>
     <string name="site_payment_error_already_subscribed">У вас уже есть Pro, поэтому оплата не списана. Управляйте подпиской в своём аккаунте.</string>
     <string name="site_payment_error_network">Не удалось подключиться. Проверьте подключение к интернету и попробуйте снова.</string>
+    <string name="site_payment_error_outcome_unknown">Не удалось подтвердить, что оформление оплаты началось. Ничего не списано, поэтому можно попробовать снова.</string>
     <string name="site_payment_error_plan_unavailable">Этот тариф сейчас недоступен. Попробуйте позже.</string>
     <string name="site_save_your_seedphrase">Сохраните сид-фразу</string>
     <string name="site_sub_cancel">Отменить подписку</string>

@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Stripeで参加する</string>
     <string name="payment_confirmation_delayed">確認に予想以上の時間がかかっています。確認され次第、プランは自動的に更新されます。もう一度購入する必要はありません。</string>
     <string name="payment_confirmation_processing">お支払いを確認しています。プランは自動的に更新されます。何もする必要はありません。</string>
+    <string name="payment_failed_not_charged">お支払いは完了せず、料金は請求されていません。もう一度お試しいただくか、別の方法でお支払いください。</string>
     <string name="payment_failed_pay_with_crypto">暗号資産で支払う</string>
     <string name="payment_failed_retry">お支払いを再試行</string>
     <string name="payment_failed_trial_notice">無料トライアルは終了しましたが、初回のお支払いが完了しませんでした。Pro を継続するには、お支払いを再試行してください。</string>
-    <string name="payment_not_completed">お支払いを完了できませんでした。</string>
+    <string name="payment_outcome_unknown">お支払いが完了したかどうかを確認できませんでした。もう一度お支払いになる前に、数分後にプランをご確認ください。</string>
     <string name="payment_past_due_notice">UR Pro のお支払いが完了しませんでした。Pro を継続するには、お支払い方法を更新してください。</string>
     <string name="payment_past_due_update_payment">お支払い方法を更新</string>
     <string name="payment_problem">支払いの問題</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">プロバイダー</string>
     <string name="site_payment_error_already_subscribed">すでに Pro をご利用中のため、請求は発生していません。サブスクリプションはアカウントから管理してください。</string>
     <string name="site_payment_error_network">接続できません。インターネット接続を確認して、もう一度お試しください。</string>
+    <string name="site_payment_error_outcome_unknown">お支払い手続きが開始されたことを確認できませんでした。料金は請求されていないため、もう一度お試しいただけます。</string>
     <string name="site_payment_error_plan_unavailable">このプランは現在ご利用いただけません。後でもう一度お試しください。</string>
     <string name="site_save_your_seedphrase">シードフレーズを保存</string>
     <string name="site_sub_cancel">サブスクリプションを解約</string>

@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Stripe로 가입하기</string>
     <string name="payment_confirmation_delayed">확인이 예상보다 오래 걸리고 있습니다. 확인되는 즉시 요금제가 자동으로 업데이트됩니다. 다시 구매할 필요는 없습니다.</string>
     <string name="payment_confirmation_processing">지금 결제를 확인하고 있습니다. 요금제가 자동으로 업데이트되니 아무것도 하지 않으셔도 됩니다.</string>
+    <string name="payment_failed_not_charged">결제가 완료되지 않았으며 청구된 금액은 없습니다. 다시 시도하거나 다른 방법으로 결제하세요.</string>
     <string name="payment_failed_pay_with_crypto">암호화폐로 결제</string>
     <string name="payment_failed_retry">결제 다시 시도</string>
     <string name="payment_failed_trial_notice">무료 체험이 종료되었지만 첫 결제가 처리되지 않았습니다. Pro를 계속 이용하려면 결제를 다시 시도하세요.</string>
-    <string name="payment_not_completed">결제를 완료할 수 없습니다.</string>
+    <string name="payment_outcome_unknown">결제가 완료되었는지 확인할 수 없습니다. 다시 결제하기 전에 몇 분 후 플랜을 확인하세요.</string>
     <string name="payment_past_due_notice">UR Pro 결제가 처리되지 않았습니다. Pro를 계속 이용하려면 결제 수단을 업데이트하세요.</string>
     <string name="payment_past_due_update_payment">결제 수단 업데이트</string>
     <string name="payment_problem">결제 문제</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">제공자</string>
     <string name="site_payment_error_already_subscribed">이미 Pro를 이용 중이므로 요금이 청구되지 않았습니다. 구독은 계정에서 관리하세요.</string>
     <string name="site_payment_error_network">연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.</string>
+    <string name="site_payment_error_outcome_unknown">결제가 시작되었는지 확인할 수 없습니다. 청구된 금액이 없으므로 다시 시도할 수 있습니다.</string>
     <string name="site_payment_error_plan_unavailable">이 요금제는 현재 이용할 수 없습니다. 나중에 다시 시도하세요.</string>
     <string name="site_save_your_seedphrase">시드 문구를 저장하세요</string>
     <string name="site_sub_cancel">구독 해지</string>
