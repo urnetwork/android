@@ -92,7 +92,7 @@ fun proFeaturesMessageId(prompt: String): Int = when (prompt) {
     Sdk.ProFeaturesPromptStopped -> R.string.pro_features_stopped_message
     Sdk.ProFeaturesPromptStoppedGrace -> R.string.pro_features_stopped_grace_message
     Sdk.ProFeaturesPromptHostedProxiesGrace -> R.string.hosted_proxies_grace
-    Sdk.ProFeaturesPromptHostedProxiesProRequired -> R.string.hosted_proxies_pro_required
+    Sdk.ProFeaturesPromptHostedProxiesProRequired -> R.string.hosted_proxies_pro_required_message
     else -> R.string.pro_features_upgrade_message
 }
 

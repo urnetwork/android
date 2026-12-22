@@ -533,7 +533,10 @@ fun SettingsScreen(
             // one-time auth code for now; see CloudProxy for the signed-in follow-up.
             val linkHostName = (context.applicationContext as? MainApplication)
                 ?.deviceManager?.networkSpace?.linkHostName
-            val proxiesUrl = CloudProxy.proxiesUrl(linkHostName)
+            val proxiesUrl = CloudProxy.proxiesUrl(
+                linkHostName,
+                storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),
+            )
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, proxiesUrl.toUri()))
             }

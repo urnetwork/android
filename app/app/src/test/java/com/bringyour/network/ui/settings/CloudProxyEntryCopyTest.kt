@@ -123,7 +123,8 @@ class CloudProxyEntryCopyTest {
             "if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {",
             "navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol)",
             "return@click",
-            "CloudProxy.proxiesUrl(linkHostName)",
+            "CloudProxy.proxiesUrl(",
+            "storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),",
         ).map { click.indexOf(it) }
         assertTrue("$parts", parts.all { 0 <= it })
         assertEquals(parts.sorted(), parts)

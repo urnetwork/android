@@ -22,6 +22,9 @@ object CloudProxy {
     /** The path of the cloud proxies page on the link host. */
     private const val PROXIES_PATH = "/app/proxies"
 
+    /** Tells ur.io that a store's app opened the page. */
+    private const val STORE_APP_MARKER = "store_app=1"
+
     /**
      * The https url of the cloud proxies page.
      *
@@ -33,13 +36,27 @@ object CloudProxy {
      * that opens the page signed in. It is a bearer secret, so only a one-time
      * code is ever placed in the url -- never a long-lived token. null opens the
      * page without one.
+     *
+     * [storeApp] marks the link as opened by a store's app ([isStoreApp]).
      */
-    fun proxiesUrl(linkHostName: String?, authCode: String? = null): String {
+    fun proxiesUrl(linkHostName: String?, authCode: String? = null, storeApp: Boolean = false): String {
         val host = linkHostName?.trim().orEmpty().ifEmpty { DEFAULT_PROXIES_HOST }
         val base = "https://$host$PROXIES_PATH"
         val code = authCode?.trim().orEmpty()
-        return if (code.isEmpty()) base else "$base?auth_code=$code"
+        val query = listOfNotNull(
+            "auth_code=$code".takeIf { code.isNotEmpty() },
+            STORE_APP_MARKER.takeIf { storeApp },
+        )
+        return if (query.isEmpty()) base else "$base?${query.joinToString("&")}"
     }
+
+    /**
+     * Whether the build of [distribution] (BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION)
+     * marks its link: Google Play restricts sending someone to a purchase outside
+     * it, and ur.io sells Pro, so for a marked link the page shows no price, plan
+     * or purchase.
+     */
+    fun isStoreApp(distribution: String): Boolean = distribution == "play"
 
     /**
      * Whether the cloud-proxy entry shows. The cloud proxies are tied to an
