@@ -416,7 +416,7 @@ class MainActivity: AppCompatActivity() {
         if (productDetails == null) {
 
             planViewModel.endPurchase { it.fail("product_not_found", "") }
-            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE)))
+            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE, sheetOpened = false)))
             planViewModel.setInProgress(false)
 
             return
@@ -428,7 +428,7 @@ class MainActivity: AppCompatActivity() {
         if (offer == null) {
 
             planViewModel.endPurchase { it.fail("offer_not_found", "") }
-            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE)))
+            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE, sheetOpened = false)))
             planViewModel.setInProgress(false)
 
             return
@@ -473,9 +473,11 @@ class MainActivity: AppCompatActivity() {
             val billingResult = billingClient?.launchBillingFlow(a, billingFlowParams)
             Log.i("MainActivity", "billing result: $billingResult")
             if (billingResult == null || billingResult.responseCode != BillingClient.BillingResponseCode.OK) {
-                planViewModel.setChangePlanError(getString(playPurchaseErrorLine(billingResult?.responseCode)))
+                planViewModel.setChangePlanError(getString(playPurchaseErrorLine(billingResult?.responseCode, sheetOpened = false)))
                 planViewModel.endPurchase { it.fail("play_launch_${billingResult?.responseCode}", "") }
                 planViewModel.setInProgress(false)
+            } else {
+                planViewModel.playSheetOpened()
             }
         }
 

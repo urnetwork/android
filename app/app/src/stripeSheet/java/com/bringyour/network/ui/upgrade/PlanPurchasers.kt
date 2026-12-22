@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.upgrade
 
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,6 +34,7 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
 import com.stripe.android.PaymentConfiguration
+import com.stripe.android.core.exception.StripeException
 import com.stripe.android.paymentsheet.PaymentSheet
 import com.stripe.android.paymentsheet.PaymentSheetResult
 import java.text.DateFormat
@@ -69,7 +69,7 @@ fun rememberPlanPurchaser(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val merchantName = stringResource(id = R.string.app_name)
-    val notCompleted = stringResource(id = R.string.payment_not_completed)
+    val notCharged = stringResource(id = CheckoutRefusal.notChargedLine)
     val accountNotReady = stringResource(id = R.string.account_isn_t_ready_for_purchases)
     val pending = remember { arrayOfNulls<PurchaseInFlight>(1) }
     // a prepared trial sheet waiting on the buyer's Continue; saved, so a
@@ -108,7 +108,14 @@ fun rememberPlanPurchaser(
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                     Log.e("PlanPurchaser", "payment sheet failed", result.error)
                     ClientEvents.endPurchase(attempt) { it.fail("sheet", subscriptionId) }
-                    planViewModel.setChangePlanError(listOfNotNull(notCompleted, result.error.localizedMessage).joinToString("\n"))
+                    // whether money moved, then Stripe's own sentence
+                    val line = CheckoutRefusal.sheetFailedLine(
+                        savesCardOnly = inFlight?.savesCardOnly == true,
+                        stripeStatus = (result.error as? StripeException)?.statusCode,
+                    )
+                    planViewModel.setChangePlanError(
+                        listOfNotNull(context.getString(line), result.error.localizedMessage).joinToString("\n")
+                    )
                 }
             }
         }
@@ -138,7 +145,8 @@ fun rememberPlanPurchaser(
             subscriptionBalanceViewModel.cancelPurchaseConfirmation()
             planViewModel.setInProgress(false)
             ClientEvents.endPurchase(inFlight?.attempt) { it.fail("no_intent", inFlight?.subscriptionId.orEmpty()) }
-            Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
+            // nothing to pay was prepared
+            planViewModel.setChangePlanError(notCharged)
         }
     }
 
@@ -193,7 +201,7 @@ fun rememberPlanPurchaser(
                         ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                         // a refusal the app has a line for reads that line, in the reader's language
                         planViewModel.setChangePlanError(
-                            failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
+                            failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged
                         )
                         return@request
                     }
@@ -203,6 +211,7 @@ fun rememberPlanPurchaser(
                     pending[0] = PurchaseInFlight(
                         subscriptionId = result.subscriptionId,
                         attempt = attempt,
+                        savesCardOnly = result.intentType == Sdk.StripeIntentTypeSetup,
                     )
                     val sheet = PreparedSheet(
                         setupIntentClientSecret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else "",
@@ -287,6 +296,8 @@ private class PurchaseInFlight(
     // the server's id for the subscription the sheet pays; "" from an older server
     val subscriptionId: String,
     val attempt: PurchaseAttempt,
+    // a trial's sheet: it saves the card and charges nothing
+    val savesCardOnly: Boolean,
 )
 
 /** What the sheet needs to open, from the server's answer (StripeSheetRequest). */

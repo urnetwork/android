@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.upgrade
 
 import android.webkit.WebView
-import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,7 +58,7 @@ fun rememberPlanPurchaser(
 ): PlanPurchaser {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val notCompleted = stringResource(id = R.string.payment_not_completed)
+    val notCharged = stringResource(id = CheckoutRefusal.notChargedLine)
     val accountNotReady = stringResource(id = R.string.account_isn_t_ready_for_purchases)
     // saved, so a recreated activity (a fold the activity does not handle, or the
     // process coming back) reopens the checkout instead of dropping it mid-payment
@@ -128,7 +127,7 @@ fun rememberPlanPurchaser(
                         ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                         // a refusal the app has a line for reads that line, in the reader's language
                         planViewModel.setChangePlanError(
-                            failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
+                            failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged
                         )
                         return@request
                     }
@@ -145,7 +144,8 @@ fun rememberPlanPurchaser(
                         subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                         planViewModel.setInProgress(false)
                         ClientEvents.endPurchase(attempt) { it.fail("no_intent", result.subscriptionId.orEmpty()) }
-                        Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
+                        // nothing to pay was prepared
+                        planViewModel.setChangePlanError(notCharged)
                         return@request
                     }
                     // what the server prepared is what the page charges: the trial and

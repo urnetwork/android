@@ -251,10 +251,21 @@ class PlanViewModel @Inject constructor(
     private val _billingClient = MutableStateFlow<BillingClient?>(null)
     val billingClient: StateFlow<BillingClient?> = _billingClient.asStateFlow()
 
+    // whether Play's purchase sheet has opened for the purchase in progress: a
+    // failure before it certainly charged nothing (playPurchaseErrorLine). True
+    // until a purchase starts, so a result that comes without one is unknown
+    private var playSheetOpen = true
+
+    /** Play opened its purchase sheet (MainActivity, after launchBillingFlow). */
+    fun playSheetOpened() {
+        playSheetOpen = true
+    }
+
     val upgrade: () -> Unit = {
         if (!inProgress) {
             setInProgress(true)
             setChangePlanError(null)
+            playSheetOpen = false
 
             createBillingClientConnection(
                 continueAfterRecoveredPurchase = false,
@@ -323,7 +334,7 @@ class PlanViewModel @Inject constructor(
                     if (purchaseRequested) {
                         endPurchase { it.fail("play_setup_${billingResult.responseCode}", "") }
                         Log.i("PlanViewModel", "billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
-                        setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode)))
+                        setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode, sheetOpened = false)))
                         setInProgress(false)
                     } else {
                         Log.i("PlanViewModel", "background billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
@@ -334,7 +345,7 @@ class PlanViewModel @Inject constructor(
             override fun onBillingServiceDisconnected() {
                 if (purchaseRequested && inProgress) {
                     endPurchase { it.fail("play_disconnected", "") }
-                    setChangePlanError(context.getString(playPurchaseErrorLine(BillingResponseCode.SERVICE_DISCONNECTED)))
+                    setChangePlanError(context.getString(playPurchaseErrorLine(BillingResponseCode.SERVICE_DISCONNECTED, playSheetOpen)))
                     setInProgress(false)
                 } else {
                     Log.i("PlanViewModel", "billing service disconnected (no purchase in progress)")
@@ -373,7 +384,7 @@ class PlanViewModel @Inject constructor(
                 Log.i("PlanViewModel", "purchase failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
                 endPurchase { it.fail("play_${billingResult.responseCode}", "") }
 
-                setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode)))
+                setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode, playSheetOpen)))
                 setInProgress(false)
 
             }

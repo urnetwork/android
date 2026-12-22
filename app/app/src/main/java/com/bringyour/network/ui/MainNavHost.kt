@@ -857,14 +857,16 @@ private fun MainNavHostContent(
     }
 
     purchaseRefusal?.let { refusal ->
-        val notCompleted = stringResource(id = R.string.payment_not_completed)
+        // the person has paid: a refusal without a line of its own doesn't say
+        // whether the money comes back
+        val outcomeUnknown = stringResource(id = CheckoutRefusal.outcomeUnknownLine)
         val refusalContext = LocalContext.current
         FoldSafeAlertDialog(
             onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
             title = { Text(stringResource(id = R.string.payment_problem)) },
             text = {
                 // the reader's line for the code, else the server's words
-                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, notCompleted) { id -> refusalContext.getString(id) })
+                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
             },
             confirmButton = {
                 TextButton(
