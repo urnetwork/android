@@ -120,7 +120,7 @@ class Top200Claims @Inject constructor(
         runCatching {
             Top200ReminderNotice.update(context, change)
         }.onFailure {
-            Log.i(TAG, "[top200 claim]reminder: ${it.message}")
+            Log.i(TAG, "[top200 claim]reminder: ${walletLogText(it.message)}")
         }
     }
 
