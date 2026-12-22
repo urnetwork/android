@@ -373,7 +373,7 @@ class MainActivity: AppCompatActivity() {
                     Log.i(TAG, "jwt network id is null")
                     notReady()
                 } else {
-                    Log.i(TAG, "jwt.network id is $networkId")
+                    Log.i(TAG, "jwt network id read")
                     lifecycleScope.launch {
                         upgradePlan(networkId.toString())
                     }

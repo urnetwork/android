@@ -473,7 +473,8 @@ class LoginActivity : AppCompatActivity() {
             }
         }
         if (error != null || authJwt.isNullOrEmpty()) {
-            Log.i(TAG, "appleOAuthLogin: error: $error")
+            // whether the return named an error: its text is the provider's own
+            Log.i(TAG, "appleOAuthLogin: refused, error named: ${error != null}")
             loginViewModel.setLoginError(signInRefusalLine(error, getString(R.string.login_error)))
             return
         }

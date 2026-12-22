@@ -9,13 +9,17 @@ import (
 	"testing"
 )
 
-// The app's log holds no wallet address, key or signature, and no link:
+// The app's log holds no wallet address, key or signature, no link, and
+// nothing that names an account:
 //   - the sign-in activity takes ur:// links, and names only their kind;
 //   - the wallet screens log an error's text through walletLogText, which
-//     leaves long runs of letters and digits out.
+//     leaves long runs of letters and digits out;
+//   - sign-up, sign-in and purchases log a step and its result, never the
+//     sign-in name, a token or the network id the store gets;
+//   - a provider's refusal is logged by its code or its presence.
 //
 // These read the sources. WalletLogTextTest runs the function itself.
-// Run: GOWORK=off go test -count=1 test-wallet-log-text_test.go
+// Run: GOWORK=off go test -count=1 test-private-log_test.go
 
 const walletLogMain = "app/app/src/main/java/com/bringyour/network"
 
@@ -78,18 +82,22 @@ func walletLogUnguarded(call string) string {
 	}
 }
 
+var privateLogFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+
+// the values in a string: ${…} and $name
+var privateLogValue = regexp.MustCompile(`\$\{[^}]*\}|\$[A-Za-z_]+`)
+
 func TestLoginActivityLogsNoLinkText(t *testing.T) {
 	// a link, a part of one, or an answer that holds a sign-in
 	linkText := regexp.MustCompile(`\b(u|uri|bridgeUri|intent|address|signature|message|errorMessage|action|proof)\b|\$result\b`)
-	quoted := regexp.MustCompile(`\$\{[^}]*\}|\$[A-Za-z_]+`)
-	for _, flavor := range []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"} {
+	for _, flavor := range privateLogFlavors {
 		activity := walletLogRead(t, filepath.Join(walletLogRoot(t), "app/app/src", flavor, "java/com/bringyour/network/LoginActivity.kt"))
 		calls := walletLogCalls(activity)
 		if len(calls) == 0 {
 			t.Fatalf("%s: no log call found", flavor)
 		}
 		for _, call := range calls {
-			for _, value := range quoted.FindAllString(call, -1) {
+			for _, value := range privateLogValue.FindAllString(call, -1) {
 				// an error's own message is not a link's
 				value = strings.ReplaceAll(value, "?.message", "")
 				if linkText.MatchString(value) {
@@ -150,6 +158,80 @@ func TestWalletLogTextPatternCoversEveryKeyForm(t *testing.T) {
 	} {
 		if got := pattern.ReplaceAllString(text, "…"); got != text {
 			t.Errorf("a plain text is changed: %q", got)
+		}
+	}
+}
+
+// The sign-in names, the tokens, and the network id Play gets as the
+// purchase's account id: no log call in the app prints one.
+func TestNoLogNamesAnAccount(t *testing.T) {
+	account := regexp.MustCompile(`(?i)\b(networkId|userAuth|\w*email|phone\w*|obfuscatedAccountId|accountId|purchaseToken|originalJson|byJwt|idToken|authJwt|jwt|password|seedphrase|authCode)\b`)
+	root := filepath.Join(walletLogRoot(t), "app/app/src")
+	found := 0
+	err := filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(root, path)
+		if entry.IsDir() && strings.Contains(strings.ToLower(rel), "test") {
+			return filepath.SkipDir
+		}
+		if entry.IsDir() || !strings.HasSuffix(path, ".kt") {
+			return nil
+		}
+		for _, call := range walletLogCalls(walletLogRead(t, path)) {
+			found++
+			for _, value := range privateLogValue.FindAllString(call, -1) {
+				// whether there is one says nothing of it
+				if account.MatchString(value) && !strings.Contains(value, "= null}") {
+					t.Errorf("%s: the log names an account: %s", rel, call)
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if found < 300 {
+		t.Errorf("only %d log calls found", found)
+	}
+}
+
+// A provider's own words can name an account.
+func TestProviderRefusalIsLoggedWithoutItsText(t *testing.T) {
+	root := walletLogRoot(t)
+	for _, flavor := range privateLogFlavors {
+		activity := walletLogRead(t, filepath.Join(root, "app/app/src", flavor, "java/com/bringyour/network/LoginActivity.kt"))
+		refusals := 0
+		for _, call := range walletLogCalls(activity) {
+			if !strings.Contains(call, "OAuthLogin: ") {
+				continue
+			}
+			refusals++
+			for _, value := range privateLogValue.FindAllString(call, -1) {
+				if !strings.HasSuffix(value, " != null}") {
+					t.Errorf("%s: the log gets the provider's text: %s", flavor, call)
+				}
+			}
+		}
+		if refusals == 0 {
+			t.Errorf("%s: no provider refusal is logged", flavor)
+		}
+	}
+	utils := walletLogRead(t, filepath.Join(root, walletLogMain, "ui/login/LoginUtils.kt"))
+	start := strings.Index(utils, "fun finishBrowserSignIn(")
+	if start < 0 {
+		t.Fatal("finishBrowserSignIn not found")
+	}
+	finish := utils[start:]
+	finish = finish[:strings.Index(finish, "\n}\n")]
+	if !strings.Contains(finish, `sign-in failed: $code")`) {
+		t.Error("the browser sign-in's refusal is not logged by its code")
+	}
+	for _, line := range strings.Split(finish, "\n") {
+		if strings.HasPrefix(strings.TrimSpace(line), "log(") && strings.Contains(line, "$message") {
+			t.Errorf("the log gets the provider's text: %s", strings.TrimSpace(line))
 		}
 	}
 }
