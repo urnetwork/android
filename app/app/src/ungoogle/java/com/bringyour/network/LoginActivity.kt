@@ -168,6 +168,8 @@ class LoginActivity : AppCompatActivity() {
         val action: String? = intent?.action
 
         if (Intent.ACTION_VIEW == action) {
+            // the log names a link's kind, never its text: a link carries sign-ins,
+            // addresses and signatures
             Log.i(TAG, "Login Activity hitting Intent.ACTION_VIEW == action")
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
@@ -186,7 +188,7 @@ class LoginActivity : AppCompatActivity() {
                         forwardSsoAddSignInReturn(this, SsoProvider.APPLE, u, MainActivity::class.java)
                         return
                     }
-                    Log.i(TAG, "appleOAuthLogin $u")
+                    Log.i(TAG, "appleOAuthLogin")
                     appleOAuthLogin(u)
                 } else if (isGoogleOAuthReturn(u)) {
                     // this build has no Play services: Google signs in through the
@@ -265,11 +267,11 @@ class LoginActivity : AppCompatActivity() {
                     }
                     if (bridgeUri.getQueryParameter("purpose") == BITTENSOR_SIGN_PURPOSE_CONNECT && app.device != null) {
                         // the earnings screen's wallet connect: the main activity owns that flow
-                        Log.i(TAG, "forwardWalletConnectToMain $bridgeUri")
+                        Log.i(TAG, "forwardWalletConnectToMain")
                         forwardWalletConnectToMain(bridgeUri)
                         return
                     }
-                    Log.i(TAG, "bittensorSignMessageLogin $bridgeUri")
+                    Log.i(TAG, "bittensorSignMessageLogin")
                     // a sign-in its waiting session proved is the app's own; a return no
                     // session waited for asks before it signs in (signInFromLink)
                     bittensorSignMessageLogin(bridgeUri, startedByApp = action is BittensorReturnAction.Proven)
@@ -283,7 +285,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
-                    Log.i(TAG, "createWithUri $u")
+                    Log.i(TAG, "createWithUri")
                     createWithUri(u)
                 }
             }
@@ -409,7 +411,7 @@ class LoginActivity : AppCompatActivity() {
                         isLoadingAuthCode = false
                         sessionLimitMessage?.let { loginViewModel.setLoginError(it) }
                     }
-                    Log.i(TAG, "authCodeLogin: error: result is: $result")
+                    Log.i(TAG, "authCodeLogin: error: ${result?.error?.message ?: err?.message}")
                 }
 
             } ?: run {
@@ -459,7 +461,7 @@ class LoginActivity : AppCompatActivity() {
             intent.putExtra(SnWalletConnectExtras.SIGNATURE, signature)
             intent.putExtra(SnWalletConnectExtras.MESSAGE, message)
         } else {
-            Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
+            Log.i(TAG, "wallet connect: error: code=$errorCode")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
         ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
@@ -782,7 +784,7 @@ class LoginActivity : AppCompatActivity() {
             message.isNullOrEmpty() ||
             (purpose != BITTENSOR_SIGN_PURPOSE_LOGIN && purpose != BITTENSOR_SIGN_PURPOSE_CREATE)
         ) {
-            Log.i(TAG, "bittensorSignMessageLogin: error: code=$errorCode message=$errorMessage")
+            Log.i(TAG, "bittensorSignMessageLogin: error: code=$errorCode")
             loginViewModel.setLoginError(errorMessage ?: getString(R.string.login_error))
             return
         }
