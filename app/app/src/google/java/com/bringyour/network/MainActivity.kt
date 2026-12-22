@@ -367,7 +367,7 @@ class MainActivity: AppCompatActivity() {
                 planViewModel.setChangePlanError("Network not found.")
                 planViewModel.setInProgress(false)
             } else {
-                Log.i(TAG, "jwt.network id is $networkId")
+                Log.i(TAG, "jwt network id read")
                 lifecycleScope.launch {
                     upgradePlan(networkId.toString())
                 }
