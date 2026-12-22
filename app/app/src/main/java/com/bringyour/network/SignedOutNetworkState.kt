@@ -8,6 +8,7 @@ import com.bringyour.network.ui.settings.SsoAddSignInReturns
 import com.bringyour.network.ui.shared.viewmodels.PendingSolanaPaymentStore
 import com.bringyour.network.ui.wallet.BittensorBridgeReturns
 import com.bringyour.network.ui.wallet.SnConsentReturns
+import com.bringyour.network.ui.wallet.Top200WalletReturns
 
 /**
  * Clears what the network signing out left outside the sdk's local state
@@ -23,7 +24,8 @@ import com.bringyour.network.ui.wallet.SnConsentReturns
  * - The add sheet's returns waiting to be taken (sso, Microsoft or X, and
  *   Bittensor), for the same reason.
  * - The payout consent's Bittensor return waiting for the Earnings screen: a
- *   consent the network that left signed.
+ *   consent the network that left signed. The Top 200 spot's return waiting
+ *   for its screen, likewise.
  * - The Bittensor wallet session waiting for its bridge return: an add, or a
  *   payout wallet connect, for the network that left.
  * - The Solana payment waiting for its check: a payment of the network that
@@ -41,6 +43,7 @@ internal fun clearSignedOutNetworkState(
     BrowserAddSignInReturns.take()
     BittensorAddSignInReturns.take()
     SnConsentReturns.take()
+    Top200WalletReturns.take()
     bittensorBridgeReturns.cancel()
     pendingSolanaPayment.clear()
 }

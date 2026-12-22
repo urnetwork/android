@@ -10,6 +10,7 @@ import androidx.work.Worker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.bringyour.network.ui.upgrade.TrialReminderNotice
+import com.bringyour.network.ui.wallet.Top200ReminderNotice
 import com.bringyour.sdk.LocalNotification
 import com.bringyour.sdk.LocalNotificationPlan
 import com.bringyour.sdk.Sdk
@@ -30,11 +31,12 @@ import java.util.concurrent.TimeUnit
  * the sdk again, since the sdk re-checks its rules then (a connection since,
  * a switch turned off).
  *
- * Three families use it: the re-engagement reminders (ReengageInAppOwner, kind
+ * Four families use it: the re-engagement reminders (ReengageInAppOwner, kind
  * reengage.reminder), the trial reminder (TrialReminders, kind
- * trial.reminder, under its one key) and the Pro-ending alert (DataPlanAlerts,
- * kind data_plan_alerts.pro_ending, under its one key), each under keys the
- * others never name.
+ * trial.reminder, under its one key), the Pro-ending alert (DataPlanAlerts,
+ * kind data_plan_alerts.pro_ending, under its one key) and the Top 200 claim's
+ * (Top200ReminderNotice, kind and key network.ur.top200-claim), each under
+ * keys the others never name.
  *
  * WorkManager's jobs do not run while the app is force-stopped, and run late
  * in Doze; the next plan the app applies schedules them again.
@@ -153,6 +155,7 @@ class LocalNotificationWorker(
                 )
                 Sdk.LocalNotificationKindTrialReminder -> TrialReminderNotice.deliver(applicationContext, inputData)
                 DataPlanAlerts.PRO_ENDING_KIND -> DataPlanAlerts.deliverProEnding(applicationContext, inputData)
+                Top200ReminderNotice.KIND -> Top200ReminderNotice.deliver(applicationContext, inputData)
             }
         } catch (e: Exception) {
             // a notification that cannot be posted is not retried: the next

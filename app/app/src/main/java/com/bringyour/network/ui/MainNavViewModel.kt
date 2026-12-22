@@ -126,6 +126,10 @@ sealed class Route {
     @Serializable object Earnings : Route()
     // Earnings › Top 200 › Sign fleet binding (also opened by ur://top200/sign)
     @Serializable object Top200Sign : Route()
+    // Earnings › Top 200: the network's spot (also opened by its notification)
+    @Serializable object Top200Claim : Route()
+    // Earnings › Convert to TAO
+    @Serializable object BittensorConvert : Route()
     @Serializable object Referrals : Route()
     @Serializable object Widgets : Route()
     @Serializable object BlockedRegions: Route()

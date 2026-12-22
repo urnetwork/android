@@ -83,6 +83,13 @@ fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
     }
 }
 
+/** The tile offers a claim or shows a claimed spot, so the sdk's claim is read beside it. */
+fun top200TileShowsSpot(state: Top200TileState): Boolean = when (state) {
+    is Top200TileState.Projected -> state.bindingOpen
+    is Top200TileState.Claimed -> true
+    Top200TileState.Hidden -> false
+}
+
 /** "projected · +12%": the tile's line beside the position, the margin to the Top 200 line with its sign. */
 fun top200ProjectedText(margin: Double, text: ProtocolText): String =
     text.string(R.string.earnings_top200_projected, text.signedPercent(margin))

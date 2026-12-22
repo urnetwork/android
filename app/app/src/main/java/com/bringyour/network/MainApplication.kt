@@ -600,6 +600,10 @@ class MainApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var hotspotProxyJoinNotifications: HotspotProxyJoinNotifications
 
+    // the network's Top 200 spot, kept while the app runs and is signed in
+    @Inject
+    lateinit var top200Claims: com.bringyour.network.ui.wallet.Top200Claims
+
     // the trial reminder, withdrawn at a sign-out
     @Inject
     lateinit var trialReminders: com.bringyour.network.ui.upgrade.TrialReminders
@@ -1948,6 +1952,9 @@ class MainApplication : Application(), Configuration.Provider {
         // The join notification follows the same device, with no screen
         // shown: the app process is the one that posts it on android.
         hotspotProxyJoinNotifications.start()
+        // The Top 200 spot follows it too: it is renewed, and this device's own
+        // place in it signed, with no screen shown.
+        top200Claims.start()
 
         // The mobile network's country, followed from here on the network
         // country's thread: its first report came before the network space
@@ -2052,6 +2059,8 @@ class MainApplication : Application(), Configuration.Provider {
                 // the connection reminders: the device is recorded connected
                 // now while it is, else they are planned again
                 reengage.foregrounded()
+                // a claim waiting for a later moment may go on
+                top200Claims.foregrounded()
             }
 
             override fun onStop(owner: LifecycleOwner) {
@@ -3430,6 +3439,8 @@ class MainApplication : Application(), Configuration.Provider {
             pendingSolanaPayment = pendingSolanaPaymentStore(this),
             bittensorBridgeReturns = BittensorBridgeReturns.shared,
         )
+        // and its Top 200 claim, whose notification goes too; the spot's key stays
+        top200Claims.signedOut()
         // and its trial reminder, scheduled or shown, with the switch back on
         trialReminders.signedOut()
         // and its data and plan alerts, banners and notifications, likewise

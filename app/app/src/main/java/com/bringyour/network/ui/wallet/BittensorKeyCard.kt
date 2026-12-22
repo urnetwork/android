@@ -81,6 +81,7 @@ const val EARNINGS_KEY_FINISH_SETUP_TAG = "earnings-key-finish-setup"
 const val EARNINGS_KEY_BACK_UP_TAG = "earnings-key-back-up"
 const val EARNINGS_KEY_FUNDS_DISCLAIMER_TAG = "earnings-key-funds-disclaimer"
 const val EARNINGS_KEY_CREATE_HERE_TAG = "earnings-key-create-here"
+const val EARNINGS_KEY_CONVERT_TAG = "earnings-key-convert"
 
 /** What the card's key part can do. */
 data class BittensorKeyCardActions(
@@ -89,6 +90,7 @@ data class BittensorKeyCardActions(
     val useWallet: () -> Unit = {},
     val finishSetup: () -> Unit = {},
     val openKeyScreen: () -> Unit = {},
+    val convert: () -> Unit = {},
     val reload: () -> Unit = {},
 )
 

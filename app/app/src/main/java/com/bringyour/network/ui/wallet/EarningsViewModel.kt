@@ -243,6 +243,18 @@ class EarningsViewModel @Inject constructor(
         _top200FocusRequested.value = false
     }
 
+    // the Top 200 screen's "Set up payouts": Earnings opens scrolled to the payout card
+    private val _payoutCardFocusRequested = MutableStateFlow(false)
+    val payoutCardFocusRequested: StateFlow<Boolean> = _payoutCardFocusRequested.asStateFlow()
+
+    fun requestPayoutCardFocus() {
+        _payoutCardFocusRequested.value = true
+    }
+
+    fun consumePayoutCardFocus() {
+        _payoutCardFocusRequested.value = false
+    }
+
     private val _claimDialog = MutableStateFlow<ClaimDialogState?>(null)
     val claimDialog: StateFlow<ClaimDialogState?> = _claimDialog.asStateFlow()
 

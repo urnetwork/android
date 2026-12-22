@@ -62,6 +62,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.R
@@ -142,11 +143,13 @@ fun EarningsScreen(
     val epochsLoaded by earningsViewModel.epochsLoaded.collectAsState()
     val top by earningsViewModel.top.collectAsState()
     val top200FocusRequested by earningsViewModel.top200FocusRequested.collectAsState()
-    // a request to show the tile ends with the screen, shown or not, and
+    val payoutCardFocusRequested by earningsViewModel.payoutCardFocusRequested.collectAsState()
+    // a request to show the tile or the payout card ends with the screen, shown or not, and
     // leaving closes the Key screen, which discards a phrase kept in memory
     DisposableEffect(earningsViewModel) {
         onDispose {
             earningsViewModel.consumeTop200Focus()
+            earningsViewModel.consumePayoutCardFocus()
             earningsViewModel.keyModel.closeScreen()
         }
     }
@@ -185,6 +188,22 @@ fun EarningsScreen(
     LaunchedEffect(keyScreenRequested, keyReady) {
         if (keyScreenRequested && keyReady && BittensorKeyScreenRequests.take()) {
             keyModel.openKeyScreen()
+        }
+    }
+
+    // the network's Top 200 spot, which the sdk reads beside its tile
+    val top200ClaimViewModel: Top200ClaimViewModel = hiltViewModel()
+    val top200Claim by top200ClaimViewModel.claim.collectAsState()
+    val tileShowsSpot = top200TileShowsSpot(top200TileState(top))
+    LifecycleStartEffect(top200ClaimViewModel, tileShowsSpot) {
+        top200ClaimViewModel.setShown(Top200Surface.EARNINGS_TILE, tileShowsSpot)
+        onStopOrDispose {
+            top200ClaimViewModel.setShown(Top200Surface.EARNINGS_TILE, false)
+        }
+    }
+    val openSpot = {
+        navController.navigate(Route.Top200Claim) {
+            launchSingleTop = true
         }
     }
 
@@ -253,6 +272,17 @@ fun EarningsScreen(
         top200 = top200TileState(top),
         focusTop200 = top200FocusRequested,
         onTop200Focused = earningsViewModel::consumeTop200Focus,
+        focusPayoutCard = payoutCardFocusRequested,
+        onPayoutCardFocused = earningsViewModel::consumePayoutCardFocus,
+        top200Claim = top200Claim,
+        onClaimSpot = {
+            // the one tap, while its texts are above the button
+            if (top200Claim.tileTaps) {
+                top200ClaimViewModel.tap()
+            }
+            openSpot()
+        },
+        onOpenSpot = openSpot,
         onSeeProtocolBoard = onSeeProtocolBoard,
         reliabilityWindow = reliabilityWindow,
         formatAlpha = earningsViewModel::formatAlpha,
@@ -285,6 +315,11 @@ fun EarningsScreen(
             },
             finishSetup = keyModel::finishSetup,
             openKeyScreen = keyModel::openKeyScreen,
+            convert = {
+                navController.navigate(Route.BittensorConvert) {
+                    launchSingleTop = true
+                }
+            },
             reload = keyModel::visit,
         ),
         consentChangesWallet = consentState.networkCredential,
@@ -480,6 +515,13 @@ fun EarningsScreenContent(
     // the leaderboard's "Claim on Earnings" asked for the Top 200 tile
     focusTop200: Boolean = false,
     onTop200Focused: () -> Unit = {},
+    // the Top 200 screen's "Set up payouts" asked for the payout card
+    focusPayoutCard: Boolean = false,
+    onPayoutCardFocused: () -> Unit = {},
+    // the network's spot: the tile's one tap, and its screen
+    top200Claim: Top200ClaimUi = Top200ClaimUi(),
+    onClaimSpot: () -> Unit = {},
+    onOpenSpot: () -> Unit = {},
     onSeeProtocolBoard: () -> Unit = {},
 ) {
     val refreshState = rememberPullToRefreshState()
@@ -492,20 +534,31 @@ fun EarningsScreenContent(
             onTop200Focused()
         }
     }
+    val payoutBringIntoView = remember { BringIntoViewRequester() }
+    LaunchedEffect(focusPayoutCard, consentTile == null) {
+        if (focusPayoutCard && consentTile != null) {
+            // once the card is laid out
+            withFrameNanos { }
+            payoutBringIntoView.bringIntoView()
+            onPayoutCardFocused()
+        }
+    }
     val claimsByEpoch = claims.associateBy { it.epoch }
 
     // the payout card: the consent, and the payout key where the sdk's flow fills it
     val payoutCard: @Composable () -> Unit = {
         consentTile?.let {
-            SnConsentBlock(
-                tile = it,
-                onSign = onSignConsent,
-                onRetry = onRetryConsent,
-                shortSs58 = shortSs58,
-                key = keyCard,
-                keyActions = keyActions,
-                changesWallet = consentChangesWallet,
-            )
+            Box(modifier = Modifier.bringIntoViewRequester(payoutBringIntoView)) {
+                SnConsentBlock(
+                    tile = it,
+                    onSign = onSignConsent,
+                    onRetry = onRetryConsent,
+                    shortSs58 = shortSs58,
+                    key = keyCard,
+                    keyActions = keyActions,
+                    changesWallet = consentChangesWallet,
+                )
+            }
         }
     }
 
@@ -643,6 +696,7 @@ fun EarningsScreenContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Top200BoundRow(
                             state = top200,
+                            onOpenSpot = onOpenSpot,
                             onSignFleetBinding = onSignFleetBinding,
                             onSeeBoard = onSeeProtocolBoard,
                             modifier = Modifier.bringIntoViewRequester(top200BringIntoView),
@@ -652,6 +706,8 @@ fun EarningsScreenContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Top200Tile(
                             state = top200,
+                            claim = top200Claim,
+                            onClaimSpot = onClaimSpot,
                             onSignFleetBinding = onSignFleetBinding,
                             onSeeBoard = onSeeProtocolBoard,
                             modifier = Modifier.bringIntoViewRequester(top200BringIntoView),
