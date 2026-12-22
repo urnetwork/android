@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Dołącz za pomocą Stripe</string>
     <string name="payment_confirmation_delayed">Potwierdzenie trwa dłużej niż zwykle. Twój plan zaktualizuje się automatycznie, gdy tylko zostanie potwierdzony — nie musisz kupować ponownie.</string>
     <string name="payment_confirmation_processing">Właśnie potwierdzamy twoją płatność. Twój plan zaktualizuje się automatycznie — nie musisz nic robić.</string>
+    <string name="payment_failed_not_charged">Płatność się nie powiodła i nic nie zostało pobrane. Spróbuj ponownie lub zapłać w inny sposób.</string>
     <string name="payment_failed_pay_with_crypto">Zapłać kryptowalutą</string>
     <string name="payment_failed_retry">Ponów płatność</string>
     <string name="payment_failed_trial_notice">Twój bezpłatny okres próbny dobiegł końca, ale pierwsza płatność nie powiodła się. Ponów płatność, aby zachować Pro.</string>
-    <string name="payment_not_completed">Nie udało się dokończyć płatności.</string>
+    <string name="payment_outcome_unknown">Nie udało nam się ustalić, czy płatność doszła do skutku. Zanim zapłacisz ponownie, sprawdź swój plan za kilka minut.</string>
     <string name="payment_past_due_notice">Płatność za UR Pro nie powiodła się. Zaktualizuj metodę płatności, aby zachować Pro.</string>
     <string name="payment_past_due_update_payment">Zaktualizuj metodę płatności</string>
     <string name="payment_problem">Problem z płatnością</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Dostawcy</string>
     <string name="site_payment_error_already_subscribed">Masz już Pro, więc nic nie zostało pobrane. Zarządzaj subskrypcją w swoim koncie.</string>
     <string name="site_payment_error_network">Nie można się połączyć. Sprawdź połączenie internetowe i spróbuj ponownie.</string>
+    <string name="site_payment_error_outcome_unknown">Nie udało się potwierdzić, że płatność się rozpoczęła. Nic nie zostało pobrane, więc możesz spróbować ponownie.</string>
     <string name="site_payment_error_plan_unavailable">Ten plan jest teraz niedostępny. Spróbuj ponownie później.</string>
     <string name="site_save_your_seedphrase">Zapisz swoją seedphrase</string>
     <string name="site_sub_cancel">Anuluj subskrypcję</string>

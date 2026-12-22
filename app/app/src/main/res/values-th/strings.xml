@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">เข้าร่วมด้วย Stripe</string>
     <string name="payment_confirmation_delayed">การยืนยันใช้เวลานานกว่าที่คาดไว้ แพ็กเกจของคุณจะอัปเดตโดยอัตโนมัติเมื่อได้รับการยืนยัน — ไม่ต้องซื้อซ้ำ</string>
     <string name="payment_confirmation_processing">เรากำลังยืนยันการชำระเงินของคุณ แพ็กเกจของคุณจะอัปเดตโดยอัตโนมัติ — คุณไม่ต้องทำอะไร</string>
+    <string name="payment_failed_not_charged">การชำระเงินของคุณไม่สำเร็จ และไม่มีการเรียกเก็บเงิน ลองอีกครั้งหรือชำระด้วยวิธีอื่น</string>
     <string name="payment_failed_pay_with_crypto">ชำระด้วยคริปโต</string>
     <string name="payment_failed_retry">ลองชำระเงินอีกครั้ง</string>
     <string name="payment_failed_trial_notice">ช่วงทดลองใช้ฟรีของคุณสิ้นสุดแล้ว แต่การชำระเงินครั้งแรกไม่สำเร็จ ลองชำระเงินอีกครั้งเพื่อใช้ Pro ต่อ</string>
-    <string name="payment_not_completed">การชำระเงินของคุณไม่สำเร็จ</string>
+    <string name="payment_outcome_unknown">เราไม่สามารถระบุได้ว่าการชำระเงินของคุณสำเร็จหรือไม่ โปรดตรวจสอบแพ็กเกจของคุณในอีกไม่กี่นาทีก่อนชำระเงินอีกครั้ง</string>
     <string name="payment_past_due_notice">การชำระเงินสำหรับ UR Pro ของคุณไม่สำเร็จ อัปเดตวิธีการชำระเงินเพื่อใช้ Pro ต่อ</string>
     <string name="payment_past_due_update_payment">อัปเดตวิธีการชำระเงิน</string>
     <string name="payment_problem">ปัญหาการชำระเงิน</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">ผู้ให้บริการ</string>
     <string name="site_payment_error_already_subscribed">คุณมี Pro อยู่แล้ว จึงไม่มีการเรียกเก็บเงิน จัดการการสมัครสมาชิกได้จากบัญชีของคุณ</string>
     <string name="site_payment_error_network">เชื่อมต่อไม่ได้ เช็คการเชื่อมต่ออินเทอร์เน็ตของคุณแล้วลองอีกครั้ง</string>
+    <string name="site_payment_error_outcome_unknown">เราไม่สามารถยืนยันได้ว่าการชำระเงินเริ่มขึ้นแล้ว ไม่มีการเรียกเก็บเงิน คุณจึงลองอีกครั้งได้</string>
     <string name="site_payment_error_plan_unavailable">แพ็กเกจนี้ไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง</string>
     <string name="site_save_your_seedphrase">บันทึกซีดเฟรสของคุณ</string>
     <string name="site_sub_cancel">ยกเลิกการสมัคร</string>

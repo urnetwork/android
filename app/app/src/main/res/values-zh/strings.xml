@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">使用 Stripe 加入</string>
     <string name="payment_confirmation_delayed">确认时间比预期要长。确认后，您的方案会自动更新，无需再次购买。</string>
     <string name="payment_confirmation_processing">我们正在确认您的付款。您的方案会自动更新，您无需进行任何操作。</string>
+    <string name="payment_failed_not_charged">您的付款未成功，也未产生任何扣款。请重试，或改用其他方式付款。</string>
     <string name="payment_failed_pay_with_crypto">使用加密货币支付</string>
     <string name="payment_failed_retry">重试付款</string>
     <string name="payment_failed_trial_notice">您的免费试用已结束，但首次付款未成功。请重试付款以保留 Pro。</string>
-    <string name="payment_not_completed">无法完成您的付款。</string>
+    <string name="payment_outcome_unknown">我们无法确定您的付款是否成功。请过几分钟查看您的方案，再决定是否重新付款。</string>
     <string name="payment_past_due_notice">您的 UR Pro 付款未成功。请更新支付方式以保留 Pro。</string>
     <string name="payment_past_due_update_payment">更新支付方式</string>
     <string name="payment_problem">付款问题</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">提供者</string>
     <string name="site_payment_error_already_subscribed">您已拥有 Pro，因此未扣款。请在您的账户中管理订阅。</string>
     <string name="site_payment_error_network">无法连接。请检查您的网络连接后重试。</string>
+    <string name="site_payment_error_outcome_unknown">无法确认结账是否已开始。未产生任何扣款，您可以重试。</string>
     <string name="site_payment_error_plan_unavailable">此方案暂不可用。请稍后重试。</string>
     <string name="site_save_your_seedphrase">保存你的助记词</string>
     <string name="site_sub_cancel">取消订阅</string>

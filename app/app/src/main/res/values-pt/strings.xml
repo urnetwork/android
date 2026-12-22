@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Junte-se com Stripe</string>
     <string name="payment_confirmation_delayed">A confirmação está a demorar mais do que o esperado. O seu plano é atualizado automaticamente assim que for confirmado — não é preciso comprar de novo.</string>
     <string name="payment_confirmation_processing">Estamos a confirmar o seu pagamento. O seu plano é atualizado automaticamente — não precisa de fazer nada.</string>
+    <string name="payment_failed_not_charged">O seu pagamento não foi concluído e nada foi cobrado. Tente novamente ou pague de outra forma.</string>
     <string name="payment_failed_pay_with_crypto">Pagar com criptomoedas</string>
     <string name="payment_failed_retry">Repetir pagamento</string>
     <string name="payment_failed_trial_notice">O seu teste grátis terminou, mas o primeiro pagamento não foi concluído. Repita o pagamento para manter o Pro.</string>
-    <string name="payment_not_completed">Não foi possível concluir o seu pagamento.</string>
+    <string name="payment_outcome_unknown">Não conseguimos saber se o seu pagamento foi concluído. Verifique o seu plano dentro de alguns minutos antes de pagar novamente.</string>
     <string name="payment_past_due_notice">O pagamento do UR Pro não foi concluído. Atualize o seu método de pagamento para manter o Pro.</string>
     <string name="payment_past_due_update_payment">Atualizar método de pagamento</string>
     <string name="payment_problem">Problema no pagamento</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Fornecedores</string>
     <string name="site_payment_error_already_subscribed">Já tem o Pro, por isso não foi cobrado nada. Faça a gestão da sua subscrição na sua conta.</string>
     <string name="site_payment_error_network">Não foi possível estabelecer ligação. Verifique a sua ligação à internet e tente novamente.</string>
+    <string name="site_payment_error_outcome_unknown">Não conseguimos confirmar que o pagamento foi iniciado. Nada foi cobrado, por isso pode tentar novamente.</string>
     <string name="site_payment_error_plan_unavailable">Este plano não está disponível de momento. Tente novamente mais tarde.</string>
     <string name="site_save_your_seedphrase">Guarde a sua frase-semente</string>
     <string name="site_sub_cancel">Cancelar subscrição</string>

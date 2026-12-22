@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Stripe ile katıl</string>
     <string name="payment_confirmation_delayed">Onay beklenenden uzun sürüyor. Onaylandığında planınız otomatik olarak güncellenecek — tekrar satın almanıza gerek yok.</string>
     <string name="payment_confirmation_processing">Ödemenizi şu anda onaylıyoruz. Planınız otomatik olarak güncellenecek — herhangi bir şey yapmanıza gerek yok.</string>
+    <string name="payment_failed_not_charged">Ödemeniz gerçekleşmedi ve sizden ücret alınmadı. Tekrar deneyin veya başka bir şekilde ödeyin.</string>
     <string name="payment_failed_pay_with_crypto">Kripto parayla öde</string>
     <string name="payment_failed_retry">Ödemeyi yeniden dene</string>
     <string name="payment_failed_trial_notice">Ücretsiz denemeniz sona erdi ancak ilk ödeme alınamadı. Pro\'yu kullanmaya devam etmek için ödemeyi yeniden deneyin.</string>
-    <string name="payment_not_completed">Ödemeniz tamamlanamadı.</string>
+    <string name="payment_outcome_unknown">Ödemenizin gerçekleşip gerçekleşmediğini belirleyemedik. Tekrar ödemeden önce birkaç dakika sonra planınızı kontrol edin.</string>
     <string name="payment_past_due_notice">UR Pro ödemeniz alınamadı. Pro\'yu kullanmaya devam etmek için ödeme yönteminizi güncelleyin.</string>
     <string name="payment_past_due_update_payment">Ödeme yöntemini güncelle</string>
     <string name="payment_problem">Ödeme sorunu</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Sağlayıcılar</string>
     <string name="site_payment_error_already_subscribed">Zaten Pro aboneliğiniz var, bu nedenle herhangi bir ücret alınmadı. Aboneliğinizi hesabınızdan yönetin.</string>
     <string name="site_payment_error_network">Bağlanılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="site_payment_error_outcome_unknown">Ödemenin başladığını doğrulayamadık. Sizden ücret alınmadı, bu yüzden tekrar deneyebilirsiniz.</string>
     <string name="site_payment_error_plan_unavailable">Bu plan şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="site_save_your_seedphrase">Kurtarma ifadenizi kaydedin</string>
     <string name="site_sub_cancel">Aboneliği iptal et</string>

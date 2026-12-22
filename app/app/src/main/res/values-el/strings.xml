@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Εγγραφείτε με Stripe</string>
     <string name="payment_confirmation_delayed">Η επιβεβαίωση αργεί περισσότερο από το αναμενόμενο. Το πρόγραμμά σας θα ενημερωθεί αυτόματα μόλις επιβεβαιωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
     <string name="payment_confirmation_processing">Επιβεβαιώνουμε τώρα την πληρωμή σας. Το πρόγραμμά σας θα ενημερωθεί αυτόματα — δεν χρειάζεται να κάνετε τίποτα.</string>
+    <string name="payment_failed_not_charged">Η πληρωμή σας δεν ολοκληρώθηκε και δεν χρεωθήκατε τίποτα. Δοκιμάστε ξανά ή πληρώστε με άλλον τρόπο.</string>
     <string name="payment_failed_pay_with_crypto">Πληρωμή με κρυπτονομίσματα</string>
     <string name="payment_failed_retry">Επανάληψη πληρωμής</string>
     <string name="payment_failed_trial_notice">Η δωρεάν δοκιμή σας έληξε, αλλά η πρώτη πληρωμή δεν ολοκληρώθηκε. Επαναλάβετε την πληρωμή για να διατηρήσετε το Pro.</string>
-    <string name="payment_not_completed">Η πληρωμή σας δεν ήταν δυνατό να ολοκληρωθεί.</string>
+    <string name="payment_outcome_unknown">Δεν μπορέσαμε να διαπιστώσουμε αν ολοκληρώθηκε η πληρωμή σας. Ελέγξτε το πρόγραμμά σας σε λίγα λεπτά, πριν πληρώσετε ξανά.</string>
     <string name="payment_past_due_notice">Η πληρωμή για το UR Pro δεν ολοκληρώθηκε. Ενημερώστε τον τρόπο πληρωμής σας για να διατηρήσετε το Pro.</string>
     <string name="payment_past_due_update_payment">Ενημέρωση τρόπου πληρωμής</string>
     <string name="payment_problem">Πρόβλημα πληρωμής</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Πάροχοι</string>
     <string name="site_payment_error_already_subscribed">Έχετε ήδη Pro, οπότε δεν έγινε καμία χρέωση. Διαχειριστείτε τη συνδρομή σας από τον λογαριασμό σας.</string>
     <string name="site_payment_error_network">Δεν είναι δυνατή η σύνδεση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="site_payment_error_outcome_unknown">Δεν μπορέσαμε να επιβεβαιώσουμε ότι ξεκίνησε η πληρωμή. Δεν χρεωθήκατε τίποτα, οπότε μπορείτε να δοκιμάσετε ξανά.</string>
     <string name="site_payment_error_plan_unavailable">Αυτό το πρόγραμμα δεν είναι διαθέσιμο αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
     <string name="site_save_your_seedphrase">Αποθηκεύστε τη seedphrase σας</string>
     <string name="site_sub_cancel">Ακύρωση συνδρομής</string>

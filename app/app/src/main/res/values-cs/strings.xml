@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Připojit se pomocí Stripe</string>
     <string name="payment_confirmation_delayed">Potvrzení trvá déle, než se čekalo. Váš tarif se aktualizuje automaticky, jakmile bude potvrzen — není třeba kupovat znovu.</string>
     <string name="payment_confirmation_processing">Právě potvrzujeme vaši platbu. Váš tarif se aktualizuje automaticky — nemusíte nic dělat.</string>
+    <string name="payment_failed_not_charged">Vaše platba neproběhla a nic vám nebylo účtováno. Zkuste to znovu, nebo zaplaťte jiným způsobem.</string>
     <string name="payment_failed_pay_with_crypto">Zaplatit kryptoměnou</string>
     <string name="payment_failed_retry">Zopakovat platbu</string>
     <string name="payment_failed_trial_notice">Vaše zkušební období zdarma skončilo, ale první platba neproběhla. Zopakujte platbu, abyste si Pro ponechali.</string>
-    <string name="payment_not_completed">Platbu se nepodařilo dokončit.</string>
+    <string name="payment_outcome_unknown">Nepodařilo se nám zjistit, zda vaše platba proběhla. Než zaplatíte znovu, zkontrolujte za pár minut svůj plán.</string>
     <string name="payment_past_due_notice">Platba za UR Pro neproběhla. Aktualizujte způsob platby, abyste si Pro ponechali.</string>
     <string name="payment_past_due_update_payment">Aktualizovat způsob platby</string>
     <string name="payment_problem">Problém s platbou</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Poskytovatelé</string>
     <string name="site_payment_error_already_subscribed">Pro už máte, takže vám nebylo nic účtováno. Předplatné spravujte ve svém účtu.</string>
     <string name="site_payment_error_network">Nelze se připojit. Zkontrolujte své internetové připojení a zkuste to znovu.</string>
+    <string name="site_payment_error_outcome_unknown">Nepodařilo se nám ověřit, zda platba začala. Nic vám nebylo účtováno, takže to můžete zkusit znovu.</string>
     <string name="site_payment_error_plan_unavailable">Tento tarif teď není k dispozici. Zkuste to později.</string>
     <string name="site_save_your_seedphrase">Uložte si seedphrase</string>
     <string name="site_sub_cancel">Zrušit předplatné</string>

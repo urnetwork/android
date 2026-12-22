@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Stripe के साथ जुड़ें</string>
     <string name="payment_confirmation_delayed">पुष्टि में उम्मीद से ज़्यादा समय लग रहा है। पुष्टि होते ही आपका प्लान अपने-आप अपडेट हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
     <string name="payment_confirmation_processing">हम अभी आपके भुगतान की पुष्टि कर रहे हैं। आपका प्लान अपने-आप अपडेट हो जाएगा — आपको कुछ करने की ज़रूरत नहीं है।</string>
+    <string name="payment_failed_not_charged">आपका भुगतान नहीं हो पाया, और कोई शुल्क नहीं लिया गया। फिर से कोशिश करें, या किसी और तरीके से भुगतान करें।</string>
     <string name="payment_failed_pay_with_crypto">क्रिप्टो से भुगतान करें</string>
     <string name="payment_failed_retry">भुगतान का पुनः प्रयास करें</string>
     <string name="payment_failed_trial_notice">आपका मुफ़्त ट्रायल खत्म हो गया है, लेकिन पहला भुगतान पूरा नहीं हो सका। Pro बनाए रखने के लिए फिर से भुगतान करने की कोशिश करें।</string>
-    <string name="payment_not_completed">आपका भुगतान पूरा नहीं हो सका।</string>
+    <string name="payment_outcome_unknown">हम पता नहीं लगा सके कि आपका भुगतान हुआ या नहीं। दोबारा भुगतान करने से पहले कुछ मिनट बाद अपनी योजना देखें।</string>
     <string name="payment_past_due_notice">आपका UR Pro भुगतान पूरा नहीं हो सका। Pro बनाए रखने के लिए अपना भुगतान का तरीका अपडेट करें।</string>
     <string name="payment_past_due_update_payment">भुगतान का तरीका अपडेट करें</string>
     <string name="payment_problem">भुगतान में समस्या</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">प्रदाता</string>
     <string name="site_payment_error_already_subscribed">आपके पास पहले से Pro है, इसलिए कोई शुल्क नहीं लिया गया। अपनी सदस्यता अपने खाते से प्रबंधित करें।</string>
     <string name="site_payment_error_network">कनेक्ट नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर से कोशिश करें।</string>
+    <string name="site_payment_error_outcome_unknown">हम पुष्टि नहीं कर सके कि भुगतान शुरू हुआ। कोई शुल्क नहीं लिया गया, इसलिए आप फिर से कोशिश कर सकते हैं।</string>
     <string name="site_payment_error_plan_unavailable">यह प्लान अभी उपलब्ध नहीं है। बाद में फिर से कोशिश करें।</string>
     <string name="site_save_your_seedphrase">अपना सीडफ़्रेज़ सहेजें</string>
     <string name="site_sub_cancel">सदस्यता रद्द करें</string>

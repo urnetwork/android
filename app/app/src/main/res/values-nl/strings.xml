@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">Lid worden met Stripe</string>
     <string name="payment_confirmation_delayed">De bevestiging duurt langer dan verwacht. Je abonnement wordt automatisch bijgewerkt zodra het is bevestigd — je hoeft niet opnieuw te kopen.</string>
     <string name="payment_confirmation_processing">We bevestigen nu je betaling. Je abonnement wordt automatisch bijgewerkt — je hoeft niets te doen.</string>
+    <string name="payment_failed_not_charged">Je betaling is niet gelukt en er is niets in rekening gebracht. Probeer het opnieuw of betaal op een andere manier.</string>
     <string name="payment_failed_pay_with_crypto">Betalen met crypto</string>
     <string name="payment_failed_retry">Betaling opnieuw proberen</string>
     <string name="payment_failed_trial_notice">Je gratis proefperiode is afgelopen, maar de eerste betaling is niet gelukt. Probeer de betaling opnieuw om Pro te houden.</string>
-    <string name="payment_not_completed">Je betaling kon niet worden voltooid.</string>
+    <string name="payment_outcome_unknown">We konden niet nagaan of je betaling is gelukt. Controleer over een paar minuten je plan voordat je opnieuw betaalt.</string>
     <string name="payment_past_due_notice">Je betaling voor UR Pro is niet gelukt. Werk je betaalmethode bij om Pro te houden.</string>
     <string name="payment_past_due_update_payment">Betaalmethode bijwerken</string>
     <string name="payment_problem">Betalingsprobleem</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">Providers</string>
     <string name="site_payment_error_already_subscribed">Je hebt al Pro, dus er is niets in rekening gebracht. Beheer je abonnement via je account.</string>
     <string name="site_payment_error_network">Kan geen verbinding maken. Controleer je internetverbinding en probeer het opnieuw.</string>
+    <string name="site_payment_error_outcome_unknown">We konden niet bevestigen dat het afrekenen is gestart. Er is niets in rekening gebracht, dus je kunt het opnieuw proberen.</string>
     <string name="site_payment_error_plan_unavailable">Dit abonnement is nu niet beschikbaar. Probeer het later opnieuw.</string>
     <string name="site_save_your_seedphrase">Bewaar je seedphrase</string>
     <string name="site_sub_cancel">Abonnement opzeggen</string>

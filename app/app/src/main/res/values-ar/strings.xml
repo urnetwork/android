@@ -1224,10 +1224,11 @@
     <string name="pay_with_stripe">انضم باستخدام Stripe</string>
     <string name="payment_confirmation_delayed">يستغرق التأكيد وقتًا أطول من المتوقع. سيتم تحديث خطتك تلقائيًا بمجرد تأكيد الدفع — لا داعي للشراء مرة أخرى.</string>
     <string name="payment_confirmation_processing">نحن نؤكد دفعتك الآن. سيتم تحديث خطتك تلقائيًا — لا تحتاج إلى فعل أي شيء.</string>
+    <string name="payment_failed_not_charged">لم تنجح دفعتك، ولم يُخصم أي مبلغ. حاول مرة أخرى، أو ادفع بطريقة أخرى.</string>
     <string name="payment_failed_pay_with_crypto">الدفع بالعملات المشفّرة</string>
     <string name="payment_failed_retry">إعادة محاولة الدفع</string>
     <string name="payment_failed_trial_notice">انتهت تجربتك المجانية، لكن الدفعة الأولى لم تنجح. أعد محاولة الدفع للاحتفاظ بـ Pro.</string>
-    <string name="payment_not_completed">تعذّر إتمام دفعتك.</string>
+    <string name="payment_outcome_unknown">لم نتمكن من معرفة ما إذا كانت دفعتك قد نجحت. تحقّق من خطتك بعد بضع دقائق قبل أن تدفع مرة أخرى.</string>
     <string name="payment_past_due_notice">لم تنجح عملية الدفع لاشتراك UR Pro. حدّث طريقة الدفع للاحتفاظ بـ Pro.</string>
     <string name="payment_past_due_update_payment">تحديث طريقة الدفع</string>
     <string name="payment_problem">مشكلة في الدفع</string>
@@ -1619,6 +1620,7 @@
     <string name="site_app_providers">المزوّدون</string>
     <string name="site_payment_error_already_subscribed">لديك Pro بالفعل، لذا لم يتم تحصيل أي مبلغ. يمكنك إدارة اشتراكك من حسابك.</string>
     <string name="site_payment_error_network">تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="site_payment_error_outcome_unknown">تعذّر علينا التأكد من بدء الدفع. لم يُخصم أي مبلغ، لذا يمكنك المحاولة مرة أخرى.</string>
     <string name="site_payment_error_plan_unavailable">هذه الخطة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.</string>
     <string name="site_save_your_seedphrase">احفظ عبارة الاسترداد</string>
     <string name="site_sub_cancel">إلغاء الاشتراك</string>
