@@ -875,20 +875,6 @@ import com.bringyour.network.ui.theme.DarkURColors
         // list of local destinations the tunnel never captures
         // (tunnel_local_routes.go).
         val builder = Builder()
-        configureVpnTunnel(
-            builder = VpnServiceTunnelBuilder(builder),
-            configuration = configuration,
-            apiLevel = Build.VERSION.SDK_INT,
-            mtu = Sdk.getDefaultTunnelMtu(),
-            ipv4PrefixLength = clientIpv4PrefixLength,
-            ipv6PrefixLength = Sdk.getTunnelLocalPrefixLengthIpv6().toInt(),
-            routes = VpnTunnelRouteLists(
-                excludedRoutesIpv4 = sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()),
-                captureRoutesIpv4 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()),
-                captureRoutesIpv6 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()),
-            ),
-            packageName = packageName,
-        )
         // for the log line once the tunnel is applied
         val ipv6Report = tunnelIpv6Report(configuration)
         app.device?.let { device ->
@@ -898,12 +884,31 @@ import com.bringyour.network.ui.theme.DarkURColors
             diagnosticLog.info(SERVICE_LOG_TAG, privateDnsModeLogLine(app.privateDnsMode.value))
             // establish() is a binder call that can wait seconds on a busy
             // system server (Play Android vitals: ANRs in establishVpn under
-            // updatePfd, factury crash/android A7). It runs on the VPN start
-            // queue, after every establish asked before it, and its answer is
-            // applied on the main thread in that order (applyEstablishedTunnel)
+            // updatePfd, factury crash/android A7), and the configuration
+            // before it reads the sdk's routes one at a time over JNI and asks
+            // the package manager for each app of the app rules. Both run on
+            // the VPN start queue, after every establish asked before, and
+            // the answer is applied on the main thread in that order
+            // (applyEstablishedTunnel)
             tunnelEstablish.establish(
                 key = configuration,
-                establish = { builder.establish() },
+                establish = {
+                    configureVpnTunnel(
+                        builder = VpnServiceTunnelBuilder(builder),
+                        configuration = configuration,
+                        apiLevel = Build.VERSION.SDK_INT,
+                        mtu = Sdk.getDefaultTunnelMtu(),
+                        ipv4PrefixLength = clientIpv4PrefixLength,
+                        ipv6PrefixLength = Sdk.getTunnelLocalPrefixLengthIpv6().toInt(),
+                        routes = VpnTunnelRouteLists(
+                            excludedRoutesIpv4 = sdkStringListToList(Sdk.getTunnelExcludedRoutesIpv4()),
+                            captureRoutesIpv4 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4()),
+                            captureRoutesIpv6 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6()),
+                        ),
+                        packageName = packageName,
+                    )
+                    builder.establish()
+                },
             ) { answer ->
                 applyEstablishedTunnel(device, configuration, ipv6Report, answer)
             }

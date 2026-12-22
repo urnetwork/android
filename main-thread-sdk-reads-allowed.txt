@@ -1,0 +1,100 @@
+# The reads of the sdk's values on the main thread that may stay
+# (test-main-thread-sdk-reads_test.go, factury crash/android A12). An entry is
+# `form path function`, with `*` for one part of the path (a flavor); the
+# indented lines after one or more entries are the reason they may stay. A read
+# that is not here fails the test, and so does an entry that matches none.
+#
+# "It is short" is a reason only for a list that can't grow, read once. Rows,
+# places, peers, devices and anything that is read again as it changes are read
+# off the main thread (openLiveReadings).
+
+callback */java/com/bringyour/network/LoginActivity.kt appleOAuthLogin
+callback */java/com/bringyour/network/LoginActivity.kt browserOAuthLogin
+callback */java/com/bringyour/network/LoginActivity.kt googleOAuthLogin
+callback */java/com/bringyour/network/LoginActivity.kt bittensorSignMessageLogin
+callback */java/com/bringyour/network/ui/login/LoginViewModel.kt login
+callback */java/com/bringyour/network/ui/login/LoginViewModel.kt loginWithSeedphrase
+callback */java/com/bringyour/network/ui/login/LoginViewModel.kt googleLogin
+callback */java/com/bringyour/network/ui/login/LoginViewModel.kt walletLogin*
+callback main/java/com/bringyour/network/ui/login/LoginPasswordReset.kt sendResetLink
+callback main/java/com/bringyour/network/ui/login/LoginPasswordResetAfterSend.kt sendResetLink
+callback main/java/com/bringyour/network/ui/login/LoginVerify.kt resendCode
+list */java/com/bringyour/network/LoginActivity.kt appleOAuthLogin
+list */java/com/bringyour/network/LoginActivity.kt browserOAuthLogin
+list */java/com/bringyour/network/LoginActivity.kt googleOAuthLogin
+list */java/com/bringyour/network/ui/login/LoginViewModel.kt login
+list */java/com/bringyour/network/ui/login/LoginViewModel.kt googleLogin
+  Signing in: one answer of a few fields and its short list of sign-in
+  methods, once per tap. There is no device yet, so nothing of the sdk's
+  runs that could keep Go busy.
+
+list main/java/com/bringyour/network/ui/login/SsoSignInStack.kt rememberSsoSignInStack
+  The sign-in buttons of the build, a short constant list, once as
+  the sign-in screen opens; it must be there for the first frame.
+
+callback main/java/com/bringyour/network/MainApplication.kt initializeApplicationState
+  The network space the user chose, applied once: the space's api and saved
+  session are handed on, not read.
+
+list main/java/com/bringyour/network/MainService.kt attachToCurrentDevice
+list main/java/com/bringyour/network/MainService.kt denylistBypassAppIds
+list main/java/com/bringyour/network/MainService.kt tunnelDnsServers
+list main/java/com/bringyour/network/MainService.kt tunnelDnsServersIpv6
+  The tunnel the VPN service wants, compared with the one it has before
+  anything is established: the few DNS servers and the apps the user's
+  own rules name. The routes, which are long, are read on the start queue.
+
+list main/java/com/bringyour/network/MainService.kt applySplitTunnelPlan
+  The sdk calls the adapter on its own thread, and the plan is read there,
+  before the post.
+
+list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt grid
+list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt snapshot
+  Read by ConnectViewModel's readings alone, off the main thread:
+  ConnectViewModelTest holds those and checks that the main thread reads none.
+
+list main/java/com/bringyour/network/ui/stats/BlockActionsViewModel.kt collapseHosts
+  Called by the activity list's reading (readLive), off the main thread.
+
+list main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt providerSnapshots
+list main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt contractSnapshots
+list main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt entries
+  On the writer's own thread (its HandlerThread), which its Runnable runs on.
+
+list main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt countryCodes
+list main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt order
+list main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt dohUrls
+list main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt plainDnsServers
+  The region picker's constant lists, once as the picker opens or a region is
+  chosen.
+
+list main/java/com/bringyour/network/ui/connect/ReengagePrompts.kt ReengagePrompts
+  The welcome-back sheet's highlights and reasons, a few lines remembered as
+  the sheet opens.
+
+list main/java/com/bringyour/network/ui/settings/VlessSettingsViewModel.kt *
+list main/java/com/bringyour/network/ui/account/ControlDohSettingsViewModel.kt useChinaPreset
+list main/java/com/bringyour/network/ui/account/ExtendersViewModel.kt settingsUi
+list main/java/com/bringyour/network/ui/account/ExtendersViewModel.kt decodeShare
+list main/java/com/bringyour/network/ui/stats/DnsSettingsViewModel.kt toUi
+list main/java/com/bringyour/network/ui/stats/BlockActionsViewModel.kt editorChoicesFor
+list main/java/com/bringyour/network/ui/stats/TransportSettingsViewModel.kt fromSdk
+  A settings form's own values and the choices it offers, a few strings each,
+  read once as the form opens or on its tap. The form can't show without them.
+
+list cryptoPay/java/com/bringyour/network/ui/upgrade/CryptoPayViewModel.kt paymentTabs
+list cryptoPay/java/com/bringyour/network/ui/upgrade/CryptoPayViewModel.kt refresh
+list cryptoPay/java/com/bringyour/network/ui/upgrade/CryptoPayViewModel.kt wallets
+  The coins the plan screen sells (at most seven), one invoice and the wallets
+  it names, remembered per balance answer while the user pays. The row must be
+  there for the first frame, or the plans below it move.
+
+list main/java/com/bringyour/network/LocalNotificationScheduler.kt cancel
+  The few reminders of a trial, withdrawn once at sign-out.
+
+list main/java/com/bringyour/network/ui/wallet/BittensorKeyFlow.kt revealedWords
+  The words of the key the user just asked to see, once.
+
+list main/java/com/bringyour/network/location/MockLocationFeeder.kt pushTarget
+list main/java/com/bringyour/network/ui/settings/DeveloperViewModel.kt refresh
+  Developer options, off by default.

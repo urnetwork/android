@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import com.bringyour.sdk.ConnectLocation
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -248,7 +249,10 @@ fun LocationsList(
                     }
 
                     item {
-                        val selected = selectedLocation?.connectLocationId?.bestAvailable == true
+                        // read once per location, not as the list draws: calls over JNI
+                        val selected = remember(selectedLocation) {
+                            selectedLocation?.connectLocationId?.bestAvailable == true
+                        }
                         ProviderRow(
                             location = stringResource(id = R.string.best_available_provider),
                             onClick = {

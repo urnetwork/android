@@ -86,7 +86,7 @@ func TestReferralEarnedGibPerDayIsTheSnapshots(t *testing.T) {
 		name string
 		want string
 	}{
-		{"ui/shared/viewmodels/ReferralCodeViewModel.kt", "_earnedGibPerDay.value = snapshot?.earnedGibPerDay ?: 0L"},
+		{"ui/shared/viewmodels/ReferralCodeViewModel.kt", "earnedGibPerDay = snapshot.earnedGibPerDay,"},
 		{"ui/MainNavHost.kt", "LocalReferralEarnedGibPerDay provides referralEarnedGibPerDay,"},
 		{"ui/components/referral/ReferralGoldPanel.kt", "LocalReferralEarnedGibPerDay.current.toInt()"},
 		{"ui/components/referral/ReferralBonusLine.kt", "SectionLoad.Loaded -> ReferralBonusLine.Earned(totalReferrals, earnedGibPerDay.toInt())"},

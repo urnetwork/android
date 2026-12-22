@@ -7,8 +7,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.PointsLeaderboardRow
 import com.bringyour.sdk.PointsLeaderboardViewController
@@ -16,6 +18,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -59,6 +62,26 @@ data class PointsScrollLabel(
 data class PointsLeaderboardMeUi(
     val row: PointsLeaderboardRowUi?,
     val isPublic: Boolean,
+)
+
+/** One reading of the controller, plain values: a page's rows are 12 calls over JNI each. */
+private class PointsLeaderboardReading(
+    // the sorts asked for when the reading began (sortAsks)
+    val sortAsks: Long,
+    val rows: List<PointsLeaderboardRowUi>,
+    val sort: String,
+    val isLoading: Boolean,
+    val isEndReached: Boolean,
+    val errorMessage: String,
+    val totalRanked: Long,
+    val firstLoadedPosition: Long,
+    val lastLoadedPosition: Long,
+    val hasMoreBefore: Boolean,
+    val hasMoreAfter: Boolean,
+    val latestEpoch: Long,
+    val me: PointsLeaderboardMeUi?,
+    val isSettingPublic: Boolean,
+    val isSavingEmojiTag: Boolean,
 )
 
 /**
@@ -163,6 +186,14 @@ class PointsLeaderboardViewModel @Inject constructor(
     private var sub: Sub? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
 
+    // the open controller's readings, off the main thread (factury crash/android A12)
+    private var readings: ConflatedSnapshot<PointsLeaderboardReading>? = null
+
+    // moves with each sort asked for: a reading begun before one has the
+    // sort, and the rows, it replaced
+    @Volatile
+    private var sortAsks = 0L
+
     init {
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { device ->
             attach(device)
@@ -171,18 +202,25 @@ class PointsLeaderboardViewModel @Inject constructor(
     }
 
     private fun attach(device: DeviceLocal?) {
+        readings?.close()
+        readings = null
         sub?.close()
         sub = null
         detachViewController()
         vcDevice = device
         val openVc = device?.openPointsLeaderboardViewController()
         vc = openVc
-        sub = openVc?.addPointsLeaderboardListener {
-            // the sdk calls from its own thread; state is read on main
-            viewModelScope.launch { readState() }
+        if (openVc == null) {
+            return
         }
-        openVc?.start()
-        viewModelScope.launch { readState() }
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readState(openVc) },
+            publish = { showState(it) },
+            subscribe = { request -> sub = openVc.addPointsLeaderboardListener { request() } },
+            start = { openVc.start() },
+        )
     }
 
     private fun detachViewController() {
@@ -209,13 +247,9 @@ class PointsLeaderboardViewModel @Inject constructor(
         )
     }
 
-    /**
-     * Mirrors the controller into Compose state. Rows are compared by value
-     * and only assigned when something changed, so a no-op event does not
-     * re-render the whole list.
-     */
-    private fun readState() {
-        val openVc = vc ?: return
+    /** Reads the controller, off the main thread. */
+    private fun readState(openVc: PointsLeaderboardViewController): PointsLeaderboardReading {
+        val sortAsks = sortAsks
         val list = openVc.rows
         val next = ArrayList<PointsLeaderboardRowUi>()
         if (list != null) {
@@ -224,29 +258,55 @@ class PointsLeaderboardViewModel @Inject constructor(
                 next.add(toUi(row))
             }
         }
-        if (_rows.value != next) {
-            _rows.value = next
-        }
-        sort = openVc.sort ?: Sdk.PointsLeaderboardSortPoints
-        isLoading = openVc.isLoading
-        isEndReached = openVc.isEndReached
-        errorMessage = pointsLeaderboardLoadErrorText(openVc.errorMessage ?: "", context.getString(R.string.load_failed))
-        totalRanked = openVc.totalRanked
-        firstLoadedPosition = openVc.firstLoadedPosition()
-        lastLoadedPosition = openVc.lastLoadedPosition()
-        hasMoreBefore = openVc.hasMoreBefore()
-        hasMoreAfter = openVc.hasMoreAfter()
-        latestEpoch = openVc.latestEpoch
+        return PointsLeaderboardReading(
+            sortAsks = sortAsks,
+            rows = next,
+            sort = openVc.sort ?: Sdk.PointsLeaderboardSortPoints,
+            isLoading = openVc.isLoading,
+            isEndReached = openVc.isEndReached,
+            errorMessage = pointsLeaderboardLoadErrorText(openVc.errorMessage ?: "", context.getString(R.string.load_failed)),
+            totalRanked = openVc.totalRanked,
+            firstLoadedPosition = openVc.firstLoadedPosition(),
+            lastLoadedPosition = openVc.lastLoadedPosition(),
+            hasMoreBefore = openVc.hasMoreBefore(),
+            hasMoreAfter = openVc.hasMoreAfter(),
+            latestEpoch = openVc.latestEpoch,
+            me = openVc.me?.let { PointsLeaderboardMeUi(it.row?.let(::toUi), it.pointsLeaderboardPublic) },
+            // the switch and the tag are the controller's, a change on its way included
+            isSettingPublic = openVc.isSettingPublic,
+            isSavingEmojiTag = openVc.isSavingEmojiTag,
+        )
+    }
 
-        val meSdk = openVc.me
-        val meUi = meSdk?.let { PointsLeaderboardMeUi(it.row?.let(::toUi), it.pointsLeaderboardPublic) }
-        me = meUi
-        // the switch and the tag are the controller's, a change on its way included
-        isPointsPublic = meUi?.isPublic ?: false
-        emojiTag = meUi?.row?.emojiTag ?: ""
-        isSettingPublic = openVc.isSettingPublic
-        isSavingEmojiTag = openVc.isSavingEmojiTag
-        if (!isLoading && (next.isNotEmpty() || isEndReached || errorMessage.isNotEmpty())) {
+    /**
+     * Mirrors a reading into Compose state. Rows are compared by value and
+     * only assigned when something changed, so a no-op event does not
+     * re-render the whole list.
+     */
+    private fun showState(reading: PointsLeaderboardReading) {
+        if (reading.sortAsks != sortAsks) {
+            // begun before the sort the chip shows: selectSort asked for one more
+            return
+        }
+        if (_rows.value != reading.rows) {
+            _rows.value = reading.rows
+        }
+        sort = reading.sort
+        isLoading = reading.isLoading
+        isEndReached = reading.isEndReached
+        errorMessage = reading.errorMessage
+        totalRanked = reading.totalRanked
+        firstLoadedPosition = reading.firstLoadedPosition
+        lastLoadedPosition = reading.lastLoadedPosition
+        hasMoreBefore = reading.hasMoreBefore
+        hasMoreAfter = reading.hasMoreAfter
+        latestEpoch = reading.latestEpoch
+        me = reading.me
+        isPointsPublic = reading.me?.isPublic ?: false
+        emojiTag = reading.me?.row?.emojiTag ?: ""
+        isSettingPublic = reading.isSettingPublic
+        isSavingEmojiTag = reading.isSavingEmojiTag
+        if (!isLoading && (reading.rows.isNotEmpty() || isEndReached || errorMessage.isNotEmpty())) {
             hasLoaded = true
         }
     }
@@ -259,6 +319,8 @@ class PointsLeaderboardViewModel @Inject constructor(
         // reflect the chip immediately; the controller confirms on its event
         this.sort = sort
         vc?.setSort(sort)
+        sortAsks += 1
+        readings?.request()
     }
 
     fun loadMore() {
@@ -372,6 +434,8 @@ class PointsLeaderboardViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
+        readings?.close()
+        readings = null
         sub?.close()
         sub = null
         detachViewController()

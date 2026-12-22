@@ -42,6 +42,15 @@ class BalanceCodesViewModel @Inject constructor(
 
             deviceManager.device?.api?.getNetworkRedeemedBalanceCodes { result, err ->
 
+                // the answer is read here, on its own thread: each field and
+                // item is a call over JNI (factury crash/android A12)
+                val refusal = if (err == null) result.error else null
+                val refused = refusal != null
+                val refusalMessage = refusal?.message
+                val balanceCodes = if (err != null || refused) null else result.balanceCodes?.let { codes ->
+                    (0 until codes.len()).map { i -> codes.get(i) }
+                }
+
                 viewModelScope.launch {
                     if (err != null) {
                         _errorEvents.send("Error fetching network balance codes")
@@ -49,24 +58,13 @@ class BalanceCodesViewModel @Inject constructor(
                         return@launch
                     }
 
-                    if (result.error != null) {
-                        _errorEvents.send("Error fetching network balance codes: ${result.error.message}")
+                    if (refused) {
+                        _errorEvents.send("Error fetching network balance codes: $refusalMessage")
                         _isFetchingBalanceCodes.value = false
                         return@launch
                     }
 
-                    if (result.balanceCodes != null) {
-
-                        val balanceCodes = mutableListOf<RedeemedBalanceCode>()
-                        val n = result.balanceCodes.len()
-
-                        for (i in 0 until n) {
-                            val balanceCode = result.balanceCodes.get(i)
-                            balanceCodes.add(balanceCode)
-                        }
-
-                        _balanceCodes.value = balanceCodes
-                    }
+                    balanceCodes?.let { _balanceCodes.value = it }
                     _isFetchingBalanceCodes.value = false
 
                 }

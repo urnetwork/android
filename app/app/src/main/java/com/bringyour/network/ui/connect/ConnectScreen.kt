@@ -115,10 +115,7 @@ import com.bringyour.network.PrivateDnsMode
 import com.bringyour.network.privateDnsStrictNoticeHost
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.floatingEdge
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
-import com.bringyour.sdk.Id
-import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.navigateToUpgrade
@@ -306,34 +303,25 @@ fun ConnectScreen(
     // For a selected network-peer location, resolve the device name from the live peer list so
     // the drawer shows the same label as the peer list (the location name is a connect-time
     // snapshot that can be a stale client id).
-    val selectedPeerName = connectViewModel.selectedLocation?.connectLocationId?.clientId?.idStr?.let { cid ->
+    val selectedLocation = connectViewModel.selected
+    val selectedPeerName = selectedLocation?.clientId?.let { cid ->
         networkPeersViewModel.connectedProvidePeers.firstOrNull { it.clientId == cid }?.displayName
     }
 
     // the selected location's count from the last locations fetch, not the
     // copy taken when it was selected
-    val selectedLocation = connectViewModel.selectedLocation
     val selectedProviderCount = selectedProviderCount(
-        selectedId = selectedLocation?.connectLocationId?.toString(),
+        selectedId = selectedLocation?.id,
         selectedCount = selectedLocation?.providerCount ?: 0,
-        fetched = sequenceOf(
-            locationsViewModel.connectCountries,
-            locationsViewModel.regions,
-            locationsViewModel.cities,
-            locationsViewModel.devices,
-            locationsViewModel.bestSearchMatches,
-        ).flatMap { it.asSequence() }.map { it.connectLocationId.toString() to it.providerCount },
+        fetched = locationsViewModel.providerCounts,
     )
 
     // the selected location as a favorite, for the star beside it: null when
     // it cannot be one (best available). An exit the connection stays on is
     // kept by its star
-    val selectedCanFavorite = remember(selectedLocation) {
-        selectedLocation != null && Sdk.canFavoriteLocation(selectedLocation)
-    }
-    val selectedFavorite = selectedLocation?.takeIf { selectedCanFavorite }?.let { locationsViewModel.isFavorite(it) }
+    val selectedFavorite = selectedLocation?.takeIf { it.canFavorite }?.let { locationsViewModel.isFavoriteKey(it.id) }
     val toggleSelectedFavorite: () -> Unit = {
-        selectedLocation?.let { locationsViewModel.toggleFavorite(it) }
+        selectedLocation?.location?.let { locationsViewModel.toggleFavorite(it) }
     }
 
     // the connect screen's arrangement for the window (AdaptiveLayout.kt):
@@ -382,7 +370,6 @@ fun ConnectScreen(
                     }
                 },
                 updatedStatus = displayConnectStatus,
-                providerGridPoints = connectViewModel.providerGridPoints,
                 grid = connectViewModel.grid,
                 animatedSuccessPoints = connectViewModel.shuffledSuccessPoints,
                 shuffleSuccessPoints = connectViewModel.shuffleSuccessPoints,
@@ -521,7 +508,7 @@ fun ConnectScreen(
                 belowFoldGap = belowFoldGap,
                 showActions = showActions,
                 locationRowModifier = if (showActions) Modifier else locationRowModifier,
-                selectedLocation = connectViewModel.selectedLocation,
+                selectedLocation = selectedLocation,
                 peerCount = networkPeersViewModel.connectedCount,
                 providerDiscoverable = networkPeersViewModel.providerDiscoverable,
                 deviceName = networkPeersViewModel.deviceName,
@@ -569,7 +556,7 @@ fun ConnectScreen(
                 blockActionsViewModel = blockActionsViewModel,
                 dnsSettingsViewModel = dnsSettingsViewModel,
                 blockerViewModel = blockerViewModel,
-                ipFamilyPoints = connectViewModel.ipFamilyPoints,
+                ipFamilyPoints = connectViewModel.grid.ipFamilyPoints,
                 onReferralClick = {
                     navController.navigate(Route.Referrals)
                 },
@@ -734,7 +721,7 @@ fun ConnectScreen(
                                     .padding(horizontal = 16.dp, vertical = 8.dp)
                             ) {
                                 OpenProviderListButton(
-                                    selectedLocation = connectViewModel.selectedLocation,
+                                    selectedLocation = selectedLocation,
                                     selectedPeerName = selectedPeerName,
                                     providerCount = selectedProviderCount,
                                     getLocationColor = locationsViewModel.getLocationColor,

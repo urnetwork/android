@@ -8,15 +8,16 @@ package com.bringyour.network.ui.connect
  * its entry for the same location id has the current count, so that one is
  * shown; the selection's own count is the fallback.
  *
- * [fetched] holds the fetched locations as (location id, provider count).
+ * [fetched] holds the fetched locations' provider counts by location id
+ * (LocationsListViewModel.providerCounts).
  */
 fun selectedProviderCount(
     selectedId: String?,
     selectedCount: Int,
-    fetched: Sequence<Pair<String, Int>>,
+    fetched: Map<String, Int>,
 ): Int {
     if (selectedId == null) {
         return selectedCount
     }
-    return fetched.firstOrNull { it.first == selectedId }?.second ?: selectedCount
+    return fetched[selectedId] ?: selectedCount
 }

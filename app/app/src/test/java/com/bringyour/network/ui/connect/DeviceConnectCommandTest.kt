@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.connect
 
 import com.bringyour.network.TransportDelayUi
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.Sub
@@ -66,8 +65,8 @@ class DeviceConnectCommandTest {
             return object : ConnectController {
                 override val connectionStatus: String? = null
                 override val displayState: String? = null
-                override val grid: ConnectGrid? = null
-                override val selectedLocation: ConnectLocation? = null
+                override val grid: ConnectGridUi = ConnectGridUi.None
+                override val selectedLocation: SelectedLocationUi? = null
                 override val postQuantumUnavailableLocationName: String? = null
                 override fun addGridListener(listener: () -> Unit): Sub = FakeSub()
                 override fun addConnectionStatusListener(listener: () -> Unit): Sub = FakeSub()

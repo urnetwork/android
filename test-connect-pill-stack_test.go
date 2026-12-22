@@ -186,7 +186,7 @@ func TestPillStackAdapterReadsTheSdk(t *testing.T) {
 	)
 	pillStackContainsAll(t, "SdkConnectPillStack", pillStackBlock(t, sdk, "internal class SdkConnectPillStack("),
 		"override val snapshot: ConnectPillStackUi get() = connectPillStackUi(controller.snapshot)",
-		"controller.addListener { listener(connectPillStackUi(it)) }",
+		"override fun addListener(listener: () -> Unit): Sub = controller.addListener { listener() }",
 		"override fun setPlatform(platform: String) = controller.setPlatform(platform)",
 		"override fun setAccountPro(pro: Boolean) = controller.setAccountPro(pro)",
 		"override fun toggleMode(): String = controller.toggleMode().orEmpty()",
@@ -212,7 +212,10 @@ func TestPillStackAdapterReadsTheSdk(t *testing.T) {
 
 // The view model opens the stack on the controller it presents and closes it
 // on the command queue before that controller, tells it Android's platform and
-// the plan, and keeps the presented controller's latest version alone.
+// the plan, and draws the presented controller's readings alone, made off the
+// main thread (~35 calls over JNI a reading; factury crash/android A12). A
+// controller closed in the background leaves its pills until the next one's
+// first reading; another device's never show.
 func TestPillStackFollowsThePresentedController(t *testing.T) {
 	model := pillStackKotlin(t, "ui/connect/ConnectViewModel.kt")
 	pillStackContainsInOrder(t, "openConnectViewController", pillStackBlock(t, model, "private fun openConnectViewController("),
@@ -222,18 +225,23 @@ func TestPillStackFollowsThePresentedController(t *testing.T) {
 		"vc.start()",
 	)
 	pillStackContainsInOrder(t, "openPillStack", pillStackBlock(t, model, "private fun openPillStack("),
-		"val stack = device.openConnectPillStackViewController(vc) ?: return",
+		"val stack = device.openConnectPillStackViewController(vc)",
+		"if (stack == null) {",
+		"_pillStack.value = ConnectPillStackUi.None",
 		"pillStackVc = stack",
-		"subs.add(stack.addListener { takePillStack(stack, it) })",
+		"val readings = ConflatedSnapshot(",
+		"readContext = readContext,",
+		"read = { stack.snapshot },",
+		"publish = { if (pillStackVc === stack) _pillStack.value = it },",
+		"pillStackReadings = readings",
+		"subs.add(stack.addListener { readings.request() })",
 		"stack.setPlatform(Sdk.SplitPlatformAndroid)",
 		"stack.setAccountPro(accountPro)",
-		"takePillStack(stack, stack.snapshot)",
+		"readings.request()",
 	)
-	pillStackContainsAll(t, "takePillStack", pillStackBlock(t, model, "private fun takePillStack("),
-		"viewModelScope.launch {",
-		"if (pillStackVc === stack && _pillStack.value.version < next.version) {",
-		"_pillStack.value = next",
-	)
+	if n := strings.Count(model, "stack.snapshot"); n != 1 {
+		t.Errorf("the stack's snapshot is read in %d places, want the reading alone", n)
+	}
 	pillStackContainsAll(t, "setAccountPro", pillStackBlock(t, model, "val setAccountPro: (Boolean) -> Unit = {"),
 		"accountPro = pro",
 		"pillStackVc?.setAccountPro(pro)",
@@ -249,6 +257,10 @@ func TestPillStackFollowsThePresentedController(t *testing.T) {
 	)
 	pillStackContainsAll(t, "closeConnectViewController", closing,
 		"pillStackVc = null",
+		"pillStackReadings?.close()",
+	)
+	pillStackContainsNone(t, "closeConnectViewController", closing, "_pillStack.value")
+	pillStackContainsAll(t, "setupDevice", pillStackBlock(t, model, "private fun setupDevice("),
 		"_pillStack.value = ConnectPillStackUi.None",
 	)
 

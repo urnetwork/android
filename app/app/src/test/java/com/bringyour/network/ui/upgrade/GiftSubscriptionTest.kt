@@ -128,7 +128,8 @@ class GiftSubscriptionTest {
     @Test
     fun thePlanRowsFollowThePlanStore() {
         val viewModel = code(src("main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt"))
-        assertTrue(viewModel.contains("_currentStore.value = planStore(result.currentSubscription?.store, activeStores)"))
+        assertTrue(viewModel.contains("_currentStore.value = planStore(answer.currentStore, activeStores)"))
+        assertTrue(viewModel.contains("currentStore = currentSubscription?.store"))
     }
 
     private fun strings(dir: File): Map<String, Element> {

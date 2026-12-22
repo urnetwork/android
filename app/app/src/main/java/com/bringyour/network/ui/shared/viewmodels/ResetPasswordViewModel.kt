@@ -46,9 +46,9 @@ class ResetPasswordViewModel @Inject constructor(
         val api = deviceManager.device?.api
         if (api != null) {
             api.authPasswordReset(args) { result, err ->
+                val error = result?.error?.toVerifySendError()
                 viewModelScope.launch {
 
-                    val error = result?.error?.toVerifySendError()
                     if (err != null || result == null) {
                         Log.i(TAG, "authPasswordReset error: ${err?.message}")
                         onErr(null, ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true)

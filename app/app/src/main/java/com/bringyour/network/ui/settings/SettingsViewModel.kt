@@ -257,6 +257,7 @@ class SettingsViewModel @Inject constructor(
     var isUpdatingDeviceName by mutableStateOf(false)
         private set
 
+    /** Reads this device's record on the answer's thread, each field a call over JNI, and publishes it on the main one. */
     fun fetchDeviceInfo() {
         val device = deviceManager.device ?: return
         val clientId = device.clientId?.idStr ?: return
@@ -266,10 +267,13 @@ class SettingsViewModel @Inject constructor(
             for (i in 0 until n) {
                 val info = clients.get(i) ?: continue
                 if (info.clientId?.idStr == clientId) {
+                    val id = info.deviceId
+                    val name = info.deviceName.ifEmpty { info.deviceDescription }
+                    val spec = info.deviceSpec
                     viewModelScope.launch {
-                        deviceId = info.deviceId
-                        deviceName = info.deviceName.ifEmpty { info.deviceDescription }
-                        deviceSpec = info.deviceSpec
+                        deviceId = id
+                        deviceName = name
+                        deviceSpec = spec
                     }
                     break
                 }
@@ -289,9 +293,10 @@ class SettingsViewModel @Inject constructor(
         args.deviceId = id
         args.deviceName = trimmed
         device.api?.deviceSetName(args) { result, err ->
+            val renamed = err == null && result?.error == null
             viewModelScope.launch {
                 isUpdatingDeviceName = false
-                if (err == null && result?.error == null) {
+                if (renamed) {
                     deviceName = trimmed
                     onResult(true)
                 } else {
@@ -599,22 +604,26 @@ class SettingsViewModel @Inject constructor(
         _isAddingAuth.value = true
 
         deviceManager.device?.api?.addAuth(args) { result, err ->
+            val refusal = result?.error
+            val added = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
+            val refusalCode = if (err == null) refusal?.code else null
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (added) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_add_failed),
                         stringOf = { res -> context.getString(res) },
                     )
                     if (failure.recheck) {
                         onSignInMethodsUnsure?.invoke()
                     }
-                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
+                    onError(AddAuthRefusal(failure.text, refusalCode))
                 }
             }
         } ?: run {
@@ -638,15 +647,18 @@ class SettingsViewModel @Inject constructor(
         args.authType = authType
 
         deviceManager.device?.api?.removeAuth(args) { result, err ->
+            val refusal = result?.error
+            val removed = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (removed) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_remove_failed),
                         stringOf = { res -> context.getString(res) },
                     )
@@ -775,8 +787,9 @@ class SettingsViewModel @Inject constructor(
                     return@authCodeCreate
                 }
 
+                val authCode = result.authCode
                 viewModelScope.launch {
-                    _authCode.value = result.authCode
+                    _authCode.value = authCode
                     _isCreatingAuthCode.value = false
                 }
 

@@ -155,9 +155,9 @@ fun AddAuthMethodSheet(
                     api.authVerifySend(args) { result, err ->
                         // a send whose outcome is unknown may have sent the code (the sdk's kind)
                         val outcomeUnknown = ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true
+                        val transportError = err != null || result == null
+                        val sendError = result?.error?.toVerifySendError()
                         scope.launch {
-                            val transportError = err != null || result == null
-                            val sendError = result?.error?.toVerifySendError()
                             if (resendRequested && !transportError && sendError == null) {
                                 Toast.makeText(context, context.getString(R.string.verification_code_sent_2), Toast.LENGTH_SHORT).show()
                             }
@@ -180,6 +180,11 @@ fun AddAuthMethodSheet(
                     // The server still mints one, so the network's cap of active sessions
                     // can refuse it (sessions_limit_reached: this device is signed in)
                     api.authVerify(args) { result, err ->
+                        val answered = result != null
+                        val refusal = result?.error
+                        val refused = refusal != null
+                        val refusalCode = refusal?.code
+                        val refusalMessage = refusal?.message
                         scope.launch {
                             done(
                                 when {
@@ -190,9 +195,9 @@ fun AddAuthMethodSheet(
                                         verifyErrMsg,
                                         stringOf = { res -> context.getString(res) },
                                     ).text
-                                    result == null -> verifyErrMsg
-                                    result.error != null ->
-                                        signedInErrorMessage(context, result.error.code, result.error.message) ?: verifyErrMsg
+                                    !answered -> verifyErrMsg
+                                    refused ->
+                                        signedInErrorMessage(context, refusalCode, refusalMessage) ?: verifyErrMsg
                                     else -> null
                                 }
                             )

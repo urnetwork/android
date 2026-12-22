@@ -156,7 +156,7 @@ class SessionLimitSignInTest {
         val client = between(application, "currentApi.authNetworkClient(args) { result, error ->", "callback(")
         assertTrue(client.contains("authClientRefusal(it.code, it.clientLimitPrompt)"))
         assertTrue(client.contains("signInFailureWords("))
-        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.message")
+        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.let")
         // the session limit's message, never "incorrect password"; else the
         // server's words by the sdk's rule (Sdk.signInErrorText)
         assertTrue(password.contains("failureMessage = com.bringyour.network.ui.login.signInFailureWords("))
@@ -177,7 +177,7 @@ class SessionLimitSignInTest {
             "ui/login/AuthCodeLoginSheet.kt" to "signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))",
             "ui/login/BittensorLogin.kt" to "signInFailureWords(application, err, result?.error?.code, result?.error?.message)",
             // a signed-in device: the signed-in line (sessions_limit_reached)
-            "ui/settings/AddAuthMethodSheet.kt" to "signedInErrorMessage(context, result.error.code, result.error.message)",
+            "ui/settings/AddAuthMethodSheet.kt" to "signedInErrorMessage(context, refusalCode, refusalMessage)",
             // the client after a sign-in, where its failure shows
             "ui/login/LoginUtils.kt" to "onErr(signInClientFailureMessage(app, completion))",
             "ui/LoginNavHost.kt" to "signInClientFailureMessage(context, completion)",

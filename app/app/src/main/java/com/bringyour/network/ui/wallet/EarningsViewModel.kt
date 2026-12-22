@@ -955,18 +955,21 @@ class EarningsViewModel @Inject constructor(
         args.message = message
 
         api.verifySeekerHolder(args) { result, error ->
+            // read on the answer's thread: each field is a call over JNI
+            val refusal = result?.error
+            val success = result?.success == true
+            Log.i(TAG, "[verifySeekerHolder] success = $success, refused = ${refusal != null}, error = $error")
+            val notice = SeekerVerifyNotice.fromVerifyResult(
+                requestFailed = error != null || result == null,
+                success = success,
+                serverMessage = refusal?.message,
+                walletAddress = publicKey.address,
+                serverCode = refusal?.code,
+            )
             viewModelScope.launch {
                 if (byDevice !== device) {
                     return@launch
                 }
-                Log.i(TAG, "[verifySeekerHolder] result = $result, error = $error")
-                val notice = SeekerVerifyNotice.fromVerifyResult(
-                    requestFailed = error != null || result == null,
-                    success = result?.success == true,
-                    serverMessage = result?.error?.message,
-                    walletAddress = publicKey.address,
-                    serverCode = result?.error?.code,
-                )
                 if (notice == null) {
                     _isSeekerHolder.value = true
                 } else {

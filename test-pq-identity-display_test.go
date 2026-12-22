@@ -88,9 +88,9 @@ func pqIdentityDisplayCode(source string) string {
 
 func TestPqIdentityDisplayRowsAreTheSdks(t *testing.T) {
 	model := pqIdentityDisplayKotlin(t, "shared/viewmodels/PostQuantumIdentityViewModel.kt")
-	at := strings.Index(model, "private fun update()")
+	at := strings.Index(model, "private fun readIdentities(")
 	if at < 0 {
-		t.Fatal("PostQuantumIdentityViewModel no longer has update(); update this test")
+		t.Fatal("PostQuantumIdentityViewModel no longer has readIdentities(); update this test")
 	}
 	update := model[at:]
 	if end := strings.Index(update, "override fun onCleared()"); 0 <= end {
@@ -98,14 +98,14 @@ func TestPqIdentityDisplayRowsAreTheSdks(t *testing.T) {
 	}
 	for _, read := range []string{"vc.ownIdentity", "vc.providerIdentityRows", ".displayHash", ".groupedHash"} {
 		if !strings.Contains(update, read) {
-			t.Errorf("update() does not read the sdk's rows (%s)", read)
+			t.Errorf("readIdentities() does not read the sdk's rows (%s)", read)
 		}
 	}
 	// the getters the own row was put together from, and the providers'
 	// list that has no display forms
 	for _, own := range []string{"vc.publicIdentityKeyHash", "vc.publicIdentityKey\n", "vc.providerIdentities\n"} {
 		if strings.Contains(update, own) {
-			t.Errorf("update() still builds a row from %s", strings.TrimSpace(own))
+			t.Errorf("readIdentities() still builds a row from %s", strings.TrimSpace(own))
 		}
 	}
 }

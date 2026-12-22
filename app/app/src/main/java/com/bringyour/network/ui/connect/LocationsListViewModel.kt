@@ -14,6 +14,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.TAG
@@ -43,6 +44,8 @@ class LocationsListViewModel @Inject constructor(
 
     private var locationsVc: LocationsViewController? = null
     private var filteredLocationsSub: com.bringyour.sdk.Sub? = null
+    // the presented controller's readings, off the main thread
+    private var locationsReadings: ConflatedSnapshot<*>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val controllerOwner =
@@ -81,6 +84,11 @@ class LocationsListViewModel @Inject constructor(
     // when searching, items with matchDistance of 0
     val bestSearchMatches = mutableStateListOf<ConnectLocation>()
 
+    // the provider count of each location in the lists, by its id
+    // (locationKey), for the selected location's (selectedProviderCount)
+    var providerCounts by mutableStateOf<Map<String, Int>>(mapOf())
+        private set
+
     /**
      * The user's favorites (LocalState.getFavoriteLocations): places,
      * collections and exits, the newest first, the location list's first
@@ -98,8 +106,11 @@ class LocationsListViewModel @Inject constructor(
 
     /** Whether the location is one of the favorites. */
     val isFavorite: (ConnectLocation) -> Boolean = { location ->
-        locationKey(location) in favoriteKeys
+        isFavoriteKey(locationKey(location))
     }
+
+    /** Whether the location with this id (locationKey) is one of the favorites. */
+    fun isFavoriteKey(key: String): Boolean = key in favoriteKeys
 
     /**
      * Adds the location to the favorites, at the front, or removes it when it
@@ -190,60 +201,81 @@ class LocationsListViewModel @Inject constructor(
         themedDataColor(getLocationDataColor(color))
     }
 
-    private val makeConnectLocationCollection: (ConnectLocationList) -> Collection<ConnectLocation> = { list ->
-        val locations = mutableListOf<ConnectLocation>()
-        val n = list.len()
+    /** One reading of the controller's snapshot: the rows that show, and the notice over them. */
+    private class LocationsReading(
+        val bestSearchMatches: List<ConnectLocation>,
+        val connectCountries: List<ConnectLocation>,
+        val devices: List<ConnectLocation>,
+        val cities: List<ConnectLocation>,
+        val regions: List<ConnectLocation>,
+        val providerCounts: Map<String, Int>,
+        val feedNotice: String,
+        val state: FilterLocationsState?,
+    )
 
-        for (i in 0 until n) {
-            locations.add(list.get(i))
+    private fun readConnectLocations(list: ConnectLocationList?): List<ConnectLocation> =
+        if (list == null) listOf() else (0 until list.len()).mapNotNull { list.get(it) }
+
+    /**
+     * The controller's snapshot as it is now, the latest request's. Off the
+     * main thread: hundreds of locations, a call over JNI for each and a few
+     * more for its id and count (factury crash/android A12).
+     */
+    private fun readLocations(vc: LocationsViewController): LocationsReading? {
+        val snapshot = vc.snapshot ?: return null
+        val locations = if (snapshot.showLocations) snapshot.locations else null
+        val bestSearchMatches = readConnectLocations(locations?.bestMatches)
+        val connectCountries = readConnectLocations(locations?.countries)
+        val devices = readConnectLocations(locations?.devices)
+        val cities = readConnectLocations(locations?.cities)
+        val regions = readConnectLocations(locations?.regions)
+        val providerCounts = mutableMapOf<String, Int>()
+        for (list in listOf(connectCountries, regions, cities, devices, bestSearchMatches)) {
+            for (location in list) {
+                providerCounts.putIfAbsent(locationKey(location), location.providerCount)
+            }
         }
+        return LocationsReading(
+            bestSearchMatches = bestSearchMatches,
+            connectCountries = connectCountries,
+            devices = devices,
+            cities = cities,
+            regions = regions,
+            providerCounts = providerCounts,
+            feedNotice = snapshot.feedNotice,
+            state = FilterLocationsState.fromString(snapshot.state),
+        )
+    }
 
-        locations
+    // main thread; the rows, the notice and the counts of one snapshot change
+    // together, and the reading before shows until then
+    private fun publishLocations(reading: LocationsReading) {
+        Snapshot.withMutableSnapshot {
+            bestSearchMatches.clear()
+            bestSearchMatches.addAll(reading.bestSearchMatches)
+            connectCountries.clear()
+            connectCountries.addAll(reading.connectCountries)
+            devices.clear()
+            devices.addAll(reading.devices)
+            cities.clear()
+            cities.addAll(reading.cities)
+            regions.clear()
+            regions.addAll(reading.regions)
+            providerCounts = reading.providerCounts
+        }
+        _feedNotice.value = reading.feedNotice
+        reading.state?.let { _filterLocationsState.value = it }
     }
 
     private fun addFilteredLocationsListener(vc: LocationsViewController) {
-        filteredLocationsSub = vc.addFilteredLocationsListener { _, _ ->
-            viewModelScope.launch {
-                if (locationsVc !== vc) {
-                    return@launch
-                }
-                // the controller's snapshot as it is now: the rows that show
-                // and the notice over them, the latest request's
-                val snapshot = vc.snapshot ?: return@launch
-
-                val newBestSearchMatches = mutableListOf<ConnectLocation>()
-                val newConnectCountries = mutableListOf<ConnectLocation>()
-                val newDevices = mutableListOf<ConnectLocation>()
-                val newCities = mutableListOf<ConnectLocation>()
-                val newRegions = mutableListOf<ConnectLocation>()
-
-                (if (snapshot.showLocations) snapshot.locations else null)?.let {
-                    newBestSearchMatches.addAll(makeConnectLocationCollection(it.bestMatches))
-                    newConnectCountries.addAll(makeConnectLocationCollection(it.countries))
-                    newDevices.addAll(makeConnectLocationCollection(it.devices))
-                    newCities.addAll(makeConnectLocationCollection(it.cities))
-                    newRegions.addAll(makeConnectLocationCollection(it.regions))
-                }
-
-                Snapshot.withMutableSnapshot {
-                    bestSearchMatches.clear()
-                    bestSearchMatches.addAll(newBestSearchMatches)
-                    connectCountries.clear()
-                    connectCountries.addAll(newConnectCountries)
-                    devices.clear()
-                    devices.addAll(newDevices)
-                    cities.clear()
-                    cities.addAll(newCities)
-                    regions.clear()
-                    regions.addAll(newRegions)
-                }
-
-                _feedNotice.value = snapshot.feedNotice
-                FilterLocationsState.fromString(snapshot.state)?.let {
-                    _filterLocationsState.value = it
-                }
-            }
-        }
+        val readings = ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readLocations(vc) },
+            publish = { reading -> reading?.let { publishLocations(it) } },
+        )
+        locationsReadings = readings
+        filteredLocationsSub = vc.addFilteredLocationsListener { _, _ -> readings.request() }
     }
 
     init {
@@ -283,6 +315,7 @@ class LocationsListViewModel @Inject constructor(
             devices.clear()
             cities.clear()
             regions.clear()
+            providerCounts = mapOf()
         }
     }
 
@@ -303,6 +336,8 @@ class LocationsListViewModel @Inject constructor(
     ) {
         filteredLocationsSub?.close()
         filteredLocationsSub = null
+        locationsReadings?.close()
+        locationsReadings = null
         vc.stop()
         device.closeViewController(vc)
         if (locationsVc === vc) {

@@ -116,10 +116,9 @@ class WalletAuthSignatureMismatchTest {
         assertTrue(create.contains("bittensorSignatureMismatchWallet("))
         assertTrue(create.contains("result.error.code"))
         assertTrue(source("LoginNavHost.kt").contains("manualWalletId = walletBundle.manualWalletId"))
-        assertTrue(
-            source("settings/SettingsViewModel.kt")
-                .contains("onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))")
-        )
+        val settings = source("settings/SettingsViewModel.kt")
+        assertTrue(settings.contains("val refusalCode = if (err == null) refusal?.code else null"))
+        assertTrue(settings.contains("onError(AddAuthRefusal(failure.text, refusalCode))"))
         val sheet = source("settings/AddAuthMethodSheet.kt")
         assertTrue(sheet.contains("bittensorSignatureMismatchWallet(refusal.code, manualWalletId)"))
         assertTrue(sheet.contains("addWallet(walletAuth, auth.manualWalletId)"))
