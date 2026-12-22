@@ -156,10 +156,13 @@ class SessionLimitSignInTest {
         val client = between(application, "currentApi.authNetworkClient(args) { result, error ->", "callback(")
         assertTrue(client.contains("authClientRefusal(it.code, it.clientLimitPrompt)"))
         assertTrue(client.contains("signInFailureWords("))
-        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.let")
+        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.let {")
         // the session limit's message, never "incorrect password"; else the
         // server's words by the sdk's rule (Sdk.signInErrorText)
         assertTrue(password.contains("failureMessage = com.bringyour.network.ui.login.signInFailureWords("))
+        // a failed call is worded by its kind (too many tries), never its own text
+        val failedCall = between(application, "mappedResult to error?.let {", "mappedResponse.fold(")
+        assertTrue(failedCall, failedCall.contains("com.bringyour.network.ui.login.signInFailureMessage("))
         // a retry from the device list says so too, not "something went wrong"
         val retry = between(application, "internal fun retrySignInClientLimit(", "\n    }\n")
         assertTrue(retry.contains("signInClientFailureMessage(this@MainApplication, completion)"))

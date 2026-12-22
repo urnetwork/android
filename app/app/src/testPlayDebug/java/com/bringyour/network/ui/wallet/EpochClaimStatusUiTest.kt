@@ -101,6 +101,8 @@ class EpochClaimStatusUiTest {
                     formatAlpha = { EarningsFormat.alpha(it) },
                     shortSs58 = { it },
                     explorerTxUrl = { it },
+                    // read only by the gas top-up, which a ready dialog does not show
+                    gasTopUpTao = { 0.04 },
                 )
             }
         }
