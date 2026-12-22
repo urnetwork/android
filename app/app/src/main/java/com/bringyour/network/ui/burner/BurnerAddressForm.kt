@@ -69,8 +69,9 @@ internal typealias BurnerSchedule = (delayMillis: Long, block: () -> Unit) -> Bu
  * for an earlier name is dropped. Create works only for the very name the sdk
  * said is free, and CreateAddress checks it again.
  *
- * A live approval completes the original call. Editing first withdraws it.
- * Older hosts keep their second press and the form holds the name for it.
+ * An approval leaves the address to a second press of Create, for which the
+ * form holds the name. It makes the address by itself only where the person
+ * asked for that before they pressed (QD-2011); editing first withdraws it.
  */
 internal class BurnerAddressFormModel(
     private val settings: BurnerHomeSettings,
@@ -79,7 +80,8 @@ internal class BurnerAddressFormModel(
     private val check: (localPart: String, answer: (BurnerRead<BurnerAddressCheck>) -> Unit) -> Boolean,
     private val create: (
         localPart: String,
-        pending: (BurnerPendingApproval) -> Unit,
+        // null where the person did not ask for the approval to make it
+        pending: ((BurnerPendingApproval) -> Unit)?,
         answer: (SidecarAnswer) -> Unit,
     ) -> Boolean,
     // an answer came that may have made the address: the book is to be read
@@ -136,8 +138,11 @@ internal class BurnerAddressFormModel(
         }
     }
 
-    /** Create, and Try again while it waits for an approval. */
-    fun create() {
+    /**
+     * Create, and Try again while it waits for an approval. The approval
+     * makes the address only with [finishOnApproval], the person's own choice.
+     */
+    fun create(finishOnApproval: Boolean = false) {
         if (!form.canCreate) {
             return
         }
@@ -145,18 +150,16 @@ internal class BurnerAddressFormModel(
         tries += 1
         val asked = tries
         form = form.copy(creating = true, result = null)
-        val started = create(
-            name,
-            { wait ->
-                if (asked != tries) {
-                    wait.withdraw()
-                } else if (pending == null) {
-                    pending = wait
-                    form = form.copy(creating = false, result = BurnerCreateResult.AwaitingApproval)
-                    onChanged()
-                }
-            },
-        ) { answer ->
+        val waiting: (BurnerPendingApproval) -> Unit = { wait ->
+            if (asked != tries) {
+                wait.withdraw()
+            } else if (pending == null) {
+                pending = wait
+                form = form.copy(creating = false, result = BurnerCreateResult.AwaitingApproval)
+                onChanged()
+            }
+        }
+        val started = create(name, waiting.takeIf { finishOnApproval }) { answer ->
             if (asked == tries) {
                 tries += 1
                 pending = null

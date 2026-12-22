@@ -355,8 +355,10 @@ internal class BurnerHomeScreenModel<S : Any>(
             // a background between closes the controller, and the answer
             // still says what became of the address
             session.mailAction(
-                { opened, waiting, created -> opened.createAddress(name, waiting, created) },
-                pending,
+                { opened, waiting, created ->
+                    if (pending == null) opened.createAddress(name, created) else opened.createAddress(name, waiting, created)
+                },
+                { wait -> pending?.invoke(wait) ?: wait.withdraw() },
                 answer,
             )
         },

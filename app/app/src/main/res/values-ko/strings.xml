@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">읽지 않음</string>
     <string name="burner_unreadable">이 기기에서 읽을 수 없는 메일이 있습니다.</string>
     <string name="burner_waiting">다른 기기의 승인을 기다리는 중</string>
+    <string name="burner_waiting_address_line">주소가 아직 생성되지 않았습니다. 그 기기에서 승인한 후 다시 시도하세요.</string>
     <string name="burner_waiting_line">아직 아무것도 보내지 않았습니다. 그 기기에서 승인한 뒤 다시 보내세요.</string>
     <string name="burner_write">메시지를 입력하세요</string>
     <string name="burner_yesterday">어제</string>

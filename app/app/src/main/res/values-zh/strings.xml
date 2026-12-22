@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">未读</string>
     <string name="burner_unreadable">部分邮件无法在此设备上读取。</string>
     <string name="burner_waiting">正在等待另一台设备批准</string>
+    <string name="burner_waiting_address_line">地址尚未创建。在那台设备上批准后，请重试。</string>
     <string name="burner_waiting_line">尚未发送任何内容。在那台设备上批准后，请重新发送。</string>
     <string name="burner_write">写邮件</string>
     <string name="burner_yesterday">昨天</string>

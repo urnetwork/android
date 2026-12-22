@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">Ungelesen</string>
     <string name="burner_unreadable">Einige E-Mails können auf diesem Gerät nicht gelesen werden.</string>
     <string name="burner_waiting">Wartet auf Freigabe auf einem anderen Gerät</string>
+    <string name="burner_waiting_address_line">Die Adresse ist noch nicht erstellt. Versuch es erneut, sobald du sie dort freigegeben hast.</string>
     <string name="burner_waiting_line">Es wurde noch nichts gesendet. Sende erneut, sobald du es dort freigegeben hast.</string>
     <string name="burner_write">Schreib deine Nachricht</string>
     <string name="burner_yesterday">Gestern</string>

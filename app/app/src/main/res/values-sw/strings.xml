@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">Haijasomwa</string>
     <string name="burner_unreadable">Baadhi ya barua haziwezi kusomwa kwenye kifaa hiki.</string>
     <string name="burner_waiting">Inasubiri idhini kwenye kifaa kingine</string>
+    <string name="burner_waiting_address_line">Anwani bado haijaundwa. Baada ya kuiidhinisha kule, jaribu tena.</string>
     <string name="burner_waiting_line">Hakuna kilichotumwa bado. Ukishaidhinisha huko, tuma tena.</string>
     <string name="burner_write">Andika ujumbe wako</string>
     <string name="burner_yesterday">Jana</string>

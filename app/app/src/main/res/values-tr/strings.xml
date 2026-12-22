@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">Okunmadı</string>
     <string name="burner_unreadable">Bazı postalar bu cihazda okunamıyor.</string>
     <string name="burner_waiting">Başka bir cihazda onay bekleniyor</string>
+    <string name="burner_waiting_address_line">Adres henüz oluşturulmadı. Orada onayladıktan sonra yeniden deneyin.</string>
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
     <string name="burner_write">İletinizi yazın</string>
     <string name="burner_yesterday">Dün</string>

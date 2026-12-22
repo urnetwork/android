@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">Nieprzeczytane</string>
     <string name="burner_unreadable">Części poczty nie można odczytać na tym urządzeniu.</string>
     <string name="burner_waiting">Oczekiwanie na zatwierdzenie na innym urządzeniu</string>
+    <string name="burner_waiting_address_line">Adres nie został jeszcze utworzony. Po zatwierdzeniu go tam spróbuj ponownie.</string>
     <string name="burner_waiting_line">Nic jeszcze nie wysłano. Po zatwierdzeniu tam wyślij ponownie.</string>
     <string name="burner_write">Napisz wiadomość</string>
     <string name="burner_yesterday">Wczoraj</string>

@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">خوانده‌نشده</string>
     <string name="burner_unreadable">برخی نامه‌ها در این دستگاه خوانده نمی‌شوند.</string>
     <string name="burner_waiting">در انتظار تأیید روی دستگاهی دیگر</string>
+    <string name="burner_waiting_address_line">این نشانی هنوز ایجاد نشده است. پس از تأیید آنجا، دوباره امتحان کنید.</string>
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
     <string name="burner_write">پیام خود را بنویسید</string>
     <string name="burner_yesterday">دیروز</string>

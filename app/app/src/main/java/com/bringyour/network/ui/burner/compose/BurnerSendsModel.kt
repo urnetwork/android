@@ -163,7 +163,9 @@ internal class BurnerSendsModel<S : Any>(
     /**
      * Sends [draft], what [form] comes to, for the person [owner]. [id] is
      * the message it is, "" for a new one. Answers its id, "" where the
-     * person is another by now.
+     * person is another by now. Where a person has to approve it, they press
+     * Send again after; the approval sends it only with [finishOnApproval],
+     * their own choice for this very message (QD-2011).
      */
     fun send(
         owner: String,
@@ -172,6 +174,7 @@ internal class BurnerSendsModel<S : Any>(
         form: BurnerComposeForm,
         draft: BurnerDraft,
         outside: Set<String>?,
+        finishOnApproval: Boolean = false,
     ): String {
         if (!holds(owner)) {
             return ""
@@ -194,7 +197,9 @@ internal class BurnerSendsModel<S : Any>(
         attempts[send.id] = attempt
         put(send)
         val asked = session.mailAction(
-            { opened, pending, answer -> opened.send(draft, pending, answer) },
+            { opened, pending, answer ->
+                if (finishOnApproval) opened.send(draft, pending, answer) else opened.send(draft, answer)
+            },
             { pending ->
                 if (attempts[send.id] !== attempt) {
                     pending.withdraw()

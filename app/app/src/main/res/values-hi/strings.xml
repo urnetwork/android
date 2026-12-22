@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">अपठित</string>
     <string name="burner_unreadable">यहाँ का कुछ मेल इस डिवाइस पर नहीं पढ़ा जा सकता।</string>
     <string name="burner_waiting">दूसरे डिवाइस पर मंज़ूरी का इंतज़ार है</string>
+    <string name="burner_waiting_address_line">पता अभी नहीं बना है। वहाँ मंज़ूरी देने के बाद फिर से कोशिश करें।</string>
     <string name="burner_waiting_line">अभी कुछ नहीं भेजा गया। वहाँ मंज़ूरी देने के बाद इसे फिर से भेजें।</string>
     <string name="burner_write">अपना संदेश लिखें</string>
     <string name="burner_yesterday">कल</string>

@@ -1141,6 +1141,7 @@
     <string name="burner_unread_mark">Unread</string>
     <string name="burner_unreadable">Some mail here can’t be read on this device.</string>
     <string name="burner_waiting">Waiting for approval on another device</string>
+    <string name="burner_waiting_address_line">The address isn’t created yet. After you approve it there, try again.</string>
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
     <string name="burner_write">Write your message</string>
     <string name="burner_yesterday">Yesterday</string>

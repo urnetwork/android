@@ -1096,6 +1096,7 @@
     <string name="burner_unread_mark">Não lido</string>
     <string name="burner_unreadable">Algum correio não pode ser lido neste dispositivo.</string>
     <string name="burner_waiting">À espera de aprovação noutro dispositivo</string>
+    <string name="burner_waiting_address_line">O endereço ainda não foi criado. Depois de o aprovar lá, tente novamente.</string>
     <string name="burner_waiting_line">Ainda nada foi enviado. Depois de aprovar lá, envie novamente.</string>
     <string name="burner_write">Escreva a sua mensagem</string>
     <string name="burner_yesterday">Ontem</string>
