@@ -278,6 +278,7 @@
     <string name="browse_locations">स्थान ब्राउज़ करें</string>
     <string name="build_right">इंटरनेट को\nसही तरीके से बनाएं</string>
     <string name="build_right_description">URnetwork के साथ इंटरनेट को सही तरीके से बनाएं</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">सदस्यता लेने पर, आप URnetwork के [नियम और सेवाएँ](https://ur.io/terms) और [गोपनीयता नीति](https://ur.io/privacy) से सहमत हैं</string>
     <string name="bypass_vpn">VPN बायपास करें</string>
     <string name="camera_permission_needed">कोड स्कैन करने के लिए कैमरा एक्सेस ज़रूरी है।</string>
     <string name="cancel">रद्द करें</string>

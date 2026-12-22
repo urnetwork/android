@@ -278,6 +278,7 @@
     <string name="browse_locations">Locaties bekijken</string>
     <string name="build_right">Bouw het\ninternet op de\njuiste manier</string>
     <string name="build_right_description">Bouw het internet op de juiste manier met URnetwork</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">Door je te abonneren, ga je akkoord met de [Algemene Voorwaarden](https://ur.io/terms) en [Privacybeleid](https://ur.io/privacy) van URnetwork</string>
     <string name="bypass_vpn">VPN omzeilen</string>
     <string name="camera_permission_needed">Cameratoegang is nodig om een code te scannen.</string>
     <string name="cancel">Annuleren</string>

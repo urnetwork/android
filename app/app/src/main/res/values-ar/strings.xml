@@ -278,6 +278,7 @@
     <string name="browse_locations">تصفح المواقع</string>
     <string name="build_right">ابنِ\nالإنترنت\nبالطريقة الصحيحة</string>
     <string name="build_right_description">ابنِ الإنترنت بالطريقة الصحيحة مع URnetwork</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">بالاشتراك ، أنت توافق على [شروط خدمة](https://ur.io/terms) URnetwork و [سياسة الخصوصية](https://ur.io/privacy)</string>
     <string name="bypass_vpn">تجاوز VPN</string>
     <string name="camera_permission_needed">يلزم الوصول إلى الكاميرا لمسح الرمز.</string>
     <string name="cancel">ألغِ</string>

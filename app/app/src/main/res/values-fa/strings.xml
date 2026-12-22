@@ -278,6 +278,7 @@
     <string name="browse_locations">مرور مکان‌ها</string>
     <string name="build_right">اینترنت را\nبه روش درست\nبسازید</string>
     <string name="build_right_description">با URnetwork اینترنت را به روش درست بسازید</string>
+    <string name="by_subscribing_you_agree_to_urnetwork_s_terms">با خرید اشتراک، با [شرایط خدمات](https://ur.io/terms) و [سیاست حفظ حریم خصوصی](https://ur.io/privacy) URnetwork موافقت می‌کنید</string>
     <string name="bypass_vpn">دور زدن VPN</string>
     <string name="camera_permission_needed">برای اسکن کد، دسترسی به دوربین لازم است.</string>
     <string name="cancel">لغو</string>
