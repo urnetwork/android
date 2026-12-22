@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">اضغط لفتح قائمة تحسين البطارية في Android. إذا لم يظهر URnetwork، فغيّر عامل التصفية إلى «كل التطبيقات»، ثم اختر URnetwork و«عدم التحسين».</string>
     <string name="become_supporter">احصل على UR Pro</string>
     <string name="best_available_provider">أفضل مزود متاح</string>
-    <string name="best_value">أفضل قيمة</string>
     <string name="bittensor_choose_wallet">اختر محفظة Bittensor</string>
     <string name="bittensor_continue_in_browser">تابع في متصفحك ووافق على الطلب في إضافة %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">محفظة %1$s لديك لا تحتوي على العنوان الذي أدخلته. أضف هذا الحساب أو اربطه في المحفظة، أو أدخل عنوانًا موجودًا فيها.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">تم نسخ معرّف العميل</string>
     <string name="client_limit_reached">تم بلوغ الحد الأقصى للأجهزة</string>
     <string name="client_limit_remove_client_message">بلغت خطتك الحد الأقصى للأجهزة المتصلة في الوقت نفسه. سجّل الخروج من URnetwork على جهاز لم تعد تستخدمه، ثم حاول مرة أخرى.</string>
-    <string name="client_limit_upgrade_message">تتيح خطتك المجانية توصيل عدد محدود من الأجهزة في الوقت نفسه. قم بالترقية إلى UR Pro لتوصيل المزيد، أو افصل URnetwork على جهاز آخر.</string>
     <string name="client_statistics">إحصائيات العميل</string>
     <string name="clients">العملاء</string>
     <string name="close">إغلاق</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/يوم</string>
     <string name="open_nested_link">الاتصال بـ %1$s وفتح الرابط %2$s</string>
     <string name="or">أو</string>
+    <string name="other_plan_cancel">إلغاء الخطة الأخرى</string>
+    <string name="other_plan_renewal_off">وصلت دفعتك بالعملات المشفّرة. أوقفنا تجديد خطة Pro الأخرى، لذا لن يتم تحصيل أي رسوم منك مقابلها مرة أخرى.</string>
+    <string name="other_plan_renews_apple">لديك دفعتان نشطتان لـ Pro. وصلت دفعتك بالعملات المشفّرة، لكن خطتك عبر App Store ما زالت تتجدد. ألغِها كي لا يتم تحصيل رسوم منك مرة أخرى.</string>
+    <string name="other_plan_renews_card">لديك دفعتان نشطتان لـ Pro. وصلت دفعتك بالعملات المشفّرة، لكن خطتك المدفوعة بالبطاقة ما زالت تتجدد. ألغِها كي لا يتم تحصيل رسوم منك مرة أخرى.</string>
+    <string name="other_plan_renews_gamma">لديك دفعتان نشطتان لـ Pro. وصلت دفعتك بالعملات المشفّرة، لكن خطتك المدفوعة عبر Gamma ما زالت تتجدد. ألغِها كي لا يتم تحصيل رسوم منك مرة أخرى.</string>
+    <string name="other_plan_renews_google">لديك دفعتان نشطتان لـ Pro. وصلت دفعتك بالعملات المشفّرة، لكن خطتك عبر Google Play ما زالت تتجدد. ألغِها كي لا يتم تحصيل رسوم منك مرة أخرى.</string>
     <string name="out_of_data_buy_data">شراء بيانات</string>
     <string name="out_of_data_buy_data_disconnect_note">سيُقطع اتصالك حتى تتمكن الصفحة من التحميل.</string>
     <string name="out_of_data_buy_data_kill_switch_note">«مفتاح الإيقاف» مفعّل، لذا لا يمكن تحميل هذه الصفحة هنا. عطّله من الإعدادات، أو افتح ur.io/buy-data على جهاز آخر.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/شهر · يُدفع مرة واحدة سنويًا</string>
     <string name="plan_price_per_month">%1$s/شهر</string>
     <string name="plan_price_per_year">%1$s/سنة</string>
-    <string name="plan_save_percent">وفّر %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s للسنة الأولى، ثم %2$s/سنة. ألغِ في أي وقت.</string>
     <string name="plan_terms_yearly_billed_today">%1$s يُحصَّل اليوم، ثم كل عام. ألغِ في أي وقت.</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>

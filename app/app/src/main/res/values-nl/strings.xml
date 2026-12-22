@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Tik om de lijst voor batterijoptimalisatie van Android te openen. Staat URnetwork er niet tussen, zet het filter dan op ‘Alle apps’ en kies daarna URnetwork en ‘Niet optimaliseren’.</string>
     <string name="become_supporter">UR Pro nemen</string>
     <string name="best_available_provider">Beste beschikbare aanbieder</string>
-    <string name="best_value">Beste deal</string>
     <string name="bittensor_choose_wallet">Kies je Bittensor-wallet</string>
     <string name="bittensor_continue_in_browser">Ga verder in je browser en keur het verzoek goed in de %1$s-extensie.</string>
     <string name="bittensor_error_address_not_in_wallet">Je %1$s-wallet bevat het ingevoerde adres niet. Voeg dat account in de wallet toe of koppel het, of voer een adres in dat de wallet wel bevat.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">Client-ID gekopieerd</string>
     <string name="client_limit_reached">Apparaatlimiet bereikt</string>
     <string name="client_limit_remove_client_message">Je abonnement heeft de limiet voor tegelijk verbonden apparaten bereikt. Meld je af bij URnetwork op een apparaat dat je niet meer gebruikt en probeer het opnieuw.</string>
-    <string name="client_limit_upgrade_message">Je gratis abonnement verbindt een beperkt aantal apparaten tegelijk. Upgrade naar UR Pro om er meer te verbinden, of verbreek URnetwork op een ander apparaat.</string>
     <string name="client_statistics">Clientstatistieken</string>
     <string name="clients">Clients</string>
     <string name="close">Sluiten</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/dag</string>
     <string name="open_nested_link">Verbind met %1$s en open link %2$s</string>
     <string name="or">of</string>
+    <string name="other_plan_cancel">Het andere plan opzeggen</string>
+    <string name="other_plan_renewal_off">Je cryptobetaling is binnen. We hebben de verlenging van je andere Pro-plan uitgezet, dus dat wordt niet meer in rekening gebracht.</string>
+    <string name="other_plan_renews_apple">Je hebt twee actieve betalingen voor Pro. Je cryptobetaling is binnen, maar je App Store-plan wordt nog steeds verlengd. Zeg het op, zodat er niet opnieuw iets in rekening wordt gebracht.</string>
+    <string name="other_plan_renews_card">Je hebt twee actieve betalingen voor Pro. Je cryptobetaling is binnen, maar je plan via je kaart wordt nog steeds verlengd. Zeg het op, zodat er niet opnieuw iets in rekening wordt gebracht.</string>
+    <string name="other_plan_renews_gamma">Je hebt twee actieve betalingen voor Pro. Je cryptobetaling is binnen, maar je Gamma-plan wordt nog steeds verlengd. Zeg het op, zodat er niet opnieuw iets in rekening wordt gebracht.</string>
+    <string name="other_plan_renews_google">Je hebt twee actieve betalingen voor Pro. Je cryptobetaling is binnen, maar je Google Play-plan wordt nog steeds verlengd. Zeg het op, zodat er niet opnieuw iets in rekening wordt gebracht.</string>
     <string name="out_of_data_buy_data">Data kopen</string>
     <string name="out_of_data_buy_data_disconnect_note">De verbinding wordt verbroken zodat de pagina kan laden.</string>
     <string name="out_of_data_buy_data_kill_switch_note">De Kill switch staat aan, dus deze pagina kan hier niet laden. Zet hem uit in Instellingen, of open ur.io/buy-data op een ander apparaat.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/maand · eenmaal per jaar gefactureerd</string>
     <string name="plan_price_per_month">%1$s/maand</string>
     <string name="plan_price_per_year">%1$s/jaar</string>
-    <string name="plan_save_percent">Bespaar %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="please_try_again">Probeer het alstublieft opnieuw.</string>

@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Gusa ili kufungua orodha ya uboreshaji wa betri ya Android. Ikiwa URnetwork haipo kwenye orodha, badilisha kichujio kiwe \"Programu zote\", kisha uchague URnetwork na \"Usiboreshe\".</string>
     <string name="become_supporter">Pata UR Pro</string>
     <string name="best_available_provider">Mtoa huduma bora zaidi anayepatikana</string>
-    <string name="best_value">Thamani bora</string>
     <string name="bittensor_choose_wallet">Chagua pochi yako ya Bittensor</string>
     <string name="bittensor_continue_in_browser">Endelea kwenye kivinjari chako na uidhinishe ombi kwenye kiendelezi cha %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Pochi yako ya %1$s haina anwani uliyoweka. Ongeza au unganisha akaunti hiyo kwenye pochi, au weka anwani iliyomo kwenye pochi hiyo.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">Kitambulisho cha mteja kimenakiliwa</string>
     <string name="client_limit_reached">Kikomo cha vifaa kimefikiwa</string>
     <string name="client_limit_remove_client_message">Mpango wako umefikia kikomo cha vifaa vilivyounganishwa kwa wakati mmoja. Ondoka kwenye URnetwork kwenye kifaa usichokitumia tena, kisha ujaribu tena.</string>
-    <string name="client_limit_upgrade_message">Mpango wako wa bure huunganisha idadi ndogo ya vifaa kwa wakati mmoja. Pandisha hadi UR Pro ili kuunganisha zaidi, au tenganisha URnetwork kwenye kifaa kingine.</string>
     <string name="client_statistics">Takwimu za mteja</string>
     <string name="clients">Wateja</string>
     <string name="close">Funga</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/siku</string>
     <string name="open_nested_link">Unganisha kwa %1$s na ufungue kiungo %2$s</string>
     <string name="or">au</string>
+    <string name="other_plan_cancel">Ghairi mpango mwingine</string>
+    <string name="other_plan_renewal_off">Malipo yako ya sarafu za kidijitali yamefika. Tumezima usasishaji wa mpango wako mwingine wa Pro, kwa hivyo hutatozwa tena kwa mpango huo.</string>
+    <string name="other_plan_renews_apple">Una malipo mawili yanayoendelea ya Pro. Malipo yako ya sarafu za kidijitali yamefika, lakini mpango wako wa App Store bado unasasishwa. Ughairi ili usitozwe tena.</string>
+    <string name="other_plan_renews_card">Una malipo mawili yanayoendelea ya Pro. Malipo yako ya sarafu za kidijitali yamefika, lakini mpango wako wa kadi bado unasasishwa. Ughairi ili usitozwe tena.</string>
+    <string name="other_plan_renews_gamma">Una malipo mawili yanayoendelea ya Pro. Malipo yako ya sarafu za kidijitali yamefika, lakini mpango wako wa Gamma bado unasasishwa. Ughairi ili usitozwe tena.</string>
+    <string name="other_plan_renews_google">Una malipo mawili yanayoendelea ya Pro. Malipo yako ya sarafu za kidijitali yamefika, lakini mpango wako wa Google Play bado unasasishwa. Ughairi ili usitozwe tena.</string>
     <string name="out_of_data_buy_data">Nunua data</string>
     <string name="out_of_data_buy_data_disconnect_note">Utatenganishwa ili ukurasa uweze kupakia.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Kill switch imewashwa, kwa hivyo ukurasa huu hauwezi kupakia hapa. Izime kwenye Mipangilio, au fungua ur.io/buy-data kwenye kifaa kingine.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mwezi · hulipwa mara moja kwa mwaka</string>
     <string name="plan_price_per_month">%1$s/mwezi</string>
     <string name="plan_price_per_year">%1$s/mwaka</string>
-    <string name="plan_save_percent">Okoa %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s kwa mwaka wako wa kwanza, kisha %2$s/mwaka. Ghairi wakati wowote.</string>
     <string name="plan_terms_yearly_billed_today">%1$s inatozwa leo, kisha kila mwaka. Ghairi wakati wowote.</string>
     <string name="please_try_again">Tafadhali jaribu tena.</string>

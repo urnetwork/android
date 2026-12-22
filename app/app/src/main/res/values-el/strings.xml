@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Πατήστε για να ανοίξει η λίστα βελτιστοποίησης μπαταρίας του Android. Αν το URnetwork δεν εμφανίζεται, αλλάξτε το φίλτρο σε «Όλες οι εφαρμογές» και, στη συνέχεια, επιλέξτε το URnetwork και «Χωρίς βελτιστοποίηση».</string>
     <string name="become_supporter">Αποκτήστε το UR Pro</string>
     <string name="best_available_provider">Καλύτερος διαθέσιμος πάροχος</string>
-    <string name="best_value">Καλύτερη τιμή</string>
     <string name="bittensor_choose_wallet">Επιλέξτε το πορτοφόλι Bittensor σας</string>
     <string name="bittensor_continue_in_browser">Συνεχίστε στο πρόγραμμα περιήγησης και εγκρίνετε το αίτημα στην επέκταση %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Το πορτοφόλι %1$s σας δεν περιέχει τη διεύθυνση που εισαγάγατε. Προσθέστε ή συνδέστε αυτόν τον λογαριασμό στο πορτοφόλι ή εισαγάγετε μια διεύθυνση που περιέχει.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">Το ID πελάτη αντιγράφηκε</string>
     <string name="client_limit_reached">Συμπληρώθηκε το όριο συσκευών</string>
     <string name="client_limit_remove_client_message">Το πρόγραμμά σας έφτασε το όριο συσκευών που συνδέονται ταυτόχρονα. Αποσυνδεθείτε από το URnetwork σε μια συσκευή που δεν χρησιμοποιείτε πια και δοκιμάστε ξανά.</string>
-    <string name="client_limit_upgrade_message">Το δωρεάν πρόγραμμά σας συνδέει περιορισμένο αριθμό συσκευών ταυτόχρονα. Αναβαθμίστε σε UR Pro για να συνδέσετε περισσότερες ή αποσυνδέστε το URnetwork σε άλλη συσκευή.</string>
     <string name="client_statistics">Στατιστικά πελάτη</string>
     <string name="clients">Πελάτες</string>
     <string name="close">Κλείσιμο</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/ημέρα</string>
     <string name="open_nested_link">Σύνδεση με %1$s και άνοιγμα συνδέσμου %2$s</string>
     <string name="or">ή</string>
+    <string name="other_plan_cancel">Ακύρωση του άλλου προγράμματος</string>
+    <string name="other_plan_renewal_off">Η πληρωμή σας με κρυπτονομίσματα ελήφθη. Απενεργοποιήσαμε την ανανέωση του άλλου προγράμματός σας Pro, οπότε δεν θα χρεωθείτε ξανά γι\' αυτό.</string>
+    <string name="other_plan_renews_apple">Έχετε δύο ενεργές πληρωμές για το Pro. Η πληρωμή σας με κρυπτονομίσματα ελήφθη, αλλά το πρόγραμμά σας από το App Store εξακολουθεί να ανανεώνεται. Ακυρώστε το για να μη χρεωθείτε ξανά.</string>
+    <string name="other_plan_renews_card">Έχετε δύο ενεργές πληρωμές για το Pro. Η πληρωμή σας με κρυπτονομίσματα ελήφθη, αλλά το πρόγραμμά σας με κάρτα εξακολουθεί να ανανεώνεται. Ακυρώστε το για να μη χρεωθείτε ξανά.</string>
+    <string name="other_plan_renews_gamma">Έχετε δύο ενεργές πληρωμές για το Pro. Η πληρωμή σας με κρυπτονομίσματα ελήφθη, αλλά το πρόγραμμά σας με Gamma εξακολουθεί να ανανεώνεται. Ακυρώστε το για να μη χρεωθείτε ξανά.</string>
+    <string name="other_plan_renews_google">Έχετε δύο ενεργές πληρωμές για το Pro. Η πληρωμή σας με κρυπτονομίσματα ελήφθη, αλλά το πρόγραμμά σας από το Google Play εξακολουθεί να ανανεώνεται. Ακυρώστε το για να μη χρεωθείτε ξανά.</string>
     <string name="out_of_data_buy_data">Αγορά δεδομένων</string>
     <string name="out_of_data_buy_data_disconnect_note">Θα αποσυνδεθείτε για να μπορέσει να φορτώσει η σελίδα.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Το Kill switch είναι ενεργό, οπότε αυτή η σελίδα δεν μπορεί να φορτώσει εδώ. Απενεργοποιήστε το στις Ρυθμίσεις ή ανοίξτε το ur.io/buy-data σε άλλη συσκευή.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/μήνα · χρέωση μία φορά τον χρόνο</string>
     <string name="plan_price_per_month">%1$s/μήνα</string>
     <string name="plan_price_per_year">%1$s/έτος</string>
-    <string name="plan_save_percent">Εξοικονόμηση %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s για τον πρώτο χρόνο, μετά %2$s/έτος. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_terms_yearly_billed_today">%1$s χρεώνονται σήμερα, μετά κάθε χρόνο. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="please_try_again">Παρακαλώ δοκιμάστε ξανά.</string>

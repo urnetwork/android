@@ -20,6 +20,7 @@ import com.bringyour.network.JwtManager
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.upgrade.CRYPTO_PAY_SUPPORTED
+import com.bringyour.network.ui.upgrade.OtherPlanSnapshot
 import com.bringyour.network.ui.upgrade.PastDueRenewal
 import com.bringyour.network.ui.upgrade.PaymentFailedSnapshot
 import com.bringyour.network.ui.upgrade.StripePurchaseRefusal
@@ -37,6 +38,7 @@ import com.bringyour.sdk.ExperimentAssignment
 import com.bringyour.sdk.ExperimentAssignmentList
 import com.bringyour.sdk.OnboardingOffer
 import com.bringyour.sdk.OnboardingOfferIssueArgs
+import com.bringyour.sdk.OtherPlanNotice
 import com.bringyour.sdk.PaymentFailedNotice
 import com.bringyour.sdk.WinbackOffer
 import com.bringyour.sdk.PriceTier
@@ -126,8 +128,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     // ----- the subscription state (owner 2026-11-30)
 
     /*
-     * The payment failed notice and the free trial's status the plan areas
-     * show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
+     * The payment failed notice, the other-plan notice and the free trial's
+     * status the plan areas show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
      * signed-in device. It is made for the device signed in and closed when
      * that device goes (a sign-out, or another device). Every balance the app
      * reads from the device goes to it: this view model's, and the ones
@@ -154,6 +156,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /** The payment failed notice (PaymentPastDueNotice), null for none: the sdk's SubscriptionState.PaymentFailed. */
     val paymentFailed: StateFlow<PaymentFailedSnapshot?> = _paymentFailed.asStateFlow()
 
+    private val _otherPlan = MutableStateFlow<OtherPlanSnapshot?>(null)
+
+    /** The other-plan notice (OtherPlanNotice.kt), null for none or once closed: the sdk's SubscriptionState.OtherPlan. */
+    val otherPlan: StateFlow<OtherPlanSnapshot?> = _otherPlan.asStateFlow()
+
     private val _trialStatus = MutableStateFlow<TrialStatusSnapshot?>(null)
 
     /** The free trial's status line (TrialStatusLine), null for none: the sdk's SubscriptionState.Trial. */
@@ -172,6 +179,18 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /** A screen that shows the plan opened (Account, Settings): the trial's details are read again. */
     fun refreshSubscriptionState() {
         stateTracker?.refresh()
+    }
+
+    /**
+     * The user closed the other-plan notice: the sdk keeps it closed on this
+     * device, and its state comes back without it (subscriptionStateChanged).
+     * Off the main thread, since the sdk writes it to disk.
+     */
+    fun closeOtherPlanNotice() {
+        val tracker = stateTracker ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            tracker.closeOtherPlanNotice()
+        }
     }
 
     /**
@@ -217,6 +236,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
         stateTracker = null
         stateTrackerDevice = null
         _paymentFailed.value = null
+        _otherPlan.value = null
         _trialStatus.value = null
     }
 
@@ -231,6 +251,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private fun subscriptionStateChanged(tracker: SubscriptionStateTracker) {
         val state = tracker.state
         _paymentFailed.value = state?.paymentFailed?.let { paymentFailedSnapshot(it) }
+        _otherPlan.value = state?.otherPlan?.let { otherPlanSnapshot(it) }
         _trialStatus.value = state?.trial?.let { trialStatusSnapshot(it) }
         applyTrialReminderPlan()
     }
@@ -1355,6 +1376,14 @@ private fun paymentFailedSnapshot(notice: PaymentFailedNotice): PaymentFailedSna
     messageKey = notice.messageKey ?: "",
     retryUrl = notice.retryUrl ?: "",
     cryptoOffered = notice.cryptoOffered,
+)
+
+/** The sdk's other-plan notice as plain values. */
+private fun otherPlanSnapshot(notice: OtherPlanNotice): OtherPlanSnapshot = OtherPlanSnapshot(
+    messageKey = notice.messageKey ?: "",
+    renewalOff = notice.renewalOff,
+    cancelUrl = notice.cancelUrl ?: "",
+    cancelOnUrIo = notice.cancelOnUrIo,
 )
 
 /** The sdk's trial status as plain values. */

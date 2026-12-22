@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Klepnutím otevřete seznam optimalizace baterie v Androidu. Pokud URnetwork v seznamu není, přepněte filtr na „Všechny aplikace“ a pak vyberte URnetwork a „Neoptimalizovat“.</string>
     <string name="become_supporter">Získat UR Pro</string>
     <string name="best_available_provider">Nejlepší dostupný poskytovatel</string>
-    <string name="best_value">Nejvýhodnější</string>
     <string name="bittensor_choose_wallet">Vyberte svou peněženku Bittensor</string>
     <string name="bittensor_continue_in_browser">Pokračujte v prohlížeči a schvalte požadavek v rozšíření %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Vaše peněženka %1$s neobsahuje adresu, kterou jste zadali. Přidejte nebo připojte tento účet v peněžence, nebo zadejte adresu, kterou obsahuje.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">ID klienta zkopírováno</string>
     <string name="client_limit_reached">Dosažen limit zařízení</string>
     <string name="client_limit_remove_client_message">Váš tarif dosáhl limitu zařízení připojených najednou. Odhlaste se z URnetwork na zařízení, které už nepoužíváte, a zkuste to znovu.</string>
-    <string name="client_limit_upgrade_message">Váš bezplatný tarif umožňuje připojit najednou jen omezený počet zařízení. Přejděte na UR Pro a připojte jich víc, nebo odpojte URnetwork na jiném zařízení.</string>
     <string name="client_statistics">Statistiky klienta</string>
     <string name="clients">Klienti</string>
     <string name="close">Zavřít</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/den</string>
     <string name="open_nested_link">Připojit k %1$s a otevřít odkaz %2$s</string>
     <string name="or">nebo</string>
+    <string name="other_plan_cancel">Zrušit druhý plán</string>
+    <string name="other_plan_renewal_off">Vaše platba kryptoměnou dorazila. Vypnuli jsme obnovování vašeho druhého plánu Pro, takže vám za něj už nebude nic účtováno.</string>
+    <string name="other_plan_renews_apple">Máte dvě aktivní platby za Pro. Vaše platba kryptoměnou dorazila, ale váš plán z App Store se stále obnovuje. Zrušte ho, aby vám nebylo znovu nic účtováno.</string>
+    <string name="other_plan_renews_card">Máte dvě aktivní platby za Pro. Vaše platba kryptoměnou dorazila, ale váš plán placený kartou se stále obnovuje. Zrušte ho, aby vám nebylo znovu nic účtováno.</string>
+    <string name="other_plan_renews_gamma">Máte dvě aktivní platby za Pro. Vaše platba kryptoměnou dorazila, ale váš plán placený přes Gamma se stále obnovuje. Zrušte ho, aby vám nebylo znovu nic účtováno.</string>
+    <string name="other_plan_renews_google">Máte dvě aktivní platby za Pro. Vaše platba kryptoměnou dorazila, ale váš plán z Google Play se stále obnovuje. Zrušte ho, aby vám nebylo znovu nic účtováno.</string>
     <string name="out_of_data_buy_data">Koupit data</string>
     <string name="out_of_data_buy_data_disconnect_note">Připojení se přeruší, aby se stránka mohla načíst.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Kill switch je zapnutý, takže se tato stránka tady nenačte. Vypněte ho v Nastavení, nebo otevřete ur.io/buy-data na jiném zařízení.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/měsíc · účtováno jednou ročně</string>
     <string name="plan_price_per_month">%1$s/měsíc</string>
     <string name="plan_price_per_year">%1$s/rok</string>
-    <string name="plan_save_percent">Ušetřete %1$d %%</string>
     <string name="plan_terms_first_year_price">%1$s za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
     <string name="plan_terms_yearly_billed_today">%1$s účtováno dnes, potom každý rok. Zrušit můžete kdykoli.</string>
     <string name="please_try_again">Prosím, zkuste to znovu.</string>
