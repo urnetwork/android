@@ -300,9 +300,19 @@ class MainApplication : Application(), Configuration.Provider {
      * The main screen's notice of the network's Pro features in use
      * (ProFeaturesNotice): the sdk's ProFeaturesSnapshot.mainPrompt, a
      * Sdk.ProFeaturesPrompt constant, empty (ProFeaturesPromptNone) while there
-     * is none or the user closed it. Set on the main thread.
+     * is none or the user closed it, with the date it names. Set on the main
+     * thread.
      */
-    val proFeaturesMainPrompt = kotlinx.coroutines.flow.MutableStateFlow("")
+    val proFeaturesMainPrompt =
+        kotlinx.coroutines.flow.MutableStateFlow(com.bringyour.network.ui.connect.ProFeaturesPromptUi())
+
+    /**
+     * What the server reports of hosted proxies and Pro, for the Settings row
+     * that leads to them and the benefits line: the same snapshot's
+     * status.hostedProxies. As before the server reports it until the first
+     * read, and signed out. Set on the main thread.
+     */
+    val hostedProxies = kotlinx.coroutines.flow.MutableStateFlow(com.bringyour.network.ui.connect.HostedProxiesUi())
     // main-looper confined: the signed-in network's Pro features in use, one
     // controller per sign-in (openProFeatures), and its listener
     private var proFeaturesController: com.bringyour.sdk.ProFeaturesViewController? = null
@@ -4920,7 +4930,16 @@ class MainApplication : Application(), Configuration.Provider {
      */
     private fun updateProFeatures(controller: com.bringyour.sdk.ProFeaturesViewController) {
         if (controller !== proFeaturesController) return
-        proFeaturesMainPrompt.value = controller.snapshot?.mainPrompt.orEmpty()
+        val snapshot = controller.snapshot
+        val status = snapshot?.status?.hostedProxies
+        proFeaturesMainPrompt.value = com.bringyour.network.ui.connect.ProFeaturesPromptUi(
+            prompt = snapshot?.mainPrompt.orEmpty(),
+            endMillis = status?.endTime ?: 0L,
+        )
+        hostedProxies.value = com.bringyour.network.ui.connect.HostedProxiesUi(
+            entry = status?.entry.orEmpty(),
+            partOfPro = status?.partOfPro ?: false,
+        )
     }
 
     /**
@@ -4932,7 +4951,8 @@ class MainApplication : Application(), Configuration.Provider {
         proFeaturesSub = null
         proFeaturesController?.close()
         proFeaturesController = null
-        proFeaturesMainPrompt.value = ""
+        proFeaturesMainPrompt.value = com.bringyour.network.ui.connect.ProFeaturesPromptUi()
+        hostedProxies.value = com.bringyour.network.ui.connect.HostedProxiesUi()
     }
 
     /**

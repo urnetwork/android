@@ -62,7 +62,8 @@ import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.connect.clientLimitMessage
-import com.bringyour.network.ui.connect.proFeaturesMessageId
+import com.bringyour.network.ui.connect.ProFeaturesPromptUi
+import com.bringyour.network.ui.connect.proFeaturesMessage
 import com.bringyour.network.ui.connect.proFeaturesTitleId
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
@@ -483,20 +484,20 @@ private fun ManageDevicesList(
  * the prompt lasts; only the main screen's notice can be closed.
  */
 @Composable
-private fun ManageDevicesProFeaturesNotice(prompt: String, onUpgrade: (() -> Unit)?) {
+private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrade: (() -> Unit)?) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
-            stringResource(id = proFeaturesTitleId(prompt)),
+            stringResource(id = proFeaturesTitleId(prompt.prompt)),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_title")
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            stringResource(id = proFeaturesMessageId(prompt)),
+            proFeaturesMessage(prompt),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_notice")

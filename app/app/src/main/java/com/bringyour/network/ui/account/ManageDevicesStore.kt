@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.openLiveReadings
+import com.bringyour.network.ui.connect.ProFeaturesPromptUi
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ManageDevicesListener
@@ -84,8 +85,8 @@ data class ManageDevicesUi(
     // the time the sdk keeps it (ManageDevicesSnapshot.connectingThisDevice)
     val connectingThisDevice: Boolean = false,
     // the network's Pro features in use, from the same proxies: a
-    // Sdk.ProFeaturesPrompt constant, empty for none
-    val proFeaturesPrompt: String = "",
+    // Sdk.ProFeaturesPrompt constant, empty for none, and the date it names
+    val proFeaturesPrompt: ProFeaturesPromptUi = ProFeaturesPromptUi(),
     // a hosted proxy of the network tried to send email over SMTP port 25:
     // the warning the list shows, from the same proxies; null for none
     val smtpWarning: HostedSmtpWarningUi? = null,
@@ -298,7 +299,10 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
         errorId = snapshot.errorId.orEmpty(),
         addRetryCount = snapshot.addRetryCount,
         connectingThisDevice = snapshot.connectingThisDevice,
-        proFeaturesPrompt = snapshot.proFeatures?.prompt.orEmpty(),
+        proFeaturesPrompt = ProFeaturesPromptUi(
+            prompt = snapshot.proFeatures?.prompt.orEmpty(),
+            endMillis = snapshot.proFeatures?.hostedProxies?.endTime ?: 0L,
+        ),
         smtpWarning = snapshot.smtpWarning?.takeIf { it.show }?.let {
             HostedSmtpWarningUi(
                 warnMillis = it.warnTime,

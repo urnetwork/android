@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.settings
 
+import androidx.annotation.StringRes
+import com.bringyour.network.R
 import com.bringyour.network.ui.components.LoginMode
+import com.bringyour.sdk.Sdk
 
 /**
  * The in-app entry to the existing ur.io cloud proxies (open bug P150, section
@@ -44,4 +47,22 @@ object CloudProxy {
      * guest has no account to own a proxy.
      */
     fun entryVisible(loginMode: LoginMode): Boolean = loginMode == LoginMode.Authenticated
+
+    /**
+     * The entry's note, for what the server reports of hosted proxies ([entry],
+     * a Sdk.HostedProxiesEntry constant). A store app may not send someone to a
+     * purchase outside the store, and once hosted proxies are part of Pro the
+     * page sells it: so the note then names no plan beside the link, and for an
+     * account that needs Pro the entry opens the app's own upgrade screen
+     * ([entryOpensUpgrade]). A value this app does not know reads as before.
+     */
+    @StringRes
+    fun entryNoteId(entry: String): Int = when (entry) {
+        Sdk.HostedProxiesEntrySite -> R.string.opens_ur_io_in_browser
+        Sdk.HostedProxiesEntryUpgrade -> R.string.hosted_proxies_pro_required
+        else -> R.string.use_on_tv_console_router_note
+    }
+
+    /** Whether the entry opens the app's upgrade screen in place of the page. */
+    fun entryOpensUpgrade(entry: String): Boolean = entry == Sdk.HostedProxiesEntryUpgrade
 }
