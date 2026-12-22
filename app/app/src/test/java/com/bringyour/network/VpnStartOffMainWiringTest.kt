@@ -88,19 +88,26 @@ class VpnStartOffMainWiringTest {
     }
 
     /**
-     * updatePfd configures the builder on the main thread and hands only its
-     * establish() to the start queue; the answer is applied by
+     * updatePfd hands the builder's configuration and its establish() to the
+     * start queue, so the main thread neither reads the sdk's routes nor
+     * waits on the package manager; the answer is applied by
      * applyEstablishedTunnel. No other tunnel establish is left in the service.
      */
     @Test
     fun theTunnelsEstablishRunsOnTheStartQueue() {
         val service = normalized(MAIN_SERVICE)
         val updatePfd = body(service, "private fun updatePfd(")
-        assertTrue(updatePfd.contains("tunnelEstablish.establish( key = configuration, establish = { builder.establish() }, ) { answer -> applyEstablishedTunnel(device, configuration, ipv6Report, answer) }"))
+        val queued = block(updatePfd, updatePfd.indexOf('{', updatePfd.indexOf("tunnelEstablish.establish( key = configuration, establish = {")))
+        assertTrue(queued, queued.startsWith("{ configureVpnTunnel( builder = VpnServiceTunnelBuilder(builder), configuration = configuration,"))
+        assertTrue(queued, queued.endsWith("builder.establish() }"))
+        assertTrue(updatePfd.contains("$queued, ) { answer -> applyEstablishedTunnel(device, configuration, ipv6Report, answer) }"))
+        // nothing of the configuration is left on the main thread
+        for (call in listOf("configureVpnTunnel(", "sdkStringListToList(", "Sdk.")) {
+            assertEquals(call, count(queued, call), count(updatePfd, call))
+        }
         assertEquals(1, count(updatePfd, "builder.establish()"))
         // the service's establishes: the tunnel's on the queue, the guard's under the queue's lock
         assertEquals(2, count(service, "builder.establish()"))
-        assertTrue(service.contains("establish = { builder.establish() }"))
         assertTrue(service.contains("vpnStartQueue.establishOnCaller { builder.establish() }"))
     }
 

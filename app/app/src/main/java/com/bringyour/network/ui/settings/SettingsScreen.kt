@@ -242,9 +242,9 @@ fun SettingsScreen(
     val planAccountName = remember(planAccountNetworkName, planAccountGuest) {
         Sdk.planAccountName(planAccountNetworkName, planAccountGuest)
     }
-    val authMethods = remember(networkUser) { networkUser?.let { parseAuthMethods(it) } ?: emptyList() }
+    val authMethods = networkUser?.authMethods ?: emptyList()
     // Change email, while the account has an email sign-in (NetworkUser.EmailSignIn)
-    val emailChangeAvailable = remember(networkUser) { networkUser?.emailSignIn()?.isNotEmpty() == true }
+    val emailChangeAvailable = networkUser?.emailSignIn?.isNotEmpty() == true
     val isAddingAuth = settingsViewModel.isAddingAuth.collectAsState().value
     val isRemovingAuth = settingsViewModel.isRemovingAuth.collectAsState().value
 

@@ -185,10 +185,16 @@ func TestLeaderboardOwnFlagsAreThePointsControllers(t *testing.T) {
 	// the switch, the tag and their busy states, from the controller on every change
 	read := leaderboardFlagsBody(t, where, model, "private fun readState(")
 	leaderboardFlagsHas(t, where+".readState", read,
-		"isPointsPublic = meUi?.isPublic",
-		"emojiTag = meUi?.row?.emojiTag",
+		"me = openVc.me?.let { PointsLeaderboardMeUi(it.row?.let(::toUi), it.pointsLeaderboardPublic) }",
 		"isSettingPublic = openVc.isSettingPublic",
 		"isSavingEmojiTag = openVc.isSavingEmojiTag",
+	)
+	show := leaderboardFlagsBody(t, where, model, "private fun showState(")
+	leaderboardFlagsHas(t, where+".showState", show,
+		"isPointsPublic = reading.me?.isPublic",
+		"emojiTag = reading.me?.row?.emojiTag",
+		"isSettingPublic = reading.isSettingPublic",
+		"isSavingEmojiTag = reading.isSavingEmojiTag",
 	)
 }
 
@@ -300,9 +306,15 @@ func TestLeaderboardDataTabIsTheSdkControllers(t *testing.T) {
 	)
 	read := leaderboardFlagsBody(t, where, model, "private fun readList(")
 	leaderboardFlagsHas(t, where+".readList", read,
-		"listLoad = vc?.load",
-		"isRefreshingList = vc?.isRefreshing",
-		"val list = vc?.earners",
+		"val load = vc.load",
+		"val isRefreshing = vc.isRefreshing",
+		"val list = vc.earners",
+	)
+	show := leaderboardFlagsBody(t, where, model, "private fun showList(")
+	leaderboardFlagsHas(t, where+".showList", show,
+		"listLoad = reading.load",
+		"isRefreshingList = reading.isRefreshing",
+		"_leaderboardEntries.value = reading.earners",
 	)
 	retry := leaderboardFlagsBody(t, where, model, "fun retryList(")
 	leaderboardFlagsHas(t, where+".retryList", retry, "listVc?.refresh()")

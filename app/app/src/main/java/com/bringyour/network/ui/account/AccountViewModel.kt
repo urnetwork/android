@@ -11,13 +11,15 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.NetworkUser
 import com.bringyour.sdk.NetworkUserViewController
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.NetworkSpaceManagerProvider
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.components.LoginMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -61,20 +63,11 @@ class AccountViewModel @Inject constructor(
         setLoginMode(GuestAccount.loginMode(jwtParsed, isGuestNetwork))
     }
 
-    private val _networkUser = MutableStateFlow<NetworkUser?>(null)
-    val networkUser: StateFlow<NetworkUser?> = _networkUser.asStateFlow()
+    private val _networkUser = MutableStateFlow<NetworkUserUi?>(null)
+    val networkUser: StateFlow<NetworkUserUi?> = _networkUser.asStateFlow()
 
-    private val setNetworkUser: (NetworkUser?) -> Unit = { nu ->
-        _networkUser.value = nu
-    }
-
-    private val addNetworkUserListener = {
-        networkUserVc?.addNetworkUserListener {
-            viewModelScope.launch {
-                setNetworkUser(networkUserVc?.networkUser)
-            }
-        }?.let { subs.add(it) }
-    }
+    // the open controller's readings, off the main thread
+    private var readings: ConflatedSnapshot<NetworkUserUi?>? = null
 
     var clientId by mutableStateOf("")
         private set
@@ -128,8 +121,16 @@ class AccountViewModel @Inject constructor(
     private fun openNetworkUserViewController(device: DeviceLocal): NetworkUserViewController {
         val vc = device.openNetworkUserViewController()
         networkUserVc = vc
-        addNetworkUserListener()
-        vc.start()
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { vc.networkUser?.let { networkUserUi(it) } },
+            // null until the controller's fetch: the account shown stays, and
+            // another device's is dropped as the device changes
+            publish = { if (it != null) _networkUser.value = it },
+            subscribe = { request -> subs.add(vc.addNetworkUserListener { request() }) },
+            start = { vc.start() },
+        )
         return vc
     }
 
@@ -137,6 +138,8 @@ class AccountViewModel @Inject constructor(
         device: DeviceLocal,
         vc: NetworkUserViewController,
     ) {
+        readings?.close()
+        readings = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()

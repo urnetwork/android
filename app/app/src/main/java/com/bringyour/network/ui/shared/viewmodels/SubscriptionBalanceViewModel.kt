@@ -359,17 +359,19 @@ class SubscriptionBalanceViewModel @Inject constructor(
         args.surface = surface
         args.storefrontCountry = storefrontCountry ?: ""
         api.onboardingOfferIssue(args) { result, err ->
+            val offer = result?.offer
+            val refusalMessage = result?.error?.message
             viewModelScope.launch {
                 issuingOffer = false
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
                     Log.i(TAG, "offer issue error: ${err.message}")
                 } else {
-                    result?.offer?.let { _onboardingOffer.value = it }
+                    offer?.let { _onboardingOffer.value = it }
                     // an older server refuses the out_of_data surface ("Unknown
                     // surface"), an expired or held-out offer is not issued
                     // again: the screen keeps the regular trial
-                    result?.error?.let { Log.i(TAG, "offer issue refused: ${it.message}") }
+                    refusalMessage?.let { Log.i(TAG, "offer issue refused: $it") }
                 }
                 onSettled?.invoke()
             }
@@ -440,12 +442,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
         val api = device?.api ?: return
         proDetailsReading = true
         api.subscriptionDetails(com.bringyour.sdk.SubscriptionDetailsCallback { result, err ->
+            // read on the answer's thread: each field is a call over JNI
+            val read = if (err == null && result != null) com.bringyour.network.proWindows(result) else null
             viewModelScope.launch(Dispatchers.Main) {
                 proDetailsReading = false
                 if (device !== deviceManager.device) {
                     return@launch
                 }
-                if (err != null || result == null) {
+                if (read == null) {
                     // the last details stay; ask again a little later
                     Log.i(TAG, "[data plan alerts]details unread: ${err?.message}")
                     proDetailsRetryAtMillis = System.currentTimeMillis() + PRO_DETAILS_RETRY_MILLIS
@@ -453,10 +457,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 }
                 proDetailsReadMillis = System.currentTimeMillis()
                 proDetailsStores = storesKey
-                val windows = com.bringyour.network.proWindows(result)
-                proWindows = windows
+                proWindows = read
                 if (_hasActiveSubscription.value) {
-                    dataPlanAlerts.proDetailsRead(windows)
+                    dataPlanAlerts.proDetailsRead(read)
                 }
             }
         })
@@ -901,6 +904,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 return@SubscriptionBalanceCallback
             }
 
+            // the answer's fields, read here on the callback's thread: each
+            // is a call over JNI, some 30 with the lists (factury
+            // crash/android A12)
+            val answer = if (err == null && result != null) BalanceReading(result) else null
+
             viewModelScope.launch {
                 // a late answer leaves a newer read in flight
                 _isLoading.value = balanceReadGate.inFlight
@@ -915,7 +923,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
                 } else {
 
-                    if (result == null) {
+                    if (answer == null) {
                         isRefreshingSubscriptionBalance = false
                         // a failed read, with no error: the figures fail too
                         _errorFetchingSubscriptionBalance.value = true
@@ -936,9 +944,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                      * showing "Supporter", kept Pro behavior, and kept the upgrade
                      * CTA hidden until the app was relaunched.
                      */
-                    val serverIsPro = result.currentSubscription != null
+                    val serverIsPro = answer.isPro
                     _hasActiveSubscription.value = serverIsPro
-                    _serverGuest.value = result.guest
+                    _serverGuest.value = answer.guest
                     _serverGuestLoaded.value = true
                     if (serverIsPro) {
                         pendingSolanaPurchase?.let { (plan, amountUsd) ->
@@ -972,30 +980,27 @@ class SubscriptionBalanceViewModel @Inject constructor(
                     // the store the plan rows describe: a gift's year of Pro,
                     // unless a store subscription still charging overlaps it
                     // (planStore), whose manage control then stays
-                    val activeStores = result.subscriptions?.let { subscriptions ->
-                        (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
-                    } ?: emptyList()
-                    _currentStore.value = planStore(result.currentSubscription?.store, activeStores)
+                    val activeStores = answer.activeStores
+                    _currentStore.value = planStore(answer.currentStore, activeStores)
                     // a year of Pro that will not renew, ending soon (owner D4)
                     updateProEnding(device, serverIsPro, activeStores)
 
                     // the onboarding plan data: absent on an older server
-                    result.priceTier?.let { _priceTier.value = it }
-                    _onboardingOffer.value = result.onboardingOffer
-                    _winbackOffer.value = result.winbackOffer
-                    result.experiments?.let { _experiments.value = ExperimentAssignments(it) }
-                    _balanceAnswer.value = BalanceAnswer(result)
+                    answer.priceTier?.let { _priceTier.value = it }
+                    _onboardingOffer.value = answer.onboardingOffer
+                    _winbackOffer.value = answer.winbackOffer
+                    answer.experiments?.let { _experiments.value = it }
+                    _balanceAnswer.value = BalanceAnswer(answer.result)
                     balanceAnswerDevice = device
 
                     // every balance read goes to the subscription state of the
                     // device it was read from (SubscriptionStateTracker.UpdateBalance)
-                    updateStateTrackerBalance(device, result)
+                    updateStateTrackerBalance(device, answer.result)
 
-                    _availableBalanceByteCount.value = result.balanceByteCount
-                    pendingBalanceByteCount = result.openTransferByteCount
-                    _startBalanceByteCount.value = result.startBalanceByteCount
-                    // the sdk's rule, never below 0
-                    usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
+                    _availableBalanceByteCount.value = answer.balanceByteCount
+                    pendingBalanceByteCount = answer.openTransferByteCount
+                    _startBalanceByteCount.value = answer.startBalanceByteCount
+                    usedBalanceByteCount = answer.usedBalanceByteCount
 
                     // the Home Screen dashboard's balance bar reads this snapshot; the
                     // widget writer refreshes it on its own slow cadence, the app on every fetch
@@ -1004,9 +1009,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                         ?.publishBalance(
                             com.bringyour.network.widgets.WidgetBalanceSnapshot(
                                 updatedAtMillis = System.currentTimeMillis(),
-                                startBalanceByteCount = result.startBalanceByteCount,
-                                balanceByteCount = result.balanceByteCount,
-                                openTransferByteCount = result.openTransferByteCount,
+                                startBalanceByteCount = answer.startBalanceByteCount,
+                                balanceByteCount = answer.balanceByteCount,
+                                openTransferByteCount = answer.openTransferByteCount,
                                 isPro = serverIsPro,
                             )
                         )
@@ -1283,6 +1288,36 @@ class SubscriptionBalanceViewModel @Inject constructor(
         super.onCleared()
     }
 
+}
+
+/**
+ * The fields of a balance answer the view model shows, copied on the answer's
+ * thread. The offers and the price tier stay the sdk's objects: the plan
+ * screens hand them back to it.
+ */
+private class BalanceReading(val result: SubscriptionBalanceResult) {
+    val isPro: Boolean
+    val currentStore: String?
+    val guest = result.guest
+    val activeStores: List<String> = result.subscriptions?.let { subscriptions ->
+        (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
+    } ?: emptyList()
+    val priceTier: PriceTier? = result.priceTier
+    val onboardingOffer = result.onboardingOffer
+    val winbackOffer = result.winbackOffer
+    val experiments: ExperimentAssignments? = result.experiments?.let { ExperimentAssignments(it) }
+    val balanceByteCount = result.balanceByteCount
+    val openTransferByteCount = result.openTransferByteCount
+    val startBalanceByteCount = result.startBalanceByteCount
+
+    // the sdk's rule, never below 0
+    val usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
+
+    init {
+        val currentSubscription = result.currentSubscription
+        isPro = currentSubscription != null
+        currentStore = currentSubscription?.store
+    }
 }
 
 /**

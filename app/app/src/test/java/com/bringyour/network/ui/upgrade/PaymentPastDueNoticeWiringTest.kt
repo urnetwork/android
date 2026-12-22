@@ -129,7 +129,7 @@ class PaymentPastDueNoticeWiringTest {
         // every balance read goes to the tracker of the device it was read from:
         // this view model's, and the widgets' (WidgetSnapshotWriter), published
         // through MainApplication, which reads none itself
-        assertTrue(viewModel.contains("updateStateTrackerBalance(device, result)"))
+        assertTrue(viewModel.contains("updateStateTrackerBalance(device, answer.result)"))
         assertTrue(viewModel.contains("stateTracker?.updateBalance(balance)"))
         assertTrue(viewModel.contains("addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }"))
         val app = code(src("main/java/com/bringyour/network/MainApplication.kt"))

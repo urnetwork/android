@@ -10,11 +10,10 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.R
-import com.bringyour.network.ui.settings.authTypesContains
+import com.bringyour.network.ui.account.NetworkUserUi
 import com.bringyour.sdk.ChangeNetworkNameArgs
 import com.bringyour.sdk.ClaimNetworkNameArgs
 import com.bringyour.sdk.NetworkNameValidationViewController
-import com.bringyour.sdk.NetworkUser
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -43,7 +42,7 @@ class ProfileViewModel @Inject constructor(
         isValidatingNetworkName = iv
     }
 
-    private var networkUser: NetworkUser? = null
+    private var networkUser: NetworkUserUi? = null
 
     var networkNameTextFieldValue by mutableStateOf(TextFieldValue())
         private set
@@ -190,18 +189,14 @@ class ProfileViewModel @Inject constructor(
         setIsEditingProfile(false)
     }
 
-    val setNetworkUser: (NetworkUser?) -> Unit = { nu ->
+    val setNetworkUser: (NetworkUserUi?) -> Unit = { nu ->
         networkUser = nu
         setNetworkNameTextFieldValue(TextFieldValue(nu?.networkName ?: ""))
         _needsNameClaim.value = nu?.let {
             // Microsoft and X identify the account as Google and Apple do
-            val hasIdentityMethod = authTypesContains(it.authTypes, "email") ||
-                authTypesContains(it.authTypes, "phone") ||
-                authTypesContains(it.authTypes, "google") ||
-                authTypesContains(it.authTypes, "apple") ||
-                authTypesContains(it.authTypes, "microsoft") ||
-                authTypesContains(it.authTypes, "x") ||
-                authTypesContains(it.authTypes, "solana")
+            val hasIdentityMethod = it.authTypes.any { authType ->
+                authType in listOf("email", "phone", "google", "apple", "microsoft", "x", "solana")
+            }
             !hasIdentityMethod
         } ?: false
     }

@@ -222,4 +222,42 @@ class ViewModelReadsOffMainWiringTest {
         assertOnlyIn("locations.get(i)", viewModel, read)
         assertTrue(body(viewModel, "override fun onCleared(").contains("rowsSnapshot?.close()"))
     }
+
+    /**
+     * The readings that followed (factury crash/android A12's rest): each is
+     * opened by openLiveReadings on Dispatchers.Default, and closed with its
+     * controller. test-main-thread-sdk-reads_test.go finds the ones to come.
+     */
+    @Test
+    fun theOtherControllersAreReadOffTheMainThread() {
+        for ((name, read) in listOf(
+            "shared/viewmodels/AccountPointsViewModel.kt" to "read = { readAccountPoints(opened.snapshot) }",
+            "shared/viewmodels/ReferralCodeViewModel.kt" to "read = { readReferral(openVc.snapshot) }",
+            "shared/viewmodels/PostQuantumIdentityViewModel.kt" to "read = { readIdentities(vc, identicons) }",
+            "stats/TransportSettingsViewModel.kt" to "read = { read(device) }",
+            "stats/ProviderStatusViewModel.kt" to "read = { ProviderStatusUi.fromSdk(vc) }",
+            "account/AccountViewModel.kt" to "read = { vc.networkUser?.let { networkUserUi(it) } }",
+            "account/ManageDevicesStore.kt" to "read = { manageDevicesUiFromSdk(opened.snapshot) }",
+            "leaderboard/LeaderboardViewModel.kt" to "read = { readList(vc) }",
+            "leaderboard/PointsLeaderboardViewModel.kt" to "read = { readState(openVc) }",
+        )) {
+            val viewModel = normalized(name)
+            val reading = call(viewModel, "openLiveReadings(")
+            assertTrue(name, reading.contains("readContext = Dispatchers.Default, $read,"))
+            assertTrue(name, viewModel.contains("eadings?.close()"))
+        }
+    }
+
+    /** A reading begun before an edit, or before another sort, is never drawn over it. */
+    @Test
+    fun anOlderReadingIsNotDrawnOverAnEdit() {
+        val transport = normalized("stats/TransportSettingsViewModel.kt")
+        assertTrue(body(transport, "private fun publish(reading: TransportReading)").startsWith("{ if (reading.edits != edits) { return }"))
+        val apply = body(transport, "fun apply(")
+        assertTrue(apply, apply.contains("edits += 1 publish(read(device)) readings?.request()"))
+        val points = normalized("leaderboard/PointsLeaderboardViewModel.kt")
+        assertTrue(body(points, "private fun showState(").startsWith("{ if (reading.sortAsks != sortAsks) { return }"))
+        val sort = body(points, "fun selectSort(")
+        assertTrue(sort, sort.contains("this.sort = sort vc?.setSort(sort) sortAsks += 1 readings?.request()"))
+    }
 }

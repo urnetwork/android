@@ -9,12 +9,15 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.VisibleDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ProviderStatusViewController
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -35,6 +38,9 @@ class ProviderStatusViewModel @Inject constructor(
 
     private val subs = mutableListOf<Sub>()
     private var statusVc: ProviderStatusViewController? = null
+
+    // the open controller's readings, off the main thread
+    private var readings: ConflatedSnapshot<ProviderStatusUi>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val controllerOwner =
@@ -99,18 +105,24 @@ class ProviderStatusViewModel @Inject constructor(
     private fun openProviderStatus(device: DeviceLocal): ProviderStatusViewController {
         val vc = device.openProviderStatusViewController()
         statusVc = vc
-        // fires after every poll, success or failure, on an sdk thread
-        subs.add(vc.addProviderStatusListener {
-            viewModelScope.launch {
-                update()
-            }
-        })
-        update()
+        // fires after every poll, success or failure. A status is ~20 calls
+        // over JNI, read off the main thread (factury crash/android A12)
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { ProviderStatusUi.fromSdk(vc) },
+            publish = { status = it },
+            subscribe = { request -> subs.add(vc.addProviderStatusListener { request() }) },
+            // started by the owner while the card's screen is visible
+            start = {},
+        )
         return vc
     }
 
     /** Stops following [vc], stops and closes it, and clears its status. */
     private fun closeProviderStatus(device: DeviceLocal, vc: ProviderStatusViewController) {
+        readings?.close()
+        readings = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
@@ -119,12 +131,6 @@ class ProviderStatusViewModel @Inject constructor(
             statusVc = null
             status = ProviderStatusUi.Empty
         }
-    }
-
-    /** Reads the open controller's state into [status]. */
-    private fun update() {
-        val vc = statusVc ?: return
-        status = ProviderStatusUi.fromSdk(vc)
     }
 
     override fun onCleared() {
