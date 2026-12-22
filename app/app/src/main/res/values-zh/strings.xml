@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">点按即可打开 Android 的电池优化列表。如果列表中没有 URnetwork，请将筛选条件切换为“所有应用”，然后选择 URnetwork 并选择“不优化”。</string>
     <string name="become_supporter">升级为 UR Pro</string>
     <string name="best_available_provider">最佳可用提供商</string>
-    <string name="best_value">最超值</string>
     <string name="bittensor_choose_wallet">选择您的 Bittensor 钱包</string>
     <string name="bittensor_continue_in_browser">请在浏览器中继续，并在 %1$s 扩展中批准请求。</string>
     <string name="bittensor_error_address_not_in_wallet">您的 %1$s 钱包中没有您输入的地址。请在钱包中添加或连接该账户，或输入钱包中已有的地址。</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">客户端 ID 已复制</string>
     <string name="client_limit_reached">已达到设备数量上限</string>
     <string name="client_limit_remove_client_message">您的套餐已达到可同时连接的设备数量上限。请在不再使用的设备上退出 URnetwork，然后重试。</string>
-    <string name="client_limit_upgrade_message">免费套餐可同时连接的设备数量有限。升级到 UR Pro 以连接更多设备，或在另一台设备上断开 URnetwork。</string>
     <string name="client_statistics">客户端统计</string>
     <string name="clients">客户端</string>
     <string name="close">关闭</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/天</string>
     <string name="open_nested_link">连接到 %1$s 并打开链接 %2$s</string>
     <string name="or">或</string>
+    <string name="other_plan_cancel">取消另一个方案</string>
+    <string name="other_plan_renewal_off">您的加密货币付款已到账。我们已关闭您另一个 Pro 方案的自动续订，因此不会再为该方案向您收费。</string>
+    <string name="other_plan_renews_apple">您有两笔有效的 Pro 付款。您的加密货币付款已到账，但您在 App Store 的方案仍会自动续订。请将其取消，以免再次被收费。</string>
+    <string name="other_plan_renews_card">您有两笔有效的 Pro 付款。您的加密货币付款已到账，但您用银行卡支付的方案仍会自动续订。请将其取消，以免再次被收费。</string>
+    <string name="other_plan_renews_gamma">您有两笔有效的 Pro 付款。您的加密货币付款已到账，但您用 Gamma 支付的方案仍会自动续订。请将其取消，以免再次被收费。</string>
+    <string name="other_plan_renews_google">您有两笔有效的 Pro 付款。您的加密货币付款已到账，但您在 Google Play 的方案仍会自动续订。请将其取消，以免再次被收费。</string>
     <string name="out_of_data_buy_data">购买数据</string>
     <string name="out_of_data_buy_data_disconnect_note">将断开连接，以便页面可以加载。</string>
     <string name="out_of_data_buy_data_kill_switch_note">断网保护已开启，因此无法在这里加载此页面。请在“设置”中将其关闭，或在其他设备上打开 ur.io/buy-data。</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/月 · 每年扣费一次</string>
     <string name="plan_price_per_month">%1$s/月</string>
     <string name="plan_price_per_year">%1$s/年</string>
-    <string name="plan_save_percent">省 %1$d%%</string>
     <string name="plan_terms_first_year_price">首年 %1$s，之后 %2$s/年。可随时取消。</string>
     <string name="plan_terms_yearly_billed_today">今天收取 %1$s，之后每年收取。可随时取消。</string>
     <string name="please_try_again">请再试一次。</string>

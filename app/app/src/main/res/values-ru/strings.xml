@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Нажмите, чтобы открыть список оптимизации батареи Android. Если URnetwork нет в списке, переключите фильтр на «Все приложения», затем выберите URnetwork и «Не экономить».</string>
     <string name="become_supporter">Получить UR Pro</string>
     <string name="best_available_provider">Лучший доступный провайдер</string>
-    <string name="best_value">Выгоднее всего</string>
     <string name="bittensor_choose_wallet">Выберите кошелек Bittensor</string>
     <string name="bittensor_continue_in_browser">Продолжите в браузере и подтвердите запрос в расширении %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">В вашем кошельке %1$s нет адреса, который вы ввели. Добавьте или подключите этот аккаунт в кошельке либо введите адрес, который в нём есть.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">ID клиента скопирован</string>
     <string name="client_limit_reached">Достигнут лимит устройств</string>
     <string name="client_limit_remove_client_message">Ваш тариф достиг лимита одновременно подключённых устройств. Выйдите из URnetwork на устройстве, которым больше не пользуетесь, и попробуйте снова.</string>
-    <string name="client_limit_upgrade_message">Бесплатный тариф позволяет подключать одновременно ограниченное число устройств. Перейдите на UR Pro, чтобы подключить больше, или отключите URnetwork на другом устройстве.</string>
     <string name="client_statistics">Статистика клиента</string>
     <string name="clients">Клиенты</string>
     <string name="close">Закрыть</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/день</string>
     <string name="open_nested_link">Подключиться к %1$s и открыть ссылку %2$s</string>
     <string name="or">или</string>
+    <string name="other_plan_cancel">Отменить другой тариф</string>
+    <string name="other_plan_renewal_off">Ваш платёж криптовалютой получен. Мы отключили продление вашего другого тарифа Pro, поэтому за него больше ничего не спишут.</string>
+    <string name="other_plan_renews_apple">У вас два активных платежа за Pro. Ваш платёж криптовалютой получен, но ваш тариф из App Store по-прежнему продлевается. Отмените его, чтобы с вас не списали оплату ещё раз.</string>
+    <string name="other_plan_renews_card">У вас два активных платежа за Pro. Ваш платёж криптовалютой получен, но ваш тариф с оплатой картой по-прежнему продлевается. Отмените его, чтобы с вас не списали оплату ещё раз.</string>
+    <string name="other_plan_renews_gamma">У вас два активных платежа за Pro. Ваш платёж криптовалютой получен, но ваш тариф с оплатой через Gamma по-прежнему продлевается. Отмените его, чтобы с вас не списали оплату ещё раз.</string>
+    <string name="other_plan_renews_google">У вас два активных платежа за Pro. Ваш платёж криптовалютой получен, но ваш тариф из Google Play по-прежнему продлевается. Отмените его, чтобы с вас не списали оплату ещё раз.</string>
     <string name="out_of_data_buy_data">Купить данные</string>
     <string name="out_of_data_buy_data_disconnect_note">Подключение будет разорвано, чтобы страница могла загрузиться.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Kill switch включён, поэтому эта страница не может загрузиться здесь. Выключите его в разделе «Настройки» или откройте ur.io/buy-data на другом устройстве.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/мес · списание раз в год</string>
     <string name="plan_price_per_month">%1$s/месяц</string>
     <string name="plan_price_per_year">%1$s/год</string>
-    <string name="plan_save_percent">Экономия %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s за первый год, затем %2$s/год. Отменить можно в любой момент.</string>
     <string name="plan_terms_yearly_billed_today">%1$s списывается сегодня, затем каждый год. Отменить можно в любой момент.</string>
     <string name="please_try_again">Пожалуйста, попробуйте снова.</string>

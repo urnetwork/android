@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">Nhấn để mở danh sách tối ưu hóa pin của Android. Nếu không thấy URnetwork trong danh sách, hãy chuyển bộ lọc sang \"Tất cả ứng dụng\", sau đó chọn URnetwork và \"Không tối ưu hóa\".</string>
     <string name="become_supporter">Nhận UR Pro</string>
     <string name="best_available_provider">Nhà cung cấp tốt nhất hiện có</string>
-    <string name="best_value">Giá trị nhất</string>
     <string name="bittensor_choose_wallet">Chọn ví Bittensor của bạn</string>
     <string name="bittensor_continue_in_browser">Tiếp tục trong trình duyệt và phê duyệt yêu cầu trong tiện ích %1$s.</string>
     <string name="bittensor_error_address_not_in_wallet">Ví %1$s của bạn không có địa chỉ bạn đã nhập. Hãy thêm hoặc kết nối tài khoản đó trong ví, hoặc nhập một địa chỉ có trong ví.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">Đã sao chép ID máy khách</string>
     <string name="client_limit_reached">Đã đạt giới hạn thiết bị</string>
     <string name="client_limit_remove_client_message">Gói của bạn đã đạt giới hạn số thiết bị kết nối cùng lúc. Đăng xuất URnetwork trên một thiết bị bạn không còn dùng, rồi thử lại.</string>
-    <string name="client_limit_upgrade_message">Gói miễn phí của bạn chỉ kết nối được một số thiết bị nhất định cùng lúc. Nâng cấp lên UR Pro để kết nối thêm, hoặc ngắt kết nối URnetwork trên một thiết bị khác.</string>
     <string name="client_statistics">Thống kê máy khách</string>
     <string name="clients">Máy khách</string>
     <string name="close">Đóng</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/ngày</string>
     <string name="open_nested_link">Kết nối đến %1$s và mở liên kết %2$s</string>
     <string name="or">hoặc</string>
+    <string name="other_plan_cancel">Hủy gói còn lại</string>
+    <string name="other_plan_renewal_off">Khoản thanh toán bằng tiền mã hóa của bạn đã đến. Chúng tôi đã tắt gia hạn gói Pro còn lại của bạn nên bạn sẽ không bị tính phí cho gói đó nữa.</string>
+    <string name="other_plan_renews_apple">Bạn có hai khoản thanh toán Pro đang hoạt động. Khoản thanh toán bằng tiền mã hóa của bạn đã đến, nhưng gói App Store của bạn vẫn tự gia hạn. Hãy hủy gói đó để không bị tính phí lần nữa.</string>
+    <string name="other_plan_renews_card">Bạn có hai khoản thanh toán Pro đang hoạt động. Khoản thanh toán bằng tiền mã hóa của bạn đã đến, nhưng gói trả bằng thẻ của bạn vẫn tự gia hạn. Hãy hủy gói đó để không bị tính phí lần nữa.</string>
+    <string name="other_plan_renews_gamma">Bạn có hai khoản thanh toán Pro đang hoạt động. Khoản thanh toán bằng tiền mã hóa của bạn đã đến, nhưng gói Gamma của bạn vẫn tự gia hạn. Hãy hủy gói đó để không bị tính phí lần nữa.</string>
+    <string name="other_plan_renews_google">Bạn có hai khoản thanh toán Pro đang hoạt động. Khoản thanh toán bằng tiền mã hóa của bạn đã đến, nhưng gói Google Play của bạn vẫn tự gia hạn. Hãy hủy gói đó để không bị tính phí lần nữa.</string>
     <string name="out_of_data_buy_data">Mua dữ liệu</string>
     <string name="out_of_data_buy_data_disconnect_note">Bạn sẽ bị ngắt kết nối để trang có thể tải.</string>
     <string name="out_of_data_buy_data_kill_switch_note">Kill switch đang bật nên trang này không thể tải ở đây. Hãy tắt nó trong Cài đặt hoặc mở ur.io/buy-data trên thiết bị khác.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/tháng · thanh toán mỗi năm một lần</string>
     <string name="plan_price_per_month">%1$s/tháng</string>
     <string name="plan_price_per_year">%1$s/năm</string>
-    <string name="plan_save_percent">Tiết kiệm %1$d%%</string>
     <string name="plan_terms_first_year_price">%1$s cho năm đầu tiên, sau đó %2$s/năm. Hủy bất cứ lúc nào.</string>
     <string name="plan_terms_yearly_billed_today">%1$s được tính phí hôm nay, sau đó mỗi năm. Hủy bất cứ lúc nào.</string>
     <string name="please_try_again">Vui lòng thử lại.</string>

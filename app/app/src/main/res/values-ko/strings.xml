@@ -160,7 +160,6 @@
     <string name="battery_optimization_settings_hint">탭하여 Android의 배터리 최적화 목록을 엽니다. URnetwork가 목록에 없으면 필터를 \'모든 앱\'으로 바꾼 다음 URnetwork를 선택하고 \'최적화 안함\'을 선택하세요.</string>
     <string name="become_supporter">UR Pro로 업그레이드</string>
     <string name="best_available_provider">최상의 사용 가능한 제공자</string>
-    <string name="best_value">최고의 혜택</string>
     <string name="bittensor_choose_wallet">Bittensor 지갑 선택</string>
     <string name="bittensor_continue_in_browser">브라우저에서 계속하고 %1$s 확장 프로그램에서 요청을 승인하세요.</string>
     <string name="bittensor_error_address_not_in_wallet">%1$s 지갑에 입력한 주소가 없습니다. 지갑에서 해당 계정을 추가 또는 연결하거나, 지갑에 있는 주소를 입력하세요.</string>
@@ -321,7 +320,6 @@
     <string name="client_id_copied">클라이언트 ID가 복사되었습니다</string>
     <string name="client_limit_reached">기기 한도에 도달했습니다</string>
     <string name="client_limit_remove_client_message">요금제의 동시 연결 기기 한도에 도달했습니다. 더 이상 사용하지 않는 기기에서 URnetwork에서 로그아웃한 다음 다시 시도하세요.</string>
-    <string name="client_limit_upgrade_message">무료 요금제는 동시에 연결할 수 있는 기기 수가 제한됩니다. 더 많이 연결하려면 UR Pro로 업그레이드하거나 다른 기기에서 URnetwork 연결을 해제하세요.</string>
     <string name="client_statistics">클라이언트 통계</string>
     <string name="clients">클라이언트</string>
     <string name="close">닫기</string>
@@ -1196,6 +1194,12 @@
     <string name="one_gib_per_day">1 GiB/일</string>
     <string name="open_nested_link">%1$s에 연결하고 링크 %2$s을(를) 엽니다</string>
     <string name="or">또는</string>
+    <string name="other_plan_cancel">다른 플랜 해지</string>
+    <string name="other_plan_renewal_off">암호화폐 결제가 확인되었습니다. 다른 Pro 플랜의 자동 갱신을 껐으므로 해당 플랜의 요금이 다시 청구되지 않습니다.</string>
+    <string name="other_plan_renews_apple">Pro 결제가 두 개 활성화되어 있습니다. 암호화폐 결제는 확인되었지만 App Store 플랜은 계속 갱신됩니다. 요금이 다시 청구되지 않도록 해지하세요.</string>
+    <string name="other_plan_renews_card">Pro 결제가 두 개 활성화되어 있습니다. 암호화폐 결제는 확인되었지만 카드 결제 플랜은 계속 갱신됩니다. 요금이 다시 청구되지 않도록 해지하세요.</string>
+    <string name="other_plan_renews_gamma">Pro 결제가 두 개 활성화되어 있습니다. 암호화폐 결제는 확인되었지만 Gamma 결제 플랜은 계속 갱신됩니다. 요금이 다시 청구되지 않도록 해지하세요.</string>
+    <string name="other_plan_renews_google">Pro 결제가 두 개 활성화되어 있습니다. 암호화폐 결제는 확인되었지만 Google Play 플랜은 계속 갱신됩니다. 요금이 다시 청구되지 않도록 해지하세요.</string>
     <string name="out_of_data_buy_data">데이터 구매</string>
     <string name="out_of_data_buy_data_disconnect_note">페이지를 불러올 수 있도록 연결이 해제됩니다.</string>
     <string name="out_of_data_buy_data_kill_switch_note">킬 스위치가 켜져 있어 이 페이지를 여기에서 불러올 수 없습니다. 설정에서 끄거나 다른 기기에서 ur.io/buy-data를 여세요.</string>
@@ -1242,7 +1246,6 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/월 · 연 1회 청구</string>
     <string name="plan_price_per_month">%1$s/월</string>
     <string name="plan_price_per_year">%1$s/년</string>
-    <string name="plan_save_percent">%1$d%% 절약</string>
     <string name="plan_terms_first_year_price">첫해 %1$s, 이후 %2$s/년. 언제든지 취소할 수 있습니다.</string>
     <string name="plan_terms_yearly_billed_today">오늘 %1$s 청구, 이후 매년 청구. 언제든지 취소할 수 있습니다.</string>
     <string name="please_try_again">다시 시도해 주세요.</string>
