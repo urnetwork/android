@@ -1,6 +1,5 @@
 package com.bringyour.network
 
-import java.lang.management.ManagementFactory
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Modifier
 import java.util.concurrent.CountDownLatch
@@ -55,13 +54,24 @@ class DeviceManagerLockTest {
             .sortedBy { it.name }
             .associate { method -> method.name to { method.invoke(deviceManager) } }
 
+    // java.lang.management is on the JVM these tests run on but not among the
+    // Android classes they compile against, so it is reached by reflection
+    private val threadBean = Class.forName("java.lang.management.ManagementFactory")
+        .getMethod("getThreadMXBean").invoke(null)
+    private val threadInfoOf = Class.forName("java.lang.management.ThreadMXBean")
+        .getMethod("getThreadInfo", Long::class.javaPrimitiveType)
+    private val threadStateOf = Class.forName("java.lang.management.ThreadInfo").getMethod("getThreadState")
+    private val lockInfoOf = Class.forName("java.lang.management.ThreadInfo").getMethod("getLockInfo")
+    private val lockClassNameOf = Class.forName("java.lang.management.LockInfo").getMethod("getClassName")
+    private val lockHashOf = Class.forName("java.lang.management.LockInfo").getMethod("getIdentityHashCode")
+
     /** Whether [thread] is blocked entering [lock]'s monitor, and not another one. */
     private fun blockedOn(thread: Thread, lock: Any): Boolean {
-        val info = ManagementFactory.getThreadMXBean().getThreadInfo(thread.id) ?: return false
-        val monitor = info.lockInfo ?: return false
-        return info.threadState == Thread.State.BLOCKED &&
-            monitor.className == lock.javaClass.name &&
-            monitor.identityHashCode == System.identityHashCode(lock)
+        val info = threadInfoOf.invoke(threadBean, thread.id) ?: return false
+        val monitor = lockInfoOf.invoke(info) ?: return false
+        return threadStateOf.invoke(info) == Thread.State.BLOCKED &&
+            lockClassNameOf.invoke(monitor) == lock.javaClass.name &&
+            lockHashOf.invoke(monitor) == System.identityHashCode(lock)
     }
 
     /**
