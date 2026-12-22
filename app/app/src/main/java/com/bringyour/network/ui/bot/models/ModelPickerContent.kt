@@ -230,7 +230,7 @@ private fun PickerDisclosure(row: PickerRow) {
         }
         Text(botSanitize("${member.name} · ${member.label}"))
         if (strength.isNotEmpty()) {
-            val source = if (member.measured) member.measuredOn else stringResource(id = R.string.models_default)
+            val source = if (member.measured) member.measuredOn else stringResource(id = R.string.bot_harness_unmeasured)
             Text(botSanitize("$strength · $source"))
         }
         if (member.disclosure.isNotBlank()) Text(botSanitize(member.disclosure))
