@@ -1590,15 +1590,19 @@ private fun SettingsScreen(
 
                         // decorative: the note below says the row opens the
                         // browser, or that a hosted proxy needs Pro
-                        Icon(
-                            imageVector = if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
-                                Icons.AutoMirrored.Filled.KeyboardArrowRight
-                            } else {
-                                Icons.AutoMirrored.Outlined.Outbound
-                            },
-                            contentDescription = null,
-                            tint = TextMuted
-                        )
+                        if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = TextFaint
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.Outbound,
+                                contentDescription = null,
+                                tint = TextMuted
+                            )
+                        }
                     }
 
                     Text(
