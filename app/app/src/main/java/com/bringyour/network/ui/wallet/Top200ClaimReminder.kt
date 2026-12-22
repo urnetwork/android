@@ -188,7 +188,7 @@ internal class Top200ReminderNotice(context: Context) : Top200ReminderPlatform {
             runCatching {
                 manager.notify(NOTIFICATION_ID, notification)
             }.onFailure {
-                Log.i(TAG, "[top200 claim]reminder: ${it.message}")
+                Log.i(TAG, "[top200 claim]reminder: ${walletLogText(it.message)}")
             }
         }
 

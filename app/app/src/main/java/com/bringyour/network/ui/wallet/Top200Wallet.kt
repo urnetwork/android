@@ -39,7 +39,7 @@ internal fun startBittensorFleetSession(
     session.setFleetAuthorization(message, coldkeySs58, System.currentTimeMillis())
     SdkBittensorProofSession(session)
 } catch (e: Exception) {
-    Log.i(TAG, "wallet session: ${e.message}")
+    Log.i(TAG, "wallet session: ${walletLogText(e.message)}")
     null
 }
 
