@@ -2468,7 +2468,7 @@
     <string name="picker_free">Local · free</string>
     <string name="picker_hard_bug">Hard bugs</string>
     <string name="picker_hard_bug_example">Trace a difficult defect</string>
-    <string name="picker_harness_note">Smaller models get more structure. Stronger models get less.</string>
+    <string name="picker_harness_note">More structure for smaller models, less for strong ones.</string>
     <string name="picker_method">How tags are made</string>
     <string name="picker_ops">Operations</string>
     <string name="picker_ops_example">Maintain software and services</string>

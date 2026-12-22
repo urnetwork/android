@@ -2407,7 +2407,7 @@
     <string name="picker_free">Local · gratuit</string>
     <string name="picker_hard_bug">Bugs complexes</string>
     <string name="picker_hard_bug_example">Trouver la cause d’un bug complexe</string>
-    <string name="picker_harness_note">Les petits modèles reçoivent plus de consignes, les plus puissants en reçoivent moins.</string>
+    <string name="picker_harness_note">Plus de structure pour les petits modèles, moins pour les plus puissants.</string>
     <string name="picker_method">Calcul des scores</string>
     <string name="picker_ops">Opérations</string>
     <string name="picker_ops_example">Maintenir les logiciels et services</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Réunir des preuves et rédiger un rapport</string>
     <string name="picker_reset">Rétablir les recommandations</string>
     <string name="picker_rounds">Mesuré le %1$s · 8 tâches, 3 essais chacune</string>
-    <string name="picker_strong">Mode pour modèles puissants</string>
+    <string name="picker_strong">Environnement d’exécution fort</string>
     <string name="picker_use_for">Utiliser pour %1$s</string>
-    <string name="picker_weak">Mode pour modèles faibles</string>
+    <string name="picker_weak">Environnement d’exécution faible</string>
     <string name="pin_app">Épingle à un seul fournisseur</string>
     <string name="pin_app_description">Maintient toutes les connexions de cette application sur un seul fournisseur, afin que son API et ses images partagent une même adresse IP. À utiliser pour les applications dont le contenu ne se charge pas via le VPN</string>
     <string name="pinned">Épinglé</string>

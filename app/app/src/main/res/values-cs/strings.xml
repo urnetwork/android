@@ -2407,7 +2407,7 @@
     <string name="picker_free">Místní · zdarma</string>
     <string name="picker_hard_bug">Složité chyby</string>
     <string name="picker_hard_bug_example">Hledání příčiny složité chyby</string>
-    <string name="picker_harness_note">Menší modely dostávají více pokynů, silnější méně.</string>
+    <string name="picker_harness_note">Více struktury pro menší modely, méně pro ty silné.</string>
     <string name="picker_method">Jak počítáme hodnocení</string>
     <string name="picker_ops">Provoz</string>
     <string name="picker_ops_example">Údržba softwaru a služeb</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Sběr podkladů a psaní zprávy</string>
     <string name="picker_reset">Obnovit doporučené volby</string>
     <string name="picker_rounds">Měřeno %1$s · 8 úloh, každá ve 3 kolech</string>
-    <string name="picker_strong">Režim silného modelu</string>
+    <string name="picker_strong">Silné běhové prostředí</string>
     <string name="picker_use_for">Použít pro %1$s</string>
-    <string name="picker_weak">Režim slabého modelu</string>
+    <string name="picker_weak">Slabé běhové prostředí</string>
     <string name="pin_app">Připnout k jednomu poskytovateli</string>
     <string name="pin_app_description">Udrží všechna připojení této aplikace u jednoho poskytovatele, takže její API a obrázky sdílejí jednu IP adresu. Použijte u aplikací, jejichž obsah se přes VPN nenačte</string>
     <string name="pinned">Připnuto</string>

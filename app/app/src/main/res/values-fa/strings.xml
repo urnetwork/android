@@ -2407,7 +2407,7 @@
     <string name="picker_free">محلی · رایگان</string>
     <string name="picker_hard_bug">خطاهای دشوار</string>
     <string name="picker_hard_bug_example">یافتن علت خطایی پیچیده</string>
-    <string name="picker_harness_note">مدل‌های کوچک‌تر راهنمایی بیشتری می‌گیرند و مدل‌های قوی‌تر راهنمایی کمتری.</string>
+    <string name="picker_harness_note">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
     <string name="picker_method">نحوهٔ محاسبهٔ امتیازها</string>
     <string name="picker_ops">عملیات</string>
     <string name="picker_ops_example">نگهداری نرم‌افزار و سرویس‌ها</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">گردآوری شواهد و نوشتن گزارش</string>
     <string name="picker_reset">بازنشانی به پیشنهادها</string>
     <string name="picker_rounds">سنجش %1$s · 8 کار، هر کدام 3 دور</string>
-    <string name="picker_strong">حالت مدل قوی</string>
+    <string name="picker_strong">محیط اجرای قوی</string>
     <string name="picker_use_for">استفاده برای %1$s</string>
-    <string name="picker_weak">حالت مدل ضعیف</string>
+    <string name="picker_weak">محیط اجرای ضعیف</string>
     <string name="pin_app">تثبیت روی یک ارائه‌دهنده</string>
     <string name="pin_app_description">همهٔ اتصال‌های این برنامه را روی یک ارائه‌دهنده نگه می‌دارد تا API و تصاویر آن از یک آدرس IP مشترک استفاده کنند. از این گزینه برای برنامه‌هایی استفاده کنید که محتوایشان از طریق VPN بارگذاری نمی‌شود</string>
     <string name="pinned">تثبیت‌شده</string>

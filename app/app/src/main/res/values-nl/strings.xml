@@ -2407,7 +2407,7 @@
     <string name="picker_free">Lokaal · gratis</string>
     <string name="picker_hard_bug">Lastige bugs</string>
     <string name="picker_hard_bug_example">Een lastige fout opsporen</string>
-    <string name="picker_harness_note">Kleinere modellen krijgen meer aanwijzingen, sterkere minder.</string>
+    <string name="picker_harness_note">Meer structuur voor kleinere modellen, minder voor sterke.</string>
     <string name="picker_method">Hoe scores worden berekend</string>
     <string name="picker_ops">Beheer</string>
     <string name="picker_ops_example">Software en diensten onderhouden</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Bewijs verzamelen en een rapport schrijven</string>
     <string name="picker_reset">Aanbevelingen herstellen</string>
     <string name="picker_rounds">Gemeten op %1$s · 8 taken, elk 3 rondes</string>
-    <string name="picker_strong">Modus voor sterke modellen</string>
+    <string name="picker_strong">Sterke uitvoeringsomgeving</string>
     <string name="picker_use_for">Gebruiken voor %1$s</string>
-    <string name="picker_weak">Modus voor zwakke modellen</string>
+    <string name="picker_weak">Zwakke uitvoeringsomgeving</string>
     <string name="pin_app">Vastzetten op één provider</string>
     <string name="pin_app_description">Houdt alle verbindingen van deze app bij één provider, zodat de API en de afbeeldingen hetzelfde IP-adres delen. Gebruik dit voor apps waarvan de inhoud niet laadt via de VPN</string>
     <string name="pinned">Vastgezet</string>

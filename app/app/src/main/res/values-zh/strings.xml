@@ -2407,7 +2407,7 @@
     <string name="picker_free">本地 · 免费</string>
     <string name="picker_hard_bug">疑难错误</string>
     <string name="picker_hard_bug_example">排查复杂缺陷</string>
-    <string name="picker_harness_note">小型模型会得到更详细的指导，能力更强的模型需要的指导更少。</string>
+    <string name="picker_harness_note">为较小的模型提供更多结构，为强大的模型提供更少结构。</string>
     <string name="picker_method">标签计算方式</string>
     <string name="picker_ops">运维</string>
     <string name="picker_ops_example">维护软件和服务</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">收集证据并撰写报告</string>
     <string name="picker_reset">恢复推荐设置</string>
     <string name="picker_rounds">测量日期 %1$s · 8 项任务，各 3 轮</string>
-    <string name="picker_strong">强模型模式</string>
+    <string name="picker_strong">强运行框架</string>
     <string name="picker_use_for">用于%1$s</string>
-    <string name="picker_weak">弱模型模式</string>
+    <string name="picker_weak">弱运行框架</string>
     <string name="pin_app">固定到一个提供商</string>
     <string name="pin_app_description">将此应用的所有连接保持在同一个提供商上，使其 API 和图片共用同一个 IP 地址。适用于内容无法通过 VPN 加载的应用</string>
     <string name="pinned">已固定</string>

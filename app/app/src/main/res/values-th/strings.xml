@@ -2407,7 +2407,7 @@
     <string name="picker_free">ในอุปกรณ์ · ฟรี</string>
     <string name="picker_hard_bug">บั๊กที่แก้ยาก</string>
     <string name="picker_hard_bug_example">ติดตามสาเหตุของข้อผิดพลาดที่ซับซ้อน</string>
-    <string name="picker_harness_note">โมเดลขนาดเล็กได้รับคำแนะนำมากกว่า ส่วนโมเดลที่มีความสามารถสูงได้รับน้อยกว่า</string>
+    <string name="picker_harness_note">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
     <string name="picker_method">วิธีคำนวณคะแนน</string>
     <string name="picker_ops">การดำเนินงาน</string>
     <string name="picker_ops_example">ดูแลซอฟต์แวร์และบริการ</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">รวบรวมหลักฐานและเขียนรายงาน</string>
     <string name="picker_reset">คืนค่าที่แนะนำ</string>
     <string name="picker_rounds">วัดเมื่อ %1$s · 8 งาน งานละ 3 รอบ</string>
-    <string name="picker_strong">โหมดโมเดลประสิทธิภาพสูง</string>
+    <string name="picker_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
     <string name="picker_use_for">ใช้สำหรับ %1$s</string>
-    <string name="picker_weak">โหมดโมเดลขนาดเล็ก</string>
+    <string name="picker_weak">สภาพแวดล้อมการทำงานแบบอ่อน</string>
     <string name="pin_app">ปักหมุดกับผู้ให้บริการรายเดียว</string>
     <string name="pin_app_description">เก็บการเชื่อมต่อทั้งหมดของแอปนี้ไว้กับผู้ให้บริการรายเดียว เพื่อให้ API และรูปภาพใช้ที่อยู่ IP เดียวกัน ใช้กับแอปที่เนื้อหาโหลดไม่ขึ้นเมื่อผ่าน VPN</string>
     <string name="pinned">ปักหมุดแล้ว</string>

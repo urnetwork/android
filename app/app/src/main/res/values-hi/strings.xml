@@ -2407,7 +2407,7 @@
     <string name="picker_free">स्थानीय · मुफ़्त</string>
     <string name="picker_hard_bug">कठिन बग</string>
     <string name="picker_hard_bug_example">मुश्किल बग का कारण खोजें</string>
-    <string name="picker_harness_note">छोटे मॉडल को ज़्यादा निर्देश मिलते हैं और मज़बूत मॉडल को कम।</string>
+    <string name="picker_harness_note">छोटे मॉडल के लिए ज़्यादा संरचना और शक्तिशाली मॉडल के लिए कम।</string>
     <string name="picker_method">टैग कैसे बनते हैं</string>
     <string name="picker_ops">संचालन</string>
     <string name="picker_ops_example">सॉफ़्टवेयर और सेवाओं का रखरखाव करें</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">सबूत जुटाकर रिपोर्ट लिखें</string>
     <string name="picker_reset">सुझाए गए विकल्प बहाल करें</string>
     <string name="picker_rounds">मापन %1$s · 8 काम, हर एक के 3 दौर</string>
-    <string name="picker_strong">मज़बूत मॉडल का मोड</string>
+    <string name="picker_strong">मज़बूत रनटाइम परिवेश</string>
     <string name="picker_use_for">%1$s के लिए इस्तेमाल करें</string>
-    <string name="picker_weak">कमज़ोर मॉडल का मोड</string>
+    <string name="picker_weak">कमज़ोर रनटाइम परिवेश</string>
     <string name="pin_app">एक प्रदाता पर पिन करें</string>
     <string name="pin_app_description">इस ऐप के सभी कनेक्शन एक ही प्रदाता पर रखता है, ताकि इसका API और इमेज एक ही IP पता साझा करें। उन ऐप्स के लिए उपयोग करें जिनकी सामग्री VPN के ज़रिए लोड नहीं होती</string>
     <string name="pinned">पिन किया गया</string>
