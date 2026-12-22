@@ -55,6 +55,8 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.ManageDevices, Route.ManageDevices.serializer()),
     named(Route.Earnings, Route.Earnings.serializer()),
     named(Route.Top200Sign, Route.Top200Sign.serializer()),
+    named(Route.Top200Claim, Route.Top200Claim.serializer()),
+    named(Route.BittensorConvert, Route.BittensorConvert.serializer()),
     named(Route.Referrals, Route.Referrals.serializer()),
     named(Route.Widgets, Route.Widgets.serializer()),
     named(Route.BlockedRegions, Route.BlockedRegions.serializer()),

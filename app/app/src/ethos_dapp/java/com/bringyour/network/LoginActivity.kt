@@ -27,7 +27,9 @@ import com.bringyour.network.ui.wallet.BittensorWallets
 import com.bringyour.network.ui.wallet.bittensorReturnAction
 import com.bringyour.network.ui.wallet.startBittensorBridgeProof
 import com.bringyour.network.ui.wallet.forwardSnConsentReturn
+import com.bringyour.network.ui.wallet.forwardTop200WalletReturn
 import com.bringyour.network.ui.wallet.snConsentReturn
+import com.bringyour.network.ui.wallet.top200WalletReturn
 import com.bringyour.network.ui.login.BITTENSOR_SIGN_PURPOSE_LOGIN
 import com.bringyour.network.ui.login.LoginCreateNetworkParams
 import com.bringyour.network.ui.login.LoginViewModel
@@ -218,6 +220,14 @@ class LoginActivity : AppCompatActivity() {
                         // mismatched) only brings it back to the wait; never a login
                         Log.i(TAG, "forwardSnConsentReturn")
                         forwardSnConsentReturn(this, consentReturn, MainActivity::class.java)
+                        return
+                    }
+                    val top200Return = top200WalletReturn(action)
+                    if (top200Return != null && app.device != null) {
+                        // the Top 200 screen waits for this session, as Earnings does for the
+                        // consent's; never a login
+                        Log.i(TAG, "forwardTop200WalletReturn")
+                        forwardTop200WalletReturn(this, top200Return, MainActivity::class.java)
                         return
                     }
                     val bridgeUri = when (action) {

@@ -172,18 +172,46 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
         }
     }
 
-    override fun readNote(networkId: String?, name: String?): String =
-        notes.getString(noteKey(networkId, name), null) ?: ""
+    // notes a full disk or a failed write kept in memory only
+    private val unsavedNotes = mutableSetOf<String>()
+
+    override fun readNote(networkId: String?, name: String?): String {
+        val key = noteKey(networkId, name)
+        // the note of a conversion on its way: a missing one would let it be
+        // sent again, so one not known to be on disk is not "" and not itself
+        if (name == PENDING_CONVERT_NOTE) {
+            return try {
+                synchronized(stateLock) {
+                    // the disk may have room again: an empty commit writes what only memory has
+                    if (key in unsavedNotes && notes.edit().commit()) {
+                        unsavedNotes.clear()
+                    }
+                    if (key in unsavedNotes) Sdk.BittensorLocalKeyStoreUnavailable else notes.getString(key, null) ?: ""
+                }
+            } catch (e: Exception) {
+                Sdk.BittensorLocalKeyStoreUnavailable
+            }
+        }
+        return notes.getString(key, null) ?: ""
+    }
 
     override fun writeNote(networkId: String?, name: String?, value: String?) {
+        val key = noteKey(networkId, name)
         val editor = notes.edit()
         if (value.isNullOrEmpty()) {
-            editor.remove(noteKey(networkId, name))
+            editor.remove(key)
         } else {
-            editor.putString(noteKey(networkId, name), value)
+            editor.putString(key, value)
         }
-        // on disk before the sdk reads it again: a saved phrase stays saved
-        editor.commit()
+        synchronized(stateLock) {
+            // on disk before the sdk reads it again: a saved phrase stays saved
+            if (editor.commit()) {
+                // the whole file was written, so an earlier note went with it
+                unsavedNotes.clear()
+            } else {
+                unsavedNotes.add(key)
+            }
+        }
     }
 
     // ---- outside the Earnings screen
@@ -310,6 +338,8 @@ class AndroidBittensorLocalKeyStore(context: Context) : BittensorLocalKeyStore {
         private const val ITEM_SUFFIX = ".key"
         private const val PARTIAL_SUFFIX = ".partial"
         private const val NOTES = "bittensor_local_key_notes"
+        // the sdk's name for it
+        private const val PENDING_CONVERT_NOTE = "pending_convert"
         private const val KEY_ALIAS_PREFIX = "network.ur.bittensor-local-key."
         private const val NAME_CONTEXT = "urnetwork bittensor local key\u0000"
         private const val ASSOCIATED_DATA_CONTEXT = "urnetwork bittensor local key v1\u0000"

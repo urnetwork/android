@@ -169,10 +169,13 @@ import com.bringyour.network.ui.settings.SettingsScreen
 import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.HotspotProxyScreen
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.wallet.BittensorConvertScreen
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.EarningsScreen
 import com.bringyour.network.ui.wallet.NetworkReliabilityReading
+import com.bringyour.network.ui.wallet.Top200ClaimScreen
+import com.bringyour.network.ui.wallet.Top200ReminderPermissionEffect
 import com.bringyour.network.ui.wallet.Top200SignLinks
 import com.bringyour.network.ui.wallet.Top200SignScreen
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -477,6 +480,15 @@ private fun MainNavHostContent(
             BittensorKeyScreenRequests.request()
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_TOP200_CLAIM) {
+            // the Top 200 claim's notification, tapped: its screen over Earnings, one of
+            // each, from the account root as the hotspot proxy's below
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.Earnings)
+            navController.navigate(Route.Top200Claim)
+            return@LaunchedEffect
+        }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_SUBSCRIPTION) {
             // the trial reminder, tapped: Settings, where the plan row shows the trial
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
@@ -561,6 +573,9 @@ private fun MainNavHostContent(
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.Top200Sign)
     }
+
+    // the notification permission, once the Top 200 claim first has a moment to say
+    Top200ReminderPermissionEffect()
 
     InsufficientBalanceNoticeEffect(
         connectViewModel = connectViewModel,
@@ -2132,6 +2147,36 @@ fun MainNavContent(
                 ) {
                     Top200SignScreen(
                         navController = navController,
+                    )
+                }
+
+                composable<Route.Top200Claim>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    Top200ClaimScreen(
+                        onBack = { navController.popBackStack() },
+                        // Earnings at its payout card, the one below this screen if there is one
+                        onSetUpPayouts = {
+                            earningsViewModel.requestPayoutCardFocus()
+                            if (!navController.popBackStack(Route.Earnings, inclusive = false)) {
+                                navController.navigate(Route.Earnings)
+                            }
+                        },
+                        onSeeProtocolBoard = openProtocolLeaderboard,
+                    )
+                }
+
+                composable<Route.BittensorConvert>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    BittensorConvertScreen(
+                        onBack = { navController.popBackStack() },
                     )
                 }
 

@@ -115,6 +115,8 @@ class ActivityStartWiringTest {
                 "fun forwardTop200SignLink(activity: Activity, bindingParameter: String?, mainActivity: Class<*>) {",
             "src/main/java/com/bringyour/network/ui/wallet/SnConsent.kt" to
                 "fun forwardSnConsentReturn(activity: Activity, consentReturn: SnConsentReturn, mainActivity: Class<*>) {",
+            "src/main/java/com/bringyour/network/ui/wallet/Top200Wallet.kt" to
+                "fun forwardTop200WalletReturn(activity: Activity, walletReturn: SnConsentReturn, mainActivity: Class<*>) {",
         )) {
             val body = between(source(path), forward, "\n}\n")
             assertEquals("$path brings the main screen back outside the guard", listOf<String>(), bareStarts(body))

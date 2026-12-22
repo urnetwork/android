@@ -113,8 +113,8 @@ class Top200SignViewModel @Inject constructor(
     }
 }
 
-// copies a public value: the client id and key, the member entry or the payload, never a secret
-private fun copyText(context: Context, label: String, text: String) {
+/** Copies a public value and says so: an id, a key's address, a payload or a command, never a secret. */
+internal fun copyText(context: Context, label: String, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
     val clip = ClipData.newPlainText(label, text)
     clip.description.extras = PersistableBundle().apply {
