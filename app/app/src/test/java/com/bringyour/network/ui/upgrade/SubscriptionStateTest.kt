@@ -137,6 +137,22 @@ class SubscriptionStateTest {
     }
 
     @Test
+    fun theOtherPlansNoticeIsASentencePerStore() {
+        for ((key, resId) in listOf(
+            Sdk.OtherPlanMessageRenewalOff to R.string.other_plan_renewal_off,
+            Sdk.OtherPlanMessageRenewsApple to R.string.other_plan_renews_apple,
+            Sdk.OtherPlanMessageRenewsGoogle to R.string.other_plan_renews_google,
+            Sdk.OtherPlanMessageRenewsCard to R.string.other_plan_renews_card,
+            Sdk.OtherPlanMessageRenewsGamma to R.string.other_plan_renews_gamma,
+        )) {
+            assertEquals(key, resId, SubscriptionStateText.otherPlanMessage(key))
+        }
+        // nothing rather than another store's words
+        assertNull(SubscriptionStateText.otherPlanMessage("other_plan_from_a_newer_sdk"))
+        assertNull(SubscriptionStateText.otherPlanMessage(""))
+    }
+
+    @Test
     fun aScheduleCancelsTheOneBeforeFirstAndKeepsTheNewId() {
         val scheduling = RecordingScheduling(allowed = true)
         val plan = TrialReminderPlanSnapshot(

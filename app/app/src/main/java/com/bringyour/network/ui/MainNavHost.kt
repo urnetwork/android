@@ -37,6 +37,7 @@ import com.bringyour.network.ui.upgrade.rememberPlanPresentation
 import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
@@ -1947,12 +1948,14 @@ fun MainNavContent(
                         earningsViewModel,
                         isPro = isPro,
                         currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
-                        // a payment that did not go through, then the free trial's status
+                        // a payment that did not go through, another plan beside a
+                        // crypto payment, then the free trial's status
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                 openUpgrade = { navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed) },
                             )
+                            OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },
                         shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,

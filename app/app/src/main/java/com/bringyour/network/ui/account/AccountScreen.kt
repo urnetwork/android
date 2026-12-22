@@ -83,6 +83,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.utils.formatDecimalString
@@ -210,15 +211,17 @@ fun AccountScreen(
                             setPresentingRedeemTransferBalanceSheet(true)
                         },
                         postQuantumIdentityViewModel = postQuantumIdentityViewModel,
-                        // a payment that did not go through and the free trial's status
-                        // (every flavor), then a crypto payment in progress, a one-time
-                        // term (src/cryptoPay; nothing on Play), then a gift's year of
-                        // Pro, which does not renew (every flavor)
+                        // a payment that did not go through, another plan beside a crypto
+                        // payment and the free trial's status (every flavor), then a
+                        // crypto payment in progress, a one-time term (src/cryptoPay;
+                        // nothing on Play), then a gift's year of Pro, which does not
+                        // renew (every flavor)
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                 openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                             )
+                            OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             AccountPaymentNotices(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,

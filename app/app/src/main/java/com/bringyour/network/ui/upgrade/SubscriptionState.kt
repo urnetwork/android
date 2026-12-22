@@ -14,10 +14,11 @@ import java.util.TimeZone
 /*
  * The subscription state the plan areas show and the trial reminder posts
  * (owner 2026-11-30: "Card check + Radar" and "Emails + in-app status +
- * reminder"), as plain values with their words. The sdk decides all of it
- * (SubscriptionStateTracker): whether the payment failed notice and the
- * trial's status line show, which words they use, and when the reminder is
- * scheduled or canceled. Here its string keys become this app's strings, with
+ * reminder", and 2026-12-22: the other-plan notice after a crypto payment), as
+ * plain values with their words. The sdk decides all of it
+ * (SubscriptionStateTracker): whether the payment failed notice, the other-plan
+ * notice and the trial's status line show, which words they use, and when the
+ * reminder is scheduled or canceled. Here its string keys become this app's strings, with
  * the trial's end date and its price in the reader's locale, and its reminder
  * plan becomes calls on the notifications (TrialReminders). Only the sdk's
  * string constants are read here, which the compiler inlines, so the unit
@@ -32,6 +33,18 @@ data class PaymentFailedSnapshot(
     val retryUrl: String,
     // Pay with crypto shows: this build sells crypto and the balance lists a coin
     val cryptoOffered: Boolean,
+)
+
+/** The sdk's OtherPlanNotice, as the notice shows it (OtherPlanNotice.kt). */
+data class OtherPlanSnapshot(
+    // the words' key: its renewal is off, or it still renews at its store (Sdk.OtherPlanMessage*)
+    val messageKey: String,
+    // we turned its renewal off: the notice can be closed, and has no action
+    val renewalOff: Boolean,
+    // the page where it is canceled, which Cancel the other plan opens; "" for none
+    val cancelUrl: String,
+    // that page is ur.io's Manage Subscription, which opens signed in
+    val cancelOnUrIo: Boolean,
 )
 
 /** The sdk's TrialStatus, as the status line and the reminder show it. */
@@ -86,6 +99,17 @@ object SubscriptionStateText {
         Sdk.PaymentFailedMessageFirstCharge -> R.string.payment_failed_trial_notice
         // Sdk.PaymentFailedMessageRenewal: the past-due notice as it was
         else -> R.string.payment_past_due_notice
+    }
+
+    /** The other-plan notice's words, one sentence per store; null for a key this app has no words for. */
+    @StringRes
+    fun otherPlanMessage(messageKey: String): Int? = when (messageKey) {
+        Sdk.OtherPlanMessageRenewalOff -> R.string.other_plan_renewal_off
+        Sdk.OtherPlanMessageRenewsApple -> R.string.other_plan_renews_apple
+        Sdk.OtherPlanMessageRenewsGoogle -> R.string.other_plan_renews_google
+        Sdk.OtherPlanMessageRenewsCard -> R.string.other_plan_renews_card
+        Sdk.OtherPlanMessageRenewsGamma -> R.string.other_plan_renews_gamma
+        else -> null
     }
 
     /** The trial's status line; null for a key this app has no words for. */
