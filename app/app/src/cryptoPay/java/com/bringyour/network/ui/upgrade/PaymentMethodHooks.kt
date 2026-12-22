@@ -260,13 +260,14 @@ fun rememberPlanMethodSlot(
             inProgress = invoice.phase == Sdk.CryptoInvoicePhaseStarting,
             start = {
                 // one invoice at a time: a saved invoice in progress shows instead of a new one
-                val started = cryptoPay.startInvoice(
+                cryptoPay.startInvoice(
                     asset = method,
                     plan = plan,
                     storefrontCountry = subscriptionBalanceViewModel.storefrontCountry ?: "",
-                )
-                if (started && offerActive) {
-                    cryptoPay.eventStore(method)?.let { store -> ClientEvents.offerCtaTapped(CryptoPayment.eventPlan(plan), store) }
+                ) {
+                    if (offerActive) {
+                        cryptoPay.eventStore(method)?.let { store -> ClientEvents.offerCtaTapped(CryptoPayment.eventPlan(plan), store) }
+                    }
                 }
             },
         )

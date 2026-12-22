@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,6 +58,7 @@ fun rememberPlanPurchaser(
     onPurchaseSuccess: () -> Unit,
 ): PlanPurchaser {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val notCompleted = stringResource(id = R.string.payment_not_completed)
     val accountNotReady = stringResource(id = R.string.account_isn_t_ready_for_purchases)
     // saved, so a recreated activity (a fold the activity does not handle, or the
@@ -95,73 +97,69 @@ fun rememberPlanPurchaser(
 
     return remember(planViewModel) {
         PlanPurchaser(store = Sdk.EventStoreStripe) { plan, presentation ->
-            val api = planViewModel.api
-            when (purchaseStartFor(api != null, planViewModel.inProgress)) {
-                PurchaseStart.InProgress -> return@PlanPurchaser
-                PurchaseStart.AccountNotReady -> {
-                    planViewModel.setChangePlanError(accountNotReady)
-                    return@PlanPurchaser
-                }
-                PurchaseStart.Start -> Unit
-            }
-            // Start implies an api
-            api ?: return@PlanPurchaser
-            planViewModel.setInProgress(true)
-            // the confirmation baseline loads while the pay page is up
-            subscriptionBalanceViewModel.preparePurchaseConfirmation()
-            val yearly = plan == PlanType.YEARLY
-            val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
-            // the attempt the pay page's hand-back or close, or the preparation's
-            // failure, ends
-            val attempt = ClientEvents.startPurchase(
-                Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
-                presentation.firstChargeAmount(plan),
-                presentation.currency,
-            )
-            StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
-                if (result == null) {
-                    subscriptionBalanceViewModel.cancelPurchaseConfirmation()
-                    planViewModel.setInProgress(false)
-                    if (refusal == PurchaseRefusal.AddSignInMethod) {
-                        // a guest network: the add-sign-in sheet instead of the error
-                        ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
-                        subscriptionBalanceViewModel.guestSignInRequired()
+            scope.startPurchaseWhenReady(
+                inProgress = planViewModel.inProgress,
+                setInProgress = planViewModel.setInProgress,
+                api = { planViewModel.api },
+                notReady = { planViewModel.setChangePlanError(accountNotReady) },
+            ) { api ->
+                planViewModel.setInProgress(true)
+                // the confirmation baseline loads while the pay page is up
+                subscriptionBalanceViewModel.preparePurchaseConfirmation()
+                val yearly = plan == PlanType.YEARLY
+                val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
+                // the attempt the pay page's hand-back or close, or the preparation's
+                // failure, ends
+                val attempt = ClientEvents.startPurchase(
+                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
+                    presentation.firstChargeAmount(plan),
+                    presentation.currency,
+                )
+                StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
+                    if (result == null) {
+                        subscriptionBalanceViewModel.cancelPurchaseConfirmation()
+                        planViewModel.setInProgress(false)
+                        if (refusal == PurchaseRefusal.AddSignInMethod) {
+                            // a guest network: the add-sign-in sheet instead of the error
+                            ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
+                            subscriptionBalanceViewModel.guestSignInRequired()
+                            return@request
+                        }
+                        ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
+                        // a refusal the app has a line for reads that line, in the reader's language
+                        planViewModel.setChangePlanError(
+                            failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
+                        )
                         return@request
                     }
-                    ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
-                    // a refusal the app has a line for reads that line, in the reader's language
-                    planViewModel.setChangePlanError(
-                        failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
+                    val secret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else result.paymentIntentClientSecret
+                    // the pay page for that intent, with the first charge and (the
+                    // trial) its date in the app's language; "" when there is
+                    // nothing to confirm
+                    val url = if (secret.isNullOrEmpty()) "" else Sdk.buildPaySheetUrl(
+                        result,
+                        planName,
+                        context.resources.configuration.locales[0].toLanguageTag(),
                     )
-                    return@request
+                    if (url.isNullOrEmpty()) {
+                        subscriptionBalanceViewModel.cancelPurchaseConfirmation()
+                        planViewModel.setInProgress(false)
+                        ClientEvents.endPurchase(attempt) { it.fail("no_intent", result.subscriptionId.orEmpty()) }
+                        Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
+                        return@request
+                    }
+                    // what the server prepared is what the page charges: the trial and
+                    // the first period's price (the offer applied) go on the attempt's end
+                    attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
+                    payPage = PayPage(
+                        url = url,
+                        plan = planName,
+                        trial = 0 < result.trialDays,
+                        price = result.amountFirstPeriodUsd,
+                        currency = result.currency.ifEmpty { "USD" },
+                        subscriptionId = result.subscriptionId,
+                    )
                 }
-                val secret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else result.paymentIntentClientSecret
-                // the pay page for that intent, with the first charge and (the
-                // trial) its date in the app's language; "" when there is
-                // nothing to confirm
-                val url = if (secret.isNullOrEmpty()) "" else Sdk.buildPaySheetUrl(
-                    result,
-                    planName,
-                    context.resources.configuration.locales[0].toLanguageTag(),
-                )
-                if (url.isNullOrEmpty()) {
-                    subscriptionBalanceViewModel.cancelPurchaseConfirmation()
-                    planViewModel.setInProgress(false)
-                    ClientEvents.endPurchase(attempt) { it.fail("no_intent", result.subscriptionId.orEmpty()) }
-                    Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
-                    return@request
-                }
-                // what the server prepared is what the page charges: the trial and
-                // the first period's price (the offer applied) go on the attempt's end
-                attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
-                payPage = PayPage(
-                    url = url,
-                    plan = planName,
-                    trial = 0 < result.trialDays,
-                    price = result.amountFirstPeriodUsd,
-                    currency = result.currency.ifEmpty { "USD" },
-                    subscriptionId = result.subscriptionId,
-                )
             }
         }
     }

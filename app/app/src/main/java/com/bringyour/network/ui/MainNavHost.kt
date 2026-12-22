@@ -206,7 +206,6 @@ import com.bringyour.network.ui.stats.SplitRulesScreen
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.NavSelected
-import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -633,6 +632,16 @@ private fun MainNavHostContent(
         },
     )
 
+    // a Play purchase was paid in this session: it cannot be refused, so a network
+    // the balance then reads as a legacy guest adds its sign-in method now
+    var purchasePaid by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(purchasePaid, isGuestNetworkForIntro) {
+        if (GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro)) {
+            purchasePaid = false
+            navController.navigate(Route.GuestConversion)
+        }
+    }
+
     /**
      * On upgrade success, if in the intro funnel, close flow
      */
@@ -641,6 +650,7 @@ private fun MainNavHostContent(
             if (!planViewModel.consumeUpgradeSuccessSequence(sequence)) {
                 return@collect
             }
+            purchasePaid = true
 
             // the celebration flight plays over the "Nicely done" overlay
             overlayViewModel.launchSunglassesFlight()
@@ -766,6 +776,7 @@ private fun MainNavHostContent(
                 return@collect
             }
 
+            purchasePaid = true
             showConfirmationDelayedDialog = true
         }
     }
@@ -1765,10 +1776,17 @@ fun MainNavContent(
                 popEnterTransition = NavigationAnimations.popEnterTransition(),
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) { backStackEntry ->
+                // whether the network is a guest is still being read: the plans
+                // show and sell meanwhile, and the answer is asked for now
+                LaunchedEffect(backStackEntry) {
+                    if (!guestStatusKnown) {
+                        subscriptionBalanceViewModel.refreshSubscriptionBalance()
+                    }
+                }
                 // every upgrade entry lands here; a guest network has no login to
-                // come back to, so it adds a sign-in method first and is not sold a
-                // plan, and nothing is sold until the server says whether it is one
-                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestStatusKnown = guestStatusKnown)) {
+                // come back to, so it adds a sign-in method first, unless the answer
+                // that says so arrives while it is paying
+                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, purchaseInProgress = planViewModel.inProgress)) {
                     UpgradeEntry.AddSignInMethod -> {
                         GuestConversionSheet(
                             settingsViewModel = settingsViewModel,
@@ -1776,15 +1794,6 @@ fun MainNavContent(
                             refreshJwt = subscriptionBalanceViewModel.refreshJwt,
                             onAdded = { subscriptionBalanceViewModel.fetchSubscriptionBalance() },
                             onDismiss = { navController.popBackStack() }
-                        )
-                        return@composable
-                    }
-                    UpgradeEntry.WaitForGuestStatus -> {
-                        val balanceReadFailed by subscriptionBalanceViewModel.errorFetchingSubscriptionBalance.collectAsState()
-                        UpgradeGuestStatusPending(
-                            readFailed = balanceReadFailed && !subscriptionBalanceViewModel.isRefreshingSubscriptionBalance,
-                            readBalance = subscriptionBalanceViewModel.refreshSubscriptionBalance,
-                            onBack = { navController.popBackStack() },
                         )
                         return@composable
                     }
