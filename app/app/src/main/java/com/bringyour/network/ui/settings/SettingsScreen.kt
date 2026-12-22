@@ -110,6 +110,7 @@ import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.PlanAccountNameLine
+import com.bringyour.network.ui.components.proBenefits
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
@@ -211,6 +212,8 @@ fun SettingsScreen(
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val mockLocationState by mockLocationViewModel.state.collectAsState()
+    val hostedProxies = (LocalContext.current.applicationContext as? MainApplication)?.hostedProxies
+    val cloudProxyEntry = hostedProxies?.collectAsState()?.value?.entry ?: Sdk.HostedProxiesEntryUnchanged
 
     LaunchedEffect(Unit) {
         mockLocationViewModel.refreshEligibility()
@@ -518,12 +521,22 @@ fun SettingsScreen(
             navController.navigate(Route.MockLocationGuide)
         },
         showCloudProxyEntry = CloudProxy.entryVisible(accountViewModel.loginMode),
-        onCloudProxyClick = {
+        cloudProxyEntry = cloudProxyEntry,
+        onCloudProxyClick = click@{
+            // an account that needs Pro for a hosted proxy: the app's own
+            // upgrade screen, never the page, which sells Pro
+            if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol)
+                return@click
+            }
             // Open the existing ur.io cloud proxies page (P150). Opened without a
             // one-time auth code for now; see CloudProxy for the signed-in follow-up.
             val linkHostName = (context.applicationContext as? MainApplication)
                 ?.deviceManager?.networkSpace?.linkHostName
-            val proxiesUrl = CloudProxy.proxiesUrl(linkHostName)
+            val proxiesUrl = CloudProxy.proxiesUrl(
+                linkHostName,
+                storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),
+            )
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, proxiesUrl.toUri()))
             }
@@ -840,6 +853,8 @@ private fun SettingsScreen(
     onToggleMockLocation: () -> Unit = {},
     onOpenMockLocationGuide: () -> Unit = {},
     showCloudProxyEntry: Boolean = false,
+    // what the entry says and opens: a Sdk.HostedProxiesEntry constant
+    cloudProxyEntry: String = Sdk.HostedProxiesEntryUnchanged,
     onCloudProxyClick: () -> Unit = {},
     // Export Logs and View Logs, under Developer (LogExport.kt,
     // LogViewerScreen.kt)
@@ -1552,7 +1567,8 @@ private fun SettingsScreen(
             // WireGuard, OpenVPN and SOCKS profiles are available on Pro. Hidden
             // for guests (no account). "Use on a TV, console or router" (owner
             // D7, 2026-12-15): the title and note are the other apps' proxies row
-            // strings, so the entry reads the same on every platform.
+            // strings, so the entry reads the same on every platform. The note
+            // follows what the server reports of hosted proxies (cloudProxyEntry).
             if (showCloudProxyEntry) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -1572,16 +1588,21 @@ private fun SettingsScreen(
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
                         )
 
-                        // decorative: the note below says the row opens the browser
+                        // decorative: the note below says the row opens the
+                        // browser, or that a hosted proxy needs Pro
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.Outbound,
+                            imageVector = if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                                Icons.AutoMirrored.Filled.KeyboardArrowRight
+                            } else {
+                                Icons.AutoMirrored.Outlined.Outbound
+                            },
                             contentDescription = null,
                             tint = TextMuted
                         )
                     }
 
                     Text(
-                        stringResource(id = R.string.use_on_tv_console_router_note),
+                        stringResource(id = CloudProxy.entryNoteId(cloudProxyEntry)),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1882,7 +1903,7 @@ private fun SettingsScreen(
                             Column() {
 
                                 Text(
-                                    stringResource(id = R.string.pro_benefits_tooltip),
+                                    proBenefits(),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = BlueLight
                                 )

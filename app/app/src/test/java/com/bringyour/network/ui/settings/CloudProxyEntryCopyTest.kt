@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -73,9 +75,9 @@ class CloudProxyEntryCopyTest {
     fun `entry shows the shared title and note`() {
         val entry = entrySource()
         val title = entry.indexOf("R.string.$titleKey)")
-        val note = entry.indexOf("R.string.$noteKey)")
+        val note = entry.indexOf("stringResource(id = CloudProxy.entryNoteId(cloudProxyEntry))")
         assertTrue("the entry's title is not $titleKey", 0 <= title)
-        assertTrue("the entry's note is not $noteKey", 0 <= note)
+        assertTrue("the entry's note does not follow the server", 0 <= note)
         assertTrue("the note does not follow the title", title < note)
         for (key in retiredKeys + replacedKeys) {
             assertFalse("the entry still shows $key", entry.contains("R.string.$key)"))
@@ -85,6 +87,47 @@ class CloudProxyEntryCopyTest {
             "the entry has an english-only content description",
             entry.contains("contentDescription = \""),
         )
+    }
+
+    // without the server's word, and for a value this app does not know, the
+    // entry reads and opens as it did
+    @Test
+    fun `entry is unchanged until the server reports otherwise`() {
+        for (entry in listOf("", Sdk.HostedProxiesEntryUnchanged, "another")) {
+            assertEquals(entry, R.string.use_on_tv_console_router_note, CloudProxy.entryNoteId(entry))
+            assertFalse(entry, CloudProxy.entryOpensUpgrade(entry))
+        }
+    }
+
+    // the page sells Pro then, so the note beside its link names no plan
+    @Test
+    fun `note names no plan beside the link`() {
+        assertEquals(R.string.opens_ur_io_in_browser, CloudProxy.entryNoteId(Sdk.HostedProxiesEntrySite))
+        assertFalse(CloudProxy.entryOpensUpgrade(Sdk.HostedProxiesEntrySite))
+        for (locale in moduleFile("src/main/res").listFiles { file -> File(file, "strings.xml").exists() }!!) {
+            val note = strings(locale)["opens_ur_io_in_browser"].orEmpty()
+            assertTrue("${locale.name}: $note", note.contains("ur.io"))
+            assertFalse("${locale.name}: $note", note.contains("Pro"))
+        }
+    }
+
+    // for an account that needs Pro the click opens the app's own upgrade
+    // screen and returns before the page
+    @Test
+    fun `entry opens the upgrade screen where a proxy needs Pro`() {
+        assertEquals(R.string.hosted_proxies_pro_required, CloudProxy.entryNoteId(Sdk.HostedProxiesEntryUpgrade))
+        assertTrue(CloudProxy.entryOpensUpgrade(Sdk.HostedProxiesEntryUpgrade))
+        val screen = moduleFile("src/main/java/com/bringyour/network/ui/settings/SettingsScreen.kt").readText()
+        val click = screen.substring(screen.indexOf("onCloudProxyClick = click@{"))
+        val parts = listOf(
+            "if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {",
+            "navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol)",
+            "return@click",
+            "CloudProxy.proxiesUrl(",
+            "storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),",
+        ).map { click.indexOf(it) }
+        assertTrue("$parts", parts.all { 0 <= it })
+        assertEquals(parts.sorted(), parts)
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -15,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.outOfBalanceKind
 import com.bringyour.network.ui.theme.TextMuted
@@ -30,9 +32,27 @@ import com.bringyour.network.widgets.WidgetSnapshotStore
 val LocalUpgradeWaitForRefresh = compositionLocalOf<(() -> Unit)?> { null }
 
 /**
+ * What UR Pro adds over the free plan, the owner's benefits sentence: once the
+ * server reports hosted proxies as part of Pro, the free plan has none and no
+ * browser extension, and the sentence says so.
+ */
+@StringRes
+fun proBenefitsId(hostedProxiesPartOfPro: Boolean): Int =
+    if (hostedProxiesPartOfPro) R.string.pro_benefits_with_extension else R.string.pro_benefits_tooltip
+
+/** [proBenefitsId]'s sentence for the signed-in network. */
+@Composable
+fun proBenefits(): String {
+    val application = LocalContext.current.applicationContext as? MainApplication
+        ?: return stringResource(id = proBenefitsId(hostedProxiesPartOfPro = false))
+    val hostedProxies by application.hostedProxies.collectAsState()
+    return stringResource(id = proBenefitsId(hostedProxies.partOfPro))
+}
+
+/**
  * The Get Pro screen's title, then what UR Pro adds (owner 2026-12-21: on
  * every Get Pro sheet), in the words the Settings plan popup uses
- * (pro_benefits_tooltip, the owner's benefits sentence). [showsBenefits] is
+ * (proBenefits, the owner's benefits sentence). [showsBenefits] is
  * false where the screen sells no plan: Play's StorePaywallNotice in place of
  * the plans, which stays as built (owner 2026-12-21).
  */
@@ -63,7 +83,7 @@ fun UpgradeScreenHeader(showsBenefits: Boolean = true) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                stringResource(id = R.string.pro_benefits_tooltip),
+                proBenefits(),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.testTag("acceptance.upgrade_pro_benefits")
             )
