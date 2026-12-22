@@ -63,6 +63,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.account.GuestPaidSignOutAlert
+import com.bringyour.network.ui.account.rememberGuestPaidSignOutGate
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -97,6 +99,8 @@ fun AccountSwitcher(
     val focusRequester = remember { FocusRequester()}
     // the sign out waiting on the payout key's warning (the mocks' 3f)
     var keySignOutPending by remember { mutableStateOf(false) }
+    // ...and, before it, on a guest that would lose what they paid for
+    val guestPaidGate = rememberGuestPaidSignOutGate()
 
     val signOut: () -> Unit = {
         application?.logout()
@@ -180,17 +184,21 @@ fun AccountSwitcher(
                     focusRequester = focusRequester,
                     onSignOut = {
                         isOverlayVisible = false
-                        // warned first while the network's payout key isn't saved
-                        if (BittensorKeySignOut.needsBackup(context)) {
-                            keySignOutPending = true
-                        } else {
-                            signOut()
+                        guestPaidGate.signOut {
+                            // warned first while the network's payout key isn't saved
+                            if (BittensorKeySignOut.needsBackup(context)) {
+                                keySignOutPending = true
+                            } else {
+                                signOut()
+                            }
                         }
                     }
                 )
             }
         }
     }
+
+    GuestPaidSignOutAlert(guestPaidGate)
 
     if (keySignOutPending) {
         BittensorKeySignOutDialog(

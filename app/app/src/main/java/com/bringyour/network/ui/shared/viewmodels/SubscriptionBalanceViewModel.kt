@@ -23,8 +23,10 @@ import com.bringyour.network.ui.upgrade.CRYPTO_PAY_SUPPORTED
 import com.bringyour.network.ui.upgrade.OtherPlanSnapshot
 import com.bringyour.network.ui.upgrade.PastDueRenewal
 import com.bringyour.network.ui.upgrade.PaymentFailedSnapshot
+import com.bringyour.network.ui.upgrade.PlanNotes
 import com.bringyour.network.ui.upgrade.StripePurchaseRefusal
 import com.bringyour.network.ui.upgrade.StripePurchaseReport
+import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.upgrade.TrialReminderPlanSnapshot
 import com.bringyour.network.ui.upgrade.TrialReminderSnapshot
 import com.bringyour.network.ui.upgrade.TrialReminders
@@ -63,6 +65,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -185,6 +188,25 @@ class SubscriptionBalanceViewModel @Inject constructor(
             else -> GET_PRO
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /**
+     * The line under the button that buys a plan, for the yearly and the
+     * monthly one, null for none: it starts when the time already paid for ends
+     * (the sdk's BuyProPlanNoteFor, which never says it in a Play build).
+     */
+    val planNotes: StateFlow<PlanNotes> = _stateTrackerRevision.map {
+        PlanNotes(
+            yearly = SubscriptionStateText.buyProNote(stateTracker?.getPlanNote(true, true) ?: ""),
+            // a month is bought by card alone
+            monthly = SubscriptionStateText.buyProNote(stateTracker?.getPlanNote(false, true) ?: ""),
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, PlanNotes())
+
+    /**
+     * A sign out would lose what a guest paid for, so the app asks first
+     * (GuestPaidSignOut), also once the request below was put off.
+     */
+    fun asksBeforeSignOut(): Boolean = stateTracker?.asksBeforeSignOut() ?: false
 
     private val _guestSignInAsked = MutableStateFlow(false)
 

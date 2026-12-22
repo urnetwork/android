@@ -158,6 +158,8 @@ import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.GuestConversionSheet
 import com.bringyour.network.ui.account.GuestPaidSignInAlert
+import com.bringyour.network.ui.account.GuestPaidSignOut
+import com.bringyour.network.ui.account.LocalGuestPaidSignOut
 import com.bringyour.network.ui.account.IntroFunnel
 import com.bringyour.network.ui.account.UpgradeEntry
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
@@ -1159,40 +1161,53 @@ private fun MainNavHostContent(
                                 )
                             }
 
-                            MainNavContent(
-                                settingsViewModel = settingsViewModel,
-                                planViewModel = planViewModel,
-                                overlayViewModel = overlayViewModel,
-                                navController = navController,
-                                earningsViewModel = earningsViewModel,
-                                connectViewModel = connectViewModel,
-                                locationsListViewModel = locationsListViewModel,
-                                activityResultSender = activityResultSender,
-                                subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                referralCodeViewModel = referralCodeViewModel,
-                                bundleStore = bundleStore,
-                                reliabilityWindow = reliabilityWindow,
-                                totalReferralCount = totalReferralCount,
-                                isPro = isPro,
-                                connectActionsSheetState = connectActionsSheetState,
-                                // the Protocol card's "Claim on Earnings": Earnings at its Top 200 tile
-                                openEarningsTop200 = {
-                                    earningsViewModel.requestTop200Focus()
-                                    selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-                                    // the account stack it restores may already end on Earnings:
-                                    // that one shows the tile, rather than a second on top of it
-                                    navController.navigate(Route.Earnings) {
-                                        launchSingleTop = true
-                                    }
-                                },
-                                // the Top 200 tile's "See the Protocol leaderboard"
-                                openProtocolLeaderboard = {
-                                    mainNavViewModel.requestProtocolTab()
-                                    selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
-                                },
-                                protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
-                                consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
-                            )
+                            // a sign out that would lose what a guest paid for asks first, and its
+                            // first button opens what the request after the payment opens
+                            val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
+                                GuestPaidSignOut(
+                                    asks = subscriptionBalanceViewModel::asksBeforeSignOut,
+                                    addSignIn = {
+                                        subscriptionBalanceViewModel.putOffGuestSignIn()
+                                        navController.navigate(Route.GuestConversion)
+                                    },
+                                )
+                            }
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) {
+                                MainNavContent(
+                                    settingsViewModel = settingsViewModel,
+                                    planViewModel = planViewModel,
+                                    overlayViewModel = overlayViewModel,
+                                    navController = navController,
+                                    earningsViewModel = earningsViewModel,
+                                    connectViewModel = connectViewModel,
+                                    locationsListViewModel = locationsListViewModel,
+                                    activityResultSender = activityResultSender,
+                                    subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                    referralCodeViewModel = referralCodeViewModel,
+                                    bundleStore = bundleStore,
+                                    reliabilityWindow = reliabilityWindow,
+                                    totalReferralCount = totalReferralCount,
+                                    isPro = isPro,
+                                    connectActionsSheetState = connectActionsSheetState,
+                                    // the Protocol card's "Claim on Earnings": Earnings at its Top 200 tile
+                                    openEarningsTop200 = {
+                                        earningsViewModel.requestTop200Focus()
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+                                        // the account stack it restores may already end on Earnings:
+                                        // that one shows the tile, rather than a second on top of it
+                                        navController.navigate(Route.Earnings) {
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    // the Top 200 tile's "See the Protocol leaderboard"
+                                    openProtocolLeaderboard = {
+                                        mainNavViewModel.requestProtocolTab()
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
+                                    },
+                                    protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
+                                    consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
+                                )
+                            }
                         }
                     }
                 }

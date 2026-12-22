@@ -78,4 +78,33 @@ class BuyProOfferWiringTest {
         val hooks = code("cryptoPay/$network/ui/upgrade/PaymentMethodHooks.kt")
         assertTrue(hooks.contains("openChangeToYearly: () -> Unit,\n): () -> Unit = openChangeToYearly"))
     }
+
+    @Test
+    fun theLineUnderAPlansButtonIsTheSdks() {
+        val viewModel = code("main/$network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt")
+        val notes = viewModel.substringAfter("val planNotes: StateFlow<PlanNotes> =").substringBefore("stateIn(")
+        assertTrue(notes, notes.contains("stateTracker?.getPlanNote(true, true)"))
+        assertTrue(notes, notes.contains("stateTracker?.getPlanNote(false, true)"))
+        val picker = code("main/$network/ui/upgrade/PlanPicker.kt")
+        assertTrue(picker.contains("(if (yearlySelected) planNotes.yearly else planNotes.monthly)?.let { note ->"))
+        assertTrue(code("cryptoPay/$network/ui/upgrade/NonPlayPlanSurface.kt").contains("planNotes = planNotes,"))
+        // Google Play starts a plan on the day of the purchase
+        assertFalse(code("google/$network/ui/upgrade/SubscriptionOptions.kt").contains("planNotes"))
+    }
+
+    @Test
+    fun theTrialIsTheServersAndReadAgainEachTimeThePlansShow() {
+        for (flavor in flavors - "google") {
+            val model = code("$flavor/$network/ui/shared/viewmodels/PlanViewModel.kt")
+            val read = model.substringAfter("fun refreshFreeTrialDays() {").substringBefore("fun yearlyTrialDays(")
+            // a payment changes the answer, so a known trial is read again
+            assertTrue(flavor, read.contains("if (freeTrialDaysLoading) return"))
+            assertFalse(flavor, read.contains("0 < freeTrialDays"))
+            assertTrue(flavor, read.contains("if (err == null) freeTrialDays = days"))
+            // never worked out from the balance
+            assertFalse(flavor, model.contains("paidTimeEnd"))
+            val options = code("$flavor/$network/ui/upgrade/SubscriptionOptions.kt")
+            assertTrue(flavor, options.contains("LaunchedEffect(Unit) {\n        planViewModel.refreshFreeTrialDays()"))
+        }
+    }
 }

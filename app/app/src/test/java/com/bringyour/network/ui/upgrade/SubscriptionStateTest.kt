@@ -169,6 +169,7 @@ class SubscriptionStateTest {
         assertNull(SubscriptionStateText.buyProLabel("a_label_from_a_newer_sdk"))
         assertEquals(R.string.buy_pro_new_year_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteNewYear))
         assertEquals(R.string.buy_pro_difference_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteDifference))
+        assertEquals(R.string.buy_pro_new_plan_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteNewPlan))
         assertNull(SubscriptionStateText.buyProNote(""))
     }
 

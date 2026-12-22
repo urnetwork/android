@@ -60,6 +60,15 @@ data class BuyProSnapshot(
     val cryptoOnly: Boolean,
 )
 
+/**
+ * The line under the button that buys the yearly and the monthly plan
+ * (SubscriptionBalanceViewModel.planNotes), null for none.
+ */
+data class PlanNotes(
+    @StringRes val yearly: Int? = null,
+    @StringRes val monthly: Int? = null,
+)
+
 /** The sdk's TrialStatus, as the status line and the reminder show it. */
 data class TrialStatusSnapshot(
     // when the free trial ends, unix milliseconds
@@ -140,11 +149,13 @@ object SubscriptionStateText {
         else -> null
     }
 
-    /** The line under that button; null for none. */
+    /** The line under that button, or under the button that buys a plan; null for none. */
     @StringRes
     fun buyProNote(noteKey: String): Int? = when (noteKey) {
         Sdk.BuyProNoteNewYear -> R.string.buy_pro_new_year_note
         Sdk.BuyProNoteDifference -> R.string.buy_pro_difference_note
+        // on the plans, under the button that buys a month by card
+        Sdk.BuyProNoteNewPlan -> R.string.buy_pro_new_plan_note
         else -> null
     }
 
