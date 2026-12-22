@@ -36,6 +36,21 @@ class ComputePlanTest {
     """.trimIndent()
 
     @Test
+    fun aRefusalNamesItsReasonAndTheBuildThatAsks() {
+        // the core decides what the build may sell (TIER-3), and shows nothing for a refusal with no reason
+        assertEquals("""{"action":"model","reason":"balance","distribution":"play"}""", balanceReason("model", "play").encode())
+        assertEquals("""{"action":"enclave","reason":"balance","distribution":"android_direct"}""", balanceReason("enclave", direct).encode())
+    }
+
+    @Test
+    fun aPlanFromAStoreSaysOnWhichDeviceItIsChanged() {
+        val message = "change it there."
+        val sold = tiers.replace("\"plans\":[", "\"period\":{\"tier\":\"pro\",\"state\":\"active\",\"market\":\"app_store\",\"end_ms\":2,\"store_device\":\"danas-iphone\"},\"plans\":[")
+        assertEquals("change it there. · danas-iphone", ComputePlans.decode(sold).period?.storeLine(message))
+        assertEquals(message, ComputePaidPeriod("pro", "active", "app_store", 2L).storeLine(message))
+    }
+
+    @Test
     fun sixPlansAndDifferentStoreAndRoleUseCurrentRights() {
         val plans = ComputePlans.decode(tiers)
         assertEquals("team", plans.current)
