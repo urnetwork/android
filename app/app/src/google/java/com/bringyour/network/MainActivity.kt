@@ -21,6 +21,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewModelScope
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.ProductDetails
@@ -37,6 +38,8 @@ import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.upgrade.awaitPurchaseAccount
+import com.bringyour.network.ui.upgrade.playPurchaseErrorLine
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -339,37 +342,34 @@ class MainActivity: AppCompatActivity() {
     private fun handlePlanUpgradeRequest(app: MainApplication) {
         Log.i(TAG, "requestPlanUpgrade triggered")
 
-        val networkSpace = app.networkSpaceManagerProvider.getNetworkSpace()
-
-        if (networkSpace == null) {
-            Log.i(TAG, "network space is null")
+        // Play is told which network buys, so nothing opens without one; the
+        // same tap goes on once the network space is up
+        val notReady = {
             planViewModel.endPurchase { it.fail("network_not_found", "") }
-            planViewModel.setChangePlanError("Network not found.")
+            planViewModel.setChangePlanError(getString(R.string.account_isn_t_ready_for_purchases))
             planViewModel.setInProgress(false)
-            return
         }
 
-        val localState = networkSpace.asyncLocalState
+        planViewModel.viewModelScope.launch {
+            val localState = awaitPurchaseAccount {
+                app.networkSpaceManagerProvider.getNetworkSpace()?.asyncLocalState
+            }
+            if (localState == null) {
+                Log.i(TAG, "no network space or local state")
+                notReady()
+                return@launch
+            }
 
-        if (localState == null) {
-            Log.i(TAG, "local state is null")
-            planViewModel.endPurchase { it.fail("network_not_found", "") }
-            planViewModel.setChangePlanError("Network not found.")
-            planViewModel.setInProgress(false)
-            return
-        }
-
-        localState.parseByJwt { jwt, success ->
-            val networkId = if (success) jwt?.networkId else null
-            if (networkId == null) {
-                Log.i(TAG, "jwt network id is null")
-                planViewModel.endPurchase { it.fail("network_not_found", "") }
-                planViewModel.setChangePlanError("Network not found.")
-                planViewModel.setInProgress(false)
-            } else {
-                Log.i(TAG, "jwt.network id is $networkId")
-                lifecycleScope.launch {
-                    upgradePlan(networkId.toString())
+            localState.parseByJwt { jwt, success ->
+                val networkId = if (success) jwt?.networkId else null
+                if (networkId == null) {
+                    Log.i(TAG, "jwt network id is null")
+                    notReady()
+                } else {
+                    Log.i(TAG, "jwt.network id is $networkId")
+                    lifecycleScope.launch {
+                        upgradePlan(networkId.toString())
+                    }
                 }
             }
         }
@@ -416,7 +416,7 @@ class MainActivity: AppCompatActivity() {
         if (productDetails == null) {
 
             planViewModel.endPurchase { it.fail("product_not_found", "") }
-            planViewModel.setChangePlanError("Product not found.")
+            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE)))
             planViewModel.setInProgress(false)
 
             return
@@ -428,7 +428,7 @@ class MainActivity: AppCompatActivity() {
         if (offer == null) {
 
             planViewModel.endPurchase { it.fail("offer_not_found", "") }
-            planViewModel.setChangePlanError("Offer not found.")
+            planViewModel.setChangePlanError(getString(playPurchaseErrorLine(BillingClient.BillingResponseCode.ITEM_UNAVAILABLE)))
             planViewModel.setInProgress(false)
 
             return
@@ -457,39 +457,23 @@ class MainActivity: AppCompatActivity() {
         val billingFlowParams = buildingFlowParamsBuilder.build()
 
         // Play takes the money before the server sees the purchase, and the server
-        // cannot refuse it (support inbox 7334): billing opens only for a network
-        // known not to be a guest. Every launch passes here, a purchase or Try again.
-        val endPurchase = { errorClass: String ->
-            planViewModel.endPurchase { it.fail(errorClass, "") }
+        // cannot refuse it (support inbox 7334): a network known to be a guest adds
+        // a sign-in method first. One not known yet to be one buys, and adds it
+        // right after paying (GuestAccount.asksForSignIn). Every launch passes
+        // here, a purchase or Try again.
+        if (GuestAccount.upgradeEntry(isGuest = subscriptionBalanceViewModel.isGuestNetwork.value) == UpgradeEntry.AddSignInMethod) {
+            planViewModel.endPurchase { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
             planViewModel.setInProgress(false)
-        }
-        when (GuestAccount.upgradeEntry(
-            isGuest = subscriptionBalanceViewModel.isGuestNetwork.value,
-            guestStatusKnown = subscriptionBalanceViewModel.guestStatusKnown.value,
-        )) {
-            UpgradeEntry.Checkout -> Unit
-            UpgradeEntry.AddSignInMethod -> {
-                endPurchase(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED)
-                // the add-sign-in sheet, as a refused card purchase opens it
-                subscriptionBalanceViewModel.guestSignInRequired()
-                return
-            }
-            UpgradeEntry.WaitForGuestStatus -> {
-                endPurchase("guest_status_unknown")
-                // the balance read settles it; Try again buys once it has
-                subscriptionBalanceViewModel.refreshSubscriptionBalance()
-                planViewModel.setChangePlanError(getString(R.string.account_isn_t_ready_for_purchases))
-                return
-            }
+            // the add-sign-in sheet, as a refused card purchase opens it
+            subscriptionBalanceViewModel.guestSignInRequired()
+            return
         }
 
         activity.let { a ->
             val billingResult = billingClient?.launchBillingFlow(a, billingFlowParams)
             Log.i("MainActivity", "billing result: $billingResult")
             if (billingResult == null || billingResult.responseCode != BillingClient.BillingResponseCode.OK) {
-                planViewModel.setChangePlanError(
-                    "Billing flow error: ${billingResult?.responseCode} ${billingResult?.debugMessage}"
-                )
+                planViewModel.setChangePlanError(getString(playPurchaseErrorLine(billingResult?.responseCode)))
                 planViewModel.endPurchase { it.fail("play_launch_${billingResult?.responseCode}", "") }
                 planViewModel.setInProgress(false)
             }
