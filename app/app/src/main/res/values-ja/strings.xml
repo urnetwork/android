@@ -2407,7 +2407,7 @@
     <string name="picker_free">ローカル · 無料</string>
     <string name="picker_hard_bug">難しいバグ</string>
     <string name="picker_hard_bug_example">難しい不具合の原因を探る</string>
-    <string name="picker_harness_note">小型モデルには手順を詳しく示し、高性能なモデルには少なくします。</string>
+    <string name="picker_harness_note">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
     <string name="picker_method">タグの算出方法</string>
     <string name="picker_ops">運用</string>
     <string name="picker_ops_example">ソフトウェアやサービスを保守する</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">根拠を集めて報告書を書く</string>
     <string name="picker_reset">おすすめに戻す</string>
     <string name="picker_rounds">%1$s 測定 · 8 件のタスクを各 3 回</string>
-    <string name="picker_strong">高性能モデル向けモード</string>
+    <string name="picker_strong">強いハーネス</string>
     <string name="picker_use_for">%1$sに使用</string>
-    <string name="picker_weak">軽量モデル向けモード</string>
+    <string name="picker_weak">弱いハーネス</string>
     <string name="pin_app">1つのプロバイダーに固定</string>
     <string name="pin_app_description">このアプリのすべての接続を1つのプロバイダーにまとめ、APIと画像が同じIPアドレスを使うようにします。VPN経由でコンテンツが読み込めないアプリに使用してください</string>
     <string name="pinned">固定済み</string>

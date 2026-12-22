@@ -2407,7 +2407,7 @@
     <string name="picker_free">Yerel · ücretsiz</string>
     <string name="picker_hard_bug">Zor hatalar</string>
     <string name="picker_hard_bug_example">Zor bir hatanın nedenini bul</string>
-    <string name="picker_harness_note">Küçük modeller daha fazla, güçlü modeller daha az yönlendirme alır.</string>
+    <string name="picker_harness_note">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
     <string name="picker_method">Puanlar nasıl hesaplanır</string>
     <string name="picker_ops">İşlemler</string>
     <string name="picker_ops_example">Yazılım ve hizmetlerin bakımını yap</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Kanıt topla ve rapor yaz</string>
     <string name="picker_reset">Önerilenlere dön</string>
     <string name="picker_rounds">Ölçüm %1$s · 8 görev, her biri 3 tur</string>
-    <string name="picker_strong">Güçlü model modu</string>
+    <string name="picker_strong">Güçlü çalıştırma ortamı</string>
     <string name="picker_use_for">%1$s için kullan</string>
-    <string name="picker_weak">Zayıf model modu</string>
+    <string name="picker_weak">Zayıf çalıştırma ortamı</string>
     <string name="pin_app">Tek bir sağlayıcıya sabitle</string>
     <string name="pin_app_description">Bu uygulamanın tüm bağlantılarını tek bir sağlayıcıda tutar; böylece API\'si ve görselleri aynı IP adresini kullanır. İçeriği VPN üzerinden yüklenmeyen uygulamalar için kullanın</string>
     <string name="pinned">Sabitlendi</string>

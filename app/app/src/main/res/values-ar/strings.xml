@@ -2407,7 +2407,7 @@
     <string name="picker_free">محلي · مجاني</string>
     <string name="picker_hard_bug">أخطاء صعبة</string>
     <string name="picker_hard_bug_example">تتبّع خلل معقد</string>
-    <string name="picker_harness_note">تحتاج النماذج الأصغر إلى توجيه أكثر والأقوى إلى توجيه أقل.</string>
+    <string name="picker_harness_note">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
     <string name="picker_method">كيفية حساب التقييمات</string>
     <string name="picker_ops">العمليات</string>
     <string name="picker_ops_example">صيانة البرامج والخدمات</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">جمع الأدلة وكتابة تقرير</string>
     <string name="picker_reset">استعادة التوصيات</string>
     <string name="picker_rounds">القياس في %1$s · 8 مهام، 3 جولات لكل مهمة</string>
-    <string name="picker_strong">نمط النماذج القوية</string>
+    <string name="picker_strong">بيئة تشغيل قوية</string>
     <string name="picker_use_for">استخدام في %1$s</string>
-    <string name="picker_weak">نمط النماذج الضعيفة</string>
+    <string name="picker_weak">بيئة تشغيل خفيفة</string>
     <string name="pin_app">ثبّت على مزود واحد</string>
     <string name="pin_app_description">يُبقي جميع اتصالات هذا التطبيق على مزود واحد، بحيث تشترك واجهة API والصور في عنوان IP واحد. استخدمه للتطبيقات التي يفشل تحميل محتواها عبر VPN</string>
     <string name="pinned">مثبّت</string>

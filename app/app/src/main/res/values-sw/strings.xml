@@ -2407,7 +2407,7 @@
     <string name="picker_free">Kwenye kifaa · bila malipo</string>
     <string name="picker_hard_bug">Hitilafu ngumu</string>
     <string name="picker_hard_bug_example">Tafuta chanzo cha hitilafu ngumu</string>
-    <string name="picker_harness_note">Miundo midogo hupewa mwongozo zaidi na yenye nguvu hupewa mwongozo mdogo.</string>
+    <string name="picker_harness_note">Muundo zaidi kwa miundo midogo, na kidogo kwa yenye nguvu.</string>
     <string name="picker_method">Jinsi alama zinavyohesabiwa</string>
     <string name="picker_ops">Uendeshaji</string>
     <string name="picker_ops_example">Dumisha programu na huduma</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Kusanya ushahidi na uandike ripoti</string>
     <string name="picker_reset">Rejesha mapendekezo</string>
     <string name="picker_rounds">Ilipimwa %1$s · kazi 8, raundi 3 kila moja</string>
-    <string name="picker_strong">Hali ya modeli imara</string>
+    <string name="picker_strong">Mazingira thabiti ya utekelezaji</string>
     <string name="picker_use_for">Tumia kwa %1$s</string>
-    <string name="picker_weak">Hali ya modeli dhaifu</string>
+    <string name="picker_weak">Mazingira dhaifu ya utekelezaji</string>
     <string name="pin_app">Bandika kwa mtoa huduma mmoja</string>
     <string name="pin_app_description">Huweka miunganisho yote ya programu hii kwa mtoa huduma mmoja, ili API na picha zake zitumie anwani moja ya IP. Tumia kwa programu ambazo maudhui yake hayapakii kupitia VPN</string>
     <string name="pinned">Imebandikwa</string>

@@ -2407,7 +2407,7 @@
     <string name="picker_free">Локально · бесплатно</string>
     <string name="picker_hard_bug">Сложные ошибки</string>
     <string name="picker_hard_bug_example">Найти причину сложной ошибки</string>
-    <string name="picker_harness_note">Небольшие модели получают больше указаний, а сильные меньше.</string>
+    <string name="picker_harness_note">Больше структуры для небольших моделей, меньше для мощных.</string>
     <string name="picker_method">Как рассчитываются оценки</string>
     <string name="picker_ops">Эксплуатация</string>
     <string name="picker_ops_example">Поддерживать программы и сервисы</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Собрать доказательства и написать отчёт</string>
     <string name="picker_reset">Восстановить рекомендации</string>
     <string name="picker_rounds">Измерено %1$s · 8 задач по 3 раунда</string>
-    <string name="picker_strong">Режим сильной модели</string>
+    <string name="picker_strong">Сильная среда выполнения</string>
     <string name="picker_use_for">Использовать для «%1$s»</string>
-    <string name="picker_weak">Режим слабой модели</string>
+    <string name="picker_weak">Слабая среда выполнения</string>
     <string name="pin_app">Закрепить за одним провайдером</string>
     <string name="pin_app_description">Удерживает все соединения этого приложения на одном провайдере, чтобы его API и изображения использовали один IP-адрес. Подходит для приложений, содержимое которых не загружается через VPN</string>
     <string name="pinned">Закреплено</string>

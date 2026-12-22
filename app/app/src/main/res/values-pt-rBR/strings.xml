@@ -2407,7 +2407,7 @@
     <string name="picker_free">Local · grátis</string>
     <string name="picker_hard_bug">Erros difíceis</string>
     <string name="picker_hard_bug_example">Encontrar a causa de um erro complexo</string>
-    <string name="picker_harness_note">Os modelos menores recebem mais orientação e os mais fortes recebem menos.</string>
+    <string name="picker_harness_note">Mais estrutura para modelos menores, menos para os mais potentes.</string>
     <string name="picker_method">Como as etiquetas são calculadas</string>
     <string name="picker_ops">Operações</string>
     <string name="picker_ops_example">Manter programas e serviços</string>
@@ -2420,9 +2420,9 @@
     <string name="picker_research_example">Reunir evidências e escrever um relatório</string>
     <string name="picker_reset">Restaurar recomendações</string>
     <string name="picker_rounds">Medição de %1$s · 8 tarefas, 3 rodadas por tarefa</string>
-    <string name="picker_strong">Modo para modelos fortes</string>
+    <string name="picker_strong">Ambiente de execução forte</string>
     <string name="picker_use_for">Usar para %1$s</string>
-    <string name="picker_weak">Modo para modelos fracos</string>
+    <string name="picker_weak">Ambiente de execução fraco</string>
     <string name="pin_app">Fixar em um único provedor</string>
     <string name="pin_app_description">Mantém todas as conexões deste app em um único provedor, para que a API e as imagens compartilhem o mesmo endereço IP. Use em apps cujo conteúdo não carrega pela VPN</string>
     <string name="pinned">Fixado</string>
