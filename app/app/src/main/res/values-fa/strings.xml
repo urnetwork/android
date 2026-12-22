@@ -1308,7 +1308,6 @@
     <string name="plan_price_per_month">%1$s در ماه</string>
     <string name="plan_price_per_year">%1$s در سال</string>
     <string name="plan_terms_first_year_billed_today">%1$s امروز برای سال اول پرداخت می‌شود، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
-    <string name="plan_terms_first_year_price">%1$s برای سال اول، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
     <string name="plan_terms_yearly_billed_today">%1$s امروز و سپس هر سال پرداخت می‌شود. هر زمان که بخواهید لغو کنید.</string>
     <string name="please_try_again">لطفاً دوباره امتحان کنید.</string>
     <string name="please_wait">لطفاً چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
