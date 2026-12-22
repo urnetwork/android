@@ -82,6 +82,8 @@ fun IntroductionOffer(
     onBack: (() -> Unit)? = null,
     methodSlot: PlanMethodSlot? = null,
     freeTrialDays: Int,
+    // the line about the free trial under the terms (trialNoteRes)
+    trialNoteKey: String,
 ) {
     val shownAt = remember { System.currentTimeMillis() }
     val offer = presentation.offer
@@ -207,7 +209,12 @@ fun IntroductionOffer(
                 if (alternative != null) {
                     PlanFinePrintLine(alternative.finePrint)
                 } else {
-                    PlanTermsLine(presentation = presentation, selectedPlan = PlanType.YEARLY, freeTrialDays = freeTrialDays)
+                    PlanTermsLine(
+                        presentation = presentation,
+                        selectedPlan = PlanType.YEARLY,
+                        freeTrialDays = freeTrialDays,
+                        trialNoteKey = trialNoteKey,
+                    )
                     Spacer(modifier = Modifier.height(4.dp))
                     PlanLegalLine()
                 }

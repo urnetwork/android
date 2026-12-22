@@ -78,5 +78,5 @@ private fun planChangeSnapshot(state: PlanChangeState): PlanChangeSnapshot = Pla
     messageKey = state.messageKey ?: "",
 )
 
-private fun planChangeAmount(price: SubscriptionPrice): PlanChangeAmount =
+internal fun planChangeAmount(price: SubscriptionPrice): PlanChangeAmount =
     PlanChangeAmount(amountMicros = price.amountMicros, currency = price.currency ?: "")

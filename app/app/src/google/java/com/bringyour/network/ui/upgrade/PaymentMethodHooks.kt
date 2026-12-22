@@ -52,6 +52,17 @@ fun CryptoInvoiceHost(
 ) {
 }
 
+/** No trial of Stripe's, so no question after one: the refusal as it is. */
+@Composable
+fun TrialQuestionHost(
+    refusal: StripePurchaseRefusal,
+    subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
+    onSubscribed: () -> Unit,
+    refused: @Composable () -> Unit,
+) {
+    refused()
+}
+
 /** No payment method row: the plan surfaces render as they always have. */
 @Composable
 fun rememberPlanMethodSlot(

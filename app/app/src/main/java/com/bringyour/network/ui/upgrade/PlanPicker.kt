@@ -45,6 +45,8 @@ fun PlanPicker(
     surface: String,
     experiment: Pair<String, String>,
     freeTrialDays: Int,
+    // the line about the free trial under the yearly terms (trialNoteRes)
+    trialNoteKey: String,
     countryName: String? = null,
     methodSlot: PlanMethodSlot? = null,
     // when the plan starts, for someone with time left that they paid for
@@ -139,7 +141,12 @@ fun PlanPicker(
         if (alternative != null) {
             PlanFinePrintLine(alternative.finePrint)
         } else {
-            PlanTermsLine(presentation = presentation, selectedPlan = selectedPlan, freeTrialDays = freeTrialDays)
+            PlanTermsLine(
+                presentation = presentation,
+                selectedPlan = selectedPlan,
+                freeTrialDays = freeTrialDays,
+                trialNoteKey = trialNoteKey,
+            )
             Spacer(modifier = Modifier.height(4.dp))
             PlanLegalLine()
         }

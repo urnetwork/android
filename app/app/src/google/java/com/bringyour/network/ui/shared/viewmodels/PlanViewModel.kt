@@ -243,6 +243,9 @@ class PlanViewModel @Inject constructor(
     fun yearlyTrialDays(preferTag: String?): Int =
         PlanOffers.promisedYearlyTrialDays(storePlanOffers, preferTag?.takeIf { it.isNotEmpty() }, FREE_TRIAL_DAYS)
 
+    // no line about the trial: Play's trials follow the store's own rule
+    val trialNoteKey: String = ""
+
     val setSelectedPlan: (PlanType) -> Unit = { plan ->
         selectedPlan = plan
     }

@@ -40,6 +40,7 @@ import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.ChangeToYearlyScreen
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialQuestionHost
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
 import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
@@ -886,6 +887,9 @@ private fun MainNavHostContent(
      * notice never follows, and one already up (the refusal came after the
      * confirmation gave up) is closed. Try again opens Get Pro, where the plan
      * button asks the server for a new payment sheet or pay page.
+     *
+     * A yearly trial whose card or account already had one is asked about instead
+     * (TrialQuestionHost): subscribe now, or not (owner 2026-12-22).
      */
     LaunchedEffect(purchaseRefusal) {
         if (purchaseRefusal != null) {
@@ -894,35 +898,42 @@ private fun MainNavHostContent(
     }
 
     purchaseRefusal?.let { refusal ->
-        // the person has paid: a refusal without a line of its own doesn't say
-        // whether the money comes back
-        val outcomeUnknown = stringResource(id = CheckoutRefusal.outcomeUnknownLine)
-        val refusalContext = LocalContext.current
-        FoldSafeAlertDialog(
-            onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
-            title = { Text(stringResource(id = R.string.payment_problem)) },
-            text = {
-                // the reader's line for the code, else the server's words
-                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
+        TrialQuestionHost(
+            refusal = refusal,
+            subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+            onSubscribed = {
+                if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {
+                    navController.popBackStack()
+                }
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        subscriptionBalanceViewModel.dismissPurchaseRefusal()
-                        if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                            navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
+        ) {
+            val refusalContext = LocalContext.current
+            FoldSafeAlertDialog(
+                onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
+                title = { Text(stringResource(id = R.string.payment_problem)) },
+                text = {
+                    // the reader's line for the refusal, else the server's words
+                    Text(CheckoutRefusal.reportRefusedMessage(refusal) { id -> refusalContext.getString(id) })
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            subscriptionBalanceViewModel.dismissPurchaseRefusal()
+                            if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
+                                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
+                            }
                         }
+                    ) {
+                        Text(stringResource(id = R.string.try_again))
                     }
-                ) {
-                    Text(stringResource(id = R.string.try_again))
+                },
+                dismissButton = {
+                    TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
+                        Text(stringResource(id = R.string.close))
+                    }
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
-                    Text(stringResource(id = R.string.close))
-                }
-            }
-        )
+            )
+        }
     }
 
     /**
@@ -1492,6 +1503,7 @@ fun IntroNavHost(
                 // the trial the yearly purchase starts with: on Play none for an
                 // account that already had one
                 freeTrialDays = planViewModel.yearlyTrialDays(presentation.offer?.playOfferTag),
+                trialNoteKey = planViewModel.trialNoteKey,
             )
         }
 

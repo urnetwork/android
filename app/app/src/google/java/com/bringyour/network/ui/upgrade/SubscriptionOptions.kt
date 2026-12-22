@@ -46,6 +46,7 @@ fun SubscriptionOptions(
         // the trial of the yearly offer the purchase buys, as Play listed it for
         // this account: none for an account that already had one
         freeTrialDays = planViewModel.yearlyTrialDays(presentation.offer?.playOfferTag),
+        trialNoteKey = planViewModel.trialNoteKey,
         countryName = countryDisplayName(billingCountry),
     )
 }
@@ -72,5 +73,6 @@ fun SubscriptionOptions(
         experiment = Pair("", ""),
         // Play's yearly offer before the store answers (PlanViewModel.yearlyTrialDays)
         freeTrialDays = FREE_TRIAL_DAYS,
+        trialNoteKey = "",
     )
 }

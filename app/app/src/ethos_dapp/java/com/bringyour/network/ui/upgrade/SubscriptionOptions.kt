@@ -39,5 +39,6 @@ fun SubscriptionOptions(
         purchaser = purchaser,
         upgradeInProgress = planViewModel.inProgress,
         freeTrialDays = planViewModel.freeTrialDays,
+        trialNoteKey = planViewModel.trialNoteKey,
     )
 }

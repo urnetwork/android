@@ -258,6 +258,8 @@ fun PlanTermsLine(
     presentation: PlanPresentation,
     selectedPlan: PlanType,
     freeTrialDays: Int,
+    // the line about the free trial (trialNoteRes's key), "" for none
+    trialNoteKey: String,
 ) {
     val offer = presentation.offer
     val winback = presentation.winback
@@ -270,13 +272,16 @@ fun PlanTermsLine(
         offer != null && trialOffered ->
             pluralStringResource(id = R.plurals.offer_terms_first_year, count = freeTrialDays, freeTrialDays, offer.firstYearPrice, offer.regularYearPrice)
         offer != null ->
-            stringResource(id = R.string.plan_terms_first_year_price, offer.firstYearPrice, offer.regularYearPrice)
+            stringResource(id = R.string.plan_terms_first_year_billed_today, offer.firstYearPrice, offer.regularYearPrice)
         trialOffered ->
             pluralStringResource(id = R.plurals.plan_terms_yearly, count = freeTrialDays, freeTrialDays, presentation.yearlyPrice)
         else ->
             stringResource(id = R.string.plan_terms_yearly_billed_today, presentation.yearlyPrice)
     }
     PlanFinePrintLine(text)
+    if (selectedPlan == PlanType.YEARLY) {
+        trialNoteRes(trialNoteKey)?.let { PlanFinePrintLine(stringResource(id = it)) }
+    }
 }
 
 /** The small print under a plan surface's primary button: the terms line, or a payment method's own. */

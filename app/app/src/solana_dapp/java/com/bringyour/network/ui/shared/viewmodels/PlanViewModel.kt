@@ -183,6 +183,14 @@ class PlanViewModel @Inject constructor(
      */
     var freeTrialDays by mutableStateOf(0)
         private set
+
+    /**
+     * The line about the free trial under the yearly terms, from the same prices
+     * (Sdk.stripeTrialNoteKey): the rule beside a trial, or that this account
+     * already had its one. "" for no line.
+     */
+    var trialNoteKey by mutableStateOf("")
+        private set
     private var freeTrialDaysLoading = false
 
     /**
@@ -198,9 +206,11 @@ class PlanViewModel @Inject constructor(
         freeTrialDaysLoading = true
         signedInApi.stripePrices("") { result, err ->
             val days = com.bringyour.sdk.Sdk.stripeYearlyTrialDays(if (err == null) result else null).toInt()
+            val noteKey = com.bringyour.sdk.Sdk.stripeTrialNoteKey(if (err == null) result else null) ?: ""
             viewModelScope.launch {
                 freeTrialDaysLoading = false
                 if (err == null) freeTrialDays = days
+                if (err == null) trialNoteKey = noteKey
             }
         }
     }

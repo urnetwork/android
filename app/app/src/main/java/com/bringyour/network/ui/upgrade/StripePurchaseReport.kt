@@ -6,6 +6,7 @@ import android.util.Log
 import com.bringyour.network.TAG
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.VerifyStorePurchaseResult
 import com.bringyour.sdk.VerifyStripeCheckoutArgs
 import com.bringyour.sdk.VerifyStripeCheckoutCallback
 
@@ -68,7 +69,7 @@ object StripePurchaseReport {
                     main.post { onOther(storeId) }
                 }
                 else -> {
-                    val refusal = result.error?.let { StripePurchaseRefusal(it.code ?: "", it.message ?: "") }
+                    val refusal = result.error?.let { StripePurchaseRefusal(it.code ?: "", it.message ?: "", Sdk.stripeTrialRefusalKey(result) ?: "", result) }
                     Log.i(TAG, "card purchase report: ${result.status}${refusal?.let { " ${it.errorClass}" } ?: ""}")
                     when (val outcome = outcome(result.status, refusal)) {
                         is Outcome.Refused -> main.post { onRefused(outcome.refusal, storeId) }
@@ -109,8 +110,17 @@ object StripePurchaseReport {
  * whose bank declined the card check, empty from a refusal without one) and its
  * English words, which a code this app has no line for reads
  * ([CheckoutRefusal.refusedMessage]).
+ *
+ * A free trial that didn't start because its card or its account already had one
+ * has the store's key of its line ([trialKey], Sdk.stripeTrialRefusalKey; "" for
+ * every other refusal), and [report], whose question TrialQuestionHost asks.
  */
-data class StripePurchaseRefusal(val code: String, val words: String) {
+data class StripePurchaseRefusal(
+    val code: String,
+    val words: String,
+    val trialKey: String = "",
+    val report: VerifyStorePurchaseResult? = null,
+) {
     /** The purchase.failed event's error class: the code, else "refused". */
     val errorClass: String
         get() = code.ifEmpty { "refused" }
