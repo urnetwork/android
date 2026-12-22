@@ -1,0 +1,325 @@
+package com.bringyour.network.ui.kit
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.window.core.layout.WindowSizeClass
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
+import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.isMediumWidthOrWider
+import com.bringyour.network.ui.components.sideBySideSplit
+import com.bringyour.network.ui.components.sidePaneWidth
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+
+/**
+ * A page: its bar, its content, and the one primary at its [foot]. The bar is
+ * the shipped one, the title centered and Back before it, with at most one
+ * [action] after it and the rest in the [overflow] menu. The content is a
+ * [KitColumn], or panes, or a conversation of its own.
+ *
+ * In a window too short for both (under 480dp: a phone on its side) the bar
+ * scrolls away with the content; the foot stays under the thumb.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun KitScreen(
+    title: String,
+    // null on a tab's first page, which has nowhere to go back to
+    onBack: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    action: KitAction? = null,
+    overflow: List<KitAction> = emptyList(),
+    foot: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val short = LocalWindowLayout.current.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND
+    val scroll = if (short) TopAppBarDefaults.enterAlwaysScrollBehavior() else null
+    KitFrame(KitSurface.Page) {
+        Scaffold(
+            modifier = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection),
+            containerColor = PageBackground,
+            topBar = { KitBar(title, onBack, action, overflow, scroll) },
+            bottomBar = {
+                if (foot != null) {
+                    Column(
+                        modifier = Modifier
+                            .tabletReadableColumn()
+                            .fillMaxWidth()
+                            .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        content = foot,
+                    )
+                }
+            },
+        ) { padding ->
+            Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) { content() }
+        }
+    }
+}
+
+/** What every part of a page or a sheet reads: its motion, once, and the surface its cards lie on. */
+@Composable
+internal fun KitFrame(surface: KitSurface, content: @Composable () -> Unit) {
+    CompositionLocalProvider(
+        LocalKitMotion provides rememberKitMotion(),
+        LocalKitSurface provides surface,
+        content = content,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun KitBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    action: KitAction?,
+    overflow: List<KitAction>,
+    scroll: TopAppBarScrollBehavior?,
+) {
+    CenterAlignedTopAppBar(
+        title = {
+            Text(
+                title,
+                style = KitType.title,
+                color = TextPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics { heading() },
+            )
+        },
+        navigationIcon = {
+            if (onBack != null) {
+                IconButton(onClick = onBack, modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand)) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back), tint = TextPrimary)
+                }
+            }
+        },
+        actions = {
+            when {
+                action == null -> Unit
+                action.icon == null -> KitButton(action, KitWeight.Text, Modifier.padding(end = KitSpace.s))
+                else -> IconButton(
+                    onClick = action.onClick,
+                    enabled = action.enabled,
+                    modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
+                ) {
+                    Icon(action.icon, action.label, tint = if (action.enabled) BlueMedium else TextMuted)
+                }
+            }
+            if (overflow.isNotEmpty()) KitMenuButton(overflow, stringResource(R.string.burner_more))
+        },
+        colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground, scrolledContainerColor = PageBackground),
+        scrollBehavior = scroll,
+    )
+}
+
+/**
+ * A list beside the page it opens (mmm/DESIGNSTYLE.md "Split layouts"): side
+ * by side from medium width, the list at the start and the two meeting on a
+ * fold; in a compact pane the [detail] over the list, where Back returns to
+ * the list at the row it was left on. [detail] null means nothing is open:
+ * a wide window shows [placeholder] beside the list.
+ */
+@Composable
+internal fun KitPanes(
+    detail: (@Composable () -> Unit)?,
+    onCloseDetail: () -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: @Composable () -> Unit = {},
+    list: @Composable () -> Unit,
+) {
+    val window = LocalWindowLayout.current
+    val listOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val density = LocalDensity.current.density
+    var left by remember { mutableStateOf(0f) }
+    // the list keeps its scroll and its fields while the detail covers it, and across a change of width
+    val states = rememberSaveableStateHolder()
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { left = it.positionInWindow().x / density }) {
+        val width = maxWidth.value
+        if (!isMediumWidthOrWider(width)) {
+            if (detail == null) {
+                states.SaveableStateProvider("list", list)
+            } else {
+                BackHandler(onBack = onCloseDetail)
+                states.SaveableStateProvider("detail", detail)
+            }
+        } else {
+            val split = sideBySideSplit(left, width, window.hinge, sidePaneOnLeft = listOnLeft)
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.width(sidePaneWidth(split, width, sidePaneOnLeft = listOnLeft).dp).fillMaxHeight()) {
+                    states.SaveableStateProvider("list", list)
+                }
+                // what a hinge hides
+                Spacer(Modifier.width((split.secondStart - split.firstEnd).coerceAtLeast(0f).dp))
+                VerticalDivider(thickness = KitSpace.hairline, color = MainBorderBase)
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    if (detail == null) placeholder() else states.SaveableStateProvider("detail", detail)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A step over a page: a choice, a review or a short form. Its [title] and its
+ * [foot] stay in view while the content between them scrolls, so a price or
+ * a warning is never under the button that agrees to it.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun KitSheet(
+    title: String,
+    onDismiss: () -> Unit,
+    foot: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    FoldSafeModalBottomSheet(onDismissRequest = onDismiss, containerColor = SheetBackground) {
+        KitSheetContent(title, foot, content)
+    }
+}
+
+/** A [KitSheet]'s inside, apart for a screenshot, which a sheet's own window is not in. */
+@Composable
+internal fun ColumnScope.KitSheetContent(
+    title: String,
+    foot: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    KitFrame(KitSurface.Sheet) {
+        Text(
+            title,
+            style = KitType.heading,
+            color = TextPrimary,
+            modifier = Modifier.padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m).semantics { heading() },
+        )
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = KitSpace.edge)
+                .padding(bottom = KitSpace.m),
+            content = content,
+        )
+        if (foot != null) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                content = foot,
+            )
+        }
+    }
+}
+
+/**
+ * Asks once before what can't be undone. [body] says what happens and what
+ * stays, in full; [confirm] names the act ("Delete", "Sign out"), never
+ * "OK". Cancel comes first and has the keyboard's focus.
+ */
+@Composable
+internal fun KitConfirm(
+    title: String,
+    body: String,
+    confirm: KitAction,
+    onDismiss: () -> Unit,
+    busy: Boolean = false,
+    // more to read before the choice: a command, or the things it touches
+    extra: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
+        KitConfirmContent(title, body, confirm, onDismiss, busy, extra)
+    }
+}
+
+/** A [KitConfirm]'s inside, apart for a screenshot. */
+@Composable
+internal fun KitConfirmContent(
+    title: String,
+    body: String,
+    confirm: KitAction,
+    onDismiss: () -> Unit,
+    busy: Boolean = false,
+    extra: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val cancelFocus = remember { FocusRequester() }
+    LaunchedEffect(cancelFocus) { runCatching { cancelFocus.requestFocus() } }
+    KitFrame(KitSurface.Sheet) {
+        Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Text(title, style = KitType.heading, color = TextPrimary, modifier = Modifier.semantics { heading() })
+                Text(body, style = KitType.body, color = TextPrimary, modifier = Modifier.padding(vertical = KitSpace.s))
+                extra?.invoke(this)
+            }
+            KitButtonPair(
+                Modifier.padding(top = KitSpace.s),
+                secondary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.cancel), enabled = !busy, onClick = onDismiss),
+                        KitWeight.Secondary,
+                        Modifier.focusRequester(cancelFocus),
+                        fill = true,
+                    )
+                },
+                primary = { KitButton(confirm, KitWeight.Primary, fill = true, busy = busy) },
+            )
+        }
+    }
+}

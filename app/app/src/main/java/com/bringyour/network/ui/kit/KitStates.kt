@@ -1,0 +1,190 @@
+package com.bringyour.network.ui.kit
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.SkeletonGroup
+import com.bringyour.network.ui.components.SkeletonText
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.MediumOverlay
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+
+/**
+ * What a read's states say, in the screen's own words (DESIGN-UI "Opening and
+ * retry"): each names its content, and none is a general "Something went
+ * wrong". [unavailable] and [notAllowed] stay apart from [empty].
+ */
+@Immutable
+internal data class KitReadWords(
+    // "No sessions yet. Start a new one on this device."
+    val empty: String,
+    // "Sessions couldn’t be read."
+    val failed: String,
+    val unavailable: String = failed,
+    val notAllowed: String = unavailable,
+    // "Unlock to see your passwords."
+    val locked: String = unavailable,
+    // the quiet line over content kept from an earlier read, dated: "Offline · Updated 3 hr. ago"
+    val stale: String? = null,
+    // the one thing to do about an empty list, where the page has no button for it
+    val emptyAction: KitAction? = null,
+    val unlock: KitAction? = null,
+)
+
+/** The words a body without content shows; null while it loads or has content. */
+internal fun KitReadWords.of(body: KitBody): String? = when (body) {
+    KitBody.Skeleton, KitBody.Content -> null
+    KitBody.Empty -> empty
+    KitBody.Failed -> failed
+    KitBody.Locked -> locked
+    KitBody.Unavailable -> unavailable
+    KitBody.NotAllowed -> notAllowed
+}
+
+/**
+ * Rows on their way: a card of [count] rows, each the exact size of a KitRow
+ * with [lines] lines of text, so nothing moves when the answer lands. The
+ * shimmer is the shipped one and stands still under reduced motion.
+ */
+@Composable
+internal fun KitSkeleton(count: Int, modifier: Modifier = Modifier, lines: Int = 2) {
+    SkeletonGroup(modifier.fillMaxWidth()) {
+        KitGroup {
+            repeat(count) { index ->
+                Column(
+                    Modifier.fillMaxWidth().heightIn(min = KitSpace.row).padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    // of different lengths, so they read as rows and not as a block
+                    SkeletonText(if (index % 2 == 0) "Harness and session" else "Harness session", KitType.body)
+                    if (1 < lines) SkeletonText(if (index % 2 == 0) "This device" else "Another device", KitType.detail)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A sentence in the place of content, and at most one action: an empty list,
+ * a read that failed with its Retry, a thing this device or person can't
+ * have. For a whole page it stands in the middle of the column; [inCard], for
+ * one part of a page, it takes the part's card.
+ */
+@Composable
+internal fun KitMessage(text: String, modifier: Modifier = Modifier, action: KitAction? = null, inCard: Boolean = false) {
+    if (inCard) {
+        KitGroup(modifier) {
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = KitSpace.row).padding(start = KitSpace.edge, end = KitSpace.s),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text,
+                    style = KitType.detail,
+                    color = TextMuted,
+                    modifier = Modifier.weight(1f).padding(vertical = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                if (action != null) KitButton(action, KitWeight.Text, Modifier.padding(start = KitSpace.s))
+            }
+        }
+        return
+    }
+    Column(
+        modifier.fillMaxWidth().padding(vertical = KitSpace.xxl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) {
+        Text(
+            text,
+            style = KitType.body,
+            color = TextMuted,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        if (action != null) KitButton(action, KitWeight.Text)
+    }
+}
+
+/** The quiet line over content kept from an earlier read: why it is old, and when it is from. */
+@Composable
+internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: (() -> Unit)? = null) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text,
+            style = KitType.detail,
+            color = TextMuted,
+            modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        if (onRetry != null) {
+            Spacer(Modifier.width(KitSpace.s))
+            KitButton(KitAction(stringResource(R.string.retry), onClick = onRetry), KitWeight.Text)
+        }
+    }
+}
+
+/**
+ * Something waits on the person: the only outlined surface, at the top of
+ * its page or where the wait is. [command] is shown exactly and whole, in
+ * the code face, and never cut. The first of [actions] is its button; no
+ * more than two show. A thing that only went wrong is a [KitMessage].
+ */
+@Composable
+internal fun KitAttention(
+    title: String,
+    actions: List<KitAction>,
+    modifier: Modifier = Modifier,
+    body: String? = null,
+    command: String? = null,
+    menuLabel: String = title,
+) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(KitShape.group)
+            .background(kitCardColor())
+            .border(KitSpace.hairline, Amber, KitShape.group)
+            .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) {
+        Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
+        if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
+        if (command != null) KitCode(command)
+        if (actions.isNotEmpty()) KitActions(actions, menuLabel)
+    }
+}
+
+/** A command, a path or a key, exactly: selectable, wrapped and never cut (mmm/DESIGNSTYLE.md "Code"). */
+@Composable
+internal fun KitCode(text: String, modifier: Modifier = Modifier) {
+    SelectionContainer(
+        modifier
+            .fillMaxWidth()
+            .clip(KitShape.small)
+            .background(MediumOverlay)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
+    ) {
+        Text(text, style = KitType.code, color = TextPrimary)
+    }
+}

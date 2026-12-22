@@ -1,0 +1,381 @@
+package com.bringyour.network.ui.kit
+
+import android.content.ClipData
+import android.os.Build
+import android.os.PersistableBundle
+import android.widget.Toast
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.toClipEntry
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.ButtonStyle
+import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URSearchInput
+import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.TextDanger
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import kotlinx.coroutines.launch
+
+/** How much a button asks for. */
+internal enum class KitWeight {
+    /** The one action that moves the page forward: filled. At most one on a page, a sheet or a dialog. */
+    Primary,
+
+    /** Another action of the same place: outlined. */
+    Secondary,
+
+    /** The least: blue words. */
+    Text,
+}
+
+/**
+ * The one button, in three weights. Primary and Secondary are the shipped
+ * app's button (URButton), as wide as its label or, with [fill], as its
+ * column. Text is a label with a 48dp touch target. [busy] keeps the
+ * button's size and place while its change is on its way, and takes no
+ * second tap.
+ */
+@Composable
+internal fun KitButton(
+    action: KitAction,
+    weight: KitWeight,
+    modifier: Modifier = Modifier,
+    fill: Boolean = false,
+    busy: Boolean = false,
+) {
+    if (weight == KitWeight.Text) {
+        KitTextButton(action, modifier, busy)
+        return
+    }
+    URButton(
+        onClick = action.onClick,
+        style = when {
+            weight == KitWeight.Primary -> if (action.danger) ButtonStyle.DESTRUCTIVE else ButtonStyle.PRIMARY
+            action.danger -> ButtonStyle.WARNING
+            else -> ButtonStyle.OUTLINE
+        },
+        enabled = action.enabled,
+        isProcessing = busy,
+        modifier = modifier
+            .then(if (fill) Modifier.fillMaxWidth() else Modifier.width(IntrinsicSize.Max))
+            .pointerHoverIcon(PointerIcon.Hand),
+    ) { labelStyle ->
+        val outlined = weight == KitWeight.Secondary && !action.danger && action.enabled
+        Text(action.label, style = labelStyle, color = if (outlined) TextPrimary else Color.Unspecified)
+    }
+}
+
+@Composable
+private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) {
+    val enabled = action.enabled && !busy
+    Row(
+        modifier = modifier
+            .focusRing(KitShape.group)
+            .clip(KitShape.group)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(enabled = enabled, role = Role.Button, onClick = action.onClick)
+            .heightIn(min = KitSpace.target)
+            .widthIn(min = KitSpace.target)
+            .padding(horizontal = KitSpace.s),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (busy) KitSpinner(action.label)
+        Text(
+            action.label,
+            style = KitType.body,
+            color = when {
+                !enabled -> TextMuted
+                action.danger -> TextDanger
+                else -> BlueMedium
+            },
+        )
+    }
+}
+
+/**
+ * The two buttons of a sheet or a dialog: side by side in equal halves, the
+ * [secondary] first, or the [primary] over it where a label doesn't fit its
+ * half. Each is one [KitButton] that fills.
+ */
+@Composable
+internal fun KitButtonPair(
+    modifier: Modifier = Modifier,
+    secondary: @Composable () -> Unit,
+    primary: @Composable () -> Unit,
+) {
+    Layout(contents = listOf(secondary, primary), modifier = modifier.fillMaxWidth()) { (second, first), constraints ->
+        val width = constraints.maxWidth
+        val gap = KitSpace.s.roundToPx()
+        val half = (width - gap) / 2
+        val beside = (second + first).all { it.maxIntrinsicWidth(Constraints.Infinity) <= half }
+        val each = Constraints(minWidth = if (beside) half else width, maxWidth = if (beside) half else width)
+        val secondPlaced = second.map { it.measure(each) }
+        val firstPlaced = first.map { it.measure(each) }
+        val secondHeight = secondPlaced.maxOfOrNull { it.height } ?: 0
+        val firstHeight = firstPlaced.maxOfOrNull { it.height } ?: 0
+        if (beside) {
+            layout(width, maxOf(firstHeight, secondHeight)) {
+                secondPlaced.forEach { it.placeRelative(0, 0) }
+                firstPlaced.forEach { it.placeRelative(width - half, 0) }
+            }
+        } else {
+            layout(width, firstHeight + gap + secondHeight) {
+                firstPlaced.forEach { it.placeRelative(0, 0) }
+                secondPlaced.forEach { it.placeRelative(0, firstHeight + gap) }
+            }
+        }
+    }
+}
+
+/**
+ * A card's or a page part's actions: the first two in view, the first as a
+ * [lead] button and the second as words, and the rest in a menu
+ * (kitActionsShown). They wrap rather than leave the card's edge.
+ */
+@Composable
+internal fun KitActions(
+    actions: List<KitAction>,
+    // names the menu to a screen reader
+    menuLabel: String,
+    modifier: Modifier = Modifier,
+    lead: KitWeight = KitWeight.Secondary,
+) {
+    val shown = kitActionsShown(actions.size)
+    FlowRow(
+        modifier,
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        actions.take(shown).forEachIndexed { index, action ->
+            KitButton(action, if (index == 0) lead else KitWeight.Text)
+        }
+        if (shown < actions.size) KitMenuButton(actions.drop(shown), menuLabel)
+    }
+}
+
+/** The menu of what has no place in view: three dots, and the actions under them. */
+@Composable
+internal fun KitMenuButton(actions: List<KitAction>, label: String, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    Box(modifier) {
+        IconButton(
+            onClick = { open = true },
+            modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
+        ) {
+            Icon(Icons.Filled.MoreVert, contentDescription = label, tint = TextMuted)
+        }
+        DropdownMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            containerColor = MainTintedBackgroundBase,
+            border = FloatingEdgeBorder,
+        ) {
+            actions.forEach { action ->
+                val color = when {
+                    !action.enabled -> TextMuted
+                    action.danger -> TextDanger
+                    else -> TextPrimary
+                }
+                DropdownMenuItem(
+                    text = { Text(action.label, style = KitType.body, color = color) },
+                    leadingIcon = action.icon?.let { icon -> { Icon(icon, contentDescription = null, tint = color) } },
+                    enabled = action.enabled,
+                    onClick = {
+                        open = false
+                        action.onClick()
+                    },
+                )
+            }
+        }
+    }
+}
+
+/** The search over a list, in the list's own column: the shipped field, named by what it searches. */
+@Composable
+internal fun KitSearch(
+    value: TextFieldValue,
+    onChange: (TextFieldValue) -> Unit,
+    // "Search sessions": the words in the empty field, and its name to a screen reader
+    label: String,
+    onSearch: () -> Unit = {},
+) {
+    URSearchInput(
+        value = value,
+        onValueChange = onChange,
+        placeholder = label,
+        keyboardController = LocalSoftwareKeyboardController.current,
+        onSearch = onSearch,
+        onClear = { onChange(TextFieldValue()) },
+        fieldModifier = Modifier.semantics { contentDescription = label },
+    )
+}
+
+/** One of a choice: its [key], its words and, in a list, a line on what it means. */
+@Immutable
+internal data class KitOption<T>(val key: T, val label: String, val detail: String? = null, val enabled: Boolean = true)
+
+/**
+ * A choice of one, changed at once: the shipped segmented control where each
+ * option fits on one line and none needs a [KitOption.detail], else a card
+ * of rows with a check. Two to four options; more, or a choice from the
+ * person's own things, is a list on its own page or sheet.
+ */
+@Composable
+internal fun <T> KitChoice(
+    options: List<KitOption<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val widths = remember(options, density) {
+            // the segment's own padding on both sides, and the check before the chosen one's words
+            val chrome = with(density) { (KitSpace.m + SegmentedButtonDefaults.IconSize + KitSpace.s + KitSpace.m).toPx() }
+            options.map { measurer.measure(it.label, KitType.body, maxLines = 1).size.width + chrome }
+        }
+        val segments = options.all { it.detail == null } &&
+            kitChoiceFits(widths, with(density) { maxWidth.toPx() })
+        if (segments) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                options.forEachIndexed { index, option ->
+                    SegmentedButton(
+                        selected = option.key == selected,
+                        onClick = { onSelect(option.key) },
+                        shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                        enabled = option.enabled,
+                        modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
+                        label = { Text(option.label, style = KitType.body, maxLines = 1) },
+                    )
+                }
+            }
+        } else {
+            KitGroup {
+                options.forEach { option ->
+                    KitRow(
+                        title = option.label,
+                        supporting = option.detail,
+                        end = KitEnd.Choice(option.key == selected),
+                        enabled = option.enabled,
+                        onClick = { onSelect(option.key) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Filters over a list, any number of them on: chips that wrap, each 48dp to touch. */
+@Composable
+internal fun <T> KitFilters(
+    options: List<KitOption<T>>,
+    selected: Set<T>,
+    onToggle: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        options.forEach { option ->
+            val on = option.key in selected
+            FilterChip(
+                selected = on,
+                onClick = { onToggle(option.key) },
+                enabled = option.enabled,
+                shape = KitShape.small,
+                label = { Text(option.label, style = KitType.detail) },
+                colors = FilterChipDefaults.filterChipColors(
+                    labelColor = TextMuted,
+                    selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                ),
+                modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
+            )
+        }
+    }
+}
+
+/** Copies a text: what it is called, the text, and whether it is a secret. */
+internal typealias KitCopy = (label: String, text: String, sensitive: Boolean) -> Unit
+
+/**
+ * The one copy: a secret is marked, so the system's preview and the keyboards
+ * leave it out, and the app says "Copied!" only before Android 13, which says
+ * so itself.
+ */
+@Composable
+internal fun rememberKitCopy(): KitCopy {
+    val clipboard = LocalClipboard.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    return remember(clipboard, context, scope) {
+        { label, text, sensitive ->
+            val clip = ClipData.newPlainText(label, text)
+            if (sensitive) {
+                clip.description.extras = PersistableBundle().apply { putBoolean(SENSITIVE_EXTRA, true) }
+            }
+            scope.launch {
+                clipboard.setClipEntry(clip.toClipEntry())
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+}
+
+// ClipDescription.EXTRA_IS_SENSITIVE's value, which the keyboards before Android 13 read too
+private const val SENSITIVE_EXTRA = "android.content.extra.IS_SENSITIVE"

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +35,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
@@ -55,12 +53,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.PointerIcon
-import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -87,6 +82,20 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSection
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -101,6 +110,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.delay
 
@@ -193,8 +203,12 @@ internal fun rememberBotSessionsNow(settings: BotSessionListSettings): Long {
     return now
 }
 
-/** T9 in its frame: the top bar with Back, the sessions, and New session under them, drawn from state alone. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * T9 in its frame, on the kit's parts and drawn from state alone: every
+ * session newest first, search in the bar, and New session at the foot. Past
+ * twelve sessions a phone opens the latest group and the current session's,
+ * and folds the rest under their counts.
+ */
 @Composable
 internal fun BotSessionListFrame(
     ui: BotSessionListUi,
@@ -208,52 +222,114 @@ internal fun BotSessionListFrame(
     onSearch: () -> Unit = {},
 ) {
     val host = ui.host
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = { BotSessionsTopBar(R.string.bot_sessions_title, onBack) },
-        bottomBar = {
-            if (host == null) {
-                URButton(
-                    onClick = onNewSession,
-                    modifier = Modifier.tabletReadableColumn().padding(horizontal = 16.dp, vertical = 12.dp),
-                ) { buttonTextStyle ->
-                    Text(stringResource(id = R.string.bot_run_new_session), style = buttonTextStyle)
-                }
+    val rows = (ui.sessions as? BotSessionPart.Ready)?.value
+    val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
+    val sections = rememberBotSessionSections(rows.orEmpty(), today, zone, settings)
+    val folds = rememberKitFolds(rows.orEmpty().size)
+    val shown = when {
+        host != null || ui.sessions == BotSessionPart.NoHarness -> KitShown(KitBody.Unavailable)
+        ui.sessions == BotSessionPart.Failed -> KitShown(KitBody.Failed, retry = true)
+        rows == null -> KitShown(KitBody.Skeleton)
+        else -> KitShown(if (rows.isEmpty()) KitBody.Empty else KitBody.Content)
+    }
+    val words = KitReadWords(
+        empty = stringResource(id = R.string.bot_sessions_empty),
+        failed = stringResource(id = R.string.bot_sessions_list_failed),
+        unavailable = stringResource(id = host?.let { sidecarStateWords(it).lineId } ?: R.string.bot_sessions_no_harness),
+    )
+    KitScreen(
+        title = stringResource(id = R.string.bot_sessions_title),
+        onBack = onBack,
+        action = if (host != null) null else {
+            KitAction(stringResource(id = R.string.bot_sessions_search_field), icon = Icons.Outlined.Search, onClick = onSearch)
+        },
+        foot = if (host != null) null else {
+            {
+                KitButton(
+                    KitAction(stringResource(id = R.string.bot_run_new_session), onClick = onNewSession),
+                    KitWeight.Primary,
+                    fill = true,
+                )
             }
         },
-    ) { padding ->
-        val body = Modifier.padding(padding).fillMaxSize()
-        if (host != null) {
-            BotSessionsHostWords(host, body)
-            return@Scaffold
-        }
-        LazyColumn(
-            modifier = body.tabletReadableColumn(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "search") { BotSessionSearchRow(onSearch) }
-            when (val sessions = ui.sessions) {
-                BotSessionPart.Loading -> item(key = "loading") { BotSessionsProgress() }
-                BotSessionPart.NoHarness -> item(key = "no-harness") { BotSessionsQuiet(stringResource(id = R.string.bot_sessions_no_harness)) }
-                BotSessionPart.Failed -> item(key = "failed") {
-                    BotSessionsFailed(stringResource(id = R.string.bot_sessions_list_failed), actions::retry)
-                }
-                is BotSessionPart.Ready -> {
-                    val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
-                    val groups = botSessionGroups(sessions.value, today, zone, settings)
-                    if (groups.isEmpty()) {
-                        item(key = "empty") { BotSessionsQuiet(stringResource(id = R.string.bot_sessions_empty)) }
-                    }
-                    groups.forEach { group ->
-                        item(key = group.key) {
-                            BotSessionGroupCard(group, nowMillis, settings, actions, onCompact)
-                        }
-                    }
+    ) {
+        KitColumn {
+            read(shown, words, onRetry = actions::retry, skeletonRows = 5) {
+                sections(sections, folds, key = { "run:" + it.runId }, selected = { it.current }, plainWhenSmall = true) { row ->
+                    BotSessionItem(row, nowMillis, settings, actions, onCompact)
                 }
             }
         }
     }
+}
+
+// the rows under the names of when they last ran, worked out only when they or the day change
+@Composable
+private fun rememberBotSessionSections(
+    rows: List<BotSessionRow>,
+    today: LocalDate,
+    zone: ZoneId,
+    settings: BotSessionListSettings,
+): List<KitSection<BotSessionRow>> {
+    val names = mapOf(
+        BotSessionsPeriod.Today to stringResource(id = R.string.burner_today),
+        BotSessionsPeriod.Yesterday to stringResource(id = R.string.burner_yesterday),
+        BotSessionsPeriod.PastWeek to stringResource(id = R.string.burner_search_past_week),
+        BotSessionsPeriod.Earlier to stringResource(id = R.string.bot_sessions_earlier),
+    )
+    return remember(rows, today, zone, settings, names) {
+        botSessionGroups(rows, today, zone, settings).map { group ->
+            KitSection(key = group.period.toString(), title = names[group.period].orEmpty(), items = group.rows)
+        }
+    }
+}
+
+/**
+ * One session of T9: its name, who has it in use or where it last ran, when,
+ * and the one thing to do with it, which a tap anywhere on the row does.
+ * Switch, Join and Compact ask on their sheet first (T10, T11); a session this
+ * device's harness already holds becomes the current one, and nothing moves.
+ */
+@Composable
+private fun BotSessionItem(
+    row: BotSessionRow,
+    nowMillis: Long,
+    settings: BotSessionListSettings,
+    actions: BotSessionListActions,
+    onCompact: () -> Unit,
+) {
+    val holder = row.holder
+    val percent = row.contextPercent
+    val where = when {
+        holder != null -> stringResource(id = R.string.bot_sessions_join_holder, holder)
+        row.inUseHere -> stringResource(id = R.string.bot_sessions_in_use_here)
+        row.here -> stringResource(id = R.string.bot_run_this_device)
+        else -> stringResource(id = R.string.bot_sessions_another_device)
+    }
+    KitRow(
+        title = row.label.ifEmpty { stringResource(id = R.string.bot_sessions_run_id, row.runId.take(settings.runIdShownCharCount)) },
+        supporting = kitFacts(
+            stringResource(id = R.string.bot_sessions_current).takeIf { row.current },
+            stringResource(id = R.string.remote_harnesses_state_unknown).takeIf { row.action == BotSessionAction.UNAVAILABLE },
+            where,
+            // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
+            if (row.current && percent != null && settings.contextWarnPercent <= percent) {
+                stringResource(id = R.string.bot_run_compact_context, row.contextTokens, row.contextWindow)
+            } else {
+                null
+            },
+            row.lastMillis?.let { botAgentsAgo(it, nowMillis) },
+        ),
+        end = when (row.action) {
+            BotSessionAction.WORKING -> KitEnd.Status(KitDot.Working, stringResource(id = R.string.bot_harnesses_working))
+            BotSessionAction.COMPACT -> KitEnd.Act(KitAction(stringResource(id = R.string.bot_run_compact), onClick = onCompact))
+            BotSessionAction.JOIN ->
+                KitEnd.Act(KitAction(stringResource(id = R.string.bot_sessions_join), onClick = { actions.choose(row) }))
+            BotSessionAction.UNAVAILABLE -> KitEnd.Act(KitAction(stringResource(id = R.string.retry), onClick = actions::retry))
+            BotSessionAction.OPEN, BotSessionAction.SWITCH ->
+                KitEnd.Act(KitAction(stringResource(id = R.string.bot_sessions_switch), onClick = { actions.choose(row) }))
+        },
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -279,28 +355,6 @@ private fun BotSessionsHostWords(host: SidecarHostState, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-    }
-}
-
-// The whole row opens the member's session and file search.
-@Composable
-private fun BotSessionSearchRow(onSearch: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .focusRing(shape)
-            .clip(shape)
-            .border(1.dp, MainBorderBase, shape)
-            .pointerHoverIcon(PointerIcon.Hand)
-            .clickable(role = Role.Button, onClick = onSearch)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = TextOnBackground, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(10.dp))
-        Text(stringResource(R.string.bot_sessions_search_field), style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
     }
 }
 
@@ -335,168 +389,6 @@ private fun BotSessionsProgress() {
     Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = TextMuted)
     }
-}
-
-@Composable
-private fun BotSessionsQuiet(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = TextMuted, modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp))
-}
-
-@Composable
-private fun BotSessionsFailed(text: String, onRetry: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, modifier = Modifier.weight(1f))
-        TextButton(onClick = onRetry) { Text(stringResource(id = R.string.retry)) }
-    }
-}
-
-@Composable
-private fun BotSessionGroupCard(
-    group: BotSessionGroup,
-    nowMillis: Long,
-    settings: BotSessionListSettings,
-    actions: BotSessionListActions,
-    onCompact: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        val period = group.period
-        if (period != null) {
-            val title = when (period) {
-                BotSessionsPeriod.Today -> stringResource(id = R.string.burner_today)
-                BotSessionsPeriod.Yesterday -> stringResource(id = R.string.burner_yesterday)
-                BotSessionsPeriod.PastWeek -> stringResource(id = R.string.burner_search_past_week)
-                BotSessionsPeriod.Earlier -> stringResource(id = R.string.bot_sessions_earlier)
-                is BotSessionsPeriod.Date -> period.date.toString()
-            }
-            Text(
-                stringResource(id = R.string.bot_sessions_group_count, title, group.rows.size),
-                style = MaterialTheme.typography.labelMedium,
-                color = TextMuted,
-                modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() },
-            )
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp)),
-        ) {
-            group.rows.forEachIndexed { index, row ->
-                if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(MainBorderBase))
-                BotSessionRowItem(row, nowMillis, settings, actions, onCompact)
-            }
-        }
-    }
-}
-
-@Composable
-private fun BotSessionRowItem(
-    row: BotSessionRow,
-    nowMillis: Long,
-    settings: BotSessionListSettings,
-    actions: BotSessionListActions,
-    onCompact: () -> Unit,
-) {
-    val title = row.label.ifEmpty { stringResource(id = R.string.bot_sessions_run_id, row.runId.take(settings.runIdShownCharCount)) }
-    val where = stringResource(id = if (row.here) R.string.bot_run_this_device else R.string.bot_sessions_another_device)
-    val ago = row.lastMillis?.let { botAgentsAgo(it, nowMillis) }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(if (row.current) MainTintedBackgroundBase else Color.Transparent)
-            .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = TextOnBackground,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (row.current) {
-                        Spacer(Modifier.width(6.dp))
-                        BotSessionsChip(stringResource(id = R.string.bot_sessions_current), BlueMedium)
-                    }
-                }
-                Spacer(Modifier.height(2.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (row.inUseHere) {
-                        val inUse = stringResource(id = R.string.bot_sessions_in_use_here)
-                        BotSessionsChip(stringResource(id = R.string.bot_run_this_device), Green, Modifier.semantics { contentDescription = inUse })
-                        Spacer(Modifier.width(6.dp))
-                    }
-                    // wraps rather than cut where the type is large: the time is what tells the sessions apart
-                    Text(
-                        listOfNotNull(where.takeIf { !row.inUseHere || !row.here }, ago).joinToString(" · "),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted,
-                    )
-                }
-                row.holder?.let {
-                    Text(
-                        text = stringResource(id = R.string.bot_sessions_join_holder, it),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = TextMuted,
-                    )
-                }
-            }
-            when (row.action) {
-                BotSessionAction.JOIN ->
-                    TextButton(onClick = { actions.choose(row) }) { Text(stringResource(id = R.string.bot_sessions_join)) }
-                BotSessionAction.UNAVAILABLE ->
-                    TextButton(onClick = actions::retry) { Text(stringResource(id = R.string.remote_harnesses_state_unknown)) }
-                BotSessionAction.COMPACT -> TextButton(onClick = onCompact) { Text(stringResource(id = R.string.bot_run_compact)) }
-                BotSessionAction.OPEN, BotSessionAction.SWITCH ->
-                    TextButton(onClick = { actions.choose(row) }) { Text(stringResource(id = R.string.bot_sessions_switch)) }
-                BotSessionAction.WORKING -> Text(
-                    stringResource(id = R.string.bot_harnesses_working),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = TextMuted,
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-            }
-        }
-        val percent = row.contextPercent
-        if (row.current && percent != null) {
-            val described = stringResource(id = R.string.bot_run_compact_context, row.contextTokens, row.contextWindow)
-            Row(
-                modifier = Modifier.padding(top = 4.dp, end = 8.dp).semantics(mergeDescendants = true) { contentDescription = described },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                val warn = settings.contextWarnPercent <= percent
-                LinearProgressIndicator(
-                    progress = { percent / 100f },
-                    modifier = Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)),
-                    color = if (warn) Amber else BlueMedium,
-                    trackColor = MainBorderBase,
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(id = R.string.bot_run_context_percent, percent),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (warn) Amber else TextMuted,
-                    modifier = Modifier.clearAndSetSemantics {},
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun BotSessionsChip(text: String, color: Color, modifier: Modifier = Modifier) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelSmall,
-        color = color,
-        maxLines = 1,
-        modifier = modifier
-            .border(1.dp, color.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
-            .padding(horizontal = 6.dp, vertical = 1.dp),
-    )
 }
 
 /** T10 over T9, or over the agent's card (T8) a run was opened from, as a sheet. */

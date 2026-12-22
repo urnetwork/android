@@ -1,0 +1,176 @@
+package com.bringyour.network.ui.kit
+
+import java.util.Locale
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.float
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The kit's rules against the vectors every app runs (kit/kit-vectors.json). */
+class KitRulesTest {
+
+    private val vectors: JsonObject = checkNotNull(javaClass.getResourceAsStream("/kit/kit-vectors.json"))
+        .bufferedReader().use { Json.parseToJsonElement(it.readText()).jsonObject }
+
+    private fun cases(name: String): List<JsonObject> =
+        vectors.getValue(name).jsonArray.map { it.jsonObject }.also { assertTrue(name, it.isNotEmpty()) }
+
+    private fun JsonObject.text(key: String): String? =
+        get(key)?.takeIf { it !is JsonNull }?.jsonPrimitive?.content
+
+    private inline fun <reified E : Enum<E>> JsonObject.enum(key: String): E? =
+        text(key)?.let { name -> enumValues<E>().single { it.name.equals(name.replace("_", ""), ignoreCase = true) } }
+
+    private fun JsonElement.floats(): List<Float> = (this as JsonArray).map { it.jsonPrimitive.float }
+
+    @Test
+    fun aListTakesItsFormFromItsSize() {
+        for (case in cases("tiers")) {
+            assertEquals("$case", case.enum<KitTier>("tier"), kitTier(case.getValue("count").jsonPrimitive.int))
+        }
+    }
+
+    @Test
+    fun aNarrowPaneOpensWhatIsUrgentAndFoldsTheRest() {
+        for (case in cases("open_groups")) {
+            val groups = case.getValue("groups").jsonArray.map { it.jsonObject }.map {
+                KitGroupInfo(
+                    key = it.getValue("key").jsonPrimitive.content,
+                    count = it.getValue("count").jsonPrimitive.int,
+                    urgent = it["urgent"]?.jsonPrimitive?.booleanOrNull == true,
+                    selected = it["selected"]?.jsonPrimitive?.booleanOrNull == true,
+                )
+            }
+            val tier = kitTier(case.getValue("total").jsonPrimitive.int)
+            val wide = case.getValue("wide").jsonPrimitive.boolean
+            val chosen = case.getValue("chosen").jsonObject.mapValues { it.value.jsonPrimitive.boolean }
+            val open = case.getValue("open").jsonArray.map { it.jsonPrimitive.content }.toSet()
+            assertEquals("$case", open, kitOpenGroups(groups, tier, wide, chosen))
+            assertEquals("$case", case.getValue("folds").jsonPrimitive.boolean, kitGroupsFold(tier, wide))
+        }
+    }
+
+    @Test
+    fun aRowTakesItsPartOfTheCard() {
+        for (case in cases("place")) {
+            val place = kitPlace(case.getValue("index").jsonPrimitive.int, case.getValue("count").jsonPrimitive.int)
+            assertEquals("$case", case.enum<KitPlace>("place"), place)
+        }
+    }
+
+    @Test
+    fun aSectionStandsApartAndATitleKeepsToItsCard() {
+        for (case in cases("gap")) {
+            val gap = kitGap(case.enum<KitBlock>("previous"), checkNotNull(case.enum<KitBlock>("next")))
+            assertEquals("$case", case.enum<KitGap>("gap"), gap)
+        }
+    }
+
+    @Test
+    fun aLongValueGoesUnderItsLabel() {
+        for (case in cases("split")) {
+            val split = kitSplit(
+                start = case.getValue("start").jsonPrimitive.float,
+                end = case.getValue("end").jsonPrimitive.float,
+                gap = case.getValue("gap").jsonPrimitive.float,
+                width = case.getValue("width").jsonPrimitive.float,
+            )
+            assertEquals("$case", case.enum<KitSplit>("split"), split)
+        }
+    }
+
+    @Test
+    fun largeTextGetsASecondTitleLine() {
+        for (case in cases("title_lines")) {
+            assertEquals("$case", case.getValue("lines").jsonPrimitive.int, kitTitleLines(case.getValue("font_scale").jsonPrimitive.float))
+        }
+    }
+
+    @Test
+    fun aChoiceIsSegmentsOnlyWhereEveryLabelFits() {
+        for (case in cases("choice")) {
+            val fits = kitChoiceFits(case.getValue("widths").floats(), case.getValue("width").jsonPrimitive.float)
+            assertEquals("$case", case.getValue("fits").jsonPrimitive.boolean, fits)
+        }
+    }
+
+    @Test
+    fun noMoreThanTwoActionsShow() {
+        for (case in cases("actions")) {
+            assertEquals("$case", case.getValue("shown").jsonPrimitive.int, kitActionsShown(case.getValue("count").jsonPrimitive.int))
+        }
+    }
+
+    @Test
+    fun aPlanFillsAStepAtATime() {
+        for (case in cases("progress_steps")) {
+            val parts = case.getValue("parts").jsonArray.map { part -> part.floats().let { KitPart(it[0], it[1]) } }
+            val progress = kitProgress(parts)
+            check(case, progress, failed = case.text("failed")?.toFloat())
+        }
+    }
+
+    @Test
+    fun aCountFillsWithWhatFinished() {
+        for (case in cases("progress_count")) {
+            val progress = kitProgress(
+                done = case.getValue("done").jsonPrimitive.long,
+                failed = case.getValue("failed").jsonPrimitive.long,
+                total = case.getValue("total").jsonPrimitive.long,
+            )
+            check(case, progress, failed = case.text("failed_share")?.toFloat())
+        }
+    }
+
+    private fun check(case: JsonObject, progress: KitProgress, failed: Float?) {
+        assertEquals("$case", case.text("form"), progress::class.simpleName?.lowercase(Locale.ROOT))
+        val share = kitProgressShare(progress)
+        val expected = case.text("share")?.toFloat()
+        if (expected == null) assertEquals("$case", null, share) else assertEquals("$case", expected, checkNotNull(share), 0.00001f)
+        if (failed == null) return
+        val shown = when (progress) {
+            is KitProgress.Filled -> progress.part.failed
+            is KitProgress.Segments -> progress.parts.map { it.failed }.average().toFloat()
+            KitProgress.Indefinite -> 0f
+        }
+        assertEquals("$case", failed, shown, 0.00001f)
+    }
+
+    @Test
+    fun aStripKeepsTheSmallestStateInSight() {
+        for (case in cases("strip")) {
+            val shares = kitStripShares(case.getValue("counts").jsonArray.map { it.jsonPrimitive.int })
+            val expected = case.getValue("shares").floats()
+            assertEquals("$case", expected.size, shares.size)
+            expected.zip(shares).forEach { (want, got) -> assertEquals("$case", want, got, 0.00001f) }
+        }
+    }
+
+    @Test
+    fun aSupportingLineJoinsItsFacts() {
+        for (case in cases("facts")) {
+            val facts = case.getValue("facts").jsonArray.map { if (it is JsonNull) null else it.jsonPrimitive.content }
+            assertEquals("$case", case.text("text"), kitFacts(*facts.toTypedArray()))
+        }
+    }
+
+    @Test
+    fun aSmallAmountIsNeverShownAsNothing() {
+        for (case in cases("money")) {
+            val form = checkNotNull(case.enum<KitMoney>("form"))
+            assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
+        }
+    }
+}
