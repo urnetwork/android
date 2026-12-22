@@ -11,7 +11,7 @@ class SelectedProviderCountTest {
         val count = selectedProviderCount(
             selectedId = "country:FR",
             selectedCount = 12,
-            fetched = sequenceOf("country:DE" to 7, "country:FR" to 40),
+            fetched = mapOf("country:DE" to 7, "country:FR" to 40),
         )
         assertEquals(40, count)
     }
@@ -21,13 +21,13 @@ class SelectedProviderCountTest {
         val count = selectedProviderCount(
             selectedId = "country:FR",
             selectedCount = 12,
-            fetched = sequenceOf("country:DE" to 7),
+            fetched = mapOf("country:DE" to 7),
         )
         assertEquals(12, count)
     }
 
     @Test
     fun selectionCountWhenNothingIsSelected() {
-        assertEquals(0, selectedProviderCount(null, 0, sequenceOf("country:DE" to 7)))
+        assertEquals(0, selectedProviderCount(null, 0, mapOf("country:DE" to 7)))
     }
 }

@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.connect
 
 import com.bringyour.network.TransportDelayUi
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ConnectPillStackSnapshot
 import com.bringyour.sdk.ConnectPillStackViewController
@@ -66,10 +65,14 @@ internal interface ConnectDevice {
  * it the platform and the plan, and draws its snapshot (ConnectPillStack).
  */
 internal interface ConnectPillStack {
+    /** Read off the main thread: a call over JNI for each field of each pill. */
     val snapshot: ConnectPillStackUi
 
-    /** Reports each change of the snapshot, on the sdk's thread. */
-    fun addListener(listener: (ConnectPillStackUi) -> Unit): Sub
+    /**
+     * Reports each change of the snapshot, on the thread that made it: the
+     * main thread's own for a plan or a platform it sets.
+     */
+    fun addListener(listener: () -> Unit): Sub
 
     /** A Sdk.SplitPlatform* value, once. */
     fun setPlatform(platform: String)
@@ -157,8 +160,7 @@ internal fun connectPillStackUi(snapshot: ConnectPillStackSnapshot?): ConnectPil
 internal class SdkConnectPillStack(val controller: ConnectPillStackViewController) : ConnectPillStack {
     override val snapshot: ConnectPillStackUi get() = connectPillStackUi(controller.snapshot)
 
-    override fun addListener(listener: (ConnectPillStackUi) -> Unit): Sub =
-        controller.addListener { listener(connectPillStackUi(it)) }
+    override fun addListener(listener: () -> Unit): Sub = controller.addListener { listener() }
 
     override fun setPlatform(platform: String) = controller.setPlatform(platform)
     override fun setAccountPro(pro: Boolean) = controller.setAccountPro(pro)
@@ -174,8 +176,12 @@ internal interface ConnectController {
      * on every app (owner, 2026-12-08: "Extras for all apps").
      */
     val displayState: String?
-    val grid: ConnectGrid?
-    val selectedLocation: ConnectLocation?
+    /**
+     * The grid as plain data. Read off the main thread: a call over JNI for
+     * each field of each provider in the window.
+     */
+    val grid: ConnectGridUi
+    val selectedLocation: SelectedLocationUi?
     /**
      * The selected location's name while the sdk's no post-quantum exits
      * notice holds (ConnectViewController.getPostQuantumUnavailable), null
@@ -283,8 +289,8 @@ internal fun transportDelayUi(delay: TransportDelay?): TransportDelayUi {
 internal class SdkConnectController(val controller: ConnectViewController) : ConnectController {
     override val connectionStatus: String? get() = controller.connectionStatus
     override val displayState: String? get() = controller.snapshot?.displayState
-    override val grid: ConnectGrid? get() = controller.grid
-    override val selectedLocation: ConnectLocation? get() = controller.selectedLocation
+    override val grid: ConnectGridUi get() = connectGridUi(controller.grid)
+    override val selectedLocation: SelectedLocationUi? get() = selectedLocationUi(controller.selectedLocation)
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
     override val outOfBalanceUpgrade: Boolean

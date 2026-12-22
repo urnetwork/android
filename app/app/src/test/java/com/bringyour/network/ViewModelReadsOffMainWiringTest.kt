@@ -107,8 +107,7 @@ class ViewModelReadsOffMainWiringTest {
         assertTrue(open, open.contains("subs.add(device.addProvideSecretKeysListener { request() })"))
         assertTrue(open, open.contains("start = { vc.start() },"))
         val read = body(viewModel, "private fun readPeers(")
-        // the peer list is read by the reading, and by the tap that connects to a peer
-        assertOnlyIn("vc.peers", viewModel, read, body(viewModel, "fun connectLocationForPeer("))
+        assertOnlyIn("vc.peers", viewModel, read)
         assertOnlyIn("vc.connectedCount", viewModel, read)
         assertOnlyIn("device.provideSecretKeys", viewModel, read)
         assertOnlyIn("device.provideEnabled", viewModel, read)

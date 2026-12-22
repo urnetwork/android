@@ -1137,7 +1137,7 @@ func TestLightThemeConnectScreen(t *testing.T) {
 		}
 	}
 	actions := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectActions.kt"))
-	if !strings.Contains(actions, "selectedLocation.connectLocationId.bestAvailable) {\n        RedIcon") {
+	if !strings.Contains(actions, "selectedLocation.bestAvailable) {\n        RedIcon") {
 		t.Error("the best available provider's globe is not the theme's red icon")
 	}
 	nav := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/MainNavHost.kt"))

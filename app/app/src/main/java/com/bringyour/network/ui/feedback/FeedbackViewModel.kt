@@ -62,15 +62,17 @@ class FeedbackViewModel @Inject constructor(
         emailReason = prefill.reason
         val api = deviceManager.device?.api ?: return
         api.onboardingFeedbackToken(prefill.token, prefill.rating.toLong(), prefill.reason) { result, err ->
+            if (err != null || result == null || !result.ok) {
+                Log.i(TAG, "feedback prefill token not accepted: ${err?.message ?: result?.error}")
+                return@onboardingFeedbackToken
+            }
+            val rating = result.rating.toInt()
+            val reason = result.reason ?: ""
             viewModelScope.launch {
-                if (err != null || result == null || !result.ok) {
-                    Log.i(TAG, "feedback prefill token not accepted: ${err?.message ?: result?.error}")
-                    return@launch
+                if (0 < rating) {
+                    setStarCount(rating)
                 }
-                if (0 < result.rating) {
-                    setStarCount(result.rating.toInt())
-                }
-                prefillReason = result.reason ?: ""
+                prefillReason = reason
             }
         }
     }

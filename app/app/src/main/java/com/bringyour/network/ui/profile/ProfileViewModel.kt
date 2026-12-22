@@ -81,11 +81,11 @@ class ProfileViewModel @Inject constructor(
             setIsValidatingNetworkName(true)
 
             networkNameValidationVc?.networkCheck(nn) { result, err ->
+                // a failed check did not judge the name, so it is not marked
+                // invalid; changing the name re-checks it on the server
+                val unavailable = err == null && result != null && !result.available
                 viewModelScope.launch {
 
-                    // a failed check did not judge the name, so it is not marked
-                    // invalid; changing the name re-checks it on the server
-                    val unavailable = err == null && result != null && !result.available
                     setNetworkNameIsValid(!unavailable)
 
                     setIsValidatingNetworkName(false)
@@ -111,14 +111,17 @@ class ProfileViewModel @Inject constructor(
         args.newName = name
 
         deviceManager.device?.api?.changeNetworkName(args) { result, err ->
+            val refusal = result?.error
+            val refused = refusal != null
+            val refusalMessage = refusal?.message
             viewModelScope.launch {
                 _isSavingNetworkName.value = false
 
-                if (err != null || result?.error != null) {
+                if (err != null || refused) {
                     // never the call's own text (owner decision 5)
                     val msg = networkNameChangeFailureText(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.something_went_wrong),
                         { res -> context.getString(res) },
                     )
@@ -151,14 +154,17 @@ class ProfileViewModel @Inject constructor(
         args.newName = name
 
         deviceManager.device?.api?.claimNetworkName(args) { result, err ->
+            val refusal = result?.error
+            val refused = refusal != null
+            val refusalMessage = refusal?.message
             viewModelScope.launch {
                 _isSavingNetworkName.value = false
 
-                if (err != null || result?.error != null) {
+                if (err != null || refused) {
                     // never the call's own text (owner decision 5)
                     val msg = networkNameChangeFailureText(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.something_went_wrong),
                         { res -> context.getString(res) },
                     )

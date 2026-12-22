@@ -84,13 +84,12 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.network.ui.upgrade.PLAN_CHECKOUT_RIDES_TUNNEL
 import com.bringyour.network.ui.upgrade.ProOutOfDataActions
-import com.bringyour.sdk.ConnectLocation
 import kotlin.math.roundToInt
 
 @Composable
 internal fun ConnectActions(
     navController: NavController,
-    selectedLocation: ConnectLocation?,
+    selectedLocation: SelectedLocationUi?,
     peerCount: Int,
     providerDiscoverable: Boolean,
     deviceName: String,
@@ -1079,7 +1078,7 @@ internal fun shortClientIdLabel(label: String, clientId: String?): String {
 
 @Composable
 fun OpenProviderListButton(
-    selectedLocation: ConnectLocation?,
+    selectedLocation: SelectedLocationUi?,
     selectedPeerName: String?,
     providerCount: Int,
     getLocationColor: (String) -> Color,
@@ -1094,22 +1093,22 @@ fun OpenProviderListButton(
     val text = when {
         // a selected network peer: show its live device name (the same label as the peer list)
         selectedPeerName != null -> selectedPeerName
-        selectedLocation == null || selectedLocation.connectLocationId.bestAvailable ->
+        selectedLocation == null || selectedLocation.bestAvailable ->
             stringResource(id = R.string.best_available_provider)
         // the location list's name for it: a country in the app's language
-        else -> locationDisplayName(selectedLocation)
+        else -> selectedLocation.displayName()
     }.let { label ->
         // a client id label (a direct client connection, or a peer without a device name)
         // is shortened to "abcd…1234" so it does not crowd the Change button
-        shortClientIdLabel(label, selectedLocation?.connectLocationId?.clientId?.idStr)
+        shortClientIdLabel(label, selectedLocation?.clientId)
     }
 
-    val iconTint = if (selectedLocation == null || selectedLocation.connectLocationId.bestAvailable) {
+    val iconTint = if (selectedLocation == null || selectedLocation.bestAvailable) {
         RedIcon
     } else {
 
         val key =
-            if (selectedLocation.countryCode.isNullOrEmpty()) selectedLocation.connectLocationId.toString()
+            if (selectedLocation.countryCode.isNullOrEmpty()) selectedLocation.id
             else selectedLocation.countryCode
 
         getLocationColor(key)

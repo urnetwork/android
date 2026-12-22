@@ -78,9 +78,6 @@ import com.bringyour.network.ui.theme.ConnectRingGap
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.utils.isTv
-import com.bringyour.sdk.ConnectGrid
-import com.bringyour.sdk.Id
-import com.bringyour.sdk.ProviderGridPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -88,8 +85,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun ConnectButton(
     onClick: () -> Unit,
-    grid: ConnectGrid?,
-    providerGridPoints: Map<Id, ProviderGridPoint>,
+    grid: ConnectGridUi,
     updatedStatus: ConnectStatus,
     animatedSuccessPoints: List<AnimatedSuccessPoint>,
     shuffleSuccessPoints: () -> Unit,
@@ -257,7 +253,6 @@ fun ConnectButton(
 
             if (!insufficientBalance && updatedStatus != ConnectStatus.CONNECT_FAILED && !postQuantumUnavailable) {
                 ConnectingButtonContent(
-                    providerGridPoints = providerGridPoints,
                     grid = grid,
                     status = updatedStatus,
                     animatedSuccessPoints = animatedSuccessPoints,
@@ -300,8 +295,7 @@ fun ConnectButton(
 
 @Composable
 private fun ConnectingButtonContent(
-    grid: ConnectGrid?,
-    providerGridPoints: Map<Id, ProviderGridPoint>,
+    grid: ConnectGridUi,
     status: ConnectStatus,
     animatedSuccessPoints: List<AnimatedSuccessPoint>,
     shuffleSuccessPoints: () -> Unit,
@@ -346,7 +340,6 @@ private fun ConnectingButtonContent(
 
         GridCanvas(
             size = CONNECT_GRID_CANVAS_SIZE,
-            providerGridPoints = providerGridPoints,
             grid = grid,
             updatedStatus = status,
             animatedSuccessPoints = animatedSuccessPoints,
@@ -364,7 +357,7 @@ val CONNECT_GRID_CANVAS_SIZE = 248.dp
 const val CONNECT_GRID_POINT_PADDING_PX = 1f
 
 class AnimatedProviderGridPoint(
-    val clientId: Id,
+    val clientId: String,
     val x: Int,
     val y: Int,
     initialState: ProviderPointState,
@@ -382,8 +375,7 @@ class AnimatedProviderGridPoint(
 
 @Composable
 fun GridCanvas(
-    grid: ConnectGrid?,
-    providerGridPoints: Map<Id, ProviderGridPoint>,
+    grid: ConnectGridUi,
     size: Dp,
     updatedStatus: ConnectStatus,
     animatedSuccessPoints: List<AnimatedSuccessPoint>,
@@ -392,11 +384,11 @@ fun GridCanvas(
     displayReconnectTunnel: Boolean
 ) {
     val localDensityCurrent = LocalDensity.current
-    val pointSize = grid?.width?.let { (size.value / it.toFloat()) * localDensityCurrent.density }
+    val pointSize = grid.width.takeIf { 0 < it }?.let { (size.value / it.toFloat()) * localDensityCurrent.density }
         ?: 2.toFloat()
     val padding = CONNECT_GRID_POINT_PADDING_PX
     var currentStatus by remember { mutableStateOf<ConnectStatus?>(null) }
-    val animatedPoints = remember { mutableStateMapOf<Id, AnimatedProviderGridPoint>() }
+    val animatedPoints = remember { mutableStateMapOf<String, AnimatedProviderGridPoint>() }
 
     LaunchedEffect(updatedStatus) {
 
@@ -534,10 +526,10 @@ fun GridCanvas(
     // Update points with animations
     // we have to check isInFocus because the app will not draw new points
     // if this is trigged when the app is in the background
-    LaunchedEffect(providerGridPoints) {
+    LaunchedEffect(grid.points) {
         val removeAnimatedPoints = mutableListOf<AnimatedProviderGridPoint>()
         for ((clientId, animatedPoint) in animatedPoints) {
-            if (!providerGridPoints.containsKey(clientId)) {
+            if (!grid.points.containsKey(clientId)) {
                 removeAnimatedPoints.add(animatedPoint)
             }
         }
@@ -583,7 +575,7 @@ fun GridCanvas(
             }
         }
 
-        providerGridPoints.values.forEach { point ->
+        grid.points.values.forEach { point ->
 
 
             var animatedPoint = animatedPoints[point.clientId]
@@ -890,8 +882,7 @@ private fun ConnectButtonDisconnectedPreview() {
         ConnectButton(
             onClick = {},
             updatedStatus = ConnectStatus.DISCONNECTED,
-            providerGridPoints = mapOf(),
-            grid = null,
+            grid = ConnectGridUi.None,
             animatedSuccessPoints = listOf(),
             shuffleSuccessPoints = {},
             getStateColor = mockGetStateColor,
@@ -911,8 +902,7 @@ private fun ConnectButtonConnectedPreview() {
         ConnectButton(
             onClick = {},
             updatedStatus = ConnectStatus.CONNECTED,
-            providerGridPoints = mapOf(),
-            grid = null,
+            grid = ConnectGridUi.None,
             animatedSuccessPoints = listOf(),
             shuffleSuccessPoints = {},
             getStateColor = mockGetStateColor,
@@ -932,8 +922,7 @@ private fun ConnectButtonInsufficientBalancePreview() {
         ConnectButton(
             onClick = {},
             updatedStatus = ConnectStatus.CONNECTED,
-            providerGridPoints = mapOf(),
-            grid = null,
+            grid = ConnectGridUi.None,
             animatedSuccessPoints = listOf(),
             shuffleSuccessPoints = {},
             getStateColor = mockGetStateColor,
@@ -953,8 +942,7 @@ private fun ConnectButtonPollingBalancePreview() {
         ConnectButton(
             onClick = {},
             updatedStatus = ConnectStatus.CONNECTED,
-            providerGridPoints = mapOf(),
-            grid = null,
+            grid = ConnectGridUi.None,
             animatedSuccessPoints = listOf(),
             shuffleSuccessPoints = {},
             getStateColor = mockGetStateColor,
@@ -974,8 +962,7 @@ private fun InvalidInsufficientBalanceState() {
         ConnectButton(
             onClick = {},
             updatedStatus = ConnectStatus.CONNECTING,
-            providerGridPoints = mapOf(),
-            grid = null,
+            grid = ConnectGridUi.None,
             animatedSuccessPoints = listOf(),
             shuffleSuccessPoints = {},
             getStateColor = mockGetStateColor,

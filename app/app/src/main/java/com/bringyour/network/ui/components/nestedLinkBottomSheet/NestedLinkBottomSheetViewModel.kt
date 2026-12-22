@@ -84,16 +84,18 @@ class NestedLinkBottomSheetViewModel @Inject constructor(
 
     private fun addFilteredLocationsListener(vc: LocationsViewController) {
         filteredLocationsSub = vc.addFilteredLocationsListener { filteredLocation, state ->
+            // the rows are read here, on the sdk's thread: each is a call over
+            // JNI (factury crash/android A12)
+            val newResults = mutableListOf<ConnectLocation>()
+
+            filteredLocation?.let {
+                newResults.addAll(makeConnectLocationCollection(it.bestMatches))
+                newResults.addAll(makeConnectLocationCollection(it.devices))
+            }
+
             viewModelScope.launch {
                 if (locationsVc !== vc) {
                     return@launch
-                }
-
-                val newResults = mutableListOf<ConnectLocation>()
-
-                filteredLocation?.let {
-                    newResults.addAll(makeConnectLocationCollection(it.bestMatches))
-                    newResults.addAll(makeConnectLocationCollection(it.devices))
                 }
 
                 Snapshot.withMutableSnapshot {

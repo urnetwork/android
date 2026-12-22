@@ -12,11 +12,13 @@ import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.TransportDelayUi
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sub
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -25,9 +27,24 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+
+/** The pill stack with one pill showing. */
+private fun pills(kind: String) = ConnectPillStackUi(
+    version = 1L,
+    pills = listOf(
+        ConnectPillUi(
+            kind = kind, visible = true, labelKey = kind, tagKey = "", iconId = "",
+            trailingIconId = "", accessibilityLabelKey = "", tappable = false, tone = "",
+        )
+    ),
+    toastKey = "",
+    toastId = 0L,
+)
 
 /**
  * The connect screen's view model on a fake sdk, with the start connect gate
@@ -145,11 +162,30 @@ class ConnectViewModelTest {
 
         override var connectionStatus: String? = "DISCONNECTED"
         override val displayState: String? = null
-        override val grid: ConnectGrid? = null
-        override val selectedLocation: ConnectLocation? = null
+        // the grid as the sdk has it, its reads counted, and a location the
+        // sdk's own would need the native library for
+        var gridNow = ConnectGridUi.None
+        var gridReads = 0
+        override val grid: ConnectGridUi
+            get() {
+                gridReads += 1
+                return gridNow
+            }
+        override var selectedLocation: SelectedLocationUi? = null
         override val postQuantumUnavailableLocationName: String? = null
 
-        override fun addGridListener(listener: () -> Unit): Sub = FakeSub()
+        private var gridListener: (() -> Unit)? = null
+        override fun addGridListener(listener: () -> Unit): Sub {
+            gridListener = listener
+            return FakeSub { gridListener = null }
+        }
+
+        /** The sdk's listener reports the grid, on its own thread in the app. */
+        fun reportGrid(grid: ConnectGridUi) {
+            gridNow = grid
+            gridListener?.invoke()
+        }
+
         override fun addSnapshotListener(listener: () -> Unit): Sub = FakeSub()
         override fun addSelectedLocationListener(listener: () -> Unit): Sub = FakeSub()
         override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub = FakeSub()
@@ -187,8 +223,10 @@ class ConnectViewModelTest {
     private class FakeDevice : ConnectDevice {
         val controllers = mutableListOf<FakeController>()
 
-        /** The status a controller it opens has from the start. */
+        /** The status, grid and location a controller it opens has from the start. */
         var openedStatus = "DISCONNECTED"
+        var openedGrid = ConnectGridUi.None
+        var openedLocation: SelectedLocationUi? = null
 
         override val identity: Any get() = this
 
@@ -217,11 +255,49 @@ class ConnectViewModelTest {
         override fun openConnectViewController(): ConnectController =
             FakeController().also {
                 it.connectionStatus = openedStatus
+                it.gridNow = openedGrid
+                it.selectedLocation = openedLocation
                 controllers.add(it)
             }
 
         override fun closeViewController(controller: ConnectController) {
             (controller as FakeController).closed = true
+        }
+
+        /** The pill the pill stack it opens shows; none opens no stack. */
+        var openedPill: String? = null
+        val pillStacks = mutableListOf<FakePillStack>()
+
+        override fun openConnectPillStackViewController(controller: ConnectController): ConnectPillStack? =
+            openedPill?.let { FakePillStack(it).also(pillStacks::add) }
+    }
+
+    /**
+     * The sdk's pill stack controller, showing one pill. It reports a plan
+     * that changes on the caller's thread, inside the call, as the sdk's does.
+     */
+    private class FakePillStack(private var pill: String) : ConnectPillStack {
+        var reads = 0
+        private var listener: (() -> Unit)? = null
+
+        override val snapshot: ConnectPillStackUi
+            get() {
+                reads += 1
+                return pills(pill)
+            }
+
+        override fun addListener(listener: () -> Unit): Sub {
+            this.listener = listener
+            return FakeSub { this.listener = null }
+        }
+
+        override fun setPlatform(platform: String) = report(pill)
+        override fun setAccountPro(pro: Boolean) = report(pill)
+        override fun toggleMode(): String = ""
+
+        fun report(pill: String) {
+            this.pill = pill
+            listener?.invoke()
         }
     }
 
@@ -230,7 +306,11 @@ class ConnectViewModelTest {
      * the process lifecycle, and the sdk's fixed IP rule, which is native: no
      * profile keeps a fixed IP unless the test says so.
      */
-    private class Harness(isFixedIpProfile: (PerformanceProfile?) -> Boolean = { false }) {
+    private class Harness(
+        isFixedIpProfile: (PerformanceProfile?) -> Boolean = { false },
+        // where the grid is read; in place unless the test holds it
+        readContext: CoroutineContext = EmptyCoroutineContext,
+    ) {
         val gate = HeldGate()
         val queue = HeldQueue()
         val startConnect = StartConnect(gate = { gate }, postMain = { it() }, render = {})
@@ -260,6 +340,7 @@ class ConnectViewModelTest {
             startConnect = startConnect,
             connectCommands = commands,
             isFixedIpProfile = isFixedIpProfile,
+            readContext = readContext,
         )
 
         val displayed: ConnectStatus get() = viewModel.displayConnectStatus.value
@@ -289,6 +370,41 @@ class ConnectViewModelTest {
         }
     }
 
+    /** The thread the grid is read on, held: nothing is read until [runAll]. */
+    private class HeldReads : CoroutineDispatcher() {
+        private val queued = ArrayDeque<Runnable>()
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            queued.addLast(block)
+        }
+
+        fun runAll() {
+            while (queued.isNotEmpty()) {
+                queued.removeFirst().run()
+            }
+        }
+    }
+
+    private fun grid(vararg clientIds: String) = ConnectGridUi(
+        width = 16,
+        windowCurrentSize = clientIds.size,
+        points = clientIds.associateWith {
+            ConnectGridPointUi(clientId = it, x = 1, y = 2, state = "Added", ipFamily = "dualstack", extenderColorHexes = "")
+        },
+    )
+
+    private fun location(id: String, name: String) = SelectedLocationUi(
+        location = null,
+        id = id,
+        bestAvailable = false,
+        clientId = null,
+        isCountry = false,
+        countryCode = null,
+        serverName = name,
+        providerCount = 12,
+        canFavorite = true,
+    )
+
     /** A view model presenting a controller of a published device, in the foreground. */
     private fun presenting(): Triple<Harness, FakeDevice, FakeController> {
         val harness = Harness()
@@ -299,6 +415,125 @@ class ConnectViewModelTest {
         val controller = device.controllers.single()
         assertTrue(controller.started)
         return Triple(harness, device, controller)
+    }
+
+    @Test
+    fun theGridIsReadOffTheMainThreadAndTheFirstDrawHasTheLocation() {
+        val reads = HeldReads()
+        val harness = Harness(readContext = reads)
+        val device = FakeDevice().apply {
+            openedGrid = grid("a", "b")
+            openedLocation = location("city:1", "Lyon")
+        }
+        harness.foreground()
+        harness.publish(device)
+        val controller = device.controllers.single()
+        // the main thread has read nothing of the grid, however long its
+        // reading takes, and the location is there for the first draw
+        assertEquals(0, controller.gridReads)
+        assertEquals("Lyon", harness.viewModel.selected?.serverName)
+        assertEquals(ConnectGridUi.None, harness.viewModel.grid)
+        reads.runAll()
+        assertEquals(grid("a", "b"), harness.viewModel.grid)
+        assertEquals(2, harness.viewModel.windowCurrentSize)
+        assertEquals(2, harness.viewModel.grid.ipFamilyPoints.size)
+        // a burst of reports is one more reading, off the main thread too
+        val before = controller.gridReads
+        controller.reportGrid(grid("a"))
+        controller.reportGrid(grid("a", "c"))
+        assertEquals(before, controller.gridReads)
+        assertEquals(grid("a", "b"), harness.viewModel.grid)
+        reads.runAll()
+        assertEquals(grid("a", "c"), harness.viewModel.grid)
+        assertTrue("${controller.gridReads}", controller.gridReads <= before + 2)
+    }
+
+    @Test
+    fun theGridAndTheLocationStayAsTheAppReturnsUntilTheyAreReadAgain() {
+        val reads = HeldReads()
+        val harness = Harness(readContext = reads)
+        val device = FakeDevice().apply {
+            openedGrid = grid("a", "b")
+            openedLocation = location("city:1", "Lyon")
+        }
+        harness.foreground()
+        harness.publish(device)
+        reads.runAll()
+        harness.background()
+        harness.queue.runAll()
+        // while the app was away the location changed, and the window
+        device.openedGrid = grid("c")
+        device.openedLocation = location("city:2", "Paris")
+        harness.foreground()
+        assertEquals(2, device.controllers.size)
+        // never the old location, and never an empty grid
+        assertEquals("Paris", harness.viewModel.selected?.serverName)
+        assertEquals(grid("a", "b"), harness.viewModel.grid)
+        reads.runAll()
+        assertEquals(grid("c"), harness.viewModel.grid)
+    }
+
+    @Test
+    fun aDeviceChangeDropsTheGridAndTheLocationAndTheReadingInProgress() {
+        val reads = HeldReads()
+        val harness = Harness(readContext = reads)
+        val device = FakeDevice().apply {
+            openedGrid = grid("a", "b")
+            openedLocation = location("city:1", "Lyon")
+        }
+        harness.foreground()
+        harness.publish(device)
+        reads.runAll()
+        device.controllers.single().reportGrid(grid("a", "b", "c"))
+        // signed out with a reading on its way: nothing of the account's shows
+        harness.publish(null)
+        assertEquals(ConnectGridUi.None, harness.viewModel.grid)
+        assertNull(harness.viewModel.selected)
+        reads.runAll()
+        assertEquals(ConnectGridUi.None, harness.viewModel.grid)
+    }
+
+    @Test
+    fun thePillsAreReadOffTheMainThreadAndStayAsTheAppReturns() {
+        val reads = HeldReads()
+        val harness = Harness(readContext = reads)
+        val device = FakeDevice().apply { openedPill = "mode" }
+        harness.foreground()
+        harness.publish(device)
+        // opening sets the platform and the plan, whose reports come on the
+        // main thread: it reads nothing for them either
+        assertEquals(0, device.pillStacks.single().reads)
+        reads.runAll()
+        assertEquals(pills("mode"), harness.viewModel.pillStack.value)
+        harness.background()
+        harness.queue.runAll()
+        device.openedPill = "notice"
+        harness.foreground()
+        // the pills do not go away and come back
+        assertEquals(pills("mode"), harness.viewModel.pillStack.value)
+        reads.runAll()
+        assertEquals(pills("notice"), harness.viewModel.pillStack.value)
+        // signed out: none, and no reading of the account's lands after it
+        device.pillStacks.last().report("mode")
+        harness.publish(null)
+        assertEquals(ConnectPillStackUi.None, harness.viewModel.pillStack.value)
+        reads.runAll()
+        assertEquals(ConnectPillStackUi.None, harness.viewModel.pillStack.value)
+    }
+
+    @Test
+    fun theSameGridAgainIsNotDrawnAgain() {
+        val reads = HeldReads()
+        val harness = Harness(readContext = reads)
+        val device = FakeDevice().apply { openedGrid = grid("a", "b") }
+        harness.foreground()
+        harness.publish(device)
+        reads.runAll()
+        val drawn = harness.viewModel.grid
+        // the sdk reports the grid at every window event, as new objects
+        device.controllers.single().reportGrid(grid("a", "b"))
+        reads.runAll()
+        assertSame(drawn, harness.viewModel.grid)
     }
 
     @Test

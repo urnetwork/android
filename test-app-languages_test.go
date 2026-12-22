@@ -133,7 +133,10 @@ func TestAppLanguagesLocationListNamesCountriesInTheAppLanguage(t *testing.T) {
 		t.Errorf("%d location rows use locationDisplayName; the list has 6 (favorites, best matches, countries, regions, cities, devices)", n)
 	}
 	button := appLanguagesRead(t, filepath.Join(appLanguagesMain, "java/com/bringyour/network/ui/connect/ConnectActions.kt"))
-	if !strings.Contains(button, "else -> locationDisplayName(selectedLocation)") {
+	selected := appLanguagesRead(t, filepath.Join(appLanguagesMain, "java/com/bringyour/network/ui/connect/ConnectReadings.kt"))
+	if !strings.Contains(button, "else -> selectedLocation.displayName()") ||
+		!strings.Contains(selected, "fun displayName(): String = locationDisplayName(") ||
+		!strings.Contains(selected, "countryName = ::platformCountryName,") {
 		t.Error("the connect screen's location button does not name the location as the list does")
 	}
 	name := appLanguagesRead(t, filepath.Join(appLanguagesMain, "java/com/bringyour/network/ui/connect/LocationDisplayName.kt"))
