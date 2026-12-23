@@ -80,10 +80,18 @@ internal data class PlanItems(
     // an Sdk.SidecarWorkStep* value shown alone, "" for all
     val stateId: String,
     val search: String,
+    // the whole of those that match, in their order; empty before they are read, and where an older daemon has none
+    val cells: List<PlanCell> = emptyList(),
+    // the one whose items the window has alone, -1 for all
+    val cell: Int = -1,
     val window: KitWindow<PlanItem>,
     // another device runs it and holds the names
     val elsewhere: Boolean,
 )
+
+/** A run of a step's items, in the state among them that needs a look first. */
+@Immutable
+internal data class PlanCell(val stateId: String, val count: Long)
 
 @Immutable
 internal data class PlanItem(
@@ -129,6 +137,8 @@ internal fun planController(controller: SidecarPlanViewController) = object : Ki
                     read = it.read.toPage(),
                     stateId = it.state,
                     search = it.search,
+                    cells = sdkValues(it.cells.len(), it.cells::get) { cell -> PlanCell(cell.state, cell.count) },
+                    cell = it.cell.toInt(),
                     window = it.list.toWindow(rows, KitNewest.First, snapshot.version),
                     elsewhere = it.elsewhere,
                 )

@@ -1,6 +1,14 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.amplifiers.AmplifiersFrame
@@ -14,6 +22,7 @@ import com.bringyour.network.ui.bot.programs.ArchiveContents
 import com.bringyour.network.ui.bot.programs.ArchiveFrame
 import com.bringyour.network.ui.bot.programs.ArchiveServer
 import com.bringyour.network.ui.bot.programs.ArchiveUi
+import com.bringyour.network.ui.bot.programs.Drawing
 import com.bringyour.network.ui.bot.programs.ImportActions
 import com.bringyour.network.ui.bot.programs.ImportAgent
 import com.bringyour.network.ui.bot.programs.ImportBudget
@@ -21,6 +30,7 @@ import com.bringyour.network.ui.bot.programs.ImportFile
 import com.bringyour.network.ui.bot.programs.ImportFrame
 import com.bringyour.network.ui.bot.programs.ImportUi
 import com.bringyour.network.ui.bot.programs.PlanActions
+import com.bringyour.network.ui.bot.programs.PlanCell
 import com.bringyour.network.ui.bot.programs.PlanCount
 import com.bringyour.network.ui.bot.programs.PlanFrame
 import com.bringyour.network.ui.bot.programs.PlanHold
@@ -30,8 +40,12 @@ import com.bringyour.network.ui.bot.programs.PlanStep
 import com.bringyour.network.ui.bot.programs.PlanStepCount
 import com.bringyour.network.ui.bot.programs.PlanUi
 import com.bringyour.network.ui.bot.programs.ProgramActions
+import com.bringyour.network.ui.bot.programs.ProgramEdge
 import com.bringyour.network.ui.bot.programs.ProgramExternal
 import com.bringyour.network.ui.bot.programs.ProgramFrame
+import com.bringyour.network.ui.bot.programs.ProgramGraph
+import com.bringyour.network.ui.bot.programs.ProgramGraphBox
+import com.bringyour.network.ui.bot.programs.ProgramGraphLine
 import com.bringyour.network.ui.bot.programs.ProgramGroup
 import com.bringyour.network.ui.bot.programs.ProgramItem
 import com.bringyour.network.ui.bot.programs.ProgramLink
@@ -72,7 +86,9 @@ import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitPart
 import com.bringyour.network.ui.kit.KitProgress
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
@@ -83,6 +99,7 @@ import com.bringyour.network.ui.settings.memory.MemoryUi
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
 import java.time.Instant
@@ -146,6 +163,13 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // the sheet's inside in place, since its own window is not in the capture
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun programGraph() = page("bot-program-graph-compact") { GraphSheet() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun programGraphRightToLeft() = page("bot-program-graph-rtl-compact") { GraphSheet() }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun plan() = page("bot-plan-compact") { Plan(planned) }
 
@@ -154,6 +178,24 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun planItems() = page("bot-plan-items-compact") { Plan(planned.copy(items = items)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun planItemsOfOneCell() = page("bot-plan-items-cell-compact") {
+        Plan(planned.copy(items = items.copy(cell = 1, window = items.window.copy(rows = items.window.rows.drop(1).take(1)))))
+    }
+
+    // an older daemon says no cells
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun planItemsWithoutCells() = page("bot-plan-items-no-cells-compact") { Plan(planned.copy(items = items.copy(cells = emptyList()))) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun programAmplifiers() = page("bot-program-amplifiers-compact") {
+        ProgramFrame(
+            program.copy(runCount = 0, runs = none(), notifies = null, page = program.page?.copy(nodes = emptyList(), hereRunId = "", reviewer = null, canRefine = false)),
+            SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {},
+            memory = MemorySwitch(enabled = true, canAct = true, onEnabled = {}, onOpen = {}),
+        )
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun schedule() = page("bot-schedule-compact") { Schedule(scheduled.copy(terms = null, review = ReviewUi(canReview = true))) }
@@ -183,7 +225,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     fun amplifiers() = page("bot-amplifiers-compact") {
         AmplifiersFrame(
             mentor, SidecarHostState.Online, MemorySwitch(enabled = true, canAct = true, onEnabled = {}, onOpen = {}),
-            program = null, object : MentorActions {}, onBack = {},
+            object : MentorActions {}, onBack = {},
         )
     }
 
@@ -198,6 +240,38 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     @Composable
     private fun ProgramPage() =
         ProgramFrame(program, SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {})
+
+    @Composable
+    private fun GraphSheet() = Column(Modifier.fillMaxSize().background(SheetBackground).padding(vertical = KitSpace.l)) {
+        KitSheetContent(title = stringResource(R.string.bot_agents_title)) {
+            Drawing(bigGraph, program.page!!.copy(nodes = bigNodes), object : ProgramActions {}, object : ProgramLinks {})
+        }
+    }
+
+    private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
+
+    // a lead, the two it launches, and the rest folded under it: what the sdk lays out in two columns
+    private val bigNodes = listOf(
+        ProgramNode("lead", "Splits the work", "claude-opus-5", running = true, activityId = Sdk.SidecarWorkActivityWaiting, place = here),
+        ProgramNode("scan", "Researcher", "gemma-4-31b", running = true, activityId = Sdk.SidecarWorkActivityWorking, place = here),
+        ProgramNode("format", "Writer", "qwen3.8-27b", activityId = Sdk.SidecarWorkActivityIdle),
+    )
+    private val bigGraph = ProgramGraph(
+        version = 1, width = 2.06f, height = 2.6f, boxWidth = 0.9f, boxHeight = 0.6f,
+        boxes = listOf(
+            ProgramGraphBox("lead", Offset(0.55f, 0f)), ProgramGraphBox("scan", Offset(0.05f, 1f)), ProgramGraphBox("format", Offset(1.05f, 1f)),
+            ProgramGraphBox("lead", Offset(0.55f, 2f), foldedCount = 20, foldedRunningCount = 3),
+        ),
+        lines = listOf(
+            ProgramGraphLine(launches = true, listOf(Offset(1f, 0.6f), Offset(1f, 0.7333f), Offset(0.5f, 0.7333f), Offset(0.5f, 1f))),
+            ProgramGraphLine(launches = true, listOf(Offset(1f, 0.6f), Offset(1f, 0.7333f), Offset(1.5f, 0.7333f), Offset(1.5f, 1f))),
+            ProgramGraphLine(
+                launches = true,
+                listOf(Offset(1f, 0.6f), Offset(1f, 0.7333f), Offset(2.03f, 0.7333f), Offset(2.03f, 1.8f), Offset(1f, 1.8f), Offset(1f, 2f)),
+            ),
+            ProgramGraphLine(launches = false, listOf(Offset(0.62f, 1f), Offset(0.62f, 0.8667f), Offset(0.88f, 0.8667f), Offset(0.88f, 0.6f))),
+        ),
+    )
 
     @Composable
     private fun Plan(ui: PlanUi) =
@@ -233,7 +307,6 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     private val later = Instant.parse("2031-01-05T02:00:00Z").toEpochMilli()
     private val hour = 3_600_000L
     private val read = PageRead(KitShown(KitBody.Content), updatedAtMillis = now)
-    private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
     private val laptop = ProgramPlaceUi(Sdk.SidecarProgramPlaceDevice, "studio-laptop")
 
     private fun <R : KitRowValue> none() = KitWindow<R>(emptyList(), KitNewest.First)
@@ -264,7 +337,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     private val idle = ProgramItem(
         key = "notes", group = Sdk.SidecarProgramSectionScheduled, name = "Release notes", kindId = Sdk.SidecarProgramKindImport, agentsTotal = 2,
-        places = listOf(laptop), nextRunAtMillis = later, schedulePaused = true,
+        source = "studio/releases", spendTodayNanoUsd = 0, nextRunAtMillis = later, schedulePaused = true,
         status = WorkStatus(Sdk.SidecarWorkNoRuns), canSchedule = true,
     )
 
@@ -293,6 +366,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
                 ProgramNode("writer", "Fixes the cause", "qwen3.8-27b", running = true, place = here),
                 ProgramNode("tester", "Runs each test 100 times", "qwen3.8-27b", running = true, place = laptop),
             ),
+            edges = listOf(ProgramEdge("writer", "tester", launches = true), ProgramEdge("tester", "writer", launches = false)),
             hereRunId = "run-1",
             times = ProgramTimes("t1", later, paused = false, monthSavingNanoUsd = 4_200_000_000),
             links = listOf(ProgramLink("l1", "ur.io", history = false, createdAtMillis = now - 24 * hour)),
@@ -300,6 +374,15 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
             models = ProgramModels("v1", "coding", "qwen3.8-27b", "qwen3.8-27b", "claude-opus-5", "", parallelAttempts = true),
             reviewer = reviewed, canRun = true, canStop = true, canExport = true, canShare = true, canSchedule = true, canUnschedule = true,
             canRunBy = true,
+        ),
+        // as the sdk lays it out (TestProgramGraphDrawsWhoLaunchesWhom), two cells side by side
+        graph = ProgramGraph(
+            version = 1, width = 2f, height = 1.6f, boxWidth = 0.9f, boxHeight = 0.6f,
+            boxes = listOf(ProgramGraphBox("writer", Offset(0.55f, 0f)), ProgramGraphBox("tester", Offset(0.55f, 1f))),
+            lines = listOf(
+                ProgramGraphLine(launches = true, listOf(Offset(1f, 0.6f), Offset(1f, 1f))),
+                ProgramGraphLine(launches = false, listOf(Offset(1.12f, 1f), Offset(1.12f, 0.8667f), Offset(0.88f, 0.8667f), Offset(0.88f, 0.6f))),
+            ),
         ),
         notifies = true,
         runCount = 14,
@@ -336,6 +419,10 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     private val items = PlanItems(
         stepKey = "s4", read = read, stateId = "", search = "", elsewhere = false,
+        cells = listOf(
+            PlanCell(Sdk.SidecarWorkStepDoing, 2), PlanCell(Sdk.SidecarWorkStepDone, 1), PlanCell(Sdk.SidecarWorkStepDone, 2),
+            PlanCell(Sdk.SidecarWorkStepTodo, 2), PlanCell(Sdk.SidecarWorkStepDone, 1), PlanCell(Sdk.SidecarWorkStepTodo, 2), PlanCell(Sdk.SidecarWorkStepTodo, 2),
+        ),
         window = KitWindow(
             listOf(
                 PlanItem("i1", Sdk.SidecarWorkStepDoing, "TestBurstAfterIdle", "reads the wall clock"),
@@ -343,7 +430,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
                 PlanItem("i3", Sdk.SidecarWorkStepDone, "TestZeroLimit", ""),
                 PlanItem("i4", Sdk.SidecarWorkStepTodo, "TestConcurrentTake", ""),
             ),
-            KitNewest.Last,
+            KitNewest.First,
         ),
     )
 

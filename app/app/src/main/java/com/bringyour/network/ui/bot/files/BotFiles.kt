@@ -42,7 +42,7 @@ internal fun FilesFrame(ui: BotFileUi, actions: BotFileActions) {
     val looking = if (ui.path.isEmpty()) ui.words else ui.path
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(looking)) }
     val cards = ui.cards
-    val none = stringResource(R.string.programs_none_found, looking.trim())
+    val none = stringResource(R.string.search_none_found, looking.trim())
     val back = { actions.back(false) }
     BackHandler(onBack = back)
     KitScreen(title = stringResource(R.string.bot_file_which), onBack = back) {

@@ -18,6 +18,9 @@ internal interface BotFilePort {
 
     fun current(): Boolean
     fun listen(changed: () -> Unit)
+
+    /** What is to be drawn now; its text is [held]'s while that is of the same revision. */
+    fun read(held: BotFileShown): BotFileShown
     fun close()
 }
 
@@ -52,16 +55,7 @@ internal class BotFileScreenModel(
             for (change in changes) {
                 if (!next.current()) return@launch bind(null)
                 val held = state.value
-                val read = withContext(reading) {
-                    val ui = next.controller.view.toUi()
-                    // a file alone has a text, and its revision is read after the text it is of
-                    val text = when {
-                        ui.file == null -> null
-                        held.text?.revision == ui.textRevision -> held.text
-                        else -> next.controller.text.toUi()
-                    }
-                    BotFileShown(ui, text)
-                }
+                val read = withContext(reading) { next.read(held) }
                 if (next !== port) return@launch
                 if (held.ui.version <= read.ui.version) state.value = read
             }

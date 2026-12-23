@@ -158,7 +158,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     val read = ui?.read ?: pageReadOf(host)
     val failed = stringResource(R.string.load_failed)
     val words = pageWords(read = read, host = host, empty = stringResource(R.string.amp_nothing_remembered), failed = failed)
-    val none = stringResource(R.string.programs_none_found, ui?.query.orEmpty().trim())
+    val none = stringResource(R.string.amp_none_found, ui?.query.orEmpty().trim())
     val problem = ui?.failedId?.let { memoryProblem(it) }
     val counts = ui?.counts.orEmpty().map { (kind, count) -> KitCount(kind, kindWord(kind), count) }
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
