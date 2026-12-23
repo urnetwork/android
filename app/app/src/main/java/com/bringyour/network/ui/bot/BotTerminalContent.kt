@@ -422,6 +422,14 @@ private fun BotApprovalCard(entry: BotTerminalEntry.Approval, ui: BotRunUi, acti
             style = MaterialTheme.typography.titleSmall,
             color = if (entry.state.isEmpty()) Amber else TextMuted,
         )
+        // before the action: what the run read outside may be why it asks for this
+        if (entry.tainted) {
+            Text(
+                stringResource(id = R.string.private_outside),
+                style = MaterialTheme.typography.bodySmall,
+                color = Amber,
+            )
+        }
         // the text this device's decision signs, where it may decide; the run's otherwise
         Text(
             item?.text?.ifEmpty { null } ?: entry.text,
