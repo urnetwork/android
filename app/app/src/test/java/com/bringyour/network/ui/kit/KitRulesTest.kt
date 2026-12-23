@@ -35,8 +35,6 @@ class KitRulesTest {
 
     private fun JsonElement.floats(): List<Float> = (this as JsonArray).map { it.jsonPrimitive.float }
 
-    private fun JsonObject.ints(key: String): IntArray = getValue(key).jsonArray.map { it.jsonPrimitive.int }.toIntArray()
-
     @Test
     fun aListTakesItsFormFromItsSize() {
         for (case in cases("tiers")) {
@@ -176,11 +174,15 @@ class KitRulesTest {
         }
     }
 
+    // in no shared vector: only this list asks for the places, the other apps' own layouts give them
     @Test
     fun aShortThreadStandsAtItsEndUnderItsHead() {
-        for (case in cases("thread_places")) {
-            val places = kitThreadPlaces(case.getValue("height").jsonPrimitive.int, case.ints("sizes"), case.getValue("rows").jsonPrimitive.int)
-            assertEquals("$case", case.ints("places").toList(), places.toList())
-        }
+        fun places(height: Int, rowCount: Int, vararg sizes: Int) = kitThreadPlaces(height, sizes, rowCount).toList()
+        assertEquals("a head and its rows", listOf(0, 480, 540), places(600, 2, 50, 60, 60))
+        assertEquals("a head of two", listOf(0, 50, 540), places(600, 1, 50, 40, 60))
+        assertEquals("no head", listOf(480, 540), places(600, 2, 60, 60))
+        assertEquals("no rows", listOf(0, 50), places(600, 0, 50, 40))
+        assertEquals("exactly full", listOf(0, 50, 110), places(170, 2, 50, 60, 60))
+        assertEquals("nothing", listOf<Int>(), places(600, 0))
     }
 }

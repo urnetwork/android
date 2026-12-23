@@ -103,13 +103,5 @@
     {"nano_usd": 20000, "form": "price", "text": "< $0.0001"},
     {"nano_usd": 1234567891, "form": "exact", "text": "$1.234567891"},
     {"nano_usd": 5000000000, "form": "exact", "text": "$5.00"}
-  ],
-  "thread_places": [
-    {"why": "the head stays at the top and the rows at the end", "height": 600, "sizes": [50, 60, 60], "rows": 2, "places": [0, 480, 540]},
-    {"why": "a head of two", "height": 600, "sizes": [50, 40, 60], "rows": 1, "places": [0, 50, 540]},
-    {"why": "no head", "height": 600, "sizes": [60, 60], "rows": 2, "places": [480, 540]},
-    {"why": "no rows", "height": 600, "sizes": [50, 40], "rows": 0, "places": [0, 50]},
-    {"why": "exactly full", "height": 170, "sizes": [50, 60, 60], "rows": 2, "places": [0, 50, 110]},
-    {"why": "nothing", "height": 600, "sizes": [], "rows": 0, "places": []}
   ]
 }
