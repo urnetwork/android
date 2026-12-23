@@ -3777,13 +3777,14 @@
     <string name="storage_clash_no_admin">Este dispositivo no puede moverlo</string>
     <string name="storage_clash_singleton">Tu red solo puede tener uno de estos</string>
     <string name="storage_clash_skip_means">Se queda solo en %1$s hasta que lo muevas o lo borres allí</string>
+    <string name="storage_clash_skip_means_here">Se queda solo en este dispositivo hasta que lo muevas o lo borres aquí</string>
     <string name="storage_cloud_vm_memory_aws">AWS puede leer la memoria de esa VM, como la de cualquier servidor alquilado, mientras lo que almacena sigue sellado.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud puede leer la memoria de esa VM, como la de cualquier servidor alquilado, mientras lo que almacena sigue sellado.</string>
     <string name="storage_devices_own">Cada uno de tus dispositivos guarda lo suyo. Vincúlalos para acceder a uno desde otro, o configura un indexador para guardar un solo almacenamiento para todos.</string>
     <string name="storage_enclave_cloud_aws">Tus datos están en tu VM confidencial de la cuenta de AWS %1$s. Están sellados: Amazon ve sus tamaños y tiempos, nunca su contenido.</string>
     <string name="storage_enclave_cloud_gcp">Tus datos están en tu VM confidencial del proyecto de Google Cloud %1$s. Están sellados: Google ve sus tamaños y tiempos, nunca su contenido.</string>
     <string name="storage_enclave_provider">Tus datos están en tu enclave indexador, en su disco en %1$s. Están sellados: %1$s ve sus tamaños y tiempos, nunca su contenido.</string>
-    <string name="storage_ends_on">Este almacenamiento termina el %1$s si no lo mueves</string>
+    <string name="storage_ends_on">Este almacenamiento termina el %1$s si no lo mueves.</string>
     <string name="storage_export_about">Una copia sellada de todo el almacenamiento de tu red en la carpeta que elijas. Sigue cifrada: solo la abren las claves de tu red.</string>
     <string name="storage_export_choose">Elegir carpeta</string>
     <string name="storage_export_copying">Copiando</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">Los nombres de dispositivos, las etiquetas y las reglas de acceso se revisan primero. Solo se añade lo aprobado.</string>
     <string name="storage_move_done">Se movieron %1$s a %2$s</string>
     <string name="storage_move_done_by">%1$s hace el traslado. Puedes cerrar esto.</string>
+    <string name="storage_move_done_here">Se movieron %1$s a este dispositivo</string>
     <string name="storage_move_freeing">Liberando %1$s en %2$s</string>
+    <string name="storage_move_freeing_here">Liberando %1$s en este dispositivo</string>
     <string name="storage_move_from_export">Una exportación</string>
+    <string name="storage_move_from_here">De este dispositivo a %1$s</string>
     <string name="storage_move_from_to">De %1$s a %2$s</string>
     <string name="storage_move_kept_until">Todo se queda donde está hasta comprobarse en el destino.</string>
     <string name="storage_move_listed_first">Primero se lista lo que se mueve. Si algo necesita revisión, se te pregunta antes de mover nada.</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">Tamaño</string>
     <string name="storage_move_stopped">El traslado se detuvo. No se perdió nada.</string>
     <string name="storage_move_title">Mover almacenamiento</string>
+    <string name="storage_move_to_here">De %1$s a este dispositivo</string>
     <string name="storage_move_where">Adónde</string>
     <string name="storage_move_which">Qué traslado</string>
     <string name="storage_on_cloud_vm_aws">En %1$s, tu VM en la cuenta de AWS %2$s</string>

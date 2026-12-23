@@ -3777,13 +3777,14 @@
     <string name="storage_clash_no_admin">لا يحق لهذا الجهاز نقله</string>
     <string name="storage_clash_singleton">لا تحتفظ شبكتك إلا بواحد من هذا</string>
     <string name="storage_clash_skip_means">يبقى على %1$s فقط حتى تنقله أو تحذفه هناك</string>
+    <string name="storage_clash_skip_means_here">يبقى على هذا الجهاز فقط حتى تنقله أو تحذفه هنا</string>
     <string name="storage_cloud_vm_memory_aws">يمكن لـ AWS قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
     <string name="storage_cloud_vm_memory_gcp">يمكن لـ Google Cloud قراءة ذاكرة ذلك الجهاز الافتراضي، كأي خادم مستأجر، بينما يبقى ما يخزّنه مختومًا.</string>
     <string name="storage_devices_own">يحتفظ كل جهاز من أجهزتك بتخزينه. اقرنها لتصل من أحدها إلى الآخر، أو أعدّ جهازًا يحفظ التخزين للجميع.</string>
     <string name="storage_enclave_cloud_aws">بياناتك موجودة على جهازك الافتراضي السري في حساب AWS %1$s. إنها مختومة: ترى Amazon أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_cloud_gcp">بياناتك موجودة على جهازك الافتراضي السري في مشروع Google Cloud %1$s. إنها مختومة: ترى Google أحجامها وتوقيتها، ولا ترى محتواها أبدًا.</string>
     <string name="storage_enclave_provider">بياناتك موجودة على جيب المُفهرِس لديك، على قرصه لدى %1$s. إنها مختومة: يرى %1$s أحجامها وتوقيتها، ولا يرى محتواها أبدًا.</string>
-    <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله</string>
+    <string name="storage_ends_on">ينتهي هذا التخزين في %1$s ما لم تنقله.</string>
     <string name="storage_export_about">نسخة مختومة من تخزين شبكتك كله في مجلد تختاره. تبقى مشفّرة، فلا تفتحها إلا مفاتيح شبكتك.</string>
     <string name="storage_export_choose">اختيار مجلد</string>
     <string name="storage_export_copying">جارٍ النسخ</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">تُراجع أولًا أسماء الأجهزة والوسوم وقواعد الوصول. لا يُضاف إلا ما يُوافَق عليه.</string>
     <string name="storage_move_done">نُقل %1$s إلى %2$s</string>
     <string name="storage_move_done_by">يتولى %1$s النقل. يمكنك إغلاق هذه الصفحة.</string>
+    <string name="storage_move_done_here">نُقل %1$s إلى هذا الجهاز</string>
     <string name="storage_move_freeing">تفريغ %1$s على %2$s</string>
+    <string name="storage_move_freeing_here">تفريغ %1$s على هذا الجهاز</string>
     <string name="storage_move_from_export">تصدير</string>
+    <string name="storage_move_from_here">من هذا الجهاز إلى %1$s</string>
     <string name="storage_move_from_to">من %1$s إلى %2$s</string>
     <string name="storage_move_kept_until">يبقى كل شيء في مكانه حتى يُتحقق منه في الوجهة.</string>
     <string name="storage_move_listed_first">يُدرج أولًا ما سيُنقل. إن احتاج شيء إلى نظرك، سُئلت قبل نقل أي شيء.</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">الحجم</string>
     <string name="storage_move_stopped">توقف النقل. لا شيء مفقود.</string>
     <string name="storage_move_title">نقل التخزين</string>
+    <string name="storage_move_to_here">من %1$s إلى هذا الجهاز</string>
     <string name="storage_move_where">إلى أين</string>
     <string name="storage_move_which">أيّ نقل</string>
     <string name="storage_on_cloud_vm_aws">على %1$s، جهازك الافتراضي في حساب AWS %2$s</string>

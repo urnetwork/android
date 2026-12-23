@@ -3777,13 +3777,14 @@
     <string name="storage_clash_no_admin">यह डिवाइस इसे नहीं ले जा सकता</string>
     <string name="storage_clash_singleton">आपका नेटवर्क इसका एक ही रखता है</string>
     <string name="storage_clash_skip_means">यह सिर्फ़ %1$s पर रहेगा, जब तक आप इसे वहाँ से न हटाएँ या मिटाएँ</string>
+    <string name="storage_clash_skip_means_here">यह सिर्फ़ इस डिवाइस पर रहेगा, जब तक आप इसे यहाँ से न हटाएँ या मिटाएँ</string>
     <string name="storage_cloud_vm_memory_aws">AWS उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud उस VM की मेमोरी पढ़ सकता है, किसी भी किराए के सर्वर की तरह, जबकि उसमें स्टोर किया गया डेटा सील रहता है।</string>
     <string name="storage_devices_own">आपका हर डिवाइस अपना स्टोरेज रखता है। एक से दूसरे तक पहुँचने के लिए इन्हें जोड़ें, या सबके लिए एक स्टोरेज रखने को स्टोर इंडेक्सर सेट करें।</string>
     <string name="storage_enclave_cloud_aws">आपका डेटा AWS खाते %1$s में आपकी गोपनीय VM पर है। यह सील है: Amazon इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_cloud_gcp">आपका डेटा Google Cloud प्रोजेक्ट %1$s में आपकी गोपनीय VM पर है। यह सील है: Google इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
     <string name="storage_enclave_provider">आपका डेटा आपके इंडेक्सर एन्क्लेव पर है, %1$s पर उसकी डिस्क में। यह सील है: %1$s इसका आकार और समय देखता है, अंदर क्या है कभी नहीं।</string>
-    <string name="storage_ends_on">यह स्टोरेज %1$s को खत्म होगा, जब तक आप इसे न ले जाएँ</string>
+    <string name="storage_ends_on">यह स्टोरेज %1$s को खत्म होगा, जब तक आप इसे न ले जाएँ।</string>
     <string name="storage_export_about">आपके चुने फ़ोल्डर में आपके नेटवर्क के पूरे स्टोरेज की सीलबंद प्रति। यह एन्क्रिप्टेड रहती है, इसलिए सिर्फ़ आपके नेटवर्क की कुंजियाँ इसे खोलती हैं।</string>
     <string name="storage_export_choose">फ़ोल्डर चुनें</string>
     <string name="storage_export_copying">कॉपी हो रहा है</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">डिवाइस के नाम, टैग और एक्सेस नियम पहले जाँचे जाते हैं। सिर्फ़ मंज़ूर की गई चीज़ें जुड़ती हैं।</string>
     <string name="storage_move_done">%1$s को %2$s पर ले जाया गया</string>
     <string name="storage_move_done_by">%1$s इसे ले जा रहा है। आप इसे बंद कर सकते हैं।</string>
+    <string name="storage_move_done_here">%1$s को इस डिवाइस पर ले जाया गया</string>
     <string name="storage_move_freeing">%2$s पर %1$s खाली हो रहा है</string>
+    <string name="storage_move_freeing_here">इस डिवाइस पर %1$s खाली हो रहा है</string>
     <string name="storage_move_from_export">एक एक्सपोर्ट</string>
+    <string name="storage_move_from_here">इस डिवाइस से %1$s</string>
     <string name="storage_move_from_to">%1$s से %2$s</string>
     <string name="storage_move_kept_until">गंतव्य पर जाँच होने तक सब कुछ अपनी जगह रहता है।</string>
     <string name="storage_move_listed_first">पहले सूची बनती है कि क्या जाएगा। अगर कुछ देखना ज़रूरी हो, तो कुछ भी ले जाने से पहले आपसे पूछा जाता है।</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">आकार</string>
     <string name="storage_move_stopped">ले जाना रुक गया। कुछ भी नहीं खोया।</string>
     <string name="storage_move_title">स्टोरेज ले जाएँ</string>
+    <string name="storage_move_to_here">%1$s से इस डिवाइस पर</string>
     <string name="storage_move_where">कहाँ</string>
     <string name="storage_move_which">कौन सा</string>
     <string name="storage_on_cloud_vm_aws">%1$s पर, AWS खाते %2$s में आपकी VM</string>

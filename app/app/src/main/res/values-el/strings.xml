@@ -3777,13 +3777,14 @@
     <string name="storage_clash_no_admin">Αυτή η συσκευή δεν μπορεί να το μετακινήσει</string>
     <string name="storage_clash_singleton">Το δίκτυό σας μπορεί να έχει μόνο ένα τέτοιο</string>
     <string name="storage_clash_skip_means">Μένει μόνο στο %1$s μέχρι να το μετακινήσετε ή να το διαγράψετε εκεί</string>
+    <string name="storage_clash_skip_means_here">Μένει μόνο σε αυτή τη συσκευή μέχρι να το μετακινήσετε ή να το διαγράψετε εδώ</string>
     <string name="storage_cloud_vm_memory_aws">Το AWS μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
     <string name="storage_cloud_vm_memory_gcp">Το Google Cloud μπορεί να διαβάσει τη μνήμη αυτού του VM, όπως κάθε μισθωμένου διακομιστή, ενώ όσα αποθηκεύει παραμένουν σφραγισμένα.</string>
     <string name="storage_devices_own">Κάθε συσκευή σας κρατά τον δικό της χώρο. Συζεύξτε τες για να φτάνετε τη μία από την άλλη ή ορίστε έναν κοινό χώρο για όλες.</string>
     <string name="storage_enclave_cloud_aws">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στον λογαριασμό AWS %1$s. Είναι σφραγισμένα: η Amazon βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_cloud_gcp">Τα δεδομένα σας βρίσκονται στο εμπιστευτικό VM σας στο έργο Google Cloud %1$s. Είναι σφραγισμένα: η Google βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
     <string name="storage_enclave_provider">Τα δεδομένα σας βρίσκονται στο enclave του ευρετηριαστή σας, στον δίσκο του στην %1$s. Είναι σφραγισμένα: η %1$s βλέπει μεγέθη και χρονισμό, ποτέ το περιεχόμενο.</string>
-    <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε</string>
+    <string name="storage_ends_on">Αυτός ο χώρος λήγει στις %1$s, εκτός αν τον μετακινήσετε.</string>
     <string name="storage_export_about">Ένα σφραγισμένο αντίγραφο όλου του χώρου του δικτύου σας σε φάκελο που επιλέγετε. Μένει κρυπτογραφημένο και ανοίγει μόνο με τα κλειδιά του δικτύου σας.</string>
     <string name="storage_export_choose">Επιλογή φακέλου</string>
     <string name="storage_export_copying">Αντιγραφή</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">Τα ονόματα συσκευών, οι ετικέτες και οι κανόνες πρόσβασης ελέγχονται πρώτα. Προστίθεται μόνο ό,τι εγκριθεί.</string>
     <string name="storage_move_done">Μετακινήθηκαν %1$s στο %2$s</string>
     <string name="storage_move_done_by">Τη μετακίνηση την κάνει το %1$s. Μπορείτε να το κλείσετε.</string>
+    <string name="storage_move_done_here">Μετακινήθηκαν %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_freeing">Αποδέσμευση %1$s στο %2$s</string>
+    <string name="storage_move_freeing_here">Αποδέσμευση %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_from_export">Μια εξαγωγή</string>
+    <string name="storage_move_from_here">Από αυτή τη συσκευή σε %1$s</string>
     <string name="storage_move_from_to">Από %1$s σε %2$s</string>
     <string name="storage_move_kept_until">Όλα μένουν εκεί που είναι μέχρι να ελεγχθούν στον προορισμό.</string>
     <string name="storage_move_listed_first">Πρώτα καταγράφεται τι θα μετακινηθεί. Αν κάτι χρειάζεται έλεγχο, ερωτάστε πριν μετακινηθεί οτιδήποτε.</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">Μέγεθος</string>
     <string name="storage_move_stopped">Η μετακίνηση σταμάτησε. Δεν χάθηκε τίποτα.</string>
     <string name="storage_move_title">Μετακίνηση χώρου</string>
+    <string name="storage_move_to_here">Από %1$s σε αυτή τη συσκευή</string>
     <string name="storage_move_where">Πού</string>
     <string name="storage_move_which">Ποια μετακίνηση</string>
     <string name="storage_on_cloud_vm_aws">Στο %1$s, το VM σας στον λογαριασμό AWS %2$s</string>

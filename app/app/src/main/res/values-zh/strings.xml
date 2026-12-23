@@ -3777,13 +3777,14 @@
     <string name="storage_clash_no_admin">此设备无权移动它</string>
     <string name="storage_clash_singleton">你的网络只能有一个</string>
     <string name="storage_clash_skip_means">在你移动或删除之前，仅留在 %1$s 上</string>
+    <string name="storage_clash_skip_means_here">在你移动或删除之前，仅留在这台设备上</string>
     <string name="storage_cloud_vm_memory_aws">与任何租用的服务器一样，AWS 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_cloud_vm_memory_gcp">与任何租用的服务器一样，Google Cloud 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_devices_own">你的每台设备各自保存数据。配对后可从一台访问另一台，或设置存储索引器让所有设备共用一份存储。</string>
     <string name="storage_enclave_cloud_aws">你的数据保存在你在 AWS 账户 %1$s 中的机密虚拟机上。它是密封的：Amazon 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_cloud_gcp">你的数据保存在你在 Google Cloud 项目 %1$s 中的机密虚拟机上。它是密封的：Google 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
-    <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止</string>
+    <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止。</string>
     <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。</string>
     <string name="storage_export_choose">选择文件夹</string>
     <string name="storage_export_copying">正在复制</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">设备名称、标签和访问规则会先经过审核。只添加获批的内容。</string>
     <string name="storage_move_done">已将 %1$s 移至 %2$s</string>
     <string name="storage_move_done_by">由 %1$s 执行移动。你可以关闭此页。</string>
+    <string name="storage_move_done_here">已将 %1$s 移至这台设备</string>
     <string name="storage_move_freeing">正在释放 %2$s 上的 %1$s</string>
+    <string name="storage_move_freeing_here">正在释放这台设备上的 %1$s</string>
     <string name="storage_move_from_export">一份导出</string>
+    <string name="storage_move_from_here">从这台设备到 %1$s</string>
     <string name="storage_move_from_to">从 %1$s 到 %2$s</string>
     <string name="storage_move_kept_until">在目标处核对之前，一切保持原位。</string>
     <string name="storage_move_listed_first">先列出要移动的内容。如有需要查看的，移动前会先问你。</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">大小</string>
     <string name="storage_move_stopped">移动已停止。没有任何丢失。</string>
     <string name="storage_move_title">移动存储</string>
+    <string name="storage_move_to_here">从 %1$s 到这台设备</string>
     <string name="storage_move_where">移至何处</string>
     <string name="storage_move_which">哪次移动</string>
     <string name="storage_on_cloud_vm_aws">在 %1$s 上，你在 AWS 账户 %2$s 中的虚拟机</string>

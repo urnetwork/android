@@ -3777,6 +3777,7 @@
     <string name="storage_clash_no_admin">อุปกรณ์นี้ไม่มีสิทธิ์ย้าย</string>
     <string name="storage_clash_singleton">เครือข่ายของคุณเก็บได้เพียงหนึ่งเดียว</string>
     <string name="storage_clash_skip_means">จะอยู่ที่ %1$s เท่านั้นจนกว่าคุณจะย้ายหรือลบที่นั่น</string>
+    <string name="storage_clash_skip_means_here">จะอยู่ที่อุปกรณ์นี้เท่านั้นจนกว่าคุณจะย้ายหรือลบที่นี่</string>
     <string name="storage_cloud_vm_memory_aws">AWS อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
     <string name="storage_devices_own">อุปกรณ์แต่ละเครื่องเก็บข้อมูลของตัวเอง จับคู่เพื่อเข้าถึงเครื่องหนึ่งจากอีกเครื่อง หรือตั้งค่าตัวจัดทำดัชนีเพื่อใช้ที่เก็บเดียวร่วมกัน</string>
@@ -3812,8 +3813,11 @@
     <string name="storage_merge_settings">ชื่ออุปกรณ์ แท็ก และกฎการเข้าถึงจะถูกตรวจสอบก่อน เพิ่มเฉพาะสิ่งที่อนุมัติ</string>
     <string name="storage_move_done">ย้าย %1$s ไปยัง %2$s แล้ว</string>
     <string name="storage_move_done_by">%1$s เป็นผู้ย้าย คุณปิดหน้านี้ได้</string>
+    <string name="storage_move_done_here">ย้าย %1$s ไปยังอุปกรณ์นี้แล้ว</string>
     <string name="storage_move_freeing">กำลังคืนพื้นที่ของ %1$s บน %2$s</string>
+    <string name="storage_move_freeing_here">กำลังคืนพื้นที่ของ %1$s บนอุปกรณ์นี้</string>
     <string name="storage_move_from_export">ไฟล์ที่ส่งออก</string>
+    <string name="storage_move_from_here">จากอุปกรณ์นี้ไปยัง %1$s</string>
     <string name="storage_move_from_to">จาก %1$s ไปยัง %2$s</string>
     <string name="storage_move_kept_until">ทุกอย่างจะอยู่ที่เดิมจนกว่าจะตรวจสอบที่ปลายทางแล้ว</string>
     <string name="storage_move_listed_first">จะแสดงรายการสิ่งที่จะย้ายก่อน หากมีสิ่งที่ต้องดู คุณจะถูกถามก่อนย้าย</string>
@@ -3829,6 +3833,7 @@
     <string name="storage_move_size">ขนาด</string>
     <string name="storage_move_stopped">การย้ายหยุดลง ไม่มีอะไรสูญหาย</string>
     <string name="storage_move_title">ย้ายที่เก็บข้อมูล</string>
+    <string name="storage_move_to_here">จาก %1$s ไปยังอุปกรณ์นี้</string>
     <string name="storage_move_where">ไปที่ไหน</string>
     <string name="storage_move_which">การย้ายใด</string>
     <string name="storage_on_cloud_vm_aws">บน %1$s VM ของคุณในบัญชี AWS %2$s</string>

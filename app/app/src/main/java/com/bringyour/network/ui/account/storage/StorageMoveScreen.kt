@@ -216,18 +216,25 @@ private fun moveFoot(ui: StorageMoveUi?, placeKey: String, choiceId: String, act
     }
 }
 
+/** The device in hand, which sentences name in words of their own (storage_move_*_here). */
+private val MovePlace.isHere: Boolean get() = name.isEmpty() && storeId == Sdk.SidecarStorageStoreIsland
+
 @Composable
 private fun placeName(place: MovePlace): String = when {
+    place.isHere -> stringResource(R.string.manage_devices_this_device)
     place.name.isNotEmpty() -> pageName(place.name)
     place.storeId == Sdk.SidecarStorageStoreHosted -> stringResource(R.string.storage_hosted)
-    place.storeId == Sdk.SidecarStorageStoreIsland -> stringResource(R.string.manage_devices_this_device)
     place.storeId == Sdk.SidecarStorageStoreExport -> stringResource(R.string.storage_move_from_export)
     else -> stringResource(R.string.storage_indexer)
 }
 
 @Composable
-private fun moveWords(from: MovePlace, to: MovePlace?): String =
-    if (to == null) placeName(from) else stringResource(R.string.storage_move_from_to, placeName(from), placeName(to))
+private fun moveWords(from: MovePlace, to: MovePlace?): String = when {
+    to == null -> placeName(from)
+    from.isHere -> stringResource(R.string.storage_move_from_here, placeName(to))
+    to.isHere -> stringResource(R.string.storage_move_to_here, placeName(from))
+    else -> stringResource(R.string.storage_move_from_to, placeName(from), placeName(to))
+}
 
 @Composable
 private fun MoveState(move: Move) {
@@ -245,6 +252,7 @@ private fun MoveState(move: Move) {
             activity = when {
                 move.waits -> stringResource(R.string.storage_export_waits, pageName(move.doneByName))
                 move.nowRepoName.isEmpty() -> null
+                move.nowFreeing && move.from.isHere -> stringResource(R.string.storage_move_freeing_here, pageName(move.nowRepoName))
                 move.nowFreeing -> stringResource(R.string.storage_move_freeing, pageName(move.nowRepoName), placeName(move.from))
                 else -> stringResource(R.string.storage_move_now, pageName(move.nowRepoName))
             },
@@ -255,11 +263,19 @@ private fun MoveState(move: Move) {
         Sdk.SidecarStorageMoveStepDone -> KitProgressLines(
             null,
             KitDot.Good,
-            stringResource(R.string.storage_move_done, storageSize(move.movedByteCount), move.to?.let { placeName(it) } ?: stringResource(R.string.storage_hosted)),
+            doneWords(storageSize(move.movedByteCount), move.to),
         )
         else -> KitGroup { KitFacts(moveFacts(move)) }
     }
 }
+
+@Composable
+private fun doneWords(moved: String, to: MovePlace?): String =
+    if (to?.isHere == true) {
+        stringResource(R.string.storage_move_done_here, moved)
+    } else {
+        stringResource(R.string.storage_move_done, moved, to?.let { placeName(it) } ?: stringResource(R.string.storage_hosted))
+    }
 
 @Composable
 private fun moveFacts(move: Move): List<KitFact> = buildList {
@@ -350,7 +366,8 @@ private fun choiceMeans(choiceId: String, clash: MoveClash, move: Move): String?
             else -> R.string.storage_merge_entries
         },
     )
-    Sdk.SidecarMigrationSkip -> stringResource(R.string.storage_clash_skip_means, placeName(move.from))
+    Sdk.SidecarMigrationSkip ->
+        if (move.from.isHere) stringResource(R.string.storage_clash_skip_means_here) else stringResource(R.string.storage_clash_skip_means, placeName(move.from))
     else -> null
 }
 
