@@ -233,7 +233,8 @@ internal class SdkBotThreadController(
             follow = snapshot.follow,
             window = list.toWindow(list.rows(previous?.window?.rows, rows::get, ::botThreadRow), KitNewest.Last, snapshot.version),
             texts = snapshot.texts.texts(previous?.texts, list.reset),
-            waiting = sdkValues(waiting.len(), waiting::get, ::botThreadRow),
+            // an approval's whole text crosses once, not again with each word that is written beside it
+            waiting = sdkValues(waiting.len(), waiting::get) { previous?.waiting.kept(it.key, it.version) ?: botThreadRow(it) },
             running = snapshot.running,
             closed = snapshot.closed,
             runNanoUsd = snapshot.runNanoUsd,
@@ -241,9 +242,21 @@ internal class SdkBotThreadController(
             followUp = snapshot.followUp.values(),
             waits = sdkValues(waits.len(), waits::get) { BotThreadWait(it.cause, it.on, it.holds, it.startedMillis) },
             olderUnavailable = snapshot.olderUnavailable,
-            output = snapshot.output?.let { BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone) },
+            output = snapshot.output?.let {
+                previous?.output.kept(it.key, it.offset, it.state, it.nextOffset, it.byteCount)
+                    ?: BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone)
+            },
         )
     }
+}
+
+/** The row as it is shown while nothing of it changed, else null. A [version] of 0 says nothing about that. */
+internal fun List<BotThreadRow>?.kept(key: String, version: Long): BotThreadRow? =
+    if (version == 0L) null else this?.firstOrNull { it.key == key && it.version == version }
+
+/** The part of an output as it is shown while its text is the same, else null: its place and its size say so without the text. */
+internal fun BotThreadOutput?.kept(key: String, offset: Long, state: String, nextOffset: Long, byteCount: Long): BotThreadOutput? = this?.takeIf {
+    it.state == "content" && state == "content" && it.key == key && it.offset == offset && it.nextOffset == nextOffset && it.byteCount == byteCount
 }
 
 internal fun StringList.values(): List<String> = List(len().toInt()) { get(it.toLong()) }
