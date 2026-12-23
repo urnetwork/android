@@ -129,7 +129,8 @@ private const val AT = 1_772_444_460_000L
 /**
  * Burner's screens (B1 to B26) drawn from invented mail, as its controllers
  * would give it: the home in each window size and theme, first run, mail that
- * is on another device, and one of each other screen.
+ * is on another device, and one of each other screen. The densest are drawn at
+ * the largest text and in Arabic too.
  */
 class BurnerScreenshotTest : ScreenshotTest() {
 
@@ -228,16 +229,40 @@ class BurnerScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun message() = window("burner-message-compact") { Letter() }
 
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun messageLargeFont() = window("burner-message-large-font-compact") { Letter() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun messageRightToLeft() = window("burner-message-rtl-compact") { Letter() }
+
     @Test @Config(qualifiers = WindowSizes.MEDIUM)
     fun messageMedium() = window("burner-message-medium") { Letter() }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun category() = window("burner-category-compact") {
+    fun category() = window("burner-category-compact") { Category() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun categoryLargeFont() = window("burner-category-large-font-compact") { Category() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun categoryRightToLeft() = window("burner-category-rtl-compact") { Category() }
+
+    @Composable
+    private fun Category() {
         CategoryFrame(category, SidecarHostState.Online, object : CategoryActions {}, onBack = {})
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun newPassword() = sheet("burner-new-password-compact") {
+    fun newPassword() = sheet("burner-new-password-compact") { NewPassword() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun newPasswordLargeFont() = sheet("burner-new-password-large-font-compact") { NewPassword() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun newPasswordRightToLeft() = sheet("burner-new-password-rtl-compact") { NewPassword() }
+
+    @Composable
+    private fun ColumnScope.NewPassword() {
         val rotation = PasswordRotation(
             "1", "Corner Shop", drawn = shown, hasPassword = true, drawNumber = 1, length = 24, canDraw = true, canRotate = true,
         )
@@ -291,7 +316,16 @@ class BurnerScreenshotTest : ScreenshotTest() {
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun compose() = window("burner-compose-compact") {
+    fun compose() = window("burner-compose-compact") { ManyRecipients() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun composeLargeFont() = window("burner-compose-large-font-compact") { ManyRecipients() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun composeRightToLeft() = window("burner-compose-rtl-compact") { ManyRecipients() }
+
+    @Composable
+    private fun ManyRecipients() {
         Compose(
             draft.copy(
                 to = ComposeRecipients(listOf(ComposeRecipient("lee@post.example", bad = false), ComposeRecipient("kim@post", bad = true))),
@@ -342,7 +376,16 @@ class BurnerScreenshotTest : ScreenshotTest() {
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun cleanup() = window("burner-cleanup-compact") {
+    fun cleanup() = window("burner-cleanup-compact") { Cleanup() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun cleanupLargeFont() = window("burner-cleanup-large-font-compact") { Cleanup() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun cleanupRightToLeft() = window("burner-cleanup-rtl-compact") { Cleanup() }
+
+    @Composable
+    private fun Cleanup() {
         CleanupFrame(
             CleanupUi(
                 read = shown,
