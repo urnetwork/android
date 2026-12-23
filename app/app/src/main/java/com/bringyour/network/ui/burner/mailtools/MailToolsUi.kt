@@ -1,0 +1,79 @@
+package com.bringyour.network.ui.burner.mailtools
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitMore
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.SidecarMailToolsSnapshot
+import com.bringyour.sdk.SidecarMailToolsViewController
+
+/** The mail tools (B18; sdk, sidecar_mail_tools_view_controller.go). */
+@Immutable
+internal data class MailToolsUi(
+    val read: PageRead,
+    val inboxes: List<ToolsInbox> = emptyList(),
+    val moreInboxes: KitMore = KitMore.End,
+    val canSearch: Boolean = false,
+    // an Sdk.SidecarMailTools*, for the inbox that was chosen
+    val target: String = "",
+    val address: String = "",
+    val name: String = "",
+    val groupRepoId: String = "",
+    val canClean: Boolean = false,
+    val cleanupRead: PageRead,
+    val cleanupCount: Int = 0,
+    val calendarRead: PageRead,
+    val calendars: List<LinkedCalendar> = emptyList(),
+)
+
+@Immutable
+internal data class ToolsInbox(
+    override val key: String,
+    val name: String,
+    val address: String,
+    val groupRepoId: String,
+) : KitRowValue
+
+@Immutable
+internal data class LinkedCalendar(
+    val repoId: String,
+    val label: String,
+    val calendar: String,
+    val host: String,
+    val writable: Boolean,
+    val isDefault: Boolean,
+)
+
+internal fun mailToolsController(controller: SidecarMailToolsViewController) =
+    object : KitController<SidecarMailToolsSnapshot, MailToolsUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarMailToolsSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarMailToolsSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarMailToolsSnapshot, previous: MailToolsUi?) = MailToolsUi(
+            read = snapshot.read.toPage(),
+            inboxes = snapshot.list.rows(previous?.inboxes, snapshot.inboxes::get) {
+                ToolsInbox(it.key, it.name, it.address, it.groupRepoId)
+            },
+            moreInboxes = kitMore(snapshot.list.hasOlder, snapshot.list.older),
+            canSearch = snapshot.canSearch,
+            target = snapshot.target,
+            address = snapshot.address,
+            name = snapshot.name,
+            groupRepoId = snapshot.groupRepoId,
+            canClean = snapshot.canClean,
+            cleanupRead = snapshot.cleanupRead.toPage(),
+            cleanupCount = snapshot.cleanupCount.toInt(),
+            calendarRead = snapshot.calendarRead.toPage(),
+            calendars = sdkValues(snapshot.calendars.len(), snapshot.calendars::get) {
+                LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.default)
+            },
+        )
+    }

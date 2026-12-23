@@ -1,144 +1,96 @@
 package com.bringyour.network.ui.burner
 
-import android.text.BidiFormatter
-import android.text.TextDirectionHeuristics
-import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.outlined.AllInbox
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.Inbox
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SmartToy
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
-import com.bringyour.network.ui.burner.actions.Announcement
-import com.bringyour.network.ui.burner.actions.Gear
-import com.bringyour.network.ui.burner.actions.RecordMenu
-import com.bringyour.network.ui.burner.actions.rememberRecordMenu
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.sidecar.SidecarStateWords
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.burner.compose.BurnerOutboxHomeRow
-import com.bringyour.network.ui.burner.compose.BurnerOutboxLine
-import com.bringyour.network.ui.components.ButtonStyle
-import com.bringyour.network.ui.components.SectionLoadError
-import com.bringyour.network.ui.components.SkeletonBar
-import com.bringyour.network.ui.components.SkeletonGroup
-import com.bringyour.network.ui.components.SkeletonLine
-import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.components.expandableRow
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.skeletonShimmer
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.OnHueFill
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.Pink
-import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.bot.balance.FirstSuggestion
+import com.bringyour.network.ui.burner.compose.OutboxUi
+import com.bringyour.network.ui.burner.compose.outboxState
+import com.bringyour.network.ui.burner.records.RecordsNeed
+import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitRowIcon
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSheetContent
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTier
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitTier
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TextPrimary
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import com.bringyour.network.ui.theme.URNetworkTheme
-import kotlinx.coroutines.delay
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
+import kotlinx.coroutines.launch
+
+/** What Burner's home asks for. */
+internal interface BurnerHomeActions {
+    val address: AddressActions get() = object : AddressActions {}
+    val inbox: AddressActions get() = object : AddressActions {}
+
+    fun refresh() = Unit
+    fun openNewInbox() = Unit
+    fun closeNewInbox() = Unit
+    fun setInboxSettings(displayName: String, inAllInboxes: Boolean) = Unit
+    fun saveInboxSettings() = Unit
+    fun setSendWhenApproved(on: Boolean) = Unit
+    fun search(query: String) = Unit
+    fun moreCategories() = Unit
+    fun setBurnedOpen(open: Boolean) = Unit
+    fun moreBurned() = Unit
+}
 
 /**
- * The Burner tab's first screen: B1, the person's inboxes, groups and
- * categories over the SDK's Mail Book() and Inbox(), with the mail indexer
- * setup status at the top, and B2, the same screen before they have an
- * address, which asks them to make one. Each row opens its screen
- * (BurnerNavGraph.kt).
- *
- * Whether Burner fills passwords is Android's own selection, which its row
- * offers to make and reads again at each return (BurnerFillPasswordsRow).
- * What the sdk does not offer yet is a row that says Coming soon, with no
- * control: mail another device receives and the sync status (AN-16).
+ * The Burner tab's first page (B1, B2, B9): the person's inboxes, groups and
+ * categories with their unread counts and live codes, and what they start
+ * with before they have an address.
  */
 @Composable
 internal fun BurnerHomeScreen(
@@ -148,1045 +100,623 @@ internal fun BurnerHomeScreen(
     viewModel: BurnerHomeViewModel = hiltViewModel(),
     // what is open beside the home in a wide window, null for nothing
     chosen: BurnerRoute? = null,
+    onPair: () -> Unit = {},
 ) {
-    // the sdk is read, and codes are held, only while the home shows
-    LifecycleStartEffect(viewModel) {
-        viewModel.setVisible(true)
-        onStopOrDispose { viewModel.setVisible(false) }
+    val page = viewModel.home
+    val host by viewModel.hostState.collectAsState()
+    val ui = page.shown()
+    LaunchedEffect(page.holder, profileName) { page.controller?.setProfileName(profileName) }
+    val actions = remember(viewModel) {
+        object : BurnerHomeActions {
+            override val address = object : AddressActions {
+                override fun edit(text: String) {
+                    page.controller?.editName(text)
+                }
+
+                override fun checkAgain() {
+                    page.controller?.checkNameAgain()
+                }
+
+                override fun create() {
+                    page.controller?.createAddress()
+                }
+            }
+
+            override val inbox = object : AddressActions {
+                override fun edit(text: String) {
+                    page.controller?.editNewInbox(text)
+                }
+
+                override fun checkAgain() {
+                    page.controller?.checkNewInboxAgain()
+                }
+
+                override fun create() {
+                    page.controller?.createInbox()
+                }
+            }
+
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun openNewInbox() {
+                page.controller?.openNewInbox()
+            }
+
+            override fun closeNewInbox() {
+                page.controller?.closeNewInbox()
+            }
+
+            override fun setInboxSettings(displayName: String, inAllInboxes: Boolean) {
+                page.controller?.setNewInboxSettings(displayName, inAllInboxes)
+            }
+
+            override fun saveInboxSettings() {
+                page.controller?.saveNewInboxSettings()
+            }
+
+            override fun setSendWhenApproved(on: Boolean) {
+                page.controller?.setSendWhenApproved(on)
+            }
+
+            override fun search(query: String) {
+                page.controller?.search(query)
+            }
+
+            override fun moreCategories() {
+                page.controller?.loadMoreCategories()
+            }
+
+            override fun setBurnedOpen(open: Boolean) {
+                page.controller?.setBurnedOpen(open)
+            }
+
+            override fun moreBurned() {
+                page.controller?.loadMoreBurned()
+            }
+        }
     }
-    LaunchedEffect(viewModel, profileName) { viewModel.setProfileName(profileName) }
-    BurnerHomeContent(
-        ui = viewModel.ui,
-        settings = viewModel.settings,
-        actions = viewModel.actions,
+    BurnerHomeFrame(
+        ui = ui,
+        host = host,
+        outbox = viewModel.outbox.shown(),
+        records = viewModel.records.shown(),
+        fill = rememberFillRow(),
+        actions = actions,
         open = open,
         chosen = chosen,
-        outbox = viewModel.outbox,
-        records = rememberRecordMenu(viewModel.ui.open) { open(BurnerRoute.Indexer) },
+        onPair = onPair,
     )
+    ui?.newInbox?.let { inbox ->
+        val inboxActions = actions.inbox
+        KitSheet(
+            title = stringResource(R.string.burner_new_inbox),
+            onDismiss = actions::closeNewInbox,
+            foot = { NewInboxFoot(inbox, inboxActions, actions) },
+        ) { NewInboxForm(inbox, ui.sendWhenApproved, inboxActions, actions) }
+    }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Burner's home, drawn from state alone. */
 @Composable
-internal fun BurnerHomeContent(
-    ui: BurnerHomeUi,
-    settings: BurnerHomeSettings,
+internal fun BurnerHomeFrame(
+    ui: BurnerHomeUi?,
+    host: SidecarHostState,
+    outbox: OutboxUi?,
+    records: RecordsNeed?,
+    fill: FillRow,
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute? = null,
-    // what the person wrote and is not done with, null for nothing
-    outbox: BurnerOutboxLine? = null,
-    records: RecordMenu? = null,
+    onPair: () -> Unit = {},
 ) {
-    val home = (ui.body as? BurnerBody.Home)?.home
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(id = R.string.tab_burner),
-                        style = TopBarTitleTextStyle,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                },
-                actions = {
-                    records?.Gear()
-                    if (home != null && home.canWrite) {
-                        IconButton(onClick = { open(BurnerRoute.Compose()) }) {
-                            Icon(
-                                Icons.Outlined.Edit,
-                                contentDescription = stringResource(id = R.string.burner_new_message),
-                            )
-                        }
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
-            )
+    val read = ui?.read ?: pageReadOf(host)
+    val words = homeWords(read, host, ui)
+    val titles = homeTitles()
+    val list = rememberLazyListState()
+    val scroll = rememberCoroutineScope()
+    val newMessage = stringResource(R.string.burner_new_message)
+    KitScreen(
+        title = stringResource(R.string.tab_burner),
+        onBack = null,
+        action = if (ui?.canWrite == true) KitAction(newMessage, Icons.Outlined.Edit) { open(BurnerRoute.Compose()) } else null,
+        overflow = if (records == null) {
+            emptyList()
+        } else {
+            listOf(KitAction(stringResource(R.string.burner_records_title)) { open(BurnerRoute.Records) })
         },
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
-                .tabletReadableColumn(),
-        ) {
-            records?.Announcement()
-            ui.banner?.let { BurnerBannerLine(banner = it, retry = actions::retry) }
-            when (val body = ui.body) {
-                is BurnerBody.Host -> BurnerHostLines(words = body.words)
-                BurnerBody.Loading, is BurnerBody.Home -> BurnerHomeList(
-                    home = home,
-                    indexerWhileLoading = ui.indexerWhileLoading,
-                    ready = ui.open,
-                    settings = settings,
-                    actions = actions,
-                    open = open,
-                    chosen = chosen,
-                    outbox = outbox,
-                )
-                BurnerBody.NotReady -> BurnerCentered {
-                    BurnerCenteredLine(stringResource(id = R.string.burner_not_ready))
-                    Spacer(modifier = Modifier.height(16.dp))
-                    TextButton(onClick = actions::retry) {
-                        Text(stringResource(id = R.string.try_again))
+    ) {
+        KitColumn(state = list) {
+            records(records, open)
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
+                when (ui?.body) {
+                    Sdk.SidecarBurnerHomeOff -> block("off") { MailOff(records) { open(BurnerRoute.Records) } }
+                    Sdk.SidecarBurnerHomeElsewhere -> block("elsewhere") { MailElsewhere(ui.receiver, onPair) { open(BurnerRoute.Indexer) } }
+                    Sdk.SidecarBurnerHomeMail -> mail(ui, titles, outbox, actions, open, chosen) {
+                        scroll.launch { list.animateScrollToItem(0) }
                     }
+                    // a body this build does not know is not drawn as an empty mailbox
+                    else -> block("unknown") { KitMessage(words.unavailable) }
                 }
-                is BurnerBody.Failed -> BurnerCentered {
-                    SectionLoadError(onRetry = actions::retry)
-                    BurnerSdkMessage(body.message)
-                }
-                is BurnerBody.MailOff -> BurnerMailOff(message = body.message)
             }
-        }
-    }
-
-    ui.newInbox?.let { form ->
-        BurnerNewInboxSheet(form = form, open = ui.open, actions = actions)
-    }
-}
-
-/** Why the home below is not current, in one line. */
-@Composable
-internal fun BurnerBannerLine(banner: BurnerBanner, retry: () -> Unit) {
-    val line = when (banner) {
-        is BurnerBanner.Host -> stringResource(id = banner.words.lineId)
-        is BurnerBanner.Stale -> stringResource(id = R.string.load_failed)
-    }
-    val message = when (banner) {
-        is BurnerBanner.Host -> banner.words.message
-        is BurnerBanner.Stale -> banner.message
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MainTintedBackgroundBase)
-            .padding(horizontal = 16.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f).padding(vertical = 4.dp)) {
-            Text(line, style = MaterialTheme.typography.bodySmall, color = Amber)
-            if (message.isNotEmpty()) {
-                Text(message, style = MaterialTheme.typography.bodySmall.merge(contentDirection), color = TextMuted)
-            }
-        }
-        // the host comes back by itself
-        if (banner is BurnerBanner.Stale) {
-            TextButton(onClick = retry) {
-                Text(stringResource(id = R.string.try_again))
+            if (ui?.body == Sdk.SidecarBurnerHomeMail) {
+                group("fill") { FillPasswordsRow(fill) }
             }
         }
     }
 }
 
-/** The host's words in place of the home. */
-@Composable
-internal fun BurnerHostLines(words: SidecarStateWords) {
-    BurnerCentered {
-        BurnerCenteredLine(stringResource(id = words.lineId))
-        BurnerSdkMessage(words.message)
-    }
-}
-
-/** The network has no mail: what the sdk said, and that the app cannot turn it on yet (AN-52). */
-@Composable
-internal fun BurnerMailOff(message: String) {
-    BurnerCentered {
-        Text(
-            stringResource(id = R.string.burner_mail_off),
-            style = MaterialTheme.typography.titleLarge,
-            color = TextPrimary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        BurnerCenteredLine(stringResource(id = R.string.burner_mail_off_line))
-        BurnerSdkMessage(message)
-    }
-}
-
-@Composable
-internal fun BurnerCenteredLine(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.bodyLarge,
-        color = TextMuted,
-        textAlign = TextAlign.Center,
-    )
-}
-
-/** The sdk's own message for a person, as it wrote it. */
-@Composable
-internal fun BurnerSdkMessage(message: String) {
-    if (message.isNotEmpty()) {
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            message,
-            style = MaterialTheme.typography.bodySmall.merge(contentDirection),
-            color = TextMuted,
-            textAlign = TextAlign.Center,
+/** A record that needs the person, before the mail it may lose. */
+private fun KitColumnScope.records(records: RecordsNeed?, open: (BurnerRoute) -> Unit) {
+    if (records == null || records.needCount == 0) return
+    block("records") {
+        KitAttention(
+            title = stringResource(R.string.burner_records_fix_count, count(records.needCount)),
+            actions = listOf(KitAction(stringResource(R.string.burner_records_fix)) { open(BurnerRoute.Records) }),
         )
     }
 }
 
-@Composable
-internal fun BurnerCentered(content: @Composable () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        content()
-    }
-}
+/** The names of the home's lists, and what each one's button says. */
+private class HomeTitles(
+    val inboxes: String,
+    val addInbox: String,
+    val groups: String,
+    val newGroup: String,
+    val categories: String,
+    val newCategory: String,
+)
 
-/** Placeholders below the indexer while the home waits for the book. */
 @Composable
-private fun BurnerHomeRowsLoading() {
-    SkeletonGroup {
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 44.dp, cornerRadius = 12.dp)
-        Spacer(modifier = Modifier.height(24.dp))
-        SkeletonBar(width = 72.dp, height = 12.dp)
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 180.dp, cornerRadius = 16.dp)
-        Spacer(modifier = Modifier.height(24.dp))
-        SkeletonBar(width = 96.dp, height = 12.dp)
-        Spacer(modifier = Modifier.height(12.dp))
-        SkeletonLine(height = 120.dp, cornerRadius = 16.dp)
-    }
-}
+private fun homeTitles() = HomeTitles(
+    inboxes = stringResource(R.string.burner_inboxes),
+    addInbox = stringResource(R.string.burner_add_inbox),
+    groups = stringResource(R.string.burner_groups),
+    newGroup = stringResource(R.string.burner_new_group),
+    categories = stringResource(R.string.burner_categories),
+    newCategory = stringResource(R.string.burner_new_category),
+)
 
-/** B1 and B2 keep the indexer row in the same scrollable slot as the book loads. */
-@Composable
-private fun BurnerHomeList(
-    home: BurnerHome?,
-    indexerWhileLoading: BurnerIndexerLine?,
-    // a controller is open: creates can run
-    ready: Boolean,
-    settings: BurnerHomeSettings,
+private fun KitColumnScope.mail(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    outbox: OutboxUi?,
     actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute?,
-    outbox: BurnerOutboxLine?,
+    toCreate: () -> Unit,
 ) {
-    val firstAddress = remember { BringIntoViewRequester() }
-    val scroll = rememberCoroutineScope()
-    val categories = home?.categories
-    val anyCode = categories is BurnerSection.Rows && categories.rows.any { it.codes.isNotEmpty() }
-    // the codes' countdown; it stands still while there is none
-    val codeClock = rememberClock(everyMillis = settings.codeTickMillis, runs = anyCode)
-    var burnedShown by rememberSaveable { mutableStateOf(false) }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
-    ) {
-        item(key = "indexer") {
-            BurnerIndexerCard(line = home?.indexer ?: indexerWhileLoading, open = open)
-        }
-        if (home == null) {
-            item(key = "home-loading") { BurnerHomeRowsLoading() }
-            return@LazyColumn
-        }
-        item(key = "suggestions") {
-            com.bringyour.network.ui.bot.balance.FirstSuggestion(burner = true, used = home.create == null) {
-                scroll.launch { firstAddress.bringIntoView() }
-            }
-        }
-        if (home.storageFull) {
-            item(key = "storage-full") {
-                BurnerNoteLine(stringResource(id = R.string.burner_storage_full), color = Amber)
-            }
-        }
-        // before the first address there is nothing to search
-        if (home.create == null) {
-            item(key = "search") {
-                BurnerSearchRow(
-                    hint = stringResource(id = R.string.burner_search_hint),
-                    onClick = { open(BurnerRoute.Search()) },
-                )
-            }
-        }
-
-        // a message that waits for the person comes before their mail
-        if (outbox != null) {
-            item(key = "outbox") {
-                BurnerOutboxHomeRow(
-                    line = outbox,
-                    chosen = chosen == BurnerRoute.Outbox,
-                    onClick = { open(BurnerRoute.Outbox) },
-                )
-            }
-        }
-
-        item(key = "inboxes-title") {
-            BurnerSectionTitle(
-                titleId = R.string.burner_inboxes,
-                actionId = R.string.burner_add_inbox.takeIf { home.canAddInbox },
-                onAction = actions::openNewInbox,
-            )
-        }
-        section(home.inboxes, "inboxes", retry = actions::retry, keyOf = { "inbox:${it.kind}:${it.address}" }) { row ->
-            BurnerInboxRowItem(row = row, open = open, chosen = chosen)
-        }
-        home.create?.let { form ->
-            item(key = "create") {
-                Spacer(modifier = Modifier.height(if (home.inboxes is BurnerSection.Rows && home.inboxes.rows.isEmpty()) 0.dp else 10.dp))
-                Column(Modifier.bringIntoViewRequester(firstAddress)) {
-                    BurnerCreateCard(form = form, adminStays = home.showsAdmin, open = ready, actions = actions)
+    ui.receiver?.let { receiver -> block("receiver") { ReceiverLine(receiver) } }
+    ui.create?.let { form -> block("create") { CreateAddress(form, ui.sendWhenApproved, actions) } }
+    if (ui.storageFull) {
+        block("storage-full") { KitMessage(stringResource(R.string.burner_storage_full), inCard = true) }
+    }
+    block("top") {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+            KitGroup {
+                // before the first address there is nothing to search
+                if (ui.create == null) {
+                    KitRow(
+                        title = stringResource(R.string.burner_search_hint),
+                        leading = { KitRowIcon(Icons.Outlined.Search) },
+                        onClick = { open(BurnerRoute.Search()) },
+                    )
                 }
-            }
-        }
-
-        // before the first address there is nobody to share one with yet
-        val noGroups = home.groups is BurnerSection.Rows && home.groups.rows.isEmpty()
-        if (home.create == null || !noGroups) {
-            item(key = "groups-title") {
-                BurnerSectionTitle(
-                    titleId = R.string.burner_groups,
-                    actionId = R.string.burner_new_group.takeIf { home.create == null },
-                    onAction = { open(BurnerRoute.NewGroup) },
-                )
-            }
-            if (noGroups) {
-                item(key = "groups-empty") {
-                    BurnerNoteLine(stringResource(id = R.string.burner_groups_empty), color = TextMuted)
+                // a message that waits for the person comes before their mail
+                if (outbox != null && 0 < outbox.count) {
+                    KitRow(
+                        title = stringResource(R.string.burner_outbox),
+                        supporting = outboxState(outbox.state),
+                        end = KitEnd.Go(count(outbox.count)),
+                        selected = chosen == BurnerRoute.Outbox,
+                        onClick = { open(BurnerRoute.Outbox) },
+                    )
                 }
+                IndexerRow(ui, open)
             }
-            section(home.groups, "groups", retry = actions::retry, keyOf = { "group:${it.address}" }) { row ->
-                BurnerGroupRowItem(row = row, open = open, chosen = chosen)
-            }
-        }
-
-        val noCategories = home.categories is BurnerSection.Rows && home.categories.rows.isEmpty()
-        item(key = "categories-title") {
-            BurnerSectionTitle(
-                titleId = R.string.burner_categories,
-                // the empty card has the button
-                actionId = R.string.burner_new_category.takeIf { !noCategories },
-                onAction = { open(BurnerRoute.NewCategory) },
-            )
-        }
-        home.logins?.let { logins ->
-            item(key = "logins") {
-                BurnerNoteLine(stringResource(id = logins.lineId), color = Amber, message = logins.message)
-            }
-        }
-        if (noCategories) {
-            item(key = "categories-empty") {
-                BurnerCategoriesEmpty(onNew = { open(BurnerRoute.NewCategory) })
-            }
-        }
-        section(home.categories, "categories", retry = actions::retry, keyOf = { "category:${it.label}" }) { row ->
-            BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open, chosen = chosen)
-        }
-        if (home.burned.isNotEmpty()) {
-            item(key = "burned-title") {
-                BurnerBurnedToggle(
-                    count = home.burned.size,
-                    shown = burnedShown,
-                    onToggle = { burnedShown = !burnedShown },
-                )
-            }
-            if (burnedShown) {
-                section(
-                    BurnerSection.Rows(home.burned),
-                    "burned",
-                    retry = actions::retry,
-                    keyOf = { "burned:${it.label}" },
-                ) { row ->
-                    BurnerCategoryRowItem(row = row, settings = settings, clock = codeClock, open = open, chosen = chosen)
-                }
-            }
-        }
-
-        item(key = "fill") {
-            // whether Android fills with Burner: Android's selection, read again at each return
-            Spacer(modifier = Modifier.height(20.dp))
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MainTintedBackgroundBase),
-            ) {
-                BurnerFillPasswordsRow()
-            }
-        }
-
-        item(key = "coming") {
-            // coming: what the sdk does not offer yet, with nothing to press
-            Spacer(modifier = Modifier.height(20.dp))
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MainTintedBackgroundBase),
-            ) {
-                BurnerComingRow(titleId = R.string.burner_other_devices)
-                HorizontalDivider()
-                BurnerComingRow(titleId = R.string.burner_sync_status)
-            }
+            FirstSuggestion(burner = true, used = ui.create == null, toCreate)
         }
     }
+    if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount) == KitTier.Large) {
+        block("filter") { HomeFilter(ui.query, actions::search) }
+    }
+    inboxes(ui, titles, actions, open, chosen)
+    groups(ui, titles, actions, open, chosen)
+    categories(ui, titles, actions, open, chosen)
 }
 
-/** A list's rows as one card, or the line that says it could not be read. */
-private fun <T> LazyListScope.section(
-    section: BurnerSection<T>,
-    name: String,
-    retry: () -> Unit,
-    keyOf: (T) -> String,
-    row: @Composable (T) -> Unit,
-) {
-    when (section) {
-        is BurnerSection.Failed -> item(key = "$name-failed") {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MainTintedBackgroundBase)
-                    .padding(horizontal = 14.dp, vertical = 8.dp),
-            ) {
-                SectionLoadError(onRetry = retry)
-                if (section.message.isNotEmpty()) {
-                    Text(section.message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-                    Spacer(modifier = Modifier.height(8.dp))
-                }
-            }
-        }
-        is BurnerSection.Rows -> {
-            // a list with one key twice ends the screen
-            val rows = section.rows.distinctBy(keyOf)
-            itemsIndexed(rows, key = { _, value -> keyOf(value) }, contentType = { _, _ -> name }) { index, value ->
-                val top = if (index == 0) 16.dp else 0.dp
-                val bottom = if (index == rows.lastIndex) 16.dp else 0.dp
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-                        .background(MainTintedBackgroundBase),
-                ) {
-                    if (0 < index) {
-                        HorizontalDivider(modifier = Modifier.padding(start = 62.dp))
-                    }
-                    row(value)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun BurnerSectionTitle(
-    @StringRes titleId: Int,
-    // null for a section with nothing to add
-    @StringRes actionId: Int?,
-    onAction: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .padding(top = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(id = titleId),
-            style = MaterialTheme.typography.labelLarge,
-            color = TextMuted,
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 4.dp)
-                .semantics { heading() },
-        )
-        if (actionId != null) {
-            TextButton(onClick = onAction) {
-                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.size(4.dp))
-                Text(stringResource(id = actionId))
-            }
-        }
-    }
-}
-
-/** A line between the sections, in the sdk's words too where it has some. */
-@Composable
-internal fun BurnerNoteLine(text: String, color: Color, message: String = "") {
-    Column(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)) {
-        Text(text, style = MaterialTheme.typography.bodySmall, color = color)
-        if (message.isNotEmpty()) {
-            Text(message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        }
-    }
-}
-
-private val BurnerIndexerShape = RoundedCornerShape(14.dp)
-
-/** Whether the network has a mail indexer set up. */
-@Composable
-private fun BurnerIndexerCard(
-    line: BurnerIndexerLine?,
-    open: (BurnerRoute) -> Unit,
-) {
-    val standing = stringResource(R.string.burner_indexer_standing)
-    val absent = stringResource(R.string.burner_indexer_not_set_up)
-    val unknown = stringResource(R.string.burner_indexer_unknown)
-    val setUp = stringResource(R.string.burner_indexer_set_up)
-    val ask = stringResource(R.string.burner_indexer_ask)
-
-    Box(Modifier.fillMaxWidth()) {
-        // Reserve the tallest actual row at this width and font scale.
-        Box(Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}) {
-            BurnerIndexerBox(title = standing, color = TextMuted)
-            BurnerIndexerBox(title = absent, color = Amber, action = setUp)
-            BurnerIndexerBox(title = absent, color = Amber, detail = ask)
-            BurnerIndexerBox(title = unknown, color = TextMuted)
-        }
-
-        if (line == null || line == BurnerIndexerLine.Loading) {
-            val semantics = if (line == BurnerIndexerLine.Loading) {
-                val label = stringResource(R.string.burner_indexer)
-                Modifier.clearAndSetSemantics {
-                    contentDescription = label
-                    progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-                }
-            } else {
-                Modifier
-            }
-            Box(
-                Modifier
-                    .matchParentSize()
-                    .clip(BurnerIndexerShape)
-                    .background(MainBorderBase)
-                    .skeletonShimmer()
-                    .then(semantics),
-            )
-        } else {
-            val title = when (line) {
-                BurnerIndexerLine.Standing -> standing
-                is BurnerIndexerLine.Absent -> absent
-                BurnerIndexerLine.Unknown, BurnerIndexerLine.Loading -> unknown
-            }
-            val offer = (line as? BurnerIndexerLine.Absent)?.ask
-            BurnerIndexerBox(
-                title = title,
-                color = if (line is BurnerIndexerLine.Absent) Amber else TextMuted,
-                modifier = Modifier
-                    .matchParentSize()
-                    .focusRing(shape = BurnerIndexerShape)
-                    .clip(BurnerIndexerShape)
-                    .clickable(role = Role.Button) { open(BurnerRoute.Indexer) },
-                action = setUp.takeIf { offer == BurnerIndexerAsk.SET_UP },
-                detail = ask.takeIf { offer == BurnerIndexerAsk.ASK_AN_ADMIN },
-            )
-        }
-    }
-}
-
-@Composable
-private fun BurnerIndexerBox(
-    title: String,
-    color: Color,
-    modifier: Modifier = Modifier,
-    action: String? = null,
-    detail: String? = null,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(color.copy(alpha = 0.08f), BurnerIndexerShape)
-            .border(1.dp, color.copy(alpha = 0.24f), BurnerIndexerShape)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(modifier = Modifier.size(8.dp).clip(RoundedCornerShape(50)).background(color))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
-            if (detail != null) {
-                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            }
-            if (action != null) {
-                Text(
-                    action,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = color,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-        }
-        Icon(
-            Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = null,
-            tint = TextFaint,
-            modifier = Modifier.size(20.dp),
-        )
-    }
-}
-
-/** Opens search (B5). Nothing is typed here. */
-@Composable
-internal fun BurnerSearchRow(hint: String, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .padding(top = 12.dp)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MainTintedBackgroundBase)
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = TextMuted, modifier = Modifier.size(20.dp))
-        Text(
-            hint,
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextMuted,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
-private fun BurnerInboxRowItem(row: BurnerInboxRow, open: (BurnerRoute) -> Unit, chosen: BurnerRoute?) {
-    val route = if (row.kind == BurnerInboxKind.ALL) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address)
-    val icon = when (row.kind) {
-        BurnerInboxKind.ALL -> Icons.Outlined.AllInbox
-        BurnerInboxKind.MAIN -> Icons.Outlined.MailOutline
-        BurnerInboxKind.INBOX -> Icons.Outlined.Inbox
-        BurnerInboxKind.AGENT -> Icons.Outlined.SmartToy
-        BurnerInboxKind.ADMIN -> Icons.Outlined.Shield
-    }
-    val lineId = when {
-        !row.receives -> R.string.burner_not_receiving
-        else -> when (row.kind) {
-            BurnerInboxKind.ALL -> R.string.burner_all_inboxes_line
-            BurnerInboxKind.MAIN -> R.string.burner_inbox_main
-            BurnerInboxKind.INBOX -> null
-            BurnerInboxKind.AGENT -> R.string.burner_inbox_agent
-            BurnerInboxKind.ADMIN -> R.string.burner_inbox_admin
-        }
-    }
-    BurnerRow(
-        icon = icon,
-        onClick = { open(route) },
-        count = row.unread,
-        selected = chosen == route,
-    ) {
-        if (row.kind == BurnerInboxKind.ALL) {
-            Text(stringResource(id = R.string.burner_all_inboxes), style = MaterialTheme.typography.bodyLarge)
-        } else {
-            BurnerAddressText(row.address)
-        }
-        lineId?.let {
-            Text(
-                if (it == R.string.burner_inbox_admin) {
-                    stringResource(id = it, leftToRight("postmaster@"), leftToRight("abuse@"))
-                } else {
-                    stringResource(id = it)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = if (row.receives) TextMuted else Amber,
-            )
-        }
-    }
-}
-
-@Composable
-private fun BurnerGroupRowItem(row: BurnerGroupRow, open: (BurnerRoute) -> Unit, chosen: BurnerRoute?) {
-    BurnerRow(
-        icon = Icons.Outlined.Group,
-        onClick = { open(BurnerRoute.Group(row.address)) },
-        count = row.unread,
-        selected = chosen == BurnerRoute.Group(row.address),
-    ) {
-        BurnerAddressText(row.address)
-        Text(
-            if (row.receives) burnerPeopleText(row) else stringResource(id = R.string.burner_not_receiving),
-            style = MaterialTheme.typography.bodySmall,
-            color = if (row.receives) TextMuted else Amber,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/** A group's people: "you, dana, 2 others". */
-@Composable
-private fun burnerPeopleText(row: BurnerGroupRow): String {
-    val parts = mutableListOf<String>()
-    if (row.you) {
-        parts.add(stringResource(id = R.string.burner_group_you))
-    }
-    parts.addAll(row.names)
-    if (parts.isEmpty()) {
-        return if (row.others == 0) {
-            stringResource(id = R.string.burner_group_nobody)
-        } else {
-            pluralStringResource(id = R.plurals.burner_group_people, count = row.others, row.others)
-        }
-    }
-    if (0 < row.others) {
-        parts.add(pluralStringResource(id = R.plurals.burner_group_others, count = row.others, row.others))
-    }
-    return parts.joinToString(", ")
-}
-
-@Composable
-private fun BurnerCategoryRowItem(
-    row: BurnerCategoryRow,
-    settings: BurnerHomeSettings,
-    clock: State<Long>,
+private fun KitColumnScope.inboxes(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    actions: BurnerHomeActions,
     open: (BurnerRoute) -> Unit,
     chosen: BurnerRoute?,
 ) {
-    BurnerRow(
-        icon = Icons.Outlined.Key,
-        onClick = { open(BurnerRoute.Category(row.label)) },
-        // a category with nothing unread says so by having no count
-        count = row.unread?.takeIf { it.some },
-        alignment = Alignment.Top,
-        selected = chosen == BurnerRoute.Category(row.label),
-    ) {
-        if (row.sites.isEmpty()) {
-            BurnerAddressText(row.label)
-        } else {
-            Text(
-                row.sites.joinToString(", ") + if (0 < row.moreSites) ", +${row.moreSites}" else "",
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        if (row.address.isNotEmpty() && row.address != row.label) {
-            Text(
-                row.address,
-                style = MaterialTheme.typography.bodySmall.merge(
-                    TextStyle(fontFamily = FontFamily.Monospace, textDirection = TextDirection.Ltr),
+    // before the first address the field above is where one is made
+    if (ui.inboxes.isEmpty() && ui.inboxesErrorId.isEmpty()) return
+    title(titles.inboxes, action = if (ui.canAddInbox) KitAction(titles.addInbox, onClick = actions::openNewInbox) else null)
+    unreadable("inboxes", ui.inboxesErrorId, actions)
+    rows(ui.inboxes, key = { "inbox:" + it.key }) { row ->
+        val route = if (row.kind == Sdk.SidecarMailInboxAll) BurnerRoute.AllInboxes else BurnerRoute.Inbox(row.address)
+        KitRow(
+            title = inboxTitle(row),
+            supporting = inboxLine(row),
+            end = KitEnd.Go(row.unread?.let { unreadText(it) }),
+            selected = chosen == route,
+            modifier = unreadSpoken(row.unread),
+            onClick = { open(route) },
+        )
+    }
+}
+
+private fun KitColumnScope.groups(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    actions: BurnerHomeActions,
+    open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
+) {
+    val none = ui.groupCount == 0 && ui.groupsErrorId.isEmpty()
+    // before the first address there is nobody to share one with yet
+    if (none && ui.create != null || ui.groups.isEmpty() && ui.query.isNotEmpty()) return
+    title(titles.groups, action = if (ui.create == null) KitAction(titles.newGroup) { open(BurnerRoute.NewGroup) } else null)
+    unreadable("groups", ui.groupsErrorId, actions)
+    if (none) block("groups-none") { KitMessage(stringResource(R.string.burner_groups_empty), inCard = true) }
+    rows(ui.groups, key = { "group:" + it.key }) { row ->
+        val route = BurnerRoute.Group(row.address)
+        KitRow(
+            title = inboxTitle(row),
+            supporting = if (row.receives) groupPeople(row) else stringResource(R.string.burner_not_receiving),
+            supportingLines = 1,
+            end = KitEnd.Go(row.unread?.let { unreadText(it) }),
+            selected = chosen == route,
+            modifier = unreadSpoken(row.unread),
+            onClick = { open(route) },
+        )
+    }
+}
+
+private fun KitColumnScope.categories(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    actions: BurnerHomeActions,
+    open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
+) {
+    if (ui.categories.isEmpty() && ui.burned.isEmpty() && ui.query.isNotEmpty()) return
+    title(titles.categories, action = KitAction(titles.newCategory) { open(BurnerRoute.NewCategory) })
+    unreadable("categories", ui.categoriesErrorId, actions)
+    if (ui.loginsErrorId.isNotEmpty()) {
+        block("logins") {
+            KitMessage(
+                stringResource(
+                    if (ui.loginsErrorId == Sdk.SidecarMailErrorNotConsented) R.string.burner_logins_not_consented else R.string.burner_logins_failed,
                 ),
-                color = TextMuted,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                inCard = true,
             )
         }
-        BurnerChipRow(row = row, settings = settings, clock = clock)
+    }
+    if (ui.categoryCount == 0 && ui.categoriesErrorId.isEmpty()) {
+        block("categories-none") { KitMessage(stringResource(R.string.burner_categories_empty), inCard = true) }
+    }
+    categoryRows(ui.categories, ui.codes, open, chosen)
+    more(ui.moreCategories, "", key = "more-categories", onMore = actions::moreCategories)
+    if (0 < ui.burnedCount) {
+        group("burned") {
+            KitRow(
+                title = pluralStringResource(R.plurals.burner_burned, ui.burnedCount, ui.burnedCount),
+                end = KitEnd.Act(
+                    KitAction(stringResource(if (ui.burnedOpen) R.string.bittensor_key_hide else R.string.burner_category_show)) { actions.setBurnedOpen(!ui.burnedOpen) },
+                ),
+            )
+        }
+        categoryRows(ui.burned, emptyList(), open, chosen)
+        more(ui.moreBurned, "", key = "more-burned", onMore = actions::moreBurned)
     }
 }
 
-/** What a category holds and the codes live now; no room for one with nothing to say. */
-@Composable
-private fun BurnerChipRow(row: BurnerCategoryRow, settings: BurnerHomeSettings, clock: State<Long>) {
-    if (!row.paused && row.siteCount < 2 && !row.hasPassword && !row.hasCode && !row.hasNotes && row.codes.isEmpty()) {
-        return
+/** One thing in the list of categories: a category, or a live code right under its own. */
+private sealed interface CategoryItem {
+    data class Of(val row: CategoryRow) : CategoryItem
+
+    // its place among its category's codes, since a key is no place for a code
+    class Code(val code: LiveCode, val index: Int) : CategoryItem
+}
+
+private fun KitColumnScope.categoryRows(
+    rows: List<CategoryRow>,
+    codes: List<LiveCode>,
+    open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
+) {
+    val live = codes.groupBy { it.category }
+    val items = rows.flatMap { row ->
+        listOf(CategoryItem.Of(row)) + live[row.key].orEmpty().mapIndexed { index, code -> CategoryItem.Code(code, index) }
     }
-    FlowRow(
-        modifier = Modifier.padding(top = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        if (row.paused) {
-            BurnerChip(text = stringResource(id = R.string.burner_paused), color = Amber)
-        }
-        if (1 < row.siteCount) {
-            BurnerChip(text = pluralStringResource(id = R.plurals.burner_sites, count = row.siteCount, row.siteCount))
-        }
-        if (row.hasPassword) {
-            BurnerChip(text = stringResource(id = R.string.password_label))
-        }
-        // the live code says it
-        if (row.hasCode && row.codes.isEmpty()) {
-            BurnerChip(text = stringResource(id = R.string.burner_code))
-        }
-        if (row.hasNotes) {
-            BurnerChip(text = stringResource(id = R.string.burner_notes))
-        }
-        row.codes.forEach { chip ->
-            BurnerCodeChipItem(chip = chip, settings = settings, clock = clock)
+    rows(
+        items,
+        key = {
+            when (it) {
+                is CategoryItem.Of -> "category:" + it.row.key
+                is CategoryItem.Code -> "code:" + it.index + ":" + it.code.category
+            }
+        },
+    ) { item ->
+        when (item) {
+            is CategoryItem.Of -> CategoryRowItem(item.row, open, chosen)
+            is CategoryItem.Code -> LiveCodeRow(item.code)
         }
     }
 }
 
 @Composable
-private fun BurnerChip(text: String, color: Color = TextOnBackground) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = color,
-        maxLines = 1,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(color.copy(alpha = 0.10f))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+private fun CategoryRowItem(row: CategoryRow, open: (BurnerRoute) -> Unit, chosen: BurnerRoute?) {
+    val route = BurnerRoute.Category(row.key)
+    val sites = row.sites.joinToString(", ") + if (0 < row.moreSites) ", +" + count(row.moreSites) else ""
+    KitRow(
+        title = sites.ifEmpty { pageAddress(row.key) },
+        supporting = kitFacts(
+            if (row.paused) stringResource(R.string.burner_paused) else null,
+            pageAddress(row.address).takeIf { row.address != row.key || sites.isNotEmpty() },
+            categoryHolds(row),
+        ),
+        end = KitEnd.Go(row.unread?.takeIf { 0 < it.count || it.more }?.let { unreadText(it) }),
+        selected = chosen == route,
+        modifier = unreadSpoken(row.unread),
+        onClick = { open(route) },
+    )
+}
+
+/** What a category's logins hold, never a value: "Password, Code, Notes". */
+@Composable
+private fun categoryHolds(row: CategoryRow): String? = listOfNotNull(
+    if (row.hasPassword) stringResource(R.string.password_label) else null,
+    if (row.hasPasskey) stringResource(R.string.burner_category_passkey) else null,
+    if (row.hasCode) stringResource(R.string.burner_code) else null,
+    if (row.hasNotes) stringResource(R.string.burner_notes) else null,
+).joinToString(", ").ifEmpty { null }
+
+/** A live code: whole, whose it is, and its copy. */
+@Composable
+private fun LiveCodeRow(code: LiveCode) {
+    val copy = rememberKitCopy()
+    val label = stringResource(R.string.burner_code)
+    KitRow(
+        title = pageAddress(code.text),
+        titleStyle = KitType.code,
+        supporting = code.site.ifEmpty { null },
+        end = KitEnd.Act(KitAction(stringResource(R.string.burner_copy_code)) { copy(label, code.code, true) }),
+    )
+}
+
+/** A list that could not be read says so in its own place, and the others stay. */
+private fun KitColumnScope.unreadable(key: String, errorId: String, actions: BurnerHomeActions) {
+    if (errorId.isEmpty()) return
+    block("$key-failed") {
+        KitMessage(
+            stringResource(R.string.load_failed),
+            action = KitAction(stringResource(R.string.retry), onClick = actions::refresh),
+            inCard = true,
+        )
+    }
+}
+
+/**
+ * Whether an indexer receives the mail. Where none stands, mail waits for
+ * nobody, so the row says what to do; one whose state is not known offers
+ * nothing but its page.
+ */
+@Composable
+private fun IndexerRow(ui: BurnerHomeUi, open: (BurnerRoute) -> Unit) {
+    val title = when (ui.indexer) {
+        Sdk.SidecarMailIndexerStanding -> R.string.burner_indexer_standing
+        Sdk.SidecarMailIndexerNone -> R.string.burner_indexer_not_set_up
+        Sdk.SidecarMailIndexerLoading -> R.string.burner_indexer
+        else -> R.string.burner_indexer_unknown
+    }
+    val none = ui.indexer == Sdk.SidecarMailIndexerNone
+    KitRow(
+        title = stringResource(title),
+        supporting = if (none && ui.indexerAsk == Sdk.SidecarBurnerAskAdmin) stringResource(R.string.burner_indexer_ask) else null,
+        end = when {
+            ui.indexer == Sdk.SidecarMailIndexerLoading -> KitEnd.Busy(stringResource(R.string.loading))
+            none && ui.indexerAsk == Sdk.SidecarBurnerAskSetUp -> KitEnd.Go(stringResource(R.string.burner_indexer_set_up))
+            else -> KitEnd.Go()
+        },
+        onClick = { open(BurnerRoute.Indexer) },
+    )
+}
+
+/** B2: the person's first address. */
+@Composable
+private fun CreateAddress(form: AddressForm, sendWhenApproved: Boolean?, actions: BurnerHomeActions) {
+    KitGroup {
+        Column(Modifier.padding(KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            Text(
+                stringResource(R.string.burner_create_title),
+                style = KitType.body,
+                color = TextPrimary,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(stringResource(R.string.burner_create_line), style = KitType.detail, color = TextMuted)
+            AddressField(form, actions.address)
+            AddressCreateButton(form, R.string.burner_create_button, actions.address)
+        }
+        if (sendWhenApproved != null) SendWhenApprovedRow(sendWhenApproved, actions::setSendWhenApproved)
+    }
+}
+
+/** B9: another address, what it is called, and whether All inboxes takes its mail. */
+@Composable
+private fun NewInboxForm(inbox: NewInbox, sendWhenApproved: Boolean?, address: AddressActions, actions: BurnerHomeActions) {
+    var name by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(inbox.displayName)) }
+    val made = inbox.settings != Sdk.SidecarNewInboxSettingsNone
+    Column(Modifier.imePadding(), verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+        if (!made) AddressField(inbox.form, address)
+        URTextInput(
+            value = name,
+            onValueChange = { next ->
+                name = next
+                actions.setInboxSettings(next.text, inbox.inAllInboxes)
+            },
+            label = stringResource(R.string.burner_inbox_name),
+            enabled = !inbox.form.creating,
+        )
+        KitGroup {
+            KitRow(
+                title = stringResource(R.string.burner_inbox_in_all),
+                end = KitEnd.Switch(inbox.inAllInboxes) { actions.setInboxSettings(name.text, it) },
+                enabled = !inbox.form.creating,
+            )
+            if (!made && sendWhenApproved != null) SendWhenApprovedRow(sendWhenApproved, actions::setSendWhenApproved)
+        }
+        if (inbox.settings == Sdk.SidecarNewInboxSettingsFailed) {
+            KitMessage(stringResource(R.string.burner_inbox_settings_failed), inCard = true)
+        }
+    }
+}
+
+@Composable
+private fun NewInboxFoot(inbox: NewInbox, address: AddressActions, actions: BurnerHomeActions) {
+    if (inbox.settings == Sdk.SidecarNewInboxSettingsNone) {
+        AddressCreateButton(inbox.form, R.string.burner_create_inbox, address)
+    } else {
+        // the inbox stands: only its settings are sent again
+        KitButton(
+            KitAction(stringResource(R.string.retry), onClick = actions::saveInboxSettings),
+            KitWeight.Primary,
+            fill = true,
+            busy = inbox.settings == Sdk.SidecarNewInboxSettingsSaving,
+        )
+    }
+}
+
+/** A new inbox's sheet without its window, for a screenshot. */
+@Composable
+internal fun ColumnScope.NewInboxContent(inbox: NewInbox, sendWhenApproved: Boolean? = null) {
+    val actions = object : BurnerHomeActions {}
+    KitSheetContent(
+        stringResource(R.string.burner_new_inbox),
+        foot = { NewInboxFoot(inbox, actions.inbox, actions) },
+    ) { NewInboxForm(inbox, sendWhenApproved, actions.inbox, actions) }
+}
+
+/** The mail is off for the network: what that means, and the way to turn it on. */
+@Composable
+private fun MailOff(records: RecordsNeed?, onRecords: () -> Unit) {
+    KitMessage(
+        stringResource(R.string.burner_mail_off),
+        action = if (records?.canTurnOn == true) {
+            KitAction(stringResource(R.string.burner_records_enable), onClick = onRecords)
+        } else {
+            null
+        },
     )
 }
 
 /**
- * One live code, with how much of its time is left. A tap copies it, marked
- * sensitive. Past its end it is not drawn, whatever the next read says.
+ * The mail is on another device that this one can't read yet: its name, and
+ * the two ways on. Never Create your address, since the person may have one.
  */
 @Composable
-private fun BurnerCodeChipItem(chip: BurnerCodeChip, settings: BurnerHomeSettings, clock: State<Long>) {
-    val now by clock
-    if (0 < chip.endMillis && chip.endMillis <= now) {
-        return
+internal fun MailElsewhere(receiver: MailReceiver?, onPair: () -> Unit, onStore: () -> Unit) {
+    KitAttention(
+        title = stringResource(R.string.burner_provider_elsewhere, receiverName(receiver)),
+        body = stringResource(R.string.burner_provider_pair_or_store),
+        actions = listOfNotNull(
+            if (receiver?.canPair == true) KitAction(stringResource(R.string.burner_provider_pair), onClick = onPair) else null,
+            if (receiver?.canStoreIndexer == true) KitAction(stringResource(R.string.burner_provider_store), onClick = onStore) else null,
+        ),
+    )
+}
+
+/** Whose device the mail shown is on: "Live from sam-laptop", or that it is away and since when. */
+@Composable
+internal fun ReceiverLine(receiver: MailReceiver) {
+    val name = receiverName(receiver)
+    val away = if (receiver.offlineSinceMillis == 0L) {
+        null
+    } else {
+        stringResource(R.string.widget_updated_ago, pageTime(receiver.offlineSinceMillis))
     }
-    BurnerCopyChip(
-        text = chip.text,
-        code = chip.code,
-        shownMillis = settings.copiedShownMillis,
-        site = chip.site,
-        lead = {
-            if (chip.startMillis in 1 until chip.endMillis) {
-                CircularProgressIndicator(
-                    progress = {
-                        ((chip.endMillis - now).toFloat() / (chip.endMillis - chip.startMillis)).coerceIn(0f, 1f)
-                    },
-                    modifier = Modifier.size(13.dp),
-                    color = BlueMedium,
-                    trackColor = FaintMark,
-                    strokeWidth = 2.dp,
-                )
-            } else {
-                BurnerCodeClock()
-            }
+    KitNote(
+        if (receiver.online) {
+            stringResource(R.string.burner_live_from, name)
+        } else {
+            kitFacts(stringResource(R.string.burner_search_device_offline, name), away).orEmpty()
         },
     )
 }
 
-/** No category yet: what one is, and the way to make the first. */
 @Composable
-private fun BurnerCategoriesEmpty(onNew: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MainTintedBackgroundBase)
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(Icons.Outlined.Key, contentDescription = null, tint = Pink, modifier = Modifier.size(32.dp))
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            stringResource(id = R.string.burner_categories_empty),
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextMuted,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-        // the screen's one primary button is Create address
-        URButton(onClick = onNew, style = ButtonStyle.OUTLINE) { style ->
-            Text(stringResource(id = R.string.burner_new_category), style = style)
-        }
-    }
-}
+private fun receiverName(receiver: MailReceiver?): String =
+    receiver?.name.orEmpty().ifEmpty { stringResource(R.string.burner_provider_other_device) }
 
-/** The burned categories, folded away until asked for. */
 @Composable
-private fun BurnerBurnedToggle(count: Int, shown: Boolean, onToggle: () -> Unit) {
-    TextButton(
-        onClick = onToggle,
-        modifier = Modifier
-            .padding(top = 4.dp)
-            .expandableRow(expanded = shown, onToggle = onToggle),
-    ) {
-        Text(
-            pluralStringResource(id = R.plurals.burner_burned, count = count, count),
-            color = TextMuted,
-        )
-        Icon(
-            if (shown) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
-            contentDescription = null,
-            tint = TextFaint,
-            modifier = Modifier.size(20.dp),
-        )
-    }
-}
-
-/** [text] kept left to right inside a line of any direction, as an address reads. */
-@Composable
-internal fun leftToRight(text: String): String =
-    BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
-        .unicodeWrap(text, TextDirectionHeuristics.LTR)
-
-/** An address as a row's first line: left to right in every language. */
-@Composable
-internal fun BurnerAddressText(address: String) {
-    Text(
-        address,
-        style = MaterialTheme.typography.bodyLarge.merge(TextStyle(textDirection = TextDirection.Ltr)),
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+private fun HomeFilter(query: String, onSearch: (String) -> Unit) {
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
+    KitSearch(
+        value = field,
+        onChange = { next ->
+            field = next
+            onSearch(next.text)
+        },
+        label = stringResource(R.string.burner_filter_home),
     )
 }
 
-/** One row of a list: its icon, its lines and its unread count. */
 @Composable
-private fun BurnerRow(
-    icon: ImageVector,
-    onClick: () -> Unit,
-    count: BurnerCount?,
-    alignment: Alignment.Vertical = Alignment.CenterVertically,
-    // its screen is open beside the list, in a wide window
-    selected: Boolean = false,
-    lines: @Composable () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (selected) Modifier.background(Pink.copy(alpha = 0.12f)).semantics { this.selected = true } else Modifier)
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = alignment,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(11.dp))
-                .background(MainBorderBase),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = TextMuted, modifier = Modifier.size(20.dp))
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            lines()
-        }
-        count?.let { BurnerCountPill(it) }
-    }
-}
-
-@Composable
-internal fun BurnerCountPill(count: BurnerCount) {
-    val description = pluralStringResource(id = R.plurals.burner_unread, count = count.number, count.number)
-    Text(
-        burnerCountText(count, LocalConfiguration.current.locales[0]),
-        style = MaterialTheme.typography.labelMedium,
-        color = if (count.some) OnHueFill else TextMuted,
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (count.some) Pink else TextFaint.copy(alpha = 0.4f))
-            .defaultMinSize(minWidth = 24.dp)
-            .padding(horizontal = 7.dp, vertical = 3.dp)
-            .semantics { contentDescription = description },
-    )
-}
-
-/** The time now, told again every [everyMillis] while [runs]. */
-@Composable
-internal fun rememberClock(everyMillis: Long, runs: Boolean): State<Long> =
-    produceState(initialValue = System.currentTimeMillis(), everyMillis, runs) {
-        value = System.currentTimeMillis()
-        while (runs) {
-            delay(everyMillis)
-            value = System.currentTimeMillis()
-        }
-    }
-
-private fun previewInbox(kind: BurnerInboxKind, address: String, unread: Int) = BurnerInboxRow(
-    kind = kind,
-    address = address,
-    unread = burnerCount(unread, complete = true, BurnerHomeSettings.default()),
-    receives = true,
-)
-
-// synthetic, as the sdk's own tests have it
-private val previewHome = BurnerHome(
-    indexer = BurnerIndexerLine.Standing,
-    storageFull = false,
-    inboxes = BurnerSection.Rows(
-        listOf(
-            previewInbox(BurnerInboxKind.ALL, "", 8),
-            previewInbox(BurnerInboxKind.MAIN, "sam@net.example", 5),
-            previewInbox(BurnerInboxKind.ADMIN, "admin@net.example", 0),
-        ),
-    ),
-    create = null,
-    canAddInbox = true,
-    groups = BurnerSection.Rows(
-        listOf(
-            BurnerGroupRow(
-                address = "family@net.example", you = true, names = listOf("dana"), others = 2,
-                unread = burnerCount(2, complete = true, BurnerHomeSettings.default()), receives = true,
-            ),
-        ),
-    ),
-    categories = BurnerSection.Rows(
-        listOf(
-            BurnerCategoryRow(
-                label = "otter-4821", sites = listOf("shop.example"), moreSites = 0,
-                address = "shop@otter-4821.net.example", siteCount = 1, hasPassword = true, hasCode = true,
-                hasNotes = true, paused = false,
-                codes = listOf(BurnerCodeChip(text = "418 207", code = "418207", site = "", startMillis = 0, endMillis = 0)),
-                unread = burnerCount(2, complete = true, BurnerHomeSettings.default()),
-            ),
-        ),
-    ),
-    burned = listOf(),
-    logins = null,
+private fun homeWords(read: PageRead, host: SidecarHostState, ui: BurnerHomeUi?): KitReadWords = pageWords(
+    read = read,
+    host = host,
+    empty = stringResource(R.string.burner_not_ready),
+    failed = stringResource(R.string.burner_unavailable),
+    unavailable = if (ui == null) null else stringResource(R.string.burner_unavailable),
 )
 
 @Composable
-private fun BurnerHomePreviewOf(ui: BurnerHomeUi) {
-    URNetworkTheme {
-        BurnerHomeContent(
-            ui = ui,
-            settings = BurnerHomeSettings.default(),
-            actions = PreviewBurnerHomeActions,
-            open = {},
-        )
+private fun inboxTitle(row: InboxRow): String = when {
+    row.kind == Sdk.SidecarMailInboxAll -> stringResource(R.string.burner_all_inboxes)
+    row.name.isNotEmpty() && row.name != row.address -> row.name
+    else -> pageAddress(row.address)
+}
+
+@Composable
+private fun inboxLine(row: InboxRow): String? = kitFacts(
+    pageAddress(row.address).takeIf { row.name.isNotEmpty() && row.name != row.address },
+    when {
+        !row.receives -> stringResource(R.string.burner_not_receiving)
+        row.kind == Sdk.SidecarMailInboxMain -> stringResource(R.string.burner_inbox_main)
+        row.kind == Sdk.SidecarMailInboxAgent -> stringResource(R.string.burner_inbox_agent)
+        row.kind == Sdk.SidecarMailInboxAdmin ->
+            stringResource(R.string.burner_inbox_admin, pageAddress("postmaster@"), pageAddress("abuse@"))
+        else -> null
+    },
+)
+
+/** A group's people: "you, dana, 2 others". */
+@Composable
+internal fun groupPeople(row: InboxRow): String {
+    val named = listOfNotNull(if (row.you) stringResource(R.string.burner_group_you) else null) + row.people
+    return when {
+        named.isEmpty() && row.others == 0 -> stringResource(R.string.burner_group_nobody)
+        named.isEmpty() -> pluralStringResource(R.plurals.burner_group_people, row.others, row.others)
+        row.others == 0 -> named.joinToString(", ")
+        else -> (named + pluralStringResource(R.plurals.burner_group_others, row.others, row.others)).joinToString(", ")
     }
 }
 
-@Preview
+/** "8", or "999+" where there are more than were counted. */
 @Composable
-private fun BurnerHomePreview() {
-    BurnerHomePreviewOf(BurnerHomeUi(open = true, body = BurnerBody.Home(previewHome)))
+internal fun unreadText(unread: MailCount): String = count(unread.count) + if (unread.more) "+" else ""
+
+@Composable
+internal fun unreadSpoken(unread: MailCount?): Modifier {
+    if (unread == null) return Modifier
+    val spoken = pluralStringResource(R.plurals.burner_unread, unread.count, unread.count)
+    return Modifier.semantics { stateDescription = spoken }
 }
 
-@Preview
 @Composable
-private fun BurnerFirstRunPreview() {
-    BurnerHomePreviewOf(
-        BurnerHomeUi(
-            open = true,
-            body = BurnerBody.Home(
-                previewHome.copy(
-                    indexer = BurnerIndexerLine.Absent(BurnerIndexerAsk.SET_UP),
-                    inboxes = BurnerSection.Rows(listOf(previewInbox(BurnerInboxKind.ADMIN, "admin@net.example", 1))),
-                    create = BurnerAddressForm(text = "sam", suffix = "@net.example", check = BurnerCheck.Available),
-                    canAddInbox = false,
-                    groups = BurnerSection.Rows(listOf()),
-                    categories = BurnerSection.Rows(listOf()),
-                ),
-            ),
-        ),
-    )
-}
-
-@Preview
-@Composable
-private fun BurnerMailOffPreview() {
-    BurnerHomePreviewOf(BurnerHomeUi(open = true, body = BurnerBody.MailOff("mail: the network has no mailcfg")))
-}
-
-@Preview
-@Composable
-private fun BurnerHostPreview() {
-    BurnerHomePreviewOf(BurnerHomeUi(body = BurnerBody.Host(sidecarStateWords(SidecarHostState.Starting))))
-}
-
-@Preview
-@Composable
-private fun BurnerLoadingPreview() {
-    BurnerHomePreviewOf(BurnerHomeUi(body = BurnerBody.Loading))
-}
+internal fun count(count: Int): String = remember(count) { NumberFormat.getIntegerInstance().format(count) }

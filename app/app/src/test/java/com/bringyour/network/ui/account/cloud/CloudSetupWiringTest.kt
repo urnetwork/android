@@ -26,11 +26,8 @@ class CloudSetupWiringTest {
     @Test
     fun theIndexerSetupOpensTheWizardForAnIndexer() {
         val graph = File(ui, "burner/BurnerNavGraph.kt").readText()
-        val route = between(graph, "burnerScreen<BurnerRoute.Indexer> { entry ->", "\n    }\n")
-        assertTrue(route.contains("navController.navigate(Route.CloudSetup(CloudEntry.INDEXER.name))"))
-        val status = File(ui, "burner/tools/BurnerIndexerStatusScreen.kt").readText()
-        val setup = between(status, "if (current == BurnerIndexerStatus.Setup) {", "\n    }\n")
-        assertTrue(setup.contains("CloudSetupEntry(onOpen = onOwnCloud)"))
+        val route = between(graph, "burnerScreen<BurnerRoute.Indexer> {", "\n    }\n")
+        assertTrue(route.contains("Route.CloudSetup((if (store) CloudEntry.STORE else CloudEntry.INDEXER).name)"))
     }
 
     @Test

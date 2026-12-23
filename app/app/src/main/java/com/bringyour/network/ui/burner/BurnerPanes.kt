@@ -31,6 +31,8 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.burner.mail.MailListScreen
+import com.bringyour.network.ui.burner.mail.MailPlace
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -93,7 +95,6 @@ internal class BurnerPanes(
     val chosen: BurnerRoute?,
     // the message that is open, "" for none
     val message: String,
-    val toolsOnTop: Boolean = false,
 )
 
 private val noPanes = BurnerPanes(count = 1, start = listOf(), home = null, list = null, chosen = null, message = "")
@@ -112,7 +113,7 @@ internal fun rememberBurnerPanes(navController: NavController): BurnerPanes {
                 entry.destination !is NavGraph && entry.destination.hierarchy.any { it.hasRoute<Route.BurnerContainer>() }
             }
             val homeIndex = screens.indexOfFirst { it.destination.hasRoute<Route.BurnerHome>() }
-            val listIndex = screens.indexOfLast { it.burnerPlace() != null }
+            val listIndex = screens.indexOfLast { it.mailPlace() != null }
             val count = burnerPaneCount(window, BurnerPaneSettings.default())
             BurnerPanes(
                 count = count,
@@ -122,23 +123,23 @@ internal fun rememberBurnerPanes(navController: NavController): BurnerPanes {
                 chosen = if (homeIndex < 0) null else screens.getOrNull(homeIndex + 1)?.burnerRoute(),
                 message = screens.lastOrNull { it.destination.hasRoute<BurnerRoute.Message>() }
                     ?.toRoute<BurnerRoute.Message>()?.id.orEmpty(),
-                toolsOnTop = screens.lastOrNull()?.destination?.let {
-                    it.hasRoute<BurnerRoute.MailTools>() || it.hasRoute<BurnerRoute.MailToolsCalendars>()
-                } == true,
             )
         }
     }
 }
 
 /** The list of mail a place in the back stack shows, null for any other screen. */
-internal fun NavBackStackEntry.burnerPlace(): BurnerMailPlace? = when {
-    destination.hasRoute<BurnerRoute.AllInboxes>() -> BurnerMailPlace.AllInboxes
-    destination.hasRoute<BurnerRoute.Inbox>() ->
-        toRoute<BurnerRoute.Inbox>().let { BurnerMailPlace.Inbox(it.address, it.fromGroup, it.groupRepoId) }
-    destination.hasRoute<BurnerRoute.CategoryInbox>() ->
-        BurnerMailPlace.Category(toRoute<BurnerRoute.CategoryInbox>().label)
+internal fun NavBackStackEntry.mailPlace(): MailPlace? = when {
+    destination.hasRoute<BurnerRoute.AllInboxes>() -> MailPlace.AllInboxes
+    destination.hasRoute<BurnerRoute.Inbox>() -> toRoute<BurnerRoute.Inbox>().let { MailPlace.Inbox(it.address, it.groupRepoId) }
+    destination.hasRoute<BurnerRoute.CategoryInbox>() -> MailPlace.Category(toRoute<BurnerRoute.CategoryInbox>().label)
     else -> null
 }
+
+/** The list was opened from its group or its category, which Back returns to. */
+private val NavBackStackEntry.hasParent: Boolean
+    get() = destination.hasRoute<BurnerRoute.CategoryInbox>() ||
+        destination.hasRoute<BurnerRoute.Inbox>() && toRoute<BurnerRoute.Inbox>().fromGroup
 
 // what a row of the home opened, null for a screen no row does
 private fun NavBackStackEntry.burnerRoute(): BurnerRoute? = when {
@@ -146,10 +147,8 @@ private fun NavBackStackEntry.burnerRoute(): BurnerRoute? = when {
     destination.hasRoute<BurnerRoute.Inbox>() ->
         toRoute<BurnerRoute.Inbox>().let { if (it.fromGroup) BurnerRoute.Group(it.address) else it }
     destination.hasRoute<BurnerRoute.Group>() -> toRoute<BurnerRoute.Group>()
-    destination.hasRoute<BurnerRoute.GroupPeople>() -> BurnerRoute.Group(toRoute<BurnerRoute.GroupPeople>().address)
-    destination.hasRoute<BurnerRoute.Category>() -> toRoute<BurnerRoute.Category>()
+    destination.hasRoute<BurnerRoute.Category>() -> BurnerRoute.Category(toRoute<BurnerRoute.Category>().label)
     destination.hasRoute<BurnerRoute.CategoryInbox>() -> BurnerRoute.Category(toRoute<BurnerRoute.CategoryInbox>().label)
-    destination.hasRoute<BurnerRoute.CategoryLogin>() -> BurnerRoute.Category(toRoute<BurnerRoute.CategoryLogin>().label)
     destination.hasRoute<BurnerRoute.Outbox>() -> BurnerRoute.Outbox
     else -> null
 }
@@ -199,27 +198,15 @@ internal fun RowScope.BurnerStartPanes(
                         open = { route -> navController.openFromBurnerHome(route) },
                         viewModel = rememberEntryViewModel(entry),
                         chosen = panes.chosen,
+                        onPair = rememberPair(),
                     )
-                    BurnerPane.LIST -> {
-                        val place = entry.burnerPlace() ?: BurnerMailPlace.AllInboxes
-                        val viewModel = rememberEntryViewModel<BurnerMailListViewModel>(entry)
-                        BurnerMailListScreen(
-                            place = place,
-                            viewModel = viewModel,
-                            chosen = panes.message,
-                            onBack = if (BurnerPane.HOME in panes.start && place !is BurnerMailPlace.Category &&
-                                (place as? BurnerMailPlace.Inbox)?.fromGroup != true
-                            ) {
-                                null
-                            } else {
-                                { navController.closeBurnerList(place) }
-                            },
-                            open = { route -> navController.openFromBurnerList(route) },
-                            mailToolsAction = if (panes.toolsOnTop) null else {
-                                { offered -> navController.mailToolsAction(entry, viewModel, offered) }
-                            },
-                        )
-                    }
+                    BurnerPane.LIST -> MailListScreen(
+                        place = entry.mailPlace() ?: MailPlace.AllInboxes,
+                        viewModel = rememberEntryViewModel(entry),
+                        chosen = panes.message,
+                        onBack = if (BurnerPane.HOME in panes.start && !entry.hasParent) null else ({ navController.closeBurnerList() }),
+                        open = { route -> navController.openFromBurnerList(route) },
+                    )
                 }
             }
             VerticalDivider(
@@ -255,12 +242,13 @@ internal fun NavController.openFromBurnerList(route: BurnerRoute) {
     }
 }
 
-/** The list's parent, whether the list is a pane or a destination of its own. */
-internal fun NavController.closeBurnerList(place: BurnerMailPlace) {
+/** Back from the list of mail that shows, whether it is a pane or a destination of its own, to its group, its category or the home. */
+internal fun NavController.closeBurnerList() {
+    val list = currentBackStack.value.lastOrNull { it.mailPlace() != null }
     when {
-        place is BurnerMailPlace.Category -> popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
-        place is BurnerMailPlace.Inbox && place.fromGroup -> popBackStack<BurnerRoute.Inbox>(inclusive = true)
-        else -> popBackStack(Route.BurnerHome, inclusive = false)
+        list == null || !list.hasParent -> popBackStack(Route.BurnerHome, inclusive = false)
+        list.destination.hasRoute<BurnerRoute.CategoryInbox>() -> popBackStack<BurnerRoute.CategoryInbox>(inclusive = true)
+        else -> popBackStack<BurnerRoute.Inbox>(inclusive = true)
     }
 }
 
@@ -278,6 +266,33 @@ internal fun BurnerPanePlaceholder() {
             contentDescription = null,
             tint = TextFaint,
             modifier = Modifier.size(48.dp),
+        )
+    }
+}
+
+/**
+ * How Burner splits a wide window. Its defaults are
+ * [default]'s alone; the widths two panes keep are the app's own
+ * (AdaptiveLayout.kt).
+ */
+data class BurnerPaneSettings(
+    // the narrowest window that shows all three: 1,040 dp, the rail beside a
+    // home and a list of 300 dp each and a message of 360 dp
+    val threePaneMinWidthDp: Float,
+    // the home's width in three panes
+    val homeWidthDp: Float,
+    // the list's share of what the home leaves, and its bounds
+    val listFraction: Float,
+    val listMinWidthDp: Float,
+    val listMaxWidthDp: Float,
+) {
+    companion object {
+        fun default() = BurnerPaneSettings(
+            threePaneMinWidthDp = 1_040f,
+            homeWidthDp = 300f,
+            listFraction = 0.4f,
+            listMinWidthDp = 300f,
+            listMaxWidthDp = 400f,
         )
     }
 }

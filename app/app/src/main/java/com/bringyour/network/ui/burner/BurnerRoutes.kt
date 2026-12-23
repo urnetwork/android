@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.burner
 
-import androidx.annotation.StringRes
-import com.bringyour.network.R
 import kotlinx.serialization.Serializable
 
 /**
@@ -33,17 +31,13 @@ sealed interface BurnerRoute {
     @Serializable
     data class Search(val address: String = "", val category: String = "", val groupRepoId: String = "") : BurnerRoute
 
-    // B6, a category by its label
+    // B6, a category by its label, with the form of a new login over it (B8)
     @Serializable
-    data class Category(val label: String) : BurnerRoute
+    data class Category(val label: String, val addSite: Boolean = false) : BurnerRoute
 
     // B14, every message under one burner's label
     @Serializable
     data class CategoryInbox(val label: String) : BurnerRoute
-
-    // B6 and B8, edit a login or add one when there is no entry id
-    @Serializable
-    data class CategoryLogin(val label: String, val entryId: String = "") : BurnerRoute
 
     // B8's new category, inside the app
     @Serializable
@@ -57,16 +51,29 @@ sealed interface BurnerRoute {
     @Serializable
     data class Group(val address: String) : BurnerRoute
 
-    // B17, people to add to the current group
+    // B18, of one inbox by its address, or the inboxes to choose from with ""
     @Serializable
-    data class GroupPeople(val address: String) : BurnerRoute
+    data class MailTools(val address: String = "", val groupRepoId: String = "") : BurnerRoute
 
-    // B18. Only a live inbox entry can resolve the in-memory launch.
+    // B23 and B24, the senders of the inboxes, or of Spam
     @Serializable
-    data class MailTools(val inboxEntry: String, val launch: String?) : BurnerRoute
+    data class Cleanup(val spam: Boolean = false) : BurnerRoute
 
+    // B26, who sent a message, by its id
     @Serializable
-    data object MailToolsCalendars : BurnerRoute
+    data class BlockSender(val messageId: String) : BurnerRoute
+
+    // B25
+    @Serializable
+    data object Blocked : BurnerRoute
+
+    // one decision of B25 by its key, changed to choice
+    @Serializable
+    data class ChangeSender(val key: String, val choice: String) : BurnerRoute
+
+    // B21 and B22
+    @Serializable
+    data object Records : BurnerRoute
 
     // B10 and B11
     @Serializable
@@ -91,23 +98,4 @@ sealed interface BurnerRoute {
     // one of those, by its id in the Outbox
     @Serializable
     data class Kept(val id: String) : BurnerRoute
-}
-
-/** A Burner screen that is not built yet: its name and one line on what it will do. */
-internal data class BurnerComing(
-    @StringRes val titleId: Int,
-    @StringRes val lineId: Int,
-)
-
-/**
- * What each screen will be, until its track builds it and its line here goes
- * (.stack/plan/ANDROID-UI.md section 6, L7 to L10). Null for one that is built.
- */
-internal fun burnerComing(route: BurnerRoute): BurnerComing? = when (route) {
-    BurnerRoute.AllInboxes, is BurnerRoute.Inbox, is BurnerRoute.Message, is BurnerRoute.Search -> null
-    is BurnerRoute.Compose, is BurnerRoute.Reply, is BurnerRoute.Forward, BurnerRoute.Outbox, is BurnerRoute.Kept -> null
-    is BurnerRoute.Category, is BurnerRoute.CategoryInbox, is BurnerRoute.CategoryLogin, BurnerRoute.NewCategory -> null
-    BurnerRoute.NewGroup, is BurnerRoute.Group, is BurnerRoute.GroupPeople -> null
-    is BurnerRoute.MailTools, BurnerRoute.MailToolsCalendars -> null
-    BurnerRoute.Indexer -> BurnerComing(R.string.burner_indexer, R.string.burner_coming_indexer_line)
 }

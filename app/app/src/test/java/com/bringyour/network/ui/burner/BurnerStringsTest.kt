@@ -133,12 +133,7 @@ class BurnerStringsTest {
         // an @ in a right to left line would lead the name it ends
         val sources = moduleDirectory("src/main/java/com/bringyour/network/ui/burner").walkTopDown()
             .filter { it.extension == "kt" }.joinToString("\n") { it.readText() }
-        for (given in listOf(
-            "stringResource(id = it, leftToRight(\"postmaster@\"), leftToRight(\"abuse@\"))",
-            "stringResource(id = R.string.burner_create_admin_line, leftToRight(\"admin@\"))",
-        )) {
-            assertTrue(given, sources.contains(given))
-        }
+        assertTrue(sources.contains("stringResource(R.string.burner_inbox_admin, pageAddress(\"postmaster@\"), pageAddress(\"abuse@\"))"))
         for ((name, catalog) in catalogs) {
             for ((id, text) in catalog.strings.filterKeys { it.startsWith("burner_") }) {
                 assertFalse("$name $id", text.contains("@"))
