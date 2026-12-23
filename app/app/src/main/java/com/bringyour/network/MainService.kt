@@ -120,11 +120,18 @@ import com.bringyour.network.ui.theme.DarkURColors
     // the sdk's split tunnel enforcement for the bound device: it derives the
     // app sets from the rules and hands each changed plan to this adapter
     private var splitTunnelEnforcement: SplitTunnelEnforcement? = null
-    // the plan the tunnel applies, written by the enforcement's goroutine and
-    // read on the main thread and by the package receiver; null without a
-    // bound device
-    @Volatile
-    private var splitTunnelAppSets: SplitTunnelAppSets? = null
+    // the plan's apps as the system has them, read off the main thread
+    // (TunnelApps). Used only with MainApplication, as tunnelEstablish is
+    private val tunnelApps by lazy(LazyThreadSafetyMode.NONE) {
+        TunnelAppsReader(
+            queue = (application as MainApplication).vpnStartQueue,
+            read = ::readTunnelApps,
+            onRead = ::applyTunnelApps,
+            later = { retry -> Handler(mainLooper).postDelayed(retry, TUNNEL_APPS_RETRY_MILLIS) },
+        )
+    }
+    // the rules, for a change that makes no new plan (TunnelAppsReader.rulesChanged)
+    private var blockActionOverridesSub: Sub? = null
     private var dnsResolverSettingsSub: Sub? = null
     private var connected: Boolean = false
     private var providerCount: Long = 0
@@ -199,10 +206,9 @@ import com.bringyour.network.ui.theme.DarkURColors
         )
     }
 
-    // the pinned app set currently installed as the flow-owner lookup, used
-    // to skip reinstalling an identical one (see applyPinnedAppLookup).
-    // guarded by applyPinnedAppLookup's own synchronization
-    private var appliedPinnedAppIds: Set<String>? = null
+    // the pinned apps by uid currently installed as the flow-owner lookup,
+    // used to skip reinstalling an identical one (see applyPinnedAppLookup)
+    private var appliedPinnedByUid: Map<Int, String>? = null
 
     @Volatile
     private var closeMonitorStarted: Boolean = false
@@ -512,29 +518,34 @@ import com.bringyour.network.ui.theme.DarkURColors
         }
         currentDevice.windowStatus?.let(::updateWindowStatus)
 
+        // before the first read of the installed apps, so no change is missed
+        registerPackageChangeReceiver()
         // the app rules reach the tunnel as the sdk's plan (SplitTunnelEnforcement):
-        // the first one is read now, so the first interface already applies it,
+        // the first one is taken now, so the first interface already applies it,
         // and each change is handed to the adapter below
         val enforcement = currentDevice.openSplitTunnelEnforcement()
         enforcement.setCapabilities(androidSplitTunnelCapabilities(Build.VERSION.SDK_INT))
         splitTunnelEnforcement = enforcement
-        splitTunnelAppSets = enforcement.plan?.let(::splitTunnelAppSetsOf)
+        tunnelApps.apply(enforcement.plan?.let(::splitTunnelAppSetsOf))
         enforcement.setAdapter(object : SplitTunnelAdapter {
             override fun applySplitTunnelPlan(plan: SplitTunnelPlan?) {
                 val sets = plan?.let(::splitTunnelAppSetsOf) ?: return
                 Handler(mainLooper).post {
                     if (boundDevice !== currentDevice) return@post
-                    splitTunnelAppSets = sets
-                    applyPinnedAppLookup()
+                    tunnelApps.apply(sets)
                     // Android has no way to reset another app's open sockets
                     // (plan.changedAppIds): the interface is established again
                     // with the new uid sets, which new connections take
-                    reconcilePfd()
+                    applyTunnelApps()
                 }
             }
         })
         applyPinnedAppLookup()
-        registerPackageChangeReceiver()
+        blockActionOverridesSub = currentDevice.addBlockActionOverridesChangeListener {
+            Handler(mainLooper).post {
+                if (boundDevice === currentDevice) tunnelApps.rulesChanged()
+            }
+        }
 
         dnsResolverSettingsSub = currentDevice.addDnsResolverSettingsChangeListener {
             Handler(mainLooper).post {
@@ -633,12 +644,19 @@ import com.bringyour.network.ui.theme.DarkURColors
         // up is only reconfigured, if at all, and its run goes on
         if (packetFlow?.isActive() != true) app.noteTunnelStart()
         attachToCurrentDevice()
+        // and the installed apps are read again, should a package change have
+        // been missed; the tunnel follows the answer if it is another one
+        tunnelApps.refresh()
         reconcilePfd()
     }
 
     private fun desiredTunnelConfiguration(): VpnPacketFlowConfiguration {
         val app = application as MainApplication
-        val (includedAppIds, excludedAppIds) = tunnelAppSplit()
+        // no app is asked about here: this runs at every tunnel check. Until
+        // the first read none are known, and no tunnel is established
+        // (reconcilePfd); whether the tunnel would escape, which the Always-on
+        // guard goes by, doesn't depend on them
+        val apps = tunnelApps.apps ?: TunnelApps.NONE
         val clientIpv4 = vpnTunnelIpv4Address(app.device?.tunnelLocalAddress())
         // The tunnel binds this address (falling back to ESCAPE_FALLBACK_ADDRESS)
         // in updatePfd, so the DNS self-collision filter must use the same bound
@@ -654,8 +672,9 @@ import com.bringyour.network.ui.theme.DarkURColors
             connected = connected,
             killSwitch = app.device?.routeLocal == false,
             connectRequested = app.device?.connectEnabled == true,
-            includedAppIds = includedAppIds.toSet(),
-            excludedAppIds = excludedAppIds.toSet(),
+            includedAppIds = apps.allowed,
+            excludedAppIds = apps.disallowed,
+            appUids = apps.appUids,
             dnsIpv4s = vpnDnsServersForClient(boundIpv4, deviceDnsIpv4s, dnsIpv4s),
             clientIpv4 = clientIpv4,
             dnsIpv6s = vpnDnsServersIpv6ForClient(boundIpv6, deviceDnsIpv6s, dnsIpv6s),
@@ -709,6 +728,14 @@ import com.bringyour.network.ui.theme.DarkURColors
         if (desired == null) {
             Log.i(TAG, "[service]device unavailable outside Always-on; stopping")
             stop()
+            return
+        }
+        tunnelApps.retry()
+        if (tunnelApps.apps == null) {
+            // which of the rules' apps are installed is being read: whatever
+            // holds the VPN now stays, and the answer reconciles again
+            // (applyTunnelApps). A tunnel established before it would take in
+            // or leave out the wrong apps
             return
         }
         if (
@@ -834,7 +861,7 @@ import com.bringyour.network.ui.theme.DarkURColors
                     // the app starts the tunnel again on its own, after the
                     // stop or failure that scheduled this retry
                     app.noteTunnelStart()
-                    if (boundDevice !== retryDevice || configuration == null) {
+                    if (boundDevice !== retryDevice || configuration == null || tunnelApps.apps == null) {
                         cancelTunnelRetry()
                         reconcilePfd()
                         return@Runnable
@@ -1161,7 +1188,7 @@ import com.bringyour.network.ui.theme.DarkURColors
     private fun detachDeviceBindings(closePacketFlow: Boolean) {
         unregisterPackageChangeReceiver()
         boundDevice?.setFlowOwnerLookup(null)
-        appliedPinnedAppIds = null
+        appliedPinnedByUid = null
         deviceOfflineSub?.close()
         deviceOfflineSub = null
         if (windowStallReason.isNotEmpty()) {
@@ -1181,7 +1208,9 @@ import com.bringyour.network.ui.theme.DarkURColors
             boundDevice?.closeViewController(enforcement)
         }
         splitTunnelEnforcement = null
-        splitTunnelAppSets = null
+        blockActionOverridesSub?.close()
+        blockActionOverridesSub = null
+        tunnelApps.clear()
         dnsResolverSettingsSub?.close()
         dnsResolverSettingsSub = null
         routeLocalSub?.close()
@@ -1221,17 +1250,15 @@ import com.bringyour.network.ui.theme.DarkURColors
      * Installs (or clears) the flow-owner lookup that powers per-app pinning:
      * the Go side asks it once per new flow which pinned app owns the flow,
      * and every flow of that app then rides one exit -- one egress IP for the
-     * whole app, API session and CDNs alike. Swapped wholesale on every rules
-     * change; null when nothing is pinned so the Go side skips the machinery
-     * entirely.
+     * whole app, API session and CDNs alike. Swapped wholesale when the pinned
+     * apps or their uids change; null when nothing is pinned so the Go side
+     * skips the machinery entirely.
      */
-    @Synchronized
-    private fun applyPinnedAppLookup(force: Boolean = false) {
-        val app = application as MainApplication
-        val device = app.device ?: return
+    private fun applyPinnedAppLookup() {
+        val device = boundDevice ?: return
         // the plan's pinned apps (none below API 29); the device keeps only
-        // the lookup's answers that name one of them
-        val pinnedPackages = splitTunnelAppSets?.pinnedAppIds ?: emptySet()
+        // the lookup's answers that name one of them. Null while they are read
+        val pinnedByUid = tunnelApps.apps?.pinnedByUid ?: return
         // installing a lookup is not free on the go side: it invalidates the
         // flow-owner cache and the recorded app placements, so every live
         // flow's next packet pays a fresh platform call on the single tun
@@ -1239,14 +1266,12 @@ import com.bringyour.network.ui.theme.DarkURColors
         // block-action change and on any package broadcast -- a play store
         // batch update would otherwise replay that burst dozens of times.
         //
-        // force bypasses the memo: a package event never changes the pinned
-        // package-name set, only the uid map frozen inside the lookup, so
-        // the receiver's rebuild would otherwise always be a no-op -- and a
-        // reinstalled (uid-recycled) pinned app would keep a stale map.
-        if (!force && pinnedPackages == appliedPinnedAppIds) {
+        // the memo has the uids, not only the names: a reinstalled pinned app
+        // has a new uid, and an update keeps it.
+        if (pinnedByUid == appliedPinnedByUid) {
             return
         }
-        appliedPinnedAppIds = pinnedPackages
+        appliedPinnedByUid = pinnedByUid
         // getConnectionOwnerUid is api 29+; below that a pin rule simply has
         // no per-app effect (the constellation table still groups by domain).
         // the two conditions are separate ifs so the NewApi lint sees a plain
@@ -1255,14 +1280,22 @@ import com.bringyour.network.ui.theme.DarkURColors
             device.setFlowOwnerLookup(null)
             return
         }
-        if (pinnedPackages.isEmpty()) {
+        if (pinnedByUid.isEmpty()) {
             device.setFlowOwnerLookup(null)
             return
         }
         val connectivityManager = getSystemService(ConnectivityManager::class.java) ?: return
-        device.setFlowOwnerLookup(
-            PinnedAppFlowLookup(connectivityManager, packageManager, pinnedPackages)
-        )
+        device.setFlowOwnerLookup(PinnedAppFlowLookup(connectivityManager, pinnedByUid))
+    }
+
+    /**
+     * The app rules' apps changed (a new plan, or an answer of
+     * [TunnelAppsReader]): the pinned apps' lookup before the tunnel, so its
+     * first flow finds it.
+     */
+    private fun applyTunnelApps() {
+        applyPinnedAppLookup()
+        reconcilePfd()
     }
 
     /**
@@ -1283,19 +1316,12 @@ import com.bringyour.network.ui.theme.DarkURColors
             // only a package the plan names changes the tunnel; every other
             // app's broadcast is noise (a play store batch update fires
             // dozens). An event with no package applies, safely.
-            val sets = splitTunnelAppSets ?: return
-            if (changedPackage != null && !sets.namesPackage(changedPackage)) {
+            if (changedPackage != null && !tunnelApps.namesPackage(changedPackage)) {
                 return
             }
-            // on the main looper, as every reconcile is; the pinned lookup's
-            // uid map is rebuilt off it (getPackageUid per pinned app plus two
-            // gomobile crossings, and a package replace fires more than once)
-            reconcilePfd()
-            if (changedPackage == null || changedPackage in sets.pinnedAppIds) {
-                thread {
-                    applyPinnedAppLookup(force = true)
-                }
-            }
+            // the installed apps are read again off the main thread, and the
+            // pinned lookup and the tunnel follow the answer (applyTunnelApps)
+            tunnelApps.refresh()
         }
     }
 
@@ -1336,17 +1362,21 @@ import com.bringyour.network.ui.theme.DarkURColors
     }
 
     /**
-     * The (allow-list, deny-list) app sets for the tunnel builder: the sdk's
-     * plan ([splitTunnelAppSets]) with the packages that are not installed,
-     * and this app, left out ([tunnelAppSplitForPlan]).
+     * The sdk's plan with the packages that are not installed, and this app,
+     * left out ([tunnelAppsOf]). [tunnelApps] runs it, off the main thread.
      */
-    private fun tunnelAppSplit(): Pair<Set<String>, Set<String>> =
-        tunnelAppSplitForPlan(
-            ownerPackageName = packageName,
-            sets = splitTunnelAppSets,
-            denylistBypassAppIds = { denylistBypassAppIds() },
-            isPackageInstalled = { isPackageInstalled(it) },
-        )
+    private fun readTunnelApps(sets: SplitTunnelAppSets): TunnelApps =
+        try {
+            tunnelAppsOf(
+                ownerPackageName = packageName,
+                sets = sets,
+                denylistBypassAppIds = ::denylistBypassAppIds,
+                installed = installedAppUids(packageManager, sets.appCount),
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "[service] reading the app rules' installed apps failed: ${e.message}", e)
+            throw e
+        }
 
     /**
      * The bypass apps of the plan the rules make without their include rules,
@@ -1359,23 +1389,6 @@ import com.bringyour.network.ui.theme.DarkURColors
         capabilities.appInclude = false
         val plan = Sdk.newSplitTunnelPlan(device.blockActionOverrides, capabilities) ?: return emptySet()
         return splitTunnelAppSetsOf(plan).bypassAppIds
-    }
-
-    private fun isPackageInstalled(packageName: String): Boolean {
-        return try {
-            if (Build.VERSION_CODES.TIRAMISU <= Build.VERSION.SDK_INT) {
-                packageManager.getApplicationInfo(
-                    packageName,
-                    android.content.pm.PackageManager.ApplicationInfoFlags.of(0),
-                )
-            } else {
-                @Suppress("DEPRECATION")
-                packageManager.getApplicationInfo(packageName, 0)
-            }
-            true
-        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-            false
-        }
     }
 
     /**

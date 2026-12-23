@@ -46,6 +46,14 @@ internal data class SplitTunnelAppSets(
     fun namesPackage(packageName: String): Boolean =
         packageName in tunnelAppIds || packageName in bypassAppIds || packageName in pinnedAppIds
 
+    /** How many apps the plan names, a pinned one twice when it is in the tunnel's set too. */
+    val appCount: Int
+        get() = tunnelAppIds.size + bypassAppIds.size + pinnedAppIds.size
+
+    /** Whether the tunnel depends on which apps are installed. */
+    val namesApps: Boolean
+        get() = appMode == APP_MODE_ALLOWLIST || 0 < appCount
+
     companion object {
         // the sdk's SplitAppModeAllowlist and SplitAppModeDenylist
         const val APP_MODE_ALLOWLIST = "allowlist"
