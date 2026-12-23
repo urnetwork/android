@@ -118,7 +118,9 @@ class BurnerGroupScreenModelTest {
         fixture.posted()
         fixture.answerBook(snapshot(listOf(replaced)))
         fixture.model.delete()
-        fixture.model.remove(peer, group.repoId)
+        fixture.model.askRemove(peer, group.repoId)
+        assertNull(fixture.model.ui.confirmingRemove)
+        fixture.model.remove()
         assertTrue(fixture.controller.changes.isEmpty())
         fixture.model.askDelete()
         fixture.model.delete()
@@ -129,11 +131,71 @@ class BurnerGroupScreenModelTest {
     fun theManagersRemoveUsesTheExactBookMemberAndLocalPart() {
         val managed = group.copy(members = group.members + peerRow)
         val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
-        fixture.model.remove("unknown", group.repoId)
-        fixture.model.remove(me, group.repoId)
+        for (nobody in listOf("unknown", me)) {
+            fixture.model.askRemove(nobody, group.repoId)
+            assertNull(fixture.model.ui.confirmingRemove)
+            fixture.model.remove()
+        }
         assertTrue(fixture.controller.changes.isEmpty())
-        fixture.model.remove(peer, group.repoId)
+        fixture.removePeer()
         assertEquals(GroupAction.Remove(group.target(), peer), fixture.controller.changes.single().action)
+    }
+
+    @Test
+    fun nobodyIsRemovedBeforeTheManagerConfirmsThatVeryPerson() {
+        val managed = group.copy(members = group.members + peerRow)
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
+        val model = fixture.model
+        model.askRemove(peer, group.repoId)
+        assertEquals(peer, model.ui.confirmingRemove?.id)
+        assertTrue(fixture.controller.changes.isEmpty())
+        model.cancelRemove()
+        assertNull(model.ui.confirmingRemove)
+        model.remove()
+        assertTrue(fixture.controller.changes.isEmpty())
+
+        // one confirmation removes once
+        model.askRemove(peer, group.repoId)
+        model.remove()
+        assertNull(model.ui.confirmingRemove)
+        model.remove()
+        assertEquals(1, fixture.controller.changes.size)
+    }
+
+    @Test
+    fun aRemovalConfirmationEndsWhenWhatItNamedIsNoLongerSo() {
+        val managed = group.copy(members = group.members + peerRow)
+        for (after in listOf(
+            snapshot(listOf(managed.copy(repoId = "new repo"))),
+            snapshot(listOf(group)),
+            snapshot(listOf(managed.copy(manages = false))),
+            snapshot(emptyList()),
+            snapshot(listOf(managed)).copy(
+                unavailable = mapOf(BurnerBookPart.GROUPS to BurnerFailure(BurnerFailure.CODE_UNAVAILABLE, "")),
+            ),
+        )) {
+            val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
+            fixture.model.askRemove(peer, group.repoId)
+            fixture.controller.bookChanged()
+            fixture.posted()
+            fixture.answerBook(after)
+            assertNull(fixture.model.ui.confirmingRemove)
+            fixture.model.remove()
+            assertTrue(fixture.controller.changes.isEmpty())
+        }
+    }
+
+    @Test
+    fun leavingTheScreenDropsARemovalConfirmation() {
+        val managed = group.copy(members = group.members + peerRow)
+        val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
+        fixture.model.askRemove(peer, group.repoId)
+        fixture.model.hide()
+        fixture.model.show(GroupPlace.Detail(address))
+        fixture.answerBook(snapshot(listOf(managed)))
+        assertNull(fixture.model.ui.confirmingRemove)
+        fixture.model.remove()
+        assertTrue(fixture.controller.changes.isEmpty())
     }
 
     @Test
@@ -141,7 +203,8 @@ class BurnerGroupScreenModelTest {
         val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(group.copy(manages = false))))
         fixture.model.askDelete()
         fixture.model.delete()
-        fixture.model.remove(me, group.repoId)
+        fixture.model.askRemove(me, group.repoId)
+        fixture.model.remove()
         assertTrue(fixture.controller.changes.isEmpty())
         val read = fixture.controller.previews.removeFirst()
         assertEquals(group.target(), read.target)
@@ -358,7 +421,7 @@ class BurnerGroupScreenModelTest {
     fun reopeningTheSameManagedGroupKeepsItsPendingRemoveAndOriginalReceipt() {
         val managed = group.copy(members = group.members + peerRow)
         val fixture = Fixture(GroupPlace.Detail(address), snapshot(listOf(managed)))
-        fixture.model.remove(peer, group.repoId)
+        fixture.removePeer()
         val pending = fixture.controller.changes.removeFirst()
 
         fixture.model.hide()
@@ -366,7 +429,7 @@ class BurnerGroupScreenModelTest {
         assertFalse(fixture.model.ui.canManage)
         fixture.answerBook(snapshot(listOf(managed)))
         assertTrue(fixture.model.ui.busy)
-        fixture.model.remove(peer, group.repoId)
+        fixture.removePeer()
         assertTrue(fixture.controller.changes.isEmpty())
 
         val refusal = SidecarAnswer.Refused("MAIL_REFUSED", "synthetic")
@@ -793,6 +856,11 @@ class BurnerGroupScreenModelTest {
         fun answerDirectory(directory: BurnerRead<GroupDirectory>) {
             controller.directories.removeFirst()(directory)
             posted()
+        }
+
+        fun removePeer() {
+            model.askRemove(peer, group.repoId)
+            model.remove()
         }
 
         fun posted() {

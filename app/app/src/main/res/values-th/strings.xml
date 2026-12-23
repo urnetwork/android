@@ -855,6 +855,7 @@
     <string name="burner_group_partial">เพิ่มบางคนไม่ได้</string>
     <string name="burner_group_people_heading">สมาชิก</string>
     <string name="burner_group_private">กลุ่มส่วนตัว</string>
+    <string name="burner_group_remove_line">ผู้ที่ถูกนำออกจะเข้าถึงเมลของกลุ่มไม่ได้อีกด้วย</string>
     <string name="burner_group_remove_person_accessibility">นำ %1$s ออกจากกลุ่ม</string>
     <string name="burner_group_team_status_unavailable">ไม่สามารถตรวจสอบสถานะทีมได้</string>
     <string name="burner_group_unavailable">ไม่สามารถใช้กลุ่มนี้ได้</string>

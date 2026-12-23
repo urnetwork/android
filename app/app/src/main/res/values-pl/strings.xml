@@ -855,6 +855,7 @@
     <string name="burner_group_partial">Nie udało się dodać niektórych osób.</string>
     <string name="burner_group_people_heading">Osoby</string>
     <string name="burner_group_private">Grupa prywatna</string>
+    <string name="burner_group_remove_line">Usunięta osoba traci też dostęp do poczty grupy.</string>
     <string name="burner_group_remove_person_accessibility">Usuń członka %1$s z grupy</string>
     <string name="burner_group_team_status_unavailable">Status zespołu jest niedostępny</string>
     <string name="burner_group_unavailable">Grupa jest niedostępna.</string>

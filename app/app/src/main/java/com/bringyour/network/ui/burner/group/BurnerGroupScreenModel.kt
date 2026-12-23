@@ -62,6 +62,8 @@ internal data class GroupUi(
     val createdAddress: String = "",
     val deleted: Boolean = false,
     val confirmingDelete: Boolean = false,
+    // the person the manager was asked about before they are removed
+    val confirmingRemove: GroupPersonRow? = null,
     val busy: Boolean = false,
     val canCreate: Boolean = false,
     val canAdd: Boolean = false,
@@ -108,6 +110,8 @@ internal class BurnerGroupScreenModel<S : Any>(
     private var createdLocalPart: String? = null
     private var deleted = false
     private var deleteTarget: GroupTarget? = null
+    // what the open confirmation is of: this member of this very group
+    private var removal: GroupAction.Remove? = null
     private var pendingPeople: GroupAction.People? = null
     private var pendingDelete: GroupTarget? = null
     // A hidden detail drops its Book. Same-owner mutations keep the identity that admitted them.
@@ -315,13 +319,30 @@ internal class BurnerGroupScreenModel<S : Any>(
         change(GroupAction.Add(group.target(), selected.toList(), myMemberId()))
     }
 
-    fun remove(memberId: String, expectedRepo: String) {
+    fun askRemove(memberId: String, expectedRepo: String) {
         val group = currentGroup() ?: return
-        if (place !is GroupPlace.Detail || !canManage(group) || group.repoId != expectedRepo ||
-            group.members.none { it.memberId == memberId && !it.me }
-        ) return
-        change(GroupAction.Remove(group.target(), memberId))
+        if (place !is GroupPlace.Detail || group.repoId != expectedRepo) return
+        removal = GroupAction.Remove(group.target(), memberId).takeIf { canRemove(it, group) }
+        renderUi()
     }
+
+    fun cancelRemove() {
+        removal = null
+        renderUi()
+    }
+
+    /** Removes the person the confirmation named, while they are still in that group and the manager still manages it. */
+    fun remove() {
+        val asked = removal ?: return
+        removal = null
+        if (canRemove(asked, currentGroup())) change(asked) else renderUi()
+    }
+
+    private fun canRemove(asked: GroupAction.Remove, group: BurnerGroup?) =
+        group != null && canManage(group) && namesMember(asked, group)
+
+    private fun namesMember(asked: GroupAction.Remove, group: BurnerGroup?) =
+        group?.target() == asked.target && group.members.any { it.memberId == asked.memberId && !it.me }
 
     fun askDelete() {
         if (place !is GroupPlace.Detail) return
@@ -407,6 +428,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                     keepEligibleSelections()
                 }
                 if (deleteTarget != group?.target()) deleteTarget = null
+                if (removal?.let { namesMember(it, group) } == false) removal = null
                 if (group == null || bookFailure != null) clearPreview()
                 refreshPeople()
                 refreshPreview()
@@ -417,7 +439,10 @@ internal class BurnerGroupScreenModel<S : Any>(
                 session.waitForMail(response.failure)
             }
         }
-        if (bookFailure != null) deleteTarget = null
+        if (bookFailure != null) {
+            deleteTarget = null
+            removal = null
+        }
         checkInviteAuthority()
     }
 
@@ -638,6 +663,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         selected = emptySet()
         query = ""
         deleteTarget = null
+        removal = null
         pendingDelete = null
         result = null
         busy = false
@@ -658,6 +684,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         clearInvitation()
         stopCheck()
         deleteTarget = null
+        removal = null
         clearPreview()
         if (place is GroupPlace.Detail) clearBook()
     }
@@ -704,6 +731,7 @@ internal class BurnerGroupScreenModel<S : Any>(
         val filter = query.trim()
         val zone = book?.let(::burnerZone).orEmpty()
         val showActionReceipt = place !is GroupPlace.Detail || (show && book != null && bookFailure == null)
+        val members = group?.members.orEmpty().map { personRow(it.memberId, it.addresses, it.me) }
         ui = GroupUi(
             host = session.host,
             loading = show && session.controller != null && (waiting || (bookFailure == null && book == null)),
@@ -716,7 +744,7 @@ internal class BurnerGroupScreenModel<S : Any>(
                 filter.isEmpty() || it.name.contains(filter, ignoreCase = true) ||
                     it.address.contains(filter, ignoreCase = true) || it.id.contains(filter, ignoreCase = true)
             },
-            members = group?.members.orEmpty().map { personRow(it.memberId, it.addresses, it.me) },
+            members = members,
             selected = if (currentScope() == GroupPeopleScope.Unavailable && peopleFailure() == null) emptySet() else selected,
             form = form,
             suffix = burnerSuffixOf(checkedAddress).ifEmpty { zone.takeIf(String::isNotEmpty)?.let { "@$it" }.orEmpty() },
@@ -735,6 +763,7 @@ internal class BurnerGroupScreenModel<S : Any>(
             createdAddress = book?.groups?.firstOrNull { it.localPart == createdLocalPart }?.address.orEmpty(),
             deleted = deleted && showActionReceipt,
             confirmingDelete = deleteTarget != null,
+            confirmingRemove = removal?.let { asked -> members.firstOrNull { it.id == asked.memberId } },
             busy = busy,
             canCreate = canCreate(),
             canAdd = canAdd(),

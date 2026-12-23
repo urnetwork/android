@@ -855,6 +855,7 @@
     <string name="burner_group_partial">Bazı kişiler eklenemedi.</string>
     <string name="burner_group_people_heading">Kişiler</string>
     <string name="burner_group_private">Özel grup</string>
+    <string name="burner_group_remove_line">Çıkarılan kişi grubun postalarına erişimini de kaybeder.</string>
     <string name="burner_group_remove_person_accessibility">%1$s adlı kişiyi gruptan çıkar</string>
     <string name="burner_group_team_status_unavailable">Ekip durumu kullanılamıyor</string>
     <string name="burner_group_unavailable">Grup kullanılamıyor.</string>

@@ -855,6 +855,7 @@
     <string name="burner_group_partial">无法添加部分成员。</string>
     <string name="burner_group_people_heading">成员</string>
     <string name="burner_group_private">私密群组</string>
+    <string name="burner_group_remove_line">被移除的人也将无法再访问群组邮件。</string>
     <string name="burner_group_remove_person_accessibility">将%1$s移出群组</string>
     <string name="burner_group_team_status_unavailable">无法获取团队状态</string>
     <string name="burner_group_unavailable">群组不可用。</string>

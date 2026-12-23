@@ -855,6 +855,7 @@
     <string name="burner_group_partial">Baadhi ya watu hawakuweza kuongezwa.</string>
     <string name="burner_group_people_heading">Watu</string>
     <string name="burner_group_private">Kikundi cha faragha</string>
+    <string name="burner_group_remove_line">Mtu anayeondolewa pia hupoteza ufikiaji wa barua za kikundi.</string>
     <string name="burner_group_remove_person_accessibility">Ondoa %1$s kwenye kikundi</string>
     <string name="burner_group_team_status_unavailable">Hali ya timu haipatikani</string>
     <string name="burner_group_unavailable">Kikundi hakipatikani.</string>

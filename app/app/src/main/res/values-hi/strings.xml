@@ -855,6 +855,7 @@
     <string name="burner_group_partial">कुछ लोगों को नहीं जोड़ा जा सका।</string>
     <string name="burner_group_people_heading">लोग</string>
     <string name="burner_group_private">निजी समूह</string>
+    <string name="burner_group_remove_line">किसी को हटाने पर समूह के मेल तक उनकी पहुँच भी खत्म हो जाती है।</string>
     <string name="burner_group_remove_person_accessibility">%1$s को समूह से हटाएँ</string>
     <string name="burner_group_team_status_unavailable">टीम की स्थिति उपलब्ध नहीं है</string>
     <string name="burner_group_unavailable">समूह उपलब्ध नहीं है।</string>
