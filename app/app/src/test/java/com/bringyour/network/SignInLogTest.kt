@@ -224,6 +224,23 @@ class SignInLogTest {
         for (call in calls) assertFalse(call, Regex("""\b(e|this|json|jsonBytes)\b(?!\.javaClass)""").containsMatchIn(values(call.substringAfter('('))))
     }
 
+    // what the system says of a link that it could not open names the link
+    @Test
+    fun aLinkThatDidNotOpenIsLoggedByTheExceptionsKind() {
+        val opens = Regex("""\blaunchUrl\(|\bopenUri\(|\bstartActivity\(Intent\(Intent\.ACTION_VIEW""")
+        val lines = released().flatMap { file ->
+            val code = file.readText()
+            opens.findAll(code).mapNotNull { open ->
+                val log = Regex("""\bLog\.\w+\(""").find(code, open.range.last)?.takeIf { it.range.first < open.range.last + 300 }
+                log?.let { file.name to code.substring(it.range.first, closing(code, it.range.last) + 1) }
+            }
+        }.distinct()
+        assertTrue("$lines", 4 <= lines.size)
+        for ((file, line) in lines) {
+            assertFalse("$file $line", Regex("""\bmessage\b|\b(e|it|error)\b(?!\.javaClass)""").containsMatchIn(values(line.substringAfter('('))))
+        }
+    }
+
     // a web view writes its pages' console messages to the log, with their addresses,
     // unless its chrome client takes them: the pay page's has the payment's secret
     @Test
