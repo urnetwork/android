@@ -51,7 +51,8 @@ internal interface KitController<G : Any, S : Any> {
  * snapshot is read off the main thread and published on it, each from the
  * version the last one gave, and the changes made during a read share the
  * next. The last one stays through a stop, so a page opens again with its
- * content.
+ * content, less what the controller clears at its Stop; nothing stays after
+ * [close].
  *
  * Main thread, and on [scope]'s, which is the view model's.
  */
@@ -112,6 +113,8 @@ internal class KitHolder<G : Any, S : Any>(
         if (holders > 0) controller.viewController.stop()
         holders = 0
         controller.close()
+        // what it showed may hold a secret, which goes with its page
+        snapshot = null
     }
 }
 

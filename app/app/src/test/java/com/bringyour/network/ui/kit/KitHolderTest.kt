@@ -103,7 +103,7 @@ class KitHolderTest {
     }
 
     @Test
-    fun closingStopsItOnceAndNothingIsPublishedAfter() {
+    fun closingStopsItOnceAndNothingIsKeptOrPublishedAfter() {
         holder.start()
         settle()
         val late = controller.changed
@@ -114,7 +114,8 @@ class KitHolderTest {
         controller.held = Snapshot(2, "late")
         late?.invoke()
         settle()
-        assertEquals("one", holder.snapshot)
+        // and what was shown, a secret perhaps, is not kept
+        assertEquals(null, holder.snapshot)
         holder.start()
         assertEquals(listOf("start", "stop", "close"), controller.calls)
     }
