@@ -292,8 +292,7 @@ fun MainNavHost(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -342,8 +341,7 @@ fun MainNavHost(
         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
         overlayViewModel = overlayViewModel,
         animateIn = animateIn,
-        targetLink = targetLink,
-        defaultLocation = defaultLocation,
+        link = link,
         activityResultSender = activityResultSender,
         bundleStore = bundleStore,
         isPro = isPro,
@@ -368,8 +366,7 @@ private fun MainNavHostContent(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -452,7 +449,7 @@ private fun MainNavHostContent(
 
     val nestedLinkScaffoldState = rememberBottomSheetScaffoldState(
         bottomSheetState = rememberStandardBottomSheetState(
-            initialValue = if (defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
+            initialValue = if (link.defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
             skipHiddenState = false
         )
     )
@@ -532,7 +529,7 @@ private fun MainNavHostContent(
      * already running behind the launcher.
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
-    val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+    val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))
     if (sidecarShell && widgetApp != null) {
         com.bringyour.network.ui.bot.providers.ProviderDialog(widgetApp.providerInbox)
     }
@@ -543,14 +540,13 @@ private fun MainNavHostContent(
             if (landing.tap) {
                 // the dashboard widget and the "connect" email link do what a tap on the Connect tab does
                 selectTopLevelRoute(tab)
-            } else {
+            } else if (tab != currentTopLevelRoute) {
+                // the tab that shows stays as it stands, with what is open over its page
                 showTopLevelRoute(tab)
                 mainNavViewModel.setCurrentTopLevelRoute(tab)
             }
         }
-        landing.screenIds.forEach { screenId ->
-            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
-        }
+        navController.openShellScreens(landing, sidecarShell)
     }
 
     LaunchedEffect(widgetRoute) {
@@ -1120,8 +1116,7 @@ private fun MainNavHostContent(
 
             NestedLinkBottomSheet(
                 scaffoldState = nestedLinkScaffoldState,
-                targetLink = targetLink,
-                defaultLocation = defaultLocation,
+                link = link,
                 connectViewModel = connectViewModel
             ) {
                 Box(
@@ -2871,12 +2866,36 @@ fun MainNavContent(
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
+/** Puts a landing's screens on the tab that shows. Where the last one shows already and is to stay, it stays with what is under it. */
+internal fun NavController.openShellScreens(landing: ShellLanding, shellOpen: Boolean) {
+    val last = landing.screenIds.lastOrNull()?.let { shellPage(it, shellOpen, landing.itemId) }
+    if (landing.once && landing.itemId.isEmpty() && last != null && currentDestination?.hasRoute(last::class) == true) {
+        return
+    }
+    landing.screenIds.forEach { screenId ->
+        openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
+    }
+}
+
 /**
  * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
  * [itemId] where there are many; [once] keeps the one that already shows.
  */
 private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
-    val route = when (screenId) {
+    when (screenId) {
+        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
+        "upgrade_for_balance" -> navigateToUpgradeForBalanceBlock()
+        // the welcome offer, while it is active
+        "upgrade_for_email" -> navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
+        // the payout key's reminder: Earnings with its Key screen
+        "earnings_key" -> BittensorKeyScreenRequests.openReminder()
+        else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
+    }
+}
+
+/** The page behind a SidecarShellScreen id; null for one that is no page of its own or not in this app. */
+private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any? =
+    when (screenId) {
         "settings" -> Route.Settings
         "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
         "widgets" -> Route.Widgets
@@ -2887,16 +2906,9 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
         "storage_move" -> Route.StorageMove
-        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
-        "upgrade_for_balance" -> return navigateToUpgradeForBalanceBlock()
-        // the welcome offer, while it is active
-        "upgrade_for_email" -> return navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-        // the payout key's reminder: Earnings with its Key screen
-        "earnings_key" -> return BittensorKeyScreenRequests.openReminder()
-        else -> return
+        "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
+        else -> null
     }
-    navigate(route) { launchSingleTop = once }
-}
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
     when (setting) {

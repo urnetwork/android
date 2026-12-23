@@ -64,6 +64,9 @@ class ShellWiringTest {
         val host = source("ui/MainNavHost.kt")
         assertTrue(host.contains("when (mainNavViewModel.tabTap(currentTopLevelRoute, screen, currentRoute == screen.root)) {"))
         assertTrue(host.contains("mainNavViewModel.landing(route)?.let(openLanding)"))
+        // the tab that shows already is not built again, which would close what is open on its page
+        assertTrue(between(host, "val openLanding: (ShellLanding) -> Unit = { landing ->", "\n    }\n")
+            .contains("} else if (tab != currentTopLevelRoute) {"))
         assertTrue(host.contains("val tabId = mainNavViewModel.tabAfterChange(currentTopLevelRoute)"))
         // the welcome-back sheet's Something else opens the survey where the set keeps it
         assertTrue(host.contains("openFeedback = openFeedbackSurvey,"))
@@ -75,7 +78,7 @@ class ShellWiringTest {
     // each screen the sdk's shell can name, but the tabs' own first screens
     @Test
     fun everyScreenALinkOpensIsMapped() {
-        val opener = between(source("ui/MainNavHost.kt"), "private fun NavController.openShellScreen(", "\n}\n")
+        val opener = between(source("ui/MainNavHost.kt"), "private fun NavController.openShellScreen(", "private fun NavController.openSidecarSetting(")
         for (screenId in listOf(
             "settings", "survey", "widgets", "needs_you", "provider_locations", "contract_stats", "storage",
             "storage_move", "upgrade_for_balance", "upgrade_for_email", "earnings_key",

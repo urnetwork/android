@@ -14,6 +14,8 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -47,7 +49,8 @@ class MainActivity: AppCompatActivity() {
     // used for solana mobile adapter
     val activityResultSender = ActivityResultSender(this)
 
-    var subscriptionUpgradeSuccess: Boolean = false
+    // the location or page the last link asked for (takeLink)
+    private var link by mutableStateOf(MainLink())
 
     // whether onCreate's work past the application state has run
     // (createWithApplicationState)
@@ -93,6 +96,10 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+        OpenMainScreens.opened(this) { handedOver ->
+            takeLink(handedOver)
+            confirmUpgrade(handedOver)
+        }
 
         // the appearance setting's theme for the window, from the start
         AppAppearance.apply(this)
@@ -158,22 +165,7 @@ class MainActivity: AppCompatActivity() {
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 
         val animateIn = intent.getBooleanExtra("ANIMATE_IN", false)
-        val targetUrl = intent.getStringExtra("TARGET_URL")
-        val defaultLocation = intent.getStringExtra("DEFAULT_LOCATION")
-
-        // the ur.io bridge signed a wallet-connect challenge for the earnings screen
-        // (forwarded by the login activity, which receives the ur:// redirect)
-        intent.getStringExtra(SnWalletConnectExtras.ADDRESS)?.let { address ->
-            val signature = intent.getStringExtra(SnWalletConnectExtras.SIGNATURE) ?: ""
-            val message = intent.getStringExtra(SnWalletConnectExtras.MESSAGE) ?: ""
-            intent.removeExtra(SnWalletConnectExtras.ADDRESS)
-            earningsViewModel.onWalletSigned(address, signature, message)
-        }
-        intent.getStringExtra(SnWalletConnectExtras.ERROR)?.let { error ->
-            intent.removeExtra(SnWalletConnectExtras.ERROR)
-            earningsViewModel.onWalletSignFailed(error)
-        }
-        subscriptionUpgradeSuccess = intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)
+        takeLink(intent)
 
         // the theme again, now that the state the setting is read from is ready
         AppAppearance.apply(this)
@@ -192,8 +184,7 @@ class MainActivity: AppCompatActivity() {
                     subscriptionBalanceViewModel,
                     overlayViewModel,
                     animateIn,
-                    targetUrl,
-                    defaultLocation,
+                    link,
                     activityResultSender,
                     bundleStore,
                     isPro = isPro
@@ -264,9 +255,29 @@ class MainActivity: AppCompatActivity() {
         }
 
         settingsViewModel.checkPermissionStatus(this)
+        confirmUpgrade(intent)
+    }
 
-        if (subscriptionUpgradeSuccess) {
-            subscriptionUpgradeSuccess = false
+    /** What a link hands over in [intent], once: this screen's own, or another's while it is open (OpenMainScreens). */
+    private fun takeLink(intent: Intent) {
+        MainLink.from(intent)?.let { link = it }
+
+        // the ur.io bridge signed a wallet-connect challenge for the earnings screen
+        // (forwarded by the login activity, which receives the ur:// redirect)
+        intent.getStringExtra(SnWalletConnectExtras.ADDRESS)?.let { address ->
+            val signature = intent.getStringExtra(SnWalletConnectExtras.SIGNATURE) ?: ""
+            val message = intent.getStringExtra(SnWalletConnectExtras.MESSAGE) ?: ""
+            intent.removeExtra(SnWalletConnectExtras.ADDRESS)
+            earningsViewModel.onWalletSigned(address, signature, message)
+        }
+        intent.getStringExtra(SnWalletConnectExtras.ERROR)?.let { error ->
+            intent.removeExtra(SnWalletConnectExtras.ERROR)
+            earningsViewModel.onWalletSignFailed(error)
+        }
+    }
+
+    private fun confirmUpgrade(intent: Intent) {
+        if (intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)) {
             intent.removeExtra("UPGRADE_SUBSCRIPTION_SUCCESS")
             // a checkout returned through the login deep link: the overlay follows the
             // server's confirmation (MainNavHost purchaseConfirmedSequence)

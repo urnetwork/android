@@ -282,7 +282,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun navigateToMain() {
-        ActivityStart.handOff(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
     }
 
     /**
@@ -489,7 +489,7 @@ class LoginActivity : AppCompatActivity() {
             Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused, browserReturn = true)
     }
 
     // handles the return from Sign in with Apple (LoginUtils.kt: Apple's web
@@ -838,7 +838,7 @@ class LoginActivity : AppCompatActivity() {
 
         intent.putExtra("UPGRADE_SUBSCRIPTION_SUCCESS", true)
 
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused, browserReturn = true)
     }
 
     private fun setLinksAndStartMain(
@@ -847,16 +847,8 @@ class LoginActivity : AppCompatActivity() {
     ) {
         val intent = Intent(this@LoginActivity, MainActivity::class.java)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
-
-        if (targetUrl != null) {
-            intent.putExtra("TARGET_URL", targetUrl)
-        }
-
-        if (defaultLocation != null) {
-            intent.putExtra("DEFAULT_LOCATION", defaultLocation)
-        }
-
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        MainLink(targetUrl, defaultLocation).putInto(intent)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     /**
@@ -914,17 +906,9 @@ class LoginActivity : AppCompatActivity() {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
         intent.putExtra("ANIMATE_IN", true)
 
-        if (targetUrl != null) {
-            intent.putExtra("TARGET_URL", targetUrl)
-            // clear targetUrl
-            targetUrl = null
-        }
-
-        if (defaultLocation != null) {
-            intent.putExtra("DEFAULT_LOCATION", defaultLocation)
-            // clear default location
-            defaultLocation = null
-        }
+        MainLink(targetUrl, defaultLocation).putInto(intent)
+        targetUrl = null
+        defaultLocation = null
 
         ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)
 
