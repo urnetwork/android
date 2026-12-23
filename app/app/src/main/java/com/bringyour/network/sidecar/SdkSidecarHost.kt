@@ -164,7 +164,8 @@ class SdkSidecarHost @Inject constructor(
         (held + opened).filterNot(kept::contains).forEach { it.close() }
 
         stateFlow.value = sidecarHostStateOf(
-            snapshot.stateId, snapshot.reasonId, snapshot.message, retry = retryRefused.takeIf { snapshot.canRetry },
+            snapshot.stateId, snapshot.reasonId, snapshot.message,
+            retry = retryRefused.takeIf { snapshot.canRetry }, forgets = snapshot.forgets,
         )
         detailFlow.value = SidecarHostDetail(
             coreState = snapshot.coreStateId, coreReason = snapshot.coreReasonId,
@@ -546,7 +547,7 @@ class SdkSidecarHost @Inject constructor(
 // disclosures are read in the app's own language, which a person can set apart from the phone's
 private fun languageTagOf(configuration: Configuration): String = configuration.locales[0].toLanguageTag()
 
-/** The directory under noBackupFilesDir that holds each network's state. */
+/** The directory under noBackupFilesDir that holds each person's state. */
 internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 
 /**

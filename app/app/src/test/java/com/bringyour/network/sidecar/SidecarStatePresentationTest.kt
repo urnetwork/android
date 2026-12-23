@@ -20,6 +20,7 @@ class SidecarStatePresentationTest {
             SidecarHostState.NotSignedIn to R.string.sidecar_state_not_signed_in,
             SidecarHostState.Paused to R.string.sidecar_state_paused,
             SidecarHostState.Starting to R.string.sidecar_state_starting,
+            SidecarHostState.StartingForAnother to R.string.sidecar_state_starting,
             SidecarHostState.Locked to R.string.sidecar_state_locked,
             SidecarHostState.Unenrolled("") to R.string.sidecar_state_setting_up,
             SidecarHostState.Unenrolled("expired") to R.string.sidecar_state_signing_in_again,
@@ -35,6 +36,7 @@ class SidecarStatePresentationTest {
             SidecarHostState.Unavailable("enroll_refused") to R.string.sidecar_state_enroll_refused,
             SidecarHostState.Unavailable("keystore_failed") to R.string.sidecar_state_keystore_failed,
             SidecarHostState.Unavailable("open_failed") to R.string.sidecar_state_open_failed,
+            SidecarHostState.Unavailable("person_unknown") to R.string.sidecar_state_not_signed_in,
             SidecarHostState.Unavailable("unknown_state") to R.string.sidecar_state_unavailable,
         )
         for ((state, lineId) in expected) {
