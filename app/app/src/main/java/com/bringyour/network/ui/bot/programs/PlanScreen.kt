@@ -360,7 +360,7 @@ private fun PlanCells(items: PlanItems, actions: PlanActions) {
                 val first = locale.count(before + 1)
                 before += cell.count
                 val range = if (cell.count == 1L) first else first + "–" + locale.count(before)
-                val spoken = stringResource(R.string.bot_work_parts, range, stepWord(cell.stateId))
+                val spoken = kitFacts(range, stepWord(cell.stateId)).orEmpty()
                 val selected = index == items.cell
                 Box(
                     Modifier
