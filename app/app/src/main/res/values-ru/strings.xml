@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Этот аккаунт магазина оплачивает два плана этой сети. Отмените один в магазине и продолжайте.</string>
     <string name="compute_pay_unknown">Пока неизвестно, списаны ли деньги. Если да, это само появится здесь, поэтому подождите, прежде чем платить снова.</string>
     <string name="compute_pay_waiting_store">Магазин ещё завершает эту покупку. Она появится здесь, когда всё будет готово, поэтому не покупайте снова.</string>
+    <string name="compute_paygo_state">По мере использования добавляется %1$s · %2$s из %3$s в этом месяце</string>
     <string name="compute_per_month">%1$s в месяц</string>
     <string name="compute_plan_change_there">Ваш план оплачивается в другом месте. Измените его там.</string>
     <string name="compute_plan_includes_pro">%1$s включает Pro, поэтому его можно отменить там.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Ваш план</string>
     <string name="compute_plan_yours_already">У вас уже есть этот план.</string>
     <string name="compute_plans_failed">Не удалось прочитать планы.</string>
+    <string name="compute_plans_include">Каждый включает Pro и почтовый анклав на весь месяц.</string>
     <string name="compute_plans_title">Планы вычислений</string>
     <string name="compute_promo">Промокредит (не для веб-поиска)</string>
     <string name="compute_redeem_balance_cap">Баланс достиг лимита, пополнить его больше нельзя.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Ограничения исключают анонимных держателей и поставщиков без TEE. Слова продавца о местоположении его машин никогда не служат доказательством.</string>
     <string name="models_residency_off_holder">Отключает модели от %1$s: не названа компания, которой принадлежат их машины.</string>
     <string name="models_residency_off_tee">Отключает модели от %1$s: они работают не в TEE.</string>
+    <string name="models_team_rule">Правило вашей команды</string>
     <string name="models_team_tee_floor">Ваша команда разрешает модели в TEE или на вашем устройстве</string>
     <string name="models_team_unsupported_harness">Ваша команда не разрешает использовать %1$s</string>
     <string name="models_tee_only">Только TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Вы решили оставить</string>
     <string name="private_local">Только на этом устройстве</string>
     <string name="private_network">Частная сеть</string>
+    <string name="private_no_matches">Ничего не найдено.</string>
     <string name="private_none">Нет сохранённых решений.</string>
     <string name="private_outside">При этом запуске были прочитаны внешние данные. Проверьте получателя.</string>
     <string name="private_prompt">Агент запрашивает конфиденциальные данные</string>
@@ -4561,6 +4565,12 @@
         <item quantity="few">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
         <item quantity="many">Отмеченные модели занимают %1$d имён (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
         <item quantity="other">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенного продавца</item>
+        <item quantity="few">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенных продавцов</item>
+        <item quantity="many">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенных продавцов</item>
+        <item quantity="other">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенного продавца</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Около %1$d токена в секунду на %2$s</item>

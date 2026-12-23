@@ -1573,6 +1573,7 @@
     <string name="compute_pay_store_two">This store account pays for two plans of this network. End one in the store, then continue.</string>
     <string name="compute_pay_unknown">We can\'t tell yet whether you were charged. If you were, it shows here by itself, so wait before you pay again.</string>
     <string name="compute_pay_waiting_store">The store is still finishing this purchase. It shows here once it\'s done, so don\'t buy it again.</string>
+    <string name="compute_paygo_state">Adding %1$s as you use it · %2$s of %3$s this month</string>
     <string name="compute_per_month">%1$s a month</string>
     <string name="compute_plan_change_there">Your plan is billed somewhere else, so change it there.</string>
     <string name="compute_plan_includes_pro">%1$s includes Pro, so you can cancel it there.</string>
@@ -1584,6 +1585,7 @@
     <string name="compute_plan_yours">Your plan</string>
     <string name="compute_plan_yours_already">You already have this plan.</string>
     <string name="compute_plans_failed">The plans couldn\'t be read.</string>
+    <string name="compute_plans_include">Each includes Pro and your mail enclave all month.</string>
     <string name="compute_plans_title">Compute plans</string>
     <string name="compute_promo">Promotional credit (not for web search)</string>
     <string name="compute_redeem_balance_cap">The balance is at its limit, so no more credit can be added.</string>
@@ -2617,6 +2619,7 @@
     <string name="models_residency_line">Restrictions turn off anonymous holders and providers without a TEE. A seller\'s own word about where its machines are never counts.</string>
     <string name="models_residency_off_holder">Turns off models from %1$s: no company is named as holding their machines.</string>
     <string name="models_residency_off_tee">Turns off models from %1$s: they don\'t run in a TEE.</string>
+    <string name="models_team_rule">Your team\'s rule</string>
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn\'t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
@@ -2987,6 +2990,7 @@
     <string name="private_kept">Kept by you</string>
     <string name="private_local">Only on this device</string>
     <string name="private_network">Private Network</string>
+    <string name="private_no_matches">Nothing matches.</string>
     <string name="private_none">No saved decisions.</string>
     <string name="private_outside">This run read outside content. Check the destination.</string>
     <string name="private_prompt">Your agent requests private input</string>
@@ -4559,6 +4563,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">The models checked take %1$d name (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
         <item quantity="other">The models checked take %1$d names (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">From %1$s in / %2$s out per M at %3$d verified seller</item>
+        <item quantity="other">From %1$s in / %2$s out per M at %3$d verified sellers</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">About %1$d token a second on %2$s</item>

@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">यह स्टोर खाता इस नेटवर्क के दो प्लान का भुगतान कर रहा है। स्टोर में एक खत्म करें, फिर जारी रखें।</string>
     <string name="compute_pay_unknown">अभी पता नहीं कि आपसे शुल्क लिया गया या नहीं। लिया गया होगा तो यह यहाँ अपने आप दिखेगा, इसलिए दोबारा भुगतान करने से पहले इंतज़ार करें।</string>
     <string name="compute_pay_waiting_store">स्टोर अभी यह खरीदारी पूरी कर रहा है। पूरी होने पर यह यहाँ दिखेगी, इसलिए दोबारा न खरीदें।</string>
+    <string name="compute_paygo_state">इस्तेमाल के साथ %1$s जुड़ते हैं · इस महीने %3$s में से %2$s</string>
     <string name="compute_per_month">%1$s प्रति माह</string>
     <string name="compute_plan_change_there">आपके प्लान का बिल कहीं और होता है, इसलिए इसे वहीं बदलें।</string>
     <string name="compute_plan_includes_pro">%1$s में Pro शामिल है, इसलिए आप उसे वहाँ रद्द कर सकते हैं।</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">आपका प्लान</string>
     <string name="compute_plan_yours_already">यह प्लान आपके पास पहले से है।</string>
     <string name="compute_plans_failed">प्लान पढ़े नहीं जा सके।</string>
+    <string name="compute_plans_include">हर प्लान में पूरे महीने के लिए Pro और आपका मेल एन्क्लेव शामिल है।</string>
     <string name="compute_plans_title">कंप्यूट प्लान</string>
     <string name="compute_promo">प्रचार क्रेडिट (वेब खोज के लिए नहीं)</string>
     <string name="compute_redeem_balance_cap">बैलेंस अपनी सीमा पर है, इसलिए और क्रेडिट नहीं जोड़ा जा सकता।</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">पाबंदियाँ अज्ञात धारकों और बिना TEE वाले प्रदाताओं को बाहर कर देती हैं। मशीनों की जगह के बारे में सिर्फ़ विक्रेता की बात को कभी सबूत नहीं माना जाता।</string>
     <string name="models_residency_off_holder">%1$s के मॉडल बंद करता है: उनकी मशीनें किस कंपनी के पास हैं, यह नहीं बताया गया है।</string>
     <string name="models_residency_off_tee">%1$s के मॉडल बंद करता है: वे TEE में नहीं चलते।</string>
+    <string name="models_team_rule">आपकी टीम का नियम</string>
     <string name="models_team_tee_floor">आपकी टीम TEE या आपके डिवाइस पर चलने वाले मॉडल की अनुमति देती है</string>
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>
     <string name="models_tee_only">केवल TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">आपने रखने का विकल्प चुना</string>
     <string name="private_local">केवल इस डिवाइस पर</string>
     <string name="private_network">निजी नेटवर्क</string>
+    <string name="private_no_matches">कोई मेल नहीं मिला।</string>
     <string name="private_none">कोई सहेजा गया निर्णय नहीं।</string>
     <string name="private_outside">इस रन ने बाहरी सामग्री पढ़ी है। गंतव्य जाँचें।</string>
     <string name="private_prompt">आपका एजेंट निजी जानकारी माँग रहा है</string>
@@ -4481,6 +4485,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
         <item quantity="other">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">%3$d सत्यापित विक्रेता के पास प्रति दस लाख टोकन %1$s इनपुट / %2$s आउटपुट से</item>
+        <item quantity="other">%3$d सत्यापित विक्रेताओं के पास प्रति दस लाख टोकन %1$s इनपुट / %2$s आउटपुट से</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s पर लगभग %1$d टोकन प्रति सेकंड</item>

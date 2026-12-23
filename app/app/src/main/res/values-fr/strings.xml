@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Ce compte de la boutique paie deux forfaits de ce réseau. Résiliez-en un dans la boutique, puis continuez.</string>
     <string name="compute_pay_unknown">Nous ne savons pas encore si vous avez été débité. Si c’est le cas, cela s’affichera ici tout seul : attendez avant de payer à nouveau.</string>
     <string name="compute_pay_waiting_store">La boutique termine encore cet achat. Il s’affichera ici une fois terminé, ne l’achetez pas à nouveau.</string>
+    <string name="compute_paygo_state">Ajout de %1$s au fil de l’utilisation · %2$s sur %3$s ce mois-ci</string>
     <string name="compute_per_month">%1$s par mois</string>
     <string name="compute_plan_change_there">Votre forfait est facturé ailleurs : modifiez-le là-bas.</string>
     <string name="compute_plan_includes_pro">%1$s inclut Pro, vous pouvez donc le résilier là-bas.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Votre forfait</string>
     <string name="compute_plan_yours_already">Vous avez déjà ce forfait.</string>
     <string name="compute_plans_failed">Impossible de lire les forfaits.</string>
+    <string name="compute_plans_include">Chacun inclut Pro et votre enclave de messagerie tout le mois.</string>
     <string name="compute_plans_title">Forfaits de calcul</string>
     <string name="compute_promo">Crédit promotionnel (hors recherche web)</string>
     <string name="compute_redeem_balance_cap">Le solde a atteint sa limite : impossible d’ajouter plus de crédit.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Les restrictions excluent les détenteurs anonymes et les fournisseurs sans TEE. La seule parole du vendeur sur la localisation de ses machines ne compte jamais.</string>
     <string name="models_residency_off_holder">Désactive les modèles de %1$s : aucune entreprise n’est nommée comme détentrice de leurs machines.</string>
     <string name="models_residency_off_tee">Désactive les modèles de %1$s : ils ne s’exécutent pas dans un TEE.</string>
+    <string name="models_team_rule">La règle de votre équipe</string>
     <string name="models_team_tee_floor">Votre équipe autorise les modèles dans un TEE ou sur votre appareil</string>
     <string name="models_team_unsupported_harness">Votre équipe n’autorise pas %1$s</string>
     <string name="models_tee_only">TEE uniquement</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Conservé par vous</string>
     <string name="private_local">Sur cet appareil uniquement</string>
     <string name="private_network">Réseau privé</string>
+    <string name="private_no_matches">Aucun résultat.</string>
     <string name="private_none">Aucune décision enregistrée.</string>
     <string name="private_outside">Cette exécution a lu du contenu externe. Vérifiez la destination.</string>
     <string name="private_prompt">Votre agent demande une saisie confidentielle</string>
@@ -4481,6 +4485,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Les modèles cochés occupent %1$d nom (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
         <item quantity="other">Les modèles cochés occupent %1$d noms (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeur vérifié</item>
+        <item quantity="other">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeurs vérifiés</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Environ %1$d jeton par seconde sur %2$s</item>

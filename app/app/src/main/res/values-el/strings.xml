@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Αυτός ο λογαριασμός καταστήματος πληρώνει δύο προγράμματα αυτού του δικτύου. Τερματίστε το ένα στο κατάστημα και συνεχίστε.</string>
     <string name="compute_pay_unknown">Δεν γνωρίζουμε ακόμη αν χρεωθήκατε. Αν ναι, θα εμφανιστεί εδώ από μόνο του, γι’ αυτό περιμένετε πριν πληρώσετε ξανά.</string>
     <string name="compute_pay_waiting_store">Το κατάστημα ολοκληρώνει ακόμη αυτή την αγορά. Θα εμφανιστεί εδώ όταν τελειώσει, γι’ αυτό μην αγοράσετε ξανά.</string>
+    <string name="compute_paygo_state">Προσθήκη %1$s ανάλογα με τη χρήση · %2$s από %3$s αυτόν τον μήνα</string>
     <string name="compute_per_month">%1$s τον μήνα</string>
     <string name="compute_plan_change_there">Το πρόγραμμά σας χρεώνεται αλλού, γι’ αυτό αλλάξτε το εκεί.</string>
     <string name="compute_plan_includes_pro">Το %1$s περιλαμβάνει το Pro, οπότε μπορείτε να το ακυρώσετε εκεί.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Το πρόγραμμά σας</string>
     <string name="compute_plan_yours_already">Έχετε ήδη αυτό το πρόγραμμα.</string>
     <string name="compute_plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων.</string>
+    <string name="compute_plans_include">Κάθε πρόγραμμα περιλαμβάνει Pro και τον θύλακα αλληλογραφίας για όλο τον μήνα.</string>
     <string name="compute_plans_title">Προγράμματα υπολογισμού</string>
     <string name="compute_promo">Προωθητική πίστωση (όχι για αναζήτηση στο web)</string>
     <string name="compute_redeem_balance_cap">Το υπόλοιπο έφτασε στο όριό του, οπότε δεν μπορεί να προστεθεί άλλη πίστωση.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Οι περιορισμοί αποκλείουν ανώνυμους κατόχους και παρόχους χωρίς TEE. Η δήλωση του πωλητή για την τοποθεσία των μηχανημάτων του δεν αποτελεί ποτέ απόδειξη.</string>
     <string name="models_residency_off_holder">Απενεργοποιεί μοντέλα από %1$s: δεν κατονομάζεται εταιρεία που κατέχει τα μηχανήματά τους.</string>
     <string name="models_residency_off_tee">Απενεργοποιεί μοντέλα από %1$s: δεν εκτελούνται σε TEE.</string>
+    <string name="models_team_rule">Ο κανόνας της ομάδας σου</string>
     <string name="models_team_tee_floor">Η ομάδα σου επιτρέπει μοντέλα σε TEE ή στη συσκευή σου</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Επιλέξατε διατήρηση</string>
     <string name="private_local">Μόνο σε αυτή τη συσκευή</string>
     <string name="private_network">Ιδιωτικό δίκτυο</string>
+    <string name="private_no_matches">Δεν υπάρχουν αποτελέσματα που ταιριάζουν.</string>
     <string name="private_none">Δεν υπάρχουν αποθηκευμένες αποφάσεις.</string>
     <string name="private_outside">Η εκτέλεση διάβασε εξωτερικό περιεχόμενο. Ελέγξτε τον προορισμό.</string>
     <string name="private_prompt">Ο πράκτοράς σας ζητά ιδιωτικά στοιχεία</string>
@@ -4481,6 +4485,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d όνομα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
         <item quantity="other">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d ονόματα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένο πωλητή</item>
+        <item quantity="other">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένους πωλητές</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Περίπου %1$d token το δευτερόλεπτο σε %2$s</item>

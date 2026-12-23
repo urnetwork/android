@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Akaunti hii ya duka inalipia mipango miwili ya mtandao huu. Komesha mmoja dukani, kisha uendelee.</string>
     <string name="compute_pay_unknown">Bado hatujui kama ulitozwa. Kama ulitozwa, itaonekana hapa yenyewe, kwa hivyo subiri kabla ya kulipa tena.</string>
     <string name="compute_pay_waiting_store">Duka bado linakamilisha ununuzi huu. Utaonekana hapa utakapokamilika, kwa hivyo usinunue tena.</string>
+    <string name="compute_paygo_state">%1$s huongezwa unapotumia · %2$s kati ya %3$s mwezi huu</string>
     <string name="compute_per_month">%1$s kwa mwezi</string>
     <string name="compute_plan_change_there">Mpango wako unalipiwa mahali pengine, kwa hivyo ubadilishe huko.</string>
     <string name="compute_plan_includes_pro">%1$s inajumuisha Pro, kwa hivyo unaweza kuighairi huko.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Mpango wako</string>
     <string name="compute_plan_yours_already">Tayari una mpango huu.</string>
     <string name="compute_plans_failed">Mipango haikuweza kusomwa.</string>
+    <string name="compute_plans_include">Kila mmoja unajumuisha Pro na mazingira salama ya barua mwezi mzima.</string>
     <string name="compute_plans_title">Mipango ya ukokotoaji</string>
     <string name="compute_promo">Salio la promosheni (si kwa utafutaji wa wavuti)</string>
     <string name="compute_redeem_balance_cap">Salio limefika kikomo, kwa hiyo salio zaidi haliwezi kuongezwa.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Vizuizi huondoa washikaji wasiojulikana na watoa huduma wasio na TEE. Neno la muuzaji kuhusu mahali mashine zake zilipo halihesabiwi kamwe kama ushahidi.</string>
     <string name="models_residency_off_holder">Huzima modeli za %1$s: hakuna kampuni iliyotajwa kuwa inashikilia mashine zao.</string>
     <string name="models_residency_off_tee">Huzima modeli za %1$s: haziendeshwi ndani ya TEE.</string>
+    <string name="models_team_rule">Kanuni ya timu yako</string>
     <string name="models_team_tee_floor">Timu yako inaruhusu modeli kwenye TEE au kwenye kifaa chako</string>
     <string name="models_team_unsupported_harness">Timu yako hairuhusu %1$s</string>
     <string name="models_tee_only">TEE pekee</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Umechagua kuiacha</string>
     <string name="private_local">Kwenye kifaa hiki pekee</string>
     <string name="private_network">Mtandao wa kibinafsi</string>
+    <string name="private_no_matches">Hakuna kinacholingana.</string>
     <string name="private_none">Hakuna maamuzi yaliyohifadhiwa.</string>
     <string name="private_outside">Utekelezaji huu ulisoma maudhui ya nje. Kagua unakopeleka taarifa.</string>
     <string name="private_prompt">Wakala wako anaomba taarifa za faragha</string>
@@ -4481,6 +4485,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Modeli zilizowekwa alama zinachukua jina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
         <item quantity="other">Modeli zilizowekwa alama zinachukua majina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Kuanzia %1$s ingizo / %2$s tokeo kwa tokeni milioni moja kwa muuzaji %3$d aliyethibitishwa</item>
+        <item quantity="other">Kuanzia %1$s ingizo / %2$s tokeo kwa tokeni milioni moja kwa wauzaji %3$d waliothibitishwa</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Takriban tokeni %1$d kwa sekunde kwenye %2$s</item>

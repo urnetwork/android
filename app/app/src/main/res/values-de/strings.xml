@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Dieses Store-Konto bezahlt zwei Pläne dieses Netzwerks. Beende einen im Store und fahre dann fort.</string>
     <string name="compute_pay_unknown">Wir wissen noch nicht, ob etwas abgebucht wurde. Falls ja, erscheint es hier von selbst. Warte also, bevor du noch einmal bezahlst.</string>
     <string name="compute_pay_waiting_store">Der Store schließt diesen Kauf noch ab. Er erscheint hier, sobald er fertig ist. Kaufe also nicht noch einmal.</string>
+    <string name="compute_paygo_state">%1$s werden bei Nutzung aufgeladen · %2$s von %3$s in diesem Monat</string>
     <string name="compute_per_month">%1$s im Monat</string>
     <string name="compute_plan_change_there">Dein Plan wird woanders abgerechnet. Ändere ihn dort.</string>
     <string name="compute_plan_includes_pro">%1$s enthält Pro, du kannst es dort also kündigen.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Dein Plan</string>
     <string name="compute_plan_yours_already">Du hast diesen Plan bereits.</string>
     <string name="compute_plans_failed">Die Pläne konnten nicht gelesen werden.</string>
+    <string name="compute_plans_include">Jeder enthält Pro und deine E-Mail-Enklave für den ganzen Monat.</string>
     <string name="compute_plans_title">Rechenpläne</string>
     <string name="compute_promo">Aktionsguthaben (nicht für die Websuche)</string>
     <string name="compute_redeem_balance_cap">Das Guthaben hat sein Limit erreicht, es kann nichts mehr hinzugefügt werden.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Einschränkungen schließen anonyme Halter und Anbieter ohne TEE aus. Die eigene Standortangabe des Verkäufers gilt nie als Nachweis.</string>
     <string name="models_residency_off_holder">Schaltet Modelle von %1$s aus: Es ist kein Unternehmen genannt, das ihre Maschinen besitzt.</string>
     <string name="models_residency_off_tee">Schaltet Modelle von %1$s aus: Sie laufen nicht in einer TEE.</string>
+    <string name="models_team_rule">Regel deines Teams</string>
     <string name="models_team_tee_floor">Dein Team erlaubt Modelle in einer TEE oder auf deinem Gerät</string>
     <string name="models_team_unsupported_harness">Dein Team erlaubt %1$s nicht</string>
     <string name="models_tee_only">Nur TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Von dir behalten</string>
     <string name="private_local">Nur auf diesem Gerät</string>
     <string name="private_network">Privates Netzwerk</string>
+    <string name="private_no_matches">Keine Treffer.</string>
     <string name="private_none">Keine gespeicherten Entscheidungen.</string>
     <string name="private_outside">Bei diesem Lauf wurden externe Inhalte gelesen. Prüfe das Ziel.</string>
     <string name="private_prompt">Dein Agent bittet um eine private Eingabe</string>
@@ -4481,6 +4485,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
         <item quantity="other">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Ab %1$s Eingabe / %2$s Ausgabe pro Million Tokens bei %3$d verifizierten Verkäufer</item>
+        <item quantity="other">Ab %1$s Eingabe / %2$s Ausgabe pro Million Tokens bei %3$d verifizierten Verkäufern</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Etwa %1$d Token pro Sekunde auf %2$s</item>

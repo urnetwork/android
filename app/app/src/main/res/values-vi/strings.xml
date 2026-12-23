@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">Tài khoản cửa hàng này đang trả tiền cho hai gói của mạng này. Hãy kết thúc một gói trong cửa hàng rồi tiếp tục.</string>
     <string name="compute_pay_unknown">Chưa thể biết bạn đã bị tính phí hay chưa. Nếu có, thông tin sẽ tự hiện ở đây, nên hãy chờ trước khi thanh toán lại.</string>
     <string name="compute_pay_waiting_store">Cửa hàng vẫn đang hoàn tất giao dịch mua này. Nó sẽ hiện ở đây khi xong, nên đừng mua lại.</string>
+    <string name="compute_paygo_state">Thêm %1$s khi bạn sử dụng · %2$s trong số %3$s tháng này</string>
     <string name="compute_per_month">%1$s mỗi tháng</string>
     <string name="compute_plan_change_there">Gói của bạn được tính phí ở nơi khác, nên hãy thay đổi tại đó.</string>
     <string name="compute_plan_includes_pro">%1$s đã bao gồm Pro, nên bạn có thể hủy gói đó ở đấy.</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">Gói của bạn</string>
     <string name="compute_plan_yours_already">Bạn đã có gói này.</string>
     <string name="compute_plans_failed">Không đọc được các gói.</string>
+    <string name="compute_plans_include">Mỗi gói đều bao gồm Pro và vùng bảo mật thư suốt tháng.</string>
     <string name="compute_plans_title">Gói điện toán</string>
     <string name="compute_promo">Tín dụng khuyến mãi (không dùng cho tìm kiếm web)</string>
     <string name="compute_redeem_balance_cap">Số dư đã đạt giới hạn nên không thể nạp thêm.</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">Các hạn chế loại trừ bên nắm giữ ẩn danh và nhà cung cấp không có TEE. Lời người bán về vị trí máy của họ không bao giờ được coi là bằng chứng.</string>
     <string name="models_residency_off_holder">Tắt các mô hình của %1$s: không nêu công ty nào nắm giữ máy của họ.</string>
     <string name="models_residency_off_tee">Tắt các mô hình của %1$s: chúng không chạy trong TEE.</string>
+    <string name="models_team_rule">Quy tắc của nhóm bạn</string>
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">Bạn đã chọn giữ lại</string>
     <string name="private_local">Chỉ trên thiết bị này</string>
     <string name="private_network">Mạng riêng tư</string>
+    <string name="private_no_matches">Không có mục nào khớp.</string>
     <string name="private_none">Không có quyết định nào được lưu.</string>
     <string name="private_outside">Lượt chạy này đã đọc nội dung bên ngoài. Hãy kiểm tra đích đến.</string>
     <string name="private_prompt">Tác nhân yêu cầu bạn nhập thông tin riêng tư</string>
@@ -4441,6 +4445,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">Các mô hình đã đánh dấu chiếm %1$d tên (mỗi mức nỗ lực một tên), nhưng danh sách chỉ chứa tối đa %2$d. Hãy đánh dấu ít hơn hoặc cho phép mọi mô hình.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">Từ %1$s vào / %2$s ra mỗi triệu token tại %3$d người bán đã xác minh</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">Khoảng %1$d token mỗi giây trên %2$s</item>

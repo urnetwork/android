@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">此商店账号在为该网络的两个套餐付款。请在商店中终止其中一个，然后继续。</string>
     <string name="compute_pay_unknown">目前还无法确定是否已扣款。如果已扣款，这里会自动显示，请先等待，不要再次付款。</string>
     <string name="compute_pay_waiting_store">商店仍在处理这笔购买。完成后会显示在这里，请勿重复购买。</string>
+    <string name="compute_paygo_state">按使用量每次充值 %1$s · 本月已充值 %2$s，上限 %3$s</string>
     <string name="compute_per_month">每月 %1$s</string>
     <string name="compute_plan_change_there">你的套餐在别处计费，请在那里更改。</string>
     <string name="compute_plan_includes_pro">%1$s 已包含 Pro，你可以在那里取消它。</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">你的套餐</string>
     <string name="compute_plan_yours_already">你已拥有此套餐。</string>
     <string name="compute_plans_failed">无法读取套餐。</string>
+    <string name="compute_plans_include">每种套餐都包含 Pro 和整月邮件安全区。</string>
     <string name="compute_plans_title">计算套餐</string>
     <string name="compute_promo">促销额度（不可用于网页搜索）</string>
     <string name="compute_redeem_balance_cap">余额已达上限，无法再充值。</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">限制会排除匿名持有者以及没有 TEE 的提供商。卖家自己声称的机器位置绝不能作为证据。</string>
     <string name="models_residency_off_holder">关闭 %1$s 的模型：没有指明哪家公司持有其机器。</string>
     <string name="models_residency_off_tee">关闭 %1$s 的模型：它们不在 TEE 中运行。</string>
+    <string name="models_team_rule">团队的规则</string>
     <string name="models_team_tee_floor">团队允许使用在 TEE 或你的设备上运行的模型</string>
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>
     <string name="models_tee_only">仅限 TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">你选择了保留</string>
     <string name="private_local">仅在此设备上</string>
     <string name="private_network">私有网络</string>
+    <string name="private_no_matches">没有匹配项。</string>
     <string name="private_none">没有已保存的决定。</string>
     <string name="private_outside">本次运行读取了外部内容。请核对目标位置。</string>
     <string name="private_prompt">你的智能体请求输入隐私信息</string>
@@ -4441,6 +4445,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">已勾选的模型占用 %1$d 个名称（每个推理强度一个），但列表最多容纳 %2$d 个。请少勾选一些，或允许所有模型。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">%3$d 家已验证的卖家，每百万 token 输入 %1$s / 输出 %2$s 起</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">在 %2$s 上每秒约 %1$d 个 token</item>

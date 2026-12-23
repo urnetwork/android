@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">บัญชีสโตร์นี้จ่ายค่าแพ็กเกจของเครือข่ายนี้สองรายการ ยุติหนึ่งรายการในสโตร์แล้วดำเนินการต่อ</string>
     <string name="compute_pay_unknown">เรายังไม่ทราบว่ามีการเรียกเก็บเงินจากคุณหรือไม่ หากมี ข้อมูลจะแสดงที่นี่เอง โปรดรอก่อนชำระอีกครั้ง</string>
     <string name="compute_pay_waiting_store">สโตร์ยังดำเนินการซื้อนี้ไม่เสร็จ ข้อมูลจะแสดงที่นี่เมื่อเสร็จแล้ว อย่าซื้อซ้ำ</string>
+    <string name="compute_paygo_state">เพิ่ม %1$s ตามการใช้งาน · %2$s จาก %3$s ในเดือนนี้</string>
     <string name="compute_per_month">เดือนละ %1$s</string>
     <string name="compute_plan_change_there">แพ็กเกจของคุณเรียกเก็บเงินที่อื่น โปรดเปลี่ยนที่นั่น</string>
     <string name="compute_plan_includes_pro">%1$s รวม Pro ไว้แล้ว คุณจึงยกเลิกที่นั่นได้</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">แพ็กเกจของคุณ</string>
     <string name="compute_plan_yours_already">คุณมีแพ็กเกจนี้อยู่แล้ว</string>
     <string name="compute_plans_failed">อ่านแพ็กเกจไม่ได้</string>
+    <string name="compute_plans_include">ทุกแพ็กเกจรวม Pro และเอนเคลฟอีเมลตลอดเดือน</string>
     <string name="compute_plans_title">แพ็กเกจประมวลผล</string>
     <string name="compute_promo">เครดิตโปรโมชัน (ใช้ค้นหาเว็บไม่ได้)</string>
     <string name="compute_redeem_balance_cap">ยอดคงเหลือถึงขีดจำกัดแล้ว จึงเพิ่มเครดิตไม่ได้อีก</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">ข้อจำกัดจะไม่รวมผู้ถือครองที่ไม่ระบุชื่อและผู้ให้บริการที่ไม่มี TEE คำกล่าวของผู้ขายเกี่ยวกับสถานที่ตั้งเครื่องของตนไม่ถือเป็นหลักฐาน</string>
     <string name="models_residency_off_holder">ปิดโมเดลของ %1$s เพราะไม่ได้ระบุบริษัทที่ถือครองเครื่อง</string>
     <string name="models_residency_off_tee">ปิดโมเดลของ %1$s เพราะไม่ได้ทำงานใน TEE</string>
+    <string name="models_team_rule">กฎของทีมคุณ</string>
     <string name="models_team_tee_floor">ทีมของคุณอนุญาตโมเดลใน TEE หรือบนอุปกรณ์ของคุณ</string>
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>
     <string name="models_tee_only">เฉพาะ TEE</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">คุณเลือกเก็บไว้</string>
     <string name="private_local">เฉพาะในอุปกรณ์นี้</string>
     <string name="private_network">เครือข่ายส่วนตัว</string>
+    <string name="private_no_matches">ไม่มีรายการที่ตรงกัน</string>
     <string name="private_none">ไม่มีการตัดสินใจที่บันทึกไว้</string>
     <string name="private_outside">การทำงานนี้อ่านเนื้อหาภายนอก โปรดตรวจสอบปลายทาง</string>
     <string name="private_prompt">เอเจนต์ของคุณขอให้ป้อนข้อมูลส่วนตัว</string>
@@ -4441,6 +4445,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">โมเดลที่เลือกใช้ชื่อ %1$d ชื่อ (หนึ่งชื่อต่อระดับความพยายาม) แต่รายการรับได้สูงสุด %2$d ชื่อ เลือกให้น้อยลง หรืออนุญาตทุกโมเดล</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">เริ่มต้นที่ขาเข้า %1$s / ขาออก %2$s ต่อล้านโทเค็น จากผู้ขายที่ตรวจสอบแล้ว %3$d ราย</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">ประมาณ %1$d โทเค็นต่อวินาทีบน %2$s</item>

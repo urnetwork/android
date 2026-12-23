@@ -1527,6 +1527,7 @@
     <string name="compute_pay_store_two">このストアアカウントは、このネットワークのプランを 2 つ支払っています。ストアで 1 つを終了してから続けてください。</string>
     <string name="compute_pay_unknown">請求されたかどうかはまだ分かりません。請求されていればここに自動で表示されるので、もう一度支払う前にお待ちください。</string>
     <string name="compute_pay_waiting_store">ストアがこの購入を処理中です。終わるとここに表示されるので、もう一度購入しないでください。</string>
+    <string name="compute_paygo_state">使用に応じて %1$s ずつ追加 · 今月は %3$s のうち %2$s</string>
     <string name="compute_per_month">月 %1$s</string>
     <string name="compute_plan_change_there">プランは別の場所で請求されています。そちらで変更してください。</string>
     <string name="compute_plan_includes_pro">%1$s には Pro が含まれているため、そちらで解約できます。</string>
@@ -1538,6 +1539,7 @@
     <string name="compute_plan_yours">現在のプラン</string>
     <string name="compute_plan_yours_already">このプランはすでに利用中です。</string>
     <string name="compute_plans_failed">プランを読み込めませんでした。</string>
+    <string name="compute_plans_include">どのプランにも Pro とメール用エンクレーブ (1 か月間) が含まれます。</string>
     <string name="compute_plans_title">コンピューティングプラン</string>
     <string name="compute_promo">プロモーションクレジット（ウェブ検索には使えません）</string>
     <string name="compute_redeem_balance_cap">残高が上限に達しているため、これ以上追加できません。</string>
@@ -2564,6 +2566,7 @@
     <string name="models_residency_line">制限すると匿名の保有者や TEE のないプロバイダーは利用できません。マシンの所在地に関する販売者自身の申告は証拠として認められません。</string>
     <string name="models_residency_off_holder">%1$s のモデルをオフにします。マシンを保有する会社名が示されていません。</string>
     <string name="models_residency_off_tee">%1$s のモデルをオフにします。TEE 内で実行されません。</string>
+    <string name="models_team_rule">チームのルール</string>
     <string name="models_team_tee_floor">チームでは TEE またはお使いのデバイスで動作するモデルを許可しています</string>
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>
     <string name="models_tee_only">TEE のみ</string>
@@ -2927,6 +2930,7 @@
     <string name="private_kept">保持を選択済み</string>
     <string name="private_local">このデバイスのみ</string>
     <string name="private_network">プライベートネットワーク</string>
+    <string name="private_no_matches">一致するものはありません。</string>
     <string name="private_none">保存された決定はありません。</string>
     <string name="private_outside">この実行では外部コンテンツを読み込みました。送信先を確認してください。</string>
     <string name="private_prompt">エージェントが非公開の入力を求めています</string>
@@ -4441,6 +4445,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">チェックしたモデルは %1$d 個の名前（推論レベルごとに 1 つ）を使いますが、リストに入るのは最大 %2$d 個です。チェックを減らすか、すべてのモデルを許可してください。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">認証済みの販売者 %3$d 社で、100 万トークンあたり入力 %1$s / 出力 %2$s から</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">%2$s で毎秒約 %1$d トークン</item>
