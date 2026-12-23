@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Inafanya kazi</string>
     <string name="bot_programs_line">Kila programu ambayo mawakala wako wanaendesha, pamoja na chanzo chake, ratiba yake, maendeleo yake na matumizi yake.</string>
     <string name="bot_programs_title">Programu</string>
+    <string name="bot_question_answer_by">Jibu kabla ya %1$s</string>
     <string name="bot_run_agents_active">Mawakala walio hai: %1$d</string>
     <string name="bot_run_agents_waiting">Mawakala walio hai: %1$d. Mmoja anakusubiri.</string>
     <string name="bot_run_answer_failed">Jibu lako halikupokelewa</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Kina data ya matumizi yenye kikomo, kwa hivyo kinaendelea kikiwa na alama ya matumizi yenye kikomo.</string>
     <string name="bot_sessions_switch_line">Kifaa hiki kinakiendeleza kutoka ujumbe wake wa mwisho, na historia yake inabaki kama ilivyokuwa.</string>
     <string name="bot_sessions_switch_live">Wakala wake bado anafanya kazi, kwa hivyo huwezi kubadilisha kwenda kwake hadi asimame.</string>
+    <string name="bot_sessions_switch_live_on">Inafanya kazi kwenye %1$s. Unaweza kubadilisha ikiisha kazi.</string>
     <string name="bot_sessions_switch_live_unknown">Haikuwezekana kusoma kama wakala wake bado anafanya kazi, kwa hivyo huwezi kubadilisha kwenda kwake sasa.</string>
     <string name="bot_sessions_switch_model_elsewhere">Kilitumia %1$s, ambayo kifaa hiki hakiwezi kuendesha. Chagua modeli ambayo kifaa hiki kinaweza kutumia.</string>
     <string name="bot_sessions_switch_not_found">Kipindi hiki hakipo kwenye kifaa hiki.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Kipindi</string>
     <string name="bot_wait_job">Kazi</string>
     <string name="bot_wait_parked">Imesitishwa</string>
-    <string name="bot_wait_waited">Ilisubiri %2$s kwa %1$s</string>
+    <string name="bot_waited_agent">Ilisubiri wakala mwingine kwa %1$s</string>
+    <string name="bot_waited_approval">Ilisubiri idhini kwa %1$s</string>
+    <string name="bot_waited_device">Ilisubiri kifaa kwa %1$s</string>
+    <string name="bot_waited_host">Ilisubiri kompyuta yenye shughuli kwa %1$s</string>
+    <string name="bot_waited_job">Ilisubiri amri kwa %1$s</string>
+    <string name="bot_waited_key">Ilisubiri kazi nyingine kwa %1$s</string>
+    <string name="bot_waited_other">Ilisubiri kwa %1$s</string>
+    <string name="bot_waited_person">Ilikusubiri kwa %1$s</string>
+    <string name="bot_waited_provider">Ilisubiri modeli au huduma kwa %1$s</string>
+    <string name="bot_waited_session">Ilisubiri kipindi kingine kwa %1$s</string>
+    <string name="bot_waited_store">Ilisubiri hifadhi kwa %1$s</string>
     <string name="bot_work_final_unknown">Haijulikani jinsi uendeshaji huu ulivyoisha</string>
     <string name="bot_work_needs_you">Inakuhitaji (%1$d)</string>
     <string name="bot_work_new_goal">Lengo jipya</string>
     <string name="bot_work_no_goal_reported">Hakuna lengo lililoripotiwa</string>
     <string name="bot_work_of">%1$d kati ya %2$d</string>
+    <string name="bot_work_on_device">Kama kipindi hiki kina mpango, uko kwenye %1$s.</string>
+    <string name="bot_work_on_other_device">Kama kipindi hiki kina mpango, uko kwenye kifaa kingine.</string>
     <string name="bot_work_open_plan">Fungua mpango</string>
     <string name="bot_work_plan_updated">Mpango umesasishwa</string>
     <string name="bot_work_reported">Imeripotiwa na programu</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Acha</string>
     <string name="private_kept">Umechagua kuiacha</string>
     <string name="private_local">Kwenye kifaa hiki pekee</string>
+    <string name="private_more_waiting">Zingine zinazosubiri: %1$d</string>
     <string name="private_network">Mtandao wa kibinafsi</string>
     <string name="private_no_matches">Hakuna kinacholingana.</string>
     <string name="private_none">Hakuna maamuzi yaliyohifadhiwa.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">mawakala %1$d</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d wazi</item>
-        <item quantity="other">%1$d wazi</item>
+        <item quantity="one">%1$d za kukagua</item>
+        <item quantity="other">%1$d za kukagua</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">Matatizo %1$d</item>

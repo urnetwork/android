@@ -221,9 +221,9 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     private val found = sample.copy(
         window = window(
-            listOf(rows[1].copy(group = "", files = listOf(BotSessionFile("internal/limiter/limiter_test.go", "a2"), BotSessionFile("ur://home/notes/limits.md", "")))),
+            listOf(rows[1].copy(files = listOf(BotSessionFile("internal/limiter/limiter_test.go", "a2"), BotSessionFile("ur://home/notes/limits.md", "")))),
         ),
-        groupCounts = emptyMap(),
+        groupCounts = mapOf("today" to 1),
         query = "limiter",
         search = "complete",
     )

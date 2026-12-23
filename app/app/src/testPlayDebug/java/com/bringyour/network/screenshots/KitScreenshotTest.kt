@@ -235,8 +235,8 @@ class KitScreenshotTest : ScreenshotTest() {
                     title = "Approval needed",
                     body = "limiter-fix wants to push 2 commits.",
                     command = "git push origin limiter-fix --force-with-lease",
-                    actions = listOf(act("Approve"), act("Deny"), act("Always allow")),
-                    menuLabel = "More options",
+                    actions = listOf(act("Approve")),
+                    refuse = act("Deny"),
                 )
             }
             title("Loading")

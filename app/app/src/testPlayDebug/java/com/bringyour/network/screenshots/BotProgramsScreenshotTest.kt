@@ -257,7 +257,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
         key = "digest", group = Sdk.SidecarProgramSectionRunning, name = "Weekly digest", kindId = Sdk.SidecarProgramKindTemplate,
         agentsRunning = 1, agentsTotal = 1, places = listOf(here), spendTodayNanoUsd = 210_000_000,
         status = run("Write the digest of what shipped", 41, 60, "pull requests", KitProgress.Filled(KitPart(0.68f, 0.05f))).copy(
-            failed = 3, needsYou = 1, waits = listOf(WorkWait("w1", "approval", "your approval to push", now - 4 * 60_000)),
+            failed = 3, needsYou = 1, waits = listOf(WorkWait("w1", "approval", now - 4 * 60_000)),
         ),
         runId = "run-2", canStop = true,
     )

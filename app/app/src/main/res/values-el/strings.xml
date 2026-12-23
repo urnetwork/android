@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Εργάζεται</string>
     <string name="bot_programs_line">Κάθε πρόγραμμα που εκτελούν οι πράκτορές σας, με την προέλευσή του, το χρονοδιάγραμμά του, την πρόοδό του και τα έξοδά του.</string>
     <string name="bot_programs_title">Προγράμματα</string>
+    <string name="bot_question_answer_by">Απάντηση έως %1$s</string>
     <string name="bot_run_agents_active">Ενεργοί πράκτορες: %1$d</string>
     <string name="bot_run_agents_waiting">Ενεργοί πράκτορες: %1$d. Ένας σας περιμένει.</string>
     <string name="bot_run_answer_failed">Η απάντησή σας δεν καταχωρίστηκε</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Περιέχει δεδομένα περιορισμένης χρήσης, οπότε συνεχίζει με σήμανση «περιορισμένη χρήση».</string>
     <string name="bot_sessions_switch_line">Αυτή η συσκευή τη συνεχίζει από το τελευταίο της μήνυμα και το ιστορικό της μένει όπως ήταν.</string>
     <string name="bot_sessions_switch_live">Ο πράκτοράς της εξακολουθεί να εργάζεται, οπότε δεν μπορείτε να μεταβείτε σε αυτή μέχρι να σταματήσει.</string>
+    <string name="bot_sessions_switch_live_on">Εργάζεται στη συσκευή %1$s. Μπορείτε να μεταβείτε όταν μείνει αδρανής.</string>
     <string name="bot_sessions_switch_live_unknown">Δεν ήταν δυνατό να διαβαστεί αν ο πράκτοράς της εργάζεται ακόμη, οπότε δεν μπορείτε να μεταβείτε σε αυτή τώρα.</string>
     <string name="bot_sessions_switch_model_elsewhere">Χρησιμοποιούσε το %1$s, που αυτή η συσκευή δεν μπορεί να εκτελέσει. Επιλέξτε ένα μοντέλο που μπορεί να χρησιμοποιήσει αυτή η συσκευή.</string>
     <string name="bot_sessions_switch_not_found">Αυτή η συνεδρία δεν βρίσκεται σε αυτή τη συσκευή.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Συνεδρία</string>
     <string name="bot_wait_job">Εργασία</string>
     <string name="bot_wait_parked">Σε παύση</string>
-    <string name="bot_wait_waited">Αναμονή %1$s για %2$s</string>
+    <string name="bot_waited_agent">Αναμονή %1$s για άλλον πράκτορα</string>
+    <string name="bot_waited_approval">Αναμονή %1$s για έγκριση</string>
+    <string name="bot_waited_device">Αναμονή %1$s για συσκευή</string>
+    <string name="bot_waited_host">Αναμονή %1$s για απασχολημένο υπολογιστή</string>
+    <string name="bot_waited_job">Αναμονή %1$s για εντολή</string>
+    <string name="bot_waited_key">Αναμονή %1$s για άλλη εργασία</string>
+    <string name="bot_waited_other">Αναμονή %1$s</string>
+    <string name="bot_waited_person">Αναμονή %1$s για εσάς</string>
+    <string name="bot_waited_provider">Αναμονή %1$s για μοντέλο ή υπηρεσία</string>
+    <string name="bot_waited_session">Αναμονή %1$s για άλλη συνεδρία</string>
+    <string name="bot_waited_store">Αναμονή %1$s για τον αποθηκευτικό χώρο</string>
     <string name="bot_work_final_unknown">Δεν είναι γνωστό πώς τελείωσε αυτή η εκτέλεση</string>
     <string name="bot_work_needs_you">Σας χρειάζεται (%1$d)</string>
     <string name="bot_work_new_goal">Νέος στόχος</string>
     <string name="bot_work_no_goal_reported">Δεν αναφέρθηκε στόχος</string>
     <string name="bot_work_of">%1$d από %2$d</string>
+    <string name="bot_work_on_device">Αν υπάρχει πλάνο για αυτή τη συνεδρία, βρίσκεται στη συσκευή %1$s.</string>
+    <string name="bot_work_on_other_device">Αν υπάρχει πλάνο για αυτή τη συνεδρία, βρίσκεται σε άλλη συσκευή.</string>
     <string name="bot_work_open_plan">Άνοιγμα του πλάνου</string>
     <string name="bot_work_plan_updated">Το πλάνο ενημερώθηκε</string>
     <string name="bot_work_reported">Αναφέρθηκε από το πρόγραμμα</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Διατήρηση</string>
     <string name="private_kept">Επιλέξατε διατήρηση</string>
     <string name="private_local">Μόνο σε αυτή τη συσκευή</string>
+    <string name="private_more_waiting">Ακόμη σε αναμονή: %1$d</string>
     <string name="private_network">Ιδιωτικό δίκτυο</string>
     <string name="private_no_matches">Δεν υπάρχουν αποτελέσματα που ταιριάζουν.</string>
     <string name="private_none">Δεν υπάρχουν αποθηκευμένες αποφάσεις.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d πράκτορες</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d ανοιχτό</item>
-        <item quantity="other">%1$d ανοιχτά</item>
+        <item quantity="one">Για έλεγχο: %1$d</item>
+        <item quantity="other">Για έλεγχο: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">Προβλήματα %1$d</item>

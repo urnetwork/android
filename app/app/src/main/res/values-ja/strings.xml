@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">作業中</string>
     <string name="bot_programs_line">エージェントが実行するすべてのプログラムと、その出どころ、スケジュール、進捗、支出。</string>
     <string name="bot_programs_title">プログラム</string>
+    <string name="bot_question_answer_by">回答期限: %1$s</string>
     <string name="bot_run_agents_active">稼働中のエージェント: %1$d</string>
     <string name="bot_run_agents_waiting">稼働中のエージェント: %1$d。1 つがあなたを待っています。</string>
     <string name="bot_run_answer_failed">回答は反映されませんでした</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">利用が制限されたデータを含むため、利用制限付きとして続行します。</string>
     <string name="bot_sessions_switch_line">このデバイスが最後のメッセージから引き継ぎます。履歴はそのまま残ります。</string>
     <string name="bot_sessions_switch_live">エージェントがまだ作業中のため、停止するまで切り替えられません。</string>
+    <string name="bot_sessions_switch_live_on">%1$s で作業中です。待機中になったら切り替えられます。</string>
     <string name="bot_sessions_switch_live_unknown">エージェントがまだ作業中か確認できなかったため、今は切り替えられません。</string>
     <string name="bot_sessions_switch_model_elsewhere">%1$s を使用していましたが、このデバイスでは実行できません。このデバイスで使えるモデルを選んでください。</string>
     <string name="bot_sessions_switch_not_found">このセッションはこのデバイスにありません。</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">セッション</string>
     <string name="bot_wait_job">ジョブ</string>
     <string name="bot_wait_parked">保留中</string>
-    <string name="bot_wait_waited">%2$sを%1$s待機</string>
+    <string name="bot_waited_agent">別のエージェントを%1$s待機</string>
+    <string name="bot_waited_approval">承認を%1$s待機</string>
+    <string name="bot_waited_device">デバイスを%1$s待機</string>
+    <string name="bot_waited_host">使用中のコンピューターを%1$s待機</string>
+    <string name="bot_waited_job">コマンドを%1$s待機</string>
+    <string name="bot_waited_key">ほかの作業を%1$s待機</string>
+    <string name="bot_waited_other">%1$s待機</string>
+    <string name="bot_waited_person">あなたの対応を%1$s待機</string>
+    <string name="bot_waited_provider">モデルまたはサービスを%1$s待機</string>
+    <string name="bot_waited_session">別のセッションを%1$s待機</string>
+    <string name="bot_waited_store">ストレージを%1$s待機</string>
     <string name="bot_work_final_unknown">この実行がどう終わったかは不明です</string>
     <string name="bot_work_needs_you">対応が必要 (%1$d)</string>
     <string name="bot_work_new_goal">新しい目標</string>
     <string name="bot_work_no_goal_reported">目標の報告はありません</string>
     <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_on_device">このセッションの計画がある場合は、%1$s にあります。</string>
+    <string name="bot_work_on_other_device">このセッションの計画がある場合は、別のデバイスにあります。</string>
     <string name="bot_work_open_plan">計画を開く</string>
     <string name="bot_work_plan_updated">計画を更新</string>
     <string name="bot_work_reported">プログラムによる報告</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">保持する</string>
     <string name="private_kept">保持を選択済み</string>
     <string name="private_local">このデバイスのみ</string>
+    <string name="private_more_waiting">ほかに %1$d 件が待機中</string>
     <string name="private_network">プライベートネットワーク</string>
     <string name="private_no_matches">一致するものはありません。</string>
     <string name="private_none">保存された決定はありません。</string>
@@ -4396,7 +4411,7 @@
         <item quantity="other">エージェント %1$d 個</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="other">未完了 %1$d</item>
+        <item quantity="other">要確認 %1$d 件</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="other">問題%1$d件</item>

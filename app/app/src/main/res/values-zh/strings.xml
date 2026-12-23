@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">工作中</string>
     <string name="bot_programs_line">你的智能体运行的每个计划，以及它的来源、日程、进度和花费。</string>
     <string name="bot_programs_title">计划</string>
+    <string name="bot_question_answer_by">请在 %1$s 前回答</string>
     <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
     <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">它包含限制使用的数据，因此会带着“限制使用”标记继续。</string>
     <string name="bot_sessions_switch_line">此设备会从最后一条消息继续，历史记录保持不变。</string>
     <string name="bot_sessions_switch_live">它的智能体仍在工作，因此在其停止前无法切换到它。</string>
+    <string name="bot_sessions_switch_live_on">正在 %1$s 上工作。空闲后即可切换。</string>
     <string name="bot_sessions_switch_live_unknown">无法读取它的智能体是否仍在工作，因此现在无法切换到它。</string>
     <string name="bot_sessions_switch_model_elsewhere">它使用的是 %1$s，此设备无法运行。请选择此设备可以使用的模型。</string>
     <string name="bot_sessions_switch_not_found">此会话不在这台设备上。</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">会话</string>
     <string name="bot_wait_job">任务</string>
     <string name="bot_wait_parked">已挂起</string>
-    <string name="bot_wait_waited">等待%2$s用了%1$s</string>
+    <string name="bot_waited_agent">等待其他智能体用了%1$s</string>
+    <string name="bot_waited_approval">等待批准用了%1$s</string>
+    <string name="bot_waited_device">等待设备用了%1$s</string>
+    <string name="bot_waited_host">等待繁忙的计算机用了%1$s</string>
+    <string name="bot_waited_job">等待命令用了%1$s</string>
+    <string name="bot_waited_key">等待其他工作用了%1$s</string>
+    <string name="bot_waited_other">等待了%1$s</string>
+    <string name="bot_waited_person">等待你用了%1$s</string>
+    <string name="bot_waited_provider">等待模型或服务用了%1$s</string>
+    <string name="bot_waited_session">等待其他会话用了%1$s</string>
+    <string name="bot_waited_store">等待存储用了%1$s</string>
     <string name="bot_work_final_unknown">不清楚这次运行是如何结束的</string>
     <string name="bot_work_needs_you">需要你处理（%1$d）</string>
     <string name="bot_work_new_goal">新目标</string>
     <string name="bot_work_no_goal_reported">未报告目标</string>
     <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_on_device">如果此会话有计划，计划在 %1$s 上。</string>
+    <string name="bot_work_on_other_device">如果此会话有计划，计划在另一台设备上。</string>
     <string name="bot_work_open_plan">打开计划</string>
     <string name="bot_work_plan_updated">计划已更新</string>
     <string name="bot_work_reported">由程序报告</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">保留</string>
     <string name="private_kept">你选择了保留</string>
     <string name="private_local">仅在此设备上</string>
+    <string name="private_more_waiting">还有 %1$d 个在等待</string>
     <string name="private_network">私有网络</string>
     <string name="private_no_matches">没有匹配项。</string>
     <string name="private_none">没有已保存的决定。</string>
@@ -4396,7 +4411,7 @@
         <item quantity="other">%1$d 个智能体</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="other">%1$d 项未完成</item>
+        <item quantity="other">%1$d 项待查看</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="other">%1$d 个故障</item>

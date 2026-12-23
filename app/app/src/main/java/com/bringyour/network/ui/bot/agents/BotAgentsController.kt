@@ -346,6 +346,9 @@ internal data class BotApproval(
     // a SidecarApprovalsOutcome* value, and the core's own line for one it refused
     val outcome: String = "",
     val outcomeText: String = "",
+    // the names of the person's other devices that can answer it, and whether there are more than these
+    val devices: List<String> = emptyList(),
+    val moreDevices: Boolean = false,
 )
 
 /** The sdk's controller of the agents' requests (SidecarAgentApprovalsViewController). */

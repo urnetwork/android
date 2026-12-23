@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Pracuje</string>
     <string name="bot_programs_line">Każdy program uruchamiany przez twoich agentów, z jego pochodzeniem, harmonogramem, postępem i wydatkami.</string>
     <string name="bot_programs_title">Programy</string>
+    <string name="bot_question_answer_by">Odpowiedz do %1$s</string>
     <string name="bot_run_agents_active">Aktywni agenci: %1$d</string>
     <string name="bot_run_agents_waiting">Aktywni agenci: %1$d. Jeden czeka na Ciebie.</string>
     <string name="bot_run_answer_failed">Twoja odpowiedź nie została przyjęta</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Zawiera dane o ograniczonym użyciu, więc kontynuuje z oznaczeniem ograniczone użycie.</string>
     <string name="bot_sessions_switch_line">To urządzenie podejmie ją od ostatniej wiadomości, a jej historia pozostanie bez zmian.</string>
     <string name="bot_sessions_switch_live">Jej agent nadal pracuje, więc nie można się na nią przełączyć, dopóki nie przestanie.</string>
+    <string name="bot_sessions_switch_live_on">Pracuje na urządzeniu %1$s. Przełączysz się, gdy będzie bezczynna.</string>
     <string name="bot_sessions_switch_live_unknown">Nie udało się sprawdzić, czy jej agent nadal pracuje, więc nie można się teraz na nią przełączyć.</string>
     <string name="bot_sessions_switch_model_elsewhere">Używała modelu %1$s, którego to urządzenie nie może uruchomić. Wybierz model, którego to urządzenie może używać.</string>
     <string name="bot_sessions_switch_not_found">Tej sesji nie ma na tym urządzeniu.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Sesja</string>
     <string name="bot_wait_job">Zadanie</string>
     <string name="bot_wait_parked">Wstrzymano</string>
-    <string name="bot_wait_waited">Czas oczekiwania na %2$s to %1$s</string>
+    <string name="bot_waited_agent">Czekanie na innego agenta: %1$s</string>
+    <string name="bot_waited_approval">Czekanie na zatwierdzenie: %1$s</string>
+    <string name="bot_waited_device">Czekanie na urządzenie: %1$s</string>
+    <string name="bot_waited_host">Czekanie na zajęty komputer: %1$s</string>
+    <string name="bot_waited_job">Czekanie na polecenie: %1$s</string>
+    <string name="bot_waited_key">Czekanie na inną pracę: %1$s</string>
+    <string name="bot_waited_other">Czekanie: %1$s</string>
+    <string name="bot_waited_person">Czekanie na Ciebie: %1$s</string>
+    <string name="bot_waited_provider">Czekanie na model lub usługę: %1$s</string>
+    <string name="bot_waited_session">Czekanie na inną sesję: %1$s</string>
+    <string name="bot_waited_store">Czekanie na magazyn danych: %1$s</string>
     <string name="bot_work_final_unknown">Nie wiadomo, jak zakończyło się to uruchomienie</string>
     <string name="bot_work_needs_you">Czeka na ciebie (%1$d)</string>
     <string name="bot_work_new_goal">Nowy cel</string>
     <string name="bot_work_no_goal_reported">Nie zgłoszono celu</string>
     <string name="bot_work_of">%1$d z %2$d</string>
+    <string name="bot_work_on_device">Jeśli ta sesja ma plan, jest on na urządzeniu %1$s.</string>
+    <string name="bot_work_on_other_device">Jeśli ta sesja ma plan, jest on na innym urządzeniu.</string>
     <string name="bot_work_open_plan">Otwórz plan</string>
     <string name="bot_work_plan_updated">Plan zaktualizowany</string>
     <string name="bot_work_reported">Zgłoszone przez program</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Zachowaj</string>
     <string name="private_kept">Zachowane przez Ciebie</string>
     <string name="private_local">Tylko na tym urządzeniu</string>
+    <string name="private_more_waiting">Jeszcze czekają: %1$d</string>
     <string name="private_network">Sieć prywatna</string>
     <string name="private_no_matches">Brak wyników.</string>
     <string name="private_none">Brak zapisanych decyzji.</string>
@@ -4420,10 +4435,10 @@
         <item quantity="other">%1$d agenta</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d otwarty</item>
-        <item quantity="few">%1$d otwarte</item>
-        <item quantity="many">%1$d otwartych</item>
-        <item quantity="other">%1$d otwartego</item>
+        <item quantity="one">Do sprawdzenia: %1$d</item>
+        <item quantity="few">Do sprawdzenia: %1$d</item>
+        <item quantity="many">Do sprawdzenia: %1$d</item>
+        <item quantity="other">Do sprawdzenia: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">Problemy %1$d</item>

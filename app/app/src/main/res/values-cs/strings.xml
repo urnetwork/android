@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Pracuje</string>
     <string name="bot_programs_line">Každý program, který vaši agenti spouštějí, s jeho původem, plánem, postupem a útratou.</string>
     <string name="bot_programs_title">Programy</string>
+    <string name="bot_question_answer_by">Odpovězte do %1$s</string>
     <string name="bot_run_agents_active">Aktivní agenti: %1$d</string>
     <string name="bot_run_agents_waiting">Aktivní agenti: %1$d. Jeden čeká na vás.</string>
     <string name="bot_run_answer_failed">Vaše odpověď nebyla přijata</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Obsahuje data s omezeným použitím, a proto pokračuje s označením omezené použití.</string>
     <string name="bot_sessions_switch_line">Toto zařízení v ní pokračuje od poslední zprávy a její historie zůstane, jak byla.</string>
     <string name="bot_sessions_switch_live">Její agent ještě pracuje, takže na ni nelze přepnout, dokud nepřestane.</string>
+    <string name="bot_sessions_switch_live_on">Pracuje na zařízení %1$s. Přepnout můžete, až bude nečinná.</string>
     <string name="bot_sessions_switch_live_unknown">Nepodařilo se zjistit, zda její agent ještě pracuje, takže na ni teď nelze přepnout.</string>
     <string name="bot_sessions_switch_model_elsewhere">Používala model %1$s, který toto zařízení nemůže spustit. Vyberte model, který toto zařízení smí používat.</string>
     <string name="bot_sessions_switch_not_found">Tato relace není v tomto zařízení.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Relace</string>
     <string name="bot_wait_job">Úloha</string>
     <string name="bot_wait_parked">Pozastaveno</string>
-    <string name="bot_wait_waited">Čekání na %2$s trvalo %1$s</string>
+    <string name="bot_waited_agent">Čekání na jiného agenta: %1$s</string>
+    <string name="bot_waited_approval">Čekání na schválení: %1$s</string>
+    <string name="bot_waited_device">Čekání na zařízení: %1$s</string>
+    <string name="bot_waited_host">Čekání na zaneprázdněný počítač: %1$s</string>
+    <string name="bot_waited_job">Čekání na příkaz: %1$s</string>
+    <string name="bot_waited_key">Čekání na jinou práci: %1$s</string>
+    <string name="bot_waited_other">Čekání: %1$s</string>
+    <string name="bot_waited_person">Čekání na vás: %1$s</string>
+    <string name="bot_waited_provider">Čekání na model nebo službu: %1$s</string>
+    <string name="bot_waited_session">Čekání na jinou relaci: %1$s</string>
+    <string name="bot_waited_store">Čekání na úložiště: %1$s</string>
     <string name="bot_work_final_unknown">Není známo, jak tento běh skončil</string>
     <string name="bot_work_needs_you">Potřebuje vás (%1$d)</string>
     <string name="bot_work_new_goal">Nový cíl</string>
     <string name="bot_work_no_goal_reported">Nebyl nahlášen žádný cíl</string>
     <string name="bot_work_of">%1$d z %2$d</string>
+    <string name="bot_work_on_device">Pokud má tato relace plán, je na zařízení %1$s.</string>
+    <string name="bot_work_on_other_device">Pokud má tato relace plán, je na jiném zařízení.</string>
     <string name="bot_work_open_plan">Otevřít plán</string>
     <string name="bot_work_plan_updated">Plán aktualizován</string>
     <string name="bot_work_reported">Hlášeno programem</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Ponechat</string>
     <string name="private_kept">Ponecháno vámi</string>
     <string name="private_local">Pouze na tomto zařízení</string>
+    <string name="private_more_waiting">Další čekající: %1$d</string>
     <string name="private_network">Soukromá síť</string>
     <string name="private_no_matches">Nic neodpovídá.</string>
     <string name="private_none">Žádná uložená rozhodnutí.</string>
@@ -4420,10 +4435,10 @@
         <item quantity="other">%1$d agentů</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d otevřený</item>
-        <item quantity="few">%1$d otevřené</item>
-        <item quantity="many">%1$d otevřených</item>
-        <item quantity="other">%1$d otevřených</item>
+        <item quantity="one">Ke kontrole: %1$d</item>
+        <item quantity="few">Ke kontrole: %1$d</item>
+        <item quantity="many">Ke kontrole: %1$d</item>
+        <item quantity="other">Ke kontrole: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">Problémy %1$d</item>

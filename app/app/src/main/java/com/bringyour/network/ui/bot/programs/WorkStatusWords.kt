@@ -107,12 +107,31 @@ internal fun workActivityWord(activityId: String): String? = when (activityId) {
     else -> null
 }
 
-/** "Waited 4 min on approval": something it has waited on for a minute or more. */
+/** "Waited 4 min for an approval": something it has waited for, a minute or more. */
 @Composable
 internal fun workWaitWords(wait: WorkWait, nowMillis: Long = System.currentTimeMillis()): String {
     val minutes = ((nowMillis - wait.startedAtMillis) / 60_000).coerceAtLeast(1)
-    return stringResource(R.string.bot_wait_waited, workDuration(minutes * 60, LocalConfiguration.current.locales[0]), untrusted(wait.on))
+    return waitedWords(wait.causeId, workDuration(minutes * 60, LocalConfiguration.current.locales[0]))
 }
+
+/** How long a run waited, [time], and for what: one sentence for each cause the core has, and only the time for one it doesn't have yet. */
+@Composable
+internal fun waitedWords(causeId: String, time: String): String = stringResource(
+    when (causeId) {
+        "person" -> R.string.bot_waited_person
+        "approval" -> R.string.bot_waited_approval
+        "job" -> R.string.bot_waited_job
+        "agent" -> R.string.bot_waited_agent
+        "provider" -> R.string.bot_waited_provider
+        "store" -> R.string.bot_waited_store
+        "session" -> R.string.bot_waited_session
+        "device" -> R.string.bot_waited_device
+        "key" -> R.string.bot_waited_key
+        "host" -> R.string.bot_waited_host
+        else -> R.string.bot_waited_other
+    },
+    time,
+)
 
 /** "Working · running go test · 3 running", "Offline · last seen 9 min. ago"; null where it isn't known. */
 @Composable

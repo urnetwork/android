@@ -426,10 +426,11 @@ internal data class BotRunRequest(
 internal data class BotRunRequestOption(
     // what Choose takes
     val option: String,
-    // an Sdk.SidecarRunChoice* value; the words to show are [option] where it is ""
+    // an Sdk.SidecarRunChoice* value; the words to show are [label] where it is ""
     val choice: String = "",
     // of a paid model, for a million tokens of each kind; null for none
     val price: BotRunModelPrice? = null,
+    val label: String = option,
 )
 
 @Immutable

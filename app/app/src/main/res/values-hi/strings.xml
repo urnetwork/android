@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">काम कर रहा है</string>
     <string name="bot_programs_line">आपके एजेंट जो भी प्रोग्राम चलाते हैं, उसका स्रोत, शेड्यूल, प्रगति और खर्च।</string>
     <string name="bot_programs_title">प्रोग्राम</string>
+    <string name="bot_question_answer_by">%1$s तक जवाब दें</string>
     <string name="bot_run_agents_active">सक्रिय एजेंट: %1$d</string>
     <string name="bot_run_agents_waiting">सक्रिय एजेंट: %1$d. एक आपका इंतज़ार कर रहा है।</string>
     <string name="bot_run_answer_failed">आपका जवाब दर्ज नहीं हुआ</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">इसमें सीमित उपयोग वाला डेटा है, इसलिए यह सीमित उपयोग चिह्न के साथ आगे चलता है।</string>
     <string name="bot_sessions_switch_line">यह डिवाइस इसे इसके आखिरी संदेश से आगे बढ़ाता है, और इसका इतिहास जैसा था वैसा ही रहता है।</string>
     <string name="bot_sessions_switch_live">इसका एजेंट अभी भी काम कर रहा है, इसलिए उसके रुकने तक इस पर स्विच नहीं किया जा सकता।</string>
+    <string name="bot_sessions_switch_live_on">%1$s पर काम चल रहा है। इसके खाली होते ही आप स्विच कर सकते हैं।</string>
     <string name="bot_sessions_switch_live_unknown">यह पढ़ा नहीं जा सका कि इसका एजेंट अभी भी काम कर रहा है या नहीं, इसलिए अभी इस पर स्विच नहीं किया जा सकता।</string>
     <string name="bot_sessions_switch_model_elsewhere">इसमें %1$s का उपयोग हुआ था, जिसे यह डिवाइस नहीं चला सकता। ऐसा मॉडल चुनें जिसे यह डिवाइस उपयोग कर सके।</string>
     <string name="bot_sessions_switch_not_found">यह सत्र इस डिवाइस पर नहीं है।</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">सत्र</string>
     <string name="bot_wait_job">काम</string>
     <string name="bot_wait_parked">रुका हुआ</string>
-    <string name="bot_wait_waited">%2$s के लिए %1$s इंतज़ार किया</string>
+    <string name="bot_waited_agent">%1$s दूसरे एजेंट का इंतज़ार किया</string>
+    <string name="bot_waited_approval">%1$s मंज़ूरी का इंतज़ार किया</string>
+    <string name="bot_waited_device">%1$s एक डिवाइस का इंतज़ार किया</string>
+    <string name="bot_waited_host">%1$s एक व्यस्त कंप्यूटर का इंतज़ार किया</string>
+    <string name="bot_waited_job">%1$s एक कमांड का इंतज़ार किया</string>
+    <string name="bot_waited_key">%1$s दूसरे काम का इंतज़ार किया</string>
+    <string name="bot_waited_other">%1$s इंतज़ार किया</string>
+    <string name="bot_waited_person">%1$s आपका इंतज़ार किया</string>
+    <string name="bot_waited_provider">%1$s किसी मॉडल या सेवा का इंतज़ार किया</string>
+    <string name="bot_waited_session">%1$s दूसरे सत्र का इंतज़ार किया</string>
+    <string name="bot_waited_store">%1$s स्टोरेज का इंतज़ार किया</string>
     <string name="bot_work_final_unknown">पता नहीं कि यह रन कैसे समाप्त हुआ</string>
     <string name="bot_work_needs_you">आपकी ज़रूरत है (%1$d)</string>
     <string name="bot_work_new_goal">नया लक्ष्य</string>
     <string name="bot_work_no_goal_reported">कोई लक्ष्य नहीं बताया गया</string>
     <string name="bot_work_of">%2$d में से %1$d</string>
+    <string name="bot_work_on_device">अगर इस सत्र की कोई योजना है, तो वह %1$s पर है।</string>
+    <string name="bot_work_on_other_device">अगर इस सत्र की कोई योजना है, तो वह दूसरे डिवाइस पर है।</string>
     <string name="bot_work_open_plan">योजना खोलें</string>
     <string name="bot_work_plan_updated">योजना अपडेट हुई</string>
     <string name="bot_work_reported">प्रोग्राम द्वारा बताया गया</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">रखें</string>
     <string name="private_kept">आपने रखने का विकल्प चुना</string>
     <string name="private_local">केवल इस डिवाइस पर</string>
+    <string name="private_more_waiting">%1$d और इंतज़ार में</string>
     <string name="private_network">निजी नेटवर्क</string>
     <string name="private_no_matches">कोई मेल नहीं मिला।</string>
     <string name="private_none">कोई सहेजा गया निर्णय नहीं।</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d एजेंट</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d खुला</item>
-        <item quantity="other">%1$d खुले</item>
+        <item quantity="one">जाँचने के लिए %1$d</item>
+        <item quantity="other">जाँचने के लिए %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">समस्याएँ %1$d</item>

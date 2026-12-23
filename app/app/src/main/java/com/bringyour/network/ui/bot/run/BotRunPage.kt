@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +45,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -121,9 +123,13 @@ internal interface BotRunActions {
     fun setAtNewest(atNewest: Boolean) = Unit
 }
 
-/** The words of what's left open, on T1's indicator (T35): amber once something waited on the person for over a week. */
+/**
+ * The words of what's left open, on T1's indicator (T35), and [short] where
+ * they don't fit beside the other pills: amber once something waited on the
+ * person for over a week.
+ */
 @Immutable
-internal data class BotRunIndicator(val text: String, val amber: Boolean)
+internal data class BotRunIndicator(val text: String, val amber: Boolean, val short: String = text)
 
 /**
  * T1 drawn from state alone: the session and the pills, the run's transcript,
@@ -264,51 +270,62 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     val numbers = LocalConfiguration.current.locales[0]
     val wide = LocalWindowLayout.current.isMediumWidthOrWider
     val side = if (wide) KitSpace.m else KitSpace.s
+    val gap = if (wide) KitSpace.s else KitSpace.xs
+    val model = ui?.model
+    val seen = model?.let { modelSeenWords(if (it.seen == Sdk.SidecarBotModelSeenTee) "A1" else if (it.seen == Sdk.SidecarBotModelSeenDevice) "local" else "") }
+    val agents = ui?.agentCount
+    val pills = listOfNotNull(
+        BotRunPill(stringResource(R.string.bot_run_this_device), routes.harnesses, isName = true),
+        BotRunPill(model?.shortName ?: stringResource(R.string.models_title), routes.models, spoken = model?.let { kitFacts(it.name, seen) }, isName = true),
+        if (agents == null) {
+            BotRunPill(stringResource(R.string.support_agents), routes.agents)
+        } else {
+            // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
+            BotRunPill(
+                if (wide) pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()) else agents.toString(),
+                routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary, icon = if (wide) null else R.drawable.main_nav_bot,
+                spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
+            )
+        },
+        ui?.balanceNanoUsd?.let { BotRunPill(kitMoney(it, KitMoney.Balance, numbers), routes.balance) },
+    )
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val widest = maxWidth / 2
-        Row(
-            Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(if (wide) KitSpace.s else KitSpace.xs),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Pill(stringResource(R.string.bot_run_this_device), routes.harnesses, side, widest = widest)
-            val model = ui?.model
-            val seen = model?.let { modelSeenWords(if (it.seen == Sdk.SidecarBotModelSeenTee) "A1" else if (it.seen == Sdk.SidecarBotModelSeenDevice) "local" else "") }
-            Pill(
-                model?.shortName ?: stringResource(R.string.models_title), routes.models, side,
-                spoken = model?.let { kitFacts(it.name, seen) }, widest = widest,
-            )
-            val agents = ui?.agentCount
-            if (agents == null) {
-                Pill(stringResource(R.string.support_agents), routes.agents, side)
-            } else {
-                // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
-                Pill(
-                    if (wide) pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()) else agents.toString(),
-                    routes.agents, side, tone = if (ui.agentsWait) Amber else TextPrimary, icon = if (wide) null else R.drawable.main_nav_bot,
-                    spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
-                )
+        val open = indicator?.let {
+            fun width(pill: BotRunPill): Dp {
+                val text = with(density) { measurer.measure(pill.text, KitType.detail, softWrap = false, maxLines = 1).size.width.toDp() }
+                val whole = text + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
+                return if (pill.isName) whole.coerceAtMost(widest) else whole
             }
-            ui?.balanceNanoUsd?.let { Pill(kitMoney(it, KitMoney.Balance, numbers), routes.balance, side) }
-            if (indicator != null) Pill(indicator.text, routes.leftOpen, side, tone = if (indicator.amber) Amber else TextPrimary)
+            val named = BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary)
+            val used = pills.fold(0.dp) { sum, pill -> sum + width(pill) + gap }
+            // the same facts are spoken where one count stands for them
+            if (it.short == it.text || used + width(named) <= maxWidth) named else named.copy(text = it.short, spoken = it.text)
+        }
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+            (pills + listOfNotNull(open)).forEach { Pill(it, side, widest = if (it.isName) widest else Dp.Infinity) }
         }
     }
 }
 
+/** One of the head's pills. [spoken] is what a screen reader hears where [text] says less. A person's or a model's name may end in an ellipsis. */
+private data class BotRunPill(
+    val text: String,
+    val onOpen: (() -> Unit)?,
+    val tone: Color = TextPrimary,
+    val spoken: String? = null,
+    val isName: Boolean = false,
+    @DrawableRes val icon: Int? = null,
+)
+
 /** A short fact with its page behind it, whole up to [widest]. */
 @Composable
-private fun Pill(
-    text: String,
-    onOpen: (() -> Unit)?,
-    side: Dp,
-    tone: Color = TextPrimary,
-    spoken: String? = null,
-    widest: Dp = Dp.Infinity,
-    @DrawableRes icon: Int? = null,
-) {
+private fun Pill(pill: BotRunPill, side: Dp, widest: Dp) {
     Box(
         Modifier
-            .then(if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen))
+            .then(if (pill.onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = pill.onOpen))
             .heightIn(min = KitSpace.target),
         contentAlignment = Alignment.Center,
     ) {
@@ -320,11 +337,11 @@ private fun Pill(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
-            if (icon != null) Icon(painterResource(icon), contentDescription = null, tint = tone, modifier = Modifier.size(KitSpace.l))
+            if (pill.icon != null) Icon(painterResource(pill.icon), contentDescription = null, tint = pill.tone, modifier = Modifier.size(KitSpace.l))
             Text(
-                text,
-                if (spoken == null) Modifier else Modifier.semantics { contentDescription = spoken },
-                style = KitType.detail, color = tone, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                pill.text,
+                if (pill.spoken == null) Modifier else Modifier.semantics { contentDescription = pill.spoken },
+                style = KitType.detail, color = pill.tone, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }

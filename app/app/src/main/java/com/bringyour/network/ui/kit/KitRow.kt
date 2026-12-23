@@ -50,6 +50,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -123,7 +125,8 @@ internal const val KIT_WHOLE = Int.MAX_VALUE
  * KitColumnScope.rows, which gives a long list one card without composing it
  * whole. A value, a state or an action too long to stand beside the title
  * goes under it (kitSplit). [supporting] wraps and is never cut, since a permission, a
- * price or a warning may be in it; pass [supportingLines] for text someone
+ * price or a warning may be in it; [supportingExtra] is a last fact that is
+ * drawn only where the line then still is one line; pass [supportingLines] for text someone
  * else wrote, such as a message's first line. A title that the person decides
  * by, such as an answer to choose or a line of a disclosure, passes
  * [KIT_WHOLE] as its [titleLines], so that no part of it is cut.
@@ -138,6 +141,7 @@ internal fun KitRow(
     selected: Boolean = false,
     enabled: Boolean = true,
     supportingLines: Int = KIT_WHOLE,
+    supportingExtra: String? = null,
     // 0 for a title's own: one, and two where the person reads large text
     titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
@@ -161,11 +165,11 @@ internal fun KitRow(
         }
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
-            KitRowText(title, titleStyle, titleLines, supporting, supportingLines, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, titleLines, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, titleLines, supporting, supportingLines, enabled) },
+                start = { KitRowText(title, titleStyle, titleLines, supporting, supportingLines, supportingExtra, enabled) },
                 end = beside,
             )
         }
@@ -199,6 +203,7 @@ private fun KitRowText(
     titleLines: Int,
     supporting: String?,
     supportingLines: Int,
+    supportingExtra: String?,
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -213,7 +218,11 @@ private fun KitRowText(
         )
         // a controller's "" is no second line
         if (!supporting.isNullOrEmpty()) {
-            Text(supporting, style = KitType.detail, color = TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
+            if (supportingExtra.isNullOrEmpty()) {
+                Text(supporting, style = KitType.detail, color = TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
+            } else {
+                KitFittingLine(supporting, supportingExtra, supportingLines)
+            }
         }
     }
 }
@@ -433,5 +442,22 @@ internal fun KitFacts(facts: List<KitFact>, modifier: Modifier = Modifier) {
                 end = { Text(fact.value, style = KitType.detail, color = fact.tone?.text ?: TextPrimary) },
             )
         }
+    }
+}
+
+/** [text] with [extra] after it where both stand on one line, else [text] alone. A screen reader hears both. */
+@Composable
+private fun KitFittingLine(text: String, extra: String, lines: Int) {
+    val both = kitFacts(text, extra).orEmpty()
+    Layout(
+        contents = listOf(
+            { Text(both, style = KitType.detail, color = TextMuted, maxLines = 1, softWrap = false) },
+            { Text(text, style = KitType.detail, color = TextMuted, maxLines = lines, overflow = TextOverflow.Ellipsis) },
+        ),
+        modifier = Modifier.clearAndSetSemantics { this.text = AnnotatedString(both) },
+    ) { (whole, short), constraints ->
+        val fits = whole.first().maxIntrinsicWidth(Constraints.Infinity) <= constraints.maxWidth
+        val line = (if (fits) whole else short).first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+        layout(line.width, line.height) { line.placeRelative(0, 0) }
     }
 }

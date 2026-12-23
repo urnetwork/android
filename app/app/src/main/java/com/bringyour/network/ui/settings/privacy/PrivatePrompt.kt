@@ -8,19 +8,24 @@ import com.bringyour.sdk.SidecarHumanInputSnapshot
 @Immutable
 internal data class PrivatePrompt(
     val version: Long,
-    val canSubmit: Boolean = false,
+    // "here", "unavailable" where this device can't check the person, or "" while nothing is asked
+    val answer: String = "",
     val agent: String = "",
     val task: String = "",
     val call: String = "",
     val tainted: Boolean = false,
     val destination: String = "",
     val warning: String = "",
+    // a SidecarHumanInputAddress* reason to read [destination] twice
+    val flag: String = "",
     val provider: String = "",
     val label: String = "",
     val egress: String = "",
     val fields: List<PrivateField> = emptyList(),
     // a SidecarHumanInput* reason of the last request that ended without the person's word
     val ended: String = "",
+    // the requests that wait, the shown one among them
+    val pending: Int = 0,
 )
 
 @Immutable
@@ -29,8 +34,9 @@ internal data class PrivateField(val label: String, val saved: Boolean = false, 
 internal fun SidecarHumanInputSnapshot.toUi(): PrivatePrompt {
     val list = fields
     return PrivatePrompt(
-        version, canSubmit, agent, task, call, tainted, destination, warning, provider, label, egress,
+        version, if (canSubmit) "here" else "", agent, task, call, tainted, destination, warning, provider = provider, label = label, egress = egress,
         fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave) },
         ended = endedReason,
+        pending = pendingCount.toInt(),
     )
 }

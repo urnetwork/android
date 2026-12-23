@@ -495,7 +495,7 @@
     <string name="bot_deadline_datetime">Date et heure (%1$s)</string>
     <string name="bot_deadline_default">Délai par défaut</string>
     <string name="bot_deadline_delivered">Livré à %1$s</string>
-    <string name="bot_deadline_due">Échéance à %1$s</string>
+    <string name="bot_deadline_due">Échéance : %1$s</string>
     <string name="bot_deadline_estimate">Premier passage dans environ %1$s</string>
     <string name="bot_deadline_extend">Prolonger</string>
     <string name="bot_deadline_first">Premier passage</string>
@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">En cours</string>
     <string name="bot_programs_line">Chaque programme que vos agents exécutent, avec son origine, son planning, sa progression et ses dépenses.</string>
     <string name="bot_programs_title">Programmes</string>
+    <string name="bot_question_answer_by">Répondre avant : %1$s</string>
     <string name="bot_run_agents_active">Agents actifs : %1$d</string>
     <string name="bot_run_agents_waiting">Agents actifs : %1$d. L’un d’eux vous attend.</string>
     <string name="bot_run_answer_failed">Votre réponse n’a pas été prise en compte</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Elle contient des données à usage limité, elle continue donc marquée comme à usage limité.</string>
     <string name="bot_sessions_switch_line">Cet appareil la reprend à partir de son dernier message, et son historique reste tel quel.</string>
     <string name="bot_sessions_switch_live">Son agent travaille encore, vous ne pouvez donc pas basculer vers elle avant qu’il s’arrête.</string>
+    <string name="bot_sessions_switch_live_on">En cours sur %1$s. Vous pourrez basculer dès qu’elle sera inactive.</string>
     <string name="bot_sessions_switch_live_unknown">Impossible de savoir si son agent travaille encore, vous ne pouvez donc pas basculer vers elle maintenant.</string>
     <string name="bot_sessions_switch_model_elsewhere">Elle utilisait %1$s, que cet appareil ne peut pas exécuter. Choisissez un modèle que cet appareil peut utiliser.</string>
     <string name="bot_sessions_switch_not_found">Cette session n’est pas sur cet appareil.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Session</string>
     <string name="bot_wait_job">Tâche</string>
     <string name="bot_wait_parked">En pause</string>
-    <string name="bot_wait_waited">Attente de %1$s pour %2$s</string>
+    <string name="bot_waited_agent">A attendu %1$s un autre agent</string>
+    <string name="bot_waited_approval">A attendu %1$s une approbation</string>
+    <string name="bot_waited_device">A attendu %1$s un appareil</string>
+    <string name="bot_waited_host">A attendu %1$s un ordinateur occupé</string>
+    <string name="bot_waited_job">A attendu %1$s une commande</string>
+    <string name="bot_waited_key">A attendu %1$s un autre travail</string>
+    <string name="bot_waited_other">A attendu %1$s</string>
+    <string name="bot_waited_person">A attendu %1$s après vous</string>
+    <string name="bot_waited_provider">A attendu %1$s un modèle ou un service</string>
+    <string name="bot_waited_session">A attendu %1$s une autre session</string>
+    <string name="bot_waited_store">A attendu %1$s le stockage</string>
     <string name="bot_work_final_unknown">On ne sait pas comment cette exécution s’est terminée</string>
     <string name="bot_work_needs_you">A besoin de vous (%1$d)</string>
     <string name="bot_work_new_goal">Nouvel objectif</string>
     <string name="bot_work_no_goal_reported">Aucun objectif indiqué</string>
     <string name="bot_work_of">%1$d sur %2$d</string>
+    <string name="bot_work_on_device">Si cette session a un plan, il se trouve sur %1$s.</string>
+    <string name="bot_work_on_other_device">Si cette session a un plan, il se trouve sur un autre appareil.</string>
     <string name="bot_work_open_plan">Ouvrir le plan</string>
     <string name="bot_work_plan_updated">Plan mis à jour</string>
     <string name="bot_work_reported">Indiqué par le programme</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Conserver</string>
     <string name="private_kept">Conservé par vous</string>
     <string name="private_local">Sur cet appareil uniquement</string>
+    <string name="private_more_waiting">Encore en attente : %1$d</string>
     <string name="private_network">Réseau privé</string>
     <string name="private_no_matches">Aucun résultat.</string>
     <string name="private_none">Aucune décision enregistrée.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d agents</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d ouvert</item>
-        <item quantity="other">%1$d ouverts</item>
+        <item quantity="one">%1$d à vérifier</item>
+        <item quantity="other">%1$d à vérifier</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">%1$d problème</item>

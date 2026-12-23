@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -37,8 +38,8 @@ import com.bringyour.network.ui.bot.run.BotRunIndicator
 import com.bringyour.network.ui.bot.run.BotRunIntent
 import com.bringyour.network.ui.bot.run.BotRunIntentRow
 import com.bringyour.network.ui.bot.run.BotRunModel
-import com.bringyour.network.ui.bot.run.BotRunNotice
 import com.bringyour.network.ui.bot.run.BotRunModelPrice
+import com.bringyour.network.ui.bot.run.BotRunNotice
 import com.bringyour.network.ui.bot.run.BotRunQuestion
 import com.bringyour.network.ui.bot.run.BotRunQuestionActions
 import com.bringyour.network.ui.bot.run.BotRunQuestionCard
@@ -92,7 +93,11 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactWidth() = page("bot-run-compact")
+    fun compactWidth() {
+        page("bot-run-compact")
+        compose.onNodeWithText("5 to check").assertExists()
+        compose.onNodeWithContentDescription("1 question · 3 unmerged · 1 problem").assertExists()
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.MEDIUM)
@@ -100,7 +105,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun expandedWidth() = page("bot-run-expanded")
+    fun expandedWidth() {
+        page("bot-run-expanded")
+        compose.onNodeWithText("1 question · 3 unmerged · 1 problem").assertExists()
+    }
+
+    // the head scrolls sideways where even one count doesn't fit
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun largestText() = page("bot-run-large-font-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
@@ -131,7 +144,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
-        BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true))
+        BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true, devices = listOf("dana-phone", "dana-laptop"), moreDevices = true))
     }
 
     @Test
@@ -174,6 +187,20 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aFailedReviewWaits() = page("bot-run-review-compact") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
+
+    // each thing a call can wait for, and the one it was refused for want of
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatCallsWaitFor() {
+        fun row(key: String, needs: String, of: String = "", state: String = Sdk.SidecarThreadToolParked) =
+            BotThreadRow(key, 1, Sdk.SidecarThreadTool, part = BotThreadTool("bash", "make release", state, needs = needs, needsOf = of))
+        val rows = listOf(
+            row("1", "approval"), row("2", "private_input"), row("3", "file", "docs/release notes.md"), row("4", "connection"),
+            row("5", "private_input_not_here", state = Sdk.SidecarThreadToolFailed), row("6", ""),
+        )
+        page("bot-run-needs-compact", thread = thread.copy(window = KitWindow(rows, KitNewest.Last), texts = mapOf("5" to KitText("human input: use a device with a secure dialog"))))
+        compose.onNodeWithText("human input", substring = true).assertDoesNotExist()
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -241,7 +268,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
         routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, leftOpen = {}, details = {}),
         actions = actions, links = object : BotThreadLinks {}, disclosures = { null },
-        indicator = BotRunIndicator("5 open", amber = false), deadline = deadline, waiting = waiting,
+        indicator = BotRunIndicator("1 question · 3 unmerged · 1 problem", amber = false, short = "5 to check"), deadline = deadline, waiting = waiting,
     )
 
     private fun page(

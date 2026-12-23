@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Đang làm việc</string>
     <string name="bot_programs_line">Mọi chương trình tác tử của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
     <string name="bot_programs_title">Chương trình</string>
+    <string name="bot_question_answer_by">Trả lời trước %1$s</string>
     <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
     <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Phiên này chứa dữ liệu hạn chế sử dụng, nên tiếp tục với nhãn hạn chế sử dụng.</string>
     <string name="bot_sessions_switch_line">Thiết bị này tiếp tục phiên từ tin nhắn cuối cùng, và lịch sử vẫn giữ nguyên.</string>
     <string name="bot_sessions_switch_live">Tác tử của phiên vẫn đang làm việc, nên chưa thể chuyển sang cho đến khi nó dừng.</string>
+    <string name="bot_sessions_switch_live_on">Đang làm việc trên %1$s. Bạn có thể chuyển khi phiên này rảnh.</string>
     <string name="bot_sessions_switch_live_unknown">Không đọc được tác tử của phiên còn đang làm việc hay không, nên hiện chưa thể chuyển sang.</string>
     <string name="bot_sessions_switch_model_elsewhere">Phiên này dùng %1$s, mô hình mà thiết bị này không chạy được. Hãy chọn một mô hình thiết bị này được dùng.</string>
     <string name="bot_sessions_switch_not_found">Phiên này không có trên thiết bị này.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Phiên</string>
     <string name="bot_wait_job">Tác vụ</string>
     <string name="bot_wait_parked">Tạm dừng</string>
-    <string name="bot_wait_waited">Đã chờ %2$s trong %1$s</string>
+    <string name="bot_waited_agent">Đã chờ một tác nhân khác trong %1$s</string>
+    <string name="bot_waited_approval">Đã chờ phê duyệt trong %1$s</string>
+    <string name="bot_waited_device">Đã chờ một thiết bị trong %1$s</string>
+    <string name="bot_waited_host">Đã chờ một máy tính đang bận trong %1$s</string>
+    <string name="bot_waited_job">Đã chờ một lệnh trong %1$s</string>
+    <string name="bot_waited_key">Đã chờ công việc khác trong %1$s</string>
+    <string name="bot_waited_other">Đã chờ trong %1$s</string>
+    <string name="bot_waited_person">Đã chờ bạn trong %1$s</string>
+    <string name="bot_waited_provider">Đã chờ một mô hình hoặc dịch vụ trong %1$s</string>
+    <string name="bot_waited_session">Đã chờ một phiên khác trong %1$s</string>
+    <string name="bot_waited_store">Đã chờ kho lưu trữ trong %1$s</string>
     <string name="bot_work_final_unknown">Không rõ lần chạy này đã kết thúc thế nào</string>
     <string name="bot_work_needs_you">Cần bạn (%1$d)</string>
     <string name="bot_work_new_goal">Mục tiêu mới</string>
     <string name="bot_work_no_goal_reported">Không có mục tiêu nào được báo cáo</string>
     <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_on_device">Nếu phiên này có kế hoạch thì kế hoạch đó nằm trên %1$s.</string>
+    <string name="bot_work_on_other_device">Nếu phiên này có kế hoạch thì kế hoạch đó nằm trên thiết bị khác.</string>
     <string name="bot_work_open_plan">Mở kế hoạch</string>
     <string name="bot_work_plan_updated">Đã cập nhật kế hoạch</string>
     <string name="bot_work_reported">Do chương trình báo cáo</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Giữ lại</string>
     <string name="private_kept">Bạn đã chọn giữ lại</string>
     <string name="private_local">Chỉ trên thiết bị này</string>
+    <string name="private_more_waiting">Còn %1$d yêu cầu đang chờ</string>
     <string name="private_network">Mạng riêng tư</string>
     <string name="private_no_matches">Không có mục nào khớp.</string>
     <string name="private_none">Không có quyết định nào được lưu.</string>
@@ -4396,7 +4411,7 @@
         <item quantity="other">%1$d tác tử</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="other">%1$d đang mở</item>
+        <item quantity="other">%1$d mục cần xem</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="other">%1$d vấn đề</item>

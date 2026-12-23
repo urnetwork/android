@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Çalışıyor</string>
     <string name="bot_programs_line">Ajanlarınızın çalıştırdığı her program; nereden geldiği, zamanlaması, ilerlemesi ve harcamasıyla.</string>
     <string name="bot_programs_title">Programlar</string>
+    <string name="bot_question_answer_by">Son yanıt: %1$s</string>
     <string name="bot_run_agents_active">Etkin ajanlar: %1$d</string>
     <string name="bot_run_agents_waiting">Etkin ajanlar: %1$d. Biri sizi bekliyor.</string>
     <string name="bot_run_answer_failed">Yanıtınız alınmadı</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Sınırlı kullanımlı veriler içeriyor, bu yüzden sınırlı kullanım olarak işaretli devam eder.</string>
     <string name="bot_sessions_switch_line">Bu cihaz oturuma son mesajından devam eder ve geçmişi olduğu gibi kalır.</string>
     <string name="bot_sessions_switch_live">Ajanı hâlâ çalışıyor, bu yüzden durana kadar bu oturuma geçilemez.</string>
+    <string name="bot_sessions_switch_live_on">%1$s cihazında çalışıyor. Boşta kaldığında geçebilirsiniz.</string>
     <string name="bot_sessions_switch_live_unknown">Ajanının hâlâ çalışıp çalışmadığı okunamadı, bu yüzden şu anda bu oturuma geçilemez.</string>
     <string name="bot_sessions_switch_model_elsewhere">%1$s kullanıyordu ve bu cihaz bu modeli çalıştıramaz. Bu cihazın kullanabileceği bir model seçin.</string>
     <string name="bot_sessions_switch_not_found">Bu oturum bu cihazda değil.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Oturum</string>
     <string name="bot_wait_job">Görev</string>
     <string name="bot_wait_parked">Beklemede</string>
-    <string name="bot_wait_waited">%2$s için %1$s beklendi</string>
+    <string name="bot_waited_agent">Başka bir aracıyı %1$s bekledi</string>
+    <string name="bot_waited_approval">Onayı %1$s bekledi</string>
+    <string name="bot_waited_device">Bir cihazı %1$s bekledi</string>
+    <string name="bot_waited_host">Meşgul bir bilgisayarı %1$s bekledi</string>
+    <string name="bot_waited_job">Komutu %1$s bekledi</string>
+    <string name="bot_waited_key">Başka bir işi %1$s bekledi</string>
+    <string name="bot_waited_other">%1$s bekledi</string>
+    <string name="bot_waited_person">Sizi %1$s bekledi</string>
+    <string name="bot_waited_provider">Bir modeli veya hizmeti %1$s bekledi</string>
+    <string name="bot_waited_session">Başka bir oturumu %1$s bekledi</string>
+    <string name="bot_waited_store">Depolamayı %1$s bekledi</string>
     <string name="bot_work_final_unknown">Bu çalıştırmanın nasıl bittiği bilinmiyor</string>
     <string name="bot_work_needs_you">Sizi bekliyor (%1$d)</string>
     <string name="bot_work_new_goal">Yeni hedef</string>
     <string name="bot_work_no_goal_reported">Bildirilen hedef yok</string>
     <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_on_device">Bu oturumun bir planı varsa %1$s cihazındadır.</string>
+    <string name="bot_work_on_other_device">Bu oturumun bir planı varsa başka bir cihazdadır.</string>
     <string name="bot_work_open_plan">Planı aç</string>
     <string name="bot_work_plan_updated">Plan güncellendi</string>
     <string name="bot_work_reported">Program tarafından bildirildi</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Koru</string>
     <string name="private_kept">Sizin tarafınızdan korundu</string>
     <string name="private_local">Yalnızca bu cihazda</string>
+    <string name="private_more_waiting">%1$d istek daha bekliyor</string>
     <string name="private_network">Özel ağ</string>
     <string name="private_no_matches">Eşleşme yok.</string>
     <string name="private_none">Kayıtlı karar yok.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d ajan</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d açık</item>
-        <item quantity="other">%1$d açık</item>
+        <item quantity="one">Bakılacak: %1$d</item>
+        <item quantity="other">Bakılacak: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">%1$d sorun</item>

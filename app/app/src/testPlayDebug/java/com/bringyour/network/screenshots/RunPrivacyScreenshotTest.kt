@@ -93,6 +93,26 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
         compose.captureWindow("private-input-expanded")
     }
 
+    // no field, and no button that would send
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPrivateInputThatCantBeAnsweredHere() {
+        compose.setContent { OnPage { PrivateInputForm(prompt.copy(answer = "unavailable", flag = "lookalike", pending = 1), onSubmit = {}, onCancel = {}) } }
+        compose.captureWindow("private-input-unavailable-compact")
+        compose.onNodeWithText("Submit").assertDoesNotExist()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
+    // the end of the call is what matters in it
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPrivateInputForALongCall() {
+        val call = "deploy --notes \"" + "release notes ".repeat(90) + "\" --password ⟦ask:password:Docker Hub password⟧"
+        compose.setContent { OnPage { PrivateInputForm(prompt.copy(call = call, flag = "plain_http", pending = 1), onSubmit = {}, onCancel = {}) } }
+        compose.captureWindow("private-input-long-compact")
+        compose.onNodeWithText(call).assertExists()
+    }
+
     @Composable
     private fun OnPage(content: @Composable ColumnScope.() -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
         KitScreen(title = "Bot", onBack = null) { Column(Modifier.padding(horizontal = KitSpace.l), content = content) }
@@ -114,8 +134,9 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
     )
 
     private val prompt = PrivatePrompt(
-        3, canSubmit = true, agent = "build-helper", task = "Publish the new release", call = "docker login -u acme --password-stdin <<< ⟦ask:password:Docker Hub password⟧",
+        3, answer = "here", agent = "build-helper", task = "Publish the new release", call = "docker login -u acme --password-stdin <<< ⟦ask:password:Docker Hub password⟧",
         tainted = true, destination = "https://index.docker.example:443", provider = "Example provider", label = "A1", egress = "direct",
         fields = listOf(PrivateField("Docker Hub password", canUseForRun = true, canSave = true)),
+        pending = 2,
     )
 }

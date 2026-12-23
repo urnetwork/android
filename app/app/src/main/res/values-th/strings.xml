@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">กำลังทำงาน</string>
     <string name="bot_programs_line">ทุกโปรแกรมที่เอเจนต์ของคุณเรียกใช้ พร้อมที่มา กำหนดการ ความคืบหน้า และค่าใช้จ่าย</string>
     <string name="bot_programs_title">โปรแกรม</string>
+    <string name="bot_question_answer_by">ตอบภายใน %1$s</string>
     <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
     <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">เซสชันนี้มีข้อมูลที่จำกัดการใช้งาน จึงทำต่อโดยมีเครื่องหมายจำกัดการใช้งาน</string>
     <string name="bot_sessions_switch_line">อุปกรณ์นี้จะทำต่อจากข้อความล่าสุด และประวัติจะคงเดิม</string>
     <string name="bot_sessions_switch_live">เอเจนต์ของเซสชันนี้ยังทำงานอยู่ จึงสลับไปไม่ได้จนกว่าจะหยุด</string>
+    <string name="bot_sessions_switch_live_on">กำลังทำงานอยู่บน %1$s คุณสลับได้เมื่อเซสชันว่าง</string>
     <string name="bot_sessions_switch_live_unknown">อ่านไม่ได้ว่าเอเจนต์ของเซสชันนี้ยังทำงานอยู่หรือไม่ จึงสลับไปตอนนี้ไม่ได้</string>
     <string name="bot_sessions_switch_model_elsewhere">เซสชันนี้ใช้ %1$s ซึ่งอุปกรณ์นี้เรียกใช้ไม่ได้ เลือกโมเดลที่อุปกรณ์นี้ใช้ได้</string>
     <string name="bot_sessions_switch_not_found">เซสชันนี้ไม่อยู่ในอุปกรณ์นี้</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">เซสชัน</string>
     <string name="bot_wait_job">งาน</string>
     <string name="bot_wait_parked">หยุดชั่วคราว</string>
-    <string name="bot_wait_waited">รอ %2$s เป็นเวลา %1$s</string>
+    <string name="bot_waited_agent">รอเอเจนต์อื่นเป็นเวลา %1$s</string>
+    <string name="bot_waited_approval">รอการอนุมัติเป็นเวลา %1$s</string>
+    <string name="bot_waited_device">รออุปกรณ์เป็นเวลา %1$s</string>
+    <string name="bot_waited_host">รอคอมพิวเตอร์ที่ไม่ว่างเป็นเวลา %1$s</string>
+    <string name="bot_waited_job">รอคำสั่งเป็นเวลา %1$s</string>
+    <string name="bot_waited_key">รองานอื่นเป็นเวลา %1$s</string>
+    <string name="bot_waited_other">รอเป็นเวลา %1$s</string>
+    <string name="bot_waited_person">รอคุณเป็นเวลา %1$s</string>
+    <string name="bot_waited_provider">รอโมเดลหรือบริการเป็นเวลา %1$s</string>
+    <string name="bot_waited_session">รอเซสชันอื่นเป็นเวลา %1$s</string>
+    <string name="bot_waited_store">รอพื้นที่จัดเก็บเป็นเวลา %1$s</string>
     <string name="bot_work_final_unknown">ไม่ทราบว่าการทำงานรอบนี้จบลงอย่างไร</string>
     <string name="bot_work_needs_you">ต้องการคุณ (%1$d)</string>
     <string name="bot_work_new_goal">เป้าหมายใหม่</string>
     <string name="bot_work_no_goal_reported">ไม่มีการรายงานเป้าหมาย</string>
     <string name="bot_work_of">%1$d จาก %2$d</string>
+    <string name="bot_work_on_device">หากเซสชันนี้มีแผน แผนจะอยู่ใน %1$s</string>
+    <string name="bot_work_on_other_device">หากเซสชันนี้มีแผน แผนจะอยู่ในอุปกรณ์อื่น</string>
     <string name="bot_work_open_plan">เปิดแผน</string>
     <string name="bot_work_plan_updated">อัปเดตแผนแล้ว</string>
     <string name="bot_work_reported">รายงานโดยโปรแกรม</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">เก็บไว้</string>
     <string name="private_kept">คุณเลือกเก็บไว้</string>
     <string name="private_local">เฉพาะในอุปกรณ์นี้</string>
+    <string name="private_more_waiting">รออยู่อีก %1$d รายการ</string>
     <string name="private_network">เครือข่ายส่วนตัว</string>
     <string name="private_no_matches">ไม่มีรายการที่ตรงกัน</string>
     <string name="private_none">ไม่มีการตัดสินใจที่บันทึกไว้</string>
@@ -4396,7 +4411,7 @@
         <item quantity="other">เอเจนต์ %1$d ตัว</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="other">เปิดอยู่ %1$d</item>
+        <item quantity="other">รอตรวจดู %1$d รายการ</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="other">%1$d ปัญหา</item>

@@ -68,10 +68,8 @@ class BotRunViewModel @Inject constructor(
     // file operations and drafts belong to the bound sdk device
     internal val fileHost = BotFileHost(context)
     internal val files = BotFileScreenModel(viewModelScope)
-    private val removeFileDeviceListener = deviceManager.addDeviceChangeListener {
-        viewModelScope.launch { bindFiles() }
-    }
     private var fileAccess: BotFileSdk? by mutableStateOf(null)
+    private val removeFileDeviceListener: () -> Unit
 
     /** Only a running enrollment on this exact app sign-in may retain an editor. */
     private fun bindFiles() {
@@ -155,6 +153,10 @@ class BotRunViewModel @Inject constructor(
     }
 
     init {
+        // answered before it returns, so every property stands above it
+        removeFileDeviceListener = deviceManager.addDeviceChangeListener {
+            viewModelScope.launch { bindFiles() }
+        }
         viewModelScope.launch {
             combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> }.collect { bindFiles() }
         }

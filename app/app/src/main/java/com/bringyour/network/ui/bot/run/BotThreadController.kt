@@ -80,6 +80,9 @@ internal data class BotThreadTool(
     val jobError: String = "",
     // what became of a parked one once that was decided
     val parkedOutcome: String = "",
+    // an Sdk.SidecarThreadNeeds* id: what a parked call waits for, or a failed one was refused for want of; and its path
+    val needs: String = "",
+    val needsOf: String = "",
 ) : BotThreadPart
 
 @Immutable
@@ -127,6 +130,9 @@ internal data class BotThreadApproval(
     val parked: Boolean = false,
     // a new request took its place
     val changed: Boolean = false,
+    // the names of the person's other devices that can answer it, and whether there are more than these
+    val devices: List<String> = emptyList(),
+    val moreDevices: Boolean = false,
 ) : BotThreadPart
 
 /** A dialog that was answered. The one that waits is the requests controller's (BotRunRequest). */
@@ -190,7 +196,7 @@ internal data class BotThreadMemory(val id: String, val text: String)
 
 /** [what] is an Sdk.SidecarThreadLine* value, which says what the others hold. */
 @Immutable
-internal data class BotThreadLine(val what: String, val text: String = "", val detail: String = "", val first: Long = 0, val second: Long = 0) : BotThreadPart
+internal data class BotThreadLine(val what: String, val text: String = "", val detail: String = "", val first: Long = 0, val second: Long = 0, val waitCause: String = "") : BotThreadPart
 
 /** A part of a tool's whole output, [offset] bytes in. */
 @Immutable

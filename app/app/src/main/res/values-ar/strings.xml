@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">يعمل</string>
     <string name="bot_programs_line">كل برنامج يشغّله وكلاؤك، مع مصدره وجدوله وتقدّمه وإنفاقه.</string>
     <string name="bot_programs_title">البرامج</string>
+    <string name="bot_question_answer_by">أجب قبل %1$s</string>
     <string name="bot_run_agents_active">الوكلاء النشطون: %1$d</string>
     <string name="bot_run_agents_waiting">الوكلاء النشطون: %1$d. أحدهم ينتظرك.</string>
     <string name="bot_run_answer_failed">لم تُعتمد إجابتك</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">تحتوي على بيانات خاضعة للاستخدام المحدود، لذا تستمر موسومة بالاستخدام المحدود.</string>
     <string name="bot_sessions_switch_line">يتابعها هذا الجهاز من آخر رسالة فيها، ويبقى سجلها كما كان.</string>
     <string name="bot_sessions_switch_live">ما زال وكيلها يعمل، لذا لا يمكن التبديل إليها حتى يتوقف.</string>
+    <string name="bot_sessions_switch_live_on">يعمل الآن على %1$s. يمكنك التبديل بعد أن يتوقف عن العمل.</string>
     <string name="bot_sessions_switch_live_unknown">تعذّرت معرفة ما إذا كان وكيلها ما زال يعمل، لذا لا يمكن التبديل إليها الآن.</string>
     <string name="bot_sessions_switch_model_elsewhere">كانت تستخدم %1$s، ولا يستطيع هذا الجهاز تشغيله. اختر نموذجًا يمكن لهذا الجهاز استخدامه.</string>
     <string name="bot_sessions_switch_not_found">هذه الجلسة ليست على هذا الجهاز.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">جلسة</string>
     <string name="bot_wait_job">مهمة</string>
     <string name="bot_wait_parked">معلّق</string>
-    <string name="bot_wait_waited">انتظر %1$s من أجل %2$s</string>
+    <string name="bot_waited_agent">انتظر وكيلًا آخر %1$s</string>
+    <string name="bot_waited_approval">انتظر موافقة %1$s</string>
+    <string name="bot_waited_device">انتظر جهازًا %1$s</string>
+    <string name="bot_waited_host">انتظر حاسوبًا مشغولًا %1$s</string>
+    <string name="bot_waited_job">انتظر أمرًا %1$s</string>
+    <string name="bot_waited_key">انتظر عملًا آخر %1$s</string>
+    <string name="bot_waited_other">انتظر %1$s</string>
+    <string name="bot_waited_person">انتظر ردك %1$s</string>
+    <string name="bot_waited_provider">انتظر نموذجًا أو خدمة %1$s</string>
+    <string name="bot_waited_session">انتظر جلسة أخرى %1$s</string>
+    <string name="bot_waited_store">انتظر التخزين %1$s</string>
     <string name="bot_work_final_unknown">لا يُعرف كيف انتهى هذا التشغيل</string>
     <string name="bot_work_needs_you">يحتاج إليك (%1$d)</string>
     <string name="bot_work_new_goal">هدف جديد</string>
     <string name="bot_work_no_goal_reported">لم يُبلَّغ عن هدف</string>
     <string name="bot_work_of">%1$d من %2$d</string>
+    <string name="bot_work_on_device">إن كانت لهذه الجلسة خطة، فهي على %1$s.</string>
+    <string name="bot_work_on_other_device">إن كانت لهذه الجلسة خطة، فهي على جهاز آخر.</string>
     <string name="bot_work_open_plan">فتح الخطة</string>
     <string name="bot_work_plan_updated">تم تحديث الخطة</string>
     <string name="bot_work_reported">أبلغ عنه البرنامج</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">إبقاء</string>
     <string name="private_kept">اخترت الإبقاء عليه</string>
     <string name="private_local">على هذا الجهاز فقط</string>
+    <string name="private_more_waiting">طلبات أخرى في الانتظار: %1$d</string>
     <string name="private_network">شبكة خاصة</string>
     <string name="private_no_matches">لا توجد نتائج مطابقة.</string>
     <string name="private_none">لا توجد قرارات محفوظة.</string>
@@ -4436,12 +4451,12 @@
         <item quantity="other">%1$d وكيل</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="zero">مفتوحة: %1$d</item>
-        <item quantity="one">مفتوحة: %1$d</item>
-        <item quantity="two">مفتوحة: %1$d</item>
-        <item quantity="few">مفتوحة: %1$d</item>
-        <item quantity="many">مفتوحة: %1$d</item>
-        <item quantity="other">مفتوحة: %1$d</item>
+        <item quantity="zero">للمراجعة: %1$d</item>
+        <item quantity="one">للمراجعة: %1$d</item>
+        <item quantity="two">للمراجعة: %1$d</item>
+        <item quantity="few">للمراجعة: %1$d</item>
+        <item quantity="many">للمراجعة: %1$d</item>
+        <item quantity="other">للمراجعة: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="zero">المشكلات %1$d</item>

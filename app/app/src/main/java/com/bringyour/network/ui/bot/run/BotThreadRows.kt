@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
+import com.bringyour.network.ui.bot.programs.waitedWords
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -55,6 +56,8 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -78,6 +81,8 @@ internal interface BotThreadLinks {
     fun plan() = Unit
     // the model's sheet, for another try with a stronger one
     fun model() = Unit
+    // the other device that a joined session runs on, "" for one that runs here
+    val device: String get() = ""
     // the files that an answer names, null where no file can be read here
     val files: BotThreadFiles? get() = null
 }
@@ -211,12 +216,13 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
                 Text(callWords(tool), Modifier.weight(1f), style = KitType.command, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                 ToolState(tool)
             }
-            toolLine(tool)?.let { Text(it, style = KitType.detail, color = TextMuted) }
+            toolLine(tool, links.device)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
                 Text(diffWords(lines, open), style = KitType.command, color = TextMuted)
                 if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
             }
-            if (tool.diff == null && tool.search == null && output.isNotBlank()) {
+            // the reason above takes the place of what the tool said, which is meant for the agent
+            if (tool.diff == null && tool.search == null && output.isNotBlank() && tool.needs != "private_input_not_here") {
                 RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
@@ -260,13 +266,29 @@ private fun ToolState(tool: BotThreadTool) {
 
 /** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
 @Composable
-private fun toolLine(tool: BotThreadTool): String? = kitFacts(
+private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
     tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
     tool.jobReason,
     tool.jobError,
-    if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
+    listOfNotNull(
+        needsWords(tool, device),
+        if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
+    ).joinToString(" "),
     tool.parkedOutcome.takeIf { it.isNotEmpty() }?.let { outcomeWords(it) },
 )
+
+// null where the agent's device didn't say, or says something this build has no words for
+@Composable
+private fun needsWords(tool: BotThreadTool, device: String): String? = when (tool.needs) {
+    "approval" -> stringResource(R.string.bot_run_needs_approval)
+    "private_input" -> if (device.isEmpty()) stringResource(R.string.bot_run_needs_private_input) else stringResource(R.string.bot_run_needs_private_input_on, pageName(device))
+    "private_input_not_here" -> stringResource(R.string.bot_run_needs_private_input_not_here)
+    "file" -> if (tool.needsOf.isEmpty()) null else stringResource(R.string.bot_run_needs_file, pageAddress(tool.needsOf))
+    "disclosure" -> stringResource(R.string.bot_run_needs_disclosure)
+    "connection" -> stringResource(R.string.bot_run_needs_connection)
+    "confirmation" -> stringResource(R.string.bot_run_needs_confirmation)
+    else -> null
+}
 
 @Composable
 private fun outcomeWords(outcome: String): String = stringResource(
@@ -517,7 +539,7 @@ private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLineCompactFailed -> stringResource(R.string.bot_run_compact_failed)
     Sdk.SidecarThreadLineAborted -> stringResource(R.string.bot_run_stopped)
     Sdk.SidecarThreadLineProblem -> stringResource(R.string.bot_run_problem_reported)
-    Sdk.SidecarThreadLineWaited -> stringResource(R.string.bot_wait_waited, waitWords(line.first), line.text)
+    Sdk.SidecarThreadLineWaited -> waitedWords(line.waitCause, waitWords(line.first))
     Sdk.SidecarThreadLineFailed -> stringResource(R.string.bot_run_run_failed)
     Sdk.SidecarThreadLineRetrying -> stringResource(R.string.bot_run_retrying, line.first, line.second)
     Sdk.SidecarThreadLineSpawned -> stringResource(R.string.bot_run_spawned, line.text)

@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Работает</string>
     <string name="bot_programs_line">Каждая программа, которую запускают ваши агенты, с её источником, расписанием, ходом выполнения и расходами.</string>
     <string name="bot_programs_title">Программы</string>
+    <string name="bot_question_answer_by">Ответьте до %1$s</string>
     <string name="bot_run_agents_active">Активные агенты: %1$d</string>
     <string name="bot_run_agents_waiting">Активные агенты: %1$d. Один ждёт вас.</string>
     <string name="bot_run_answer_failed">Ваш ответ не принят</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">В нём есть данные ограниченного использования, поэтому он продолжится с пометкой «ограниченное использование».</string>
     <string name="bot_sessions_switch_line">Это устройство продолжит его с последнего сообщения, а его история останется прежней.</string>
     <string name="bot_sessions_switch_live">Его агент ещё работает, поэтому переключиться на него можно будет только после остановки.</string>
+    <string name="bot_sessions_switch_live_on">Работает на устройстве %1$s. Переключиться можно будет, когда сеанс освободится.</string>
     <string name="bot_sessions_switch_live_unknown">Не удалось узнать, работает ли ещё его агент, поэтому сейчас переключиться на него нельзя.</string>
     <string name="bot_sessions_switch_model_elsewhere">В нём использовалась модель %1$s, которую это устройство не может запустить. Выберите модель, доступную этому устройству.</string>
     <string name="bot_sessions_switch_not_found">Этого сеанса нет на этом устройстве.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Сеанс</string>
     <string name="bot_wait_job">Задача</string>
     <string name="bot_wait_parked">Приостановлено</string>
-    <string name="bot_wait_waited">Ожидание %2$s заняло %1$s</string>
+    <string name="bot_waited_agent">Ожидание другого агента: %1$s</string>
+    <string name="bot_waited_approval">Ожидание одобрения: %1$s</string>
+    <string name="bot_waited_device">Ожидание устройства: %1$s</string>
+    <string name="bot_waited_host">Ожидание занятого компьютера: %1$s</string>
+    <string name="bot_waited_job">Ожидание команды: %1$s</string>
+    <string name="bot_waited_key">Ожидание другой работы: %1$s</string>
+    <string name="bot_waited_other">Ожидание: %1$s</string>
+    <string name="bot_waited_person">Ожидание вас: %1$s</string>
+    <string name="bot_waited_provider">Ожидание модели или сервиса: %1$s</string>
+    <string name="bot_waited_session">Ожидание другого сеанса: %1$s</string>
+    <string name="bot_waited_store">Ожидание хранилища: %1$s</string>
     <string name="bot_work_final_unknown">Неизвестно, чем закончился этот запуск</string>
     <string name="bot_work_needs_you">Ждёт вас (%1$d)</string>
     <string name="bot_work_new_goal">Новая цель</string>
     <string name="bot_work_no_goal_reported">Цель не указана</string>
     <string name="bot_work_of">%1$d из %2$d</string>
+    <string name="bot_work_on_device">Если у этого сеанса есть план, он находится на устройстве %1$s.</string>
+    <string name="bot_work_on_other_device">Если у этого сеанса есть план, он находится на другом устройстве.</string>
     <string name="bot_work_open_plan">Открыть план</string>
     <string name="bot_work_plan_updated">План обновлён</string>
     <string name="bot_work_reported">По данным программы</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Оставить</string>
     <string name="private_kept">Вы решили оставить</string>
     <string name="private_local">Только на этом устройстве</string>
+    <string name="private_more_waiting">Ещё ожидают: %1$d</string>
     <string name="private_network">Частная сеть</string>
     <string name="private_no_matches">Ничего не найдено.</string>
     <string name="private_none">Нет сохранённых решений.</string>
@@ -4420,10 +4435,10 @@
         <item quantity="other">%1$d агента</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">открыто: %1$d</item>
-        <item quantity="few">открыто: %1$d</item>
-        <item quantity="many">открыто: %1$d</item>
-        <item quantity="other">открыто: %1$d</item>
+        <item quantity="one">Проверить: %1$d</item>
+        <item quantity="few">Проверить: %1$d</item>
+        <item quantity="many">Проверить: %1$d</item>
+        <item quantity="other">Проверить: %1$d</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">Проблемы %1$d</item>

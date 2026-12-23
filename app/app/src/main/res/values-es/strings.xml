@@ -495,7 +495,7 @@
     <string name="bot_deadline_datetime">Fecha y hora (%1$s)</string>
     <string name="bot_deadline_default">Plazo predeterminado</string>
     <string name="bot_deadline_delivered">Entregado a las %1$s</string>
-    <string name="bot_deadline_due">Vence a las %1$s</string>
+    <string name="bot_deadline_due">Vence: %1$s</string>
     <string name="bot_deadline_estimate">Primera pasada en unos %1$s</string>
     <string name="bot_deadline_extend">Ampliar</string>
     <string name="bot_deadline_first">Primera pasada</string>
@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Trabajando</string>
     <string name="bot_programs_line">Cada programa que ejecutan tus agentes, con su origen, su horario, su progreso y su gasto.</string>
     <string name="bot_programs_title">Programas</string>
+    <string name="bot_question_answer_by">Plazo para responder: %1$s</string>
     <string name="bot_run_agents_active">Agentes activos: %1$d</string>
     <string name="bot_run_agents_waiting">Agentes activos: %1$d. Uno te está esperando.</string>
     <string name="bot_run_answer_failed">Tu respuesta no se registró</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Contiene datos de uso limitado, así que sigue marcada como de uso limitado.</string>
     <string name="bot_sessions_switch_line">Este dispositivo la retoma desde su último mensaje y su historial queda como estaba.</string>
     <string name="bot_sessions_switch_live">Su agente sigue trabajando, así que no se puede cambiar a ella hasta que se detenga.</string>
+    <string name="bot_sessions_switch_live_on">Está trabajando en %1$s. Podrás cambiar cuando esté inactiva.</string>
     <string name="bot_sessions_switch_live_unknown">No se pudo saber si su agente sigue trabajando, así que no se puede cambiar a ella ahora.</string>
     <string name="bot_sessions_switch_model_elsewhere">Usaba %1$s, que este dispositivo no puede ejecutar. Elige un modelo que este dispositivo pueda usar.</string>
     <string name="bot_sessions_switch_not_found">Esta sesión no está en este dispositivo.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Sesión</string>
     <string name="bot_wait_job">Tarea</string>
     <string name="bot_wait_parked">En pausa</string>
-    <string name="bot_wait_waited">Esperó %1$s por %2$s</string>
+    <string name="bot_waited_agent">Esperó %1$s por otro agente</string>
+    <string name="bot_waited_approval">Esperó %1$s por una aprobación</string>
+    <string name="bot_waited_device">Esperó %1$s por un dispositivo</string>
+    <string name="bot_waited_host">Esperó %1$s por un ordenador ocupado</string>
+    <string name="bot_waited_job">Esperó %1$s por un comando</string>
+    <string name="bot_waited_key">Esperó %1$s por otro trabajo</string>
+    <string name="bot_waited_other">Esperó %1$s</string>
+    <string name="bot_waited_person">Esperó %1$s por ti</string>
+    <string name="bot_waited_provider">Esperó %1$s por un modelo o servicio</string>
+    <string name="bot_waited_session">Esperó %1$s por otra sesión</string>
+    <string name="bot_waited_store">Esperó %1$s por el almacenamiento</string>
     <string name="bot_work_final_unknown">No se sabe cómo terminó esta ejecución</string>
     <string name="bot_work_needs_you">Te necesita (%1$d)</string>
     <string name="bot_work_new_goal">Nuevo objetivo</string>
     <string name="bot_work_no_goal_reported">No se informó ningún objetivo</string>
     <string name="bot_work_of">%1$d de %2$d</string>
+    <string name="bot_work_on_device">Si esta sesión tiene un plan, está en %1$s.</string>
+    <string name="bot_work_on_other_device">Si esta sesión tiene un plan, está en otro dispositivo.</string>
     <string name="bot_work_open_plan">Abrir el plan</string>
     <string name="bot_work_plan_updated">Plan actualizado</string>
     <string name="bot_work_reported">Informado por el programa</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Conservar</string>
     <string name="private_kept">Conservado por ti</string>
     <string name="private_local">Solo en este dispositivo</string>
+    <string name="private_more_waiting">En espera: %1$d más</string>
     <string name="private_network">Red privada</string>
     <string name="private_no_matches">No hay coincidencias.</string>
     <string name="private_none">No hay decisiones guardadas.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d agentes</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d abierto</item>
-        <item quantity="other">%1$d abiertos</item>
+        <item quantity="one">%1$d por revisar</item>
+        <item quantity="other">%1$d por revisar</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">%1$d problema</item>

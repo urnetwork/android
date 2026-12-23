@@ -186,6 +186,34 @@ internal fun KitButtonPair(
 }
 
 /**
+ * A question's no and yes on a card, as two equals: neither is pushed on the
+ * person. The [refuse] stands first, and on top where the two don't fit on one
+ * line and each takes the card's width.
+ */
+@Composable
+internal fun KitDecision(refuse: KitAction, accept: KitAction, modifier: Modifier = Modifier) {
+    Layout(
+        content = {
+            KitButton(refuse, KitWeight.Secondary)
+            KitButton(accept, KitWeight.Secondary)
+        },
+        modifier = modifier.fillMaxWidth(),
+    ) { buttons, constraints ->
+        val width = constraints.maxWidth
+        val gap = KitSpace.s.roundToPx()
+        val beside = buttons.sumOf { it.maxIntrinsicWidth(Constraints.Infinity) } + gap <= width
+        val placed = buttons.map { it.measure(Constraints(minWidth = if (beside) 0 else width, maxWidth = width)) }
+        layout(width, if (beside) placed.maxOf { it.height } else placed.sumOf { it.height } + gap) {
+            var at = 0
+            for (button in placed) {
+                if (beside) button.placeRelative(at, 0) else button.placeRelative(0, at)
+                at += gap + if (beside) button.width else button.height
+            }
+        }
+    }
+}
+
+/**
  * A card's or a page part's actions: the first two in view, the first as a
  * [lead] button and the second as words, and the rest in a menu at the far
  * end (kitActionsShown). They wrap rather than leave the card's edge.

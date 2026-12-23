@@ -91,10 +91,8 @@ private fun BotAttachedAsk(run: BotAttachedRun, actions: BotAttachedActions, mod
     KitAttention(
         title = kitFacts(run.harness, prompt.device, run.session).orEmpty(),
         command = prompt.text,
-        actions = listOf(
-            KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = prompt.canAnswer) { actions.answer(run, prompt, true) },
-            KitAction(stringResource(R.string.bot_run_deny), enabled = prompt.canAnswer) { actions.answer(run, prompt, false) },
-        ),
+        actions = listOf(KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = prompt.canAnswer) { actions.answer(run, prompt, true) }),
+        refuse = KitAction(stringResource(R.string.bot_run_deny), enabled = prompt.canAnswer) { actions.answer(run, prompt, false) },
         modifier = modifier,
     )
 }

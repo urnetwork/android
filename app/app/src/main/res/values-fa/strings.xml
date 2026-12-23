@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">در حال کار</string>
     <string name="bot_programs_line">هر برنامه‌ای که عامل‌های شما اجرا می‌کنند، با منشأ، زمان‌بندی، پیشرفت و هزینه‌اش.</string>
     <string name="bot_programs_title">برنامه‌ها</string>
+    <string name="bot_question_answer_by">پاسخ تا %1$s</string>
     <string name="bot_run_agents_active">عامل‌های فعال: %1$d</string>
     <string name="bot_run_agents_waiting">عامل‌های فعال: %1$d. یکی منتظر شماست.</string>
     <string name="bot_run_answer_failed">پاسخ شما ثبت نشد</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">داده‌هایی با استفاده محدود دارد، پس با برچسب استفاده محدود ادامه می‌دهد.</string>
     <string name="bot_sessions_switch_line">این دستگاه آن را از آخرین پیامش ادامه می‌دهد و تاریخچه‌اش همان‌طور که بود می‌ماند.</string>
     <string name="bot_sessions_switch_live">عامل آن هنوز در حال کار است، پس تا وقتی متوقف نشود نمی‌توان به آن جابه‌جا شد.</string>
+    <string name="bot_sessions_switch_live_on">روی %1$s در حال کار است. وقتی بیکار شد می‌توانید جابه‌جا شوید.</string>
     <string name="bot_sessions_switch_live_unknown">معلوم نشد که عامل آن هنوز در حال کار است یا نه، پس اکنون نمی‌توان به آن جابه‌جا شد.</string>
     <string name="bot_sessions_switch_model_elsewhere">از %1$s استفاده می‌کرد که این دستگاه نمی‌تواند اجرا کند. مدلی را انتخاب کنید که این دستگاه بتواند استفاده کند.</string>
     <string name="bot_sessions_switch_not_found">این نشست در این دستگاه نیست.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">نشست</string>
     <string name="bot_wait_job">کار</string>
     <string name="bot_wait_parked">متوقف‌شده</string>
-    <string name="bot_wait_waited">%1$s برای %2$s منتظر ماند</string>
+    <string name="bot_waited_agent">%1$s منتظر عامل دیگری ماند</string>
+    <string name="bot_waited_approval">%1$s منتظر تأیید ماند</string>
+    <string name="bot_waited_device">%1$s منتظر یک دستگاه ماند</string>
+    <string name="bot_waited_host">%1$s منتظر یک رایانهٔ مشغول ماند</string>
+    <string name="bot_waited_job">%1$s منتظر یک فرمان ماند</string>
+    <string name="bot_waited_key">%1$s منتظر کار دیگری ماند</string>
+    <string name="bot_waited_other">%1$s منتظر ماند</string>
+    <string name="bot_waited_person">%1$s منتظر شما ماند</string>
+    <string name="bot_waited_provider">%1$s منتظر یک مدل یا سرویس ماند</string>
+    <string name="bot_waited_session">%1$s منتظر نشست دیگری ماند</string>
+    <string name="bot_waited_store">%1$s منتظر فضای ذخیره‌سازی ماند</string>
     <string name="bot_work_final_unknown">معلوم نیست این اجرا چگونه پایان یافت</string>
     <string name="bot_work_needs_you">به شما نیاز دارد (%1$d)</string>
     <string name="bot_work_new_goal">هدف جدید</string>
     <string name="bot_work_no_goal_reported">هدفی گزارش نشده است</string>
     <string name="bot_work_of">%1$d از %2$d</string>
+    <string name="bot_work_on_device">اگر این نشست طرحی داشته باشد، روی %1$s است.</string>
+    <string name="bot_work_on_other_device">اگر این نشست طرحی داشته باشد، روی دستگاه دیگری است.</string>
     <string name="bot_work_open_plan">باز کردن طرح</string>
     <string name="bot_work_plan_updated">طرح به‌روز شد</string>
     <string name="bot_work_reported">گزارش‌شده توسط برنامه</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">نگه داشتن</string>
     <string name="private_kept">به انتخاب شما حفظ شد</string>
     <string name="private_local">فقط در این دستگاه</string>
+    <string name="private_more_waiting">%1$d درخواست دیگر در انتظار</string>
     <string name="private_network">شبکهٔ خصوصی</string>
     <string name="private_no_matches">موردی مطابقت ندارد.</string>
     <string name="private_none">تصمیم ذخیره‌شده‌ای نیست.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d عامل</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d باز</item>
-        <item quantity="other">%1$d باز</item>
+        <item quantity="one">%1$d مورد برای بررسی</item>
+        <item quantity="other">%1$d مورد برای بررسی</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">مشکلات %1$d</item>

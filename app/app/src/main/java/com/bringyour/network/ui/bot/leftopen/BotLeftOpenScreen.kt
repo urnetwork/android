@@ -390,15 +390,19 @@ internal fun botLeftOpenFailureWords(outcomeId: String): Int = when (outcomeId) 
     else -> R.string.bot_thr_refused
 }
 
-/** T1's indicator: "2 questions · 3 unmerged", "5 open" where it is [narrow], or "Nothing left behind"; null until it is read. */
+/** T1's indicator: "2 questions · 3 unmerged", or "Nothing left behind"; null until it is read. */
 @Composable
-internal fun botLeftOpenIndicator(ui: BotLeftOpenUi?, narrow: Boolean): String? = when {
+internal fun botLeftOpenIndicator(ui: BotLeftOpenUi?): String? = when {
     ui == null || ui.shown.body != KitBody.Content && ui.shown.body != KitBody.Empty -> null
     ui.openCount == 0 -> stringResource(R.string.bot_thr_zero)
-    narrow -> pluralStringResource(R.plurals.bot_thr_open, ui.openCount, ui.openCount)
     else -> kitFacts(
         if (0 < ui.questionCount) pluralStringResource(R.plurals.bot_thr_questions, ui.questionCount, ui.questionCount) else null,
         if (0 < ui.workCount) pluralStringResource(R.plurals.bot_thr_unmerged, ui.workCount, ui.workCount) else null,
         if (0 < ui.problemCount) pluralStringResource(R.plurals.bot_thr_problems, ui.problemCount, ui.problemCount) else null,
-    ) ?: pluralStringResource(R.plurals.bot_thr_open, ui.openCount, ui.openCount)
+    ) ?: botLeftOpenCount(ui)
 }
+
+/** "5 to check", for where the parts by name don't fit; null while there is nothing to check. */
+@Composable
+internal fun botLeftOpenCount(ui: BotLeftOpenUi?): String? =
+    if (ui == null || ui.openCount == 0) null else pluralStringResource(R.plurals.bot_thr_open, ui.openCount, ui.openCount)

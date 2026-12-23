@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">작업 중</string>
     <string name="bot_programs_line">에이전트가 실행하는 모든 프로그램과 그 출처, 일정, 진행 상황, 지출.</string>
     <string name="bot_programs_title">프로그램</string>
+    <string name="bot_question_answer_by">%1$s까지 답변</string>
     <string name="bot_run_agents_active">활성 에이전트: %1$d</string>
     <string name="bot_run_agents_waiting">활성 에이전트: %1$d. 하나가 응답을 기다리고 있습니다.</string>
     <string name="bot_run_answer_failed">답변이 반영되지 않았습니다</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">사용이 제한된 데이터가 있으므로 제한된 사용으로 표시된 채 계속됩니다.</string>
     <string name="bot_sessions_switch_line">이 기기가 마지막 메시지부터 이어서 진행하며, 기록은 그대로 유지됩니다.</string>
     <string name="bot_sessions_switch_live">에이전트가 아직 작업 중이므로 멈출 때까지 전환할 수 없습니다.</string>
+    <string name="bot_sessions_switch_live_on">%1$s에서 작업 중입니다. 유휴 상태가 되면 전환할 수 있습니다.</string>
     <string name="bot_sessions_switch_live_unknown">에이전트가 아직 작업 중인지 확인할 수 없어 지금은 전환할 수 없습니다.</string>
     <string name="bot_sessions_switch_model_elsewhere">%1$s을(를) 사용했지만 이 기기에서는 실행할 수 없습니다. 이 기기에서 사용할 수 있는 모델을 선택하세요.</string>
     <string name="bot_sessions_switch_not_found">이 세션은 이 기기에 없습니다.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">세션</string>
     <string name="bot_wait_job">작업</string>
     <string name="bot_wait_parked">보류 중</string>
-    <string name="bot_wait_waited">%2$s에 대해 %1$s 동안 대기함</string>
+    <string name="bot_waited_agent">다른 에이전트를 %1$s 동안 기다림</string>
+    <string name="bot_waited_approval">승인을 %1$s 동안 기다림</string>
+    <string name="bot_waited_device">기기를 %1$s 동안 기다림</string>
+    <string name="bot_waited_host">사용 중인 컴퓨터를 %1$s 동안 기다림</string>
+    <string name="bot_waited_job">명령을 %1$s 동안 기다림</string>
+    <string name="bot_waited_key">다른 작업을 %1$s 동안 기다림</string>
+    <string name="bot_waited_other">%1$s 동안 기다림</string>
+    <string name="bot_waited_person">사용자를 %1$s 동안 기다림</string>
+    <string name="bot_waited_provider">모델 또는 서비스를 %1$s 동안 기다림</string>
+    <string name="bot_waited_session">다른 세션을 %1$s 동안 기다림</string>
+    <string name="bot_waited_store">저장 공간을 %1$s 동안 기다림</string>
     <string name="bot_work_final_unknown">이 실행이 어떻게 끝났는지 알 수 없습니다</string>
     <string name="bot_work_needs_you">확인 필요 (%1$d)</string>
     <string name="bot_work_new_goal">새 목표</string>
     <string name="bot_work_no_goal_reported">보고된 목표 없음</string>
     <string name="bot_work_of">%1$d/%2$d</string>
+    <string name="bot_work_on_device">이 세션에 계획이 있다면 %1$s에 있습니다.</string>
+    <string name="bot_work_on_other_device">이 세션에 계획이 있다면 다른 기기에 있습니다.</string>
     <string name="bot_work_open_plan">계획 열기</string>
     <string name="bot_work_plan_updated">계획 업데이트됨</string>
     <string name="bot_work_reported">프로그램이 보고함</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">유지</string>
     <string name="private_kept">유지하기로 선택함</string>
     <string name="private_local">이 기기에서만 적용</string>
+    <string name="private_more_waiting">%1$d개 더 대기 중</string>
     <string name="private_network">프라이빗 네트워크</string>
     <string name="private_no_matches">일치하는 항목이 없습니다.</string>
     <string name="private_none">저장된 결정이 없습니다.</string>
@@ -4396,7 +4411,7 @@
         <item quantity="other">에이전트 %1$d개</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="other">열림 %1$d개</item>
+        <item quantity="other">확인할 항목 %1$d개</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="other">문제 %1$d개</item>

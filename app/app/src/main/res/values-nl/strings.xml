@@ -562,6 +562,7 @@
     <string name="bot_harnesses_working">Bezig</string>
     <string name="bot_programs_line">Elk programma dat je agents uitvoeren, met waar het vandaan komt, de planning, de voortgang en de uitgaven.</string>
     <string name="bot_programs_title">Programma’s</string>
+    <string name="bot_question_answer_by">Antwoord uiterlijk %1$s</string>
     <string name="bot_run_agents_active">Actieve agents: %1$d</string>
     <string name="bot_run_agents_waiting">Actieve agents: %1$d. Eén wacht op jou.</string>
     <string name="bot_run_answer_failed">Je antwoord is niet verwerkt</string>
@@ -691,6 +692,7 @@
     <string name="bot_sessions_switch_limited">Ze bevat gegevens voor beperkt gebruik, dus ze gaat verder gemarkeerd als beperkt gebruik.</string>
     <string name="bot_sessions_switch_line">Dit apparaat gaat verder vanaf het laatste bericht, en de geschiedenis blijft zoals die was.</string>
     <string name="bot_sessions_switch_live">De agent is nog bezig, dus je kunt pas overschakelen als die stopt.</string>
+    <string name="bot_sessions_switch_live_on">Bezig op %1$s. Je kunt overschakelen zodra de sessie niets meer doet.</string>
     <string name="bot_sessions_switch_live_unknown">Of de agent nog bezig is, kon niet worden gelezen, dus je kunt nu niet overschakelen.</string>
     <string name="bot_sessions_switch_model_elsewhere">Er werd %1$s gebruikt, dat dit apparaat niet kan uitvoeren. Kies een model dat dit apparaat mag gebruiken.</string>
     <string name="bot_sessions_switch_not_found">Deze sessie staat niet op dit apparaat.</string>
@@ -789,12 +791,24 @@
     <string name="bot_wait_holds_session">Sessie</string>
     <string name="bot_wait_job">Taak</string>
     <string name="bot_wait_parked">Gepauzeerd</string>
-    <string name="bot_wait_waited">%1$s gewacht op %2$s</string>
+    <string name="bot_waited_agent">%1$s op een andere agent gewacht</string>
+    <string name="bot_waited_approval">%1$s op goedkeuring gewacht</string>
+    <string name="bot_waited_device">%1$s op een apparaat gewacht</string>
+    <string name="bot_waited_host">%1$s op een bezette computer gewacht</string>
+    <string name="bot_waited_job">%1$s op een opdracht gewacht</string>
+    <string name="bot_waited_key">%1$s op ander werk gewacht</string>
+    <string name="bot_waited_other">%1$s gewacht</string>
+    <string name="bot_waited_person">%1$s op jou gewacht</string>
+    <string name="bot_waited_provider">%1$s op een model of dienst gewacht</string>
+    <string name="bot_waited_session">%1$s op een andere sessie gewacht</string>
+    <string name="bot_waited_store">%1$s op opslag gewacht</string>
     <string name="bot_work_final_unknown">Hoe deze run eindigde, is niet bekend</string>
     <string name="bot_work_needs_you">Heeft je nodig (%1$d)</string>
     <string name="bot_work_new_goal">Nieuw doel</string>
     <string name="bot_work_no_goal_reported">Geen doel gemeld</string>
     <string name="bot_work_of">%1$d van %2$d</string>
+    <string name="bot_work_on_device">Als deze sessie een plan heeft, staat het op %1$s.</string>
+    <string name="bot_work_on_other_device">Als deze sessie een plan heeft, staat het op een ander apparaat.</string>
     <string name="bot_work_open_plan">Plan openen</string>
     <string name="bot_work_plan_updated">Plan bijgewerkt</string>
     <string name="bot_work_reported">Gemeld door het programma</string>
@@ -2959,6 +2973,7 @@
     <string name="private_keep">Behouden</string>
     <string name="private_kept">Door jou behouden</string>
     <string name="private_local">Alleen op dit apparaat</string>
+    <string name="private_more_waiting">Nog %1$d in de wacht</string>
     <string name="private_network">Privénetwerk</string>
     <string name="private_no_matches">Geen overeenkomsten.</string>
     <string name="private_none">Geen bewaarde beslissingen.</string>
@@ -4404,8 +4419,8 @@
         <item quantity="other">%1$d agents</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d open</item>
-        <item quantity="other">%1$d open</item>
+        <item quantity="one">%1$d te bekijken</item>
+        <item quantity="other">%1$d te bekijken</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">%1$d probleem</item>

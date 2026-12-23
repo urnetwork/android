@@ -605,6 +605,7 @@
     <string name="bot_harnesses_working">Working</string>
     <string name="bot_programs_line">Every program your agents run, with where it came from, its schedule, its progress and its spend.</string>
     <string name="bot_programs_title">Programs</string>
+    <string name="bot_question_answer_by">Answer by %1$s</string>
     <string name="bot_run_agents_active">Active agents: %1$d</string>
     <string name="bot_run_agents_waiting">Active agents: %1$d. One is waiting for you.</string>
     <string name="bot_run_answer_failed">Your answer wasn’t taken</string>
@@ -734,6 +735,7 @@
     <string name="bot_sessions_switch_limited">It holds data under limited use, so it goes on marked limited use.</string>
     <string name="bot_sessions_switch_line">This device picks it up from its last message, and its history stays as it was.</string>
     <string name="bot_sessions_switch_live">Its agent is still at work, so it can’t be switched into until it stops.</string>
+    <string name="bot_sessions_switch_live_on">Working on %1$s. You can switch once it’s idle.</string>
     <string name="bot_sessions_switch_live_unknown">Whether its agent is still at work couldn’t be read, so it can’t be switched into now.</string>
     <string name="bot_sessions_switch_model_elsewhere">It used %1$s, which this device can’t run. Choose a model this device may use.</string>
     <string name="bot_sessions_switch_not_found">This session isn’t on this device.</string>
@@ -832,12 +834,24 @@
     <string name="bot_wait_holds_session">Session</string>
     <string name="bot_wait_job">Job</string>
     <string name="bot_wait_parked">Parked</string>
-    <string name="bot_wait_waited">Waited %1$s on %2$s</string>
+    <string name="bot_waited_agent">Waited %1$s for another agent</string>
+    <string name="bot_waited_approval">Waited %1$s for an approval</string>
+    <string name="bot_waited_device">Waited %1$s for a device</string>
+    <string name="bot_waited_host">Waited %1$s for a busy computer</string>
+    <string name="bot_waited_job">Waited %1$s for a command</string>
+    <string name="bot_waited_key">Waited %1$s for other work</string>
+    <string name="bot_waited_other">Waited %1$s</string>
+    <string name="bot_waited_person">Waited %1$s for you</string>
+    <string name="bot_waited_provider">Waited %1$s for a model or service</string>
+    <string name="bot_waited_session">Waited %1$s for another session</string>
+    <string name="bot_waited_store">Waited %1$s for storage</string>
     <string name="bot_work_final_unknown">How this run ended isn\'t known</string>
     <string name="bot_work_needs_you">Needs you (%1$d)</string>
     <string name="bot_work_new_goal">New goal</string>
     <string name="bot_work_no_goal_reported">No goal reported</string>
     <string name="bot_work_of">%1$d of %2$d</string>
+    <string name="bot_work_on_device">Any plan for this session is on %1$s.</string>
+    <string name="bot_work_on_other_device">Any plan for this session is on another device.</string>
     <string name="bot_work_open_plan">Open the plan</string>
     <string name="bot_work_plan_updated">Plan updated</string>
     <string name="bot_work_reported">Reported by the program</string>
@@ -3019,6 +3033,7 @@
     <string name="private_keep">Keep</string>
     <string name="private_kept">Kept by you</string>
     <string name="private_local">Only on this device</string>
+    <string name="private_more_waiting">%1$d more waiting</string>
     <string name="private_network">Private Network</string>
     <string name="private_no_matches">Nothing matches.</string>
     <string name="private_none">No saved decisions.</string>
@@ -4482,8 +4497,8 @@
         <item quantity="other">%1$d agents</item>
     </plurals>
     <plurals name="bot_thr_open">
-        <item quantity="one">%1$d open</item>
-        <item quantity="other">%1$d open</item>
+        <item quantity="one">%1$d to check</item>
+        <item quantity="other">%1$d to check</item>
     </plurals>
     <plurals name="bot_thr_problems">
         <item quantity="one">%1$d problem</item>
