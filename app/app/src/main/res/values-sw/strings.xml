@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Idhinisha kwenye pochi yako</string>
     <string name="top200_claim_window_body">Fungua programu baada ya wakati huu na itaendelea yenyewe: %1$s. Kusajili mapema zaidi kunaweza kupoteza nafasi kabla haijaanza. Gharama ya usajili bado haijalipwa.</string>
     <string name="top200_claim_window_title">Usajili utafunguliwa baadaye</string>
+    <string name="top200_copy_address">Nakili anwani</string>
     <string name="top200_demotion_warning">Alama zako ziko karibu na kizingiti cha kuondolewa. Ongeza IP zinazoweza kupitishwa ili kubaki na nafasi.</string>
     <string name="top200_detail">Upana wa IP zinazoweza kupitishwa za mtandao wako uko karibu na nafasi #%1$d kati ya nafasi %2$d za juu. Wachimbaji wa juu hupata SN25α moja kwa moja, kila tempo.</string>
     <string name="top200_sign_action">Saini kwa kifaa hiki</string>

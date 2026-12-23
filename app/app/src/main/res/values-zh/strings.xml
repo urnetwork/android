@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">在您的钱包中批准</string>
     <string name="top200_claim_window_body">请在此时间之后打开应用，它会自动继续：%1$s。提前注册可能会使席位在开始之前就丢失。注册费用尚未支付。</string>
     <string name="top200_claim_window_title">注册稍后开放</string>
+    <string name="top200_copy_address">复制地址</string>
     <string name="top200_demotion_warning">您的分数接近淘汰线。请添加可路由的 IP 以保住席位。</string>
     <string name="top200_detail">按可路由 IP 广度计算，您的网络在 %2$d 个头部席位中约排第 %1$d 名。头部矿工在每个 tempo 原生赚取 SN25α。</string>
     <string name="top200_sign_action">用这台设备签名</string>

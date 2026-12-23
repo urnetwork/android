@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">In deiner Wallet bestätigen</string>
     <string name="top200_claim_window_body">Öffne die App nach diesem Zeitpunkt, dann macht sie von selbst weiter: %1$s. Bei einer früheren Registrierung könnte der Platz verloren gehen, bevor er beginnt. Die Registrierungskosten sind noch nicht bezahlt.</string>
     <string name="top200_claim_window_title">Registrierung öffnet später</string>
+    <string name="top200_copy_address">Adresse kopieren</string>
     <string name="top200_demotion_warning">Dein Score liegt nahe an der Verdrängungsgrenze. Füge routbare IPs hinzu, um den Platz zu behalten.</string>
     <string name="top200_detail">Die Vielfalt routbarer IPs deines Netzwerks liegt etwa auf Platz #%1$d von %2$d Head-Plätzen. Head-Miner verdienen SN25α nativ, in jedem Tempo.</string>
     <string name="top200_sign_action">Mit diesem Gerät signieren</string>

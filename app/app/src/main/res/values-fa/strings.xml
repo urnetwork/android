@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">در کیف پول خود تأیید کنید</string>
     <string name="top200_claim_window_body">برنامه را پس از این زمان باز کنید تا خودش ادامه دهد: %1$s. ثبت‌نام زودتر ممکن است باعث شود جایگاه پیش از شروع از دست برود. هزینهٔ ثبت‌نام هنوز پرداخت نشده است.</string>
     <string name="top200_claim_window_title">ثبت‌نام بعداً باز می‌شود</string>
+    <string name="top200_copy_address">کپی آدرس</string>
     <string name="top200_demotion_warning">امتیاز شما به آستانهٔ حذف نزدیک است. برای حفظ جایگاه خود، نشانی‌های IP قابل مسیریابی اضافه کنید.</string>
     <string name="top200_detail">گستردگی نشانی‌های IP قابل مسیریابی شبکهٔ شما تقریباً در رتبهٔ #%1$d از %2$d جایگاه صدر قرار دارد. ماینرهای صدر در هر tempo به‌صورت بومی SN25α کسب می‌کنند.</string>
     <string name="top200_sign_action">امضا با این دستگاه</string>

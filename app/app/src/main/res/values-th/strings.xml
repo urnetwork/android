@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">อนุมัติในกระเป๋าเงินของคุณ</string>
     <string name="top200_claim_window_body">เปิดแอปหลังเวลานี้ แล้วแอปจะดำเนินการต่อเอง: %1$s การลงทะเบียนเร็วกว่านี้อาจทำให้เสียที่ก่อนที่จะเริ่ม ยังไม่ได้จ่ายค่าลงทะเบียน</string>
     <string name="top200_claim_window_title">การลงทะเบียนจะเปิดภายหลัง</string>
+    <string name="top200_copy_address">คัดลอกที่อยู่</string>
     <string name="top200_demotion_warning">คะแนนของคุณใกล้เกณฑ์ถูกคัดออก เพิ่ม IP ที่กำหนดเส้นทางได้เพื่อรักษาที่ไว้</string>
     <string name="top200_detail">ความหลากหลายของ IP ที่กำหนดเส้นทางได้ของเครือข่ายคุณอยู่ราวอันดับ #%1$d จาก %2$d ที่นั่งชั้นนำ นักขุดชั้นนำได้รับ SN25α โดยตรงทุก tempo</string>
     <string name="top200_sign_action">ลงนามด้วยอุปกรณ์นี้</string>

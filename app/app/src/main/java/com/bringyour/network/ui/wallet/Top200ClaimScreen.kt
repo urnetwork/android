@@ -140,7 +140,7 @@ fun Top200ClaimScreen(
     }
 
     val commandLabel = stringResource(id = R.string.bittensor_manual_copy_command)
-    val addressLabel = stringResource(id = R.string.crypto_invoice_copy_address)
+    val addressLabel = stringResource(id = R.string.top200_copy_address)
     Top200ClaimContent(
         claim = claim,
         // about the wallet step alone
@@ -294,7 +294,7 @@ private fun Top200ClaimState(
         ) { buttonTextStyle ->
             Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text(stringResource(id = R.string.crypto_invoice_copy_address), style = buttonTextStyle)
+            Text(stringResource(id = R.string.top200_copy_address), style = buttonTextStyle)
         }
     }
     if (claim.guideUrl.isNotEmpty()) {

@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Aprove na sua carteira</string>
     <string name="top200_claim_window_body">Abra o app depois desta data e ele continua sozinho: %1$s. Um registro antes disso poderia fazer você perder a vaga antes de ela começar. O custo de registro ainda não foi pago.</string>
     <string name="top200_claim_window_title">O registro abre mais tarde</string>
+    <string name="top200_copy_address">Copiar endereço</string>
     <string name="top200_demotion_warning">Sua pontuação está perto do limite de expulsão. Adicione IPs roteáveis para manter a vaga.</string>
     <string name="top200_detail">A variedade de IPs roteáveis da sua rede está em torno da posição #%1$d de %2$d vagas principais. Os mineradores principais ganham SN25α nativamente, a cada tempo.</string>
     <string name="top200_sign_action">Assinar com este dispositivo</string>

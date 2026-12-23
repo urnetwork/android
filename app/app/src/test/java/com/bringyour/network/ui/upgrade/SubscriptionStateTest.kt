@@ -160,7 +160,7 @@ class SubscriptionStateTest {
     fun theButtonThatSellsProReadsTheSdksWords() {
         for ((key, resId) in mapOf(
             Sdk.BuyProLabelGetPro to R.string.get_pro,
-            Sdk.BuyProLabelRenew to R.string.crypto_term_renew,
+            Sdk.BuyProLabelRenew to R.string.pro_ending_renew,
             Sdk.BuyProLabelAddYear to R.string.buy_pro_add_year,
             Sdk.BuyProLabelChangeToYearly to R.string.buy_pro_change_to_yearly,
         )) {

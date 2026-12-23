@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">وافق في محفظتك</string>
     <string name="top200_claim_window_body">افتح التطبيق بعد هذا الموعد وسيتابع تلقائيًا: %1$s. قد يؤدي التسجيل قبل ذلك إلى فقدان المكان قبل أن يبدأ. لم تُدفع تكلفة التسجيل بعد.</string>
     <string name="top200_claim_window_title">يُفتح التسجيل لاحقًا</string>
+    <string name="top200_copy_address">نسخ العنوان</string>
     <string name="top200_demotion_warning">نتيجتك قريبة من حد الإقصاء. أضف عناوين IP قابلة للتوجيه للاحتفاظ بالمقعد.</string>
     <string name="top200_detail">يحتل تنوّع عناوين IP القابلة للتوجيه في شبكتك المرتبة #%1$d تقريبًا من بين %2$d من المقاعد الرئيسية. يكسب كبار المعدِّنين SN25α بشكل أصلي في كل tempo.</string>
     <string name="top200_sign_action">وقّع بهذا الجهاز</string>

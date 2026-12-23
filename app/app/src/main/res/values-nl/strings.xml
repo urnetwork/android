@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Keur goed in je wallet</string>
     <string name="top200_claim_window_body">Open de app na deze datum, dan gaat hij vanzelf verder: %1$s. Als je eerder registreert, kun je de plek verliezen voordat die begint. De registratiekosten zijn nog niet betaald.</string>
     <string name="top200_claim_window_title">Registreren kan later</string>
+    <string name="top200_copy_address">Adres kopiëren</string>
     <string name="top200_demotion_warning">Je score zit dicht bij de verwijderingsgrens. Voeg routeerbare IP\'s toe om je plek te houden.</string>
     <string name="top200_detail">De breedte aan routeerbare IP\'s van je netwerk staat ongeveer op plaats #%1$d van %2$d topplekken. Topminers verdienen SN25α rechtstreeks, elke tempo.</string>
     <string name="top200_sign_action">Ondertekenen met dit apparaat</string>

@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">ウォレットで承認</string>
     <string name="top200_claim_window_body">この日時を過ぎてからアプリを開くと、自動で先に進みます: %1$s。それより早く登録すると、開始前に枠を失うことがあります。登録費用はまだ支払われていません。</string>
     <string name="top200_claim_window_title">登録は後で開始されます</string>
+    <string name="top200_copy_address">アドレスをコピー</string>
     <string name="top200_demotion_warning">スコアが除外ラインに近づいています。枠を維持するには、ルーティング可能な IP を追加してください。</string>
     <string name="top200_detail">あなたのネットワークのルーティング可能な IP の幅は、上位 %2$d 枠のうち約 #%1$d 位です。上位のマイナーは tempo ごとに SN25α を直接獲得します。</string>
     <string name="top200_sign_action">このデバイスで署名</string>

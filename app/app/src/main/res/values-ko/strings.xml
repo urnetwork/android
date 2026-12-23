@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">지갑에서 승인하세요</string>
     <string name="top200_claim_window_body">이 시각 이후에 앱을 열면 자동으로 계속 진행됩니다: %1$s. 더 일찍 등록하면 시작하기 전에 자리를 잃을 수 있습니다. 등록 비용은 아직 지불되지 않았습니다.</string>
     <string name="top200_claim_window_title">등록은 나중에 열립니다</string>
+    <string name="top200_copy_address">주소 복사</string>
     <string name="top200_demotion_warning">점수가 탈락 기준에 가깝습니다. 자리를 지키려면 라우팅 가능한 IP를 추가하세요.</string>
     <string name="top200_detail">내 네트워크의 라우팅 가능한 IP 범위는 상위 %2$d자리 중 약 #%1$d위입니다. 상위 채굴자는 tempo마다 SN25α를 직접 받습니다.</string>
     <string name="top200_sign_action">이 기기로 서명</string>

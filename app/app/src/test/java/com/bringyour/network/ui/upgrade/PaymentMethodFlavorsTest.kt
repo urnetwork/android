@@ -28,6 +28,9 @@ class PaymentMethodFlavorsTest {
         "rememberUpdatePaymentAction",
         "rememberRetryPaymentAction",
         "rememberPayWithCryptoAction",
+        // the change of a monthly plan to yearly: on Play a Play purchase, and its card screen never opens
+        "rememberChangeToYearlyAction",
+        "ChangeToYearlyScreen",
     )
 
     // what only the crypto source set may name: its copy, its sdk calls and its own types

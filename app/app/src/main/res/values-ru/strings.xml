@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Подтвердите в своём кошельке</string>
     <string name="top200_claim_window_body">Откройте приложение после этого времени, и оно продолжит само: %1$s. Если зарегистрироваться раньше, место можно потерять до его начала. Регистрация ещё не оплачена.</string>
     <string name="top200_claim_window_title">Регистрация откроется позже</string>
+    <string name="top200_copy_address">Копировать адрес</string>
     <string name="top200_demotion_warning">Ваш балл близок к порогу вытеснения. Добавьте маршрутизируемые IP, чтобы сохранить место.</string>
     <string name="top200_detail">По разнообразию маршрутизируемых IP ваша сеть занимает примерно #%1$d место из %2$d ведущих мест. Ведущие майнеры нативно получают SN25α в каждом tempo.</string>
     <string name="top200_sign_action">Подписать этим устройством</string>
