@@ -238,7 +238,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
-                    Log.i(TAG, "createWithUri ${u.scheme}://${u.host}${u.path}")
+                    Log.i(TAG, "createWithUri ${u.scheme}")
                     createWithUri(u)
                 }
             }

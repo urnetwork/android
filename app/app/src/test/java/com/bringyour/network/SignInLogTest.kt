@@ -11,7 +11,8 @@ import org.junit.Test
  * their sources. A sign-in returns by a link that has the identity token, the
  * sign-in code or the wallet's signature in its query, so a log line that has
  * the link, or a value out of it, gives the sign-in to whoever reads the log.
- * A line may name the step and the link's scheme, host and path, no more.
+ * Any ur:// link opens the app too, whatever its host and path name. A line
+ * may name the step and the link's scheme, no more.
  */
 class SignInLogTest {
     private fun source(path: String): String {
@@ -116,7 +117,7 @@ class SignInLogTest {
             val call = function.substring(match.range.first, closing(function, match.range.last) + 1)
             // what may be said of a link, and of the sign-in that it returns to
             val said = values(call.substringAfter('('))
-                .replace(Regex("""\b\w+\??\.(scheme|host|path|authJwtType)\b"""), "")
+                .replace(Regex("""\b\w+\??\.(scheme|authJwtType)\b"""), "")
             // an answer of the api prints every field it has, its jwt too
             val named = (links + values).firstOrNull { Regex("""(?<![\w.])$it\b""").containsMatchIn(said) }
                 ?: Regex("""(?<![\w.])result\b(?!\?*\.error\b)""").find(said)?.value
@@ -143,6 +144,8 @@ class SignInLogTest {
             "Log.i(TAG, \"return \$uri\")",
             "Log.i(TAG, \"return \" + uri)",
             "Log.i(TAG, \"return \${uri.query}\")",
+            "Log.i(TAG, \"return \${uri.scheme}://\${uri.host}\")",
+            "Log.i(TAG, \"return \${uri.path}\")",
             "Log.i(TAG, \"return \${uri.toString()}\")",
             "Log.i(TAG, \"return\", IllegalStateException(\"\$uri\"))",
             "val token = uri.getQueryParameter(\"id_token\")\nLog.i(TAG, \"return \$token\")",
@@ -154,7 +157,7 @@ class SignInLogTest {
         )) assertEquals(line, 1, found(line).size)
         for (line in listOf(
             "Log.i(TAG, \"return\")",
-            "Log.i(TAG, \"return \${uri.scheme}://\${uri.host}\${uri.path}\")",
+            "Log.i(TAG, \"return \${uri.scheme}\")",
             "val token = uri.getQueryParameter(\"id_token\")\nLog.i(TAG, \"a return with a token\")",
             "api.authCodeLogin(args) { result, err -> Log.i(TAG, \"refused: \${result?.error?.code}\") }",
         )) assertEquals(line, emptyList<String>(), found(line))
