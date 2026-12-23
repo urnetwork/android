@@ -18,6 +18,14 @@ import kotlinx.coroutines.flow.StateFlow
 interface SidecarHost {
     val state: StateFlow<SidecarHostState>
 
+    /**
+     * Whether what a screen holds is of somebody who has left this device, or
+     * whom the sign-in doesn't name. It can be so in any state: another person
+     * can sign in while the app is away. The sdk decides it
+     * (SidecarAppHostSnapshot.forgets), and it is never behind [state].
+     */
+    val forgets: StateFlow<Boolean>
+
     val events: SharedFlow<SidecarHostEvent>
 
     /** What the Developer screen shows beside the state. */
@@ -43,10 +51,6 @@ sealed interface SidecarHostState {
 
     // the host is opening the Sidecar and has no state from the core yet
     data object Starting : SidecarHostState
-
-    // the same for another person or network than the last one, with no
-    // sign-out that a screen would have seen: what it holds is the last one's
-    data object StartingForAnother : SidecarHostState
 
     // the keychain is closed until the user unlocks the device (Direct Boot)
     data object Locked : SidecarHostState
@@ -117,19 +121,17 @@ sealed interface SidecarHostState {
 /**
  * The state the sdk's host names (sidecar_app_host.go's SidecarAppHost*). A
  * name the app does not know is unavailable, never one that lets a screen act.
- * [forgets] says that what a screen holds is of somebody who left.
  */
 internal fun sidecarHostStateOf(
     stateId: String,
     reasonId: String,
     message: String,
     retry: (() -> Unit)? = null,
-    forgets: Boolean = false,
 ): SidecarHostState = when (stateId) {
     "off" -> SidecarHostState.Off
     "not_signed_in" -> SidecarHostState.NotSignedIn
     "paused" -> SidecarHostState.Paused
-    "starting" -> if (forgets) SidecarHostState.StartingForAnother else SidecarHostState.Starting
+    "starting" -> SidecarHostState.Starting
     SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
     SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)

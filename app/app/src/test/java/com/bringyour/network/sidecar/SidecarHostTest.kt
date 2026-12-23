@@ -30,7 +30,6 @@ class SidecarHostTest {
         assertEquals(SidecarHostState.NotSignedIn, sidecarHostStateOf("not_signed_in", "", ""))
         assertEquals(SidecarHostState.Paused, sidecarHostStateOf("paused", "", ""))
         assertEquals(SidecarHostState.Starting, sidecarHostStateOf("starting", "", ""))
-        assertEquals(SidecarHostState.StartingForAnother, sidecarHostStateOf("starting", "", "", forgets = true))
         assertEquals(
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_NOT_PREVIEW, "words"),
             sidecarHostStateOf("unavailable", "not_preview", "words"),

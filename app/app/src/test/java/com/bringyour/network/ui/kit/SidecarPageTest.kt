@@ -48,6 +48,7 @@ class SidecarPageTest {
 
     private val scheduler = TestCoroutineScheduler()
     private val host = MutableStateFlow<SidecarHostState>(SidecarHostState.Starting)
+    private val forgets = MutableStateFlow(false)
     private val signIns = MutableStateFlow(0)
     private val changes = MutableStateFlow(0)
     private var signedIn: PageSignIn<String>? = null
@@ -59,6 +60,7 @@ class SidecarPageTest {
     private fun page(isLoading: ((String) -> Boolean)?) = SidecarPage(
         scope = scope,
         host = host,
+        forgets = forgets,
         signIns = signIns.map { },
         changes = changes.map { },
         signedIn = { signedIn },
@@ -208,12 +210,36 @@ class SidecarPageTest {
     }
 
     @Test
-    fun theNextPersonsStartKeepsNothing() {
+    fun thePersonWhoLeftIsForgottenInEveryState() {
+        // the host knows of the next person before the page hears of the sign-in, and can say so while the app is away
+        for (state in listOf(
+            SidecarHostState.Paused,
+            SidecarHostState.Starting,
+            SidecarHostState.Locked,
+            SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_OPEN_FAILED),
+        )) {
+            forgets.value = false
+            signIn("a", session = state)
+            shows()
+            opened.last().show("ana's")
+            forgets.value = true
+            leave(state)
+            assertNull("$state", page.snapshot)
+            // back in front, the next person's own is on its way
+            leave(SidecarHostState.Starting)
+            assertNull("$state", page.snapshot)
+        }
+    }
+
+    @Test
+    fun whatWasKeptOverABackgroundGoesOnceTheHostSaysThePersonLeft() {
         signIn("a")
         shows()
         opened[0].show("ana's")
-        // the host knows of the next person before the page hears of the sign-in
-        leave(SidecarHostState.StartingForAnother)
+        leave(SidecarHostState.Paused)
+        assertEquals("ana's", page.snapshot)
+        forgets.value = true
+        leave(SidecarHostState.Paused)
         assertNull(page.snapshot)
     }
 
@@ -244,6 +270,7 @@ class SidecarPageTest {
         val left = SidecarPage(
             scope = CoroutineScope(main),
             host = host,
+            forgets = forgets,
             signIns = signIns.map { },
             changes = changes.map { },
             signedIn = { PageSignIn("a", "1", "network", 1, "ana", "late") },

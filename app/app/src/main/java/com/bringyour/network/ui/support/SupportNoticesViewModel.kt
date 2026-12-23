@@ -31,7 +31,7 @@ class SupportNoticesViewModel @Inject constructor(
     private val notifications = SupportNotifications(SupportReplyNotification(context))
 
     init {
-        viewModelScope.launch { host.state.collect { notifications.setHost(it) } }
+        viewModelScope.launch { host.forgets.collect { notifications.setForgets(it) } }
         viewModelScope.launch { presence.showing.collect { notifications.setShowing(it) } }
         viewModelScope.launch { access.sidecar.collectLatest { sidecar -> if (sidecar != null) listen(sidecar) } }
     }

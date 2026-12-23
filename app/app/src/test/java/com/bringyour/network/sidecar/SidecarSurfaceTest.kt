@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * What a tab over the sidecar may do for each state of the host: when its
- * calls run, when what it holds may show, and when it must be forgotten.
+ * calls run, and when what it holds may show.
  */
 class SidecarSurfaceTest {
 
@@ -15,7 +15,6 @@ class SidecarSurfaceTest {
         SidecarHostState.NotSignedIn,
         SidecarHostState.Paused,
         SidecarHostState.Starting,
-        SidecarHostState.StartingForAnother,
         SidecarHostState.Locked,
         SidecarHostState.Unenrolled(""),
         SidecarHostState.Unenrolled("expired"),
@@ -48,7 +47,6 @@ class SidecarSurfaceTest {
             listOf(
                 SidecarHostState.Paused,
                 SidecarHostState.Starting,
-                SidecarHostState.StartingForAnother,
                 SidecarHostState.Offline(""),
                 SidecarHostState.Offline("subprotocol_store_failed"),
                 SidecarHostState.Online,
@@ -58,23 +56,5 @@ class SidecarSurfaceTest {
         for (state in states.filter { sidecarSurfaceRuns(it) }) {
             assertTrue("$state", sidecarSurfaceShows(state))
         }
-    }
-
-    @Test
-    fun aPersonWhoLeftTheDeviceIsForgottenAndABackgroundForgetsNobody() {
-        assertEquals(
-            listOf(
-                SidecarHostState.Off,
-                SidecarHostState.NotSignedIn,
-                SidecarHostState.StartingForAnother,
-                SidecarHostState.Unenrolled("session_ended"),
-                SidecarHostState.Revoked,
-                SidecarHostState.Unavailable("person_unknown"),
-            ),
-            states.filter { sidecarSurfaceForgets(it) },
-        )
-        // the next person's own screen, which starts empty
-        val shown = states.filter { sidecarSurfaceForgets(it) && sidecarSurfaceShows(it) }
-        assertEquals(listOf(SidecarHostState.StartingForAnother), shown)
     }
 }

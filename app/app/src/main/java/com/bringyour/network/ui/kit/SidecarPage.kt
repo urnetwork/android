@@ -18,7 +18,6 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
@@ -110,8 +109,9 @@ internal fun <C : Any, S : Any> sidecarPage(
 ): SidecarPage<*, C, S> = SidecarPage(
     scope = scope,
     host = host.state,
+    forgets = host.forgets,
     signIns = access.teamSignInChanges,
-    changes = combine(host.state, access.sidecar, access.memberEnrollmentChanges) { _, _, _ -> },
+    changes = combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges) { _, _, _, _ -> },
     signedIn = { access.signedIn(enrolled) },
     open = { (sidecar, api) -> open(sidecar, api) },
     adapt = adapt,
@@ -132,6 +132,8 @@ internal fun <C : Any, S : Any> sidecarPage(
 internal class SidecarPage<T, C : Any, S : Any>(
     private val scope: CoroutineScope,
     private val host: StateFlow<SidecarHostState>,
+    // what the page holds is of somebody who left (SidecarHost.forgets)
+    private val forgets: StateFlow<Boolean>,
     // each sign-in and sign-out of the app
     signIns: Flow<Unit>,
     // anything else that may change who is signed in, or whether they can be read
@@ -185,7 +187,7 @@ internal class SidecarPage<T, C : Any, S : Any>(
         }
         val stays = if (next == null) !signedInAgain else (owner ?: keptOf)?.samePerson(next) == true
         // the host can say that the person left before the sign-in is heard to have changed
-        leave(keep = stays && sidecarSurfaceShows(host.value) && !sidecarSurfaceForgets(host.value))
+        leave(keep = stays && sidecarSurfaceShows(host.value) && !forgets.value)
         if (next != null) take(next)
     }
 

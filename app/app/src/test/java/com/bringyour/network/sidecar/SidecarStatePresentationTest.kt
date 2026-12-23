@@ -20,7 +20,6 @@ class SidecarStatePresentationTest {
             SidecarHostState.NotSignedIn to R.string.sidecar_state_not_signed_in,
             SidecarHostState.Paused to R.string.sidecar_state_paused,
             SidecarHostState.Starting to R.string.sidecar_state_starting,
-            SidecarHostState.StartingForAnother to R.string.sidecar_state_starting,
             SidecarHostState.Locked to R.string.sidecar_state_locked,
             SidecarHostState.Unenrolled("") to R.string.sidecar_state_setting_up,
             SidecarHostState.Unenrolled("expired") to R.string.sidecar_state_signing_in_again,
