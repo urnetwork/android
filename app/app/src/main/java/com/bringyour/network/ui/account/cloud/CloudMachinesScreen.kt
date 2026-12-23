@@ -198,7 +198,7 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
                 if (machine == null) return@read
                 group("state") {
                     KitRow(title = cloudName(machine.cloudId), end = cloudState(machine.stateId))
-                    KitFacts(cloudFacts(machine))
+                    KitFacts(cloudFacts(machine, kind = false))
                 }
                 label?.let { note(it, key = "label") }
                 bills?.let { note(it, key = "bills") }
