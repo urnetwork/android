@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/月 · 每年扣费一次</string>
     <string name="plan_price_per_month">%1$s/月</string>
     <string name="plan_price_per_year">%1$s/年</string>
+    <string name="plan_skip_trial_pay_now">跳过试用，立即付款</string>
     <string name="plan_terms_first_year_billed_today">今天收取首年费用 %1$s，之后 %2$s/年。可随时取消。</string>
     <string name="plan_terms_yearly_billed_today">今天收取 %1$s，之后每年收取。可随时取消。</string>
     <string name="please_try_again">请再试一次。</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">届时 UR Pro 将以每月 %1$s 的价格续订。在此之前，您可以随时取消。</string>
     <string name="trial_reminder_body_yearly">届时 UR Pro 将以每年 %1$s 的价格续订。在此之前，您可以随时取消。</string>
     <string name="trial_reminder_title">您的免费试用将于 %1$s 结束</string>
-    <string name="trial_rule_note">每个账户和每张卡各限一次免费试用。</string>
+    <string name="trial_rule_note">免费试用需要银行卡。每个账户和每张卡各限一次免费试用。</string>
+    <string name="trial_start_with_card">使用银行卡开始免费试用</string>
     <string name="trial_status_no_renew">免费试用将于 %1$s 结束。不会自动续订，因此不会向您收费。</string>
     <string name="trial_status_renews">免费试用将于 %1$s 结束。届时将自动续订。</string>
     <string name="trial_status_then_monthly">免费试用将于 %1$s 结束。之后每月 %2$s。</string>

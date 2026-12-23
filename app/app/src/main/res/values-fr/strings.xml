@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mois · facturé une fois par an</string>
     <string name="plan_price_per_month">%1$s/mois</string>
     <string name="plan_price_per_year">%1$s/an</string>
+    <string name="plan_skip_trial_pay_now">Passer l’essai et payer maintenant</string>
     <string name="plan_terms_first_year_billed_today">%1$s facturés aujourd’hui pour la première année, puis %2$s/an. Annulable à tout moment.</string>
     <string name="plan_terms_yearly_billed_today">%1$s facturés aujourd’hui, puis chaque année. Annulable à tout moment.</string>
     <string name="please_try_again">Veuillez réessayer.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">UR Pro sera ensuite renouvelé à %1$s par mois. Vous pouvez annuler à tout moment d’ici là.</string>
     <string name="trial_reminder_body_yearly">UR Pro sera ensuite renouvelé à %1$s par an. Vous pouvez annuler à tout moment d’ici là.</string>
     <string name="trial_reminder_title">Votre essai gratuit se termine le %1$s</string>
-    <string name="trial_rule_note">Un essai gratuit par compte et par carte.</string>
+    <string name="trial_rule_note">L’essai gratuit nécessite une carte. Un essai gratuit par compte et par carte.</string>
+    <string name="trial_start_with_card">Commencer l’essai gratuit avec une carte</string>
     <string name="trial_status_no_renew">L’essai gratuit se termine le %1$s. Votre plan ne sera pas renouvelé, donc rien ne vous sera facturé.</string>
     <string name="trial_status_renews">L’essai gratuit se termine le %1$s. Votre plan sera alors renouvelé.</string>
     <string name="trial_status_then_monthly">L’essai gratuit se termine le %1$s. Ensuite, %2$s par mois.</string>

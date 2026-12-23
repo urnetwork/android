@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
 import com.bringyour.network.ui.shared.enums.PlanType
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.delay
@@ -11,13 +12,23 @@ import kotlinx.coroutines.withTimeoutOrNull
  * How this flavor sells a plan: Play Billing on the play flavor, the inline
  * Stripe payment sheet on the other Google-services flavors, the ur.io pay
  * page in a web view on the F-Droid build. Each flavor's `rememberPlanPurchaser`
- * builds one; the shared screens only call [purchase].
+ * builds one; the shared screens only call [purchase] and [payNow].
  *
- * `store` names the store on the purchase events (EventStore*).
+ * `store` names the store on the purchase events (EventStore*). `payNow` buys the
+ * yearly plan at once, without its free trial (SkipTrialButton); Play has no such
+ * button.
  */
 class PlanPurchaser(
     val store: String,
+    val payNow: (presentation: PlanPresentation) -> Unit = {},
     val purchase: (plan: PlanType, presentation: PlanPresentation) -> Unit,
+)
+
+/** The purchaser of a flavor that Stripe bills: [buy] with `skipTrial` leaves the yearly plan's free trial out. */
+fun stripePlanPurchaser(buy: (plan: PlanType, presentation: PlanPresentation, skipTrial: Boolean) -> Unit) = PlanPurchaser(
+    store = Sdk.EventStoreStripe,
+    payNow = { presentation -> buy(PlanType.YEARLY, presentation, true) },
+    purchase = { plan, presentation -> buy(plan, presentation, false) },
 )
 
 /** What a purchase tap does on the flavors that prepare the purchase on the server. */

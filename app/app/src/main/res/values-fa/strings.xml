@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s در ماه · پرداخت یک بار در سال</string>
     <string name="plan_price_per_month">%1$s در ماه</string>
     <string name="plan_price_per_year">%1$s در سال</string>
+    <string name="plan_skip_trial_pay_now">رد کردن دورهٔ آزمایشی و پرداخت همین حالا</string>
     <string name="plan_terms_first_year_billed_today">%1$s امروز برای سال اول پرداخت می‌شود، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
     <string name="plan_terms_yearly_billed_today">%1$s امروز و سپس هر سال پرداخت می‌شود. هر زمان که بخواهید لغو کنید.</string>
     <string name="please_try_again">لطفاً دوباره امتحان کنید.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">پس از آن UR Pro با قیمت ماهانه %1$s تمدید می‌شود. تا پیش از آن هر زمان که بخواهید می‌توانید لغو کنید.</string>
     <string name="trial_reminder_body_yearly">پس از آن UR Pro با قیمت سالانه %1$s تمدید می‌شود. تا پیش از آن هر زمان که بخواهید می‌توانید لغو کنید.</string>
     <string name="trial_reminder_title">دورهٔ آزمایشی رایگان شما در %1$s به پایان می‌رسد</string>
-    <string name="trial_rule_note">یک دورهٔ آزمایشی رایگان برای هر حساب و هر کارت.</string>
+    <string name="trial_rule_note">دورهٔ آزمایشی رایگان به کارت نیاز دارد. یک دورهٔ آزمایشی رایگان برای هر حساب و هر کارت.</string>
+    <string name="trial_start_with_card">شروع دورهٔ آزمایشی رایگان با کارت</string>
     <string name="trial_status_no_renew">دورهٔ آزمایشی رایگان در %1$s به پایان می‌رسد. طرح شما تمدید نمی‌شود، بنابراین هیچ مبلغی از شما دریافت نمی‌شود.</string>
     <string name="trial_status_renews">دورهٔ آزمایشی رایگان در %1$s به پایان می‌رسد. طرح شما در همان روز تمدید می‌شود.</string>
     <string name="trial_status_then_monthly">دورهٔ آزمایشی رایگان در %1$s به پایان می‌رسد. پس از آن ماهانه %2$s.</string>

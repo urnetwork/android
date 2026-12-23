@@ -246,6 +246,10 @@ class PlanViewModel @Inject constructor(
     // no line about the trial: Play's trials follow the store's own rule
     val trialNoteKey: String = ""
 
+    /** Play sells its own offers: no button to pay without the trial. */
+    @Suppress("UNUSED_PARAMETER")
+    fun skipTrialButton(plan: PlanType, byCard: Boolean): String = com.bringyour.sdk.Sdk.StripeSkipTrialButtonNone
+
     val setSelectedPlan: (PlanType) -> Unit = { plan ->
         selectedPlan = plan
     }

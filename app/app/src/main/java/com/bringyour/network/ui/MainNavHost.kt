@@ -889,7 +889,8 @@ private fun MainNavHostContent(
      * button asks the server for a new payment sheet or pay page.
      *
      * A yearly trial whose card or account already had one is asked about instead
-     * (TrialQuestionHost): subscribe now, or not (owner 2026-12-22).
+     * (TrialQuestionHost): subscribe now, or not (owner 2026-12-22). It is composed
+     * always: the purchase its other way starts goes on after the refusal is gone.
      */
     LaunchedEffect(purchaseRefusal) {
         if (purchaseRefusal != null) {
@@ -897,43 +898,42 @@ private fun MainNavHostContent(
         }
     }
 
-    purchaseRefusal?.let { refusal ->
-        TrialQuestionHost(
-            refusal = refusal,
-            subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-            onSubscribed = {
-                if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {
-                    navController.popBackStack()
+    TrialQuestionHost(
+        refusal = purchaseRefusal,
+        planViewModel = planViewModel,
+        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+        onSubscribed = {
+            if (navController.currentDestination?.hasRoute<Route.Upgrade>() == true) {
+                navController.popBackStack()
+            }
+        },
+    ) { refusal ->
+        val refusalContext = LocalContext.current
+        FoldSafeAlertDialog(
+            onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
+            title = { Text(stringResource(id = R.string.payment_problem)) },
+            text = {
+                // the reader's line for the refusal, else the server's words
+                Text(CheckoutRefusal.reportRefusedMessage(refusal) { id -> refusalContext.getString(id) })
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        subscriptionBalanceViewModel.dismissPurchaseRefusal()
+                        if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
+                            navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
+                        }
+                    }
+                ) {
+                    Text(stringResource(id = R.string.try_again))
                 }
             },
-        ) {
-            val refusalContext = LocalContext.current
-            FoldSafeAlertDialog(
-                onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
-                title = { Text(stringResource(id = R.string.payment_problem)) },
-                text = {
-                    // the reader's line for the refusal, else the server's words
-                    Text(CheckoutRefusal.reportRefusedMessage(refusal) { id -> refusalContext.getString(id) })
-                },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            subscriptionBalanceViewModel.dismissPurchaseRefusal()
-                            if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
-                                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed)
-                            }
-                        }
-                    ) {
-                        Text(stringResource(id = R.string.try_again))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
-                        Text(stringResource(id = R.string.close))
-                    }
+            dismissButton = {
+                TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
+                    Text(stringResource(id = R.string.close))
                 }
-            )
-        }
+            }
+        )
     }
 
     /**
@@ -1491,6 +1491,7 @@ fun IntroNavHost(
                 startTrial = {
                     purchaser.purchase(PlanType.YEARLY, presentation)
                 },
+                payNow = { purchaser.payNow(presentation) },
                 dismiss = dismiss,
                 onBack = { introNavController.popBackStack() },
                 // the yearly (offer) card alone: a coin buys it too
@@ -1504,6 +1505,7 @@ fun IntroNavHost(
                 // account that already had one
                 freeTrialDays = planViewModel.yearlyTrialDays(presentation.offer?.playOfferTag),
                 trialNoteKey = planViewModel.trialNoteKey,
+                skipTrialButton = planViewModel::skipTrialButton,
             )
         }
 

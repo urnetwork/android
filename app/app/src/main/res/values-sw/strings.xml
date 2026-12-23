@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mwezi · hulipwa mara moja kwa mwaka</string>
     <string name="plan_price_per_month">%1$s/mwezi</string>
     <string name="plan_price_per_year">%1$s/mwaka</string>
+    <string name="plan_skip_trial_pay_now">Ruka jaribio na ulipe sasa</string>
     <string name="plan_terms_first_year_billed_today">%1$s inatozwa leo kwa mwaka wako wa kwanza, kisha %2$s/mwaka. Ghairi wakati wowote.</string>
     <string name="plan_terms_yearly_billed_today">%1$s inatozwa leo, kisha kila mwaka. Ghairi wakati wowote.</string>
     <string name="please_try_again">Tafadhali jaribu tena.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">Kisha UR Pro itasasishwa kwa %1$s kwa mwezi. Unaweza kughairi wakati wowote kabla ya hapo.</string>
     <string name="trial_reminder_body_yearly">Kisha UR Pro itasasishwa kwa %1$s kwa mwaka. Unaweza kughairi wakati wowote kabla ya hapo.</string>
     <string name="trial_reminder_title">Jaribio lako la bila malipo linaisha tarehe %1$s</string>
-    <string name="trial_rule_note">Jaribio moja la bila malipo kwa kila akaunti na kila kadi.</string>
+    <string name="trial_rule_note">Jaribio la bila malipo linahitaji kadi. Jaribio moja la bila malipo kwa kila akaunti na kila kadi.</string>
+    <string name="trial_start_with_card">Anza jaribio la bila malipo kwa kadi</string>
     <string name="trial_status_no_renew">Jaribio la bila malipo linaisha tarehe %1$s. Mpango wako hautasasishwa, kwa hivyo hutatozwa chochote.</string>
     <string name="trial_status_renews">Jaribio la bila malipo linaisha tarehe %1$s. Mpango wako utasasishwa siku hiyo.</string>
     <string name="trial_status_then_monthly">Jaribio la bila malipo linaisha tarehe %1$s. Kisha %2$s kwa mwezi.</string>

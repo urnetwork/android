@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/माह · साल में एक बार बिल</string>
     <string name="plan_price_per_month">%1$s/महीना</string>
     <string name="plan_price_per_year">%1$s/साल</string>
+    <string name="plan_skip_trial_pay_now">ट्रायल छोड़ें और अभी भुगतान करें</string>
     <string name="plan_terms_first_year_billed_today">पहले साल के लिए आज %1$s का बिल, फिर %2$s/साल। कभी भी रद्द करें।</string>
     <string name="plan_terms_yearly_billed_today">आज %1$s का बिल, फिर हर साल। कभी भी रद्द करें।</string>
     <string name="please_try_again">कृपया पुनः प्रयास करें।</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">उसके बाद UR Pro हर महीने %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_body_yearly">उसके बाद UR Pro हर साल %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_title">आपका मुफ़्त ट्रायल %1$s को खत्म होगा</string>
-    <string name="trial_rule_note">हर खाते और हर कार्ड पर एक मुफ़्त ट्रायल।</string>
+    <string name="trial_rule_note">मुफ़्त ट्रायल के लिए कार्ड ज़रूरी है। हर खाते और हर कार्ड पर एक मुफ़्त ट्रायल।</string>
+    <string name="trial_start_with_card">कार्ड से मुफ़्त ट्रायल शुरू करें</string>
     <string name="trial_status_no_renew">मुफ़्त ट्रायल %1$s को खत्म होगा। आपकी योजना नवीनीकृत नहीं होगी, इसलिए आपसे कोई शुल्क नहीं लिया जाएगा।</string>
     <string name="trial_status_renews">मुफ़्त ट्रायल %1$s को खत्म होगा। तब आपकी योजना नवीनीकृत हो जाएगी।</string>
     <string name="trial_status_then_monthly">मुफ़्त ट्रायल %1$s को खत्म होगा। उसके बाद हर महीने %2$s।</string>

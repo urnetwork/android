@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/maand · eenmaal per jaar gefactureerd</string>
     <string name="plan_price_per_month">%1$s/maand</string>
     <string name="plan_price_per_year">%1$s/jaar</string>
+    <string name="plan_skip_trial_pay_now">Proefperiode overslaan en nu betalen</string>
     <string name="plan_terms_first_year_billed_today">%1$s wordt vandaag in rekening gebracht voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="please_try_again">Probeer het alstublieft opnieuw.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">Daarna wordt UR Pro verlengd voor %1$s per maand. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_body_yearly">Daarna wordt UR Pro verlengd voor %1$s per jaar. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_title">Je gratis proefperiode eindigt op %1$s</string>
-    <string name="trial_rule_note">Eén gratis proefperiode per account en per kaart.</string>
+    <string name="trial_rule_note">Voor de gratis proefperiode is een kaart nodig. Eén gratis proefperiode per account en per kaart.</string>
+    <string name="trial_start_with_card">Gratis proefperiode met een kaart starten</string>
     <string name="trial_status_no_renew">De gratis proefperiode eindigt op %1$s. Je plan wordt niet verlengd, dus er wordt niets in rekening gebracht.</string>
     <string name="trial_status_renews">De gratis proefperiode eindigt op %1$s. Je plan wordt dan verlengd.</string>
     <string name="trial_status_then_monthly">De gratis proefperiode eindigt op %1$s. Daarna %2$s per maand.</string>

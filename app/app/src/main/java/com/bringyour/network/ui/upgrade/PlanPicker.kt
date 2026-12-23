@@ -47,6 +47,8 @@ fun PlanPicker(
     freeTrialDays: Int,
     // the line about the free trial under the yearly terms (trialNoteRes)
     trialNoteKey: String,
+    // whether the button that pays without the trial stands here (SkipTrialButton)
+    skipTrialButton: (plan: PlanType, byCard: Boolean) -> String,
     countryName: String? = null,
     methodSlot: PlanMethodSlot? = null,
     // when the plan starts, for someone with time left that they paid for
@@ -147,6 +149,22 @@ fun PlanPicker(
                 freeTrialDays = freeTrialDays,
                 trialNoteKey = trialNoteKey,
             )
+        }
+
+        SkipTrialButton(
+            presentation = presentation,
+            presence = skipTrialButton(selectedPlan, alternative == null),
+            enabled = !upgradeInProgress,
+            payNow = {
+                outOfDataTapped?.invoke()
+                if (offer != null) {
+                    ClientEvents.offerCtaTapped(Sdk.PlanYearly, purchaser.store)
+                }
+                purchaser.payNow(presentation)
+            },
+        )
+
+        if (alternative == null) {
             Spacer(modifier = Modifier.height(4.dp))
             PlanLegalLine()
         }

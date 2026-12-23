@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/เดือน · เรียกเก็บปีละครั้ง</string>
     <string name="plan_price_per_month">%1$s/เดือน</string>
     <string name="plan_price_per_year">%1$s/ปี</string>
+    <string name="plan_skip_trial_pay_now">ข้ามการทดลองใช้และชำระเงินตอนนี้</string>
     <string name="plan_terms_first_year_billed_today">เรียกเก็บ %1$s วันนี้สำหรับปีแรก จากนั้น %2$s/ปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_terms_yearly_billed_today">เรียกเก็บ %1$s วันนี้ จากนั้นทุกปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="please_try_again">กรุณาลองใหม่อีกครั้ง</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">จากนั้น UR Pro จะต่ออายุในราคา %1$s ต่อเดือน คุณยกเลิกได้ทุกเมื่อก่อนหน้านั้น</string>
     <string name="trial_reminder_body_yearly">จากนั้น UR Pro จะต่ออายุในราคา %1$s ต่อปี คุณยกเลิกได้ทุกเมื่อก่อนหน้านั้น</string>
     <string name="trial_reminder_title">ช่วงทดลองใช้ฟรีของคุณจะสิ้นสุดในวันที่ %1$s</string>
-    <string name="trial_rule_note">ทดลองใช้ฟรีได้หนึ่งครั้งต่อบัญชีและต่อบัตร</string>
+    <string name="trial_rule_note">การทดลองใช้ฟรีต้องใช้บัตร ทดลองใช้ฟรีได้หนึ่งครั้งต่อบัญชีและต่อบัตร</string>
+    <string name="trial_start_with_card">เริ่มทดลองใช้ฟรีด้วยบัตร</string>
     <string name="trial_status_no_renew">ช่วงทดลองใช้ฟรีสิ้นสุดในวันที่ %1$s แพ็กเกจของคุณจะไม่ต่ออายุ คุณจึงจะไม่ถูกเรียกเก็บเงิน</string>
     <string name="trial_status_renews">ช่วงทดลองใช้ฟรีสิ้นสุดในวันที่ %1$s แพ็กเกจของคุณจะต่ออายุในวันนั้น</string>
     <string name="trial_status_then_monthly">ช่วงทดลองใช้ฟรีสิ้นสุดในวันที่ %1$s จากนั้น %2$s ต่อเดือน</string>

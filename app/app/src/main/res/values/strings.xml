@@ -1322,6 +1322,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/month · billed once a year</string>
     <string name="plan_price_per_month">%1$s/month</string>
     <string name="plan_price_per_year">%1$s/year</string>
+    <string name="plan_skip_trial_pay_now">Skip the trial and pay now</string>
     <string name="plan_terms_first_year_billed_today">%1$s billed today for your first year, then %2$s/year. Cancel anytime.</string>
     <string name="plan_terms_yearly_billed_today">%1$s billed today, then every year. Cancel anytime.</string>
     <string name="please_try_again">Please try again.</string>
@@ -1967,7 +1968,8 @@
     <string name="trial_reminder_body_monthly">UR Pro then renews at %1$s per month. You can cancel anytime before then.</string>
     <string name="trial_reminder_body_yearly">UR Pro then renews at %1$s per year. You can cancel anytime before then.</string>
     <string name="trial_reminder_title">Your free trial ends %1$s</string>
-    <string name="trial_rule_note">One free trial per account and per card.</string>
+    <string name="trial_rule_note">The free trial needs a card. One free trial per account and per card.</string>
+    <string name="trial_start_with_card">Start the free trial with a card</string>
     <string name="trial_status_no_renew">Free trial ends %1$s. It won\'t renew, so you won\'t be charged.</string>
     <string name="trial_status_renews">Free trial ends %1$s. Your plan renews then.</string>
     <string name="trial_status_then_monthly">Free trial ends %1$s. Then %2$s per month.</string>

@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/tháng · thanh toán mỗi năm một lần</string>
     <string name="plan_price_per_month">%1$s/tháng</string>
     <string name="plan_price_per_year">%1$s/năm</string>
+    <string name="plan_skip_trial_pay_now">Bỏ qua dùng thử và thanh toán ngay</string>
     <string name="plan_terms_first_year_billed_today">%1$s được tính phí hôm nay cho năm đầu tiên, sau đó %2$s/năm. Hủy bất cứ lúc nào.</string>
     <string name="plan_terms_yearly_billed_today">%1$s được tính phí hôm nay, sau đó mỗi năm. Hủy bất cứ lúc nào.</string>
     <string name="please_try_again">Vui lòng thử lại.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi tháng. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
     <string name="trial_reminder_body_yearly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi năm. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
     <string name="trial_reminder_title">Thời gian dùng thử miễn phí của bạn kết thúc vào %1$s</string>
-    <string name="trial_rule_note">Mỗi tài khoản và mỗi thẻ được dùng thử miễn phí một lần.</string>
+    <string name="trial_rule_note">Dùng thử miễn phí cần có thẻ. Mỗi tài khoản và mỗi thẻ được dùng thử miễn phí một lần.</string>
+    <string name="trial_start_with_card">Bắt đầu dùng thử miễn phí bằng thẻ</string>
     <string name="trial_status_no_renew">Thời gian dùng thử miễn phí kết thúc vào %1$s. Gói của bạn sẽ không được gia hạn nên bạn sẽ không bị tính phí.</string>
     <string name="trial_status_renews">Thời gian dùng thử miễn phí kết thúc vào %1$s. Gói của bạn sẽ được gia hạn vào ngày đó.</string>
     <string name="trial_status_then_monthly">Thời gian dùng thử miễn phí kết thúc vào %1$s. Sau đó là %2$s mỗi tháng.</string>

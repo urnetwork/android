@@ -23,6 +23,8 @@ import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.shared.enums.PlanType
+import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
@@ -34,15 +36,29 @@ import com.bringyour.sdk.Sdk
  *
  * A yes that is paid follows a finished purchase: its confirmation, and
  * [onSubscribed] (the surface that sold it closes). A tap beside the dialog is no
- * answer.
+ * answer. The question's other way is a new purchase of the year by card, with its
+ * trial or without, and is finished here too: it goes on after the refusal is gone.
  */
 @Composable
 fun TrialQuestionHost(
-    refusal: StripePurchaseRefusal,
+    refusal: StripePurchaseRefusal?,
+    planViewModel: PlanViewModel,
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     onSubscribed: () -> Unit,
-    refused: @Composable () -> Unit,
+    refused: @Composable (StripePurchaseRefusal) -> Unit,
 ) {
+    val priceTier by subscriptionBalanceViewModel.priceTier.collectAsState()
+    val onboardingOffer by subscriptionBalanceViewModel.onboardingOffer.collectAsState()
+    val presentation = rememberPlanPresentation(planViewModel, priceTier, onboardingOffer)
+    val purchaser = rememberPlanPurchaser(
+        planViewModel = planViewModel,
+        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+        onPurchaseSuccess = {
+            subscriptionBalanceViewModel.confirmPurchase()
+            onSubscribed()
+        },
+    )
+    if (refusal == null) return
     val viewModel: TrialQuestionViewModel = hiltViewModel()
     // null until the sdk has looked at the refusal
     var asks by remember(refusal) { mutableStateOf<Boolean?>(null) }
@@ -54,8 +70,15 @@ fun TrialQuestionHost(
     }
     when (asks) {
         null -> Unit
-        false -> refused()
-        true -> TrialQuestionDialog(viewModel, subscriptionBalanceViewModel, onSubscribed)
+        false -> refused(refusal)
+        true -> TrialQuestionDialog(
+            viewModel = viewModel,
+            subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+            onSubscribed = onSubscribed,
+            buyYear = { skipTrial ->
+                if (skipTrial) purchaser.payNow(presentation) else purchaser.purchase(PlanType.YEARLY, presentation)
+            },
+        )
     }
 }
 
@@ -64,6 +87,7 @@ private fun TrialQuestionDialog(
     viewModel: TrialQuestionViewModel,
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     onSubscribed: () -> Unit,
+    buyYear: (skipTrial: Boolean) -> Unit,
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -95,6 +119,12 @@ private fun TrialQuestionDialog(
                 end()
             }
             Sdk.TrialQuestionPhaseClosed -> subscriptionBalanceViewModel.cancelPurchaseConfirmation()
+            Sdk.TrialQuestionPhaseCheckout -> {
+                val skipTrial = state.skipTrial
+                subscriptionBalanceViewModel.cancelPurchaseConfirmation()
+                end()
+                buyYear(skipTrial)
+            }
             // the bank's page; the button opens it again
             Sdk.TrialQuestionPhaseConfirm -> if (openedUrl != state.confirmUrl) {
                 openedUrl = state.confirmUrl
@@ -136,6 +166,11 @@ private fun TrialQuestionDialog(
                 dismissButton = {
                     TextButton(enabled = !state.answering, onClick = viewModel::notNow) {
                         Text(stringResource(id = R.string.not_now))
+                    }
+                    TrialQuestionText.otherWay(state)?.let { otherWay ->
+                        TextButton(enabled = !state.answering, onClick = viewModel::takeOtherWay) {
+                            Text(stringResource(id = otherWay))
+                        }
                     }
                 },
             )

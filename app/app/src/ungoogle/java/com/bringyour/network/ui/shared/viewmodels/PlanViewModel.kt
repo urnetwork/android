@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.NetworkSpaceManagerProvider
+import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.components.LoginMode
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -194,6 +195,9 @@ class PlanViewModel @Inject constructor(
      */
     var trialNoteKey by mutableStateOf("")
         private set
+
+    /** The same prices, for [skipTrialButton]; null until they answer. */
+    private var stripePrices by mutableStateOf<com.bringyour.sdk.StripePricesResult?>(null)
     private var freeTrialDaysLoading = false
 
     /**
@@ -214,6 +218,7 @@ class PlanViewModel @Inject constructor(
                 freeTrialDaysLoading = false
                 if (err == null) freeTrialDays = days
                 if (err == null) trialNoteKey = noteKey
+                if (err == null) stripePrices = result
             }
         }
     }
@@ -225,6 +230,14 @@ class PlanViewModel @Inject constructor(
      */
     @Suppress("UNUSED_PARAMETER")
     fun yearlyTrialDays(preferTag: String?): Int = freeTrialDays
+
+    /** Whether the plans show "Skip the trial and pay now" (Sdk.StripeSkipTrialButton*), for what is chosen on them. */
+    fun skipTrialButton(plan: PlanType, byCard: Boolean): String =
+        com.bringyour.sdk.Sdk.stripeSkipTrialButton(
+            stripePrices,
+            if (plan == PlanType.YEARLY) com.bringyour.sdk.Sdk.PlanYearly else com.bringyour.sdk.Sdk.PlanMonthly,
+            byCard,
+        )
 
     /**
      * The Stripe payment-link buttons attach `client_reference_id=networkId` -- a

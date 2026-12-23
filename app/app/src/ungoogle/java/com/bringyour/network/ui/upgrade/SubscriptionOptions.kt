@@ -40,5 +40,6 @@ fun SubscriptionOptions(
         upgradeInProgress = planViewModel.inProgress,
         freeTrialDays = planViewModel.freeTrialDays,
         trialNoteKey = planViewModel.trialNoteKey,
+        skipTrialButton = planViewModel::skipTrialButton,
     )
 }

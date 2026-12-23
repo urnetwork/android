@@ -70,6 +70,16 @@ class TrialQuestionTextTest {
     }
 
     @Test
+    fun theOtherWayIsANewPurchaseByCard() {
+        assertNull(TrialQuestionText.otherWay(asking))
+        assertEquals(R.string.trial_start_with_card, TrialQuestionText.otherWay(asking.copy(otherWayKey = "trial_start_with_card")))
+        assertEquals(
+            R.string.crypto_invoice_pay_another_way,
+            TrialQuestionText.otherWay(asking.copy(otherWayKey = "crypto_invoice_pay_another_way")),
+        )
+    }
+
+    @Test
     fun theButtonsRestWhileAnAnswerIsOnItsWay() {
         assertTrue(asking.copy(phase = Sdk.TrialQuestionPhaseAnswering).answering)
         assertFalse(asking.answering)

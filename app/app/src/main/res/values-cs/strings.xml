@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/měsíc · účtováno jednou ročně</string>
     <string name="plan_price_per_month">%1$s/měsíc</string>
     <string name="plan_price_per_year">%1$s/rok</string>
+    <string name="plan_skip_trial_pay_now">Přeskočit zkušební období a zaplatit hned</string>
     <string name="plan_terms_first_year_billed_today">%1$s účtováno dnes za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
     <string name="plan_terms_yearly_billed_today">%1$s účtováno dnes, potom každý rok. Zrušit můžete kdykoli.</string>
     <string name="please_try_again">Prosím, zkuste to znovu.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">Poté se UR Pro obnoví za %1$s měsíčně. Do té doby ho můžete kdykoli zrušit.</string>
     <string name="trial_reminder_body_yearly">Poté se UR Pro obnoví za %1$s ročně. Do té doby ho můžete kdykoli zrušit.</string>
     <string name="trial_reminder_title">Vaše zkušební období zdarma končí %1$s</string>
-    <string name="trial_rule_note">Jedno zkušební období zdarma na účet a na kartu.</string>
+    <string name="trial_rule_note">Zkušební období zdarma vyžaduje kartu. Jedno zkušební období zdarma na účet a na kartu.</string>
+    <string name="trial_start_with_card">Zahájit zkušební období zdarma s kartou</string>
     <string name="trial_status_no_renew">Zkušební období zdarma končí %1$s. Váš plán se neobnoví, takže vám nebude nic účtováno.</string>
     <string name="trial_status_renews">Zkušební období zdarma končí %1$s. Váš plán se pak obnoví.</string>
     <string name="trial_status_then_monthly">Zkušební období zdarma končí %1$s. Poté %2$s měsíčně.</string>

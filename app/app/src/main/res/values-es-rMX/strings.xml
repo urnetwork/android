@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/mes · se cobra una vez al año</string>
     <string name="plan_price_per_month">%1$s/mes</string>
     <string name="plan_price_per_year">%1$s/año</string>
+    <string name="plan_skip_trial_pay_now">Omitir la prueba y pagar ahora</string>
     <string name="plan_terms_first_year_billed_today">%1$s cobrados hoy por el primer año y después %2$s/año. Cancela cuando quieras.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoy y después cada año. Cancela cuando quieras.</string>
     <string name="please_try_again">Por favor, inténtalo de nuevo.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">Después, UR Pro se renueva por %1$s al mes. Puedes cancelar cuando quieras antes de esa fecha.</string>
     <string name="trial_reminder_body_yearly">Después, UR Pro se renueva por %1$s al año. Puedes cancelar cuando quieras antes de esa fecha.</string>
     <string name="trial_reminder_title">Tu prueba gratuita termina el %1$s</string>
-    <string name="trial_rule_note">Una prueba gratuita por cuenta y por tarjeta.</string>
+    <string name="trial_rule_note">La prueba gratuita necesita una tarjeta. Una prueba gratuita por cuenta y por tarjeta.</string>
+    <string name="trial_start_with_card">Comenzar la prueba gratuita con una tarjeta</string>
     <string name="trial_status_no_renew">La prueba gratuita termina el %1$s. Tu plan no se renovará, así que no se te cobrará nada.</string>
     <string name="trial_status_renews">La prueba gratuita termina el %1$s. Ese día se renueva tu plan.</string>
     <string name="trial_status_then_monthly">La prueba gratuita termina el %1$s. Después, %2$s al mes.</string>

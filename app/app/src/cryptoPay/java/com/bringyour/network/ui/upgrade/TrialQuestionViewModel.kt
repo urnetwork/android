@@ -71,6 +71,11 @@ class TrialQuestionViewModel @Inject constructor(
         controller?.notNow()
     }
 
+    /** Leaves the question for a new purchase by card (TrialQuestionPhaseCheckout). */
+    fun takeOtherWay() {
+        controller?.takeOtherWay()
+    }
+
     /** The question is over, and what followed from it is done. */
     fun end() {
         controller = null
@@ -95,4 +100,6 @@ private fun trialQuestionSnapshot(state: TrialQuestionState): TrialQuestionSnaps
     amountDue = state.amountDue?.let { planChangeAmount(it) },
     renewPrice = state.renewPrice?.let { planChangeAmount(it) },
     confirmUrl = state.confirmUrl ?: "",
+    otherWayKey = state.otherWayKey ?: "",
+    skipTrial = state.skipTrial,
 )

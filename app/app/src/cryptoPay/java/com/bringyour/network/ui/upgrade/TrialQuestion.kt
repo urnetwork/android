@@ -27,6 +27,10 @@ data class TrialQuestionSnapshot(
     val renewPrice: PlanChangeAmount? = null,
     // the page of the bank's confirmation
     val confirmUrl: String = "",
+    // the button for a new purchase by card instead
+    val otherWayKey: String = "",
+    // that purchase is charged at once, without the trial
+    val skipTrial: Boolean = false,
 ) {
     /** An answer is on its way: neither button works. */
     val answering: Boolean
@@ -76,6 +80,17 @@ object TrialQuestionText {
     /** The button that subscribes, with the amount it charges. */
     fun pay(state: TrialQuestionSnapshot, locale: Locale): ResourceText? =
         state.amountDue?.let { ResourceText(R.string.plan_change_pay, listOf(price(it, locale))) }
+
+    /**
+     * The button for a new purchase by card: the free trial with a card, for a way to
+     * pay that was none, and another way once the saved one couldn't be charged. Null
+     * for no button.
+     */
+    fun otherWay(state: TrialQuestionSnapshot): Int? = when (state.otherWayKey) {
+        "trial_start_with_card" -> R.string.trial_start_with_card
+        "crypto_invoice_pay_another_way" -> R.string.crypto_invoice_pay_another_way
+        else -> null
+    }
 
     private fun price(amount: PlanChangeAmount, locale: Locale): String =
         SubscriptionStateText.price(amount.amountMicros, amount.currency, locale)

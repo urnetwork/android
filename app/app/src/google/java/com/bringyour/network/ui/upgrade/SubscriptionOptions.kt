@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.sdk.Sdk
 
 /**
  * The Play plan picker: the shared [PlanPicker] over the server's tier and
@@ -47,6 +48,7 @@ fun SubscriptionOptions(
         // this account: none for an account that already had one
         freeTrialDays = planViewModel.yearlyTrialDays(presentation.offer?.playOfferTag),
         trialNoteKey = planViewModel.trialNoteKey,
+        skipTrialButton = planViewModel::skipTrialButton,
         countryName = countryDisplayName(billingCountry),
     )
 }
@@ -74,5 +76,6 @@ fun SubscriptionOptions(
         // Play's yearly offer before the store answers (PlanViewModel.yearlyTrialDays)
         freeTrialDays = FREE_TRIAL_DAYS,
         trialNoteKey = "",
+        skipTrialButton = { _, _ -> Sdk.StripeSkipTrialButtonNone },
     )
 }

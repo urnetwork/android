@@ -1307,6 +1307,7 @@
     <string name="plan_monthly_equivalent_line">≈ %1$s/شهر · يُدفع مرة واحدة سنويًا</string>
     <string name="plan_price_per_month">%1$s/شهر</string>
     <string name="plan_price_per_year">%1$s/سنة</string>
+    <string name="plan_skip_trial_pay_now">تخطي التجربة والدفع الآن</string>
     <string name="plan_terms_first_year_billed_today">%1$s يُحصَّل اليوم للسنة الأولى، ثم %2$s/سنة. ألغِ في أي وقت.</string>
     <string name="plan_terms_yearly_billed_today">%1$s يُحصَّل اليوم، ثم كل عام. ألغِ في أي وقت.</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>
@@ -1948,7 +1949,8 @@
     <string name="trial_reminder_body_monthly">بعد ذلك يتجدد UR Pro بسعر %1$s شهريًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
     <string name="trial_reminder_body_yearly">بعد ذلك يتجدد UR Pro بسعر %1$s سنويًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
     <string name="trial_reminder_title">تنتهي تجربتك المجانية في %1$s</string>
-    <string name="trial_rule_note">تجربة مجانية واحدة لكل حساب ولكل بطاقة.</string>
+    <string name="trial_rule_note">التجربة المجانية تتطلب بطاقة. تجربة مجانية واحدة لكل حساب ولكل بطاقة.</string>
+    <string name="trial_start_with_card">بدء التجربة المجانية ببطاقة</string>
     <string name="trial_status_no_renew">تنتهي التجربة المجانية في %1$s. لن تتجدد خطتك، لذا لن يتم تحصيل أي رسوم منك.</string>
     <string name="trial_status_renews">تنتهي التجربة المجانية في %1$s. تتجدد خطتك في ذلك اليوم.</string>
     <string name="trial_status_then_monthly">تنتهي التجربة المجانية في %1$s. بعد ذلك %2$s شهريًا.</string>
