@@ -371,7 +371,9 @@ private fun cleanPart(part: KitPart): KitPart {
 /**
  * The facts of a row's one supporting line, the blank ones left out: "This
  * device · 9 min. ago". Null for none. In a language written from right to
- * left each stays whole: a Latin name before it would take a time apart. Where
+ * left each stays whole: a Latin name before it would take a time apart. Facts
+ * joined before are whole already: one more pair around them holds no letter
+ * that gives them a direction, and they would run from left to right. Where
  * the app writes Arabic-Indic or Persian digits a comma stands between them:
  * their zero is a dot, and "2 · 2 of 4" would be read as 202.
  */
@@ -381,7 +383,9 @@ internal fun kitFacts(facts: List<String?>): String? {
     val locale = Locale.getDefault()
     val rightToLeft = locale.language in RIGHT_TO_LEFT
     val between = if (DecimalFormatSymbols.getInstance(locale).zeroDigit in DOT_ZEROS) "\u060c " else " · "
-    return facts.filter { !it.isNullOrBlank() }.joinToString(between) { if (rightToLeft) "\u2068$it\u2069" else it.orEmpty() }.ifEmpty { null }
+    return facts.filterNot { it.isNullOrBlank() }.joinToString(between) { fact ->
+        if (rightToLeft && fact?.startsWith('\u2068') == false) "\u2068$fact\u2069" else fact.orEmpty()
+    }.ifEmpty { null }
 }
 
 private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")

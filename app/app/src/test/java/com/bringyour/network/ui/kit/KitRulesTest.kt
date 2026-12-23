@@ -187,6 +187,8 @@ class KitRulesTest {
         try {
             Locale.setDefault(Locale.forLanguageTag("ar"))
             assertEquals("\u2068nas\u2069\u060c \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
+            // joined facts among others: a pair around the pairs would turn them from left to right
+            assertEquals("\u2068٣ من ٥\u2069\u060c \u2068nas\u2069\u060c \u206811:20 ص\u2069", kitFacts(kitFacts("٣ من ٥", "nas"), "11:20 ص"))
             // in the Emirates Arabic is written with Latin digits, which a dot can stand beside
             Locale.setDefault(Locale.forLanguageTag("ar-AE"))
             assertEquals("\u2068nas\u2069 · \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
