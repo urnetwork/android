@@ -196,7 +196,7 @@ private fun BotLeftOpenFrame(
                 }
                 read(shown, words, onRetry = actions::retry, skeletonRows = 5) {}
             },
-        ) { row -> BotLeftOpenListRow(row, onClick = { actions.openItem(row.key) }) }
+        ) { row -> BotLeftOpenListRow(row, selected = row.key == ui?.item?.row?.key, onClick = { actions.openItem(row.key) }) }
     }
 }
 
@@ -227,9 +227,10 @@ private fun botLeftOpenGroupName(group: BotLeftOpenGroup): String = when (group.
 
 /** One item: its words, where it is, and since when it waits on the person. */
 @Composable
-private fun BotLeftOpenListRow(row: BotLeftOpenRow, onClick: () -> Unit) {
+private fun BotLeftOpenListRow(row: BotLeftOpenRow, selected: Boolean, onClick: () -> Unit) {
     KitRow(
         title = row.title,
+        selected = selected,
         supporting = kitFacts(
             stringResource(R.string.bot_thr_untrusted).takeIf { row.untrusted },
             botLeftOpenState(row),

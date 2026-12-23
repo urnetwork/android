@@ -365,9 +365,17 @@ private fun cleanPart(part: KitPart): KitPart {
 
 // --------------------------------------------------------------- words
 
-/** The facts of a row's one supporting line, the blank ones left out: "This device · 9 min. ago". Null for none. */
-internal fun kitFacts(vararg facts: String?): String? =
-    facts.filter { !it.isNullOrBlank() }.joinToString(" · ").ifEmpty { null }
+/**
+ * The facts of a row's one supporting line, the blank ones left out: "This
+ * device · 9 min. ago". Null for none. In a language written from right to
+ * left each stays whole: a Latin name before it would take a time apart.
+ */
+internal fun kitFacts(vararg facts: String?): String? {
+    val rightToLeft = Locale.getDefault().language in RIGHT_TO_LEFT
+    return facts.filter { !it.isNullOrBlank() }.joinToString(" · ") { if (rightToLeft) "\u2068$it\u2069" else it.orEmpty() }.ifEmpty { null }
+}
+
+private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")
 
 /** How exact an amount of money is. */
 internal enum class KitMoney {

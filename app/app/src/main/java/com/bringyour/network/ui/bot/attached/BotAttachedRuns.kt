@@ -98,8 +98,9 @@ private fun BotAttachedAsk(run: BotAttachedRun, actions: BotAttachedActions, mod
 }
 
 @Composable
-private fun BotAttachedRow(run: BotAttachedRun, onClick: () -> Unit) {
+private fun BotAttachedRow(run: BotAttachedRun, selected: Boolean = false, onClick: () -> Unit) {
     KitRow(
+        selected = selected,
         title = run.task.ifEmpty { run.session },
         supporting = kitFacts(run.device, run.harness, run.tool.takeIf { run.state == "working" }),
         supportingLines = 1,
@@ -111,7 +112,7 @@ private fun BotAttachedRow(run: BotAttachedRun, onClick: () -> Unit) {
 private fun botAttachedDot(run: BotAttachedRun): KitDot = when {
     run.state == "failed" -> KitDot.Failed
     run.state == "waiting" || run.away -> KitDot.Caution
-    run.state == "working" -> KitDot.Good
+    run.state == "working" -> KitDot.Working
     else -> KitDot.Idle
 }
 
@@ -191,7 +192,7 @@ private fun BotAttachedFrame(
                 if (ui?.noMatch == true) block("none") { KitMessage(noMatch) }
                 read(read.shown, words, onRetry = actions::retry, skeletonRows = 4) {}
             },
-        ) { run -> BotAttachedRow(run, onClick = { actions.openRun(run) }) }
+        ) { run -> BotAttachedRow(run, selected = run.key == ui?.run?.key, onClick = { actions.openRun(run) }) }
     }
 }
 

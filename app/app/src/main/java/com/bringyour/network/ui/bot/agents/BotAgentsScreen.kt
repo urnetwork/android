@@ -49,6 +49,7 @@ import com.bringyour.network.ui.bot.BotComposer
 import com.bringyour.network.ui.bot.review.DeliveriesActions
 import com.bringyour.network.ui.bot.review.DeliveriesUi
 import com.bringyour.network.ui.bot.review.deliveries
+import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -201,8 +202,8 @@ internal fun BotAgentsFrame(
     KitScreen(
         title = stringResource(R.string.bot_agents_title),
         onBack = onBack,
-        foot = if (content == null) null else {
-            { BotAgentsComposer(content.composer, draft, onDraft, actions) }
+        foot = if (content == null || !takesMessage(shown.body) && draft.text.isEmpty()) null else {
+            { BotAgentsComposer(content.composer, takesMessage(shown.body), draft, onDraft, actions) }
         },
     ) {
         KitWindowList(
@@ -446,7 +447,9 @@ private fun BotThreadMessage(sender: String, verified: Boolean, atMillis: Long, 
 
 /** T6: the agents a typed mention may mean, whom the message goes to, and the message. */
 @Composable
-private fun BotAgentsComposer(composer: BotFeedComposer, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotAgentsActions) {
+private fun BotAgentsComposer(
+    composer: BotFeedComposer, takesMessage: Boolean, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotAgentsActions,
+) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         composer.mentions?.let { mentions ->
             if (mentions.isNotEmpty() || composer.mentionAll) {
@@ -481,6 +484,7 @@ private fun BotAgentsComposer(composer: BotFeedComposer, draft: TextFieldValue, 
             canSend = composer.canSend,
             sending = composer.sending,
             onSend = actions::send,
+            enabled = takesMessage,
         )
     }
 }

@@ -105,7 +105,7 @@ class BotApprovalWholeTest {
         compose.onNodeWithText("Deny").assertIsNotEnabled()
         compose.runOnIdle { approval.value = approval.value.copy(deciding = false, canApprove = false, canDeny = false) }
         compose.onNodeWithText("Approve").assertDoesNotExist()
-        compose.onNodeWithText("Decide on another of your devices", substring = true).assertExists()
+        compose.onNodeWithText("This can be answered on another device", substring = true).assertExists()
     }
 
     @Test

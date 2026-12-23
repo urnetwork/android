@@ -217,7 +217,11 @@ private fun EntryPane(entry: PrivacyEntry, actions: PrivacyActions, onClose: () 
                 rows(entry.copies.withIndex().toList(), key = { "copy:" + it.index }) { (_, copy) ->
                     KitRow(
                         title = kitFacts(*copy.who.toTypedArray()).orEmpty(),
-                        supporting = copy.atMillis.takeIf { it != 0L }?.let { pageTime(it) },
+                        supporting = kitFacts(
+                            protectionWords(copy.label, whole = true),
+                            copy.label.takeIf { it in TEE_LEVELS },
+                            if (copy.atMillis == 0L) null else pageTime(copy.atMillis),
+                        ),
                     )
                 }
                 if (entry.copies.any { it.rotate }) note(rotate, key = "rotate")

@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,6 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -77,6 +81,7 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -174,6 +179,11 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    // a name and a time in one line stay whole beside Arabic
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -281,6 +291,45 @@ class BotRunScreenshotTest : ScreenshotTest() {
     ) {
         compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
+    }
+
+    // nothing of the head lies under the clock or the camera
+    private fun underTheBars(name: String, top: Int, cutOutAtTheStart: Int = 0) {
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(run, thread) }
+        }
+        compose.runOnUiThread { setSystemBars(view, top, cutOutAtTheStart) }
+        val head = compose.onNodeWithText("fix-login").getUnclippedBoundsInRoot()
+        assertTrue("under the status bar: $head", top.dp <= head.top)
+        assertTrue("under the camera: $head", cutOutAtTheStart.dp <= head.left)
+        val pill = compose.onNodeWithText("This device").getUnclippedBoundsInRoot()
+        assertTrue("under the status bar: $pill", top.dp <= pill.top)
+        compose.captureWindow(name)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theHeadStandsUnderTheStatusBar() = underTheBars("bot-run-bars-compact", top = 48)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun theHeadStandsBesideTheCamera() = underTheBars("bot-run-bars-compact-height", top = 24, cutOutAtTheStart = 48)
+
+    // nobody can take a message there: the field is gone, and a text that was typed stays
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatCannotOpenKeepsWhatWasTyped() {
+        val failed = BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true)))
+        val draft = mutableStateOf(TextFieldValue())
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(failed, null, draft.value) } }
+        compose.onNodeWithContentDescription("Message the agent").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Send").assertDoesNotExist()
+        draft.value = TextFieldValue("Keep the old format too")
+        compose.onNodeWithContentDescription("Message the agent").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Send").assertIsNotEnabled()
+        compose.captureWindow("bot-run-failed-typed-compact")
     }
 
     // a day that has passed or is to come reads the same on every other day

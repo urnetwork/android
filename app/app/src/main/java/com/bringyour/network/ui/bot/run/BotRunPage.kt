@@ -11,13 +11,18 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -53,6 +58,7 @@ import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitAction
@@ -173,7 +179,7 @@ internal fun BotRunFrame(
                     waiting?.invoke()
                 }
             }
-            BotRunFoot(ui, thread, draft, onDraft, actions)
+            BotRunFoot(ui, takesMessage((ui?.read ?: pageReadOf(host)).shown.body), thread, draft, onDraft, actions)
         },
     ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
 }
@@ -190,7 +196,9 @@ internal fun BotConversation(
     transcript: @Composable () -> Unit,
 ) {
     KitFrame(KitSurface.Page) {
-        BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).imePadding()) {
+        // no bar of the kit's stands here to keep clear of the status bar and a cut-out
+        val bars = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+        BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).windowInsetsPadding(bars).imePadding()) {
             val height = maxHeight
             Column(Modifier.fillMaxSize()) {
                 // over the transcript: a row that scrolls under it would take half of what it has to touch
@@ -272,40 +280,41 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     val side = if (wide) KitSpace.m else KitSpace.s
     val gap = if (wide) KitSpace.s else KitSpace.xs
     val model = ui?.model
-    val seen = model?.let { modelSeenWords(if (it.seen == Sdk.SidecarBotModelSeenTee) "A1" else if (it.seen == Sdk.SidecarBotModelSeenDevice) "local" else "") }
+    val seen = model?.let { modelSeenWords(seenLabel(it.seen)) }
     val agents = ui?.agentCount
-    val pills = listOfNotNull(
+    val before = listOf(
         BotRunPill(stringResource(R.string.bot_run_this_device), routes.harnesses, isName = true),
         BotRunPill(model?.shortName ?: stringResource(R.string.models_title), routes.models, spoken = model?.let { kitFacts(it.name, seen) }, isName = true),
-        if (agents == null) {
-            BotRunPill(stringResource(R.string.support_agents), routes.agents)
-        } else {
-            // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
-            BotRunPill(
-                if (wide) pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()) else agents.toString(),
-                routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary, icon = if (wide) null else R.drawable.main_nav_bot,
-                spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
-            )
-        },
-        ui?.balanceNanoUsd?.let { BotRunPill(kitMoney(it, KitMoney.Balance, numbers), routes.balance) },
     )
+    // a number alone says nothing: it has its word where there is room, and the Bot's own mark where there isn't
+    val named = if (agents == null) {
+        BotRunPill(stringResource(R.string.support_agents), routes.agents)
+    } else {
+        BotRunPill(
+            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary,
+            spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
+        )
+    }
+    val marked = if (agents == null) named else named.copy(text = agents.toString(), icon = R.drawable.main_nav_bot)
+    val balance = ui?.balanceNanoUsd?.let { BotRunPill(kitMoney(it, KitMoney.Balance, numbers), routes.balance) }
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val widest = maxWidth / 2
-        val open = indicator?.let {
-            fun width(pill: BotRunPill): Dp {
-                val text = with(density) { measurer.measure(pill.text, KitType.detail, softWrap = false, maxLines = 1).size.width.toDp() }
-                val whole = text + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
-                return if (pill.isName) whole.coerceAtMost(widest) else whole
-            }
-            val named = BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary)
-            val used = pills.fold(0.dp) { sum, pill -> sum + width(pill) + gap }
-            // the same facts are spoken where one count stands for them
-            if (it.short == it.text || used + width(named) <= maxWidth) named else named.copy(text = it.short, spoken = it.text)
+        fun width(pill: BotRunPill): Dp {
+            val text = with(density) { measurer.measure(pill.text, KitType.detail, softWrap = false, maxLines = 1).size.width.toDp() }
+            val whole = text + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
+            return if (pill.isName) whole.coerceAtMost(widest) else whole
         }
+        val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary) }
+        // the same facts are spoken where one count stands for them
+        val counted = indicator?.let { open?.copy(text = it.short, spoken = it.text) }
+        fun row(agentsPill: BotRunPill, last: BotRunPill?) = before + listOfNotNull(agentsPill, balance, last)
+        // the fullest words that stand whole on one line; the shortest scroll where even they don't
+        val rows = if (wide) listOf(row(named, open), row(named, counted), row(marked, counted)) else listOf(row(marked, open), row(marked, counted))
+        val pills = rows.firstOrNull { row -> row.fold(-gap) { sum, pill -> sum + width(pill) + gap } <= maxWidth } ?: rows.last()
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
-            (pills + listOfNotNull(open)).forEach { Pill(it, side, widest = if (it.isName) widest else Dp.Infinity) }
+            pills.forEach { Pill(it, side, widest = if (it.isName) widest else Dp.Infinity) }
         }
     }
 }
@@ -365,6 +374,7 @@ private fun BotRunTranscript(
     val trimmed = stringResource(R.string.bot_run_trimmed)
     val incomplete = stringResource(R.string.bot_run_incomplete)
     val state = rememberKitWindowState()
+    val ways = rememberCallLinks(links, state, thread?.window?.rows.orEmpty())
     KitWindowList(
         window = thread?.window ?: KitWindow(emptyList(), KitNewest.Last),
         failed = failed,
@@ -386,7 +396,7 @@ private fun BotRunTranscript(
                 thread.incomplete -> note(incomplete)
             }
         },
-    ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), links, disclosures) }
+    ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), ways, disclosures) }
     if (thread != null) BotToNewest(state, actions::goToNewest)
 }
 
@@ -409,7 +419,9 @@ internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
 
 /** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
 @Composable
-private fun BotRunFoot(ui: BotRunUi?, thread: BotThreadUi?, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotRunActions) {
+private fun BotRunFoot(
+    ui: BotRunUi?, takesMessage: Boolean, thread: BotThreadUi?, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotRunActions,
+) {
     if (thread?.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
     ui?.notice?.let { notice ->
         val failed = notice.id in FAILED_NOTICES
@@ -433,10 +445,12 @@ private fun BotRunFoot(ui: BotRunUi?, thread: BotThreadUi?, draft: TextFieldValu
     val name = ui?.session?.name.orEmpty()
     val placeholder = if (name.isEmpty()) stringResource(R.string.bot_run_placeholder) else stringResource(R.string.bot_run_reply_to, name)
     if (0 < (ui?.draftOverByteCount ?: 0)) KitNote(stringResource(R.string.bot_run_too_long))
+    if (!takesMessage && draft.text.isEmpty()) return
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) {
             BotComposer(
                 value = draft, onChange = onDraft, placeholder = placeholder, canSend = ui?.canSend == true, sending = ui?.sending == true, onSend = actions::send,
+                enabled = takesMessage,
                 sendLabel = stringResource(if (ui?.canQueue == true) R.string.bot_run_steer else R.string.send),
             )
         }

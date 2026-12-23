@@ -58,6 +58,17 @@ internal class KitWindowState(val list: LazyListState, following: Boolean = true
     fun follow() {
         following = true
     }
+
+    /** Brings the row of this [key] to the top and no longer follows the newest. A row the window doesn't hold moves nothing. */
+    fun show(key: String) {
+        val place = keys.indexOf(key)
+        if (place < 0) return
+        following = false
+        list.requestScrollToItem(list.layoutInfo.totalItemsCount - keys.size + place)
+    }
+
+    // the entries as they are drawn, after the head's
+    internal var keys: List<String> = emptyList()
 }
 
 @Composable
@@ -139,6 +150,7 @@ private fun <R : KitRowValue> KeepPlace(window: KitWindow<R>, entries: List<KitE
     val newest = window.newest
     val drawn = remember(state) { Drawn<R>() }
     SideEffect {
+        if (drawn.entries !== entries) state.keys = entries.map { it.key }
         val old = drawn.entries
         if (old === entries && drawn.version == window.version) return@SideEffect
         drawn.entries = entries

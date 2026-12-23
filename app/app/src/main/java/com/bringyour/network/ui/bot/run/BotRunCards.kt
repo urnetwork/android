@@ -395,7 +395,7 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
             if (approval.parked) stringResource(R.string.bot_run_carries_on) else null,
             answerElsewhereWords(approval.devices, approval.moreDevices),
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
-        ).joinToString("\n\n"),
+        ).joinToString("\n"),
         command = approval.text,
     )
 }
