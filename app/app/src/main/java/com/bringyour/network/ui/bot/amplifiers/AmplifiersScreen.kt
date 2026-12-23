@@ -8,6 +8,7 @@ import com.bringyour.network.ui.bot.programs.ReviewFoot
 import com.bringyour.network.ui.bot.programs.SentenceRow
 import com.bringyour.network.ui.bot.programs.reviewAsks
 import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
@@ -51,9 +52,9 @@ internal fun AmplifiersFrame(
                 if (terms != null) {
                     // another provider sees the work: its price and its disclosure whole, before it is added
                     group("terms") {
-                        KitRow(title = untrusted(terms.model), supporting = kitFacts(terms.label, terms.price))
+                        KitRow(title = untrusted(terms.model), titleLines = KIT_WHOLE, supporting = kitFacts(terms.label, terms.price))
                         if (terms.workerLabel.isNotEmpty()) {
-                            KitRow(title = untrusted(ui.worker), supporting = terms.workerLabel)
+                            KitRow(title = untrusted(ui.worker), titleLines = KIT_WHOLE, supporting = terms.workerLabel)
                         }
                     }
                     reviewAsks(ui.review, actions::refresh, actions::accept)

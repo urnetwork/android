@@ -24,8 +24,6 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
-import com.bringyour.network.ui.theme.DarkURColors
-import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
 import java.time.Instant
 import java.util.TimeZone
@@ -42,11 +40,6 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * a review (T71). The editing itself is the sdk's tests' to cover.
  */
 class BotFilesScreenshotTest : ScreenshotTest() {
-
-    @Before
-    fun darkTheme() {
-        URTheme.colors = DarkURColors
-    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun which() = page("bot-files-compact") { File(BotFileShown(found)) }

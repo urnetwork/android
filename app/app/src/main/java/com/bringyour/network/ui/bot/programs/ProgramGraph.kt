@@ -30,6 +30,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -96,13 +97,14 @@ private val cellWidth = 152.dp
 
 /**
  * T14's agents drawn: a solid line for a launch, a dashed one for messages. A
- * box opens its agent, and a fold draws more of those it holds. What the
- * lines say is in the agents' rows too, so a screen reader hears it there.
+ * box says what the agent's row says and opens the agent; a fold draws more
+ * of those it holds. A screen reader hears a box's lines with the box.
  */
 @Composable
 internal fun ProgramGraphView(
     graph: ProgramGraph?,
     nodes: List<ProgramNode>,
+    edges: List<ProgramEdge>,
     onColumns: (Int) -> Unit,
     onFold: (String) -> Unit,
     onAgent: (String) -> Unit,
@@ -126,7 +128,9 @@ internal fun ProgramGraphView(
                         if (0 < box.foldedCount) {
                             FoldBox(box, place) { onFold(box.name) }
                         } else {
-                            AgentBox(agents[box.name] ?: ProgramNode(box.name), place) { onAgent(box.name) }
+                            val lines = kitFacts(edgeWords(edges, box.name))
+                            val spoken = if (lines == null) place else place.semantics { stateDescription = lines }
+                            AgentBox(agents[box.name] ?: ProgramNode(box.name), spoken) { onAgent(box.name) }
                         }
                     }
                 }
@@ -156,7 +160,8 @@ internal fun ProgramGraphView(
 private fun AgentBox(agent: ProgramNode, modifier: Modifier, onOpen: () -> Unit) {
     val word = workActivityWord(agent.activityId)
     val dot = workDot(agent.activityId)
-    GraphBox(untrusted(agent.name), kitFacts(untrusted(agent.role), untrusted(agent.model)), dot, word, modifier, onOpen)
+    val detail = kitFacts(untrusted(agent.role), untrusted(agent.model), agent.place?.let { programPlace(it) })
+    GraphBox(untrusted(agent.name), detail, dot, word, modifier, onOpen)
 }
 
 @Composable
@@ -184,7 +189,7 @@ private fun GraphBox(title: String, detail: String?, dot: KitDot?, word: String?
         verticalArrangement = Arrangement.spacedBy(KitSpace.xs, Alignment.CenterVertically),
     ) {
         Text(title, style = KitType.body, color = TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (detail != null) Text(detail, style = KitType.detail, color = TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (detail != null) Text(detail, style = KitType.detail, color = TextMuted, maxLines = 3, overflow = TextOverflow.Ellipsis)
         if (dot != null && word != null) KitStatus(dot, word)
     }
 }
