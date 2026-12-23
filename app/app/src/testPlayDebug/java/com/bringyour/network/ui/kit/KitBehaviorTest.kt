@@ -14,11 +14,14 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
@@ -65,6 +68,33 @@ class KitBehaviorTest : ScreenshotTest() {
         compose.onAllNodes(hasClickAction()).assertCountEquals(1)
         compose.onNodeWithText("notes").performClick()
         compose.runOnIdle { assertEquals(1, switched) }
+    }
+
+    @Test
+    fun aMenusSettingSaysWhetherItIsOn() {
+        var on by mutableStateOf(false)
+        compose.setContent {
+            URNetworkTheme {
+                KitMenuButton(
+                    listOf(
+                        KitAction("Send when approved", checked = on) { on = !on },
+                        KitAction("Discard", danger = true) {},
+                    ),
+                    label = "More options",
+                )
+            }
+        }
+        val menu = compose.onNodeWithContentDescription("More options")
+        val setting = compose.onNodeWithText("Send when approved")
+        menu.performClick()
+        // the setting alone is on or off, a plain action is neither
+        compose.onAllNodes(isToggleable()).assertCountEquals(1)
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox) and hasText("Send when approved")).assertIsOff()
+        setting.performClick()
+        compose.runOnIdle { assertTrue(on) }
+        setting.assertDoesNotExist()
+        menu.performClick()
+        setting.assertIsOn()
     }
 
     @Test

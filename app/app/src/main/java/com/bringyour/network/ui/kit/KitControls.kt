@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -51,7 +52,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.toClipEntry
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
@@ -207,7 +211,7 @@ internal fun KitActions(
     }
 }
 
-/** The menu of what has no place in view: three dots, and the actions under them. */
+/** The menu of what has no place in view: three dots, and the actions under them, those that are on ([KitAction.checked]) with a check. */
 @Composable
 internal fun KitMenuButton(actions: List<KitAction>, label: String, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
@@ -224,24 +228,43 @@ internal fun KitMenuButton(actions: List<KitAction>, label: String, modifier: Mo
             containerColor = MainTintedBackgroundBase,
             border = FloatingEdgeBorder,
         ) {
-            actions.forEach { action ->
-                val color = when {
-                    !action.enabled -> TextMuted
-                    action.danger -> TextDanger
-                    else -> TextPrimary
-                }
-                DropdownMenuItem(
-                    text = { Text(action.label, style = KitType.body, color = color) },
-                    leadingIcon = action.icon?.let { icon -> { Icon(icon, contentDescription = null, tint = color) } },
-                    enabled = action.enabled,
-                    onClick = {
-                        open = false
-                        action.onClick()
-                    },
-                )
-            }
+            KitMenuContent(actions) { open = false }
         }
     }
+}
+
+/** A menu's inside, apart for a screenshot; [onDone] closes the menu as an action is taken. */
+@Composable
+internal fun KitMenuContent(actions: List<KitAction>, onDone: () -> Unit) {
+    actions.forEach { action ->
+        val color = when {
+            !action.enabled -> TextMuted
+            action.danger -> TextDanger
+            else -> TextPrimary
+        }
+        DropdownMenuItem(
+            text = { Text(action.label, style = KitType.body, color = color) },
+            modifier = action.checked?.let { Modifier.checkable(it) } ?: Modifier,
+            leadingIcon = action.icon?.let { icon -> { Icon(icon, contentDescription = null, tint = color) } },
+            trailingIcon = if (action.checked == true) {
+                // its semantics say that it's on
+                { Icon(Icons.Filled.Check, contentDescription = null, tint = if (action.enabled) BlueMedium else TextMuted) }
+            } else {
+                null
+            },
+            enabled = action.enabled,
+            onClick = {
+                onDone()
+                action.onClick()
+            },
+        )
+    }
+}
+
+// a menu item that is on or off, as TalkBack says it: the item's own click turns it
+private fun Modifier.checkable(on: Boolean) = semantics {
+    role = Role.Checkbox
+    toggleableState = ToggleableState(on)
 }
 
 /** The search over a list, in the list's own column: the shipped field, named by what it searches. */

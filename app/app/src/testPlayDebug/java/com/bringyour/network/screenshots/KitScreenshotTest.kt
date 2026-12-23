@@ -4,20 +4,25 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.LayoutDirection
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -33,6 +38,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMenuContent
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitOption
@@ -62,6 +68,7 @@ import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.URTheme
@@ -150,6 +157,9 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun sheetAndConfirmLight() = page("kit-sheet-compact-light", light = true) { Sheets() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun menu() = page("kit-menu-compact") { Menus() }
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
         URTheme.colors = if (light) LightURColors else DarkURColors
@@ -386,6 +396,30 @@ class KitScreenshotTest : ScreenshotTest() {
             KitColumn {
                 rows(things(6, 0, "Done"), key = { it.key }) {
                     KitRow(it.name, supporting = it.state, end = KitEnd.Go(), selected = it.id == 1, onClick = {})
+                }
+            }
+        }
+    }
+
+    // a menu's inside in place, left to right and right to left, as the sheet's below
+    @Composable
+    private fun Menus() = Column(
+        Modifier.fillMaxSize().background(PageBackground).padding(KitSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xl),
+    ) {
+        for (direction in LayoutDirection.entries) {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                Column(Modifier.width(IntrinsicSize.Max).clip(KitShape.group).background(MainTintedBackgroundBase)) {
+                    KitMenuContent(
+                        listOf(
+                            KitAction("Send when approved", checked = true) {},
+                            KitAction("Request a receipt", checked = false) {},
+                            KitAction("Encrypt", enabled = false, checked = true) {},
+                            act("Save as a template"),
+                            act("Discard", danger = true),
+                        ),
+                        onDone = {},
+                    )
                 }
             }
         }
