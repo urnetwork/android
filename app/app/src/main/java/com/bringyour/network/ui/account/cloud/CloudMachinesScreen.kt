@@ -324,7 +324,8 @@ private fun MachineSize(ui: CloudMachinesUi, machine: CloudMachine, actions: Clo
 /** Never deletes the network's store silently: one that holds it says so, offers the move, and takes a second yes. */
 @Composable
 private fun DeleteMachine(machine: CloudMachine, actions: CloudMachinesActions, links: CloudMachineLinks, onDismiss: () -> Unit) {
-    var withStore by rememberSaveable(machine.key) { mutableStateOf(false) }
+    // the yes to its store is said anew each time, never brought back with the page
+    var withStore by remember(machine.key) { mutableStateOf(false) }
     KitConfirm(
         title = stringResource(R.string.cloud_delete_ask),
         body = stringResource(if (machine.holdsStore) R.string.cloud_error_holds_store else R.string.cloud_delete_means),
