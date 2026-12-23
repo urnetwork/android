@@ -58,6 +58,7 @@ import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.programs.count
 import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.tabletReadableColumn
@@ -243,7 +244,7 @@ private fun BotRunHead(ui: BotRunUi?, routes: BotRunRoutes, actions: BotRunActio
             }
             if (open != null) Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = TextFaint)
         }
-        if (low) BotRunPills(ui, routes, indicator, Modifier.weight(1f))
+        if (low) BotRunPills(ui, routes, indicator, Modifier.weight(1f), shared = true)
         val menu = buildList {
             if (session != null) {
                 add(KitAction(stringResource(R.string.bot_run_new_session)) { actions.command(Sdk.SidecarBotCommandNew) })
@@ -271,14 +272,15 @@ private fun Modifier.atMost(part: Float): Modifier = layout { measurable, constr
 /**
  * The harness, the model, the agents, the balance and what's left open. Each
  * keeps its words, and where they don't fit beside each other the row
- * scrolls; only a name wider than half of the row is cut (Q-UI-11).
+ * scrolls; only a name wider than half of the row is cut (Q-UI-11). They
+ * stand closer where the session's name has its line [shared] with them.
  */
 @Composable
-private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIndicator?, modifier: Modifier = Modifier) {
+private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIndicator?, modifier: Modifier = Modifier, shared: Boolean = false) {
     val numbers = LocalConfiguration.current.locales[0]
     val wide = LocalWindowLayout.current.isMediumWidthOrWider
-    val side = if (wide) KitSpace.m else KitSpace.s
-    val gap = if (wide) KitSpace.s else KitSpace.xs
+    val side = if (wide && !shared) KitSpace.m else KitSpace.s
+    val gap = if (wide && !shared) KitSpace.s else KitSpace.xs
     val model = ui?.model
     val seen = model?.let { modelSeenWords(seenLabel(it.seen)) }
     val agents = ui?.agentCount
@@ -295,7 +297,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
             spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
         )
     }
-    val marked = if (agents == null) named else named.copy(text = agents.toString(), icon = R.drawable.main_nav_bot)
+    val marked = if (agents == null) named else named.copy(text = numbers.count(agents), icon = R.drawable.main_nav_bot)
     val balance = ui?.balanceNanoUsd?.let { BotRunPill(kitMoney(it, KitMoney.Balance, numbers), routes.balance) }
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current

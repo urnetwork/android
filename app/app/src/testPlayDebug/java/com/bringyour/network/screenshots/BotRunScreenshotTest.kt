@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -122,11 +124,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun compactHeight() = page("bot-run-compact-height")
+    fun compactHeight() {
+        page("bot-run-compact-height")
+        // the last pill whole beside the session's name, and clear of the menu
+        val last = compose.onNodeWithText("5 to check").fetchSemanticsNode()
+        assertEquals(last.size.width.toFloat(), last.boundsInRoot.width, 1f)
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun noSessionYet() = page("bot-run-empty-compact", run.copy(session = null, canStop = false, canQueue = false), thread = null)
+    fun noSessionYet() = page("bot-run-empty-compact", noSession, thread = null)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -293,19 +300,23 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    // nothing of the head lies under the clock or the camera
-    private fun underTheBars(name: String, top: Int, cutOutAtTheStart: Int = 0) {
+    // nothing to read or to press lies under the clock, the status icons or the camera
+    private fun underTheBars(name: String, top: Int, ui: BotRunUi = run, label: String = "fix-login", cutOutAtTheStart: Int = 0) {
         lateinit var view: View
         compose.setContent {
             view = LocalView.current
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(run, thread) }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, if (ui.session == null) null else thread) }
         }
         compose.runOnUiThread { setSystemBars(view, top, cutOutAtTheStart) }
-        val head = compose.onNodeWithText("fix-login").getUnclippedBoundsInRoot()
-        assertTrue("under the status bar: $head", top.dp <= head.top)
+        val head = compose.onNodeWithText(label).getUnclippedBoundsInRoot()
         assertTrue("under the camera: $head", cutOutAtTheStart.dp <= head.left)
-        val pill = compose.onNodeWithText("This device").getUnclippedBoundsInRoot()
-        assertTrue("under the status bar: $pill", top.dp <= pill.top)
+        val bar = with(compose.density) { top.dp.toPx() }
+        val shown = compose.onAllNodes(hasClickAction() or hasText("", substring = true)).fetchSemanticsNodes()
+        assertTrue("the head, its pills, its menu and the tabs are all looked at: ${shown.size}", 8 < shown.size)
+        for (node in shown) {
+            val words = node.config.getOrNull(SemanticsProperties.Text) ?: node.config.getOrNull(SemanticsProperties.ContentDescription)
+            assertTrue("$words is under the status bar: ${node.boundsInRoot}", bar <= node.boundsInRoot.top || node.boundsInRoot.isEmpty)
+        }
         compose.captureWindow(name)
     }
 
@@ -316,6 +327,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun theHeadStandsBesideTheCamera() = underTheBars("bot-run-bars-compact-height", top = 24, cutOutAtTheStart = 48)
+
+    // as the emulator showed it, "New session" under the clock and the menu under the status icons
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBar() = underTheBars("bot-run-bars-large-font-compact", top = 48, noSession, "New session")
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBarFromRightToLeft() = underTheBars("bot-run-bars-large-font-rtl-compact", top = 48, noSession, "جلسة جديدة")
 
     // nobody can take a message there: the field is gone, and a text that was typed stays
     @Test
@@ -341,6 +361,8 @@ class BotRunScreenshotTest : ScreenshotTest() {
         model = BotRunModel("engy/qwen3.8-27b", "Qwen3.8 27B", seen = Sdk.SidecarBotModelSeenTee),
         agentCount = 3, agentsWait = true, balanceNanoUsd = 12_400_000_000, canStop = true, canQueue = true,
     )
+
+    private val noSession = run.copy(session = null, canStop = false, canQueue = false)
 
     private fun row(key: String, kind: String, part: BotThreadPart? = null, person: Boolean = false) = BotThreadRow(key, 1, kind, now, person = person, part = part)
 
