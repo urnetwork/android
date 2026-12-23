@@ -193,6 +193,10 @@ sealed class Route {
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
     // Account in the shell and beside its list from medium width (Q-UI-17)
     @Serializable object AccountLeaderboard : Route()
+    // the locations and providers, opened from Account's list (UI-87)
+    @Serializable object AccountNetwork : Route()
+    // the person's own pages, behind the list's first row (UI-87)
+    @Serializable object AccountPages : Route()
     // Account's rows (A1): Compute balance (T7), Team (TM1), Bridge (BR1),
     // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()

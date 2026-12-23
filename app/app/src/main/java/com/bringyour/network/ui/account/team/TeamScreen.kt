@@ -1,0 +1,256 @@
+package com.bringyour.network.ui.account.team
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.flow.StateFlow
+
+/**
+ * Account > Team (TM1 to TM11): the Team page, and each of its places over it
+ * on a phone and beside it from medium width.
+ */
+@Composable
+internal fun TeamScreen(
+    viewModel: TeamViewModel,
+    onBack: () -> Unit,
+    onOpenDevices: () -> Unit,
+) {
+    val open by viewModel.shellOpen.collectAsState()
+    LaunchedEffect(open) { if (!open) onBack() }
+    if (!open) return
+
+    val place = viewModel.places.last()
+    val back: () -> Unit = { if (!viewModel.back()) onBack() }
+    // a place over another goes back to it first; in a phone's width the panes do the last step themselves
+    BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
+    KitPanes(
+        detail = if (place == TeamPlace.Overview) null else {
+            {
+                when (place) {
+                    TeamPlace.Overview -> Unit
+                    TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
+                    TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
+                    TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
+                    TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
+                    TeamPlace.Domains -> TeamDomainsPage(viewModel, back)
+                    TeamPlace.Audit, TeamPlace.Webhooks -> TeamAuditPage(viewModel, place, back)
+                }
+            }
+        },
+        onCloseDetail = back,
+        list = { TeamOverviewPage(viewModel, onBack, onOpenDevices) },
+    )
+}
+
+/** The host's state, for the words of a page that holds no controller. */
+@Composable
+internal fun StateFlow<SidecarHostState>.now(): SidecarHostState {
+    val state by collectAsState()
+    return state
+}
+
+/** What the Team page asks for. */
+internal interface TeamOverviewActions {
+    fun refresh() = Unit
+    fun open(rowId: String) = Unit
+    fun add() = Unit
+    fun services() = Unit
+    fun deleteTeam() = Unit
+}
+
+@Composable
+private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpenDevices: () -> Unit) {
+    val ui = viewModel.overview.shown()
+    val links = LocalUriHandler.current
+    val actions = remember(viewModel, links, onOpenDevices) {
+        object : TeamOverviewActions {
+            override fun refresh() {
+                viewModel.overview.controller?.refresh()
+            }
+
+            override fun open(rowId: String) {
+                if (rowId == Sdk.SidecarTeamRowDevices) onOpenDevices() else teamRowPlace(rowId)?.let(viewModel::openFromTeam)
+            }
+
+            override fun add() = viewModel.openFromTeam(TeamPlace.Add)
+
+            override fun services() = links.openUri(SERVICES_URL)
+
+            override fun deleteTeam() {
+                viewModel.overview.controller?.openDeletion()
+            }
+        }
+    }
+    TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack)
+    ui?.deletion?.let { deletion ->
+        TeamDeletionConfirm(
+            deletion = deletion,
+            onName = { viewModel.overview.controller?.setDeletionName(deletion.id, it) },
+            onCancel = { viewModel.overview.controller?.cancelDeletion(deletion.id) },
+            onConfirm = { viewModel.confirmDeletion(deletion, it) },
+        )
+    }
+}
+
+/** TM1 in its frame, drawn from state alone. [ui] is null while no controller is open. */
+@Composable
+internal fun TeamOverviewFrame(
+    ui: TeamUi?,
+    host: SidecarHostState,
+    // the place open beside the page
+    selected: TeamPlace?,
+    actions: TeamOverviewActions,
+    onBack: () -> Unit,
+) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = teamWords(read, host)
+    val sections = mapOf(
+        Sdk.SidecarTeamSectionAccess to stringResource(R.string.team_access),
+        Sdk.SidecarTeamSectionSettings to stringResource(R.string.settings),
+    )
+    KitScreen(
+        title = stringResource(R.string.account_team),
+        onBack = onBack,
+        foot = if (ui?.showAdd != true) null else {
+            {
+                KitButton(
+                    KitAction(stringResource(R.string.team_add), enabled = ui.addReasonId.isEmpty(), onClick = actions::add),
+                    KitWeight.Primary,
+                    fill = true,
+                )
+                teamReason(ui.addReasonId)?.let { KitNote(it) }
+            }
+        },
+    ) {
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
+                if (ui == null) return@read
+                when (ui.accountId) {
+                    Sdk.SidecarTeamAccountPersonal -> block("plan") { TeamPlanInformation() }
+                    Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
+                    Sdk.SidecarTeamAccountMember -> member(ui, sections, selected, actions)
+                }
+            }
+        }
+    }
+}
+
+/** What a page says where the app's own sign-in is what is missing; null for any other reason. */
+@Composable
+internal fun teamSignInWords(read: PageRead): String? = when (read.errorId) {
+    Sdk.SidecarTeamErrorSignedOut -> stringResource(R.string.sidecar_state_not_signed_in)
+    Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
+    else -> null
+}
+
+private fun KitColumnScope.member(
+    ui: TeamUi,
+    // the sections' names; the people's needs none
+    names: Map<String, String>,
+    selected: TeamPlace?,
+    actions: TeamOverviewActions,
+) {
+    ui.attention.forEach { waits ->
+        block("waits:" + waits.id) {
+            val removals = waits.id == Sdk.SidecarTeamAttentionRemovals
+            val name = stringResource(if (removals) R.string.team_removals_owed else R.string.waiting_for_approval)
+            val row = if (removals) Sdk.SidecarTeamRowPeople else Sdk.SidecarTeamRowWaiting
+            KitAttention(
+                title = kitFacts(name, waits.count.toString()).orEmpty(),
+                body = if (removals) stringResource(R.string.team_removal_owed) else null,
+                actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = { actions.open(row) })),
+            )
+        }
+    }
+    group("team") {
+        KitRow(
+            title = ui.networkName,
+            supporting = kitFacts(
+                stringResource(teamRole(ui.roleId)),
+                teamTier(ui.tierId),
+                ui.seats?.let { stringResource(R.string.team_seats_used, it.used, it.paid) },
+            ),
+        )
+    }
+    ui.sections.forEach { section ->
+        names[section.id]?.let { title(it, key = "title:" + section.id) }
+        rows(section.rows, key = { "row:" + it.id }) { row ->
+            KitRow(
+                title = stringResource(teamRowTitle(row.id)),
+                supporting = teamReason(row.reasonId),
+                end = KitEnd.Go(row.count?.let { if (row.countOver) "$it+" else "$it" }),
+                selected = selected != null && selected == teamRowPlace(row.id),
+                enabled = row.enabled,
+                onClick = { actions.open(row.id) },
+            )
+        }
+    }
+    if (ui.showServices || ui.showDelete) {
+        group("more") {
+            if (ui.showServices) {
+                KitRow(stringResource(R.string.team_plan_services), end = KitEnd.Go(), onClick = actions::services)
+            }
+            if (ui.showDelete) {
+                KitRow(
+                    title = stringResource(R.string.team_delete_action),
+                    supporting = teamReason(ui.deleteReasonId),
+                    enabled = ui.deleteReasonId.isEmpty(),
+                    onClick = actions::deleteTeam,
+                )
+            }
+        }
+    }
+}
+
+@StringRes
+private fun teamRowTitle(id: String): Int = when (id) {
+    Sdk.SidecarTeamRowPeople -> R.string.team_people
+    Sdk.SidecarTeamRowDevices -> R.string.devices
+    Sdk.SidecarTeamRowWaiting -> R.string.waiting_for_approval
+    Sdk.SidecarTeamRowAuthKeys -> R.string.team_auth_keys
+    Sdk.SidecarTeamRowOauthClients -> R.string.team_oauth_clients
+    Sdk.SidecarTeamRowRoles -> R.string.team_roles_rules
+    Sdk.SidecarTeamRowIdentityProvider -> R.string.team_identity_provider
+    Sdk.SidecarTeamRowCustomDomain -> R.string.team_custom_domain
+    Sdk.SidecarTeamRowAuditLog -> R.string.team_audit_log
+    else -> R.string.team_billing
+}
+
+/** The place a row opens in Team; null for one that opens elsewhere in the app. */
+private fun teamRowPlace(id: String): TeamPlace? = when (id) {
+    Sdk.SidecarTeamRowPeople -> TeamPlace.People
+    Sdk.SidecarTeamRowWaiting -> TeamPlace.Waiting
+    Sdk.SidecarTeamRowAuthKeys -> TeamPlace.AuthKeys
+    Sdk.SidecarTeamRowOauthClients -> TeamPlace.OauthClients
+    Sdk.SidecarTeamRowIdentityProvider -> TeamPlace.SignIn
+    Sdk.SidecarTeamRowCustomDomain -> TeamPlace.Domains
+    Sdk.SidecarTeamRowAuditLog -> TeamPlace.Audit
+    else -> null
+}
+
+private const val SERVICES_URL = "https://ur.io/services"

@@ -108,7 +108,9 @@ class ShellWiringTest {
         assertTrue(leaderboard.contains("onOpenEarnings = openEarningsTop200,"))
         assertTrue(leaderboard.contains("onProtocolTabShown = consumeProtocolTabRequest,"))
         val team = between(accountGraph, "composable<Route.Team>(", "composable<Route.Bridge>(")
-        assertTrue(team.contains("TeamScreen(navController = navController, entry = entry)"))
+        assertTrue(team.contains("TeamScreen("))
+        assertTrue(team.contains("viewModel = hiltViewModel(entry),"))
+        assertTrue(team.contains("onBack = { if (shows()) navController.popBackStack() },"))
         val bridge = between(accountGraph, "composable<Route.Bridge>(", "composable<Route.ConnectedApps>(")
         val openBridge = between(bridge, "if (sidecarShell) {", "} else {")
         assertTrue(openBridge.contains("BridgeScreen("))
@@ -143,8 +145,10 @@ class ShellWiringTest {
     @Test
     fun whatOnlyTheShellShowsWaitsOnTheGate() {
         val host = source("ui/MainNavHost.kt")
-        // Account's rows (A1), those the sdk's shell lists: none while the gate is closed
-        assertTrue(host.contains("sidecarRows = shell.accountRows.mapNotNull(::accountSidecarRow).takeIf { it.isNotEmpty() }?.let { rows ->"))
+        // Account's rows (A1), none while the gate is closed
+        val rows = between(host, "sidecarRows = if (accountRowsViewModel != null) {", "\n            },")
+        assertTrue(rows.contains("AccountSidecarRowsState("))
+        assertTrue(rows.contains("} else {\n                null"))
         val account = source("ui/account/AccountScreen.kt")
         assertTrue(between(account, "if (sidecarRows != null) {", "}").contains("AccountSidecarRows("))
         // Settings' Rate URnetwork row
@@ -156,19 +160,15 @@ class ShellWiringTest {
     }
 
     @Test
-    fun accountsLeaderboardRowReadsItsRankOnlyWhileItShows() {
-        val rows = source("ui/account/AccountSidecarRows.kt")
-        val shown = between(rows, "LifecycleStartEffect(Unit) {", "\n    }\n")
-        assertTrue(shown.contains("setShown(true)"))
-        assertTrue(shown.contains("onStopOrDispose { setShown(false) }"))
-        assertTrue(rows.contains("AccountSidecarRow.LEADERBOARD -> leaderboardRankValue(rows.leaderboardRank)"))
-        // the view model follows the device from the row's first appearance,
-        // which only the shell has: closed, the gate leaves it idle
-        val viewModel = source("ui/account/AccountLeaderboardRankViewModel.kt")
-        assertTrue(between(viewModel, "fun setShown(shown: Boolean) {", "\n    }\n")
-            .contains("if (shown && removeDeviceChangeListener == null) {"))
-        assertFalse(viewModel.contains("init {"))
-        assertTrue(source("ui/MainNavHost.kt").contains("setShown = accountLeaderboardRankViewModel::setShown,"))
+    fun accountsListIsTheSdksAndRunsOnlyWhileItShows() {
+        val host = source("ui/MainNavHost.kt")
+        // made in the shell and the preview alone: with the gate closed nothing of it is
+        assertTrue(host.contains("val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null"))
+        assertTrue(host.contains("sidecarRows = if (accountRowsViewModel != null) {"))
+        val viewModel = source("ui/account/AccountRowValues.kt")
+        assertTrue(viewModel.contains("return (open.holder.shown() ?: open.rows).list"))
+        // today's rows stand while the sdk has no list, and under the preview's Leaderboard
+        assertTrue(source("ui/account/AccountScreen.kt").contains("if (sidecarRows == null || sidecarRows.preview) {"))
     }
 
     @Test
@@ -215,8 +215,6 @@ class ShellWiringTest {
             "ui/shell/ShellStatus.kt",
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",
-            "ui/account/AccountSidecarRows.kt",
-            "ui/account/AccountLeaderboardRankModel.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

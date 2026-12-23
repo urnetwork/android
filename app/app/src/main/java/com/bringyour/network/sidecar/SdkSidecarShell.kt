@@ -71,7 +71,6 @@ private fun SidecarShellSnapshot.toUi() = ShellUi(
     tabs = tabs.let { list ->
         sdkValues(list.len(), list::get) { ShellTab(it.id, it.screenId, if (it.hasBadge) it.badgeCount.toInt() else 0, it.badgeOver) }
     },
-    accountRows = accountRows.toUi(),
     settingsRows = settingsRows.toUi(),
     bar = bar?.toUi(),
 )

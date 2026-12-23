@@ -1,0 +1,95 @@
+package com.bringyour.network.ui.account.team
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamWaitingRow
+import com.bringyour.sdk.SidecarTeamWaitingSnapshot
+import com.bringyour.sdk.SidecarTeamWaitingViewController
+
+/** The devices that wait to be let in (TM3, sidecar_team_waiting_view_controller.go). */
+@Immutable
+internal data class TeamWaitingUi(
+    val read: PageRead,
+    val devices: KitWindow<TeamWaitingDevice>,
+    // the one the person opened
+    val request: TeamWaitingRequest? = null,
+    // an Sdk.SidecarTeamApproved*, "" for no approval yet
+    val approvedId: String = "",
+)
+
+@Immutable
+internal data class TeamWaitingDevice(
+    // its request's id
+    override val key: String,
+    val memberId: String,
+    val memberEmail: String,
+    val mine: Boolean,
+    val raisedMillis: Long,
+    val signatures: Long,
+    val signaturesNeeded: Long,
+    // "" where the person may approve it
+    val reasonId: String,
+) : KitRowValue
+
+/** The open request of one device. */
+@Immutable
+internal data class TeamWaitingRequest(
+    // what an action names
+    val id: Long,
+    val device: TeamWaitingDevice,
+    // the groups of five digits, none where no number is known
+    val safetyNumber: List<String>,
+    val compared: Boolean,
+    val canApprove: Boolean,
+    val sending: Boolean,
+    val error: TeamRefusal?,
+)
+
+internal fun teamWaitingController(controller: SidecarTeamWaitingViewController) =
+    object : KitController<SidecarTeamWaitingSnapshot, TeamWaitingUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarTeamWaitingSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarTeamWaitingSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarTeamWaitingSnapshot, previous: TeamWaitingUi?): TeamWaitingUi {
+            val rows = snapshot.list.rows(previous?.devices?.rows, snapshot.rows::get, ::teamWaitingDevice)
+            return TeamWaitingUi(
+                read = snapshot.read.toPage(),
+                devices = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+                request = snapshot.request?.let {
+                    TeamWaitingRequest(
+                        id = it.id,
+                        device = teamWaitingDevice(it.row),
+                        safetyNumber = sdkValues(it.safetyNumber.len(), it.safetyNumber::get) { group -> group },
+                        compared = it.compared,
+                        canApprove = it.canApprove,
+                        sending = it.stateId == Sdk.SidecarTeamStepSending,
+                        error = teamRefusal(it.errorId, it.errorMessage),
+                    )
+                },
+                approvedId = snapshot.approvedId,
+            )
+        }
+    }
+
+private fun teamWaitingDevice(row: SidecarTeamWaitingRow) = TeamWaitingDevice(
+    key = row.key,
+    memberId = row.memberId,
+    memberEmail = row.memberEmail,
+    mine = row.mine,
+    raisedMillis = row.raisedMillis,
+    signatures = row.signatureCount,
+    signaturesNeeded = row.signaturesNeeded,
+    reasonId = row.reasonId,
+)

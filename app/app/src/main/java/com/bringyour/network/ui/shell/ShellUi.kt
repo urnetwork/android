@@ -10,7 +10,6 @@ data class ShellUi(
     // each tab with its title under its icon
     val titled: Boolean,
     val tabs: List<ShellTab>,
-    val accountRows: List<ShellRow> = emptyList(),
     val settingsRows: List<ShellRow> = emptyList(),
     val bar: ShellBar? = null,
 ) {
@@ -36,7 +35,7 @@ data class ShellTab(val id: String, val screenId: String, val badgeCount: Int = 
     val route: TopLevelScaffoldRoutes? get() = TopLevelScaffoldRoutes.entries.firstOrNull { it.screenId == screenId }
 }
 
-/** One row the sidecar adds to Account or Settings. */
+/** One row the sidecar adds to Settings. */
 data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
 
 /** The migration bar's one line above every tab (ST1, ST17). */

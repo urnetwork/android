@@ -1,441 +1,724 @@
 package com.bringyour.network.ui.account.bridge
 
-import android.text.format.DateUtils
-import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
-import android.content.ClipData
-import android.content.ClipDescription
-import android.content.ClipboardManager
-import android.os.PersistableBundle
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.components.SectionLoadError
-import com.bringyour.network.ui.components.SkeletonGroup
-import com.bringyour.network.ui.components.SkeletonText
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import com.bringyour.network.utils.relativeTime
-import java.util.Locale
-import kotlinx.coroutines.delay
-import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+/** What the Bridge's pages ask for. */
+internal interface BridgeActions {
+    fun refresh() = Unit
+    fun openDevice(deviceId: String) = Unit
+    fun openEveryone() = Unit
+    fun openEntry(key: String) = Unit
+    fun openSignIn(entry: BridgeEntryUi) = Unit
+    fun search(query: String) = Unit
+    fun filter(filterId: String) = Unit
+    fun moreDevices() = Unit
+    fun earlierDevices() = Unit
+    fun moreEndpoints() = Unit
+    fun earlierEndpoints() = Unit
+    fun atStart(devices: Boolean, endpoints: Boolean) = Unit
+    fun openDisclosure(version: Long) = Unit
+    fun acknowledge(version: Long) = Unit
+    fun use(entry: BridgeEntryUi, actId: String) = Unit
+    fun closeUse(id: Long) = Unit
+    fun hideDevice(hide: Boolean) = Unit
+    fun confirmDevice() = Unit
+    fun hidePort(portKey: String, hide: Boolean) = Unit
+    fun labelPort(portKey: String, text: String, serviceType: String) = Unit
+    fun confirmChange(id: Long) = Unit
+    fun closeChange(id: Long) = Unit
+    fun addRule(id: String) = Unit
+    fun retryRule() = Unit
+}
+
+/** The Bridge: its devices, and beside them what one of them offers, or everyone. */
 @Composable
 internal fun BridgeScreen(viewModel: BridgeViewModel, onBack: () -> Unit) {
-    val model = viewModel.model
-    val state = model.state
-    val place = model.place
-    val deviceScroll = key(viewModel, model.scrollVersion, place) { rememberLazyListState() }
-    BackHandler(enabled = place != BridgePlace.Devices) { viewModel.back() }
-    val statusScroll = rememberLazyListState()
-    val showAges = (state as? BridgeState.Loaded)?.overview?.devices?.any { it.updatedAtMillis != null } == true
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val nowMillis by produceState(System.currentTimeMillis(), showAges, lifecycle) {
-        if (!showAges) return@produceState
-        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (true) {
-                val now = System.currentTimeMillis()
-                value = now
-                delay(DateUtils.MINUTE_IN_MILLIS - now % DateUtils.MINUTE_IN_MILLIS)
+    val ui = viewModel.bridge.shown()
+    LaunchedEffect(viewModel.bridge.holder) { viewModel.bridgeOpened() }
+    val host = viewModel.hostState.now()
+    val actions = remember(viewModel) { bridgeActions(viewModel) }
+    val place = viewModel.places.last()
+    val back: () -> Unit = { if (!viewModel.back()) onBack() }
+    BackHandler(enabled = 1 < viewModel.places.size, onBack = back)
+    KitPanes(
+        detail = if (place == BridgePlace.Devices) null else {
+            {
+                when (place) {
+                    BridgePlace.Devices -> Unit
+                    BridgePlace.Endpoints -> BridgeEndpointsFrame(ui, host, actions, back)
+                    BridgePlace.Entry -> BridgeEntryFrame(ui, host, actions, back)
+                    BridgePlace.SignIn -> viewModel.signIn?.let { BridgeSignInScreen(it, host, back) }
+                }
             }
+        },
+        onCloseDetail = { viewModel.back() },
+    ) {
+        BridgeDevicesFrame(ui, host, actions, onBack)
+    }
+    if (ui != null) BridgeUse(ui.use, actions)
+    if (ui != null) BridgeChange(ui, actions)
+}
+
+private fun bridgeActions(viewModel: BridgeViewModel) = object : BridgeActions {
+    private val controller get() = viewModel.bridge.controller
+
+    override fun refresh() {
+        controller?.refresh()
+    }
+
+    override fun openDevice(deviceId: String) = viewModel.openDevice(deviceId)
+    override fun openEveryone() = viewModel.openEveryone()
+    override fun openEntry(key: String) = viewModel.openEntry(key)
+    override fun openSignIn(entry: BridgeEntryUi) = viewModel.openSignIn(entry)
+
+    override fun search(query: String) {
+        controller?.setQuery(query)
+    }
+
+    override fun filter(filterId: String) {
+        controller?.openEndpoints(filterId)
+    }
+
+    override fun moreDevices() {
+        controller?.loadMoreDevices()
+    }
+
+    override fun earlierDevices() {
+        controller?.loadEarlierDevices()
+    }
+
+    override fun moreEndpoints() {
+        controller?.loadMoreEndpoints()
+    }
+
+    override fun earlierEndpoints() {
+        controller?.loadEarlierEndpoints()
+    }
+
+    override fun atStart(devices: Boolean, endpoints: Boolean) {
+        controller?.setAtStart(devices, endpoints)
+    }
+
+    override fun openDisclosure(version: Long) {
+        controller?.openDisclosure(version)
+    }
+
+    override fun acknowledge(version: Long) {
+        controller?.acknowledgeDisclosure(version)
+    }
+
+    override fun use(entry: BridgeEntryUi, actId: String) {
+        controller?.useEntry(entry.key, entry.version, actId)
+    }
+
+    override fun closeUse(id: Long) {
+        controller?.closeUse(id)
+    }
+
+    override fun hideDevice(hide: Boolean) {
+        controller?.setDeviceHidden(hide)
+    }
+
+    override fun confirmDevice() {
+        controller?.confirmDevice()
+    }
+
+    override fun hidePort(portKey: String, hide: Boolean) {
+        controller?.setPortHidden(portKey, hide)
+    }
+
+    override fun labelPort(portKey: String, text: String, serviceType: String) {
+        controller?.setPortLabel(portKey, text, serviceType)
+    }
+
+    override fun confirmChange(id: Long) {
+        controller?.confirmChange(id)
+    }
+
+    override fun closeChange(id: Long) {
+        controller?.closeChange(id)
+    }
+
+    override fun addRule(id: String) {
+        controller?.addRule(id)
+    }
+
+    override fun retryRule() {
+        controller?.retryRule()
+    }
+}
+
+@Composable
+private fun bridgeWords(ui: BridgeUi?, host: SidecarHostState) = pageWords(
+    read = ui?.read ?: pageReadOf(host),
+    host = host,
+    empty = stringResource(R.string.bridge_no_devices),
+    failed = stringResource(R.string.bridge_list_unavailable),
+)
+
+private val noDevices = KitWindow<BridgeDeviceUi>(emptyList(), KitNewest.First)
+private val noEntries = KitWindow<BridgeEntryUi>(emptyList(), KitNewest.First)
+
+/** BR1 in its frame: the network, and each of its devices with how much it offers. */
+@Composable
+internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: BridgeActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = bridgeWords(ui, host)
+    val everyone = stringResource(R.string.bridge_endpoints)
+    val ownOnly = stringResource(R.string.bridge_own_only)
+    val incomplete = stringResource(R.string.bridge_list_truncated)
+    var disclosing by rememberSaveable { mutableStateOf(false) }
+    KitScreen(title = stringResource(R.string.account_bridge), onBack = onBack) {
+        KitWindowList(
+            window = ui?.devices ?: noDevices,
+            failed = words.failed,
+            onOlder = actions::moreDevices,
+            onNewer = actions::earlierDevices,
+            onFollowing = { actions.atStart(it, true) },
+            head = {
+                if (ui != null) {
+                    live(ui.live, onOpen = { disclosing = true }, onRetry = actions::refresh)
+                    if (ui.showDeviceSearch) block("search") { BridgeSearch(ui.query, R.string.bridge_search_devices, actions) }
+                }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
+                    if (ui == null) return@read
+                    group("network") {
+                        KitRow(
+                            title = everyone,
+                            supporting = kitFacts(ui.networkName, ui.block.takeIf { it.isNotEmpty() }?.let(::pageAddress)),
+                            end = KitEnd.Go(ui.endpointCount.toString()),
+                            onClick = actions::openEveryone,
+                        )
+                    }
+                    if (ui.ownListsOnly) note(ownOnly, key = "own-only")
+                    if (ui.subnetsIncomplete) note(incomplete, key = "incomplete")
+                }
+            },
+        ) { device ->
+            KitRow(
+                title = device.shownName(),
+                supporting = device.facts(),
+                end = KitEnd.Go(bridgeStatus(device.statusId)?.let { stringResource(it) } ?: device.offerCount.toString()),
+                onClick = { actions.openDevice(device.key) },
+            )
         }
     }
-    val languageTag = LocalConfiguration.current.locales[0].toLanguageTag()
-    LifecycleResumeEffect(viewModel, languageTag) {
-        viewModel.show(languageTag)
-        onPauseOrDispose { viewModel.hide() }
+    val live = ui?.live
+    if (disclosing && live?.disclosure != null && live.stateId == Sdk.SidecarBridgeLiveReview) {
+        BridgeDisclosureSheet(live, live.disclosure, actions, onDismiss = { disclosing = false })
+    } else if (disclosing && live != null) {
+        LaunchedEffect(live.stateId) { disclosing = false }
     }
-    BridgePublishingDialog(viewModel.publishing)
-    viewModel.signInPage?.let { BridgeSignInDialog(it, viewModel::closeName) }
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.account_bridge), style = TopBarTitleTextStyle) },
-                navigationIcon = {
-                    IconButton(onClick = { if (!viewModel.back()) onBack() }, modifier = Modifier.focusRing(shape = CircleShape)) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
-                    }
+}
+
+// Nothing while the page follows the network, which is how it should be.
+private fun KitColumnScope.live(live: BridgeLiveUi, onOpen: () -> Unit, onRetry: () -> Unit) {
+    when (live.stateId) {
+        Sdk.SidecarBridgeLiveReview -> block("live") {
+            KitAttention(
+                title = stringResource(R.string.bridge_live_updates),
+                body = live.disclosure?.summary,
+                actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = onOpen)),
+            )
+        }
+        Sdk.SidecarBridgeLiveNetwork -> group("live") {
+            KitRow(stringResource(R.string.bridge_live_updates), end = KitEnd.Status(KitDot.Waiting, stringResource(R.string.network_menu_badge_waiting)))
+        }
+        Sdk.SidecarBridgeLiveUnknown -> group("live") {
+            KitRow(
+                stringResource(R.string.bridge_live_updates),
+                supporting = stringResource(R.string.bridge_publish_unavailable),
+                end = KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = onRetry)),
+            )
+        }
+    }
+}
+
+/** The whole text that is asked before this device tells the others what it offers. */
+@Composable
+private fun BridgeDisclosureSheet(live: BridgeLiveUi, text: BridgeDisclosureUi, actions: BridgeActions, onDismiss: () -> Unit) {
+    // the person has all of it open, which the acknowledgment rests on
+    LaunchedEffect(text.version) { actions.openDisclosure(text.version) }
+    KitSheet(
+        title = stringResource(R.string.bridge_live_updates),
+        onDismiss = onDismiss,
+        foot = {
+            if (live.failed) KitNote(stringResource(R.string.bridge_publish_unavailable))
+            KitButtonPair(
+                secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = onDismiss), KitWeight.Secondary, fill = true) },
+                primary = {
+                    KitButton(
+                        KitAction(
+                            stringResource(R.string.bot_run_understand),
+                            enabled = live.canAcknowledge,
+                            onClick = { actions.acknowledge(text.version) },
+                        ),
+                        KitWeight.Primary,
+                        fill = true,
+                        busy = live.working,
+                    )
                 },
-                actions = {
-                    if (state is BridgeState.Loaded && !state.reloadFailed) {
-                        IconButton(onClick = viewModel::reload, modifier = Modifier.focusRing(shape = CircleShape)) {
-                            Icon(Icons.Filled.Refresh, stringResource(R.string.bridge_reload_list))
-                        }
-                    } else {
-                        Spacer(Modifier.size(48.dp))
-                    }
-                },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
             )
         },
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
-            state = if (state is BridgeState.Loaded) deviceScroll else statusScroll,
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            when (state) {
-                is BridgeState.Loaded -> {
-                    if (state.reloadFailed) item(key = "reload") { BridgeLoadError(viewModel::reload) }
-                    val overview = state.overview
-                    when (place) {
-                        BridgePlace.Devices -> {
-                            item(key = "publishing") { BridgePublishingControls(viewModel.publishing) }
-                            overview.network?.let { network -> item(key = "network") { BridgeNetworkHeading(network) } }
-                            item { TextButton(onClick = { viewModel.navigate(BridgePlace.Endpoints()) }) { Text(stringResource(R.string.bridge_endpoints)) } }
-                            if (overview.devices.isEmpty()) {
-                                item { BridgeStatusLine(R.string.bridge_no_devices) }
-                            }
-                            overview.devices.forEachIndexed { index, device ->
-                                bridgeDevice(index, device, nowMillis, open = { viewModel.navigate(BridgePlace.Device(device.sidecar)) })
-                            }
-                        }
-                        is BridgePlace.Device -> {
-                            overview.devices.singleOrNull { it.sidecar == place.id }?.let { device ->
-                                item { BridgeDeviceHeading(device, nowMillis) }
-                                if (device.truncated) item { BridgeStatusLine(R.string.bridge_list_truncated) }
-                                viewModel.localPage?.let { page -> item { key(page) { BridgeLocalControls(page) } } }
-                                itemsIndexed(device.entries) { _, entry ->
-                                    BridgeEndpointDetails(overview, device, entry, viewModel)
-                                }
-                            }
-                        }
-                        is BridgePlace.Blocked -> overview.blocked(place.target)?.let { entry ->
-                            item {
-                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    BridgeIdentifier(entry.address.ifBlank { entry.name }, MaterialTheme.typography.titleMedium)
-                                    BridgeStatusLine(R.string.blocked)
-                                    if (entry.rule.isNotBlank()) {
-                                        Text(stringResource(R.string.rules))
-                                        BridgeIdentifier(entry.rule, MaterialTheme.typography.bodyMedium)
-                                    }
-                                    if (entry.ask) Text(stringResource(R.string.bridge_request_unavailable))
-                                    Text(stringResource(R.string.bridge_rule_coming))
-                                }
-                            }
-                        }
-                        is BridgePlace.Endpoints -> {
-                            item {
-                                Column {
-                                    Text(stringResource(R.string.bridge_endpoints), style = MaterialTheme.typography.titleMedium)
-                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        FilterChip(selected = place.blockedOnly,
-                                            onClick = { viewModel.navigate(place.copy(blockedOnly = !place.blockedOnly)) },
-                                            label = { Text(stringResource(R.string.blocked)) })
-                                        overview.devices.flatMap { it.entries }.map { it.kind }.distinct().forEach { kind ->
-                                            FilterChip(selected = place.kind == kind,
-                                                onClick = { viewModel.navigate(place.copy(kind = kind.takeUnless { it == place.kind })) },
-                                                label = { BridgeKindHeading(kind) })
-                                        }
-                                    }
-                                }
-                            }
-                            val endpoints = overview.devices.flatMap { device ->
-                                device.entries.filter { entry ->
-                                    (!place.blockedOnly || entry.badge == "blocked") && (place.kind == null || place.kind == entry.kind)
-                                }.map { entry -> device to entry }
-                            }
-                            if (endpoints.isEmpty()) item {
-                                BridgeStatusLine(if (overview.devices.all { it.hasCurrentEmptyList }) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
-                            }
-                            if (overview.devices.any { it.truncated }) item { BridgeStatusLine(R.string.bridge_list_truncated) }
-                            endpoints.groupBy { it.second.kind }.forEach { (kind, entries) ->
-                                item { BridgeKindHeading(kind) }
-                                itemsIndexed(entries) { _, (device, entry) ->
-                                    Column {
-                                        Text(device.name.ifBlank { device.privateName.ifBlank { device.sidecar } })
-                                        BridgeEndpointDetails(overview, device, entry, viewModel)
-                                    }
-                                }
-                            }
-                        }
+    ) {
+        if (text.label.isNotEmpty()) KitNote(text.label)
+        KitNote(text.asks)
+        KitNote(text.summary)
+        BridgeDisclosed(R.string.bot_run_exposed, text.exposed)
+        BridgeDisclosed(R.string.bot_run_private, text.private)
+    }
+}
+
+@Composable
+private fun ColumnScope.BridgeDisclosed(@StringRes title: Int, lines: List<String>) {
+    if (lines.isEmpty()) return
+    KitFacts(listOf(KitFact(stringResource(title), lines.joinToString("\n"))))
+}
+
+@Composable
+private fun BridgeSearch(query: String, @StringRes label: Int, actions: BridgeActions) {
+    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query)) }
+    KitSearch(
+        value = typed,
+        onChange = {
+            typed = it
+            actions.search(it.text)
+        },
+        label = stringResource(label),
+    )
+}
+
+/** What a device offers (BR2), or everyone (BR3), by kind. */
+@Composable
+internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions: BridgeActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = bridgeWords(ui, host)
+    val device = ui?.device
+    val sections = bridgeSections()
+    val none = stringResource(if (ui?.filterId.orEmpty().isEmpty() && ui?.query.orEmpty().isEmpty()) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
+    val truncated = stringResource(R.string.bridge_list_truncated)
+    val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
+    KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack) {
+        KitWindowList(
+            window = ui?.endpoints ?: noEntries,
+            failed = words.failed,
+            onOlder = actions::moreEndpoints,
+            onNewer = actions::earlierEndpoints,
+            onFollowing = { actions.atStart(true, it) },
+            groupTitle = { sections[it].orEmpty() },
+            head = {
+                if (ui?.showEndpointSearch == true) block("search") { BridgeSearch(ui.query, R.string.bridge_search_endpoints, actions) }
+                if (ui != null && device == null && 1 < ui.filters.size) block("filters") { BridgeFilters(ui, sections, actions) }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
+                    if (ui == null) return@read
+                    if (device != null) group("device") { KitFacts(device.details()) }
+                    if (updated != null) note(updated, key = "updated")
+                    ui.local?.let { local(it, actions) }
+                    if (device?.truncated == true) note(truncated, key = "truncated")
+                    if (ui.endpointsEmpty) note(none, key = "none")
+                }
+            },
+        ) { entry ->
+            KitRow(
+                title = entry.shownName(),
+                supporting = kitFacts(if (device == null) entry.deviceName.ifEmpty { null } else null, entry.kindWords(), entry.description),
+                end = KitEnd.Go(bridgeBadge(entry.badgeId)?.let { stringResource(it) }),
+                onClick = { actions.openEntry(entry.key) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: BridgeActions) {
+    val all = stringResource(R.string.burner_all)
+    val blocked = stringResource(R.string.blocked)
+    KitChoice(
+        options = listOf(KitOption("", all)) + ui.filters.map {
+            KitOption(it.id, kitFacts(if (it.id == Sdk.SidecarBridgeFilterBlocked) blocked else sections[it.id], it.count.toString()).orEmpty())
+        },
+        selected = ui.filterId,
+        onSelect = actions::filter,
+    )
+}
+
+// What this device tells the others of itself, and the ports it keeps to itself.
+private fun KitColumnScope.local(local: BridgeLocalUi, actions: BridgeActions) {
+    if (local.unconfirmed) {
+        block("confirm") {
+            KitAttention(
+                title = stringResource(R.string.bridge_confirm_ports),
+                body = kitFacts(*local.ports.filter { !it.hidden }.map { it.shownPort() }.toTypedArray()),
+                actions = listOf(KitAction(stringResource(R.string.bridge_confirm), onClick = actions::confirmDevice)),
+            )
+        }
+    }
+    group("local") {
+        KitRow(
+            title = stringResource(R.string.bridge_visible),
+            supporting = stringResource(R.string.bridge_all_endpoints),
+            end = KitEnd.Switch(!local.hidden) { actions.hideDevice(!it) },
+        )
+        if (!local.hidden) {
+            local.ports.filter { it.hidden }.forEach { port ->
+                KitRow(
+                    title = port.shownPort(),
+                    supporting = port.label.ifEmpty { port.description },
+                    end = KitEnd.Act(KitAction(stringResource(R.string.burner_category_show), onClick = { actions.hidePort(port.key, false) })),
+                )
+            }
+        }
+    }
+}
+
+/** One endpoint, and for a blocked one what would open it (BR4). */
+@Composable
+internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: BridgeActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = bridgeWords(ui, host)
+    val entry = ui?.entry
+    val gone = stringResource(R.string.bridge_no_matching)
+    val uncertain = stringResource(R.string.bridge_address_uncertain)
+    val ruleTitle = stringResource(R.string.bridge_rule_title)
+    val ruleWords = words.copy(failed = stringResource(R.string.bridge_rule_unread))
+    var labelling by remember(entry?.key) { mutableStateOf(false) }
+    val port = ui?.local?.takeIf { entry != null && it.deviceId == entry.deviceId }
+        ?.ports?.firstOrNull { it.port == entry?.port && it.protoId == entry.protoId && !it.hidden }
+    val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
+    KitScreen(
+        title = entry?.shownName() ?: stringResource(R.string.bridge_endpoints),
+        onBack = onBack,
+        foot = if (entry == null || !entry.canCopy && !entry.canOpen) null else {
+            { BridgeEntryFoot(entry, using, actions) }
+        },
+    ) {
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
+                if (entry == null) {
+                    note(gone, key = "gone")
+                    return@read
+                }
+                group("entry") { KitFacts(entry.details()) }
+                if (entry.addressUncertain) note(uncertain, key = "uncertain")
+                if (entry.canSignIn) {
+                    group("sign-in") {
+                        KitRow(
+                            title = stringResource(R.string.bridge_visitor_sign_in),
+                            end = KitEnd.Go(bridgeAudience(entry.audienceId)?.let { stringResource(it) }),
+                            onClick = { actions.openSignIn(entry) },
+                        )
                     }
                 }
-                BridgeState.Loading -> item { BridgeLoading() }
-                BridgeState.Failed -> item { BridgeLoadError(viewModel::reload) }
-                is BridgeState.Host -> item {
-                    if (state.retryable) BridgeLoadError(viewModel::reload)
-                    else BridgeStatusLine(sidecarStateWords(state.state).lineId)
+                if (port != null) {
+                    group("port") {
+                        KitRow(
+                            title = stringResource(R.string.bridge_port_label),
+                            end = KitEnd.Go(port.label.ifEmpty { null }),
+                            onClick = { labelling = true },
+                        )
+                        KitRow(
+                            title = stringResource(R.string.bridge_visible),
+                            end = KitEnd.Switch(true) { if (!it) actions.hidePort(port.key, true) },
+                        )
+                    }
                 }
+                ui.rule?.let { rule(entry, it, ruleTitle, ruleWords, actions) }
             }
         }
+    }
+    if (labelling && port != null) {
+        BridgeLabelSheet(port, onSave = { text, type ->
+            labelling = false
+            actions.labelPort(port.key, text, type)
+        }, onDismiss = { labelling = false })
     }
 }
 
 @Composable
-private fun BridgeNetworkHeading(network: BridgeNetwork) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = network.name.ifBlank { stringResource(R.string.network) },
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (network.block.isNotBlank()) {
-            BridgeIdentifier(network.block, MaterialTheme.typography.bodyMedium)
-        }
-    }
+private fun BridgeEntryFoot(entry: BridgeEntryUi, using: Boolean, actions: BridgeActions) {
+    val copy = KitAction(stringResource(R.string.copy), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseCopy) })
+    if (!entry.canOpen) return KitButton(copy, KitWeight.Primary, fill = true)
+    val open = KitAction(stringResource(R.string.widget_open), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseOpen) })
+    if (!entry.canCopy) return KitButton(open, KitWeight.Primary, fill = true)
+    KitButtonPair(
+        secondary = { KitButton(copy, KitWeight.Secondary, fill = true) },
+        primary = { KitButton(open, KitWeight.Primary, fill = true) },
+    )
 }
 
-private fun LazyListScope.bridgeDevice(index: Int, device: BridgeDevice, nowMillis: Long, open: () -> Unit) {
-    item(key = "device:${device.sidecar}") {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (index > 0) HorizontalDivider(Modifier.padding(bottom = 8.dp))
-            Column(Modifier.fillMaxWidth().clickable(onClick = open).heightIn(min = 48.dp).padding(vertical = 8.dp)) {
-                BridgeDeviceHeading(device, nowMillis)
+// The one rule that would open a blocked endpoint, whom else it lets in, and adding it for one who may.
+private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, heading: String, words: KitReadWords, actions: BridgeActions) {
+    title(heading, key = "rule-title")
+    read(rule.read.shown, words, onRetry = actions::retryRule, key = "rule", skeletonRows = 1, inCard = true) {
+        group("rule") {
+            if (rule.unplannedId.isNotEmpty() || rule.id.isEmpty()) {
+                KitRow(
+                    stringResource(R.string.bridge_rule_none),
+                    supporting = rule.fix.ifEmpty { entry.rule }.takeIf { it.isNotEmpty() }?.let(::pageAddress),
+                )
+                return@group
             }
+            KitRow(title = pageAddress(rule.rule), titleStyle = KitType.code)
+            KitFacts(
+                listOf(
+                    KitFact(stringResource(R.string.bridge_own_device), rule.ownCount.toString()),
+                    KitFact(stringResource(R.string.bridge_member_device), rule.memberCount.toString()),
+                    KitFact(stringResource(R.string.bridge_tagged_device), rule.taggedCount.toString()),
+                ),
+            )
         }
     }
-    itemsIndexed(device.entries, key = { entryIndex, _ -> "endpoint:${device.sidecar}:$entryIndex" }) { _, entry ->
-        BridgeEndpointRow(entry)
-    }
-    if (device.truncated) {
-        item(key = "truncated:${device.sidecar}") {
-            BridgeStatusLine(R.string.bridge_list_truncated, Modifier.padding(start = 16.dp))
-        }
-    }
-}
-
-@Composable
-private fun BridgeDeviceHeading(device: BridgeDevice, nowMillis: Long) {
-    val owner = when (device.whose) {
-        "this_device" -> stringResource(R.string.manage_devices_this_device)
-        "own" -> stringResource(R.string.bridge_own_device)
-        "member" -> stringResource(R.string.bridge_member_device)
-        "tagged" -> stringResource(R.string.bridge_tagged_device)
+    val said = when {
+        rule.stepId == Sdk.SidecarBridgeRuleAdded -> R.string.bridge_rule_added
+        rule.stepId == Sdk.SidecarBridgeRuleChanged -> R.string.team_error_changed
+        rule.stepId == Sdk.SidecarBridgeRuleMayNotEdit -> R.string.team_reason_role
+        rule.stepId == Sdk.SidecarBridgeStepFailed -> R.string.product_updates_email_outcome_unknown
+        rule.read.shown.body == KitBody.Content && rule.id.isNotEmpty() && !rule.canAdd && rule.stepId.isEmpty() ->
+            if (entry.canAskAccess) R.string.bridge_request_unavailable else R.string.team_reason_role
         else -> null
     }
-    val title = device.name.ifBlank {
-        owner?.takeIf { device.thisDevice }
-            ?: device.privateName.ifBlank { stringResource(R.string.sessions_device_unknown) }
-    }
-    Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-    if (owner != null && title != owner) BridgeStatusLine(owner)
-    val detail = MaterialTheme.typography.bodyMedium
-    if (device.privateName.isNotBlank() && device.privateName != title) BridgeIdentifier(device.privateName, detail)
-    if (device.address.isNotBlank()) BridgeIdentifier(device.address, detail)
-    device.updatedAtMillis?.let { updatedAt ->
-        val currentMinute = nowMillis - nowMillis % DateUtils.MINUTE_IN_MILLIS
-        val age = relativeTime(updatedAt, currentMinute, DateUtils.FORMAT_ABBREV_MONTH)
-        BridgeStatusLine(stringResource(R.string.widget_updated_ago, age))
-    }
-    val status = when (device.status) {
-        BridgeDeviceStatus.None -> null
-        BridgeDeviceStatus.Waiting -> R.string.network_menu_badge_waiting
-        BridgeDeviceStatus.Unavailable -> R.string.bridge_list_unavailable
-        BridgeDeviceStatus.Suspended -> R.string.bridge_device_suspended
-        BridgeDeviceStatus.Offline -> R.string.network_menu_offline
-        BridgeDeviceStatus.NoAddress -> R.string.network_menu_badge_no_address
-        BridgeDeviceStatus.NotFromHere -> R.string.network_menu_badge_not_from_here
-    }
-    if (status != null) BridgeStatusLine(status)
-    if (device.hasCurrentEmptyList) {
-        BridgeStatusLine(R.string.bridge_no_endpoints)
+    if (said != null) block("rule-said") { KitNote(stringResource(said)) }
+    val adding = rule.stepId == Sdk.SidecarBridgeStepWorking
+    if (rule.canAdd || adding) {
+        block("rule-add") {
+            KitButton(
+                KitAction(stringResource(R.string.bridge_rule_add), onClick = { actions.addRule(rule.id) }),
+                KitWeight.Primary,
+                fill = true,
+                busy = adding,
+            )
+        }
     }
 }
 
 @Composable
-private fun BridgeEndpointRow(entry: BridgeEndpoint) {
-    val address = entry.address.ifBlank {
-        entry.privateName.ifBlank {
-            when {
-                entry.kind == "tls" && entry.name.isNotBlank() && entry.port in 1..65535 -> "${entry.name}:${entry.port}"
-                entry.name.isNotBlank() -> entry.name
-                entry.port in 1..65535 -> entry.port.toString()
-                else -> ""
-            }
-        }
+private fun BridgeLabelSheet(port: BridgePortUi, onSave: (text: String, serviceType: String) -> Unit, onDismiss: () -> Unit) {
+    var text by remember { mutableStateOf(TextFieldValue(port.label)) }
+    var type by remember { mutableStateOf(TextFieldValue()) }
+    KitSheet(
+        title = stringResource(R.string.bridge_port_label),
+        onDismiss = onDismiss,
+        foot = {
+            KitButtonPair(
+                secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = onDismiss), KitWeight.Secondary, fill = true) },
+                primary = {
+                    KitButton(
+                        KitAction(
+                            stringResource(R.string.save),
+                            // a type names what the label describes
+                            enabled = type.text.isBlank() || text.text.isNotBlank() && type.text.trim().none { it.isWhitespace() },
+                            onClick = { onSave(text.text, type.text) },
+                        ),
+                        KitWeight.Primary,
+                        fill = true,
+                    )
+                },
+            )
+        },
+    ) {
+        URTextInput(value = text, onValueChange = { text = it }, label = stringResource(R.string.bridge_port_label))
+        URTextInput(
+            value = type,
+            onValueChange = { type = it },
+            label = stringResource(R.string.bridge_service_type),
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+        )
+        KitNote(stringResource(R.string.bridge_label_scope))
     }
-    val kind = when (entry.kind) {
+}
+
+/** Copies or opens an endpoint once the controller has checked that it is still the one shown. */
+@Composable
+private fun BridgeUse(use: BridgeUseUi?, actions: BridgeActions) {
+    if (use == null || use.stateId == Sdk.SidecarBridgeStepWorking) return
+    val copy = rememberKitCopy()
+    val links = LocalUriHandler.current
+    val label = stringResource(R.string.bridge_endpoints)
+    if (use.stateId == Sdk.SidecarBridgeStepDone) {
+        LaunchedEffect(use.id) {
+            if (use.actId == Sdk.SidecarBridgeUseCopy) copy(label, use.text, true) else runCatching { links.openUri(use.text) }
+            actions.closeUse(use.id)
+        }
+        return
+    }
+    KitConfirm(
+        title = label,
+        body = stringResource(if (use.stateId == Sdk.SidecarBridgeStepChanged) R.string.team_error_changed else R.string.something_went_wrong),
+        confirm = KitAction(stringResource(R.string.done), onClick = { actions.closeUse(use.id) }),
+        onDismiss = { actions.closeUse(use.id) },
+    )
+}
+
+/** Asks before a change that tells other devices more, and says one that did not take. */
+@Composable
+private fun BridgeChange(ui: BridgeUi, actions: BridgeActions) {
+    val change = ui.change ?: return
+    val asks = change.stateId == Sdk.SidecarBridgeStepConfirm
+    if (change.stateId == Sdk.SidecarBridgeStepDone) {
+        LaunchedEffect(change.id) { actions.closeChange(change.id) }
+        return
+    }
+    // hiding and labelling are made at once and show in the list
+    if (change.stateId == Sdk.SidecarBridgeStepWorking && (change.hide || change.actId == Sdk.SidecarBridgeActLabel)) return
+    val port = ui.local?.ports?.firstOrNull { it.key == change.portKey }
+    val verb = stringResource(if (change.actId == Sdk.SidecarBridgeActConfirmDevice) R.string.bridge_confirm else R.string.burner_category_show)
+    KitConfirm(
+        title = kitFacts(verb, port?.shownPort() ?: stringResource(R.string.bridge_all_endpoints)).orEmpty(),
+        body = stringResource(
+            when (change.stateId) {
+                Sdk.SidecarBridgeStepChanged -> R.string.team_error_changed
+                Sdk.SidecarBridgeStepFailed -> R.string.product_updates_email_outcome_unknown
+                else -> R.string.bridge_visibility_scope
+            },
+        ),
+        confirm = KitAction(
+            if (change.stateId == Sdk.SidecarBridgeStepChanged || change.stateId == Sdk.SidecarBridgeStepFailed) stringResource(R.string.done) else verb,
+            onClick = { if (asks) actions.confirmChange(change.id) else actions.closeChange(change.id) },
+        ),
+        onDismiss = { actions.closeChange(change.id) },
+        busy = change.stateId == Sdk.SidecarBridgeStepWorking,
+    )
+}
+
+@Composable
+private fun BridgeDeviceUi.shownName(): String = name.ifEmpty {
+    if (whoseId == THIS_DEVICE) stringResource(R.string.manage_devices_this_device)
+    else privateName.ifEmpty { stringResource(R.string.sessions_device_unknown) }
+}
+
+// whose it is, unless its name says so, and its address
+@Composable
+private fun BridgeDeviceUi.facts(): String? = kitFacts(
+    if (whoseId == THIS_DEVICE && name.isEmpty()) null else bridgeOwner(whoseId)?.let { stringResource(it) },
+    address.takeIf { it.isNotEmpty() }?.let(::pageAddress),
+)
+
+@Composable
+private fun BridgeDeviceUi.details(): List<KitFact> = listOfNotNull(
+    bridgeOwner(whoseId)?.let { KitFact(stringResource(R.string.device), stringResource(it)) },
+    address.takeIf { it.isNotEmpty() }?.let { KitFact(stringResource(R.string.burner_address_label), pageAddress(it)) },
+    privateName.takeIf { it.isNotEmpty() }?.let { KitFact(stringResource(R.string.name_label), pageAddress(it)) },
+    bridgeStatus(statusId)?.let { KitFact(stringResource(R.string.bot_agent_status), stringResource(it)) },
+)
+
+// the address, else the name it is published under, else its port
+private fun BridgeEntryUi.shownName(): String =
+    pageAddress(address.ifEmpty { name.ifEmpty { privateName.ifEmpty { port.toString() } } })
+
+@Composable
+private fun BridgeEntryUi.kindWords(): String? = kitFacts(
+    when (kindId) {
         "forward" -> stringResource(R.string.bridge_forward)
         "map" -> stringResource(R.string.bridge_port_map)
-        "tls", "ssh" -> entry.kind.uppercase()
-        else -> ""
-    }
-    val protocol = entry.proto.takeIf { it == "tcp" || it == "udp" }?.uppercase().orEmpty()
-    val detail = listOf(kind, protocol, entry.serviceSummary).filter { it.isNotBlank() }.joinToString(" · ")
-    val badge = when (entry.badge) {
-        "listed" -> R.string.bridge_listed
-        "reachable" -> R.string.bridge_reachable
-        "blocked" -> R.string.blocked
-        "shared_port" -> R.string.network_menu_badge_shared_port
-        "not_from_here" -> R.string.network_menu_badge_not_from_here
-        "no_address" -> R.string.network_menu_badge_no_address
-        "offline" -> R.string.network_menu_offline
+        "sock" -> stringResource(R.string.bridge_named_socket)
+        "tls", "ssh" -> kindId.uppercase()
         else -> null
-    }
-    Column(modifier = Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (address.isNotEmpty()) BridgeIdentifier(address, MaterialTheme.typography.bodyMedium)
-        if (detail.isNotEmpty()) {
-            Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        }
-        if (badge != null) BridgeStatusLine(badge)
-    }
-}
+    },
+    protoId.uppercase().ifEmpty { null },
+)
 
 @Composable
-private fun BridgeKindHeading(kind: String) {
-    val resource = when (kind) {
-        "forward" -> R.string.bridge_forward
-        "map" -> R.string.bridge_port_map
-        "socket" -> R.string.bridge_listening_port
-        "sock" -> R.string.bridge_named_socket
-        "ssh", "tls" -> null
-        else -> R.string.compute_service_other
-    }
-    Text(resource?.let { stringResource(it) } ?: kind.uppercase(Locale.ROOT),
-        style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-}
+private fun BridgeEntryUi.details(): List<KitFact> = listOfNotNull(
+    KitFact(stringResource(R.string.device), deviceName),
+    bridgeBadge(badgeId)?.let { KitFact(stringResource(R.string.bot_agent_status), stringResource(it)) },
+    kitFacts(kindWords(), description)?.let { KitFact(stringResource(R.string.bridge_service), it) },
+    privateName.takeIf { it.isNotEmpty() }?.let { KitFact(stringResource(R.string.name_label), pageAddress(it)) },
+    destination.takeIf { it.isNotEmpty() }?.let { KitFact(stringResource(R.string.bridge_destination), pageAddress(it)) },
+    untilMillis.takeIf { 0 < it }?.let { KitFact(stringResource(R.string.expires), pageTime(it)) },
+    rule.takeIf { it.isNotEmpty() }?.let { KitFact(stringResource(R.string.rules), pageAddress(it)) },
+).filter { it.value.isNotEmpty() }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun BridgeEndpointDetails(overview: BridgeOverview, device: BridgeDevice, entry: BridgeEndpoint, viewModel: BridgeViewModel) {
-    val context = LocalContext.current
-    val uriHandler = LocalUriHandler.current
-    val target = BridgeTarget(device.sidecar, entry)
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        BridgeEndpointRow(entry)
-        listOf(R.string.name_label to entry.privateName, R.string.bridge_destination to entry.target,
-            R.string.bridge_destination to entry.to, R.string.expires to entry.until, R.string.rules to entry.rule)
-            .filter { (_, value) -> value.isNotBlank() && value != entry.address }.distinct().forEach { (label, value) ->
-                Text(stringResource(label), style = MaterialTheme.typography.labelSmall)
-                BridgeIdentifier(value, MaterialTheme.typography.bodySmall)
-            }
-        if (overview.signInTarget(target)) {
-            TextButton(onClick = { viewModel.signIn(target) }) {
-                Text(stringResource(R.string.bridge_visitor_sign_in))
-            }
-        }
-        var failed by remember(target, viewModel.model.scrollVersion) { mutableStateOf(false) }
-        if (failed) BridgeStatusLine(R.string.something_went_wrong)
-        FlowRow {
-            if (overview.blocked(target) != null) {
-                TextButton(onClick = { viewModel.navigate(BridgePlace.Blocked(target, viewModel.model.place)) }) {
-                    Text(stringResource(R.string.blocked))
-                }
-            }
-            if (overview.endpoint(target, BridgeEndpointAction.Copy) != null) {
-                val label = stringResource(R.string.bridge_endpoints)
-                TextButton(onClick = {
-                    viewModel.useEndpoint(target, BridgeEndpointAction.Copy) { address ->
-                        val manager = context.getSystemService(ClipboardManager::class.java)
-                        val clip = ClipData.newPlainText(label, address)
-                        clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
-                        failed = runCatching { requireNotNull(manager).setPrimaryClip(clip) }.isFailure
-                    }
-                }) { Text(stringResource(R.string.copy)) }
-            }
-            if (overview.endpoint(target, BridgeEndpointAction.Open) != null) {
-                TextButton(onClick = {
-                    viewModel.useEndpoint(target, BridgeEndpointAction.Open) { url ->
-                        failed = runCatching { uriHandler.openUri(url) }.isFailure
-                    }
-                }) { Text(stringResource(R.string.widget_open)) }
-            }
-        }
-    }
-}
+private fun BridgePortUi.shownPort(): String = pageAddress(listOf(protoId.uppercase(), port.toString()).filter { it.isNotEmpty() }.joinToString(" "))
 
 @Composable
-private fun BridgeIdentifier(text: String, style: TextStyle) {
-    Text(text, style = style.copy(textDirection = TextDirection.Ltr))
+private fun bridgeSections(): Map<String, String> = mapOf(
+    Sdk.SidecarBridgeSectionPublic to stringResource(R.string.bridge_section_public),
+    Sdk.SidecarBridgeSectionServices to stringResource(R.string.bridge_section_services),
+    Sdk.SidecarBridgeSectionForwards to stringResource(R.string.bridge_section_forwards),
+    Sdk.SidecarBridgeSectionRoutes to stringResource(R.string.bridge_section_routes),
+)
+
+private const val THIS_DEVICE = "this_device"
+
+@StringRes
+private fun bridgeOwner(whoseId: String): Int? = when (whoseId) {
+    THIS_DEVICE -> R.string.manage_devices_this_device
+    "own" -> R.string.bridge_own_device
+    "member" -> R.string.bridge_member_device
+    "tagged" -> R.string.bridge_tagged_device
+    else -> null
 }
 
-@Composable
-private fun BridgeStatusLine(@StringRes textId: Int, modifier: Modifier = Modifier) {
-    BridgeStatusLine(stringResource(textId), modifier)
+@StringRes
+private fun bridgeStatus(statusId: String): Int? = when (statusId) {
+    Sdk.SidecarBridgeStatusSuspended -> R.string.bridge_device_suspended
+    Sdk.SidecarBridgeStatusOffline -> R.string.network_menu_offline
+    Sdk.SidecarBridgeStatusWaiting -> R.string.network_menu_badge_waiting
+    Sdk.SidecarBridgeStatusUnavailable -> R.string.bridge_list_unavailable
+    Sdk.SidecarBridgeStatusNoAddress -> R.string.network_menu_badge_no_address
+    Sdk.SidecarBridgeStatusNotFromHere -> R.string.network_menu_badge_not_from_here
+    else -> null
 }
 
-@Composable
-private fun BridgeStatusLine(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier = modifier, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-}
-
-@Composable
-private fun BridgeLoading() {
-    val typography = MaterialTheme.typography
-    SkeletonGroup {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SkeletonText(stringResource(R.string.network), typography.titleMedium)
-                SkeletonText("xxx.xx.x.x/xx", typography.bodyMedium)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SkeletonText(stringResource(R.string.manage_devices_this_device), typography.titleMedium)
-                SkeletonText(stringResource(R.string.manage_devices_this_device), typography.bodySmall)
-                SkeletonText("100.64.0.1", typography.bodyMedium)
-                SkeletonText(stringResource(R.string.widget_updated_just_now), typography.bodySmall)
-            }
-            Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                SkeletonText("100.64.0.1:8080", typography.bodyMedium)
-                SkeletonText("TCP", typography.bodySmall)
-                SkeletonText(stringResource(R.string.bridge_listed), typography.bodySmall)
-            }
-        }
-    }
-}
-
-@Composable
-private fun BridgeLoadError(onRetry: () -> Unit) {
-    SectionLoadError(
-        modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
-        onRetry = onRetry,
-    )
+@StringRes
+private fun bridgeBadge(badgeId: String): Int? = when (badgeId) {
+    "listed" -> R.string.bridge_listed
+    "reachable" -> R.string.bridge_reachable
+    "blocked" -> R.string.blocked
+    "shared_port" -> R.string.network_menu_badge_shared_port
+    "not_from_here" -> R.string.network_menu_badge_not_from_here
+    "no_address" -> R.string.network_menu_badge_no_address
+    "offline" -> R.string.network_menu_offline
+    else -> null
 }

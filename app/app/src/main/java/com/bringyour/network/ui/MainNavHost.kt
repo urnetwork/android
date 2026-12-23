@@ -81,6 +81,7 @@ import com.bringyour.network.ui.connect.LowDataWarningAlert
 import com.bringyour.network.ui.connect.ReengagePrompts
 import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
 import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
+import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.connect.ConnectDrawerState
 import com.bringyour.network.ui.connect.rememberConnectDrawerState
 import androidx.compose.material3.SheetValue
@@ -119,10 +120,12 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.bringyour.network.ui.account.AccountLeaderboardRankViewModel
+import com.bringyour.network.ui.account.AccountPagesScreen
+import com.bringyour.network.ui.account.AccountRowsViewModel
 import com.bringyour.network.ui.account.AccountScreen
-import com.bringyour.network.ui.account.AccountSidecarRow
 import com.bringyour.network.ui.account.AccountSidecarRowsState
+import com.bringyour.network.ui.account.page
+import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.beta.BetaArea
 import com.bringyour.network.ui.account.beta.BetaCardUi
 import com.bringyour.network.ui.account.beta.BetaExplainerScreen
@@ -194,7 +197,6 @@ import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
-import com.bringyour.network.ui.shell.ShellRow
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
@@ -1576,9 +1578,6 @@ fun MainNavContent(
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
-    // the shell's Leaderboard row's projected rank (A1); it reads nothing
-    // until the row shows, which it does only in the shell
-    accountLeaderboardRankViewModel: AccountLeaderboardRankViewModel = hiltViewModel<AccountLeaderboardRankViewModel>(),
     // the shell's Compute balance row's amount (T7); it reads nothing until
     // the row shows, which it does only in the shell
     computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
@@ -1633,7 +1632,8 @@ fun MainNavContent(
     // a resize keeps its scroll and an open redeem sheet
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
-    val accountLeaderboardRank by accountLeaderboardRankViewModel.rank.collectAsState()
+    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
+    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
     // the profile's name, which Burner fills in as the person's address (B2)
     val networkUser by accountViewModel.networkUser.collectAsState()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
@@ -1655,14 +1655,15 @@ fun MainNavContent(
             scrollState = accountScrollState,
             isPresentingRedeemTransferBalanceSheet = accountRedeemSheetOpen,
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
-            sidecarRows = shell.accountRows.mapNotNull(::accountSidecarRow).takeIf { it.isNotEmpty() }?.let { rows ->
+            sidecarRows = if (accountRowsViewModel != null) {
                 AccountSidecarRowsState(
-                    leaderboardRank = accountLeaderboardRank,
-                    setShown = accountLeaderboardRankViewModel::setShown,
+                    rows = { accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden) },
+                    preview = !sidecarShell,
                     computeBalance = if (sidecarShell) computeBalanceRowValue(computeBalanceViewModel.model.state) else null,
                     setComputeBalanceShown = if (sidecarShell) computeBalanceViewModel::setVisible else ({}),
-                    rows = rows,
                 )
+            } else {
+                null
             },
             betaRow = betaCardUi != BetaCardUi.Hidden,
         )
@@ -2383,6 +2384,39 @@ fun MainNavContent(
                     )
                 }
 
+                // Account -> Network (A1): the location and provider chooser
+                composable<Route.AccountNetwork>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    BrowseLocationsScreen(
+                        navController = navController,
+                        connectViewModel = connectViewModel,
+                        locationsListViewModel = locationsListViewModel,
+                        connectActionsSheetState = connectActionsSheetState,
+                        listPosition = locationListPosition,
+                    )
+                }
+
+                // Account -> Account (A1): the person's own pages
+                composable<Route.AccountPages>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    // a tap while this page leaves opens nothing over the next one
+                    val shows = { navController.currentBackStackEntry === entry }
+                    AccountPagesScreen(
+                        rows = accountRowsViewModel?.page(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden).orEmpty(),
+                        guest = accountViewModel.loginMode != LoginMode.Authenticated,
+                        navigate = { if (shows()) navController.navigate(it) },
+                        onBack = { if (shows()) navController.popBackStack() },
+                    )
+                }
+
                 // Account -> Leaderboard (A2) in the shell, beside the list
                 // from medium width (Q-UI-17)
                 composable<Route.AccountLeaderboard>(
@@ -2422,7 +2456,13 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
-                    TeamScreen(navController = navController, entry = entry)
+                    // a tap while this page leaves opens nothing over the next one
+                    val shows = { navController.currentBackStackEntry === entry }
+                    TeamScreen(
+                        viewModel = hiltViewModel(entry),
+                        onBack = { if (shows()) navController.popBackStack() },
+                        onOpenDevices = { if (shows()) navController.navigate(Route.ManageDevices) },
+                    )
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2782,9 +2822,6 @@ fun MainNavContent(
 
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
-
-private fun accountSidecarRow(row: ShellRow): AccountSidecarRow? =
-    AccountSidecarRow.entries.firstOrNull { it.name.lowercase() == row.id && row.enabled }
 
 /** Opens a screen the sdk's shell names (its SidecarShellScreen ids); [once] keeps the one that already shows. */
 private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean) {

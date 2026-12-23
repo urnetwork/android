@@ -132,8 +132,8 @@ class BetaWiringTest {
         assertTrue(host.contains("betaRow = betaCardUi != BetaCardUi.Hidden,"))
         val account = source("ui/account/AccountScreen.kt")
         assertTrue(between(account, "if (betaRow) {", "}").contains("AccountBetaRow("))
-        // the preview's Account carries the Leaderboard its bar has no tab for: the sdk's shell lists it
-        assertTrue(host.contains("sidecarRows = shell.accountRows.mapNotNull(::accountSidecarRow)"))
+        // the preview's Account carries the Leaderboard its bar has no tab for: the sdk's list is that row alone
+        assertTrue(host.contains("accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden)"))
     }
 
     @Test

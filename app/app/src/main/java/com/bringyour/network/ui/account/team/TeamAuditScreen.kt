@@ -1,0 +1,364 @@
+package com.bringyour.network.ui.account.team
+
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamAuditRow
+import com.bringyour.sdk.SidecarTeamAuditSnapshot
+import com.bringyour.sdk.SidecarTeamAuditViewController
+
+/** The Team's audit log, newest first, and an Owner's webhooks (sidecar_team_audit_view_controller.go). */
+@Immutable
+internal data class TeamAuditUi(
+    val read: PageRead,
+    val events: KitWindow<TeamAuditEvent>,
+    // null for a role that has no webhooks
+    val webhooksRead: PageRead?,
+    val webhooks: List<TeamWebhook>,
+    val webhooksReasonId: String,
+    val webhooksFull: Boolean,
+    val change: TeamWebhookChangeUi?,
+)
+
+/** One event; its names are people's words and ids, shown as they are. */
+@Immutable
+internal data class TeamAuditEvent(
+    override val key: String,
+    val eventMillis: Long,
+    val actor: String,
+    // the server's word for it, such as member.add
+    val actionId: String,
+    val target: String,
+    // "ok", or why it was refused
+    val resultId: String,
+) : KitRowValue
+
+@Immutable
+internal data class TeamWebhook(val id: String, val url: String, val failMillis: Long)
+
+/** A webhook added or removed. Its signing key is a secret, so this is no data class: the key is in no toString. */
+@Immutable
+internal class TeamWebhookChangeUi(
+    val id: Long,
+    // Sdk.SidecarTeamWebhook*
+    val actId: String,
+    val stateId: String,
+    val url: String,
+    val urlErrorId: String,
+    val canSend: Boolean,
+    val sendReasonId: String,
+    val secret: String,
+    val error: TeamRefusal?,
+)
+
+internal fun teamAuditController(controller: SidecarTeamAuditViewController) =
+    object : KitController<SidecarTeamAuditSnapshot, TeamAuditUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarTeamAuditSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarTeamAuditSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarTeamAuditSnapshot, previous: TeamAuditUi?): TeamAuditUi {
+            val rows = snapshot.list.rows(previous?.events?.rows, snapshot.rows::get, ::teamAuditEvent)
+            return TeamAuditUi(
+                read = snapshot.read.toPage(),
+                events = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+                webhooksRead = if (snapshot.showWebhooks) snapshot.webhooksRead.toPage() else null,
+                webhooks = sdkValues(snapshot.webhooks.len(), snapshot.webhooks::get) { TeamWebhook(it.id, it.url, it.failMillis) },
+                webhooksReasonId = snapshot.webhooksReasonId,
+                webhooksFull = snapshot.webhooksFull,
+                change = snapshot.change?.let {
+                    TeamWebhookChangeUi(
+                        id = it.id,
+                        actId = it.actId,
+                        stateId = it.stateId,
+                        url = it.url,
+                        urlErrorId = it.urlErrorId,
+                        canSend = it.canSend,
+                        sendReasonId = it.sendReasonId,
+                        secret = it.secret,
+                        error = teamRefusal(it.errorId, it.errorMessage),
+                    )
+                },
+            )
+        }
+    }
+
+private fun teamAuditEvent(row: SidecarTeamAuditRow) = TeamAuditEvent(
+    key = row.key,
+    eventMillis = row.eventMillis,
+    actor = row.actorName.ifEmpty { row.actorId.ifEmpty { row.actorKindId } },
+    actionId = row.actionId,
+    target = row.targetName.ifEmpty { row.targetId },
+    resultId = row.resultId,
+)
+
+internal interface TeamAuditActions {
+    fun refresh() = Unit
+    fun older() = Unit
+    fun newer() = Unit
+    fun atNewest(atNewest: Boolean) = Unit
+    fun openWebhooks() = Unit
+    fun openAdd() = Unit
+    fun openRemove(webhookId: String) = Unit
+    fun url(id: Long, url: String) = Unit
+    fun urlLeft(id: Long) = Unit
+    fun confirm(id: Long) = Unit
+    fun close(id: Long) = Unit
+}
+
+/** The log, or an Owner's webhooks, by [place]. */
+@Composable
+internal fun TeamAuditPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () -> Unit) {
+    val page = viewModel.audit
+    val ui = page.shown()
+    val actions = remember(viewModel) {
+        object : TeamAuditActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun older() {
+                page.controller?.loadOlder()
+            }
+
+            override fun newer() {
+                page.controller?.loadNewer()
+            }
+
+            override fun atNewest(atNewest: Boolean) {
+                page.controller?.setAtNewest(atNewest)
+            }
+
+            override fun openWebhooks() = viewModel.open(TeamPlace.Webhooks)
+
+            override fun openAdd() {
+                page.controller?.openAddWebhook()
+            }
+
+            override fun openRemove(webhookId: String) {
+                page.controller?.openRemoveWebhook(webhookId)
+            }
+
+            override fun url(id: Long, url: String) {
+                page.controller?.setWebhookUrl(id, url)
+            }
+
+            override fun urlLeft(id: Long) {
+                page.controller?.leaveWebhookUrl(id)
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeChange(id)
+            }
+        }
+    }
+    val host = viewModel.hostState.now()
+    if (place == TeamPlace.Webhooks) {
+        TeamWebhooksFrame(ui, host, actions, onBack)
+    } else {
+        TeamAuditFrame(ui, host, actions, onBack)
+    }
+    ui?.change?.let { TeamWebhookStep(it, actions) }
+}
+
+/** The audit log in its frame: what was done, by whom and to what, newest first. */
+@Composable
+internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: TeamAuditActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
+    KitScreen(
+        title = stringResource(R.string.team_audit_log),
+        onBack = onBack,
+        overflow = if (ui?.webhooksRead == null) emptyList() else {
+            listOf(KitAction(stringResource(R.string.team_webhooks), onClick = actions::openWebhooks))
+        },
+    ) {
+        KitWindowList(
+            window = ui?.events ?: noEvents,
+            failed = words.failed,
+            onOlder = actions::older,
+            onNewer = actions::newer,
+            onFollowing = actions::atNewest,
+            head = { read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {} },
+        ) { event ->
+            KitRow(
+                title = event.actionId,
+                modifier = Modifier.semantics { isSensitiveData = true },
+                supporting = kitFacts(
+                    pageAddress(event.actor),
+                    event.target.takeIf { it.isNotEmpty() && it != event.actor }?.let(::pageAddress),
+                    event.resultId.takeIf { it.isNotEmpty() && it != RESULT_OK },
+                ),
+                end = KitEnd.Value(pageTime(event.eventMillis)),
+            )
+        }
+    }
+}
+
+private val noEvents = KitWindow<TeamAuditEvent>(emptyList(), KitNewest.First)
+private const val RESULT_OK = "ok"
+
+/** Where the log is sent, for an Owner. */
+@Composable
+internal fun TeamWebhooksFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: TeamAuditActions, onBack: () -> Unit) {
+    val read = ui?.webhooksRead ?: pageReadOf(host)
+    val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
+    KitScreen(
+        title = stringResource(R.string.team_webhooks),
+        onBack = onBack,
+        foot = if (ui?.webhooksRead == null) null else {
+            {
+                KitButton(
+                    KitAction(
+                        stringResource(R.string.team_webhook_add),
+                        enabled = ui.webhooksReasonId.isEmpty() && !ui.webhooksFull,
+                        onClick = actions::openAdd,
+                    ),
+                    KitWeight.Primary,
+                    fill = true,
+                )
+                teamReason(ui.webhooksReasonId)?.let { KitNote(it) }
+            }
+        },
+    ) {
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
+                rows(ui?.webhooks.orEmpty(), key = { it.id }) { webhook ->
+                    KitRow(
+                        title = pageAddress(webhook.url),
+                        supporting = if (webhook.failMillis == 0L) null else {
+                            stringResource(R.string.team_webhook_failing, pageTime(webhook.failMillis))
+                        },
+                        end = if (ui?.webhooksReasonId != "") KitEnd.None else {
+                            KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true, onClick = { actions.openRemove(webhook.id) }))
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun TeamWebhookStep(change: TeamWebhookChangeUi, actions: TeamAuditActions) {
+    val sending = change.stateId == Sdk.SidecarTeamStepSending
+    if (change.actId == Sdk.SidecarTeamWebhookRemove) {
+        if (change.stateId == Sdk.SidecarTeamStepDone) return
+        KitConfirm(
+            title = stringResource(R.string.models_remove_title, pageAddress(change.url)),
+            body = change.error?.let { teamRefusalText(it) } ?: stringResource(R.string.team_webhook_remove_effect),
+            confirm = KitAction(
+                stringResource(R.string.remove),
+                danger = true,
+                enabled = change.stateId == Sdk.SidecarTeamStepConfirm,
+                onClick = { actions.confirm(change.id) },
+            ),
+            onDismiss = { actions.close(change.id) },
+            busy = sending,
+        )
+        return
+    }
+    val done = change.stateId == Sdk.SidecarTeamStepDone
+    val over = done || change.stateId == Sdk.SidecarTeamStepFailed && change.error?.id == Sdk.SidecarTeamErrorUnknown
+    KitSheet(
+        title = stringResource(R.string.team_webhook_add),
+        onDismiss = { actions.close(change.id) },
+        foot = {
+            if (over) {
+                KitButton(KitAction(stringResource(R.string.done), onClick = { actions.close(change.id) }), KitWeight.Primary, fill = true)
+                return@KitSheet
+            }
+            KitButtonPair(
+                secondary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.cancel), enabled = !sending, onClick = { actions.close(change.id) }),
+                        KitWeight.Secondary,
+                        fill = true,
+                    )
+                },
+                primary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.add), enabled = change.canSend, onClick = { actions.confirm(change.id) }),
+                        KitWeight.Primary,
+                        fill = true,
+                        busy = sending,
+                    )
+                },
+            )
+        },
+    ) {
+        if (done) {
+            val copy = rememberKitCopy()
+            val name = stringResource(R.string.private_extender_secret)
+            KitNote(stringResource(R.string.team_secret_once))
+            KitGroup {
+                KitRow(name, end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(name, change.secret, true) })))
+            }
+            return@KitSheet
+        }
+        var url by remember(change.id) { mutableStateOf(TextFieldValue(change.url)) }
+        URTextInput(
+            value = url,
+            onValueChange = {
+                url = it
+                actions.url(change.id, it.text)
+            },
+            label = stringResource(R.string.burner_address_label),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
+            isValid = change.urlErrorId.isEmpty(),
+            enabled = !sending && !over,
+            modifier = Modifier.onFocusChanged { if (!it.isFocused && url.text.isNotEmpty()) actions.urlLeft(change.id) },
+        )
+        teamReason(change.sendReasonId)?.let { KitNote(it) }
+        change.error?.let { KitNote(teamRefusalText(it)) }
+    }
+}
