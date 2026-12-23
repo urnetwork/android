@@ -240,7 +240,8 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     "fixed" -> stringResource(R.string.bot_thr_note_fixed, note.count)
     "reopened" -> stringResource(R.string.bot_thr_note_reopened)
     "reopened_pull" -> stringResource(R.string.bot_thr_note_reopened_pull)
-    "pull_dropped" -> stringResource(R.string.bot_thr_note_pull_dropped, note.count)
+    // of an open jj change too: its branch and files are jj's, and stay
+    "pull_dropped", "change_dropped" -> stringResource(R.string.bot_thr_note_pull_dropped, note.count)
     "pull_open" -> stringResource(R.string.bot_thr_note_pull_open)
     "pull_left" -> stringResource(R.string.bot_thr_note_pull_left, note.text)
     "pull_closes" -> stringResource(R.string.bot_thr_note_pull_closes, note.text)

@@ -161,6 +161,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
     fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aQuestionWaits() = page("bot-run-question-compact") { BotRunQuestionCard(question, object : BotRunQuestionActions {}) }
 
@@ -168,6 +172,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aFailedReviewWaits() = page("bot-run-review-compact") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aFailedReviewExpanded() = page("bot-run-review-expanded") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

@@ -136,6 +136,10 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     fun aHarnesssAgents() = sheet("bot-harness-agents-compact", "workshop", foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
 
     @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun theHarnessesExpanded() = harnesses("bot-harnesses-expanded")
+
+    @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theHarnesses() = harnesses("bot-harnesses-compact")
 
