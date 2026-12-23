@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.kit
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -128,7 +128,7 @@ internal fun <R : KitRowValue> KitWindowList(
                 KitEntryKind.Group -> KitSectionTitle(groupTitle(entry.group), top)
                 // it has no height: a list put at it shows its end, whatever the last row's height
                 KitEntryKind.Mark -> Spacer(Modifier.fillMaxWidth())
-                KitEntryKind.Row -> Box(if (onCard) top.kitSegment(entry.place, kitCardColor(), MainBorderBase) else top) {
+                KitEntryKind.Row -> Column(if (onCard) top.kitSegment(entry.place, kitCardColor(), MainBorderBase) else top) {
                     entry.row?.let { row(it) }
                 }
             }

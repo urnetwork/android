@@ -125,6 +125,30 @@ class KitBehaviorTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(1, asked) }
     }
 
+    // a computer with its limits and its models, on the page of the person's plans
+    private fun requireUnderOneAnother() {
+        val (first, second) = listOf("Dana's Mac", "Gemini 4 Pro").map { compose.onNodeWithText(it, useUnmergedTree = true).getUnclippedBoundsInRoot() }
+        assertTrue("$first, $second", first.bottom <= second.top)
+    }
+
+    @Test
+    fun aThingOfTwoRowsShowsThemUnderOneAnother() {
+        compose.setContent {
+            URNetworkTheme { KitColumn { rows(listOf("mac"), key = { it }) { KitRow("Dana's Mac"); KitRow("Gemini 4 Pro") } } }
+        }
+        requireUnderOneAnother()
+    }
+
+    @Test
+    fun aThingOfTwoRowsShowsThemUnderOneAnotherInAWindowedList() {
+        compose.setContent {
+            URNetworkTheme {
+                KitWindowList(KitWindow(listOf(Line(1)), KitNewest.First), "Failed", onOlder = {}, onNewer = {}) { KitRow("Dana's Mac"); KitRow("Gemini 4 Pro") }
+            }
+        }
+        requireUnderOneAnother()
+    }
+
     private data class Line(val id: Int, val lines: Int = 1) : KitRowValue {
         override val key get() = "line:$id"
     }
