@@ -3038,6 +3038,7 @@
     <string name="post_quantum_no_exits_turn_off">Turn off post-quantum</string>
     <string name="private_add_key">Add an approval key</string>
     <string name="private_add_key_confirm">Add a key on this device to confirm approvals by verifying your identity?</string>
+    <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Earlier copies and exports may still contain this value.</string>
     <string name="private_counts">%1$d matches · %2$d runs · %3$d exports</string>

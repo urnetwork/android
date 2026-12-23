@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Wyłącz szyfrowanie postkwantowe</string>
     <string name="private_add_key">Dodaj klucz zatwierdzania</string>
     <string name="private_add_key_confirm">Dodać na tym urządzeniu klucz do zatwierdzania po zweryfikowaniu Twojej tożsamości?</string>
+    <string name="private_commits">Commity się nie zmieniają. Jeśli ten tekst jest w którymś z nich, zmień hasło lub klucz.</string>
     <string name="private_context">Kontekst</string>
     <string name="private_copies">Wcześniejsze kopie i eksporty mogą nadal zawierać tę wartość.</string>
     <string name="private_counts">%1$d trafień · %2$d uruchomień · %3$d eksportów</string>

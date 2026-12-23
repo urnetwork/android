@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Désactiver le chiffrement post-quantique</string>
     <string name="private_add_key">Ajouter une clé d’approbation</string>
     <string name="private_add_key_confirm">Ajouter une clé sur cet appareil pour confirmer les approbations en vérifiant votre identité ?</string>
+    <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>
     <string name="private_context">Contexte</string>
     <string name="private_copies">Les copies et exports antérieurs peuvent encore contenir cette valeur.</string>
     <string name="private_counts">%1$d occurrences · %2$d exécutions · %3$d exports</string>

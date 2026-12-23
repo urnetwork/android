@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Post-quantumversleuteling uitschakelen</string>
     <string name="private_add_key">Goedkeuringssleutel toevoegen</string>
     <string name="private_add_key_confirm">Een sleutel aan dit apparaat toevoegen om goedkeuringen te bevestigen door je identiteit te verifiëren?</string>
+    <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Eerdere kopieën en exports kunnen deze waarde nog bevatten.</string>
     <string name="private_counts">%1$d treffers · %2$d uitvoeringen · %3$d exports</string>

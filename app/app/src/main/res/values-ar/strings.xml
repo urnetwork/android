@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">إيقاف التشفير ما بعد الكمومي</string>
     <string name="private_add_key">إضافة مفتاح للموافقة</string>
     <string name="private_add_key_confirm">هل تريد إضافة مفتاح على هذا الجهاز لتأكيد الموافقات عبر التحقق من هويتك؟</string>
+    <string name="private_commits">لا تتغير الإيداعات. إذا كان هذا النص في أحدها، فغيّر كلمة المرور أو المفتاح.</string>
     <string name="private_context">السياق</string>
     <string name="private_copies">قد تظل هذه القيمة في النسخ والملفات المصدَّرة سابقًا.</string>
     <string name="private_counts">عدد التطابقات %1$d · مرات التشغيل %2$d · عمليات التصدير %3$d</string>

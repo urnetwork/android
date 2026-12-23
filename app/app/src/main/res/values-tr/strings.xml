@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Kuantum Sonrası Şifreleme\'yi kapat</string>
     <string name="private_add_key">Onay anahtarı ekle</string>
     <string name="private_add_key_confirm">Kimliğinizi doğrulayarak onayları kesinleştirmek için bu cihaza bir anahtar eklensin mi?</string>
+    <string name="private_commits">Commit’ler değişmez. Bu metin bir commit’te varsa parolayı veya anahtarı değiştirin.</string>
     <string name="private_context">Bağlam</string>
     <string name="private_copies">Önceki kopyalar ve dışa aktarımlar bu değeri hâlâ içerebilir.</string>
     <string name="private_counts">%1$d eşleşme · %2$d çalıştırma · %3$d dışa aktarma</string>

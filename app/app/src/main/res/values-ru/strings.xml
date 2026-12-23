@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Отключить постквантовое шифрование</string>
     <string name="private_add_key">Добавить ключ подтверждения</string>
     <string name="private_add_key_confirm">Добавить на это устройство ключ для подтверждения запросов после проверки вашей личности?</string>
+    <string name="private_commits">Коммиты не изменяются. Если этот текст есть в одном из них, смените пароль или ключ.</string>
     <string name="private_context">Контекст</string>
     <string name="private_copies">Значение может остаться в старых копиях и экспортированных данных.</string>
     <string name="private_counts">Совпадений %1$d · запусков %2$d · экспортов %3$d</string>

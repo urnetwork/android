@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">ポスト量子暗号をオフにする</string>
     <string name="private_add_key">承認用の鍵を追加</string>
     <string name="private_add_key_confirm">本人確認を行って承認するための鍵をこのデバイスに追加しますか？</string>
+    <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>
     <string name="private_context">前後の文脈</string>
     <string name="private_copies">以前のコピーやエクスポートにはこの値が残っている可能性があります。</string>
     <string name="private_counts">一致 %1$d 件 · 実行 %2$d 回 · エクスポート %3$d 件</string>

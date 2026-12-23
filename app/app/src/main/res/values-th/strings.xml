@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">ปิดการเข้ารหัสแบบโพสต์ควอนตัม</string>
     <string name="private_add_key">เพิ่มคีย์สำหรับการอนุมัติ</string>
     <string name="private_add_key_confirm">เพิ่มคีย์ในอุปกรณ์นี้เพื่อยืนยันการอนุมัติด้วยการยืนยันตัวตนของคุณไหม</string>
+    <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
     <string name="private_context">บริบท</string>
     <string name="private_copies">สำเนาและข้อมูลที่ส่งออกก่อนหน้าอาจยังมีค่านี้อยู่</string>
     <string name="private_counts">พบ %1$d แห่ง · ทำงาน %2$d ครั้ง · ส่งออก %3$d ครั้ง</string>

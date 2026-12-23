@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Vypnout postkvantové šifrování</string>
     <string name="private_add_key">Přidat klíč pro schvalování</string>
     <string name="private_add_key_confirm">Přidat do tohoto zařízení klíč pro potvrzování souhlasu po ověření vaší totožnosti?</string>
+    <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Dřívější kopie a exporty mohou tuto hodnotu stále obsahovat.</string>
     <string name="private_counts">%1$d shod · %2$d spuštění · %3$d exportů</string>

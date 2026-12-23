@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Απενεργοποίηση μετακβαντικής κρυπτογράφησης</string>
     <string name="private_add_key">Προσθήκη κλειδιού έγκρισης</string>
     <string name="private_add_key_confirm">Να προστεθεί ένα κλειδί σε αυτήν τη συσκευή για επιβεβαίωση εγκρίσεων μετά την επαλήθευση της ταυτότητάς σας;</string>
+    <string name="private_commits">Τα commits δεν αλλάζουν. Αν αυτό το κείμενο υπάρχει σε κάποιο, αλλάξτε τον κωδικό ή το κλειδί.</string>
     <string name="private_context">Συμφραζόμενα</string>
     <string name="private_copies">Παλαιότερα αντίγραφα και εξαγωγές ενδέχεται να περιέχουν ακόμα αυτή την τιμή.</string>
     <string name="private_counts">%1$d αντιστοιχίες · %2$d εκτελέσεις · %3$d εξαγωγές</string>

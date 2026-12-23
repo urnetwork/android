@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">خاموش کردن رمزنگاری پساکوانتومی</string>
     <string name="private_add_key">افزودن کلید تأیید</string>
     <string name="private_add_key_confirm">برای تأیید درخواست‌ها با احراز هویت شما، کلیدی به این دستگاه اضافه شود؟</string>
+    <string name="private_commits">کامیت‌ها تغییر نمی‌کنند. اگر این متن در یکی از آن‌هاست، گذرواژه یا کلید را عوض کنید.</string>
     <string name="private_context">زمینه</string>
     <string name="private_copies">نسخه‌ها و خروجی‌های قبلی ممکن است هنوز این مقدار را داشته باشند.</string>
     <string name="private_counts">%1$d مورد · %2$d اجرا · %3$d خروجی</string>

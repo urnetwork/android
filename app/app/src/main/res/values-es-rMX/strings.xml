@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Desactivar el cifrado poscuántico</string>
     <string name="private_add_key">Agregar una clave de aprobación</string>
     <string name="private_add_key_confirm">¿Agregar una clave en este dispositivo para confirmar aprobaciones al verificar tu identidad?</string>
+    <string name="private_commits">Los commits no cambian. Si este texto está en alguno, cambia la contraseña o la clave.</string>
     <string name="private_context">Contexto</string>
     <string name="private_copies">Es posible que las copias y exportaciones anteriores aún contengan este valor.</string>
     <string name="private_counts">%1$d coincidencias · %2$d ejecuciones · %3$d exportaciones</string>

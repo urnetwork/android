@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">关闭后量子加密</string>
     <string name="private_add_key">添加审批密钥</string>
     <string name="private_add_key_confirm">要在此设备上添加密钥，以便通过身份验证确认审批吗？</string>
+    <string name="private_commits">Git 提交不会更改。如果其中包含此文本，请更改密码或密钥。</string>
     <string name="private_context">上下文</string>
     <string name="private_copies">之前的副本和导出内容可能仍包含此值。</string>
     <string name="private_counts">匹配 %1$d 处 · 运行 %2$d 次 · 导出 %3$d 次</string>

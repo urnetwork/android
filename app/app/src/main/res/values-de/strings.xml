@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Post-Quanten-Verschlüsselung ausschalten</string>
     <string name="private_add_key">Schlüssel für Freigaben hinzufügen</string>
     <string name="private_add_key_confirm">Einen Schlüssel auf diesem Gerät hinzufügen, um Freigaben nach Prüfung deiner Identität zu bestätigen?</string>
+    <string name="private_commits">Commits werden nicht geändert. Steht dieser Text in einem, ändere das Passwort oder den Schlüssel.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Frühere Kopien und Exporte können diesen Wert noch enthalten.</string>
     <string name="private_counts">%1$d Treffer · %2$d Läufe · %3$d Exporte</string>

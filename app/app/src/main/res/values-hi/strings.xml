@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">पोस्ट-क्वांटम एन्क्रिप्शन बंद करें</string>
     <string name="private_add_key">स्वीकृति कुंजी जोड़ें</string>
     <string name="private_add_key_confirm">अपनी पहचान की पुष्टि करके अनुरोध स्वीकार करने के लिए इस डिवाइस पर कुंजी जोड़ें?</string>
+    <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>
     <string name="private_context">संदर्भ</string>
     <string name="private_copies">पुरानी कॉपियों और एक्सपोर्ट में यह मान अब भी हो सकता है।</string>
     <string name="private_counts">%1$d मिलान · %2$d रन · %3$d एक्सपोर्ट</string>

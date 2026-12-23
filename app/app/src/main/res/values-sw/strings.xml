@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Zima usimbaji fiche wa baada ya kwantamu</string>
     <string name="private_add_key">Ongeza ufunguo wa kuidhinisha</string>
     <string name="private_add_key_confirm">Je, ungependa kuongeza ufunguo kwenye kifaa hiki ili kuthibitisha idhini kwa kuhakiki utambulisho wako?</string>
+    <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>
     <string name="private_context">Muktadha</string>
     <string name="private_copies">Nakala na data zilizohamishwa awali zinaweza bado kuwa na thamani hii.</string>
     <string name="private_counts">Sehemu %1$d · utekelezaji %2$d · uhamishaji %3$d</string>

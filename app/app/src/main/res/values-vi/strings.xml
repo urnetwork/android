@@ -2978,6 +2978,7 @@
     <string name="post_quantum_no_exits_turn_off">Tắt mã hóa hậu lượng tử</string>
     <string name="private_add_key">Thêm khóa phê duyệt</string>
     <string name="private_add_key_confirm">Thêm khóa trên thiết bị này để xác nhận phê duyệt bằng cách xác minh danh tính của bạn?</string>
+    <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>
     <string name="private_context">Ngữ cảnh</string>
     <string name="private_copies">Các bản sao và tệp xuất trước đây có thể vẫn chứa giá trị này.</string>
     <string name="private_counts">%1$d kết quả · %2$d lượt chạy · %3$d lần xuất</string>
