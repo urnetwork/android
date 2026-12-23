@@ -1,12 +1,15 @@
 package com.bringyour.network.ui.settings.privacy
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -19,6 +22,7 @@ import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirmContent
+import com.bringyour.network.ui.kit.KitCount
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
@@ -26,12 +30,18 @@ import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSection
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitTier
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
 
 /** What the page asks for. An act is of the reading it was made for, and of none after it. */
 internal interface PrivacyActions {
@@ -39,6 +49,9 @@ internal interface PrivacyActions {
     fun decide(entry: PrivacyEntry, keep: Boolean, all: Boolean) = Unit
     fun erase(secret: SavedSecret) = Unit
     fun addKey() = Unit
+
+    /** Shows the rows with [text] of one section. Saying the same again does nothing. */
+    fun narrow(text: String, sectionId: String) = Unit
 }
 
 /** T40 and T41: the secrets found in runs, the ones that were saved, and this device's approval key. */
@@ -65,6 +78,10 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             override fun addKey() {
                 if (reading != null) model.register(reading)
             }
+
+            override fun narrow(text: String, sectionId: String) {
+                if (reading != null) model.narrow(reading, text, sectionId)
+            }
         }
     }
     PrivacyFrame(reading?.page, reading?.canRegister == true, reading, actions, onBack)
@@ -74,6 +91,19 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
 @Composable
 internal fun PrivacyFrame(ui: PrivacyUi?, canAddKey: Boolean, token: Any?, actions: PrivacyActions, onBack: () -> Unit) {
     var openKey by rememberSaveable { mutableStateOf("") }
+    // the long list that is open, an Sdk.SidecarPrivacySection*, "" for none
+    var chosenList by rememberSaveable { mutableStateOf("") }
+    val openList = if (ui?.split == true) chosenList else ""
+    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var sectionId by rememberSaveable { mutableStateOf("") }
+    // a new reading starts whole, so what is looked for is said again
+    LaunchedEffect(token, query.text, sectionId) { actions.narrow(query.text, sectionId) }
+    fun show(list: String) {
+        chosenList = list
+        query = TextFieldValue()
+        sectionId = ""
+    }
+    BackHandler(enabled = openList.isNotEmpty()) { show("") }
     val entry = ui?.entries?.firstOrNull { it.key == openKey }
     val secret = ui?.saved?.firstOrNull { it.key == openKey }
     KitPanes(
@@ -83,7 +113,16 @@ internal fun PrivacyFrame(ui: PrivacyUi?, canAddKey: Boolean, token: Any?, actio
             else -> null
         },
         onCloseDetail = { openKey = "" },
-        list = { PrivacyList(ui, canAddKey, token, openKey, actions, onBack) { openKey = it } },
+        list = {
+            if (ui == null || openList.isEmpty()) {
+                PrivacyList(ui, canAddKey, token, openKey, actions, onBack, ::show) { openKey = it }
+            } else {
+                PrivacyLongList(
+                    ui, openList, query, { query = it }, sectionId, { sectionId = it },
+                    openKey, onBack = { show("") }, onOpen = { openKey = it },
+                )
+            }
+        },
     )
 }
 
@@ -95,6 +134,7 @@ private fun PrivacyList(
     openKey: String,
     actions: PrivacyActions,
     onBack: () -> Unit,
+    onOpenList: (String) -> Unit,
     onOpen: (String) -> Unit,
 ) {
     var addingKey by remember(token) { mutableStateOf(false) }
@@ -105,11 +145,23 @@ private fun PrivacyList(
     val saved = stringResource(R.string.private_saved)
     val noEntries = stringResource(R.string.private_none)
     val noSaved = stringResource(R.string.private_saved_none)
+    val questions = ui?.questionCount?.takeIf { 0 < it }?.let { stringResource(R.string.private_questions, it) }
     KitScreen(title = stringResource(R.string.private_title), onBack = onBack) {
         KitColumn {
             when {
                 ui == null -> block("unavailable") { KitMessage(unavailable, action = KitAction(retry, onClick = actions::retry)) }
                 ui.busy -> block("reading") { KitSkeleton(4) }
+                ui.split -> {
+                    notices.forEach { note(it) }
+                    group("lists") {
+                        ListRow(redacted, if (ui.listUnavailable) unavailable else questions, ui.entryCount, !ui.listUnavailable) {
+                            onOpenList(Sdk.SidecarPrivacySectionDecided)
+                        }
+                        ListRow(saved, if (ui.savedUnavailable) unavailable else null, ui.savedCount, !ui.savedUnavailable) {
+                            onOpenList(Sdk.SidecarPrivacySectionSaved)
+                        }
+                    }
+                }
                 else -> {
                     notices.forEach { note(it) }
                     title(redacted, key = "entries-title")
@@ -123,20 +175,14 @@ private fun PrivacyList(
                         block("saved") { KitMessage(if (ui.savedUnavailable) unavailable else noSaved, inCard = true) }
                     } else {
                         rows(ui.saved, key = { "saved:" + it.key }) { secret ->
-                            KitRow(
-                                title = secret.label,
-                                supporting = pageAddress(secret.destination),
-                                end = KitEnd.Go(),
-                                selected = secret.key == openKey,
-                                onClick = { onOpen(secret.key) },
-                            )
+                            SavedRow(secret, pageAddress(secret.destination), secret.key == openKey) { onOpen(secret.key) }
                         }
                     }
-                    if (canAddKey) {
-                        group("key") {
-                            KitRow(title = stringResource(R.string.private_add_key), end = KitEnd.Go(), onClick = { addingKey = true })
-                        }
-                    }
+                }
+            }
+            if (canAddKey && ui?.busy == false) {
+                group("key") {
+                    KitRow(title = stringResource(R.string.private_add_key), end = KitEnd.Go(), onClick = { addingKey = true })
                 }
             }
         }
@@ -154,15 +200,95 @@ private fun PrivacyList(
     }
 }
 
+/**
+ * One of the two lists on a page of its own (T40, T41): in groups past twelve
+ * rows, with a search and, over what was redacted, a filter past a hundred.
+ */
+@Composable
+private fun PrivacyLongList(
+    ui: PrivacyUi,
+    list: String,
+    query: TextFieldValue,
+    onQuery: (TextFieldValue) -> Unit,
+    sectionId: String,
+    onSection: (String) -> Unit,
+    openKey: String,
+    onBack: () -> Unit,
+    onOpen: (String) -> Unit,
+) {
+    val isSaved = list == Sdk.SidecarPrivacySectionSaved
+    val redacted = stringResource(R.string.private_redacted)
+    val saved = stringResource(R.string.private_saved)
+    val needsYou = stringResource(R.string.programs_group_needs_you)
+    val kept = stringResource(R.string.private_kept)
+    val search = stringResource(R.string.burner_search_title)
+    val total = if (isSaved) ui.savedCount else ui.entryCount
+    val shownCount = if (isSaved) ui.saved.size else ui.entries.size
+    val none = stringResource(
+        when {
+            0 < total -> R.string.private_no_matches
+            isSaved -> R.string.private_saved_none
+            else -> R.string.private_none
+        },
+    )
+    val states = listOf(
+        KitCount(Sdk.SidecarPrivacySectionQuestions, needsYou, ui.questionCount, KitTone.Caution),
+        KitCount(Sdk.SidecarPrivacySectionDecided, redacted, ui.decidedCount, KitTone.Good),
+        KitCount(Sdk.SidecarPrivacySectionKept, kept, ui.keptCount),
+    )
+    val entries = states.map { state ->
+        KitSection(state.key, state.label, ui.entries.filter { it.sectionId == state.key }, urgent = state.key == Sdk.SidecarPrivacySectionQuestions)
+    }
+    val secrets = ui.saved.groupBy { it.destination }.map { (destination, held) -> KitSection("to:$destination", pageAddress(destination), held) }
+    val folds = rememberKitFolds(total)
+    KitScreen(title = if (isSaved) saved else redacted, onBack = onBack) {
+        KitColumn {
+            if (folds.tier == KitTier.Large) {
+                block("search") { KitSearch(query, onQuery, search) }
+                if (!isSaved) {
+                    counts(states.filter { 0 < it.count }, setOf(sectionId)) { onSection(if (it == sectionId) "" else it) }
+                }
+            }
+            when {
+                shownCount == 0 -> block("none") { KitMessage(none, inCard = true) }
+                isSaved -> sections(secrets, folds, key = { "saved:" + it.key }, selected = { it.key == openKey }) { secret ->
+                    SavedRow(secret, null, secret.key == openKey) { onOpen(secret.key) }
+                }
+                else -> sections(entries, folds, key = { "entry:" + it.key }, selected = { it.key == openKey }) { entry ->
+                    EntryRow(entry, entry.key == openKey) { onOpen(entry.key) }
+                }
+            }
+        }
+    }
+}
+
+/** One of the two lists, with how many it holds. */
+@Composable
+private fun ListRow(name: String, supporting: String?, count: Int, opens: Boolean, onOpen: () -> Unit) {
+    val held = remember(count) { if (count == 0) null else NumberFormat.getIntegerInstance().format(count) }
+    KitRow(title = name, supporting = supporting, end = if (opens) KitEnd.Go(held) else KitEnd.None, onClick = if (opens) onOpen else null)
+}
+
+@Composable
+private fun SavedRow(secret: SavedSecret, supporting: String?, selected: Boolean, onOpen: () -> Unit) {
+    KitRow(title = secret.label, supporting = supporting, end = KitEnd.Go(), selected = selected, onClick = onOpen)
+}
+
 /** What is still to be done, in full: an earlier copy is never said to be gone. */
 @Composable
 private fun privacyNotices(ui: PrivacyUi?): List<String> = buildList {
     if (ui == null) return@buildList
+    privacyNote(ui.noteId)?.let { add(it) }
     if (ui.deviceOnly) add(stringResource(R.string.private_local))
     if (ui.rewritePending) add(stringResource(R.string.private_copies))
     if (ui.rescanPending) add(stringResource(R.string.private_rescan))
     if (ui.teamDeliveryPending) add(stringResource(R.string.private_team_pending))
 }
+
+/** What a redaction leaves as it is, by its id (T39). */
+@Composable
+internal fun privacyNote(noteId: String): String? =
+    if (noteId == Sdk.SidecarPrivacyNoteCommits) stringResource(R.string.private_commits) else null
 
 @Composable
 private fun entryName(entry: PrivacyEntry): String = entry.kind.ifEmpty { stringResource(R.string.private_secret) }
@@ -189,6 +315,7 @@ private fun EntryPane(entry: PrivacyEntry, actions: PrivacyActions, onClose: () 
     val copies = stringResource(R.string.private_recipients)
     val rotate = stringResource(R.string.private_sent)
     val recommended = stringResource(R.string.private_recommended)
+    val leaves = privacyNote(entry.noteId)
     val keep = KitAction(stringResource(R.string.private_keep), enabled = entry.canKeep) { actions.decide(entry, keep = true, all = false) }
     val redact = KitAction(stringResource(R.string.private_redact), enabled = entry.canRedact) { actions.decide(entry, keep = false, all = false) }
     val all = KitAction(stringResource(R.string.private_redact_all)) { actions.decide(entry, keep = false, all = true) }
@@ -196,21 +323,20 @@ private fun EntryPane(entry: PrivacyEntry, actions: PrivacyActions, onClose: () 
         title = entryName(entry),
         onBack = onClose,
         overflow = if (entry.canRedactAll) listOf(all) else emptyList(),
-        foot = if (!entry.asks) null else {
-            {
-                when {
-                    !entry.canKeep -> KitButton(redact, KitWeight.Primary, fill = true)
-                    !entry.canRedact -> KitButton(keep, KitWeight.Secondary, fill = true)
-                    else -> KitButtonPair(
-                        secondary = { KitButton(keep, KitWeight.Secondary, fill = true) },
-                        primary = { KitButton(redact, KitWeight.Primary, fill = true) },
-                    )
-                }
-            }
+        foot = when {
+            entry.asks -> ({
+                KitButtonPair(
+                    secondary = { KitButton(keep, KitWeight.Secondary, fill = true) },
+                    primary = { KitButton(redact, KitWeight.Primary, fill = true) },
+                )
+            })
+            entry.kept -> ({ KitButton(redact, KitWeight.Secondary, fill = true) })
+            else -> null
         },
     ) {
         KitColumn {
             if (entry.recommended) note(recommended + ": " + redact.label, key = "recommended")
+            if (leaves != null) note(leaves, key = "leaves")
             group("facts") { KitFacts(facts) }
             if (entry.copies.isNotEmpty()) {
                 title(copies, key = "copies-title")

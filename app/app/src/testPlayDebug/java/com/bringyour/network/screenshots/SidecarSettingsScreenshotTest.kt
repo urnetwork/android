@@ -2,8 +2,12 @@ package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -155,11 +159,24 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun privacyWide() = draw("settings-privacy-expanded") { Privacy(privacy) }
 
+    /** T40 and T41 past twelve rows: a page for each list. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun longPrivacy() = draw("settings-privacy-long-compact") { Privacy(longPrivacy) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun redactedList() {
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { Privacy(longPrivacy) } }
+        compose.onNodeWithText("Redacted").performClick()
+        compose.captureWindow("settings-privacy-redacted-compact")
+    }
+
     /** The sidecar's part of Settings, without the app's own rows around it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun settingsRows() = draw("settings-compact") {
-        Column(Modifier.padding(16.dp)) { SidecarSettings(SidecarSettingsLinks(settingRows) {}) }
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) { SidecarSettings(SidecarSettingsLinks(settingRows) {}) }
     }
 
     @Test
@@ -195,15 +212,35 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun <R : KitRowValue> window(rows: List<R>) = KitWindow(rows, KitNewest.First)
 
     private val privacy = PrivacyUi(
-        rewritePending = true,
+        rewritePending = true, noteId = Sdk.SidecarPrivacyNoteCommits,
         entries = listOf(
-            PrivacyEntry("1", 0, kind = "Example API key", tail = "4f2a", place = "notes.txt", firstSeenMillis = AT,
-                canKeep = true, canRedact = true, canRedactAll = true, recommended = true,
+            PrivacyEntry("1", 0, Sdk.SidecarPrivacySectionQuestions, kind = "Example API key", tail = "4f2a", place = "notes.txt", firstSeenMillis = AT,
+                canKeep = true, canRedact = true, canRedactAll = true, recommended = true, noteId = Sdk.SidecarPrivacyNoteCommits,
                 copies = listOf(PriorCopy(listOf("Example model service"), AT, rotate = true))),
-            PrivacyEntry("2", 1, tail = "91cc", place = "terminal", firstSeenMillis = AT, decidedBy = "Sam", decidedMillis = AT, kept = true),
+            PrivacyEntry("2", 1, Sdk.SidecarPrivacySectionKept, tail = "91cc", place = "terminal", firstSeenMillis = AT, decidedBy = "Sam",
+                decidedMillis = AT, kept = true, canRedact = true),
         ),
         saved = listOf(SavedSecret("3", 0, "Home router", "router.example", AT, lastUsedMillis = AT, canErase = true)),
     )
+
+    private val longPrivacy = List(104) { index ->
+        PrivacyEntry(
+            "long-$index", index.toLong(),
+            sectionId = when {
+                index < 2 -> Sdk.SidecarPrivacySectionQuestions
+                index % 4 == 0 -> Sdk.SidecarPrivacySectionKept
+                else -> Sdk.SidecarPrivacySectionDecided
+            },
+            kind = "Example API key", tail = "%04x".format(index * 4099), place = "notes.txt", firstSeenMillis = AT,
+            canKeep = index < 2, canRedact = index < 2 || index % 4 == 0, kept = 2 <= index && index % 4 == 0,
+        )
+    }.let { entries ->
+        privacy.copy(
+            split = true, entries = entries, savedCount = 1,
+            questionCount = 2, decidedCount = entries.count { it.sectionId == Sdk.SidecarPrivacySectionDecided },
+            keptCount = entries.count { it.sectionId == Sdk.SidecarPrivacySectionKept },
+        )
+    }
 
     // every row, as the sdk's settingsRows gives them. The picture has no Model providers: that row waits for the app's own list of them
     private val settingRows = listOf(

@@ -167,6 +167,12 @@ class PrivateScreens @Inject constructor(
         }
     }
 
+    /** Shows the rows with [text] in a section, all with none. The controller answers with a reading of the same version. */
+    internal fun narrow(displayed: PrivateReading, text: String, sectionId: String) = act(displayed) {
+        it.privacy?.setSection(sectionId)
+        it.privacy?.setSearch(text)
+    }
+
     /** The explicit confirmation belongs to the exact settings reading that displayed it. */
     internal fun register(displayed: PrivateReading) = act(displayed) {
         if (it.register?.invoke() != true) {

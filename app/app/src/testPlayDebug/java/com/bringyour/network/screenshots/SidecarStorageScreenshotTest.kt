@@ -241,10 +241,12 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     private val content = PageRead(KitShown(KitBody.Content), AT)
 
+    private val caps = listOf(0, 1, 2, 5, 10, 20, 50, 100).map { it * 1_000_000_000L }
+
     private val storage = StorageUi(
         read = content,
         where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
-        part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB),
+        part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB, caps),
         sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
         canChooseIndexer = true, canExport = true,
     )
@@ -253,7 +255,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     private val island = StorageUi(
         read = content,
         where = StoragePlace(Sdk.SidecarStorageWhereIsland),
-        part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB),
+        part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB, caps),
         canPair = true, pairedCount = 2, canChooseIndexer = true, canExport = true,
     )
 
