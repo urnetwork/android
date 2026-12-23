@@ -3526,8 +3526,6 @@
     <string name="show_icon_when_connected">UR-Symbol bei Verbindung anzeigen</string>
     <string name="show_kill_switch_exception">Ausnahme vom Kill switch anzeigen</string>
     <string name="show_on_points_leaderboard">Meinen Netzwerknamen anzeigen</string>
-    <string name="sidecar_sign_in_again_body">Damit wirst du auf diesem Gerät abgemeldet und die VPN-Verbindung wird beendet. Danach kannst du dich erneut anmelden.</string>
-    <string name="sidecar_sign_in_again_title">Erneut anmelden?</string>
     <string name="sidecar_state_enroll_refused">Konnte auf diesem Gerät nicht eingerichtet werden</string>
     <string name="sidecar_state_keystore_failed">Die Schlüssel dieses Geräts für dieses Netzwerk lassen sich nicht öffnen</string>
     <string name="sidecar_state_keystore_lost">Dieses Gerät hat seine Schlüssel für dieses Netzwerk verloren</string>

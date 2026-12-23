@@ -3526,8 +3526,6 @@
     <string name="show_icon_when_connected">Mostrar o ícone UR quando conectado</string>
     <string name="show_kill_switch_exception">Mostrar exceção do Kill switch</string>
     <string name="show_on_points_leaderboard">Mostrar o nome da minha rede</string>
-    <string name="sidecar_sign_in_again_body">Isto termina a sua sessão neste dispositivo e a ligação VPN. Depois pode iniciar sessão novamente.</string>
-    <string name="sidecar_sign_in_again_title">Iniciar sessão novamente?</string>
     <string name="sidecar_state_enroll_refused">Não foi possível configurar isto neste dispositivo</string>
     <string name="sidecar_state_keystore_failed">Não é possível abrir as chaves deste dispositivo para esta rede</string>
     <string name="sidecar_state_keystore_lost">Este dispositivo perdeu as suas chaves desta rede</string>

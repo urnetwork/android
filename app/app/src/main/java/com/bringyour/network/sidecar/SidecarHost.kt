@@ -53,9 +53,8 @@ sealed interface SidecarHostState {
 
     // the core's unenrolled, with its reason as the core names it: expired,
     // refused, parent_lost, session_ended or keystore_lost, or none before the
-    // first enrollment. [signIn] says that a new sign-in mends it and that the
-    // person has one, so a page offers it
-    data class Unenrolled(val reason: String, val signIn: Boolean = false) : SidecarHostState
+    // first enrollment
+    data class Unenrolled(val reason: String) : SidecarHostState
 
     // the core's offline, with its reason (subprotocol_store_failed, or none)
     data class Offline(val reason: String) : SidecarHostState
@@ -67,13 +66,12 @@ sealed interface SidecarHostState {
 
     // the host cannot run the sidecar for this network: a refusal's code, such
     // as an enrollment refused not_preview (AN-2), or a state it cannot read;
-    // with the sdk's own message for a person where it wrote one, what tries
-    // again where that can mend it, and [signIn] as for Unenrolled
+    // with the sdk's own message for a person where it wrote one, and what
+    // tries again where that can mend it
     data class Unavailable(
         val code: String,
         val message: String = "",
         val retry: (() -> Unit)? = null,
-        val signIn: Boolean = false,
     ) : SidecarHostState
 
     companion object {
@@ -127,18 +125,17 @@ internal fun sidecarHostStateOf(
     message: String,
     retry: (() -> Unit)? = null,
     forgets: Boolean = false,
-    signIn: Boolean = false,
 ): SidecarHostState = when (stateId) {
     "off" -> SidecarHostState.Off
     "not_signed_in" -> SidecarHostState.NotSignedIn
     "paused" -> SidecarHostState.Paused
     "starting" -> if (forgets) SidecarHostState.StartingForAnother else SidecarHostState.Starting
     SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
-    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
+    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
     SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked
-    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry, signIn)
+    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry)
     else -> SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
 }
 

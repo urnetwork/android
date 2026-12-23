@@ -3526,8 +3526,6 @@
     <string name="show_icon_when_connected">接続時にURアイコンを表示</string>
     <string name="show_kill_switch_exception">キルスイッチの例外を表示</string>
     <string name="show_on_points_leaderboard">ネットワーク名を表示</string>
-    <string name="sidecar_sign_in_again_body">このデバイスからサインアウトし、VPN接続が終了します。その後、もう一度サインインできます。</string>
-    <string name="sidecar_sign_in_again_title">もう一度サインインしますか？</string>
     <string name="sidecar_state_enroll_refused">このデバイスでは設定できませんでした</string>
     <string name="sidecar_state_keystore_failed">このネットワーク用のこのデバイスの鍵を開けません</string>
     <string name="sidecar_state_keystore_lost">このデバイスはこのネットワークの鍵を失いました</string>

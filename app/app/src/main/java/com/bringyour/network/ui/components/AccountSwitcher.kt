@@ -96,7 +96,17 @@ fun AccountSwitcher(
 
     var isOverlayVisible by rememberSaveable { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester()}
-    val signOut = rememberSignOut()
+    // the sign out waiting on the payout key's warning (the mocks' 3f)
+    var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
+
+    val signOut: () -> Unit = {
+        application?.logout()
+
+        val intent = Intent(context, LoginActivity::class.java)
+        context.startActivity(intent)
+
+        (context as? Activity)?.finish()
+    }
 
     Box(
         modifier = Modifier.size(if (isPro) 40.dp else 32.dp),
@@ -171,33 +181,17 @@ fun AccountSwitcher(
                     focusRequester = focusRequester,
                     onSignOut = {
                         isOverlayVisible = false
-                        signOut()
+                        // warned first while the network's payout key isn't saved
+                        val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
+                        if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
+                            keySignOutPending = owner
+                        } else {
+                            signOut()
+                        }
                     }
                 )
             }
         }
-    }
-
-}
-
-/**
- * Signs the person out and shows the sign-in screen, warned first while the
- * network's payout key isn't saved (the mocks' 3f).
- */
-@Composable
-internal fun rememberSignOut(): () -> Unit {
-    val context = LocalContext.current
-    val application = context.applicationContext as? MainApplication
-    // the sign out waiting on the payout key's warning
-    var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
-
-    val signOut: () -> Unit = {
-        application?.logout()
-
-        val intent = Intent(context, LoginActivity::class.java)
-        context.startActivity(intent)
-
-        (context as? Activity)?.finish()
     }
 
     keySignOutPending?.let { owner ->
@@ -212,14 +206,6 @@ internal fun rememberSignOut(): () -> Unit {
             },
             onDismiss = { keySignOutPending = null },
         )
-    }
-    return {
-        val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
-        if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
-            keySignOutPending = owner
-        } else {
-            signOut()
-        }
     }
 }
 
