@@ -26,6 +26,7 @@ import com.bringyour.network.ui.settings.privacy.PrivateField
 import com.bringyour.network.ui.settings.privacy.PrivateInputForm
 import com.bringyour.network.ui.settings.privacy.PrivatePrompt
 import com.bringyour.network.ui.settings.privacy.RunPrivacyCard
+import com.bringyour.network.ui.shell.TopLevelTabs
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -77,8 +78,23 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
         toggles[1].assertIsOn()
     }
 
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun theRunsQuestionInAWideWindow() {
+        compose.setContent { OnPage { RunPrivacyCard(ui, "run", "fix-login", { _, _, _ -> }, openPrivacy = {}) } }
+        compose.onNodeWithText("2 new secrets in run fix-login: redact them from history?").performClick()
+        compose.captureWindow("bot-run-privacy-expanded")
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aPrivateInputInAWideWindow() {
+        compose.setContent { OnPage { PrivateInputForm(prompt, onSubmit = {}, onCancel = {}) } }
+        compose.captureWindow("private-input-expanded")
+    }
+
     @Composable
-    private fun OnPage(content: @Composable ColumnScope.() -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+    private fun OnPage(content: @Composable ColumnScope.() -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
         KitScreen(title = "Bot", onBack = null) { Column(Modifier.padding(horizontal = KitSpace.l), content = content) }
     }
 

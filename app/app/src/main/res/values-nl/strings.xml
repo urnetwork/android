@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Actieve agents: %1$d</string>
     <string name="bot_run_agents_waiting">Actieve agents: %1$d. Eén wacht op jou.</string>
     <string name="bot_run_answer_failed">Je antwoord is niet verwerkt</string>
+    <string name="bot_run_answer_on_more">Antwoord op %1$s, %2$s of een ander apparaat van je</string>
+    <string name="bot_run_answer_on_one">Antwoord op %1$s</string>
+    <string name="bot_run_answer_on_three">Antwoord op %1$s, %2$s of %3$s</string>
+    <string name="bot_run_answer_on_two">Antwoord op %1$s of %2$s</string>
     <string name="bot_run_approval_changed">Wat dit doet is veranderd, dus het wordt opnieuw gevraagd.</string>
     <string name="bot_run_approval_closed">Wacht niet meer</string>
     <string name="bot_run_approval_cut">Dit is niet het hele verzoek.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Het model is niet gewijzigd</string>
     <string name="bot_run_models_empty">Er kan nu geen model worden gekozen</string>
     <string name="bot_run_models_title">Model</string>
+    <string name="bot_run_needs_approval">Wacht op je goedkeuring.</string>
+    <string name="bot_run_needs_confirmation">Wacht op je bevestiging.</string>
+    <string name="bot_run_needs_connection">Wacht tot je een dienst koppelt.</string>
+    <string name="bot_run_needs_disclosure">Wacht tot je een kennisgeving hebt gelezen.</string>
+    <string name="bot_run_needs_file">Wacht tot je klaar bent met het bewerken van %1$s.</string>
+    <string name="bot_run_needs_private_input">Wacht tot je iets vertrouwelijks invoert.</string>
+    <string name="bot_run_needs_private_input_not_here">De agent had iets vertrouwelijks van je nodig, en het apparaat waarop hij draait kan daar niet veilig om vragen.</string>
+    <string name="bot_run_needs_private_input_on">Wacht tot je op %1$s iets vertrouwelijks invoert.</string>
     <string name="bot_run_new_session">Nieuwe sessie</string>
     <string name="bot_run_newest">Naar het nieuwste</string>
     <string name="bot_run_next_model">De volgende sessie start met %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Dit adres bevat letters die op andere kunnen lijken. Controleer het letter voor letter.</string>
     <string name="private_address_lookalike">Dit adres lijkt op een bekende naam, maar is anders gespeld.</string>
     <string name="private_address_number">Dit adres is een nummer, geen naam. Zorg dat je weet waar het heen gaat.</string>
+    <string name="private_address_unreadable">Dit adres kan niet worden gelezen. Zorg dat je weet waar het naartoe gaat.</string>
     <string name="private_call_length">Tekens: %1$d</string>
     <string name="private_cannot_answer">Dit apparaat kan niet controleren of jij het bent en kan dus niet antwoorden.</string>
     <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>

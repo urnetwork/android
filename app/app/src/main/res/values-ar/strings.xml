@@ -491,7 +491,7 @@
     <string name="bot_agents_unverified">غير موثَّق</string>
     <string name="bot_agents_you">أنت</string>
     <string name="bot_deadline_cpu">المعالج %1$d%% على %2$d أجهزة</string>
-    <string name="bot_deadline_cut">تأجيل %1$s إلى لاحقًا</string>
+    <string name="bot_deadline_cut">تم تأجيل %1$s إلى وقت لاحق</string>
     <string name="bot_deadline_datetime">التاريخ والوقت (%1$s)</string>
     <string name="bot_deadline_default">الموعد الافتراضي</string>
     <string name="bot_deadline_delivered">سُلّم في %1$s</string>
@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">الوكلاء النشطون: %1$d</string>
     <string name="bot_run_agents_waiting">الوكلاء النشطون: %1$d. أحدهم ينتظرك.</string>
     <string name="bot_run_answer_failed">لم تُعتمد إجابتك</string>
+    <string name="bot_run_answer_on_more">أجب على %1$s أو %2$s أو جهاز آخر من أجهزتك</string>
+    <string name="bot_run_answer_on_one">أجب على %1$s</string>
+    <string name="bot_run_answer_on_three">أجب على %1$s أو %2$s أو %3$s</string>
+    <string name="bot_run_answer_on_two">أجب على %1$s أو %2$s</string>
     <string name="bot_run_approval_changed">تغيّر ما سيفعله هذا، لذلك يُطلب الإذن مرة أخرى.</string>
     <string name="bot_run_approval_closed">لم يعد في الانتظار</string>
     <string name="bot_run_approval_cut">هذا ليس الطلب كاملًا.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">لم يتغيّر النموذج</string>
     <string name="bot_run_models_empty">لا يمكن اختيار أي نموذج الآن</string>
     <string name="bot_run_models_title">النموذج</string>
+    <string name="bot_run_needs_approval">في انتظار موافقتك.</string>
+    <string name="bot_run_needs_confirmation">في انتظار تأكيدك.</string>
+    <string name="bot_run_needs_connection">في انتظار أن تربط خدمة.</string>
+    <string name="bot_run_needs_disclosure">في انتظار أن تقرأ إفصاحًا.</string>
+    <string name="bot_run_needs_file">في انتظار انتهائك من تعديل %1$s.</string>
+    <string name="bot_run_needs_private_input">في انتظار أن تُدخل شيئًا سريًا.</string>
+    <string name="bot_run_needs_private_input_not_here">احتاج الوكيل إلى شيء سري منك، والجهاز الذي يعمل عليه لا يستطيع طلبه بأمان.</string>
+    <string name="bot_run_needs_private_input_on">في انتظار أن تُدخل شيئًا سريًا على %1$s.</string>
     <string name="bot_run_new_session">جلسة جديدة</string>
     <string name="bot_run_newest">الانتقال إلى الأحدث</string>
     <string name="bot_run_next_model">ستبدأ الجلسة التالية على %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">يحتوي هذا العنوان على أحرف قد تشبه غيرها. تحقق منه حرفًا حرفًا.</string>
     <string name="private_address_lookalike">يشبه هذا العنوان اسمًا معروفًا، لكنه مكتوب بطريقة مختلفة.</string>
     <string name="private_address_number">هذا العنوان رقم وليس اسمًا. تأكد من أنك تعرف إلى أين يؤدي.</string>
+    <string name="private_address_unreadable">لا يمكن قراءة هذا العنوان. تأكد من أنك تعرف إلى أين يؤدي.</string>
     <string name="private_call_length">عدد الأحرف: %1$d</string>
     <string name="private_cannot_answer">لا يستطيع هذا الجهاز التحقق من أنك أنت، لذلك لا يمكنه الرد.</string>
     <string name="private_commits">لا تتغير الإيداعات. إذا كان هذا النص في أحدها، فغيّر كلمة المرور أو المفتاح.</string>

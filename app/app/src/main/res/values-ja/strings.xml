@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">稼働中のエージェント: %1$d</string>
     <string name="bot_run_agents_waiting">稼働中のエージェント: %1$d。1 つがあなたを待っています。</string>
     <string name="bot_run_answer_failed">回答は反映されませんでした</string>
+    <string name="bot_run_answer_on_more">%1$s、%2$s、またはお使いの別のデバイスで回答してください</string>
+    <string name="bot_run_answer_on_one">%1$s で回答してください</string>
+    <string name="bot_run_answer_on_three">%1$s、%2$s、または %3$s で回答してください</string>
+    <string name="bot_run_answer_on_two">%1$s または %2$s で回答してください</string>
     <string name="bot_run_approval_changed">実行される内容が変わったため、もう一度確認しています。</string>
     <string name="bot_run_approval_closed">待機は終了しました</string>
     <string name="bot_run_approval_cut">これはリクエストの全文ではありません。</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">モデルは変更されませんでした</string>
     <string name="bot_run_models_empty">現在選択できるモデルはありません</string>
     <string name="bot_run_models_title">モデル</string>
+    <string name="bot_run_needs_approval">あなたの承認を待っています。</string>
+    <string name="bot_run_needs_confirmation">あなたの確認を待っています。</string>
+    <string name="bot_run_needs_connection">あなたがサービスを接続するのを待っています。</string>
+    <string name="bot_run_needs_disclosure">あなたが開示事項を読むのを待っています。</string>
+    <string name="bot_run_needs_file">%1$s の編集が終わるのを待っています。</string>
+    <string name="bot_run_needs_private_input">あなたが秘密の情報を入力するのを待っています。</string>
+    <string name="bot_run_needs_private_input_not_here">エージェントはあなたの秘密の情報を必要としましたが、実行中のデバイスでは安全に尋ねることができません。</string>
+    <string name="bot_run_needs_private_input_on">%1$s であなたが秘密の情報を入力するのを待っています。</string>
     <string name="bot_run_new_session">新しいセッション</string>
     <string name="bot_run_newest">最新に移動</string>
     <string name="bot_run_next_model">次のセッションは %1$s で開始します</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">このアドレスには、別の文字に見える文字が含まれています。1文字ずつ確認してください。</string>
     <string name="private_address_lookalike">このアドレスは有名な名前に似ていますが、つづりが違います。</string>
     <string name="private_address_number">このアドレスは名前ではなく数字です。送信先を確認してください。</string>
+    <string name="private_address_unreadable">このアドレスは読み取れません。送信先に心当たりがあることを確認してください。</string>
     <string name="private_call_length">文字数: %1$d</string>
     <string name="private_cannot_answer">このデバイスでは本人確認ができないため、回答できません。</string>
     <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>

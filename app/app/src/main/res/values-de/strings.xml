@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Aktive Agenten: %1$d</string>
     <string name="bot_run_agents_waiting">Aktive Agenten: %1$d. Einer wartet auf dich.</string>
     <string name="bot_run_answer_failed">Deine Antwort wurde nicht übernommen</string>
+    <string name="bot_run_answer_on_more">Auf %1$s, %2$s oder einem anderen deiner Geräte antworten</string>
+    <string name="bot_run_answer_on_one">Auf %1$s antworten</string>
+    <string name="bot_run_answer_on_three">Auf %1$s, %2$s oder %3$s antworten</string>
+    <string name="bot_run_answer_on_two">Auf %1$s oder %2$s antworten</string>
     <string name="bot_run_approval_changed">Was damit geschieht, hat sich geändert. Deshalb wird erneut gefragt.</string>
     <string name="bot_run_approval_closed">Wartet nicht mehr</string>
     <string name="bot_run_approval_cut">Das ist nicht die ganze Anfrage.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Das Modell wurde nicht geändert</string>
     <string name="bot_run_models_empty">Gerade kann kein Modell gewählt werden</string>
     <string name="bot_run_models_title">Modell</string>
+    <string name="bot_run_needs_approval">Wartet auf deine Genehmigung.</string>
+    <string name="bot_run_needs_confirmation">Wartet auf deine Bestätigung.</string>
+    <string name="bot_run_needs_connection">Wartet, bis du einen Dienst verbindest.</string>
+    <string name="bot_run_needs_disclosure">Wartet, bis du einen Hinweis gelesen hast.</string>
+    <string name="bot_run_needs_file">Wartet, bis du mit dem Bearbeiten von %1$s fertig bist.</string>
+    <string name="bot_run_needs_private_input">Wartet, bis du etwas Vertrauliches eingibst.</string>
+    <string name="bot_run_needs_private_input_not_here">Der Agent brauchte etwas Vertrauliches von dir, und das Gerät, auf dem er läuft, kann nicht sicher danach fragen.</string>
+    <string name="bot_run_needs_private_input_on">Wartet, bis du auf %1$s etwas Vertrauliches eingibst.</string>
     <string name="bot_run_new_session">Neue Sitzung</string>
     <string name="bot_run_newest">Zum Neuesten</string>
     <string name="bot_run_next_model">Die nächste Sitzung startet mit %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Diese Adresse enthält Buchstaben, die wie andere aussehen können. Prüfe sie Buchstabe für Buchstabe.</string>
     <string name="private_address_lookalike">Diese Adresse sieht aus wie ein bekannter Name, wird aber anders geschrieben.</string>
     <string name="private_address_number">Diese Adresse ist eine Zahl, kein Name. Vergewissere dich, dass du weißt, wohin sie führt.</string>
+    <string name="private_address_unreadable">Diese Adresse lässt sich nicht lesen. Stelle sicher, dass du weißt, wohin sie führt.</string>
     <string name="private_call_length">Zeichen: %1$d</string>
     <string name="private_cannot_answer">Dieses Gerät kann nicht prüfen, dass du es bist, und kann deshalb nicht antworten.</string>
     <string name="private_commits">Commits werden nicht geändert. Steht dieser Text in einem, ändere das Passwort oder den Schlüssel.</string>

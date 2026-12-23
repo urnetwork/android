@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -65,6 +66,14 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun aLongPrompt() = page("bot-attached-long-prompt-compact", sample.copy(run = long))
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aLongPromptBesideTheList() = page("bot-attached-long-prompt-expanded", sample.copy(run = long))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun aRunThatEnded() = page("bot-attached-ended-compact", sample.copy(run = finished))
 
     @Test
@@ -73,10 +82,11 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun whichSession() = sheet(
-        "bot-attached-choose-compact",
-        BotAttachedSend(4, "choose", task = "Fix the login form", model = "Claude Opus 5", sessions = sessions, sessionCount = 2, disclosureShown = content),
-    )
+    fun whichSession() = sheet("bot-attached-choose-compact", choice)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun whichSessionInAWideWindow() = sheet("bot-attached-choose-expanded", choice)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -100,7 +110,7 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Window(content: @Composable () -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, screen = content)
+    private fun Window(content: @Composable () -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open, screen = content)
 
     @Composable
     private fun Cards(ui: BotAttachedUi, actions: BotAttachedActions) = KitScreen(title = "Bot", onBack = null) {
@@ -139,6 +149,24 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
         canStop = true, canSteer = true,
     )
 
+    // a prompt is shown whole, whatever its length
+    private val long = asking.copy(
+        prompt = asking.prompt?.copy(
+            text = """
+                ssh deploy@build.example.com 'set -e
+                  cd /srv/web/releases
+                  curl -fsSL https://packages.example.com/web/3.1.0/web-3.1.0-linux-amd64.tar.gz -o web.tar.gz
+                  sha256sum -c web-3.1.0.sha256
+                  tar -xzf web.tar.gz -C 3.1.0
+                  ln -sfn /srv/web/releases/3.1.0 /srv/web/current
+                  systemctl --user restart web.service
+                  rm -rf /srv/web/releases/2.9.4 /srv/web/releases/3.0.0'
+
+                in ~/work/web
+            """.trimIndent(),
+        ),
+    )
+
     private val working = BotAttachedRun(
         "r2", device = "Laptop", session = "api", project = "acme/api", harness = "Codex", model = "GPT-5.2", effort = "medium", task = "Add a rate limit to sign-in",
         sentMillis = now - 2 * 60_000, state = "working", tool = "edit", lastWords = "The limit is kept by address. I am writing its test.", canStop = true, canSteer = true, afterTurn = true,
@@ -165,6 +193,8 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
         BotAttachedSession("s1", "Studio", "acme/web", "web", "Claude Code", "Claude Opus 5", "high", "Asks before commands"),
         BotAttachedSession("s2", "Laptop", "acme/api", "api", "Claude Code", "Claude Opus 5", "medium", "Asks before commands", busy = true),
     )
+
+    private val choice = BotAttachedSend(4, "choose", task = "Fix the login form", model = "Claude Opus 5", sessions = sessions, sessionCount = 2, disclosureShown = content)
 
     private val terms = BotAttachedSend(
         5, "disclosure", task = "Fix the login form", session = sessions[0], disclosureShown = content,

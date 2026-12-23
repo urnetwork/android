@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Активные агенты: %1$d</string>
     <string name="bot_run_agents_waiting">Активные агенты: %1$d. Один ждёт вас.</string>
     <string name="bot_run_answer_failed">Ваш ответ не принят</string>
+    <string name="bot_run_answer_on_more">Ответьте на устройстве %1$s, %2$s или на другом своём устройстве</string>
+    <string name="bot_run_answer_on_one">Ответьте на устройстве %1$s</string>
+    <string name="bot_run_answer_on_three">Ответьте на устройстве %1$s, %2$s или %3$s</string>
+    <string name="bot_run_answer_on_two">Ответьте на устройстве %1$s или %2$s</string>
     <string name="bot_run_approval_changed">То, что будет сделано, изменилось, поэтому запрос повторяется.</string>
     <string name="bot_run_approval_closed">Больше не ожидает</string>
     <string name="bot_run_approval_cut">Это не весь запрос.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Модель не изменилась</string>
     <string name="bot_run_models_empty">Сейчас нельзя выбрать ни одну модель</string>
     <string name="bot_run_models_title">Модель</string>
+    <string name="bot_run_needs_approval">Ожидает вашего одобрения.</string>
+    <string name="bot_run_needs_confirmation">Ожидает вашего подтверждения.</string>
+    <string name="bot_run_needs_connection">Ожидает, пока вы подключите сервис.</string>
+    <string name="bot_run_needs_disclosure">Ожидает, пока вы прочитаете уведомление.</string>
+    <string name="bot_run_needs_file">Ожидает, пока вы закончите редактировать %1$s.</string>
+    <string name="bot_run_needs_private_input">Ожидает, пока вы введёте что-то секретное.</string>
+    <string name="bot_run_needs_private_input_not_here">Агенту потребовалось от вас что-то секретное, а устройство, на котором он работает, не может безопасно это запросить.</string>
+    <string name="bot_run_needs_private_input_on">Ожидает, пока вы введёте что-то секретное на устройстве %1$s.</string>
     <string name="bot_run_new_session">Новый сеанс</string>
     <string name="bot_run_newest">Перейти к новому</string>
     <string name="bot_run_next_model">Следующий сеанс начнётся с модели %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">В этом адресе есть буквы, похожие на другие. Проверьте его буква за буквой.</string>
     <string name="private_address_lookalike">Этот адрес похож на известное имя, но пишется иначе.</string>
     <string name="private_address_number">Этот адрес — число, а не имя. Убедитесь, что знаете, куда он ведёт.</string>
+    <string name="private_address_unreadable">Этот адрес не удаётся прочитать. Убедитесь, что знаете, куда он ведёт.</string>
     <string name="private_call_length">Символов: %1$d</string>
     <string name="private_cannot_answer">Это устройство не может убедиться, что это вы, поэтому не может ответить.</string>
     <string name="private_commits">Коммиты не изменяются. Если этот текст есть в одном из них, смените пароль или ключ.</string>

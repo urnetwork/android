@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">सक्रिय एजेंट: %1$d</string>
     <string name="bot_run_agents_waiting">सक्रिय एजेंट: %1$d. एक आपका इंतज़ार कर रहा है।</string>
     <string name="bot_run_answer_failed">आपका जवाब दर्ज नहीं हुआ</string>
+    <string name="bot_run_answer_on_more">%1$s, %2$s या अपने किसी दूसरे डिवाइस पर जवाब दें</string>
+    <string name="bot_run_answer_on_one">%1$s पर जवाब दें</string>
+    <string name="bot_run_answer_on_three">%1$s, %2$s या %3$s पर जवाब दें</string>
+    <string name="bot_run_answer_on_two">%1$s या %2$s पर जवाब दें</string>
     <string name="bot_run_approval_changed">इससे जो होगा वह बदल गया है, इसलिए फिर से पूछा जा रहा है।</string>
     <string name="bot_run_approval_closed">अब इंतज़ार नहीं</string>
     <string name="bot_run_approval_cut">यह पूरा अनुरोध नहीं है।</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">मॉडल नहीं बदला</string>
     <string name="bot_run_models_empty">अभी कोई मॉडल नहीं चुना जा सकता</string>
     <string name="bot_run_models_title">मॉडल</string>
+    <string name="bot_run_needs_approval">आपकी मंज़ूरी का इंतज़ार है।</string>
+    <string name="bot_run_needs_confirmation">आपकी पुष्टि का इंतज़ार है।</string>
+    <string name="bot_run_needs_connection">आपके कोई सेवा जोड़ने का इंतज़ार है।</string>
+    <string name="bot_run_needs_disclosure">आपके एक सूचना पढ़ने का इंतज़ार है।</string>
+    <string name="bot_run_needs_file">%1$s का संपादन पूरा होने का इंतज़ार है।</string>
+    <string name="bot_run_needs_private_input">आपके कुछ निजी दर्ज करने का इंतज़ार है।</string>
+    <string name="bot_run_needs_private_input_not_here">एजेंट को आपसे कुछ निजी चाहिए था, और जिस डिवाइस पर वह चलता है, वह उसे सुरक्षित रूप से नहीं माँग सकता।</string>
+    <string name="bot_run_needs_private_input_on">%1$s पर आपके कुछ निजी दर्ज करने का इंतज़ार है।</string>
     <string name="bot_run_new_session">नया सत्र</string>
     <string name="bot_run_newest">सबसे नए पर जाएँ</string>
     <string name="bot_run_next_model">अगला सत्र %1$s पर शुरू होगा</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">इस पते में ऐसे अक्षर हैं जो दूसरों जैसे दिख सकते हैं। इसे एक-एक अक्षर करके जाँचें।</string>
     <string name="private_address_lookalike">यह पता किसी जाने-माने नाम जैसा दिखता है, लेकिन इसकी वर्तनी अलग है।</string>
     <string name="private_address_number">यह पता एक संख्या है, नाम नहीं। पक्का करें कि आप जानते हैं यह कहाँ जाता है।</string>
+    <string name="private_address_unreadable">यह पता पढ़ा नहीं जा सकता। पक्का करें कि आपको पता है यह कहाँ जाता है।</string>
     <string name="private_call_length">वर्ण: %1$d</string>
     <string name="private_cannot_answer">यह डिवाइस जाँच नहीं सकता कि यह आप ही हैं, इसलिए जवाब नहीं दे सकता।</string>
     <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>

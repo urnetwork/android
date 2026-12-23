@@ -534,7 +534,7 @@
     <string name="bot_agents_unverified">Unverified</string>
     <string name="bot_agents_you">You</string>
     <string name="bot_deadline_cpu">CPU %1$d%% on %2$d hosts</string>
-    <string name="bot_deadline_cut">Cut %1$s → later</string>
+    <string name="bot_deadline_cut">%1$s moved to later</string>
     <string name="bot_deadline_datetime">Date and time (%1$s)</string>
     <string name="bot_deadline_default">Default deadline</string>
     <string name="bot_deadline_delivered">Delivered at %1$s</string>
@@ -608,6 +608,10 @@
     <string name="bot_run_agents_active">Active agents: %1$d</string>
     <string name="bot_run_agents_waiting">Active agents: %1$d. One is waiting for you.</string>
     <string name="bot_run_answer_failed">Your answer wasn’t taken</string>
+    <string name="bot_run_answer_on_more">Answer on %1$s, %2$s or another of your devices</string>
+    <string name="bot_run_answer_on_one">Answer on %1$s</string>
+    <string name="bot_run_answer_on_three">Answer on %1$s, %2$s or %3$s</string>
+    <string name="bot_run_answer_on_two">Answer on %1$s or %2$s</string>
     <string name="bot_run_approval_changed">What this does changed, so it asks again.</string>
     <string name="bot_run_approval_closed">No longer waiting</string>
     <string name="bot_run_approval_cut">This isn’t the whole request.</string>
@@ -648,6 +652,14 @@
     <string name="bot_run_model_failed">The model didn’t change</string>
     <string name="bot_run_models_empty">No model can be chosen now</string>
     <string name="bot_run_models_title">Model</string>
+    <string name="bot_run_needs_approval">Waits for your approval.</string>
+    <string name="bot_run_needs_confirmation">Waits for your confirmation.</string>
+    <string name="bot_run_needs_connection">Waits until you connect a service.</string>
+    <string name="bot_run_needs_disclosure">Waits until you have read a disclosure.</string>
+    <string name="bot_run_needs_file">Waits until you finish editing %1$s.</string>
+    <string name="bot_run_needs_private_input">Waits until you enter something private.</string>
+    <string name="bot_run_needs_private_input_not_here">The agent needed something private from you, and the device it runs on can’t ask for it safely.</string>
+    <string name="bot_run_needs_private_input_on">Waits until you enter something private on %1$s.</string>
     <string name="bot_run_new_session">New session</string>
     <string name="bot_run_newest">Go to the newest</string>
     <string name="bot_run_next_model">The next session starts on %1$s</string>
@@ -2979,6 +2991,7 @@
     <string name="private_address_letters">This address has letters that can pass for others. Check it letter by letter.</string>
     <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
     <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
+    <string name="private_address_unreadable">This address can’t be read. Make sure you know where it goes.</string>
     <string name="private_call_length">Characters: %1$d</string>
     <string name="private_cannot_answer">This device can’t check that it’s you, so it can’t answer.</string>
     <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>

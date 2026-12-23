@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">활성 에이전트: %1$d</string>
     <string name="bot_run_agents_waiting">활성 에이전트: %1$d. 하나가 응답을 기다리고 있습니다.</string>
     <string name="bot_run_answer_failed">답변이 반영되지 않았습니다</string>
+    <string name="bot_run_answer_on_more">%1$s, %2$s 또는 다른 내 기기에서 답하세요</string>
+    <string name="bot_run_answer_on_one">%1$s에서 답하세요</string>
+    <string name="bot_run_answer_on_three">%1$s, %2$s 또는 %3$s에서 답하세요</string>
+    <string name="bot_run_answer_on_two">%1$s 또는 %2$s에서 답하세요</string>
     <string name="bot_run_approval_changed">실행할 내용이 바뀌어 다시 묻습니다.</string>
     <string name="bot_run_approval_closed">더 이상 대기하지 않음</string>
     <string name="bot_run_approval_cut">요청의 전체 내용이 아닙니다.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">모델이 변경되지 않았습니다</string>
     <string name="bot_run_models_empty">지금은 선택할 수 있는 모델이 없습니다</string>
     <string name="bot_run_models_title">모델</string>
+    <string name="bot_run_needs_approval">승인을 기다리고 있습니다.</string>
+    <string name="bot_run_needs_confirmation">확인을 기다리고 있습니다.</string>
+    <string name="bot_run_needs_connection">서비스를 연결하기를 기다리고 있습니다.</string>
+    <string name="bot_run_needs_disclosure">안내문을 읽기를 기다리고 있습니다.</string>
+    <string name="bot_run_needs_file">%1$s 편집이 끝나기를 기다리고 있습니다.</string>
+    <string name="bot_run_needs_private_input">비공개 정보를 입력하기를 기다리고 있습니다.</string>
+    <string name="bot_run_needs_private_input_not_here">에이전트가 비공개 정보를 필요로 했지만, 에이전트가 실행되는 기기에서는 이를 안전하게 요청할 수 없습니다.</string>
+    <string name="bot_run_needs_private_input_on">%1$s에서 비공개 정보를 입력하기를 기다리고 있습니다.</string>
     <string name="bot_run_new_session">새 세션</string>
     <string name="bot_run_newest">최신으로 이동</string>
     <string name="bot_run_next_model">다음 세션은 %1$s(으)로 시작합니다</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">이 주소에는 다른 글자처럼 보일 수 있는 글자가 있습니다. 한 글자씩 확인하세요.</string>
     <string name="private_address_lookalike">이 주소는 잘 알려진 이름과 비슷하지만 철자가 다릅니다.</string>
     <string name="private_address_number">이 주소는 이름이 아니라 숫자입니다. 어디로 연결되는지 확인하세요.</string>
+    <string name="private_address_unreadable">이 주소를 읽을 수 없습니다. 어디로 연결되는지 알고 있는지 확인하세요.</string>
     <string name="private_call_length">글자 수: %1$d</string>
     <string name="private_cannot_answer">이 기기에서는 본인 확인을 할 수 없어 답할 수 없습니다.</string>
     <string name="private_commits">커밋은 변경되지 않습니다. 이 텍스트가 커밋에 있으면 비밀번호나 키를 변경하세요.</string>

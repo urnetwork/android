@@ -28,7 +28,7 @@ internal data class BotSessionsUi(
     val errorId: String = "",
     val updatedAtMillis: Long = 0,
     val window: KitWindow<BotSessionItem>,
-    // the rows each heading stands over in the whole list, by its period: none for a short list
+    // the rows each heading stands over in the whole list, by its period: none for a search
     val groupCounts: Map<String, Int> = emptyMap(),
     val sessionCount: Int = 0,
     val devices: List<BotSessionDevice> = emptyList(),

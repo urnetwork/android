@@ -491,7 +491,7 @@
     <string name="bot_agents_unverified">Chưa xác minh</string>
     <string name="bot_agents_you">Bạn</string>
     <string name="bot_deadline_cpu">CPU %1$d%% trên %2$d máy</string>
-    <string name="bot_deadline_cut">Chuyển %1$s sang sau</string>
+    <string name="bot_deadline_cut">Đã chuyển %1$s sang sau</string>
     <string name="bot_deadline_datetime">Ngày và giờ (%1$s)</string>
     <string name="bot_deadline_default">Thời hạn mặc định</string>
     <string name="bot_deadline_delivered">Đã giao lúc %1$s</string>
@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
     <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
+    <string name="bot_run_answer_on_more">Trả lời trên %1$s, %2$s hoặc một thiết bị khác của bạn</string>
+    <string name="bot_run_answer_on_one">Trả lời trên %1$s</string>
+    <string name="bot_run_answer_on_three">Trả lời trên %1$s, %2$s hoặc %3$s</string>
+    <string name="bot_run_answer_on_two">Trả lời trên %1$s hoặc %2$s</string>
     <string name="bot_run_approval_changed">Việc này sẽ làm đã thay đổi nên cần hỏi lại.</string>
     <string name="bot_run_approval_closed">Không còn chờ nữa</string>
     <string name="bot_run_approval_cut">Đây chưa phải toàn bộ yêu cầu.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Mô hình chưa thay đổi</string>
     <string name="bot_run_models_empty">Hiện không thể chọn mô hình nào</string>
     <string name="bot_run_models_title">Mô hình</string>
+    <string name="bot_run_needs_approval">Đang chờ bạn phê duyệt.</string>
+    <string name="bot_run_needs_confirmation">Đang chờ bạn xác nhận.</string>
+    <string name="bot_run_needs_connection">Đang chờ bạn kết nối một dịch vụ.</string>
+    <string name="bot_run_needs_disclosure">Đang chờ bạn đọc một thông báo.</string>
+    <string name="bot_run_needs_file">Đang chờ bạn chỉnh sửa xong %1$s.</string>
+    <string name="bot_run_needs_private_input">Đang chờ bạn nhập thông tin bí mật.</string>
+    <string name="bot_run_needs_private_input_not_here">Tác tử cần một thông tin bí mật từ bạn, nhưng thiết bị mà nó đang chạy trên đó không thể yêu cầu thông tin này một cách an toàn.</string>
+    <string name="bot_run_needs_private_input_on">Đang chờ bạn nhập thông tin bí mật trên %1$s.</string>
     <string name="bot_run_new_session">Phiên mới</string>
     <string name="bot_run_newest">Đến phần mới nhất</string>
     <string name="bot_run_next_model">Phiên tiếp theo sẽ bắt đầu với %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Địa chỉ này có những chữ cái có thể trông giống chữ khác. Hãy kiểm tra từng chữ.</string>
     <string name="private_address_lookalike">Địa chỉ này trông giống một cái tên quen thuộc nhưng viết khác.</string>
     <string name="private_address_number">Địa chỉ này là một dãy số, không phải tên. Hãy chắc chắn bạn biết nó dẫn đến đâu.</string>
+    <string name="private_address_unreadable">Không đọc được địa chỉ này. Hãy chắc chắn rằng bạn biết nó dẫn đến đâu.</string>
     <string name="private_call_length">Số ký tự: %1$d</string>
     <string name="private_cannot_answer">Thiết bị này không thể kiểm tra đó có phải là bạn không nên không thể trả lời.</string>
     <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>

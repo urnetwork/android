@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Agents actifs : %1$d</string>
     <string name="bot_run_agents_waiting">Agents actifs : %1$d. L’un d’eux vous attend.</string>
     <string name="bot_run_answer_failed">Votre réponse n’a pas été prise en compte</string>
+    <string name="bot_run_answer_on_more">Répondez sur %1$s, %2$s ou un autre de vos appareils</string>
+    <string name="bot_run_answer_on_one">Répondez sur %1$s</string>
+    <string name="bot_run_answer_on_three">Répondez sur %1$s, %2$s ou %3$s</string>
+    <string name="bot_run_answer_on_two">Répondez sur %1$s ou %2$s</string>
     <string name="bot_run_approval_changed">L’effet de cette action a changé, l’autorisation est donc redemandée.</string>
     <string name="bot_run_approval_closed">N’est plus en attente</string>
     <string name="bot_run_approval_cut">Ce n’est pas la demande complète.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Le modèle n’a pas changé</string>
     <string name="bot_run_models_empty">Aucun modèle ne peut être choisi pour le moment</string>
     <string name="bot_run_models_title">Modèle</string>
+    <string name="bot_run_needs_approval">En attente de votre approbation.</string>
+    <string name="bot_run_needs_confirmation">En attente de votre confirmation.</string>
+    <string name="bot_run_needs_connection">En attente de la connexion d’un service par vos soins.</string>
+    <string name="bot_run_needs_disclosure">En attente de votre lecture d’une notice.</string>
+    <string name="bot_run_needs_file">En attente de la fin de votre modification de %1$s.</string>
+    <string name="bot_run_needs_private_input">En attente d’une saisie confidentielle de votre part.</string>
+    <string name="bot_run_needs_private_input_not_here">L’agent avait besoin d’une information confidentielle de votre part, et l’appareil sur lequel il s’exécute ne peut pas la demander de façon sûre.</string>
+    <string name="bot_run_needs_private_input_on">En attente d’une saisie confidentielle de votre part sur %1$s.</string>
     <string name="bot_run_new_session">Nouvelle session</string>
     <string name="bot_run_newest">Aller au plus récent</string>
     <string name="bot_run_next_model">La prochaine session démarrera avec %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Cette adresse contient des lettres qui peuvent passer pour d’autres. Vérifiez-la lettre par lettre.</string>
     <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
     <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_address_unreadable">Cette adresse est illisible. Assurez-vous de savoir où elle mène.</string>
     <string name="private_call_length">Caractères : %1$d</string>
     <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>

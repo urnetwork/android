@@ -491,7 +491,7 @@
     <string name="bot_agents_unverified">تأییدنشده</string>
     <string name="bot_agents_you">شما</string>
     <string name="bot_deadline_cpu">پردازنده %1$d%% روی %2$d میزبان</string>
-    <string name="bot_deadline_cut">انتقال %1$s به بعد</string>
+    <string name="bot_deadline_cut">%1$s به بعد موکول شد</string>
     <string name="bot_deadline_datetime">تاریخ و ساعت (%1$s)</string>
     <string name="bot_deadline_default">مهلت پیش‌فرض</string>
     <string name="bot_deadline_delivered">تحویل در %1$s</string>
@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">عامل‌های فعال: %1$d</string>
     <string name="bot_run_agents_waiting">عامل‌های فعال: %1$d. یکی منتظر شماست.</string>
     <string name="bot_run_answer_failed">پاسخ شما ثبت نشد</string>
+    <string name="bot_run_answer_on_more">در %1$s، %2$s یا دستگاه دیگری از دستگاه‌های خود پاسخ دهید</string>
+    <string name="bot_run_answer_on_one">در %1$s پاسخ دهید</string>
+    <string name="bot_run_answer_on_three">در %1$s، %2$s یا %3$s پاسخ دهید</string>
+    <string name="bot_run_answer_on_two">در %1$s یا %2$s پاسخ دهید</string>
     <string name="bot_run_approval_changed">کاری که این انجام می‌دهد تغییر کرده است، پس دوباره می‌پرسد.</string>
     <string name="bot_run_approval_closed">دیگر منتظر نیست</string>
     <string name="bot_run_approval_cut">این همهٔ درخواست نیست.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">مدل تغییر نکرد</string>
     <string name="bot_run_models_empty">اکنون هیچ مدلی قابل انتخاب نیست</string>
     <string name="bot_run_models_title">مدل</string>
+    <string name="bot_run_needs_approval">منتظر تأیید شماست.</string>
+    <string name="bot_run_needs_confirmation">منتظر تأیید نهایی شماست.</string>
+    <string name="bot_run_needs_connection">منتظر است سرویسی را متصل کنید.</string>
+    <string name="bot_run_needs_disclosure">منتظر است یک اطلاعیه را بخوانید.</string>
+    <string name="bot_run_needs_file">منتظر است ویرایش %1$s را تمام کنید.</string>
+    <string name="bot_run_needs_private_input">منتظر است چیزی محرمانه وارد کنید.</string>
+    <string name="bot_run_needs_private_input_not_here">عامل به چیزی محرمانه از شما نیاز داشت و دستگاهی که روی آن اجرا می‌شود نمی‌تواند آن را به‌صورت امن درخواست کند.</string>
+    <string name="bot_run_needs_private_input_on">منتظر است در %1$s چیزی محرمانه وارد کنید.</string>
     <string name="bot_run_new_session">جلسه جدید</string>
     <string name="bot_run_newest">رفتن به جدیدترین</string>
     <string name="bot_run_next_model">جلسه بعدی با %1$s شروع می‌شود</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">این نشانی حرف‌هایی دارد که می‌توانند شبیه حرف‌های دیگر باشند. آن را حرف‌به‌حرف بررسی کنید.</string>
     <string name="private_address_lookalike">این نشانی شبیه نامی شناخته‌شده است، اما املای آن فرق دارد.</string>
     <string name="private_address_number">این نشانی یک عدد است، نه نام. مطمئن شوید که می‌دانید به کجا می‌رود.</string>
+    <string name="private_address_unreadable">این نشانی خوانا نیست. مطمئن شوید می‌دانید به کجا می‌رود.</string>
     <string name="private_call_length">تعداد نویسه‌ها: %1$d</string>
     <string name="private_cannot_answer">این دستگاه نمی‌تواند بررسی کند که خود شما هستید، پس نمی‌تواند پاسخ دهد.</string>
     <string name="private_commits">کامیت‌ها تغییر نمی‌کنند. اگر این متن در یکی از آن‌هاست، گذرواژه یا کلید را عوض کنید.</string>

@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
     <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
+    <string name="bot_run_answer_on_more">请在 %1$s、%2$s 或你的其他设备上回答</string>
+    <string name="bot_run_answer_on_one">请在 %1$s 上回答</string>
+    <string name="bot_run_answer_on_three">请在 %1$s、%2$s 或 %3$s 上回答</string>
+    <string name="bot_run_answer_on_two">请在 %1$s 或 %2$s 上回答</string>
     <string name="bot_run_approval_changed">此操作的内容已更改，因此再次询问。</string>
     <string name="bot_run_approval_closed">已不再等待</string>
     <string name="bot_run_approval_cut">这不是完整的请求。</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">模型未更改</string>
     <string name="bot_run_models_empty">目前无法选择任何模型</string>
     <string name="bot_run_models_title">模型</string>
+    <string name="bot_run_needs_approval">正在等待你的批准。</string>
+    <string name="bot_run_needs_confirmation">正在等待你的确认。</string>
+    <string name="bot_run_needs_connection">正在等待你连接一项服务。</string>
+    <string name="bot_run_needs_disclosure">正在等待你阅读一份披露说明。</string>
+    <string name="bot_run_needs_file">正在等待你完成对 %1$s 的编辑。</string>
+    <string name="bot_run_needs_private_input">正在等待你输入私密信息。</string>
+    <string name="bot_run_needs_private_input_not_here">智能体需要你提供私密信息，但它所运行的设备无法安全地向你索取。</string>
+    <string name="bot_run_needs_private_input_on">正在等待你在 %1$s 上输入私密信息。</string>
     <string name="bot_run_new_session">新会话</string>
     <string name="bot_run_newest">转到最新</string>
     <string name="bot_run_next_model">下一个会话将使用 %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">此地址含有可能与其他字母相似的字母。请逐个字母核对。</string>
     <string name="private_address_lookalike">此地址看起来像一个知名名称，但拼写不同。</string>
     <string name="private_address_number">此地址是数字，不是名称。请确认你知道它通向哪里。</string>
+    <string name="private_address_unreadable">无法读取此地址。请确认你知道它通向哪里。</string>
     <string name="private_call_length">字符数：%1$d</string>
     <string name="private_cannot_answer">此设备无法确认是你本人，因此无法回答。</string>
     <string name="private_commits">Git 提交不会更改。如果其中包含此文本，请更改密码或密钥。</string>

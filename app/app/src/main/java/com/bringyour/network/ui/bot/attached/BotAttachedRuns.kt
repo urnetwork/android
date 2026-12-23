@@ -2,6 +2,8 @@ package com.bringyour.network.ui.bot.attached
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,7 +90,7 @@ private fun BotAttachedAsk(run: BotAttachedRun, actions: BotAttachedActions, mod
     val prompt = run.prompt ?: return
     KitAttention(
         title = kitFacts(run.harness, prompt.device, run.session).orEmpty(),
-        body = prompt.text,
+        command = prompt.text,
         actions = listOf(
             KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = prompt.canAnswer) { actions.answer(run, prompt, true) },
             KitAction(stringResource(R.string.bot_run_deny), enabled = prompt.canAnswer) { actions.answer(run, prompt, false) },
@@ -283,6 +285,7 @@ private fun BotAttachedFoot(run: BotAttachedRun, actions: BotAttachedActions) {
                 text = TextFieldValue()
             },
         )
+        if (run.switchTo.isNotEmpty() || run.canStop || run.sending == "stop") Spacer(Modifier.height(KitSpace.s))
     }
     if (run.switchTo.isNotEmpty()) {
         val words = if (run.switchTo == "queue") R.string.attached_switch_queue else R.string.attached_switch_now

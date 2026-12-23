@@ -28,6 +28,7 @@ import com.bringyour.network.ui.bot.run.BotToNewest
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
@@ -48,12 +49,16 @@ import com.bringyour.network.ui.theme.TextPrimary
 internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessionsActions) {
     BackHandler(onBack = actions::leaveJoined)
     val live = joined.state == "live"
-    val scope = stringResource(R.string.bot_sessions_join_scope)
     val ended = stringResource(R.string.bot_agents_live_unavailable)
     val state = rememberKitWindowState()
+    // how watching works is said until a prompt has gone or the person reads back
+    var known by rememberSaveable(joined.key) { mutableStateOf(false) }
     BotConversation(
         head = { BotSessionJoinedBar(joined, actions::leaveJoined) },
-        foot = { if (live) BotSessionPrompt(joined, actions) },
+        foot = {
+            if (live && !known && joined.sentCount <= 0) KitNote(stringResource(R.string.bot_sessions_join_scope))
+            if (live) BotSessionPrompt(joined, actions)
+        },
     ) {
         KitWindowList(
             window = joined.window,
@@ -61,12 +66,13 @@ internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessio
             onOlder = actions::loadOlderJoined,
             onNewer = actions::loadNewerJoined,
             state = state,
-            onFollowing = actions::setAtNewestJoined,
+            onFollowing = { atNewest ->
+                if (!atNewest) known = true
+                actions.setAtNewestJoined(atNewest)
+            },
             onCard = false,
             head = {
-                if (live) {
-                    note(scope)
-                } else {
+                if (!live) {
                     read(
                         KitShown(if (joined.state == "ended") KitBody.Unavailable else KitBody.Skeleton),
                         KitReadWords(empty = "", failed = ended),

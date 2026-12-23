@@ -124,7 +124,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
     /** Anything else: a search field, a choice, an attention card, a chart. */
     fun block(key: Any, content: @Composable () -> Unit) {
         val gap = gapBefore(KitBlock.Other)
-        list.item(key) { Box(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
+        list.item(key) { Column(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
     }
 
     /**

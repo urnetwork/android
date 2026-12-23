@@ -133,7 +133,7 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
         is BotThreadPlan -> PlanRow(part, links::plan)
         is BotThreadReview -> ReviewRow(part)
         is BotThreadResult -> ResultRow(part, links)
-        is BotThreadLine -> LineRow(part, row.untrusted)
+        is BotThreadLine -> if (part.what == Sdk.SidecarThreadLinePlanCut) CutRow(part, row.untrusted, links::plan) else LineRow(part, row.untrusted)
         null -> when (row.kind) {
             Sdk.SidecarThreadUser -> PromptRow(row, text)
             Sdk.SidecarThreadThinking -> ThinkingRow(row, text)
@@ -371,6 +371,21 @@ private fun PlanRow(plan: BotThreadPlan, onOpen: () -> Unit) {
     }
 }
 
+/** A step that left the first pass, and why, whole: a change of the plan, which it opens. */
+@Composable
+private fun CutRow(cut: BotThreadLine, untrusted: Boolean, onOpen: () -> Unit) {
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.bot_deadline_cut, cut.text),
+            titleLines = KIT_WHOLE,
+            supporting = kitFacts(if (untrusted) stringResource(R.string.bot_run_untrusted_text) else null, cut.detail),
+            end = KitEnd.Go(),
+            onClickLabel = stringResource(R.string.bot_work_open_plan),
+            onClick = onOpen,
+        )
+    }
+}
+
 @Composable
 private fun countWords(id: Int, count: Long): String? = if (count <= 0) null else pluralStringResource(id, count.toInt(), count)
 
@@ -464,7 +479,6 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean) {
         )
         val text = when (line.what) {
             Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
-            Sdk.SidecarThreadLinePlanCut -> line.detail
             else -> ""
         }
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
@@ -498,7 +512,6 @@ internal fun waitWords(millis: Long): String {
 @Composable
 private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLinePickWarning -> line.text
-    Sdk.SidecarThreadLinePlanCut -> stringResource(R.string.bot_deadline_cut, line.text)
     Sdk.SidecarThreadLineCompacting -> stringResource(R.string.bot_run_compacting)
     Sdk.SidecarThreadLineCompacted -> stringResource(R.string.bot_run_compacted, line.first, line.second)
     Sdk.SidecarThreadLineCompactFailed -> stringResource(R.string.bot_run_compact_failed)

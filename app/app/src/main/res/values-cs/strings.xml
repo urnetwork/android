@@ -491,7 +491,7 @@
     <string name="bot_agents_unverified">Neověřeno</string>
     <string name="bot_agents_you">Vy</string>
     <string name="bot_deadline_cpu">CPU %1$d%% na %2$d hostitelích</string>
-    <string name="bot_deadline_cut">Odložit %1$s na později</string>
+    <string name="bot_deadline_cut">%1$s odloženo na později</string>
     <string name="bot_deadline_datetime">Datum a čas (%1$s)</string>
     <string name="bot_deadline_default">Výchozí termín</string>
     <string name="bot_deadline_delivered">Dodáno v %1$s</string>
@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Aktivní agenti: %1$d</string>
     <string name="bot_run_agents_waiting">Aktivní agenti: %1$d. Jeden čeká na vás.</string>
     <string name="bot_run_answer_failed">Vaše odpověď nebyla přijata</string>
+    <string name="bot_run_answer_on_more">Odpovězte na zařízení %1$s, %2$s nebo na jiném ze svých zařízení</string>
+    <string name="bot_run_answer_on_one">Odpovězte na zařízení %1$s</string>
+    <string name="bot_run_answer_on_three">Odpovězte na zařízení %1$s, %2$s nebo %3$s</string>
+    <string name="bot_run_answer_on_two">Odpovězte na zařízení %1$s nebo %2$s</string>
     <string name="bot_run_approval_changed">Změnilo se, co se má provést, proto se ptá znovu.</string>
     <string name="bot_run_approval_closed">Už nečeká</string>
     <string name="bot_run_approval_cut">Toto není celá žádost.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Model se nezměnil</string>
     <string name="bot_run_models_empty">Teď nelze zvolit žádný model</string>
     <string name="bot_run_models_title">Model</string>
+    <string name="bot_run_needs_approval">Čeká na vaše schválení.</string>
+    <string name="bot_run_needs_confirmation">Čeká na vaše potvrzení.</string>
+    <string name="bot_run_needs_connection">Čeká, až připojíte službu.</string>
+    <string name="bot_run_needs_disclosure">Čeká, až si přečtete oznámení.</string>
+    <string name="bot_run_needs_file">Čeká, až dokončíte úpravy souboru %1$s.</string>
+    <string name="bot_run_needs_private_input">Čeká, až zadáte něco soukromého.</string>
+    <string name="bot_run_needs_private_input_not_here">Agent od vás potřeboval něco soukromého a zařízení, na kterém běží, si to nemůže bezpečně vyžádat.</string>
+    <string name="bot_run_needs_private_input_on">Čeká, až na zařízení %1$s zadáte něco soukromého.</string>
     <string name="bot_run_new_session">Nová relace</string>
     <string name="bot_run_newest">Přejít na nejnovější</string>
     <string name="bot_run_next_model">Další relace začne na modelu %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Tato adresa obsahuje písmena, která se mohou podobat jiným. Zkontrolujte ji písmeno po písmenu.</string>
     <string name="private_address_lookalike">Tato adresa vypadá jako známé jméno, ale píše se jinak.</string>
     <string name="private_address_number">Tato adresa je číslo, ne jméno. Ujistěte se, že víte, kam vede.</string>
+    <string name="private_address_unreadable">Tuto adresu nelze přečíst. Ujistěte se, že víte, kam vede.</string>
     <string name="private_call_length">Počet znaků: %1$d</string>
     <string name="private_cannot_answer">Toto zařízení nemůže ověřit, že jste to vy, takže nemůže odpovědět.</string>
     <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>

@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Mawakala walio hai: %1$d</string>
     <string name="bot_run_agents_waiting">Mawakala walio hai: %1$d. Mmoja anakusubiri.</string>
     <string name="bot_run_answer_failed">Jibu lako halikupokelewa</string>
+    <string name="bot_run_answer_on_more">Jibu kwenye %1$s, %2$s au kifaa chako kingine</string>
+    <string name="bot_run_answer_on_one">Jibu kwenye %1$s</string>
+    <string name="bot_run_answer_on_three">Jibu kwenye %1$s, %2$s au %3$s</string>
+    <string name="bot_run_answer_on_two">Jibu kwenye %1$s au %2$s</string>
     <string name="bot_run_approval_changed">Kinachofanywa na hili kimebadilika, kwa hivyo linauliza tena.</string>
     <string name="bot_run_approval_closed">Haisubiri tena</string>
     <string name="bot_run_approval_cut">Hili si ombi zima.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Modeli haikubadilika</string>
     <string name="bot_run_models_empty">Hakuna modeli inayoweza kuchaguliwa sasa</string>
     <string name="bot_run_models_title">Modeli</string>
+    <string name="bot_run_needs_approval">Inasubiri idhini yako.</string>
+    <string name="bot_run_needs_confirmation">Inasubiri uthibitisho wako.</string>
+    <string name="bot_run_needs_connection">Inasubiri uunganishe huduma.</string>
+    <string name="bot_run_needs_disclosure">Inasubiri usome taarifa.</string>
+    <string name="bot_run_needs_file">Inasubiri umalize kuhariri %1$s.</string>
+    <string name="bot_run_needs_private_input">Inasubiri uweke jambo la siri.</string>
+    <string name="bot_run_needs_private_input_not_here">Wakala alihitaji jambo la siri kutoka kwako, na kifaa anachotumia hakiwezi kuliomba kwa usalama.</string>
+    <string name="bot_run_needs_private_input_on">Inasubiri uweke jambo la siri kwenye %1$s.</string>
     <string name="bot_run_new_session">Kipindi kipya</string>
     <string name="bot_run_newest">Nenda kwa mpya zaidi</string>
     <string name="bot_run_next_model">Kipindi kijacho kitaanza kwa %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Anwani hii ina herufi zinazoweza kufanana na nyingine. Ikague herufi kwa herufi.</string>
     <string name="private_address_lookalike">Anwani hii inafanana na jina linalojulikana, lakini imeandikwa tofauti.</string>
     <string name="private_address_number">Anwani hii ni nambari, si jina. Hakikisha unajua inaelekea wapi.</string>
+    <string name="private_address_unreadable">Anwani hii haiwezi kusomwa. Hakikisha unajua inaelekea wapi.</string>
     <string name="private_call_length">Herufi: %1$d</string>
     <string name="private_cannot_answer">Kifaa hiki hakiwezi kuthibitisha kuwa ni wewe, kwa hiyo hakiwezi kujibu.</string>
     <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>

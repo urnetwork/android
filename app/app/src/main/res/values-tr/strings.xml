@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Etkin ajanlar: %1$d</string>
     <string name="bot_run_agents_waiting">Etkin ajanlar: %1$d. Biri sizi bekliyor.</string>
     <string name="bot_run_answer_failed">Yanıtınız alınmadı</string>
+    <string name="bot_run_answer_on_more">%1$s, %2$s veya başka bir cihazınızda yanıtlayın</string>
+    <string name="bot_run_answer_on_one">%1$s cihazında yanıtlayın</string>
+    <string name="bot_run_answer_on_three">%1$s, %2$s veya %3$s cihazında yanıtlayın</string>
+    <string name="bot_run_answer_on_two">%1$s veya %2$s cihazında yanıtlayın</string>
     <string name="bot_run_approval_changed">Bunun yapacağı şey değişti, bu yüzden yeniden soruyor.</string>
     <string name="bot_run_approval_closed">Artık beklemiyor</string>
     <string name="bot_run_approval_cut">Bu, isteğin tamamı değil.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Model değişmedi</string>
     <string name="bot_run_models_empty">Şu anda hiçbir model seçilemiyor</string>
     <string name="bot_run_models_title">Model</string>
+    <string name="bot_run_needs_approval">Onayınızı bekliyor.</string>
+    <string name="bot_run_needs_confirmation">Doğrulamanızı bekliyor.</string>
+    <string name="bot_run_needs_connection">Bir hizmet bağlamanızı bekliyor.</string>
+    <string name="bot_run_needs_disclosure">Bir bildirimi okumanızı bekliyor.</string>
+    <string name="bot_run_needs_file">%1$s dosyasını düzenlemeyi bitirmenizi bekliyor.</string>
+    <string name="bot_run_needs_private_input">Gizli bir bilgi girmenizi bekliyor.</string>
+    <string name="bot_run_needs_private_input_not_here">Ajanın sizden gizli bir bilgiye ihtiyacı vardı ve çalıştığı cihaz bunu güvenli bir şekilde isteyemiyor.</string>
+    <string name="bot_run_needs_private_input_on">%1$s cihazında gizli bir bilgi girmenizi bekliyor.</string>
     <string name="bot_run_new_session">Yeni oturum</string>
     <string name="bot_run_newest">En yeniye git</string>
     <string name="bot_run_next_model">Sonraki oturum %1$s ile başlar</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Bu adreste başka harflere benzeyebilen harfler var. Harf harf kontrol edin.</string>
     <string name="private_address_lookalike">Bu adres bilinen bir ada benziyor ama farklı yazılıyor.</string>
     <string name="private_address_number">Bu adres bir ad değil, sayı. Nereye gittiğini bildiğinizden emin olun.</string>
+    <string name="private_address_unreadable">Bu adres okunamıyor. Nereye gittiğini bildiğinizden emin olun.</string>
     <string name="private_call_length">Karakter sayısı: %1$d</string>
     <string name="private_cannot_answer">Bu cihaz sizin olduğunuzu doğrulayamıyor, bu yüzden yanıt veremez.</string>
     <string name="private_commits">Commit’ler değişmez. Bu metin bir commit’te varsa parolayı veya anahtarı değiştirin.</string>

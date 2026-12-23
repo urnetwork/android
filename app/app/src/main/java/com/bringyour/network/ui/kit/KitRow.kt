@@ -121,8 +121,8 @@ internal const val KIT_WHOLE = Int.MAX_VALUE
  *
  * It draws no card: put it in a [KitGroup], or list it with
  * KitColumnScope.rows, which gives a long list one card without composing it
- * whole. A value or a state too long to stand beside the title goes under
- * it (kitSplit). [supporting] wraps and is never cut, since a permission, a
+ * whole. A value, a state or an action too long to stand beside the title
+ * goes under it (kitSplit). [supporting] wraps and is never cut, since a permission, a
  * price or a warning may be in it; pass [supportingLines] for text someone
  * else wrote, such as a message's first line. A title that the person decides
  * by, such as an answer to choose or a line of a disclosure, passes
@@ -159,7 +159,7 @@ internal fun KitRow(
             leading()
             Spacer(Modifier.width(KitSpace.l))
         }
-        val beside = kitEndText(end)
+        val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
             KitRowText(title, titleStyle, titleLines, supporting, supportingLines, enabled, Modifier.weight(1f))
         } else {
@@ -227,6 +227,17 @@ private fun kitEndText(end: KitEnd): (@Composable () -> Unit)? = when (end) {
     else -> null
 }
 
+// the action of a row with no tap of its own: words alone, since the whole row does it
+private fun kitEndAct(end: KitEnd, rowTaps: Boolean, enabled: Boolean): (@Composable () -> Unit)? {
+    if (end !is KitEnd.Act || rowTaps) return null
+    val color = when {
+        !enabled || !end.action.enabled -> TextMuted
+        end.action.danger -> TextDanger
+        else -> BlueMedium
+    }
+    return { Text(end.action.label, style = KitType.body, color = color) }
+}
+
 // an end that is a control or a mark, always at the row's end
 @Composable
 private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) {
@@ -248,20 +259,7 @@ private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) 
         is KitEnd.Choice -> Box(Modifier.padding(start = KitSpace.m).size(KitSpace.icon)) {
             if (end.chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
         }
-        is KitEnd.Act -> if (rowTaps) {
-            KitButton(end.action, KitWeight.Text, Modifier.padding(start = KitSpace.xs).reachIntoPadding(KitSpace.s))
-        } else {
-            Text(
-                end.action.label,
-                style = KitType.body,
-                color = when {
-                    !enabled || !end.action.enabled -> TextMuted
-                    end.action.danger -> TextDanger
-                    else -> BlueMedium
-                },
-                modifier = Modifier.padding(start = KitSpace.m),
-            )
-        }
+        is KitEnd.Act -> if (rowTaps) KitButton(end.action, KitWeight.Text, Modifier.padding(start = KitSpace.xs).reachIntoPadding(KitSpace.s))
         is KitEnd.Menu -> KitMenuButton(end.actions, end.label, Modifier.reachIntoPadding(KitSpace.m))
         is KitEnd.Busy -> Box(Modifier.padding(start = KitSpace.m)) { KitSpinner(end.label) }
         KitEnd.None, is KitEnd.Value, is KitEnd.Status, is KitEnd.Chip -> Unit

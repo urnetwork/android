@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.sessions
 
+import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -288,6 +290,7 @@ private fun BotSessionRow(
 ) {
     val another = stringResource(R.string.bot_sessions_another_device)
     val locale = LocalConfiguration.current.locales[0]
+    val context = LocalContext.current
     val where = when {
         row.held -> stringResource(R.string.bot_sessions_join_holder, row.holderName.ifEmpty { another })
         row.inUseHere -> stringResource(R.string.bot_sessions_in_use_here)
@@ -305,7 +308,8 @@ private fun BotSessionRow(
                 where.takeUnless { row.current },
                 // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
                 if (row.contextNearFull) stringResource(R.string.bot_sessions_context_used, pagePercent(row.contextPercent, locale)) else null,
-                row.lastMillis.takeIf { 0 < it }?.let { pageTime(it, nowMillis) },
+                // under Yesterday the hour alone: the heading says the day
+                row.lastMillis.takeIf { 0 < it }?.let { if (row.group == "yesterday") DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_TIME) else pageTime(it, nowMillis) },
             ),
             end = when (row.action) {
                 "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))

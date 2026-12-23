@@ -292,7 +292,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotThreadResult("passed", "42 tests ran", leftOpen = listOf(BotThreadOpen("w1", "Add rate limits", "Not merged yet", canPreview = true))),
         ),
         row("9", Sdk.SidecarThreadStatus, BotThreadStatus("Qwen3.8 27B", "A1", 12_000_000, 180_000_000)),
-        row("10", Sdk.SidecarThreadLine, BotThreadLine(Sdk.SidecarThreadLinePlanCut, "OAuth login", "40 min behind")),
+        row("10", Sdk.SidecarThreadLine, BotThreadLine(Sdk.SidecarThreadLinePlanCut, "OAuth login", "It would end 40 min after the deadline")),
     )
 
     private val thread = BotThreadUi(

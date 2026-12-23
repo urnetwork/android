@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">Ενεργοί πράκτορες: %1$d</string>
     <string name="bot_run_agents_waiting">Ενεργοί πράκτορες: %1$d. Ένας σας περιμένει.</string>
     <string name="bot_run_answer_failed">Η απάντησή σας δεν καταχωρίστηκε</string>
+    <string name="bot_run_answer_on_more">Απαντήστε στη συσκευή %1$s, %2$s ή σε άλλη από τις συσκευές σας</string>
+    <string name="bot_run_answer_on_one">Απαντήστε στη συσκευή %1$s</string>
+    <string name="bot_run_answer_on_three">Απαντήστε στη συσκευή %1$s, %2$s ή %3$s</string>
+    <string name="bot_run_answer_on_two">Απαντήστε στη συσκευή %1$s ή %2$s</string>
     <string name="bot_run_approval_changed">Άλλαξε το τι θα κάνει αυτό, γι’ αυτό ζητά ξανά έγκριση.</string>
     <string name="bot_run_approval_closed">Δεν περιμένει πλέον</string>
     <string name="bot_run_approval_cut">Αυτό δεν είναι ολόκληρο το αίτημα.</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">Το μοντέλο δεν άλλαξε</string>
     <string name="bot_run_models_empty">Δεν μπορεί να επιλεγεί κανένα μοντέλο τώρα</string>
     <string name="bot_run_models_title">Μοντέλο</string>
+    <string name="bot_run_needs_approval">Περιμένει την έγκρισή σας.</string>
+    <string name="bot_run_needs_confirmation">Περιμένει την επιβεβαίωσή σας.</string>
+    <string name="bot_run_needs_connection">Περιμένει να συνδέσετε μια υπηρεσία.</string>
+    <string name="bot_run_needs_disclosure">Περιμένει να διαβάσετε μια ενημέρωση.</string>
+    <string name="bot_run_needs_file">Περιμένει να ολοκληρώσετε την επεξεργασία του %1$s.</string>
+    <string name="bot_run_needs_private_input">Περιμένει να εισαγάγετε κάτι απόρρητο.</string>
+    <string name="bot_run_needs_private_input_not_here">Ο πράκτορας χρειαζόταν κάτι απόρρητο από εσάς και η συσκευή στην οποία εκτελείται δεν μπορεί να το ζητήσει με ασφάλεια.</string>
+    <string name="bot_run_needs_private_input_on">Περιμένει να εισαγάγετε κάτι απόρρητο στη συσκευή %1$s.</string>
     <string name="bot_run_new_session">Νέα συνεδρία</string>
     <string name="bot_run_newest">Μετάβαση στα νεότερα</string>
     <string name="bot_run_next_model">Η επόμενη συνεδρία ξεκινά με %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">Αυτή η διεύθυνση έχει γράμματα που μπορεί να μοιάζουν με άλλα. Ελέγξτε την γράμμα προς γράμμα.</string>
     <string name="private_address_lookalike">Αυτή η διεύθυνση μοιάζει με γνωστό όνομα, αλλά γράφεται διαφορετικά.</string>
     <string name="private_address_number">Αυτή η διεύθυνση είναι αριθμός, όχι όνομα. Βεβαιωθείτε ότι ξέρετε πού οδηγεί.</string>
+    <string name="private_address_unreadable">Δεν είναι δυνατή η ανάγνωση αυτής της διεύθυνσης. Βεβαιωθείτε ότι γνωρίζετε πού οδηγεί.</string>
     <string name="private_call_length">Χαρακτήρες: %1$d</string>
     <string name="private_cannot_answer">Αυτή η συσκευή δεν μπορεί να επαληθεύσει ότι είστε εσείς, οπότε δεν μπορεί να απαντήσει.</string>
     <string name="private_commits">Τα commits δεν αλλάζουν. Αν αυτό το κείμενο υπάρχει σε κάποιο, αλλάξτε τον κωδικό ή το κλειδί.</string>

@@ -61,8 +61,8 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * The Bot's sessions (T9) at each window size, over sample sessions as the
  * design draws them: the current one with Compact and its context, one this
  * device's harness holds, others last run here or on another device, one in
- * use elsewhere and one with no agent name. At the medium width, a long list
- * under when each ran, with the devices to choose from. At the compact width alone: a search with the files it
+ * use elsewhere and one with no agent name, all under when they ran. At the
+ * medium width, a long list with the devices to choose from. At the compact width alone: a search with the files it
  * found and one that found nothing, a list kept offline, one that couldn't be
  * read, going on with a session (T10) with what carries over, where the old
  * model can't run here, and refused while the agent works, a session another
@@ -178,28 +178,29 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     private val rows = listOf(
         BotSessionItem(
-            "3f2a9c10-1b2c-4d3e-8f40-5a6b7c8d9e01", label = "limiter-fix", lastMillis = ago(1), here = true, inUseHere = true,
+            "3f2a9c10-1b2c-4d3e-8f40-5a6b7c8d9e01", label = "limiter-fix", group = "today", lastMillis = ago(1), here = true, inUseHere = true,
             current = true, contextPercent = 90, contextNearFull = true, action = "compact",
         ),
         BotSessionItem(
-            "4a3b0d21-2c3d-4e4f-9051-6b7c8d9e0f12", label = "docs-sync", lastMillis = ago(9), here = true, inUseHere = true, action = "open",
+            "4a3b0d21-2c3d-4e4f-9051-6b7c8d9e0f12", label = "docs-sync", group = "today", lastMillis = ago(9), here = true, inUseHere = true, action = "open",
         ),
         BotSessionItem(
-            "5b4c1e32-3d4e-4f50-8162-7c8d9e0f1a23", label = "release-notes", lastMillis = ago(95), held = true, holderName = "workshop",
+            "5b4c1e32-3d4e-4f50-8162-7c8d9e0f1a23", label = "release-notes", group = "today", lastMillis = ago(95), held = true, holderName = "workshop",
             deviceName = "workshop", action = "join",
         ),
-        BotSessionItem("6c5d2f43-4e5f-4061-9273-8d9e0f1a2b34", lastMillis = ago(60 * 26), deviceName = "nas", action = "switch"),
-        BotSessionItem("7d6e3054-5f60-4172-8384-9e0f1a2b3c45", label = "test-runner", lastMillis = ago(60 * 24 * 3), here = true, action = "switch"),
+        BotSessionItem("6c5d2f43-4e5f-4061-9273-8d9e0f1a2b34", group = "yesterday", lastMillis = ago(60 * 26), deviceName = "nas", action = "switch"),
+        BotSessionItem("7d6e3054-5f60-4172-8384-9e0f1a2b3c45", label = "test-runner", group = "past_week", lastMillis = ago(60 * 24 * 3), here = true, action = "switch"),
     )
 
     private val sample = BotSessionsUi(
         shown = KitShown(KitBody.Content), updatedAtMillis = ago(180), window = window(rows), sessionCount = rows.size,
+        groupCounts = mapOf("today" to 3, "yesterday" to 1, "past_week" to 1),
     )
 
-    // past the plain list's twelve rows, so under when each ran
+    // the large size, whose devices can be chosen
     private val long = sample.copy(
         window = window(
-            rows.mapIndexed { index, row -> row.copy(group = listOf("today", "today", "today", "yesterday", "past_week")[index]) } +
+            rows +
                 (1..10).map { index ->
                     BotSessionItem(
                         "8e7f4165-6071-4283-9495-0f1a2b3c4d%02d".format(index),
@@ -220,8 +221,9 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     private val found = sample.copy(
         window = window(
-            listOf(rows[1].copy(files = listOf(BotSessionFile("internal/limiter/limiter_test.go", "a2"), BotSessionFile("ur://home/notes/limits.md", "")))),
+            listOf(rows[1].copy(group = "", files = listOf(BotSessionFile("internal/limiter/limiter_test.go", "a2"), BotSessionFile("ur://home/notes/limits.md", "")))),
         ),
+        groupCounts = emptyMap(),
         query = "limiter",
         search = "complete",
     )

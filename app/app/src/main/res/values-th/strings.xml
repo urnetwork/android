@@ -565,6 +565,10 @@
     <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
     <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
+    <string name="bot_run_answer_on_more">ตอบบน %1$s, %2$s หรืออุปกรณ์อื่นของคุณ</string>
+    <string name="bot_run_answer_on_one">ตอบบน %1$s</string>
+    <string name="bot_run_answer_on_three">ตอบบน %1$s, %2$s หรือ %3$s</string>
+    <string name="bot_run_answer_on_two">ตอบบน %1$s หรือ %2$s</string>
     <string name="bot_run_approval_changed">สิ่งที่จะทำเปลี่ยนไป จึงถามอีกครั้ง</string>
     <string name="bot_run_approval_closed">ไม่ได้รออีกต่อไป</string>
     <string name="bot_run_approval_cut">นี่ไม่ใช่คำขอทั้งหมด</string>
@@ -605,6 +609,14 @@
     <string name="bot_run_model_failed">โมเดลไม่ได้เปลี่ยน</string>
     <string name="bot_run_models_empty">ยังเลือกโมเดลไม่ได้ในขณะนี้</string>
     <string name="bot_run_models_title">โมเดล</string>
+    <string name="bot_run_needs_approval">กำลังรอการอนุมัติจากคุณ</string>
+    <string name="bot_run_needs_confirmation">กำลังรอการยืนยันจากคุณ</string>
+    <string name="bot_run_needs_connection">กำลังรอให้คุณเชื่อมต่อบริการ</string>
+    <string name="bot_run_needs_disclosure">กำลังรอให้คุณอ่านคำชี้แจง</string>
+    <string name="bot_run_needs_file">กำลังรอให้คุณแก้ไข %1$s เสร็จ</string>
+    <string name="bot_run_needs_private_input">กำลังรอให้คุณป้อนข้อมูลลับ</string>
+    <string name="bot_run_needs_private_input_not_here">เอเจนต์ต้องการข้อมูลลับจากคุณ แต่อุปกรณ์ที่เอเจนต์ทำงานอยู่ไม่สามารถขอข้อมูลนี้อย่างปลอดภัยได้</string>
+    <string name="bot_run_needs_private_input_on">กำลังรอให้คุณป้อนข้อมูลลับบน %1$s</string>
     <string name="bot_run_new_session">เซสชันใหม่</string>
     <string name="bot_run_newest">ไปที่ล่าสุด</string>
     <string name="bot_run_next_model">เซสชันถัดไปจะเริ่มด้วย %1$s</string>
@@ -2919,6 +2931,7 @@
     <string name="private_address_letters">ที่อยู่นี้มีตัวอักษรที่อาจดูเหมือนตัวอื่น ตรวจดูทีละตัวอักษร</string>
     <string name="private_address_lookalike">ที่อยู่นี้ดูเหมือนชื่อที่รู้จักกันดี แต่สะกดต่างกัน</string>
     <string name="private_address_number">ที่อยู่นี้เป็นตัวเลข ไม่ใช่ชื่อ ตรวจให้แน่ใจว่าคุณรู้ว่าไปที่ไหน</string>
+    <string name="private_address_unreadable">อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบให้แน่ใจว่าคุณรู้ว่าส่งไปที่ใด</string>
     <string name="private_call_length">จำนวนอักขระ: %1$d</string>
     <string name="private_cannot_answer">อุปกรณ์นี้ตรวจสอบไม่ได้ว่าเป็นคุณ จึงตอบไม่ได้</string>
     <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
