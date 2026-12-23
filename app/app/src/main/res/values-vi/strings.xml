@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">khởi chạy %1$s</string>
     <string name="programs_node_messages">nhắn tin cho %1$s</string>
     <string name="programs_none_found">Không có chương trình nào khớp với “%1$s”.</string>
+    <string name="programs_notify_finish">Báo khi hoàn tất</string>
     <string name="programs_on_time">Đúng giờ</string>
     <string name="programs_once">Một lần</string>
     <string name="programs_once_at">Một lần, %1$s lúc %2$s</string>

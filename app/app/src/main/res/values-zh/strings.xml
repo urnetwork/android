@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">启动 %1$s</string>
     <string name="programs_node_messages">向 %1$s 发送消息</string>
     <string name="programs_none_found">没有与“%1$s”匹配的程序。</string>
+    <string name="programs_notify_finish">完成时通知我</string>
     <string name="programs_on_time">按时</string>
     <string name="programs_once">一次</string>
     <string name="programs_once_at">一次，%1$s %2$s</string>

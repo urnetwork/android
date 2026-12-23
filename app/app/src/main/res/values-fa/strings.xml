@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">%1$s را اجرا می‌کند</string>
     <string name="programs_node_messages">به %1$s پیام می‌دهد</string>
     <string name="programs_none_found">هیچ برنامه‌ای با «%1$s» مطابقت ندارد.</string>
+    <string name="programs_notify_finish">وقتی تمام شد خبرم کن</string>
     <string name="programs_on_time">به‌موقع</string>
     <string name="programs_once">یک بار</string>
     <string name="programs_once_at">یک بار، %1$s ساعت %2$s</string>

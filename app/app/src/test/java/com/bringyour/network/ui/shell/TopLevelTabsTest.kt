@@ -243,6 +243,13 @@ class TopLevelTabsTest {
     }
 
     @Test
+    fun aProgramThatFinishedOpensItsPageWhereTheShellIsAvailable() {
+        val route = QuickConnectActivity.ROUTE_PROGRAM + "id"
+        assertEquals(LinkLanding.Program("id"), linkLanding(route, gateOpen = true))
+        assertEquals(LinkLanding.ConnectTab, linkLanding(route, gateOpen = false))
+    }
+
+    @Test
     fun theFeedbackLinkOpensTheSurveyWhereEachSetKeepsIt() {
         val feedback = OnboardingLink.ROUTE_PREFIX + OnboardingLink.STEP_FEEDBACK
         // today: from Account, the Support tab's survey

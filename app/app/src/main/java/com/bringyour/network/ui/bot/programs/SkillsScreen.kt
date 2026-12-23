@@ -31,7 +31,7 @@ import com.bringyour.sdk.Sdk
 internal interface SkillsActions {
     fun refresh() = Unit
     fun search(text: String) = Unit
-    fun open(skill: String) = Unit
+    fun open(key: String) = Unit
     fun openImport(key: String) = Unit
     fun link() = Unit
 }

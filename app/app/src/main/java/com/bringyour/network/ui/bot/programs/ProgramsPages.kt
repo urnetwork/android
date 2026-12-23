@@ -1,8 +1,10 @@
 package com.bringyour.network.ui.bot.programs
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -17,6 +19,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.NotificationManagerCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.bot.BotPageViewModel
 import com.bringyour.network.ui.bot.amplifiers.AmplifiersFrame
@@ -98,6 +102,14 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
         "program", { sidecar, api -> sidecar.openProgramViewController(api, programId) }, ::programController, target = programId, isLoading = { it.read.isLoading },
     )
     val ui = page.shown()
+    val context = LocalContext.current
+    var notificationsOff by remember { mutableStateOf(false) }
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    // read again on the way back from the question or the system's settings
+    LifecycleResumeEffect(context) {
+        notificationsOff = !NotificationManagerCompat.from(context).areNotificationsEnabled()
+        onPauseOrDispose {}
+    }
     var refining by rememberSaveable(programId) { mutableStateOf(false) }
     val actions = remember(page) {
         object : ProgramActions {
@@ -110,6 +122,11 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun unschedule(key: String) { controller?.unschedule(key) }
             override fun revoke(key: String) { controller?.revoke(key) }
             override fun parallelAttempts(version: String, on: Boolean) { controller?.setParallelAttempts(version, on) }
+            override fun notifies(on: Boolean) {
+                controller?.setNotifies(on)
+                // answered at once where the person was asked before
+                if (on && 33 <= Build.VERSION.SDK_INT) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
             override fun openRun() { controller?.openRun() }
             override fun input(name: String, value: String) { controller?.setInput(name, value) }
             override fun due(atMillis: Long) { controller?.setDueAtMillis(atMillis) }
@@ -156,7 +173,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
         }
         return
     }
-    ProgramFrame(ui, pages.host(), actions, links, onBack)
+    ProgramFrame(ui, pages.host(), actions, links, onBack, notificationsOff)
 }
 
 /** The model list over a page, whose pick goes back to the page. */

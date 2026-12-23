@@ -160,6 +160,7 @@ import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.agents.BotAgentsPane
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
@@ -547,6 +548,10 @@ private fun MainNavHostContent(
             LinkLanding.NeedsYou -> {
                 selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
                 navController.navigate(BotAgentsFeedRoute) { launchSingleTop = true }
+            }
+            is LinkLanding.Program -> {
+                selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
+                navController.navigate(BotProgramsPage.Program(landing.programId)) { launchSingleTop = true }
             }
             // a support reply's notification: the conversation's tab
             LinkLanding.SupportTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)

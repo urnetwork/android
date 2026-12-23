@@ -2925,6 +2925,7 @@
     <string name="programs_node_launches">launches %1$s</string>
     <string name="programs_node_messages">messages %1$s</string>
     <string name="programs_none_found">No programs match \"%1$s\".</string>
+    <string name="programs_notify_finish">Tell me when it finishes</string>
     <string name="programs_on_time">On time</string>
     <string name="programs_once">Once</string>
     <string name="programs_once_at">Once, %1$s at %2$s</string>

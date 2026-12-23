@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">%1$s を起動</string>
     <string name="programs_node_messages">%1$s にメッセージを送信</string>
     <string name="programs_none_found">「%1$s」に一致するプログラムはありません。</string>
+    <string name="programs_notify_finish">終了したら知らせる</string>
     <string name="programs_on_time">定刻どおり</string>
     <string name="programs_once">1 回のみ</string>
     <string name="programs_once_at">1 回のみ、%1$s %2$s</string>

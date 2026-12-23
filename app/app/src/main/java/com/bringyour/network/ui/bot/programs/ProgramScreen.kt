@@ -51,6 +51,7 @@ internal interface ProgramActions {
     fun unschedule(key: String) = Unit
     fun revoke(key: String) = Unit
     fun parallelAttempts(version: String, on: Boolean) = Unit
+    fun notifies(on: Boolean) = Unit
     fun openRun() = Unit
     fun input(name: String, value: String) = Unit
     fun due(atMillis: Long) = Unit
@@ -99,6 +100,8 @@ internal fun ProgramFrame(
     actions: ProgramActions,
     links: ProgramLinks,
     onBack: () -> Unit,
+    // the system shows none of this app's notifications
+    notificationsOff: Boolean = false,
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val page = ui?.page
@@ -140,7 +143,7 @@ internal fun ProgramFrame(
                 now(page, links)
                 agents(page, text, links)
                 runs(ui, text, allRuns, links, onAll = { allRuns = true }, onOlder = actions::olderRuns)
-                how(ui, page, text, actions, links) { ask = it }
+                how(ui, page, text, actions, links, notificationsOff) { ask = it }
                 about(ui, page, text, links) { ask = it }
             }
         }
@@ -300,9 +303,10 @@ private fun KitColumnScope.how(
     text: ProgramPageText,
     actions: ProgramActions,
     links: ProgramLinks,
+    notificationsOff: Boolean,
     onAsk: (ProgramAsk) -> Unit,
 ) {
-    if (page.models == null && page.reviewer == null && page.times == null && !page.canSchedule && !page.canRefine) return
+    if (page.models == null && page.reviewer == null && page.times == null && !page.canSchedule && !page.canRefine && ui.notifies == null) return
     title(text.how)
     group("how") {
         val locale = LocalConfiguration.current.locales[0]
@@ -323,6 +327,13 @@ private fun KitColumnScope.how(
             )
         }
         if (page.times != null || page.canSchedule) ScheduleRow(page.times, page.canSchedule, locale, links::schedule)
+        ui.notifies?.let { on ->
+            KitRow(
+                title = stringResource(R.string.programs_notify_finish),
+                supporting = if (on && notificationsOff) stringResource(R.string.update_notification_settings) else null,
+                end = KitEnd.Switch(on, actions::notifies),
+            )
+        }
     }
 }
 

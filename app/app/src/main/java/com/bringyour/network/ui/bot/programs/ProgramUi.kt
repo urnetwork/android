@@ -39,6 +39,8 @@ internal data class ProgramUi(
     val refine: ProgramRefineTerms? = null,
     // the run last started here
     val startedRunId: String = "",
+    // whether this member is told when it finishes, null where that is not known
+    val notifies: Boolean? = null,
 )
 
 @Immutable
@@ -227,6 +229,7 @@ internal fun programController(controller: SidecarProgramViewController) =
                 },
                 refine = snapshot.refine?.toUi(),
                 startedRunId = snapshot.startedRunId,
+                notifies = if (snapshot.canNotify) snapshot.notifies else null,
             )
         }
     }

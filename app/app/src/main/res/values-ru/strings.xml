@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">запускает %1$s</string>
     <string name="programs_node_messages">пишет %1$s</string>
     <string name="programs_none_found">Нет программ по запросу «%1$s».</string>
+    <string name="programs_notify_finish">Сообщить, когда завершится</string>
     <string name="programs_on_time">Вовремя</string>
     <string name="programs_once">Один раз</string>
     <string name="programs_once_at">Один раз, %1$s в %2$s</string>

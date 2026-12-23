@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">เริ่ม %1$s</string>
     <string name="programs_node_messages">ส่งข้อความถึง %1$s</string>
     <string name="programs_none_found">ไม่มีโปรแกรมที่ตรงกับ “%1$s”</string>
+    <string name="programs_notify_finish">แจ้งเมื่อเสร็จสิ้น</string>
     <string name="programs_on_time">ตรงเวลา</string>
     <string name="programs_once">ครั้งเดียว</string>
     <string name="programs_once_at">ครั้งเดียว %1$s เวลา %2$s</string>

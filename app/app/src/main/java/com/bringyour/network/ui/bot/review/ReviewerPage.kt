@@ -118,7 +118,7 @@ internal fun ReviewerFrame(ui: ReviewerUi?, host: SidecarHostState, actions: Rev
                         KitRow(
                             title = stringResource(R.string.programs_reviewer),
                             end = KitEnd.Go(
-                                if (choice?.model == REVIEWER_AUTO) stringResource(R.string.dev_ip_family_auto) else untrusted(choice?.model.orEmpty()),
+                                if (choice.model == REVIEWER_AUTO) stringResource(R.string.dev_ip_family_auto) else untrusted(choice.model),
                             ),
                             enabled = !ui.review.reviewing && !ui.review.acting,
                             onClick = actions::pick,

@@ -9,17 +9,11 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.MemberFollow
 import com.bringyour.network.sidecar.SdkSidecarHost
-import com.bringyour.network.sidecar.SidecarMemberEnrollment
-import com.bringyour.network.sidecar.executeOrDrop
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarDeliveriesViewController
-import com.bringyour.sdk.Sub
 import java.util.concurrent.ExecutorService
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.launch
 
 /**
  * The system's notification of deliveries that wait for the member (T71). The
@@ -30,70 +24,31 @@ import kotlinx.coroutines.launch
  */
 internal class DeliveryNotifications(
     private val context: Context,
-    private val host: SdkSidecarHost,
+    host: SdkSidecarHost,
     // the sdk is read here, and [post] draws on the main thread
-    private val worker: ExecutorService,
+    worker: ExecutorService,
     private val post: (() -> Unit) -> Unit,
 ) {
-    /** The controller of one enrollment on one Sidecar. */
-    private class Followed(
-        val sidecar: Sidecar,
-        val enrollment: SidecarMemberEnrollment,
-        val controller: SidecarDeliveriesViewController,
-    ) {
-        var sub: Sub? = null
-
-        fun isOf(sidecar: Sidecar, enrollment: SidecarMemberEnrollment) = this.sidecar === sidecar && this.enrollment.observationCurrent &&
-            this.enrollment.generation == enrollment.generation && this.enrollment.expectedMemberId == enrollment.expectedMemberId
-
-        fun close() {
-            runCatching { sub?.close() }
-            runCatching { controller.close() }
-        }
-    }
-
-    // set on the worker
-    @Volatile
-    private var followed: Followed? = null
+    private val follow: MemberFollow<SidecarDeliveriesViewController> = MemberFollow(
+        host,
+        worker,
+        open = { sidecar, api -> sidecar.openDeliveriesViewController(api) },
+        listen = { controller, changed -> controller.addListener { changed() } },
+        changed = ::tell,
+        ended = { post(::clear) },
+    )
 
     fun start(scope: CoroutineScope) {
         clear()
-        scope.launch {
-            combine(host.state, host.sidecar, host.memberEnrollmentChanges, host.teamSignInChanges) { state, sidecar, _, _ ->
-                sidecar?.takeIf { sidecarSurfaceRuns(state) }
-            }.collect { sidecar -> worker.executeOrDrop { follow(sidecar) } }
-        }
+        follow.start(scope)
     }
 
-    private fun follow(sidecar: Sidecar?) {
-        val enrollment = sidecar?.let { runCatching { host.memberEnrollment(it) }.getOrNull() }
-        val api = sidecar?.let(host::teamSignIn)?.api()
-        val held = followed
-        if (sidecar != null && enrollment != null && api != null && held?.isOf(sidecar, enrollment) == true) return
-        followed = null
-        if (held != null) {
-            held.close()
-            post(::clear)
-        }
-        if (sidecar == null || enrollment == null || api == null) return
-        runCatching {
-            val next = Followed(sidecar, enrollment, sidecar.openDeliveriesViewController(api))
-            followed = next
-            next.sub = next.controller.addListener { worker.executeOrDrop { tell(next) } }
-            next.controller.start()
-        }.onFailure {
-            followed?.close()
-            followed = null
-        }
-    }
-
-    private fun tell(of: Followed) {
-        if (followed !== of) return
-        val snapshot = runCatching { of.controller.snapshot }.getOrNull() ?: return
+    private fun tell(controller: SidecarDeliveriesViewController) {
+        val snapshot = runCatching { controller.snapshot }.getOrNull() ?: return
         val timeoutMillis = if (snapshot.hasNotice) snapshot.noticeUntilMillis - System.currentTimeMillis() else 0
         post {
             // one of an enrollment that ended is not shown, though its controller is still open
-            if (followed === of) if (0 < timeoutMillis && of.enrollment.observationCurrent) show(timeoutMillis) else clear()
+            if (0 < timeoutMillis && follow.isCurrent(controller)) show(timeoutMillis) else clear()
         }
     }
 

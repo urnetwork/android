@@ -157,6 +157,9 @@ sealed interface LinkLanding {
     // The authenticated Bot list, with a fresh read of pending decisions.
     data object NeedsYou : LinkLanding
 
+    // the Bot tab, then this program's page (T14)
+    data class Program(val programId: String) : LinkLanding
+
     // the shell's Support tab, at the conversation (S1)
     data object SupportTab : LinkLanding
 
@@ -191,6 +194,9 @@ fun linkLanding(route: String, gateOpen: Boolean): LinkLanding {
     }
     if (route == QuickConnectActivity.ROUTE_NEEDS_YOU) {
         return if (gateOpen) LinkLanding.NeedsYou else LinkLanding.ConnectTab
+    }
+    if (route.startsWith(QuickConnectActivity.ROUTE_PROGRAM)) {
+        return if (gateOpen) LinkLanding.Program(route.removePrefix(QuickConnectActivity.ROUTE_PROGRAM)) else LinkLanding.ConnectTab
     }
     if (route == QuickConnectActivity.ROUTE_SUPPORT) {
         return if (gateOpen) LinkLanding.SupportTab else LinkLanding.ConnectTab

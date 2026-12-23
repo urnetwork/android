@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">%1$s को शुरू करता है</string>
     <string name="programs_node_messages">%1$s को संदेश भेजता है</string>
     <string name="programs_none_found">“%1$s” से मेल खाता कोई प्रोग्राम नहीं है।</string>
+    <string name="programs_notify_finish">पूरा होने पर मुझे बताएँ</string>
     <string name="programs_on_time">समय पर</string>
     <string name="programs_once">एक बार</string>
     <string name="programs_once_at">एक बार, %1$s को %2$s पर</string>

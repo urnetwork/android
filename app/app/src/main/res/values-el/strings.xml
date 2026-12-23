@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">εκκινεί %1$s</string>
     <string name="programs_node_messages">στέλνει μηνύματα σε %1$s</string>
     <string name="programs_none_found">Κανένα πρόγραμμα δεν ταιριάζει με «%1$s».</string>
+    <string name="programs_notify_finish">Ειδοποίηση όταν ολοκληρωθεί</string>
     <string name="programs_on_time">Στην ώρα του</string>
     <string name="programs_once">Μία φορά</string>
     <string name="programs_once_at">Μία φορά, %1$s στις %2$s</string>

@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">anaanzisha %1$s</string>
     <string name="programs_node_messages">anamtumia %1$s ujumbe</string>
     <string name="programs_none_found">Hakuna programu inayolingana na “%1$s”.</string>
+    <string name="programs_notify_finish">Nijulishe ikimalizika</string>
     <string name="programs_on_time">Kwa wakati</string>
     <string name="programs_once">Mara moja</string>
     <string name="programs_once_at">Mara moja, %1$s saa %2$s</string>

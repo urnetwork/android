@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">uruchamia %1$s</string>
     <string name="programs_node_messages">wysyła wiadomości do %1$s</string>
     <string name="programs_none_found">Żaden program nie pasuje do „%1$s”.</string>
+    <string name="programs_notify_finish">Powiadom mnie, gdy się zakończy</string>
     <string name="programs_on_time">Na czas</string>
     <string name="programs_once">Jeden raz</string>
     <string name="programs_once_at">Jeden raz, %1$s o %2$s</string>

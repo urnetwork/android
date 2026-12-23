@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">%1$s 실행</string>
     <string name="programs_node_messages">%1$s에게 메시지 전송</string>
     <string name="programs_none_found">‘%1$s’에 해당하는 프로그램이 없습니다.</string>
+    <string name="programs_notify_finish">끝나면 알림</string>
     <string name="programs_on_time">정시</string>
     <string name="programs_once">한 번</string>
     <string name="programs_once_at">한 번, %1$s %2$s</string>

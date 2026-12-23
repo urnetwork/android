@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">%1$s aracısını başlatır</string>
     <string name="programs_node_messages">%1$s aracısına ileti gönderir</string>
     <string name="programs_none_found">“%1$s” ile eşleşen program yok.</string>
+    <string name="programs_notify_finish">Bittiğinde bildir</string>
     <string name="programs_on_time">Zamanında</string>
     <string name="programs_once">Bir kez</string>
     <string name="programs_once_at">Bir kez, %1$s %2$s</string>

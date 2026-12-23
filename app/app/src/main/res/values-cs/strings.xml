@@ -2864,6 +2864,7 @@
     <string name="programs_node_launches">spouští %1$s</string>
     <string name="programs_node_messages">píše %1$s</string>
     <string name="programs_none_found">Hledanému výrazu „%1$s“ neodpovídá žádný program.</string>
+    <string name="programs_notify_finish">Upozornit mě, až skončí</string>
     <string name="programs_on_time">Včas</string>
     <string name="programs_once">Jednou</string>
     <string name="programs_once_at">Jednou, %1$s v %2$s</string>
