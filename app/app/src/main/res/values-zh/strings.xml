@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">发送前请预览要添加的内容。未勾选的内容不会附上。</string>
     <string name="support_attach_screenshot">屏幕截图</string>
     <string name="support_attach_title">添加到消息</string>
+    <string name="support_automatic">自动发送故障报告</string>
+    <string name="support_automatic_detail">当应用或代理出现故障时，支持团队会收到故障代码、发生次数和应用版本，不含文字、名称或文件。%1$d 天后停止。</string>
+    <string name="support_automatic_until">开启至 %1$s</string>
     <string name="support_delete_failed">无法删除 #%1$s</string>
     <string name="support_delete_text">客户支持会删除其保存的消息、文件和日志副本。您保险库中的记录会保留。</string>
     <string name="support_delete_title">要删除 #%1$s 吗？</string>

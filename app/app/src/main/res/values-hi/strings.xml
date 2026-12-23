@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">भेजने से पहले देख लें कि आप क्या जोड़ रहे हैं। बिना चुने कुछ भी नहीं जुड़ता।</string>
     <string name="support_attach_screenshot">स्क्रीनशॉट</string>
     <string name="support_attach_title">अपने संदेश में जोड़ें</string>
+    <string name="support_automatic">विफलता रिपोर्ट अपने-आप भेजें</string>
+    <string name="support_automatic_detail">जब ऐप या कोई एजेंट विफल होता है, तो सहायता टीम को विफलता का कोड, वह कितनी बार हुई और ऐप का संस्करण मिलता है, बिना टेक्स्ट, नाम या फ़ाइल के। %1$d दिन बाद बंद हो जाता है।</string>
+    <string name="support_automatic_until">%1$s तक चालू</string>
     <string name="support_delete_failed">#%1$s को हटाया नहीं जा सका</string>
     <string name="support_delete_text">सहायता संदेशों, फ़ाइलों और लॉग्स की अपनी कॉपी हटा देती है। आपकी तिजोरी का रिकॉर्ड बना रहता है।</string>
     <string name="support_delete_title">#%1$s हटाएँ?</string>

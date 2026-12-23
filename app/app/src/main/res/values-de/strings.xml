@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Sieh dir an, was du hinzufügst, bevor du es sendest. Nichts wird angehängt, was du nicht ankreuzt.</string>
     <string name="support_attach_screenshot">Screenshot</string>
     <string name="support_attach_title">Zur Nachricht hinzufügen</string>
+    <string name="support_automatic">Fehlerberichte automatisch senden</string>
+    <string name="support_automatic_detail">Wenn die App oder ein Agent versagt, erhält der Support den Fehlercode, wie oft er auftrat und die App-Version, ohne Text, Namen oder Dateien. Endet nach %1$d Tagen.</string>
+    <string name="support_automatic_until">Aktiv bis %1$s</string>
     <string name="support_delete_failed">#%1$s konnte nicht gelöscht werden</string>
     <string name="support_delete_text">Der Support löscht seine Kopie der Nachrichten, Dateien und Logs. Der Eintrag in deinem Tresor bleibt.</string>
     <string name="support_delete_title">#%1$s löschen?</string>

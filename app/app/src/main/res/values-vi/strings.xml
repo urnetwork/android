@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Xem trước những gì bạn thêm trước khi gửi. Không có gì được đính kèm nếu bạn không chọn.</string>
     <string name="support_attach_screenshot">Ảnh chụp màn hình</string>
     <string name="support_attach_title">Thêm vào tin nhắn của bạn</string>
+    <string name="support_automatic">Tự động gửi báo cáo lỗi</string>
+    <string name="support_automatic_detail">Khi ứng dụng hoặc tác nhân gặp lỗi, bộ phận hỗ trợ nhận mã lỗi, số lần xảy ra và phiên bản ứng dụng, không có văn bản, tên hay tệp. Dừng sau %1$d ngày.</string>
+    <string name="support_automatic_until">Bật đến %1$s</string>
     <string name="support_delete_failed">Không thể xóa #%1$s</string>
     <string name="support_delete_text">Bộ phận hỗ trợ xóa bản sao tin nhắn, tệp và nhật ký của họ. Bản ghi trong két của bạn vẫn còn.</string>
     <string name="support_delete_title">Xóa #%1$s?</string>

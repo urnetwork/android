@@ -671,6 +671,7 @@ internal object PreviewSupportActions : SupportActions {
     override fun dismissConfirm() = Unit
     override fun openAgents() = Unit
     override fun setAgents(settings: SupportAgentSettings) = Unit
+    override fun setAutomatic(on: Boolean) = Unit
 }
 
 /** A notice in a few words, for the previews. */

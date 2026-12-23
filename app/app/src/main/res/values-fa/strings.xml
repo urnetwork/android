@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">پیش از ارسال، آنچه را می‌افزایید ببینید. تا علامت نزنید، چیزی پیوست نمی‌شود.</string>
     <string name="support_attach_screenshot">نماگرفت</string>
     <string name="support_attach_title">افزودن به پیام شما</string>
+    <string name="support_automatic">ارسال خودکار گزارش‌های خرابی</string>
+    <string name="support_automatic_detail">وقتی برنامه یا یک عامل از کار می‌افتد، پشتیبانی کد خرابی، تعداد دفعات آن و نسخهٔ برنامه را دریافت می‌کند، بدون متن، نام یا فایل. پس از %1$d روز متوقف می‌شود.</string>
+    <string name="support_automatic_until">روشن تا %1$s</string>
     <string name="support_delete_failed">#%1$s حذف نشد</string>
     <string name="support_delete_text">پشتیبانی نسخه خود از پیام‌ها، فایل‌ها و لاگ‌ها را حذف می‌کند. سابقه در گاوصندوق شما می‌ماند.</string>
     <string name="support_delete_title">#%1$s حذف شود؟</string>

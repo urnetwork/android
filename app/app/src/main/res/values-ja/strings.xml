@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">送信前に追加する内容を確認してください。チェックしたもの以外は添付されません。</string>
     <string name="support_attach_screenshot">スクリーンショット</string>
     <string name="support_attach_title">メッセージに追加</string>
+    <string name="support_automatic">障害レポートを自動的に送信</string>
+    <string name="support_automatic_detail">アプリまたはエージェントに障害が起きると、障害コード、発生回数、アプリのバージョンがサポートに送られます。テキスト、名前、ファイルは含まれません。%1$d日後に停止します。</string>
+    <string name="support_automatic_until">%1$sまでオン</string>
     <string name="support_delete_failed">#%1$s を削除できませんでした</string>
     <string name="support_delete_text">サポート側のメッセージ、ファイル、ログのコピーが削除されます。あなたの保管庫の記録は残ります。</string>
     <string name="support_delete_title">#%1$s を削除しますか？</string>

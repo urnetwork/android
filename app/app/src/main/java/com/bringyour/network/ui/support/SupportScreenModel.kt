@@ -62,6 +62,8 @@ internal sealed interface SupportSheet {
     data class Agents(
         // null while they are read
         val settings: SupportAgentSettings?,
+        // null until it is read, and on a device that keeps no such grant
+        val automatic: SupportAutomatic? = null,
         val saving: Boolean = false,
         val error: String? = null,
     ) : SupportSheet
@@ -483,7 +485,22 @@ internal class SupportScreenModel<S : Any>(
         render()
         val asked = generation
         opened.setAgents(next) { answer ->
-            post { if (asked == generation) onAgentsSet(opened, answer) }
+            post { if (asked == generation) onAgentsSet(answer) { readAgents(opened) } }
+        }
+    }
+
+    /** The automatic reports' switch on the agents' sheet, beside what one holds: the person's own act. */
+    fun setAutomatic(on: Boolean) {
+        val opened = controller ?: return
+        val shown = sheet as? SupportSheet.Agents ?: return
+        if (shown.saving || shown.automatic == null) {
+            return
+        }
+        sheet = shown.copy(saving = true, error = null)
+        render()
+        val asked = generation
+        opened.setAutomatic(on) { answer ->
+            post { if (asked == generation) onAgentsSet(answer) { readAutomatic(opened, saved = true) } }
         }
     }
 
@@ -926,16 +943,37 @@ internal class SupportScreenModel<S : Any>(
                         is SupportRead.Failed -> shown.copy(saving = false, error = answer.message)
                     }
                     render()
+                    if (shown.automatic == null && answer is SupportRead.Ok) {
+                        readAutomatic(opened, saved = false)
+                    }
                 }
             }
         }
     }
 
-    private fun onAgentsSet(opened: SupportController, answer: SidecarAnswer) {
+    // saved: this reads back what the person set, which the sheet waits for
+    private fun readAutomatic(opened: SupportController, saved: Boolean) {
+        val asked = generation
+        opened.automatic { answer ->
+            post {
+                val shown = sheet as? SupportSheet.Agents
+                if (asked == generation && shown != null) {
+                    val saving = shown.saving && !saved
+                    sheet = when (answer) {
+                        is SupportRead.Ok -> shown.copy(automatic = answer.value, saving = saving)
+                        is SupportRead.Failed -> shown.copy(saving = saving, error = if (saved) answer.message else shown.error)
+                    }
+                    render()
+                }
+            }
+        }
+    }
+
+    private fun onAgentsSet(answer: SidecarAnswer, readBack: () -> Unit) {
         val shown = sheet as? SupportSheet.Agents ?: return
         if (answer is SidecarAnswer.Done) {
             // what the sdk holds now, read back rather than assumed
-            readAgents(opened)
+            readBack()
             return
         }
         sheet = shown.copy(saving = false, error = messageOf(answer))

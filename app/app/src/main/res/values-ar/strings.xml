@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">عاين ما تضيفه قبل إرساله. لا يُرفق شيء ما لم تحدده.</string>
     <string name="support_attach_screenshot">لقطة شاشة</string>
     <string name="support_attach_title">أضف إلى رسالتك</string>
+    <string name="support_automatic">إرسال تقارير الأعطال تلقائيًا</string>
+    <string name="support_automatic_detail">عند تعطل التطبيق أو أحد الوكلاء، يتلقى فريق الدعم رمز العطل وعدد مرات حدوثه وإصدار التطبيق، دون نص أو أسماء أو ملفات. يتوقف بعد %1$d يومًا.</string>
+    <string name="support_automatic_until">مفعّل حتى %1$s</string>
     <string name="support_delete_failed">تعذّر حذف #%1$s</string>
     <string name="support_delete_text">يحذف الدعم نسخته من الرسائل والملفات والسجلات. يبقى السجل المحفوظ في خزنتك.</string>
     <string name="support_delete_title">هل تريد حذف #%1$s؟</string>

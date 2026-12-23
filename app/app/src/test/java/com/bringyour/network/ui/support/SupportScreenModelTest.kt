@@ -49,6 +49,8 @@ class SupportScreenModelTest {
         val logs = ArrayDeque<(SupportRead<SupportBundle>) -> Unit>()
         val agentReads = ArrayDeque<(SupportRead<SupportAgentSettings>) -> Unit>()
         val agentSets = ArrayDeque<Pair<SupportAgentSettings, (SidecarAnswer) -> Unit>>()
+        val automaticReads = ArrayDeque<(SupportRead<SupportAutomatic>) -> Unit>()
+        val automaticSets = ArrayDeque<Pair<Boolean, (SidecarAnswer) -> Unit>>()
         var closed = false
 
         override fun wake(answer: (SidecarAnswer) -> Unit) {
@@ -99,6 +101,15 @@ class SupportScreenModelTest {
         override fun setAgents(settings: SupportAgentSettings, answer: (SidecarAnswer) -> Unit) {
             events.add("$name:set-agents")
             agentSets.addLast(settings to answer)
+        }
+
+        override fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit) {
+            automaticReads.addLast(answer)
+        }
+
+        override fun setAutomatic(on: Boolean, answer: (SidecarAnswer) -> Unit) {
+            events.add("$name:set-automatic:$on")
+            automaticSets.addLast(on to answer)
         }
 
         override fun close() {
@@ -1179,5 +1190,57 @@ class SupportScreenModelTest {
         controller.agentSets.removeFirst().second(SidecarAnswer.Refused("error", "no store"))
         runPosted()
         assertEquals(SupportSheet.Agents(on, error = "no store"), model.ui.sheet)
+    }
+
+    @Test
+    fun automaticReportsMoveOnlyWithWhatTheSdkHolds() {
+        val model = openModel()
+        model.openAgents()
+        // not set before it is read
+        model.setAutomatic(true)
+        assertEquals(0, controller.automaticSets.size)
+        val agents = SupportAgentSettings(agents = true, agentLogs = false)
+        controller.agentReads.removeFirst()(SupportRead.Ok(agents))
+        runPosted()
+        val off = SupportAutomatic(on = false, untilMillis = 0, days = 30, allowed = true)
+        controller.automaticReads.removeFirst()(SupportRead.Ok(off))
+        runPosted()
+        assertEquals(SupportSheet.Agents(agents, off), model.ui.sheet)
+
+        model.setAutomatic(true)
+        assertEquals(SupportSheet.Agents(agents, off, saving = true), model.ui.sheet)
+        // one act at a time on the sheet
+        model.setAutomatic(true)
+        model.setAgents(agents.copy(agents = false))
+        assertEquals(1, controller.automaticSets.size)
+        assertEquals(0, controller.agentSets.size)
+        val (set, answer) = controller.automaticSets.removeFirst()
+        assertTrue(set)
+        answer(SidecarAnswer.Done(""))
+        runPosted()
+        assertTrue((model.ui.sheet as SupportSheet.Agents).saving)
+        val on = off.copy(on = true, untilMillis = 1_800_000_000_000)
+        controller.automaticReads.removeFirst()(SupportRead.Ok(on))
+        runPosted()
+        assertEquals(SupportSheet.Agents(agents, on), model.ui.sheet)
+
+        model.setAutomatic(false)
+        controller.automaticSets.removeFirst().second(SidecarAnswer.Refused("error", "no store"))
+        runPosted()
+        assertEquals(SupportSheet.Agents(agents, on, error = "no store"), model.ui.sheet)
+    }
+
+    @Test
+    fun aDeviceThatKeepsNoGrantShowsNoSwitchForIt() {
+        val model = openModel()
+        model.openAgents()
+        val agents = SupportAgentSettings(agents = true, agentLogs = false)
+        controller.agentReads.removeFirst()(SupportRead.Ok(agents))
+        runPosted()
+        controller.automaticReads.removeFirst()(SupportRead.Failed("no vault"))
+        runPosted()
+        assertEquals(SupportSheet.Agents(agents), model.ui.sheet)
+        model.setAutomatic(true)
+        assertEquals(0, controller.automaticSets.size)
     }
 }

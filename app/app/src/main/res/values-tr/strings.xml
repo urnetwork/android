@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Göndermeden önce eklediklerinize bakın. İşaretlemediğiniz hiçbir şey eklenmez.</string>
     <string name="support_attach_screenshot">Ekran görüntüsü</string>
     <string name="support_attach_title">Mesajınıza ekleyin</string>
+    <string name="support_automatic">Hata raporlarını otomatik gönder</string>
+    <string name="support_automatic_detail">Uygulama veya bir ajan başarısız olduğunda destek ekibi hata kodunu, kaç kez olduğunu ve uygulama sürümünü alır; metin, ad veya dosya içermez. %1$d gün sonra durur.</string>
+    <string name="support_automatic_until">%1$s tarihine kadar açık</string>
     <string name="support_delete_failed">#%1$s silinemedi</string>
     <string name="support_delete_text">Destek; mesajların, dosyaların ve günlüklerin kendi kopyasını siler. Kasanızdaki kayıt kalır.</string>
     <string name="support_delete_title">#%1$s silinsin mi?</string>

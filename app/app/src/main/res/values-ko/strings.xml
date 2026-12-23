@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">보내기 전에 추가할 내용을 미리 확인하세요. 선택하지 않은 것은 첨부되지 않습니다.</string>
     <string name="support_attach_screenshot">스크린샷</string>
     <string name="support_attach_title">메시지에 추가</string>
+    <string name="support_automatic">오류 보고서 자동 전송</string>
+    <string name="support_automatic_detail">앱이나 에이전트에 오류가 발생하면 오류 코드, 발생 횟수, 앱 버전이 지원팀에 전송됩니다. 텍스트, 이름, 파일은 포함되지 않습니다. %1$d일 후 중지됩니다.</string>
+    <string name="support_automatic_until">%1$s까지 켜짐</string>
     <string name="support_delete_failed">#%1$s을(를) 삭제할 수 없습니다</string>
     <string name="support_delete_text">고객 지원이 보관한 메시지, 파일, 로그 사본이 삭제됩니다. 내 보관함의 기록은 남습니다.</string>
     <string name="support_delete_title">#%1$s을(를) 삭제할까요?</string>

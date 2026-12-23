@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Vérifiez ce que vous ajoutez avant l’envoi. Rien n’est joint sans que vous l’ayez coché.</string>
     <string name="support_attach_screenshot">Capture d’écran</string>
     <string name="support_attach_title">Ajouter à votre message</string>
+    <string name="support_automatic">Envoyer automatiquement les rapports d’échec</string>
+    <string name="support_automatic_detail">Quand l’app ou un agent échoue, l’assistance reçoit le code de l’échec, sa fréquence et la version de l’app, sans texte, nom ni fichier. S’arrête après %1$d jours.</string>
+    <string name="support_automatic_until">Activé jusqu’au %1$s</string>
     <string name="support_delete_failed">Impossible de supprimer #%1$s</string>
     <string name="support_delete_text">L’assistance supprime sa copie des messages, fichiers et journaux. La trace dans votre coffre reste.</string>
     <string name="support_delete_title">Supprimer #%1$s ?</string>

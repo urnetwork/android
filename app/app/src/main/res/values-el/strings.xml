@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Δείτε τι προσθέτετε πριν το στείλετε. Τίποτα δεν επισυνάπτεται αν δεν το επιλέξετε.</string>
     <string name="support_attach_screenshot">Στιγμιότυπο οθόνης</string>
     <string name="support_attach_title">Προσθήκη στο μήνυμά σας</string>
+    <string name="support_automatic">Αυτόματη αποστολή αναφορών σφαλμάτων</string>
+    <string name="support_automatic_detail">Όταν αποτυγχάνει η εφαρμογή ή ένας πράκτορας, η υποστήριξη λαμβάνει τον κωδικό της αποτυχίας, πόσες φορές συνέβη και την έκδοση της εφαρμογής, χωρίς κείμενο, ονόματα ή αρχεία. Σταματά μετά από %1$d ημέρες.</string>
+    <string name="support_automatic_until">Ενεργό έως %1$s</string>
     <string name="support_delete_failed">Δεν ήταν δυνατή η διαγραφή του #%1$s</string>
     <string name="support_delete_text">Η υποστήριξη διαγράφει το αντίγραφό της από τα μηνύματα, τα αρχεία και τις καταγραφές. Η εγγραφή στο θησαυροφυλάκιό σας παραμένει.</string>
     <string name="support_delete_title">Διαγραφή του #%1$s;</string>

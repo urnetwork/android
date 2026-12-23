@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Bekijk wat je toevoegt voordat je het verstuurt. Er gaat niets mee wat je niet aanvinkt.</string>
     <string name="support_attach_screenshot">Schermafbeelding</string>
     <string name="support_attach_title">Toevoegen aan je bericht</string>
+    <string name="support_automatic">Foutrapporten automatisch versturen</string>
+    <string name="support_automatic_detail">Als de app of een agent faalt, krijgt support de foutcode, hoe vaak het gebeurde en de appversie, zonder tekst, namen of bestanden. Stopt na %1$d dagen.</string>
+    <string name="support_automatic_until">Aan tot %1$s</string>
     <string name="support_delete_failed">Kan #%1$s niet verwijderen</string>
     <string name="support_delete_text">Support verwijdert zijn kopie van de berichten, bestanden en logbestanden. De vermelding in je kluis blijft.</string>
     <string name="support_delete_title">#%1$s verwijderen?</string>

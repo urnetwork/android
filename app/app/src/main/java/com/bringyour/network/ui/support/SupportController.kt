@@ -49,6 +49,11 @@ internal interface SupportController {
 
     fun setAgents(settings: SupportAgentSettings, answer: (SidecarAnswer) -> Unit)
 
+    // whether failures are reported by themselves, on a device that keeps the person's grant
+    fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit)
+
+    fun setAutomatic(on: Boolean, answer: (SidecarAnswer) -> Unit)
+
     // ends its listeners; a call already made still answers
     fun close()
 }
@@ -197,4 +202,15 @@ internal data class SupportAgentSettings(
     val agents: Boolean,
     // their messages may carry the support bundle
     val agentLogs: Boolean,
+)
+
+/** The person's grant of automatic failure reports for their network (§28.6). */
+internal data class SupportAutomatic(
+    val on: Boolean,
+    // when it ends by itself, 0 while it is off
+    val untilMillis: Long,
+    // the days it lasts once turned on
+    val days: Int,
+    // whether the network lets such a report go
+    val allowed: Boolean,
 )
