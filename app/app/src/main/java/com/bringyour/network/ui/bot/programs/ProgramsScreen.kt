@@ -49,7 +49,8 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -95,7 +96,7 @@ internal fun ProgramsPage(
     val page = templates.page
     if (page != null) {
         TemplateScreen(page, templates) { task, back, choose ->
-            ModelsScreen(onBack = back, initialTask = task, onModelChosen = choose)
+            PickerScreen(PickerTarget(task = task, choice = true), onBack = back, onDone = choose)
         }
         return
     }

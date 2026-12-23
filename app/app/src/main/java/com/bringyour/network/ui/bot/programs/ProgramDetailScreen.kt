@@ -33,7 +33,8 @@ import androidx.compose.ui.window.DialogProperties
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotRunDeadline
 import com.bringyour.network.ui.bot.balance.computeBalanceMoney
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.bot.plan.BotWorkPlanLayout
 import com.bringyour.network.ui.bot.plan.BotWorkPlanStepList
 import com.bringyour.network.ui.bot.plan.links
@@ -210,7 +211,7 @@ private fun ProgramPageContent(
                 programs.refresh(selection)
             }
             Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-                ModelsScreen(onBack = close, program = pick, onProgramSaved = close)
+                PickerScreen(PickerTarget(pick.task, pick.programId, pick.version, pick.id), onBack = close, onDone = { close() })
             }
         }
     }
@@ -283,7 +284,7 @@ private fun ProgramPageContent(
             programId = programId,
             current = page.refinement,
             controller = programs.refinement,
-            picker = { back, choose -> ModelsScreen(onBack = back, onModelChosen = choose) },
+            picker = { back, choose -> PickerScreen(PickerTarget(choice = true), onBack = back, onDone = choose) },
             refresh = { programs.refresh(selection) },
             unavailable = { programs.failed(selection) },
         )

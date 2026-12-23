@@ -13,7 +13,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 
 internal enum class PersonalGallery { Templates, Skills }
 
@@ -48,7 +49,7 @@ internal fun PersonalGalleryPage(
     }
     when {
         gallery == PersonalGallery.Templates && templates != null -> TemplateScreen(templates, model.templates) { task, back, choose ->
-            ModelsScreen(onBack = back, initialTask = task, onModelChosen = choose)
+            PickerScreen(PickerTarget(task = task, choice = true), onBack = back, onDone = choose)
         }
         gallery == PersonalGallery.Skills && skills != null -> SkillScreen(skills, model.skills, onTalk)
         model.ui.host != null || model.ui.list == ProgramsPart.Failed -> Column {

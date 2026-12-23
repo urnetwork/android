@@ -737,7 +737,7 @@ internal fun BotCreateHarnessFrame(@StringRes titleId: Int, @StringRes lineId: I
     BotSessionsPage(titleId, onBack) {
         Text(stringResource(id = lineId), style = MaterialTheme.typography.bodyLarge, color = TextMuted)
         Spacer(modifier = Modifier.height(8.dp))
-        com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = false)
+        com.bringyour.network.ui.bot.balance.EnclaveOffer(indexer = false)
     }
 }
 

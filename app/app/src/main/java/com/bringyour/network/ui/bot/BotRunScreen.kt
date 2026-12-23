@@ -87,7 +87,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.PersonalGalleryPage
 import com.bringyour.network.ui.bot.programs.PersonalGallery
 import com.bringyour.network.ui.bot.models.ModelTask
-import com.bringyour.network.ui.bot.models.title
+import com.bringyour.network.ui.bot.models.modelTaskWords
 import com.bringyour.network.ui.bot.attached.AttachedSessions
 import com.bringyour.network.ui.bot.limit.PlanLimitActions
 import com.bringyour.network.ui.bot.limit.PlanLimitCards
@@ -283,7 +283,7 @@ internal fun BotRunContent(
     }
     Column(modifier = Modifier.fillMaxSize().background(PageBackground).imePadding()) {
         if (ui.body == BotRunBody.Open) {
-            com.bringyour.network.ui.bot.balance.ComputeFirstSuggestion(burner = false, used = ui.sessionAgent != null) {
+            com.bringyour.network.ui.bot.balance.FirstSuggestion(burner = false, used = ui.sessionAgent != null) {
                 openModels?.invoke()
             }
         }
@@ -420,7 +420,7 @@ private fun BotPills(
                 }
                 val model = ui.model
                 val task = ModelTask.entries.firstOrNull { it.id == ui.modelTask }
-                val suffix = if (task == null) "" else " · " + task.title()
+                val suffix = if (task == null) "" else " · " + stringResource(modelTaskWords(task.id))
                 if (model == null && openModels != null) {
                     // no model yet: the pill still opens Models (T4)
                     BotPill(onClick = openModels, icon = { BotPillIcon(Icons.Outlined.Psychology) }) {
@@ -943,7 +943,7 @@ internal fun BotHarnessStrength(
 private fun BotModelsSheet(sheet: BotRunSheet.Models, actions: BotRunActions) {
     Text(stringResource(id = R.string.bot_run_models_title), style = MaterialTheme.typography.titleMedium, color = TextOnBackground)
     sheet.quote?.let { quote ->
-        com.bringyour.network.ui.bot.balance.ComputeSwitchCost(quote)
+        com.bringyour.network.ui.bot.models.ModelSwitchCost(quote)
         OutlinedButton(onClick = { actions.chooseModel(quote.to) }, enabled = !sheet.choosing) {
             Text(stringResource(R.string.continue_txt))
         }
