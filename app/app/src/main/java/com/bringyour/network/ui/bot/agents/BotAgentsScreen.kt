@@ -71,6 +71,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -477,7 +478,7 @@ private fun BotAgentsFeedList(
                         body = item.task,
                         settings = settings,
                     )
-                    is BotAgentsFeedItem.Approval -> BotApprovalItem(item, ui.deciding, settings, nowMillis, actions, openDelivery)
+                    is BotAgentsFeedItem.Approval -> BotApprovalItem(item, ui.deciding, nowMillis, actions, openDelivery)
                     is BotAgentsFeedItem.Conversation -> BotConversationItem(item, settings, nowMillis)
                 }
             }
@@ -499,12 +500,10 @@ private fun BotFeedRow(
     bodyColor: Color = TextOnBackground,
     me: Boolean = false,
     unverified: Boolean = false,
-    icon: ImageVector? = null,
 ) {
     Row(verticalAlignment = Alignment.Top) {
         when {
             me -> BotMeAvatar()
-            icon != null -> BotIconAvatar(icon, avatarColor)
             else -> BotAgentAvatar(avatar, avatarColor, size = 32)
         }
         Spacer(Modifier.width(10.dp))
@@ -619,7 +618,6 @@ private fun BotConversationItem(item: BotAgentsFeedItem.Conversation, settings: 
 private fun BotApprovalItem(
     item: BotAgentsFeedItem.Approval,
     deciding: Set<String>,
-    settings: BotAgentsSettings,
     nowMillis: Long,
     actions: BotAgentsActions,
     openDelivery: ((String) -> Unit)?,
@@ -651,18 +649,37 @@ private fun BotApprovalItem(
         }
         return
     }
-    BotFeedRow(
-        avatar = "",
-        avatarColor = Amber,
-        name = approval.action.ifEmpty { stringResource(id = R.string.bot_agents_needs_approval) },
-        host = "",
-        tag = if (approval.action.isEmpty()) "" else stringResource(id = R.string.bot_agents_needs_approval),
-        when_ = botAgentsAgo(item.atMillis, nowMillis),
-        body = approval.text,
-        settings = settings,
+    // Never BotFeedRow, which elides: the person decides on every word of the action
+    // the decision signs, so nothing here is cut (DESIGN-UI.md T5).
+    Row(verticalAlignment = Alignment.Top) {
         // the sdk does not say which agent asks (AN-106), so no agent's avatar
-        icon = Icons.Outlined.PendingActions,
-    )
+        BotIconAvatar(Icons.Outlined.PendingActions, Amber)
+        Spacer(Modifier.width(10.dp))
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(id = R.string.bot_agents_needs_approval),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = TextOnBackground,
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    botAgentsAgo(item.atMillis, nowMillis),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = TextFaint,
+                    maxLines = 1,
+                )
+            }
+            // the action as the core built it says what it does; its kind alone only where the core gave no text
+            Text(
+                approval.text.ifBlank { approval.action },
+                style = MaterialTheme.typography.bodySmall,
+                color = TextOnBackground,
+                fontFamily = FontFamily.Monospace,
+            )
+        }
+    }
     Row(
         modifier = Modifier.padding(start = 42.dp, top = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
