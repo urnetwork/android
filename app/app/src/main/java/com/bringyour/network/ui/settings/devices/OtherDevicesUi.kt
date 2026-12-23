@@ -33,7 +33,9 @@ internal data class OtherDevice(
     val name: String,
     // an Sdk.SidecarDevice* state
     val stateId: String,
-    val changedAtMillis: Long,
+    // the day it was added, 0 for none known
+    val addedAtMillis: Long,
+    // it can be taken away, or be reported as lost or stolen after it was
     val canRevoke: Boolean,
 ) : KitRowValue
 
@@ -46,8 +48,12 @@ internal data class RevocationUi(
     val deviceName: String,
     // an Sdk.SidecarRevokeStep*
     val stepId: String,
+    // it already went the ordinary way: this reports it as lost or stolen
+    val removed: Boolean = false,
+    // the person's answer, "" until they gave one
     val reasonId: String = "",
     val heldAtMillis: Long = 0,
+    val canPreview: Boolean = false,
     val sinceAtMillis: Long = 0,
     val plan: KitWindow<RevokeLine> = KitWindow(emptyList(), KitNewest.First),
     // by Sdk.SidecarRevokeEffect*
@@ -58,6 +64,8 @@ internal data class RevocationUi(
     val canRevoke: Boolean = false,
     val refusalId: String = "",
     val refusalText: String = "",
+    // another of the person's devices can take it away where this one can't
+    val anotherCanRevoke: Boolean = false,
 )
 
 /** A line of the plan, under its effect. */
@@ -96,7 +104,7 @@ private fun otherDevice(row: SidecarOtherDeviceRow) = OtherDevice(
     key = row.key,
     name = row.name,
     stateId = row.stateId,
-    changedAtMillis = maxOf(row.changedAtMillis, row.admittedAtMillis),
+    addedAtMillis = row.admittedAtMillis,
     canRevoke = row.canRevoke,
 )
 
@@ -107,8 +115,10 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
         deviceKey = revocation.deviceKey,
         deviceName = revocation.deviceName,
         stepId = revocation.stepId,
+        removed = revocation.removed,
         reasonId = revocation.reasonId,
         heldAtMillis = revocation.heldAtMillis,
+        canPreview = revocation.canPreview,
         sinceAtMillis = revocation.sinceAtMillis,
         plan = revocation.list.toWindow(rows, KitNewest.First, version),
         counts = mapOf(
@@ -124,6 +134,7 @@ private fun revocation(revocation: SidecarDeviceRevocation, previous: Revocation
         canRevoke = revocation.canRevoke,
         refusalId = revocation.refusalId,
         refusalText = revocation.refusalText,
+        anotherCanRevoke = revocation.anotherCanRevoke,
     )
 }
 

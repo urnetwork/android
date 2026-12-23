@@ -340,10 +340,7 @@ private fun approvalOperation(operationId: String): String = when (operationId) 
 private fun ApprovalOldDeviceRow(device: ApprovalOldDevice) {
     KitRow(
         title = pageAddress(device.deviceId),
-        supporting = kitFacts(
-            stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
-            if (device.changedAtMillis == 0L) null else stringResource(R.string.bot_sessions_last_active, pageTime(device.changedAtMillis)),
-        ),
+        supporting = stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
     )
 }
 
