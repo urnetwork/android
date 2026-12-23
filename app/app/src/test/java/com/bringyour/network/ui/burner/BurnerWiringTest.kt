@@ -54,8 +54,9 @@ class BurnerWiringTest {
         assertEquals(listOf("BurnerRead.kt"), using(Regex("""kotlinx\.serialization\.json|JSONObject|JSONArray|checkedSidecarReply""")))
         // no screen polls or has a thread of its own beside the controllers': the notice of a change only goes by itself
         assertEquals(listOf("BurnerRead.kt", "mail/MailNoticeBar.kt"), using(Regex("""import kotlinx\.coroutines\.delay|Thread\(|Timer\(""")))
-        // what leaves the main thread draws nothing and decides nothing: it decodes a picture
-        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""\bDispatchers\.""")))
+        // what leaves the main thread draws nothing and decides nothing: it decodes a picture, and copies a file between the
+        // system's dialog and the cache
+        assertEquals(listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt", "mail/MessageBody.kt"), using(Regex("""\bDispatchers\.""")))
     }
 
     @Test
