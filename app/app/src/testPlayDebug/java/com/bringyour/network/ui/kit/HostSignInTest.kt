@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.kit
 
 import android.content.Intent
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.bringyour.network.LoginActivity
@@ -42,13 +44,14 @@ class HostSignInTest : ScreenshotTest() {
 
     private fun started(): Intent? = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
 
-    private fun show(addSignIn: (() -> Unit)? = { added += 1 }) = compose.setContent {
-        URNetworkTheme {
-            CompositionLocalProvider(LocalAddSignIn provides addSignIn) {
-                val read = pageReadOf(host)
-                val words = pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read.")
-                KitColumn { read(read.shown, words, onRetry = {}) {} }
-            }
+    private fun show(addSignIn: (() -> Unit)? = { added += 1 }) = compose.setContent { Page(addSignIn) }
+
+    @Composable
+    private fun Page(addSignIn: (() -> Unit)?) = URNetworkTheme {
+        CompositionLocalProvider(LocalAddSignIn provides addSignIn) {
+            val read = pageReadOf(host)
+            val words = pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read.")
+            KitColumn { read(read.shown, words, onRetry = {}) {} }
         }
     }
 
@@ -116,8 +119,29 @@ class HostSignInTest : ScreenshotTest() {
         host = ended(SidecarSignInAct.SIGN_IN_AGAIN)
         show()
         compose.onNodeWithText("Sign in").performClick()
-        compose.runOnIdle { host = SidecarHostState.Starting }
+        for (state in listOf(SidecarHostState.Starting, SidecarHostState.Online)) {
+            compose.runOnIdle { host = state }
+            compose.onNodeWithText(question).assertDoesNotExist()
+        }
+        // the session ends a second time, and the question waits for a tap again
+        compose.runOnIdle { host = ended(SidecarSignInAct.SIGN_IN_AGAIN) }
+        assertOffers("Sign in")
         compose.onNodeWithText(question).assertDoesNotExist()
         assertNull(started())
+    }
+
+    /** The screen is made anew while the question stands, and the session ends again later. */
+    @Test
+    fun aQuestionLeftOpenDoesNotComeUpForALaterEnd() {
+        host = ended(SidecarSignInAct.SIGN_IN_AGAIN)
+        val app = StateRestorationTester(compose)
+        app.setContent { Page { added += 1 } }
+        compose.onNodeWithText("Sign in").performClick()
+        compose.onNodeWithText(question).assertExists()
+        host = SidecarHostState.Starting
+        app.emulateSavedInstanceStateRestore()
+        compose.runOnIdle { host = ended(SidecarSignInAct.SIGN_IN_AGAIN) }
+        assertOffers("Sign in")
+        compose.onNodeWithText(question).assertDoesNotExist()
     }
 }

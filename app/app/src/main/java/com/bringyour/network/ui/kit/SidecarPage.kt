@@ -10,7 +10,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -369,7 +369,8 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
 
 @Composable
 private fun signInAgain(): KitAction {
-    var asks by rememberSaveable { mutableStateOf(false) }
+    // not saved: a question kept over a restart could come up again for a later end of the session
+    var asks by remember { mutableStateOf(false) }
     val signOut = rememberSignOut()
     if (asks) {
         KitConfirm(

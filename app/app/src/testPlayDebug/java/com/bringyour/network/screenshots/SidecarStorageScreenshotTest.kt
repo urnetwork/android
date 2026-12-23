@@ -1,7 +1,9 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.cloud.CloudChoice
 import com.bringyour.network.ui.account.cloud.CloudLinks
@@ -43,6 +45,7 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
@@ -55,6 +58,9 @@ private const val AT = 1_735_819_200_000L
 private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
 
 private const val GIB = 1L shl 30
+
+// the largest font size Android's settings offer (200%, Android 14 on)
+private const val LARGEST_FONT_SCALE = 2.0f
 
 /**
  * Account's storage and cloud pages, drawn from fixed states: Storage (ST2 to
@@ -71,6 +77,15 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
+
+    /** The session was ended elsewhere, and a guest needs a way to sign in before a new one. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun aGuestWhoseSessionEnded() = draw("storage-guest-large-font-compact") {
+        CompositionLocalProvider(LocalAddSignIn provides {}) {
+            Storage(null, SidecarHostState.Unenrolled(SidecarHostState.CORE_REASON_SESSION_ENDED, SidecarSignInAct.ADD_SIGN_IN))
+        }
+    }
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
@@ -220,8 +235,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Storage(ui: StorageUi) =
-        StorageFrame(ui, SidecarHostState.Online, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
+    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online) =
+        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
 
     @Composable
     private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})
