@@ -68,6 +68,15 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aLongPrompt() = page("bot-attached-long-prompt-compact", sample.copy(run = long))
 
+    // no line may read as "rm -rf /"
+    @Test
+    @Config(qualifiers = "w360dp-h900dp-port-xhdpi")
+    fun aLongPromptOnANarrowPhone() = page("bot-attached-long-prompt-narrow", sample.copy(run = long))
+
+    @Test
+    @Config(qualifiers = "w360dp-h1600dp-port-xhdpi", fontScale = 2f)
+    fun aLongPromptInLargestText() = page("bot-attached-long-prompt-large-font-narrow", sample.copy(run = long))
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun aLongPromptBesideTheList() = page("bot-attached-long-prompt-expanded", sample.copy(run = long))
