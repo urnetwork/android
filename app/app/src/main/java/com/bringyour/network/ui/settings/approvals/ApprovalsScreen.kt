@@ -176,6 +176,7 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
     val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "")
+    val elsewhere = stringResource(R.string.other_device_no_key_here)
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
@@ -192,6 +193,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         KitColumn {
             outcome?.let { note(it, key = "outcome") }
             if (detail.refusedText.isNotEmpty()) note(detail.refusedText, key = "refused")
+            if (detail.elsewhere) note(elsewhere, key = "elsewhere")
             if (about.isNotEmpty()) group("about") { KitFacts(about) }
             if (detail.safetyNumber.isNotEmpty()) {
                 title(safety, key = "safety-title")
