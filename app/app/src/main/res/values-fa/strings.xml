@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">متن می‌گوید %1$s، اما این پیوند %2$s را باز می‌کند.</string>
     <string name="burner_link_title">این پیوند باز شود؟</string>
     <string name="burner_live_from">زنده از %1$s</string>
+    <string name="burner_load_images">بارگیری تصویرها</string>
+    <string name="burner_load_images_failed">برخی تصویرها بارگیری نشدند.</string>
+    <string name="burner_load_images_note">بارگیری تصویرها از وب به فرستنده نشان می‌دهد که این پیام را باز کرده‌اید و چه زمانی.</string>
+    <string name="burner_load_images_off">این دستگاه نمی‌تواند تصویرها را از وب بارگیری کند.</string>
     <string name="burner_login_mail_from">چه کسی ایمیل فرستاده</string>
     <string name="burner_logins_failed">خواندن اطلاعات ورود شما ممکن نشد.</string>
     <string name="burner_logins_not_consented">این دستگاه نمی‌تواند اطلاعات ورود شما را بخواند.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">در انتظار تأیید روی دستگاهی دیگر</string>
     <string name="burner_waiting_address_line">این نشانی هنوز ایجاد نشده است. پس از تأیید آنجا، دوباره امتحان کنید.</string>
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
-    <string name="burner_web_images">تصویرهای وب بارگیری نمی‌شوند.</string>
     <string name="burner_write">پیام خود را بنویسید</string>
     <string name="burner_yesterday">دیروز</string>
     <string name="calendar_links_default">تقویم پیش‌فرض</string>

@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">文中には %1$s とありますが、開くのは %2$s です。</string>
     <string name="burner_link_title">このリンクを開きますか？</string>
     <string name="burner_live_from">%1$s からリアルタイムで表示中</string>
+    <string name="burner_load_images">画像を読み込む</string>
+    <string name="burner_load_images_failed">一部の画像を読み込めませんでした。</string>
+    <string name="burner_load_images_note">ウェブ上の画像を読み込むと、このメッセージを開いたことと開いた時刻が送信者に伝わります。</string>
+    <string name="burner_load_images_off">このデバイスではウェブ上の画像を読み込めません。</string>
     <string name="burner_login_mail_from">メールの送信元</string>
     <string name="burner_logins_failed">ログイン情報を読み取れませんでした。</string>
     <string name="burner_logins_not_consented">このデバイスではログイン情報を読み取れません。</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">ほかのデバイスでの承認待ちです</string>
     <string name="burner_waiting_address_line">アドレスはまだ作成されていません。そちらで承認してから、もう一度お試しください。</string>
     <string name="burner_waiting_line">まだ何も送信されていません。そのデバイスで承認してから、もう一度送信してください。</string>
-    <string name="burner_web_images">ウェブ上の画像は読み込まれません。</string>
     <string name="burner_write">メッセージを入力</string>
     <string name="burner_yesterday">昨日</string>
     <string name="calendar_links_default">デフォルトのカレンダー</string>

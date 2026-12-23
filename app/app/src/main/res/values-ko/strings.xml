@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">텍스트에는 %1$s(이)라고 되어 있지만 %2$s이(가) 열립니다.</string>
     <string name="burner_link_title">이 링크를 여시겠습니까?</string>
     <string name="burner_live_from">%1$s에서 실시간으로 표시 중</string>
+    <string name="burner_load_images">이미지 불러오기</string>
+    <string name="burner_load_images_failed">일부 이미지를 불러올 수 없습니다.</string>
+    <string name="burner_load_images_note">웹에 있는 이미지를 불러오면 이 메시지를 열었다는 사실과 연 시각을 보낸 사람이 알 수 있습니다.</string>
+    <string name="burner_load_images_off">이 기기에서는 웹에 있는 이미지를 불러올 수 없습니다.</string>
     <string name="burner_login_mail_from">메일을 보낸 곳</string>
     <string name="burner_logins_failed">로그인 정보를 읽지 못했습니다.</string>
     <string name="burner_logins_not_consented">이 기기에서는 로그인 정보를 읽을 수 없습니다.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">다른 기기의 승인을 기다리는 중</string>
     <string name="burner_waiting_address_line">주소가 아직 생성되지 않았습니다. 그 기기에서 승인한 후 다시 시도하세요.</string>
     <string name="burner_waiting_line">아직 아무것도 보내지 않았습니다. 그 기기에서 승인한 뒤 다시 보내세요.</string>
-    <string name="burner_web_images">웹에 있는 이미지는 불러오지 않습니다.</string>
     <string name="burner_write">메시지를 입력하세요</string>
     <string name="burner_yesterday">어제</string>
     <string name="calendar_links_default">기본 캘린더</string>

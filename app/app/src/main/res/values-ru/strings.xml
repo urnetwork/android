@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">В тексте указано %1$s, но ссылка открывает %2$s.</string>
     <string name="burner_link_title">Открыть эту ссылку?</string>
     <string name="burner_live_from">В реальном времени с %1$s</string>
+    <string name="burner_load_images">Загрузить изображения</string>
+    <string name="burner_load_images_failed">Не удалось загрузить некоторые изображения.</string>
+    <string name="burner_load_images_note">Если загрузить изображения из интернета, отправитель узнает, что вы открыли это письмо и когда.</string>
+    <string name="burner_load_images_off">Это устройство не может загружать изображения из интернета.</string>
     <string name="burner_login_mail_from">Кто присылал письма</string>
     <string name="burner_logins_failed">Не удалось прочитать ваши логины.</string>
     <string name="burner_logins_not_consented">Это устройство не может читать ваши логины.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Ожидает одобрения на другом устройстве</string>
     <string name="burner_waiting_address_line">Адрес ещё не создан. После одобрения на том устройстве попробуйте снова.</string>
     <string name="burner_waiting_line">Пока ничего не отправлено. Одобрите там и отправьте снова.</string>
-    <string name="burner_web_images">Изображения из интернета не загружаются.</string>
     <string name="burner_write">Напишите письмо</string>
     <string name="burner_yesterday">Вчера</string>
     <string name="calendar_links_default">Календарь по умолчанию</string>

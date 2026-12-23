@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">Im Text steht %1$s, aber der Link öffnet %2$s.</string>
     <string name="burner_link_title">Diesen Link öffnen?</string>
     <string name="burner_live_from">Live von %1$s</string>
+    <string name="burner_load_images">Bilder laden</string>
+    <string name="burner_load_images_failed">Einige Bilder konnten nicht geladen werden.</string>
+    <string name="burner_load_images_note">Wenn du Bilder aus dem Web lädst, erfährt der Absender, dass und wann du diese Nachricht geöffnet hast.</string>
+    <string name="burner_load_images_off">Dieses Gerät kann keine Bilder aus dem Web laden.</string>
     <string name="burner_login_mail_from">Wer geschrieben hat</string>
     <string name="burner_logins_failed">Deine Anmeldedaten konnten nicht gelesen werden.</string>
     <string name="burner_logins_not_consented">Dieses Gerät kann deine Anmeldedaten nicht lesen.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Wartet auf Freigabe auf einem anderen Gerät</string>
     <string name="burner_waiting_address_line">Die Adresse ist noch nicht erstellt. Versuch es erneut, sobald du sie dort freigegeben hast.</string>
     <string name="burner_waiting_line">Es wurde noch nichts gesendet. Sende erneut, sobald du es dort freigegeben hast.</string>
-    <string name="burner_web_images">Bilder aus dem Web werden nicht geladen.</string>
     <string name="burner_write">Schreib deine Nachricht</string>
     <string name="burner_yesterday">Gestern</string>
     <string name="calendar_links_default">Standardkalender</string>

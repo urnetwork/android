@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">Maandishi yanasema %1$s, lakini kiungo hiki kinafungua %2$s.</string>
     <string name="burner_link_title">Ufungue kiungo hiki?</string>
     <string name="burner_live_from">Moja kwa moja kutoka %1$s</string>
+    <string name="burner_load_images">Pakia picha</string>
+    <string name="burner_load_images_failed">Baadhi ya picha hazikuweza kupakiwa.</string>
+    <string name="burner_load_images_note">Kupakia picha kutoka kwenye wavuti humjulisha mtumaji kwamba ulifungua ujumbe huu, na lini.</string>
+    <string name="burner_load_images_off">Kifaa hiki hakiwezi kupakia picha kutoka kwenye wavuti.</string>
     <string name="burner_login_mail_from">Nani ametuma barua pepe</string>
     <string name="burner_logins_failed">Imeshindikana kusoma maelezo yako ya kuingia.</string>
     <string name="burner_logins_not_consented">Kifaa hiki hakiwezi kusoma maelezo yako ya kuingia.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Inasubiri idhini kwenye kifaa kingine</string>
     <string name="burner_waiting_address_line">Anwani bado haijaundwa. Baada ya kuiidhinisha kule, jaribu tena.</string>
     <string name="burner_waiting_line">Hakuna kilichotumwa bado. Ukishaidhinisha huko, tuma tena.</string>
-    <string name="burner_web_images">Picha kutoka kwenye wavuti hazipakiwi.</string>
     <string name="burner_write">Andika ujumbe wako</string>
     <string name="burner_yesterday">Jana</string>
     <string name="calendar_links_default">Kalenda chaguomsingi</string>

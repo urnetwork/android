@@ -176,11 +176,14 @@ internal suspend fun decodedPicture(data: ByteArray?): PictureRead = withContext
     PictureRead(image = data?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }?.asImageBitmap())
 }
 
-/** A message as it was sent, a block of it at a time as it is scrolled to. */
-internal fun KitColumnScope.sent(blocks: List<MessageBlock>, pictures: MessagePictures, onLink: (MessageLink) -> Unit) {
+/**
+ * A message as it was sent, a block of it at a time as it is scrolled to.
+ * [webLoad] is how often the person asked for the pictures on the web.
+ */
+internal fun KitColumnScope.sent(blocks: List<MessageBlock>, pictures: MessagePictures, webLoad: Int, onLink: (MessageLink) -> Unit) {
     var before: MessageBlock? = null
     blocks.forEachIndexed { index, block ->
-        if (!block.shows) return@forEachIndexed
+        if (!block.shows(webLoad)) return@forEachIndexed
         val previous = before
         before = block
         // an item keeps to the one above it
@@ -188,16 +191,18 @@ internal fun KitColumnScope.sent(blocks: List<MessageBlock>, pictures: MessagePi
         block("sent:$index", if (keeps) KitBlock.Note else KitBlock.Other) {
             CompositionLocalProvider(LocalLayoutDirection provides if (block.rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                 Box(Modifier.fillMaxWidth().quoted(block.quote, joined = previous != null && previous.quote >= block.quote, tight = keeps)) {
-                    Sent(block, pictures, onLink)
+                    Sent(block, pictures, webLoad, onLink)
                 }
             }
         }
     }
 }
 
-/** A picture on the web that has no words and opens nothing says nothing: the line under the message counts for it. */
-private val MessageBlock.shows: Boolean
-    get() = picture == null || picture.inside || picture.text.isNotEmpty() || link != null
+/** A picture on the web that has no words and opens nothing says nothing until it is asked for. */
+private fun MessageBlock.shows(webLoad: Int) = picture == null || picture.inside || webLoad > 0 || picture.speaks || link != null
+
+private val MessagePicture.speaks: Boolean
+    get() = text.isNotEmpty()
 
 /** The line down the side of a quote, one for each it is inside of. */
 private fun Modifier.quoted(depth: Int, joined: Boolean, tight: Boolean): Modifier {
@@ -214,11 +219,11 @@ private fun Modifier.quoted(depth: Int, joined: Boolean, tight: Boolean): Modifi
 }
 
 @Composable
-private fun Sent(block: MessageBlock, pictures: MessagePictures, onLink: (MessageLink) -> Unit) {
+private fun Sent(block: MessageBlock, pictures: MessagePictures, webLoad: Int, onLink: (MessageLink) -> Unit) {
     val color = if (block.quote > 0) TextMuted else TextPrimary
     when (block.kind) {
         Sdk.SidecarMailBlockRule -> HorizontalDivider(color = MainBorderBase)
-        Sdk.SidecarMailBlockPicture -> block.picture?.let { SentPicture(it, block.link, pictures, onLink) }
+        Sdk.SidecarMailBlockPicture -> block.picture?.let { SentPicture(it, block.link, pictures, if (it.inside) 1 else webLoad, onLink) }
         Sdk.SidecarMailBlockHeading -> SentText(
             block,
             if (block.level <= 2) KitType.heading else KitType.body.copy(fontWeight = FontWeight.Bold),
@@ -271,17 +276,21 @@ private val linkStyles = TextLinkStyles(SpanStyle(color = BlueMedium, textDecora
 internal fun MessageLink.annotation(onLink: (MessageLink) -> Unit) =
     LinkAnnotation.Clickable(tag = url.ifEmpty { number.toString() }, styles = linkStyles) { onLink(this) }
 
-/** A picture that came with the message, or the words that stand for one that did not. */
+/**
+ * A picture, or the words that stand for one that is not here. [load] rises as
+ * the person asks for it, 0 before they do; one that came with the message
+ * needs no asking.
+ */
 @Composable
-private fun SentPicture(picture: MessagePicture, link: MessageLink?, pictures: MessagePictures, onLink: (MessageLink) -> Unit) {
-    if (!picture.inside) {
+private fun SentPicture(picture: MessagePicture, link: MessageLink?, pictures: MessagePictures, load: Int, onLink: (MessageLink) -> Unit) {
+    if (load == 0) {
         PictureWords(picture, link, onLink)
         return
     }
     val read = pictures[picture.number]
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var tries by remember(pictures, picture.number) { mutableIntStateOf(0) }
-    LaunchedEffect(lifecycle, pictures, picture.number, tries) {
+    LaunchedEffect(lifecycle, pictures, picture.number, load, tries) {
         // one that was on its way as the screen went is asked for again
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { pictures.load(picture.number) }
     }
@@ -317,7 +326,8 @@ private fun SentPicture(picture: MessagePicture, link: MessageLink?, pictures: M
                     },
                 ),
         )
-        read.refused -> PictureWords(picture, link, onLink)
+        // one from the web is asked for again with the others, above the message
+        read.refused || !picture.inside -> if (picture.inside || picture.speaks || link != null) PictureWords(picture, link, onLink)
         else -> Column {
             KitNote(stringResource(R.string.burner_image_failed))
             KitButton(KitAction(stringResource(R.string.retry)) { tries += 1 }, KitWeight.Text)

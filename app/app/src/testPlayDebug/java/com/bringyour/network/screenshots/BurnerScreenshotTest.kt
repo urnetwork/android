@@ -268,6 +268,15 @@ class BurnerScreenshotTest : ScreenshotTest() {
     fun messageSentMedium() = window("burner-message-sent-medium") { Letter(asSent) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun messageImagesLoading() = window("burner-message-images-loading-compact") { Letter(asSent, Sdk.SidecarMailWebPicturesLoading, load = 1) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun messageImagesFailed() = window("burner-message-images-failed-compact") { Letter(asSent, Sdk.SidecarMailWebPicturesFailed, load = 1) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun messageImagesOff() = window("burner-message-images-off-compact") { Letter(asSent, Sdk.SidecarMailWebPicturesOff) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun composeFromLink() = window("burner-compose-from-link-compact") { Compose(draft.copy(fromLink = true)) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -737,7 +746,6 @@ class BurnerScreenshotTest : ScreenshotTest() {
             MessageBlock(Sdk.SidecarMailBlockParagraph, rightToLeft = true, spans = listOf(MessageSpan("شكرا لك"))),
         ),
         leftOut = Sdk.SidecarMailLeftOutParts,
-        webPictureCount = 1,
     )
 
     private val plan = ImageBitmap(160, 80).also { image ->
@@ -746,7 +754,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Letter(content: MessageContent = asText) = MessageFrame(
+    private fun Letter(content: MessageContent = asText, webPictures: String = Sdk.SidecarMailWebPicturesOffered, load: Int = 0) = MessageFrame(
         "b",
         MessageUi(
             id = "b",
@@ -757,6 +765,8 @@ class BurnerScreenshotTest : ScreenshotTest() {
             ),
             content = content,
             canShowAsText = content.sent.isNotEmpty(),
+            webPictures = if (content.sent.isEmpty()) "" else webPictures,
+            webPictureLoad = load,
             files = listOf(lease, MailFile("2", "plan.png", Sdk.SidecarMailFileImage, 1_900_000, 2, "PNG", canSave = true, canOpen = true), invoice),
             fileCount = 3,
             fileByteCount = 2_472_000,

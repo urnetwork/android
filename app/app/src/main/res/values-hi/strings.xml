@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">टेक्स्ट में %1$s लिखा है, लेकिन यह %2$s खोलता है।</string>
     <string name="burner_link_title">यह लिंक खोलें?</string>
     <string name="burner_live_from">%1$s से लाइव</string>
+    <string name="burner_load_images">इमेज लोड करें</string>
+    <string name="burner_load_images_failed">कुछ इमेज लोड नहीं हो सकीं।</string>
+    <string name="burner_load_images_note">वेब से इमेज लोड करने पर भेजने वाले को पता चलता है कि आपने यह संदेश खोला, और कब।</string>
+    <string name="burner_load_images_off">यह डिवाइस वेब से इमेज लोड नहीं कर सकता।</string>
     <string name="burner_login_mail_from">किसने मेल भेजी</string>
     <string name="burner_logins_failed">आपके लॉगिन नहीं पढ़े जा सके।</string>
     <string name="burner_logins_not_consented">यह डिवाइस आपके लॉगिन नहीं पढ़ सकता।</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">दूसरे डिवाइस पर मंज़ूरी का इंतज़ार है</string>
     <string name="burner_waiting_address_line">पता अभी नहीं बना है। वहाँ मंज़ूरी देने के बाद फिर से कोशिश करें।</string>
     <string name="burner_waiting_line">अभी कुछ नहीं भेजा गया। वहाँ मंज़ूरी देने के बाद इसे फिर से भेजें।</string>
-    <string name="burner_web_images">वेब की इमेज लोड नहीं की जातीं।</string>
     <string name="burner_write">अपना संदेश लिखें</string>
     <string name="burner_yesterday">कल</string>
     <string name="calendar_links_default">डिफ़ॉल्ट कैलेंडर</string>

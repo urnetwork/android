@@ -127,6 +127,23 @@ class BurnerWiringTest {
     }
 
     @Test
+    fun imagesFromTheWebAreAskedForByATapAlone() {
+        // Q-UI-21: off until the person asks, for this message
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\bloadPictures\(""")))
+        val screen = source("mail/MessageScreen.kt")
+        assertEquals(1, Regex("""actions::loadPictures""").findAll(screen).count())
+        assertEquals(1, Regex("""controller\?\.loadPictures\(\)""").findAll(screen).count())
+        val offer = between(screen, "private fun KitColumnScope.webPictures(", "private fun missingWords(")
+        assertTrue(offer.contains("onClick = load"))
+        // the button never stands without what its sender learns
+        assertTrue(offer.contains("SidecarMailWebPicturesLoading -> R.string.burner_load_images_note to R.string.burner_load_images"))
+        // a place reads none before
+        val picture = between(source("mail/MessageBody.kt"), "private fun SentPicture(", "LaunchedEffect(")
+        assertTrue(picture.contains("if (load == 0) {"))
+        assertTrue(source("mail/MessageBody.kt").contains("if (it.inside) 1 else webLoad"))
+    }
+
+    @Test
     fun aLinkOpensOnlyOnceThePersonSawItWholeAndSaidSo() {
         // the question about a sender's link, and a domain's own provider, which the sdk names
         // and a file the person asked to open, by the app they choose

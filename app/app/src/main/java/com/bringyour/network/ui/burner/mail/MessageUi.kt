@@ -25,6 +25,9 @@ internal data class MessageUi(
     // its text can stand for the message as it was sent, and does
     val canShowAsText: Boolean = false,
     val asText: Boolean = false,
+    // an Sdk.SidecarMailWebPictures*, and how often the person asked for them
+    val webPictures: String = "",
+    val webPictureLoad: Int = 0,
     val files: List<MailFile> = emptyList(),
     val moreFiles: KitMore = KitMore.End,
     val fileCount: Int = 0,
@@ -87,7 +90,6 @@ internal class MessageContent(
     val sent: List<MessageBlock> = emptyList(),
     // an Sdk.SidecarMailLeftOut*
     val leftOut: String = "",
-    val webPictureCount: Int = 0,
 )
 
 /** Text, or an address on the web with whose it is. */
@@ -130,6 +132,8 @@ internal fun messageController(controller: SidecarMailMessageViewController) =
             content = if (snapshot.keepContent) previous?.content else snapshot.content?.let(::content),
             canShowAsText = snapshot.canShowAsText,
             asText = snapshot.asText,
+            webPictures = snapshot.webPictures,
+            webPictureLoad = snapshot.webPictureLoad.toInt(),
             files = snapshot.fileList.rows(previous?.files, snapshot.files::get, ::file),
             moreFiles = kitMore(snapshot.fileList.hasOlder, snapshot.fileList.older),
             fileCount = snapshot.fileCount.toInt(),
@@ -176,7 +180,6 @@ private fun content(content: SidecarMailContent): MessageContent {
         headers = sdkValues(content.headers.len(), content.headers::get) { it.name to it.value },
         sent = sdkValues(content.blocks.len(), content.blocks::get, ::messageBlock),
         leftOut = content.leftOut,
-        webPictureCount = content.webPictureCount.toInt(),
     )
 }
 

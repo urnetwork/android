@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">Το κείμενο λέει %1$s, αλλά ο σύνδεσμος ανοίγει το %2$s.</string>
     <string name="burner_link_title">Άνοιγμα αυτού του συνδέσμου;</string>
     <string name="burner_live_from">Ζωντανά από %1$s</string>
+    <string name="burner_load_images">Φόρτωση εικόνων</string>
+    <string name="burner_load_images_failed">Δεν ήταν δυνατή η φόρτωση ορισμένων εικόνων.</string>
+    <string name="burner_load_images_note">Η φόρτωση εικόνων από τον ιστό δείχνει στον αποστολέα ότι ανοίξατε αυτό το μήνυμα και πότε.</string>
+    <string name="burner_load_images_off">Αυτή η συσκευή δεν μπορεί να φορτώσει εικόνες από τον ιστό.</string>
     <string name="burner_login_mail_from">Ποιος έχει στείλει</string>
     <string name="burner_logins_failed">Δεν ήταν δυνατή η ανάγνωση των στοιχείων σύνδεσής σας.</string>
     <string name="burner_logins_not_consented">Αυτή η συσκευή δεν μπορεί να διαβάσει τα στοιχεία σύνδεσής σας.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Αναμονή έγκρισης σε άλλη συσκευή</string>
     <string name="burner_waiting_address_line">Η διεύθυνση δεν έχει δημιουργηθεί ακόμη. Αφού την εγκρίνετε εκεί, δοκιμάστε ξανά.</string>
     <string name="burner_waiting_line">Δεν στάλθηκε τίποτα ακόμη. Αφού το εγκρίνετε εκεί, στείλτε το ξανά.</string>
-    <string name="burner_web_images">Οι εικόνες από τον ιστό δεν φορτώνονται.</string>
     <string name="burner_write">Γράψτε το μήνυμά σας</string>
     <string name="burner_yesterday">Χθες</string>
     <string name="calendar_links_default">Προεπιλεγμένο ημερολόγιο</string>

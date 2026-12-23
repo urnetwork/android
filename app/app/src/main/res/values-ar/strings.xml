@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">النص يذكر %1$s، لكن هذا الرابط يفتح %2$s.</string>
     <string name="burner_link_title">هل تريد فتح هذا الرابط؟</string>
     <string name="burner_live_from">مباشرة من %1$s</string>
+    <string name="burner_load_images">تحميل الصور</string>
+    <string name="burner_load_images_failed">تعذّر تحميل بعض الصور.</string>
+    <string name="burner_load_images_note">تحميل الصور من الويب يُعلِم المرسل بأنك فتحت هذه الرسالة، ومتى فتحتها.</string>
+    <string name="burner_load_images_off">لا يمكن لهذا الجهاز تحميل الصور من الويب.</string>
     <string name="burner_login_mail_from">من أرسل بريدًا</string>
     <string name="burner_logins_failed">تعذّرت قراءة بيانات تسجيل دخولك.</string>
     <string name="burner_logins_not_consented">لا يمكن لهذا الجهاز قراءة بيانات تسجيل دخولك.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">في انتظار الموافقة على جهاز آخر</string>
     <string name="burner_waiting_address_line">لم يُنشأ العنوان بعد. بعد الموافقة هناك، أعد المحاولة.</string>
     <string name="burner_waiting_line">لم يُرسل شيء بعد. بعد الموافقة هناك، أعد الإرسال.</string>
-    <string name="burner_web_images">لا تُحمَّل الصور من الويب.</string>
     <string name="burner_write">اكتب رسالتك</string>
     <string name="burner_yesterday">أمس</string>
     <string name="calendar_links_default">التقويم الافتراضي</string>

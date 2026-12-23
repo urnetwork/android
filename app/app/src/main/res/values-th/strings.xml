@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">ข้อความเขียนว่า %1$s แต่ลิงก์นี้เปิด %2$s</string>
     <string name="burner_link_title">เปิดลิงก์นี้หรือไม่</string>
     <string name="burner_live_from">แสดงสดจาก %1$s</string>
+    <string name="burner_load_images">โหลดรูปภาพ</string>
+    <string name="burner_load_images_failed">โหลดรูปภาพบางรูปไม่ได้</string>
+    <string name="burner_load_images_note">เมื่อโหลดรูปภาพจากเว็บ ผู้ส่งจะรู้ว่าคุณเปิดอีเมลนี้และเปิดเมื่อใด</string>
+    <string name="burner_load_images_off">อุปกรณ์นี้โหลดรูปภาพจากเว็บไม่ได้</string>
     <string name="burner_login_mail_from">ใครส่งอีเมลมาบ้าง</string>
     <string name="burner_logins_failed">อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_logins_not_consented">อุปกรณ์นี้อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">กำลังรอการอนุมัติบนอุปกรณ์อื่น</string>
     <string name="burner_waiting_address_line">ยังไม่ได้สร้างที่อยู่นี้ หลังจากอนุมัติบนอุปกรณ์นั้นแล้ว โปรดลองอีกครั้ง</string>
     <string name="burner_waiting_line">ยังไม่มีอะไรถูกส่ง หลังจากอนุมัติที่นั่นแล้ว ให้ส่งอีกครั้ง</string>
-    <string name="burner_web_images">ไม่โหลดรูปภาพจากเว็บ</string>
     <string name="burner_write">เขียนข้อความของคุณ</string>
     <string name="burner_yesterday">เมื่อวาน</string>
     <string name="calendar_links_default">ปฏิทินเริ่มต้น</string>

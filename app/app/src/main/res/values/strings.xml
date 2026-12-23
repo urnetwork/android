@@ -1192,6 +1192,10 @@
     <string name="burner_link_other">The text says %1$s, but this opens %2$s.</string>
     <string name="burner_link_title">Open this link?</string>
     <string name="burner_live_from">Live from %1$s</string>
+    <string name="burner_load_images">Load images</string>
+    <string name="burner_load_images_failed">Some images couldn’t be loaded.</string>
+    <string name="burner_load_images_note">Loading images from the web tells the sender that you opened this message, and when.</string>
+    <string name="burner_load_images_off">This device can’t load images from the web.</string>
     <string name="burner_login_mail_from">Who has sent mail</string>
     <string name="burner_logins_failed">Couldn’t read your logins.</string>
     <string name="burner_logins_not_consented">This device can’t read your logins.</string>
@@ -1412,7 +1416,6 @@
     <string name="burner_waiting">Waiting for approval on another device</string>
     <string name="burner_waiting_address_line">The address isn’t created yet. After you approve it there, try again.</string>
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
-    <string name="burner_web_images">Images from the web aren’t loaded.</string>
     <string name="burner_write">Write your message</string>
     <string name="burner_yesterday">Yesterday</string>
     <string name="calendar_links_default">Default calendar</string>

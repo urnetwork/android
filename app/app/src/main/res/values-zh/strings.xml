@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">文字写的是 %1$s，但此链接打开的是 %2$s。</string>
     <string name="burner_link_title">打开此链接？</string>
     <string name="burner_live_from">实时来自 %1$s</string>
+    <string name="burner_load_images">加载图片</string>
+    <string name="burner_load_images_failed">部分图片无法加载。</string>
+    <string name="burner_load_images_note">加载网页上的图片会让发件人知道你打开了这封邮件，以及打开的时间。</string>
+    <string name="burner_load_images_off">此设备无法加载网页上的图片。</string>
     <string name="burner_login_mail_from">谁发来过邮件</string>
     <string name="burner_logins_failed">无法读取你的登录信息。</string>
     <string name="burner_logins_not_consented">此设备无法读取你的登录信息。</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">正在等待另一台设备批准</string>
     <string name="burner_waiting_address_line">地址尚未创建。在那台设备上批准后，请重试。</string>
     <string name="burner_waiting_line">尚未发送任何内容。在那台设备上批准后，请重新发送。</string>
-    <string name="burner_web_images">不会加载网页上的图片。</string>
     <string name="burner_write">写邮件</string>
     <string name="burner_yesterday">昨天</string>
     <string name="calendar_links_default">默认日历</string>

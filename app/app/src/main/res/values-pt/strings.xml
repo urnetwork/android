@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">O texto diz %1$s, mas esta ligação abre %2$s.</string>
     <string name="burner_link_title">Abrir esta ligação?</string>
     <string name="burner_live_from">Em direto de %1$s</string>
+    <string name="burner_load_images">Carregar imagens</string>
+    <string name="burner_load_images_failed">Não foi possível carregar algumas imagens.</string>
+    <string name="burner_load_images_note">Ao carregar imagens da Web, o remetente fica a saber que abriu esta mensagem e quando.</string>
+    <string name="burner_load_images_off">Este dispositivo não consegue carregar imagens da Web.</string>
     <string name="burner_login_mail_from">Quem enviou correio</string>
     <string name="burner_logins_failed">Não foi possível ler os seus inícios de sessão.</string>
     <string name="burner_logins_not_consented">Este dispositivo não pode ler os seus inícios de sessão.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">À espera de aprovação noutro dispositivo</string>
     <string name="burner_waiting_address_line">O endereço ainda não foi criado. Depois de o aprovar lá, tente novamente.</string>
     <string name="burner_waiting_line">Ainda nada foi enviado. Depois de aprovar lá, envie novamente.</string>
-    <string name="burner_web_images">As imagens da Web não são carregadas.</string>
     <string name="burner_write">Escreva a sua mensagem</string>
     <string name="burner_yesterday">Ontem</string>
     <string name="calendar_links_default">Calendário predefinido</string>

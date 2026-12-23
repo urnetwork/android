@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">Metinde %1$s yazıyor, ancak bu bağlantı %2$s adresini açıyor.</string>
     <string name="burner_link_title">Bu bağlantı açılsın mı?</string>
     <string name="burner_live_from">%1$s üzerinden canlı</string>
+    <string name="burner_load_images">Görselleri yükle</string>
+    <string name="burner_load_images_failed">Bazı görseller yüklenemedi.</string>
+    <string name="burner_load_images_note">Web’deki görselleri yüklerseniz gönderen bu iletiyi açtığınızı ve ne zaman açtığınızı öğrenir.</string>
+    <string name="burner_load_images_off">Bu cihaz web’deki görselleri yükleyemiyor.</string>
     <string name="burner_login_mail_from">Kimler e-posta gönderdi</string>
     <string name="burner_logins_failed">Oturum açma bilgileriniz okunamadı.</string>
     <string name="burner_logins_not_consented">Bu cihaz oturum açma bilgilerinizi okuyamaz.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Başka bir cihazda onay bekleniyor</string>
     <string name="burner_waiting_address_line">Adres henüz oluşturulmadı. Orada onayladıktan sonra yeniden deneyin.</string>
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
-    <string name="burner_web_images">Web’deki görseller yüklenmez.</string>
     <string name="burner_write">İletinizi yazın</string>
     <string name="burner_yesterday">Dün</string>
     <string name="calendar_links_default">Varsayılan takvim</string>

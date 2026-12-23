@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">V textu je %1$s, ale odkaz otevře %2$s.</string>
     <string name="burner_link_title">Otevřít tento odkaz?</string>
     <string name="burner_live_from">Živě z %1$s</string>
+    <string name="burner_load_images">Načíst obrázky</string>
+    <string name="burner_load_images_failed">Některé obrázky se nepodařilo načíst.</string>
+    <string name="burner_load_images_note">Načtením obrázků z webu se odesílatel dozví, že jste tuto zprávu otevřeli a kdy.</string>
+    <string name="burner_load_images_off">Toto zařízení nemůže načítat obrázky z webu.</string>
     <string name="burner_login_mail_from">Kdo poslal poštu</string>
     <string name="burner_logins_failed">Přihlašovací údaje se nepodařilo načíst.</string>
     <string name="burner_logins_not_consented">Toto zařízení nemůže číst vaše přihlašovací údaje.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Čeká se na schválení na jiném zařízení</string>
     <string name="burner_waiting_address_line">Adresa zatím není vytvořená. Až to tam schválíte, zkuste to znovu.</string>
     <string name="burner_waiting_line">Zatím se nic neodeslalo. Až to tam schválíte, odešlete zprávu znovu.</string>
-    <string name="burner_web_images">Obrázky z webu se nenačítají.</string>
     <string name="burner_write">Napište zprávu</string>
     <string name="burner_yesterday">Včera</string>
     <string name="calendar_links_default">Výchozí kalendář</string>

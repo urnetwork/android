@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">Văn bản ghi %1$s, nhưng liên kết này mở %2$s.</string>
     <string name="burner_link_title">Mở liên kết này?</string>
     <string name="burner_live_from">Trực tiếp từ %1$s</string>
+    <string name="burner_load_images">Tải hình ảnh</string>
+    <string name="burner_load_images_failed">Không thể tải một số hình ảnh.</string>
+    <string name="burner_load_images_note">Khi tải hình ảnh từ web, người gửi sẽ biết bạn đã mở thư này và mở lúc nào.</string>
+    <string name="burner_load_images_off">Thiết bị này không thể tải hình ảnh từ web.</string>
     <string name="burner_login_mail_from">Ai đã gửi thư</string>
     <string name="burner_logins_failed">Không đọc được thông tin đăng nhập của bạn.</string>
     <string name="burner_logins_not_consented">Thiết bị này không đọc được thông tin đăng nhập của bạn.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Đang chờ phê duyệt trên thiết bị khác</string>
     <string name="burner_waiting_address_line">Địa chỉ chưa được tạo. Sau khi bạn phê duyệt ở đó, hãy thử lại.</string>
     <string name="burner_waiting_line">Chưa có gì được gửi. Sau khi phê duyệt ở đó, hãy gửi lại.</string>
-    <string name="burner_web_images">Hình ảnh từ web không được tải.</string>
     <string name="burner_write">Viết thư của bạn</string>
     <string name="burner_yesterday">Hôm qua</string>
     <string name="calendar_links_default">Lịch mặc định</string>

@@ -102,7 +102,9 @@ internal interface MessageActions {
     fun moreFiles() = Unit
     fun showAsText(on: Boolean) = Unit
 
-    /** A picture that came with the message, by its number. */
+    fun loadPictures() = Unit
+
+    /** A picture of the message, by its number: one that came with it, or one the person asked to load from the web. */
     suspend fun picture(id: String, number: Int): PictureRead = PictureRead()
 
     /** A file that came with it, written for this app alone until [dropFile], another file or another message. */
@@ -155,6 +157,10 @@ internal fun MessageScreen(
 
             override fun showAsText(on: Boolean) {
                 page.controller?.showAsText(on)
+            }
+
+            override fun loadPictures() {
+                page.controller?.loadPictures()
             }
 
             override suspend fun picture(id: String, number: Int): PictureRead {
@@ -272,7 +278,10 @@ internal fun MessageFrame(
                 standing(message)
                 unsubscribe(ui, actions)
                 if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
-                ui.content?.let { content -> if (content.sent.isEmpty()) text(content, onLink) else sent(content.sent, pictures, onLink) }
+                webPictures(ui.webPictures, actions::loadPictures)
+                ui.content?.let { content ->
+                    if (content.sent.isEmpty()) text(content, onLink) else sent(content.sent, pictures, ui.webPictureLoad, onLink)
+                }
                 if (missing != null) block("missing") { KitNote(missing) }
                 files(ui, actions) { file -> opened = file.number }
                 if (replies != null) note(replies, key = "replies")
@@ -287,17 +296,32 @@ internal fun MessageFrame(
     }
 }
 
-/** What the page does not show of the message, in at most two sentences; null for nothing. */
+/** The images on the web, which nothing asks for until the person does, knowing what their sender learns. */
+private fun KitColumnScope.webPictures(state: String, load: () -> Unit) {
+    val (words, action) = when (state) {
+        Sdk.SidecarMailWebPicturesOffered, Sdk.SidecarMailWebPicturesLoading -> R.string.burner_load_images_note to R.string.burner_load_images
+        Sdk.SidecarMailWebPicturesFailed -> R.string.burner_load_images_failed to R.string.retry
+        Sdk.SidecarMailWebPicturesOff -> R.string.burner_load_images_off to null
+        else -> return
+    }
+    block("images") {
+        Column {
+            KitNote(stringResource(words))
+            action?.let {
+                KitButton(KitAction(stringResource(it), onClick = load), KitWeight.Text, busy = state == Sdk.SidecarMailWebPicturesLoading)
+            }
+        }
+    }
+}
+
+/** What the page does not show of the message, null for nothing. */
 @Composable
-private fun missingWords(content: MessageContent): String? = listOfNotNull(
-    when (content.leftOut) {
-        Sdk.SidecarMailLeftOutText -> R.string.burner_left_out_text
-        Sdk.SidecarMailLeftOutEnd -> R.string.burner_left_out_end
-        Sdk.SidecarMailLeftOutParts -> R.string.burner_left_out_parts
-        else -> null
-    }?.let { stringResource(it) },
-    stringResource(R.string.burner_web_images).takeIf { content.webPictureCount > 0 },
-).joinToString("\n").ifEmpty { null }
+private fun missingWords(content: MessageContent): String? = when (content.leftOut) {
+    Sdk.SidecarMailLeftOutText -> R.string.burner_left_out_text
+    Sdk.SidecarMailLeftOutEnd -> R.string.burner_left_out_end
+    Sdk.SidecarMailLeftOutParts -> R.string.burner_left_out_parts
+    else -> null
+}?.let { stringResource(it) }
 
 @Composable
 private fun Subject(subject: String) {

@@ -1148,6 +1148,10 @@
     <string name="burner_link_other">In de tekst staat %1$s, maar deze link opent %2$s.</string>
     <string name="burner_link_title">Deze link openen?</string>
     <string name="burner_live_from">Live vanaf %1$s</string>
+    <string name="burner_load_images">Afbeeldingen laden</string>
+    <string name="burner_load_images_failed">Sommige afbeeldingen konden niet worden geladen.</string>
+    <string name="burner_load_images_note">Als je afbeeldingen van het web laadt, ziet de afzender dat je dit bericht hebt geopend, en wanneer.</string>
+    <string name="burner_load_images_off">Dit apparaat kan geen afbeeldingen van het web laden.</string>
     <string name="burner_login_mail_from">Wie heeft gemaild</string>
     <string name="burner_logins_failed">Je inloggegevens konden niet worden gelezen.</string>
     <string name="burner_logins_not_consented">Dit apparaat kan je inloggegevens niet lezen.</string>
@@ -1368,7 +1372,6 @@
     <string name="burner_waiting">Wacht op goedkeuring op een ander apparaat</string>
     <string name="burner_waiting_address_line">Het adres is nog niet aangemaakt. Probeer het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_waiting_line">Er is nog niets verzonden. Verzend het opnieuw nadat je het daar hebt goedgekeurd.</string>
-    <string name="burner_web_images">Afbeeldingen van het web worden niet geladen.</string>
     <string name="burner_write">Schrijf je bericht</string>
     <string name="burner_yesterday">Gisteren</string>
     <string name="calendar_links_default">Standaardagenda</string>
