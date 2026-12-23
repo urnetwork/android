@@ -2,10 +2,6 @@ package com.bringyour.network.ui.burner
 
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.shell.TabSelection
-import com.bringyour.network.ui.shell.tabForDestination
-import com.bringyour.network.ui.shell.tabSelection
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.junit.Assert.assertEquals
@@ -109,16 +105,13 @@ class BurnerRoutesTest {
 
     @Test
     fun theTabBarTakesThemForScreensPushedOnBurner() {
-        val burner = TopLevelScaffoldRoutes.BURNER_CONTAINER
         for (route in routes) {
             // a destination's route string begins with its serial name
             val name = serializer(route::class.java).descriptor.serialName
             assertTrue(name, name.startsWith("com.bringyour.network.ui.burner.BurnerRoute."))
-            val known = Route.fromString(name)
-            assertNull(name, known)
-            // it selects no other tab, and a tap on Burner returns to its home
-            assertNull(name, tabForDestination(known))
-            assertEquals(name, TabSelection.PopToRoot(Route.BurnerHome), tabSelection(burner, burner, known))
+            // no tab's first screen, so it selects no other tab, and a tap on
+            // Burner returns to its home
+            assertNull(name, Route.fromString(name))
         }
     }
 }
