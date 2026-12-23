@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">De sleutels van dit apparaat voor dit netwerk kunnen niet worden geopend</string>
     <string name="sidecar_state_keystore_lost">Dit apparaat is zijn sleutels voor dit netwerk kwijt</string>
     <string name="sidecar_state_locked">Ontgrendel dit apparaat om dit te gebruiken</string>
+    <string name="sidecar_state_no_connection">Geen verbinding. Het instellen gaat verder zodra je weer online bent.</string>
     <string name="sidecar_state_not_preview">Nog niet beschikbaar voor dit netwerk</string>
     <string name="sidecar_state_not_signed_in">Log in om dit te gebruiken</string>
     <string name="sidecar_state_off">Uit</string>

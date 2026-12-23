@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">เปิดคีย์ของอุปกรณ์นี้สำหรับเครือข่ายนี้ไม่ได้</string>
     <string name="sidecar_state_keystore_lost">อุปกรณ์นี้ทำคีย์สำหรับเครือข่ายนี้หาย</string>
     <string name="sidecar_state_locked">ปลดล็อกอุปกรณ์นี้เพื่อใช้งานส่วนนี้</string>
+    <string name="sidecar_state_no_connection">ไม่มีการเชื่อมต่อ การตั้งค่าจะดำเนินต่อทันทีที่คุณกลับมาออนไลน์</string>
     <string name="sidecar_state_not_preview">ยังไม่พร้อมใช้งานสำหรับเครือข่ายนี้</string>
     <string name="sidecar_state_not_signed_in">ลงชื่อเข้าใช้เพื่อใช้งานส่วนนี้</string>
     <string name="sidecar_state_off">ปิดอยู่</string>

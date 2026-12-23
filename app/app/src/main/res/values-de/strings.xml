@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Die Schlüssel dieses Geräts für dieses Netzwerk lassen sich nicht öffnen</string>
     <string name="sidecar_state_keystore_lost">Dieses Gerät hat seine Schlüssel für dieses Netzwerk verloren</string>
     <string name="sidecar_state_locked">Entsperre dieses Gerät, um das zu nutzen</string>
+    <string name="sidecar_state_no_connection">Keine Verbindung. Die Einrichtung geht weiter, sobald du wieder online bist.</string>
     <string name="sidecar_state_not_preview">Für dieses Netzwerk noch nicht verfügbar</string>
     <string name="sidecar_state_not_signed_in">Melde dich an, um das zu nutzen</string>
     <string name="sidecar_state_off">Aus</string>

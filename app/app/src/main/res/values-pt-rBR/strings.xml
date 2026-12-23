@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Não é possível abrir as chaves deste dispositivo para esta rede</string>
     <string name="sidecar_state_keystore_lost">Este dispositivo perdeu as chaves desta rede</string>
     <string name="sidecar_state_locked">Desbloqueie este dispositivo para usar isto</string>
+    <string name="sidecar_state_no_connection">Sem conexão. A configuração continua assim que você voltar a ficar online.</string>
     <string name="sidecar_state_not_preview">Ainda não disponível para esta rede</string>
     <string name="sidecar_state_not_signed_in">Entre para usar isto</string>
     <string name="sidecar_state_off">Desativado</string>

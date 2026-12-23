@@ -3602,6 +3602,7 @@
     <string name="sidecar_state_keystore_failed">This device’s keys for this network can’t be opened</string>
     <string name="sidecar_state_keystore_lost">This device lost its keys for this network</string>
     <string name="sidecar_state_locked">Unlock this device to use this</string>
+    <string name="sidecar_state_no_connection">No connection. Setup continues as soon as you’re back online.</string>
     <string name="sidecar_state_not_preview">Not available for this network yet</string>
     <string name="sidecar_state_not_signed_in">Sign in to use this</string>
     <string name="sidecar_state_off">Off</string>

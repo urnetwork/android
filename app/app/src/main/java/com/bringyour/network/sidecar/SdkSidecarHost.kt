@@ -392,6 +392,10 @@ class SdkSidecarHost @Inject constructor(
         followUserUnlock()
         followClock()
         followResources()
+        // slow on a busy phone, so not on the main thread
+        scope.launch(Dispatchers.IO) {
+            followPhoneNetwork(context, mainHandler) { offline -> tell { setOffline(offline) } }
+        }
 
         // A fill is itself an activity. Process ON_START alone would open
         // every app component and could even enroll the user during a fill.

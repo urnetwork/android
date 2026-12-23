@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Funguo za kifaa hiki za mtandao huu haziwezi kufunguliwa</string>
     <string name="sidecar_state_keystore_lost">Kifaa hiki kimepoteza funguo zake za mtandao huu</string>
     <string name="sidecar_state_locked">Fungua kifaa hiki ili utumie hiki</string>
+    <string name="sidecar_state_no_connection">Hakuna muunganisho. Usanidi utaendelea mara tu utakaporudi mtandaoni.</string>
     <string name="sidecar_state_not_preview">Bado haipatikani kwa mtandao huu</string>
     <string name="sidecar_state_not_signed_in">Ingia ili utumie hiki</string>
     <string name="sidecar_state_off">Imezimwa</string>

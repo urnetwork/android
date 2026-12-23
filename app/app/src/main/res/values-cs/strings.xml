@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Klíče tohoto zařízení k této síti nelze otevřít</string>
     <string name="sidecar_state_keystore_lost">Toto zařízení ztratilo své klíče k této síti</string>
     <string name="sidecar_state_locked">Pro použití odemkněte toto zařízení</string>
+    <string name="sidecar_state_no_connection">Bez připojení. Nastavení bude pokračovat, jakmile budete zase online.</string>
     <string name="sidecar_state_not_preview">Pro tuto síť zatím není k dispozici</string>
     <string name="sidecar_state_not_signed_in">Pro použití se přihlaste</string>
     <string name="sidecar_state_off">Vypnuto</string>

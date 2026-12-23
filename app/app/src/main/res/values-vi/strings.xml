@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Không thể mở khóa của thiết bị này cho mạng này</string>
     <string name="sidecar_state_keystore_lost">Thiết bị này đã mất khóa của mạng này</string>
     <string name="sidecar_state_locked">Mở khóa thiết bị này để sử dụng tính năng này</string>
+    <string name="sidecar_state_no_connection">Không có kết nối. Quá trình thiết lập sẽ tiếp tục ngay khi bạn trực tuyến trở lại.</string>
     <string name="sidecar_state_not_preview">Chưa khả dụng cho mạng này</string>
     <string name="sidecar_state_not_signed_in">Đăng nhập để sử dụng tính năng này</string>
     <string name="sidecar_state_off">Tắt</string>

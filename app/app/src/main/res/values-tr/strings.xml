@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Bu cihazın bu ağ için anahtarları açılamıyor</string>
     <string name="sidecar_state_keystore_lost">Bu cihaz bu ağın anahtarlarını kaybetti</string>
     <string name="sidecar_state_locked">Bunu kullanmak için bu cihazın kilidini açın</string>
+    <string name="sidecar_state_no_connection">Bağlantı yok. Yeniden çevrimiçi olduğunuzda kurulum devam edecek.</string>
     <string name="sidecar_state_not_preview">Bu ağ için henüz kullanılamıyor</string>
     <string name="sidecar_state_not_signed_in">Bunu kullanmak için giriş yapın</string>
     <string name="sidecar_state_off">Kapalı</string>

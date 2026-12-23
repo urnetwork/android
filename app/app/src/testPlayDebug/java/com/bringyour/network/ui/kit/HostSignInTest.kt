@@ -86,6 +86,15 @@ class HostSignInTest : ScreenshotTest() {
         assertOffers(null)
     }
 
+    /** The set-up goes on by itself, so there is nothing to press. */
+    @Test
+    fun aPhoneWithoutANetworkHasNoButton() {
+        host = SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_NO_CONNECTION)
+        show()
+        compose.onNodeWithText("No connection. Setup continues as soon as you’re back online.").assertExists()
+        assertOffers(null)
+    }
+
     @Test
     fun aGuestAddsASignInAndIsNeverSignedOut() {
         host = ended(SidecarSignInAct.ADD_SIGN_IN)

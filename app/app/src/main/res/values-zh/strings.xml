@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">无法打开此设备用于该网络的密钥</string>
     <string name="sidecar_state_keystore_lost">此设备已丢失该网络的密钥</string>
     <string name="sidecar_state_locked">解锁此设备后即可使用</string>
+    <string name="sidecar_state_no_connection">无网络连接。恢复联网后会立即继续设置。</string>
     <string name="sidecar_state_not_preview">此网络暂不可用</string>
     <string name="sidecar_state_not_signed_in">登录后即可使用</string>
     <string name="sidecar_state_off">已关闭</string>

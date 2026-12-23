@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">تعذّر فتح مفاتيح هذا الجهاز لهذه الشبكة</string>
     <string name="sidecar_state_keystore_lost">فقد هذا الجهاز مفاتيحه لهذه الشبكة</string>
     <string name="sidecar_state_locked">افتح قفل هذا الجهاز لاستخدام هذه الميزة</string>
+    <string name="sidecar_state_no_connection">لا يوجد اتصال. سيُستكمل الإعداد فور عودتك إلى الإنترنت.</string>
     <string name="sidecar_state_not_preview">غير متاح لهذه الشبكة بعد</string>
     <string name="sidecar_state_not_signed_in">سجّل الدخول لاستخدام هذه الميزة</string>
     <string name="sidecar_state_off">متوقف</string>

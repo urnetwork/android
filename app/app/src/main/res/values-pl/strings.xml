@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Nie można otworzyć kluczy tego urządzenia do tej sieci</string>
     <string name="sidecar_state_keystore_lost">To urządzenie utraciło swoje klucze do tej sieci</string>
     <string name="sidecar_state_locked">Odblokuj to urządzenie, aby z tego korzystać</string>
+    <string name="sidecar_state_no_connection">Brak połączenia. Konfiguracja będzie kontynuowana, gdy tylko znów będziesz online.</string>
     <string name="sidecar_state_not_preview">Jeszcze niedostępne dla tej sieci</string>
     <string name="sidecar_state_not_signed_in">Zaloguj się, aby z tego korzystać</string>
     <string name="sidecar_state_off">Wyłączone</string>

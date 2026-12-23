@@ -107,6 +107,10 @@ sealed interface SidecarHostState {
         // an enrollment refused without a code the app knows (AN-28)
         const val UNAVAILABLE_ENROLL_REFUSED = "enroll_refused"
 
+        // the set-up failed while the phone had no network, and goes on by
+        // itself once it has one: nothing to press
+        const val UNAVAILABLE_NO_CONNECTION = "no_connection"
+
         // the keychain stays locked after the user unlocked: the key store
         // answered Failed, or something else stopped Unlock("")
         const val UNAVAILABLE_KEYSTORE_FAILED = "keystore_failed"

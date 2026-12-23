@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Не удаётся открыть ключи этого устройства для этой сети</string>
     <string name="sidecar_state_keystore_lost">Это устройство потеряло свои ключи для этой сети</string>
     <string name="sidecar_state_locked">Разблокируйте это устройство, чтобы пользоваться этим</string>
+    <string name="sidecar_state_no_connection">Нет подключения. Настройка продолжится, как только вы снова будете в сети.</string>
     <string name="sidecar_state_not_preview">Пока недоступно для этой сети</string>
     <string name="sidecar_state_not_signed_in">Войдите, чтобы пользоваться этим</string>
     <string name="sidecar_state_off">Выключено</string>

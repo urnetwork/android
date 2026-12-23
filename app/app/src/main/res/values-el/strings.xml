@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">Τα κλειδιά αυτής της συσκευής για αυτό το δίκτυο δεν μπορούν να ανοίξουν</string>
     <string name="sidecar_state_keystore_lost">Αυτή η συσκευή έχασε τα κλειδιά της για αυτό το δίκτυο</string>
     <string name="sidecar_state_locked">Ξεκλειδώστε αυτή τη συσκευή για να το χρησιμοποιήσετε</string>
+    <string name="sidecar_state_no_connection">Δεν υπάρχει σύνδεση. Η ρύθμιση θα συνεχιστεί μόλις συνδεθείτε ξανά στο διαδίκτυο.</string>
     <string name="sidecar_state_not_preview">Δεν είναι ακόμη διαθέσιμο για αυτό το δίκτυο</string>
     <string name="sidecar_state_not_signed_in">Συνδεθείτε για να το χρησιμοποιήσετε</string>
     <string name="sidecar_state_off">Ανενεργό</string>

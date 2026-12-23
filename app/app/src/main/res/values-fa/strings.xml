@@ -3542,6 +3542,7 @@
     <string name="sidecar_state_keystore_failed">کلیدهای این دستگاه برای این شبکه باز نمی‌شوند</string>
     <string name="sidecar_state_keystore_lost">این دستگاه کلیدهای خود را برای این شبکه از دست داده است</string>
     <string name="sidecar_state_locked">برای استفاده، قفل این دستگاه را باز کنید</string>
+    <string name="sidecar_state_no_connection">اتصال برقرار نیست. راه‌اندازی به‌محض آنلاین شدن دوباره‌ی شما ادامه می‌یابد.</string>
     <string name="sidecar_state_not_preview">هنوز برای این شبکه در دسترس نیست</string>
     <string name="sidecar_state_not_signed_in">برای استفاده از این بخش وارد شوید</string>
     <string name="sidecar_state_off">خاموش</string>
