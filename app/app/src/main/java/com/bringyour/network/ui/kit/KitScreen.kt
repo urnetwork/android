@@ -57,6 +57,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.PaneSplit
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.isMediumWidthOrWider
 import com.bringyour.network.ui.components.sideBySideSplit
@@ -172,46 +173,57 @@ private fun KitBar(
 }
 
 /**
- * A list beside the page it opens (mmm/DESIGNSTYLE.md "Split layouts"): side
- * by side from medium width, the list at the start and the two meeting on a
- * fold; in a compact pane the [detail] over the list, where Back returns to
- * the list at the row it was left on. [detail] null means nothing is open:
- * a wide window shows [placeholder] beside the list.
+ * A list and what it opens (mmm/DESIGNSTYLE.md "Split layouts"). With nothing
+ * open ([detail] null) the page is the list alone, in its readable column.
+ * What opens stands beside it from medium width, the list at the start and
+ * the two meeting on a fold, and over it in a compact pane. Back closes what
+ * is open and returns to the list at the row it was left on, then leaves the
+ * page. No page says what stands where nothing is open ([kitPanesShown]).
  */
 @Composable
 internal fun KitPanes(
     detail: (@Composable () -> Unit)?,
     onCloseDetail: () -> Unit,
     modifier: Modifier = Modifier,
-    placeholder: @Composable () -> Unit = {},
     list: @Composable () -> Unit,
 ) {
     val window = LocalWindowLayout.current
     val listOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr
     val density = LocalDensity.current.density
     var left by remember { mutableStateOf(0f) }
-    // the list keeps its scroll and its fields while the detail covers it, and across a change of width
+    // the list keeps its scroll and its fields while the detail covers it, and both do across a change of width
     val states = rememberSaveableStateHolder()
+    val opened = detail != null
+    // A closed detail's scroll and fields are not the next one's. One that is
+    // still on its way after the app was ended keeps them.
+    var stood by remember { mutableStateOf(false) }
+    LaunchedEffect(opened) {
+        if (stood && !opened) states.removeState("detail")
+        stood = opened
+    }
+    BackHandler(enabled = opened, onBack = onCloseDetail)
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { left = it.positionInWindow().x / density }) {
         val width = maxWidth.value
-        if (!isMediumWidthOrWider(width)) {
-            if (detail == null) {
-                states.SaveableStateProvider("list", list)
-            } else {
-                BackHandler(onBack = onCloseDetail)
-                states.SaveableStateProvider("detail", detail)
-            }
-        } else {
-            val split = sideBySideSplit(left, width, window.hinge, sidePaneOnLeft = listOnLeft)
-            Row(Modifier.fillMaxSize()) {
-                Box(Modifier.width(sidePaneWidth(split, width, sidePaneOnLeft = listOnLeft).dp).fillMaxHeight()) {
+        val split = sideBySideSplit(left, width, window.hinge, sidePaneOnLeft = listOnLeft)
+        // a half-open fold the panes meet on: the list alone would lie across it
+        val folded = window.fold?.let { split == PaneSplit(it.start - left, it.end - left) } == true
+        val shown = kitPanesShown(wide = isMediumWidthOrWider(width), opened = opened, folded = folded)
+        Row(Modifier.fillMaxSize()) {
+            // one place for the list, alone or at the start, so opening something doesn't build it anew
+            if (shown != KitPanesShown.Detail) {
+                val side = Modifier.width(sidePaneWidth(split, width, sidePaneOnLeft = listOnLeft).dp)
+                Box((if (shown == KitPanesShown.Both) side else Modifier.weight(1f)).fillMaxHeight()) {
                     states.SaveableStateProvider("list", list)
                 }
+            }
+            if (shown == KitPanesShown.Both) {
                 // what a hinge hides
                 Spacer(Modifier.width((split.secondStart - split.firstEnd).coerceAtLeast(0f).dp))
                 VerticalDivider(thickness = KitSpace.hairline, color = MainBorderBase)
+            }
+            if (shown != KitPanesShown.List) {
                 Box(Modifier.weight(1f).fillMaxHeight()) {
-                    if (detail == null) placeholder() else states.SaveableStateProvider("detail", detail)
+                    if (detail != null) states.SaveableStateProvider("detail", detail)
                 }
             }
         }
