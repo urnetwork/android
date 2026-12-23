@@ -75,6 +75,23 @@ class ShellWiringTest {
         assertTrue(survey.contains("selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)"))
     }
 
+    // a link to a section (Q-UI-34), whatever store the app is from: signed in the open app shows,
+    // signed out it waits, and it lands once the shell knows which tabs show
+    @Test
+    fun aLinkToASectionWaitsForTheSignInAndTheTabs() {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+            val login = moduleFile("src/$flavor/java/com/bringyour/network/LoginActivity.kt").readText()
+            val branch = between(login, "} else if (SectionLinks.deliver(u.toString())) {", "} else if (")
+            assertTrue(flavor, branch.contains("if (app.device != null) {\n                        navigateToMain()\n                        return\n"))
+        }
+        val host = source("ui/MainNavHost.kt")
+        assertTrue(host.contains("val sectionLink = askedInFront(SectionLinks.waiting)"))
+        val landing = between(host, "LaunchedEffect(sectionLink, shell.settled) {", "\n    }\n")
+        assertTrue(landing.contains("if (sectionLink == null || !shell.settled) {\n            return@LaunchedEffect"))
+        assertTrue(landing.contains("mainNavViewModel.landing(section)?.let(openLanding)"))
+        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("controller.snapshot.toUi(settled = controller.isSettled)"))
+    }
+
     // each screen the sdk's shell can name, but the tabs' own first screens
     @Test
     fun everyScreenALinkOpensIsMapped() {

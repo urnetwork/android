@@ -63,6 +63,7 @@ import com.bringyour.network.ui.login.signInUnknownOutcomeLine
 import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
+import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.wallet.Top200Bindings
 import com.bringyour.network.ui.wallet.forwardTop200SignLink
 import com.bringyour.network.ui.theme.AppAppearance
@@ -242,6 +243,12 @@ class LoginActivity : AppCompatActivity() {
                         return
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
+                } else if (SectionLinks.deliver(u.toString())) {
+                    // one of the app's sections (Q-UI-34): signed out, it waits for the sign-in
+                    if (app.device != null) {
+                        navigateToMain()
+                        return
+                    }
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
                     Log.i(TAG, "createWithUri ${u.host}${u.path}")
                     createWithUri(u)

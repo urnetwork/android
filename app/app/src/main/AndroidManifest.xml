@@ -172,6 +172,24 @@
                      /checkout, /cli or /changelog -->
                 <data android:path="/c" />
             </intent-filter>
+            <!-- the app's sections as pages of ur.io/app, the same under a language as /de/app/burner
+                 (Q-UI-34; the sdk's SidecarShellSectionForAddress knows the same ones). Nothing else
+                 under /app: sign-in links end there, and it has pages that the app does not -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="ur.io" />
+                <data android:path="/app/burner" />
+                <data android:pathPattern="/../app/burner" />
+                <data android:path="/app/bot" />
+                <data android:pathPattern="/../app/bot" />
+                <data android:path="/app/support" />
+                <data android:pathPattern="/../app/support" />
+                <data android:path="/app/account" />
+                <data android:pathPattern="/../app/account" />
+            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

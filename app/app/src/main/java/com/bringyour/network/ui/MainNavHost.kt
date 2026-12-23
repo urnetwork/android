@@ -244,6 +244,7 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
@@ -615,6 +616,20 @@ private fun MainNavHostContent(
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
+        }
+    }
+
+    // a link to one of the app's sections (Q-UI-34), once it is known which
+    // tabs show. Someone who went to another tab meanwhile stays there
+    val sectionLink = askedInFront(SectionLinks.waiting)
+    val sectionLinkTab = remember(sectionLink) { currentTopLevelRoute }
+    LaunchedEffect(sectionLink, shell.settled) {
+        if (sectionLink == null || !shell.settled) {
+            return@LaunchedEffect
+        }
+        val section = SectionLinks.take()
+        if (section != null && currentTopLevelRoute == sectionLinkTab) {
+            mainNavViewModel.landing(section)?.let(openLanding)
         }
     }
 
