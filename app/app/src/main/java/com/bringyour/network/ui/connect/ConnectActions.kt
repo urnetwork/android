@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
+import com.bringyour.network.ui.components.SegmentLabel
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.PlanAccountNameLine
 import com.bringyour.sdk.Sdk
@@ -1257,5 +1258,5 @@ fun WindowTypeButtonText(windowType: WindowType) {
         }
     )
 
-    Text(displayName)
+    SegmentLabel(displayName)
 }
