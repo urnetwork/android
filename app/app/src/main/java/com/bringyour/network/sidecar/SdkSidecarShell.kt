@@ -73,6 +73,7 @@ private fun SidecarShellSnapshot.toUi() = ShellUi(
     },
     settingsRows = settingsRows.toUi(),
     bar = bar?.toUi(),
+    warningId = warningId,
 )
 
 private fun SidecarShellRowList.toUi() = sdkValues(len(), ::get) { ShellRow(it.id, it.groupId, it.enabled) }

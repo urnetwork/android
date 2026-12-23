@@ -35,6 +35,7 @@ class SetUpTest : ScreenshotTest() {
     private val calls = mutableListOf<String>()
     private var left = 0
     private var ui: SetUpUi? by mutableStateOf(null)
+    private var screenLock by mutableStateOf(true)
     private var host: SidecarHostState by mutableStateOf(SidecarHostState.SetUp(asked = false))
 
     private val actions = object : SetUpActions {
@@ -46,7 +47,7 @@ class SetUpTest : ScreenshotTest() {
     }
 
     private fun show() = compose.setContent {
-        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }) }
+        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock) }
     }
 
     private fun set(next: SetUpUi) = compose.runOnIdle { ui = next }
@@ -87,6 +88,43 @@ class SetUpTest : ScreenshotTest() {
         assertFalse(ui.toString().contains(WORDS.first()))
     }
 
+    // nothing brings a store of the device's own back, so the page says so and offers no words
+    @Test
+    fun theFreePlanSaysWhatIsLostAndOffersNoCode() {
+        ui = SetUpUi(Sdk.SidecarSetUpIntro, ownStore = true)
+        show()
+        compose.onNodeWithText("If you lose this device or delete the app, they’re lost.", substring = true).assertExists()
+        compose.onNodeWithText("Set up").performClick()
+        assertEquals("set up", called())
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeNone, ownStore = true))
+        compose.onNodeWithText("If you lose this device or delete the app, its mail and sessions are lost.").assertExists()
+        compose.onNodeWithText("Create a recovery code").assertDoesNotExist()
+        // the page that makes one later says what it is good for
+        set(SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), codeOnly = true, ownStore = true))
+        compose.onNodeWithText("They can’t bring them back if you lose the device.", substring = true).assertExists()
+    }
+
+    @Test
+    fun aDeviceWithoutAScreenLockIsTold() {
+        ui = SetUpUi(Sdk.SidecarSetUpIntro)
+        show()
+        val line = "This device has no screen lock, so anyone who holds it can open Burner and Bot."
+        compose.onNodeWithText(line).assertDoesNotExist()
+        compose.runOnIdle { screenLock = false }
+        compose.onNodeWithText(line).assertExists()
+    }
+
+    // with nothing to go on with, "Later" is the way out
+    @Test
+    fun laterLeavesAPageThatOnlyMakesACode() {
+        ui = SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), codeOnly = true, offline = true)
+        show()
+        compose.onNodeWithText("Create a recovery code").assertExists()
+        compose.onNodeWithText("Later").performClick()
+        assertEquals("", called())
+        compose.runOnIdle { assertEquals(1, left) }
+    }
+
     // the page says that a code is active only where the sdk does
     @Test
     fun theEndSaysWhatCountsAndOffersACodeWhereNoneDoes() {
@@ -124,8 +162,8 @@ class SetUpTest : ScreenshotTest() {
     @Test
     fun theDevicesLockIsAskedFirst() {
         val answers = mutableListOf<CompletableDeferred<Boolean>>()
-        var codeOnly = false
-        val confirmed = ConfirmedSetUp(actions, CoroutineScope(Dispatchers.Unconfined), { codeOnly }) {
+        var setUpActs = false
+        val confirmed = ConfirmedSetUp(actions, CoroutineScope(Dispatchers.Unconfined), { setUpActs }) {
             CompletableDeferred<Boolean>().also { answers += it }.await()
         }
         confirmed.wroteDown()
@@ -141,11 +179,17 @@ class SetUpTest : ScreenshotTest() {
         answers.last().complete(true)
         assertEquals(listOf("not confirmed", "later", "wrote down"), calls)
         assertEquals(3, answers.size)
-        // it changes nothing on a device that is set up already
-        codeOnly = true
-        confirmed.later()
+        // "Set up" only shows the words, and acts itself on the free plan
+        confirmed.setUp()
         assertEquals(3, answers.size)
-        assertEquals("later", calls.last())
+        assertEquals("set up", calls.last())
+        calls.clear()
+        setUpActs = true
+        confirmed.setUp()
+        assertEquals(emptyList<String>(), calls)
+        answers.last().complete(true)
+        assertEquals(4, answers.size)
+        assertEquals(listOf("set up"), calls)
     }
 
     /** Every page that waits for the first device leads to this one, and offers nothing while it is under way. */

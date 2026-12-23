@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">%2$d में से चरण %1$d</string>
     <string name="one_gib_per_day">1 GiB/दिन</string>
     <string name="only_device_hosted">अगर यह डिवाइस खो गया, तो आप इस खाते पर Burner और Bot फिर कभी इस्तेमाल नहीं कर पाएँगे। एक रिकवरी कोड बनाएँ।</string>
+    <string name="only_device_store">अगर यह डिवाइस खो गया या आपने ऐप हटा दिया, तो इसके ईमेल और सत्र चले जाएँगे।</string>
     <string name="open_nested_link">%1$s से कनेक्ट करें और लिंक %2$s खोलें</string>
     <string name="or">या</string>
     <string name="other_device_admin_approval">दूसरे व्यवस्थापक की मंज़ूरी ज़रूरी है। तब तक डिवाइस रुका रहेगा और उसे कुछ नया नहीं मिलेगा।</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">आपका रिकवरी कोड चालू है।</string>
     <string name="recovery_code_active_unknown">अभी पता नहीं कि यह कोड चालू है या नहीं। जब तक यह पेज पुष्टि न करे, ये शब्द सँभालकर रखें।</string>
     <string name="recovery_code_create">रिकवरी कोड बनाएँ</string>
+    <string name="recovery_code_free_plan">अगर यह डिवाइस अपनी कुंजियाँ खो दे, तो ये 12 शब्द इस पर रखे ईमेल और सत्र खोल देते हैं। अगर डिवाइस ही खो जाए, तो ये उन्हें वापस नहीं ला सकते।</string>
     <string name="recovery_code_needs_admin">किसी दूसरे एडमिन को इस कोड को मंज़ूरी देनी होगी। तब तक यह चालू नहीं है।</string>
     <string name="recovery_code_not_active">यह कोड चालू नहीं है। नया कोड बनाएँ।</string>
     <string name="redeem">रिडीम करें</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Burner और Bot सेट अप नहीं हो सके। दोबारा कोशिश करें।</string>
     <string name="set_up_error_presence">पुष्टि नहीं हो सकी कि यह आप ही हैं। दोबारा कोशिश करें।</string>
     <string name="set_up_error_sign_in">Burner और Bot सेट अप करने के लिए फिर से साइन इन करें।</string>
+    <string name="set_up_free_plan">मुफ़्त प्लान में हर डिवाइस अपने ईमेल और सत्र अपने पास रखता है। वे डिवाइसों के बीच साझा नहीं होते। अगर यह डिवाइस खो गया या आपने ऐप हटा दिया, तो वे चले जाएँगे।</string>
     <string name="set_up_intro">यह डिवाइस आपके ईमेल, पासवर्ड और Bot सत्रों की कुंजियाँ बनाता है। URnetwork उन्हें न पढ़ सकता है, न वापस ला सकता है।</string>
     <string name="set_up_later">बाद में</string>
+    <string name="set_up_no_screen_lock">इस डिवाइस में स्क्रीन लॉक नहीं है, इसलिए जिसके हाथ में यह हो, वह Burner और Bot खोल सकता है।</string>
     <string name="set_up_not_yours">आपका नहीं है? कुछ भी मंज़ूर न करें और अपना पासवर्ड बदलें।</string>
     <string name="set_up_other_first">आपके किसी दूसरे डिवाइस ने पहले शुरू किया।</string>
     <string name="set_up_owner_first">पहले किसी मालिक को Burner और Bot सेट अप करने होंगे।</string>

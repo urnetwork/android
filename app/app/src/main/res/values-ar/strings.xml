@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">الخطوة %1$d من %2$d</string>
     <string name="one_gib_per_day">1 GiB/يوم</string>
     <string name="only_device_hosted">إذا فقدت هذا الجهاز، فلن تتمكن من استخدام Burner وBot على هذا الحساب مرة أخرى. أنشئ رمز استرداد.</string>
+    <string name="only_device_store">إذا فقدت هذا الجهاز أو حذفت التطبيق، فستفقد بريده وجلساته.</string>
     <string name="open_nested_link">الاتصال بـ %1$s وفتح الرابط %2$s</string>
     <string name="or">أو</string>
     <string name="other_device_admin_approval">يلزم موافقة مشرف آخر. وحتى ذلك الحين سيُوقف الجهاز مؤقتًا ولن يتلقى شيئًا جديدًا.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">رمز الاسترداد الخاص بك مفعّل.</string>
     <string name="recovery_code_active_unknown">لا يمكننا بعد معرفة ما إذا كان هذا الرمز مفعّلًا. احتفظ بهذه الكلمات حتى تؤكد هذه الصفحة ذلك.</string>
     <string name="recovery_code_create">إنشاء رمز استرداد</string>
+    <string name="recovery_code_free_plan">تفتح هذه الكلمات الـ 12 البريد والجلسات على هذا الجهاز إذا فقد مفاتيحه. لكنها لا تستطيع استعادتها إذا فقدت الجهاز.</string>
     <string name="recovery_code_needs_admin">يجب أن يوافق مسؤول آخر على هذا الرمز. حتى ذلك الحين لن يكون مفعّلًا.</string>
     <string name="recovery_code_not_active">هذا الرمز غير مفعّل. أنشئ رمزًا جديدًا.</string>
     <string name="redeem">استرداد</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">تعذّر إعداد Burner وBot. حاول مرة أخرى.</string>
     <string name="set_up_error_presence">تعذّر علينا التأكد من هويتك. حاول مرة أخرى.</string>
     <string name="set_up_error_sign_in">سجّل الدخول من جديد لإعداد Burner وBot.</string>
+    <string name="set_up_free_plan">في الخطة المجانية، يحتفظ كل جهاز ببريده وجلساته الخاصة. ولا تتم مشاركتها بين الأجهزة. إذا فقدت هذا الجهاز أو حذفت التطبيق، فستفقدها.</string>
     <string name="set_up_intro">ينشئ هذا الجهاز مفاتيح بريدك وكلمات مرورك وجلسات Bot. لا يستطيع URnetwork قراءتها ولا استعادتها.</string>
     <string name="set_up_later">لاحقًا</string>
+    <string name="set_up_no_screen_lock">ليس لهذا الجهاز قفل شاشة، لذا يستطيع أي شخص يمسك به فتح Burner وBot.</string>
     <string name="set_up_not_yours">ليس جهازك؟ لا توافق على أي شيء، وغيّر كلمة مرورك.</string>
     <string name="set_up_other_first">بدأ جهاز آخر من أجهزتك أولًا.</string>
     <string name="set_up_owner_first">يجب أن يُعدّ أحد المالكين Burner وBot أولًا.</string>

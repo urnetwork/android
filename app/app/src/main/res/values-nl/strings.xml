@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">Stap %1$d van %2$d</string>
     <string name="one_gib_per_day">1 GiB/dag</string>
     <string name="only_device_hosted">Als je dit apparaat verliest, kun je Burner en Bot met dit account niet meer gebruiken. Maak een herstelcode.</string>
+    <string name="only_device_store">Als je dit apparaat verliest of de app verwijdert, ben je de e-mail en sessies erop kwijt.</string>
     <string name="open_nested_link">Verbind met %1$s en open link %2$s</string>
     <string name="or">of</string>
     <string name="other_device_admin_approval">Een andere beheerder moet dit goedkeuren. Tot die tijd zou het apparaat worden gepauzeerd en niets nieuws ontvangen.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">Je herstelcode is actief.</string>
     <string name="recovery_code_active_unknown">We weten nog niet of deze code actief is. Bewaar deze woorden tot deze pagina het bevestigt.</string>
     <string name="recovery_code_create">Herstelcode maken</string>
+    <string name="recovery_code_free_plan">Deze 12 woorden openen de e-mail en sessies op dit apparaat als het zijn sleutels verliest. Als je het apparaat verliest, krijg je ze er niet mee terug.</string>
     <string name="recovery_code_needs_admin">Een andere beheerder moet deze code goedkeuren. Tot dan is hij niet actief.</string>
     <string name="recovery_code_not_active">Deze code is niet actief. Maak een nieuwe.</string>
     <string name="redeem">Inwisselen</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Burner en Bot konden niet worden ingesteld. Probeer het opnieuw.</string>
     <string name="set_up_error_presence">We konden niet bevestigen dat jij het bent. Probeer het opnieuw.</string>
     <string name="set_up_error_sign_in">Log opnieuw in om Burner en Bot in te stellen.</string>
+    <string name="set_up_free_plan">Met het gratis abonnement heeft elk apparaat zijn eigen e-mail en sessies. Ze worden niet gedeeld tussen apparaten. Als je dit apparaat verliest of de app verwijdert, ben je ze kwijt.</string>
     <string name="set_up_intro">Dit apparaat maakt de sleutels van je e-mail, wachtwoorden en Bot-sessies. URnetwork kan ze niet lezen of herstellen.</string>
     <string name="set_up_later">Later</string>
+    <string name="set_up_no_screen_lock">Dit apparaat heeft geen schermvergrendeling, dus iedereen die het in handen heeft kan Burner en Bot openen.</string>
     <string name="set_up_not_yours">Niet van jou? Keur niets goed en wijzig je wachtwoord.</string>
     <string name="set_up_other_first">Een ander apparaat van jou was eerst.</string>
     <string name="set_up_owner_first">Eerst moet een eigenaar Burner en Bot instellen.</string>

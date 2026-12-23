@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">Étape %1$d sur %2$d</string>
     <string name="one_gib_per_day">1 GiB/jour</string>
     <string name="only_device_hosted">Si vous perdez cet appareil, vous ne pourrez plus utiliser Burner ni Bot avec ce compte. Créez un code de récupération.</string>
+    <string name="only_device_store">Si vous perdez cet appareil ou supprimez l’application, ses e-mails et ses sessions sont perdus.</string>
     <string name="open_nested_link">Se connecter à %1$s et ouvrir le lien %2$s</string>
     <string name="or">ou</string>
     <string name="other_device_admin_approval">Un autre administrateur doit approuver. En attendant, l’appareil serait en pause et ne recevrait plus rien.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">Votre code de récupération est actif.</string>
     <string name="recovery_code_active_unknown">Nous ne savons pas encore si ce code est actif. Gardez ces mots jusqu’à ce que cette page le confirme.</string>
     <string name="recovery_code_create">Créer un code de récupération</string>
+    <string name="recovery_code_free_plan">Ces 12 mots ouvrent les e-mails et les sessions de cet appareil s’il perd ses clés. Ils ne peuvent pas les rétablir si vous perdez l’appareil.</string>
     <string name="recovery_code_needs_admin">Un autre administrateur doit approuver ce code. D’ici là, il n’est pas actif.</string>
     <string name="recovery_code_not_active">Ce code n’est pas actif. Créez-en un nouveau.</string>
     <string name="redeem">Utiliser</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Impossible de configurer Burner et Bot. Réessayez.</string>
     <string name="set_up_error_presence">Impossible de confirmer que c’est bien vous. Réessayez.</string>
     <string name="set_up_error_sign_in">Reconnectez-vous pour configurer Burner et Bot.</string>
+    <string name="set_up_free_plan">Avec l’offre gratuite, chaque appareil garde ses propres e-mails et sessions. Ils ne sont pas partagés entre les appareils. Si vous perdez cet appareil ou supprimez l’application, ils sont perdus.</string>
     <string name="set_up_intro">Cet appareil crée les clés de vos e-mails, mots de passe et sessions Bot. URnetwork ne peut ni les lire ni les restaurer.</string>
     <string name="set_up_later">Plus tard</string>
+    <string name="set_up_no_screen_lock">Cet appareil n’a pas de verrouillage de l’écran. Toute personne qui l’a en main peut ouvrir Burner et Bot.</string>
     <string name="set_up_not_yours">Ce n’est pas le vôtre ? N’approuvez rien et changez votre mot de passe.</string>
     <string name="set_up_other_first">Un autre de vos appareils a commencé en premier.</string>
     <string name="set_up_owner_first">Un propriétaire doit d’abord configurer Burner et Bot.</string>

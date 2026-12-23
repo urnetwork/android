@@ -32,6 +32,7 @@ private class HostWithoutSession : SidecarHost, SidecarSdkAccess {
     override val events = MutableSharedFlow<SidecarHostEvent>()
     override val detail = MutableStateFlow(SidecarHostDetail())
     override val sidecar: SessionHandles<Sidecar> = MutableStateFlow<Sidecar?>(null).sessionHandles { it }
+    override val phoneOffline = MutableStateFlow(false)
     override val teamSignInChanges = MutableStateFlow(Unit)
     override val memberEnrollmentChanges = MutableStateFlow(Unit)
 

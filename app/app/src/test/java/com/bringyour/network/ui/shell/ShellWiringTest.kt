@@ -178,6 +178,9 @@ class ShellWiringTest {
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
+        // what is lost with this device alone, over Burner's home and Storage, leading to the page that makes a code
+        assertTrue(between(host, "Column {", "MainNavContent(").contains("WarningOnTop(navController, shell.warningId, onCreateCode = setUp)"))
+        assertTrue(host.contains("if (shown.hasRoute<Route.BurnerHome>() || shown.hasRoute<Route.Storage>()) ShellWarningLine(warningId, onCreateCode)"))
     }
 
     @Test

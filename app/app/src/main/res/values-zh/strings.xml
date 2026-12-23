@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>
     <string name="one_gib_per_day">1 GiB/天</string>
     <string name="only_device_hosted">如果丢失此设备，你将无法再在此账户上使用 Burner 和 Bot。请创建恢复码。</string>
+    <string name="only_device_store">如果丢失此设备或删除应用，其中的邮件和会话就会丢失。</string>
     <string name="open_nested_link">连接到 %1$s 并打开链接 %2$s</string>
     <string name="or">或</string>
     <string name="other_device_admin_approval">需要其他管理员批准。在此之前，设备将暂停，无法接收新数据。</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">你的恢复码已生效。</string>
     <string name="recovery_code_active_unknown">我们还无法确定此代码是否已生效。在此页面确认之前，请保留这些单词。</string>
     <string name="recovery_code_create">创建恢复码</string>
+    <string name="recovery_code_free_plan">如果此设备丢失密钥，这 12 个单词可以打开设备上的邮件和会话。如果设备本身丢失，它们无法找回这些内容。</string>
     <string name="recovery_code_needs_admin">必须由另一位管理员批准此代码。在此之前，它不会生效。</string>
     <string name="recovery_code_not_active">此代码未生效。请创建新代码。</string>
     <string name="redeem">兑换</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">无法设置 Burner 和 Bot。请重试。</string>
     <string name="set_up_error_presence">无法确认是你本人。请重试。</string>
     <string name="set_up_error_sign_in">请重新登录以设置 Burner 和 Bot。</string>
+    <string name="set_up_free_plan">在免费方案中，每台设备各自保存自己的邮件和会话。它们不会在设备之间共享。如果丢失此设备或删除应用，它们就会丢失。</string>
     <string name="set_up_intro">此设备会为你的邮件、密码和 Bot 会话创建密钥。URnetwork 无法读取或恢复它们。</string>
     <string name="set_up_later">稍后处理</string>
+    <string name="set_up_no_screen_lock">此设备没有屏幕锁，任何拿到它的人都可以打开 Burner 和 Bot。</string>
     <string name="set_up_not_yours">不是你的设备？请勿批准任何请求，并更改密码。</string>
     <string name="set_up_other_first">你的另一台设备已先开始。</string>
     <string name="set_up_owner_first">必须先由一位所有者设置 Burner 和 Bot。</string>

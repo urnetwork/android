@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">Bước %1$d/%2$d</string>
     <string name="one_gib_per_day">1 GiB/ngày</string>
     <string name="only_device_hosted">Nếu mất thiết bị này, bạn không thể dùng lại Burner và Bot trên tài khoản này. Hãy tạo mã khôi phục.</string>
+    <string name="only_device_store">Nếu bạn làm mất thiết bị này hoặc xóa ứng dụng, thư và phiên trên đó sẽ mất.</string>
     <string name="open_nested_link">Kết nối đến %1$s và mở liên kết %2$s</string>
     <string name="or">hoặc</string>
     <string name="other_device_admin_approval">Cần một quản trị viên khác phê duyệt. Cho đến lúc đó, thiết bị sẽ bị tạm dừng và không nhận dữ liệu mới.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">Mã khôi phục của bạn đang hoạt động.</string>
     <string name="recovery_code_active_unknown">Chúng tôi chưa biết mã này có hoạt động hay không. Hãy giữ các từ này cho đến khi trang này xác nhận.</string>
     <string name="recovery_code_create">Tạo mã khôi phục</string>
+    <string name="recovery_code_free_plan">12 từ này mở thư và phiên trên thiết bị này nếu nó mất khóa. Chúng không thể lấy lại nếu bạn làm mất thiết bị.</string>
     <string name="recovery_code_needs_admin">Một quản trị viên khác phải phê duyệt mã này. Cho đến lúc đó, mã chưa hoạt động.</string>
     <string name="recovery_code_not_active">Mã này không hoạt động. Hãy tạo mã mới.</string>
     <string name="redeem">Đổi mã</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Không thể thiết lập Burner và Bot. Hãy thử lại.</string>
     <string name="set_up_error_presence">Chúng tôi không thể xác nhận đó là bạn. Hãy thử lại.</string>
     <string name="set_up_error_sign_in">Đăng nhập lại để thiết lập Burner và Bot.</string>
+    <string name="set_up_free_plan">Với gói miễn phí, mỗi thiết bị giữ thư và phiên riêng của mình. Chúng không được chia sẻ giữa các thiết bị. Nếu bạn làm mất thiết bị này hoặc xóa ứng dụng, chúng sẽ mất.</string>
     <string name="set_up_intro">Thiết bị này tạo khóa cho thư, mật khẩu và phiên Bot của bạn. URnetwork không thể đọc hay khôi phục chúng.</string>
     <string name="set_up_later">Để sau</string>
+    <string name="set_up_no_screen_lock">Thiết bị này không có khóa màn hình, nên bất kỳ ai cầm nó đều có thể mở Burner và Bot.</string>
     <string name="set_up_not_yours">Không phải của bạn? Đừng phê duyệt gì cả và hãy đổi mật khẩu.</string>
     <string name="set_up_other_first">Một thiết bị khác của bạn đã bắt đầu trước.</string>
     <string name="set_up_owner_first">Chủ sở hữu phải thiết lập Burner và Bot trước.</string>

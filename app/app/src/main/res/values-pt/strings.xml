@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">Passo %1$d de %2$d</string>
     <string name="one_gib_per_day">1 GiB/dia</string>
     <string name="only_device_hosted">Se perder este dispositivo, não poderá voltar a usar o Burner e o Bot nesta conta. Crie um código de recuperação.</string>
+    <string name="only_device_store">Se perder este dispositivo ou eliminar a aplicação, o correio e as sessões nele perdem-se.</string>
     <string name="open_nested_link">Conectar a %1$s e abrir link %2$s</string>
     <string name="or">ou</string>
     <string name="other_device_admin_approval">Outro administrador precisa aprovar. Até lá, o dispositivo ficaria em pausa e não receberia novos dados.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">O seu código de recuperação está ativo.</string>
     <string name="recovery_code_active_unknown">Ainda não sabemos se este código está ativo. Guarde estas palavras até esta página o confirmar.</string>
     <string name="recovery_code_create">Criar um código de recuperação</string>
+    <string name="recovery_code_free_plan">Estas 12 palavras abrem o correio e as sessões neste dispositivo se ele perder as suas chaves. Não os podem recuperar se perder o dispositivo.</string>
     <string name="recovery_code_needs_admin">Outro administrador tem de aprovar este código. Até lá, não está ativo.</string>
     <string name="recovery_code_not_active">Este código não está ativo. Crie um novo.</string>
     <string name="redeem">Resgatar</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Não foi possível configurar o Burner e o Bot. Tente novamente.</string>
     <string name="set_up_error_presence">Não foi possível confirmar que é o próprio. Tente novamente.</string>
     <string name="set_up_error_sign_in">Inicie sessão novamente para configurar o Burner e o Bot.</string>
+    <string name="set_up_free_plan">No plano gratuito, cada dispositivo tem o seu próprio correio e as suas próprias sessões. Não são partilhados entre dispositivos. Se perder este dispositivo ou eliminar a aplicação, perdem-se.</string>
     <string name="set_up_intro">Este dispositivo cria as chaves do seu correio, das suas palavras-passe e das sessões do Bot. A URnetwork não as pode ler nem restaurar.</string>
     <string name="set_up_later">Mais tarde</string>
+    <string name="set_up_no_screen_lock">Este dispositivo não tem bloqueio de ecrã, por isso qualquer pessoa que o tenha na mão pode abrir o Burner e o Bot.</string>
     <string name="set_up_not_yours">Não é seu? Não aprove nada e altere a sua palavra-passe.</string>
     <string name="set_up_other_first">Outro dos seus dispositivos começou primeiro.</string>
     <string name="set_up_owner_first">Primeiro, um proprietário tem de configurar o Burner e o Bot.</string>

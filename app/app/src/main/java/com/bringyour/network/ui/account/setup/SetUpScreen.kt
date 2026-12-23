@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account.setup
 
+import android.app.KeyguardManager
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,8 +10,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -23,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.now
@@ -65,34 +70,43 @@ internal fun SetUpScreen(viewModel: SetUpViewModel, onBack: () -> Unit) {
     val title = stringResource(R.string.set_up_title)
     val scope = rememberCoroutineScope()
     val actions = remember(viewModel, context, title) {
-        ConfirmedSetUp(viewModel, scope, codeOnly = { viewModel.page.snapshot?.codeOnly == true }) { BittensorDeviceAuthenticator.authenticate(context, title) }
+        ConfirmedSetUp(viewModel, scope, setUpActs = { viewModel.page.snapshot?.ownStore == true }) { BittensorDeviceAuthenticator.authenticate(context, title) }
     }
-    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack)
+    // read again as the person comes back, perhaps from setting one
+    var screenLock by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(context) {
+        screenLock = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure != false
+        onPauseOrDispose {}
+    }
+    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack, screenLock)
 }
 
 /** The page in its frame: what is set up here, the 12 words, and what came of it. */
 @Composable
-internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActions, onBack: () -> Unit) {
+internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActions, onBack: () -> Unit, screenLock: Boolean = true) {
     val read = when {
         ui != null && (ui.stateId != Sdk.SidecarSetUpReading || ui.offline) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
         ui != null || host is SidecarHostState.SetUp -> PageRead(KitShown(KitBody.Skeleton))
         else -> pageReadOf(host)
     }
-    KitScreen(title = stringResource(R.string.set_up_title), onBack = onBack) {
+    KitScreen(title = stringResource(if (ui?.codeOnly == true) R.string.recovery_code_create else R.string.set_up_title), onBack = onBack) {
         KitColumn {
             read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
-                if (ui != null) content(ui, actions, onBack)
+                if (ui != null) content(ui, actions, onBack, screenLock)
             }
         }
     }
 }
 
-private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: () -> Unit) {
+private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: () -> Unit, screenLock: Boolean) {
     when (ui.stateId) {
         Sdk.SidecarSetUpReading -> Unit
         Sdk.SidecarSetUpIntro -> {
             line(R.string.set_up_intro)
+            if (ui.ownStore) more(R.string.set_up_free_plan)
+            // without one nothing asks who holds the device
+            if (!screenLock) block("lock") { KitNote(stringResource(R.string.set_up_no_screen_lock)) }
             said(ui)
             block("act") {
                 KitButton(
@@ -106,12 +120,18 @@ private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: (
         Sdk.SidecarSetUpOwnerFirst -> line(R.string.set_up_owner_first)
         Sdk.SidecarSetUpWords -> {
             line(R.string.set_up_words)
+            if (ui.ownStore) more(R.string.recovery_code_free_plan)
             words(ui)
             said(ui)
             block("act") {
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                     KitButton(KitAction(stringResource(R.string.set_up_wrote_down), enabled = !ui.offline, onClick = actions::wroteDown), KitWeight.Primary, fill = true)
-                    KitButton(KitAction(stringResource(R.string.set_up_later), enabled = !ui.offline, onClick = actions::later), KitWeight.Text)
+                    // without a set-up to go on with, it leaves the page
+                    if (ui.codeOnly) {
+                        KitButton(KitAction(stringResource(R.string.set_up_later), onClick = onBack), KitWeight.Text)
+                    } else {
+                        KitButton(KitAction(stringResource(R.string.set_up_later), enabled = !ui.offline, onClick = actions::later), KitWeight.Text)
+                    }
                 }
             }
         }
@@ -138,12 +158,13 @@ private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
             Sdk.SidecarSetUpCodeApproval -> R.string.recovery_code_needs_admin
             Sdk.SidecarSetUpCodeUnknown -> R.string.recovery_code_active_unknown
             Sdk.SidecarSetUpCodeOff -> R.string.recovery_code_not_active
-            else -> R.string.only_device_hosted
+            else -> if (ui.ownStore) R.string.only_device_store else R.string.only_device_hosted
         },
     )
     words(ui)
     said(ui)
-    if (ui.codeId == Sdk.SidecarSetUpCodeOff || ui.codeId == Sdk.SidecarSetUpCodeNone) {
+    // a code brings nothing back on the free plan, so nothing asks for one after the first set-up
+    if (ui.codeId == Sdk.SidecarSetUpCodeOff || ui.codeId == Sdk.SidecarSetUpCodeNone && !ui.ownStore) {
         block("act") { KitButton(KitAction(stringResource(R.string.recovery_code_create), onClick = actions::createCode), KitWeight.Primary, fill = true) }
     }
 }
@@ -151,6 +172,10 @@ private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
 // what the page says now, read out as it changes
 private fun KitColumnScope.line(@StringRes id: Int) = block("line") {
     Text(stringResource(id), style = KitType.body, color = TextPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+}
+
+private fun KitColumnScope.more(@StringRes id: Int) = block("more") {
+    Text(stringResource(id), style = KitType.body, color = TextPrimary)
 }
 
 private fun KitColumnScope.said(ui: SetUpUi) {

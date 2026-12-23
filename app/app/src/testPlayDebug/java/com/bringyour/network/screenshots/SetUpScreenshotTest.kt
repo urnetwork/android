@@ -1,11 +1,13 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.layout.Column
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.setup.SetUpActions
 import com.bringyour.network.ui.account.setup.SetUpFrame
 import com.bringyour.network.ui.account.setup.SetUpUi
 import com.bringyour.network.ui.account.setup.SetUpWords
+import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
 import org.junit.Test
@@ -22,6 +24,22 @@ class SetUpScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun whatIsSetUp() = draw("set-up-intro-compact", SetUpUi(Sdk.SidecarSetUpIntro))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theFreePlan() = draw("set-up-free-plan-compact", SetUpUi(Sdk.SidecarSetUpIntro, ownStore = true), screenLock = false)
+
+    /** The line on top of Burner and Storage, over a page that has nothing. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theWarningOnTop() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BURNER_CONTAINER, TopLevelTabs.open) {
+                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyDevice) {} }
+            }
+        }
+        compose.captureWindow("shell-warning-compact")
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -43,10 +61,10 @@ class SetUpScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anotherWasFirst() = draw("set-up-other-first-compact", SetUpUi(Sdk.SidecarSetUpOtherFirst, starterName = "Kitchen tablet"))
 
-    private fun draw(name: String, ui: SetUpUi) {
+    private fun draw(name: String, ui: SetUpUi, screenLock: Boolean = true) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) {
-                SetUpFrame(ui, SidecarHostState.SetUp(asked = false), object : SetUpActions {}, onBack = {})
+                SetUpFrame(ui, SidecarHostState.SetUp(asked = false), object : SetUpActions {}, onBack = {}, screenLock)
             }
         }
         compose.captureWindow(name)

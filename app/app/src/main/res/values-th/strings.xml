@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="one_gib_per_day">1 GiB/วัน</string>
     <string name="only_device_hosted">หากคุณทำอุปกรณ์นี้หาย คุณจะใช้ Burner และ Bot ในบัญชีนี้ไม่ได้อีก สร้างรหัสกู้คืน</string>
+    <string name="only_device_store">หากอุปกรณ์นี้หายหรือคุณลบแอป อีเมลและเซสชันในเครื่องจะหายไป</string>
     <string name="open_nested_link">เชื่อมต่อ %1$s และเปิดลิงก์ %2$s</string>
     <string name="or">หรือ</string>
     <string name="other_device_admin_approval">ต้องได้รับการอนุมัติจากผู้ดูแลระบบอีกคน ระหว่างนั้นอุปกรณ์จะหยุดชั่วคราวและไม่ได้รับข้อมูลใหม่</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">รหัสกู้คืนของคุณใช้งานได้แล้ว</string>
     <string name="recovery_code_active_unknown">เรายังบอกไม่ได้ว่ารหัสนี้ใช้งานได้หรือไม่ เก็บคำเหล่านี้ไว้จนกว่าหน้านี้จะยืนยัน</string>
     <string name="recovery_code_create">สร้างรหัสกู้คืน</string>
+    <string name="recovery_code_free_plan">คำ 12 คำนี้ใช้เปิดอีเมลและเซสชันในอุปกรณ์นี้ได้หากอุปกรณ์สูญเสียคีย์ แต่กู้คืนไม่ได้หากตัวอุปกรณ์หาย</string>
     <string name="recovery_code_needs_admin">ผู้ดูแลระบบอีกคนต้องอนุมัติรหัสนี้ จนกว่าจะถึงตอนนั้นรหัสยังใช้งานไม่ได้</string>
     <string name="recovery_code_not_active">รหัสนี้ใช้งานไม่ได้ สร้างรหัสใหม่</string>
     <string name="redeem">แลก</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">ตั้งค่า Burner และ Bot ไม่ได้ ลองอีกครั้ง</string>
     <string name="set_up_error_presence">เรายืนยันไม่ได้ว่าเป็นคุณ ลองอีกครั้ง</string>
     <string name="set_up_error_sign_in">ลงชื่อเข้าใช้อีกครั้งเพื่อตั้งค่า Burner และ Bot</string>
+    <string name="set_up_free_plan">ในแพ็กเกจฟรี อุปกรณ์แต่ละเครื่องเก็บอีเมลและเซสชันของตัวเอง และไม่แชร์ระหว่างอุปกรณ์ หากอุปกรณ์นี้หายหรือคุณลบแอป ข้อมูลเหล่านี้จะหายไป</string>
     <string name="set_up_intro">อุปกรณ์นี้สร้างคีย์สำหรับอีเมล รหัสผ่าน และเซสชัน Bot ของคุณ URnetwork อ่านหรือกู้คืนคีย์เหล่านี้ไม่ได้</string>
     <string name="set_up_later">ภายหลัง</string>
+    <string name="set_up_no_screen_lock">อุปกรณ์นี้ไม่มีการล็อกหน้าจอ ใครก็ตามที่ถืออยู่จึงเปิด Burner และ Bot ได้</string>
     <string name="set_up_not_yours">ไม่ใช่ของคุณใช่ไหม อย่าอนุมัติสิ่งใด และเปลี่ยนรหัสผ่านของคุณ</string>
     <string name="set_up_other_first">อุปกรณ์อื่นของคุณเริ่มก่อนแล้ว</string>
     <string name="set_up_owner_first">เจ้าของต้องตั้งค่า Burner และ Bot ก่อน</string>

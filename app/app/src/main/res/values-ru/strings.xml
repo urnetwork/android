@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">Шаг %1$d из %2$d</string>
     <string name="one_gib_per_day">1 GiB/день</string>
     <string name="only_device_hosted">Если вы потеряете это устройство, вы больше не сможете пользоваться Burner и Bot в этом аккаунте. Создайте код восстановления.</string>
+    <string name="only_device_store">Если вы потеряете это устройство или удалите приложение, его почта и сеансы пропадут.</string>
     <string name="open_nested_link">Подключиться к %1$s и открыть ссылку %2$s</string>
     <string name="or">или</string>
     <string name="other_device_admin_approval">Требуется одобрение другого администратора. До этого устройство будет приостановлено и не будет получать новые данные.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">Ваш код восстановления действует.</string>
     <string name="recovery_code_active_unknown">Пока неизвестно, действует ли этот код. Храните эти слова, пока эта страница не подтвердит.</string>
     <string name="recovery_code_create">Создать код восстановления</string>
+    <string name="recovery_code_free_plan">Эти 12 слов открывают почту и сеансы на этом устройстве, если оно потеряет свои ключи. Если вы потеряете само устройство, вернуть их они не помогут.</string>
     <string name="recovery_code_needs_admin">Этот код должен одобрить другой администратор. До этого он не действует.</string>
     <string name="recovery_code_not_active">Этот код не действует. Создайте новый.</string>
     <string name="redeem">Активировать</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Не удалось настроить Burner и Bot. Повторите попытку.</string>
     <string name="set_up_error_presence">Не удалось подтвердить, что это вы. Повторите попытку.</string>
     <string name="set_up_error_sign_in">Войдите снова, чтобы настроить Burner и Bot.</string>
+    <string name="set_up_free_plan">В бесплатном плане у каждого устройства своя почта и свои сеансы. Они не передаются между устройствами. Если вы потеряете это устройство или удалите приложение, они пропадут.</string>
     <string name="set_up_intro">Это устройство создаёт ключи к вашей почте, паролям и сеансам Bot. URnetwork не может их прочитать или восстановить.</string>
     <string name="set_up_later">Позже</string>
+    <string name="set_up_no_screen_lock">На этом устройстве нет блокировки экрана, поэтому любой, у кого оно в руках, может открыть Burner и Bot.</string>
     <string name="set_up_not_yours">Не ваше? Ничего не одобряйте и смените пароль.</string>
     <string name="set_up_other_first">Другое ваше устройство начало раньше.</string>
     <string name="set_up_owner_first">Сначала владелец должен настроить Burner и Bot.</string>

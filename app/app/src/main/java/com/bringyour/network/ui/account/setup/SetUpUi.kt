@@ -33,6 +33,8 @@ internal data class SetUpUi(
     val words: SetUpWords? = null,
     // the words are for a device that is set up already
     val codeOnly: Boolean = false,
+    // the free plan: the network's store is this device's own, which nothing brings back
+    val ownStore: Boolean = false,
     // the device that was first, "" while the server hasn't said its name
     val starterName: String = "",
 ) {
@@ -63,6 +65,7 @@ internal fun setUpController(controller: SidecarSetUpViewController) = object : 
         // none where they went since the snapshot
         words = controller.words().takeIf { snapshot.hasWords && 0 < it.len() }?.let { SetUpWords(sdkValues(it.len(), it::get) { word -> word }) },
         codeOnly = snapshot.codeOnly,
+        ownStore = snapshot.ownStore,
         starterName = snapshot.starterName,
     )
 }
@@ -71,15 +74,17 @@ internal fun setUpController(controller: SidecarSetUpViewController) = object : 
 internal class ConfirmedSetUp(
     private val page: SetUpActions,
     private val scope: CoroutineScope,
-    private val codeOnly: () -> Boolean,
+    // "Set up" shows words first, except on the free plan
+    private val setUpActs: () -> Boolean,
     private val confirm: suspend () -> Boolean,
 ) : SetUpActions by page {
     private var asking: Job? = null
 
+    override fun setUp() = if (setUpActs()) ask(page::setUp) else page.setUp()
+
     override fun wroteDown() = ask(page::wroteDown)
 
-    // it changes nothing where the device is set up already
-    override fun later() = if (codeOnly()) page.later() else ask(page::later)
+    override fun later() = ask(page::later)
 
     private fun ask(act: () -> Unit) {
         if (asking?.isActive == true) return

@@ -247,6 +247,7 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
@@ -1232,6 +1233,7 @@ private fun MainNavHostContent(
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
+                            if (shell.warningId.isNotEmpty()) WarningOnTop(navController, shell.warningId, onCreateCode = setUp)
                             com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
@@ -1593,6 +1595,13 @@ fun IntroNavHost(
     }
     }
 
+}
+
+/** The warning's line on the two pages it is about; what they open has it no more. */
+@Composable
+private fun WarningOnTop(navController: NavHostController, warningId: String, onCreateCode: () -> Unit) {
+    val shown = navController.currentBackStackEntryAsState().value?.destination ?: return
+    if (shown.hasRoute<Route.BurnerHome>() || shown.hasRoute<Route.Storage>()) ShellWarningLine(warningId, onCreateCode)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

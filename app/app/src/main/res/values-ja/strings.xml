@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">ステップ %1$d / %2$d</string>
     <string name="one_gib_per_day">1 GiB/日</string>
     <string name="only_device_hosted">このデバイスを失くすと、このアカウントで Burner と Bot を二度と使えなくなります。復元コードを作成してください。</string>
+    <string name="only_device_store">このデバイスを紛失するかアプリを削除すると、保存されているメールとセッションは失われます。</string>
     <string name="open_nested_link">%1$sに接続してリンク%2$sを開く</string>
     <string name="or">または</string>
     <string name="other_device_admin_approval">他の管理者の承認が必要です。それまではデバイスが一時停止され、新しいデータは届きません。</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">復元コードは有効です。</string>
     <string name="recovery_code_active_unknown">このコードが有効かどうかはまだわかりません。このページで確認できるまで、これらの単語を保管してください。</string>
     <string name="recovery_code_create">復元コードを作成</string>
+    <string name="recovery_code_free_plan">このデバイスが鍵を失った場合、この 12 個の単語でデバイス内のメールとセッションを開けます。デバイス自体を紛失した場合は、元に戻せません。</string>
     <string name="recovery_code_needs_admin">別の管理者がこのコードを承認する必要があります。それまでは有効になりません。</string>
     <string name="recovery_code_not_active">このコードは有効ではありません。新しいコードを作成してください。</string>
     <string name="redeem">引き換える</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">Burner と Bot を設定できませんでした。もう一度お試しください。</string>
     <string name="set_up_error_presence">ご本人であることを確認できませんでした。もう一度お試しください。</string>
     <string name="set_up_error_sign_in">Burner と Bot を設定するには、もう一度サインインしてください。</string>
+    <string name="set_up_free_plan">無料プランでは、メールとセッションはデバイスごとに保存されます。デバイス間では共有されません。このデバイスを紛失するかアプリを削除すると、失われます。</string>
     <string name="set_up_intro">このデバイスで、メール、パスワード、Bot セッションの鍵を作成します。URnetwork がそれらを読み取ったり復元したりすることはできません。</string>
     <string name="set_up_later">後で</string>
+    <string name="set_up_no_screen_lock">このデバイスには画面ロックがないため、手にした人は誰でも Burner と Bot を開けます。</string>
     <string name="set_up_not_yours">心当たりがない場合は、何も承認せずにパスワードを変更してください。</string>
     <string name="set_up_other_first">お使いの別のデバイスが先に開始しました。</string>
     <string name="set_up_owner_first">先にオーナーが Burner と Bot を設定する必要があります。</string>

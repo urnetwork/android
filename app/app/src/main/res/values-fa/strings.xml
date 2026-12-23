@@ -2701,6 +2701,7 @@
     <string name="onboarding_step_of">مرحلهٔ %1$d از %2$d</string>
     <string name="one_gib_per_day">1 GiB در روز</string>
     <string name="only_device_hosted">اگر این دستگاه را گم کنید، دیگر نمی‌توانید در این حساب از Burner و Bot استفاده کنید. یک کد بازیابی بسازید.</string>
+    <string name="only_device_store">اگر این دستگاه را گم کنید یا برنامه را حذف کنید، ایمیل‌ها و نشست‌های آن از دست می‌روند.</string>
     <string name="open_nested_link">اتصال به %1$s و باز کردن پیوند %2$s</string>
     <string name="or">یا</string>
     <string name="other_device_admin_approval">تأیید مدیر دیگری لازم است. تا آن زمان دستگاه متوقف می‌شود و چیز تازه‌ای دریافت نمی‌کند.</string>
@@ -3326,6 +3327,7 @@
     <string name="recovery_code_active">کد بازیابی شما فعال است.</string>
     <string name="recovery_code_active_unknown">هنوز نمی‌دانیم این کد فعال است یا نه. این کلمه‌ها را نگه دارید تا این صفحه آن را تأیید کند.</string>
     <string name="recovery_code_create">ساختن کد بازیابی</string>
+    <string name="recovery_code_free_plan">اگر این دستگاه کلیدهایش را از دست بدهد، این 12 واژه ایمیل‌ها و نشست‌های روی آن را باز می‌کنند. اگر خود دستگاه را گم کنید، نمی‌توانند آن‌ها را برگردانند.</string>
     <string name="recovery_code_needs_admin">مدیر دیگری باید این کد را تأیید کند. تا آن زمان فعال نیست.</string>
     <string name="recovery_code_not_active">این کد فعال نیست. کد تازه‌ای بسازید.</string>
     <string name="redeem">اعمال</string>
@@ -3528,8 +3530,10 @@
     <string name="set_up_error_failed">راه‌اندازی Burner و Bot ممکن نشد. دوباره امتحان کنید.</string>
     <string name="set_up_error_presence">نتوانستیم تأیید کنیم که خودتان هستید. دوباره امتحان کنید.</string>
     <string name="set_up_error_sign_in">برای راه‌اندازی Burner و Bot دوباره وارد شوید.</string>
+    <string name="set_up_free_plan">در طرح رایگان، هر دستگاه ایمیل‌ها و نشست‌های خودش را دارد. آن‌ها بین دستگاه‌ها به اشتراک گذاشته نمی‌شوند. اگر این دستگاه را گم کنید یا برنامه را حذف کنید، از دست می‌روند.</string>
     <string name="set_up_intro">این دستگاه کلیدهای ایمیل، گذرواژه‌ها و نشست‌های Bot شما را می‌سازد. URnetwork نمی‌تواند آن‌ها را بخواند یا بازیابی کند.</string>
     <string name="set_up_later">بعداً</string>
+    <string name="set_up_no_screen_lock">این دستگاه قفل صفحه ندارد، پس هر کسی که آن را در دست داشته باشد می‌تواند Burner و Bot را باز کند.</string>
     <string name="set_up_not_yours">دستگاه شما نیست؟ چیزی را تأیید نکنید و گذرواژه‌تان را عوض کنید.</string>
     <string name="set_up_other_first">دستگاه دیگری از شما زودتر شروع کرد.</string>
     <string name="set_up_owner_first">ابتدا یکی از مالکان باید Burner و Bot را راه‌اندازی کند.</string>
