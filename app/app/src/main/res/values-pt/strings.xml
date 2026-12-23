@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">A máquina foi redimensionada.</string>
     <string name="cloud_notice_signed_in">Este dispositivo já pode gerenciá-la.</string>
     <string name="cloud_price_about">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s. O tráfego é cobrado à parte.</string>
-    <string name="cloud_price_billed_to">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s de %4$s. O tráfego é cobrado à parte.</string>
+    <string name="cloud_price_billed_to">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s de %3$s. O tráfego é cobrado à parte.</string>
     <string name="cloud_price_needs_region">Escolha uma região para ver o preço.</string>
     <string name="cloud_price_reading">Lendo o preço…</string>
     <string name="cloud_price_unread">Não foi possível ler o preço.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Ramo de origem</string>
     <string name="programs_budget">Orçamento</string>
     <string name="programs_budget_lowered">reduzido, antes %1$s</string>
-    <string name="programs_catch">Recuperar após desconexão (min)</string>
+    <string name="programs_catch">Recuperar após desconexão</string>
     <string name="programs_cheapest_by">Mais barato até ao prazo · %1$s após o início · cerca de %2$s a menos por execução</string>
     <string name="programs_choose_model">Escolher</string>
     <string name="programs_choose_plan_model">Usar %1$s para %2$s em %3$s com meu plano</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">inicia %1$s</string>
     <string name="programs_node_messages">envia mensagens para %1$s</string>
     <string name="programs_none_found">Nenhum programa corresponde a “%1$s”.</string>
+    <string name="programs_notify_finish">Avisar quando terminar</string>
     <string name="programs_on_time">Na hora</string>
     <string name="programs_once">Uma vez</string>
     <string name="programs_once_at">Uma vez, %1$s às %2$s</string>
     <string name="programs_open">Abrir o programa</string>
     <string name="programs_open_problems">Problemas em aberto</string>
     <string name="programs_partial">Não foi possível ler alguns detalhes dos seus programas.</string>
-    <string name="programs_pause">Esperar aprovação (min)</string>
+    <string name="programs_pause">Esperar aprovação</string>
     <string name="programs_place_device">Outro dispositivo</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Este dispositivo</string>

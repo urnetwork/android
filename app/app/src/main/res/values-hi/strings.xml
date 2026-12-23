@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">मशीन का आकार बदल दिया गया।</string>
     <string name="cloud_notice_signed_in">यह डिवाइस अब इसे प्रबंधित कर सकता है।</string>
     <string name="cloud_price_about">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, बिल %2$s करता है। ट्रैफ़िक अलग से।</string>
-    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %4$s को। ट्रैफ़िक अलग से।</string>
+    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %3$s को। ट्रैफ़िक अलग से।</string>
     <string name="cloud_price_needs_region">कीमत देखने के लिए क्षेत्र चुनें।</string>
     <string name="cloud_price_reading">कीमत पढ़ी जा रही है…</string>
     <string name="cloud_price_unread">कीमत पढ़ी नहीं जा सकी।</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">सोर्स ब्रांच</string>
     <string name="programs_budget">बजट</string>
     <string name="programs_budget_lowered">%1$s से घटाया गया</string>
-    <string name="programs_catch">ऑफ़लाइन रहने के बाद भरपाई (मिनट)</string>
+    <string name="programs_catch">ऑफ़लाइन रहने के बाद भरपाई</string>
     <string name="programs_cheapest_by">समय सीमा तक सबसे सस्ता · शुरू होने से %1$s · हर बार लगभग %2$s कम</string>
     <string name="programs_choose_model">चुनें</string>
     <string name="programs_choose_plan_model">मेरे प्लान से %3$s में %2$s के लिए %1$s का इस्तेमाल करें</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">%1$s को शुरू करता है</string>
     <string name="programs_node_messages">%1$s को संदेश भेजता है</string>
     <string name="programs_none_found">“%1$s” से मेल खाता कोई प्रोग्राम नहीं है।</string>
+    <string name="programs_notify_finish">पूरा होने पर मुझे बताएँ</string>
     <string name="programs_on_time">समय पर</string>
     <string name="programs_once">एक बार</string>
     <string name="programs_once_at">एक बार, %1$s को %2$s पर</string>
     <string name="programs_open">प्रोग्राम खोलें</string>
     <string name="programs_open_problems">अनसुलझी समस्याएँ</string>
     <string name="programs_partial">आपके प्रोग्रामों के कुछ विवरण पढ़े नहीं जा सके।</string>
-    <string name="programs_pause">मंज़ूरी की प्रतीक्षा (मिनट)</string>
+    <string name="programs_pause">मंज़ूरी की प्रतीक्षा</string>
     <string name="programs_place_device">दूसरा डिवाइस</string>
     <string name="programs_place_enclave">एन्क्लेव</string>
     <string name="programs_place_this_device">यह डिवाइस</string>

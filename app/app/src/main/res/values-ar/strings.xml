@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">تم تغيير حجم الجهاز.</string>
     <string name="cloud_notice_signed_in">يمكن لهذا الجهاز الآن إدارته.</string>
     <string name="cloud_price_about">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s. تُضاف حركة البيانات فوق ذلك.</string>
-    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %4$s. تُضاف حركة البيانات فوق ذلك.</string>
+    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %3$s. تُضاف حركة البيانات فوق ذلك.</string>
     <string name="cloud_price_needs_region">اختر منطقة لرؤية السعر.</string>
     <string name="cloud_price_reading">جارٍ قراءة السعر…</string>
     <string name="cloud_price_unread">تعذّرت قراءة السعر.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">الفرع المصدر</string>
     <string name="programs_budget">الميزانية</string>
     <string name="programs_budget_lowered">خُفّضت من %1$s</string>
-    <string name="programs_catch">التعويض بعد انقطاع الاتصال (دقيقة)</string>
+    <string name="programs_catch">التعويض بعد انقطاع الاتصال</string>
     <string name="programs_cheapest_by">الأرخص قبل الموعد النهائي · %1$s من البدء · توفير نحو %2$s لكل تشغيل</string>
     <string name="programs_choose_model">اختيار</string>
     <string name="programs_choose_plan_model">استخدام %1$s للوكيل %2$s في %3$s ضمن خطتي</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">يشغّل %1$s</string>
     <string name="programs_node_messages">يراسل %1$s</string>
     <string name="programs_none_found">لا توجد برامج تطابق «%1$s».</string>
+    <string name="programs_notify_finish">أخبرني عند انتهائه</string>
     <string name="programs_on_time">في الموعد</string>
     <string name="programs_once">مرة واحدة</string>
     <string name="programs_once_at">مرة واحدة، %1$s الساعة %2$s</string>
     <string name="programs_open">فتح البرنامج</string>
     <string name="programs_open_problems">المشكلات المفتوحة</string>
     <string name="programs_partial">تعذّرت قراءة بعض تفاصيل برامجك.</string>
-    <string name="programs_pause">انتظار الموافقة (دقيقة)</string>
+    <string name="programs_pause">انتظار الموافقة</string>
     <string name="programs_place_device">جهاز آخر</string>
     <string name="programs_place_enclave">بيئة معزولة</string>
     <string name="programs_place_this_device">هذا الجهاز</string>

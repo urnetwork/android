@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Zmieniono rozmiar maszyny.</string>
     <string name="cloud_notice_signed_in">To urządzenie może teraz nią zarządzać.</string>
     <string name="cloud_price_about">Około %1$s miesięcznie według cennika %2$s, rozlicza %2$s. Ruch jest liczony osobno.</string>
-    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %4$s. Ruch jest liczony osobno.</string>
+    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %3$s. Ruch jest liczony osobno.</string>
     <string name="cloud_price_needs_region">Wybierz region, aby zobaczyć cenę.</string>
     <string name="cloud_price_reading">Odczytywanie ceny…</string>
     <string name="cloud_price_unread">Nie udało się odczytać ceny.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Gałąź źródłowa</string>
     <string name="programs_budget">Budżet</string>
     <string name="programs_budget_lowered">obniżono z %1$s</string>
-    <string name="programs_catch">Nadrób po rozłączeniu (min)</string>
+    <string name="programs_catch">Nadrób po rozłączeniu</string>
     <string name="programs_cheapest_by">Najtaniej przed terminem · %1$s od rozpoczęcia · około %2$s mniej za uruchomienie</string>
     <string name="programs_choose_model">Wybierz</string>
     <string name="programs_choose_plan_model">Użyj modelu %1$s dla agenta %2$s w programie %3$s w ramach mojego planu</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">uruchamia %1$s</string>
     <string name="programs_node_messages">wysyła wiadomości do %1$s</string>
     <string name="programs_none_found">Żaden program nie pasuje do „%1$s”.</string>
+    <string name="programs_notify_finish">Powiadom mnie, gdy się zakończy</string>
     <string name="programs_on_time">Na czas</string>
     <string name="programs_once">Jeden raz</string>
     <string name="programs_once_at">Jeden raz, %1$s o %2$s</string>
     <string name="programs_open">Otwórz program</string>
     <string name="programs_open_problems">Otwarte problemy</string>
     <string name="programs_partial">Nie udało się odczytać niektórych szczegółów Twoich programów.</string>
-    <string name="programs_pause">Czekaj na zgodę (min)</string>
+    <string name="programs_pause">Czekaj na zgodę</string>
     <string name="programs_place_device">Inne urządzenie</string>
     <string name="programs_place_enclave">Enklawa</string>
     <string name="programs_place_this_device">To urządzenie</string>

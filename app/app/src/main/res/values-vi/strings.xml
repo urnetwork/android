@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Đã đổi kích thước máy.</string>
     <string name="cloud_notice_signed_in">Thiết bị này hiện có thể quản lý máy.</string>
     <string name="cloud_price_about">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính phí. Lưu lượng tính thêm.</string>
-    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %4$s. Lưu lượng tính thêm.</string>
+    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %3$s. Lưu lượng tính thêm.</string>
     <string name="cloud_price_needs_region">Chọn một khu vực để xem giá.</string>
     <string name="cloud_price_reading">Đang đọc giá…</string>
     <string name="cloud_price_unread">Không thể đọc giá.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Nhánh nguồn</string>
     <string name="programs_budget">Ngân sách</string>
     <string name="programs_budget_lowered">giảm từ %1$s</string>
-    <string name="programs_catch">Chạy bù sau khi ngoại tuyến (phút)</string>
+    <string name="programs_catch">Chạy bù sau khi ngoại tuyến</string>
     <string name="programs_cheapest_by">Rẻ nhất trước hạn · %1$s từ khi bắt đầu · giảm khoảng %2$s mỗi lần chạy</string>
     <string name="programs_choose_model">Chọn</string>
     <string name="programs_choose_plan_model">Dùng %1$s cho %2$s trong %3$s với gói của tôi</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">khởi chạy %1$s</string>
     <string name="programs_node_messages">nhắn tin cho %1$s</string>
     <string name="programs_none_found">Không có chương trình nào khớp với “%1$s”.</string>
+    <string name="programs_notify_finish">Báo khi hoàn tất</string>
     <string name="programs_on_time">Đúng giờ</string>
     <string name="programs_once">Một lần</string>
     <string name="programs_once_at">Một lần, %1$s lúc %2$s</string>
     <string name="programs_open">Mở chương trình</string>
     <string name="programs_open_problems">Sự cố chưa giải quyết</string>
     <string name="programs_partial">Không thể đọc một số chi tiết về chương trình của bạn.</string>
-    <string name="programs_pause">Chờ phê duyệt (phút)</string>
+    <string name="programs_pause">Chờ phê duyệt</string>
     <string name="programs_place_device">Thiết bị khác</string>
     <string name="programs_place_enclave">Vùng bảo mật</string>
     <string name="programs_place_this_device">Thiết bị này</string>

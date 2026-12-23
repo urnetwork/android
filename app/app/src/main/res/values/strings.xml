@@ -1418,7 +1418,7 @@
     <string name="cloud_notice_resized">The machine was resized.</string>
     <string name="cloud_notice_signed_in">This device can manage it now.</string>
     <string name="cloud_price_about">About %1$s a month at %2$s’s list prices, billed by %2$s. Traffic comes on top.</string>
-    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %4$s. Traffic comes on top.</string>
+    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %3$s. Traffic comes on top.</string>
     <string name="cloud_price_needs_region">Choose a region to see the price.</string>
     <string name="cloud_price_reading">Reading the price…</string>
     <string name="cloud_price_unread">The price couldn’t be read.</string>
@@ -3078,7 +3078,7 @@
     <string name="programs_branch">Source branch</string>
     <string name="programs_budget">Budget</string>
     <string name="programs_budget_lowered">lowered from %1$s</string>
-    <string name="programs_catch">Catch up after offline time (min)</string>
+    <string name="programs_catch">Catch up after offline time</string>
     <string name="programs_cheapest_by">Cheapest by the deadline · %1$s from start · about %2$s less per run</string>
     <string name="programs_choose_model">Choose</string>
     <string name="programs_choose_plan_model">Use %1$s for %2$s in %3$s with my plan</string>
@@ -3143,13 +3143,14 @@
     <string name="programs_node_launches">launches %1$s</string>
     <string name="programs_node_messages">messages %1$s</string>
     <string name="programs_none_found">No programs match \"%1$s\".</string>
+    <string name="programs_notify_finish">Tell me when it finishes</string>
     <string name="programs_on_time">On time</string>
     <string name="programs_once">Once</string>
     <string name="programs_once_at">Once, %1$s at %2$s</string>
     <string name="programs_open">Open the program</string>
     <string name="programs_open_problems">Open problems</string>
     <string name="programs_partial">Some details of your programs couldn\'t be read.</string>
-    <string name="programs_pause">Wait for approval (min)</string>
+    <string name="programs_pause">Wait for approval</string>
     <string name="programs_place_device">Another device</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">This device</string>

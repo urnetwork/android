@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Το μέγεθος του μηχανήματος άλλαξε.</string>
     <string name="cloud_notice_signed_in">Αυτή η συσκευή μπορεί πλέον να το διαχειρίζεται.</string>
     <string name="cloud_price_about">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
-    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %4$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
+    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %3$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
     <string name="cloud_price_needs_region">Επίλεξε περιοχή για να δεις την τιμή.</string>
     <string name="cloud_price_reading">Ανάγνωση της τιμής…</string>
     <string name="cloud_price_unread">Δεν ήταν δυνατή η ανάγνωση της τιμής.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Κλάδος προέλευσης</string>
     <string name="programs_budget">Προϋπολογισμός</string>
     <string name="programs_budget_lowered">μειώθηκε από %1$s</string>
-    <string name="programs_catch">Αναπλήρωση μετά την αποσύνδεση (λεπτά)</string>
+    <string name="programs_catch">Αναπλήρωση μετά την αποσύνδεση</string>
     <string name="programs_cheapest_by">Φθηνότερα μέχρι τη λήξη · %1$s από την έναρξη · περίπου %2$s λιγότερα ανά εκτέλεση</string>
     <string name="programs_choose_model">Επιλογή</string>
     <string name="programs_choose_plan_model">Χρήση του %1$s για τον %2$s στο %3$s με το πρόγραμμά μου</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">εκκινεί %1$s</string>
     <string name="programs_node_messages">στέλνει μηνύματα σε %1$s</string>
     <string name="programs_none_found">Κανένα πρόγραμμα δεν ταιριάζει με «%1$s».</string>
+    <string name="programs_notify_finish">Ειδοποίηση όταν ολοκληρωθεί</string>
     <string name="programs_on_time">Στην ώρα του</string>
     <string name="programs_once">Μία φορά</string>
     <string name="programs_once_at">Μία φορά, %1$s στις %2$s</string>
     <string name="programs_open">Άνοιγμα του προγράμματος</string>
     <string name="programs_open_problems">Ανοιχτά προβλήματα</string>
     <string name="programs_partial">Δεν ήταν δυνατή η ανάγνωση ορισμένων λεπτομερειών των προγραμμάτων σας.</string>
-    <string name="programs_pause">Αναμονή έγκρισης (λεπτά)</string>
+    <string name="programs_pause">Αναμονή έγκρισης</string>
     <string name="programs_place_device">Άλλη συσκευή</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Αυτή η συσκευή</string>

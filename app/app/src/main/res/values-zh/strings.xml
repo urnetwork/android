@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">已调整机器大小。</string>
     <string name="cloud_notice_signed_in">此设备现在可以管理它。</string>
     <string name="cloud_price_about">按 %2$s 标价每月约 %1$s，由 %2$s 收费。流量另计。</string>
-    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %4$s 收费。流量另计。</string>
+    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %3$s 收费。流量另计。</string>
     <string name="cloud_price_needs_region">选择区域以查看价格。</string>
     <string name="cloud_price_reading">正在读取价格…</string>
     <string name="cloud_price_unread">无法读取价格。</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">源分支</string>
     <string name="programs_budget">预算</string>
     <string name="programs_budget_lowered">从 %1$s 下调</string>
-    <string name="programs_catch">离线后补运行（分钟）</string>
+    <string name="programs_catch">离线后补运行</string>
     <string name="programs_cheapest_by">截止前最低价 · 从开始计 %1$s · 每次运行约省 %2$s</string>
     <string name="programs_choose_model">选择</string>
     <string name="programs_choose_plan_model">使用我的套餐为 %3$s 中的 %2$s 选用 %1$s</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">启动 %1$s</string>
     <string name="programs_node_messages">向 %1$s 发送消息</string>
     <string name="programs_none_found">没有与“%1$s”匹配的程序。</string>
+    <string name="programs_notify_finish">完成时通知我</string>
     <string name="programs_on_time">按时</string>
     <string name="programs_once">一次</string>
     <string name="programs_once_at">一次，%1$s %2$s</string>
     <string name="programs_open">打开程序</string>
     <string name="programs_open_problems">未解决的问题</string>
     <string name="programs_partial">无法读取你的程序的部分详情。</string>
-    <string name="programs_pause">等待批准（分钟）</string>
+    <string name="programs_pause">等待批准</string>
     <string name="programs_place_device">其他设备</string>
     <string name="programs_place_enclave">飞地</string>
     <string name="programs_place_this_device">此设备</string>

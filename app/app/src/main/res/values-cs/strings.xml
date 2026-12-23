@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Velikost stroje byla změněna.</string>
     <string name="cloud_notice_signed_in">Toto zařízení ho teď může spravovat.</string>
     <string name="cloud_price_about">Asi %1$s měsíčně podle ceníku %2$s, účtuje %2$s. Provoz se platí navíc.</string>
-    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %4$s. Provoz se platí navíc.</string>
+    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %3$s. Provoz se platí navíc.</string>
     <string name="cloud_price_needs_region">Vyberte region a uvidíte cenu.</string>
     <string name="cloud_price_reading">Načítá se cena…</string>
     <string name="cloud_price_unread">Cenu se nepodařilo načíst.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Zdrojová větev</string>
     <string name="programs_budget">Rozpočet</string>
     <string name="programs_budget_lowered">sníženo z %1$s</string>
-    <string name="programs_catch">Dohnat po odpojení (min)</string>
+    <string name="programs_catch">Dohnat po odpojení</string>
     <string name="programs_cheapest_by">Nejlevněji do termínu · %1$s od spuštění · úspora asi %2$s na běh</string>
     <string name="programs_choose_model">Vybrat</string>
     <string name="programs_choose_plan_model">Použít %1$s pro agenta %2$s v programu %3$s v rámci mého tarifu</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">spouští %1$s</string>
     <string name="programs_node_messages">píše %1$s</string>
     <string name="programs_none_found">Hledanému výrazu „%1$s“ neodpovídá žádný program.</string>
+    <string name="programs_notify_finish">Upozornit mě, až skončí</string>
     <string name="programs_on_time">Včas</string>
     <string name="programs_once">Jednou</string>
     <string name="programs_once_at">Jednou, %1$s v %2$s</string>
     <string name="programs_open">Otevřít program</string>
     <string name="programs_open_problems">Otevřené problémy</string>
     <string name="programs_partial">Některé podrobnosti o vašich programech se nepodařilo načíst.</string>
-    <string name="programs_pause">Čekat na schválení (min)</string>
+    <string name="programs_pause">Čekat na schválení</string>
     <string name="programs_place_device">Jiné zařízení</string>
     <string name="programs_place_enclave">Enkláva</string>
     <string name="programs_place_this_device">Toto zařízení</string>

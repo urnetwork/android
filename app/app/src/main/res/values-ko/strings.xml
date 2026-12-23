@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">머신의 크기를 변경했습니다.</string>
     <string name="cloud_notice_signed_in">이제 이 기기에서 관리할 수 있습니다.</string>
     <string name="cloud_price_about">%2$s 정가 기준 월 약 %1$s, %2$s에서 청구합니다. 트래픽은 별도입니다.</string>
-    <string name="cloud_price_billed_to">%2$s 정가 기준 월 약 %1$s, %2$s에서 %4$s에 청구합니다. 트래픽은 별도입니다.</string>
+    <string name="cloud_price_billed_to">%2$s 정가 기준 월 약 %1$s, %2$s에서 %3$s에 청구합니다. 트래픽은 별도입니다.</string>
     <string name="cloud_price_needs_region">가격을 보려면 리전을 선택하세요.</string>
     <string name="cloud_price_reading">가격을 읽는 중…</string>
     <string name="cloud_price_unread">가격을 읽을 수 없습니다.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">소스 브랜치</string>
     <string name="programs_budget">예산</string>
     <string name="programs_budget_lowered">%1$s에서 낮아짐</string>
-    <string name="programs_catch">오프라인 후 실행 유예(분)</string>
+    <string name="programs_catch">오프라인 후 실행 유예</string>
     <string name="programs_cheapest_by">기한 내 최저가 · 시작 후 %1$s · 실행당 약 %2$s 절약</string>
     <string name="programs_choose_model">선택</string>
     <string name="programs_choose_plan_model">내 요금제로 %3$s의 %2$s에 %1$s 사용</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">%1$s 실행</string>
     <string name="programs_node_messages">%1$s에게 메시지 전송</string>
     <string name="programs_none_found">‘%1$s’에 해당하는 프로그램이 없습니다.</string>
+    <string name="programs_notify_finish">끝나면 알림</string>
     <string name="programs_on_time">정시</string>
     <string name="programs_once">한 번</string>
     <string name="programs_once_at">한 번, %1$s %2$s</string>
     <string name="programs_open">프로그램 열기</string>
     <string name="programs_open_problems">미해결 문제</string>
     <string name="programs_partial">프로그램의 일부 정보를 읽을 수 없습니다.</string>
-    <string name="programs_pause">승인 대기(분)</string>
+    <string name="programs_pause">승인 대기</string>
     <string name="programs_place_device">다른 기기</string>
     <string name="programs_place_enclave">엔클레이브</string>
     <string name="programs_place_this_device">이 기기</string>

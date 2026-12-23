@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Het formaat van de machine is gewijzigd.</string>
     <string name="cloud_notice_signed_in">Dit apparaat kan de machine nu beheren.</string>
     <string name="cloud_price_about">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, gefactureerd door %2$s. Verkeer komt daar nog bij.</string>
-    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %4$s. Verkeer komt daar nog bij.</string>
+    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %3$s. Verkeer komt daar nog bij.</string>
     <string name="cloud_price_needs_region">Kies een regio om de prijs te zien.</string>
     <string name="cloud_price_reading">Prijs wordt gelezen…</string>
     <string name="cloud_price_unread">De prijs kon niet worden gelezen.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Bronbranch</string>
     <string name="programs_budget">Budget</string>
     <string name="programs_budget_lowered">verlaagd van %1$s</string>
-    <string name="programs_catch">Inhalen na offline tijd (min.)</string>
+    <string name="programs_catch">Inhalen na offline tijd</string>
     <string name="programs_cheapest_by">Goedkoopst vóór de deadline · %1$s vanaf de start · ongeveer %2$s minder per uitvoering</string>
     <string name="programs_choose_model">Kiezen</string>
     <string name="programs_choose_plan_model">Gebruik %1$s voor %2$s in %3$s met mijn abonnement</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">start %1$s</string>
     <string name="programs_node_messages">stuurt berichten naar %1$s</string>
     <string name="programs_none_found">Geen programma\'s voor \"%1$s\".</string>
+    <string name="programs_notify_finish">Meld wanneer het klaar is</string>
     <string name="programs_on_time">Op tijd</string>
     <string name="programs_once">Eenmalig</string>
     <string name="programs_once_at">Eenmalig, %1$s om %2$s</string>
     <string name="programs_open">Programma openen</string>
     <string name="programs_open_problems">Openstaande problemen</string>
     <string name="programs_partial">Sommige gegevens van je programma\'s konden niet worden gelezen.</string>
-    <string name="programs_pause">Wachten op goedkeuring (min.)</string>
+    <string name="programs_pause">Wachten op goedkeuring</string>
     <string name="programs_place_device">Ander apparaat</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Dit apparaat</string>

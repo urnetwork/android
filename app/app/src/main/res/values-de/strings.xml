@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Die Größe der Maschine wurde geändert.</string>
     <string name="cloud_notice_signed_in">Dieses Gerät kann sie jetzt verwalten.</string>
     <string name="cloud_price_about">Etwa %1$s pro Monat zu den Listenpreisen von %2$s, abgerechnet von %2$s. Datenverkehr kommt hinzu.</string>
-    <string name="cloud_price_billed_to">Etwa %1$s pro Monat zu den Listenpreisen von %2$s, von %2$s an %4$s abgerechnet. Datenverkehr kommt hinzu.</string>
+    <string name="cloud_price_billed_to">Etwa %1$s pro Monat zu den Listenpreisen von %2$s, von %2$s an %3$s abgerechnet. Datenverkehr kommt hinzu.</string>
     <string name="cloud_price_needs_region">Wähle eine Region, um den Preis zu sehen.</string>
     <string name="cloud_price_reading">Preis wird gelesen…</string>
     <string name="cloud_price_unread">Der Preis konnte nicht gelesen werden.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Quellbranch</string>
     <string name="programs_budget">Budget</string>
     <string name="programs_budget_lowered">gesenkt von %1$s</string>
-    <string name="programs_catch">Nach Offlinezeit nachholen (Min.)</string>
+    <string name="programs_catch">Nach Offlinezeit nachholen</string>
     <string name="programs_cheapest_by">Am günstigsten bis zur Frist · %1$s ab Start · etwa %2$s weniger pro Lauf</string>
     <string name="programs_choose_model">Auswählen</string>
     <string name="programs_choose_plan_model">%1$s im Rahmen meines Abos für %2$s in %3$s verwenden</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">startet %1$s</string>
     <string name="programs_node_messages">schreibt an %1$s</string>
     <string name="programs_none_found">Kein Programm passt zu „%1$s“.</string>
+    <string name="programs_notify_finish">Benachrichtigen, wenn es fertig ist</string>
     <string name="programs_on_time">Pünktlich</string>
     <string name="programs_once">Einmal</string>
     <string name="programs_once_at">Einmal, %1$s um %2$s</string>
     <string name="programs_open">Programm öffnen</string>
     <string name="programs_open_problems">Offene Probleme</string>
     <string name="programs_partial">Einige Angaben zu deinen Programmen konnten nicht gelesen werden.</string>
-    <string name="programs_pause">Auf Freigabe warten (Min.)</string>
+    <string name="programs_pause">Auf Freigabe warten</string>
     <string name="programs_place_device">Anderes Gerät</string>
     <string name="programs_place_enclave">Enklave</string>
     <string name="programs_place_this_device">Dieses Gerät</string>

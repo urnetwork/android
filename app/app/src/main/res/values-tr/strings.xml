@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">Makine yeniden boyutlandırıldı.</string>
     <string name="cloud_notice_signed_in">Bu cihaz artık onu yönetebilir.</string>
     <string name="cloud_price_about">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, faturayı %2$s keser. Trafik ayrıca ücretlendirilir.</string>
-    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %4$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
+    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %3$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
     <string name="cloud_price_needs_region">Fiyatı görmek için bir bölge seçin.</string>
     <string name="cloud_price_reading">Fiyat okunuyor…</string>
     <string name="cloud_price_unread">Fiyat okunamadı.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">Kaynak dal</string>
     <string name="programs_budget">Bütçe</string>
     <string name="programs_budget_lowered">%1$s tutarından düşürüldü</string>
-    <string name="programs_catch">Çevrimdışı kaldıktan sonra telafi (dk.)</string>
+    <string name="programs_catch">Çevrimdışı kaldıktan sonra telafi</string>
     <string name="programs_cheapest_by">Son tarihe kadar en ucuzu · başlangıçtan itibaren %1$s · çalıştırma başına yaklaşık %2$s daha az</string>
     <string name="programs_choose_model">Seç</string>
     <string name="programs_choose_plan_model">%3$s içinde %2$s için %1$s modelini kendi planımla kullan</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">%1$s aracısını başlatır</string>
     <string name="programs_node_messages">%1$s aracısına ileti gönderir</string>
     <string name="programs_none_found">“%1$s” ile eşleşen program yok.</string>
+    <string name="programs_notify_finish">Bittiğinde bildir</string>
     <string name="programs_on_time">Zamanında</string>
     <string name="programs_once">Bir kez</string>
     <string name="programs_once_at">Bir kez, %1$s %2$s</string>
     <string name="programs_open">Programı aç</string>
     <string name="programs_open_problems">Açık sorunlar</string>
     <string name="programs_partial">Programlarınızın bazı ayrıntıları okunamadı.</string>
-    <string name="programs_pause">Onay bekleme (dk.)</string>
+    <string name="programs_pause">Onay bekleme</string>
     <string name="programs_place_device">Başka bir cihaz</string>
     <string name="programs_place_enclave">Enclave</string>
     <string name="programs_place_this_device">Bu cihaz</string>

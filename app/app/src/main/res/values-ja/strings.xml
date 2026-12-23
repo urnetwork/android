@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">マシンのサイズを変更しました。</string>
     <string name="cloud_notice_signed_in">このデバイスで管理できるようになりました。</string>
     <string name="cloud_price_about">%2$sの定価で月額 約%1$s。請求元は%2$sです。通信量は別途かかります。</string>
-    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%4$sに請求します。通信量は別途かかります。</string>
+    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%3$sに請求します。通信量は別途かかります。</string>
     <string name="cloud_price_needs_region">料金を見るにはリージョンを選択してください。</string>
     <string name="cloud_price_reading">料金を読み取り中…</string>
     <string name="cloud_price_unread">料金を読み取れませんでした。</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">ソースブランチ</string>
     <string name="programs_budget">予算</string>
     <string name="programs_budget_lowered">%1$s から引き下げ</string>
-    <string name="programs_catch">オフライン後の実行猶予（分）</string>
+    <string name="programs_catch">オフライン後の実行猶予</string>
     <string name="programs_cheapest_by">期限までに最安で実行 · 開始から %1$s · 1 回あたり約 %2$s 節約</string>
     <string name="programs_choose_model">選択</string>
     <string name="programs_choose_plan_model">自分のプランで %3$s の %2$s に %1$s を使用</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">%1$s を起動</string>
     <string name="programs_node_messages">%1$s にメッセージを送信</string>
     <string name="programs_none_found">「%1$s」に一致するプログラムはありません。</string>
+    <string name="programs_notify_finish">終了したら知らせる</string>
     <string name="programs_on_time">定刻どおり</string>
     <string name="programs_once">1 回のみ</string>
     <string name="programs_once_at">1 回のみ、%1$s %2$s</string>
     <string name="programs_open">プログラムを開く</string>
     <string name="programs_open_problems">未解決の問題</string>
     <string name="programs_partial">プログラムの一部の詳細を読み取れませんでした。</string>
-    <string name="programs_pause">承認待ち（分）</string>
+    <string name="programs_pause">承認待ち</string>
     <string name="programs_place_device">別のデバイス</string>
     <string name="programs_place_enclave">エンクレーブ</string>
     <string name="programs_place_this_device">このデバイス</string>

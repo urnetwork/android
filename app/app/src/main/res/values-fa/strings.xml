@@ -1371,7 +1371,7 @@
     <string name="cloud_notice_resized">اندازه ماشین تغییر کرد.</string>
     <string name="cloud_notice_signed_in">این دستگاه اکنون می‌تواند آن را مدیریت کند.</string>
     <string name="cloud_price_about">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s. ترافیک جداگانه حساب می‌شود.</string>
-    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %4$s. ترافیک جداگانه حساب می‌شود.</string>
+    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %3$s. ترافیک جداگانه حساب می‌شود.</string>
     <string name="cloud_price_needs_region">برای دیدن قیمت یک منطقه انتخاب کنید.</string>
     <string name="cloud_price_reading">در حال خواندن قیمت…</string>
     <string name="cloud_price_unread">قیمت خوانده نشد.</string>
@@ -3017,7 +3017,7 @@
     <string name="programs_branch">شاخه مبدأ</string>
     <string name="programs_budget">بودجه</string>
     <string name="programs_budget_lowered">کاهش‌یافته از %1$s</string>
-    <string name="programs_catch">جبران پس از قطع ارتباط (دقیقه)</string>
+    <string name="programs_catch">جبران پس از قطع ارتباط</string>
     <string name="programs_cheapest_by">ارزان‌ترین تا مهلت مقرر · %1$s از شروع · حدود %2$s کمتر در هر اجرا</string>
     <string name="programs_choose_model">انتخاب</string>
     <string name="programs_choose_plan_model">استفاده از %1$s برای %2$s در %3$s با طرح من</string>
@@ -3082,13 +3082,14 @@
     <string name="programs_node_launches">%1$s را اجرا می‌کند</string>
     <string name="programs_node_messages">به %1$s پیام می‌دهد</string>
     <string name="programs_none_found">هیچ برنامه‌ای با «%1$s» مطابقت ندارد.</string>
+    <string name="programs_notify_finish">وقتی تمام شد خبرم کن</string>
     <string name="programs_on_time">به‌موقع</string>
     <string name="programs_once">یک بار</string>
     <string name="programs_once_at">یک بار، %1$s ساعت %2$s</string>
     <string name="programs_open">باز کردن برنامه</string>
     <string name="programs_open_problems">مشکلات باز</string>
     <string name="programs_partial">برخی از جزئیات برنامه‌های شما خوانده نشد.</string>
-    <string name="programs_pause">انتظار برای تأیید (دقیقه)</string>
+    <string name="programs_pause">انتظار برای تأیید</string>
     <string name="programs_place_device">دستگاهی دیگر</string>
     <string name="programs_place_enclave">محفظه امن</string>
     <string name="programs_place_this_device">این دستگاه</string>
