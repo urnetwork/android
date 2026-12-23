@@ -234,6 +234,26 @@ class SupportJsonTest {
     }
 
     @Test
+    fun automaticReportsAreReadAndSetAsTheSdkNamesThem() {
+        assertEquals(
+            SupportAutomatic(on = true, untilMillis = 1_800_000_000_000, days = 30, allowed = true),
+            value(
+                SupportJson.automatic(
+                    """{"v":1,"on":true,"granted_ms":1797408000000,"expires_ms":1800000000000,"agents":[],"network":true,"network_agents":true,"default_days":30,"max_days":90}""",
+                ),
+            ),
+        )
+        assertEquals(
+            SupportAutomatic(on = false, untilMillis = 0, days = 30, allowed = false),
+            value(SupportJson.automatic("""{"v":1,"on":false,"agents":[],"network":false,"network_agents":false,"default_days":30,"max_days":90}""")),
+        )
+        // an answer half there is not taken for off
+        failed(SupportJson.automatic("""{"v":1,"default_days":30}"""))
+        assertEquals("""{"on":true}""", SupportJson.automaticRequest(true))
+        assertEquals("""{"on":false}""", SupportJson.automaticRequest(false))
+    }
+
+    @Test
     fun sendsRequestNamesOnlyWhatThePersonChose() {
         assertEquals(
             """{"text":"hello"}""",

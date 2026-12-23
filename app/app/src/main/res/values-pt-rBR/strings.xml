@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Veja o que você adiciona antes de enviar. Nada é anexado sem que você marque.</string>
     <string name="support_attach_screenshot">Captura de tela</string>
     <string name="support_attach_title">Adicionar à mensagem</string>
+    <string name="support_automatic">Enviar relatórios de falhas automaticamente</string>
+    <string name="support_automatic_detail">Quando o app ou um agente falha, o suporte recebe o código da falha, quantas vezes ocorreu e a versão do app, sem texto, nomes ou arquivos. Termina após %1$d dias.</string>
+    <string name="support_automatic_until">Ativado até %1$s</string>
     <string name="support_delete_failed">Não foi possível excluir #%1$s</string>
     <string name="support_delete_text">O suporte exclui a cópia dele das mensagens, arquivos e logs. O registro no seu cofre permanece.</string>
     <string name="support_delete_title">Excluir #%1$s?</string>

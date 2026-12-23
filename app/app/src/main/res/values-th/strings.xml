@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">ดูตัวอย่างสิ่งที่เพิ่มก่อนส่ง จะไม่มีการแนบสิ่งใดเว้นแต่คุณเลือก</string>
     <string name="support_attach_screenshot">ภาพหน้าจอ</string>
     <string name="support_attach_title">เพิ่มในข้อความของคุณ</string>
+    <string name="support_automatic">ส่งรายงานข้อผิดพลาดโดยอัตโนมัติ</string>
+    <string name="support_automatic_detail">เมื่อแอปหรือเอเจนต์ทำงานล้มเหลว ฝ่ายสนับสนุนจะได้รับรหัสข้อผิดพลาด จำนวนครั้งที่เกิด และเวอร์ชันของแอป โดยไม่มีข้อความ ชื่อ หรือไฟล์ หยุดหลังจาก %1$d วัน</string>
+    <string name="support_automatic_until">เปิดจนถึง %1$s</string>
     <string name="support_delete_failed">ลบ #%1$s ไม่สำเร็จ</string>
     <string name="support_delete_text">ฝ่ายสนับสนุนจะลบสำเนาข้อความ ไฟล์ และล็อกของตน บันทึกในห้องนิรภัยของคุณยังคงอยู่</string>
     <string name="support_delete_title">ลบ #%1$s หรือไม่</string>

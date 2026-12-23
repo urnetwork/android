@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Před odesláním si prohlédněte, co přidáváte. Nic se nepřiloží, dokud to nezaškrtnete.</string>
     <string name="support_attach_screenshot">Snímek obrazovky</string>
     <string name="support_attach_title">Přidat ke zprávě</string>
+    <string name="support_automatic">Odesílat hlášení o selhání automaticky</string>
+    <string name="support_automatic_detail">Když selže aplikace nebo agent, podpora dostane kód selhání, jeho četnost a verzi aplikace, bez textu, jmen a souborů. Vypne se po %1$d dnech.</string>
+    <string name="support_automatic_until">Zapnuto do %1$s</string>
     <string name="support_delete_failed">#%1$s se nepodařilo smazat</string>
     <string name="support_delete_text">Podpora smaže svou kopii zpráv, souborů a logů. Záznam ve vašem trezoru zůstane.</string>
     <string name="support_delete_title">Smazat #%1$s?</string>

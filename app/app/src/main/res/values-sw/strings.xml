@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Angalia unachoongeza kabla ya kutuma. Hakuna kinachoambatishwa usipokichagua.</string>
     <string name="support_attach_screenshot">Picha ya skrini</string>
     <string name="support_attach_title">Ongeza kwenye ujumbe wako</string>
+    <string name="support_automatic">Tuma ripoti za hitilafu kiotomatiki</string>
+    <string name="support_automatic_detail">Programu au wakala anaposhindwa, usaidizi hupokea msimbo wa hitilafu, mara ngapi ilitokea na toleo la programu, bila maandishi, majina au faili. Husimama baada ya siku %1$d.</string>
+    <string name="support_automatic_until">Imewashwa hadi %1$s</string>
     <string name="support_delete_failed">Imeshindwa kufuta #%1$s</string>
     <string name="support_delete_text">Usaidizi unafuta nakala yake ya ujumbe, faili na kumbukumbu. Rekodi iliyo kwenye hazina yako inabaki.</string>
     <string name="support_delete_title">Ungependa kufuta #%1$s?</string>

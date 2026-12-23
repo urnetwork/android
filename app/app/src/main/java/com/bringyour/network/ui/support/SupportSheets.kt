@@ -680,6 +680,34 @@ private fun SupportAgentsSheet(sheet: SupportSheet.Agents, actions: SupportActio
                 toggle = { actions.setAgents(settings.copy(agentLogs = !settings.agentLogs)) },
             )
         }
+        sheet.automatic?.let { automatic ->
+            SupportSwitchRow(
+                text = stringResource(id = R.string.support_automatic),
+                checked = automatic.on,
+                enabled = !sheet.saving && (automatic.on || automatic.allowed),
+                toggle = { actions.setAutomatic(!automatic.on) },
+            )
+            // what it lets go, said before the person turns it on
+            Text(
+                stringResource(id = R.string.support_automatic_detail, automatic.days),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+            )
+            if (automatic.on) {
+                Text(
+                    stringResource(
+                        id = R.string.support_automatic_until,
+                        DateUtils.formatDateTime(
+                            LocalContext.current,
+                            automatic.untilMillis,
+                            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH,
+                        ),
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted,
+                )
+            }
+        }
         sheet.error?.let { error ->
             Spacer(modifier = Modifier.height(8.dp))
             Text(
@@ -764,7 +792,10 @@ private fun SupportAttachSheetPreview() {
 private fun SupportAgentsSheetPreview() {
     SupportSheetPreview {
         SupportAgentsSheet(
-            sheet = SupportSheet.Agents(SupportAgentSettings(agents = true, agentLogs = false)),
+            sheet = SupportSheet.Agents(
+                SupportAgentSettings(agents = true, agentLogs = false),
+                automatic = SupportAutomatic(on = false, untilMillis = 0, days = 30, allowed = true),
+            ),
             actions = PreviewSupportActions,
         )
     }

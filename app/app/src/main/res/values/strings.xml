@@ -3330,6 +3330,9 @@
     <string name="support_attach_note">Preview what you add before you send it. Nothing is attached unless you check it.</string>
     <string name="support_attach_screenshot">Screenshot</string>
     <string name="support_attach_title">Add to your message</string>
+    <string name="support_automatic">Send failure reports automatically</string>
+    <string name="support_automatic_detail">When the app or an agent fails, support gets the failure\'s code, how often it happened, and the app\'s version, with no text, names, or files. Stops after %1$d days.</string>
+    <string name="support_automatic_until">On until %1$s</string>
     <string name="support_delete_failed">Couldn’t delete #%1$s</string>
     <string name="support_delete_text">Support deletes its copy of the messages, files and logs. The record in your vault stays.</string>
     <string name="support_delete_title">Delete #%1$s?</string>

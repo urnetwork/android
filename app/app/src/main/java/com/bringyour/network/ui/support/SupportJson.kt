@@ -133,6 +133,20 @@ internal object SupportJson {
         put("agent_logs", settings.agentLogs)
     }.toString()
 
+    /** AutomaticReports' answer: the network's grant. An agent's own is ur's to show. */
+    fun automatic(json: String): SupportRead<SupportAutomatic> = read {
+        val view = SidecarJson.decodeFromString<AutomaticJson>(checkedSidecarReply(json))
+        SupportAutomatic(
+            on = requireNotNull(view.on) { "automatic reports without on" },
+            untilMillis = view.expiresMillis,
+            days = requireNotNull(view.defaultDays) { "automatic reports without default_days" },
+            allowed = view.network,
+        )
+    }
+
+    /** SetAutomaticReports' request, for the sdk's own count of days. */
+    fun automaticRequest(on: Boolean): String = buildJsonObject { put("on", on) }.toString()
+
     /** Send's request: the person's message and what they attached. */
     fun sendRequest(message: SupportOutgoing): String = buildJsonObject {
         put("text", message.text)
@@ -304,6 +318,14 @@ private class BundleEventJson(
 private class PersonKeyJson(
     val agents: Boolean? = null,
     @SerialName("agent_logs") val agentLogs: Boolean? = null,
+)
+
+@Serializable
+private class AutomaticJson(
+    val on: Boolean? = null,
+    @SerialName("expires_ms") val expiresMillis: Long = 0,
+    @SerialName("default_days") val defaultDays: Int? = null,
+    val network: Boolean = false,
 )
 
 @Serializable

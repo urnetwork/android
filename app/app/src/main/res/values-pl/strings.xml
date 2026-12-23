@@ -3265,6 +3265,9 @@
     <string name="support_attach_note">Sprawdź, co dodajesz, zanim wyślesz. Nic nie zostanie dołączone, jeśli tego nie zaznaczysz.</string>
     <string name="support_attach_screenshot">Zrzut ekranu</string>
     <string name="support_attach_title">Dodaj do wiadomości</string>
+    <string name="support_automatic">Automatycznie wysyłaj raporty o awariach</string>
+    <string name="support_automatic_detail">Gdy aplikacja lub agent zawiedzie, pomoc techniczna otrzymuje kod awarii, liczbę wystąpień i wersję aplikacji, bez tekstu, nazw i plików. Wyłącza się po %1$d dniach.</string>
+    <string name="support_automatic_until">Włączone do %1$s</string>
     <string name="support_delete_failed">Nie udało się usunąć #%1$s</string>
     <string name="support_delete_text">Pomoc techniczna usunie swoją kopię wiadomości, plików i logów. Wpis w Twoim sejfie pozostanie.</string>
     <string name="support_delete_title">Usunąć #%1$s?</string>

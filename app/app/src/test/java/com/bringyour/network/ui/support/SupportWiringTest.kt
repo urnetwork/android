@@ -91,6 +91,8 @@ class SupportWiringTest {
             "read(answer) { SupportJson.bundle(sidecar.support().logs(\"\")) }",
             "read(answer) { SupportJson.agents(sidecar.support().settings()) }",
             "act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(settings)) }",
+            "read(answer) { SupportJson.automatic(sidecar.support().automaticReports()) }",
+            "act(answer) { sidecar.support().setAutomaticReports(SupportJson.automaticRequest(on)) }",
         )) {
             assertTrue(call, adapter.contains(call))
         }
