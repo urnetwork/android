@@ -265,10 +265,10 @@ private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions,
             }
         },
     ) {
+        KitNote(stringResource(R.string.bot_run_untrusted_text))
         if (row.canChange) FormField(stringResource(R.string.amp_preference), typed, { typed = it }, maxLines = 8) else ReviewText(untrusted(row.text))
         listOf(row.why, row.how, row.passedCheck).filter { it.isNotEmpty() }.forEach { ReviewText(untrusted(it)) }
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
-        KitNote(stringResource(R.string.bot_run_untrusted_text))
     }
 }
 

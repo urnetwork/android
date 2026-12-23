@@ -25,6 +25,7 @@ import com.bringyour.network.ui.bot.amplifiers.MemoryRows
 import com.bringyour.network.ui.bot.amplifiers.MemorySwitch
 import com.bringyour.network.ui.bot.amplifiers.alwaysOn
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -263,7 +264,13 @@ private fun DeadlineRow(page: ProgramPageUi, links: ProgramLinks) {
 /** The agents drawn: who launches whom, and who sends whom messages. */
 @Composable
 internal fun Drawing(graph: ProgramGraph?, page: ProgramPageUi, actions: ProgramActions, links: ProgramLinks) =
-    ProgramGraphView(graph, page.nodes, onColumns = actions::graphColumns, onFold = actions::openFold, onAgent = links::agent)
+    ProgramGraphView(graph, page.nodes, page.edges, onColumns = actions::graphColumns, onFold = actions::openFold, onAgent = links::agent)
+
+/** Whom the agent [from] launches and sends messages, a fact for each. */
+@Composable
+internal fun edgeWords(edges: List<ProgramEdge>, from: String): List<String> = edges.filter { it.from == from }.map { edge ->
+    stringResource(if (edge.launches) R.string.programs_node_launches else R.string.programs_node_messages, untrusted(edge.to))
+}
 
 private fun KitColumnScope.agents(
     ui: ProgramUi,
@@ -278,16 +285,16 @@ private fun KitColumnScope.agents(
     // one agent alone is no drawing
     val draws = 1 < page.nodes.size
     title(text.agents, action = if (draws && !wide) KitAction(text.graph, onClick = onDraw) else null)
-    if (draws && wide) block("graph") { Drawing(ui.graph, page, actions, links) }
+    if (draws && wide) {
+        block("graph") { Drawing(ui.graph, page, actions, links) }
+        return
+    }
     rows(page.nodes, key = { "agent:" + it.name }) { node ->
-        val edges = page.edges.filter { it.from == node.name }.map { edge ->
-            stringResource(if (edge.launches) R.string.programs_node_launches else R.string.programs_node_messages, untrusted(edge.to))
-        }
         val word = workActivityWord(node.activityId)
         val dot = workDot(node.activityId)
         KitRow(
             title = untrusted(node.name),
-            supporting = kitFacts(untrusted(node.role), untrusted(node.model), node.place?.let { programPlace(it) }, *edges.toTypedArray()),
+            supporting = kitFacts(untrusted(node.role), untrusted(node.model), node.place?.let { programPlace(it) }, *edgeWords(page.edges, node.name).toTypedArray()),
             end = if (word == null || dot == null) KitEnd.Go() else KitEnd.Status(dot, word),
             onClick = { links.agent(node.name) },
         )
@@ -488,6 +495,7 @@ private fun KitColumnScope.about(
             val revoke = stringResource(R.string.programs_revoke)
             KitRow(
                 title = untrusted(link.host),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(
                     if (link.history) stringResource(R.string.epoch_history) else null,
                     if (link.createdAtMillis == 0L) null else pageTime(link.createdAtMillis),

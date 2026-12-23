@@ -30,6 +30,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
@@ -179,6 +180,7 @@ private fun KitColumnScope.form(form: ScheduleForm, text: ScheduleText, actions:
         form.runners.forEach { runner ->
             KitRow(
                 title = untrusted(runner.name),
+                titleLines = KIT_WHOLE,
                 supporting = runnerUnfitWords(runner.unfitId),
                 end = KitEnd.Choice(runner.key == form.runner),
                 enabled = runner.unfitId == Sdk.SidecarRunnerFits,
@@ -197,6 +199,7 @@ private fun KitColumnScope.form(form: ScheduleForm, text: ScheduleText, actions:
         form.finishes.forEach { finish ->
             KitRow(
                 title = untrusted(finish.branch),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(untrusted(finish.repository), finishWords(finish)),
                 end = KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true) { actions.removeFinish(finish.key) }),
             )
@@ -440,6 +443,7 @@ private fun KitColumnScope.terms(terms: ScheduleTerms, review: ReviewUi, text: S
         terms.agents.forEach { agent ->
             KitRow(
                 title = untrusted(agent.name),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(
                     untrusted(agent.model),
                     agent.label,
@@ -488,6 +492,7 @@ private fun AllowedRows(terms: ScheduleTerms) {
     (terms.calendars + terms.connections).forEach { link ->
         KitRow(
             title = untrusted(link.label),
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(untrusted(link.link), untrusted(link.target), link.methods.joinToString()),
         )
     }
@@ -625,6 +630,7 @@ private fun ReachSheet(kindId: String, reach: ScheduleReach, bad: Boolean, actio
                 names.forEach { name ->
                     KitRow(
                         title = untrusted(name),
+                        titleLines = KIT_WHOLE,
                         end = KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true) { actions.removeReach(kindId, name) }),
                     )
                 }

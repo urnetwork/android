@@ -281,7 +281,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     private fun Schedule(ui: ScheduleUi) = ScheduleFrame(ui, SidecarHostState.Online, object : ScheduleActions {}, onBack = {})
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
-        URTheme.colors = if (light) LightURColors else DarkURColors
+        if (light) URTheme.colors = LightURColors
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { content() }
         }

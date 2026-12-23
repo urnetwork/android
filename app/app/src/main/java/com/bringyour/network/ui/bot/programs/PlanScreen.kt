@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -222,6 +223,7 @@ internal fun PlanStepRow(step: PlanStep, selected: Boolean = false, onOpen: () -
     val locale = LocalConfiguration.current.locales[0]
     KitRow(
         title = stringResource(R.string.programs_plan_step, locale.count(step.number.toLong()), untrusted(step.title).ifEmpty { "…" }),
+        titleLines = KIT_WHOLE,
         supporting = kitFacts(
             step.count?.let { countWords(it, locale) },
             if (step.blockedBy.isEmpty()) null else stringResource(R.string.bot_work_step_blocked) + ": " + untrusted(step.blockedBy),
@@ -337,7 +339,7 @@ private fun PlanItemsPane(ui: PlanUi, items: PlanItems, host: SidecarHostState, 
                 }
             },
         ) { item ->
-            KitRow(title = untrusted(item.name), supporting = untrusted(item.note).ifEmpty { null }, end = stepEnd(item.stateId))
+            KitRow(title = untrusted(item.name), titleLines = KIT_WHOLE, supporting = untrusted(item.note).ifEmpty { null }, end = stepEnd(item.stateId))
         }
     }
 }
