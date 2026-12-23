@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.mainPaneWidth
 import com.bringyour.network.ui.components.sideBySideSplit
@@ -45,6 +46,7 @@ fun BotHomeScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    openProgramsPage: ((BotProgramsPage) -> Unit)? = null,
     openThreadPrivacy: (() -> Unit)? = null,
     openThreadDraft: ((String) -> Unit)? = null,
     pickerTask: String = "chat",
@@ -61,6 +63,7 @@ fun BotHomeScreen(
             openSessions = openSessions,
             openHarnesses = openHarnesses,
             openPrograms = openPrograms,
+            openProgramsPage = openProgramsPage,
             openThreadPrivacy = openThreadPrivacy,
             openThreadDraft = openThreadDraft,
         )

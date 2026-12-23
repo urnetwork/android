@@ -1,0 +1,173 @@
+package com.bringyour.network.ui.bot.programs
+
+import android.icu.text.DateFormat
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.icu.util.TimeZone
+import android.text.BidiFormatter
+import android.text.TextDirectionHeuristics
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitProgressBar
+import com.bringyour.network.ui.kit.KitProgressLines
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.util.Date
+import java.util.Locale
+
+/**
+ * A run's progress, then whether anything works on it now: the bar and its
+ * words, and the dot and its words. One that has no run, or could not be
+ * read, says so in one line.
+ */
+@Composable
+internal fun WorkStatusLines(status: WorkStatus, modifier: Modifier = Modifier) {
+    val words = workProgressWords(status)
+    val dot = workDot(status.activityId)
+    val activity = workActivityWords(status)
+    when {
+        dot != null && !status.over -> KitProgressLines(status.progress, dot, words, modifier, activity)
+        status.progress == null -> Text(words, modifier, style = KitType.detail, color = TextMuted)
+        // how it ended, or an activity that isn't known: no dot says either
+        else -> Column(modifier, verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+            KitProgressBar(status.progress, words, Modifier.padding(vertical = KitSpace.xs))
+            Text(words, style = KitType.detail, color = TextMuted, modifier = Modifier.clearAndSetSemantics {})
+        }
+    }
+}
+
+/** "12 of 20 · 1 failed · about 10 min left", "5 open · 14 done in 24 h", "Stopped at 9 of 20", "No runs yet". */
+@Composable
+internal fun workProgressWords(status: WorkStatus): String {
+    val locale = LocalConfiguration.current.locales[0]
+    when (status.stateId) {
+        Sdk.SidecarWorkLoading -> return stringResource(R.string.program_status_loading)
+        Sdk.SidecarWorkNoRuns -> return stringResource(R.string.program_status_no_runs)
+        Sdk.SidecarWorkRun -> Unit
+        else -> return stringResource(R.string.program_status_unavailable)
+    }
+    val outcome = workOutcomeWord(status.outcomeId)
+    val failed = if (status.failed == 0L) null else {
+        stringResource(R.string.program_status_failed_count, locale.count(status.failed))
+    }
+    return when (status.kindId) {
+        Sdk.SidecarWorkKindSteps, Sdk.SidecarWorkKindCount -> {
+            val counted = stringResource(R.string.program_status_progress_count, locale.count(status.finished), locale.count(status.total))
+            val count = if (status.unit.isEmpty()) counted else {
+                stringResource(R.string.program_status_count_with_unit, counted, untrusted(status.unit))
+            }
+            kitFacts(
+                when {
+                    outcome == null -> count
+                    status.outcomeId == Sdk.SidecarWorkOutcomeDone -> outcome
+                    else -> stringResource(R.string.program_status_outcome_at_count, outcome, count)
+                },
+                failed,
+                if (status.added == 0L) null else pluralStringResource(R.plurals.bot_work_added, status.added.toInt(), status.added.toInt()),
+                if (status.over) null else workTimeLeft(status.timeLeftSeconds, locale),
+            ).orEmpty()
+        }
+        Sdk.SidecarWorkKindOpenEnded -> outcome ?: kitFacts(
+            status.open?.let { stringResource(R.string.program_status_open_steps, locale.count(it)) },
+            status.doneInDay?.let { stringResource(R.string.program_status_recent_steps, locale.count(it), locale.count(24)) },
+        ) ?: stringResource(R.string.program_status_no_end)
+        Sdk.SidecarWorkKindNoGoal -> outcome ?: kitFacts(
+            stringResource(R.string.program_status_no_goal),
+            status.agentsRunning?.let { pluralStringResource(R.plurals.program_status_agents_running, it.toInt(), it.toInt()) },
+        ).orEmpty()
+        else -> outcome ?: stringResource(R.string.program_status_progress_unavailable)
+    }
+}
+
+/** What it does now in one word; null where that isn't known, which is neither idle nor offline. */
+@Composable
+internal fun workActivityWord(activityId: String): String? = when (activityId) {
+    Sdk.SidecarWorkActivityWorking -> stringResource(R.string.program_status_working)
+    Sdk.SidecarWorkActivityWaiting -> stringResource(R.string.program_status_waiting)
+    Sdk.SidecarWorkActivityIdle -> stringResource(R.string.program_status_idle)
+    Sdk.SidecarWorkActivityOffline -> stringResource(R.string.program_status_offline)
+    else -> null
+}
+
+/** "Waited 4 min on approval": something it has waited on for a minute or more. */
+@Composable
+internal fun workWaitWords(wait: WorkWait, nowMillis: Long = System.currentTimeMillis()): String {
+    val minutes = ((nowMillis - wait.startedAtMillis) / 60_000).coerceAtLeast(1)
+    return stringResource(R.string.bot_wait_waited, workDuration(minutes * 60, LocalConfiguration.current.locales[0]), untrusted(wait.on))
+}
+
+/** "Working · running go test · 3 running", "Offline · last seen 9 min. ago"; null where it isn't known. */
+@Composable
+internal fun workActivityWords(status: WorkStatus): String? {
+    val word = workActivityWord(status.activityId) ?: return null
+    // since when it does nothing, or isn't seen: at work, the last thing it did is now
+    val sinceId = when (status.activityId) {
+        Sdk.SidecarWorkActivityIdle -> R.string.program_status_active_time
+        Sdk.SidecarWorkActivityOffline -> R.string.bot_work_seen_ago
+        else -> null
+    }
+    return kitFacts(
+        word,
+        untrusted(status.activityText),
+        if (sinceId == null || status.lastActiveAtMillis == 0L) null else stringResource(sinceId, pageTime(status.lastActiveAtMillis)),
+        if (status.extraRuns == 0L) null else {
+            pluralStringResource(R.plurals.program_status_extra_runs, status.extraRuns.toInt(), status.extraRuns.toInt())
+        },
+    )
+}
+
+@Composable
+internal fun workOutcomeWord(outcomeId: String): String? = when (outcomeId) {
+    Sdk.SidecarWorkOutcomeDone -> stringResource(R.string.program_status_completed)
+    Sdk.SidecarWorkOutcomeStopped -> stringResource(R.string.program_status_stopped)
+    Sdk.SidecarWorkOutcomeFailed -> stringResource(R.string.program_status_failed)
+    Sdk.SidecarWorkOutcomeEnded -> stringResource(R.string.program_status_ended)
+    else -> null
+}
+
+// the sdk rounds its guess: this only names the unit it is whole in
+@Composable
+private fun workTimeLeft(seconds: Long, locale: Locale): String? =
+    if (seconds <= 0) null else stringResource(R.string.program_status_time_left, workDuration(seconds, locale))
+
+/** "10 min", "2 h": a length of time in the largest unit it is a whole number of. */
+internal fun workDuration(seconds: Long, locale: Locale): String = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(
+    when {
+        seconds % 86_400 == 0L -> Measure(seconds / 86_400, MeasureUnit.DAY)
+        seconds % 3_600 == 0L -> Measure(seconds / 3_600, MeasureUnit.HOUR)
+        seconds % 60 == 0L -> Measure(seconds / 60, MeasureUnit.MINUTE)
+        else -> Measure(seconds, MeasureUnit.SECOND)
+    },
+)
+
+internal fun Locale.count(value: Long): String = NumberFormat.getIntegerInstance(this).format(value)
+
+/** Words someone else wrote inside the app's own: kept in their own direction, and never read as part of the sentence. */
+internal fun untrusted(text: String): String =
+    if (text.isEmpty()) text else BidiFormatter.getInstance().unicodeWrap(text, TextDirectionHeuristics.FIRSTSTRONG_LTR)
+
+/** A moment as the person's calendar and clock write it: "Dec 29, 07:00", with the year where it is another. */
+internal fun programTime(millis: Long, locale: Locale, zone: ZoneId = ZoneId.systemDefault()): String {
+    val sameYear = Instant.ofEpochMilli(millis).atZone(zone).year == ZonedDateTime.now(zone).year
+    return DateFormat.getInstanceForSkeleton(if (sameYear) "MMMdjm" else "yMMMdjm", locale)
+        .apply { timeZone = TimeZone.getTimeZone(zone.id) }
+        .format(Date(millis))
+}

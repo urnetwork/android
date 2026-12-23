@@ -74,7 +74,7 @@ class BotRunViewModel @Inject constructor(
 
     // File operations and draft state belong to the bound SDK device.
     internal val fileHost = BotFileHost(context)
-    internal val files = BotFileScreenModel()
+    internal val files = BotFileScreenModel(viewModelScope)
     private val removeFileDeviceListener = deviceManager.addDeviceChangeListener {
         viewModelScope.launch { bindFiles() }
     }
@@ -118,9 +118,8 @@ class BotRunViewModel @Inject constructor(
                 threads.ui.review?.rows?.singleOrNull { it.id == id } == row
         }
         viewModelScope.launch {
-            if (current() && bound.previewDraft(path, agent, row.device, id) && current()) {
-                files.openDraft(path, agent, id, current)
-            }
+            // the sdk opens it only while the path still names one file with this draft
+            if (bound.holds(row.device) && current()) files.openDraft(path, agent, id)
         }
     }
 

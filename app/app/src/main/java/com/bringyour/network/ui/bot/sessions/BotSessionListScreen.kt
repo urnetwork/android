@@ -64,9 +64,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.InstalledSkills
-import com.bringyour.network.ui.bot.programs.ProgramsViewModel
-import com.bringyour.network.ui.bot.programs.SkillPageModel
-import com.bringyour.network.ui.bot.programs.SkillScreen
+import com.bringyour.network.ui.bot.programs.SkillsUi
+import com.bringyour.network.ui.bot.programs.skillsUi
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.BotModelEntry
@@ -584,10 +583,10 @@ private fun BotSwitchWhy(icon: ImageVector, tint: Color, @StringRes textId: Int)
 internal fun BotHarnessesPage(
     viewModel: BotSessionListViewModel,
     remote: RemoteHarnessesViewModel,
-    programs: ProgramsViewModel,
-    onTalk: ((String) -> Unit)?,
     onBack: () -> Unit,
     onCreate: () -> Unit,
+    openSkills: () -> Unit,
+    openImport: (String) -> Unit,
 ) {
     LifecycleResumeEffect(viewModel, remote) {
         viewModel.show(BotSessionListScreenModel.PAGE_HARNESSES)
@@ -597,19 +596,9 @@ internal fun BotHarnessesPage(
             remote.hide()
         }
     }
-    LifecycleResumeEffect(programs) {
-        programs.show()
-        onPauseOrDispose { programs.hide() }
-    }
-    val skills = programs.model.skills
-    val page = skills.page
-    if (page != null) {
-        SkillScreen(page, skills, onTalk)
-        return
-    }
     BotHarnessesFrame(
         viewModel.model.ui, viewModel.actions, onBack, onCreate, remote.model.ui, remote.model,
-        viewModel.remoteKey, openSkills = { skills.open() }, imports = skills,
+        viewModel.remoteKey, openSkills = openSkills, imports = skillsUi(), openImport = openImport,
     )
 }
 
@@ -625,7 +614,8 @@ internal fun BotHarnessesFrame(
     remoteActions: RemoteHarnessesActions = RemoteHarnessesActions {},
     remoteKey: BotHarnessKeyModel? = null,
     openSkills: (() -> Unit)? = null,
-    imports: SkillPageModel? = null,
+    imports: SkillsUi? = null,
+    openImport: (String) -> Unit = {},
 ) {
     val host = ui.host
     Scaffold(
@@ -657,7 +647,7 @@ internal fun BotHarnessesFrame(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BotThisHarness(ui.harness, actions)
-            if (imports != null) InstalledSkills(imports)
+            if (imports != null) InstalledSkills(imports, openImport)
             if (remoteKey != null) BotHarnessKeyRegistration(remoteKey, (ui.harness as? BotSessionPart.Ready)?.value?.open == true)
             RemoteHarnessesSection(remote, remoteActions)
             if (!remote.enclavesListed) {

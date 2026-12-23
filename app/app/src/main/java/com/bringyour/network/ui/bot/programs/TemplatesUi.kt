@@ -1,0 +1,204 @@
+package com.bringyour.network.ui.bot.programs
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.SidecarDiffLineList
+import com.bringyour.sdk.SidecarTemplate
+import com.bringyour.sdk.SidecarTemplateFile
+import com.bringyour.sdk.SidecarTemplateFileList
+import com.bringyour.sdk.SidecarTemplatePlan
+import com.bringyour.sdk.SidecarTemplatesSnapshot
+import com.bringyour.sdk.SidecarTemplatesViewController
+
+/** T50 and T51: the release's templates, and all that installing one does (sdk, sidecar_templates_view_controller.go). */
+@Immutable
+internal data class TemplatesUi(
+    val read: PageRead,
+    val templates: List<Template> = emptyList(),
+    val form: TemplateForm? = null,
+    val review: ReviewUi = ReviewUi(),
+    val plan: TemplatePlan? = null,
+    val file: TemplateFileText? = null,
+    val receipt: TemplateReceipt? = null,
+)
+
+@Immutable
+internal data class Template(
+    val key: String,
+    val name: String,
+    val version: String,
+    val summary: String,
+    val languages: List<String>,
+    val installs: List<String>,
+    val time: ScheduleTime?,
+    val sha256: String,
+)
+
+@Immutable
+internal data class TemplateForm(
+    val template: Template?,
+    // an Sdk.SidecarTemplate* value: install, update or drafts
+    val changeId: String,
+    val programName: String,
+    val repository: String,
+    val time: ScheduleTime?,
+    val hourChoices: List<Long>,
+    val draftModel: String,
+    val whole: Boolean,
+    // an Sdk.SidecarSchedule* value
+    val timeProblemId: String,
+)
+
+/** What the core will do, whole. Its [sha256] is what is agreed to. */
+@Immutable
+internal data class TemplatePlan(
+    val template: Template?,
+    val repository: String,
+    val base: String,
+    val previous: String,
+    // an Sdk.SidecarTemplate* value: why it can't be installed, "" where it can
+    val blockedId: String,
+    val languages: List<String>,
+    val unsupported: List<String>,
+    val missingPins: List<String>,
+    val checks: List<TemplateCheck>,
+    val files: List<TemplateFile>,
+    val changes: List<TemplateFile>,
+    val baseline: String,
+    val instructions: String,
+    val hiddenCount: Int,
+    val prefix: String,
+    val time: ScheduleTime?,
+    val runnerName: String,
+    val createNanoUsd: Long,
+    val model: String,
+    val hosted: Boolean,
+    val actions: Boolean,
+    val agents: List<ReviewerTerms>,
+    val draftModel: String,
+    val draftLabel: String,
+    val draftNanoUsd: Long,
+    val runBudgetNanoUsd: Long,
+    val monthBudgetNanoUsd: Long,
+    val sha256: String,
+)
+
+@Immutable
+internal data class TemplateCheck(
+    val tool: String,
+    val version: String,
+    val language: String,
+    val licence: String,
+    val command: String,
+    val holds: Boolean,
+    val seconds: Long,
+    val sha256: String,
+)
+
+/** A file it writes; [actionId] is an Sdk.SidecarTemplateFile* value. */
+@Immutable
+internal data class TemplateFile(val key: String, val path: String, val actionId: String)
+
+@Immutable
+internal data class TemplateFileText(
+    val file: TemplateFile,
+    val loading: Boolean,
+    val lines: List<DiffLine>,
+    val addedCount: Int,
+    val removedCount: Int,
+)
+
+@Immutable
+internal data class TemplateReceipt(
+    val programId: String,
+    val branch: String,
+    val draft: Boolean,
+    val parked: Boolean,
+    val findingCount: Long,
+    val waits: Boolean,
+)
+
+internal fun templatesController(controller: SidecarTemplatesViewController) = object : KitController<SidecarTemplatesSnapshot, TemplatesUi> {
+    override val viewController = controller
+    override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+    override fun snapshotSince(version: Long): SidecarTemplatesSnapshot? = controller.snapshot?.takeIf { it.version != version }
+    override fun version(snapshot: SidecarTemplatesSnapshot) = snapshot.version
+    override fun close() = controller.close()
+
+    override fun read(snapshot: SidecarTemplatesSnapshot, previous: TemplatesUi?) = TemplatesUi(
+        read = snapshot.read.toPage(),
+        templates = snapshot.templates?.let { list -> sdkValues(list.len(), list::get, SidecarTemplate::toUi) }.orEmpty(),
+        form = snapshot.form?.let { form ->
+            TemplateForm(
+                template = form.template?.toUi(),
+                changeId = form.change,
+                programName = form.programName,
+                repository = form.repository,
+                time = form.`when`?.toTime(),
+                hourChoices = form.`when`?.hourChoices?.values().orEmpty(),
+                draftModel = form.draftModel,
+                whole = form.whole,
+                timeProblemId = form.whenProblem,
+            )
+        },
+        review = snapshot.review.toUi(),
+        plan = snapshot.plan?.toUi(),
+        file = snapshot.file?.let {
+            TemplateFileText(it.file.toUi(), it.loading, it.lines?.toUi().orEmpty(), it.addedCount.toInt(), it.removedCount.toInt())
+        },
+        receipt = snapshot.receipt?.let { TemplateReceipt(it.programId, it.branch, it.draft, it.parked, it.findingCount, it.waits) },
+    )
+}
+
+internal fun SidecarDiffLineList.toUi(): List<DiffLine> = sdkValues(len(), this::get) { DiffLine(it.kind, it.text, it.count.toInt()) }
+
+private fun SidecarTemplate.toUi() = Template(
+    key = key,
+    name = name,
+    version = version,
+    summary = summary,
+    languages = languages.strings(),
+    installs = installs.strings(),
+    time = `when`?.toTime(),
+    sha256 = sha256,
+)
+
+private fun SidecarTemplateFile.toUi() = TemplateFile(key, path, action)
+
+private fun SidecarTemplateFileList.files(): List<TemplateFile> = sdkValues(len(), this::get, SidecarTemplateFile::toUi)
+
+private fun SidecarTemplatePlan.toUi() = TemplatePlan(
+    template = template?.toUi(),
+    repository = repository,
+    base = base,
+    previous = previous,
+    blockedId = blocked,
+    languages = languages.strings(),
+    unsupported = unsupported.strings(),
+    missingPins = missingPins.strings(),
+    checks = sdkValues(checks.len(), checks::get) {
+        TemplateCheck(it.tool, it.version, it.language, it.licence, it.command, it.holds, it.seconds, it.sha256)
+    },
+    files = files.files(),
+    changes = changes.files(),
+    baseline = baseline,
+    instructions = instructions,
+    hiddenCount = hiddenCount.toInt(),
+    prefix = prefix,
+    time = `when`?.toTime(),
+    runnerName = runnerName,
+    createNanoUsd = createNanoUsd,
+    model = model,
+    hosted = hosted,
+    actions = actions,
+    agents = sdkValues(agents.len(), agents::get) { it.toUi() },
+    draftModel = draftModel,
+    draftLabel = draftLabel,
+    draftNanoUsd = draftNanoUsd,
+    runBudgetNanoUsd = runBudgetNanoUsd,
+    monthBudgetNanoUsd = monthBudgetNanoUsd,
+    sha256 = sha256,
+)

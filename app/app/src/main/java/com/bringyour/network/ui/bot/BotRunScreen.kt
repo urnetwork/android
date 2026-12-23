@@ -84,8 +84,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.programs.PersonalGalleryPage
-import com.bringyour.network.ui.bot.programs.PersonalGallery
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.models.ModelTask
 import com.bringyour.network.ui.bot.models.title
 import com.bringyour.network.ui.bot.attached.AttachedSessions
@@ -128,15 +127,17 @@ fun BotRunScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
+    // the templates and the skills, which a word in the composer opens
+    openProgramsPage: ((BotProgramsPage) -> Unit)? = null,
     openThreadPrivacy: (() -> Unit)? = null,
     openThreadDraft: ((String) -> Unit)? = null,
     pickerTask: String = "chat",
     onPickerTask: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
-    val fileUi by viewModel.files.ui.collectAsStateWithLifecycle()
-    if (fileUi.selection != null) {
-        BotFileScreen(fileUi, viewModel.files, viewModel.fileHost)
+    val file by viewModel.files.shown.collectAsStateWithLifecycle()
+    if (!file.ui.closed) {
+        BotFileScreen(viewModel.files, viewModel.fileHost)
         return
     }
     LifecycleResumeEffect(viewModel, pickerTask) {
@@ -163,25 +164,17 @@ fun BotRunScreen(
         )
         return
     }
-    val gallery = remember(viewModel) { mutableStateOf<PersonalGallery?>(null) }
-    val shown = gallery.value
-    if (shown != null) {
-        PersonalGalleryPage(shown, onBack = { gallery.value = null }, onTalk = { agent ->
-            gallery.value = null
-            viewModel.selectSession(agent)
-        })
-        return
-    }
-    val composer = remember(viewModel) {
+    val composer = remember(viewModel, openProgramsPage) {
         object : BotRunActions by viewModel.actions {
             override fun send() {
-                val target = when (viewModel.draft.trim()) {
-                    "/skills" -> PersonalGallery.Skills
-                    "/templates" -> PersonalGallery.Templates
-                    else -> return viewModel.actions.send()
+                val page = when (viewModel.draft.trim()) {
+                    "/skills" -> BotProgramsPage.Skills
+                    "/templates" -> BotProgramsPage.Templates()
+                    else -> null
                 }
+                if (page == null || openProgramsPage == null) return viewModel.actions.send()
                 viewModel.actions.editDraft("")
-                gallery.value = target
+                openProgramsPage(page)
             }
         }
     }

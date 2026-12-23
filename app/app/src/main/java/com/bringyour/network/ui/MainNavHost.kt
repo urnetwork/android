@@ -165,7 +165,7 @@ import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
-import com.bringyour.network.ui.bot.sessions.BotProgramsRoute
+import com.bringyour.network.ui.bot.programs.BotProgramsRoute
 import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.BotHomeScreen
@@ -1975,7 +1975,8 @@ fun MainNavContent(
                         agentsPane = { modifier -> BotAgentsPane(navController, modifier) },
                         openSessions = { navController.navigate(BotSessionListRoute) },
                         openHarnesses = { navController.navigate(BotHarnessesRoute) },
-                        openPrograms = { navController.navigate(BotProgramsRoute) },
+                        openPrograms = { navController.navigate(BotProgramsRoute()) },
+                        openProgramsPage = { page -> navController.navigate(page) },
                     )
                 }
                 composable<Route.BotModels>(

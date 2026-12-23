@@ -32,7 +32,7 @@ class BotSessionsWiringTest {
         val host = File(ui, "MainNavHost.kt").readText()
         assertTrue(host.contains("openSessions = { navController.navigate(BotSessionListRoute) },"))
         assertTrue(host.contains("openHarnesses = { navController.navigate(BotHarnessesRoute) },"))
-        assertTrue(host.contains("openPrograms = { navController.navigate(BotProgramsRoute) },"))
+        assertTrue(host.contains("openPrograms = { navController.navigate(BotProgramsRoute()) },"))
         assertTrue(host.contains("botSessionsScreens(navController)"))
     }
 

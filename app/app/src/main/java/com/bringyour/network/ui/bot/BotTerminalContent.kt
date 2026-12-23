@@ -21,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +49,8 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
-import com.bringyour.network.ui.bot.files.botFileMentions
+import com.bringyour.network.ui.bot.programs.strings
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -60,6 +60,7 @@ import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
+import com.bringyour.sdk.Sdk
 import java.util.Locale
 
 /*
@@ -174,7 +175,7 @@ private fun BotAnswerRow(
             RunSelectableText(entry.text, TextOnBackground)
             if (!entry.writing) {
                 val mentions = remember(entry.text, settings.searchResultMaxCount) {
-                    botFileMentions(entry.text, settings.searchResultMaxCount)
+                    Sdk.fileMentions(entry.text, settings.searchResultMaxCount.toLong()).strings()
                 }
                 val source = actions.fileCards
                 if (source != null) mentions.forEach { path ->
@@ -190,9 +191,7 @@ private fun BotAnswerRow(
                                 value = source.preview(path, agent)
                             }
                             card?.let { current ->
-                                Card(onClick = open, modifier = Modifier.fillMaxWidth()) {
-                                    Column(Modifier.padding(12.dp)) { BotFileDetails(current) }
-                                }
+                                KitGroup { BotFileDetails(current, onOpen = open) }
                             }
                         } else {
                             AssistChip(onClick = open, label = { Text(path) })

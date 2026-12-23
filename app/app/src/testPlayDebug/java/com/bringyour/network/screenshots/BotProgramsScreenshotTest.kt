@@ -1,0 +1,417 @@
+package com.bringyour.network.screenshots
+
+import androidx.compose.runtime.Composable
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.bot.amplifiers.AmplifiersFrame
+import com.bringyour.network.ui.bot.amplifiers.MemorySwitch
+import com.bringyour.network.ui.bot.amplifiers.MentorActions
+import com.bringyour.network.ui.bot.amplifiers.MentorSuggestion
+import com.bringyour.network.ui.bot.amplifiers.MentorUi
+import com.bringyour.network.ui.bot.programs.ArchiveActions
+import com.bringyour.network.ui.bot.programs.ArchiveBinary
+import com.bringyour.network.ui.bot.programs.ArchiveContents
+import com.bringyour.network.ui.bot.programs.ArchiveFrame
+import com.bringyour.network.ui.bot.programs.ArchiveServer
+import com.bringyour.network.ui.bot.programs.ArchiveUi
+import com.bringyour.network.ui.bot.programs.ImportActions
+import com.bringyour.network.ui.bot.programs.ImportAgent
+import com.bringyour.network.ui.bot.programs.ImportBudget
+import com.bringyour.network.ui.bot.programs.ImportFile
+import com.bringyour.network.ui.bot.programs.ImportFrame
+import com.bringyour.network.ui.bot.programs.ImportUi
+import com.bringyour.network.ui.bot.programs.PlanActions
+import com.bringyour.network.ui.bot.programs.PlanCount
+import com.bringyour.network.ui.bot.programs.PlanFrame
+import com.bringyour.network.ui.bot.programs.PlanHold
+import com.bringyour.network.ui.bot.programs.PlanItem
+import com.bringyour.network.ui.bot.programs.PlanItems
+import com.bringyour.network.ui.bot.programs.PlanStep
+import com.bringyour.network.ui.bot.programs.PlanStepCount
+import com.bringyour.network.ui.bot.programs.PlanUi
+import com.bringyour.network.ui.bot.programs.ProgramActions
+import com.bringyour.network.ui.bot.programs.ProgramExternal
+import com.bringyour.network.ui.bot.programs.ProgramFrame
+import com.bringyour.network.ui.bot.programs.ProgramGroup
+import com.bringyour.network.ui.bot.programs.ProgramItem
+import com.bringyour.network.ui.bot.programs.ProgramLink
+import com.bringyour.network.ui.bot.programs.ProgramLinks
+import com.bringyour.network.ui.bot.programs.ProgramModels
+import com.bringyour.network.ui.bot.programs.ProgramNode
+import com.bringyour.network.ui.bot.programs.ProgramPageUi
+import com.bringyour.network.ui.bot.programs.ProgramPlaceUi
+import com.bringyour.network.ui.bot.programs.ProgramProblemUi
+import com.bringyour.network.ui.bot.programs.ProgramRun
+import com.bringyour.network.ui.bot.programs.ProgramTimes
+import com.bringyour.network.ui.bot.programs.ProgramUi
+import com.bringyour.network.ui.bot.programs.ProgramsActions
+import com.bringyour.network.ui.bot.programs.ProgramsFrame
+import com.bringyour.network.ui.bot.programs.ProgramsLinks
+import com.bringyour.network.ui.bot.programs.ProgramsUi
+import com.bringyour.network.ui.bot.programs.ReviewAsk
+import com.bringyour.network.ui.bot.programs.ReviewUi
+import com.bringyour.network.ui.bot.programs.ReviewerTerms
+import com.bringyour.network.ui.bot.programs.ScheduleActions
+import com.bringyour.network.ui.bot.programs.ScheduleForm
+import com.bringyour.network.ui.bot.programs.ScheduleFrame
+import com.bringyour.network.ui.bot.programs.ScheduleReach
+import com.bringyour.network.ui.bot.programs.ScheduleRunner
+import com.bringyour.network.ui.bot.programs.ScheduleTerms
+import com.bringyour.network.ui.bot.programs.ScheduleTime
+import com.bringyour.network.ui.bot.programs.ScheduleUi
+import com.bringyour.network.ui.bot.programs.WorkStatus
+import com.bringyour.network.ui.bot.programs.WorkWait
+import com.bringyour.network.ui.bot.review.ReviewerActions
+import com.bringyour.network.ui.bot.review.ReviewerChoice
+import com.bringyour.network.ui.bot.review.ReviewerFrame
+import com.bringyour.network.ui.bot.review.ReviewerQuote
+import com.bringyour.network.ui.bot.review.ReviewerUi
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitPart
+import com.bringyour.network.ui.kit.KitProgress
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.settings.memory.MemoryActions
+import com.bringyour.network.ui.settings.memory.MemoryFrame
+import com.bringyour.network.ui.settings.memory.MemoryRow
+import com.bringyour.network.ui.settings.memory.MemoryUi
+import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.URTheme
+import com.bringyour.sdk.Sdk
+import org.junit.After
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
+private const val LARGEST_FONT_SCALE = 2.0f
+
+/**
+ * Programs over sample state: the list (T13) with a program's page beside it
+ * where there is room, that page (T14), a run's plan and one step's items
+ * (T25 and T27), what a person reads before a schedule, an export or an
+ * import goes ahead (T18, T15 and T17), the reviewer (T69), the amplifiers
+ * (T31) and what is remembered (T30). What each may do is the sdk
+ * controllers' tests' to cover.
+ */
+class BotProgramsScreenshotTest : ScreenshotTest() {
+
+    @After
+    fun restoreTheme() {
+        URTheme.colors = DarkURColors
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun list() = page("bot-programs-compact") { List() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun listLight() = page("bot-programs-compact-light", light = true) { List() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun listLargestFont() = page("bot-programs-large-font-compact") { List() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun listRightToLeft() = page("bot-programs-rtl-compact") { List() }
+
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun listBesideAProgram() = page("bot-programs-expanded") {
+        KitPanes(detail = { ProgramPage() }, onCloseDetail = {}) { List(selected = "limiter") }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun noProgramsYet() = page("bot-programs-empty-compact") {
+        ProgramsFrame(
+            programs.copy(read = PageRead(KitShown(KitBody.Empty)), count = 0, groups = emptyList(), found = 0, rows = none(), external = emptyList()),
+            SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun program() = page("bot-program-compact") { ProgramPage() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun plan() = page("bot-plan-compact") { Plan(planned) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun planLargestFont() = page("bot-plan-large-font-compact") { Plan(planned) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun planItems() = page("bot-plan-items-compact") { Plan(planned.copy(items = items)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun schedule() = page("bot-schedule-compact") { Schedule(scheduled.copy(terms = null, review = ReviewUi(canReview = true))) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun scheduleTerms() = page("bot-schedule-terms-compact") { Schedule(scheduled) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun archiveContents() = page("bot-program-export-compact") {
+        ArchiveFrame(exported, sharing = false, object : ArchiveActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun shareContents() = page("bot-program-share-compact") {
+        ArchiveFrame(shared, sharing = true, object : ArchiveActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun importFile() = page("bot-program-import-compact") { ImportFrame(imported, object : ImportActions {}, onBack = {}) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun reviewer() = page("bot-reviewer-compact") {
+        ReviewerFrame(reviewerTerms, SidecarHostState.Online, object : ReviewerActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun amplifiers() = page("bot-amplifiers-compact") {
+        AmplifiersFrame(
+            mentor, SidecarHostState.Online, MemorySwitch(enabled = true, canAct = true, onEnabled = {}, onOpen = {}),
+            program = null, object : MentorActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun memory() = page("bot-memory-compact") { MemoryFrame(remembered, SidecarHostState.Online, object : MemoryActions {}, onBack = {}) }
+
+    @Composable
+    private fun List(selected: String? = null) = ProgramsFrame(
+        programs, SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {}, selected = selected,
+    )
+
+    @Composable
+    private fun ProgramPage() =
+        ProgramFrame(program, SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {})
+
+    @Composable
+    private fun Plan(ui: PlanUi) =
+        PlanFrame(ui, SidecarHostState.Online, object : PlanActions {}, onBack = {})
+
+    @Composable
+    private fun Schedule(ui: ScheduleUi) = ScheduleFrame(ui, SidecarHostState.Online, object : ScheduleActions {}, onBack = {})
+
+    private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
+        URTheme.colors = if (light) LightURColors else DarkURColors
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { content() }
+        }
+        compose.captureWindow(name)
+    }
+
+    private val now = System.currentTimeMillis()
+    private val hour = 3_600_000L
+    private val read = PageRead(KitShown(KitBody.Content), updatedAtMillis = now)
+    private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
+    private val laptop = ProgramPlaceUi(Sdk.SidecarProgramPlaceDevice, "studio-laptop")
+
+    private fun <R : KitRowValue> none() = KitWindow<R>(emptyList(), KitNewest.First)
+
+    private fun run(goal: String, finished: Long, total: Long, unit: String, progress: KitProgress?) = WorkStatus(
+        stateId = Sdk.SidecarWorkRun, goal = goal, kindId = Sdk.SidecarWorkKindSteps, finished = finished, total = total, unit = unit,
+        progress = progress, activityId = Sdk.SidecarWorkActivityWorking, lastActiveAtMillis = now, runningCount = 1, timeLeftSeconds = 2_400,
+    )
+
+    private val limiter = ProgramItem(
+        key = "limiter", group = Sdk.SidecarProgramSectionRunning, name = "Nightly fixes", kindId = Sdk.SidecarProgramKindPrompt, favorite = true,
+        agentsRunning = 3, agentsTotal = 4, places = listOf(here, laptop), spendTodayNanoUsd = 1_840_000_000, nextRunAtMillis = now + 9 * hour,
+        status = run(
+            "Make every flaky test in the limiter pass 100 times", 5, 9, "",
+            KitProgress.Segments(listOf(KitPart(1f, 0f), KitPart(1f, 0f), KitPart(1f, 0f), KitPart(0.4f, 0f), KitPart(0f, 0f))),
+        ),
+        runId = "run-1", canSchedule = true, canStop = true,
+    )
+
+    private val asks = ProgramItem(
+        key = "digest", group = Sdk.SidecarProgramSectionRunning, name = "Weekly digest", kindId = Sdk.SidecarProgramKindTemplate,
+        agentsRunning = 1, agentsTotal = 1, places = listOf(here), spendTodayNanoUsd = 210_000_000,
+        status = run("Write the digest of what shipped", 41, 60, "pull requests", KitProgress.Filled(KitPart(0.68f, 0.05f))).copy(
+            failed = 3, needsYou = 1, waits = listOf(WorkWait("w1", "approval", "your approval to push", now - 4 * 60_000)),
+        ),
+        runId = "run-2", canStop = true,
+    )
+
+    private val idle = ProgramItem(
+        key = "notes", group = Sdk.SidecarProgramSectionScheduled, name = "Release notes", kindId = Sdk.SidecarProgramKindImport, agentsTotal = 2,
+        places = listOf(laptop), nextRunAtMillis = now + 63 * hour, schedulePaused = true,
+        status = WorkStatus(Sdk.SidecarWorkNoRuns), canSchedule = true,
+    )
+
+    private val programs = ProgramsUi(
+        read = read, count = 3, large = false,
+        groups = listOf(
+            ProgramGroup(Sdk.SidecarProgramSectionRunning, 2, urgent = true),
+            ProgramGroup(Sdk.SidecarProgramSectionScheduled, 1, urgent = false),
+        ),
+        canSearch = false, search = "", activityId = "", kindId = "", placeId = "", found = 3,
+        rows = KitWindow(listOf(asks, limiter, idle), KitNewest.First),
+        external = listOf(ProgramExternal("review-bot", harness = "codex", model = "gpt-6", running = true, place = laptop)),
+        partial = false, statusFailed = false,
+    )
+
+    private val reviewed = ReviewerTerms(
+        name = "writer", model = "qwen3.8-27b", label = "Confidential", reviewerId = Sdk.SidecarReviewerNamed, reviewerModel = "claude-opus-5",
+        reviewerLabel = "Anthropic sees what it reviews", sameFamily = false, checkNanoUsd = 24_000_000, holdNanoUsd = 48_000_000,
+    )
+
+    private val program = ProgramUi(
+        programId = "limiter", read = read,
+        page = ProgramPageUi(
+            item = limiter, description = "Finds the tests that fail one time in fifty and fixes the cause.", isOwner = true, trusted = true,
+            nodes = listOf(
+                ProgramNode("writer", "Fixes the cause", "qwen3.8-27b", running = true, place = here),
+                ProgramNode("tester", "Runs each test 100 times", "qwen3.8-27b", running = true, place = laptop),
+            ),
+            hereRunId = "run-1",
+            times = ProgramTimes("t1", now + 9 * hour, paused = false, monthSavingNanoUsd = 4_200_000_000),
+            links = listOf(ProgramLink("l1", "ur.io", history = false, createdAtMillis = now - 26 * hour)),
+            problems = listOf(ProgramProblemUi("p1", "The limiter's clock is not injected", "Two tests read the wall clock", 3)),
+            models = ProgramModels("v1", "coding", "qwen3.8-27b", "qwen3.8-27b", "claude-opus-5", "", parallelAttempts = true),
+            reviewer = reviewed, canRun = true, canStop = true, canExport = true, canShare = true, canSchedule = true, canUnschedule = true,
+            canRunBy = true,
+        ),
+        runCount = 14,
+        runs = KitWindow(
+            listOf(
+                ProgramRun("run-1", "writer", now - hour, running = true, agentCount = 3, status = limiter.status, spendNanoUsd = 1_840_000_000),
+                ProgramRun(
+                    "run-0", "writer", now - 25 * hour, running = false, agentCount = 2, spendNanoUsd = 960_000_000,
+                    status = limiter.status.copy(finished = 9, outcomeId = Sdk.SidecarWorkOutcomeDone, progress = null),
+                ),
+            ),
+            KitNewest.First,
+        ),
+    )
+
+    private fun step(number: Int, title: String, group: String, state: String, count: PlanStepCount? = null) =
+        PlanStep(key = "s$number", version = 1, groupId = group, stateId = state, number = number, title = title, count = count)
+
+    private val planned = PlanUi(
+        read = read, status = limiter.status, hasPlan = true,
+        steps = listOf(
+            step(4, "Fix the cause in each", Sdk.SidecarPlanNow, Sdk.SidecarWorkStepDoing, PlanStepCount(5, 12, "tests")).copy(
+                items = listOf(PlanCount(Sdk.SidecarWorkStepDone, 5), PlanCount(Sdk.SidecarWorkStepDoing, 1), PlanCount(Sdk.SidecarWorkStepTodo, 6)),
+                critical = true, estimateMinutes = 40, note = "The clock is injected in 5 of 12",
+            ),
+            step(5, "Run each test 100 times", Sdk.SidecarPlanTodo, Sdk.SidecarWorkStepTodo).copy(after = listOf(4)),
+            step(6, "Open a pull request", Sdk.SidecarPlanTodo, Sdk.SidecarWorkStepTodo).copy(after = listOf(5)),
+            step(1, "List the tests that fail now and then", Sdk.SidecarPlanDone, Sdk.SidecarWorkStepDone, PlanStepCount(12, 12, "tests")),
+            step(2, "Find what each one shares", Sdk.SidecarPlanDone, Sdk.SidecarWorkStepDone),
+            step(3, "Write a test that fails every time", Sdk.SidecarPlanDone, Sdk.SidecarWorkStepDone),
+        ),
+        holds = listOf(PlanHold("h1", parked = true, tool = "git push", on = "origin")),
+    )
+
+    private val items = PlanItems(
+        stepKey = "s4", read = read, stateId = "", search = "", elsewhere = false,
+        window = KitWindow(
+            listOf(
+                PlanItem("i1", Sdk.SidecarWorkStepDoing, "TestBurstAfterIdle", "reads the wall clock"),
+                PlanItem("i2", Sdk.SidecarWorkStepDone, "TestRefillRate", ""),
+                PlanItem("i3", Sdk.SidecarWorkStepDone, "TestZeroLimit", ""),
+                PlanItem("i4", Sdk.SidecarWorkStepTodo, "TestConcurrentTake", ""),
+            ),
+            KitNewest.Last,
+        ),
+    )
+
+    private val nine = ScheduleTime(
+        everyId = Sdk.SidecarScheduleDaily, hour = 9, minute = 0, days = emptyList(), date = "", hours = 1, hasDue = false, dueHour = 0, dueMinute = 0,
+        dueMinutes = 0, zone = "Europe/Paris",
+    )
+    private val reach = ScheduleReach(listOf("Terminal", "Git"), emptyList(), listOf("github.com"), emptyList())
+
+    private val scheduled = ScheduleUi(
+        name = "Nightly fixes", read = read,
+        form = ScheduleForm(
+            time = nine, runner = "d1", runners = listOf(ScheduleRunner("d1", "studio-laptop", ""), ScheduleRunner("d2", "Pixel 11", Sdk.SidecarRunnerNotLive)),
+            catchUpMinutes = 720, pauseMinutes = 10_080, reach = reach, allowsFinish = true, finishes = emptyList(), runBudget = "2", monthBudget = "40",
+            reachUnread = false, problemIds = emptyList(), hourChoices = listOf(1, 6, 12), dueChoices = listOf(60, 180), catchUpChoices = listOf(0, 720),
+            pauseChoices = listOf(10_080),
+        ),
+        review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, asks = listOf(schedulesAsk())),
+        terms = ScheduleTerms(
+            narrows = false, widens = listOf("Pushes to github.com without asking"), agents = listOf(reviewed), time = nine, runnerName = "studio-laptop",
+            catchUpMinutes = 720, pauseMinutes = 10_080, reach = reach, calendars = emptyList(), connections = emptyList(), finishes = emptyList(),
+            runBudgetNanoUsd = 2_000_000_000, monthBudgetNanoUsd = 40_000_000_000, cheapest = null, template = null,
+        ),
+    )
+
+    private fun schedulesAsk() = ReviewAsk(
+        "a1", Sdk.SidecarReviewAskProvider, agents = listOf("writer"),
+        disclosure = DisclosureUi(
+            version = 1, id = "anthropic-messages", textVersion = 3, textRevision = 1, locale = "en", labelText = "Anthropic",
+            summary = "Anthropic runs this model and receives what the agent sends it.",
+            exposed = listOf("The instructions, files and tool results in the run", "Your account at Anthropic, when you use your own key"),
+            privateLines = listOf("Your device's network address, which leaves through the network"),
+            asksText = "Use this model for the runs of this schedule?", acknowledged = false,
+        ),
+    )
+
+    private val exported = ArchiveUi(
+        review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, canAct = true),
+        contents = ArchiveContents(
+            name = "Nightly fixes", description = "Finds the tests that fail one time in fifty.", goal = "", agents = listOf("writer" to "Fixes the cause", "tester" to ""),
+            history = false, counts = listOf("agents" to 2, "edges" to 1, "inputs" to 1), binary = listOf(ArchiveBinary("b1", "image/png", 48_200, included = false)),
+            removed = listOf("api-key" to 1), removedCount = 1, byteCount = 18_432, audienceId = "", link = "", warningId = "", untilIndexer = false,
+            lines = emptyList(), servers = emptyList(),
+        ),
+    )
+
+    private val shared = exported.copy(
+        contents = exported.contents?.copy(
+            audienceId = Sdk.SidecarShareAnyone, link = "https://ur.io/p/7Kq2", warningId = Sdk.SidecarShareNameUnproved,
+            servers = listOf(ArchiveServer("e1", "ur.io", enclave = true)),
+        ),
+    )
+
+    private val imported = ImportUi(
+        review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, canAct = true),
+        file = ImportFile(
+            name = "Dependency watch", description = "Reads each new release of what the project uses.", templateOrigin = "",
+            sha256 = "3f1c".repeat(16),
+            agents = listOf(
+                ImportAgent(
+                    name = "reader", role = "Reads release notes", model = "qwen3.8-27b", needsModel = false, needsPlan = false, chosenModel = "",
+                    checkId = "", checkText = "", disclosureId = "", profile = "research", fileProfile = "research",
+                    tools = listOf("Web"), profileTools = false, droppedTools = listOf("Terminal"), fileBudget = ImportBudget(5_000_000_000, 0, 0),
+                    budget = ImportBudget(2_000_000_000, 0, 0), budgetLowered = true,
+                ),
+            ),
+            models = listOf("qwen3.8-27b"), trigger = "daily", historyByteCount = null,
+        ),
+    )
+
+    private val reviewerTerms = ReviewerUi(
+        read = read, choice = ReviewerChoice(true, "auto"),
+        terms = ReviewerQuote(ReviewerChoice(true, "claude-opus-5"), "Claude Opus 5 reviews what is sent", 24_000_000, "Anthropic"),
+        review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, asks = listOf(schedulesAsk())),
+    )
+
+    private val mentor = MentorUi(
+        read = read, agent = "writer", worker = "qwen3.8-27b", mentor = "", default = Sdk.SidecarMentorNone,
+        suggestion = MentorSuggestion("qwen3.8-27b + claude-opus-5", "1.9×", projected = true, reason = "Helps when a check fails twice", tests = "", price = "$0.03 a call"),
+    )
+
+    private val remembered = MemoryUi(
+        read = read, enabled = true, revision = "r1", canAct = true,
+        counts = listOf(Sdk.SidecarMemoryPreference to 1, Sdk.SidecarMemorySuccess to 2),
+        window = KitWindow(
+            listOf(
+                memory("m1", Sdk.SidecarMemoryPreference, "Write the test before the fix"),
+                memory("m2", Sdk.SidecarMemorySuccess, "The limiter tests pass with an injected clock"),
+                memory("m3", Sdk.SidecarMemorySuccess, "The build needs the prebuilt sdk"),
+            ),
+            KitNewest.First,
+        ),
+    )
+
+    private fun memory(key: String, kind: String, text: String) = MemoryRow(
+        key = key, version = 1, kindId = kind, text = text, why = "", how = "", passedCheck = "", ambiguous = false, timeMillis = now - 30 * hour,
+        canChange = kind == Sdk.SidecarMemoryPreference,
+    )
+}

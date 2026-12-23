@@ -14,7 +14,10 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.BotSlash
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
-import com.bringyour.network.ui.bot.programs.ProgramsPage
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
+import com.bringyour.network.ui.bot.programs.ProgramsRoutes
+import com.bringyour.network.ui.bot.programs.botProgramsScreens
+import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import kotlinx.serialization.Serializable
 
 /** T9, opened from T1's session pill. */
@@ -28,10 +31,6 @@ internal data object BotHarnessesRoute
 /** T3, opened from T2's Create remote harness: coming (AN-17). */
 @Serializable
 internal data object BotCreateHarnessRoute
-
-/** T13, opened from T1's programs pill (ProgramsPage and its review pages). */
-@Serializable
-internal data object BotProgramsRoute
 
 /**
  * The run screen's model (T1), which holds the session T9 marks current and
@@ -126,8 +125,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         BotHarnessesPage(
             viewModel = hiltViewModel(),
             remote = hiltViewModel(),
-            programs = hiltViewModel(),
-            onTalk = skillTalk(navController),
+            openSkills = { navController.navigate(BotProgramsPage.Skills) },
+            openImport = { name -> navController.navigate(BotProgramsPage.SkillImport(name)) },
             onBack = { navController.popBackStack() },
             onCreate = { navController.navigate(BotCreateHarnessRoute) },
         )
@@ -140,21 +139,22 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
     ) {
         BotCreateHarnessFrame(R.string.bot_harnesses_create, R.string.bot_harnesses_create_line, onBack = { navController.popBackStack() })
     }
-    composable<BotProgramsRoute>(
-        enterTransition = NavigationAnimations.enterTransition(),
-        exitTransition = NavigationAnimations.exitTransition(),
-        popEnterTransition = NavigationAnimations.popEnterTransition(),
-        popExitTransition = NavigationAnimations.popExitTransition(),
-    ) {
+    botProgramsScreens(navController) { page ->
         val run = botRunViewModel(navController)
-        BotSessionOpener(navController) { open ->
-            ProgramsPage(
-                openProblem = run?.threads?.problemRoute { navController.popBackStack() },
-                viewModel = hiltViewModel(),
-                onBack = { navController.popBackStack() },
-                onRun = open,
-                onTalk = skillTalk(navController),
-                onAgent = { name -> navController.navigate(BotAgentCardRoute(name)) },
+        val openProblem = run?.threads?.problemRoute { navController.popBackStack() }
+        val talk = skillTalk(navController)
+        BotSessionOpener(navController) { openRun ->
+            page(
+                object : ProgramsRoutes {
+                    override fun back() { navController.popBackStack() }
+                    override fun run(runId: String, name: String) = openRun(runId, name)
+                    override fun deadline(runId: String) = openRun(runId, "")
+                    override fun agent(name: String) = navController.navigate(BotAgentCardRoute(name))
+                    override fun talk(agentId: String) { talk?.invoke(agentId) }
+                    override fun problem(programId: String, key: String) { openProblem?.invoke(programId, key) }
+                    override fun memory() = navController.navigate(SettingsMemoryRoute)
+                    override fun open(page: BotProgramsPage) = navController.navigate(page)
+                },
             )
         }
     }
