@@ -74,10 +74,14 @@ class SignInScreenWiringTest {
 
     @Test
     fun everyFlavorsMainScreenHandsOverToTheSignInScreenWhenSignedOut() {
-        val leave = between(application(), "    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {", "\n    }\n")
+        val leave = between(application(), "    fun leaveMainScreenIfSignedOut(activity: ComponentActivity): Boolean {", "\n    }\n")
         // LoginActivity's own rule: the main screen with a device, else the sign-in screen
         assertTrue(leave, leave.contains("signedIn = device != null"))
         assertTrue(leave, leave.contains("signInIntent = { Intent(activity, LoginActivity::class.java) }"))
+
+        // nor may it show once another person is signed in (MainScreens)
+        assertTrue(leave, leave.contains("|| MainScreens.leaveAnotherPersons("))
+        assertTrue(leave, leave.contains("person = signedInPerson(deviceManager.jwtFlow.value)"))
 
         for (path in MAIN_ACTIVITIES) {
             val activity = moduleFile(path).readText()
@@ -89,6 +93,8 @@ class SignInScreenWiringTest {
             val created = ready.indexOf(HAND_OVER)
             val content = ready.indexOf("setContent {")
             assertTrue("$path creation", 0 <= created && created < content)
+            val watched = ready.indexOf("app.finishMainScreenWhenAnotherSignsIn(this)")
+            assertTrue("$path away", created < watched && watched < content)
             // started again after a sign-out in the background: before the
             // VPN start the screen would ask for; and only once the saved
             // session is restored, which a screen started before then waits for
@@ -98,6 +104,14 @@ class SignInScreenWiringTest {
             val handedOver = started.indexOf(HAND_OVER)
             val vpnStart = started.indexOf("app.vpnRequestStart")
             assertTrue("$path start", 0 <= handedOver && handedOver < vpnStart)
+        }
+    }
+
+    @Test
+    fun everyFlavorsSignInClearsTheMainScreenItWasOpenedOver() {
+        for (path in MAIN_ACTIVITIES.map { it.replace("MainActivity", "LoginActivity") }) {
+            val finish = between(moduleFile(path).readText(), "    private fun finishAuthenticatedLogin() {", "\n    }\n")
+            assertTrue(path, finish.contains("Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK"))
         }
     }
 }
