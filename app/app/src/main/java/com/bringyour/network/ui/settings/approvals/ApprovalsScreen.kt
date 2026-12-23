@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextDirection
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.PlanRequests
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -200,6 +201,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                     if (detail.asksCompare) {
                         KitRow(
                             title = stringResource(R.string.team_wait_compare),
+                            titleLines = KIT_WHOLE,
                             end = KitEnd.Switch(detail.compared) { actions.compare(detail, it) },
                             enabled = ui.decidingId.isEmpty(),
                         )
