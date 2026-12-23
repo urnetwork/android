@@ -73,7 +73,7 @@ internal fun mailToolsController(controller: SidecarMailToolsViewController) =
             cleanupCount = snapshot.cleanupCount.toInt(),
             calendarRead = snapshot.calendarRead.toPage(),
             calendars = sdkValues(snapshot.calendars.len(), snapshot.calendars::get) {
-                LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.default)
+                LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.isDefault)
             },
         )
     }
