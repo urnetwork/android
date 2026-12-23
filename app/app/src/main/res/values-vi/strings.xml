@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Đã đổi kích thước máy.</string>
     <string name="cloud_notice_signed_in">Thiết bị này hiện có thể quản lý máy.</string>
     <string name="cloud_price_about">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính phí. Lưu lượng tính thêm.</string>
-    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %4$s. Lưu lượng tính thêm.</string>
+    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %3$s. Lưu lượng tính thêm.</string>
     <string name="cloud_price_needs_region">Chọn một khu vực để xem giá.</string>
     <string name="cloud_price_reading">Đang đọc giá…</string>
     <string name="cloud_price_unread">Không thể đọc giá.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Gói của bạn</string>
     <string name="compute_plan_yours_already">Bạn đã có gói này.</string>
     <string name="compute_plans_failed">Không đọc được các gói.</string>
+    <string name="compute_plans_include">Mỗi gói đều bao gồm Pro và vùng bảo mật thư suốt tháng.</string>
     <string name="compute_plans_title">Gói điện toán</string>
     <string name="compute_promo">Tín dụng khuyến mãi (không dùng cho tìm kiếm web)</string>
     <string name="compute_redeem_balance_cap">Số dư đã đạt giới hạn nên không thể nạp thêm.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Gói %1$s của bạn</string>
     <string name="models_section_tee">TEE · trên phần cứng của nhà cung cấp</string>
     <string name="models_serving_unmeasured">Mã phục vụ đã đo: không</string>
+    <string name="models_team_rule">Quy tắc của nhóm bạn</string>
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
@@ -4539,6 +4541,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">Các mô hình đã đánh dấu chiếm %1$d tên (mỗi mức nỗ lực một tên), nhưng danh sách chỉ chứa tối đa %2$d. Hãy đánh dấu ít hơn hoặc cho phép mọi mô hình.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">Từ %1$s vào / %2$s ra mỗi triệu token tại %3$d người bán đã xác minh</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">Khoảng %1$d token mỗi giây trên %2$s</item>

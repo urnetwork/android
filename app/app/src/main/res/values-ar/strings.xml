@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">تم تغيير حجم الجهاز.</string>
     <string name="cloud_notice_signed_in">يمكن لهذا الجهاز الآن إدارته.</string>
     <string name="cloud_price_about">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s. تُضاف حركة البيانات فوق ذلك.</string>
-    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %4$s. تُضاف حركة البيانات فوق ذلك.</string>
+    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %3$s. تُضاف حركة البيانات فوق ذلك.</string>
     <string name="cloud_price_needs_region">اختر منطقة لرؤية السعر.</string>
     <string name="cloud_price_reading">جارٍ قراءة السعر…</string>
     <string name="cloud_price_unread">تعذّرت قراءة السعر.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">خطتك</string>
     <string name="compute_plan_yours_already">لديك هذه الخطة بالفعل.</string>
     <string name="compute_plans_failed">تعذّرت قراءة الخطط.</string>
+    <string name="compute_plans_include">تشمل كل واحدة Pro وبيئة البريد المعزولة طوال الشهر.</string>
     <string name="compute_plans_title">خطط الحوسبة</string>
     <string name="compute_promo">رصيد ترويجي (لا يُستخدم للبحث على الويب)</string>
     <string name="compute_redeem_balance_cap">بلغ الرصيد حده الأقصى، لذا لا يمكن إضافة المزيد.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">خطة %1$s الخاصة بك</string>
     <string name="models_section_tee">TEE · على عتاد المزوّد</string>
     <string name="models_serving_unmeasured">قياس شيفرة التشغيل: لا</string>
+    <string name="models_team_rule">قاعدة فريقك</string>
     <string name="models_team_tee_floor">يسمح فريقك بالنماذج التي تعمل في بيئة تنفيذ موثوقة (TEE) أو على جهازك</string>
     <string name="models_team_unsupported_harness">فريقك لا يسمح باستخدام %1$s</string>
     <string name="models_tee_only">TEE فقط</string>
@@ -4769,6 +4771,14 @@
         <item quantity="few">تأخذ النماذج المحددة %1$d أسماء (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
         <item quantity="many">تأخذ النماذج المحددة %1$d اسمًا (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
         <item quantity="other">تأخذ النماذج المحددة %1$d اسم (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="zero">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائع تم التحقق منه</item>
+        <item quantity="one">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى بائع واحد تم التحقق منه</item>
+        <item quantity="two">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى بائعين تم التحقق منهما</item>
+        <item quantity="few">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائعين تم التحقق منهم</item>
+        <item quantity="many">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائعًا تم التحقق منهم</item>
+        <item quantity="other">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائع تم التحقق منه</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="zero">نحو %1$d رمز في الثانية على %2$s</item>

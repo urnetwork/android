@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">La machine a été redimensionnée.</string>
     <string name="cloud_notice_signed_in">Cet appareil peut maintenant la gérer.</string>
     <string name="cloud_price_about">Environ %1$s par mois aux tarifs publics de %2$s, facturés par %2$s. Le trafic s’ajoute.</string>
-    <string name="cloud_price_billed_to">Environ %1$s par mois aux tarifs publics de %2$s, facturés par %2$s à %4$s. Le trafic s’ajoute.</string>
+    <string name="cloud_price_billed_to">Environ %1$s par mois aux tarifs publics de %2$s, facturés par %2$s à %3$s. Le trafic s’ajoute.</string>
     <string name="cloud_price_needs_region">Choisissez une région pour voir le prix.</string>
     <string name="cloud_price_reading">Lecture du prix…</string>
     <string name="cloud_price_unread">Impossible de lire le prix.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Votre forfait</string>
     <string name="compute_plan_yours_already">Vous avez déjà ce forfait.</string>
     <string name="compute_plans_failed">Impossible de lire les forfaits.</string>
+    <string name="compute_plans_include">Chacun inclut Pro et votre enclave de messagerie tout le mois.</string>
     <string name="compute_plans_title">Forfaits de calcul</string>
     <string name="compute_promo">Crédit promotionnel (hors recherche web)</string>
     <string name="compute_redeem_balance_cap">Le solde a atteint sa limite : impossible d’ajouter plus de crédit.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Votre forfait %1$s</string>
     <string name="models_section_tee">TEE · sur le matériel du fournisseur</string>
     <string name="models_serving_unmeasured">Code de service mesuré : non</string>
+    <string name="models_team_rule">La règle de votre équipe</string>
     <string name="models_team_tee_floor">Votre équipe autorise les modèles dans un TEE ou sur votre appareil</string>
     <string name="models_team_unsupported_harness">Votre équipe n’autorise pas %1$s</string>
     <string name="models_tee_only">TEE uniquement</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Les modèles cochés occupent %1$d nom (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
         <item quantity="other">Les modèles cochés occupent %1$d noms (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeur vérifié</item>
+        <item quantity="other">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeurs vérifiés</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Environ %1$d jeton par seconde sur %2$s</item>

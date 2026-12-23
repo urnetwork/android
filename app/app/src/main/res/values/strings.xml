@@ -1421,7 +1421,7 @@
     <string name="cloud_notice_resized">The machine was resized.</string>
     <string name="cloud_notice_signed_in">This device can manage it now.</string>
     <string name="cloud_price_about">About %1$s a month at %2$s’s list prices, billed by %2$s. Traffic comes on top.</string>
-    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %4$s. Traffic comes on top.</string>
+    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %3$s. Traffic comes on top.</string>
     <string name="cloud_price_needs_region">Choose a region to see the price.</string>
     <string name="cloud_price_reading">Reading the price…</string>
     <string name="cloud_price_unread">The price couldn’t be read.</string>
@@ -1587,6 +1587,7 @@
     <string name="compute_plan_yours">Your plan</string>
     <string name="compute_plan_yours_already">You already have this plan.</string>
     <string name="compute_plans_failed">The plans couldn\'t be read.</string>
+    <string name="compute_plans_include">Each includes Pro and your mail enclave all month.</string>
     <string name="compute_plans_title">Compute plans</string>
     <string name="compute_promo">Promotional credit (not for web search)</string>
     <string name="compute_redeem_balance_cap">The balance is at its limit, so no more credit can be added.</string>
@@ -2638,6 +2639,7 @@
     <string name="models_section_plan">Your %1$s plan</string>
     <string name="models_section_tee">TEE · on the provider\'s hardware</string>
     <string name="models_serving_unmeasured">Serving code measured: no</string>
+    <string name="models_team_rule">Your team\'s rule</string>
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn\'t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
@@ -4664,6 +4666,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">The models checked take %1$d name (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
         <item quantity="other">The models checked take %1$d names (one for each effort), but the list holds at most %2$d. Check fewer, or allow every model.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">From %1$s in / %2$s out per M at %3$d verified seller</item>
+        <item quantity="other">From %1$s in / %2$s out per M at %3$d verified sellers</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">About %1$d token a second on %2$s</item>

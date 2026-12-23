@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Makine yeniden boyutlandırıldı.</string>
     <string name="cloud_notice_signed_in">Bu cihaz artık onu yönetebilir.</string>
     <string name="cloud_price_about">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, faturayı %2$s keser. Trafik ayrıca ücretlendirilir.</string>
-    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %4$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
+    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %3$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
     <string name="cloud_price_needs_region">Fiyatı görmek için bir bölge seçin.</string>
     <string name="cloud_price_reading">Fiyat okunuyor…</string>
     <string name="cloud_price_unread">Fiyat okunamadı.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Planınız</string>
     <string name="compute_plan_yours_already">Bu plana zaten sahipsiniz.</string>
     <string name="compute_plans_failed">Planlar okunamadı.</string>
+    <string name="compute_plans_include">Her biri tüm ay boyunca Pro ve posta enklavını içerir.</string>
     <string name="compute_plans_title">İşlem planları</string>
     <string name="compute_promo">Promosyon kredisi (web araması için değil)</string>
     <string name="compute_redeem_balance_cap">Bakiye sınırında, daha fazla kredi eklenemez.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">%1$s planınız</string>
     <string name="models_section_tee">TEE · sağlayıcının donanımında</string>
     <string name="models_serving_unmeasured">Sunum kodu ölçüldü: hayır</string>
+    <string name="models_team_rule">Ekibinizin kuralı</string>
     <string name="models_team_tee_floor">Ekibiniz TEE içinde veya cihazınızda çalışan modellere izin veriyor</string>
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>
     <string name="models_tee_only">Yalnızca TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
         <item quantity="other">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Doğrulanmış %3$d satıcıda milyon token başına %1$s girdi / %2$s çıktı fiyatından başlayarak</item>
+        <item quantity="other">Doğrulanmış %3$d satıcıda milyon token başına %1$s girdi / %2$s çıktı fiyatından başlayarak</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s üzerinde saniyede yaklaşık %1$d token</item>

@@ -160,7 +160,7 @@ private fun ProviderState(row: ProviderUi) {
     )
 }
 
-/** The answers there are when nothing is asked: each opens its question first. */
+/** The answers there are when nothing is asked. Keep using is taken at once, the others open their question first. */
 @Composable
 private fun ProviderAnswers(ui: ProvidersUi, row: ProviderUi, actions: ProviderActions) {
     if (!ui.canAnswer) {
@@ -175,7 +175,12 @@ private fun ProviderAnswers(ui: ProvidersUi, row: ProviderUi, actions: ProviderA
     )
     if (answers.isEmpty()) return
     val button: @Composable (String, KitWeight) -> Unit = { answer, weight ->
-        KitButton(KitAction(stringResource(providerAnswerWords(answer))) { actions.ask(row.key, answer) }, weight, fill = true)
+        KitButton(
+            KitAction(stringResource(providerAnswerWords(answer)), enabled = !row.sending) { actions.ask(row.key, answer) },
+            weight,
+            fill = true,
+            busy = row.sending && weight == KitWeight.Primary,
+        )
     }
     if (answers.size == 1) {
         button(answers.single(), KitWeight.Secondary)

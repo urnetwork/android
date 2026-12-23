@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">A máquina foi redimensionada.</string>
     <string name="cloud_notice_signed_in">Este dispositivo já pode gerenciá-la.</string>
     <string name="cloud_price_about">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s. O tráfego é cobrado à parte.</string>
-    <string name="cloud_price_billed_to">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s de %4$s. O tráfego é cobrado à parte.</string>
+    <string name="cloud_price_billed_to">Cerca de %1$s por mês pelos preços de tabela de %2$s, cobrados por %2$s de %3$s. O tráfego é cobrado à parte.</string>
     <string name="cloud_price_needs_region">Escolha uma região para ver o preço.</string>
     <string name="cloud_price_reading">Lendo o preço…</string>
     <string name="cloud_price_unread">Não foi possível ler o preço.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Seu plano</string>
     <string name="compute_plan_yours_already">Você já tem este plano.</string>
     <string name="compute_plans_failed">Não foi possível ler os planos.</string>
+    <string name="compute_plans_include">Cada um inclui Pro e o seu enclave de e-mail durante todo o mês.</string>
     <string name="compute_plans_title">Planos de computação</string>
     <string name="compute_promo">Crédito promocional (não serve para pesquisa na web)</string>
     <string name="compute_redeem_balance_cap">O saldo atingiu o limite, então não é possível adicionar mais crédito.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Seu plano do %1$s</string>
     <string name="models_section_tee">TEE · no hardware do provedor</string>
     <string name="models_serving_unmeasured">Código de serviço medido: não</string>
+    <string name="models_team_rule">A regra da sua equipe</string>
     <string name="models_team_tee_floor">Sua equipe permite modelos em um TEE ou no seu dispositivo</string>
     <string name="models_team_unsupported_harness">Sua equipe não permite %1$s</string>
     <string name="models_tee_only">Somente TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Os modelos marcados ocupam %1$d nome (um por nível de esforço), mas a lista comporta no máximo %2$d. Marque menos ou permita todos os modelos.</item>
         <item quantity="other">Os modelos marcados ocupam %1$d nomes (um por nível de esforço), mas a lista comporta no máximo %2$d. Marque menos ou permita todos os modelos.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">A partir de %1$s de entrada / %2$s de saída por milhão de tokens em %3$d vendedor verificado</item>
+        <item quantity="other">A partir de %1$s de entrada / %2$s de saída por milhão de tokens em %3$d vendedores verificados</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Cerca de %1$d token por segundo em %2$s</item>

@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">マシンのサイズを変更しました。</string>
     <string name="cloud_notice_signed_in">このデバイスで管理できるようになりました。</string>
     <string name="cloud_price_about">%2$sの定価で月額 約%1$s。請求元は%2$sです。通信量は別途かかります。</string>
-    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%4$sに請求します。通信量は別途かかります。</string>
+    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%3$sに請求します。通信量は別途かかります。</string>
     <string name="cloud_price_needs_region">料金を見るにはリージョンを選択してください。</string>
     <string name="cloud_price_reading">料金を読み取り中…</string>
     <string name="cloud_price_unread">料金を読み取れませんでした。</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">現在のプラン</string>
     <string name="compute_plan_yours_already">このプランはすでに利用中です。</string>
     <string name="compute_plans_failed">プランを読み込めませんでした。</string>
+    <string name="compute_plans_include">どのプランにも Pro とメール用エンクレーブ (1 か月間) が含まれます。</string>
     <string name="compute_plans_title">コンピューティングプラン</string>
     <string name="compute_promo">プロモーションクレジット（ウェブ検索には使えません）</string>
     <string name="compute_redeem_balance_cap">残高が上限に達しているため、これ以上追加できません。</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">あなたの %1$s プラン</string>
     <string name="models_section_tee">TEE · プロバイダーのハードウェア上</string>
     <string name="models_serving_unmeasured">提供コードの測定：なし</string>
+    <string name="models_team_rule">チームのルール</string>
     <string name="models_team_tee_floor">チームでは TEE またはお使いのデバイスで動作するモデルを許可しています</string>
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>
     <string name="models_tee_only">TEE のみ</string>
@@ -4539,6 +4541,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">チェックしたモデルは %1$d 個の名前（推論レベルごとに 1 つ）を使いますが、リストに入るのは最大 %2$d 個です。チェックを減らすか、すべてのモデルを許可してください。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">認証済みの販売者 %3$d 社で、100 万トークンあたり入力 %1$s / 出力 %2$s から</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">%2$s で毎秒約 %1$d トークン</item>

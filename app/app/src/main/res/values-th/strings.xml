@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">ปรับขนาดเครื่องแล้ว</string>
     <string name="cloud_notice_signed_in">อุปกรณ์นี้จัดการเครื่องได้แล้ว</string>
     <string name="cloud_price_about">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s เรียกเก็บโดย %2$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
-    <string name="cloud_price_billed_to">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s โดย %2$s เรียกเก็บจาก %4$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
+    <string name="cloud_price_billed_to">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s โดย %2$s เรียกเก็บจาก %3$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
     <string name="cloud_price_needs_region">เลือกภูมิภาคเพื่อดูราคา</string>
     <string name="cloud_price_reading">กำลังอ่านราคา…</string>
     <string name="cloud_price_unread">อ่านราคาไม่ได้</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">แพ็กเกจของคุณ</string>
     <string name="compute_plan_yours_already">คุณมีแพ็กเกจนี้อยู่แล้ว</string>
     <string name="compute_plans_failed">อ่านแพ็กเกจไม่ได้</string>
+    <string name="compute_plans_include">ทุกแพ็กเกจรวม Pro และเอนเคลฟอีเมลตลอดเดือน</string>
     <string name="compute_plans_title">แพ็กเกจประมวลผล</string>
     <string name="compute_promo">เครดิตโปรโมชัน (ใช้ค้นหาเว็บไม่ได้)</string>
     <string name="compute_redeem_balance_cap">ยอดคงเหลือถึงขีดจำกัดแล้ว จึงเพิ่มเครดิตไม่ได้อีก</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">แพ็กเกจ %1$s ของคุณ</string>
     <string name="models_section_tee">TEE · บนฮาร์ดแวร์ของผู้ให้บริการ</string>
     <string name="models_serving_unmeasured">วัดโค้ดที่ให้บริการแล้ว: ไม่</string>
+    <string name="models_team_rule">กฎของทีมคุณ</string>
     <string name="models_team_tee_floor">ทีมของคุณอนุญาตโมเดลใน TEE หรือบนอุปกรณ์ของคุณ</string>
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>
     <string name="models_tee_only">เฉพาะ TEE</string>
@@ -4539,6 +4541,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">โมเดลที่เลือกใช้ชื่อ %1$d ชื่อ (หนึ่งชื่อต่อระดับความพยายาม) แต่รายการรับได้สูงสุด %2$d ชื่อ เลือกให้น้อยลง หรืออนุญาตทุกโมเดล</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">เริ่มต้นที่ขาเข้า %1$s / ขาออก %2$s ต่อล้านโทเค็น จากผู้ขายที่ตรวจสอบแล้ว %3$d ราย</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">ประมาณ %1$d โทเค็นต่อวินาทีบน %2$s</item>

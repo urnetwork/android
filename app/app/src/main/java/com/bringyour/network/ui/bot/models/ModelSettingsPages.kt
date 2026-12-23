@@ -35,7 +35,7 @@ import com.bringyour.sdk.Sdk
 internal fun ModelPlaces(ui: ModelSettingsUi, residency: ModelResidencyUi, actions: ModelSettingsActions, onDone: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val team = ui.teamResidency
-    val teamTitle = stringResource(R.string.account_team)
+    val teamTitle = stringResource(R.string.models_team_rule)
     val means = stringResource(R.string.models_residency_line)
     val noHolder = stringResource(R.string.models_residency_off_holder, ui.unnamedHolders.joinToString(", "))
     val noTee = stringResource(R.string.models_residency_off_tee, ui.noTeeProviders.joinToString(", "))

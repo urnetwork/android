@@ -48,6 +48,8 @@ internal data class ProviderUi(
     val canKeep: Boolean = false,
     val canStop: Boolean = false,
     val canResume: Boolean = false,
+    // the answer to it is on its way
+    val sending: Boolean = false,
     // the person decides, and this device can't tell what a stop would do
     val stopUnknown: Boolean = false,
     val answeredBy: String = "",
@@ -78,7 +80,7 @@ internal data class OverrunUi(
 internal data class ProviderReviewUi(
     val revision: String,
     val name: String,
-    // a Sdk.SidecarModelProviderKeep, Stop or Resume
+    // a Sdk.SidecarModelProviderStop or Resume
     val answer: String,
     // it is not as it was when the review opened
     val changed: Boolean = false,
@@ -130,7 +132,7 @@ internal fun providersUi(snapshot: SidecarModelProvidersSnapshot, previous: Prov
 
 private fun providerUi(row: SidecarModelProviderRow) = ProviderUi(
     key = row.key, name = row.name, state = row.state, question = row.question, canKeep = row.canKeep, canStop = row.canStop,
-    canResume = row.canResume, stopUnknown = row.stopUnknown, answeredBy = row.answeredBy, answerMillis = row.answerMillis,
+    canResume = row.canResume, sending = row.sending, stopUnknown = row.stopUnknown, answeredBy = row.answeredBy, answerMillis = row.answerMillis,
     overrunCount = row.overrunCount, overrunNanoUsd = row.overrunNanoUsd, sinceAnswerCount = row.sinceAnswerCount,
     latest = row.latest?.let(::overrunUi),
 )

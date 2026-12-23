@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">اندازه ماشین تغییر کرد.</string>
     <string name="cloud_notice_signed_in">این دستگاه اکنون می‌تواند آن را مدیریت کند.</string>
     <string name="cloud_price_about">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s. ترافیک جداگانه حساب می‌شود.</string>
-    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %4$s. ترافیک جداگانه حساب می‌شود.</string>
+    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %3$s. ترافیک جداگانه حساب می‌شود.</string>
     <string name="cloud_price_needs_region">برای دیدن قیمت یک منطقه انتخاب کنید.</string>
     <string name="cloud_price_reading">در حال خواندن قیمت…</string>
     <string name="cloud_price_unread">قیمت خوانده نشد.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">طرح شما</string>
     <string name="compute_plan_yours_already">شما همین حالا این طرح را دارید.</string>
     <string name="compute_plans_failed">طرح‌ها خوانده نشد.</string>
+    <string name="compute_plans_include">هر کدام شامل Pro و محیط ایزولهٔ ایمیل برای کل ماه است.</string>
     <string name="compute_plans_title">طرح‌های پردازش</string>
     <string name="compute_promo">اعتبار تبلیغاتی (نه برای جست‌وجوی وب)</string>
     <string name="compute_redeem_balance_cap">موجودی به سقف خود رسیده و اعتبار بیشتری نمی‌توان افزود.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">طرح %1$s شما</string>
     <string name="models_section_tee">TEE · روی سخت‌افزار ارائه‌دهنده</string>
     <string name="models_serving_unmeasured">اندازه‌گیری کد اجرا: خیر</string>
+    <string name="models_team_rule">قانون تیم شما</string>
     <string name="models_team_tee_floor">تیم شما مدل‌ها را در محیط اجرای مورد اعتماد (TEE) یا در دستگاه شما مجاز می‌داند</string>
     <string name="models_team_unsupported_harness">تیم شما اجازهٔ استفاده از %1$s را نمی‌دهد</string>
     <string name="models_tee_only">فقط TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
         <item quantity="other">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">از %1$s ورودی / %2$s خروجی برای هر میلیون توکن نزد %3$d فروشنده تأییدشده</item>
+        <item quantity="other">از %1$s ورودی / %2$s خروجی برای هر میلیون توکن نزد %3$d فروشنده تأییدشده</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">حدود %1$d توکن در ثانیه روی %2$s</item>

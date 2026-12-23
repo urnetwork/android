@@ -79,7 +79,7 @@ internal fun ProviderCards(ui: ProvidersUi, needsYouOnly: Boolean, open: (String
 
 /**
  * A provider that waits for an answer: what happened, and the two answers.
- * Each opens its own question first, which for a stop names what it changes.
+ * Keep using is taken at once. A stop first names what it changes.
  */
 @Composable
 internal fun ProviderQuestion(row: ProviderUi, ask: (String, String) -> Unit, more: KitAction? = null) {
@@ -101,8 +101,8 @@ internal fun ProviderQuestion(row: ProviderUi, ask: (String, String) -> Unit, mo
             if (row.stopUnknown) stringResource(R.string.overrun_stop_unknown) else null,
         ),
         actions = listOfNotNull(
-            if (row.canKeep) KitAction(stringResource(R.string.overrun_keep)) { ask(row.key, Sdk.SidecarModelProviderKeep) } else null,
-            if (row.canStop) KitAction(stringResource(R.string.overrun_stop)) { ask(row.key, Sdk.SidecarModelProviderStop) } else null,
+            if (row.canKeep) KitAction(stringResource(R.string.overrun_keep), enabled = !row.sending) { ask(row.key, Sdk.SidecarModelProviderKeep) } else null,
+            if (row.canStop) KitAction(stringResource(R.string.overrun_stop), enabled = !row.sending) { ask(row.key, Sdk.SidecarModelProviderStop) } else null,
             more,
         ),
     )

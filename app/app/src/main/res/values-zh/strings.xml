@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">已调整机器大小。</string>
     <string name="cloud_notice_signed_in">此设备现在可以管理它。</string>
     <string name="cloud_price_about">按 %2$s 标价每月约 %1$s，由 %2$s 收费。流量另计。</string>
-    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %4$s 收费。流量另计。</string>
+    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %3$s 收费。流量另计。</string>
     <string name="cloud_price_needs_region">选择区域以查看价格。</string>
     <string name="cloud_price_reading">正在读取价格…</string>
     <string name="cloud_price_unread">无法读取价格。</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">你的套餐</string>
     <string name="compute_plan_yours_already">你已拥有此套餐。</string>
     <string name="compute_plans_failed">无法读取套餐。</string>
+    <string name="compute_plans_include">每种套餐都包含 Pro 和整月邮件安全区。</string>
     <string name="compute_plans_title">计算套餐</string>
     <string name="compute_promo">促销额度（不可用于网页搜索）</string>
     <string name="compute_redeem_balance_cap">余额已达上限，无法再充值。</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">你的 %1$s 方案</string>
     <string name="models_section_tee">TEE · 在提供方的硬件上</string>
     <string name="models_serving_unmeasured">服务代码已测量：否</string>
+    <string name="models_team_rule">团队的规则</string>
     <string name="models_team_tee_floor">团队允许使用在 TEE 或你的设备上运行的模型</string>
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>
     <string name="models_tee_only">仅限 TEE</string>
@@ -4539,6 +4541,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">已勾选的模型占用 %1$d 个名称（每个推理强度一个），但列表最多容纳 %2$d 个。请少勾选一些，或允许所有模型。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">%3$d 家已验证的卖家，每百万 token 输入 %1$s / 输出 %2$s 起</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">在 %2$s 上每秒约 %1$d 个 token</item>

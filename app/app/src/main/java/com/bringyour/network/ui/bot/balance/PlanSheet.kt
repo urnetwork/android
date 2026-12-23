@@ -231,29 +231,24 @@ private fun planButtonWords(ui: PlansUi): String {
     return kitFacts(words, if (monthly) stringResource(R.string.compute_per_month, price) else price).orEmpty()
 }
 
-/** T63: the six plans in order, the three that renew credits each month to choose from. */
+/** T63: the plans that renew credits each month to choose from, and what each of them includes, said once. */
 @Composable
 private fun PlanChoice(ui: PlansUi, actions: PlanSheetActions) {
     val locale = planLocale()
     KitNote(stringResource(R.string.compute_tier_why))
+    KitNote(stringResource(R.string.compute_plans_include))
     KitGroup {
-        ui.plans.forEach { row ->
+        ui.choices.forEach { row ->
             val price = row.storePrice.ifEmpty { kitMoney(row.monthNanoUsd, KitMoney.Exact, locale) }
-            val chosen: (() -> Unit)? = if (row.compute && !row.current) ({ actions.choose(row.plan) }) else null
             KitRow(
                 title = row.name,
                 supporting = kitFacts(
-                    if (row.monthNanoUsd == 0L) null else stringResource(R.string.compute_per_month, price),
-                    if (row.compute) stringResource(R.string.compute_tier_monthly, row.credits.toString()) else null,
-                    if (row.compute) stringResource(R.string.compute_tier_includes) else null,
+                    stringResource(R.string.compute_per_month, price),
+                    stringResource(R.string.compute_tier_monthly, row.credits.toString()),
                 ),
-                end = when {
-                    row.current -> KitEnd.Value(stringResource(R.string.compute_plan_yours))
-                    row.compute -> KitEnd.Choice(row.chosen)
-                    else -> KitEnd.None
-                },
+                end = if (row.current) KitEnd.Value(stringResource(R.string.compute_plan_yours)) else KitEnd.Choice(row.chosen),
                 selected = row.chosen,
-                onClick = chosen,
+                onClick = if (row.current) null else ({ actions.choose(row.plan) }),
             )
         }
     }
@@ -323,12 +318,18 @@ private fun PlanComparison(ui: PlansUi) {
     val locale = planLocale()
     KitGroup {
         val more = stringResource(if (open) R.string.bot_run_show_less else R.string.bot_run_show_more)
-        KitRow(stringResource(R.string.compute_tier_compare), end = KitEnd.Act(KitAction(more) { open = !open }))
+        // the network's own plan, where it is none of those above
+        val own = ui.current?.takeIf { !it.compute }
+        KitRow(
+            stringResource(R.string.compute_tier_compare),
+            supporting = own?.let { kitFacts(it.name, stringResource(R.string.compute_plan_yours)) },
+            end = KitEnd.Act(KitAction(more) { open = !open }),
+        )
         if (open) {
             KitFacts(
                 listOfNotNull(
                     KitFact(stringResource(R.string.compute_tier_community_pro), stringResource(R.string.compute_tier_local)),
-                    KitFact(ui.plans.filter { it.compute }.joinToString(" · ") { it.name }, stringResource(R.string.compute_tier_includes)),
+                    KitFact(ui.choices.joinToString(" · ") { it.name }, stringResource(R.string.compute_tier_includes)),
                     ui.plan("team")?.let { KitFact(it.name, stringResource(R.string.compute_tier_team)) },
                     price(R.string.compute_service_enclaves, ui.enclaveMonthNanoUsd) {
                         stringResource(R.string.compute_per_month, kitMoney(it, KitMoney.Exact, locale))

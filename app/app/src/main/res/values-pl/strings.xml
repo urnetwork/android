@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Zmieniono rozmiar maszyny.</string>
     <string name="cloud_notice_signed_in">To urządzenie może teraz nią zarządzać.</string>
     <string name="cloud_price_about">Około %1$s miesięcznie według cennika %2$s, rozlicza %2$s. Ruch jest liczony osobno.</string>
-    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %4$s. Ruch jest liczony osobno.</string>
+    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %3$s. Ruch jest liczony osobno.</string>
     <string name="cloud_price_needs_region">Wybierz region, aby zobaczyć cenę.</string>
     <string name="cloud_price_reading">Odczytywanie ceny…</string>
     <string name="cloud_price_unread">Nie udało się odczytać ceny.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Twój plan</string>
     <string name="compute_plan_yours_already">Masz już ten plan.</string>
     <string name="compute_plans_failed">Nie udało się odczytać planów.</string>
+    <string name="compute_plans_include">Każdy obejmuje Pro i enklawę pocztową przez cały miesiąc.</string>
     <string name="compute_plans_title">Plany obliczeniowe</string>
     <string name="compute_promo">Środki promocyjne (nie na wyszukiwanie w sieci)</string>
     <string name="compute_redeem_balance_cap">Saldo osiągnęło limit, więc nie można dodać więcej środków.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Twój plan %1$s</string>
     <string name="models_section_tee">TEE · na sprzęcie dostawcy</string>
     <string name="models_serving_unmeasured">Kod serwujący zmierzony: nie</string>
+    <string name="models_team_rule">Reguła Twojego zespołu</string>
     <string name="models_team_tee_floor">Twój zespół zezwala na modele w TEE lub na Twoim urządzeniu</string>
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>
     <string name="models_tee_only">Tylko TEE</string>
@@ -4677,6 +4679,12 @@
         <item quantity="few">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
         <item quantity="many">Zaznaczone modele zajmują %1$d nazw (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
         <item quantity="other">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanego sprzedawcy</item>
+        <item quantity="few">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanych sprzedawców</item>
+        <item quantity="many">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanych sprzedawców</item>
+        <item quantity="other">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanego sprzedawcy</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Około %1$d token na sekundę na %2$s</item>

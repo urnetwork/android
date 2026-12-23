@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Το μέγεθος του μηχανήματος άλλαξε.</string>
     <string name="cloud_notice_signed_in">Αυτή η συσκευή μπορεί πλέον να το διαχειρίζεται.</string>
     <string name="cloud_price_about">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
-    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %4$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
+    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %3$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
     <string name="cloud_price_needs_region">Επίλεξε περιοχή για να δεις την τιμή.</string>
     <string name="cloud_price_reading">Ανάγνωση της τιμής…</string>
     <string name="cloud_price_unread">Δεν ήταν δυνατή η ανάγνωση της τιμής.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Το πρόγραμμά σας</string>
     <string name="compute_plan_yours_already">Έχετε ήδη αυτό το πρόγραμμα.</string>
     <string name="compute_plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων.</string>
+    <string name="compute_plans_include">Κάθε πρόγραμμα περιλαμβάνει Pro και τον θύλακα αλληλογραφίας για όλο τον μήνα.</string>
     <string name="compute_plans_title">Προγράμματα υπολογισμού</string>
     <string name="compute_promo">Προωθητική πίστωση (όχι για αναζήτηση στο web)</string>
     <string name="compute_redeem_balance_cap">Το υπόλοιπο έφτασε στο όριό του, οπότε δεν μπορεί να προστεθεί άλλη πίστωση.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Το πρόγραμμά σας %1$s</string>
     <string name="models_section_tee">TEE · στο υλικό του παρόχου</string>
     <string name="models_serving_unmeasured">Μέτρηση κώδικα εξυπηρέτησης: όχι</string>
+    <string name="models_team_rule">Ο κανόνας της ομάδας σου</string>
     <string name="models_team_tee_floor">Η ομάδα σου επιτρέπει μοντέλα σε TEE ή στη συσκευή σου</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d όνομα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
         <item quantity="other">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d ονόματα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένο πωλητή</item>
+        <item quantity="other">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένους πωλητές</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Περίπου %1$d token το δευτερόλεπτο σε %2$s</item>

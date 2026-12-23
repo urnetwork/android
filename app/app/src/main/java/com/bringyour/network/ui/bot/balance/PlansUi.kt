@@ -6,6 +6,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarComputeLaunch
 import com.bringyour.sdk.SidecarComputeOtherPlan
+import com.bringyour.sdk.SidecarComputePlanRowList
 import com.bringyour.sdk.SidecarComputePlansSnapshot
 import com.bringyour.sdk.SidecarReadState
 import com.bringyour.sdk.StringList
@@ -34,6 +35,8 @@ internal data class PlansUi(
     // of the page where one is ended, a Sdk.SidecarComputeAction* value
     val manageState: String = "",
     val plans: List<PlanRow> = emptyList(),
+    // those to choose from: they renew compute credits
+    val choices: List<PlanRow> = emptyList(),
     val chosenPlan: String = "",
     val changeNanoUsd: Long = 0,
     val enclaveMonthNanoUsd: Long = 0,
@@ -254,13 +257,8 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     takesOver = snapshot.takesOver?.let(::otherPlan),
     otherPlan = snapshot.otherPlan?.let(::otherPlan),
     manageState = snapshot.manageState,
-    plans = List(snapshot.plans.len().toInt()) { i ->
-        val row = snapshot.plans.get(i.toLong())
-        PlanRow(
-            plan = row.plan, name = row.name, compute = row.compute, monthNanoUsd = row.monthNanoUsd, credits = row.computeCredits,
-            current = row.current, chosen = row.chosen, reason = row.reason, storePrice = row.storePrice,
-        )
-    },
+    plans = planRows(snapshot.plans),
+    choices = planRows(snapshot.choices),
     chosenPlan = snapshot.chosenPlan,
     changeNanoUsd = snapshot.changeNanoUsd,
     enclaveMonthNanoUsd = snapshot.enclaveMonthNanoUsd,
@@ -341,6 +339,14 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
         EnclaveDisclosure(it.id, it.version, it.label, it.asks, it.summary, strings(it.exposedLines), strings(it.privateLines), it.shown)
     },
 )
+
+private fun planRows(rows: SidecarComputePlanRowList): List<PlanRow> = List(rows.len().toInt()) { i ->
+    val row = rows.get(i.toLong())
+    PlanRow(
+        plan = row.plan, name = row.name, compute = row.compute, monthNanoUsd = row.monthNanoUsd, credits = row.computeCredits,
+        current = row.current, chosen = row.chosen, reason = row.reason, storePrice = row.storePrice,
+    )
+}
 
 private fun otherPlan(plan: SidecarComputeOtherPlan) = OtherPlan(plan.name, plan.market, plan.renewal, plan.endMillis)
 

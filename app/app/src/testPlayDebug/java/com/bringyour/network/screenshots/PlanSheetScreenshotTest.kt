@@ -51,7 +51,8 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     )
     private val ready = PlanButton(Sdk.SidecarComputeActPlan, Sdk.SidecarComputeButtonReady, offerId = "offer", nanoUsd = 14_990_000_000)
     private val choosing = PlansUi(
-        read = content, sheet = Sdk.SidecarComputeSheetPlans, action = "enclave", currentPlan = "community", mayBuy = true, plans = plans,
+        read = content, sheet = Sdk.SidecarComputeSheetPlans, action = "enclave", currentPlan = "community", mayBuy = true,
+        plans = plans, choices = plans.filter { it.compute },
         chosenPlan = "mini", enclaveMonthNanoUsd = 4_380_000_000, storageGbMonthNanoUsd = 20_000_000, searchNanoUsd = 5_000_000, button = ready,
         credits = PlanCredits(25, 5, 500, 5, method = "card", methods = listOf("card")),
     )

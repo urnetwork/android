@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Velikost stroje byla změněna.</string>
     <string name="cloud_notice_signed_in">Toto zařízení ho teď může spravovat.</string>
     <string name="cloud_price_about">Asi %1$s měsíčně podle ceníku %2$s, účtuje %2$s. Provoz se platí navíc.</string>
-    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %4$s. Provoz se platí navíc.</string>
+    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %3$s. Provoz se platí navíc.</string>
     <string name="cloud_price_needs_region">Vyberte region a uvidíte cenu.</string>
     <string name="cloud_price_reading">Načítá se cena…</string>
     <string name="cloud_price_unread">Cenu se nepodařilo načíst.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Váš plán</string>
     <string name="compute_plan_yours_already">Tento plán už máte.</string>
     <string name="compute_plans_failed">Plány se nepodařilo načíst.</string>
+    <string name="compute_plans_include">Každý zahrnuje Pro a poštovní enklávu na celý měsíc.</string>
     <string name="compute_plans_title">Výpočetní plány</string>
     <string name="compute_promo">Propagační kredit (ne pro vyhledávání na webu)</string>
     <string name="compute_redeem_balance_cap">Zůstatek dosáhl limitu, další kredit nelze přidat.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Váš tarif %1$s</string>
     <string name="models_section_tee">TEE · na hardwaru poskytovatele</string>
     <string name="models_serving_unmeasured">Měření obslužného kódu: ne</string>
+    <string name="models_team_rule">Pravidlo vašeho týmu</string>
     <string name="models_team_tee_floor">Váš tým povoluje modely v TEE nebo na vašem zařízení</string>
     <string name="models_team_unsupported_harness">Váš tým nepovoluje %1$s</string>
     <string name="models_tee_only">Jen TEE</string>
@@ -4677,6 +4679,12 @@
         <item quantity="few">Vybrané modely zabírají %1$d názvy (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
         <item quantity="many">Vybrané modely zabírají %1$d názvu (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
         <item quantity="other">Vybrané modely zabírají %1$d názvů (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřeného prodejce</item>
+        <item quantity="few">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřených prodejců</item>
+        <item quantity="many">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřeného prodejce</item>
+        <item quantity="other">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřených prodejců</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Asi %1$d token za sekundu na %2$s</item>

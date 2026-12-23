@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">Het formaat van de machine is gewijzigd.</string>
     <string name="cloud_notice_signed_in">Dit apparaat kan de machine nu beheren.</string>
     <string name="cloud_price_about">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, gefactureerd door %2$s. Verkeer komt daar nog bij.</string>
-    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %4$s. Verkeer komt daar nog bij.</string>
+    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %3$s. Verkeer komt daar nog bij.</string>
     <string name="cloud_price_needs_region">Kies een regio om de prijs te zien.</string>
     <string name="cloud_price_reading">Prijs wordt gelezen…</string>
     <string name="cloud_price_unread">De prijs kon niet worden gelezen.</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">Je abonnement</string>
     <string name="compute_plan_yours_already">Je hebt dit abonnement al.</string>
     <string name="compute_plans_failed">De abonnementen konden niet worden gelezen.</string>
+    <string name="compute_plans_include">Elk abonnement bevat Pro en je mailenclave voor de hele maand.</string>
     <string name="compute_plans_title">Rekenabonnementen</string>
     <string name="compute_promo">Promotietegoed (niet voor zoeken op het web)</string>
     <string name="compute_redeem_balance_cap">Het saldo zit aan zijn limiet, er kan geen tegoed meer bij.</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">Je %1$s-abonnement</string>
     <string name="models_section_tee">TEE · op de hardware van de aanbieder</string>
     <string name="models_serving_unmeasured">Serveercode gemeten: nee</string>
+    <string name="models_team_rule">De regel van je team</string>
     <string name="models_team_tee_floor">Je team staat modellen in een TEE of op je apparaat toe</string>
     <string name="models_team_unsupported_harness">Je team staat %1$s niet toe</string>
     <string name="models_tee_only">Alleen TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">De aangevinkte modellen nemen %1$d naam in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
         <item quantity="other">De aangevinkte modellen nemen %1$d namen in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Vanaf %1$s in / %2$s uit per miljoen tokens bij %3$d geverifieerde verkoper</item>
+        <item quantity="other">Vanaf %1$s in / %2$s uit per miljoen tokens bij %3$d geverifieerde verkopers</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Ongeveer %1$d token per seconde op %2$s</item>

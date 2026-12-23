@@ -1374,7 +1374,7 @@
     <string name="cloud_notice_resized">मशीन का आकार बदल दिया गया।</string>
     <string name="cloud_notice_signed_in">यह डिवाइस अब इसे प्रबंधित कर सकता है।</string>
     <string name="cloud_price_about">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, बिल %2$s करता है। ट्रैफ़िक अलग से।</string>
-    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %4$s को। ट्रैफ़िक अलग से।</string>
+    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %3$s को। ट्रैफ़िक अलग से।</string>
     <string name="cloud_price_needs_region">कीमत देखने के लिए क्षेत्र चुनें।</string>
     <string name="cloud_price_reading">कीमत पढ़ी जा रही है…</string>
     <string name="cloud_price_unread">कीमत पढ़ी नहीं जा सकी।</string>
@@ -1540,6 +1540,7 @@
     <string name="compute_plan_yours">आपका प्लान</string>
     <string name="compute_plan_yours_already">यह प्लान आपके पास पहले से है।</string>
     <string name="compute_plans_failed">प्लान पढ़े नहीं जा सके।</string>
+    <string name="compute_plans_include">हर प्लान में पूरे महीने के लिए Pro और आपका मेल एन्क्लेव शामिल है।</string>
     <string name="compute_plans_title">कंप्यूट प्लान</string>
     <string name="compute_promo">प्रचार क्रेडिट (वेब खोज के लिए नहीं)</string>
     <string name="compute_redeem_balance_cap">बैलेंस अपनी सीमा पर है, इसलिए और क्रेडिट नहीं जोड़ा जा सकता।</string>
@@ -2584,6 +2585,7 @@
     <string name="models_section_plan">आपका %1$s प्लान</string>
     <string name="models_section_tee">TEE · प्रदाता के हार्डवेयर पर</string>
     <string name="models_serving_unmeasured">सर्विंग कोड मापा गया: नहीं</string>
+    <string name="models_team_rule">आपकी टीम का नियम</string>
     <string name="models_team_tee_floor">आपकी टीम TEE या आपके डिवाइस पर चलने वाले मॉडल की अनुमति देती है</string>
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>
     <string name="models_tee_only">केवल TEE</string>
@@ -4585,6 +4587,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
         <item quantity="other">चुने गए मॉडल %1$d नाम लेते हैं (हर प्रयास स्तर के लिए एक), पर सूची में अधिकतम %2$d आ सकते हैं। कम चुनें, या सभी मॉडल की अनुमति दें।</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">%3$d सत्यापित विक्रेता के पास प्रति दस लाख टोकन %1$s इनपुट / %2$s आउटपुट से</item>
+        <item quantity="other">%3$d सत्यापित विक्रेताओं के पास प्रति दस लाख टोकन %1$s इनपुट / %2$s आउटपुट से</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s पर लगभग %1$d टोकन प्रति सेकंड</item>
