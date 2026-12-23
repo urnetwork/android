@@ -104,17 +104,19 @@ class PaymentMethodFlavorsTest {
         assertEquals(emptyList<String>(), found)
     }
 
-    // what each side's PaymentMethodHooks.kt defines at the top level, private ones aside
-    private fun definedHooks(sourceSet: String): Set<String> =
-        Regex("""(?m)^fun\s+(\w+)\s*\(""")
-            .findAll(code(src("$sourceSet/java/com/bringyour/network/ui/upgrade/PaymentMethodHooks.kt")))
-            .map { it.groupValues[1] }
-            .toSet()
+    // what these files of a side define at the top level, private and internal ones aside
+    private fun definedHooks(sourceSet: String, vararg files: String): Set<String> =
+        files.flatMap { file ->
+            Regex("""(?m)^fun\s+(\w+)\s*\(""")
+                .findAll(code(src("$sourceSet/java/com/bringyour/network/ui/upgrade/$file")))
+                .map { it.groupValues[1] }
+        }.toSet()
 
     @Test
     fun bothSidesDefineTheSameHooks() {
         // Play's are empty (whatPlayCompilesNamesNoCryptoCodeOrCopy reads them too)
-        assertEquals(hooks, definedHooks("google"))
-        assertEquals(hooks, definedHooks("cryptoPay"))
+        assertEquals(hooks, definedHooks("google", "PaymentMethodHooks.kt"))
+        // the card change to yearly is a screen of its own there
+        assertEquals(hooks, definedHooks("cryptoPay", "PaymentMethodHooks.kt", "ChangeToYearlyScreen.kt"))
     }
 }
