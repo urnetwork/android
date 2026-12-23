@@ -164,7 +164,7 @@ private fun StorageContent(
                 }
                 is StorageView.Ready -> {
                     item { StorageWhereCard(view.state) }
-                    item { com.bringyour.network.ui.bot.balance.ComputePlanSummary(storageOnly = true) }
+                    item { com.bringyour.network.ui.bot.balance.StorageKept() }
                     storageDevicePart(view.state.status)?.let { part -> item { StorageDevicePartCard(part) } }
                     if (view.state.offersPairing()) {
                         item {

@@ -1,39 +1,23 @@
 package com.bringyour.network.screenshots
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.bot.balance.ComputeAccount
-import com.bringyour.network.ui.bot.balance.ComputeAccountState
-import com.bringyour.network.ui.bot.balance.ComputeActions
-import com.bringyour.network.ui.bot.balance.ComputeAmountField
-import com.bringyour.network.ui.bot.balance.ComputeFigures
-import com.bringyour.network.ui.bot.balance.ComputeFrame
-import com.bringyour.network.ui.bot.balance.ComputeMarket
-import com.bringyour.network.ui.bot.balance.ComputeMonthly
-import com.bringyour.network.ui.bot.balance.ComputePack
-import com.bringyour.network.ui.bot.balance.ComputePart
-import com.bringyour.network.ui.bot.balance.ComputeRowName
-import com.bringyour.network.ui.bot.balance.ComputeScreenSettings
-import com.bringyour.network.ui.bot.balance.ComputeService
-import com.bringyour.network.ui.bot.balance.ComputeSheet
-import com.bringyour.network.ui.bot.balance.ComputeSheetBody
-import com.bringyour.network.ui.bot.balance.ComputeSpend
-import com.bringyour.network.ui.bot.balance.ComputeSpendLine
-import com.bringyour.network.ui.bot.balance.ComputeSpendRow
-import com.bringyour.network.ui.bot.balance.ComputeTerms
-import com.bringyour.network.ui.bot.balance.ComputeThreshold
-import com.bringyour.network.ui.bot.balance.ComputeUi
-import com.bringyour.network.ui.bot.balance.ComputeWindow
-import com.bringyour.network.ui.bot.balance.computeThresholdCheck
-import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.bot.balance.BalanceActions
+import com.bringyour.network.ui.bot.balance.BalanceFrame
+import com.bringyour.network.ui.bot.balance.BalanceUi
+import com.bringyour.network.ui.bot.balance.OtherRenewals
+import com.bringyour.network.ui.bot.balance.PaygoUi
+import com.bringyour.network.ui.bot.balance.PlanRow
+import com.bringyour.network.ui.bot.balance.PlansUi
+import com.bringyour.network.ui.bot.balance.ProRenewal
+import com.bringyour.network.ui.bot.balance.ReserveUi
+import com.bringyour.network.ui.bot.balance.SearchTermsUi
+import com.bringyour.network.ui.bot.balance.ServiceUi
+import com.bringyour.network.ui.bot.balance.SpendDayUi
+import com.bringyour.network.ui.bot.balance.SpendRowUi
+import com.bringyour.network.ui.bot.balance.SpendUi
+import com.bringyour.network.ui.kit.kitShown
+import com.bringyour.sdk.Sdk
 import java.time.LocalDate
-import java.util.Locale
 import java.util.TimeZone
 import org.junit.After
 import org.junit.Before
@@ -41,14 +25,9 @@ import org.junit.Test
 import org.robolectric.annotation.Config
 
 /**
- * The Bot tab's compute balance (T7) at each window size, over a sample as
- * the design draws it: the balance with what is held and the promotional
- * credit apart, Redeem, and the 30 days of spend by
- * service with its chart, by agent and by model, and the web search clause
- * for an Owner to accept. The content is drawn from a fixed state in UTC, not
- * the sdk: the view model's Compute() is the ScreenModel tests' to cover. At
- * the compact width alone, a low balance with enclaves at risk and a store's
- * monthly plan, and auto-renew's amounts with one outside its range.
+ * The compute balance (DESIGN-UI T7) from fixed values in UTC, at every
+ * width, and at the compact one a low balance, a read that failed with the
+ * way to pay still there, and the first moments of a read.
  */
 class ComputeScreenshotTest : ScreenshotTest() {
 
@@ -70,26 +49,39 @@ class ComputeScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun lowWithEnclavesAtRiskAndAStoresPlan() = capture("compute-low-compact", low)
+    fun lowWithEnclavesAtRiskAndAStoresPlan() = capture(
+        "compute-low-compact",
+        sample.copy(
+            state = "low", balanceNanoUsd = 90 * CENT, availableNanoUsd = 40 * CENT, atRiskEnclaveCount = 2, planMarket = "google_play",
+            storageFunded = false, payAct = Sdk.SidecarComputePayCredits,
+        ),
+    )
+
+    /** Paid for: only now is it said that UR Pro still renews in another store. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun proStillRenewsElsewhere() = capture(
+        "compute-pro-renews",
+        plans = PlansUi(
+            currentPlan = "mini", plans = listOf(PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 1_499 * CENT, credits = 5, current = true)),
+            proRenewals = listOf(ProRenewal("app_store", 1_799_928_000_000)),
+        ),
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun autoRenewsAmounts() {
-        compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                // the sheet's content as it shows over the screen
-                Column(
-                    modifier = Modifier.fillMaxSize().background(SheetBackground).padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    ComputeSheetBody(amounts, (sample.account as ComputePart.Ready).value, noActions, Locale.US)
-                }
-            }
-        }
-        compose.captureWindow("compute-auto-renew-compact")
-    }
+    fun failedReads() = capture(
+        "compute-failed",
+        BalanceUi(
+            read = kitShown("failed", "", true), spend = SpendUi(read = kitShown("failed", "", true), window = Sdk.SidecarComputeWindowRecent),
+        ),
+    )
 
-    // the window's bounds show in local time: the samples are drawn in UTC on every machine
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun loading() = capture("compute-loading", BalanceUi(spend = SpendUi(window = Sdk.SidecarComputeWindowRecent)))
+
+    // the terms' date shows in local time: the samples are drawn in UTC on every machine
     private var zone: TimeZone? = null
 
     @Before
@@ -103,166 +95,58 @@ class ComputeScreenshotTest : ScreenshotTest() {
         zone?.let(TimeZone::setDefault)
     }
 
-    private val noActions = object : ComputeActions {
-        override fun retry() = Unit
-        override fun setWindow(window: ComputeWindow) = Unit
-        override fun openAddCredit() = Unit
-        override fun setCheckoutThreshold(on: Boolean) = Unit
-        override fun checkout(pack: ComputePack) = Unit
-        override fun openRedeem() = Unit
-        override fun editCode(text: String) = Unit
-        override fun redeem() = Unit
-        override fun dismissSheet() = Unit
-        override fun dismissNotice() = Unit
-        override fun setThreshold(on: Boolean) = Unit
-        override fun openAutoRenew(locale: Locale) = Unit
-        override fun editAutoRenew(field: ComputeAmountField, text: String) = Unit
-        override fun saveAutoRenew() = Unit
-        override fun stopMonthly() = Unit
-        override fun acceptTerms() = Unit
+    private object Actions : BalanceActions {
+        override fun refresh() = Unit
+        override fun setWindow(window: String) = Unit
+        override fun setActivityShown(shown: Boolean) = Unit
+        override fun loadOlder() = Unit
+        override fun loadNewer() = Unit
+        override fun setAtNewest(atNewest: Boolean) = Unit
+        override fun redeem(code: String) = Unit
+        override fun clearNotices() = Unit
+        override fun acceptTerms(version: String) = Unit
+        override fun setReserve(reserve: ReserveUi, on: Boolean) = Unit
     }
 
-    private val days = List(30) { LocalDate.of(2026, 11, 9).plusDays(it.toLong()).toString() }
+    private val content = kitShown("content", "", false)
 
-    // The last seven days contain activity. The earlier days still have a slot on the monthly chart.
-    private fun month(recent: List<ComputeFigures>) = List(days.size - recent.size) { ComputeFigures() } + recent
+    // a month with charges in its last week
+    private val days = List(30) { i ->
+        val cents = listOf(61L, 107, 143, 81, 21, 168, 114).getOrElse(i - 23) { 0 }
+        SpendDayUi(LocalDate.of(2026, 11, 9).plusDays(i.toLong()).toString(), cents * CENT)
+    }
 
-    private fun daily(vararg cents: Long) = month(
-        cents.map { ComputeFigures(amountNanoUsd = it * CENT, count = if (it == 0L) 0 else 1) },
-    )
-
-    private val enclaves = ComputeSpendLine(
-        service = ComputeService.ENCLAVES,
-        total = ComputeFigures(amountNanoUsd = 148 * CENT * 10, count = 168),
-        days = daily(21, 21, 21, 21, 21, 21, 21),
-        rows = listOf(),
-    )
-
-    private val search = ComputeSpendLine(
-        service = ComputeService.WEB_SEARCH,
-        total = ComputeFigures(amountNanoUsd = 6 * CENT, count = 12, searches = 12),
-        // each day's searches at half a cent: the week's 12 make the total's 6 cents
-        days = month(
-            listOf(0L, 2, 4, 0, 0, 4, 2).map { ComputeFigures(amountNanoUsd = it * CENT / 2, count = it, searches = it) },
-        ),
-        rows = listOf(),
-    )
-
-    private val byModel = ComputeSpend(
-        days = days,
-        firstChargeDay = "2026-10-20",
-        heldNanoUsd = 0,
-        lines = listOf(
-            ComputeSpendLine(
-                service = ComputeService.INFERENCE,
-                total = ComputeFigures(amountNanoUsd = 912 * CENT, refundedNanoUsd = 10 * CENT, count = 412),
-                days = daily(40, 85, 120, 60, 0, 145, 92),
-                rows = listOf(
-                    ComputeSpendRow(
-                        ComputeRowName("Qwen 3.8 27B", known = true),
-                        "chutes-qwen3.8-27b",
-                        ComputeFigures(amountNanoUsd = 690 * CENT, count = 301),
-                        daily(30, 60, 90, 40, 0, 110, 70),
-                    ),
-                    ComputeSpendRow(
-                        ComputeRowName("Kimi K3", known = true),
-                        "openrouter-kimi-k3",
-                        ComputeFigures(amountNanoUsd = 222 * CENT, refundedNanoUsd = 10 * CENT, count = 111),
-                        daily(10, 25, 30, 20, 0, 35, 22),
-                    ),
-                ),
+    private val sample = BalanceUi(
+        read = content, state = "active", balanceNanoUsd = 1_240 * CENT, availableNanoUsd = 1_190 * CENT, heldNanoUsd = 50 * CENT,
+        promoNanoUsd = 200 * CENT, creditExpireMillis = 1_831_464_000_000,
+        reserves = listOf(ReserveUi("enclave-a", "7", "mail-indexer", 1_799_928_000_000, 312 * CENT, renew = true)),
+        storageKeptNanoUsd = 5 * CENT, storageByteCount = 2_500_000_000, planRead = content, planName = "Compute Mini", planCredits = 5,
+        planMarket = "stripe", planRenewMillis = 1_799_928_000_000,
+        paygo = PaygoUi("on", 500 * CENT, 500 * CENT, 5_000 * CENT), payAct = Sdk.SidecarComputePayChange,
+        spend = SpendUi(
+            read = content, window = Sdk.SidecarComputeWindowRecent, dayCount = 30, nanoUsd = 1_066 * CENT, refundedNanoUsd = 10 * CENT,
+            savedNanoUsd = 42 * CENT, days = days, agentRead = content,
+            services = listOf(
+                ServiceUi(Sdk.SidecarComputeServiceInference, 912 * CENT, 10 * CENT, modelCount = 2),
+                ServiceUi(Sdk.SidecarComputeServiceEnclaves, 148 * CENT),
+                ServiceUi(Sdk.SidecarComputeServiceSearch, 6 * CENT, searchCount = 12),
             ),
-            enclaves,
-            search,
-        ),
-    )
-
-    private val byAgent = byModel.copy(
-        lines = listOf(
-            ComputeSpendLine(
-                service = ComputeService.INFERENCE,
-                total = ComputeFigures(amountNanoUsd = 912 * CENT, count = 412),
-                days = daily(40, 85, 120, 60, 0, 145, 92),
-                rows = listOf(
-                    ComputeSpendRow(ComputeRowName("limiter-fix", known = true), AGENT_LIMITER, null, daily(20, 50, 80, 30, 0, 100, 60)),
-                    // an agent this device cannot name
-                    ComputeSpendRow(ComputeRowName("", known = false), AGENT_UNNAMED, null, daily(20, 35, 40, 30, 0, 45, 32)),
-                ),
+            models = listOf(
+                SpendRowUi("qwen", "Qwen 3.8 27B", 690 * CENT, cachedBasisPoints = 7_812, cacheWriteTokens = 41_200),
+                SpendRowUi("kimi", "Kimi K3", 222 * CENT),
             ),
+            agents = listOf(SpendRowUi("agent-a", "limiter-fix", 540 * CENT), SpendRowUi("agent-b", "", 372 * CENT)),
+        ),
+        terms = SearchTermsUi(
+            "3", "Web searches go to a search company without your name or network. Each search is charged to the compute balance.",
+            0, accepted = false, current = false,
         ),
     )
 
-    private val sample = ComputeUi(
-        account = ComputePart.Ready(
-            ComputeAccount(
-                balanceNanoUsd = 1_240 * CENT,
-                availableNanoUsd = 1_190 * CENT,
-                heldNanoUsd = 50 * CENT,
-                promoNanoUsd = 200 * CENT,
-                state = ComputeAccountState.ACTIVE,
-                threshold = ComputeThreshold(
-                    on = true,
-                    belowNanoUsd = 500 * CENT,
-                    packCredits = 20,
-                    monthLimitNanoUsd = 10_000 * CENT,
-                    offReason = "",
-                ),
-                monthly = null,
-                mayBuy = true,
-                salesOpen = true,
-                atRiskEnclaveCount = 0,
-            ),
-        ),
-        spendByModel = ComputePart.Ready(byModel),
-        spendByAgent = ComputePart.Ready(byAgent),
-        terms = ComputePart.Ready(
-            ComputeTerms(
-                clauseVersion = 3,
-                clauseText = CLAUSE,
-                accepted = listOf(),
-                mayAccept = true,
-                searchAccepted = false,
-                searchCurrent = false,
-            ),
-        ),
-        window = ComputeWindow.RECENT,
-    )
-
-    // the balance near its end: auto-renew turned itself off, two enclaves would stop, and the monthly plan is Play's
-    private val low = sample.copy(
-        account = ComputePart.Ready(
-            (sample.account as ComputePart.Ready).value.copy(
-                balanceNanoUsd = 180 * CENT,
-                availableNanoUsd = 130 * CENT,
-                heldNanoUsd = 50 * CENT,
-                promoNanoUsd = 0,
-                state = ComputeAccountState.LOW,
-                threshold = ComputeThreshold(
-                    on = false,
-                    belowNanoUsd = 500 * CENT,
-                    packCredits = 20,
-                    monthLimitNanoUsd = 10_000 * CENT,
-                    offReason = "authentication_required",
-                ),
-                monthly = ComputeMonthly(on = true, credits = 25, market = ComputeMarket.GOOGLE_PLAY),
-                atRiskEnclaveCount = 2,
-            ),
-        ),
-    )
-
-    // the amounts being changed: a monthly limit under one top-up, said beside its field
-    private val amounts = ComputeSheet.AutoRenew(
-        below = "5",
-        pack = "20",
-        limit = "10",
-        turningOn = false,
-        check = computeThresholdCheck("5", "20", "10", ComputeScreenSettings.default()),
-    )
-
-    private fun capture(name: String, ui: ComputeUi = sample) {
+    private fun capture(name: String, ui: BalanceUi = sample, plans: PlansUi = PlansUi()) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                ComputeFrame(ui = ui, actions = noActions, onBack = {})
+                BalanceFrame(ui, Actions, onBack = {}, openPlans = {}, renewals = { OtherRenewals(plans) {} })
             }
         }
         compose.captureWindow(name)
@@ -270,10 +154,5 @@ class ComputeScreenshotTest : ScreenshotTest() {
 
     private companion object {
         const val CENT = 10_000_000L
-        // the clause as the api publishes it: the network's terms, not the app's words
-        const val CLAUSE = "Web search sends each query to the search provider, and nothing else of the conversation. " +
-            "The provider keeps queries for up to 30 days. Searches are charged to the network's balance."
-        const val AGENT_LIMITER = "019a0000-0000-7000-8000-000000000001"
-        const val AGENT_UNNAMED = "019a0000-0000-7000-8000-000000000002"
     }
 }

@@ -197,6 +197,8 @@ sealed class Route {
     // the Bot tab's Models (T4) and its compute balance (T7), opened from T1's
     // model and balance pills; T7 is also Account's Compute balance row
     @Serializable object BotModels : Route()
+    // T49, from Settings and from the picker
+    @Serializable object BotModelSettings : Route()
     @Serializable object BotBalance : Route()
     @Serializable object SupportConversation : Route()
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from

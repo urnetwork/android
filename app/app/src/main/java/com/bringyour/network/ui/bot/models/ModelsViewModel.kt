@@ -10,9 +10,6 @@ import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.bot.BotRead
 import com.bringyour.network.ui.bot.agents.BotHarnessHolder
-import com.bringyour.network.ui.bot.exits.ComingModelExitsController
-import com.bringyour.network.ui.bot.exits.ModelExitsController
-import com.bringyour.network.ui.bot.exits.ModelExitsScreenModel
 import com.bringyour.network.ui.bot.review.DeliveryReviewModel
 import com.bringyour.network.ui.bot.review.DeliveryReviewTarget
 import com.bringyour.network.ui.bot.review.SdkDeliveryController
@@ -28,11 +25,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
- * T4 (DESIGN-UI T4): binds [ModelsScreenModel] to the sidecar host and the
- * open Sidecar under its current sign-in. Every call of Models()' runs on a
+ * The models a reviewer of finished work can be (T69), for the rows that don't
+ * read them from the sdk's controllers yet. Every call of Models() runs on a
  * worker thread; a read is taken only while the Sidecar's sign-in is current
- * and its member enrollment verifies, checked before the call and again
- * after it, and an act only where it verifies first.
+ * and its member enrollment verifies, checked before the call and again after
+ * it, and an act only where it verifies first.
  */
 @HiltViewModel
 class ModelsViewModel @Inject constructor(
@@ -68,13 +65,7 @@ class ModelsViewModel @Inject constructor(
         agentReview?.bind(source)
     }
 
-    // T24's sheet: the ways stay coming until the sdk lists them (AN-132), the saved way shows from the models key
-    internal val exits = ModelExitsScreenModel(post = { block -> viewModelScope.launch { block() } })
-
     private var bound: SdkModelsController? = null
-    private var boundExits: ModelExitsController? = null
-    // the models' binding the sheet's controller belongs to
-    private var boundModels: SdkModelsController? = null
 
     init {
         viewModelScope.launch {
@@ -105,7 +96,6 @@ class ModelsViewModel @Inject constructor(
             }
             model.setTarget(target, bound)
             bindReview(null)
-            bindExits(null)
             return
         }
         val held = bound
@@ -119,27 +109,11 @@ class ModelsViewModel @Inject constructor(
         }
         model.setTarget(target, bound)
         bindReview(bound?.delivery)
-        bindExits(bound)
-    }
-
-    // the sheet follows the models' binding: a new sign-in or Sidecar closes it
-    private fun bindExits(models: SdkModelsController?) {
-        if (models == null) {
-            boundExits?.close()
-            boundExits = null
-        } else if (boundExits == null || boundModels !== models) {
-            boundExits?.close()
-            boundExits = ComingModelExitsController()
-        }
-        boundModels = models
-        exits.setTarget(boundExits)
     }
 
     override fun onCleared() {
         bindReview(null)
         model.close()
-        exits.close()
-        boundExits?.close()
         bound?.close()
         worker.shutdown()
         super.onCleared()
@@ -158,7 +132,7 @@ private class SdkModelsController(
     listener: ModelsListener,
     harnesses: BotHarnessHolder,
     private val verified: () -> Boolean,
-) : ModelsController, ModelPickerController {
+) : ModelsController {
     private val subs = SidecarSubs()
 
     @Volatile
@@ -176,32 +150,6 @@ private class SdkModelsController(
                 )
             }
         }
-    }
-
-    override fun picker(answer: (BotRead<Map<ModelTask, PickerListing>>) -> Unit) = read(answer) { models ->
-        ModelTask.entries.associateWith { task ->
-            PickerListing.read(models.picker(task.id, true), task)
-        }
-    }
-
-    override fun setPick(task: ModelTask, id: String, acknowledged: Boolean, answer: (BotRead<Unit>) -> Unit) =
-        act(answer) { it.setPick(task.id, id, acknowledged) }
-
-    override fun setProgramPick(
-        program: ModelPickerProgram,
-        task: ModelTask,
-        id: String,
-        acknowledged: Boolean,
-        answer: (BotRead<Unit>) -> Unit,
-    ) = act(answer) {
-        sidecar.programs().setPick(program.programId, program.version, task.id, id, acknowledged)
-    }
-
-    override fun resetPicks(reviewed: Map<String, String>, answer: (BotRead<Unit>) -> Unit) = act(answer) {
-        val choices = kotlinx.serialization.json.buildJsonObject {
-            reviewed.forEach { (task, id) -> put(task, kotlinx.serialization.json.JsonPrimitive(id)) }
-        }
-        it.resetPicks(choices.toString(), true)
     }
 
     override fun catalog(answer: (BotRead<ModelsCatalog>) -> Unit) = read(answer) { ModelsJson.catalog(it.catalog()) }

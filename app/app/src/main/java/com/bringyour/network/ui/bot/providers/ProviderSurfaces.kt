@@ -1,64 +1,119 @@
 package com.bringyour.network.ui.bot.providers
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.MainApplication
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.sdk.Sdk
+import java.util.Locale
 
-/** A view can only be created from an already running, signed-in Sidecar. */
+/** The app's one inbox, null in a preview or a screenshot. */
 @Composable
 private fun providerInbox(): ProviderInbox? =
     (LocalContext.current.applicationContext as? MainApplication)?.providerInbox
 
+/** Settings' way to T60, while there is a page to open. */
 @Composable
 internal fun ProviderSettingsRow(content: @Composable (() -> Unit) -> Unit) {
     val inbox = providerInbox() ?: return
-    val owner by inbox.owner.collectAsState()
-    if (owner != null) content { inbox.show(null) }
+    if (inbox.ui != null) content { inbox.show(null) }
 }
 
+/**
+ * The providers on another page: what waits on the person, and with
+ * [needsYouOnly] nothing else. T7 also gets the way to T60 and the providers
+ * that went past a budget since they were kept.
+ */
 @Composable
 internal fun ProviderCards(needsYouOnly: Boolean = false) {
     val inbox = providerInbox() ?: return
-    val held = inbox.owner.collectAsState().value ?: return
-    val revision by held.changed.collectAsState()
-    val pages = remember(held) { inbox.pages(held) }
-    LifecycleResumeEffect(held, revision) {
-        pages.bind(held.source)
-        onPauseOrDispose { pages.bind(null) }
+    val ui = inbox.ui ?: return
+    ProviderCards(ui, needsYouOnly, inbox::show) { provider, answer ->
+        inbox.show(provider)
+        inbox.actions.ask(provider, answer)
     }
-    BalanceOverruns(pages, inbox::show, needsYouOnly)
 }
 
-/** Leave the existing navigation stack untouched. No claim or confirmation survives recreation. */
+/** [ProviderCards] over its values. */
+@Composable
+internal fun ProviderCards(ui: ProvidersUi, needsYouOnly: Boolean, open: (String?) -> Unit, ask: (String, String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+        ui.rows.filter { it.question && ui.canAnswer }.forEach { row ->
+            ProviderQuestion(row, ask, KitAction(stringResource(R.string.burner_details)) { open(row.key) })
+        }
+        if (needsYouOnly) return@Column
+        val told = ui.rows.filter { (it.question && !ui.canAnswer) || 0 < it.sinceAnswerCount }
+        // no provider is known of yet, or none ever answered for the network
+        if (told.isEmpty() && ui.rows.isEmpty()) return@Column
+        KitGroup {
+            told.forEach { row ->
+                KitRow(
+                    title = row.name,
+                    supporting = if (row.question) {
+                        stringResource(R.string.overrun_asked, row.name)
+                    } else {
+                        stringResource(R.string.overrun_since, stringResource(R.string.overrun_kept), row.sinceAnswerCount)
+                    },
+                    end = KitEnd.Go(),
+                    onClick = { open(row.key) },
+                )
+            }
+            KitRow(stringResource(R.string.overrun_title), end = KitEnd.Go(), onClick = { open(null) })
+        }
+    }
+}
+
+/**
+ * A provider that waits for an answer: what happened, and the two answers.
+ * Each opens its own question first, which for a stop names what it changes.
+ */
+@Composable
+internal fun ProviderQuestion(row: ProviderUi, ask: (String, String) -> Unit, more: KitAction? = null) {
+    val locale = Locale.getDefault()
+    KitAttention(
+        title = stringResource(
+            if (row.state == Sdk.SidecarModelProviderPaused) R.string.overrun_pause_title else R.string.overrun_title_admin, row.name,
+        ),
+        body = kitFacts(
+            row.latest?.let { call ->
+                val (budget, _) = overrunBudgetWords(call.budget)
+                stringResource(
+                    R.string.overrun_notice,
+                    kitMoney(call.nanoUsd, KitMoney.Exact, locale),
+                    overrunBudgetName(call) ?: stringResource(budget),
+                    kitMoney(call.leftNanoUsd, KitMoney.Exact, locale),
+                )
+            },
+            if (row.stopUnknown) stringResource(R.string.overrun_stop_unknown) else null,
+        ),
+        actions = listOfNotNull(
+            if (row.canKeep) KitAction(stringResource(R.string.overrun_keep)) { ask(row.key, Sdk.SidecarModelProviderKeep) } else null,
+            if (row.canStop) KitAction(stringResource(R.string.overrun_stop)) { ask(row.key, Sdk.SidecarModelProviderStop) } else null,
+            more,
+        ),
+    )
+}
+
+/** T60 over whatever page the person was on, which stays as it was. */
 @Composable
 internal fun ProviderDialog(inbox: ProviderInbox) {
-    val opened = inbox.window.collectAsState().value ?: return
-    val held = inbox.owner.collectAsState().value ?: return
-    if (held !== opened.owner) return
-    key(opened) {
-        val pages = remember { inbox.pages(held) }
-        val close = { inbox.dismiss(opened) }
-        var pending by remember { mutableStateOf(opened.link) }
-        LifecycleResumeEffect(opened) {
-            pages.bind(held.source)
-            pending?.let { pages.open(held.alerts, it.alert, it.stop) }
-            pending = null
-            onPauseOrDispose { pages.bind(null) }
-        }
-        Dialog(
-            onDismissRequest = close,
-            properties = DialogProperties(usePlatformDefaultWidth = false),
-        ) {
-            ProviderScreen(pages, opened.focus, close)
-        }
+    if (!inbox.pageShown) return
+    val ui = inbox.ui ?: return
+    Dialog(onDismissRequest = inbox::dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        ProviderScreen(ui, inbox.actions, inbox::dismiss)
     }
 }

@@ -162,6 +162,7 @@ import com.bringyour.network.ui.feedback.RateUrnetworkScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.agents.BotAgentsPane
+import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
@@ -170,10 +171,13 @@ import com.bringyour.network.ui.bot.programs.BotProgramsRoute
 import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
 import com.bringyour.network.ui.bot.BotHomeScreen
-import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
+import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.ModelSettingsScreen
+import com.bringyour.network.ui.bot.models.PickerRoutes
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
@@ -575,7 +579,7 @@ private fun MainNavHostContent(
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
-        if (route.startsWith(com.bringyour.network.ui.bot.providers.ProviderRoutes.PREFIX)) {
+        if (route.startsWith(com.bringyour.network.ui.bot.providers.PROVIDER_ROUTE_PREFIX)) {
             if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
             return@LaunchedEffect
         }
@@ -1235,12 +1239,24 @@ private fun MainNavHostContent(
                                     onOpen = { navController.navigate(Route.Storage) },
                                 )
                             }
-                            com.bringyour.network.ui.bot.balance.ComputePlanHost(
+                            com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
                                 openCloud = { indexer ->
                                     val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
                                     navController.navigate(Route.CloudSetup(entry.name))
+                                },
+                                signIn = { added, left ->
+                                    GuestConversionSheet(
+                                        settingsViewModel = settingsViewModel,
+                                        activityResultSender = activityResultSender,
+                                        refreshJwt = subscriptionBalanceViewModel.refreshJwt,
+                                        onAdded = {
+                                            subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                                            added()
+                                        },
+                                        onDismiss = left,
+                                    )
                                 },
                                 switchTab = { burner ->
                                     selectTopLevelRoute(
@@ -1966,7 +1982,7 @@ fun MainNavContent(
             ) {
                 composable<Route.BotHome> { home ->
                     val history = rememberModelTaskHistory()
-                    val initialTask = remember(home) { history.read().id }
+                    val initialTask = remember(home) { history.read() }
                     val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
                     BotHomeScreen(
                         openThreadPrivacy = if (sidecarShell) {
@@ -1990,20 +2006,41 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
                     val history = rememberModelTaskHistory()
+                    // the task of the page that opened it: the composer's, or the row of Settings > Models
                     val from = rememberSaveable {
-                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read().id
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read()
                     }
-                    ModelsScreen(
-                        initialTask = from,
-                        taskChanged = { id ->
-                            if (!requested) navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", id)
-                        },
+                    // an open harness' offer is held here alone: never a route, and never a pick
+                    var offer by remember { mutableStateOf<String?>(null) }
+                    val widgetApp = LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
+                    PickerScreen(
+                        target = remember(from) { PickerTarget(task = from) },
                         onBack = { navController.popBackStack() },
+                        routes = PickerRoutes(
+                            settings = { navController.navigate(Route.BotModelSettings) },
+                            plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                            google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
+                            providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
+                            session = { offer = it },
+                        ),
+                        onTask = { navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", it) },
+                    )
+                    offer?.let { AttachedTask(it) { offer = null } }
+                }
+                composable<Route.BotModelSettings>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    ModelSettingsScreen(
+                        onBack = { navController.popBackStack() },
+                        openPicker = { task ->
+                            entry.savedStateHandle["picker_task"] = task
+                            navController.navigate(Route.BotModels)
+                        },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
-                        openGoogle = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
-                        settingsRequested = requested,
                     )
                 }
                 composable<Route.BotBalance>(
@@ -2012,7 +2049,7 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                    BalanceScreen(onBack = { navController.popBackStack() })
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
@@ -2295,10 +2332,7 @@ fun MainNavContent(
                             null
                         },
                         openModelsSettings = if (sidecarShell) {
-                            {
-                                navController.navigate(Route.BotModels)
-                                navController.currentBackStackEntry?.savedStateHandle?.set("show_model_settings", true)
-                            }
+                            { navController.navigate(Route.BotModelSettings) }
                         } else null,
                         openConnectedServices = if (sidecarShell) {
                             { navController.navigate(Route.ConnectedServices) }
@@ -2495,7 +2529,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                        BalanceScreen(onBack = { navController.popBackStack() })
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -2573,10 +2607,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2589,11 +2620,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                            googleOnly = true,
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() }, googleOnly = true)
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

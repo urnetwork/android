@@ -88,6 +88,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.BotContainer, Route.BotContainer.serializer()),
     named(Route.BotHome, Route.BotHome.serializer()),
     named(Route.BotModels, Route.BotModels.serializer()),
+    named(Route.BotModelSettings, Route.BotModelSettings.serializer()),
     named(Route.BotBalance, Route.BotBalance.serializer()),
     named(Route.SupportConversation, Route.SupportConversation.serializer()),
     named(Route.AccountLeaderboard, Route.AccountLeaderboard.serializer()),

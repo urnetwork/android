@@ -73,6 +73,14 @@ internal const val CRYPTO_PAY_SUPPORTED = true
 internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? =
     result.cryptoTerm?.let { com.bringyour.network.cryptoTermWindow(it.termEndTime, it.graceEndTime) }
 
+/**
+ * The event product of a Solana Pay year the balance poll sees completed
+ * (SubscriptionBalanceViewModel): the sdk's product for the USDC coin
+ * (pro_yearly_usdc).
+ */
+internal fun solanaPurchaseEventProduct(): String? =
+    Sdk.cryptoPaymentEventProduct(Sdk.CryptoAssetUsdcSolana)
+
 /** The activity's crypto invoice, for the hooks below; provided by [PaymentMethodsScope]. */
 val LocalCryptoPay = staticCompositionLocalOf<CryptoPayViewModel?> { null }
 

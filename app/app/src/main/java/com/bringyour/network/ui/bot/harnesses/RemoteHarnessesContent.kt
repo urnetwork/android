@@ -66,7 +66,7 @@ internal fun RemoteHarnessesSection(ui: RemoteHarnessesUi, actions: RemoteHarnes
         }
         for (row in ui.rows) RemoteHarnessRowView(row)
         if (ui.status == RemoteHarnessesStatus.Loaded) {
-            com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer(indexer = false)
+            com.bringyour.network.ui.bot.balance.EnclaveOffer(indexer = false)
             RemoteHarnessesQuiet(stringResource(id = R.string.remote_harnesses_join_hint))
         }
     }

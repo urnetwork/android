@@ -392,7 +392,7 @@ private fun BurnerHomeList(
             return@LazyColumn
         }
         item(key = "suggestions") {
-            com.bringyour.network.ui.bot.balance.ComputeFirstSuggestion(burner = true, used = home.create == null) {
+            com.bringyour.network.ui.bot.balance.FirstSuggestion(burner = true, used = home.create == null) {
                 scroll.launch { firstAddress.bringIntoView() }
             }
         }

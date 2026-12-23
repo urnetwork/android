@@ -25,12 +25,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.botSanitize
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 
 @Composable
 private fun ChooseModel(close: () -> Unit, choice: (String) -> Unit) {
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        ModelsScreen(onBack = close, onModelChosen = { name -> close(); choice(name) })
+        PickerScreen(PickerTarget(choice = true), onBack = close, onDone = { name -> close(); choice(name) })
     }
 }
 
