@@ -1,0 +1,197 @@
+package com.bringyour.network.ui.account.setup
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.burner.SecureWindow
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.signInAgain
+import com.bringyour.network.ui.theme.TextDanger
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
+import com.bringyour.sdk.Sdk
+
+internal interface SetUpActions {
+    fun setUp() = Unit
+    fun wroteDown() = Unit
+    fun later() = Unit
+    fun notConfirmed() = Unit
+    fun createCode() = Unit
+}
+
+@Composable
+internal fun SetUpScreen(viewModel: SetUpViewModel, onBack: () -> Unit) {
+    SecureWindow()
+    val context = LocalContext.current
+    val title = stringResource(R.string.set_up_title)
+    val scope = rememberCoroutineScope()
+    val actions = remember(viewModel, context, title) {
+        ConfirmedSetUp(viewModel, scope, codeOnly = { viewModel.page.snapshot?.codeOnly == true }) { BittensorDeviceAuthenticator.authenticate(context, title) }
+    }
+    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack)
+}
+
+/** The page in its frame: what is set up here, the 12 words, and what came of it. */
+@Composable
+internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActions, onBack: () -> Unit) {
+    val read = when {
+        ui != null && (ui.stateId != Sdk.SidecarSetUpReading || ui.offline) -> PageRead(KitShown(KitBody.Content))
+        // the host's own line for this state leads here
+        ui != null || host is SidecarHostState.SetUp -> PageRead(KitShown(KitBody.Skeleton))
+        else -> pageReadOf(host)
+    }
+    KitScreen(title = stringResource(R.string.set_up_title), onBack = onBack) {
+        KitColumn {
+            read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
+                if (ui != null) content(ui, actions, onBack)
+            }
+        }
+    }
+}
+
+private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: () -> Unit) {
+    when (ui.stateId) {
+        Sdk.SidecarSetUpReading -> Unit
+        Sdk.SidecarSetUpIntro -> {
+            line(R.string.set_up_intro)
+            said(ui)
+            block("act") {
+                KitButton(
+                    // an older sign-in can't, and another press wouldn't mend it
+                    if (ui.errorId == Sdk.SidecarSetUpErrorSignIn) signInAgain() else KitAction(stringResource(R.string.set_up_action), onClick = actions::setUp),
+                    KitWeight.Primary,
+                    fill = true,
+                )
+            }
+        }
+        Sdk.SidecarSetUpOwnerFirst -> line(R.string.set_up_owner_first)
+        Sdk.SidecarSetUpWords -> {
+            line(R.string.set_up_words)
+            words(ui)
+            said(ui)
+            block("act") {
+                Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                    KitButton(KitAction(stringResource(R.string.set_up_wrote_down), enabled = !ui.offline, onClick = actions::wroteDown), KitWeight.Primary, fill = true)
+                    KitButton(KitAction(stringResource(R.string.set_up_later), enabled = !ui.offline, onClick = actions::later), KitWeight.Text)
+                }
+            }
+        }
+        Sdk.SidecarSetUpOtherFirst -> {
+            line(R.string.set_up_other_first)
+            block("starter") {
+                Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+                    if (ui.starterName.isNotEmpty()) KitNote(stringResource(R.string.set_up_started_by, pageName(ui.starterName)))
+                    KitNote(stringResource(R.string.set_up_not_yours))
+                }
+            }
+        }
+        Sdk.SidecarSetUpDone -> done(ui, actions)
+        else -> line(R.string.sidecar_state_setting_up)
+    }
+    if (ui.offline) block("offline") { KitNote(stringResource(R.string.sidecar_state_no_connection), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+    if (ui.ended) block("done") { KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Secondary, fill = true) }
+}
+
+private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
+    line(
+        when (ui.codeId) {
+            Sdk.SidecarSetUpCodeOn -> R.string.recovery_code_active
+            Sdk.SidecarSetUpCodeApproval -> R.string.recovery_code_needs_admin
+            Sdk.SidecarSetUpCodeUnknown -> R.string.recovery_code_active_unknown
+            Sdk.SidecarSetUpCodeOff -> R.string.recovery_code_not_active
+            else -> R.string.only_device_hosted
+        },
+    )
+    words(ui)
+    said(ui)
+    if (ui.codeId == Sdk.SidecarSetUpCodeOff || ui.codeId == Sdk.SidecarSetUpCodeNone) {
+        block("act") { KitButton(KitAction(stringResource(R.string.recovery_code_create), onClick = actions::createCode), KitWeight.Primary, fill = true) }
+    }
+}
+
+// what the page says now, read out as it changes
+private fun KitColumnScope.line(@StringRes id: Int) = block("line") {
+    Text(stringResource(id), style = KitType.body, color = TextPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+}
+
+private fun KitColumnScope.said(ui: SetUpUi) {
+    // the line under it says so already
+    if (ui.errorId.isEmpty() || ui.errorId == Sdk.SidecarSetUpErrorOffline && ui.offline) return
+    block("error") {
+        Text(stringResource(setUpError(ui.errorId)), style = KitType.detail, color = TextDanger, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    }
+}
+
+private fun KitColumnScope.words(ui: SetUpUi) {
+    val words = ui.words?.list ?: return
+    block("words") { SetUpWordList(words) }
+}
+
+/** The words in their order, down and then across: English words in every language, so from the left. */
+@Composable
+private fun SetUpWordList(words: List<String>) {
+    val columns = if (LocalDensity.current.fontScale < LARGE_TEXT) 2 else 1
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(KitSpace.l)) {
+            words.withIndex().chunked((words.size + columns - 1) / columns).forEach { part ->
+                Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, Arrangement.spacedBy(KitSpace.s)) {
+                    for ((index, word) in part) {
+                        Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(KitSpace.s)) {
+                            Text("${index + 1}", style = KitType.body, color = TextMuted, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 24.dp))
+                            Text(word, style = KitType.body, color = TextPrimary)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private const val LARGE_TEXT = 1.5f
+
+@StringRes
+internal fun setUpError(id: String): Int = when (id) {
+    Sdk.SidecarSetUpErrorPresence -> R.string.set_up_error_presence
+    Sdk.SidecarSetUpErrorOffline -> R.string.sidecar_state_no_connection
+    Sdk.SidecarSetUpErrorSignIn -> R.string.set_up_error_sign_in
+    else -> R.string.set_up_error_failed
+}

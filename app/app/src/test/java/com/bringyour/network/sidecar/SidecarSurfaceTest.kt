@@ -20,6 +20,8 @@ class SidecarSurfaceTest {
         SidecarHostState.Unenrolled("expired"),
         SidecarHostState.Unenrolled("session_ended"),
         SidecarHostState.Unenrolled("keystore_lost"),
+        SidecarHostState.SetUp(asked = false),
+        SidecarHostState.SetUp(asked = true),
         SidecarHostState.Offline(""),
         SidecarHostState.Offline("subprotocol_store_failed"),
         SidecarHostState.Online,
