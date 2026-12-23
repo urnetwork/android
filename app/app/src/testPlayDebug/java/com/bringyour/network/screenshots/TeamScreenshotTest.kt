@@ -378,6 +378,7 @@ class TeamScreenshotTest : ScreenshotTest() {
         ),
         showAdd = true,
         addReasonId = "",
+        showJoin = false,
         showServices = true,
         showDelete = true,
         deleteReasonId = "",
