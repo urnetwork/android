@@ -3266,7 +3266,7 @@
     <string name="support_attach_screenshot">Снимок экрана</string>
     <string name="support_attach_title">Добавить к сообщению</string>
     <string name="support_automatic">Отправлять отчёты о сбоях автоматически</string>
-    <string name="support_automatic_detail">Когда в приложении или у агента происходит сбой, поддержка получает код сбоя, число повторений и версию приложения, без текста, имён и файлов. Отключается через %1$d дней.</string>
+    <string name="support_automatic_detail">Когда в приложении или у агента происходит сбой, поддержка получает код сбоя, число повторений и версию приложения, без текста, имён и файлов. Срок действия в днях: %1$d.</string>
     <string name="support_automatic_until">Включено до %1$s</string>
     <string name="support_delete_failed">Не удалось удалить #%1$s</string>
     <string name="support_delete_text">Поддержка удалит свою копию сообщений, файлов и логов. Запись в вашем хранилище останется.</string>
