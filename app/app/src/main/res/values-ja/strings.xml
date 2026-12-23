@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">このアドレスは有名な名前に似ていますが、つづりが違います。</string>
     <string name="private_address_number">このアドレスは名前ではなく数字です。送信先を確認してください。</string>
     <string name="private_address_unreadable">このアドレスは読み取れません。送信先に心当たりがあることを確認してください。</string>
+    <string name="private_already_sent">送信済み: %1$s</string>
     <string name="private_call_length">文字数: %1$d</string>
     <string name="private_cannot_answer">このデバイスでは本人確認ができないため、回答できません。</string>
     <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>

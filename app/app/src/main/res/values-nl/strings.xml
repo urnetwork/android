@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Dit adres lijkt op een bekende naam, maar is anders gespeld.</string>
     <string name="private_address_number">Dit adres is een nummer, geen naam. Zorg dat je weet waar het heen gaat.</string>
     <string name="private_address_unreadable">Dit adres kan niet worden gelezen. Zorg dat je weet waar het naartoe gaat.</string>
+    <string name="private_already_sent">Al verzonden naar %1$s</string>
     <string name="private_call_length">Tekens: %1$d</string>
     <string name="private_cannot_answer">Dit apparaat kan niet controleren of jij het bent en kan dus niet antwoorden.</string>
     <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>

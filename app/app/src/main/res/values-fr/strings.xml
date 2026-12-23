@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
     <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
     <string name="private_address_unreadable">Cette adresse est illisible. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_already_sent">Déjà envoyé à : %1$s</string>
     <string name="private_call_length">Caractères : %1$d</string>
     <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>

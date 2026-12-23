@@ -49,6 +49,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
@@ -77,7 +78,7 @@ internal fun BotAttachedCards(ui: BotAttachedUi?, actions: BotAttachedActions, o
             KitGroup {
                 others.takeLast(CARD_RUNS).forEach { run -> BotAttachedRow(run, onClick = { onOpen(run) }) }
                 if (CARD_RUNS < others.size) {
-                    KitRow(title = stringResource(R.string.bot_agents_show_all), end = KitEnd.Go(open.size.toString()), onClick = onAll)
+                    KitRow(title = stringResource(R.string.bot_agents_show_all), end = KitEnd.Go(kitCount(open.size)), onClick = onAll)
                 }
             }
         }

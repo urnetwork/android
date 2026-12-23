@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.sdk.Sdk
 import java.math.BigDecimal
@@ -48,7 +49,7 @@ internal fun outcomeLine(row: SentDomain): Pair<String, KitTone> {
             stringResource(R.string.burner_check_too_large, domain, sizeText(row.cap), sizeText(row.size)) to KitTone.Danger
         }
         Sdk.SidecarMailOutcomeRefused -> if (0 < row.replyCode) {
-            stringResource(R.string.burner_outcome_refused, domain, row.replyCode.toString()) to KitTone.Danger
+            stringResource(R.string.burner_outcome_refused, domain, kitCount(row.replyCode)) to KitTone.Danger
         } else {
             stringResource(R.string.burner_outcome_refused_plain, domain) to KitTone.Danger
         }

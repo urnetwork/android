@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">यह पता किसी जाने-माने नाम जैसा दिखता है, लेकिन इसकी वर्तनी अलग है।</string>
     <string name="private_address_number">यह पता एक संख्या है, नाम नहीं। पक्का करें कि आप जानते हैं यह कहाँ जाता है।</string>
     <string name="private_address_unreadable">यह पता पढ़ा नहीं जा सकता। पक्का करें कि आपको पता है यह कहाँ जाता है।</string>
+    <string name="private_already_sent">पहले ही भेजा जा चुका है: %1$s</string>
     <string name="private_call_length">वर्ण: %1$d</string>
     <string name="private_cannot_answer">यह डिवाइस जाँच नहीं सकता कि यह आप ही हैं, इसलिए जवाब नहीं दे सकता।</string>
     <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>

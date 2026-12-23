@@ -39,12 +39,12 @@ import java.util.Locale
  * read, says so in one line.
  */
 @Composable
-internal fun WorkStatusLines(status: WorkStatus, modifier: Modifier = Modifier) {
+internal fun WorkStatusLines(status: WorkStatus, modifier: Modifier = Modifier, short: Boolean = false) {
     val words = workProgressWords(status)
     val dot = workDot(status.activityId)
     val activity = workActivityWords(status)
     when {
-        dot != null && !status.over -> KitProgressLines(status.progress, dot, words, modifier, activity)
+        dot != null && !status.over -> KitProgressLines(status.progress, dot, words, modifier, activity, short)
         status.progress == null -> Text(words, modifier, style = KitType.detail, color = TextMuted)
         // how it ended, or an activity that isn't known: no dot says either
         else -> Column(modifier, verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {

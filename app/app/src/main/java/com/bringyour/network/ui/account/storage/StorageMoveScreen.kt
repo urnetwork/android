@@ -32,6 +32,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitProgress
 import com.bringyour.network.ui.kit.pageName
@@ -320,7 +321,7 @@ private fun ClashAbout(clash: MoveClash, move: Move) {
         else -> stringResource(R.string.storage_clash_changed)
     }
     val facts = listOfNotNull(
-        KitFact(stringResource(R.string.storage_clash_choice), stringResource(R.string.program_status_progress_count, clash.number.toString(), clash.count.toString())),
+        KitFact(stringResource(R.string.storage_clash_choice), stringResource(R.string.program_status_progress_count, kitCount(clash.number), kitCount(clash.count))),
         KitFact(repoKind(clash.kindId)?.let { stringResource(it) } ?: stringResource(R.string.storage_kind_files), clash.repoName),
         KitFact(placeName(move.from), storageSize(clash.byteCount)),
         KitFact(stringResource(R.string.approval_field_reason), reason),

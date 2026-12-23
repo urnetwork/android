@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Bu adres bilinen bir ada benziyor ama farklı yazılıyor.</string>
     <string name="private_address_number">Bu adres bir ad değil, sayı. Nereye gittiğini bildiğinizden emin olun.</string>
     <string name="private_address_unreadable">Bu adres okunamıyor. Nereye gittiğini bildiğinizden emin olun.</string>
+    <string name="private_already_sent">Zaten gönderildi: %1$s</string>
     <string name="private_call_length">Karakter sayısı: %1$d</string>
     <string name="private_cannot_answer">Bu cihaz sizin olduğunuzu doğrulayamıyor, bu yüzden yanıt veremez.</string>
     <string name="private_commits">Commit’ler değişmez. Bu metin bir commit’te varsa parolayı veya anahtarı değiştirin.</string>

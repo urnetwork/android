@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Địa chỉ này trông giống một cái tên quen thuộc nhưng viết khác.</string>
     <string name="private_address_number">Địa chỉ này là một dãy số, không phải tên. Hãy chắc chắn bạn biết nó dẫn đến đâu.</string>
     <string name="private_address_unreadable">Không đọc được địa chỉ này. Hãy chắc chắn rằng bạn biết nó dẫn đến đâu.</string>
+    <string name="private_already_sent">Đã gửi đến %1$s</string>
     <string name="private_call_length">Số ký tự: %1$d</string>
     <string name="private_cannot_answer">Thiết bị này không thể kiểm tra đó có phải là bạn không nên không thể trả lời.</string>
     <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>

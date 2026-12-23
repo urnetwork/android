@@ -58,6 +58,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
@@ -327,7 +328,7 @@ private fun SupportConversation(
 /** The states items stand at, each with how many. */
 @Composable
 private fun SupportFilters(ui: SupportUi, actions: SupportActions) {
-    val options = ui.statusCounts.map { KitOption(it.statusId, "${supportStatus(it.statusId).orEmpty()} ${it.count}") }
+    val options = ui.statusCounts.map { KitOption(it.statusId, "${supportStatus(it.statusId).orEmpty()} ${kitCount(it.count)}") }
     KitFilters(options, setOf(ui.filterStatusId), onToggle = { actions.filter(if (it == ui.filterStatusId) "" else it) })
 }
 

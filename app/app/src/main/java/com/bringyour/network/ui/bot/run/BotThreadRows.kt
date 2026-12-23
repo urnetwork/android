@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMoney
@@ -57,6 +58,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindowState
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
@@ -286,7 +288,7 @@ private fun ToolState(tool: BotThreadTool) {
 /** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
-    tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
+    tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
     tool.jobReason,
     tool.jobError,
     listOfNotNull(
@@ -373,7 +375,7 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { Text(approval.text, style = KitType.code, color = TextMuted) }
+        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }

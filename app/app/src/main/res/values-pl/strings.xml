@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Ten adres wygląda jak znana nazwa, ale pisze się go inaczej.</string>
     <string name="private_address_number">Ten adres to liczba, a nie nazwa. Upewnij się, że wiesz, dokąd prowadzi.</string>
     <string name="private_address_unreadable">Nie można odczytać tego adresu. Upewnij się, że wiesz, dokąd prowadzi.</string>
+    <string name="private_already_sent">Już wysłano do: %1$s</string>
     <string name="private_call_length">Liczba znaków: %1$d</string>
     <string name="private_cannot_answer">To urządzenie nie może sprawdzić, czy to Ty, więc nie może odpowiedzieć.</string>
     <string name="private_commits">Commity się nie zmieniają. Jeśli ten tekst jest w którymś z nich, zmień hasło lub klucz.</string>

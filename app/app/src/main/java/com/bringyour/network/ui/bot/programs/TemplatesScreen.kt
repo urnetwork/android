@@ -25,6 +25,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -341,7 +342,7 @@ private fun FileSheet(file: TemplateFileText, onDone: () -> Unit) {
         if (file.loading) {
             KitSkeleton(4, lines = 1)
         } else {
-            KitNote("+${file.addedCount} −${file.removedCount}")
+            KitNote("+${kitCount(file.addedCount)} −${kitCount(file.removedCount)}")
             DiffText(file.lines)
         }
     }

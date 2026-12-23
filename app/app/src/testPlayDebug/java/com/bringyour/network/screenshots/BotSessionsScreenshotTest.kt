@@ -58,7 +58,7 @@ import org.junit.Test
 import org.robolectric.annotation.Config
 
 // the compact window in Arabic, which the app ships and which reads right to left
-private const val RIGHT_TO_LEFT_COMPACT = "ar-ldrtl-" + WindowSizes.COMPACT
+private const val RIGHT_TO_LEFT_COMPACT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 
 // the largest font size Android's settings offer (200%, Android 14 on)
 private const val LARGEST_FONT_SCALE = 2.0f

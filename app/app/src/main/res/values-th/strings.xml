@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">ที่อยู่นี้ดูเหมือนชื่อที่รู้จักกันดี แต่สะกดต่างกัน</string>
     <string name="private_address_number">ที่อยู่นี้เป็นตัวเลข ไม่ใช่ชื่อ ตรวจให้แน่ใจว่าคุณรู้ว่าไปที่ไหน</string>
     <string name="private_address_unreadable">อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบให้แน่ใจว่าคุณรู้ว่าส่งไปที่ใด</string>
+    <string name="private_already_sent">ส่งไปแล้วที่: %1$s</string>
     <string name="private_call_length">จำนวนอักขระ: %1$d</string>
     <string name="private_cannot_answer">อุปกรณ์นี้ตรวจสอบไม่ได้ว่าเป็นคุณ จึงตอบไม่ได้</string>
     <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
