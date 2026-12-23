@@ -796,7 +796,7 @@ fun finishBrowserSignIn(
     } catch (e: Exception) {
         val message = e.message ?: ""
         val code = errorCodeOf(message)
-        log("${provider.authJwtType} sign-in: $message")
+        log("${provider.authJwtType} sign-in: $code")
         if (code == Sdk.BrowserSignInErrorCodeNotThisAttempt) {
             return BrowserSignInOutcome.Ignored
         }
