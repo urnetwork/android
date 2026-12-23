@@ -3,7 +3,8 @@ package com.bringyour.network.ui.shell
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.account.AccountSidecarRow
+import com.bringyour.network.ui.account.accountRowRoute
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -11,8 +12,7 @@ import org.junit.Test
 /**
  * The areas the shell draws as coming: each in every state the host can be
  * in, each with its own name and line, the tab roots and Account's rows on
- * the areas they open, and the migration bar, which shows nothing without
- * the sdk's Storage().
+ * the areas they open.
  */
 class SidecarAreaTest {
 
@@ -57,46 +57,28 @@ class SidecarAreaTest {
         )
     }
 
+    // which rows there are, their groups and their order is the sdk's (sidecar_account_rows_view_controller_test.go)
     @Test
-    fun accountsRowsAreLeaderboardThenTheShellsAreasInTheDesignsOrder() {
-        assertEquals(
-            listOf(
-                AccountSidecarRow.LEADERBOARD,
-                AccountSidecarRow.COMPUTE_BALANCE,
-                AccountSidecarRow.TEAM,
-                AccountSidecarRow.BRIDGE,
-                AccountSidecarRow.CONNECTED_APPS,
-                AccountSidecarRow.PLANS,
-                AccountSidecarRow.STORAGE,
-            ),
-            AccountSidecarRow.entries,
-        )
-        // Leaderboard opens today's screen inside Account (A2), no coming one
-        assertEquals(Route.AccountLeaderboard, AccountSidecarRow.LEADERBOARD.route)
-        assertEquals(R.string.leaderboard, AccountSidecarRow.LEADERBOARD.titleId)
-        assertNull(AccountSidecarRow.LEADERBOARD.area)
-    }
-
-    @Test
-    fun eachAreaRowOpensItsAreasComingScreenUnderItsName() {
+    fun everyRowOfTheSdksAccountListOpensItsPage() {
         val expected = mapOf(
-            AccountSidecarRow.COMPUTE_BALANCE to (Route.ComputeBalance to SidecarArea.COMPUTE_BALANCE),
-            AccountSidecarRow.TEAM to (Route.Team to SidecarArea.TEAM),
-            AccountSidecarRow.BRIDGE to (Route.Bridge to SidecarArea.BRIDGE),
-            AccountSidecarRow.CONNECTED_APPS to (Route.ConnectedApps to SidecarArea.CONNECTED_APPS),
-            AccountSidecarRow.PLANS to (Route.Plans to SidecarArea.PLANS),
-            AccountSidecarRow.STORAGE to (Route.Storage to SidecarArea.STORAGE),
+            Sdk.SidecarAccountRowAccount to Route.AccountPages,
+            Sdk.SidecarAccountRowLeaderboard to Route.AccountLeaderboard,
+            Sdk.SidecarAccountRowComputeBalance to Route.ComputeBalance,
+            Sdk.SidecarAccountRowTeam to Route.Team,
+            Sdk.SidecarAccountRowBridge to Route.Bridge,
+            Sdk.SidecarAccountRowConnectedApps to Route.ConnectedApps,
+            Sdk.SidecarAccountRowPlans to Route.Plans,
+            Sdk.SidecarAccountRowStorage to Route.Storage,
+            Sdk.SidecarAccountRowBeta to Route.Beta,
+            Sdk.SidecarAccountRowProfile to Route.Profile,
+            Sdk.SidecarAccountRowSessions to Route.Sessions,
+            Sdk.SidecarAccountRowApiKeys to Route.ApiKeys,
+            Sdk.SidecarAccountRowReferrals to Route.Referrals,
+            Sdk.SidecarAccountRowNetwork to Route.AccountNetwork,
+            Sdk.SidecarAccountRowEarnings to Route.Earnings,
+            Sdk.SidecarAccountRowSettings to Route.Settings,
+            Sdk.SidecarAccountRowDeveloper to Route.Developer,
         )
-        for ((row, routeAndArea) in expected) {
-            val (route, area) = routeAndArea
-            assertEquals("$row", route, row.route)
-            assertEquals("$row", area, row.area)
-            assertEquals("$row", area.nameId, row.titleId)
-        }
-    }
-
-    @Test
-    fun theMigrationBarShowsNothingWithoutStorage() {
-        assertEquals(MigrationBar.None, NoStorageBarSource().bar.value)
+        for ((id, route) in expected) assertEquals(id, route, accountRowRoute(id))
     }
 }

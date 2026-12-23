@@ -4,44 +4,53 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sdk
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-/** The same local sign-in projection as Team, scoped to the visible compact or two-pane Account card. */
+/** The Team part of Account's card (A3): the Team page's controller, for the name and the role alone. */
+@HiltViewModel
+internal class AccountTeamViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val team = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController, enrolled = false, isLoading = { it.read.isLoading },
+    )
+}
+
+/** Nothing in a network of the person's own, or while it isn't known which it is. */
 @Composable
 internal fun AccountTeamCard(
     planAccountName: String,
-    viewModel: TeamPeopleViewModel = hiltViewModel(key = "account-team-card"),
+    viewModel: AccountTeamViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
 ) {
-    val owner = LocalLifecycleOwner.current
-    val destination = remember(owner) {
-        TeamPeopleDestination(teamDetails = false) { owner.lifecycle.currentState == Lifecycle.State.RESUMED }
-    }
-    LifecycleResumeEffect(viewModel, destination, lifecycleOwner = owner) {
-        viewModel.show(destination)
-        onPauseOrDispose { viewModel.hide(destination) }
-    }
-    AccountTeamIdentity(viewModel.home.account as? TeamOverviewAccount.Team, planAccountName)
+    val team = viewModel.team.shown() ?: return
+    AccountTeamIdentity(team.identity() ?: return, planAccountName)
 }
 
+/** The Team of this sign-in; [roleId] is "" where no device has verified it. */
+@Immutable
+internal data class AccountTeam(val networkName: String, val roleId: String)
+
+private fun TeamUi.identity(): AccountTeam? =
+    if (accountId == Sdk.SidecarTeamAccountMember || accountId == Sdk.SidecarTeamAccountStanding) AccountTeam(networkName, roleId) else null
+
 @Composable
-internal fun AccountTeamIdentity(team: TeamOverviewAccount.Team?, planAccountName: String) {
-    if (team != null) {
-        Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
-            Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
-            if (team.networkName.isNotBlank() && team.networkName != planAccountName) {
-                Text(team.networkName, style = MaterialTheme.typography.titleMedium)
-            }
-            Text(stringResource(R.string.team_people_role_unavailable), style = MaterialTheme.typography.bodySmall)
-            TeamComingRow(R.string.team_network_switch)
+internal fun AccountTeamIdentity(team: AccountTeam, planAccountName: String) {
+    Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
+        Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
+        if (team.networkName.isNotBlank() && team.networkName != planAccountName) {
+            Text(team.networkName, style = MaterialTheme.typography.titleMedium)
         }
+        Text(stringResource(teamRole(team.roleId)), style = MaterialTheme.typography.bodySmall)
     }
 }

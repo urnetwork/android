@@ -531,162 +531,166 @@ fun AccountScreenContent(
         if (sidecarRows != null) {
             AccountSidecarRows(
                 rows = sidecarRows,
+                guest = loginMode != LoginMode.Authenticated,
                 navigate = navigate,
                 chosenRoute = chosenRoute,
             )
         }
 
-        if (betaRow) {
-            AccountBetaRow(navigate = navigate, selected = chosenRoute == Route.Beta)
-        }
-
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_user,
-            text = stringResource(id = R.string.profile),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Profile)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Profile
-        )
-        HorizontalDivider()
-        // the account's sign-ins, with sign out; always listed, and the
-        // screen says when the server has no session list yet. A guest
-        // network has no sign-in method to come back with, so it adds one
-        // first, like Profile
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_sessions,
-            text = stringResource(id = R.string.sessions_title),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Sessions)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Sessions
-        )
-        HorizontalDivider()
-        // the network's API keys, with create and delete, beside Sessions,
-        // the other credentials. A key gives full access to the network, so
-        // a guest network adds a sign-in method first, like Sessions
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_api_keys,
-            text = stringResource(id = R.string.api_keys_title),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.ApiKeys)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.ApiKeys
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_settings,
-            text = stringResource(id = R.string.settings),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Settings)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Settings
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_wallet,
-            text = stringResource(id = R.string.earnings),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Earnings)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Earnings
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_refer,
-            text = stringResource(id = R.string.referrals),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Referrals)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Referrals
-        )
-        HorizontalDivider()
-        // the quick connect tile and the home screen widgets need no account,
-        // so the row is open to guests too
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_widgets,
-            text = stringResource(id = R.string.widgets),
-            onClick = {
-                navigate(Route.Widgets)
-            },
-            selected = chosenRoute == Route.Widgets
-        )
-        HorizontalDivider()
-        // the extender settings of this network space, and the share and
-        // import of an extender list (EXTENDER.md K6, K7)
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_extenders,
-            text = stringResource(id = R.string.extenders),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Extenders)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Extenders,
-            helpTopic = HelpTopic.Extender,
-        )
-        HorizontalDivider()
-
-        /**
-         * view IP
-         */
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .clickable {
-                    uriHandler.openUri("https://ur.io/ip")
-                }
-                .padding(vertical = 12.dp, horizontal = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row {
-                Icon(
-                    Icons.Filled.LocationOn,
-                    contentDescription = null,
-                    tint = TextMuted
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Text(stringResource(id = R.string.check_ip))
+        // with the five tabs the sdk's list above has these too
+        if (sidecarRows == null || sidecarRows.preview) {
+            if (betaRow) {
+                AccountBetaRow(navigate = navigate, selected = chosenRoute == Route.Beta)
             }
-            Row {
-                Icon(
-                    Icons.Filled.ArrowOutward,
-                    contentDescription = null,
-                    tint = TextMuted,
-                    modifier = Modifier
-                        .size(18.dp)
-                )
 
-                Spacer(modifier = Modifier.width(4.dp))
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_user,
+                text = stringResource(id = R.string.profile),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Profile)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Profile
+            )
+            HorizontalDivider()
+            // the account's sign-ins, with sign out; always listed, and the
+            // screen says when the server has no session list yet. A guest
+            // network has no sign-in method to come back with, so it adds one
+            // first, like Profile
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_sessions,
+                text = stringResource(id = R.string.sessions_title),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Sessions)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Sessions
+            )
+            HorizontalDivider()
+            // the network's API keys, with create and delete, beside Sessions,
+            // the other credentials. A key gives full access to the network, so
+            // a guest network adds a sign-in method first, like Sessions
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_api_keys,
+                text = stringResource(id = R.string.api_keys_title),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.ApiKeys)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.ApiKeys
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_settings,
+                text = stringResource(id = R.string.settings),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Settings)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Settings
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_wallet,
+                text = stringResource(id = R.string.earnings),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Earnings)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Earnings
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_refer,
+                text = stringResource(id = R.string.referrals),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Referrals)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Referrals
+            )
+            HorizontalDivider()
+            // the quick connect tile and the home screen widgets need no account,
+            // so the row is open to guests too
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_widgets,
+                text = stringResource(id = R.string.widgets),
+                onClick = {
+                    navigate(Route.Widgets)
+                },
+                selected = chosenRoute == Route.Widgets
+            )
+            HorizontalDivider()
+            // the extender settings of this network space, and the share and
+            // import of an extender list (EXTENDER.md K6, K7)
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_extenders,
+                text = stringResource(id = R.string.extenders),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Extenders)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Extenders,
+                helpTopic = HelpTopic.Extender,
+            )
+            HorizontalDivider()
+
+            /**
+             * view IP
+             */
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .clickable {
+                        uriHandler.openUri("https://ur.io/ip")
+                    }
+                    .padding(vertical = 12.dp, horizontal = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row {
+                    Icon(
+                        Icons.Filled.LocationOn,
+                        contentDescription = null,
+                        tint = TextMuted
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(stringResource(id = R.string.check_ip))
+                }
+                Row {
+                    Icon(
+                        Icons.Filled.ArrowOutward,
+                        contentDescription = null,
+                        tint = TextMuted,
+                        modifier = Modifier
+                            .size(18.dp)
+                    )
+
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
             }
+            HorizontalDivider()
         }
-        HorizontalDivider()
 
         Spacer(modifier = Modifier.height(16.dp))
 

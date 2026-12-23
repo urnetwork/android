@@ -3,6 +3,7 @@ package com.bringyour.network.ui.settings.privacy
 import android.app.Application
 import android.provider.Settings
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
+import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -67,35 +69,41 @@ class PrivacyScreensTest {
     }
 
     @Test
-    fun previewShowsPartialCountsAndPendingWorkWithoutClaimingRemoval() {
-        val pending = mutableStateOf(true)
-        compose.setContent {
-            Column {
-                PreviewCounts(5, 2, 1, complete = !pending.value)
-                PrivacyNotices(true, pending.value, pending.value, pending.value)
-            }
-        }
+    fun partialPreviewSaysItsCountsAreNotAll() {
+        val complete = mutableStateOf(false)
+        compose.setContent { Column { PreviewCounts(5, 2, 1, complete.value) } }
         compose.onNodeWithText(app.getString(R.string.private_counts, 5, 2, 1)).assertIsDisplayed()
-        val notices = listOf(
-            R.string.private_incomplete, R.string.private_copies, R.string.private_rescan, R.string.private_team_pending,
-        )
+        compose.onNodeWithText(app.getString(R.string.private_incomplete)).assertIsDisplayed()
+        compose.runOnIdle { complete.value = true }
+        compose.onAllNodes(hasText(app.getString(R.string.private_incomplete))).assertCountEquals(0)
+    }
+
+    @Test
+    fun thePageSaysWhatIsPendingWithoutClaimingRemoval() {
+        val ui = mutableStateOf(PrivacyUi(deviceOnly = true, rewritePending = true, rescanPending = true, teamDeliveryPending = true))
+        page(ui)
+        val notices = listOf(R.string.private_copies, R.string.private_rescan, R.string.private_team_pending)
         notices.forEach { compose.onNodeWithText(app.getString(it)).assertIsDisplayed() }
-        compose.runOnIdle { pending.value = false }
+        compose.runOnIdle { ui.value = PrivacyUi(deviceOnly = true) }
         notices.forEach { compose.onAllNodes(hasText(app.getString(it))).assertCountEquals(0) }
         compose.onNodeWithText(app.getString(R.string.private_local)).assertIsDisplayed()
     }
 
     @Test
-    fun refreshedSavedRowDropsItsConfirmation() {
-        val current = mutableStateOf(PrivateReading())
+    fun aNewReadingDropsTheConfirmationToErase() {
+        val ui = mutableStateOf(PrivacyUi(saved = listOf(SavedSecret("s", 0, "Fixture", "https://example.invalid", 42, canErase = true))))
+        val token = mutableStateOf(Any())
         var erased = 0
-        compose.setContent {
-            SavedRow(current.value, 0, "Fixture", "https://example.invalid", 42, 0, true) { erased++ }
-        }
+        page(ui, token = token, actions = object : PrivacyActions {
+            override fun erase(secret: SavedSecret) {
+                erased++
+            }
+        })
+        compose.onNodeWithText("Fixture").performClick()
         compose.onNodeWithText("Erase").performClick()
         compose.onNodeWithText("Erase this saved secret?").assertIsDisplayed()
         compose.onNodeWithText("Fixture\nhttps://example.invalid").assertIsDisplayed()
-        compose.runOnIdle { current.value = PrivateReading() }
+        compose.runOnIdle { token.value = Any() }
         compose.onAllNodes(isDialog()).assertCountEquals(0)
         assertEquals(0, erased)
         compose.onNodeWithText("Erase").performClick()
@@ -105,18 +113,31 @@ class PrivacyScreensTest {
 
     @Test
     fun registrationRequiresASeparateCurrentConfirmation() {
-        val current = mutableStateOf(PrivateReading(canRegister = true))
+        val token = mutableStateOf(Any())
         var attempts = 0
-        compose.setContent { PresenceRegistration(current.value) { attempts++ } }
+        page(mutableStateOf(PrivacyUi()), canAddKey = true, token = token, actions = object : PrivacyActions {
+            override fun addKey() {
+                attempts++
+            }
+        })
         compose.onNodeWithText("Add an approval key").performClick()
         compose.onNodeWithText(app.getString(R.string.cancel)).performClick()
         compose.onNodeWithText("Add an approval key").performClick()
-        compose.runOnIdle { current.value = PrivateReading(canRegister = true) }
+        compose.runOnIdle { token.value = Any() }
         compose.onAllNodes(isDialog()).assertCountEquals(0)
         assertEquals(0, attempts)
         compose.onNodeWithText("Add an approval key").performClick()
         compose.onNodeWithText(app.getString(R.string.add)).performClick()
         assertEquals(1, attempts)
+    }
+
+    private fun page(
+        ui: State<PrivacyUi>,
+        canAddKey: Boolean = false,
+        token: State<Any> = mutableStateOf(Any()),
+        actions: PrivacyActions = object : PrivacyActions {},
+    ) = compose.setContent {
+        URNetworkTheme { PrivacyFrame(ui.value, canAddKey, token.value, actions, onBack = {}) }
     }
 
     @Test

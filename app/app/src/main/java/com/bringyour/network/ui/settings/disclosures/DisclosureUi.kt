@@ -29,6 +29,8 @@ internal data class DisclosureUi(
     val privateLines: List<String>,
     val asksText: String,
     val acknowledged: Boolean,
+    // since the person last opened it whole
+    val changed: Boolean = false,
 )
 
 internal fun SidecarDisclosureText.toUi() = DisclosureUi(
@@ -43,6 +45,7 @@ internal fun SidecarDisclosureText.toUi() = DisclosureUi(
     privateLines = getPrivate().let { lines -> sdkValues(lines.len(), lines::get) { it } },
     asksText = asksText,
     acknowledged = acknowledged,
+    changed = changed,
 )
 
 /** The names of a disclosure's parts, read before its column is laid out. */

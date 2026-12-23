@@ -1,9 +1,5 @@
 package com.bringyour.network.ui.support
 
-import android.graphics.Bitmap
-import android.text.TextUtils
-import android.text.format.DateUtils
-import android.view.View
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,33 +9,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -48,724 +33,344 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.ButtonStyle
-import com.bringyour.network.ui.components.FoldSafeAlertDialog
-import com.bringyour.network.ui.components.FoldSafeDialog
-import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
-import com.bringyour.network.ui.components.SectionLoadError
-import com.bringyour.network.ui.components.SkeletonGroup
-import com.bringyour.network.ui.components.SkeletonLine
-import com.bringyour.network.ui.components.URButton
-import com.bringyour.network.ui.components.URSwitch
-import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.settings.connections.SignedDisclosureText
+import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.settings.disclosures.disclosureWords
+import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.Locale
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TextOnBackground
-import com.bringyour.network.ui.theme.SheetBackground
-import com.bringyour.network.ui.theme.TextPrimary
-
-/** The sheet the model asks for, if any. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun SupportSheetHost(
-    ui: SupportUi,
-    settings: SupportScreenSettings,
-    actions: SupportActions,
-) {
-    val sheet = ui.sheet ?: return
-    FoldSafeModalBottomSheet(
-        onDismissRequest = actions::dismissSheet,
-        sheetState = rememberFoldSafeSheetState(),
-        containerColor = SheetBackground,
-    ) {
-        when (sheet) {
-            is SupportSheet.Notice -> SupportNoticeSheet(sheet = sheet, actions = actions)
-            is SupportSheet.Attach -> SupportAttachSheet(sheet = sheet, settings = settings, actions = actions)
-            is SupportSheet.Agents -> SupportAgentsSheet(sheet = sheet, actions = actions)
-        }
-    }
-}
-
-/** A dialog the model asks for, if any. */
-@Composable
-internal fun SupportConfirmHost(confirm: SupportConfirm?, actions: SupportActions) {
-    when (confirm) {
-        null -> Unit
-        is SupportConfirm.Secret -> FoldSafeAlertDialog(
-            onDismissRequest = actions::dismissConfirm,
-            title = { Text(stringResource(id = R.string.support_secret_title)) },
-            text = {
-                Column {
-                    Text(stringResource(id = R.string.support_secret_text))
-                    if (confirm.detail.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        // what the scan found and where, never the text itself
-                        Text(confirm.detail, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = actions::dismissConfirm) {
-                    Text(stringResource(id = R.string.support_keep_editing))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = actions::sendAnyway) {
-                    Text(stringResource(id = R.string.support_send_anyway), color = TextDanger)
-                }
-            },
-        )
-        is SupportConfirm.Delete -> FoldSafeAlertDialog(
-            onDismissRequest = actions::dismissConfirm,
-            title = { Text(stringResource(id = R.string.support_delete_title, confirm.entry)) },
-            text = { Text(stringResource(id = R.string.support_delete_text)) },
-            confirmButton = {
-                TextButton(onClick = actions::confirmDelete) {
-                    Text(stringResource(id = R.string.delete), color = TextDanger)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = actions::dismissConfirm) {
-                    Text(stringResource(id = R.string.cancel))
-                }
-            },
-        )
-    }
-}
 
 /**
  * The notice whole (S3): who reads what is sent, what could be exposed and
- * what stays private, in the policy's own words and their language. Before
- * the first message it asks, and after each change of its facts; opened from
- * the composer's line later, it only shows.
+ * what stays private, in the policy's own words and their language. Until the
+ * person has said they understand it, it asks; later it only shows. It closes
+ * by itself once they have.
  */
 @Composable
-private fun SupportNoticeSheet(sheet: SupportSheet.Notice, actions: SupportActions) {
-    val disclosure = sheet.disclosure
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 32.dp),
+internal fun SupportNoticeSheet(ui: SupportUi, text: DisclosureUi, actions: SupportActions, onClose: () -> Unit) {
+    val asks = !text.acknowledged
+    val asked = remember { asks }
+    LaunchedEffect(asks) { if (asked && !asks) onClose() }
+    LaunchedEffect(text.textVersion, text.textRevision, text.locale) { actions.openedNotice(text) }
+    KitSheet(
+        title = stringResource(if (asks) R.string.support_first_title else R.string.support_urnetwork),
+        onDismiss = onClose,
+        foot = {
+            if (asks) {
+                KitButtonPair(
+                    secondary = { KitButton(KitAction(stringResource(R.string.not_now), onClick = onClose), KitWeight.Secondary, fill = true) },
+                    primary = {
+                        KitButton(
+                            KitAction(stringResource(R.string.support_understand)) { actions.acknowledge(text) },
+                            KitWeight.Primary, fill = true, busy = ui.noticeBusy,
+                        )
+                    },
+                )
+            } else {
+                KitButton(KitAction(stringResource(R.string.close), onClick = onClose), KitWeight.Secondary, fill = true)
+            }
+        },
     ) {
-        val titleId = when {
-            !sheet.asks -> R.string.support_urnetwork
-            sheet.changed || 0 < disclosure.acknowledged -> R.string.support_notice_changed
-            else -> R.string.support_first_title
+        when (ui.noticeErrorId) {
+            Sdk.SidecarSupportNoticeErrorNone -> Unit
+            Sdk.SidecarSupportNoticeErrorChanged -> SupportSheetLine(stringResource(R.string.support_notice_changed))
+            else -> SupportSheetLine(stringResource(R.string.support_not_saved))
         }
-        Text(
-            stringResource(id = titleId),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // the text runs in its own language's direction, as English does in an
-        // Arabic window where the policy has no Arabic
-        val direction = remember(disclosure.locale) {
-            val textDirection = TextUtils.getLayoutDirectionFromLocale(Locale.forLanguageTag(disclosure.locale))
-            if (textDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
-        }
-        CompositionLocalProvider(LocalLayoutDirection provides direction) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(disclosure.summary, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
-            }
-        }
-        SupportNoticeLines(titleId = R.string.support_exposed, lines = disclosure.exposedLines, direction = direction)
-        SupportNoticeLines(titleId = R.string.support_private, lines = disclosure.privateLines, direction = direction)
-
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            stringResource(id = R.string.support_notice_version, disclosure.id, disclosure.version.toString()),
-            style = MaterialTheme.typography.bodySmall,
-            color = TextMuted,
-        )
-
-        if (!sheet.asks) {
-            Spacer(modifier = Modifier.height(16.dp))
-            URButton(onClick = actions::dismissSheet, style = ButtonStyle.OUTLINE) { style ->
-                Text(stringResource(id = R.string.close), style = style)
-            }
-            return@Column
-        }
-        sheet.error?.let { error ->
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                stringResource(id = R.string.support_not_saved),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextDanger,
-            )
-            if (error.isNotEmpty()) {
-                Text(error, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        URButton(onClick = actions::acknowledge, isProcessing = sheet.acknowledging) { style ->
-            Text(stringResource(id = R.string.support_understand), style = style)
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        TextButton(onClick = actions::dismissSheet, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text(stringResource(id = R.string.not_now))
-        }
+        SupportNoticeText(text)
     }
 }
 
 @Composable
-private fun SupportNoticeLines(titleId: Int, lines: List<String>, direction: LayoutDirection) {
-    if (lines.isEmpty()) {
-        return
+internal fun ColumnScope.SupportNoticeText(text: DisclosureUi) {
+    val words = disclosureWords(text)
+    for (line in listOf(text.summary, text.labelText, text.asksText)) {
+        if (line.isNotEmpty()) SignedDisclosureText(line, text.locale, KitType.body, TextPrimary)
     }
-    Spacer(modifier = Modifier.height(20.dp))
-    Text(
-        stringResource(id = titleId),
-        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-        color = TextPrimary,
-        modifier = Modifier.semantics { heading() },
-    )
-    CompositionLocalProvider(LocalLayoutDirection provides direction) {
-        Column(modifier = Modifier.fillMaxWidth()) {
+    for ((title, lines) in listOf(words.exposed to text.exposed, words.privateTitle to text.privateLines)) {
+        if (lines.isEmpty()) continue
+        KitSectionTitle(title, Modifier.padding(top = KitSpace.xl))
+        KitGroup {
             lines.forEach { line ->
-                Row(modifier = Modifier.padding(top = 8.dp)) {
-                    Box(
-                        modifier = Modifier
-                            .padding(top = 8.dp, end = 10.dp)
-                            .size(4.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(TextMuted)
-                    )
-                    Text(line, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground)
+                Box(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
+                    SignedDisclosureText(line, text.locale, KitType.body, TextPrimary)
                 }
             }
         }
     }
+    KitNote(words.edition, Modifier.padding(top = KitSpace.s))
+}
+
+@Composable
+private fun SupportSheetLine(text: String) {
+    Text(text, style = KitType.detail, color = TextDanger, modifier = Modifier.padding(bottom = KitSpace.m))
 }
 
 /**
- * What to add to the message (S2): screenshots from the photo picker, this
- * phone's logs, which the sdk cannot attach yet (AN-44), and the support
- * bundle. Each can be seen first, and nothing goes unless it is checked.
+ * What to add to the message (S2): pictures from the system's picker, which
+ * gives the app those alone, and the support bundle. Each can be seen first,
+ * and nothing goes unless it is switched on.
  */
 @Composable
-private fun SupportAttachSheet(
-    sheet: SupportSheet.Attach,
-    settings: SupportScreenSettings,
-    actions: SupportActions,
-) {
-    // the system's photo picker: the app is given the pictures the person
-    // chose there and no others
-    val picker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickMultipleVisualMedia(settings.imageMaxCount),
-    ) { uris -> actions.chooseImages(uris.map { it.toString() }) }
-    SupportAttachContent(
-        sheet = sheet,
-        settings = settings,
-        actions = actions,
-        choose = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-    )
+internal fun SupportAttachSheet(ui: SupportUi, picking: SupportPicking, actions: SupportActions) {
+    val limit = ui.fileMaxCount
+    // the picker's own lower bound is two
+    val many = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(limit.coerceAtLeast(2))) { uris ->
+        actions.pick(uris.map { it.toString() })
+    }
+    KitSheet(
+        title = stringResource(R.string.support_attach_title),
+        onDismiss = actions::closeAttach,
+        foot = {
+            val count = ui.selection.checkedCount
+            KitButton(
+                KitAction(
+                    if (count == 0) stringResource(R.string.done) else pluralStringResource(R.plurals.support_attach_add, count, count),
+                    enabled = !picking.busy && !ui.selectionBusy,
+                    onClick = actions::attach,
+                ),
+                KitWeight.Primary, fill = true,
+            )
+        },
+    ) {
+        SupportAttachContent(ui, picking, actions) {
+            many.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+    }
 }
 
 @Composable
-private fun SupportAttachContent(
-    sheet: SupportSheet.Attach,
-    settings: SupportScreenSettings,
-    actions: SupportActions,
-    choose: () -> Unit,
-) {
-    val selection = sheet.selection
-    // the index of the screenshot shown whole
-    var viewed by remember { mutableStateOf<Int?>(null) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 32.dp),
-    ) {
-        Text(
-            stringResource(id = R.string.support_attach_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-
-        SupportAttachRow(
-            title = stringResource(id = R.string.support_attach_screenshot),
-            line = if (selection.images.isEmpty()) {
-                ""
-            } else {
-                pluralStringResource(
-                    id = R.plurals.support_screenshots,
-                    count = selection.images.size,
-                    selection.images.size,
-                )
+internal fun ColumnScope.SupportAttachContent(ui: SupportUi, picking: SupportPicking, actions: SupportActions, onChoose: () -> Unit) {
+    val files = ui.selection.files
+    val busy = picking.busy || ui.selectionBusy
+    val choose = KitAction(stringResource(R.string.choose_photo), onClick = onChoose)
+    // the picture shown whole
+    var viewed by remember { mutableStateOf<SupportFile?>(null) }
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.support_attach_screenshot),
+            supporting = if (files.isEmpty()) null else pluralStringResource(R.plurals.support_screenshots, files.size, files.size),
+            end = when {
+                busy -> KitEnd.Busy(stringResource(R.string.loading))
+                files.isEmpty() -> KitEnd.Act(choose)
+                else -> KitEnd.Switch(ui.selection.filesChecked, actions::checkFiles)
             },
-            checked = selection.imagesChecked,
-            // a check with nothing chosen chooses
-            setChecked = { if (selection.images.isEmpty()) choose() else actions.setImagesChecked(it) },
-            enabled = !sheet.readingImages,
-        ) {
-            if (sheet.readingImages) {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp), color = TextMuted, strokeWidth = 2.dp)
-            } else if (selection.images.size < settings.imageMaxCount) {
-                TextButton(onClick = choose) {
-                    Text(stringResource(id = R.string.choose_photo))
-                }
-            }
-        }
-        if (selection.images.isNotEmpty()) {
-            Row(
-                modifier = Modifier.padding(start = 48.dp, bottom = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                selection.images.forEachIndexed { index, image ->
-                    SupportThumbnail(
-                        image = image,
-                        edgePixelCount = settings.thumbnailEdgePixelCount,
-                        open = { viewed = index },
-                        remove = { actions.removeSelectedImage(index) },
-                    )
-                }
-            }
-        }
-        HorizontalDivider()
-
-        // coming: no checkbox, so nothing looks like it should work
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 48.dp, top = 12.dp, bottom = 12.dp),
-        ) {
-            Column {
-                Text(
-                    stringResource(id = R.string.support_attach_device_logs),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = TextMuted,
-                )
-                Text(
-                    stringResource(id = R.string.coming_soon),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                )
-            }
-        }
-        HorizontalDivider()
-
-        if (sheet.followUp) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 48.dp, top = 12.dp, bottom = 12.dp),
-            ) {
-                Column {
-                    Text(
-                        stringResource(id = R.string.support_attach_bundle),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = TextMuted,
-                    )
-                    Text(
-                        stringResource(id = R.string.support_attach_bundle_reply),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted,
-                    )
-                }
-            }
-        } else {
-            SupportAttachRow(
-                title = stringResource(id = R.string.support_attach_bundle),
-                line = stringResource(id = R.string.support_attach_bundle_line),
-                checked = selection.bundleChecked,
-                setChecked = actions::setBundleChecked,
-                enabled = true,
-            ) {
-                TextButton(onClick = actions::previewBundle) {
-                    Text(stringResource(id = R.string.support_preview))
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            stringResource(id = R.string.support_attach_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = TextMuted,
         )
-        sheet.notice?.let {
-            Spacer(modifier = Modifier.height(8.dp))
-            SupportNoticeLine(it)
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        URButton(onClick = actions::addSelection, enabled = !sheet.readingImages) { style ->
-            val count = selection.checkedCount
-            Text(
-                if (count == 0) {
-                    stringResource(id = R.string.done)
-                } else {
-                    pluralStringResource(id = R.plurals.support_attach_add, count = count, count)
-                },
-                style = style,
-            )
-        }
-    }
-
-    viewed?.let { index ->
-        val image = selection.images.getOrNull(index)
-        if (image == null) {
-            viewed = null
-        } else {
-            SupportImageDialog(image = image, settings = settings, close = { viewed = null })
-        }
-    }
-    sheet.preview?.let { preview ->
-        SupportBundleDialog(preview = preview, retry = actions::previewBundle, close = actions::closePreview)
-    }
-}
-
-/** One thing to add: its checkbox, its name and line, and what else it offers. */
-@Composable
-private fun SupportAttachRow(
-    title: String,
-    line: String,
-    checked: Boolean,
-    setChecked: (Boolean) -> Unit,
-    enabled: Boolean,
-    trailing: @Composable () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = setChecked)
-                .padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // the row is the control
-            Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(end = 12.dp).size(36.dp))
-            Column {
-                Text(title, style = MaterialTheme.typography.bodyLarge, color = TextOnBackground)
-                if (line.isNotEmpty()) {
-                    Text(line, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        if (files.isNotEmpty()) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                files.forEach { file ->
+                    SupportThumbnail(file, picking.settings, onOpen = { viewed = file }, onRemove = { actions.removeFile(file.key) })
                 }
+                if (files.size < ui.fileMaxCount && !busy) KitButton(choose, KitWeight.Text, Modifier.weight(1f, fill = false))
             }
         }
-        trailing()
     }
+    val refused = picking.failed || ui.selectionErrorId == Sdk.SidecarSupportFileErrorRefused
+    when {
+        ui.selectionErrorId == Sdk.SidecarSupportFileErrorLimit ->
+            KitNote(pluralStringResource(R.plurals.support_image_limit, ui.fileMaxCount, ui.fileMaxCount), Modifier.padding(top = KitSpace.s))
+        refused -> KitNote(stringResource(R.string.support_image_refused), Modifier.padding(top = KitSpace.s))
+    }
+    KitGroup(Modifier.padding(top = KitSpace.l)) {
+        KitRow(
+            title = stringResource(R.string.support_attach_bundle),
+            supporting = stringResource(R.string.support_attach_bundle_line),
+            end = KitEnd.Switch(ui.selection.bundleChecked, actions::checkBundle),
+        )
+        KitRow(title = stringResource(R.string.support_preview), end = KitEnd.Go(), onClick = actions::readBundle)
+    }
+    KitGroup(Modifier.padding(top = KitSpace.l)) {
+        KitRow(
+            title = stringResource(R.string.support_attach_device_logs),
+            supporting = stringResource(R.string.coming_soon),
+            enabled = false,
+        )
+    }
+    KitNote(stringResource(R.string.support_attach_note), Modifier.padding(top = KitSpace.s))
+    viewed?.let { file -> SupportPictureSheet(file, picking.settings) { viewed = null } }
 }
 
-/** A screenshot as it will be sent, small: a tap shows it whole. */
+/** A picture as it will be sent, small: a tap shows it whole. */
 @Composable
-private fun SupportThumbnail(image: SupportImage, edgePixelCount: Int, open: () -> Unit, remove: () -> Unit) {
-    val bitmap by produceState<Bitmap?>(initialValue = null, image) {
-        value = withContext(Dispatchers.Default) { supportThumbnail(image, edgePixelCount) }
-    }
-    val description = stringResource(id = R.string.support_preview)
-    Box {
+private fun SupportThumbnail(file: SupportFile, settings: SupportImageSettings, onOpen: () -> Unit, onRemove: () -> Unit) {
+    val image = rememberSupportImage(file.path, settings.thumbnailEdgePixelCount)
+    val preview = stringResource(R.string.support_preview)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            modifier = Modifier
-                .size(72.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(PageBackground)
-                .clickable(onClickLabel = description, role = Role.Image, onClick = open),
+            Modifier.size(72.dp).clip(KitShape.small).background(kitCardColor()).clickable(onClickLabel = preview, role = Role.Image, onClick = onOpen),
         ) {
-            bitmap?.let {
-                Image(
-                    bitmap = it.asImageBitmap(),
-                    contentDescription = description,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+            if (image != null) Image(image, file.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
-        IconButton(
-            onClick = remove,
-            modifier = Modifier.align(Alignment.TopEnd).size(28.dp),
-        ) {
-            Icon(
-                Icons.Filled.Close,
-                contentDescription = stringResource(id = R.string.remove),
-                tint = TextOnBackground,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .background(PageBackground.copy(alpha = 0.7f))
-                    .padding(2.dp)
-                    .size(16.dp),
-            )
+        IconButton(onClick = onRemove) {
+            Icon(Icons.Filled.Close, stringResource(R.string.remove), Modifier.size(KitSpace.l), tint = TextMuted)
         }
     }
 }
 
-/** The picture that will be sent, whole. */
 @Composable
-private fun SupportImageDialog(image: SupportImage, settings: SupportScreenSettings, close: () -> Unit) {
-    val bitmap by produceState<Bitmap?>(initialValue = null, image) {
-        value = withContext(Dispatchers.Default) { supportThumbnail(image, settings.imageMaxEdgePixelCount) }
+private fun rememberSupportImage(path: String, maxEdge: Int): ImageBitmap? {
+    val image by produceState<ImageBitmap?>(null, path, maxEdge) {
+        value = withContext(Dispatchers.IO) { supportThumbnail(path, maxEdge)?.asImageBitmap() }
     }
-    FoldSafeDialog(onDismissRequest = close) {
-        Column(
-            modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(SheetBackground)
-                .padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            bitmap?.let {
-                Image(
-                    bitmap = it.asImageBitmap(),
-                    contentDescription = stringResource(id = R.string.support_attach_screenshot),
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.weight(1f, fill = false).fillMaxWidth(),
-                )
-            }
-            TextButton(onClick = close) {
-                Text(stringResource(id = R.string.close))
-            }
-        }
+    return image
+}
+
+@Composable
+private fun SupportPictureSheet(file: SupportFile, settings: SupportImageSettings, onClose: () -> Unit) {
+    val image = rememberSupportImage(file.path, settings.imageMaxEdgePixelCount)
+    KitSheet(title = stringResource(R.string.support_preview), onDismiss = onClose) {
+        if (image != null) Image(image, file.name, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth)
     }
 }
 
 /** The support bundle whole: every event it holds, as support would read it. */
 @Composable
-private fun SupportBundleDialog(preview: SupportBundlePreview, retry: () -> Unit, close: () -> Unit) {
-    FoldSafeDialog(onDismissRequest = close) {
-        Column(
-            modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(SheetBackground)
-                .padding(16.dp),
-        ) {
-            Text(
-                stringResource(id = R.string.support_attach_bundle),
-                style = MaterialTheme.typography.titleLarge,
-                color = TextPrimary,
-                modifier = Modifier.semantics { heading() },
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            when (preview) {
-                SupportBundlePreview.Loading -> SkeletonGroup(modifier = Modifier.fillMaxWidth()) {
-                    repeat(4) {
-                        SkeletonLine(height = 16.dp, modifier = Modifier.padding(vertical = 6.dp))
-                    }
-                }
-                is SupportBundlePreview.Failed -> {
-                    SectionLoadError(onRetry = retry)
-                    if (preview.message.isNotEmpty()) {
-                        Text(preview.message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-                    }
-                }
-                is SupportBundlePreview.Shown -> SupportBundleLines(
-                    bundle = preview.bundle,
-                    modifier = Modifier.weight(1f, fill = false),
+internal fun SupportBundleSheet(bundle: SupportBundle, actions: SupportActions) {
+    KitSheet(
+        title = stringResource(R.string.support_attach_bundle),
+        onDismiss = actions::closeBundle,
+        foot = { KitButton(KitAction(stringResource(R.string.close), onClick = actions::closeBundle), KitWeight.Secondary, fill = true) },
+    ) { SupportBundleContent(bundle, actions) }
+}
+
+@Composable
+internal fun ColumnScope.SupportBundleContent(bundle: SupportBundle, actions: SupportActions) {
+    val events = pluralStringResource(R.plurals.support_bundle_events, bundle.eventCount, bundle.eventCount)
+    when (bundle.read.shown.body) {
+        KitBody.Skeleton -> KitSkeleton(4, lines = 1)
+        KitBody.Content -> {
+            Text(events, style = KitType.body, color = TextPrimary)
+            if (0 < bundle.omittedCount) {
+                KitNote(pluralStringResource(R.plurals.support_bundle_omitted, bundle.omittedCount, bundle.omittedCount))
+            }
+            // its own list: a bundle holds hundreds of lines
+            LazyColumn(
+                Modifier
+                    .padding(top = KitSpace.s)
+                    .fillMaxWidth()
+                    .heightIn(max = 480.dp)
+                    .clip(KitShape.small)
+                    .background(MediumOverlay)
+                    .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
+            ) { items(bundle.lines) { line -> Text(line, style = KitType.code, color = TextPrimary) } }
+        }
+        KitBody.Empty -> KitMessage(events)
+        else -> KitMessage(stringResource(R.string.load_failed), action = KitAction(stringResource(R.string.retry), onClick = actions::readBundle))
+    }
+}
+
+/** What the person's agents may do here (§28.6): their own act in the app, which the notice says they can take. */
+@Composable
+internal fun SupportAgentsSheet(ui: SupportUi, actions: SupportActions, onClose: () -> Unit) {
+    KitSheet(title = stringResource(R.string.support_agents), onDismiss = onClose) { SupportAgentsContent(ui, actions) }
+}
+
+@Composable
+internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportActions) {
+    val agents = ui.agents
+    val policy = stringResource(R.string.support_agents_policy)
+    if (ui.failedActId == Sdk.SidecarSupportActAgents) SupportSheetLine(stringResource(R.string.support_not_saved))
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.support_agents_write),
+            supporting = policy.takeIf { agents.networkWriteOff },
+            enabled = !agents.busy && !agents.networkWriteOff,
+            end = KitEnd.Switch(agents.mayWrite) { actions.setAgents(it, agents.mayAttach) },
+        )
+        KitRow(
+            title = stringResource(R.string.support_agents_logs),
+            supporting = policy.takeIf { agents.networkAttachOff },
+            enabled = !agents.busy && agents.mayWrite && !agents.networkWriteOff && !agents.networkAttachOff,
+            end = KitEnd.Switch(agents.mayAttach) { actions.setAgents(agents.mayWrite, it) },
+        )
+    }
+}
+
+/** After a delete, the person's own record of the item: another question, how it goes, and what a team keeps. */
+@Composable
+internal fun SupportErasureSheet(erasure: SupportErasure, actions: SupportActions) {
+    val offered = erasure.stateId == Sdk.SidecarSupportErasureOffered
+    val failed = erasure.stateId == Sdk.SidecarSupportErasureFailed
+    KitSheet(
+        title = stringResource(R.string.support_erase_title),
+        onDismiss = actions::closeErasure,
+        foot = {
+            if (offered || failed) {
+                KitButtonPair(
+                    secondary = {
+                        KitButton(KitAction(stringResource(R.string.not_now), onClick = actions::closeErasure), KitWeight.Secondary, fill = true)
+                    },
+                    primary = {
+                        KitButton(
+                            KitAction(
+                                stringResource(if (failed) R.string.retry else R.string.support_erase),
+                                danger = true, onClick = { actions.eraseRecord(erasure.entry) },
+                            ),
+                            KitWeight.Primary, fill = true,
+                        )
+                    },
                 )
+            } else {
+                KitButton(KitAction(stringResource(R.string.close), onClick = actions::closeErasure), KitWeight.Secondary, fill = true)
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            TextButton(onClick = close, modifier = Modifier.align(Alignment.End)) {
-                Text(stringResource(id = R.string.close))
-            }
-        }
-    }
+        },
+    ) { SupportErasureContent(erasure) }
 }
 
 @Composable
-private fun SupportBundleLines(bundle: SupportBundle, modifier: Modifier) {
-    val context = LocalContext.current
-    val codeStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)
-    LazyColumn(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(bottom = 8.dp)) {
-        item {
-            Text(
-                pluralStringResource(
-                    id = R.plurals.support_bundle_events,
-                    count = bundle.events.size,
-                    bundle.events.size,
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextOnBackground,
-            )
-            if (0 < bundle.omitted) {
-                Text(
-                    pluralStringResource(
-                        id = R.plurals.support_bundle_omitted,
-                        count = bundle.omitted,
-                        bundle.omitted,
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted,
-                )
-            }
-            // the header's and the events' own names, as support reads them
-            bundle.header.forEach { (name, value) ->
-                Text(supportCodeLine(name, value), style = codeStyle, color = TextMuted)
-            }
-            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-        }
-        itemsIndexed(bundle.events) { _, event ->
-            Column(modifier = Modifier.padding(bottom = 8.dp)) {
-                Text(
-                    DateUtils.formatDateTime(
-                        context,
-                        event.atMillis,
-                        DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = TextMuted,
-                )
-                Text(
-                    supportEventLine(event),
-                    style = codeStyle,
-                    color = TextOnBackground,
-                )
-            }
-        }
+internal fun ColumnScope.SupportErasureContent(erasure: SupportErasure) {
+    val line = when (erasure.stateId) {
+        Sdk.SidecarSupportErasureOffered -> R.string.support_erase_text
+        Sdk.SidecarSupportErasureRuns -> R.string.support_erase_runs
+        Sdk.SidecarSupportErasureDone -> R.string.support_erase_done
+        else -> R.string.support_erase_failed
     }
+    Text(stringResource(line, erasure.entry), style = KitType.body, color = TextPrimary)
+    if (erasure.teamKeepsRow) KitNote(stringResource(R.string.support_erase_team), Modifier.padding(top = KitSpace.s))
 }
 
-/**
- * What the person's agents may do here (§28.6's support key), which the
- * notice says they can stop: their own act in the app.
- */
+/** The scan found what looks like a secret: it names the file and never the words, and sends only on the person's yes. */
 @Composable
-private fun SupportAgentsSheet(sheet: SupportSheet.Agents, actions: SupportActions) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 32.dp),
-    ) {
-        Text(
-            stringResource(id = R.string.support_agents),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(modifier = Modifier.height(12.dp))
-        val settings = sheet.settings
-        if (settings == null && sheet.error == null) {
-            SkeletonGroup(modifier = Modifier.fillMaxWidth()) {
-                repeat(2) {
-                    SkeletonLine(height = 20.dp, modifier = Modifier.padding(vertical = 14.dp))
-                }
-            }
-        }
-        if (settings != null) {
-            SupportSwitchRow(
-                text = stringResource(id = R.string.support_agents_write),
-                checked = settings.agents,
-                enabled = !sheet.saving,
-                toggle = { actions.setAgents(settings.copy(agents = !settings.agents)) },
-            )
-            SupportSwitchRow(
-                text = stringResource(id = R.string.support_agents_logs),
-                checked = settings.agentLogs,
-                enabled = !sheet.saving && settings.agents,
-                toggle = { actions.setAgents(settings.copy(agentLogs = !settings.agentLogs)) },
-            )
-        }
-        sheet.error?.let { error ->
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                stringResource(id = R.string.support_not_saved),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextDanger,
-            )
-            if (error.isNotEmpty()) {
-                Text(error, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            }
-        }
-    }
-}
-
-@Composable
-private fun SupportSwitchRow(text: String, checked: Boolean, enabled: Boolean, toggle: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) TextOnBackground else TextMuted,
-            modifier = Modifier.weight(1f).padding(end = 12.dp),
-        )
-        URSwitch(checked = checked, toggle = toggle, enabled = enabled)
-    }
-}
-
-@Composable
-private fun SupportSheetPreview(content: @Composable () -> Unit) {
-    URNetworkTheme {
-        Box(modifier = Modifier.background(SheetBackground).padding(top = 24.dp)) {
-            content()
-        }
-    }
-}
-
-@Preview
-@Composable
-private fun SupportNoticeSheetPreview() {
-    SupportSheetPreview {
-        SupportNoticeSheet(
-            sheet = SupportSheet.Notice(previewDisclosure.copy(acknowledged = 0), asks = true),
-            actions = PreviewSupportActions,
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun SupportNoticeChangedPreview() {
-    SupportSheetPreview {
-        SupportNoticeSheet(
-            sheet = SupportSheet.Notice(
-                previewDisclosure.copy(version = 2),
-                asks = true,
-                error = "the vault is not writable",
-            ),
-            actions = PreviewSupportActions,
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun SupportAttachSheetPreview() {
-    SupportSheetPreview {
-        SupportAttachContent(
-            sheet = SupportSheet.Attach(selection = SupportAttachments(bundleChecked = true), followUp = false),
-            settings = SupportScreenSettings.default(),
-            actions = PreviewSupportActions,
-            choose = {},
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun SupportAgentsSheetPreview() {
-    SupportSheetPreview {
-        SupportAgentsSheet(
-            sheet = SupportSheet.Agents(SupportAgentSettings(agents = true, agentLogs = false)),
-            actions = PreviewSupportActions,
-        )
-    }
+internal fun SupportSecretConfirm(fileName: String, actions: SupportActions) {
+    KitConfirm(
+        title = stringResource(R.string.support_secret_title),
+        body = stringResource(R.string.support_secret_text),
+        confirm = KitAction(stringResource(R.string.support_send_anyway), danger = true, onClick = actions::sendAnyway),
+        onDismiss = actions::keepEditing,
+        extra = if (fileName.isEmpty()) null else ({ KitNote(stringResource(R.string.support_secret_file, pageName(fileName))) }),
+    )
 }

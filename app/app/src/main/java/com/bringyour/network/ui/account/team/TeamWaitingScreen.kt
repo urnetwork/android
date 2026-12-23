@@ -1,125 +1,237 @@
 package com.bringyour.network.ui.account.team
 
-import android.text.BidiFormatter
-import android.text.TextDirectionHeuristics
-import androidx.compose.foundation.layout.Arrangement
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 
-internal fun LazyListScope.teamWaitingItems(
-    ui: TeamAdmissionsUi,
-    compare: (TeamAdmission, Boolean) -> Unit,
-    decide: (TeamAdmission?, AdmissionDecision) -> Unit,
-    reload: () -> Unit,
-) {
-    val rows = ui.rows
-    if (rows == null || ui.failed || rows.isEmpty()) {
-        item {
-            val message = when {
-                ui.failed -> R.string.sidecar_state_unavailable
-                rows == null -> R.string.loading
-                else -> R.string.team_wait_empty
+/** What the waiting list and an open request ask for. */
+internal interface TeamWaitingActions {
+    fun refresh() = Unit
+    fun older() = Unit
+    fun newer() = Unit
+    fun atNewest(atNewest: Boolean) = Unit
+    fun open(key: String) = Unit
+    fun close(id: Long) = Unit
+    fun compare(id: Long, compared: Boolean) = Unit
+    fun approve(id: Long) = Unit
+}
+
+/** The waiting devices (TM3), and the request of the one that is open in their place. */
+@Composable
+internal fun TeamWaitingPage(viewModel: TeamViewModel, onBack: () -> Unit) {
+    val page = viewModel.waiting
+    val ui = page.shown()
+    val actions = remember(viewModel) {
+        object : TeamWaitingActions {
+            override fun refresh() {
+                page.controller?.refresh()
             }
-            Text(stringResource(message), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+
+            override fun older() {
+                page.controller?.loadOlder()
+            }
+
+            override fun newer() {
+                page.controller?.loadNewer()
+            }
+
+            override fun atNewest(atNewest: Boolean) {
+                page.controller?.setAtNewest(atNewest)
+            }
+
+            override fun open(key: String) {
+                page.controller?.openRequest(key)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeRequest(id)
+            }
+
+            override fun compare(id: Long, compared: Boolean) {
+                page.controller?.setCompared(id, compared)
+            }
+
+            override fun approve(id: Long) {
+                page.controller?.approve(id)
+            }
         }
     }
-    if (rows != null) {
-        items(rows, key = { it.id }) { row ->
-            TeamAdmissionRow(row, ui, compare, decide)
-            HorizontalDivider()
-        }
-        if (rows.count { it.canApprove } > 1) {
-            item {
-                Button(onClick = { decide(null, AdmissionDecision.Approve) }, enabled = ui.canApproveAll) {
-                    Text(stringResource(R.string.team_wait_all))
-                }
-            }
+    val host = viewModel.hostState.now()
+    val request = ui?.request
+    // the list keeps its place while a request stands over it
+    val list = rememberSaveableStateHolder()
+    if (request == null) {
+        list.SaveableStateProvider(LIST) { TeamWaitingFrame(ui, host, actions, onBack) }
+    } else {
+        BackHandler { actions.close(request.id) }
+        TeamWaitingRequestFrame(request, actions, onBack = { actions.close(request.id) })
+    }
+}
+
+private const val LIST = "list"
+
+/** TM3's list in its frame, drawn from state alone. */
+@Composable
+internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, actions: TeamWaitingActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.team_wait_empty),
+        failed = stringResource(R.string.team_failed),
+        unavailable = teamSignInWords(read),
+    )
+    val approved = teamApprovedWords(ui?.approvedId.orEmpty())
+    val leave = stringResource(R.string.team_wait_leave)
+    KitScreen(title = stringResource(R.string.waiting_for_approval), onBack = onBack) {
+        KitWindowList(
+            window = ui?.devices ?: noDevices,
+            failed = words.failed,
+            onOlder = actions::older,
+            onNewer = actions::newer,
+            onFollowing = actions::atNewest,
+            head = {
+                approved.forEach { note(it, key = it) }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) { note(leave, key = "leave") }
+            },
+        ) { device ->
+            KitRow(
+                title = device.shownName(),
+                modifier = Modifier.semantics { isSensitiveData = true },
+                supporting = device.facts(teamWaitingReason(device.reasonId)),
+                end = KitEnd.Go(device.raisedMillis.takeIf { it != 0L }?.let { pageTime(it) }),
+                onClick = { actions.open(device.key) },
+            )
         }
     }
-    if (rows != null || ui.failed) {
-        item {
-            OutlinedButton(onClick = reload, enabled = !ui.busy) {
-                Text(stringResource(if (ui.failed) R.string.retry else R.string.team_wait_refresh))
+}
+
+private val noDevices = KitWindow<TeamWaitingDevice>(emptyList(), KitNewest.First)
+
+/** What the last approval did: "Approved", and what is left to do. */
+@Composable
+private fun teamApprovedWords(id: String): List<String> = when (id) {
+    Sdk.SidecarTeamApprovedOwn -> listOf(stringResource(R.string.bot_run_approved))
+    Sdk.SidecarTeamApprovedColleague -> listOf(stringResource(R.string.bot_run_approved), stringResource(R.string.team_wait_confirm_own))
+    Sdk.SidecarTeamApprovedSigned -> listOf(stringResource(R.string.other_device_pending))
+    else -> emptyList()
+}
+
+// their address, else the id the Team knows them by
+private fun TeamWaitingDevice.shownName(): String = pageAddress(memberEmail.ifEmpty { memberId })
+
+@Composable
+private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
+    if (mine) stringResource(R.string.team_people_you) else null,
+    if (1 < signaturesNeeded) stringResource(R.string.other_device_signatures) + " " + signatures + "/" + signaturesNeeded else null,
+    reason,
+)
+
+/**
+ * One device's request (TM3): whose it is, its safety number, who to compare
+ * it with, that it was compared, and Approve. One that isn't the person's to
+ * approve says who can, and one that no longer waits says so.
+ */
+@Composable
+internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamWaitingActions, onBack: () -> Unit) {
+    val device = request.device
+    val offered = device.reasonId.isEmpty()
+    KitScreen(
+        title = stringResource(R.string.waiting_for_approval),
+        onBack = onBack,
+        foot = if (!offered) null else {
+            {
+                KitButton(
+                    KitAction(stringResource(R.string.bot_run_approve), enabled = request.canApprove, onClick = { actions.approve(request.id) }),
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = request.sending,
+                )
             }
+        },
+    ) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { isSensitiveData = true }) {
+            KitRow(
+                title = device.shownName(),
+                supporting = device.facts(reason = null),
+                end = if (device.raisedMillis == 0L) KitEnd.None else KitEnd.Value(pageTime(device.raisedMillis)),
+            )
+            teamWaitingReason(device.reasonId)?.let { TeamWaitingNote(it) }
+            if (request.safetyNumber.isNotEmpty()) TeamSafetyNumber(request.safetyNumber)
+            if (offered) {
+                TeamWaitingNote(stringResource(if (device.mine) R.string.team_wait_compare_own else R.string.team_wait_compare_person))
+                KitRow(
+                    title = stringResource(R.string.team_wait_compare),
+                    end = KitEnd.Switch(request.compared) { actions.compare(request.id, it) },
+                    enabled = !request.sending,
+                )
+            }
+            request.error?.let { TeamWaitingNote(teamRefusalText(it)) }
         }
     }
 }
 
 @Composable
-private fun TeamAdmissionRow(
-    row: TeamAdmission,
-    ui: TeamAdmissionsUi,
-    compare: (TeamAdmission, Boolean) -> Unit,
-    decide: (TeamAdmission?, AdmissionDecision) -> Unit,
-) {
-    val bidi = BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
-    Column(
-        modifier = Modifier.fillMaxWidth().semantics { isSensitiveData = true }.padding(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(stringResource(R.string.device), style = MaterialTheme.typography.labelMedium)
-        Text(bidi.unicodeWrap(row.deviceId, TextDirectionHeuristics.LTR))
-        Text(stringResource(R.string.team_people_member_id), style = MaterialTheme.typography.labelMedium)
-        Text(bidi.unicodeWrap(row.memberId, TextDirectionHeuristics.LTR))
-        Text(stringResource(R.string.team_wait_number), style = MaterialTheme.typography.labelMedium)
-        if (row.safetyNumber == null) {
-            Text(stringResource(R.string.sidecar_state_unavailable))
-        } else {
-            Text(
-                row.safetyNumber,
-                style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
-                fontFamily = FontFamily.Monospace,
-            )
-            if (row.canApprove) {
-                val checked = row.id in ui.compared
-                Row(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(
-                        value = checked, enabled = !ui.busy, role = Role.Checkbox, onValueChange = { compare(row, it) },
-                    ),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Checkbox(checked = checked, onCheckedChange = null, enabled = !ui.busy)
-                    Text(stringResource(R.string.team_wait_compare))
-                }
-            }
-        }
-        if (row.canApprove) {
-            Button(onClick = { decide(row, AdmissionDecision.Approve) }, enabled = ui.canApprove(row)) {
-                Text(stringResource(R.string.bot_run_approve))
-            }
-        }
-        OutlinedButton(onClick = { decide(row, AdmissionDecision.Refuse) }, enabled = row.canRefuse && !ui.busy) {
-            Text(stringResource(R.string.team_wait_refuse))
-        }
-        if (!row.canRefuse) Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.bodySmall)
-    }
+private fun TeamWaitingNote(text: String) = KitNote(text, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s))
+
+/** Who can approve a device this person can't, or what it waits for; null where it is theirs to approve. */
+@Composable
+private fun teamWaitingReason(id: String): String? = when (id) {
+    Sdk.SidecarTeamWaitingOther -> stringResource(R.string.team_wait_other)
+    Sdk.SidecarTeamWaitingSigned -> stringResource(R.string.other_device_pending)
+    Sdk.SidecarTeamWaitingNoNumber -> stringResource(R.string.team_wait_no_number)
+    Sdk.SidecarTeamWaitingGone -> stringResource(R.string.team_wait_gone)
+    else -> teamReason(id)
 }
+
+/** The number both devices show: three lines of four groups, read left to right in every language. */
+@Composable
+internal fun TeamSafetyNumber(groups: List<String>) {
+    val name = stringResource(R.string.team_wait_number)
+    val number = remember(groups) { groups.chunked(GROUPS_PER_LINE).joinToString("\n") { it.joinToString(" ") } }
+    Text(
+        number,
+        style = KitType.code.copy(textDirection = TextDirection.Ltr),
+        color = TextPrimary,
+        modifier = Modifier
+            .padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
+            .semantics { contentDescription = listOf(name, number).joinToString(" ") },
+    )
+}
+
+private const val GROUPS_PER_LINE = 4

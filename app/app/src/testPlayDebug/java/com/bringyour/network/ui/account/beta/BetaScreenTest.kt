@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.FakeSidecarShell
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarGateStore
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -312,15 +313,11 @@ class BetaScreenTest {
     // the chain: the view model over BetaAccess over a fake sdk and the gate
 
     private class FakeSdk : BetaSdk {
-        val availability = mutableListOf<(Boolean?) -> Unit>()
         val leaves = mutableListOf<(BetaCallResult) -> Unit>()
         val events = mutableListOf<BetaEvent>()
         var otherCalls = 0
 
         override fun followNetwork(onChange: (String?, () -> Boolean) -> Unit) = onChange("n1") { true }
-        override fun readAvailability(answer: (Boolean?) -> Unit) {
-            availability += answer
-        }
         override fun request(answer: (BetaCallResult) -> Unit) {
             otherCalls += 1
         }
@@ -343,10 +340,18 @@ class BetaScreenTest {
         }
     }
 
+    private fun gate(shell: FakeSidecarShell, store: SidecarGateStore = Store(), testChannel: Boolean = true) = SidecarAppGate(
+        developerSwitchAllowed = false,
+        testChannel = testChannel,
+        store = store,
+        openShell = { shell },
+        post = { it() },
+    ).apply { follow() }
+
     @Test
     fun aVisibleCardCountsOnceForEachVisitAcrossAllStates() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val gate = gate(FakeSidecarShell())
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         val visiting = androidx.compose.runtime.mutableStateOf(false)
@@ -382,7 +387,7 @@ class BetaScreenTest {
     @Test
     fun theExplainerCountsEachAreaOnceWhileItsStateChanges() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val gate = gate(FakeSidecarShell())
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         val area = androidx.compose.runtime.mutableStateOf(BetaArea.BURNER)
@@ -408,13 +413,13 @@ class BetaScreenTest {
     fun aMembersLeaveTurnsBurnerAndBotOffAndDeletesNothing() {
         val sdk = FakeSdk()
         val store = Store()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store, testChannel = true)
+        val shell = FakeSidecarShell()
+        val gate = gate(shell, store)
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         var planReads = 0
         access.beginPlanRead()?.invoke(EarlyAccessState(EarlyAccessView.ADMITTED))
-        sdk.availability.removeAt(0)(true)
-        assertTrue("on for a member", gate.open.value)
+        assertEquals("beta member 1", shell.calls.last())
 
         compose.setContent {
             URNetworkTheme {
@@ -433,7 +438,7 @@ class BetaScreenTest {
         compose.runOnIdle { sdk.leaves.removeAt(0)(BetaCallResult.TAKEN) }
         compose.waitForIdle()
 
-        assertFalse("off once the server took the leave", gate.open.value)
+        assertEquals("off once the server took the leave", "beta offered 1", shell.calls.last())
         assertEquals(1, planReads)
         // The request card replaces the member card during the same visit.
         compose.onNodeWithTag(BETA_REQUEST_TAG).assertExists()
@@ -446,7 +451,7 @@ class BetaScreenTest {
     @Test
     fun aBuildWithoutTheSwitchDrawsNoBetaString() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store())
+        val gate = gate(FakeSidecarShell(), testChannel = false)
         val access = BetaAccess(testChannel = false, sdk = sdk, gate = gate, post = { it() })
         // whatever the plan says, the production build reads none of it
         for (view in EarlyAccessView.entries) {
@@ -489,6 +494,5 @@ class BetaScreenTest {
         }
         assertFalse(gate.open.value)
         assertTrue(sdk.events.isEmpty())
-        assertTrue(sdk.availability.isEmpty())
     }
 }

@@ -17,8 +17,8 @@ package com.bringyour.network.sidecar
  * - The wakes ([SidecarWakes]): a vendor message's data fields, §18.7's
  *   {"t": class, "v": version} (classifyWake), name a topic class, and a class
  *   with an sdk call runs it in the open Sidecar: the app's in the
- *   foreground, else one the host opens for it in a window the OS granted
- *   ([SidecarLifecycle.setWakeWindow]), which ends with the call. Today only
+ *   foreground, else the one the host lets run for it in a window the OS
+ *   granted ([SdkSidecarHost.setWakeWindow]), which ends with the call. Today only
  *   support has one, Support().Wake (owner decision 783); mail, team, evs and
  *   core wakes have none in the sdk (AN-135) and end [SidecarWakeEnd.NOT_BUILT],
  *   opening nothing.

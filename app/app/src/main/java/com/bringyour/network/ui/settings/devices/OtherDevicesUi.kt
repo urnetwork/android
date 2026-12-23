@@ -1,0 +1,138 @@
+package com.bringyour.network.ui.settings.devices
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarDeviceRevocation
+import com.bringyour.sdk.SidecarOtherDeviceRow
+import com.bringyour.sdk.SidecarOtherDevicesSnapshot
+import com.bringyour.sdk.SidecarOtherDevicesViewController
+import com.bringyour.sdk.SidecarRevokeRow
+
+/** Settings > Other devices (sdk, sidecar_other_devices_view_controller.go). */
+@Immutable
+internal data class OtherDevicesUi(
+    val read: PageRead,
+    val rows: KitWindow<OtherDevice>,
+    val revocation: RevocationUi? = null,
+    // an Sdk.SidecarRevokeOutcome*, and the name of the device it is about
+    val outcomeId: String = "",
+    val outcomeName: String = "",
+)
+
+@Immutable
+internal data class OtherDevice(
+    override val key: String,
+    val name: String,
+    // an Sdk.SidecarDevice* state
+    val stateId: String,
+    val changedAtMillis: Long,
+    val canRevoke: Boolean,
+) : KitRowValue
+
+/** Taking one device away, as far as it is. */
+@Immutable
+internal data class RevocationUi(
+    // what Revoke names, so that it signs what the person read
+    val version: Long,
+    val deviceKey: String,
+    val deviceName: String,
+    // an Sdk.SidecarRevokeStep*
+    val stepId: String,
+    val reasonId: String = "",
+    val heldAtMillis: Long = 0,
+    val sinceAtMillis: Long = 0,
+    val plan: KitWindow<RevokeLine> = KitWindow(emptyList(), KitNewest.First),
+    // by Sdk.SidecarRevokeEffect*
+    val counts: Map<String, Long> = emptyMap(),
+    val signatureCount: Long = 0,
+    val asksPresence: Boolean = false,
+    val noPresence: Boolean = false,
+    val canRevoke: Boolean = false,
+    val refusalId: String = "",
+    val refusalText: String = "",
+)
+
+/** A line of the plan, under its effect. */
+@Immutable
+internal data class RevokeLine(
+    override val key: String,
+    override val group: String,
+    val kindId: String,
+    val name: String,
+    val idText: String,
+    val canChoose: Boolean = false,
+    val on: Boolean = false,
+) : KitRowValue
+
+internal fun otherDevicesController(controller: SidecarOtherDevicesViewController) =
+    object : KitController<SidecarOtherDevicesSnapshot, OtherDevicesUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarOtherDevicesSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarOtherDevicesSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarOtherDevicesSnapshot, previous: OtherDevicesUi?): OtherDevicesUi {
+            val rows = snapshot.list.rows(previous?.rows?.rows, snapshot.rows::get, ::otherDevice)
+            return OtherDevicesUi(
+                read = snapshot.read.toPage(),
+                rows = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+                revocation = snapshot.revocation?.let { revocation(it, previous?.revocation, snapshot.version) },
+                outcomeId = snapshot.outcomeId,
+                outcomeName = snapshot.outcomeName,
+            )
+        }
+    }
+
+private fun otherDevice(row: SidecarOtherDeviceRow) = OtherDevice(
+    key = row.key,
+    name = row.name,
+    stateId = row.stateId,
+    changedAtMillis = maxOf(row.changedAtMillis, row.admittedAtMillis),
+    canRevoke = row.canRevoke,
+)
+
+private fun revocation(revocation: SidecarDeviceRevocation, previous: RevocationUi?, version: Long): RevocationUi {
+    val rows = revocation.list.rows(previous?.plan?.rows, revocation.rows::get, ::revokeLine)
+    return RevocationUi(
+        version = revocation.version,
+        deviceKey = revocation.deviceKey,
+        deviceName = revocation.deviceName,
+        stepId = revocation.stepId,
+        reasonId = revocation.reasonId,
+        heldAtMillis = revocation.heldAtMillis,
+        sinceAtMillis = revocation.sinceAtMillis,
+        plan = revocation.list.toWindow(rows, KitNewest.First, version),
+        counts = mapOf(
+            Sdk.SidecarRevokeEffectVoid to revocation.voidCount,
+            Sdk.SidecarRevokeEffectPark to revocation.parkCount,
+            Sdk.SidecarRevokeEffectReseal to revocation.resealCount,
+            Sdk.SidecarRevokeEffectStands to revocation.standsCount,
+            Sdk.SidecarRevokeEffectKey to revocation.keyCount,
+        ),
+        signatureCount = revocation.signatureCount,
+        asksPresence = revocation.asksPresence,
+        noPresence = revocation.noPresence,
+        canRevoke = revocation.canRevoke,
+        refusalId = revocation.refusalId,
+        refusalText = revocation.refusalText,
+    )
+}
+
+private fun revokeLine(row: SidecarRevokeRow) = RevokeLine(
+    key = row.key,
+    group = row.effectId,
+    kindId = row.kindId,
+    name = row.name,
+    idText = row.idText,
+    canChoose = row.canChoose,
+    on = row.on,
+)

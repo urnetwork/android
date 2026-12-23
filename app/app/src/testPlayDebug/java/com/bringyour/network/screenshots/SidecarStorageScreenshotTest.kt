@@ -1,0 +1,299 @@
+package com.bringyour.network.screenshots
+
+import androidx.compose.runtime.Composable
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.account.cloud.CloudChoice
+import com.bringyour.network.ui.account.cloud.CloudLinks
+import com.bringyour.network.ui.account.cloud.CloudMachine
+import com.bringyour.network.ui.account.cloud.CloudMachineLinks
+import com.bringyour.network.ui.account.cloud.CloudMachinesActions
+import com.bringyour.network.ui.account.cloud.CloudMachinesFrame
+import com.bringyour.network.ui.account.cloud.CloudMachinesUi
+import com.bringyour.network.ui.account.cloud.CloudOffer
+import com.bringyour.network.ui.account.cloud.CloudPrice
+import com.bringyour.network.ui.account.cloud.CloudProject
+import com.bringyour.network.ui.account.cloud.CloudRegion
+import com.bringyour.network.ui.account.cloud.CloudSetupActions
+import com.bringyour.network.ui.account.cloud.CloudSetupFrame
+import com.bringyour.network.ui.account.cloud.CloudSetupUi
+import com.bringyour.network.ui.account.cloud.CloudStep
+import com.bringyour.network.ui.account.storage.Move
+import com.bringyour.network.ui.account.storage.MoveClash
+import com.bringyour.network.ui.account.storage.MovePlace
+import com.bringyour.network.ui.account.storage.MoveRepo
+import com.bringyour.network.ui.account.storage.PairNumber
+import com.bringyour.network.ui.account.storage.PairedDevice
+import com.bringyour.network.ui.account.storage.StorageActions
+import com.bringyour.network.ui.account.storage.StorageFrame
+import com.bringyour.network.ui.account.storage.StorageLinks
+import com.bringyour.network.ui.account.storage.StorageMoveActions
+import com.bringyour.network.ui.account.storage.StorageMoveFrame
+import com.bringyour.network.ui.account.storage.StorageMoveUi
+import com.bringyour.network.ui.account.storage.StoragePairActions
+import com.bringyour.network.ui.account.storage.StoragePairFrame
+import com.bringyour.network.ui.account.storage.StoragePairUi
+import com.bringyour.network.ui.account.storage.StoragePart
+import com.bringyour.network.ui.account.storage.StoragePlace
+import com.bringyour.network.ui.account.storage.StorageSync
+import com.bringyour.network.ui.account.storage.StorageUi
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.sdk.Sdk
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+// in an earlier year, so that a time is drawn as its whole date
+private const val AT = 1_735_819_200_000L
+
+private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
+
+private const val GIB = 1L shl 30
+
+/**
+ * Account's storage and cloud pages, drawn from fixed states: Storage (ST2 to
+ * ST5), pairing (ST18), a move (ST7 to ST16), the cloud setup (CL1 to CL9) and
+ * the machines (CL10). What the states mean is their sdk controllers' tests' to
+ * cover.
+ */
+class SidecarStorageScreenshotTest : ScreenshotTest() {
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storage() = draw("storage-compact") { Storage(storage) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun storageRightToLeft() = draw("storage-rtl") { Storage(storage) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun storageInTheCloudOffline() = draw("storage-cloud-expanded") {
+        Storage(
+            storage.copy(
+                read = PageRead(KitShown(KitBody.Content, KitStale.Offline), AT),
+                where = StoragePlace(Sdk.SidecarStorageWhereCloudVm, "indexer-1", cloudId = "gcp", accountName = "sam-home"),
+                sync = StorageSync(Sdk.SidecarStorageSyncOffline, "indexer-1", 3),
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun pairing() = draw("storage-pairing-compact") { Pairing(pairing) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun pairingNumber() = draw("storage-pairing-number-compact") {
+        Pairing(pairing.copy(number = PairNumber(1, "a", "Mara’s laptop", "123 456")))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun moveReview() = draw("storage-move-review-compact") { Moving(move.copy(move = review)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun moveUnderWay() = draw("storage-move-expanded") { Moving(move) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun moveClash() = draw("storage-move-clash-compact") {
+        Moving(
+            move.copy(
+                move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, openClashCount = 2),
+                clash = MoveClash(1, 1, 2, "notes", byteCount = 4 * GIB, choiceIds = listOf("keep_both", "skip"), keepBothName = "notes-2"),
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun clouds() = draw("cloud-clouds-compact") { Setup(setup) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun signingIn() = draw("cloud-account-compact") {
+        Setup(setup.copy(stepId = Sdk.SidecarCloudSetupAccount, canGoBack = true, choice = CloudChoice(Sdk.SidecarCloudGoogle), canSignIn = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun projects() = draw("cloud-projects-compact") {
+        Setup(
+            setup.copy(
+                stepId = Sdk.SidecarCloudSetupAccount, canGoBack = true, choice = CloudChoice(Sdk.SidecarCloudGoogle), canSignIn = true,
+                projects = listOf(CloudProject("sam-home", "Home"), CloudProject("sam-work", "Work", billingOff = true)), projectCount = 2,
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun kinds() = draw("cloud-kinds-compact") {
+        Setup(setup.copy(stepId = Sdk.SidecarCloudSetupKind, canGoBack = true, choice = chosen, canHoldStore = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun price() = draw("cloud-place-compact") { Setup(placed) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun priceRightToLeft() = draw("cloud-place-rtl") { Setup(placed) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun making() = draw("cloud-making-expanded") {
+        Setup(
+            setup.copy(
+                stepId = Sdk.SidecarCloudSetupMaking, choice = chosen, actId = Sdk.SidecarCloudSetupActCreate, waitsForApproval = true,
+                machine = machine.copy(stateId = Sdk.SidecarCloudMachineCreating),
+                steps = listOf(
+                    CloudStep(Sdk.SidecarCloudMakeInvite, Sdk.SidecarCloudMakeDone),
+                    CloudStep(Sdk.SidecarCloudMakeCreate, Sdk.SidecarCloudMakeDone),
+                    CloudStep(Sdk.SidecarCloudMakeBoot, Sdk.SidecarCloudMakeDone),
+                    CloudStep(Sdk.SidecarCloudMakeEnroll, Sdk.SidecarCloudMakeDone),
+                    CloudStep(Sdk.SidecarCloudMakeAdmit, Sdk.SidecarCloudMakeCurrent),
+                    CloudStep(Sdk.SidecarCloudMakeDesignate, Sdk.SidecarCloudMakeWaiting),
+                ),
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun made() = draw("cloud-done-compact") {
+        Setup(setup.copy(stepId = Sdk.SidecarCloudSetupDone, choice = chosen, machine = machine))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun machines() = draw("cloud-machines-compact") { Machines(machines) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun machine() = draw("cloud-machine-expanded") {
+        Machines(
+            machines.copy(
+                openKey = machine.key, machine = machine, machineRead = content, sizeIds = listOf("cpu-2", "cpu-4"), sizeId = "cpu-4",
+                diskGib = machine.diskGib, price = CloudPrice(1, 52_000_000), priceRead = content, canResize = true,
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun machineWithoutItsKey() = draw("cloud-machine-sign-in-compact") {
+        Machines(machines.copy(openKey = machine.key, machine = machine, machineRead = content, needsSignIn = true, canSignIn = true))
+    }
+
+    private fun draw(name: String, page: @Composable () -> Unit) {
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { page() } }
+        compose.captureWindow(name)
+    }
+
+    @Composable
+    private fun Storage(ui: StorageUi) =
+        StorageFrame(ui, SidecarHostState.Online, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
+
+    @Composable
+    private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})
+
+    @Composable
+    private fun Moving(ui: StorageMoveUi) = StorageMoveFrame(ui, SidecarHostState.Online, object : StorageMoveActions {}, onBack = {})
+
+    @Composable
+    private fun Setup(ui: CloudSetupUi) =
+        CloudSetupFrame(ui, SidecarHostState.Online, object : CloudSetupActions {}, CloudLinks(approvals = {}, machines = {}), onBack = {})
+
+    @Composable
+    private fun Machines(ui: CloudMachinesUi) =
+        CloudMachinesFrame(ui, SidecarHostState.Online, object : CloudMachinesActions {}, CloudMachineLinks(), onBack = {})
+
+    private fun <R : KitRowValue> window(rows: List<R>) = KitWindow(rows, KitNewest.First)
+
+    private val content = PageRead(KitShown(KitBody.Content), AT)
+
+    private val storage = StorageUi(
+        read = content,
+        where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
+        part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB),
+        sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
+        canPair = true, pairedCount = 2, canChooseIndexer = true, canExport = true,
+    )
+
+    private val pairing = StoragePairUi(
+        read = content, open = true,
+        rows = window(
+            listOf(
+                PairedDevice("a", Sdk.SidecarPairingGroupWaiting, "Mara’s laptop", actionId = Sdk.SidecarPairingActionCompare),
+                PairedDevice("b", Sdk.SidecarPairingGroupPaired, "Studio desktop", actionId = Sdk.SidecarPairingActionUnpair,
+                    sinceMillis = AT, confirmed = true, receivesMail = true),
+                PairedDevice("c", Sdk.SidecarPairingGroupCandidate, "Kitchen tablet", actionId = Sdk.SidecarPairingActionOffer),
+            ),
+        ),
+    )
+
+    private val phone = MovePlace("p", "s1", "sam-phone")
+    private val nas = MovePlace("n", "s2", "nas")
+
+    private val review = Move(
+        "m", Sdk.SidecarStorageMoveStepReview, phone, nas, listOf(nas), planVersion = 1, repoCount = 14, byteCount = 6 * GIB,
+        roomByteCount = 90 * GIB, canStart = true,
+    )
+
+    private val move = StorageMoveUi(
+        read = content,
+        move = Move(
+            "m", Sdk.SidecarStorageMoveStepMoving, phone, nas, repoCount = 14, byteCount = 6 * GIB, remainingMillis = 240_000,
+            movedRepoCount = 5, movedByteCount = 2 * GIB, nowRepoName = "notes", canPause = true,
+        ),
+        repos = window(
+            listOf(
+                MoveRepo("r1", "notes", stateId = Sdk.SidecarStorageMoveRepoMoving, byteCount = 2 * GIB),
+                MoveRepo("r2", "mail", stateId = Sdk.SidecarStorageMoveRepoMoved, byteCount = GIB),
+                MoveRepo("r3", "photos", stateId = Sdk.SidecarStorageMoveRepoWaiting, byteCount = 3 * GIB),
+            ),
+        ),
+    )
+
+    private val kinds = listOf(Sdk.SidecarCloudKindIndexer, Sdk.SidecarCloudKindIndexerEnclave, Sdk.SidecarCloudKindAgentsEnclave)
+
+    private val setup = CloudSetupUi(
+        read = content, stepId = Sdk.SidecarCloudSetupCloud, regionsRead = content, priceRead = content,
+        clouds = listOf(
+            CloudOffer(Sdk.SidecarCloudGoogle, kinds, listOf("cpu-2", "cpu-4")),
+            CloudOffer(Sdk.SidecarCloudAmazon, kinds, listOf("cpu-2", "cpu-4")),
+        ),
+    )
+
+    private val chosen = CloudChoice(Sdk.SidecarCloudGoogle, Sdk.SidecarCloudKindIndexerEnclave, true, "us-central1", "cpu-2", 50)
+
+    private val placed = setup.copy(
+        stepId = Sdk.SidecarCloudSetupPlace, canGoBack = true, choice = chosen, accountName = "sam-home",
+        regions = listOf(CloudRegion("us-central1", 68_000_000, 23_000)), price = CloudPrice(1, 31_000_000, confidentialId = "tdx"),
+    )
+
+    private val machine = CloudMachine(
+        "k", Sdk.SidecarCloudGoogle, "sam-home", "us-central1", Sdk.SidecarCloudKindIndexerEnclave, "cpu-2", 50, "tdx",
+        Sdk.SidecarCloudMachineRunning, holdsStore = true, monthlyMicros = 31_000_000,
+    )
+
+    private val machines = CloudMachinesUi(
+        read = content, machineRead = content, priceRead = content,
+        machines = listOf(
+            machine,
+            machine.copy(
+                key = "l", cloudId = Sdk.SidecarCloudAmazon, accountName = "123456789012", regionId = "us-east-2",
+                kindId = Sdk.SidecarCloudKindIndexer, stateId = Sdk.SidecarCloudMachineStopped, holdsStore = false,
+            ),
+        ),
+    )
+}

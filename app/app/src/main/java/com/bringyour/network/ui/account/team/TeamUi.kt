@@ -1,0 +1,161 @@
+package com.bringyour.network.ui.account.team
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamSnapshot
+import com.bringyour.sdk.SidecarTeamViewController
+
+/** The Team page (TM1) and Account's card (A3), as the sdk's Team controller has them (sidecar_team_view_controller.go). */
+@Immutable
+internal data class TeamUi(
+    val read: PageRead,
+    // Sdk.SidecarTeamAccount*
+    val accountId: String,
+    val networkName: String,
+    val roleId: String,
+    val tierId: String,
+    val seats: TeamSeats?,
+    val attention: List<TeamWaits>,
+    val sections: List<TeamSection>,
+    val showAdd: Boolean,
+    val addReasonId: String,
+    val showServices: Boolean,
+    val showDelete: Boolean,
+    val deleteReasonId: String,
+    val deletion: TeamDeletionUi?,
+    val networksRead: PageRead?,
+    val networks: List<TeamNetwork>,
+    val networksMore: Boolean,
+    val switch: TeamSwitchUi?,
+)
+
+@Immutable
+internal data class TeamSeats(val paid: Long, val used: Long)
+
+/** What waits for the person: Sdk.SidecarTeamAttention*, and how many of it. */
+@Immutable
+internal data class TeamWaits(val id: String, val count: Long)
+
+@Immutable
+internal data class TeamSection(val id: String, val rows: List<TeamEntry>)
+
+/** One place to go on the Team page: Sdk.SidecarTeamRow*. */
+@Immutable
+internal data class TeamEntry(val id: String, val count: Long?, val countOver: Boolean, val enabled: Boolean, val reasonId: String)
+
+@Immutable
+internal data class TeamNetwork(val id: String, val name: String, val roleId: String, val tierId: String, val current: Boolean)
+
+/** The sign-in for another network is a secret: it is in no toString. */
+@Immutable
+internal class TeamSwitchUi(val networkId: String, val stateId: String, val byJwt: String, val error: TeamRefusal?)
+
+@Immutable
+internal data class TeamDeletionUi(
+    val id: Long,
+    val stateId: String,
+    val networkId: String,
+    val networkName: String,
+    val canConfirm: Boolean,
+    val error: TeamRefusal?,
+)
+
+/** Why the server or the core refused: its id, and its own words where it gave some. */
+@Immutable
+internal data class TeamRefusal(val id: String, val message: String)
+
+internal fun teamRefusal(id: String, message: String): TeamRefusal? = if (id.isEmpty()) null else TeamRefusal(id, message)
+
+internal fun teamController(controller: SidecarTeamViewController) = object : KitController<SidecarTeamSnapshot, TeamUi> {
+    override val viewController = controller
+    override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+    override fun snapshotSince(version: Long): SidecarTeamSnapshot? = controller.getSnapshotSince(version)
+    override fun version(snapshot: SidecarTeamSnapshot) = snapshot.version
+    override fun close() = controller.close()
+
+    override fun read(snapshot: SidecarTeamSnapshot, previous: TeamUi?) = TeamUi(
+        read = snapshot.read.toPage(),
+        accountId = snapshot.accountId,
+        networkName = snapshot.networkName,
+        roleId = snapshot.roleId,
+        tierId = snapshot.tierId,
+        seats = if (snapshot.seatsKnown) TeamSeats(snapshot.seatsPaid, snapshot.seatsUsed) else null,
+        attention = sdkValues(snapshot.attention.len(), snapshot.attention::get) { TeamWaits(it.id, it.count) },
+        sections = sdkValues(snapshot.sections.len(), snapshot.sections::get) { section ->
+            TeamSection(
+                section.id,
+                sdkValues(section.rows.len(), section.rows::get) { row ->
+                    TeamEntry(row.id, if (row.hasCount) row.count else null, row.countOver, row.enabled, row.reasonId)
+                },
+            )
+        },
+        showAdd = snapshot.showAdd,
+        addReasonId = snapshot.addReasonId,
+        showServices = snapshot.showServices,
+        showDelete = snapshot.showDelete,
+        deleteReasonId = snapshot.deleteReasonId,
+        deletion = snapshot.deletion?.let {
+            TeamDeletionUi(it.id, it.stateId, it.networkId, it.networkName, it.canConfirm, teamRefusal(it.errorId, it.errorMessage))
+        },
+        networksRead = snapshot.networksRead?.toPage(),
+        networks = sdkValues(snapshot.networks.len(), snapshot.networks::get) {
+            TeamNetwork(it.networkId, it.name, it.roleId, it.tierId, it.current)
+        },
+        networksMore = snapshot.networksMore,
+        switch = snapshot.switching?.let { TeamSwitchUi(it.networkId, it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
+    )
+}
+
+/** A role in words; one that no device has verified is said to be unavailable, never guessed. */
+@StringRes
+internal fun teamRole(id: String): Int = when (id) {
+    Sdk.SidecarTeamRoleOwner -> R.string.team_people_role_owner
+    Sdk.SidecarTeamRoleAdmin -> R.string.team_people_role_admin
+    Sdk.SidecarTeamRoleNetworkAdmin -> R.string.team_people_role_network_admin
+    Sdk.SidecarTeamRoleItAdmin -> R.string.team_people_role_it_admin
+    Sdk.SidecarTeamRoleBillingAdmin -> R.string.team_people_role_billing_admin
+    Sdk.SidecarTeamRoleAuditor -> R.string.team_people_role_auditor
+    Sdk.SidecarTeamRoleMember -> R.string.team_people_role_member
+    else -> R.string.team_people_role_unavailable
+}
+
+/** A plan's name; null for one that is not known. */
+@Composable
+internal fun teamTier(id: String): String? = when (id) {
+    "free" -> stringResource(R.string.free)
+    "pro" -> stringResource(R.string.supporter)
+    "team" -> stringResource(R.string.account_team)
+    else -> null
+}
+
+/** Why a thing on a Team page can't be done now, in a row's supporting line; null where nothing is in the way. */
+@Composable
+internal fun teamReason(id: String): String? = when (id) {
+    "" -> null
+    Sdk.SidecarTeamNotRole -> stringResource(R.string.team_reason_role)
+    Sdk.SidecarTeamNotUnsigned -> stringResource(R.string.team_reason_unsigned)
+    Sdk.SidecarTeamNotOffline -> stringResource(R.string.bot_agent_status_offline)
+    Sdk.SidecarViewNotBuilt -> stringResource(R.string.coming_soon)
+    else -> stringResource(R.string.sidecar_state_unavailable)
+}
+
+/** What a refusal says: the server's words where it gave some, else the app's own. */
+@Composable
+internal fun teamRefusalText(refusal: TeamRefusal): String = refusal.message.ifEmpty {
+    stringResource(
+        when (refusal.id) {
+            Sdk.SidecarTeamErrorUnknown -> R.string.product_updates_email_outcome_unknown
+            Sdk.SidecarTeamErrorChanged -> R.string.team_error_changed
+            Sdk.SidecarTeamErrorSignedOut -> R.string.sidecar_state_not_signed_in
+            else -> R.string.storage_act_refused
+        },
+    )
+}

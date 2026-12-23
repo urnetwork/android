@@ -95,12 +95,8 @@ class BetaWiringTest {
         assertTrue(dispatch.contains("val betaRead = betaAccess.beginPlanRead()"))
         assertTrue(balance.contains("if (betaRead != null && device === deviceManager.device)"))
         assertTrue(balance.contains("betaRead(SdkBetaSdk.earlyAccessFromPlan(result,"))
-        val nav = source("ui/MainNavViewModel.kt")
-        assertTrue(nav.contains("val betaPreview: StateFlow<Boolean> = betaAccess.status"))
-        val access = source("ui/account/beta/BetaAccess.kt")
-        assertTrue(access.contains("gate.setBetaMember(status.value.member, isCurrent)"))
         // the gate's only beta opener
-        val setters = mainSources().filter { it.readText().contains(".setBetaMember(") }
+        val setters = mainSources().filter { it.readText().contains("gate.setBeta(") }
         assertEquals(listOf("BetaAccess.kt"), setters.map { it.name })
     }
 
@@ -108,7 +104,7 @@ class BetaWiringTest {
     fun theHostFencesTheGateBeforeHandingOverTheCurrentAccount() {
         val sdk = source("ui/account/beta/SdkBetaSdk.kt")
         assertTrue(sdk.contains("sidecarHost.betaSignIn.collect { owner ->"))
-        assertEquals(3, sdk.split("signIn?.binding?.api()").size - 1)
+        assertEquals(2, sdk.split("signIn?.binding?.api()").size - 1)
         assertFalse(sdk.contains("deviceManager.device"))
         val host = source("sidecar/SdkSidecarHost.kt")
         assertTrue(host.contains("teamSignIns.changes.collect { updateAccount() }"))
@@ -116,16 +112,14 @@ class BetaWiringTest {
         assertTrue(host.contains("current?.device === account.device && account.isSameSignIn(current)"))
         assertTrue(host.contains("if (auth.accountSignInRequired) return null"))
         val update = between(host, "private fun updateAccount() {", "\n    }\n")
-        val check = update.indexOf("gate.refreshBetaMember()")
-        val gate = update.indexOf("lifecycle.setGateOpen(gate.open.value)")
-        val handover = update.indexOf("lifecycle.setAccount(account)")
-        assertTrue(0 <= check && check < gate && gate < handover)
+        val check = update.indexOf("gate.follow()")
+        val handover = update.indexOf("tell { setDevice(device?.takeIf { deviceManager.device === it }) }")
+        assertTrue(0 <= check && check < handover)
     }
 
     @Test
     fun theTabsAccountRowAndScreensAreWired() {
         val host = source("ui/MainNavHost.kt")
-        assertTrue(host.contains("TopLevelTabs.forGate(sidecarShell, betaPreview).forEach { screen ->"))
         val burner = between(host, "composable<Route.BetaBurner>(", "composable<Route.BetaBot>(")
         assertTrue(burner.contains("area = BetaArea.BURNER,"))
         val bot = between(host, "composable<Route.BetaBot>(", "composable<Route.GuestConversion>")
@@ -138,8 +132,8 @@ class BetaWiringTest {
         assertTrue(host.contains("betaRow = betaCardUi != BetaCardUi.Hidden,"))
         val account = source("ui/account/AccountScreen.kt")
         assertTrue(between(account, "if (betaRow) {", "}").contains("AccountBetaRow("))
-        // the preview's Account carries the Leaderboard its bar has no tab for
-        assertTrue(host.contains("rows = listOf(AccountSidecarRow.LEADERBOARD),"))
+        // the preview's Account carries the Leaderboard its bar has no tab for: the sdk's list is that row alone
+        assertTrue(host.contains("accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden)"))
     }
 
     @Test
@@ -155,7 +149,7 @@ class BetaWiringTest {
     @Test
     fun nothingInTheBetaDeletesAnything() {
         // leaving closes the gate, and the host keeps its state at a close
-        // (SidecarLifecycle): no file, key or preference goes (Q19)
+        // (sidecar_app_host.go): no file, key or preference goes (Q19)
         val beta = moduleFile("$SOURCE_DIR/ui/account/beta")
         val deleting = Regex("""\.delete\(|deleteRecursively|deleteDirectory|\.clear\(\)|\.remove\(|wipe|clearState""")
         val found = beta.walkTopDown().filter { it.isFile }.filter { deleting.containsMatchIn(it.readText()) }.toList()

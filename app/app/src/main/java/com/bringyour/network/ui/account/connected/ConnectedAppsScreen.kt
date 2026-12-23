@@ -1,337 +1,304 @@
 package com.bringyour.network.ui.account.connected
 
 import android.text.format.DateFormat
-import android.text.format.DateUtils
 import android.text.format.Formatter
-import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.components.SkeletonText
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarConnectedAppRow
+import com.bringyour.sdk.SidecarConnectedAppsSnapshot
+import com.bringyour.sdk.SidecarConnectedAppsViewController
+import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
-import kotlinx.coroutines.delay
+import javax.inject.Inject
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** The sites the person signed in to with URnetwork (A5, sidecar_connected_apps_view_controller.go). */
+@Immutable
+internal data class ConnectedAppsUi(
+    val read: PageRead,
+    val sites: KitWindow<ConnectedSiteUi>,
+    val showSearch: Boolean,
+    val query: String,
+    val change: ConnectedAppsChangeUi?,
+)
+
+@Immutable
+internal data class ConnectedSiteUi(
+    // the site's origin
+    override val key: String,
+    // what a change names, so it is made to the site as it was shown
+    val version: Long,
+    override val group: String,
+    val address: String,
+    val signedInMillis: Long,
+    val deviceName: String,
+    val paying: Boolean,
+    val refreshing: Boolean,
+    val byteCount: Long,
+    // null without usage
+    val usageMonth: YearMonth?,
+    val canRevoke: Boolean,
+    val canForget: Boolean,
+) : KitRowValue
+
+@Immutable
+internal data class ConnectedAppsChangeUi(val id: Long, val address: String, val actId: String, val stateId: String)
+
+internal fun connectedAppsController(controller: SidecarConnectedAppsViewController) =
+    object : KitController<SidecarConnectedAppsSnapshot, ConnectedAppsUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarConnectedAppsSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarConnectedAppsSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarConnectedAppsSnapshot, previous: ConnectedAppsUi?): ConnectedAppsUi {
+            val rows = snapshot.list.rows(previous?.sites?.rows, snapshot.rows::get, ::connectedSite)
+            return ConnectedAppsUi(
+                read = snapshot.read.toPage(),
+                sites = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+                showSearch = snapshot.sizeId != Sdk.SidecarSizeSmall,
+                query = snapshot.query,
+                change = snapshot.change?.let { ConnectedAppsChangeUi(it.id, it.address, it.actId, it.stateId) },
+            )
+        }
+    }
+
+private fun connectedSite(row: SidecarConnectedAppRow) = ConnectedSiteUi(
+    key = row.key,
+    version = row.version,
+    group = row.sectionId,
+    address = row.address,
+    signedInMillis = row.signedInMillis,
+    deviceName = row.deviceName,
+    paying = row.paying,
+    refreshing = row.refreshing,
+    byteCount = row.byteCount,
+    usageMonth = if (row.hasUsage) YearMonth.of(row.usageYear.toInt(), row.usageMonth.toInt()) else null,
+    canRevoke = row.canRevoke,
+    canForget = row.canForget,
+)
+
+@HiltViewModel
+internal class ConnectedAppsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val page = sidecarPage(
+        host,
+        access,
+        { sidecar, api -> sidecar.openConnectedAppsViewController(api) },
+        ::connectedAppsController,
+        enrolled = false,
+        isLoading = { it.read.isLoading },
+    )
+}
+
+internal interface ConnectedAppsActions {
+    fun refresh() = Unit
+    fun more() = Unit
+    fun earlier() = Unit
+    fun atStart(atStart: Boolean) = Unit
+    fun search(query: String) = Unit
+    fun open(site: ConnectedSiteUi, actId: String) = Unit
+    fun confirm(id: Long) = Unit
+    fun close(id: Long) = Unit
+}
+
 @Composable
 internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -> Unit) {
-    val model = viewModel.model
-    val state = model.state
-    val listScroll = key(viewModel, model.scrollVersion) { rememberLazyListState() }
-    val statusScroll = rememberLazyListState()
-    LifecycleResumeEffect(viewModel) {
-        viewModel.show()
-        onPauseOrDispose { viewModel.hide() }
+    val page = viewModel.page
+    val ui = page.shown()
+    val actions = remember(page) {
+        object : ConnectedAppsActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun more() {
+                page.controller?.loadMore()
+            }
+
+            override fun earlier() {
+                page.controller?.loadEarlier()
+            }
+
+            override fun atStart(atStart: Boolean) {
+                page.controller?.setAtStart(atStart)
+            }
+
+            override fun search(query: String) {
+                page.controller?.setQuery(query)
+            }
+
+            override fun open(site: ConnectedSiteUi, actId: String) {
+                page.controller?.openChange(site.key, site.version, actId)
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeChange(id)
+            }
+        }
     }
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(stringResource(R.string.account_connected_apps), style = TopBarTitleTextStyle)
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.focusRing(shape = CircleShape)) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
-                    }
-                },
-                actions = {
-                    if (state is ConnectedAppsState.Loaded) {
-                        IconButton(onClick = viewModel::refresh, modifier = Modifier.focusRing(shape = CircleShape)) {
-                            Icon(Icons.Filled.Refresh, stringResource(R.string.dev_refresh))
-                        }
-                    } else {
-                        Spacer(Modifier.size(48.dp))
-                    }
-                },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
-            )
+    ConnectedAppsFrame(ui, viewModel.hostState.now(), actions, onBack)
+    ui?.change?.let { ConnectedAppsConfirm(it, actions) }
+}
+
+/** A5 in its frame: each site, those that may charge the data balance first. */
+@Composable
+internal fun ConnectedAppsFrame(ui: ConnectedAppsUi?, host: SidecarHostState, actions: ConnectedAppsActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.connected_apps_empty),
+        failed = stringResource(R.string.connected_apps_failed),
+        unavailable = when (read.errorId) {
+            Sdk.SidecarConnectedAppsWrongNetwork -> stringResource(R.string.connected_apps_wrong_network)
+            Sdk.SidecarConnectedAppsSignedOut -> stringResource(R.string.team_standing)
+            else -> null
         },
-    ) { padding ->
-        val sites = (state as? ConnectedAppsState.Loaded)?.sites.orEmpty()
-        val nowMillis by produceState(System.currentTimeMillis(), sites) {
-            value = System.currentTimeMillis()
-            val expiries = sites.mapNotNull { site ->
-                site.charge?.takeIf { it.activeAt(value) }
-                    ?.expiresAtMillis
-            }.distinct().sorted()
-            for (expiry in expiries) {
-                delay((expiry - System.currentTimeMillis()).coerceAtLeast(0L))
-                value = System.currentTimeMillis()
-            }
-        }
-        LaunchedEffect(nowMillis) { model.changes.observe() }
-        ConnectedAppConfirmation(model.changes, viewModel::confirm)
-        LazyColumn(
-            modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
-            state = if (sites.isNotEmpty()) listScroll else statusScroll,
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (sites.isNotEmpty()) {
-                if (model.changes.failed) {
-                    item { ConnectedAppsMessage(R.string.connected_apps_unconfirmed, viewModel::refresh) }
-                }
-                itemsIndexed(sites, key = { _, site -> site.origin }) { index, site ->
-                    ConnectedAppCard(first = index == 0) {
-                        ConnectedAppDetails(site, nowMillis)
-                        if ((state as? ConnectedAppsState.Loaded)?.confirmationScope != null) {
-                            ConnectedAppControls(site, nowMillis, model.changes)
-                        }
+    )
+    val groups = mapOf(
+        Sdk.SidecarConnectedAppsPaying to stringResource(R.string.connected_apps_paying),
+        Sdk.SidecarConnectedAppsSignIns to stringResource(R.string.connected_apps_sign_in_only),
+    )
+    val searchLabel = stringResource(R.string.connected_apps_search)
+    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
+    KitScreen(title = stringResource(R.string.account_connected_apps), onBack = onBack) {
+        KitWindowList(
+            window = ui?.sites ?: noSites,
+            failed = words.failed,
+            onOlder = actions::more,
+            onNewer = actions::earlier,
+            onFollowing = actions::atStart,
+            groupTitle = { groups[it].orEmpty() },
+            head = {
+                if (ui?.showSearch == true) {
+                    block("search") {
+                        KitSearch(
+                            value = query,
+                            onChange = {
+                                query = it
+                                actions.search(it.text)
+                            },
+                            label = searchLabel,
+                        )
                     }
                 }
-            } else {
-                item {
-                    when (state) {
-                        ConnectedAppsState.Loading -> ConnectedAppsLoading()
-                        is ConnectedAppsState.Loaded -> ConnectedAppsMessage(R.string.connected_apps_empty)
-                        ConnectedAppsState.Failed -> ConnectedAppsMessage(R.string.connected_apps_failed, viewModel::refresh)
-                        ConnectedAppsState.WrongNetwork -> ConnectedAppsMessage(R.string.connected_apps_wrong_network)
-                        is ConnectedAppsState.Host -> ConnectedAppsMessage(sidecarStateWords(state.state).lineId)
-                    }
-                }
-            }
-        }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {}
+            },
+        ) { site -> ConnectedSite(site, busy = ui?.change != null, actions) }
     }
 }
 
+private val noSites = KitWindow<ConnectedSiteUi>(emptyList(), KitNewest.First)
+
 @Composable
-private fun ConnectedAppDetails(site: ConnectedAppSite?, nowMillis: Long = 0L, loading: Boolean = false) {
+private fun ConnectedSite(site: ConnectedSiteUi, busy: Boolean, actions: ConnectedAppsActions) {
+    val address = pageAddress(site.address)
+    val menu = listOfNotNull(
+        if (!site.canRevoke) null else {
+            KitAction(stringResource(R.string.connected_apps_revoke), danger = true, enabled = !busy, onClick = { actions.open(site, Sdk.SidecarConnectedAppsRevoke) })
+        },
+        if (!site.canForget) null else {
+            KitAction(stringResource(R.string.connected_apps_forget), danger = true, enabled = !busy, onClick = { actions.open(site, Sdk.SidecarConnectedAppsForget) })
+        },
+    )
+    val signedIn = if (site.signedInMillis == 0L) null else stringResource(R.string.sessions_signed_in, pageTime(site.signedInMillis))
+    KitRow(
+        title = address,
+        modifier = Modifier.semantics { isSensitiveData = true },
+        supporting = listOfNotNull(kitFacts(signedIn, site.deviceName), site.payment()).joinToString("\n").ifEmpty { null },
+        supportingLines = Int.MAX_VALUE,
+        end = if (menu.isEmpty()) KitEnd.None else KitEnd.Menu(menu, label = address),
+    )
+}
+
+// what it may charge and what it used, which a person decides on
+@Composable
+private fun ConnectedSiteUi.payment(): String? {
+    if (refreshing) return stringResource(R.string.connected_apps_charge_refreshing)
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    val measuring = site == null
-    val host = site?.host ?: "shop.example"
-    val port = if (measuring) ":8443" else site?.port?.takeUnless { it == 443 }?.let { ":$it" }
-    val title = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Ltr)
-    val headingModifier = if (site == null) Modifier else Modifier.clearAndSetSemantics {
-        heading()
-        text = AnnotatedString(site.authority)
-    }
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        Row(modifier = headingModifier) {
-            ConnectedAppText(host, title, loading, measuring, lines = 2, modifier = Modifier.weight(1f, fill = false))
-            port?.let { ConnectedAppText(it, title, loading) }
+    val used = usageMonth?.let { month ->
+        val words = remember(month, locale) {
+            month.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMM"), locale))
         }
+        stringResource(R.string.connected_apps_month_usage, Formatter.formatShortFileSize(context, byteCount), words)
     }
-
-    val signIn = if (measuring) 0L else site?.signInMillis
-    signIn?.let { millis ->
-        val date = DateUtils.formatDateTime(
-            context,
-            millis,
-            DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_SHOW_YEAR,
-        )
-        ConnectedAppText(
-            stringResource(R.string.sessions_signed_in, date),
-            MaterialTheme.typography.bodyMedium,
-            loading,
-            measuring,
-            lines = 2,
-        )
-    }
-
-    val detail = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-    val client = if (measuring) "00000000-0000-0000-0000-000000000000" else site?.clientId?.toString()
-    client?.let {
-        Column {
-            ConnectedAppText(stringResource(R.string.client_id), detail, loading)
-            ConnectedAppText(
-                it,
-                detail.copy(textDirection = TextDirection.Ltr),
-                loading,
-                measuring,
-                lines = 2,
-            )
-        }
-    }
-
-    val usageMonth = if (measuring) YearMonth.of(2000, 12) else site?.charge?.month
-    val usageBytes = if (measuring) 0L else site?.charge?.bytes
-    val showPayment = measuring || site?.showsPaymentDisclosure(nowMillis) == true
-    val refreshing = site?.chargeRefreshing == true
-    if (refreshing || showPayment || usageMonth != null) Box {
-        if (refreshing || (measuring && !loading)) {
-            ConnectedAppText(stringResource(R.string.connected_apps_charge_refreshing), detail, loading)
-        }
-        if (!refreshing) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (showPayment) ConnectedAppText(stringResource(R.string.connected_apps_charge_choice), detail, loading)
-                if (usageMonth != null && usageBytes != null) {
-                    val formatter = remember(locale) {
-                        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMM"), locale)
-                    }
-                    val month = usageMonth.atDay(1).format(formatter)
-                    val bytes = Formatter.formatShortFileSize(context, usageBytes)
-                    ConnectedAppText(
-                        stringResource(R.string.connected_apps_month_usage, bytes, month),
-                        detail,
-                        loading,
-                        measuring,
-                        lines = 2,
-                    )
-                }
-            }
-        }
-    }
+    val disclosed = if (paying) stringResource(R.string.connected_apps_charge_choice) else null
+    return listOfNotNull(disclosed, used).joinToString("\n").ifEmpty { null }
 }
 
 @Composable
-private fun ConnectedAppText(
-    text: String,
-    style: TextStyle,
-    loading: Boolean,
-    reserveLines: Boolean = false,
-    lines: Int = Int.MAX_VALUE,
-    modifier: Modifier = Modifier,
-) {
-    if (loading) {
-        SkeletonText(text, style, modifier)
-    } else {
-        Text(
-            text = text,
-            style = style,
-            modifier = modifier,
-            minLines = if (reserveLines) lines else 1,
-            maxLines = lines,
-            overflow = TextOverflow.Ellipsis,
-        )
+internal fun ConnectedAppsConfirm(change: ConnectedAppsChangeUi, actions: ConnectedAppsActions) {
+    if (change.stateId == Sdk.SidecarConnectedAppsDone) {
+        LaunchedEffect(change.id) { actions.close(change.id) }
+        return
     }
-}
-
-@Composable
-private fun ConnectedAppCard(
-    first: Boolean,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-    ) {
-        Box(Modifier.fillMaxWidth().padding(16.dp)) {
-            if (first) ConnectedAppsFirstSlot()
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                content = content,
-            )
-        }
-    }
-}
-
-@Composable
-private fun ConnectedAppsLoading() {
-    val loading = stringResource(R.string.connected_apps_loading)
-    ConnectedAppCard(
-        first = true,
-        modifier = Modifier.clearAndSetSemantics {
-            contentDescription = loading
-            progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
-            liveRegion = LiveRegionMode.Polite
+    val unconfirmed = change.stateId == Sdk.SidecarConnectedAppsUnconfirmed
+    val revoke = change.actId == Sdk.SidecarConnectedAppsRevoke
+    val verb = stringResource(if (revoke) R.string.connected_apps_revoke else R.string.connected_apps_forget)
+    KitConfirm(
+        title = pageAddress(change.address),
+        body = stringResource(
+            when {
+                unconfirmed -> R.string.connected_apps_unconfirmed
+                revoke -> R.string.connected_apps_revoke_effect
+                else -> R.string.connected_apps_forget_effect
+            },
+        ),
+        confirm = if (unconfirmed) {
+            KitAction(stringResource(R.string.done), onClick = { actions.close(change.id) })
+        } else {
+            KitAction(verb, danger = true, onClick = { actions.confirm(change.id) })
         },
-    ) {
-        ConnectedAppDetails(site = null, loading = true)
-    }
-}
-
-@Composable
-private fun ConnectedAppsMessage(@StringRes label: Int, onRetry: (() -> Unit)? = null) {
-    ConnectedAppCard(first = true) {
-        Text(
-            stringResource(label),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        if (onRetry != null) ConnectedAppsRetry(onRetry)
-    }
-}
-
-@Composable
-private fun ConnectedAppsRetry(onClick: () -> Unit, enabled: Boolean = true) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth().then(if (enabled) Modifier.focusRing(shape = CircleShape) else Modifier),
-    ) {
-        Text(stringResource(R.string.retry))
-    }
-}
-
-/** Measure the first row, empty message and retry state using the same fonts and padding as the content. */
-@Composable
-private fun ConnectedAppsFirstSlot() {
-    Box(Modifier.fillMaxWidth().alpha(0f).clearAndSetSemantics {}) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ConnectedAppDetails(site = null)
-        }
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Box {
-                Text(stringResource(R.string.connected_apps_empty), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.connected_apps_failed), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.connected_apps_wrong_network), style = MaterialTheme.typography.titleMedium)
-            }
-            ConnectedAppsRetry(onClick = {}, enabled = false)
-        }
-    }
+        onDismiss = { actions.close(change.id) },
+        busy = change.stateId == Sdk.SidecarConnectedAppsWorking,
+    )
 }

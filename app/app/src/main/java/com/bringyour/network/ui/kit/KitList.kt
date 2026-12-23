@@ -162,6 +162,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
                             shown.retry -> KitAction(stringResource(R.string.retry), onClick = onRetry)
                             shown.body == KitBody.Empty -> words.emptyAction
                             shown.body == KitBody.Locked -> words.unlock
+                            shown.body == KitBody.Unavailable -> words.unavailableAction
                             else -> null
                         },
                         inCard = inCard,

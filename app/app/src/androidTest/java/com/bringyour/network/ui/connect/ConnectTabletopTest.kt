@@ -208,7 +208,7 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     private val jwtManager = JwtManager()
     private val networkSpaceManagerProvider = NetworkSpaceManagerProvider()
     private val deviceManager = DeviceManager(jwtManager, networkSpaceManagerProvider)
-    private val sidecarGate = SidecarAppGate(context)
+    private val sidecarGate = SidecarAppGate(context, deviceManager)
     private val sidecarHost = SdkSidecarHost(context.applicationContext, deviceManager, sidecarGate)
 
     val connect = keep(ConnectViewModel(deviceManager, context))

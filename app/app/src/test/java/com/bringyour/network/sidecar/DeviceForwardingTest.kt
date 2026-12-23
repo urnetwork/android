@@ -119,14 +119,22 @@ class DeviceForwardingTest {
 
     @Test
     fun closingTheShellCannotTakeAwayTheStoreOrDirectory() {
-        val gate = SidecarAppGate(true, object : SidecarGateStore {
-            override fun readDeveloperShell() = false
-            override fun writeDeveloperShell(open: Boolean) = Unit
-        })
+        lateinit var shell: FakeSidecarShell
+        val gate = SidecarAppGate(
+            developerSwitchAllowed = false,
+            testChannel = false,
+            store = object : SidecarGateStore {
+                override fun readDeveloperShell() = false
+                override fun writeDeveloperShell(open: Boolean) = Unit
+            },
+            openShell = { changed -> FakeSidecarShell(changed).also { shell = it } },
+            post = { it() },
+        )
+        gate.follow()
         assertFalse(gate.open.value)
         val first = forwarding.forNextDevice()
         for (open in listOf(true, false, true)) {
-            gate.setDeveloperShell(open)
+            shell.turn(open)
             assertEquals(open, gate.open.value)
             val next = forwarding.forNextDevice()
             assertSame(first.keyStore, next.keyStore)

@@ -12,12 +12,9 @@ import com.bringyour.network.ui.burner.group.GroupAction
 import com.bringyour.network.ui.burner.group.GroupResult
 import com.bringyour.network.ui.burner.group.GroupTarget
 import com.bringyour.network.ui.burner.search.BurnerSearchJson
-import com.bringyour.network.ui.support.SupportJson
-import com.bringyour.network.ui.support.SupportRead
-import com.bringyour.network.ui.support.SupportSendAnswer
+import com.bringyour.network.ui.support.supportNotificationOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SidecarReplyVersionTest {
@@ -74,19 +71,11 @@ class SidecarReplyVersionTest {
     }
 
     @Test
-    fun unreadableSupportAndDisclosureRepliesNeverIndicateSuccess() {
+    fun unreadableDisclosureRepliesNeverIndicateSuccess() {
         for (field in invalidFields) {
-            fun bad(name: String) = sdkReply(name).replaceFirst("\"v\": 1", field)
-            assertTrue(SupportJson.conversation(bad("support/conversation-reply")) is SupportRead.Failed)
-            assertTrue(SupportJson.bundle(bad("support/logs-preview")) is SupportRead.Failed)
-            assertTrue(SupportJson.agents(bad("support/settings")) is SupportRead.Failed)
-            for (name in listOf("send-queued", "send-pending", "send-off")) {
-                assertEquals(SupportSendAnswer.Unreadable, SupportJson.send(bad("support/$name")))
-            }
-            assertThrows(IllegalArgumentException::class.java) { BotRunJson.disclosures(bad("disclosures/policy")) }
+            val bad = sdkReply("disclosures/policy").replaceFirst("\"v\": 1", field)
+            assertThrows(IllegalArgumentException::class.java) { BotRunJson.disclosures(bad) }
         }
-        val error = SupportJson.conversation("""{"items":[],"v":"private text"}""") as SupportRead.Failed
-        assertTrue("private text" !in error.message)
     }
 
     @Test
@@ -94,6 +83,6 @@ class SidecarReplyVersionTest {
         val invite = GroupAction.Invite("owner", "guest@example.test")
         val reply = """{"ok":true,"invite":"synthetic","v":2}"""
         assertEquals(SidecarAnswer.Done(""), BurnerGroupJson.result(invite, reply).outcome)
-        assertEquals("100171", SupportJson.notification("""{"entry":"100171","kind":"reply","v":2}""")?.entry)
+        assertEquals("100171", supportNotificationOf("""{"entry":"100171","kind":"reply","v":2}""")?.entry)
     }
 }

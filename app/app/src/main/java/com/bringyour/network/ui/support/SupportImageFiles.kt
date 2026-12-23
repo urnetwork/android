@@ -6,36 +6,51 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
-import com.bringyour.network.sidecar.executeOrDrop
-import java.util.concurrent.ExecutorService
+import java.io.File
+import java.util.UUID
 import kotlin.math.max
 
 /**
  * The images the photo picker answers, made into what is sent: each decoded
- * and encoded again, so what goes is the picture the person sees and nothing
- * else of the file, neither its name nor where it was taken. A PNG, which
- * keeps a screen's text sharp, or a JPEG where the PNG is past the bound.
+ * and encoded again into [directory], so what goes is the picture the person
+ * sees and nothing else of the file, neither its name nor where it was taken.
+ * A PNG, which keeps a screen's text sharp, or a JPEG where the PNG is past
+ * the bound.
  */
 internal class SupportImageFiles(
     private val resolver: ContentResolver,
-    private val worker: ExecutorService,
-    private val settings: SupportScreenSettings,
-) : SupportImageReader {
-    private var readCount = 0
+    val directory: File,
+    private val settings: SupportImageSettings,
+) {
+    // those copied since the start, which a message may name a moment later
+    private val copied = mutableSetOf<String>()
 
-    override fun read(uris: List<String>, answer: (List<SupportImage?>) -> Unit) {
-        worker.executeOrDrop {
-            answer(uris.map { uri -> runCatching { readOne(Uri.parse(uri)) }.getOrNull() })
-        }
-    }
-
-    private fun readOne(uri: Uri): SupportImage? {
-        val bitmap = decode(uri) ?: return null
+    /** The copy of the picture at [uri], under a name of the app's own; null for one that can't be read or made small enough. */
+    fun copy(uri: String): File? = runCatching {
+        val bitmap = decode(Uri.parse(uri)) ?: return null
         try {
-            return encode(bitmap)
+            val image = encodeSupportImage(
+                settings,
+                png = { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) },
+                jpeg = { quality, out -> bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out) },
+            ) ?: return null
+            directory.mkdirs()
+            val file = File(directory, "screenshot-${UUID.randomUUID().toString().take(8)}.${image.extension}")
+            synchronized(copied) { copied += file.absolutePath }
+            file.also { it.writeBytes(image.bytes) }
         } finally {
             bitmap.recycle()
         }
+    }.getOrNull()
+
+    /** Deletes every copy but the [named] ones and those no message has had the time to name. */
+    fun sweep(named: Set<String>) {
+        directory.listFiles().orEmpty().forEach { file ->
+            val path = file.absolutePath
+            val keeps = path in named || synchronized(copied) { path in copied }
+            if (!keeps) runCatching { file.delete() }
+        }
+        synchronized(copied) { copied -= named }
     }
 
     private fun decode(uri: Uri): Bitmap? {
@@ -56,24 +71,6 @@ internal class SupportImageFiles(
             inSampleSize = supportImageSample(bounds.outWidth, bounds.outHeight, settings.imageMaxEdgePixelCount)
         }
         return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-    }
-
-    private fun encode(bitmap: Bitmap): SupportImage? {
-        val image = encodeSupportImage(
-            settings,
-            png = { out -> bitmap.compress(Bitmap.CompressFormat.PNG, 100, out) },
-            jpeg = { quality, out -> bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out) },
-        ) ?: return null
-        return named(image.bytes, image.extension)
-    }
-
-    // a name of the app's own, never the file's
-    private fun named(bytes: ByteArray, extension: String): SupportImage {
-        val number = synchronized(this) {
-            readCount += 1
-            readCount
-        }
-        return SupportImage(name = "screenshot-$number.$extension", bytes = bytes)
     }
 }
 
@@ -101,12 +98,12 @@ internal fun supportImageSample(width: Int, height: Int, maxEdge: Int): Int {
     return sample
 }
 
-/** [image] decoded small, for its thumbnail; null where it cannot be. */
-internal fun supportThumbnail(image: SupportImage, maxEdge: Int): Bitmap? = runCatching {
+/** The picture at [path] decoded small; null where it cannot be. */
+internal fun supportThumbnail(path: String, maxEdge: Int): Bitmap? = runCatching {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeByteArray(image.bytes, 0, image.bytes.size, bounds)
+    BitmapFactory.decodeFile(path, bounds)
     val options = BitmapFactory.Options().apply {
         inSampleSize = supportImageSample(bounds.outWidth, bounds.outHeight, maxEdge)
     }
-    BitmapFactory.decodeByteArray(image.bytes, 0, image.bytes.size, options)
+    BitmapFactory.decodeFile(path, options)
 }.getOrNull()
