@@ -59,7 +59,9 @@ internal object BurnerGroupJson {
         val outcome = if (answer is SidecarAnswer.Done) SidecarAnswer.Done("") else answer
         val invitation = if (action is GroupAction.Invite && wire.ok) {
             require(wire.invite.isNotBlank())
-            GroupInvitation(wire.invite, wire.expireMillis)
+            // the whole link where this device made one, which ur login --invite takes and by which this device then
+            // asks about the person's first device; else the bearer alone, which an app joins with (sidecar §7.5)
+            GroupInvitation(wire.link.ifBlank { wire.invite }, wire.expireMillis)
         } else {
             null
         }
@@ -112,6 +114,7 @@ private class ActionReply(
     val added: List<String> = emptyList(),
     val failed: List<MemberFailure> = emptyList(),
     val invite: String = "",
+    val link: String = "",
     @SerialName("expire_millis") val expireMillis: Long = 0,
 )
 

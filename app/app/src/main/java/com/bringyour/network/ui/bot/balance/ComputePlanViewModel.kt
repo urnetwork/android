@@ -14,7 +14,6 @@ import com.bringyour.network.sidecar.SidecarJson
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
 import com.bringyour.network.ui.settings.disclosures.NativePersonalDisclosures
-import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarCompute
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -206,7 +205,6 @@ internal class ComputePlanViewModel @Inject constructor(
         withDevice { device, verify ->
             val compute = device.compute()
             val catalog = ComputePlans.decode(compute.tiers())
-            val direct = buyDataLinkAllowed(distribution)
             val prompt = when (sheet) {
                 "credits" -> {
                     require(catalog.amounts(distribution, "card").isNotEmpty())
@@ -215,7 +213,7 @@ internal class ComputePlanViewModel @Inject constructor(
                 "tiers" -> if (catalog.mayBuy) ComputePrompt(sheet, "mini") else ComputePrompt("request", "mini")
                 "enclave", "task" -> ComputePrompt(sheet)
                 else -> {
-                    val reason = ComputeReason(action, canBuy = catalog.direct(distribution), canLink = direct)
+                    val reason = balanceReason(action, distribution)
                     verify()
                     SidecarJson.decodeFromString<ComputePrompt>(compute.upsell(reason.encode()))
                 }
@@ -317,7 +315,7 @@ internal class ComputePlanViewModel @Inject constructor(
             val result = SidecarJson.decodeFromString<ComputeReserveReply>(compute.reserve(enclave, on))
             verify()
             if (result.unfunded) {
-                val reason = ComputeReason("enclave", canBuy = catalog?.direct(distribution) == true, canLink = buyDataLinkAllowed(distribution))
+                val reason = balanceReason("enclave", distribution)
                 val offer = SidecarJson.decodeFromString<ComputePrompt>(compute.upsell(reason.encode()))
                 copy(prompt = offer.takeIf { it.sheet.isNotEmpty() }, action = "enclave")
             } else {
@@ -340,7 +338,7 @@ internal class ComputePlanViewModel @Inject constructor(
                 val balance = checkNotNull(readComputeBalance(compute.balance()))
                 verify()
                 if (balance.availableNanoUsd < seller.reserve) {
-                    val reason = ComputeReason("enclave", canBuy = fresh.direct(distribution), canLink = buyDataLinkAllowed(distribution))
+                    val reason = balanceReason("enclave", distribution)
                     val next = SidecarJson.decodeFromString<ComputePrompt>(compute.upsell(reason.encode()))
                     check(next.sheet.isNotEmpty())
                     return@withDevice copy(catalog = fresh, prompt = next, cards = emptyList())

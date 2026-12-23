@@ -193,8 +193,8 @@ private fun ComputeCurrentPlan(plans: ComputePlans) {
     val period = plans.paid ?: return
     Text(stringResource(R.string.compute_tier_renews, date(period.endMs)))
     when (period.market) {
-        "app_store" -> Text(stringResource(R.string.compute_monthly_app_store))
-        "google_play", "play" -> Text(stringResource(R.string.compute_monthly_google_play))
+        "app_store" -> Text(period.storeLine(stringResource(R.string.compute_monthly_app_store)))
+        "google_play", "play" -> Text(period.storeLine(stringResource(R.string.compute_monthly_google_play)))
     }
 }
 

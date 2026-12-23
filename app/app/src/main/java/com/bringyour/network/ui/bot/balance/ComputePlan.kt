@@ -28,7 +28,12 @@ internal data class ComputePaidPeriod(
     val market: String,
     @SerialName("end_ms") val endMs: Long,
     @SerialName("start_ms") val startMs: Long = 0,
-)
+    /** The device whose store holds the plan, by the name this device's own config gives it (T64); blank if unknown. */
+    @SerialName("store_device") val storeDevice: String = "",
+) {
+    /** The store's own line, "change or end it there", and on which device where that is known. */
+    fun storeLine(message: String) = if (storeDevice.isBlank()) message else "$message · $storeDevice"
+}
 
 @Serializable
 internal data class ComputePaygoState(
@@ -216,15 +221,24 @@ internal data class ComputeCoinInvoice(
     val expiry: String,
 )
 
+/**
+ * A balance refusal, as the core chooses its sheet from it. The app says how its build was distributed
+ * (BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, connect's word for it) and the core's one list decides whether that
+ * build sells credits and may link to web checkout (COMPUTE §48.7, TIER-3), as in every other app. Google Play's
+ * build does neither in any country, so no storefront goes with it. No field has a default: SidecarJson leaves a
+ * default out, and the core opens no sheet for a refusal without its reason.
+ */
 @Serializable
 internal data class ComputeReason(
     val action: String,
-    val reason: String = "balance",
-    @SerialName("can_buy_credits") val canBuy: Boolean,
-    @SerialName("can_link") val canLink: Boolean,
+    val reason: String,
+    val distribution: String,
 ) {
     fun encode() = SidecarJson.encodeToString(this)
 }
+
+/** The refusal of [action] for want of balance, from a build of [distribution]. */
+internal fun balanceReason(action: String, distribution: String) = ComputeReason(action, "balance", distribution)
 
 @Serializable
 internal data class ComputePrompt(
