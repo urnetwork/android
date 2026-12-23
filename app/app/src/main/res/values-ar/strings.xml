@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">لا يوجد مكان كافٍ في الوجهة</string>
     <string name="storage_move_none">لا شيء لنقله</string>
     <string name="storage_move_not_here">لا يمكن تشغيل هذا النقل من هذا الجهاز</string>
+    <string name="storage_move_not_on_phone">لا يمكن لهذا الهاتف نقل تخزينه بعد. سيبقى على هذا الهاتف.</string>
     <string name="storage_move_now">نقل %1$s</string>
     <string name="storage_move_pause">إيقاف مؤقت</string>
     <string name="storage_move_readmit">الوكلاء والخوادم التي كان يقبلها التخزين القديم وحده تحتاج إلى قبول جديد.</string>

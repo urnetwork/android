@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">गंतव्य पर पर्याप्त जगह नहीं है</string>
     <string name="storage_move_none">ले जाने को कुछ नहीं</string>
     <string name="storage_move_not_here">इसे इस डिवाइस से नहीं चलाया जा सकता</string>
+    <string name="storage_move_not_on_phone">यह फ़ोन अभी अपना स्टोरेज नहीं ले जा सकता। वह इसी फ़ोन पर रहेगा।</string>
     <string name="storage_move_now">%1$s ले जाया जा रहा है</string>
     <string name="storage_move_pause">रोकें</string>
     <string name="storage_move_readmit">जिन एजेंटों और सर्वरों को सिर्फ़ पुराने स्टोरेज ने मंज़ूरी दी थी, उन्हें फिर से मंज़ूरी चाहिए।</string>

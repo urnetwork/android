@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">В месте назначения не хватает места</string>
     <string name="storage_move_none">Переносить нечего</string>
     <string name="storage_move_not_here">Этот перенос нельзя выполнить с этого устройства</string>
+    <string name="storage_move_not_on_phone">Этот телефон пока не может перенести своё хранилище. Оно остаётся на этом телефоне.</string>
     <string name="storage_move_now">Перенос %1$s</string>
     <string name="storage_move_pause">Приостановить</string>
     <string name="storage_move_readmit">Агентов и серверы, которых допускало только старое хранилище, нужно допустить заново.</string>

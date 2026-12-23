@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">Er is niet genoeg ruimte op de bestemming</string>
     <string name="storage_move_none">Niets te verplaatsen</string>
     <string name="storage_move_not_here">Dit kan niet vanaf dit apparaat worden verplaatst</string>
+    <string name="storage_move_not_on_phone">Deze telefoon kan zijn opslag nog niet verplaatsen. Die blijft op deze telefoon.</string>
     <string name="storage_move_now">%1$s verplaatsen</string>
     <string name="storage_move_pause">Pauzeren</string>
     <string name="storage_move_readmit">Agents en servers die alleen de oude opslag toeliet, moeten opnieuw worden toegelaten.</string>

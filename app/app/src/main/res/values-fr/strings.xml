@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">Pas assez de place à destination</string>
     <string name="storage_move_none">Rien à déplacer</string>
     <string name="storage_move_not_here">Ce déplacement ne peut pas être fait depuis cet appareil</string>
+    <string name="storage_move_not_on_phone">Ce téléphone ne peut pas encore déplacer son stockage. Il reste sur ce téléphone.</string>
     <string name="storage_move_now">Déplacement de %1$s</string>
     <string name="storage_move_pause">Suspendre</string>
     <string name="storage_move_readmit">Les agents et serveurs que seul l’ancien stockage admettait doivent être admis à nouveau.</string>

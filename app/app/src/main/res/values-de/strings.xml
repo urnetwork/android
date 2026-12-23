@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">Am Ziel ist nicht genug Platz</string>
     <string name="storage_move_none">Nichts zu verschieben</string>
     <string name="storage_move_not_here">Dieses Gerät kann das Verschieben nicht steuern</string>
+    <string name="storage_move_not_on_phone">Dieses Telefon kann seinen Speicher noch nicht verschieben. Er bleibt auf diesem Telefon.</string>
     <string name="storage_move_now">%1$s wird verschoben</string>
     <string name="storage_move_pause">Pausieren</string>
     <string name="storage_move_readmit">Agenten und Server, die nur der alte Speicher zugelassen hat, müssen neu zugelassen werden.</string>

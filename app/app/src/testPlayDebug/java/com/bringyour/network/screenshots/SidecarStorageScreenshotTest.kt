@@ -102,6 +102,21 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun moveReview() = draw("storage-move-review-compact") { Moving(move.copy(move = review, repos = waiting)) }
 
+    // this phone's own store, which no device moves yet
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aMoveAPhoneCannotRun() = draw("storage-move-phone-compact") {
+        Moving(
+            move.copy(
+                move = review.copy(
+                    from = MovePlace("p", Sdk.SidecarStorageStoreIsland, ""), places = emptyList(), canStart = false,
+                    notHereId = Sdk.SidecarStorageMoveNotHerePhone,
+                ),
+                repos = waiting,
+            ),
+        )
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun moveUnderWay() = draw("storage-move-expanded") { Moving(move) }

@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">目标处空间不足</string>
     <string name="storage_move_none">没有需要移动的内容</string>
     <string name="storage_move_not_here">无法从此设备执行这次移动</string>
+    <string name="storage_move_not_on_phone">此手机暂时无法移动其存储。存储会留在此手机上。</string>
     <string name="storage_move_now">正在移动 %1$s</string>
     <string name="storage_move_pause">暂停</string>
     <string name="storage_move_readmit">仅由旧存储准入的智能体和服务器需要重新准入。</string>

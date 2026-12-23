@@ -292,9 +292,10 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
     },
     if (move.noRoom) stringResource(R.string.storage_move_no_room) else null,
     when {
+        move.notHereId == Sdk.SidecarStorageMoveNotHerePhone -> stringResource(R.string.storage_move_not_on_phone)
         move.doneByName.isNotEmpty() && move.waits -> stringResource(R.string.storage_export_waits, pageName(move.doneByName))
         move.doneByName.isNotEmpty() -> stringResource(R.string.storage_move_done_by, pageName(move.doneByName))
-        move.notHere -> stringResource(R.string.storage_move_not_here)
+        move.notHereId.isNotEmpty() -> stringResource(R.string.storage_move_not_here)
         move.canPause -> stringResource(R.string.storage_export_open_app)
         else -> null
     },

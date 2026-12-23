@@ -3831,6 +3831,7 @@
     <string name="storage_move_no_room">移動先に十分な空きがありません</string>
     <string name="storage_move_none">移動するものはありません</string>
     <string name="storage_move_not_here">この移動はこのデバイスからは行えません</string>
+    <string name="storage_move_not_on_phone">このスマートフォンのストレージはまだ移動できません。このスマートフォンに残ります。</string>
     <string name="storage_move_now">%1$s を移動中</string>
     <string name="storage_move_pause">一時停止</string>
     <string name="storage_move_readmit">以前のストレージだけが許可していたエージェントとサーバーは、もう一度許可が必要です。</string>

@@ -70,7 +70,8 @@ internal data class Move(
     val canStart: Boolean = false,
     val canPause: Boolean = false,
     val canResume: Boolean = false,
-    val notHere: Boolean = false,
+    // why this device can't run it, an Sdk.SidecarStorageMoveNotHere*, "" where it can
+    val notHereId: String = "",
     val errorText: String = "",
 )
 
@@ -153,7 +154,7 @@ private fun move(move: SidecarStorageMove) = Move(
     canStart = move.canStart,
     canPause = move.canPause,
     canResume = move.canResume,
-    notHere = move.notHere,
+    notHereId = move.notHereId,
     errorText = move.errorText,
 )
 
