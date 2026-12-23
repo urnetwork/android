@@ -1,7 +1,10 @@
 package com.bringyour.network.ui.kit
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,19 +13,31 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.isSpecified
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
@@ -30,6 +45,7 @@ import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlinx.coroutines.launch
 
 /**
  * What a read's states say, in the screen's own words (DESIGN-UI "Opening and
@@ -164,22 +180,55 @@ internal fun KitAttention(
     menuLabel: String = title,
     refuse: KitAction? = null,
 ) {
+    val room = LocalKitCardRoom.current
     Column(
         modifier
             .fillMaxWidth()
+            .then(if (room.isSpecified) Modifier.heightIn(max = room) else Modifier)
             .clip(KitShape.group)
             .background(kitCardColor())
             .border(KitSpace.hairline, Amber, KitShape.group)
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
-        Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
-        if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
-        if (command != null) KitCode(command)
+        val words = @Composable {
+            Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
+            if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
+            if (command != null) KitCode(command)
+        }
+        if (room.isSpecified) {
+            // the actions are measured first, and the words take what is left
+            Column(Modifier.weight(1f, fill = false).kitKeyScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { words() }
+        } else {
+            words()
+        }
         val accept = actions.singleOrNull()
         val offered = listOfNotNull(refuse) + actions
         if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)
     }
+}
+
+/**
+ * The height that a card which waits for a decision may take, where its page
+ * says one: its actions always stand in it, and its words scroll over them.
+ */
+internal val LocalKitCardRoom = compositionLocalOf { Dp.Unspecified }
+
+/** Scrolls by touch, and by the arrow keys once it has the focus, which it takes only while something is out of sight. */
+@Composable
+internal fun Modifier.kitKeyScroll(state: ScrollState): Modifier {
+    val scope = rememberCoroutineScope()
+    val step = with(LocalDensity.current) { (KitType.body.lineHeight * 2).toPx() }
+    return onKeyEvent {
+        val by = when {
+            it.type != KeyEventType.KeyDown -> 0f
+            it.key == Key.DirectionDown && state.canScrollForward -> step
+            it.key == Key.DirectionUp && state.canScrollBackward -> -step
+            else -> 0f
+        }
+        if (by != 0f) scope.launch { state.scrollBy(by) }
+        by != 0f
+    }.focusable(state.canScrollForward || state.canScrollBackward).verticalScroll(state)
 }
 
 /**

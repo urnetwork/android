@@ -9,8 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -20,8 +22,11 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
@@ -83,6 +88,7 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -161,7 +167,43 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun aDeadlineInALowWindow() = page("bot-run-deadline-compact-height", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadlineInALowWindow() = page("bot-run-deadline-compact-height", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
+
+    // the actions are one tap further away, in the row's menu
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun aDeadlineWithTheLargestText() {
+        page("bot-run-deadline-large-font-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
+        compose.onNodeWithText("Stop now").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Extend").performClick()
+        compose.onNodeWithText("Stop now").assertIsDisplayed()
+    }
+
+    // the lowest window with the largest text: two lines of the thread and both buttons stay, however long the request is
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aLongApprovalInALowWindow() {
+        val long = approval.copy(text = "git push origin fix-login\n\nto github.com/acme/web\n" + (1..40).joinToString("\n") { "auth/session_$it.go" })
+        page("bot-run-approval-large-font-compact-height") { BotApprovalCard(long, onDecide = {}) }
+        val lines = with(compose.density) { (24.sp * 2).toDp() }
+        assertTrue("two lines of the thread", lines <= compose.onNodeWithText("Needs your approval").getUnclippedBoundsInRoot().top)
+        for (button in listOf("Deny", "Approve")) {
+            val node = compose.onNodeWithText(button).fetchSemanticsNode()
+            assertEquals(button, node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+        }
+    }
+
+    // beside the agents there's no room for the session's name and the pills on one line
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun theHeadInALowWindowWithTheLargestText() {
+        page("bot-run-large-font-compact-height", noSession, thread = null)
+        for (words in listOf("New session", "This device")) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(words, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertFalse("$words is cut off", layouts.single().isLineEllipsized(0))
+        }
+    }
 
     // no deadline: what it understood is one row, which opens the rest
     @Test
@@ -185,16 +227,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     // a name and a time in one line stay whole beside Arabic
     @Test
     @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
-    fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -279,7 +321,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         thread: BotThreadUi?,
         draft: TextFieldValue = TextFieldValue(),
         actions: BotRunActions = object : BotRunActions {},
-        deadline: (@Composable () -> Unit)? = null,
+        deadline: (@Composable (folded: Boolean) -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) = BotRunFrame(
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
@@ -293,7 +335,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         ui: BotRunUi? = run,
         thread: BotThreadUi? = this.thread,
         draft: TextFieldValue = TextFieldValue(),
-        deadline: (@Composable () -> Unit)? = null,
+        deadline: (@Composable (folded: Boolean) -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) {
         compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }

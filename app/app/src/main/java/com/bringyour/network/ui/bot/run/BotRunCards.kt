@@ -53,9 +53,13 @@ internal interface BotRunDeadlineActions {
     fun moveBack(card: BotRunCard, stepId: String) = Unit
 }
 
-/** The run's deadline (T1): where the first pass stands, when it is due, and Extend and Stop now in view. */
+/**
+ * The run's deadline (T1): where the first pass stands, when it is due, and
+ * Extend and Stop now in view. [folded] has them in the row's menu, but for a
+ * first pass that waits for the person's word.
+ */
 @Composable
-internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineActions, onOpen: () -> Unit) {
+internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineActions, onOpen: () -> Unit, folded: Boolean = false) {
     val card = ui.card ?: return
     val ready = 0 < card.readyMillis
     val title = when {
@@ -79,15 +83,6 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
     val beside = layout.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND && WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND <= layout.widthDp
     Column {
         KitGroup {
-            val time = @Composable { modifier: Modifier ->
-                KitRow(
-                    title = title,
-                    modifier = modifier,
-                    supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
-                    end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
-                    onClick = onOpen,
-                )
-            }
             val buttons = buildList {
                 if (card.canReview) add(KitAction(stringResource(R.string.bot_deadline_reviewed), enabled = idle) { actions.review(card) })
                 if (card.canExtend) add(KitAction("+" + waitWords(SHORT_EXTENSION * MINUTE), enabled = idle) { actions.extend(card, SHORT_EXTENSION) })
@@ -96,10 +91,26 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
                 if (card.canChangeDue) add(KitAction(stringResource(R.string.change), enabled = idle) { actions.change(card) })
                 if (card.canChangeDue && 0 < card.dueMillis) add(KitAction(stringResource(R.string.bot_deadline_none), enabled = idle) { actions.removeDue(card) })
             }
+            val inMenu = folded && !card.canReview && buttons.isNotEmpty()
+            val time = @Composable { modifier: Modifier ->
+                KitRow(
+                    title = title,
+                    modifier = modifier,
+                    supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
+                    end = when {
+                        !idle -> KitEnd.Busy(stringResource(R.string.loading))
+                        inMenu -> KitEnd.Menu(buttons, stringResource(R.string.bot_deadline_extend))
+                        else -> KitEnd.Go()
+                    },
+                    onClick = onOpen,
+                )
+            }
             val decide = @Composable { modifier: Modifier ->
                 KitActions(buttons, stringResource(R.string.bot_deadline_extend), modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
             }
-            if (beside && buttons.isNotEmpty()) {
+            if (inMenu) {
+                time(Modifier)
+            } else if (beside && buttons.isNotEmpty()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     time(Modifier.weight(1f))
                     decide(Modifier.width(IntrinsicSize.Max))
@@ -129,9 +140,9 @@ internal fun dueWords(card: BotRunCard): String {
 
 /** A run without a deadline says what it understood by its goal alone, which opens the whole (T33). */
 @Composable
-internal fun BotRunIntentRow(intent: BotRunIntent, onOpen: () -> Unit) {
+internal fun BotRunIntentRow(intent: BotRunIntent, onOpen: () -> Unit, folded: Boolean = false) {
     KitGroup {
-        KitRow(title = stringResource(R.string.plan_understood), supporting = intent.goal.ifEmpty { intent.ask }, supportingLines = 2, end = KitEnd.Go(), onClick = onOpen)
+        KitRow(title = stringResource(R.string.plan_understood), supporting = intent.goal.ifEmpty { intent.ask }, supportingLines = if (folded) 1 else 2, end = KitEnd.Go(), onClick = onOpen)
     }
 }
 
