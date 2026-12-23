@@ -11,6 +11,9 @@ import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.TAG
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.dropWhile
 
 /**
  * "URnetwork support replied on #100171" as Android shows it: the app's own
@@ -21,9 +24,18 @@ import com.bringyour.network.TAG
  *
  * Like the app's other reminders it never asks for the notification
  * permission: without it nothing shows, and the tab's badge counts the reply.
+ *
+ * Android keeps a notification when it ends the app, so whose each one is
+ * stands beside its item's number in the app's private storage, and never in
+ * the notification. [person] is who is signed in; for nobody known none shows.
  */
-internal class SupportReplyNotification(private val context: Context) : SupportNotifier {
+internal class SupportReplyNotification(
+    private val context: Context,
+    private val person: () -> String?,
+) : SupportNotifier {
     companion object {
+        private const val OWNERS_PREFERENCES = "support_notice_owners"
+
         const val CHANNEL_ID = "support_replies"
 
         // distinct from the app's other notification ids; each item's
@@ -32,8 +44,11 @@ internal class SupportReplyNotification(private val context: Context) : SupportN
         private const val CONTENT_REQUEST_CODE = 7_501
     }
 
+    private val owners by lazy { context.getSharedPreferences(OWNERS_PREFERENCES, Context.MODE_PRIVATE) }
+
     @SuppressLint("MissingPermission")
     override fun show(notification: SupportNotification) {
+        val owner = person() ?: return
         runCatching {
             val manager = NotificationManagerCompat.from(context)
             // made, or named again in the current language
@@ -57,6 +72,7 @@ internal class SupportReplyNotification(private val context: Context) : SupportN
                 if (notification.reply) R.string.support_notify_reply else R.string.support_notify_update,
                 notification.entry,
             )
+            owners.edit().putString(notification.entry, owner).apply()
             manager.notify(
                 notification.entry,
                 NOTIFICATION_ID,
@@ -74,12 +90,26 @@ internal class SupportReplyNotification(private val context: Context) : SupportN
         }
     }
 
-    override fun withdrawAll() {
+    override fun withdrawAll() = withdrawOthers(null)
+
+    /** Takes away each one that isn't [person]'s, and with nobody signed in every one. One of no known owner goes too. */
+    fun withdrawOthers(person: String?) {
         runCatching {
             val manager = NotificationManagerCompat.from(context)
-            manager.activeNotifications
+            val (kept, others) = manager.activeNotifications
                 .filter { it.id == NOTIFICATION_ID }
-                .forEach { manager.cancel(it.tag, it.id) }
+                .partition { person != null && owners.getString(it.tag, null) == person }
+            others.forEach { manager.cancel(it.tag, it.id) }
+            val keptEntries = kept.map { it.tag }
+            owners.edit().apply { owners.all.keys.filter { it !in keptEntries }.forEach(::remove) }.apply()
         }
+    }
+
+    /**
+     * Follows who is signed in, null for nobody. Before the stored sign-in is
+     * read nobody is known, so the first null takes nothing away.
+     */
+    suspend fun follow(persons: Flow<String?>) {
+        persons.dropWhile { it == null }.distinctUntilChanged().collect(::withdrawOthers)
     }
 }
