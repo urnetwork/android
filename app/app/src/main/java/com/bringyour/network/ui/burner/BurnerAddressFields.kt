@@ -421,8 +421,11 @@ private fun BurnerCreateResultLine(result: BurnerCreateResult) {
         when (result) {
             BurnerCreateResult.AwaitingApproval ->
                 BurnerCheckText(stringResource(id = R.string.burner_approval_creates), Amber)
-            BurnerCreateResult.Waiting ->
+            BurnerCreateResult.Waiting -> {
                 BurnerCheckText(stringResource(id = R.string.burner_waiting), Amber)
+                // an approval makes no address by itself
+                BurnerCheckText(stringResource(id = R.string.burner_waiting_address_line), TextMuted)
+            }
             BurnerCreateResult.Unreadable ->
                 BurnerCheckText(stringResource(id = R.string.burner_create_unreadable), Amber)
             is BurnerCreateResult.Refused -> {

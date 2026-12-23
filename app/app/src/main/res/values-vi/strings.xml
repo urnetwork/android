@@ -855,6 +855,7 @@
     <string name="burner_group_partial">Không thể thêm một số người.</string>
     <string name="burner_group_people_heading">Thành viên</string>
     <string name="burner_group_private">Nhóm riêng tư</string>
+    <string name="burner_group_remove_line">Người bị xóa cũng không còn truy cập được thư của nhóm.</string>
     <string name="burner_group_remove_person_accessibility">Xóa %1$s khỏi nhóm</string>
     <string name="burner_group_team_status_unavailable">Không xác định được trạng thái nhóm</string>
     <string name="burner_group_unavailable">Không thể dùng nhóm này.</string>
@@ -1096,6 +1097,7 @@
     <string name="burner_unread_mark">Chưa đọc</string>
     <string name="burner_unreadable">Một số thư không đọc được trên thiết bị này.</string>
     <string name="burner_waiting">Đang chờ phê duyệt trên thiết bị khác</string>
+    <string name="burner_waiting_address_line">Địa chỉ chưa được tạo. Sau khi bạn phê duyệt ở đó, hãy thử lại.</string>
     <string name="burner_waiting_line">Chưa có gì được gửi. Sau khi phê duyệt ở đó, hãy gửi lại.</string>
     <string name="burner_write">Viết thư của bạn</string>
     <string name="burner_yesterday">Hôm qua</string>
