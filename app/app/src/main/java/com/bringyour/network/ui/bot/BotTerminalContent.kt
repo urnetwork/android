@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.bot
 
-import com.bringyour.network.ui.settings.privacy.RunSelectableText
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -49,8 +47,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
-import com.bringyour.network.ui.bot.programs.strings
+import com.bringyour.network.ui.bot.files.botFileMentions
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -60,7 +59,6 @@ import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
-import com.bringyour.sdk.Sdk
 import java.util.Locale
 
 /*
@@ -175,7 +173,7 @@ private fun BotAnswerRow(
             RunSelectableText(entry.text, TextOnBackground)
             if (!entry.writing) {
                 val mentions = remember(entry.text, settings.searchResultMaxCount) {
-                    Sdk.fileMentions(entry.text, settings.searchResultMaxCount.toLong()).strings()
+                    botFileMentions(entry.text, settings.searchResultMaxCount)
                 }
                 val source = actions.fileCards
                 if (source != null) mentions.forEach { path ->
