@@ -10,7 +10,8 @@ import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.MemberFollow
-import com.bringyour.network.sidecar.SdkSidecarHost
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.sdk.SidecarDeliveriesViewController
 import java.util.concurrent.ExecutorService
 import kotlinx.coroutines.CoroutineScope
@@ -24,13 +25,15 @@ import kotlinx.coroutines.CoroutineScope
  */
 internal class DeliveryNotifications(
     private val context: Context,
-    host: SdkSidecarHost,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
     // the sdk is read here, and [post] draws on the main thread
     worker: ExecutorService,
     private val post: (() -> Unit) -> Unit,
 ) {
     private val follow: MemberFollow<SidecarDeliveriesViewController> = MemberFollow(
         host,
+        access,
         worker,
         open = { sidecar, api -> sidecar.openDeliveriesViewController(api) },
         listen = { controller, changed -> controller.addListener { changed() } },

@@ -10,7 +10,8 @@ import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.MemberFollow
-import com.bringyour.network.sidecar.SdkSidecarHost
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarProgramNotice
 import com.bringyour.sdk.SidecarProgramNoticesViewController
@@ -22,7 +23,12 @@ import kotlinx.coroutines.CoroutineScope
  * asked to be told (T14's "Tell me when it finishes"). The sdk's controller
  * gives each finish until it was told. A locked screen shows no name.
  */
-internal class ProgramNotifications(private val context: Context, host: SdkSidecarHost, worker: ExecutorService) {
+internal class ProgramNotifications(
+    private val context: Context,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    worker: ExecutorService,
+) {
     private val manager by lazy { NotificationManagerCompat.from(context) }
 
     // on the worker
@@ -30,6 +36,7 @@ internal class ProgramNotifications(private val context: Context, host: SdkSidec
 
     private val follow: MemberFollow<SidecarProgramNoticesViewController> = MemberFollow(
         host,
+        access,
         worker,
         open = { sidecar, api -> sidecar.openProgramNoticesViewController(api) },
         listen = { controller, changed -> controller.addListener { changed() } },
