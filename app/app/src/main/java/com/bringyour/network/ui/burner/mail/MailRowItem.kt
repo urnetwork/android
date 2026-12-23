@@ -56,6 +56,8 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
+import java.time.Instant
+import java.time.ZoneId
 
 // what a person wrote runs the way its own letters do, whatever the app's language
 internal val writtenText = TextStyle(textDirection = TextDirection.Content)
@@ -93,7 +95,7 @@ internal fun MailRowItem(row: MailRow, selected: Boolean, onOpen: () -> Unit, on
                 if (row.flagged) {
                     Icon(Icons.Filled.Flag, stringResource(R.string.burner_flagged), Modifier.size(KitSpace.l), tint = Amber)
                 }
-                Text(mailTime(LocalContext.current, row.timeMillis, row.group), style = KitType.caption, color = TextMuted, maxLines = 1)
+                Text(mailTimeText(LocalContext.current, row.timeMillis, row.group), style = KitType.caption, color = TextMuted, maxLines = 1)
                 if (row.unread) Box(Modifier.size(KitSpace.dot).background(Pink, KitShape.full))
             }
             OneLine(row.subject.ifEmpty { stringResource(R.string.burner_no_subject) }, KitType.detail.copy(fontWeight = weight))
@@ -207,13 +209,39 @@ internal fun CopyCode(code: String, text: String) {
     }
 }
 
-/** When a message came: the time today, the weekday this week, else the date. */
-internal fun mailTime(context: Context, timeMillis: Long, day: String): String = DateUtils.formatDateTime(
+/** How a list says when a message came. */
+internal enum class MailTime { Time, Weekday, Date }
+
+/**
+ * The one rule of every list of mail, in every app (its vectors are in the
+ * inventory, M0.5). [heading] is the day that the message stands under, an
+ * Sdk.SidecarDay* or a month, "" in a list without days, as search, a category
+ * and a group are. There, the time is of today alone; under Yesterday the
+ * heading says the day. A week is the headings' own: today and the six days before.
+ */
+internal fun mailTimeOf(timeMillis: Long, heading: String, nowMillis: Long, zone: ZoneId): MailTime = when (heading) {
+    "" -> {
+        val day = Instant.ofEpochMilli(timeMillis).atZone(zone).toLocalDate()
+        val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
+        when {
+            // a sender's clock ahead of this one is today too
+            !day.isBefore(today) -> MailTime.Time
+            !day.isBefore(today.minusDays(6)) -> MailTime.Weekday
+            else -> MailTime.Date
+        }
+    }
+    Sdk.SidecarDayToday, Sdk.SidecarDayYesterday -> MailTime.Time
+    Sdk.SidecarDayWeek -> MailTime.Weekday
+    else -> MailTime.Date
+}
+
+/** When a message came, in the person's own form of it. A date names its year where that is not this one. */
+internal fun mailTimeText(context: Context, timeMillis: Long, heading: String = ""): String = DateUtils.formatDateTime(
     context,
     timeMillis,
-    when (day) {
-        Sdk.SidecarDayToday -> DateUtils.FORMAT_SHOW_TIME
-        Sdk.SidecarDayYesterday, Sdk.SidecarDayWeek -> DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY
-        else -> DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
+    when (mailTimeOf(timeMillis, heading, System.currentTimeMillis(), ZoneId.systemDefault())) {
+        MailTime.Time -> DateUtils.FORMAT_SHOW_TIME
+        MailTime.Weekday -> DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY
+        MailTime.Date -> DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH
     },
 )
