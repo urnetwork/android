@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Geen overeenkomende gepubliceerde eindpunten.</string>
     <string name="bridge_own_device">Uw andere apparaat</string>
     <string name="bridge_own_only">Hier staan alleen je eigen apparaten.</string>
+    <string name="bridge_part_unsaved">Niet opgeslagen</string>
     <string name="bridge_port_label">Poortlabel</string>
     <string name="bridge_port_map">Poorttoewijzing</string>
     <string name="bridge_publish_unavailable">De toestemming voor publicatie kon niet worden geverifieerd</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Dit store-account betaalt voor twee abonnementen van dit netwerk. Beëindig er een in de store en ga dan door.</string>
     <string name="compute_pay_unknown">We weten nog niet of er is afgeschreven. Zo ja, dan verschijnt het hier vanzelf, dus wacht voordat je opnieuw betaalt.</string>
     <string name="compute_pay_waiting_store">De store rondt deze aankoop nog af. Hij verschijnt hier als hij klaar is, dus koop niet opnieuw.</string>
+    <string name="compute_paygo_state">%1$s wordt toegevoegd naarmate je het gebruikt · %2$s van %3$s deze maand</string>
     <string name="compute_per_month">%1$s per maand</string>
     <string name="compute_plan_change_there">Je abonnement wordt ergens anders gefactureerd, dus wijzig het daar.</string>
     <string name="compute_plan_includes_pro">%1$s bevat Pro, dus je kunt het daar opzeggen.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Je abonnement</string>
     <string name="compute_plan_yours_already">Je hebt dit abonnement al.</string>
     <string name="compute_plans_failed">De abonnementen konden niet worden gelezen.</string>
+    <string name="compute_plans_include">Elk abonnement bevat Pro en je mailenclave voor de hele maand.</string>
     <string name="compute_plans_title">Rekenabonnementen</string>
     <string name="compute_promo">Promotietegoed (niet voor zoeken op het web)</string>
     <string name="compute_redeem_balance_cap">Het saldo zit aan zijn limiet, er kan geen tegoed meer bij.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Beperkingen sluiten anonieme houders en aanbieders zonder TEE uit. De eigen opgave van de verkoper over de locatie van zijn machines geldt nooit als bewijs.</string>
     <string name="models_residency_off_holder">Zet modellen van %1$s uit: er is geen bedrijf genoemd dat hun machines beheert.</string>
     <string name="models_residency_off_tee">Zet modellen van %1$s uit: ze draaien niet in een TEE.</string>
+    <string name="models_team_rule">De regel van je team</string>
     <string name="models_team_tee_floor">Je team staat modellen in een TEE of op je apparaat toe</string>
     <string name="models_team_unsupported_harness">Je team staat %1$s niet toe</string>
     <string name="models_tee_only">Alleen TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Er is iets veranderd, dus er is niets gedaan. Controleer het opnieuw.</string>
     <string name="team_failed">Het team kon niet worden gelezen.</string>
     <string name="team_identity_provider">Identiteitsprovider</string>
-    <string name="team_invite_email">Uitnodigen per e-mail</string>
+    <string name="team_invite_email">Een persoon uitnodigen</string>
+    <string name="team_invite_send">Je verstuurt de uitnodiging zelf. Het eerste apparaat van deze persoon wacht op goedkeuring.</string>
+    <string name="team_join">Deelnemen aan een team</string>
+    <string name="team_join_as">Je neemt deel als</string>
+    <string name="team_join_done">Je zit in het team. Dit apparaat krijgt toegang zodra iemand daar het goedkeurt.</string>
+    <string name="team_join_invalid">Dit is geen uitnodiging voor een team.</string>
+    <string name="team_join_invitation">Uitnodiging</string>
+    <string name="team_join_no_address">Een uitnodiging is voor een e-mailadres, en deze aanmelding heeft er geen. Voeg er eerst een toe aan je account.</string>
+    <string name="team_join_open">Team openen</string>
     <string name="team_key_ephemeral">Tijdelijke apparaten</string>
     <string name="team_key_ephemeral_note">Ze verlaten het team zodra ze offline gaan.</string>
     <string name="team_key_still_waits">Een apparaat dat met deze sleutel is toegevoegd, wacht nog op goedkeuring.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d van %2$d plaatsen gebruikt</string>
     <string name="team_secret_once">Kopieer het nu. Het wordt maar één keer getoond.</string>
     <string name="team_standing">Dit netwerk is nu een team. Meld je opnieuw aan om de mensen en instellingen te zien.</string>
+    <string name="team_switch_effect">Hiermee word je op dit apparaat afgemeld bij %1$s. Je kunt terugwisselen.</string>
     <string name="team_sync">Directorysynchronisatie</string>
     <string name="team_sync_new_token">Nieuw token maken</string>
     <string name="team_sync_new_token_effect">Het huidige token werkt niet meer. Je ziet het nieuwe één keer.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">De aangevinkte modellen nemen %1$d naam in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
         <item quantity="other">De aangevinkte modellen nemen %1$d namen in (één per inspanningsniveau), maar de lijst bevat er hoogstens %2$d. Vink er minder aan of sta alle modellen toe.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Vanaf %1$s in / %2$s uit per miljoen tokens bij %3$d geverifieerde verkoper</item>
+        <item quantity="other">Vanaf %1$s in / %2$s uit per miljoen tokens bij %3$d geverifieerde verkopers</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Ongeveer %1$d token per seconde op %2$s</item>

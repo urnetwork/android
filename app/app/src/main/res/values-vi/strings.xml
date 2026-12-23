@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Không có điểm cuối đã công bố nào phù hợp.</string>
     <string name="bridge_own_device">Thiết bị khác của bạn</string>
     <string name="bridge_own_only">Ở đây chỉ có thiết bị của bạn.</string>
+    <string name="bridge_part_unsaved">Chưa lưu</string>
     <string name="bridge_port_label">Nhãn cổng</string>
     <string name="bridge_port_map">Ánh xạ cổng</string>
     <string name="bridge_publish_unavailable">Không thể xác minh sự đồng ý cho phép công bố</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Tài khoản cửa hàng này đang trả tiền cho hai gói của mạng này. Hãy kết thúc một gói trong cửa hàng rồi tiếp tục.</string>
     <string name="compute_pay_unknown">Chưa thể biết bạn đã bị tính phí hay chưa. Nếu có, thông tin sẽ tự hiện ở đây, nên hãy chờ trước khi thanh toán lại.</string>
     <string name="compute_pay_waiting_store">Cửa hàng vẫn đang hoàn tất giao dịch mua này. Nó sẽ hiện ở đây khi xong, nên đừng mua lại.</string>
+    <string name="compute_paygo_state">Thêm %1$s khi bạn sử dụng · %2$s trong số %3$s tháng này</string>
     <string name="compute_per_month">%1$s mỗi tháng</string>
     <string name="compute_plan_change_there">Gói của bạn được tính phí ở nơi khác, nên hãy thay đổi tại đó.</string>
     <string name="compute_plan_includes_pro">%1$s đã bao gồm Pro, nên bạn có thể hủy gói đó ở đấy.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Gói của bạn</string>
     <string name="compute_plan_yours_already">Bạn đã có gói này.</string>
     <string name="compute_plans_failed">Không đọc được các gói.</string>
+    <string name="compute_plans_include">Mỗi gói đều bao gồm Pro và vùng bảo mật thư suốt tháng.</string>
     <string name="compute_plans_title">Gói điện toán</string>
     <string name="compute_promo">Tín dụng khuyến mãi (không dùng cho tìm kiếm web)</string>
     <string name="compute_redeem_balance_cap">Số dư đã đạt giới hạn nên không thể nạp thêm.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Các hạn chế loại trừ bên nắm giữ ẩn danh và nhà cung cấp không có TEE. Lời người bán về vị trí máy của họ không bao giờ được coi là bằng chứng.</string>
     <string name="models_residency_off_holder">Tắt các mô hình của %1$s: không nêu công ty nào nắm giữ máy của họ.</string>
     <string name="models_residency_off_tee">Tắt các mô hình của %1$s: chúng không chạy trong TEE.</string>
+    <string name="models_team_rule">Quy tắc của nhóm bạn</string>
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Có thay đổi nên chưa thực hiện gì. Hãy kiểm tra lại.</string>
     <string name="team_failed">Không đọc được thông tin nhóm.</string>
     <string name="team_identity_provider">Nhà cung cấp danh tính</string>
-    <string name="team_invite_email">Mời qua email</string>
+    <string name="team_invite_email">Mời một người</string>
+    <string name="team_invite_send">Bạn tự gửi lời mời. Thiết bị đầu tiên của người đó chờ phê duyệt.</string>
+    <string name="team_join">Tham gia nhóm</string>
+    <string name="team_join_as">Bạn tham gia với tên</string>
+    <string name="team_join_done">Bạn đã vào nhóm. Thiết bị này có quyền truy cập khi có người trong nhóm phê duyệt.</string>
+    <string name="team_join_invalid">Đây không phải là lời mời vào nhóm.</string>
+    <string name="team_join_invitation">Lời mời</string>
+    <string name="team_join_no_address">Lời mời dành cho một địa chỉ email, nhưng lần đăng nhập này không có email. Hãy thêm email vào tài khoản trước.</string>
+    <string name="team_join_open">Mở nhóm</string>
     <string name="team_key_ephemeral">Thiết bị tạm thời</string>
     <string name="team_key_ephemeral_note">Chúng rời nhóm khi ngoại tuyến.</string>
     <string name="team_key_still_waits">Thiết bị thêm bằng khóa này vẫn phải chờ phê duyệt.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">Đã dùng %1$d trên %2$d chỗ</string>
     <string name="team_secret_once">Hãy sao chép ngay. Chỉ hiển thị một lần.</string>
     <string name="team_standing">Mạng này giờ là một nhóm. Hãy đăng nhập lại để xem thành viên và cài đặt.</string>
+    <string name="team_switch_effect">Thao tác này sẽ đăng xuất bạn khỏi %1$s trên thiết bị này. Bạn có thể chuyển lại.</string>
     <string name="team_sync">Đồng bộ danh bạ</string>
     <string name="team_sync_new_token">Tạo mã thông báo mới</string>
     <string name="team_sync_new_token_effect">Mã hiện tại sẽ ngừng hoạt động. Bạn chỉ thấy mã mới một lần.</string>
@@ -4441,6 +4454,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">Các mô hình đã đánh dấu chiếm %1$d tên (mỗi mức nỗ lực một tên), nhưng danh sách chỉ chứa tối đa %2$d. Hãy đánh dấu ít hơn hoặc cho phép mọi mô hình.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">Từ %1$s vào / %2$s ra mỗi triệu token tại %3$d người bán đã xác minh</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">Khoảng %1$d token mỗi giây trên %2$s</item>

@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Δεν βρέθηκαν αντίστοιχα δημοσιευμένα τελικά σημεία.</string>
     <string name="bridge_own_device">Άλλη συσκευή σας</string>
     <string name="bridge_own_only">Εδώ εμφανίζονται μόνο οι δικές σας συσκευές.</string>
+    <string name="bridge_part_unsaved">Δεν αποθηκεύτηκε</string>
     <string name="bridge_port_label">Ετικέτα θύρας</string>
     <string name="bridge_port_map">Αντιστοίχιση θύρας</string>
     <string name="bridge_publish_unavailable">Δεν ήταν δυνατή η επαλήθευση της συγκατάθεσης για δημοσίευση</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Αυτός ο λογαριασμός καταστήματος πληρώνει δύο προγράμματα αυτού του δικτύου. Τερματίστε το ένα στο κατάστημα και συνεχίστε.</string>
     <string name="compute_pay_unknown">Δεν γνωρίζουμε ακόμη αν χρεωθήκατε. Αν ναι, θα εμφανιστεί εδώ από μόνο του, γι’ αυτό περιμένετε πριν πληρώσετε ξανά.</string>
     <string name="compute_pay_waiting_store">Το κατάστημα ολοκληρώνει ακόμη αυτή την αγορά. Θα εμφανιστεί εδώ όταν τελειώσει, γι’ αυτό μην αγοράσετε ξανά.</string>
+    <string name="compute_paygo_state">Προσθήκη %1$s ανάλογα με τη χρήση · %2$s από %3$s αυτόν τον μήνα</string>
     <string name="compute_per_month">%1$s τον μήνα</string>
     <string name="compute_plan_change_there">Το πρόγραμμά σας χρεώνεται αλλού, γι’ αυτό αλλάξτε το εκεί.</string>
     <string name="compute_plan_includes_pro">Το %1$s περιλαμβάνει το Pro, οπότε μπορείτε να το ακυρώσετε εκεί.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Το πρόγραμμά σας</string>
     <string name="compute_plan_yours_already">Έχετε ήδη αυτό το πρόγραμμα.</string>
     <string name="compute_plans_failed">Δεν ήταν δυνατή η ανάγνωση των προγραμμάτων.</string>
+    <string name="compute_plans_include">Κάθε πρόγραμμα περιλαμβάνει Pro και τον θύλακα αλληλογραφίας για όλο τον μήνα.</string>
     <string name="compute_plans_title">Προγράμματα υπολογισμού</string>
     <string name="compute_promo">Προωθητική πίστωση (όχι για αναζήτηση στο web)</string>
     <string name="compute_redeem_balance_cap">Το υπόλοιπο έφτασε στο όριό του, οπότε δεν μπορεί να προστεθεί άλλη πίστωση.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Οι περιορισμοί αποκλείουν ανώνυμους κατόχους και παρόχους χωρίς TEE. Η δήλωση του πωλητή για την τοποθεσία των μηχανημάτων του δεν αποτελεί ποτέ απόδειξη.</string>
     <string name="models_residency_off_holder">Απενεργοποιεί μοντέλα από %1$s: δεν κατονομάζεται εταιρεία που κατέχει τα μηχανήματά τους.</string>
     <string name="models_residency_off_tee">Απενεργοποιεί μοντέλα από %1$s: δεν εκτελούνται σε TEE.</string>
+    <string name="models_team_rule">Ο κανόνας της ομάδας σου</string>
     <string name="models_team_tee_floor">Η ομάδα σου επιτρέπει μοντέλα σε TEE ή στη συσκευή σου</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Κάτι άλλαξε, γι’ αυτό δεν έγινε τίποτα. Ελέγξτε το ξανά.</string>
     <string name="team_failed">Δεν ήταν δυνατή η ανάγνωση της ομάδας.</string>
     <string name="team_identity_provider">Πάροχος ταυτότητας</string>
-    <string name="team_invite_email">Πρόσκληση μέσω email</string>
+    <string name="team_invite_email">Πρόσκληση ατόμου</string>
+    <string name="team_invite_send">Την πρόσκληση τη στέλνετε εσείς. Η πρώτη συσκευή του ατόμου περιμένει έγκριση.</string>
+    <string name="team_join">Συμμετοχή σε ομάδα</string>
+    <string name="team_join_as">Θα συμμετέχετε ως</string>
+    <string name="team_join_done">Είστε στην ομάδα. Αυτή η συσκευή αποκτά πρόσβαση μόλις την εγκρίνει κάποιος εκεί.</string>
+    <string name="team_join_invalid">Αυτό δεν είναι πρόσκληση σε ομάδα.</string>
+    <string name="team_join_invitation">Πρόσκληση</string>
+    <string name="team_join_no_address">Η πρόσκληση αφορά μια διεύθυνση email και αυτή η σύνδεση δεν έχει. Προσθέστε πρώτα μία στον λογαριασμό σας.</string>
+    <string name="team_join_open">Άνοιγμα ομάδας</string>
     <string name="team_key_ephemeral">Προσωρινές συσκευές</string>
     <string name="team_key_ephemeral_note">Φεύγουν από την ομάδα όταν βγουν εκτός σύνδεσης.</string>
     <string name="team_key_still_waits">Μια συσκευή που προστίθεται με αυτό το κλειδί περιμένει ακόμη έγκριση.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d από %2$d θέσεις σε χρήση</string>
     <string name="team_secret_once">Αντιγράψτε το τώρα. Εμφανίζεται μόνο μία φορά.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>
+    <string name="team_switch_effect">Έτσι αποσυνδέεστε από το %1$s σε αυτή τη συσκευή. Μπορείτε να επιστρέψετε.</string>
     <string name="team_sync">Συγχρονισμός καταλόγου</string>
     <string name="team_sync_new_token">Δημιουργία νέου διακριτικού</string>
     <string name="team_sync_new_token_effect">Το τρέχον διακριτικό παύει να λειτουργεί. Θα δείτε το νέο μία φορά.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d όνομα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
         <item quantity="other">Τα επιλεγμένα μοντέλα καταλαμβάνουν %1$d ονόματα (ένα για κάθε επίπεδο προσπάθειας), αλλά η λίστα χωράει το πολύ %2$d. Επιλέξτε λιγότερα ή επιτρέψτε όλα τα μοντέλα.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένο πωλητή</item>
+        <item quantity="other">Από %1$s είσοδος / %2$s έξοδος ανά εκατομμύριο tokens σε %3$d επαληθευμένους πωλητές</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Περίπου %1$d token το δευτερόλεπτο σε %2$s</item>

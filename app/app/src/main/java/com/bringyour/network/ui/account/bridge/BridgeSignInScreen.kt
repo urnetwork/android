@@ -21,14 +21,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
-import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
@@ -79,7 +82,13 @@ internal data class BridgeSaveUi(
     val stateId: String,
     val endsCharges: Boolean,
     val approvalId: String,
+    // each part that was edited, in the order they are written
+    val parts: List<BridgeSavePart>,
 )
+
+/** One part of a save: Sdk.SidecarBridgePart*, and what became of it. */
+@Immutable
+internal data class BridgeSavePart(val id: String, val stateId: String)
 
 internal fun bridgeSignInController(controller: SidecarBridgeSignInViewController) =
     object : KitController<SidecarBridgeSignInSnapshot, BridgeSignInUi> {
@@ -105,7 +114,15 @@ internal fun bridgeSignInController(controller: SidecarBridgeSignInViewControlle
             edited = snapshot.edited,
             canSave = snapshot.canSave,
             editDropped = snapshot.editDropped,
-            save = snapshot.save?.let { BridgeSaveUi(it.id, it.stateId, it.endsCharges, it.approvalId) },
+            save = snapshot.save?.let { save ->
+                BridgeSaveUi(
+                    id = save.id,
+                    stateId = save.stateId,
+                    endsCharges = save.endsCharges,
+                    approvalId = save.approvalId,
+                    parts = sdkValues(save.parts.len(), save.parts::get) { BridgeSavePart(it.id, it.stateId) },
+                )
+            },
         )
     }
 
@@ -262,7 +279,7 @@ internal fun BridgeSignInFrame(ui: BridgeSignInUi?, host: SidecarHostState, acti
                     }
                     if (ui.canEditRules) {
                         block("invite-add") {
-                            BridgeAdd(R.string.team_invite_email, ui.inviteErrorId, held = ui.invites.size, KeyboardType.Email, actions::addInvites)
+                            BridgeAdd(R.string.site_app_email, ui.inviteErrorId, held = ui.invites.size, KeyboardType.Email, actions::addInvites)
                         }
                     }
                 }
@@ -320,15 +337,21 @@ private fun BridgeAdd(@StringRes label: Int, errorId: String, held: Int, keyboar
     }
 }
 
-/** The save, asked first, and what it waits for when it isn't done at once. */
+/** The save, asked first with each part of it, and then what became of each when it isn't done at once. */
 @Composable
 internal fun BridgeSave(save: BridgeSaveUi, actions: BridgeSignInActions) {
     if (save.stateId == Sdk.SidecarBridgeStepDone) {
         LaunchedEffect(save.id) { actions.closeSave(save.id) }
         return
     }
+    FoldSafeBasicAlertDialog(onDismissRequest = { actions.closeSave(save.id) }) { BridgeSaveContent(save, actions) }
+}
+
+/** A [BridgeSave]'s inside, apart for a screenshot. */
+@Composable
+internal fun BridgeSaveContent(save: BridgeSaveUi, actions: BridgeSignInActions) {
     val again = save.stateId == Sdk.SidecarBridgeStepConfirm || save.stateId == Sdk.SidecarBridgeSaveApproval || save.stateId == Sdk.SidecarBridgeSaveCharges
-    KitConfirm(
+    KitConfirmContent(
         title = stringResource(R.string.bridge_visitor_sign_in),
         body = when (save.stateId) {
             Sdk.SidecarBridgeSaveApproval -> stringResource(R.string.waiting_for_approval)
@@ -345,8 +368,31 @@ internal fun BridgeSave(save: BridgeSaveUi, actions: BridgeSignInActions) {
         onDismiss = { actions.closeSave(save.id) },
         busy = save.stateId == Sdk.SidecarBridgeStepWorking,
     ) {
+        KitGroup {
+            save.parts.forEach { part ->
+                KitRow(title = stringResource(bridgeSavePart(part.id)), end = bridgeSaved(part, asked = save.stateId != Sdk.SidecarBridgeStepConfirm))
+            }
+        }
         if (save.approvalId.isNotEmpty()) KitNote(stringResource(R.string.bridge_visitor_approval_command, save.approvalId))
     }
+}
+
+@StringRes
+private fun bridgeSavePart(id: String): Int = when (id) {
+    Sdk.SidecarBridgePartInvites -> R.string.bridge_visitor_invited
+    Sdk.SidecarBridgePartRoutes -> R.string.bridge_visitor_routes
+    else -> R.string.bridge_visitor_sign_in
+}
+
+// nothing while it is asked: the parts are what the save would change
+@Composable
+private fun bridgeSaved(part: BridgeSavePart, asked: Boolean): KitEnd = when {
+    !asked -> KitEnd.None
+    part.stateId == Sdk.SidecarBridgeStepDone -> KitEnd.Status(KitDot.Good, stringResource(R.string.bridge_visitor_saved))
+    part.stateId == Sdk.SidecarBridgeStepWorking -> KitEnd.Busy(stringResource(R.string.save))
+    part.stateId == Sdk.SidecarBridgeSaveApproval || part.stateId == Sdk.SidecarBridgeSaveCharges ->
+        KitEnd.Status(KitDot.Waiting, stringResource(R.string.network_menu_badge_waiting))
+    else -> KitEnd.Status(KitDot.Idle, stringResource(R.string.bridge_part_unsaved))
 }
 
 private val signInAudiences = listOf(

@@ -39,6 +39,7 @@ internal fun TeamScreen(
     viewModel: TeamViewModel,
     onBack: () -> Unit,
     onOpenDevices: () -> Unit,
+    onJoin: () -> Unit,
 ) {
     val open by viewModel.shellOpen.collectAsState()
     LaunchedEffect(open) { if (!open) onBack() }
@@ -53,17 +54,18 @@ internal fun TeamScreen(
             {
                 when (place) {
                     TeamPlace.Overview -> Unit
+                    TeamPlace.Networks -> TeamNetworksPage(viewModel, back)
                     TeamPlace.People, TeamPlace.Person -> TeamPeoplePage(viewModel, back)
                     TeamPlace.Waiting -> TeamWaitingPage(viewModel, back)
                     TeamPlace.Add, TeamPlace.AuthKeys, TeamPlace.OauthClients -> TeamAddPage(viewModel, place, back)
                     TeamPlace.SignIn -> TeamSignInPage(viewModel, back)
-                    TeamPlace.Domains -> TeamDomainsPage(viewModel, back)
+                    TeamPlace.Domains, TeamPlace.Domain, TeamPlace.DomainMail -> TeamDomainsPage(viewModel, place, back)
                     TeamPlace.Audit, TeamPlace.Webhooks -> TeamAuditPage(viewModel, place, back)
                 }
             }
         },
         onCloseDetail = back,
-        list = { TeamOverviewPage(viewModel, onBack, onOpenDevices) },
+        list = { TeamOverviewPage(viewModel, onBack, onOpenDevices, onJoin) },
     )
 }
 
@@ -79,15 +81,17 @@ internal interface TeamOverviewActions {
     fun refresh() = Unit
     fun open(rowId: String) = Unit
     fun add() = Unit
+    fun join() = Unit
+    fun networks() = Unit
     fun services() = Unit
     fun deleteTeam() = Unit
 }
 
 @Composable
-private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpenDevices: () -> Unit) {
+private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpenDevices: () -> Unit, onJoin: () -> Unit) {
     val ui = viewModel.overview.shown()
     val links = LocalUriHandler.current
-    val actions = remember(viewModel, links, onOpenDevices) {
+    val actions = remember(viewModel, links, onOpenDevices, onJoin) {
         object : TeamOverviewActions {
             override fun refresh() {
                 viewModel.overview.controller?.refresh()
@@ -98,6 +102,10 @@ private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpe
             }
 
             override fun add() = viewModel.openFromTeam(TeamPlace.Add)
+
+            override fun join() = onJoin()
+
+            override fun networks() = viewModel.openFromTeam(TeamPlace.Networks)
 
             override fun services() = links.openUri(SERVICES_URL)
 
@@ -150,10 +158,32 @@ internal fun TeamOverviewFrame(
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null) return@read
+                if (ui.showJoin) {
+                    group("join") { KitRow(stringResource(R.string.team_join), end = KitEnd.Go(), onClick = actions::join) }
+                }
                 when (ui.accountId) {
                     Sdk.SidecarTeamAccountPersonal -> block("plan") { TeamPlanInformation() }
                     Sdk.SidecarTeamAccountStanding -> block("standing") { KitMessage(stringResource(R.string.team_standing)) }
                     Sdk.SidecarTeamAccountMember -> member(ui, sections, selected, actions)
+                }
+                group("more") {
+                    KitRow(
+                        title = stringResource(R.string.team_network_switch),
+                        end = KitEnd.Go(),
+                        selected = selected == TeamPlace.Networks,
+                        onClick = actions::networks,
+                    )
+                    if (ui.showServices) KitRow(stringResource(R.string.team_plan_services), end = KitEnd.Go(), onClick = actions::services)
+                }
+                if (ui.showDelete) {
+                    group("delete") {
+                        KitRow(
+                            title = stringResource(R.string.team_delete_action),
+                            supporting = teamReason(ui.deleteReasonId),
+                            enabled = ui.deleteReasonId.isEmpty(),
+                            onClick = actions::deleteTeam,
+                        )
+                    }
                 }
             }
         }
@@ -208,21 +238,6 @@ private fun KitColumnScope.member(
                 enabled = row.enabled,
                 onClick = { actions.open(row.id) },
             )
-        }
-    }
-    if (ui.showServices || ui.showDelete) {
-        group("more") {
-            if (ui.showServices) {
-                KitRow(stringResource(R.string.team_plan_services), end = KitEnd.Go(), onClick = actions::services)
-            }
-            if (ui.showDelete) {
-                KitRow(
-                    title = stringResource(R.string.team_delete_action),
-                    supporting = teamReason(ui.deleteReasonId),
-                    enabled = ui.deleteReasonId.isEmpty(),
-                    onClick = actions::deleteTeam,
-                )
-            }
         }
     }
 }

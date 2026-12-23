@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">هیچ نقطهٔ پایانی منتشرشده‌ای مطابق نیست.</string>
     <string name="bridge_own_device">دستگاه دیگر شما</string>
     <string name="bridge_own_only">اینجا فقط دستگاه‌های خودتان آمده است.</string>
+    <string name="bridge_part_unsaved">ذخیره نشده</string>
     <string name="bridge_port_label">برچسب درگاه</string>
     <string name="bridge_port_map">نگاشت درگاه</string>
     <string name="bridge_publish_unavailable">تأیید رضایت برای انتشار ممکن نشد</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">این حساب فروشگاه هزینهٔ دو طرح این شبکه را می‌پردازد. یکی را در فروشگاه تمام کنید و سپس ادامه دهید.</string>
     <string name="compute_pay_unknown">هنوز نمی‌دانیم مبلغی از شما کسر شده است یا نه. اگر شده باشد، خودش اینجا نشان داده می‌شود؛ پس پیش از پرداخت دوباره صبر کنید.</string>
     <string name="compute_pay_waiting_store">فروشگاه هنوز در حال تکمیل این خرید است. پس از پایان اینجا نشان داده می‌شود؛ پس دوباره نخرید.</string>
+    <string name="compute_paygo_state">افزودن %1$s هم‌زمان با استفاده · %2$s از %3$s در این ماه</string>
     <string name="compute_per_month">%1$s در ماه</string>
     <string name="compute_plan_change_there">صورت‌حساب طرح شما جای دیگری است؛ همان‌جا تغییرش دهید.</string>
     <string name="compute_plan_includes_pro">%1$s شامل Pro است، پس می‌توانید آن را همان‌جا لغو کنید.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">طرح شما</string>
     <string name="compute_plan_yours_already">شما همین حالا این طرح را دارید.</string>
     <string name="compute_plans_failed">طرح‌ها خوانده نشد.</string>
+    <string name="compute_plans_include">هر کدام شامل Pro و محیط ایزولهٔ ایمیل برای کل ماه است.</string>
     <string name="compute_plans_title">طرح‌های پردازش</string>
     <string name="compute_promo">اعتبار تبلیغاتی (نه برای جست‌وجوی وب)</string>
     <string name="compute_redeem_balance_cap">موجودی به سقف خود رسیده و اعتبار بیشتری نمی‌توان افزود.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">محدودیت‌ها دارندگان ناشناس و ارائه‌دهندگان بدون TEE را حذف می‌کند. گفته فروشنده درباره مکان دستگاه‌هایش هرگز مدرک نیست.</string>
     <string name="models_residency_off_holder">مدل‌های %1$s را خاموش می‌کند: شرکتی به‌عنوان دارندهٔ دستگاه‌هایشان معرفی نشده است.</string>
     <string name="models_residency_off_tee">مدل‌های %1$s را خاموش می‌کند: در TEE اجرا نمی‌شوند.</string>
+    <string name="models_team_rule">قانون تیم شما</string>
     <string name="models_team_tee_floor">تیم شما مدل‌ها را در محیط اجرای مورد اعتماد (TEE) یا در دستگاه شما مجاز می‌داند</string>
     <string name="models_team_unsupported_harness">تیم شما اجازهٔ استفاده از %1$s را نمی‌دهد</string>
     <string name="models_tee_only">فقط TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">چیزی تغییر کرد و کاری انجام نشد. دوباره بررسی کنید.</string>
     <string name="team_failed">اطلاعات تیم خوانده نشد.</string>
     <string name="team_identity_provider">ارائه‌دهندهٔ هویت</string>
-    <string name="team_invite_email">دعوت با ایمیل</string>
+    <string name="team_invite_email">دعوت از یک نفر</string>
+    <string name="team_invite_send">دعوت را خودتان می‌فرستید. نخستین دستگاه آن شخص منتظر تأیید می‌ماند.</string>
+    <string name="team_join">پیوستن به یک تیم</string>
+    <string name="team_join_as">به‌عنوان این حساب می‌پیوندید</string>
+    <string name="team_join_done">اکنون در تیم هستید. این دستگاه وقتی دسترسی می‌گیرد که کسی در تیم تأییدش کند.</string>
+    <string name="team_join_invalid">این دعوت به تیم نیست.</string>
+    <string name="team_join_invitation">دعوت‌نامه</string>
+    <string name="team_join_no_address">دعوت برای یک نشانی ایمیل است و این ورود ایمیلی ندارد. اول یک ایمیل به حسابتان اضافه کنید.</string>
+    <string name="team_join_open">باز کردن تیم</string>
     <string name="team_key_ephemeral">دستگاه‌های موقت</string>
     <string name="team_key_ephemeral_note">با آفلاین شدن از تیم خارج می‌شوند.</string>
     <string name="team_key_still_waits">دستگاهی که با این کلید اضافه شود همچنان منتظر تأیید است.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d از %2$d جایگاه استفاده شده</string>
     <string name="team_secret_once">همین حالا کپی کنید. فقط یک بار نشان داده می‌شود.</string>
     <string name="team_standing">این شبکه اکنون یک تیم است. برای دیدن افراد و تنظیمات آن دوباره وارد شوید.</string>
+    <string name="team_switch_effect">با این کار در این دستگاه از %1$s خارج می‌شوید. می‌توانید برگردید.</string>
     <string name="team_sync">همگام‌سازی فهرست کاربران</string>
     <string name="team_sync_new_token">ساخت توکن تازه</string>
     <string name="team_sync_new_token_effect">توکن فعلی از کار می‌افتد. توکن تازه را یک بار می‌بینید.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
         <item quantity="other">مدل‌های علامت‌خورده %1$d نام می‌گیرند (یکی برای هر سطح تلاش)، اما فهرست حداکثر %2$d نام را جا می‌دهد. تعداد کمتری علامت بزنید یا همهٔ مدل‌ها را مجاز کنید.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">از %1$s ورودی / %2$s خروجی برای هر میلیون توکن نزد %3$d فروشنده تأییدشده</item>
+        <item quantity="other">از %1$s ورودی / %2$s خروجی برای هر میلیون توکن نزد %3$d فروشنده تأییدشده</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">حدود %1$d توکن در ثانیه روی %2$s</item>

@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Žádné odpovídající zveřejněné koncové body.</string>
     <string name="bridge_own_device">Vaše další zařízení</string>
     <string name="bridge_own_only">Jsou tu jen vaše vlastní zařízení.</string>
+    <string name="bridge_part_unsaved">Neuloženo</string>
     <string name="bridge_port_label">Popisek portu</string>
     <string name="bridge_port_map">Mapování portu</string>
     <string name="bridge_publish_unavailable">Souhlas se zveřejněním se nepodařilo ověřit</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Tento účet v obchodě platí dva plány této sítě. Jeden v obchodě ukončete a pokračujte.</string>
     <string name="compute_pay_unknown">Zatím nevíme, zda byla částka stržena. Pokud ano, objeví se to tu samo, proto před další platbou počkejte.</string>
     <string name="compute_pay_waiting_store">Obchod tento nákup ještě dokončuje. Objeví se tu, až bude hotový, proto nekupujte znovu.</string>
+    <string name="compute_paygo_state">Přidává se %1$s podle využití · %2$s z %3$s tento měsíc</string>
     <string name="compute_per_month">%1$s měsíčně</string>
     <string name="compute_plan_change_there">Váš plán se účtuje jinde, proto ho změňte tam.</string>
     <string name="compute_plan_includes_pro">%1$s zahrnuje Pro, takže ho tam můžete zrušit.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Váš plán</string>
     <string name="compute_plan_yours_already">Tento plán už máte.</string>
     <string name="compute_plans_failed">Plány se nepodařilo načíst.</string>
+    <string name="compute_plans_include">Každý zahrnuje Pro a poštovní enklávu na celý měsíc.</string>
     <string name="compute_plans_title">Výpočetní plány</string>
     <string name="compute_promo">Propagační kredit (ne pro vyhledávání na webu)</string>
     <string name="compute_redeem_balance_cap">Zůstatek dosáhl limitu, další kredit nelze přidat.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Omezení vyloučí anonymní držitele a poskytovatele bez TEE. Samotné tvrzení prodejce o poloze jeho strojů se nikdy nepočítá.</string>
     <string name="models_residency_off_holder">Vypne modely od %1$s: není uvedeno, která společnost jejich stroje drží.</string>
     <string name="models_residency_off_tee">Vypne modely od %1$s: neběží v TEE.</string>
+    <string name="models_team_rule">Pravidlo vašeho týmu</string>
     <string name="models_team_tee_floor">Váš tým povoluje modely v TEE nebo na vašem zařízení</string>
     <string name="models_team_unsupported_harness">Váš tým nepovoluje %1$s</string>
     <string name="models_tee_only">Jen TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Něco se změnilo, takže se nic nestalo. Zkontrolujte to znovu.</string>
     <string name="team_failed">Tým se nepodařilo načíst.</string>
     <string name="team_identity_provider">Poskytovatel identity</string>
-    <string name="team_invite_email">Pozvat e-mailem</string>
+    <string name="team_invite_email">Pozvat člověka</string>
+    <string name="team_invite_send">Pozvánku pošlete sami. První zařízení pozvaného čeká na schválení.</string>
+    <string name="team_join">Připojit se k týmu</string>
+    <string name="team_join_as">Připojíte se jako</string>
+    <string name="team_join_done">Jste v týmu. Toto zařízení získá přístup, až ho tam někdo schválí.</string>
+    <string name="team_join_invalid">Tohle není pozvánka do týmu.</string>
+    <string name="team_join_invitation">Pozvánka</string>
+    <string name="team_join_no_address">Pozvánka je vždy pro e-mailovou adresu a toto přihlášení žádnou nemá. Nejdřív si ji přidejte k účtu.</string>
+    <string name="team_join_open">Otevřít tým</string>
     <string name="team_key_ephemeral">Dočasná zařízení</string>
     <string name="team_key_ephemeral_note">Opustí tým, jakmile budou offline.</string>
     <string name="team_key_still_waits">Zařízení přidané tímto klíčem stále čeká na schválení.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">Využito míst: %1$d z %2$d</string>
     <string name="team_secret_once">Zkopírujte si to teď. Zobrazí se jen jednou.</string>
     <string name="team_standing">Tato síť je teď tým. Přihlaste se znovu, abyste viděli její lidi a nastavení.</string>
+    <string name="team_switch_effect">Tím se na tomto zařízení odhlásíte ze sítě %1$s. Můžete se přepnout zpět.</string>
     <string name="team_sync">Synchronizace adresáře</string>
     <string name="team_sync_new_token">Vytvořit nový token</string>
     <string name="team_sync_new_token_effect">Stávající token přestane fungovat. Nový uvidíte jen jednou.</string>
@@ -4561,6 +4574,12 @@
         <item quantity="few">Vybrané modely zabírají %1$d názvy (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
         <item quantity="many">Vybrané modely zabírají %1$d názvu (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
         <item quantity="other">Vybrané modely zabírají %1$d názvů (jeden pro každou úroveň úsilí), ale seznam pojme nejvýše %2$d. Vyberte méně, nebo povolte všechny modely.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřeného prodejce</item>
+        <item quantity="few">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřených prodejců</item>
+        <item quantity="many">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřeného prodejce</item>
+        <item quantity="other">Od %1$s za vstup / %2$s za výstup za milion tokenů u %3$d ověřených prodejců</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Asi %1$d token za sekundu na %2$s</item>

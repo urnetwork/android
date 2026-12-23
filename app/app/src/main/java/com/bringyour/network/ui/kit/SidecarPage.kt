@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -28,10 +29,14 @@ import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -116,6 +121,35 @@ internal fun <C : Any, S : Any> sidecarPage(
     adapt = adapt,
     isLoading = isLoading,
 )
+
+/**
+ * The page over a controller that needs the app's Api and no Sidecar, as
+ * joining a Team does (TM2): it opens for whoever is signed in, whatever their
+ * Sidecar's state, and nothing of it stays past their sign-in.
+ */
+internal fun <C : Any, S : Any> ViewModel.apiPage(
+    devices: DeviceManager,
+    open: (Api) -> C?,
+    adapt: (C) -> KitController<*, S>,
+): SidecarPage<*, C, S> = SidecarPage(
+    scope = viewModelScope,
+    // it keeps nothing, so no state of a host counts
+    host = MutableStateFlow(SidecarHostState.Online),
+    signIns = emptyFlow(),
+    changes = callbackFlow {
+        val remove = devices.addDeviceChangeListener { trySend(Unit) }
+        send(Unit)
+        awaitClose(remove)
+    },
+    signedIn = {
+        devices.device?.let { device ->
+            PageSignIn(session = device, signIn = "", network = "", enrollment = 0, member = "", handles = device)
+        }
+    },
+    open = { device -> device.api?.let(open) },
+    adapt = adapt,
+    isLoading = null,
+).also(::addCloseable)
 
 /**
  * A page over one sdk controller [C], for the person signed in on the open

@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Eşleşen yayımlanmış uç nokta yok.</string>
     <string name="bridge_own_device">Diğer cihazınız</string>
     <string name="bridge_own_only">Burada yalnızca kendi cihazlarınız listelenir.</string>
+    <string name="bridge_part_unsaved">Kaydedilmedi</string>
     <string name="bridge_port_label">Bağlantı noktası etiketi</string>
     <string name="bridge_port_map">Bağlantı noktası eşleme</string>
     <string name="bridge_publish_unavailable">Yayımlama izni doğrulanamadı</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Bu mağaza hesabı bu ağın iki planını ödüyor. Birini mağazada sonlandırıp devam edin.</string>
     <string name="compute_pay_unknown">Ücret alınıp alınmadığını henüz bilmiyoruz. Alındıysa burada kendiliğinden görünür, bu yüzden yeniden ödemeden önce bekleyin.</string>
     <string name="compute_pay_waiting_store">Mağaza bu satın almayı hâlâ tamamlıyor. Bitince burada görünür, bu yüzden yeniden satın almayın.</string>
+    <string name="compute_paygo_state">Kullandıkça %1$s eklenir · bu ay %3$s tutarının %2$s kadarı</string>
     <string name="compute_per_month">ayda %1$s</string>
     <string name="compute_plan_change_there">Planınız başka yerde faturalandırılıyor, orada değiştirin.</string>
     <string name="compute_plan_includes_pro">%1$s Pro\'yu içerir, bu yüzden onu oradan iptal edebilirsiniz.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Planınız</string>
     <string name="compute_plan_yours_already">Bu plana zaten sahipsiniz.</string>
     <string name="compute_plans_failed">Planlar okunamadı.</string>
+    <string name="compute_plans_include">Her biri tüm ay boyunca Pro ve posta enklavını içerir.</string>
     <string name="compute_plans_title">İşlem planları</string>
     <string name="compute_promo">Promosyon kredisi (web araması için değil)</string>
     <string name="compute_redeem_balance_cap">Bakiye sınırında, daha fazla kredi eklenemez.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Kısıtlamalar anonim makine sahiplerini ve TEE bulunmayan sağlayıcıları dışlar. Satıcının makinelerinin konumuna dair kendi beyanı asla kanıt sayılmaz.</string>
     <string name="models_residency_off_holder">%1$s modellerini kapatır: makinelerini elinde tutan bir şirket belirtilmemiş.</string>
     <string name="models_residency_off_tee">%1$s modellerini kapatır: bir TEE içinde çalışmıyorlar.</string>
+    <string name="models_team_rule">Ekibinizin kuralı</string>
     <string name="models_team_tee_floor">Ekibiniz TEE içinde veya cihazınızda çalışan modellere izin veriyor</string>
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>
     <string name="models_tee_only">Yalnızca TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Bir şey değişti, bu yüzden hiçbir şey yapılmadı. Yeniden kontrol edin.</string>
     <string name="team_failed">Ekip okunamadı.</string>
     <string name="team_identity_provider">Kimlik sağlayıcısı</string>
-    <string name="team_invite_email">E-postayla davet et</string>
+    <string name="team_invite_email">Birini davet et</string>
+    <string name="team_invite_send">Daveti siz gönderirsiniz. Kişinin ilk cihazı onay bekler.</string>
+    <string name="team_join">Bir ekibe katıl</string>
+    <string name="team_join_as">Şu hesapla katılırsınız</string>
+    <string name="team_join_done">Ekiptesiniz. Ekipten biri onayladığında bu cihaz erişim kazanır.</string>
+    <string name="team_join_invalid">Bu, bir ekip daveti değil.</string>
+    <string name="team_join_invitation">Davet</string>
+    <string name="team_join_no_address">Davet bir e-posta adresi içindir ve bu oturumun e-postası yok. Önce hesabınıza bir adres ekleyin.</string>
+    <string name="team_join_open">Ekibi aç</string>
     <string name="team_key_ephemeral">Geçici cihazlar</string>
     <string name="team_key_ephemeral_note">Çevrimdışı olduklarında ekipten ayrılırlar.</string>
     <string name="team_key_still_waits">Bu anahtarla eklenen cihaz yine de onay bekler.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%2$d koltuktan %1$d tanesi kullanılıyor</string>
     <string name="team_secret_once">Şimdi kopyalayın. Yalnızca bir kez gösterilir.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
+    <string name="team_switch_effect">Bu işlem, bu cihazda %1$s oturumunuzu kapatır. Geri geçebilirsiniz.</string>
     <string name="team_sync">Dizin eşitleme</string>
     <string name="team_sync_new_token">Yeni belirteç oluştur</string>
     <string name="team_sync_new_token_effect">Mevcut belirteç çalışmayı bırakır. Yenisini bir kez görürsünüz.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
         <item quantity="other">İşaretli modeller %1$d ad kaplıyor (her çaba düzeyi için bir), ancak liste en fazla %2$d ad alır. Daha azını işaretle veya tüm modellere izin ver.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Doğrulanmış %3$d satıcıda milyon token başına %1$s girdi / %2$s çıktı fiyatından başlayarak</item>
+        <item quantity="other">Doğrulanmış %3$d satıcıda milyon token başına %1$s girdi / %2$s çıktı fiyatından başlayarak</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">%2$s üzerinde saniyede yaklaşık %1$d token</item>

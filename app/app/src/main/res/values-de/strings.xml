@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Keine passenden veröffentlichten Endpunkte.</string>
     <string name="bridge_own_device">Ihr anderes Gerät</string>
     <string name="bridge_own_only">Hier stehen nur deine eigenen Geräte.</string>
+    <string name="bridge_part_unsaved">Nicht gespeichert</string>
     <string name="bridge_port_label">Portbezeichnung</string>
     <string name="bridge_port_map">Portzuordnung</string>
     <string name="bridge_publish_unavailable">Die Zustimmung zur Veröffentlichung konnte nicht bestätigt werden</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Dieses Store-Konto bezahlt zwei Pläne dieses Netzwerks. Beende einen im Store und fahre dann fort.</string>
     <string name="compute_pay_unknown">Wir wissen noch nicht, ob etwas abgebucht wurde. Falls ja, erscheint es hier von selbst. Warte also, bevor du noch einmal bezahlst.</string>
     <string name="compute_pay_waiting_store">Der Store schließt diesen Kauf noch ab. Er erscheint hier, sobald er fertig ist. Kaufe also nicht noch einmal.</string>
+    <string name="compute_paygo_state">%1$s werden bei Nutzung aufgeladen · %2$s von %3$s in diesem Monat</string>
     <string name="compute_per_month">%1$s im Monat</string>
     <string name="compute_plan_change_there">Dein Plan wird woanders abgerechnet. Ändere ihn dort.</string>
     <string name="compute_plan_includes_pro">%1$s enthält Pro, du kannst es dort also kündigen.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Dein Plan</string>
     <string name="compute_plan_yours_already">Du hast diesen Plan bereits.</string>
     <string name="compute_plans_failed">Die Pläne konnten nicht gelesen werden.</string>
+    <string name="compute_plans_include">Jeder enthält Pro und deine E-Mail-Enklave für den ganzen Monat.</string>
     <string name="compute_plans_title">Rechenpläne</string>
     <string name="compute_promo">Aktionsguthaben (nicht für die Websuche)</string>
     <string name="compute_redeem_balance_cap">Das Guthaben hat sein Limit erreicht, es kann nichts mehr hinzugefügt werden.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Einschränkungen schließen anonyme Halter und Anbieter ohne TEE aus. Die eigene Standortangabe des Verkäufers gilt nie als Nachweis.</string>
     <string name="models_residency_off_holder">Schaltet Modelle von %1$s aus: Es ist kein Unternehmen genannt, das ihre Maschinen besitzt.</string>
     <string name="models_residency_off_tee">Schaltet Modelle von %1$s aus: Sie laufen nicht in einer TEE.</string>
+    <string name="models_team_rule">Regel deines Teams</string>
     <string name="models_team_tee_floor">Dein Team erlaubt Modelle in einer TEE oder auf deinem Gerät</string>
     <string name="models_team_unsupported_harness">Dein Team erlaubt %1$s nicht</string>
     <string name="models_tee_only">Nur TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Etwas hat sich geändert, daher ist nichts passiert. Prüfe es noch einmal.</string>
     <string name="team_failed">Das Team konnte nicht gelesen werden.</string>
     <string name="team_identity_provider">Identitätsanbieter</string>
-    <string name="team_invite_email">Per E-Mail einladen</string>
+    <string name="team_invite_email">Person einladen</string>
+    <string name="team_invite_send">Du verschickst die Einladung selbst. Das erste Gerät der Person wartet auf Genehmigung.</string>
+    <string name="team_join">Einem Team beitreten</string>
+    <string name="team_join_as">Du trittst bei als</string>
+    <string name="team_join_done">Du bist im Team. Dieses Gerät bekommt Zugriff, sobald es dort jemand genehmigt.</string>
+    <string name="team_join_invalid">Das ist keine Einladung in ein Team.</string>
+    <string name="team_join_invitation">Einladung</string>
+    <string name="team_join_no_address">Eine Einladung gilt für eine E-Mail-Adresse, und diese Anmeldung hat keine. Füge deinem Konto zuerst eine hinzu.</string>
+    <string name="team_join_open">Team öffnen</string>
     <string name="team_key_ephemeral">Vorübergehende Geräte</string>
     <string name="team_key_ephemeral_note">Sie verlassen das Team, sobald sie offline gehen.</string>
     <string name="team_key_still_waits">Ein mit diesem Schlüssel hinzugefügtes Gerät wartet noch auf Genehmigung.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d von %2$d Plätzen belegt</string>
     <string name="team_secret_once">Jetzt kopieren. Es wird nur einmal gezeigt.</string>
     <string name="team_standing">Dieses Netzwerk ist jetzt ein Team. Melde dich neu an, um seine Personen und Einstellungen zu sehen.</string>
+    <string name="team_switch_effect">Damit wirst du auf diesem Gerät von %1$s abgemeldet. Du kannst zurückwechseln.</string>
     <string name="team_sync">Verzeichnissynchronisierung</string>
     <string name="team_sync_new_token">Neues Token erstellen</string>
     <string name="team_sync_new_token_effect">Das aktuelle Token funktioniert dann nicht mehr. Das neue siehst du einmal.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
         <item quantity="other">Die gewählten Modelle belegen %1$d Namen (einen je Aufwandsstufe), die Liste fasst aber höchstens %2$d. Wähle weniger aus oder erlaube alle Modelle.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Ab %1$s Eingabe / %2$s Ausgabe pro Million Tokens bei %3$d verifizierten Verkäufer</item>
+        <item quantity="other">Ab %1$s Eingabe / %2$s Ausgabe pro Million Tokens bei %3$d verifizierten Verkäufern</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Etwa %1$d Token pro Sekunde auf %2$s</item>

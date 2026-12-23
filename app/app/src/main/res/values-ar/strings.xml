@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">لا توجد نقاط نهاية منشورة مطابقة.</string>
     <string name="bridge_own_device">أحد أجهزتك الأخرى</string>
     <string name="bridge_own_only">تظهر هنا أجهزتك فقط.</string>
+    <string name="bridge_part_unsaved">لم يُحفظ</string>
     <string name="bridge_port_label">تسمية المنفذ</string>
     <string name="bridge_port_map">تعيين المنفذ</string>
     <string name="bridge_publish_unavailable">تعذر التحقق من الموافقة على النشر</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">يدفع حساب المتجر هذا مقابل خطتين لهذه الشبكة. أنهِ إحداهما في المتجر ثم تابع.</string>
     <string name="compute_pay_unknown">لا نعرف بعد ما إذا خُصم منك مبلغ. إن حدث ذلك فسيظهر هنا تلقائيًا، لذا انتظر قبل الدفع مرة أخرى.</string>
     <string name="compute_pay_waiting_store">لا يزال المتجر يُكمل عملية الشراء هذه. ستظهر هنا عند انتهائها، فلا تشترِ مرة أخرى.</string>
+    <string name="compute_paygo_state">تتم إضافة %1$s كلما استخدمت · %2$s من %3$s هذا الشهر</string>
     <string name="compute_per_month">%1$s شهريًا</string>
     <string name="compute_plan_change_there">تتم فوترة خطتك في مكان آخر، لذا غيّرها هناك.</string>
     <string name="compute_plan_includes_pro">تتضمن %1$s ميزات Pro، لذا يمكنك إلغاؤه هناك.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">خطتك</string>
     <string name="compute_plan_yours_already">لديك هذه الخطة بالفعل.</string>
     <string name="compute_plans_failed">تعذّرت قراءة الخطط.</string>
+    <string name="compute_plans_include">تشمل كل واحدة Pro وبيئة البريد المعزولة طوال الشهر.</string>
     <string name="compute_plans_title">خطط الحوسبة</string>
     <string name="compute_promo">رصيد ترويجي (لا يُستخدم للبحث على الويب)</string>
     <string name="compute_redeem_balance_cap">بلغ الرصيد حده الأقصى، لذا لا يمكن إضافة المزيد.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">تستبعد القيود الأجهزة مجهولة الحائز ومقدّمي الخدمة بلا بيئة تنفيذ موثوقة. لا يكفي قول البائع وحده لإثبات موقع أجهزته.</string>
     <string name="models_residency_off_holder">يوقف نماذج %1$s: لا تُذكر شركة تحتفظ بأجهزتها.</string>
     <string name="models_residency_off_tee">يوقف نماذج %1$s: لا تعمل داخل بيئة تنفيذ موثوقة (TEE).</string>
+    <string name="models_team_rule">قاعدة فريقك</string>
     <string name="models_team_tee_floor">يسمح فريقك بالنماذج التي تعمل في بيئة تنفيذ موثوقة (TEE) أو على جهازك</string>
     <string name="models_team_unsupported_harness">فريقك لا يسمح باستخدام %1$s</string>
     <string name="models_tee_only">TEE فقط</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">تغيّر شيء ما، لذلك لم يُنفَّذ أي إجراء. تحقّق منه مجددًا.</string>
     <string name="team_failed">تعذّرت قراءة بيانات الفريق.</string>
     <string name="team_identity_provider">موفّر الهوية</string>
-    <string name="team_invite_email">دعوة بالبريد الإلكتروني</string>
+    <string name="team_invite_email">دعوة شخص</string>
+    <string name="team_invite_send">سترسل الدعوة بنفسك. ينتظر أول جهاز لهذا الشخص الموافقة.</string>
+    <string name="team_join">الانضمام إلى فريق</string>
+    <string name="team_join_as">ستنضم باسم</string>
+    <string name="team_join_done">أصبحت في الفريق. يحصل هذا الجهاز على وصول عندما يوافق عليه أحد أعضائه.</string>
+    <string name="team_join_invalid">هذه ليست دعوة إلى فريق.</string>
+    <string name="team_join_invitation">الدعوة</string>
+    <string name="team_join_no_address">تكون الدعوة لعنوان بريد إلكتروني، وتسجيل الدخول هذا بلا عنوان. أضف بريدًا إلكترونيًا إلى حسابك أولًا.</string>
+    <string name="team_join_open">فتح الفريق</string>
     <string name="team_key_ephemeral">أجهزة مؤقتة</string>
     <string name="team_key_ephemeral_note">تغادر الفريق عندما تصبح غير متصلة.</string>
     <string name="team_key_still_waits">يظل الجهاز المضاف بهذا المفتاح في انتظار الموافقة.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d من %2$d مقاعد مستخدمة</string>
     <string name="team_secret_once">انسخه الآن. يظهر مرة واحدة فقط.</string>
     <string name="team_standing">أصبحت هذه الشبكة فريقًا. سجّل الدخول مجددًا لرؤية أعضائها وإعداداتها.</string>
+    <string name="team_switch_effect">سيؤدي هذا إلى تسجيل خروجك من %1$s على هذا الجهاز. يمكنك العودة لاحقًا.</string>
     <string name="team_sync">مزامنة الدليل</string>
     <string name="team_sync_new_token">إنشاء رمز جديد</string>
     <string name="team_sync_new_token_effect">يتوقف الرمز الحالي عن العمل. سترى الرمز الجديد مرة واحدة.</string>
@@ -4641,6 +4654,14 @@
         <item quantity="few">تأخذ النماذج المحددة %1$d أسماء (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
         <item quantity="many">تأخذ النماذج المحددة %1$d اسمًا (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
         <item quantity="other">تأخذ النماذج المحددة %1$d اسم (اسم لكل مستوى جهد)، لكن القائمة تتسع لـ %2$d على الأكثر. اختر عددًا أقل، أو اسمح بكل النماذج.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="zero">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائع تم التحقق منه</item>
+        <item quantity="one">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى بائع واحد تم التحقق منه</item>
+        <item quantity="two">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى بائعين تم التحقق منهما</item>
+        <item quantity="few">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائعين تم التحقق منهم</item>
+        <item quantity="many">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائعًا تم التحقق منهم</item>
+        <item quantity="other">من %1$s للإدخال / %2$s للإخراج لكل مليون رمز لدى %3$d بائع تم التحقق منه</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="zero">نحو %1$d رمز في الثانية على %2$s</item>

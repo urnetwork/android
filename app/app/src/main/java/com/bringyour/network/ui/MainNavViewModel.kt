@@ -203,6 +203,8 @@ sealed class Route {
     // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
+    // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
+    @Serializable object TeamJoin : Route()
     @Serializable object Bridge : Route()
     @Serializable object ConnectedApps : Route()
     @Serializable object Plans : Route()

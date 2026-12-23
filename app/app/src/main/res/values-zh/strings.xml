@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">没有匹配的已发布端点。</string>
     <string name="bridge_own_device">你的其他设备</string>
     <string name="bridge_own_only">此处仅列出你自己的设备。</string>
+    <string name="bridge_part_unsaved">未保存</string>
     <string name="bridge_port_label">端口标签</string>
     <string name="bridge_port_map">端口映射</string>
     <string name="bridge_publish_unavailable">无法验证发布许可</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">此商店账号在为该网络的两个套餐付款。请在商店中终止其中一个，然后继续。</string>
     <string name="compute_pay_unknown">目前还无法确定是否已扣款。如果已扣款，这里会自动显示，请先等待，不要再次付款。</string>
     <string name="compute_pay_waiting_store">商店仍在处理这笔购买。完成后会显示在这里，请勿重复购买。</string>
+    <string name="compute_paygo_state">按使用量每次充值 %1$s · 本月已充值 %2$s，上限 %3$s</string>
     <string name="compute_per_month">每月 %1$s</string>
     <string name="compute_plan_change_there">你的套餐在别处计费，请在那里更改。</string>
     <string name="compute_plan_includes_pro">%1$s 已包含 Pro，你可以在那里取消它。</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">你的套餐</string>
     <string name="compute_plan_yours_already">你已拥有此套餐。</string>
     <string name="compute_plans_failed">无法读取套餐。</string>
+    <string name="compute_plans_include">每种套餐都包含 Pro 和整月邮件安全区。</string>
     <string name="compute_plans_title">计算套餐</string>
     <string name="compute_promo">促销额度（不可用于网页搜索）</string>
     <string name="compute_redeem_balance_cap">余额已达上限，无法再充值。</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">限制会排除匿名持有者以及没有 TEE 的提供商。卖家自己声称的机器位置绝不能作为证据。</string>
     <string name="models_residency_off_holder">关闭 %1$s 的模型：没有指明哪家公司持有其机器。</string>
     <string name="models_residency_off_tee">关闭 %1$s 的模型：它们不在 TEE 中运行。</string>
+    <string name="models_team_rule">团队的规则</string>
     <string name="models_team_tee_floor">团队允许使用在 TEE 或你的设备上运行的模型</string>
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>
     <string name="models_tee_only">仅限 TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">内容已变化，因此未执行任何操作。请重新检查。</string>
     <string name="team_failed">无法读取团队信息。</string>
     <string name="team_identity_provider">身份提供商</string>
-    <string name="team_invite_email">通过电子邮件邀请</string>
+    <string name="team_invite_email">邀请一个人</string>
+    <string name="team_invite_send">邀请由你自己发送。对方的第一台设备需要等待批准。</string>
+    <string name="team_join">加入团队</string>
+    <string name="team_join_as">你将以此身份加入</string>
+    <string name="team_join_done">你已加入团队。团队中有人批准后，此设备即可访问。</string>
+    <string name="team_join_invalid">这不是团队邀请。</string>
+    <string name="team_join_invitation">邀请</string>
+    <string name="team_join_no_address">邀请是发给电子邮件地址的，而此登录方式没有邮箱。请先在账户中添加一个。</string>
+    <string name="team_join_open">打开团队</string>
     <string name="team_key_ephemeral">临时设备</string>
     <string name="team_key_ephemeral_note">它们离线后会退出团队。</string>
     <string name="team_key_still_waits">使用此密钥添加的设备仍需等待批准。</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">已使用 %1$d 个席位，共 %2$d 个</string>
     <string name="team_secret_once">请立即复制，仅显示一次。</string>
     <string name="team_standing">此网络现在是团队。请重新登录以查看其成员和设置。</string>
+    <string name="team_switch_effect">这会在此设备上退出 %1$s。你可以再切换回来。</string>
     <string name="team_sync">目录同步</string>
     <string name="team_sync_new_token">创建新令牌</string>
     <string name="team_sync_new_token_effect">当前令牌将失效。新令牌只显示一次。</string>
@@ -4441,6 +4454,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">已勾选的模型占用 %1$d 个名称（每个推理强度一个），但列表最多容纳 %2$d 个。请少勾选一些，或允许所有模型。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">%3$d 家已验证的卖家，每百万 token 输入 %1$s / 输出 %2$s 起</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">在 %2$s 上每秒约 %1$d 个 token</item>

@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Hakuna ncha za mawasiliano zilizochapishwa zinazolingana.</string>
     <string name="bridge_own_device">Kifaa chako kingine</string>
     <string name="bridge_own_only">Vifaa vyako tu ndivyo vimeorodheshwa hapa.</string>
+    <string name="bridge_part_unsaved">Haijahifadhiwa</string>
     <string name="bridge_port_label">Lebo ya mlango</string>
     <string name="bridge_port_map">Upangaji wa bandari</string>
     <string name="bridge_publish_unavailable">Idhini ya kuchapisha haikuweza kuthibitishwa</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Akaunti hii ya duka inalipia mipango miwili ya mtandao huu. Komesha mmoja dukani, kisha uendelee.</string>
     <string name="compute_pay_unknown">Bado hatujui kama ulitozwa. Kama ulitozwa, itaonekana hapa yenyewe, kwa hivyo subiri kabla ya kulipa tena.</string>
     <string name="compute_pay_waiting_store">Duka bado linakamilisha ununuzi huu. Utaonekana hapa utakapokamilika, kwa hivyo usinunue tena.</string>
+    <string name="compute_paygo_state">%1$s huongezwa unapotumia · %2$s kati ya %3$s mwezi huu</string>
     <string name="compute_per_month">%1$s kwa mwezi</string>
     <string name="compute_plan_change_there">Mpango wako unalipiwa mahali pengine, kwa hivyo ubadilishe huko.</string>
     <string name="compute_plan_includes_pro">%1$s inajumuisha Pro, kwa hivyo unaweza kuighairi huko.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Mpango wako</string>
     <string name="compute_plan_yours_already">Tayari una mpango huu.</string>
     <string name="compute_plans_failed">Mipango haikuweza kusomwa.</string>
+    <string name="compute_plans_include">Kila mmoja unajumuisha Pro na mazingira salama ya barua mwezi mzima.</string>
     <string name="compute_plans_title">Mipango ya ukokotoaji</string>
     <string name="compute_promo">Salio la promosheni (si kwa utafutaji wa wavuti)</string>
     <string name="compute_redeem_balance_cap">Salio limefika kikomo, kwa hiyo salio zaidi haliwezi kuongezwa.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Vizuizi huondoa washikaji wasiojulikana na watoa huduma wasio na TEE. Neno la muuzaji kuhusu mahali mashine zake zilipo halihesabiwi kamwe kama ushahidi.</string>
     <string name="models_residency_off_holder">Huzima modeli za %1$s: hakuna kampuni iliyotajwa kuwa inashikilia mashine zao.</string>
     <string name="models_residency_off_tee">Huzima modeli za %1$s: haziendeshwi ndani ya TEE.</string>
+    <string name="models_team_rule">Kanuni ya timu yako</string>
     <string name="models_team_tee_floor">Timu yako inaruhusu modeli kwenye TEE au kwenye kifaa chako</string>
     <string name="models_team_unsupported_harness">Timu yako hairuhusu %1$s</string>
     <string name="models_tee_only">TEE pekee</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Kuna kitu kilibadilika, kwa hiyo hakuna kilichofanyika. Kagua tena.</string>
     <string name="team_failed">Timu haikuweza kusomwa.</string>
     <string name="team_identity_provider">Mtoa huduma wa utambulisho</string>
-    <string name="team_invite_email">Alika kwa barua pepe</string>
+    <string name="team_invite_email">Alika mtu</string>
+    <string name="team_invite_send">Unatuma mwaliko mwenyewe. Kifaa cha kwanza cha mtu huyo husubiri idhini.</string>
+    <string name="team_join">Jiunge na timu</string>
+    <string name="team_join_as">Unajiunga kama</string>
+    <string name="team_join_done">Uko kwenye timu. Kifaa hiki kitapata ufikiaji mtu wa timu akikiidhinisha.</string>
+    <string name="team_join_invalid">Huu si mwaliko wa timu.</string>
+    <string name="team_join_invitation">Mwaliko</string>
+    <string name="team_join_no_address">Mwaliko ni wa anwani ya barua pepe, na njia hii ya kuingia haina. Ongeza moja kwenye akaunti yako kwanza.</string>
+    <string name="team_join_open">Fungua timu</string>
     <string name="team_key_ephemeral">Vifaa vya muda</string>
     <string name="team_key_ephemeral_note">Vinaondoka kwenye timu vinapokuwa nje ya mtandao.</string>
     <string name="team_key_still_waits">Kifaa kilichoongezwa kwa ufunguo huu bado kinasubiri idhini.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">Nafasi %1$d kati ya %2$d zimetumika</string>
     <string name="team_secret_once">Nakili sasa. Inaonyeshwa mara moja tu.</string>
     <string name="team_standing">Mtandao huu sasa ni timu. Ingia tena ili uone watu na mipangilio yake.</string>
+    <string name="team_switch_effect">Hii itakuondoa kwenye %1$s kwenye kifaa hiki. Unaweza kurudi.</string>
     <string name="team_sync">Usawazishaji wa saraka</string>
     <string name="team_sync_new_token">Tengeneza tokeni mpya</string>
     <string name="team_sync_new_token_effect">Tokeni ya sasa itaacha kufanya kazi. Utaona mpya mara moja.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Modeli zilizowekwa alama zinachukua jina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
         <item quantity="other">Modeli zilizowekwa alama zinachukua majina %1$d (moja kwa kila kiwango cha juhudi), lakini orodha inabeba hadi %2$d tu. Weka alama kwenye chache zaidi, au ruhusu kila modeli.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Kuanzia %1$s ingizo / %2$s tokeo kwa tokeni milioni moja kwa muuzaji %3$d aliyethibitishwa</item>
+        <item quantity="other">Kuanzia %1$s ingizo / %2$s tokeo kwa tokeni milioni moja kwa wauzaji %3$d waliothibitishwa</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Takriban tokeni %1$d kwa sekunde kwenye %2$s</item>

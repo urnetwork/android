@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Подходящих опубликованных конечных точек нет.</string>
     <string name="bridge_own_device">Ваше другое устройство</string>
     <string name="bridge_own_only">Здесь только ваши устройства.</string>
+    <string name="bridge_part_unsaved">Не сохранено</string>
     <string name="bridge_port_label">Метка порта</string>
     <string name="bridge_port_map">Сопоставление портов</string>
     <string name="bridge_publish_unavailable">Не удалось проверить согласие на публикацию</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Этот аккаунт магазина оплачивает два плана этой сети. Отмените один в магазине и продолжайте.</string>
     <string name="compute_pay_unknown">Пока неизвестно, списаны ли деньги. Если да, это само появится здесь, поэтому подождите, прежде чем платить снова.</string>
     <string name="compute_pay_waiting_store">Магазин ещё завершает эту покупку. Она появится здесь, когда всё будет готово, поэтому не покупайте снова.</string>
+    <string name="compute_paygo_state">По мере использования добавляется %1$s · %2$s из %3$s в этом месяце</string>
     <string name="compute_per_month">%1$s в месяц</string>
     <string name="compute_plan_change_there">Ваш план оплачивается в другом месте. Измените его там.</string>
     <string name="compute_plan_includes_pro">%1$s включает Pro, поэтому его можно отменить там.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Ваш план</string>
     <string name="compute_plan_yours_already">У вас уже есть этот план.</string>
     <string name="compute_plans_failed">Не удалось прочитать планы.</string>
+    <string name="compute_plans_include">Каждый включает Pro и почтовый анклав на весь месяц.</string>
     <string name="compute_plans_title">Планы вычислений</string>
     <string name="compute_promo">Промокредит (не для веб-поиска)</string>
     <string name="compute_redeem_balance_cap">Баланс достиг лимита, пополнить его больше нельзя.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Ограничения исключают анонимных держателей и поставщиков без TEE. Слова продавца о местоположении его машин никогда не служат доказательством.</string>
     <string name="models_residency_off_holder">Отключает модели от %1$s: не названа компания, которой принадлежат их машины.</string>
     <string name="models_residency_off_tee">Отключает модели от %1$s: они работают не в TEE.</string>
+    <string name="models_team_rule">Правило вашей команды</string>
     <string name="models_team_tee_floor">Ваша команда разрешает модели в TEE или на вашем устройстве</string>
     <string name="models_team_unsupported_harness">Ваша команда не разрешает использовать %1$s</string>
     <string name="models_tee_only">Только TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Что-то изменилось, поэтому ничего не сделано. Проверьте ещё раз.</string>
     <string name="team_failed">Не удалось прочитать данные команды.</string>
     <string name="team_identity_provider">Поставщик удостоверений</string>
-    <string name="team_invite_email">Пригласить по электронной почте</string>
+    <string name="team_invite_email">Пригласить человека</string>
+    <string name="team_invite_send">Приглашение вы отправляете сами. Первое устройство этого человека ждёт одобрения.</string>
+    <string name="team_join">Присоединиться к команде</string>
+    <string name="team_join_as">Вы присоединитесь как</string>
+    <string name="team_join_done">Вы в команде. Это устройство получит доступ, когда его там одобрят.</string>
+    <string name="team_join_invalid">Это не приглашение в команду.</string>
+    <string name="team_join_invitation">Приглашение</string>
+    <string name="team_join_no_address">Приглашение выдаётся на адрес эл. почты, а у этого входа его нет. Сначала добавьте адрес в аккаунт.</string>
+    <string name="team_join_open">Открыть команду</string>
     <string name="team_key_ephemeral">Временные устройства</string>
     <string name="team_key_ephemeral_note">Они покидают команду, когда отключаются от сети.</string>
     <string name="team_key_still_waits">Устройство, добавленное этим ключом, всё равно ждёт одобрения.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">Занято мест: %1$d из %2$d</string>
     <string name="team_secret_once">Скопируйте сейчас. Это показывается только один раз.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
+    <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
     <string name="team_sync_new_token">Создать новый токен</string>
     <string name="team_sync_new_token_effect">Текущий токен перестанет работать. Новый вы увидите один раз.</string>
@@ -4561,6 +4574,12 @@
         <item quantity="few">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
         <item quantity="many">Отмеченные модели занимают %1$d имён (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
         <item quantity="other">Отмеченные модели занимают %1$d имени (по одному на уровень усилий), а список вмещает не более %2$d. Отметьте меньше или разрешите все модели.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенного продавца</item>
+        <item quantity="few">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенных продавцов</item>
+        <item quantity="many">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенных продавцов</item>
+        <item quantity="other">От %1$s за ввод / %2$s за вывод за миллион токенов у %3$d проверенного продавца</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Около %1$d токена в секунду на %2$s</item>

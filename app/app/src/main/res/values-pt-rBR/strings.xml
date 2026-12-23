@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Nenhum ponto de extremidade publicado corresponde.</string>
     <string name="bridge_own_device">Outro dispositivo seu</string>
     <string name="bridge_own_only">Aqui aparecem só os seus próprios dispositivos.</string>
+    <string name="bridge_part_unsaved">Não salvo</string>
     <string name="bridge_port_label">Rótulo da porta</string>
     <string name="bridge_port_map">Mapeamento de porta</string>
     <string name="bridge_publish_unavailable">Não foi possível verificar o consentimento para publicação</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Esta conta da loja paga dois planos desta rede. Encerre um na loja e continue.</string>
     <string name="compute_pay_unknown">Ainda não sabemos se você foi cobrado. Se foi, isso aparece aqui sozinho, então espere antes de pagar de novo.</string>
     <string name="compute_pay_waiting_store">A loja ainda está concluindo esta compra. Ela aparece aqui quando terminar, então não compre de novo.</string>
+    <string name="compute_paygo_state">%1$s são adicionados conforme o uso · %2$s de %3$s neste mês</string>
     <string name="compute_per_month">%1$s por mês</string>
     <string name="compute_plan_change_there">Seu plano é cobrado em outro lugar, então altere por lá.</string>
     <string name="compute_plan_includes_pro">O %1$s inclui o Pro, então você pode cancelá-lo lá.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Seu plano</string>
     <string name="compute_plan_yours_already">Você já tem este plano.</string>
     <string name="compute_plans_failed">Não foi possível ler os planos.</string>
+    <string name="compute_plans_include">Cada um inclui Pro e o seu enclave de e-mail durante todo o mês.</string>
     <string name="compute_plans_title">Planos de computação</string>
     <string name="compute_promo">Crédito promocional (não serve para pesquisa na web)</string>
     <string name="compute_redeem_balance_cap">O saldo atingiu o limite, então não é possível adicionar mais crédito.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">As restrições excluem detentores anônimos e fornecedores sem TEE. A palavra do vendedor sobre a localização das máquinas nunca serve de prova.</string>
     <string name="models_residency_off_holder">Desativa os modelos de %1$s: nenhuma empresa é indicada como detentora das máquinas.</string>
     <string name="models_residency_off_tee">Desativa os modelos de %1$s: eles não são executados em um TEE.</string>
+    <string name="models_team_rule">A regra da sua equipe</string>
     <string name="models_team_tee_floor">Sua equipe permite modelos em um TEE ou no seu dispositivo</string>
     <string name="models_team_unsupported_harness">Sua equipe não permite %1$s</string>
     <string name="models_tee_only">Somente TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Algo mudou, então nada foi feito. Confira de novo.</string>
     <string name="team_failed">Não foi possível ler a equipe.</string>
     <string name="team_identity_provider">Provedor de identidade</string>
-    <string name="team_invite_email">Convidar por e-mail</string>
+    <string name="team_invite_email">Convidar uma pessoa</string>
+    <string name="team_invite_send">Você mesmo envia o convite. O primeiro dispositivo dessa pessoa aguarda aprovação.</string>
+    <string name="team_join">Entrar em uma equipe</string>
+    <string name="team_join_as">Você entra como</string>
+    <string name="team_join_done">Você está na equipe. Este dispositivo terá acesso quando alguém da equipe o aprovar.</string>
+    <string name="team_join_invalid">Isto não é um convite para uma equipe.</string>
+    <string name="team_join_invitation">Convite</string>
+    <string name="team_join_no_address">Um convite é para um endereço de e-mail, e este login não tem nenhum. Primeiro adicione um à sua conta.</string>
+    <string name="team_join_open">Abrir a equipe</string>
     <string name="team_key_ephemeral">Dispositivos temporários</string>
     <string name="team_key_ephemeral_note">Saem da equipe quando ficam offline.</string>
     <string name="team_key_still_waits">Um dispositivo adicionado com esta chave ainda aguarda aprovação.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d de %2$d lugares usados</string>
     <string name="team_secret_once">Copie agora. Só aparece uma vez.</string>
     <string name="team_standing">Esta rede agora é uma equipe. Entre novamente para ver as pessoas e as configurações.</string>
+    <string name="team_switch_effect">Isso encerra sua sessão em %1$s neste dispositivo. Você pode voltar depois.</string>
     <string name="team_sync">Sincronização do diretório</string>
     <string name="team_sync_new_token">Criar um novo token</string>
     <string name="team_sync_new_token_effect">O token atual para de funcionar. Você verá o novo uma vez.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Os modelos marcados ocupam %1$d nome (um por nível de esforço), mas a lista comporta no máximo %2$d. Marque menos ou permita todos os modelos.</item>
         <item quantity="other">Os modelos marcados ocupam %1$d nomes (um por nível de esforço), mas a lista comporta no máximo %2$d. Marque menos ou permita todos os modelos.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">A partir de %1$s de entrada / %2$s de saída por milhão de tokens em %3$d vendedor verificado</item>
+        <item quantity="other">A partir de %1$s de entrada / %2$s de saída por milhão de tokens em %3$d vendedores verificados</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Cerca de %1$d token por segundo em %2$s</item>

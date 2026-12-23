@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">一致する公開済みエンドポイントはありません。</string>
     <string name="bridge_own_device">自分の別のデバイス</string>
     <string name="bridge_own_only">ここには自分のデバイスだけが表示されます。</string>
+    <string name="bridge_part_unsaved">未保存</string>
     <string name="bridge_port_label">ポートのラベル</string>
     <string name="bridge_port_map">ポートマッピング</string>
     <string name="bridge_publish_unavailable">公開への同意を確認できませんでした</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">このストアアカウントは、このネットワークのプランを 2 つ支払っています。ストアで 1 つを終了してから続けてください。</string>
     <string name="compute_pay_unknown">請求されたかどうかはまだ分かりません。請求されていればここに自動で表示されるので、もう一度支払う前にお待ちください。</string>
     <string name="compute_pay_waiting_store">ストアがこの購入を処理中です。終わるとここに表示されるので、もう一度購入しないでください。</string>
+    <string name="compute_paygo_state">使用に応じて %1$s ずつ追加 · 今月は %3$s のうち %2$s</string>
     <string name="compute_per_month">月 %1$s</string>
     <string name="compute_plan_change_there">プランは別の場所で請求されています。そちらで変更してください。</string>
     <string name="compute_plan_includes_pro">%1$s には Pro が含まれているため、そちらで解約できます。</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">現在のプラン</string>
     <string name="compute_plan_yours_already">このプランはすでに利用中です。</string>
     <string name="compute_plans_failed">プランを読み込めませんでした。</string>
+    <string name="compute_plans_include">どのプランにも Pro とメール用エンクレーブ (1 か月間) が含まれます。</string>
     <string name="compute_plans_title">コンピューティングプラン</string>
     <string name="compute_promo">プロモーションクレジット（ウェブ検索には使えません）</string>
     <string name="compute_redeem_balance_cap">残高が上限に達しているため、これ以上追加できません。</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">制限すると匿名の保有者や TEE のないプロバイダーは利用できません。マシンの所在地に関する販売者自身の申告は証拠として認められません。</string>
     <string name="models_residency_off_holder">%1$s のモデルをオフにします。マシンを保有する会社名が示されていません。</string>
     <string name="models_residency_off_tee">%1$s のモデルをオフにします。TEE 内で実行されません。</string>
+    <string name="models_team_rule">チームのルール</string>
     <string name="models_team_tee_floor">チームでは TEE またはお使いのデバイスで動作するモデルを許可しています</string>
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>
     <string name="models_tee_only">TEE のみ</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">内容が変わったため、何も実行していません。もう一度確認してください。</string>
     <string name="team_failed">チームを読み込めませんでした。</string>
     <string name="team_identity_provider">ID プロバイダー</string>
-    <string name="team_invite_email">メールで招待</string>
+    <string name="team_invite_email">メンバーを招待</string>
+    <string name="team_invite_send">招待は自分で送ってください。相手の最初のデバイスは承認待ちになります。</string>
+    <string name="team_join">チームに参加</string>
+    <string name="team_join_as">参加するアカウント</string>
+    <string name="team_join_done">チームに参加しました。このデバイスは、チームの誰かが承認するとアクセスできます。</string>
+    <string name="team_join_invalid">これはチームへの招待ではありません。</string>
+    <string name="team_join_invitation">招待</string>
+    <string name="team_join_no_address">招待はメールアドレス宛てですが、このサインインにはありません。先にアカウントに追加してください。</string>
+    <string name="team_join_open">チームを開く</string>
     <string name="team_key_ephemeral">一時的なデバイス</string>
     <string name="team_key_ephemeral_note">オフラインになるとチームから外れます。</string>
     <string name="team_key_still_waits">このキーで追加したデバイスにも承認が必要です。</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%2$d 席中 %1$d 席を使用中</string>
     <string name="team_secret_once">今すぐコピーしてください。表示は一度だけです。</string>
     <string name="team_standing">このネットワークはチームになりました。メンバーと設定を見るには、もう一度サインインしてください。</string>
+    <string name="team_switch_effect">このデバイスで %1$s からサインアウトします。後で切り替えて戻せます。</string>
     <string name="team_sync">ディレクトリ同期</string>
     <string name="team_sync_new_token">新しいトークンを作成</string>
     <string name="team_sync_new_token_effect">現在のトークンは使えなくなります。新しいトークンは一度だけ表示されます。</string>
@@ -4441,6 +4454,9 @@
     </plurals>
     <plurals name="models_allow_too_many">
         <item quantity="other">チェックしたモデルは %1$d 個の名前（推論レベルごとに 1 つ）を使いますが、リストに入るのは最大 %2$d 個です。チェックを減らすか、すべてのモデルを許可してください。</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="other">認証済みの販売者 %3$d 社で、100 万トークンあたり入力 %1$s / 出力 %2$s から</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="other">%2$s で毎秒約 %1$d トークン</item>

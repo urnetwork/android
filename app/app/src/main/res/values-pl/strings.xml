@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Nie znaleziono pasujących opublikowanych punktów końcowych.</string>
     <string name="bridge_own_device">Twoje inne urządzenie</string>
     <string name="bridge_own_only">Tutaj są tylko Twoje urządzenia.</string>
+    <string name="bridge_part_unsaved">Nie zapisano</string>
     <string name="bridge_port_label">Etykieta portu</string>
     <string name="bridge_port_map">Mapowanie portu</string>
     <string name="bridge_publish_unavailable">Nie udało się potwierdzić zgody na publikację</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">To konto w sklepie płaci za dwa plany tej sieci. Zakończ jeden w sklepie i kontynuuj.</string>
     <string name="compute_pay_unknown">Nie wiemy jeszcze, czy pobrano opłatę. Jeśli tak, pojawi się to tutaj samo, więc poczekaj, zanim zapłacisz ponownie.</string>
     <string name="compute_pay_waiting_store">Sklep wciąż kończy ten zakup. Pojawi się tutaj, gdy będzie gotowy, więc nie kupuj ponownie.</string>
+    <string name="compute_paygo_state">Dodawane jest %1$s w miarę użycia · %2$s z %3$s w tym miesiącu</string>
     <string name="compute_per_month">%1$s miesięcznie</string>
     <string name="compute_plan_change_there">Twój plan jest rozliczany gdzie indziej, więc zmień go tam.</string>
     <string name="compute_plan_includes_pro">%1$s obejmuje Pro, więc możesz je tam anulować.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Twój plan</string>
     <string name="compute_plan_yours_already">Masz już ten plan.</string>
     <string name="compute_plans_failed">Nie udało się odczytać planów.</string>
+    <string name="compute_plans_include">Każdy obejmuje Pro i enklawę pocztową przez cały miesiąc.</string>
     <string name="compute_plans_title">Plany obliczeniowe</string>
     <string name="compute_promo">Środki promocyjne (nie na wyszukiwanie w sieci)</string>
     <string name="compute_redeem_balance_cap">Saldo osiągnęło limit, więc nie można dodać więcej środków.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Ograniczenia wykluczają anonimowych posiadaczy i dostawców bez TEE. Samo zapewnienie sprzedawcy o lokalizacji jego maszyn nigdy nie jest dowodem.</string>
     <string name="models_residency_off_holder">Wyłącza modele od %1$s: nie wskazano firmy, która ma ich maszyny.</string>
     <string name="models_residency_off_tee">Wyłącza modele od %1$s: nie działają w TEE.</string>
+    <string name="models_team_rule">Reguła Twojego zespołu</string>
     <string name="models_team_tee_floor">Twój zespół zezwala na modele w TEE lub na Twoim urządzeniu</string>
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>
     <string name="models_tee_only">Tylko TEE</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Coś się zmieniło, więc nic nie zrobiono. Sprawdź ponownie.</string>
     <string name="team_failed">Nie udało się odczytać zespołu.</string>
     <string name="team_identity_provider">Dostawca tożsamości</string>
-    <string name="team_invite_email">Zaproś e-mailem</string>
+    <string name="team_invite_email">Zaproś osobę</string>
+    <string name="team_invite_send">Zaproszenie wysyłasz samodzielnie. Pierwsze urządzenie tej osoby czeka na zatwierdzenie.</string>
+    <string name="team_join">Dołącz do zespołu</string>
+    <string name="team_join_as">Dołączasz jako</string>
+    <string name="team_join_done">Jesteś w zespole. To urządzenie uzyska dostęp, gdy ktoś z zespołu je zatwierdzi.</string>
+    <string name="team_join_invalid">To nie jest zaproszenie do zespołu.</string>
+    <string name="team_join_invitation">Zaproszenie</string>
+    <string name="team_join_no_address">Zaproszenie jest dla adresu e-mail, a to logowanie go nie ma. Najpierw dodaj adres do konta.</string>
+    <string name="team_join_open">Otwórz zespół</string>
     <string name="team_key_ephemeral">Urządzenia tymczasowe</string>
     <string name="team_key_ephemeral_note">Opuszczają zespół, gdy przechodzą w tryb offline.</string>
     <string name="team_key_still_waits">Urządzenie dodane tym kluczem nadal czeka na zatwierdzenie.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">Zajęte miejsca: %1$d z %2$d</string>
     <string name="team_secret_once">Skopiuj teraz. Pokazujemy to tylko raz.</string>
     <string name="team_standing">Ta sieć jest teraz zespołem. Zaloguj się ponownie, aby zobaczyć jej osoby i ustawienia.</string>
+    <string name="team_switch_effect">Spowoduje to wylogowanie z sieci %1$s na tym urządzeniu. Możesz przełączyć się z powrotem.</string>
     <string name="team_sync">Synchronizacja katalogu</string>
     <string name="team_sync_new_token">Utwórz nowy token</string>
     <string name="team_sync_new_token_effect">Obecny token przestanie działać. Nowy zobaczysz tylko raz.</string>
@@ -4561,6 +4574,12 @@
         <item quantity="few">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
         <item quantity="many">Zaznaczone modele zajmują %1$d nazw (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
         <item quantity="other">Zaznaczone modele zajmują %1$d nazwy (po jednej na poziom wysiłku), a lista mieści najwyżej %2$d. Zaznacz mniej albo zezwól na wszystkie modele.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanego sprzedawcy</item>
+        <item quantity="few">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanych sprzedawców</item>
+        <item quantity="many">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanych sprzedawców</item>
+        <item quantity="other">Od %1$s za wejście / %2$s za wyjście za milion tokenów u %3$d zweryfikowanego sprzedawcy</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Około %1$d token na sekundę na %2$s</item>

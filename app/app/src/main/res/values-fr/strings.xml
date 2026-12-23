@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Aucun point de terminaison publié ne correspond.</string>
     <string name="bridge_own_device">Votre autre appareil</string>
     <string name="bridge_own_only">Seuls vos propres appareils figurent ici.</string>
+    <string name="bridge_part_unsaved">Non enregistré</string>
     <string name="bridge_port_label">Libellé du port</string>
     <string name="bridge_port_map">Mappage de port</string>
     <string name="bridge_publish_unavailable">Impossible de vérifier le consentement à la publication</string>
@@ -1527,6 +1528,7 @@
     <string name="compute_pay_store_two">Ce compte de la boutique paie deux forfaits de ce réseau. Résiliez-en un dans la boutique, puis continuez.</string>
     <string name="compute_pay_unknown">Nous ne savons pas encore si vous avez été débité. Si c’est le cas, cela s’affichera ici tout seul : attendez avant de payer à nouveau.</string>
     <string name="compute_pay_waiting_store">La boutique termine encore cet achat. Il s’affichera ici une fois terminé, ne l’achetez pas à nouveau.</string>
+    <string name="compute_paygo_state">Ajout de %1$s au fil de l’utilisation · %2$s sur %3$s ce mois-ci</string>
     <string name="compute_per_month">%1$s par mois</string>
     <string name="compute_plan_change_there">Votre forfait est facturé ailleurs : modifiez-le là-bas.</string>
     <string name="compute_plan_includes_pro">%1$s inclut Pro, vous pouvez donc le résilier là-bas.</string>
@@ -1538,6 +1540,7 @@
     <string name="compute_plan_yours">Votre forfait</string>
     <string name="compute_plan_yours_already">Vous avez déjà ce forfait.</string>
     <string name="compute_plans_failed">Impossible de lire les forfaits.</string>
+    <string name="compute_plans_include">Chacun inclut Pro et votre enclave de messagerie tout le mois.</string>
     <string name="compute_plans_title">Forfaits de calcul</string>
     <string name="compute_promo">Crédit promotionnel (hors recherche web)</string>
     <string name="compute_redeem_balance_cap">Le solde a atteint sa limite : impossible d’ajouter plus de crédit.</string>
@@ -2564,6 +2567,7 @@
     <string name="models_residency_line">Les restrictions excluent les détenteurs anonymes et les fournisseurs sans TEE. La seule parole du vendeur sur la localisation de ses machines ne compte jamais.</string>
     <string name="models_residency_off_holder">Désactive les modèles de %1$s : aucune entreprise n’est nommée comme détentrice de leurs machines.</string>
     <string name="models_residency_off_tee">Désactive les modèles de %1$s : ils ne s’exécutent pas dans un TEE.</string>
+    <string name="models_team_rule">La règle de votre équipe</string>
     <string name="models_team_tee_floor">Votre équipe autorise les modèles dans un TEE ou sur votre appareil</string>
     <string name="models_team_unsupported_harness">Votre équipe n’autorise pas %1$s</string>
     <string name="models_tee_only">TEE uniquement</string>
@@ -3970,7 +3974,15 @@
     <string name="team_error_changed">Quelque chose a changé, donc rien n’a été fait. Vérifiez à nouveau.</string>
     <string name="team_failed">Impossible de lire l’équipe.</string>
     <string name="team_identity_provider">Fournisseur d’identité</string>
-    <string name="team_invite_email">Inviter par e-mail</string>
+    <string name="team_invite_email">Inviter une personne</string>
+    <string name="team_invite_send">Vous envoyez l’invitation vous-même. Le premier appareil de cette personne attend une approbation.</string>
+    <string name="team_join">Rejoindre une équipe</string>
+    <string name="team_join_as">Vous rejoignez en tant que</string>
+    <string name="team_join_done">Vous êtes dans l’équipe. Cet appareil aura accès dès qu’une personne de l’équipe l’approuvera.</string>
+    <string name="team_join_invalid">Ce n’est pas une invitation à une équipe.</string>
+    <string name="team_join_invitation">Invitation</string>
+    <string name="team_join_no_address">Une invitation est destinée à une adresse e-mail, et cette connexion n’en a pas. Ajoutez-en d’abord une à votre compte.</string>
+    <string name="team_join_open">Ouvrir l’équipe</string>
     <string name="team_key_ephemeral">Appareils temporaires</string>
     <string name="team_key_ephemeral_note">Ils quittent l’équipe lorsqu’ils passent hors ligne.</string>
     <string name="team_key_still_waits">Un appareil ajouté avec cette clé attend quand même une approbation.</string>
@@ -4024,6 +4036,7 @@
     <string name="team_seats_used">%1$d places utilisées sur %2$d</string>
     <string name="team_secret_once">Copiez-le maintenant. Il ne s’affiche qu’une fois.</string>
     <string name="team_standing">Ce réseau est maintenant une équipe. Reconnectez-vous pour voir ses membres et ses réglages.</string>
+    <string name="team_switch_effect">Cela vous déconnecte de %1$s sur cet appareil. Vous pourrez y revenir.</string>
     <string name="team_sync">Synchronisation de l’annuaire</string>
     <string name="team_sync_new_token">Créer un nouveau jeton</string>
     <string name="team_sync_new_token_effect">Le jeton actuel cesse de fonctionner. Le nouveau s’affiche une seule fois.</string>
@@ -4481,6 +4494,10 @@
     <plurals name="models_allow_too_many">
         <item quantity="one">Les modèles cochés occupent %1$d nom (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
         <item quantity="other">Les modèles cochés occupent %1$d noms (un par niveau d’effort), mais la liste en contient au plus %2$d. Cochez-en moins ou autorisez tous les modèles.</item>
+    </plurals>
+    <plurals name="models_seller_prices">
+        <item quantity="one">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeur vérifié</item>
+        <item quantity="other">Dès %1$s en entrée / %2$s en sortie par million de jetons chez %3$d vendeurs vérifiés</item>
     </plurals>
     <plurals name="models_speed">
         <item quantity="one">Environ %1$d jeton par seconde sur %2$s</item>

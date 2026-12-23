@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,17 +14,18 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.burner.actions.CustomDomainEntry
+import com.bringyour.network.ui.burner.records.RecordsScreen
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
-import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
@@ -31,7 +33,6 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
-import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
@@ -122,6 +123,8 @@ private fun teamDomainAct(act: SidecarTeamDomainAct) =
 
 internal interface TeamDomainsActions {
     fun refresh() = Unit
+    fun open(domain: String) = Unit
+    fun openMail() = Unit
     fun openAdd() = Unit
     fun domain(id: Long, domain: String) = Unit
     fun domainLeft(id: Long) = Unit
@@ -134,7 +137,7 @@ internal interface TeamDomainsActions {
 }
 
 @Composable
-internal fun TeamDomainsPage(viewModel: TeamViewModel, onBack: () -> Unit) {
+internal fun TeamDomainsPage(viewModel: TeamViewModel, place: TeamPlace, onBack: () -> Unit) {
     val page = viewModel.domains
     val ui = page.shown()
     val actions = remember(viewModel) {
@@ -142,6 +145,10 @@ internal fun TeamDomainsPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             override fun refresh() {
                 page.controller?.refresh()
             }
+
+            override fun open(domain: String) = viewModel.openDomain(domain)
+
+            override fun openMail() = viewModel.open(TeamPlace.DomainMail)
 
             override fun openAdd() {
                 page.controller?.openAdd()
@@ -180,29 +187,28 @@ internal fun TeamDomainsPage(viewModel: TeamViewModel, onBack: () -> Unit) {
             }
         }
     }
-    // the domains' mail (TM10, TM11) is Burner's, for the role that may change a domain
-    val mail: (@Composable () -> Unit)? = if (ui?.changeReasonId != "") null else {
-        { CustomDomainEntry { page.holder?.snapshot?.changeReasonId == "" } }
+    val domain = ui?.domains?.firstOrNull { it.domain == viewModel.domain }
+    val mayChange = ui?.changeReasonId == ""
+    // a list that is read, and no longer has it: removed here, or by someone else
+    val gone = ui != null && ui.read.shown.body == KitBody.Content && domain == null
+    LaunchedEffect(gone) { if (gone) viewModel.domainLeft(TeamPlace.Domain) }
+    LaunchedEffect(ui?.changeReasonId) { if (ui != null && !mayChange) viewModel.domainLeft(TeamPlace.DomainMail) }
+    when (place) {
+        // the domain's mail (TM10, TM11) is Burner's, for the role that may change a domain
+        TeamPlace.DomainMail -> if (domain != null && mayChange) RecordsScreen(hiltViewModel(), onBack, domain = domain.domain)
+        TeamPlace.Domain -> TeamDomainFrame(ui, domain, viewModel.hostState.now(), actions, onBack)
+        else -> TeamDomainsFrame(ui, viewModel.hostState.now(), actions, onBack)
     }
-    TeamDomainsFrame(ui, viewModel.hostState.now(), actions, onBack, mail)
     ui?.form?.let { TeamDomainSheet(it, actions) }
     ui?.removal?.let { TeamDomainRemoval(it, actions) }
 }
 
-/** TM9 in its frame: each domain with whether the network holds it, and its records to copy. */
+/** TM9's list in its frame: each domain with whether the network holds it. */
 @Composable
-internal fun TeamDomainsFrame(
-    ui: TeamDomainsUi?,
-    host: SidecarHostState,
-    actions: TeamDomainsActions,
-    onBack: () -> Unit,
-    mail: (@Composable () -> Unit)? = null,
-) {
+internal fun TeamDomainsFrame(ui: TeamDomainsUi?, host: SidecarHostState, actions: TeamDomainsActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
     val verifiedOnly = stringResource(R.string.team_domains_verified_only)
-    val recordsUnread = stringResource(R.string.team_domain_records_unread)
-    val copy = rememberKitCopy()
     KitScreen(
         title = stringResource(R.string.team_custom_domain),
         onBack = onBack,
@@ -223,23 +229,54 @@ internal fun TeamDomainsFrame(
     ) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
-                ui?.domains.orEmpty().forEach { domain ->
-                    group("domain:" + domain.domain) {
-                        TeamDomainRow(domain, ui?.check?.takeIf { it.domain == domain.domain }, ui?.changeReasonId.orEmpty(), actions)
-                        domain.records.forEach { record ->
-                            val use = stringResource(teamRecordUse(record.useId))
-                            KitRow(
-                                title = use,
-                                supporting = pageAddress(record.type + " " + record.name),
-                                end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(use, record.value, false) })),
-                            )
-                        }
-                    }
-                    if (domain.recordsUnread) note(recordsUnread, key = "unread:" + domain.domain)
+                rows(ui?.domains.orEmpty(), key = { it.domain }) { domain ->
+                    KitRow(
+                        title = pageAddress(domain.domain),
+                        supporting = teamDomainState(domain),
+                        end = KitEnd.Go(),
+                        onClick = { actions.open(domain.domain) },
+                    )
                 }
                 if (ui?.whole == false) note(verifiedOnly, key = "verified-only")
-                if (mail != null && ui?.domains?.any { it.stateId == Sdk.SidecarTeamDomainVerified } == true) {
-                    block("mail") { mail() }
+            }
+        }
+    }
+}
+
+/** One domain (TM9): whether the network holds it, its records to copy, and its mail. */
+@Composable
+internal fun TeamDomainFrame(ui: TeamDomainsUi?, domain: TeamDomain?, host: SidecarHostState, actions: TeamDomainsActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = teamWords(read, host)
+    val recordsUnread = stringResource(R.string.team_domain_records_unread)
+    val mayChange = ui?.changeReasonId == ""
+    val copy = rememberKitCopy()
+    KitScreen(
+        title = pageAddress(domain?.domain.orEmpty()),
+        onBack = onBack,
+        overflow = if (!mayChange || domain == null) emptyList() else {
+            listOf(KitAction(stringResource(R.string.remove), danger = true, onClick = { actions.openRemoval(domain.domain) }))
+        },
+    ) {
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 3) {
+                if (domain == null) return@read
+                group("ownership") {
+                    TeamDomainOwnership(domain, ui?.check?.takeIf { it.domain == domain.domain }, mayChange, actions)
+                }
+                rows(domain.records, key = { it.type + " " + it.name + " " + it.value }) { record ->
+                    val use = stringResource(teamRecordUse(record.useId))
+                    KitRow(
+                        title = use,
+                        supporting = pageAddress(record.type + " " + record.name),
+                        end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(use, record.value, false) })),
+                    )
+                }
+                if (domain.recordsUnread) note(recordsUnread, key = "unread")
+                if (mayChange && domain.stateId == Sdk.SidecarTeamDomainVerified) {
+                    group("mail") {
+                        KitRow(title = stringResource(R.string.burner_records_title), end = KitEnd.Go(), onClick = actions::openMail)
+                    }
                 }
             }
         }
@@ -247,32 +284,23 @@ internal fun TeamDomainsFrame(
 }
 
 @Composable
-private fun TeamDomainRow(domain: TeamDomain, check: TeamDomainActUi?, changeReasonId: String, actions: TeamDomainsActions) {
-    val state = when (domain.stateId) {
-        Sdk.SidecarTeamDomainVerified -> stringResource(R.string.burner_cleanup_verified)
-        Sdk.SidecarTeamDomainFailing -> stringResource(R.string.team_domain_failing, pageTime(domain.dropMillis))
-        Sdk.SidecarTeamDomainMissing -> stringResource(R.string.team_domain_missing)
-        else -> stringResource(R.string.team_people_pending)
-    }
-    val checking = check?.stateId == Sdk.SidecarTeamStepSending
+private fun teamDomainState(domain: TeamDomain): String = when (domain.stateId) {
+    Sdk.SidecarTeamDomainVerified -> stringResource(R.string.burner_cleanup_verified)
+    Sdk.SidecarTeamDomainFailing -> stringResource(R.string.team_domain_failing, pageTime(domain.dropMillis))
+    Sdk.SidecarTeamDomainMissing -> stringResource(R.string.team_domain_missing)
+    else -> stringResource(R.string.team_people_pending)
+}
+
+@Composable
+private fun TeamDomainOwnership(domain: TeamDomain, check: TeamDomainActUi?, mayChange: Boolean, actions: TeamDomainsActions) {
     KitRow(
-        title = pageAddress(domain.domain),
-        supporting = kitFacts(
-            state,
-            check?.error?.let { teamRefusalText(it) }
-                ?: domain.checkMillis.takeIf { 0 < it }?.let { stringResource(R.string.burner_records_checked, pageTime(it)) },
-        ),
+        title = teamDomainState(domain),
+        supporting = check?.error?.let { teamRefusalText(it) }
+            ?: domain.checkMillis.takeIf { 0 < it }?.let { stringResource(R.string.burner_records_checked, pageTime(it)) },
         end = when {
-            checking -> KitEnd.Busy(stringResource(R.string.burner_check_checking))
-            changeReasonId.isEmpty() -> KitEnd.Menu(
-                listOf(
-                    KitAction(stringResource(R.string.burner_records_check), onClick = { actions.check(domain.domain) }),
-                    KitAction(stringResource(R.string.remove), danger = true, onClick = { actions.openRemoval(domain.domain) }),
-                ),
-                label = pageAddress(domain.domain),
-            )
-            domain.stateId == Sdk.SidecarTeamDomainVerified -> KitEnd.None
-            else -> KitEnd.Status(KitDot.Waiting, state)
+            check?.stateId == Sdk.SidecarTeamStepSending -> KitEnd.Busy(stringResource(R.string.burner_check_checking))
+            mayChange -> KitEnd.Act(KitAction(stringResource(R.string.burner_records_check), onClick = { actions.check(domain.domain) }))
+            else -> KitEnd.None
         },
     )
 }
