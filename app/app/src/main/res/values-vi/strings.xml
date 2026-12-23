@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Phần này đã bị xóa.</string>
     <string name="bot_run_gone_expired">Phần này không còn được lưu.</string>
     <string name="bot_run_gone_invalid">Không đọc được phần này.</string>
+    <string name="bot_run_incomplete">Các tin nhắn trước đó chưa có ở đây</string>
     <string name="bot_run_model_failed">Mô hình chưa thay đổi</string>
     <string name="bot_run_models_empty">Hiện không thể chọn mô hình nào</string>
     <string name="bot_run_models_title">Mô hình</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Tắt mã hóa hậu lượng tử</string>
     <string name="private_add_key">Thêm khóa phê duyệt</string>
     <string name="private_add_key_confirm">Thêm khóa trên thiết bị này để xác nhận phê duyệt bằng cách xác minh danh tính của bạn?</string>
+    <string name="private_address_http">Địa chỉ này không được mã hóa. Nội dung bạn nhập có thể bị đọc trên đường đi.</string>
+    <string name="private_address_letters">Địa chỉ này có những chữ cái có thể trông giống chữ khác. Hãy kiểm tra từng chữ.</string>
+    <string name="private_address_lookalike">Địa chỉ này trông giống một cái tên quen thuộc nhưng viết khác.</string>
+    <string name="private_address_number">Địa chỉ này là một dãy số, không phải tên. Hãy chắc chắn bạn biết nó dẫn đến đâu.</string>
+    <string name="private_call_length">Số ký tự: %1$d</string>
+    <string name="private_cannot_answer">Thiết bị này không thể kiểm tra đó có phải là bạn không nên không thể trả lời.</string>
     <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>
     <string name="private_context">Ngữ cảnh</string>
     <string name="private_copies">Các bản sao và tệp xuất trước đây có thể vẫn chứa giá trị này.</string>

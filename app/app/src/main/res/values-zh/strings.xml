@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">此部分已被删除。</string>
     <string name="bot_run_gone_expired">此部分已不再保留。</string>
     <string name="bot_run_gone_invalid">无法读取此部分。</string>
+    <string name="bot_run_incomplete">较早的消息尚未到达这里</string>
     <string name="bot_run_model_failed">模型未更改</string>
     <string name="bot_run_models_empty">目前无法选择任何模型</string>
     <string name="bot_run_models_title">模型</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">关闭后量子加密</string>
     <string name="private_add_key">添加审批密钥</string>
     <string name="private_add_key_confirm">要在此设备上添加密钥，以便通过身份验证确认审批吗？</string>
+    <string name="private_address_http">此地址未加密。你输入的内容可能在途中被他人读取。</string>
+    <string name="private_address_letters">此地址含有可能与其他字母相似的字母。请逐个字母核对。</string>
+    <string name="private_address_lookalike">此地址看起来像一个知名名称，但拼写不同。</string>
+    <string name="private_address_number">此地址是数字，不是名称。请确认你知道它通向哪里。</string>
+    <string name="private_call_length">字符数：%1$d</string>
+    <string name="private_cannot_answer">此设备无法确认是你本人，因此无法回答。</string>
     <string name="private_commits">Git 提交不会更改。如果其中包含此文本，请更改密码或密钥。</string>
     <string name="private_context">上下文</string>
     <string name="private_copies">之前的副本和导出内容可能仍包含此值。</string>

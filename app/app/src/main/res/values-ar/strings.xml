@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">مُحي هذا الجزء.</string>
     <string name="bot_run_gone_expired">لم يعد هذا الجزء محفوظًا.</string>
     <string name="bot_run_gone_invalid">تتعذر قراءة هذا الجزء.</string>
+    <string name="bot_run_incomplete">الرسائل الأقدم لم تصل إلى هنا بعد</string>
     <string name="bot_run_model_failed">لم يتغيّر النموذج</string>
     <string name="bot_run_models_empty">لا يمكن اختيار أي نموذج الآن</string>
     <string name="bot_run_models_title">النموذج</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">إيقاف التشفير ما بعد الكمومي</string>
     <string name="private_add_key">إضافة مفتاح للموافقة</string>
     <string name="private_add_key_confirm">هل تريد إضافة مفتاح على هذا الجهاز لتأكيد الموافقات عبر التحقق من هويتك؟</string>
+    <string name="private_address_http">هذا العنوان غير مشفَّر. قد يقرأ آخرون ما تكتبه في الطريق.</string>
+    <string name="private_address_letters">يحتوي هذا العنوان على أحرف قد تشبه غيرها. تحقق منه حرفًا حرفًا.</string>
+    <string name="private_address_lookalike">يشبه هذا العنوان اسمًا معروفًا، لكنه مكتوب بطريقة مختلفة.</string>
+    <string name="private_address_number">هذا العنوان رقم وليس اسمًا. تأكد من أنك تعرف إلى أين يؤدي.</string>
+    <string name="private_call_length">عدد الأحرف: %1$d</string>
+    <string name="private_cannot_answer">لا يستطيع هذا الجهاز التحقق من أنك أنت، لذلك لا يمكنه الرد.</string>
     <string name="private_commits">لا تتغير الإيداعات. إذا كان هذا النص في أحدها، فغيّر كلمة المرور أو المفتاح.</string>
     <string name="private_context">السياق</string>
     <string name="private_copies">قد تظل هذه القيمة في النسخ والملفات المصدَّرة سابقًا.</string>

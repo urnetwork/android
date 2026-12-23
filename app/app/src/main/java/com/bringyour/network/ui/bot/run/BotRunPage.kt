@@ -346,6 +346,7 @@ private fun BotRunTranscript(
     val failed = stringResource(R.string.something_went_wrong)
     val threadWords = KitReadWords(empty = empty, failed = failed, unavailable = stringResource(R.string.bot_run_gone_away))
     val trimmed = stringResource(R.string.bot_run_trimmed)
+    val incomplete = stringResource(R.string.bot_run_incomplete)
     val state = rememberKitWindowState()
     KitWindowList(
         window = thread?.window ?: KitWindow(emptyList(), KitNewest.Last),
@@ -362,7 +363,11 @@ private fun BotRunTranscript(
                 thread == null -> note(empty)
                 else -> read(thread.read.shown, threadWords, onRetry = actions::goToNewest) {}
             }
-            if (thread != null && thread.olderUnavailable) note(trimmed)
+            when {
+                thread == null -> {}
+                thread.olderUnavailable -> note(trimmed)
+                thread.incomplete -> note(incomplete)
+            }
         },
     ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), links, disclosures) }
     if (thread != null) BotToNewest(state, actions::goToNewest)

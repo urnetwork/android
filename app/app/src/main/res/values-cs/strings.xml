@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Tato část byla vymazána.</string>
     <string name="bot_run_gone_expired">Tato část už není uložená.</string>
     <string name="bot_run_gone_invalid">Tuto část nelze přečíst.</string>
+    <string name="bot_run_incomplete">Dřívější zprávy tu ještě nejsou</string>
     <string name="bot_run_model_failed">Model se nezměnil</string>
     <string name="bot_run_models_empty">Teď nelze zvolit žádný model</string>
     <string name="bot_run_models_title">Model</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Vypnout postkvantové šifrování</string>
     <string name="private_add_key">Přidat klíč pro schvalování</string>
     <string name="private_add_key_confirm">Přidat do tohoto zařízení klíč pro potvrzování souhlasu po ověření vaší totožnosti?</string>
+    <string name="private_address_http">Tato adresa není šifrovaná. Co napíšete, může cestou někdo přečíst.</string>
+    <string name="private_address_letters">Tato adresa obsahuje písmena, která se mohou podobat jiným. Zkontrolujte ji písmeno po písmenu.</string>
+    <string name="private_address_lookalike">Tato adresa vypadá jako známé jméno, ale píše se jinak.</string>
+    <string name="private_address_number">Tato adresa je číslo, ne jméno. Ujistěte se, že víte, kam vede.</string>
+    <string name="private_call_length">Počet znaků: %1$d</string>
+    <string name="private_cannot_answer">Toto zařízení nemůže ověřit, že jste to vy, takže nemůže odpovědět.</string>
     <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Dřívější kopie a exporty mohou tuto hodnotu stále obsahovat.</string>

@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Αυτό το μέρος διαγράφηκε.</string>
     <string name="bot_run_gone_expired">Αυτό το μέρος δεν διατηρείται πια.</string>
     <string name="bot_run_gone_invalid">Αυτό το μέρος δεν μπορεί να διαβαστεί.</string>
+    <string name="bot_run_incomplete">Τα παλαιότερα μηνύματα δεν είναι ακόμα εδώ</string>
     <string name="bot_run_model_failed">Το μοντέλο δεν άλλαξε</string>
     <string name="bot_run_models_empty">Δεν μπορεί να επιλεγεί κανένα μοντέλο τώρα</string>
     <string name="bot_run_models_title">Μοντέλο</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Απενεργοποίηση μετακβαντικής κρυπτογράφησης</string>
     <string name="private_add_key">Προσθήκη κλειδιού έγκρισης</string>
     <string name="private_add_key_confirm">Να προστεθεί ένα κλειδί σε αυτήν τη συσκευή για επιβεβαίωση εγκρίσεων μετά την επαλήθευση της ταυτότητάς σας;</string>
+    <string name="private_address_http">Αυτή η διεύθυνση δεν είναι κρυπτογραφημένη. Ό,τι πληκτρολογήσετε μπορεί να διαβαστεί στη διαδρομή.</string>
+    <string name="private_address_letters">Αυτή η διεύθυνση έχει γράμματα που μπορεί να μοιάζουν με άλλα. Ελέγξτε την γράμμα προς γράμμα.</string>
+    <string name="private_address_lookalike">Αυτή η διεύθυνση μοιάζει με γνωστό όνομα, αλλά γράφεται διαφορετικά.</string>
+    <string name="private_address_number">Αυτή η διεύθυνση είναι αριθμός, όχι όνομα. Βεβαιωθείτε ότι ξέρετε πού οδηγεί.</string>
+    <string name="private_call_length">Χαρακτήρες: %1$d</string>
+    <string name="private_cannot_answer">Αυτή η συσκευή δεν μπορεί να επαληθεύσει ότι είστε εσείς, οπότε δεν μπορεί να απαντήσει.</string>
     <string name="private_commits">Τα commits δεν αλλάζουν. Αν αυτό το κείμενο υπάρχει σε κάποιο, αλλάξτε τον κωδικό ή το κλειδί.</string>
     <string name="private_context">Συμφραζόμενα</string>
     <string name="private_copies">Παλαιότερα αντίγραφα και εξαγωγές ενδέχεται να περιέχουν ακόμα αυτή την τιμή.</string>

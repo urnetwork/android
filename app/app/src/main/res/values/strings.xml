@@ -644,6 +644,7 @@
     <string name="bot_run_gone_erased">This part was erased.</string>
     <string name="bot_run_gone_expired">This part isn’t kept any more.</string>
     <string name="bot_run_gone_invalid">This part can’t be read.</string>
+    <string name="bot_run_incomplete">Earlier messages aren’t here yet</string>
     <string name="bot_run_model_failed">The model didn’t change</string>
     <string name="bot_run_models_empty">No model can be chosen now</string>
     <string name="bot_run_models_title">Model</string>
@@ -2974,6 +2975,12 @@
     <string name="post_quantum_no_exits_turn_off">Turn off post-quantum</string>
     <string name="private_add_key">Add an approval key</string>
     <string name="private_add_key_confirm">Add a key on this device to confirm approvals by verifying your identity?</string>
+    <string name="private_address_http">This address isn’t encrypted. What you type could be read on the way.</string>
+    <string name="private_address_letters">This address has letters that can pass for others. Check it letter by letter.</string>
+    <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
+    <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
+    <string name="private_call_length">Characters: %1$d</string>
+    <string name="private_cannot_answer">This device can’t check that it’s you, so it can’t answer.</string>
     <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Earlier copies and exports may still contain this value.</string>

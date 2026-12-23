@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">이 부분은 삭제되었습니다.</string>
     <string name="bot_run_gone_expired">이 부분은 더 이상 보관되지 않습니다.</string>
     <string name="bot_run_gone_invalid">이 부분을 읽을 수 없습니다.</string>
+    <string name="bot_run_incomplete">이전 메시지가 아직 여기에 없습니다</string>
     <string name="bot_run_model_failed">모델이 변경되지 않았습니다</string>
     <string name="bot_run_models_empty">지금은 선택할 수 있는 모델이 없습니다</string>
     <string name="bot_run_models_title">모델</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">포스트 양자 암호화 끄기</string>
     <string name="private_add_key">승인 키 추가</string>
     <string name="private_add_key_confirm">본인 확인을 거쳐 승인을 확정할 수 있도록 이 기기에 키를 추가할까요?</string>
+    <string name="private_address_http">이 주소는 암호화되지 않았습니다. 입력한 내용을 중간에서 누군가 읽을 수 있습니다.</string>
+    <string name="private_address_letters">이 주소에는 다른 글자처럼 보일 수 있는 글자가 있습니다. 한 글자씩 확인하세요.</string>
+    <string name="private_address_lookalike">이 주소는 잘 알려진 이름과 비슷하지만 철자가 다릅니다.</string>
+    <string name="private_address_number">이 주소는 이름이 아니라 숫자입니다. 어디로 연결되는지 확인하세요.</string>
+    <string name="private_call_length">글자 수: %1$d</string>
+    <string name="private_cannot_answer">이 기기에서는 본인 확인을 할 수 없어 답할 수 없습니다.</string>
     <string name="private_commits">커밋은 변경되지 않습니다. 이 텍스트가 커밋에 있으면 비밀번호나 키를 변경하세요.</string>
     <string name="private_context">문맥</string>
     <string name="private_copies">이전 사본과 내보낸 데이터에 이 값이 남아 있을 수 있습니다.</string>

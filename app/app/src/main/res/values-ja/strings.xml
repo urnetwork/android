@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">この部分は消去されました。</string>
     <string name="bot_run_gone_expired">この部分はもう保存されていません。</string>
     <string name="bot_run_gone_invalid">この部分は読み取れません。</string>
+    <string name="bot_run_incomplete">以前のメッセージはまだここにありません</string>
     <string name="bot_run_model_failed">モデルは変更されませんでした</string>
     <string name="bot_run_models_empty">現在選択できるモデルはありません</string>
     <string name="bot_run_models_title">モデル</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">ポスト量子暗号をオフにする</string>
     <string name="private_add_key">承認用の鍵を追加</string>
     <string name="private_add_key_confirm">本人確認を行って承認するための鍵をこのデバイスに追加しますか？</string>
+    <string name="private_address_http">このアドレスは暗号化されていません。入力した内容が途中で読まれるおそれがあります。</string>
+    <string name="private_address_letters">このアドレスには、別の文字に見える文字が含まれています。1文字ずつ確認してください。</string>
+    <string name="private_address_lookalike">このアドレスは有名な名前に似ていますが、つづりが違います。</string>
+    <string name="private_address_number">このアドレスは名前ではなく数字です。送信先を確認してください。</string>
+    <string name="private_call_length">文字数: %1$d</string>
+    <string name="private_cannot_answer">このデバイスでは本人確認ができないため、回答できません。</string>
     <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>
     <string name="private_context">前後の文脈</string>
     <string name="private_copies">以前のコピーやエクスポートにはこの値が残っている可能性があります。</string>

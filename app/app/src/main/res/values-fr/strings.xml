@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Cette partie a été effacée.</string>
     <string name="bot_run_gone_expired">Cette partie n’est plus conservée.</string>
     <string name="bot_run_gone_invalid">Cette partie ne peut pas être lue.</string>
+    <string name="bot_run_incomplete">Les messages précédents ne sont pas encore ici</string>
     <string name="bot_run_model_failed">Le modèle n’a pas changé</string>
     <string name="bot_run_models_empty">Aucun modèle ne peut être choisi pour le moment</string>
     <string name="bot_run_models_title">Modèle</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Désactiver le chiffrement post-quantique</string>
     <string name="private_add_key">Ajouter une clé d’approbation</string>
     <string name="private_add_key_confirm">Ajouter une clé sur cet appareil pour confirmer les approbations en vérifiant votre identité ?</string>
+    <string name="private_address_http">Cette adresse n’est pas chiffrée. Ce que vous saisissez pourrait être lu en chemin.</string>
+    <string name="private_address_letters">Cette adresse contient des lettres qui peuvent passer pour d’autres. Vérifiez-la lettre par lettre.</string>
+    <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
+    <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_call_length">Caractères : %1$d</string>
+    <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>
     <string name="private_context">Contexte</string>
     <string name="private_copies">Les copies et exports antérieurs peuvent encore contenir cette valeur.</string>

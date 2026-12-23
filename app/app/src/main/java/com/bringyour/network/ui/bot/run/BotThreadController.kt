@@ -35,6 +35,8 @@ internal data class BotThreadUi(
     val steering: List<String> = emptyList(),
     val followUp: List<String> = emptyList(),
     val olderUnavailable: Boolean = false,
+    // the record here has not received all of the run yet
+    val incomplete: Boolean = false,
     val output: BotThreadOutput? = null,
 )
 
@@ -233,6 +235,7 @@ internal class SdkBotThreadController(
             steering = snapshot.steering.values(),
             followUp = snapshot.followUp.values(),
             olderUnavailable = snapshot.olderUnavailable,
+            incomplete = snapshot.incomplete,
             output = snapshot.output?.let {
                 previous?.output.kept(it.key, it.offset, it.state, it.nextOffset, it.byteCount)
                     ?: BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone)

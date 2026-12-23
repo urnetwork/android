@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Dit deel is gewist.</string>
     <string name="bot_run_gone_expired">Dit deel wordt niet meer bewaard.</string>
     <string name="bot_run_gone_invalid">Dit deel kan niet worden gelezen.</string>
+    <string name="bot_run_incomplete">Eerdere berichten zijn hier nog niet</string>
     <string name="bot_run_model_failed">Het model is niet gewijzigd</string>
     <string name="bot_run_models_empty">Er kan nu geen model worden gekozen</string>
     <string name="bot_run_models_title">Model</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Post-quantumversleuteling uitschakelen</string>
     <string name="private_add_key">Goedkeuringssleutel toevoegen</string>
     <string name="private_add_key_confirm">Een sleutel aan dit apparaat toevoegen om goedkeuringen te bevestigen door je identiteit te verifiëren?</string>
+    <string name="private_address_http">Dit adres is niet versleuteld. Wat je typt, kan onderweg worden gelezen.</string>
+    <string name="private_address_letters">Dit adres bevat letters die op andere kunnen lijken. Controleer het letter voor letter.</string>
+    <string name="private_address_lookalike">Dit adres lijkt op een bekende naam, maar is anders gespeld.</string>
+    <string name="private_address_number">Dit adres is een nummer, geen naam. Zorg dat je weet waar het heen gaat.</string>
+    <string name="private_call_length">Tekens: %1$d</string>
+    <string name="private_cannot_answer">Dit apparaat kan niet controleren of jij het bent en kan dus niet antwoorden.</string>
     <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Eerdere kopieën en exports kunnen deze waarde nog bevatten.</string>

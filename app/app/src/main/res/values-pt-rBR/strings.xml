@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Esta parte foi apagada.</string>
     <string name="bot_run_gone_expired">Esta parte não é mais mantida.</string>
     <string name="bot_run_gone_invalid">Não é possível ler esta parte.</string>
+    <string name="bot_run_incomplete">As mensagens anteriores ainda não estão aqui</string>
     <string name="bot_run_model_failed">O modelo não mudou</string>
     <string name="bot_run_models_empty">Nenhum modelo pode ser escolhido agora</string>
     <string name="bot_run_models_title">Modelo</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Desativar a criptografia pós-quântica</string>
     <string name="private_add_key">Adicionar uma chave de aprovação</string>
     <string name="private_add_key_confirm">Adicionar uma chave neste dispositivo para confirmar aprovações ao verificar sua identidade?</string>
+    <string name="private_address_http">Este endereço não é criptografado. O que você digitar pode ser lido no caminho.</string>
+    <string name="private_address_letters">Este endereço tem letras que podem parecer outras. Confira letra por letra.</string>
+    <string name="private_address_lookalike">Este endereço parece um nome conhecido, mas é escrito de outra forma.</string>
+    <string name="private_address_number">Este endereço é um número, não um nome. Confirme se você sabe para onde ele leva.</string>
+    <string name="private_call_length">Caracteres: %1$d</string>
+    <string name="private_cannot_answer">Este dispositivo não consegue verificar que é você, então não pode responder.</string>
     <string name="private_commits">Os commits não são alterados. Se este texto estiver em um deles, troque a senha ou a chave.</string>
     <string name="private_context">Contexto</string>
     <string name="private_copies">Cópias e exportações anteriores ainda podem conter este valor.</string>

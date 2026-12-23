@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">यह भाग मिटा दिया गया है।</string>
     <string name="bot_run_gone_expired">यह भाग अब नहीं रखा जाता।</string>
     <string name="bot_run_gone_invalid">यह भाग पढ़ा नहीं जा सकता।</string>
+    <string name="bot_run_incomplete">पहले के संदेश अभी यहाँ नहीं आए हैं</string>
     <string name="bot_run_model_failed">मॉडल नहीं बदला</string>
     <string name="bot_run_models_empty">अभी कोई मॉडल नहीं चुना जा सकता</string>
     <string name="bot_run_models_title">मॉडल</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">पोस्ट-क्वांटम एन्क्रिप्शन बंद करें</string>
     <string name="private_add_key">स्वीकृति कुंजी जोड़ें</string>
     <string name="private_add_key_confirm">अपनी पहचान की पुष्टि करके अनुरोध स्वीकार करने के लिए इस डिवाइस पर कुंजी जोड़ें?</string>
+    <string name="private_address_http">यह पता एन्क्रिप्टेड नहीं है। आप जो लिखेंगे, उसे रास्ते में कोई पढ़ सकता है।</string>
+    <string name="private_address_letters">इस पते में ऐसे अक्षर हैं जो दूसरों जैसे दिख सकते हैं। इसे एक-एक अक्षर करके जाँचें।</string>
+    <string name="private_address_lookalike">यह पता किसी जाने-माने नाम जैसा दिखता है, लेकिन इसकी वर्तनी अलग है।</string>
+    <string name="private_address_number">यह पता एक संख्या है, नाम नहीं। पक्का करें कि आप जानते हैं यह कहाँ जाता है।</string>
+    <string name="private_call_length">वर्ण: %1$d</string>
+    <string name="private_cannot_answer">यह डिवाइस जाँच नहीं सकता कि यह आप ही हैं, इसलिए जवाब नहीं दे सकता।</string>
     <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>
     <string name="private_context">संदर्भ</string>
     <string name="private_copies">पुरानी कॉपियों और एक्सपोर्ट में यह मान अब भी हो सकता है।</string>

@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Эта часть удалена.</string>
     <string name="bot_run_gone_expired">Эта часть больше не хранится.</string>
     <string name="bot_run_gone_invalid">Эту часть не удаётся прочитать.</string>
+    <string name="bot_run_incomplete">Более ранних сообщений здесь пока нет</string>
     <string name="bot_run_model_failed">Модель не изменилась</string>
     <string name="bot_run_models_empty">Сейчас нельзя выбрать ни одну модель</string>
     <string name="bot_run_models_title">Модель</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Отключить постквантовое шифрование</string>
     <string name="private_add_key">Добавить ключ подтверждения</string>
     <string name="private_add_key_confirm">Добавить на это устройство ключ для подтверждения запросов после проверки вашей личности?</string>
+    <string name="private_address_http">Этот адрес не зашифрован. То, что вы введёте, могут прочитать по пути.</string>
+    <string name="private_address_letters">В этом адресе есть буквы, похожие на другие. Проверьте его буква за буквой.</string>
+    <string name="private_address_lookalike">Этот адрес похож на известное имя, но пишется иначе.</string>
+    <string name="private_address_number">Этот адрес — число, а не имя. Убедитесь, что знаете, куда он ведёт.</string>
+    <string name="private_call_length">Символов: %1$d</string>
+    <string name="private_cannot_answer">Это устройство не может убедиться, что это вы, поэтому не может ответить.</string>
     <string name="private_commits">Коммиты не изменяются. Если этот текст есть в одном из них, смените пароль или ключ.</string>
     <string name="private_context">Контекст</string>
     <string name="private_copies">Значение может остаться в старых копиях и экспортированных данных.</string>

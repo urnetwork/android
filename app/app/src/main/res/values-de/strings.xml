@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Dieser Teil wurde gelöscht.</string>
     <string name="bot_run_gone_expired">Dieser Teil wird nicht mehr aufbewahrt.</string>
     <string name="bot_run_gone_invalid">Dieser Teil kann nicht gelesen werden.</string>
+    <string name="bot_run_incomplete">Frühere Nachrichten sind noch nicht hier</string>
     <string name="bot_run_model_failed">Das Modell wurde nicht geändert</string>
     <string name="bot_run_models_empty">Gerade kann kein Modell gewählt werden</string>
     <string name="bot_run_models_title">Modell</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Post-Quanten-Verschlüsselung ausschalten</string>
     <string name="private_add_key">Schlüssel für Freigaben hinzufügen</string>
     <string name="private_add_key_confirm">Einen Schlüssel auf diesem Gerät hinzufügen, um Freigaben nach Prüfung deiner Identität zu bestätigen?</string>
+    <string name="private_address_http">Diese Adresse ist nicht verschlüsselt. Was du eingibst, könnte unterwegs mitgelesen werden.</string>
+    <string name="private_address_letters">Diese Adresse enthält Buchstaben, die wie andere aussehen können. Prüfe sie Buchstabe für Buchstabe.</string>
+    <string name="private_address_lookalike">Diese Adresse sieht aus wie ein bekannter Name, wird aber anders geschrieben.</string>
+    <string name="private_address_number">Diese Adresse ist eine Zahl, kein Name. Vergewissere dich, dass du weißt, wohin sie führt.</string>
+    <string name="private_call_length">Zeichen: %1$d</string>
+    <string name="private_cannot_answer">Dieses Gerät kann nicht prüfen, dass du es bist, und kann deshalb nicht antworten.</string>
     <string name="private_commits">Commits werden nicht geändert. Steht dieser Text in einem, ändere das Passwort oder den Schlüssel.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Frühere Kopien und Exporte können diesen Wert noch enthalten.</string>

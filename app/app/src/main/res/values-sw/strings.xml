@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">Sehemu hii imefutwa.</string>
     <string name="bot_run_gone_expired">Sehemu hii haihifadhiwi tena.</string>
     <string name="bot_run_gone_invalid">Sehemu hii haiwezi kusomwa.</string>
+    <string name="bot_run_incomplete">Ujumbe wa awali bado haujafika hapa</string>
     <string name="bot_run_model_failed">Modeli haikubadilika</string>
     <string name="bot_run_models_empty">Hakuna modeli inayoweza kuchaguliwa sasa</string>
     <string name="bot_run_models_title">Modeli</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">Zima usimbaji fiche wa baada ya kwantamu</string>
     <string name="private_add_key">Ongeza ufunguo wa kuidhinisha</string>
     <string name="private_add_key_confirm">Je, ungependa kuongeza ufunguo kwenye kifaa hiki ili kuthibitisha idhini kwa kuhakiki utambulisho wako?</string>
+    <string name="private_address_http">Anwani hii haijasimbwa. Unachoandika kinaweza kusomwa njiani.</string>
+    <string name="private_address_letters">Anwani hii ina herufi zinazoweza kufanana na nyingine. Ikague herufi kwa herufi.</string>
+    <string name="private_address_lookalike">Anwani hii inafanana na jina linalojulikana, lakini imeandikwa tofauti.</string>
+    <string name="private_address_number">Anwani hii ni nambari, si jina. Hakikisha unajua inaelekea wapi.</string>
+    <string name="private_call_length">Herufi: %1$d</string>
+    <string name="private_cannot_answer">Kifaa hiki hakiwezi kuthibitisha kuwa ni wewe, kwa hiyo hakiwezi kujibu.</string>
     <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>
     <string name="private_context">Muktadha</string>
     <string name="private_copies">Nakala na data zilizohamishwa awali zinaweza bado kuwa na thamani hii.</string>

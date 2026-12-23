@@ -601,6 +601,7 @@
     <string name="bot_run_gone_erased">این بخش پاک شده است.</string>
     <string name="bot_run_gone_expired">این بخش دیگر نگه‌داری نمی‌شود.</string>
     <string name="bot_run_gone_invalid">این بخش خوانده نمی‌شود.</string>
+    <string name="bot_run_incomplete">پیام‌های قبلی هنوز اینجا نیستند</string>
     <string name="bot_run_model_failed">مدل تغییر نکرد</string>
     <string name="bot_run_models_empty">اکنون هیچ مدلی قابل انتخاب نیست</string>
     <string name="bot_run_models_title">مدل</string>
@@ -2914,6 +2915,12 @@
     <string name="post_quantum_no_exits_turn_off">خاموش کردن رمزنگاری پساکوانتومی</string>
     <string name="private_add_key">افزودن کلید تأیید</string>
     <string name="private_add_key_confirm">برای تأیید درخواست‌ها با احراز هویت شما، کلیدی به این دستگاه اضافه شود؟</string>
+    <string name="private_address_http">این نشانی رمزگذاری نشده است. ممکن است آنچه می‌نویسید در راه خوانده شود.</string>
+    <string name="private_address_letters">این نشانی حرف‌هایی دارد که می‌توانند شبیه حرف‌های دیگر باشند. آن را حرف‌به‌حرف بررسی کنید.</string>
+    <string name="private_address_lookalike">این نشانی شبیه نامی شناخته‌شده است، اما املای آن فرق دارد.</string>
+    <string name="private_address_number">این نشانی یک عدد است، نه نام. مطمئن شوید که می‌دانید به کجا می‌رود.</string>
+    <string name="private_call_length">تعداد نویسه‌ها: %1$d</string>
+    <string name="private_cannot_answer">این دستگاه نمی‌تواند بررسی کند که خود شما هستید، پس نمی‌تواند پاسخ دهد.</string>
     <string name="private_commits">کامیت‌ها تغییر نمی‌کنند. اگر این متن در یکی از آن‌هاست، گذرواژه یا کلید را عوض کنید.</string>
     <string name="private_context">زمینه</string>
     <string name="private_copies">نسخه‌ها و خروجی‌های قبلی ممکن است هنوز این مقدار را داشته باشند.</string>
