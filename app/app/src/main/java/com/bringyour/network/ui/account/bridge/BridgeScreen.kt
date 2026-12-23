@@ -436,11 +436,13 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
     val port = ui?.local?.takeIf { entry != null && it.deviceId == entry.deviceId }
         ?.ports?.firstOrNull { it.port == entry?.port && it.protoId == entry.protoId && !it.hidden }
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
+    // the rule this person may add, or that is being added
+    val addable = ui?.rule?.takeIf { it.canAdd || it.stepId == Sdk.SidecarBridgeStepWorking }
     KitScreen(
         title = entry?.shownName() ?: stringResource(R.string.bridge_endpoints),
         onBack = onBack,
-        foot = if (entry == null || !entry.canCopy && !entry.canOpen) null else {
-            { BridgeEntryFoot(entry, using, actions) }
+        foot = if (entry == null || !entry.canCopy && !entry.canOpen && addable == null) null else {
+            { BridgeEntryFoot(entry, addable, using, actions) }
         },
     ) {
         KitColumn {
@@ -485,9 +487,19 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
     }
 }
 
+/** Copy and Open, or for a blocked one that this person may open up, Copy and the [rule] that does it. */
 @Composable
-private fun BridgeEntryFoot(entry: BridgeEntryUi, using: Boolean, actions: BridgeActions) {
+private fun BridgeEntryFoot(entry: BridgeEntryUi, rule: BridgeRuleUi?, using: Boolean, actions: BridgeActions) {
     val copy = KitAction(stringResource(R.string.copy), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseCopy) })
+    if (rule != null) {
+        val add = KitAction(stringResource(R.string.bridge_rule_add), onClick = { actions.addRule(rule.id) })
+        val adding = rule.stepId == Sdk.SidecarBridgeStepWorking
+        if (!entry.canCopy) return KitButton(add, KitWeight.Primary, fill = true, busy = adding)
+        return KitButtonPair(
+            secondary = { KitButton(copy, KitWeight.Secondary, fill = true) },
+            primary = { KitButton(add, KitWeight.Primary, fill = true, busy = adding) },
+        )
+    }
     if (!entry.canOpen) return KitButton(copy, KitWeight.Primary, fill = true)
     val open = KitAction(stringResource(R.string.widget_open), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseOpen) })
     if (!entry.canCopy) return KitButton(open, KitWeight.Primary, fill = true)
@@ -497,7 +509,7 @@ private fun BridgeEntryFoot(entry: BridgeEntryUi, using: Boolean, actions: Bridg
     )
 }
 
-// The one rule that would open a blocked endpoint, whom else it lets in, and adding it for one who may.
+// The one rule that would open a blocked endpoint, and whom else it lets in. Adding it is at the foot.
 private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, heading: String, words: KitReadWords, actions: BridgeActions) {
     title(heading, key = "rule-title")
     read(rule.read.shown, words, onRetry = actions::retryRule, key = "rule", skeletonRows = 1, inCard = true) {
@@ -529,17 +541,6 @@ private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, headin
         else -> null
     }
     if (said != null) block("rule-said") { KitNote(stringResource(said)) }
-    val adding = rule.stepId == Sdk.SidecarBridgeStepWorking
-    if (rule.canAdd || adding) {
-        block("rule-add") {
-            KitButton(
-                KitAction(stringResource(R.string.bridge_rule_add), onClick = { actions.addRule(rule.id) }),
-                KitWeight.Primary,
-                fill = true,
-                busy = adding,
-            )
-        }
-    }
 }
 
 @Composable

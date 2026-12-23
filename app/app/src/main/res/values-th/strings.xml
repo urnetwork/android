@@ -4152,7 +4152,7 @@
     <string name="team_wait_confirm_own">แต่ละคนต้องยืนยันอุปกรณ์ใหม่บนอุปกรณ์ของตนก่อน จึงจะอ่านโปรเจกต์ส่วนตัวได้</string>
     <string name="team_wait_empty">ไม่พบคำขอเข้าร่วมของอุปกรณ์ที่ยืนยันได้สำหรับการลงชื่อเข้าใช้นี้</string>
     <string name="team_wait_gone">อุปกรณ์นี้ไม่ได้รออยู่แล้ว</string>
-    <string name="team_wait_leave">ไม่รู้จักอุปกรณ์ใช่ไหม ปล่อยไว้ที่นี่ได้ จะเข้าถึงไม่ได้จนกว่าจะมีคนอนุมัติ</string>
+    <string name="team_wait_leave">ยังปฏิเสธอุปกรณ์ไม่ได้ หากไม่รู้จักเครื่องนี้ ให้ปล่อยไว้ จะเข้าถึงไม่ได้จนกว่าจะมีคนอนุมัติ</string>
     <string name="team_wait_no_number">ยังไม่มีหมายเลขความปลอดภัย จึงไม่มีอะไรให้เปรียบเทียบ</string>
     <string name="team_wait_number">หมายเลขความปลอดภัย</string>
     <string name="team_wait_other">เจ้าของ ผู้ดูแล หรือผู้ดูแลไอทีต้องอนุมัติอุปกรณ์นี้</string>

@@ -4152,7 +4152,7 @@
     <string name="team_wait_confirm_own">Każda osoba potwierdza nowe urządzenie na jednym ze swoich, zanim odczyta ono jej osobiste projekty.</string>
     <string name="team_wait_empty">Dla tego logowania nie zweryfikowano żadnych zgłoszeń urządzeń.</string>
     <string name="team_wait_gone">To urządzenie już nie czeka.</string>
-    <string name="team_wait_leave">Nie znasz urządzenia? Zostaw je tutaj. Nie ma dostępu, dopóki ktoś go nie zatwierdzi.</string>
+    <string name="team_wait_leave">Nie można jeszcze odrzucić urządzenia. Jeśli go nie znasz, zostaw je. Nie ma dostępu, dopóki ktoś go nie zatwierdzi.</string>
     <string name="team_wait_no_number">Nie ma jeszcze numeru bezpieczeństwa, więc nie ma czego porównać.</string>
     <string name="team_wait_number">Numer bezpieczeństwa</string>
     <string name="team_wait_other">To urządzenie musi zatwierdzić właściciel, administrator lub administrator IT.</string>

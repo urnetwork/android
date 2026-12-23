@@ -203,7 +203,7 @@ private fun KitColumnScope.member(
             KitRow(
                 title = stringResource(teamRowTitle(row.id)),
                 supporting = teamReason(row.reasonId),
-                end = KitEnd.Go(row.count?.let { if (row.countOver) "$it+" else "$it" }),
+                end = if (row.enabled) KitEnd.Go(row.count?.let { if (row.countOver) "$it+" else "$it" }) else KitEnd.None,
                 selected = selected != null && selected == teamRowPlace(row.id),
                 enabled = row.enabled,
                 onClick = { actions.open(row.id) },

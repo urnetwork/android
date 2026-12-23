@@ -4152,7 +4152,7 @@
     <string name="team_wait_confirm_own">每个人都要在自己的一台设备上确认新设备，之后它才能读取其个人项目。</string>
     <string name="team_wait_empty">未能验证任何属于此次登录的设备加入请求。</string>
     <string name="team_wait_gone">此设备已不在等待中。</string>
-    <string name="team_wait_leave">不认识某台设备？留在这里即可。获得批准前，它没有访问权限。</string>
+    <string name="team_wait_leave">目前还不能拒绝设备。如果不认识这台设备，留着即可。获得批准前，它没有访问权限。</string>
     <string name="team_wait_no_number">还没有安全码，因此无法比较。</string>
     <string name="team_wait_number">安全号码</string>
     <string name="team_wait_other">此设备需要由所有者、管理员或 IT 管理员批准。</string>

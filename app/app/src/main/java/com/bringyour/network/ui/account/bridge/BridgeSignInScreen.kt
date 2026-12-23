@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.account.bridge
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -30,6 +33,7 @@ import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.SidecarPage
@@ -298,20 +302,22 @@ private fun BridgeRoute(route: BridgeRouteUi, canEdit: Boolean, actions: BridgeS
 private fun BridgeAdd(@StringRes label: Int, errorId: String, held: Int, keyboard: KeyboardType, onAdd: (String) -> Unit) {
     var typed by remember { mutableStateOf(TextFieldValue()) }
     LaunchedEffect(held) { typed = TextFieldValue() }
-    URTextInput(
-        value = typed,
-        onValueChange = { typed = it },
-        label = stringResource(label),
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard, autoCorrectEnabled = false),
-        isValid = errorId.isEmpty(),
-        supportingText = when (errorId) {
-            Sdk.SidecarBridgeFieldHeld -> stringResource(R.string.bridge_field_held)
-            Sdk.SidecarBridgeFieldFull -> stringResource(R.string.bridge_field_full)
-            Sdk.SidecarBridgeFieldInvalid -> stringResource(R.string.bridge_field_invalid)
-            else -> null
-        },
-    )
-    KitButton(KitAction(stringResource(R.string.add), enabled = typed.text.isNotBlank(), onClick = { onAdd(typed.text) }), KitWeight.Secondary)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        URTextInput(
+            value = typed,
+            onValueChange = { typed = it },
+            label = stringResource(label),
+            keyboardOptions = KeyboardOptions(keyboardType = keyboard, autoCorrectEnabled = false),
+            isValid = errorId.isEmpty(),
+            supportingText = when (errorId) {
+                Sdk.SidecarBridgeFieldHeld -> stringResource(R.string.bridge_field_held)
+                Sdk.SidecarBridgeFieldFull -> stringResource(R.string.bridge_field_full)
+                Sdk.SidecarBridgeFieldInvalid -> stringResource(R.string.bridge_field_invalid)
+                else -> null
+            },
+        )
+        KitButton(KitAction(stringResource(R.string.add), enabled = typed.text.isNotBlank(), onClick = { onAdd(typed.text) }), KitWeight.Secondary)
+    }
 }
 
 /** The save, asked first, and what it waits for when it isn't done at once. */

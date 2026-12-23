@@ -4152,7 +4152,7 @@
     <string name="team_wait_confirm_own">새 기기가 개인 프로젝트를 읽으려면 본인이 자신의 다른 기기에서 확인해야 합니다.</string>
     <string name="team_wait_empty">이 로그인에서 확인된 기기 가입 요청이 없습니다.</string>
     <string name="team_wait_gone">이 기기는 더 이상 대기 중이 아닙니다.</string>
-    <string name="team_wait_leave">모르는 기기는 그대로 두세요. 누군가 승인할 때까지 액세스할 수 없습니다.</string>
+    <string name="team_wait_leave">아직 기기를 거부할 수 없습니다. 모르는 기기라면 그대로 두세요. 누군가 승인할 때까지 액세스할 수 없습니다.</string>
     <string name="team_wait_no_number">아직 안전 번호가 없어 비교할 수 없습니다.</string>
     <string name="team_wait_number">안전 번호</string>
     <string name="team_wait_other">소유자, 관리자 또는 IT 관리자가 이 기기를 승인해야 합니다.</string>

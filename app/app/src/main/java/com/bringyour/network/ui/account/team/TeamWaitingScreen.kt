@@ -117,7 +117,6 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
         unavailable = teamSignInWords(read),
     )
     val approved = teamApprovedWords(ui?.approvedId.orEmpty())
-    val leave = stringResource(R.string.team_wait_leave)
     KitScreen(title = stringResource(R.string.waiting_for_approval), onBack = onBack) {
         KitWindowList(
             window = ui?.devices ?: noDevices,
@@ -127,7 +126,7 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
             onFollowing = actions::atNewest,
             head = {
                 approved.forEach { note(it, key = it) }
-                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) { note(leave, key = "leave") }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {}
             },
         ) { device ->
             KitRow(
@@ -164,8 +163,9 @@ private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
 
 /**
  * One device's request (TM3): whose it is, its safety number, who to compare
- * it with, that it was compared, and Approve. One that isn't the person's to
- * approve says who can, and one that no longer waits says so.
+ * it with, that it was compared, and Approve. There is no Refuse until the
+ * sdk has one, and one line says so. One that isn't the person's to approve
+ * says who can, and one that no longer waits says so.
  */
 @Composable
 internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamWaitingActions, onBack: () -> Unit) {
@@ -196,10 +196,13 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
             if (offered) {
                 TeamWaitingNote(stringResource(if (device.mine) R.string.team_wait_compare_own else R.string.team_wait_compare_person))
                 KitRow(
-                    title = stringResource(R.string.team_wait_compare),
+                    title = stringResource(R.string.team_wait_number),
+                    // what the person says by it, which a title would cut
+                    supporting = stringResource(R.string.team_wait_compare),
                     end = KitEnd.Switch(request.compared) { actions.compare(request.id, it) },
                     enabled = !request.sending,
                 )
+                if (!request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
             }
             request.error?.let { TeamWaitingNote(teamRefusalText(it)) }
         }
