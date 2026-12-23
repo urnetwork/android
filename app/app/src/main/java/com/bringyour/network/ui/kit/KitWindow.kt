@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.kit
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,7 +99,14 @@ internal fun <R : KitRowValue> KitWindowList(
     AskNearEnds(window, state, onBefore, onAfter)
     val tellFollowing by rememberUpdatedState(onFollowing)
     LaunchedEffect(state.following) { tellFollowing(state.following) }
-    LazyColumn(modifier.tabletReadableColumn().fillMaxSize(), state.list, contentPadding = kitColumnPadding) {
+    // a thread shorter than the page stands at its end, by the field that answers it
+    val atEnd = window.newest == KitNewest.Last && window.rows.isNotEmpty()
+    LazyColumn(
+        modifier.tabletReadableColumn().fillMaxSize(),
+        state.list,
+        contentPadding = kitColumnPadding,
+        verticalArrangement = if (atEnd) Arrangement.Bottom else Arrangement.Top,
+    ) {
         val column = KitColumnScope(this)
         column.head()
         val gap = column.gapBefore(KitBlock.Card)
