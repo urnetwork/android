@@ -108,12 +108,12 @@ internal data class CategoryRow(
     val unread: MailCount? = null,
 ) : KitRowValue
 
-/** A live one-time code. It is gone from the snapshot at its end, and never printed. */
+/** A live one-time code that arrived by mail. It is gone from the snapshot at its end, and never printed. */
 @Immutable
-internal class LiveCode(val category: String, val site: String, val code: String, val text: String) {
+internal class LiveCode(val category: String, val code: String, val text: String) {
     override fun toString() = "LiveCode"
     override fun equals(other: Any?) =
-        other is LiveCode && category == other.category && site == other.site && code == other.code && text == other.text
+        other is LiveCode && category == other.category && code == other.code && text == other.text
 
     override fun hashCode() = code.hashCode()
 }
@@ -238,4 +238,4 @@ private fun categoryRow(row: SidecarBurnerCategoryRow) = CategoryRow(
     unread = row.unread?.toUi(),
 )
 
-private fun liveCode(code: SidecarBurnerCode) = LiveCode(code.categoryKey, code.site, code.code, code.codeText)
+private fun liveCode(code: SidecarBurnerCode) = LiveCode(code.categoryKey, code.code, code.codeText)

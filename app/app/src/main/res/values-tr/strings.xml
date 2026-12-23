@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">Geri kondu</string>
     <string name="burner_done_spam">Spam olarak işaretlendi</string>
     <string name="burner_done_trash">Çöp kutusuna taşındı</string>
+    <string name="burner_edit_inbox">Gelen kutusunu düzenle</string>
     <string name="burner_edit_message">İletiyi düzenle</string>
     <string name="burner_files_stay">Onunla gelen dosyalar henüz birlikte gitmiyor.</string>
     <string name="burner_fill_passwords">Parolaları doldurmak için Burner’ı kullan</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">Çöp kutusunda</string>
     <string name="burner_inbox_admin">Yönetici. %1$s ve %2$s adreslerine gelen e-postalar buraya düşer.</string>
     <string name="burner_inbox_agent">Ajanlarınızdan biri</string>
+    <string name="burner_inbox_delete">Adresi sil</string>
+    <string name="burner_inbox_delete_line">%1$s adresine gelen yeni postalar reddedilir. Elinizdeki postalar kalır.</string>
+    <string name="burner_inbox_delete_only">Bu sizin tek adresiniz.</string>
     <string name="burner_inbox_in_all">Tüm gelen kutularında göster</string>
     <string name="burner_inbox_main">Ana</string>
     <string name="burner_inbox_name">Burner’daki adı</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">Bu ağ için e-posta henüz açık değil</string>
     <string name="burner_mail_tools">E-posta araçları</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
-    <string name="burner_mail_tools_events">E-postalardaki etkinlikleri takvime otomatik olarak ekle veya önce sor</string>
+    <string name="burner_mail_tools_events">Postalardan etkinlik ekle</string>
     <string name="burner_mail_tools_unsubscribe">Tek dokunuşla abonelikten çıkma</string>
     <string name="burner_mark_spam">Spam olarak işaretle</string>
     <string name="burner_mark_unread">Okunmadı olarak işaretle</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner, akıbetini bilemiyor.</string>
     <string name="burner_outcomes_failed">Akıbeti şu anda okunamıyor.</string>
     <string name="burner_password_capitals">Büyük harfler</string>
+    <string name="burner_password_length">Uzunluk</string>
     <string name="burner_password_numbers">Rakamlar</string>
+    <string name="burner_password_rules">Kuralları değiştir</string>
     <string name="burner_password_symbols">Simgeler</string>
     <string name="burner_paused">Duraklatıldı</string>
     <string name="burner_provider_confirm">Doğrulamaya devam et</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS sunucusuna ulaşılamadı</string>
     <string name="burner_records_history_weakened">Daha zayıf bir DMARC politikası algılandı</string>
     <string name="burner_records_hold">İlke %1$s düzeyinde tutuldu</string>
+    <string name="burner_records_key_step">Anahtar %1$s/%2$s</string>
     <string name="burner_records_manage">Benim için yönet</string>
     <string name="burner_records_manage_note">DMARC kaydını URnetwork’e yönlendirin. Raporlar imzalı postayı doğruladıkça ilkeyi sıkılaştırırız. Asla gevşetmeyiz. İstediğiniz zaman durdurabilirsiniz.</string>
     <string name="burner_records_managed">URnetwork yönetiyor · %1$s</string>
     <string name="burner_records_missing">Eksik</string>
     <string name="burner_records_note">İşlem gerekmiyor</string>
     <string name="burner_records_on">Posta açık</string>
-    <string name="burner_records_only">Yalnızca aşağıdaki kayıtlar değişir. Eski ve yeni değerleri görmek için dokunun.</string>
+    <string name="burner_records_only">Yalnızca bu kayıtlar değişecek.</string>
     <string name="burner_records_ours">Sorunu düzeltiyoruz. Bir şey yapmanız gerekmiyor.</string>
     <string name="burner_records_policy">DMARC · sahte adreslere karşı korur</string>
     <string name="burner_records_policy_allow">Bu ana makine için zayıf moda izin ver</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">Onaylanınca gönder</string>
     <string name="burner_send_when_approved_address">Bir adres de siz onaylar onaylamaz oluşturulur.</string>
     <string name="burner_sent_from">%1$s adresinden</string>
+    <string name="burner_settings">Burner ayarları</string>
     <string name="burner_spam_filter">Filtreniz, %1$s emin</string>
     <string name="burner_spam_filter_plain">Filtreniz</string>
     <string name="burner_spam_sender">Gönderen denetimi başarısız</string>

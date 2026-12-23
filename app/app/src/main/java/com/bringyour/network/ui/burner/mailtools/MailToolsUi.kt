@@ -29,6 +29,8 @@ internal data class MailToolsUi(
     val cleanupCount: Int = 0,
     val calendarRead: PageRead,
     val calendars: List<LinkedCalendar> = emptyList(),
+    // an Sdk.SidecarAutoApproval*, "" while it is not known
+    val eventsModeId: String = "",
 )
 
 @Immutable
@@ -75,5 +77,6 @@ internal fun mailToolsController(controller: SidecarMailToolsViewController) =
             calendars = sdkValues(snapshot.calendars.len(), snapshot.calendars::get) {
                 LinkedCalendar(it.repoId, it.label, it.calendar, it.host, it.writable, it.isDefault)
             },
+            eventsModeId = snapshot.eventsModeId,
         )
     }

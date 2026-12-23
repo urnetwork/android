@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">Devuelto</string>
     <string name="burner_done_spam">Marcado como spam</string>
     <string name="burner_done_trash">Movido a la papelera</string>
+    <string name="burner_edit_inbox">Editar bandeja de entrada</string>
     <string name="burner_edit_message">Editar mensaje</string>
     <string name="burner_files_stay">Los archivos que venían con él todavía no se reenvían.</string>
     <string name="burner_fill_passwords">Usar Burner para rellenar contraseñas</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">En la papelera</string>
     <string name="burner_inbox_admin">Administración. Aquí llega el correo para %1$s y %2$s.</string>
     <string name="burner_inbox_agent">Uno de tus agentes</string>
+    <string name="burner_inbox_delete">Eliminar dirección</string>
+    <string name="burner_inbox_delete_line">El correo nuevo a %1$s se rechazará. El que ya tienes se conserva.</string>
+    <string name="burner_inbox_delete_only">Es tu única dirección.</string>
     <string name="burner_inbox_in_all">Mostrar en Todas las bandejas</string>
     <string name="burner_inbox_main">Principal</string>
     <string name="burner_inbox_name">Nombre en Burner</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">El correo aún no está activado en esta red</string>
     <string name="burner_mail_tools">Herramientas de correo</string>
     <string name="burner_mail_tools_checking_access">Comprobando el acceso a las herramientas de correo</string>
-    <string name="burner_mail_tools_events">Añadir eventos del correo al calendario automáticamente o preguntar antes</string>
+    <string name="burner_mail_tools_events">Añadir eventos del correo</string>
     <string name="burner_mail_tools_unsubscribe">Cancelar la suscripción con un toque</string>
     <string name="burner_mark_spam">Marcar como spam</string>
     <string name="burner_mark_unread">Marcar como no leído</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner no puede saber qué fue de él.</string>
     <string name="burner_outcomes_failed">Ahora mismo no se puede saber qué fue de él.</string>
     <string name="burner_password_capitals">Mayúsculas</string>
+    <string name="burner_password_length">Longitud</string>
     <string name="burner_password_numbers">Números</string>
+    <string name="burner_password_rules">Cambiar las reglas</string>
     <string name="burner_password_symbols">Símbolos</string>
     <string name="burner_paused">En pausa</string>
     <string name="burner_provider_confirm">Continuar con la verificación</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">No se pudo acceder al DNS</string>
     <string name="burner_records_history_weakened">Se detectó una política DMARC más débil</string>
     <string name="burner_records_hold">Se mantiene la política en %1$s</string>
+    <string name="burner_records_key_step">Clave %1$s de %2$s</string>
     <string name="burner_records_manage">Gestionar por mí</string>
     <string name="burner_records_manage_note">Apunta DMARC a URnetwork. Reforzaremos la política cuando los informes confirmen correo firmado. Nunca la reduciremos. Puedes parar cuando quieras.</string>
     <string name="burner_records_managed">Gestionado por URnetwork · %1$s</string>
     <string name="burner_records_missing">Falta</string>
     <string name="burner_records_note">No se requiere ninguna acción</string>
     <string name="burner_records_on">Correo activado</string>
-    <string name="burner_records_only">Solo cambiarán estos registros. Toca cada uno para ver los valores anterior y nuevo.</string>
+    <string name="burner_records_only">Solo cambiarán estos registros.</string>
     <string name="burner_records_ours">Lo estamos solucionando. No tienes que hacer nada.</string>
     <string name="burner_records_policy">DMARC · protege contra direcciones falsificadas</string>
     <string name="burner_records_policy_allow">Permitir el modo débil para este host</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">Enviar al aprobarse</string>
     <string name="burner_send_when_approved_address">También crea una dirección en cuanto la apruebas.</string>
     <string name="burner_sent_from">desde %1$s</string>
+    <string name="burner_settings">Ajustes de Burner</string>
     <string name="burner_spam_filter">Tu filtro, %1$s de seguridad</string>
     <string name="burner_spam_filter_plain">Tu filtro</string>
     <string name="burner_spam_sender">Falló la comprobación del remitente</string>

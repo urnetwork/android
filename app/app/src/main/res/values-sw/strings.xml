@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">Imerudishwa</string>
     <string name="burner_done_spam">Imewekwa alama ya barua taka</string>
     <string name="burner_done_trash">Imehamishiwa tupio</string>
+    <string name="burner_edit_inbox">Hariri kikasha</string>
     <string name="burner_edit_message">Hariri ujumbe</string>
     <string name="burner_files_stay">Faili zilizokuja nao bado hazitumwi pamoja.</string>
     <string name="burner_fill_passwords">Tumia Burner kujaza manenosiri</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">Kwenye tupio</string>
     <string name="burner_inbox_admin">Msimamizi. Barua za %1$s na %2$s hufika hapa.</string>
     <string name="burner_inbox_agent">Mmoja wa mawakala wako</string>
+    <string name="burner_inbox_delete">Futa anwani</string>
+    <string name="burner_inbox_delete_line">Barua mpya kwa %1$s zitakataliwa. Barua ulizo nazo zitabaki.</string>
+    <string name="burner_inbox_delete_only">Hii ndiyo anwani yako pekee.</string>
     <string name="burner_inbox_in_all">Onyesha kwenye Vikasha vyote</string>
     <string name="burner_inbox_main">Kuu</string>
     <string name="burner_inbox_name">Jina ndani ya Burner</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">Barua pepe bado haijawashwa kwa mtandao huu</string>
     <string name="burner_mail_tools">Zana za barua pepe</string>
     <string name="burner_mail_tools_checking_access">Inakagua ufikiaji wa zana za barua pepe</string>
-    <string name="burner_mail_tools_events">Ongeza matukio kutoka kwenye barua pepe kwenye kalenda kiotomatiki au uliza kwanza</string>
+    <string name="burner_mail_tools_events">Ongeza matukio kutoka kwa barua</string>
     <string name="burner_mail_tools_unsubscribe">Jiondoe kwenye orodha ya barua kwa mguso mmoja</string>
     <string name="burner_mark_spam">Weka alama ya barua taka</string>
     <string name="burner_mark_unread">Weka alama haijasomwa</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner haiwezi kujua kilichoupata.</string>
     <string name="burner_outcomes_failed">Kwa sasa haiwezekani kujua kilichoupata.</string>
     <string name="burner_password_capitals">Herufi kubwa</string>
+    <string name="burner_password_length">Urefu</string>
     <string name="burner_password_numbers">Nambari</string>
+    <string name="burner_password_rules">Badilisha kanuni</string>
     <string name="burner_password_symbols">Alama</string>
     <string name="burner_paused">Imesitishwa</string>
     <string name="burner_provider_confirm">Endelea kuthibitisha</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS haikufikiwa</string>
     <string name="burner_records_history_weakened">Sera dhaifu zaidi ya DMARC imegunduliwa</string>
     <string name="burner_records_hold">Sera imebaki katika %1$s</string>
+    <string name="burner_records_key_step">Ufunguo %1$s kati ya %2$s</string>
     <string name="burner_records_manage">Nisimamie</string>
     <string name="burner_records_manage_note">Elekeza DMARC kwa URnetwork. Tutaimarisha sera ripoti zikithibitisha barua zilizosainiwa. Hatutailegeza kamwe. Acha wakati wowote.</string>
     <string name="burner_records_managed">Inasimamiwa na URnetwork · %1$s</string>
     <string name="burner_records_missing">Haipo</string>
     <string name="burner_records_note">Hakuna hatua inayohitajika</string>
     <string name="burner_records_on">Barua zimewashwa</string>
-    <string name="burner_records_only">Rekodi hizi pekee zitabadilika. Gusa kila moja uone thamani ya zamani na mpya.</string>
+    <string name="burner_records_only">Rekodi hizi pekee zitabadilika.</string>
     <string name="burner_records_ours">Tunarekebisha hili. Huhitaji kufanya lolote.</string>
     <string name="burner_records_policy">DMARC · hulinda dhidi ya anwani bandia</string>
     <string name="burner_records_policy_allow">Ruhusu hali dhaifu kwa seva pangishi hii</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">Tuma ikiidhinishwa</string>
     <string name="burner_send_when_approved_address">Hii pia huunda anwani mara tu unapoiidhinisha.</string>
     <string name="burner_sent_from">kutoka %1$s</string>
+    <string name="burner_settings">Mipangilio ya Burner</string>
     <string name="burner_spam_filter">Kichujio chako, uhakika %1$s</string>
     <string name="burner_spam_filter_plain">Kichujio chako</string>
     <string name="burner_spam_sender">Ukaguzi wa mtumaji umeshindwa</string>

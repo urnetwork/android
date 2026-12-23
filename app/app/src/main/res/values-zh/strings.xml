@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">已放回</string>
     <string name="burner_done_spam">已标为垃圾邮件</string>
     <string name="burner_done_trash">已移至回收站</string>
+    <string name="burner_edit_inbox">编辑收件箱</string>
     <string name="burner_edit_message">编辑邮件</string>
     <string name="burner_files_stay">随它一起来的文件暂时不会一并转发。</string>
     <string name="burner_fill_passwords">使用 Burner 填充密码</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">在回收站中</string>
     <string name="burner_inbox_admin">管理员。发往 %1$s 和 %2$s 的邮件会到这里。</string>
     <string name="burner_inbox_agent">你的一个智能体</string>
+    <string name="burner_inbox_delete">删除地址</string>
+    <string name="burner_inbox_delete_line">发送到 %1$s 的新邮件将被拒收。您已有的邮件会保留。</string>
+    <string name="burner_inbox_delete_only">这是您唯一的地址。</string>
     <string name="burner_inbox_in_all">在“所有收件箱”中显示</string>
     <string name="burner_inbox_main">主收件箱</string>
     <string name="burner_inbox_name">在 Burner 中的名称</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">此网络尚未开启邮件</string>
     <string name="burner_mail_tools">邮件工具</string>
     <string name="burner_mail_tools_checking_access">正在检查邮件工具的访问权限</string>
-    <string name="burner_mail_tools_events">将邮件中的活动自动添加到日历，或先询问你</string>
+    <string name="burner_mail_tools_events">从邮件添加日程</string>
     <string name="burner_mail_tools_unsubscribe">一键退订</string>
     <string name="burner_mark_spam">标为垃圾邮件</string>
     <string name="burner_mark_unread">标为未读</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner 无法得知它的结果。</string>
     <string name="burner_outcomes_failed">目前无法得知它的结果。</string>
     <string name="burner_password_capitals">大写字母</string>
+    <string name="burner_password_length">长度</string>
     <string name="burner_password_numbers">数字</string>
+    <string name="burner_password_rules">更改规则</string>
     <string name="burner_password_symbols">符号</string>
     <string name="burner_paused">已暂停</string>
     <string name="burner_provider_confirm">继续验证</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">无法连接到 DNS</string>
     <string name="burner_records_history_weakened">检测到更宽松的 DMARC 策略</string>
     <string name="burner_records_hold">策略保持在 %1$s</string>
+    <string name="burner_records_key_step">密钥 %1$s/%2$s</string>
     <string name="burner_records_manage">代我管理</string>
     <string name="burner_records_manage_note">将 DMARC 指向 URnetwork。报告确认邮件有签名后，我们会加强策略，绝不会降低强度。你可以随时停止。</string>
     <string name="burner_records_managed">由 URnetwork 管理 · %1$s</string>
     <string name="burner_records_missing">缺失</string>
     <string name="burner_records_note">无需操作</string>
     <string name="burner_records_on">邮件已启用</string>
-    <string name="burner_records_only">只会更改以下记录。点按各项可查看更改前后的值。</string>
+    <string name="burner_records_only">只有这些记录会更改。</string>
     <string name="burner_records_ours">我们正在修复。你无需操作。</string>
     <string name="burner_records_policy">DMARC · 防止地址伪造</string>
     <string name="burner_records_policy_allow">允许此主机使用弱模式</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">批准后发送</string>
     <string name="burner_send_when_approved_address">你批准后，地址也会立即创建。</string>
     <string name="burner_sent_from">发自 %1$s</string>
+    <string name="burner_settings">Burner 设置</string>
     <string name="burner_spam_filter">你的过滤器，%1$s 确定</string>
     <string name="burner_spam_filter_plain">你的过滤器</string>
     <string name="burner_spam_sender">发件人检查未通过</string>

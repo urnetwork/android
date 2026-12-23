@@ -1666,8 +1666,6 @@ fun MainNavContent(
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
     // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
     val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
-    // the profile's name, which Burner fills in as the person's address (B2)
-    val networkUser by accountViewModel.networkUser.collectAsState()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1745,7 +1743,6 @@ fun MainNavContent(
         // Burner's home, and its open list of mail, beside the screen they open
         BurnerStartPanes(
             navController = navController,
-            profileName = networkUser?.userName.orEmpty(),
             rowWidthDp = paneRowWidth,
             sideWidth = accountListWidth,
         )
@@ -1933,10 +1930,7 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 // the home and every screen it opens (ui/burner/BurnerNavGraph.kt)
-                burnerScreens(
-                    navController = navController,
-                    profileName = networkUser?.userName.orEmpty(),
-                )
+                burnerScreens(navController)
             }
 
             navigation<Route.BotContainer>(

@@ -39,6 +39,7 @@ internal data class MailListUi(
     val chips: List<MailChip> = emptyList(),
     val chip: String = "",
     val canManage: Boolean = false,
+    val canEditInbox: Boolean = false,
     val receiver: MailReceiver? = null,
     val window: KitWindow<MailRow> = KitWindow(emptyList(), KitNewest.First),
     val paused: Boolean = false,
@@ -46,7 +47,7 @@ internal data class MailListUi(
     val notice: MailNotice? = null,
 )
 
-/** One address that All inboxes can be narrowed to. */
+/** One address that All inboxes, or a category that was rotated, can be narrowed to. */
 @Immutable
 internal data class MailChip(val address: String, val name: String)
 
@@ -76,6 +77,7 @@ internal data class MailRow(
     // in Spam alone: an Sdk.SidecarMailSpam*, and a whole percent, -1 where it is not known
     val spamReason: String = "",
     val spamPercent: Int = -1,
+    val canNotSpam: Boolean = false,
 ) : KitRowValue {
     override fun toString() = "MailRow"
 }
@@ -116,6 +118,7 @@ internal fun mailListController(controller: SidecarMailListViewController) =
                 chips = sdkValues(snapshot.chips.len(), snapshot.chips::get) { MailChip(it.address, it.name) },
                 chip = snapshot.chip,
                 canManage = snapshot.canManage,
+                canEditInbox = snapshot.canEditInbox,
                 receiver = snapshot.receiver?.toUi(),
                 window = snapshot.list.toWindow(mailDays(rows, days), KitNewest.First, snapshot.version).let {
                     // it goes on when the person says so, and not as the end comes into view
@@ -155,6 +158,7 @@ internal fun mailRow(row: SidecarMailRow) = MailRow(
     codeText = row.codeText,
     spamReason = row.spamReason,
     spamPercent = row.spamPercent.toInt(),
+    canNotSpam = row.canNotSpam,
 )
 
 internal fun SidecarMailNotice.toUi() = MailNotice(number, change, state, undoes, canUndo, notLearned)

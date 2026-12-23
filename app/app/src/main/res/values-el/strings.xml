@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">Επαναφέρθηκε</string>
     <string name="burner_done_spam">Επισημάνθηκε ως ανεπιθύμητο</string>
     <string name="burner_done_trash">Μετακινήθηκε στον κάδο</string>
+    <string name="burner_edit_inbox">Επεξεργασία εισερχομένων</string>
     <string name="burner_edit_message">Επεξεργασία μηνύματος</string>
     <string name="burner_files_stay">Τα αρχεία που ήρθαν μαζί του δεν στέλνονται ακόμη.</string>
     <string name="burner_fill_passwords">Συμπλήρωση κωδικών με το Burner</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">Στον κάδο</string>
     <string name="burner_inbox_admin">Διαχειριστής. Εδώ φτάνουν τα μηνύματα προς %1$s και %2$s.</string>
     <string name="burner_inbox_agent">Ένας από τους πράκτορές σας</string>
+    <string name="burner_inbox_delete">Διαγραφή διεύθυνσης</string>
+    <string name="burner_inbox_delete_line">Τα νέα email προς %1$s θα απορρίπτονται. Όσα έχετε ήδη παραμένουν.</string>
+    <string name="burner_inbox_delete_only">Αυτή είναι η μόνη σας διεύθυνση.</string>
     <string name="burner_inbox_in_all">Εμφάνιση σε Όλα τα εισερχόμενα</string>
     <string name="burner_inbox_main">Κύρια</string>
     <string name="burner_inbox_name">Όνομα στο Burner</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">Η αλληλογραφία δεν έχει ενεργοποιηθεί ακόμη για αυτό το δίκτυο</string>
     <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
-    <string name="burner_mail_tools_events">Προσθήκη συμβάντων από email στο ημερολόγιο αυτόματα ή μετά από ερώτηση</string>
+    <string name="burner_mail_tools_events">Προσθήκη συμβάντων από email</string>
     <string name="burner_mail_tools_unsubscribe">Κατάργηση εγγραφής με ένα πάτημα</string>
     <string name="burner_mark_spam">Σήμανση ως ανεπιθύμητο</string>
     <string name="burner_mark_unread">Σήμανση ως μη αναγνωσμένο</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Το Burner δεν μπορεί να ξέρει τι απέγινε.</string>
     <string name="burner_outcomes_failed">Δεν μπορούμε να δούμε τώρα τι απέγινε.</string>
     <string name="burner_password_capitals">Κεφαλαία</string>
+    <string name="burner_password_length">Μήκος</string>
     <string name="burner_password_numbers">Αριθμοί</string>
+    <string name="burner_password_rules">Αλλαγή κανόνων</string>
     <string name="burner_password_symbols">Σύμβολα</string>
     <string name="burner_paused">Σε παύση</string>
     <string name="burner_provider_confirm">Συνέχεια στην επαλήθευση</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">Δεν ήταν δυνατή η πρόσβαση στο DNS</string>
     <string name="burner_records_history_weakened">Εντοπίστηκε ασθενέστερη πολιτική DMARC</string>
     <string name="burner_records_hold">Η πολιτική παραμένει στο %1$s</string>
+    <string name="burner_records_key_step">Κλειδί %1$s από %2$s</string>
     <string name="burner_records_manage">Διαχείριση για μένα</string>
     <string name="burner_records_manage_note">Κατευθύνετε το DMARC στο URnetwork. Θα ενισχύσουμε την πολιτική μόλις οι αναφορές επιβεβαιώσουν τις υπογραφές. Δεν τη χαλαρώνουμε ποτέ. Διακόψτε όποτε θέλετε.</string>
     <string name="burner_records_managed">Διαχείριση από URnetwork · %1$s</string>
     <string name="burner_records_missing">Λείπει</string>
     <string name="burner_records_note">Δεν απαιτείται ενέργεια</string>
     <string name="burner_records_on">Η αλληλογραφία είναι ενεργή</string>
-    <string name="burner_records_only">Αλλάζουν μόνο οι παρακάτω εγγραφές. Πατήστε καθεμία για τις παλιές και νέες τιμές.</string>
+    <string name="burner_records_only">Θα αλλάξουν μόνο αυτές οι εγγραφές.</string>
     <string name="burner_records_ours">Το διορθώνουμε. Δεν χρειάζεται να κάνετε τίποτα.</string>
     <string name="burner_records_policy">DMARC · προστασία από πλαστές διευθύνσεις</string>
     <string name="burner_records_policy_allow">Να επιτραπεί η ασθενής λειτουργία για αυτόν τον υπολογιστή</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">Αποστολή μετά την έγκριση</string>
     <string name="burner_send_when_approved_address">Δημιουργεί επίσης μια διεύθυνση μόλις την εγκρίνετε.</string>
     <string name="burner_sent_from">από %1$s</string>
+    <string name="burner_settings">Ρυθμίσεις Burner</string>
     <string name="burner_spam_filter">Το φίλτρο σας, %1$s βέβαιο</string>
     <string name="burner_spam_filter_plain">Το φίλτρο σας</string>
     <string name="burner_spam_sender">Ο έλεγχος αποστολέα απέτυχε</string>

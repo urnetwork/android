@@ -11,7 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -70,6 +73,9 @@ internal class MailListViewModel @Inject constructor(host: SidecarHost, access: 
         host, access, { sidecar, api -> sidecar.openMailListViewController(api) }, ::mailListController,
         isLoading = { it.read.isLoading },
     )
+
+    // Edit inbox reads nothing until its sheet shows it
+    val edit = sidecarPage(host, access, { sidecar, api -> sidecar.openMailInboxEditViewController(api) }, ::inboxEditController)
 
     // held here, since a wide window moves the list between the NavHost and a pane of its own
     val scroll = KitWindowState(LazyListState())
@@ -164,7 +170,14 @@ internal fun MailListScreen(
             }
         }
     }
-    MailListFrame(page.shown(), place, host, actions, onBack, open, chosen, viewModel.scroll)
+    var editing by rememberSaveable(place) { mutableStateOf(false) }
+    MailListFrame(page.shown(), place, host, actions, onBack, open, chosen, viewModel.scroll, onEditInbox = { editing = true })
+    if (editing && place is MailPlace.Inbox) {
+        EditInboxSheet(place.address, viewModel.edit, host) { deleted ->
+            editing = false
+            if (deleted) onBack?.invoke()
+        }
+    }
 }
 
 /** A list of mail, drawn from state alone. */
@@ -178,6 +191,7 @@ internal fun MailListFrame(
     open: (BurnerRoute) -> Unit,
     chosen: String = "",
     scroll: KitWindowState = rememberKitWindowState(),
+    onEditInbox: () -> Unit = {},
 ) {
     val read = ui?.read ?: pageReadOf(host)
     val group = read.errorId == Sdk.SidecarMailErrorGroup
@@ -200,6 +214,7 @@ internal fun MailListFrame(
     }
     val trash = stringResource(R.string.burner_folder_trash)
     val tools = stringResource(R.string.burner_mail_tools)
+    val edit = stringResource(R.string.burner_edit_inbox)
     val facts = kitFacts(
         when (ui?.inboxKind) {
             Sdk.SidecarMailInboxMain -> stringResource(R.string.burner_inbox_main)
@@ -226,6 +241,7 @@ internal fun MailListFrame(
             listOfNotNull(
                 KitAction(tools) { open(BurnerRoute.MailTools(inbox?.address.orEmpty(), inbox?.groupRepoId.orEmpty())) }
                     .takeIf { ui.canManage && inbox != null },
+                KitAction(edit, onClick = onEditInbox).takeIf { ui.canEditInbox && inbox != null },
                 KitAction(trash) { actions.showFolder(Sdk.SidecarMailFolderTrash) },
             )
         },
@@ -287,7 +303,7 @@ private fun MailWindow(
             row = row,
             selected = row.key == chosen,
             onOpen = { open(BurnerRoute.Message(row.key)) },
-            onNotSpam = if (row.spamReason.isEmpty()) null else ({ actions.change(Sdk.SidecarMailChangeNotSpam, row.key) }),
+            onNotSpam = if (row.canNotSpam) ({ actions.change(Sdk.SidecarMailChangeNotSpam, row.key) }) else null,
         )
     }
 }
@@ -317,7 +333,7 @@ private fun SearchRow(ui: MailListUi?, place: MailPlace, open: (BurnerRoute) -> 
     }
 }
 
-/** The folders of one list, or the addresses that All inboxes can be narrowed to. */
+/** The folders of one list, and the addresses that All inboxes or a category can be narrowed to. */
 private fun KitColumnScope.picker(ui: MailListUi, place: MailPlace, actions: MailListActions) {
     if (place != MailPlace.AllInboxes) {
         block("folders") {
@@ -330,7 +346,8 @@ private fun KitColumnScope.picker(ui: MailListUi, place: MailPlace, actions: Mai
                 onToggle = { folder -> if (folder == ui.folder) actions.goToNewest() else actions.showFolder(folder) },
             )
         }
-    } else if (ui.chips.isNotEmpty()) {
+    }
+    if (ui.chips.isNotEmpty()) {
         block("inboxes") {
             val all = stringResource(R.string.burner_all)
             KitFilters(

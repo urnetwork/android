@@ -17,6 +17,7 @@ import com.bringyour.network.ui.burner.ReadPart
 import com.bringyour.network.ui.burner.SecretField
 import com.bringyour.network.ui.burner.SecretKind
 import com.bringyour.network.ui.burner.SecretText
+import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -32,7 +33,6 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.of
 import com.bringyour.network.ui.kit.pageAddress
-import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.sdk.Sdk
 
 /** The step that is open over a category: the controller holds at most one of each. */
@@ -162,22 +162,23 @@ private fun ColumnScope.AddressRotationFoot(label: String, rotation: AddressRota
 
 private enum class PasswordRule { Capital, Digits, Symbols }
 
-/** Rotate password (B7). The one drawn stays masked until it is asked for, and is copied only once the login has it. */
+/** Rotate password (B7). The new one shows, since the person has to give it to the site; the old one never does here (UI-90). */
 @Composable
 internal fun ColumnScope.PasswordRotationContent(rotation: PasswordRotation, host: SidecarHostState, actions: CategoryActions) {
     val done = rotation.task.state == Sdk.SidecarMailTaskDone
-    var shows by rememberSaveable(rotation.entryId) { mutableStateOf(false) }
     val label = stringResource(R.string.password_label)
-    val toggle = KitAction(stringResource(if (shows) R.string.bittensor_key_hide else R.string.burner_category_show)) { shows = !shows }
+    // one that was sent keeps its outcome over a screen that went, and not its password
+    val gone = !rotation.hasPassword && rotation.drawn.shown.body == KitBody.Content
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
-        ReadPart(rotation.drawn, host, "", actions::redraw) {
-            KitGroup {
-                KitRow(title = label, end = KitEnd.Act(toggle))
-                val password = remember(rotation.drawNumber, rotation.drawn) { actions.newPassword() }
-                SecretText(if (shows) password else MASK, label, canCopy = false)
-                if (done) CopyRow(password, label)
-                if (rotation.canDraw) {
-                    KitRow(title = stringResource(R.string.burner_rotate_another), end = KitEnd.Go(), onClick = actions::redraw)
+        if (!gone) {
+            ReadPart(rotation.drawn, host, "", actions::redraw) {
+                KitGroup {
+                    KitRow(title = label)
+                    val password = remember(rotation.drawNumber, rotation.drawn) { actions.newPassword() }
+                    SecretText(password, label)
+                    if (rotation.canDraw) {
+                        KitRow(title = stringResource(R.string.burner_rotate_another), onClick = actions::redraw)
+                    }
                 }
             }
         }
@@ -186,12 +187,27 @@ internal fun ColumnScope.PasswordRotationContent(rotation: PasswordRotation, hos
     }
 }
 
+// what sites ask for, from the shortest limit in use to the longest a person would type
+private val passwordLengths = listOf(12, 16, 24, 32)
+
+/** What the password is made of, behind a button: most sites take the one drawn first. */
 @Composable
 private fun PasswordRules(rotation: PasswordRotation, actions: CategoryActions) {
+    var open by rememberSaveable(rotation.entryId) { mutableStateOf(false) }
+    if (!open) {
+        KitButton(KitAction(stringResource(R.string.burner_password_rules)) { open = true }, KitWeight.Text)
+        return
+    }
     val on = setOfNotNull(
         PasswordRule.Capital.takeIf { rotation.capital },
         PasswordRule.Digits.takeIf { rotation.digits },
         PasswordRule.Symbols.takeIf { rotation.symbols },
+    )
+    KitNote(stringResource(R.string.burner_password_length))
+    KitFilters(
+        options = passwordLengths.map { KitOption(it, count(it)) },
+        selected = setOf(rotation.length),
+        onToggle = { length -> actions.rules(length, rotation.capital, rotation.digits, rotation.symbols) },
     )
     KitFilters(
         options = listOf(
@@ -208,16 +224,7 @@ private fun PasswordRules(rotation: PasswordRotation, actions: CategoryActions) 
 }
 
 @Composable
-private fun CopyRow(text: String, label: String) {
-    val copy = rememberKitCopy()
-    KitRow(title = stringResource(R.string.copy), onClick = { copy(label, text, true) })
-}
-
-// the same for every password, so it says nothing of the one it stands for
-private const val MASK = "••••••••"
-
-@Composable
-private fun ColumnScope.PasswordRotationFoot(rotation: PasswordRotation, actions: CategoryActions) {
+internal fun ColumnScope.PasswordRotationFoot(rotation: PasswordRotation, actions: CategoryActions) {
     if (rotation.task.state == Sdk.SidecarMailTaskDone) {
         KitButton(KitAction(stringResource(R.string.done), onClick = actions::closePasswordRotation), KitWeight.Primary, fill = true)
         return

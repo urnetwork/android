@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">Zurückgelegt</string>
     <string name="burner_done_spam">Als Spam markiert</string>
     <string name="burner_done_trash">In den Papierkorb verschoben</string>
+    <string name="burner_edit_inbox">Posteingang bearbeiten</string>
     <string name="burner_edit_message">Nachricht bearbeiten</string>
     <string name="burner_files_stay">Die mitgeschickten Dateien werden noch nicht weitergeleitet.</string>
     <string name="burner_fill_passwords">Passwörter mit Burner ausfüllen</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">Im Papierkorb</string>
     <string name="burner_inbox_admin">Admin. E-Mails an %1$s und %2$s landen hier.</string>
     <string name="burner_inbox_agent">Einer deiner Agenten</string>
+    <string name="burner_inbox_delete">Adresse löschen</string>
+    <string name="burner_inbox_delete_line">Neue E-Mails an %1$s werden abgelehnt. Bereits erhaltene E-Mails bleiben.</string>
+    <string name="burner_inbox_delete_only">Das ist deine einzige Adresse.</string>
     <string name="burner_inbox_in_all">In „Alle Posteingänge“ anzeigen</string>
     <string name="burner_inbox_main">Haupteingang</string>
     <string name="burner_inbox_name">Name in Burner</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">E-Mail ist für dieses Netzwerk noch nicht aktiviert</string>
     <string name="burner_mail_tools">E-Mail-Werkzeuge</string>
     <string name="burner_mail_tools_checking_access">Zugriff auf E-Mail-Werkzeuge wird geprüft</string>
-    <string name="burner_mail_tools_events">Termine aus E-Mails automatisch in deinen Kalender eintragen oder vorher fragen</string>
+    <string name="burner_mail_tools_events">Termine aus E-Mails hinzufügen</string>
     <string name="burner_mail_tools_unsubscribe">Mit einem Tippen abbestellen</string>
     <string name="burner_mark_spam">Als Spam markieren</string>
     <string name="burner_mark_unread">Als ungelesen markieren</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner kann nicht feststellen, was daraus geworden ist.</string>
     <string name="burner_outcomes_failed">Was daraus geworden ist, lässt sich gerade nicht abrufen.</string>
     <string name="burner_password_capitals">Großbuchstaben</string>
+    <string name="burner_password_length">Länge</string>
     <string name="burner_password_numbers">Ziffern</string>
+    <string name="burner_password_rules">Regeln ändern</string>
     <string name="burner_password_symbols">Sonderzeichen</string>
     <string name="burner_paused">Pausiert</string>
     <string name="burner_provider_confirm">Weiter zur Überprüfung</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS war nicht erreichbar</string>
     <string name="burner_records_history_weakened">Schwächere DMARC-Richtlinie erkannt</string>
     <string name="burner_records_hold">Richtlinie bleibt bei %1$s</string>
+    <string name="burner_records_key_step">Schlüssel %1$s von %2$s</string>
     <string name="burner_records_manage">Für mich verwalten</string>
     <string name="burner_records_manage_note">Verweise DMARC auf URnetwork. Wir verschärfen die Richtlinie, sobald Berichte signierte E-Mails bestätigen. Wir lockern sie nie. Du kannst jederzeit aufhören.</string>
     <string name="burner_records_managed">Von URnetwork verwaltet · %1$s</string>
     <string name="burner_records_missing">Fehlt</string>
     <string name="burner_records_note">Keine Aktion erforderlich</string>
     <string name="burner_records_on">E-Mail ist aktiv</string>
-    <string name="burner_records_only">Nur die folgenden Einträge ändern sich. Tippe auf einen Eintrag, um den alten und neuen Wert zu sehen.</string>
+    <string name="burner_records_only">Nur diese Einträge ändern sich.</string>
     <string name="burner_records_ours">Wir beheben das Problem. Du musst nichts tun.</string>
     <string name="burner_records_policy">DMARC · schützt vor gefälschten Adressen</string>
     <string name="burner_records_policy_allow">Schwachen Modus für diesen Host erlauben</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">Nach Freigabe senden</string>
     <string name="burner_send_when_approved_address">Damit wird auch eine Adresse erstellt, sobald du sie freigibst.</string>
     <string name="burner_sent_from">von %1$s</string>
+    <string name="burner_settings">Burner-Einstellungen</string>
     <string name="burner_spam_filter">Dein Filter, zu %1$s sicher</string>
     <string name="burner_spam_filter_plain">Dein Filter</string>
     <string name="burner_spam_sender">Absenderprüfung fehlgeschlagen</string>

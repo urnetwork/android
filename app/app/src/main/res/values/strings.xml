@@ -1040,6 +1040,7 @@
     <string name="burner_done_put_back">Put back</string>
     <string name="burner_done_spam">Marked as spam</string>
     <string name="burner_done_trash">Moved to Trash</string>
+    <string name="burner_edit_inbox">Edit inbox</string>
     <string name="burner_edit_message">Edit message</string>
     <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
@@ -1086,6 +1087,9 @@
     <string name="burner_in_trash">In Trash</string>
     <string name="burner_inbox_admin">Admin. Mail to %1$s and %2$s lands here.</string>
     <string name="burner_inbox_agent">One of your agents</string>
+    <string name="burner_inbox_delete">Delete address</string>
+    <string name="burner_inbox_delete_line">New mail to %1$s will be refused. The mail you already have stays.</string>
+    <string name="burner_inbox_delete_only">This is your only address.</string>
     <string name="burner_inbox_in_all">Show in All inboxes</string>
     <string name="burner_inbox_main">Main</string>
     <string name="burner_inbox_name">Name in Burner</string>
@@ -1145,7 +1149,7 @@
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
     <string name="burner_mail_tools">Mail tools</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
-    <string name="burner_mail_tools_events">Add events from mail to your calendar automatically or ask first</string>
+    <string name="burner_mail_tools_events">Add events from mail</string>
     <string name="burner_mail_tools_unsubscribe">One-tap unsubscribe</string>
     <string name="burner_mark_spam">Mark as spam</string>
     <string name="burner_mark_unread">Mark as unread</string>
@@ -1187,7 +1191,9 @@
     <string name="burner_outcome_unknown">Burner can’t tell what became of it.</string>
     <string name="burner_outcomes_failed">What became of it can’t be read right now.</string>
     <string name="burner_password_capitals">Capitals</string>
+    <string name="burner_password_length">Length</string>
     <string name="burner_password_numbers">Numbers</string>
+    <string name="burner_password_rules">Change the rules</string>
     <string name="burner_password_symbols">Symbols</string>
     <string name="burner_paused">Paused</string>
     <string name="burner_provider_confirm">Continue to verification</string>
@@ -1245,18 +1251,19 @@
     <string name="burner_records_history_unreachable">DNS was unreachable</string>
     <string name="burner_records_history_weakened">Weaker DMARC policy detected</string>
     <string name="burner_records_hold">Policy held at %1$s</string>
+    <string name="burner_records_key_step">Key %1$s of %2$s</string>
     <string name="burner_records_manage">Manage for me</string>
     <string name="burner_records_manage_note">Point DMARC at URnetwork. We’ll tighten the policy as reports confirm signed mail. We never lower it. Stop any time.</string>
     <string name="burner_records_managed">Managed by URnetwork · %1$s</string>
     <string name="burner_records_missing">Missing</string>
     <string name="burner_records_note">No action needed</string>
     <string name="burner_records_on">Mail is on</string>
-    <string name="burner_records_only">Only the records below will change. Tap each for the old and new values.</string>
+    <string name="burner_records_only">Only these records will change.</string>
     <string name="burner_records_ours">We’re fixing this. Nothing for you to do.</string>
     <string name="burner_records_policy">DMARC · protects against forged addresses</string>
     <string name="burner_records_policy_allow">Allow weak mode for this host</string>
     <string name="burner_records_policy_allowed">Weak mode approved for this host</string>
-    <string name="burner_records_policy_disclosure">Weak mode points this host into URnetwork\'s zone by CNAME. CAA discovery follows the CNAME, so URnetwork could publish a CAA record there admitting its own certificate authority account and obtain certificates for this host.</string>
+    <string name="burner_records_policy_disclosure">Weak mode points this host into URnetwork’s zone by CNAME. CAA discovery follows the CNAME, so URnetwork could publish a CAA record there admitting its own certificate authority account and obtain certificates for this host.</string>
     <string name="burner_records_policy_note">Approve each change. We keep your policy and add adkim=s where needed.</string>
     <string name="burner_records_provider">Set up with %1$s</string>
     <string name="burner_records_ready">Your mail records are set</string>
@@ -1324,6 +1331,7 @@
     <string name="burner_send_when_approved">Send when approved</string>
     <string name="burner_send_when_approved_address">This also creates an address as soon as you approve it.</string>
     <string name="burner_sent_from">from %1$s</string>
+    <string name="burner_settings">Burner settings</string>
     <string name="burner_spam_filter">Your filter, %1$s sure</string>
     <string name="burner_spam_filter_plain">Your filter</string>
     <string name="burner_spam_sender">Sender check failed</string>

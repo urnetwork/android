@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">元に戻しました</string>
     <string name="burner_done_spam">迷惑メールにしました</string>
     <string name="burner_done_trash">ゴミ箱に移動しました</string>
+    <string name="burner_edit_inbox">受信トレイを編集</string>
     <string name="burner_edit_message">メッセージを編集</string>
     <string name="burner_files_stay">一緒に届いたファイルは、まだ転送されません。</string>
     <string name="burner_fill_passwords">Burner でパスワードを自動入力</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">ゴミ箱内</string>
     <string name="burner_inbox_admin">管理者。%1$s と %2$s 宛のメールもここに届きます。</string>
     <string name="burner_inbox_agent">あなたのエージェント</string>
+    <string name="burner_inbox_delete">アドレスを削除</string>
+    <string name="burner_inbox_delete_line">%1$s 宛ての新しいメールは拒否されます。すでに届いているメールは残ります。</string>
+    <string name="burner_inbox_delete_only">これは唯一のアドレスです。</string>
     <string name="burner_inbox_in_all">「すべての受信トレイ」に表示</string>
     <string name="burner_inbox_main">メイン</string>
     <string name="burner_inbox_name">Burner での名前</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">このネットワークではまだメールが有効ではありません</string>
     <string name="burner_mail_tools">メールツール</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
-    <string name="burner_mail_tools_events">メールの予定を自動で、または確認してからカレンダーに追加</string>
+    <string name="burner_mail_tools_events">メールから予定を追加</string>
     <string name="burner_mail_tools_unsubscribe">ワンタップで配信停止</string>
     <string name="burner_mark_spam">迷惑メールにする</string>
     <string name="burner_mark_unread">未読にする</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner にはその後の状況がわかりません。</string>
     <string name="burner_outcomes_failed">現在、その後の状況を確認できません。</string>
     <string name="burner_password_capitals">大文字</string>
+    <string name="burner_password_length">長さ</string>
     <string name="burner_password_numbers">数字</string>
+    <string name="burner_password_rules">ルールを変更</string>
     <string name="burner_password_symbols">記号</string>
     <string name="burner_paused">一時停止中</string>
     <string name="burner_provider_confirm">本人確認に進む</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS に接続できませんでした</string>
     <string name="burner_records_history_weakened">以前より弱い DMARC ポリシーを検出しました</string>
     <string name="burner_records_hold">ポリシーを %1$s に維持</string>
+    <string name="burner_records_key_step">鍵 %1$s/%2$s</string>
     <string name="burner_records_manage">管理を任せる</string>
     <string name="burner_records_manage_note">DMARC を URnetwork に向けます。署名済みメールがレポートで確認されるとポリシーを強化します。緩和はしません。いつでも停止できます。</string>
     <string name="burner_records_managed">URnetwork が管理 · %1$s</string>
     <string name="burner_records_missing">見つかりません</string>
     <string name="burner_records_note">操作は不要です</string>
     <string name="burner_records_on">メールは有効です</string>
-    <string name="burner_records_only">以下のレコードのみ変更します。タップすると変更前後の値を確認できます。</string>
+    <string name="burner_records_only">変更されるのはこれらのレコードだけです。</string>
     <string name="burner_records_ours">修正中です。操作は不要です。</string>
     <string name="burner_records_policy">DMARC · アドレスのなりすましを防ぐ</string>
     <string name="burner_records_policy_allow">このホストの弱いモードを許可</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">承認されたら送信</string>
     <string name="burner_send_when_approved_address">アドレスも、承認するとすぐに作成されます。</string>
     <string name="burner_sent_from">%1$s から</string>
+    <string name="burner_settings">Burner の設定</string>
     <string name="burner_spam_filter">フィルター、確度 %1$s</string>
     <string name="burner_spam_filter_plain">フィルター</string>
     <string name="burner_spam_sender">差出人の確認に失敗</string>

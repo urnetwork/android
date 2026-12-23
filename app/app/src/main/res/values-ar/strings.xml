@@ -996,6 +996,7 @@
     <string name="burner_done_put_back">أُعيدت</string>
     <string name="burner_done_spam">وُضعت علامة غير مرغوب فيه</string>
     <string name="burner_done_trash">نُقلت إلى المهملات</string>
+    <string name="burner_edit_inbox">تعديل صندوق الوارد</string>
     <string name="burner_edit_message">تعديل الرسالة</string>
     <string name="burner_files_stay">الملفات التي جاءت معها لا تُرسل معها بعد.</string>
     <string name="burner_fill_passwords">استخدم Burner لملء كلمات المرور</string>
@@ -1042,6 +1043,9 @@
     <string name="burner_in_trash">في المهملات</string>
     <string name="burner_inbox_admin">المشرف. يصل هنا البريد المرسل إلى %1$s و%2$s.</string>
     <string name="burner_inbox_agent">أحد وكلائك</string>
+    <string name="burner_inbox_delete">حذف العنوان</string>
+    <string name="burner_inbox_delete_line">سيُرفض البريد الجديد المرسل إلى %1$s. يبقى البريد الذي لديك بالفعل.</string>
+    <string name="burner_inbox_delete_only">هذا عنوانك الوحيد.</string>
     <string name="burner_inbox_in_all">العرض في كل صناديق الوارد</string>
     <string name="burner_inbox_main">الرئيسي</string>
     <string name="burner_inbox_name">الاسم في Burner</string>
@@ -1101,7 +1105,7 @@
     <string name="burner_mail_off">البريد غير مفعّل لهذه الشبكة بعد</string>
     <string name="burner_mail_tools">أدوات البريد</string>
     <string name="burner_mail_tools_checking_access">جارٍ التحقق من الوصول إلى أدوات البريد</string>
-    <string name="burner_mail_tools_events">إضافة الأحداث من البريد إلى تقويمك تلقائيًا أو بعد طلب إذنك</string>
+    <string name="burner_mail_tools_events">إضافة أحداث من البريد</string>
     <string name="burner_mail_tools_unsubscribe">إلغاء الاشتراك بنقرة واحدة</string>
     <string name="burner_mark_spam">وضع علامة غير مرغوب فيه</string>
     <string name="burner_mark_unread">وضع علامة غير مقروءة</string>
@@ -1143,7 +1147,9 @@
     <string name="burner_outcome_unknown">لا يستطيع Burner معرفة ما حدث لها.</string>
     <string name="burner_outcomes_failed">تعذّرت معرفة ما حدث لها الآن.</string>
     <string name="burner_password_capitals">أحرف كبيرة</string>
+    <string name="burner_password_length">الطول</string>
     <string name="burner_password_numbers">أرقام</string>
+    <string name="burner_password_rules">تغيير القواعد</string>
     <string name="burner_password_symbols">رموز</string>
     <string name="burner_paused">متوقفة مؤقتًا</string>
     <string name="burner_provider_confirm">المتابعة للتحقق</string>
@@ -1201,13 +1207,14 @@
     <string name="burner_records_history_unreachable">تعذّر الوصول إلى DNS</string>
     <string name="burner_records_history_weakened">اكتُشفت سياسة DMARC أضعف</string>
     <string name="burner_records_hold">بقيت السياسة عند %1$s</string>
+    <string name="burner_records_key_step">المفتاح %1$s من %2$s</string>
     <string name="burner_records_manage">تولّ الإدارة نيابة عني</string>
     <string name="burner_records_manage_note">وجّه DMARC إلى URnetwork. سنشدد السياسة عندما تؤكد التقارير توقيع البريد. لن نخففها أبدًا. يمكنك التوقف في أي وقت.</string>
     <string name="burner_records_managed">تديرها URnetwork · %1$s</string>
     <string name="burner_records_missing">مفقود</string>
     <string name="burner_records_note">لا يلزم إجراء</string>
     <string name="burner_records_on">البريد مفعّل</string>
-    <string name="burner_records_only">ستتغير السجلات أدناه فقط. اضغط على كل منها لعرض القيم القديمة والجديدة.</string>
+    <string name="burner_records_only">ستتغير هذه السجلات فقط.</string>
     <string name="burner_records_ours">نعالج المشكلة. ليس عليك فعل شيء.</string>
     <string name="burner_records_policy">DMARC · يحمي من انتحال العناوين</string>
     <string name="burner_records_policy_allow">السماح بالوضع الضعيف لهذا المضيف</string>
@@ -1280,6 +1287,7 @@
     <string name="burner_send_when_approved">الإرسال عند الموافقة</string>
     <string name="burner_send_when_approved_address">وهذا ينشئ أيضًا العنوان بمجرد موافقتك عليه.</string>
     <string name="burner_sent_from">من %1$s</string>
+    <string name="burner_settings">إعدادات Burner</string>
     <string name="burner_spam_filter">المرشّح لديك، متأكد بنسبة %1$s</string>
     <string name="burner_spam_filter_plain">المرشّح لديك</string>
     <string name="burner_spam_sender">فشل التحقق من المرسل</string>
