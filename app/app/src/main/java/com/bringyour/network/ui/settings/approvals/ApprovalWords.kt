@@ -1,0 +1,132 @@
+package com.bringyour.network.ui.settings.approvals
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.sdk.Sdk
+
+/** What an item is, in a few words: a request's act, or the kind of another. An act this build has no words for keeps its name. */
+@Composable
+internal fun approvalTitle(kindId: String, actionId: String): String {
+    val id = when (kindId) {
+        Sdk.SidecarApprovalKindRequest -> approvalActs[actionId]
+        else -> approvalKinds[kindId]
+    }
+    return stringResource(id ?: R.string.bot_run_approval_title)
+}
+
+/** The name of an act this build has no words for, null for one it has. */
+internal fun unnamedApprovalAct(kindId: String, actionId: String): String? =
+    actionId.takeIf { kindId == Sdk.SidecarApprovalKindRequest && it.isNotEmpty() && it !in approvalActs }
+
+private val approvalKinds: Map<String, Int> by lazy {
+    mapOf(
+        Sdk.SidecarApprovalKindAdmission to R.string.settings_approval_admission,
+        Sdk.SidecarApprovalKindAdmissionAlarm to R.string.approval_kind_admission_alarm,
+        Sdk.SidecarApprovalKindRecoveryWindow to R.string.approval_kind_recovery_window,
+        Sdk.SidecarApprovalKindRecoveryRebind to R.string.approval_kind_recovery_rebind,
+        Sdk.SidecarApprovalKindRecoveryUnseen to R.string.approval_kind_recovery_unseen,
+        Sdk.SidecarApprovalKindAccessRequest to R.string.approval_act_access_request,
+        Sdk.SidecarApprovalKindRevocationProposal to R.string.approval_kind_revocation_proposal,
+        Sdk.SidecarApprovalKindAdmissionsNearCap to R.string.approval_kind_admissions_near_cap,
+    )
+}
+
+/** Each act by record.proto's name for it. */
+internal val approvalActs: Map<String, Int> = mapOf(
+    "publish" to R.string.approval_act_publish,
+    "listen" to R.string.approval_act_listen,
+    "forward" to R.string.approval_act_forward,
+    "expose" to R.string.approval_act_expose,
+    "egress_change" to R.string.approval_act_egress_change,
+    "invite" to R.string.approval_act_invite,
+    "share" to R.string.approval_act_share,
+    "alias_create" to R.string.approval_act_alias_create,
+    "alias_delete" to R.string.approval_act_alias_delete,
+    "agent_config_write" to R.string.approval_act_agent_config_write,
+    "agent_config_delete" to R.string.approval_act_agent_config_delete,
+    "dns_set" to R.string.approval_act_dns_set,
+    "dns_delete" to R.string.approval_act_dns_delete,
+    "mail_send" to R.string.approval_act_mail_send,
+    "access_request" to R.string.approval_act_access_request,
+    "payment" to R.string.approval_act_payment,
+    "restore" to R.string.approval_act_restore,
+    "mail_tls_unauthenticated" to R.string.approval_act_mail_tls_unauthenticated,
+    "enclave_create" to R.string.approval_act_enclave_create,
+    "enclave_egress_direct" to R.string.approval_act_enclave_egress_direct,
+    "compute_budget_raise" to R.string.approval_act_compute_budget_raise,
+    "enclave_delete" to R.string.approval_act_enclave_delete,
+    "fetch_unlisted_url" to R.string.approval_act_fetch_unlisted_url,
+    "tainted_send" to R.string.approval_act_tainted_send,
+    "calendar_write" to R.string.approval_act_calendar_write,
+    "service_write" to R.string.approval_act_service_write,
+    "support_send" to R.string.approval_act_support_send,
+    "program_share" to R.string.approval_act_program_share,
+    "program_schedule" to R.string.approval_act_program_schedule,
+    "mail_unsubscribe" to R.string.approval_act_mail_unsubscribe,
+    "delivery_review" to R.string.approval_act_delivery_review,
+    "threads_finish" to R.string.approval_act_threads_finish,
+)
+
+/** The label of a line, null for one this build doesn't know, which stands without one. */
+@StringRes
+internal fun approvalFieldLabel(labelId: String): Int? = when (labelId) {
+    Sdk.SidecarApprovalFieldName -> R.string.name_label
+    Sdk.SidecarApprovalFieldLink -> R.string.settings_calendar_link
+    Sdk.SidecarApprovalFieldHost -> R.string.bot_agent_host
+    Sdk.SidecarApprovalFieldAccount -> R.string.account
+    Sdk.SidecarApprovalFieldAudience -> R.string.settings_calendar_audience
+    Sdk.SidecarApprovalFieldEventId -> R.string.settings_calendar_event_id
+    Sdk.SidecarApprovalFieldOccurrence -> R.string.settings_calendar_occurrence
+    Sdk.SidecarApprovalFieldRevision -> R.string.settings_calendar_revision
+    Sdk.SidecarApprovalFieldTitle -> R.string.settings_calendar_title
+    Sdk.SidecarApprovalFieldStart -> R.string.settings_calendar_start
+    Sdk.SidecarApprovalFieldEnd -> R.string.settings_calendar_end
+    Sdk.SidecarApprovalFieldZone -> R.string.settings_calendar_zone
+    Sdk.SidecarApprovalFieldAllDay -> R.string.settings_calendar_all_day
+    Sdk.SidecarApprovalFieldRecurrence -> R.string.settings_calendar_recurrence
+    Sdk.SidecarApprovalFieldLocation -> R.string.settings_calendar_location
+    Sdk.SidecarApprovalFieldReminders -> R.string.reengage_reminders_channel_name
+    Sdk.SidecarApprovalFieldAttendees -> R.string.settings_calendar_attendees
+    Sdk.SidecarApprovalFieldDescription -> R.string.settings_calendar_description
+    Sdk.SidecarApprovalFieldMails -> R.string.settings_calendar_mails
+    Sdk.SidecarApprovalFieldSource -> R.string.settings_calendar_claimed_source
+    Sdk.SidecarApprovalFieldSender -> R.string.settings_calendar_sender
+    Sdk.SidecarApprovalFieldSubject -> R.string.burner_subject
+    Sdk.SidecarApprovalFieldSnippet -> R.string.settings_calendar_snippet
+    Sdk.SidecarApprovalFieldTarget -> R.string.approval_field_target
+    Sdk.SidecarApprovalFieldAccess -> R.string.approval_field_access
+    Sdk.SidecarApprovalFieldPorts -> R.string.approval_field_ports
+    Sdk.SidecarApprovalFieldReason -> R.string.approval_field_reason
+    Sdk.SidecarApprovalFieldFor -> R.string.approval_field_for
+    Sdk.SidecarApprovalFieldFiledBy -> R.string.approval_field_filed_by
+    Sdk.SidecarApprovalFieldUntil -> R.string.approval_field_until
+    Sdk.SidecarApprovalFieldProposal -> R.string.settings_approval_proposal
+    Sdk.SidecarApprovalFieldTainted -> R.string.approval_field_tainted
+    else -> null
+}
+
+/** A line's value as a person reads it: a yes or no, a time, or its own words. */
+@Composable
+internal fun approvalFieldText(labelId: String, text: String): String = when (labelId) {
+    Sdk.SidecarApprovalFieldAllDay, Sdk.SidecarApprovalFieldTainted ->
+        stringResource(if (text == "true") R.string.yes else R.string.no)
+    Sdk.SidecarApprovalFieldUntil -> text.toLongOrNull()?.let { pageTime(it) } ?: text
+    else -> text.ifEmpty { stringResource(R.string.none) }
+}
+
+/** What came of the last decision, or why the item that was open is no longer shown; null for nothing to say. */
+@Composable
+internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String): String? = when (outcomeId) {
+    Sdk.SidecarApprovalsOutcomeNone ->
+        if (closedId == Sdk.SidecarApprovalsClosedChanged) stringResource(R.string.settings_approvals_changed) else null
+    Sdk.SidecarApprovalsOutcomeDone -> stringResource(R.string.settings_approvals_recorded)
+    Sdk.SidecarApprovalsOutcomeCosign -> stringResource(R.string.approval_outcome_cosign)
+    Sdk.SidecarApprovalsOutcomeChanged -> stringResource(R.string.settings_approvals_changed)
+    Sdk.SidecarApprovalsOutcomePresence -> stringResource(R.string.settings_approvals_presence)
+    Sdk.SidecarApprovalsOutcomeNotHere -> stringResource(R.string.approval_outcome_not_here)
+    Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
+    else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }
+}

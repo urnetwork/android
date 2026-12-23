@@ -26,7 +26,7 @@ internal class SdkSupportWakeSurface(
             subs.add {
                 sidecar.support().addNotificationListener(
                     SidecarSupportNotificationListener { json ->
-                        runCatching { json?.let { SupportJson.notification(it) }?.let(onNotification) }
+                        runCatching { json?.let { supportNotificationOf(it) }?.let(onNotification) }
                     },
                 )
             }

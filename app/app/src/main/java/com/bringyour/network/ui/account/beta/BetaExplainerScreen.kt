@@ -45,7 +45,7 @@ fun BetaExplainerScreen(
     val action by viewModel.action.collectAsState()
     val ui = explainer
     if (ui == null) {
-        // the tab is leaving the bar (TopLevelTabs): nothing to draw meanwhile
+        // the tab is leaving the bar (the sdk's shell): nothing to draw meanwhile
         return
     }
     val owner by viewModel.activeSignIn.collectAsState()

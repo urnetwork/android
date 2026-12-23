@@ -143,7 +143,7 @@ sealed interface BetaExplainerUi {
 
 /**
  * The explainer for the account's state. A hidden state has none: the tabs are
- * then not in the bar at all (TopLevelTabs).
+ * then not in the bar at all (the sdk's shell).
  */
 fun betaExplainer(state: EarlyAccessState): BetaExplainerUi? = when (state.view) {
     EarlyAccessView.HIDDEN -> null

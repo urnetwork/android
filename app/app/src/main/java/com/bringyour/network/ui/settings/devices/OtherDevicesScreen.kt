@@ -1,0 +1,370 @@
+package com.bringyour.network.ui.settings.devices
+
+import android.text.format.DateUtils
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
+
+/** What Other devices asks for. Revoke names the version of the plan the person read. */
+internal interface OtherDevicesActions {
+    fun refresh() = Unit
+    fun older() = Unit
+    fun newer() = Unit
+    fun choose(device: OtherDevice) = Unit
+    fun preview(reasonId: String, heldAtMillis: Long) = Unit
+    fun previewAgain() = Unit
+    fun setKey(line: RevokeLine, on: Boolean) = Unit
+    fun morePlan() = Unit
+    fun planBefore() = Unit
+    fun back() = Unit
+    fun revoke(revocation: RevocationUi) = Unit
+}
+
+/** Settings > Other devices: the person's others, and taking one away. */
+@Composable
+internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, onBack: () -> Unit) {
+    val page = viewModel.devices
+    val host by viewModel.hostState.collectAsState()
+    val actions = remember(viewModel) {
+        object : OtherDevicesActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun older() {
+                page.controller?.loadOlder()
+            }
+
+            override fun newer() {
+                page.controller?.loadNewer()
+            }
+
+            override fun choose(device: OtherDevice) {
+                page.controller?.choose(device.key)
+            }
+
+            override fun preview(reasonId: String, heldAtMillis: Long) {
+                page.controller?.preview(reasonId, heldAtMillis, 0)
+            }
+
+            override fun previewAgain() {
+                page.controller?.previewAgain()
+            }
+
+            override fun setKey(line: RevokeLine, on: Boolean) {
+                page.controller?.setKeyOn(line.key, on)
+            }
+
+            override fun morePlan() {
+                page.controller?.loadMorePlan()
+            }
+
+            override fun planBefore() {
+                page.controller?.loadPlanBefore()
+            }
+
+            override fun back() {
+                page.controller?.back()
+            }
+
+            override fun revoke(revocation: RevocationUi) {
+                page.controller?.revoke(revocation.version)
+            }
+        }
+    }
+    OtherDevicesFrame(page.shown(), host, actions, onBack)
+}
+
+/** The page in its frame, drawn from state alone. */
+@Composable
+internal fun OtherDevicesFrame(ui: OtherDevicesUi?, host: SidecarHostState, actions: OtherDevicesActions, onBack: () -> Unit) {
+    val revocation = ui?.revocation
+    KitPanes(
+        detail = if (revocation == null) null else ({ RevocationPane(revocation, actions) }),
+        onCloseDetail = actions::back,
+        list = { OtherDeviceList(ui, host, actions, onBack) },
+    )
+}
+
+@Composable
+private fun OtherDeviceList(ui: OtherDevicesUi?, host: SidecarHostState, actions: OtherDevicesActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.other_devices_none),
+        failed = stringResource(R.string.manage_devices_load_failed),
+    )
+    val outcome = ui?.let { revokeOutcome(it.outcomeId, it.outcomeName) }
+    KitScreen(title = stringResource(R.string.other_device_title), onBack = onBack) {
+        KitWindowList(
+            window = ui?.rows ?: noDevices,
+            failed = words.failed,
+            onOlder = actions::older,
+            onNewer = actions::newer,
+            head = {
+                outcome?.let { note(it, key = "outcome") }
+                read(read.shown, words, onRetry = actions::refresh) {}
+            },
+        ) { device ->
+            KitRow(
+                title = deviceTitle(device.name),
+                supporting = if (device.changedAtMillis == 0L) null else {
+                    stringResource(R.string.bot_sessions_last_active, pageTime(device.changedAtMillis))
+                },
+                end = when {
+                    device.stateId == Sdk.SidecarDeviceLive -> KitEnd.Go()
+                    device.canRevoke -> KitEnd.Go(stringResource(deviceState(device.stateId)))
+                    else -> KitEnd.Value(stringResource(deviceState(device.stateId)))
+                },
+                selected = device.key == ui?.revocation?.deviceKey,
+                onClick = if (device.canRevoke) ({ actions.choose(device) }) else null,
+            )
+        }
+    }
+}
+
+private val noDevices = KitWindow<OtherDevice>(emptyList(), KitNewest.First)
+
+@Composable
+private fun deviceTitle(name: String): String = name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) }
+
+@StringRes
+private fun deviceState(stateId: String): Int = when (stateId) {
+    Sdk.SidecarDevicePending -> R.string.other_device_pending
+    Sdk.SidecarDeviceParked -> R.string.other_device_park
+    Sdk.SidecarDeviceRevoked -> R.string.other_device_revoked
+    Sdk.SidecarDeviceLive -> R.string.other_device_live
+    else -> R.string.other_device_inactive
+}
+
+@Composable
+private fun revokeOutcome(outcomeId: String, name: String): String? = when (outcomeId) {
+    Sdk.SidecarRevokeOutcomeNone -> null
+    Sdk.SidecarRevokeOutcomeDone -> stringResource(R.string.other_device_done, pageName(deviceTitle(name)))
+    Sdk.SidecarRevokeOutcomeCosign -> stringResource(R.string.other_device_cosign, pageName(deviceTitle(name)))
+    Sdk.SidecarRevokeOutcomeSending -> stringResource(R.string.other_device_sending, pageName(deviceTitle(name)))
+    else -> stringResource(R.string.other_device_unknown)
+}
+
+@Composable
+private fun RevocationPane(revocation: RevocationUi, actions: OtherDevicesActions) {
+    when (revocation.stepId) {
+        Sdk.SidecarRevokeStepReason -> RevokeReasonStep(revocation, actions)
+        Sdk.SidecarRevokeStepPlan, Sdk.SidecarRevokeStepRevoking -> RevokePlanStep(revocation, actions)
+        Sdk.SidecarRevokeStepRefused -> KitScreen(title = deviceTitle(revocation.deviceName), onBack = actions::back) {
+            KitMessage(
+                revokeRefusal(revocation),
+                action = if (revocation.refusalId == Sdk.SidecarCodeRevokeParksSelf) null else {
+                    KitAction(stringResource(R.string.retry), onClick = actions::previewAgain)
+                },
+            )
+        }
+        else -> KitScreen(title = deviceTitle(revocation.deviceName), onBack = actions::back) {
+            KitColumn { block("reading") { KitSkeleton(4) } }
+        }
+    }
+}
+
+/** Why the device goes, and for one that someone may have used, since when. */
+@Composable
+private fun RevokeReasonStep(revocation: RevocationUi, actions: OtherDevicesActions) {
+    var reason by rememberSaveable(revocation.deviceKey) { mutableStateOf(revocation.reasonId.ifEmpty { Sdk.SidecarRevokeLost }) }
+    var held by rememberSaveable(revocation.deviceKey) { mutableLongStateOf(revocation.heldAtMillis) }
+    var picking by remember(revocation.deviceKey) { mutableStateOf(false) }
+    val used = reason == Sdk.SidecarRevokeCompromise
+    val options = listOf(
+        KitOption(
+            Sdk.SidecarRevokeLost,
+            stringResource(R.string.other_device_lost),
+            detail = stringResource(R.string.other_device_lost_effect),
+        ),
+        KitOption(
+            Sdk.SidecarRevokeCompromise,
+            stringResource(R.string.other_device_compromise),
+            detail = stringResource(R.string.other_device_compromise_effect),
+        ),
+    )
+    KitScreen(
+        title = deviceTitle(revocation.deviceName),
+        onBack = actions::back,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.continue_txt), enabled = !used || held != 0L) {
+                    actions.preview(reason, if (used) held else 0)
+                },
+                KitWeight.Primary,
+                fill = true,
+            )
+        },
+    ) {
+        KitColumn {
+            block("reason") { KitChoice(options, reason, { reason = it }) }
+            if (used) {
+                group("held") {
+                    KitRow(
+                        title = stringResource(R.string.other_device_last_held),
+                        end = KitEnd.Go(if (held == 0L) null else dateTime(held)),
+                        onClick = { picking = true },
+                    )
+                }
+            }
+        }
+    }
+    if (picking) {
+        HeldTimePicker(held, onDismiss = { picking = false }) {
+            held = it
+            picking = false
+        }
+    }
+}
+
+/** What taking the device away does, whole, over the button that does it. */
+@Composable
+private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesActions) {
+    var confirming by remember(revocation.version) { mutableStateOf(false) }
+    val revoking = revocation.stepId == Sdk.SidecarRevokeStepRevoking
+    val name = deviceTitle(revocation.deviceName)
+    val facts = revokeFacts(revocation)
+    val cosign = if (1 < revocation.signatureCount) stringResource(R.string.other_device_admin_approval) else null
+    val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
+    val lost = stringResource(R.string.other_device_lost_effect)
+    val effects = revocation.counts.mapValues { (effect, count) -> stringResource(revokeEffect(effect)) + " · " + count }
+    KitScreen(
+        title = name,
+        onBack = actions::back,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.agent_prefs_revoke), danger = true, enabled = revocation.canRevoke) { confirming = true },
+                KitWeight.Primary,
+                fill = true,
+                busy = revoking,
+            )
+        },
+    ) {
+        KitWindowList(
+            window = revocation.plan,
+            failed = stringResource(R.string.other_device_plan_failed),
+            onOlder = actions::morePlan,
+            onNewer = actions::planBefore,
+            groupTitle = { effects[it] ?: it },
+            head = {
+                presence?.let { note(it, key = "presence") }
+                group("facts") { KitFacts(facts) }
+                cosign?.let { note(it, key = "cosign") }
+                if (revocation.reasonId == Sdk.SidecarRevokeLost) note(lost, key = "lost")
+            },
+        ) { line ->
+            KitRow(
+                title = line.name.ifEmpty { revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId },
+                supporting = if (line.name.isEmpty()) pageAddress(line.idText) else revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId,
+                end = if (line.canChoose) KitEnd.Switch(line.on) { actions.setKey(line, it) } else KitEnd.None,
+                enabled = !revoking,
+            )
+        }
+    }
+    if (confirming) {
+        KitConfirm(
+            title = stringResource(R.string.other_device_confirm, pageName(name)),
+            body = stringResource(R.string.other_device_confirm_body),
+            confirm = KitAction(stringResource(R.string.agent_prefs_revoke), danger = true) {
+                confirming = false
+                actions.revoke(revocation)
+            },
+            onDismiss = { confirming = false },
+        )
+    }
+}
+
+@Composable
+private fun revokeFacts(revocation: RevocationUi): List<KitFact> = buildList {
+    val used = revocation.reasonId == Sdk.SidecarRevokeCompromise
+    add(
+        KitFact(
+            stringResource(R.string.approval_field_reason),
+            stringResource(if (used) R.string.other_device_compromise else R.string.other_device_lost),
+        ),
+    )
+    if (used) add(KitFact(stringResource(R.string.other_device_last_held), dateTime(revocation.heldAtMillis)))
+    if (revocation.sinceAtMillis != 0L) add(KitFact(stringResource(R.string.other_device_undone_from), dateTime(revocation.sinceAtMillis)))
+    if (1 < revocation.signatureCount) {
+        add(KitFact(stringResource(R.string.other_device_signatures), revocation.signatureCount.toString()))
+    }
+    if (revocation.asksPresence) {
+        add(
+            KitFact(
+                stringResource(R.string.approval_field_confirm),
+                stringResource(R.string.other_device_presence_required),
+                if (revocation.noPresence) KitTone.Caution else null,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun dateTime(millis: Long): String =
+    DateUtils.formatDateTime(LocalContext.current, millis, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME)
+
+@StringRes
+private fun revokeEffect(effectId: String): Int = when (effectId) {
+    Sdk.SidecarRevokeEffectVoid -> R.string.other_device_void
+    Sdk.SidecarRevokeEffectPark -> R.string.other_device_park
+    Sdk.SidecarRevokeEffectReseal -> R.string.other_device_reseal
+    Sdk.SidecarRevokeEffectKey -> R.string.other_device_keys_removed
+    else -> R.string.other_device_stands
+}
+
+/** Null for a kind this build has no words for, which shows its own name. */
+@StringRes
+private fun revokeKind(kindId: String): Int? = when (kindId) {
+    "device" -> R.string.device
+    "key" -> R.string.other_device_key
+    "recovery_binding" -> R.string.other_device_kind_recovery
+    "evs_share" -> R.string.other_device_kind_share
+    "delegation" -> R.string.other_device_kind_delegation
+    else -> null
+}
+
+@Composable
+private fun revokeRefusal(revocation: RevocationUi): String = when (revocation.refusalId) {
+    Sdk.SidecarCodeRevokeParksSelf -> stringResource(R.string.other_device_parks_self)
+    Sdk.SidecarCodeRevokeStale -> stringResource(R.string.other_device_stale_plan)
+    Sdk.SidecarCodeUnavailable -> stringResource(R.string.other_device_unreachable)
+    else -> revocation.refusalText.ifEmpty { stringResource(R.string.other_device_refused) }
+}

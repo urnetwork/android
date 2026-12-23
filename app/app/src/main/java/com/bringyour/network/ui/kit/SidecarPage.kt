@@ -291,6 +291,7 @@ internal fun pageWords(
     ),
     notAllowed = notAllowed,
     stale = pageStale(read.shown, read.updatedAtMillis),
+    unavailableAction = (host as? SidecarHostState.Unavailable)?.retry?.let { KitAction(stringResource(R.string.retry), onClick = it) },
 )
 
 /** "Offline · Updated 3 hr. ago": why what is shown is old, and when it is from. Null while it isn't old. */

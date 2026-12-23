@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import com.bringyour.network.sidecar.SidecarConnectPages
 import com.bringyour.network.ui.LoginNavHost
 import com.bringyour.network.ui.login.BITTENSOR_SIGN_PURPOSE_CONNECT
 import com.bringyour.network.ui.login.BITTENSOR_SIGN_PURPOSE_CREATE
@@ -159,6 +160,11 @@ class LoginActivity : AppCompatActivity() {
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
             intent?.data?.takeIf { firstCreation }?.let { u ->
+                // the end of a sign-in to a cloud, which a page of the sidecar's waits for
+                if (SidecarConnectPages.cameBack(this, u)) {
+                    finish()
+                    return
+                }
                 // a Microsoft or X sign-in return, else null
                 val browserSignIn = browserSignInReturnProvider(u)
                 if (isAppleOAuthReturn(u)) {

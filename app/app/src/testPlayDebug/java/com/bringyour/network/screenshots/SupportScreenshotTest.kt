@@ -1,0 +1,161 @@
+package com.bringyour.network.screenshots
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.support.SupportActions
+import com.bringyour.network.ui.support.SupportAgents
+import com.bringyour.network.ui.support.SupportAttachments
+import com.bringyour.network.ui.support.SupportBundle
+import com.bringyour.network.ui.support.SupportErasure
+import com.bringyour.network.ui.support.SupportFile
+import com.bringyour.network.ui.support.SupportFrame
+import com.bringyour.network.ui.support.SupportRow
+import com.bringyour.network.ui.support.SupportStatusCount
+import com.bringyour.network.ui.support.SupportUi
+import com.bringyour.sdk.Sdk
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+/**
+ * The Support tab (S1 to S3 in DESIGN-UI.md), drawn from fixed states. What
+ * the states mean is the sdk controller's tests' to cover.
+ */
+class SupportScreenshotTest : ScreenshotTest() {
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun conversation() = draw("support-compact", conversation)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun conversationExpanded() = draw("support-expanded", conversation)
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    fun conversationRightToLeft() = draw("support-rtl", conversation)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun firstMessage() = draw("support-first-compact", SupportUi(
+        PageRead(KitShown(KitBody.Empty)), window(emptyList()),
+        composerId = Sdk.SidecarSupportComposerAsksFirst, notice = notice.copy(acknowledged = false),
+    ))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun notOpenYet() = draw("support-not-open-compact", SupportUi(
+        PageRead(KitShown(KitBody.Unavailable)), window(emptyList()), composerId = Sdk.SidecarSupportComposerHidden,
+    ))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun offlineWithARefusalAndAReply() = draw(
+        "support-offline-compact",
+        conversation.copy(
+            read = PageRead(KitShown(KitBody.Content, KitStale.Offline), 0),
+            bannerId = Sdk.SidecarSupportBannerOffline,
+            refusalId = Sdk.SidecarSupportRefusedTooLong,
+            replyEntry = "100171",
+            attached = SupportAttachments(listOf(screenshot), filesChecked = true, bundleChecked = true, checkedCount = 2),
+        ),
+        "It still stops after about ten minutes.",
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun longConversation() = draw("support-long-compact", conversation.copy(
+        showsFilters = true,
+        rows = window(conversation.rows.rows.mapIndexed { index, row -> row.copy(group = if (index < 3) "20088" else "20089") }),
+        statusCounts = listOf(
+            SupportStatusCount(Sdk.SidecarSupportStatusInProgress, 2), SupportStatusCount(Sdk.SidecarSupportStatusFixed, 14),
+            SupportStatusCount(Sdk.SidecarSupportStatusClosed, 6),
+        ),
+        filterStatusId = Sdk.SidecarSupportStatusFixed,
+    ))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noticeToAcknowledge() = draw(
+        "support-notice-compact", conversation.copy(notice = notice.copy(acknowledged = false), noticeWaits = true),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun attach() = draw("support-attach-compact", conversation.copy(attachOpen = true, fileMaxCount = 3))
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun bundle() = draw("support-bundle-expanded", conversation.copy(bundle = SupportBundle(
+        PageRead(KitShown(KitBody.Content)), 412, 8, List(60) { "2026-11-12T09:41:%02dZ connect attempt %d".format(it, it) },
+    )))
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun eraseRecord() = draw("support-erase-compact", conversation.copy(
+        erasure = SupportErasure(Sdk.SidecarSupportErasureOffered, "100171", teamKeepsRow = true),
+    ))
+
+    private fun draw(name: String, ui: SupportUi, text: String = "") {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) { Support(ui, text) }
+        }
+        compose.captureWindow(name)
+    }
+
+    @Composable
+    private fun Support(ui: SupportUi, text: String) =
+        SupportFrame(ui, SidecarHostState.Online, TextFieldValue(text), object : SupportActions {})
+
+    private fun window(rows: List<SupportRow>) = KitWindow(rows, KitNewest.Last)
+
+    private val screenshot = SupportFile("1", "screenshot-3f2a91c0.png", byteCount = 340_000)
+
+    private val notice = DisclosureUi(
+        version = 1, id = "support", textVersion = 3, textRevision = 1, locale = "en", labelText = "",
+        summary = "URnetwork’s support team reads what you send here.",
+        exposed = listOf("Your message and what you attach", "The app’s version"),
+        privateLines = listOf("Your mail, passwords and storage"),
+        asksText = "", acknowledged = true,
+    )
+
+    private val conversation = SupportUi(
+        read = PageRead(KitShown(KitBody.Content)),
+        rows = window(
+            listOf(
+                SupportRow(
+                    "a", kindId = Sdk.SidecarSupportRowMessage, senderId = Sdk.SidecarSupportSenderYou, entry = "100171",
+                    text = "The connection stops after ten minutes on my laptop.", files = listOf(screenshot), bundleEventCount = 412,
+                ),
+                SupportRow(
+                    "b", kindId = Sdk.SidecarSupportRowMessage, senderId = Sdk.SidecarSupportSenderSupport, entry = "100171",
+                    showsSender = true, text = "Thanks. We found the cause and a fix is on its way.", endsItem = true,
+                    statusId = Sdk.SidecarSupportStatusInProgress, canReply = true, canDelete = true,
+                ),
+                SupportRow(
+                    "c", kindId = Sdk.SidecarSupportRowMessage, senderId = Sdk.SidecarSupportSenderAgentApproved, entry = "100180",
+                    agentName = "docs-sync", showsSender = true, text = "The build tool can’t find the sdk’s arm64 file.",
+                    endsItem = true, statusId = Sdk.SidecarSupportStatusFixedIn, fixedVersion = "2026.11.30", canReply = true,
+                    canDelete = true,
+                ),
+                SupportRow(
+                    "d", kindId = Sdk.SidecarSupportRowOutbox, senderId = Sdk.SidecarSupportSenderYou, clientRef = "01",
+                    text = "Is there a way to pause it at night?", outboxId = Sdk.SidecarSupportOutboxNotSent,
+                    canResend = true, canDiscard = true,
+                ),
+            ),
+        ),
+        composerId = Sdk.SidecarSupportComposerOpen,
+        notice = notice,
+        agents = SupportAgents(known = true, mayWrite = true),
+        fileMaxCount = 3,
+    )
+}

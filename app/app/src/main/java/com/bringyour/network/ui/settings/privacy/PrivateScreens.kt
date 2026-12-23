@@ -32,6 +32,8 @@ internal class PrivateReading(
     val privacy: SidecarPrivacySnapshot? = null,
     val prompt: SidecarHumanInputSnapshot? = null,
     val canRegister: Boolean = false,
+    // the same as values: Settings > Privacy, or one run's part of it
+    val page: PrivacyUi? = null,
 )
 
 /** One private SDK controller per visible surface. The host owns the Sidecar. */
@@ -99,8 +101,10 @@ class PrivateScreens @Inject constructor(
                     changed.trySend(Unit)
                     for (signal in changed) {
                         val next = withContext(Dispatchers.IO) {
+                            val privacy = reading.privacy?.snapshot
                             val data = PrivateReading(
-                                reading.privacy?.snapshot, reading.input?.snapshot, reading.register != null,
+                                privacy, reading.input?.snapshot, reading.register != null,
+                                page = privacy?.toUi(),
                             )
                             data.takeIf { valid() }
                         }
@@ -169,7 +173,7 @@ class PrivateScreens @Inject constructor(
         if (it.register?.invoke() != true) {
             if (displayed === current.value) current.value = null
         } else if (displayed === current.value) {
-            current.value = PrivateReading(privacy = displayed.privacy)
+            current.value = PrivateReading(privacy = displayed.privacy, page = displayed.page)
         }
     }
 

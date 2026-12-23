@@ -23,8 +23,8 @@ import kotlinx.serialization.KSerializer
  * A route added to Route or IntroRoute belongs in objectRoutesByName.
  * RouteLookupTest checks the table against Route's sealed serializer, which
  * lists every subclass. The data class routes (LicenseDetail, ContractStats,
- * TransportSettings, CloudSetup) have no one instance: they are not in the table and look
- * up as null, as they did through kotlin-reflect. A string that names no route
+ * TransportSettings, CloudSetup, CloudMachines) have no one instance: they are
+ * not in the table and look up as null, as they did through kotlin-reflect. A string that names no route
  * looks up as null too, never a crash (C12's fallback).
  */
 
@@ -57,8 +57,7 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.AutomaticApprovals, Route.AutomaticApprovals.serializer()),
     named(Route.PendingApprovals, Route.PendingApprovals.serializer()),
     named(Route.Privacy, Route.Privacy.serializer()),
-    named(Route.PersonalDisclosures, Route.PersonalDisclosures.serializer()),
-    named(Route.NetworkDisclosures, Route.NetworkDisclosures.serializer()),
+    named(Route.Disclosures, Route.Disclosures.serializer()),
     named(Route.OtherDevices, Route.OtherDevices.serializer()),
     named(Route.ManageDevices, Route.ManageDevices.serializer()),
     named(Route.Earnings, Route.Earnings.serializer()),
@@ -98,6 +97,8 @@ private val objectRoutesByName: Map<String, Route> = mapOf(
     named(Route.Plans, Route.Plans.serializer()),
     named(Route.GooglePlans, Route.GooglePlans.serializer()),
     named(Route.Storage, Route.Storage.serializer()),
+    named(Route.StoragePairing, Route.StoragePairing.serializer()),
+    named(Route.StorageMove, Route.StorageMove.serializer()),
     named(Route.Beta, Route.Beta.serializer()),
     named(Route.BetaBurner, Route.BetaBurner.serializer()),
     named(Route.BetaBot, Route.BetaBot.serializer()),
