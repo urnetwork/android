@@ -33,6 +33,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
@@ -266,7 +267,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val cosign = if (1 < revocation.signatureCount) stringResource(R.string.other_device_admin_approval) else null
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
-    val effects = revocation.counts.mapValues { (effect, count) -> kitFacts(stringResource(revokeEffect(effect)), count.toString()).orEmpty() }
+    val effects = revocation.counts.mapValues { (effect, count) -> kitFacts(stringResource(revokeEffect(effect)), kitCount(count)).orEmpty() }
     KitScreen(
         title = name,
         onBack = actions::back,
@@ -325,7 +326,7 @@ private fun revokeFacts(revocation: RevocationUi): List<KitFact> = buildList {
     if (used) add(KitFact(stringResource(R.string.other_device_last_held), dateTime(revocation.heldAtMillis)))
     if (revocation.sinceAtMillis != 0L) add(KitFact(stringResource(R.string.other_device_undone_from), dateTime(revocation.sinceAtMillis)))
     if (1 < revocation.signatureCount) {
-        add(KitFact(stringResource(R.string.other_device_signatures), revocation.signatureCount.toString()))
+        add(KitFact(stringResource(R.string.other_device_signatures), kitCount(revocation.signatureCount)))
     }
     if (revocation.asksPresence) {
         add(

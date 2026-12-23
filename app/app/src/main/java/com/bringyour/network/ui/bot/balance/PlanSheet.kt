@@ -34,6 +34,7 @@ import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.rememberKitCopy
@@ -244,7 +245,7 @@ private fun PlanChoice(ui: PlansUi, actions: PlanSheetActions) {
                 title = row.name,
                 supporting = kitFacts(
                     if (row.monthNanoUsd == 0L) null else stringResource(R.string.compute_per_month, price),
-                    if (row.compute) stringResource(R.string.compute_tier_monthly, row.credits.toString()) else null,
+                    if (row.compute) stringResource(R.string.compute_tier_monthly, kitCount(row.credits)) else null,
                     if (row.compute) stringResource(R.string.compute_tier_includes) else null,
                 ),
                 end = when {
@@ -359,13 +360,13 @@ private fun PlanUpgrade(ui: PlansUi, manage: (String) -> Unit) {
     val now = ui.current
     val next = ui.plan(ui.chosenPlan) ?: return
     if (now != null && now.compute) {
-        KitNote(stringResource(R.string.compute_next_spent, now.credits.toString(), next.name, next.credits.toString()))
+        KitNote(stringResource(R.string.compute_next_spent, kitCount(now.credits), next.name, kitCount(next.credits)))
     }
     KitGroup {
         listOfNotNull(now, next).forEach { row ->
             KitRow(
                 title = row.name,
-                supporting = if (row.compute) stringResource(R.string.compute_tier_monthly, row.credits.toString()) else null,
+                supporting = if (row.compute) stringResource(R.string.compute_tier_monthly, kitCount(row.credits)) else null,
                 end = KitEnd.Value(
                     stringResource(R.string.compute_per_month, row.storePrice.ifEmpty { kitMoney(row.monthNanoUsd, KitMoney.Exact, locale) }),
                 ),
@@ -386,7 +387,7 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
     val now = ui.current ?: return
     KitGroup {
         KitRow(
-            title = stringResource(R.string.compute_tier_monthly, now.credits.toString()),
+            title = stringResource(R.string.compute_tier_monthly, kitCount(now.credits)),
             supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
         )
         val market = planMarketWords(ui.paidMarket)

@@ -48,6 +48,7 @@ import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.kit.writtenIn
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarConnectedAppRow
 import com.bringyour.sdk.SidecarConnectedAppsSnapshot
@@ -323,7 +324,7 @@ private fun ConnectedSiteUi.payment(): String? {
     val locale = LocalConfiguration.current.locales[0]
     val used = usageMonth?.let { month ->
         val words = remember(month, locale) {
-            month.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMM"), locale))
+            month.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMM")).writtenIn(locale))
         }
         stringResource(R.string.connected_apps_month_usage, Formatter.formatShortFileSize(context, byteCount), words)
     }

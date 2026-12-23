@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -390,7 +391,7 @@ private fun SkillFileSheet(file: SkillFileText, onDone: () -> Unit) {
             file.failed -> KitNote(stringResource(R.string.load_failed))
             file.binary -> KitNote(stringResource(R.string.skills_binary))
             else -> {
-                KitNote("+${file.addedCount} −${file.removedCount}")
+                KitNote("+${kitCount(file.addedCount)} −${kitCount(file.removedCount)}")
                 DiffText(file.lines)
             }
         }

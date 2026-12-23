@@ -24,6 +24,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.shown
@@ -211,7 +212,7 @@ private fun KitColumnScope.member(
             val name = stringResource(if (removals) R.string.team_removals_owed else R.string.waiting_for_approval)
             val row = if (removals) Sdk.SidecarTeamRowPeople else Sdk.SidecarTeamRowWaiting
             KitAttention(
-                title = kitFacts(name, waits.count.toString()).orEmpty(),
+                title = kitFacts(name, kitCount(waits.count)).orEmpty(),
                 body = if (removals) stringResource(R.string.team_removal_owed) else null,
                 actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = { actions.open(row) })),
             )

@@ -117,7 +117,7 @@ import org.junit.After
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
+private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 private const val LARGEST_FONT_SCALE = 2.0f
 
 // 2026-03-02 09:41 UTC

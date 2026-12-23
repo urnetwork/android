@@ -4,6 +4,8 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
+import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.util.Currency
 import java.util.Locale
 import kotlin.math.abs
@@ -386,6 +388,18 @@ private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")
 
 /** The Arabic-Indic and the Persian zero. */
 private const val DOT_ZEROS = "\u0660\u06f0"
+
+/**
+ * A count in the digits and the groups of the app's language. A number put
+ * into a text by itself has Latin digits, which in Arabic and Persian stand
+ * beside the other kind on the same page.
+ */
+internal fun kitCount(count: Long): String = NumberFormat.getIntegerInstance().format(count)
+
+internal fun kitCount(count: Int): String = kitCount(count.toLong())
+
+/** In [locale]'s words and digits: java.time leaves the digits Latin unless it is told. */
+internal fun DateTimeFormatter.writtenIn(locale: Locale): DateTimeFormatter = withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
 
 /** How exact an amount of money is. */
 internal enum class KitMoney {

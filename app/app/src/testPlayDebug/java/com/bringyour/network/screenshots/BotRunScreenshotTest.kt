@@ -231,7 +231,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     // a name and a time in one line stay whole beside Arabic
     @Test
-    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
     fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     @Test
@@ -376,7 +376,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     fun theLargestTextStandsUnderTheStatusBar() = underTheBars("bot-run-bars-large-font-compact", top = 48, noSession, "New session")
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
     fun theLargestTextStandsUnderTheStatusBarFromRightToLeft() = underTheBars("bot-run-bars-large-font-rtl-compact", top = 48, noSession, "جلسة جديدة")
 
     // nobody can take a message there: the field is gone, and a text that was typed stays

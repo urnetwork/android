@@ -44,6 +44,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.theme.TextPrimary
@@ -202,7 +203,7 @@ private fun blockedWords(review: BotLeftOpenReview): String? = when (review.bloc
 private fun reviewFacts(review: BotLeftOpenReview): List<KitFact> = buildList {
     val counts = review.counts
     fun add(label: String, count: Int, tone: KitTone? = null) {
-        if (0 < count) add(KitFact(label, "$count", tone))
+        if (0 < count) add(KitFact(label, kitCount(count), tone))
     }
     add(stringResource(R.string.bot_thr_conflicts), counts.conflicts, KitTone.Caution)
     if (1 < counts.steps) add(stringResource(R.string.bot_thr_branches), counts.steps)

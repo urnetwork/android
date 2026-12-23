@@ -58,6 +58,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindowState
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
@@ -287,7 +288,7 @@ private fun ToolState(tool: BotThreadTool) {
 /** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
-    tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
+    tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
     tool.jobReason,
     tool.jobError,
     listOfNotNull(
