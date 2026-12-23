@@ -315,7 +315,7 @@ class LoginActivity : AppCompatActivity() {
         referralCode = queryParameters.remove("bonus")
         targetUrl = queryParameters.remove("target")
 
-        defaultLocation = extractDefaultLocation(uri)
+        defaultLocation = linkLocationName(uri.queryParameterNames)
 
         // an invitation to a Team: its page opens in the app, once someone is signed in
         com.bringyour.network.ui.account.team.TeamInviteLinks.deliver(uri)
@@ -826,15 +826,6 @@ class LoginActivity : AppCompatActivity() {
         } ?: run {
             isLoadingAuthCode = false
         }
-    }
-
-    private fun extractDefaultLocation(uri: Uri): String? {
-        val reservedQueryNames = setOf("auth_code", "guest", "target", "subscription", "bonus")
-        return uri.queryParameterNames
-            .firstOrNull { it.lowercase() !in reservedQueryNames }
-            ?.removeSuffix("=")
-            ?.replace('+', ' ')
-            ?.takeIf { it.isNotBlank() }
     }
 
     private fun hasTruthyQueryParameter(uri: Uri, name: String): Boolean {
