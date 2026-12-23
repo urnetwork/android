@@ -80,6 +80,10 @@ class BurnerGroupJsonTest {
         assertEquals("test-code", result.invitation?.code)
         assertEquals(2000L, result.invitation?.expiresMillis)
         assertFalse(result.toString().contains("test-code"))
+        // an Owner's or Admin's device answers the link it made of the invite, which is what the person sends
+        val linked = BurnerGroupJson.result(action, """{"ok":true,"invite":"test-code","link":"test-code#proof","expire_millis":2000,"fragment":true}""")
+        assertEquals("test-code#proof", linked.invitation?.code)
+        assertFalse(linked.toString().contains("proof"))
         assertEquals(SidecarAnswer.Done(""), result.outcome)
         val missing = BurnerGroupJson.result(action, """{"ok":true,"invite_id":"$member"}""")
         assertNull(missing.invitation)
