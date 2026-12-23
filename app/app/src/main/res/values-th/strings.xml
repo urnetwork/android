@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">ไม่พบปลายทางที่เผยแพร่ซึ่งตรงกัน</string>
     <string name="bridge_own_device">อุปกรณ์อื่นของคุณ</string>
     <string name="bridge_own_only">ที่นี่แสดงเฉพาะอุปกรณ์ของคุณ</string>
+    <string name="bridge_part_unsaved">ยังไม่ได้บันทึก</string>
     <string name="bridge_port_label">ป้ายกำกับพอร์ต</string>
     <string name="bridge_port_map">การแมปพอร์ต</string>
     <string name="bridge_publish_unavailable">ไม่สามารถยืนยันความยินยอมในการเผยแพร่ได้</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">อ่านข้อมูลทีมไม่ได้</string>
     <string name="team_identity_provider">ผู้ให้บริการข้อมูลประจำตัว</string>
     <string name="team_idp_options">การลงชื่อเข้าใช้ OIDC โทเค็น SCIM การเปลี่ยนแปลงไดเรกทอรี และบทบาทของกลุ่ม</string>
-    <string name="team_invite_email">เชิญทางอีเมล</string>
+    <string name="team_invite_email">เชิญบุคคล</string>
+    <string name="team_invite_send">คุณส่งคำเชิญเอง อุปกรณ์เครื่องแรกของบุคคลนั้นจะรอการอนุมัติ</string>
+    <string name="team_join">เข้าร่วมทีม</string>
+    <string name="team_join_as">คุณจะเข้าร่วมในชื่อ</string>
+    <string name="team_join_done">คุณอยู่ในทีมแล้ว อุปกรณ์นี้จะเข้าถึงได้เมื่อมีคนในทีมอนุมัติ</string>
+    <string name="team_join_invalid">นี่ไม่ใช่คำเชิญเข้าทีม</string>
+    <string name="team_join_invitation">คำเชิญ</string>
+    <string name="team_join_no_address">คำเชิญออกให้ที่อยู่อีเมล แต่การลงชื่อเข้าใช้นี้ไม่มีอีเมล เพิ่มอีเมลในบัญชีของคุณก่อน</string>
+    <string name="team_join_open">เปิดทีม</string>
     <string name="team_key_ephemeral">อุปกรณ์ชั่วคราว</string>
     <string name="team_key_ephemeral_note">จะออกจากทีมเมื่อออฟไลน์</string>
     <string name="team_key_still_waits">อุปกรณ์ที่เพิ่มด้วยคีย์นี้ยังต้องรอการอนุมัติ</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">ใช้ไปแล้ว %1$d จาก %2$d ที่นั่ง</string>
     <string name="team_secret_once">คัดลอกตอนนี้ จะแสดงเพียงครั้งเดียว</string>
     <string name="team_standing">เครือข่ายนี้เป็นทีมแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อดูสมาชิกและการตั้งค่า</string>
+    <string name="team_switch_effect">การดำเนินการนี้จะลงชื่อคุณออกจาก %1$s บนอุปกรณ์นี้ คุณสลับกลับได้</string>
     <string name="team_sync">การซิงค์ไดเรกทอรี</string>
     <string name="team_sync_new_token">สร้างโทเค็นใหม่</string>
     <string name="team_sync_new_token_effect">โทเค็นปัจจุบันจะใช้ไม่ได้ คุณจะเห็นโทเค็นใหม่เพียงครั้งเดียว</string>

@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">No hay puntos de conexión publicados que coincidan.</string>
     <string name="bridge_own_device">Otro dispositivo tuyo</string>
     <string name="bridge_own_only">Aquí solo aparecen tus propios dispositivos.</string>
+    <string name="bridge_part_unsaved">No guardado</string>
     <string name="bridge_port_label">Etiqueta del puerto</string>
     <string name="bridge_port_map">Asignación de puerto</string>
     <string name="bridge_publish_unavailable">No se pudo verificar el consentimiento para publicar</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">No se pudo leer el equipo.</string>
     <string name="team_identity_provider">Proveedor de identidad</string>
     <string name="team_idp_options">Inicio de sesión con OIDC, tokens SCIM, cambios en el directorio y roles de grupo</string>
-    <string name="team_invite_email">Invitar por correo electrónico</string>
+    <string name="team_invite_email">Invitar a una persona</string>
+    <string name="team_invite_send">La invitación la envías tú. Su primer dispositivo espera aprobación.</string>
+    <string name="team_join">Unirse a un equipo</string>
+    <string name="team_join_as">Te unes como</string>
+    <string name="team_join_done">Ya estás en el equipo. Este dispositivo tendrá acceso cuando alguien de allí lo apruebe.</string>
+    <string name="team_join_invalid">Esto no es una invitación a un equipo.</string>
+    <string name="team_join_invitation">Invitación</string>
+    <string name="team_join_no_address">Una invitación es para una dirección de correo, y este inicio de sesión no tiene ninguna. Primero añade una a tu cuenta.</string>
+    <string name="team_join_open">Abrir el equipo</string>
     <string name="team_key_ephemeral">Dispositivos temporales</string>
     <string name="team_key_ephemeral_note">Salen del equipo cuando se desconectan.</string>
     <string name="team_key_still_waits">Un dispositivo añadido con esta clave aún espera aprobación.</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">%1$d de %2$d plazas usadas</string>
     <string name="team_secret_once">Cópialo ahora. Solo se muestra una vez.</string>
     <string name="team_standing">Esta red ahora es un equipo. Vuelve a iniciar sesión para ver sus personas y ajustes.</string>
+    <string name="team_switch_effect">Esto cierra tu sesión en %1$s en este dispositivo. Puedes volver a cambiar.</string>
     <string name="team_sync">Sincronización de directorio</string>
     <string name="team_sync_new_token">Crear un token nuevo</string>
     <string name="team_sync_new_token_effect">El token actual deja de funcionar. Verás el nuevo una sola vez.</string>

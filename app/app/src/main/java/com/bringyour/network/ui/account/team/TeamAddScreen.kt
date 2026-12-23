@@ -349,7 +349,7 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
             email = it
             actions.email(form.id, it.text)
         },
-        label = stringResource(R.string.user_auth_label),
+        label = stringResource(R.string.site_app_email),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
         isValid = form.emailErrorId.isEmpty(),
         enabled = enabled,
@@ -371,6 +371,7 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
         selected = form.expireDays,
         onSelect = { actions.days(form.id, it) },
     )
+    KitNote(stringResource(R.string.team_invite_send))
     if (form.seatsFull) KitNote(stringResource(R.string.team_seats_full))
 }
 

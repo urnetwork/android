@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">Geen overeenkomende gepubliceerde eindpunten.</string>
     <string name="bridge_own_device">Uw andere apparaat</string>
     <string name="bridge_own_only">Hier staan alleen je eigen apparaten.</string>
+    <string name="bridge_part_unsaved">Niet opgeslagen</string>
     <string name="bridge_port_label">Poortlabel</string>
     <string name="bridge_port_map">Poorttoewijzing</string>
     <string name="bridge_publish_unavailable">De toestemming voor publicatie kon niet worden geverifieerd</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">Het team kon niet worden gelezen.</string>
     <string name="team_identity_provider">Identiteitsprovider</string>
     <string name="team_idp_options">OIDC-aanmelding, SCIM-tokens, directorywijzigingen en groepsrollen</string>
-    <string name="team_invite_email">Uitnodigen per e-mail</string>
+    <string name="team_invite_email">Een persoon uitnodigen</string>
+    <string name="team_invite_send">Je verstuurt de uitnodiging zelf. Het eerste apparaat van deze persoon wacht op goedkeuring.</string>
+    <string name="team_join">Deelnemen aan een team</string>
+    <string name="team_join_as">Je neemt deel als</string>
+    <string name="team_join_done">Je zit in het team. Dit apparaat krijgt toegang zodra iemand daar het goedkeurt.</string>
+    <string name="team_join_invalid">Dit is geen uitnodiging voor een team.</string>
+    <string name="team_join_invitation">Uitnodiging</string>
+    <string name="team_join_no_address">Een uitnodiging is voor een e-mailadres, en deze aanmelding heeft er geen. Voeg er eerst een toe aan je account.</string>
+    <string name="team_join_open">Team openen</string>
     <string name="team_key_ephemeral">Tijdelijke apparaten</string>
     <string name="team_key_ephemeral_note">Ze verlaten het team zodra ze offline gaan.</string>
     <string name="team_key_still_waits">Een apparaat dat met deze sleutel is toegevoegd, wacht nog op goedkeuring.</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">%1$d van %2$d plaatsen gebruikt</string>
     <string name="team_secret_once">Kopieer het nu. Het wordt maar één keer getoond.</string>
     <string name="team_standing">Dit netwerk is nu een team. Meld je opnieuw aan om de mensen en instellingen te zien.</string>
+    <string name="team_switch_effect">Hiermee word je op dit apparaat afgemeld bij %1$s. Je kunt terugwisselen.</string>
     <string name="team_sync">Directorysynchronisatie</string>
     <string name="team_sync_new_token">Nieuw token maken</string>
     <string name="team_sync_new_token_effect">Het huidige token werkt niet meer. Je ziet het nieuwe één keer.</string>

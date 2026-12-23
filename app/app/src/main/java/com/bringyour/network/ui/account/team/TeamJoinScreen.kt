@@ -1,0 +1,143 @@
+package com.bringyour.network.ui.account.team
+
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
+
+/** What the page that joins a Team asks for. */
+internal interface TeamJoinActions {
+    fun refresh() = Unit
+    fun type(invite: TextFieldValue) = Unit
+    fun join() = Unit
+    fun openTeam() = Unit
+}
+
+/** Join a Team (TM2): from Team in a network of the person's own, and from an invitation's link. */
+@Composable
+internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
+    val ui = viewModel.page.shown()
+    val actions = remember(viewModel) {
+        object : TeamJoinActions {
+            override fun refresh() {
+                viewModel.page.controller?.refresh()
+            }
+
+            override fun type(invite: TextFieldValue) = viewModel.type(invite)
+
+            override fun join() = viewModel.join()
+
+            override fun openTeam() {
+                viewModel.page.controller?.openTeam()
+            }
+        }
+    }
+    val link by TeamInviteLinks.waiting.collectAsState()
+    LaunchedEffect(link) { if (link != null) viewModel.takeLink() }
+    LaunchedEffect(viewModel.page.controller) { viewModel.tell() }
+    val joined = ui?.joined == true
+    LaunchedEffect(joined) { if (joined) viewModel.forget() }
+    val byJwt = ui?.opening?.byJwt.orEmpty()
+    LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
+    TeamJoinFrame(ui, viewModel.invite, actions, onBack)
+}
+
+@Composable
+internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: TeamJoinActions, onBack: () -> Unit) {
+    // the page needs the app's sign-in alone, so no state of a Sidecar is in its words
+    val host = SidecarHostState.Online
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = "",
+        failed = stringResource(R.string.load_failed),
+        unavailable = teamSignInWords(read),
+    )
+    KitScreen(
+        title = stringResource(R.string.team_join),
+        onBack = onBack,
+        foot = if (ui == null || ui.read.isLoading) null else ({ TeamJoinFoot(ui, actions) }),
+    ) {
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
+                if (ui == null) return@read
+                if (ui.joined) {
+                    block("joined") { KitMessage(stringResource(R.string.team_join_done)) }
+                    return@read
+                }
+                block("invite") {
+                    URTextInput(
+                        value = invite,
+                        onValueChange = actions::type,
+                        label = stringResource(R.string.team_join_invitation),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
+                        isValid = ui.inviteErrorId.isEmpty(),
+                        supportingText = if (ui.inviteErrorId.isEmpty()) null else stringResource(R.string.team_join_invalid),
+                        enabled = ui.stateId != Sdk.SidecarTeamStepSending,
+                        modifier = Modifier.semantics { isSensitiveData = true },
+                    )
+                }
+                if (ui.addresses.isNotEmpty()) {
+                    group("as") {
+                        KitRow(
+                            title = stringResource(R.string.team_join_as),
+                            modifier = Modifier.semantics { isSensitiveData = true },
+                            supporting = ui.addresses.joinToString("\n") { pageAddress(it) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Join until it is done, then the way into the Team, each with what stands in its way. */
+@Composable
+private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions) {
+    if (ui.joined) {
+        val opening = ui.opening
+        KitNote(opening?.error?.let { teamRefusalText(it) } ?: stringResource(R.string.team_switch_effect, pageName(ui.networkName)))
+        KitButton(
+            KitAction(stringResource(R.string.team_join_open), onClick = actions::openTeam),
+            KitWeight.Primary,
+            fill = true,
+            busy = opening != null && opening.error == null,
+        )
+        return
+    }
+    val reason = if (ui.signInReasonId == Sdk.SidecarTeamJoinNoAddress) stringResource(R.string.team_join_no_address) else null
+    (reason ?: ui.error?.let { teamRefusalText(it) })?.let { KitNote(it) }
+    KitButton(
+        KitAction(stringResource(R.string.bot_sessions_join), enabled = ui.canJoin, onClick = actions::join),
+        KitWeight.Primary,
+        fill = true,
+        busy = ui.stateId == Sdk.SidecarTeamStepSending,
+    )
+}

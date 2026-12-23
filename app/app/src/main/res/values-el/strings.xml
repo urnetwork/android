@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">Δεν βρέθηκαν αντίστοιχα δημοσιευμένα τελικά σημεία.</string>
     <string name="bridge_own_device">Άλλη συσκευή σας</string>
     <string name="bridge_own_only">Εδώ εμφανίζονται μόνο οι δικές σας συσκευές.</string>
+    <string name="bridge_part_unsaved">Δεν αποθηκεύτηκε</string>
     <string name="bridge_port_label">Ετικέτα θύρας</string>
     <string name="bridge_port_map">Αντιστοίχιση θύρας</string>
     <string name="bridge_publish_unavailable">Δεν ήταν δυνατή η επαλήθευση της συγκατάθεσης για δημοσίευση</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">Δεν ήταν δυνατή η ανάγνωση της ομάδας.</string>
     <string name="team_identity_provider">Πάροχος ταυτότητας</string>
     <string name="team_idp_options">Σύνδεση OIDC, διακριτικά SCIM, αλλαγές καταλόγου και ρόλοι ομάδων</string>
-    <string name="team_invite_email">Πρόσκληση μέσω email</string>
+    <string name="team_invite_email">Πρόσκληση ατόμου</string>
+    <string name="team_invite_send">Την πρόσκληση τη στέλνετε εσείς. Η πρώτη συσκευή του ατόμου περιμένει έγκριση.</string>
+    <string name="team_join">Συμμετοχή σε ομάδα</string>
+    <string name="team_join_as">Θα συμμετέχετε ως</string>
+    <string name="team_join_done">Είστε στην ομάδα. Αυτή η συσκευή αποκτά πρόσβαση μόλις την εγκρίνει κάποιος εκεί.</string>
+    <string name="team_join_invalid">Αυτό δεν είναι πρόσκληση σε ομάδα.</string>
+    <string name="team_join_invitation">Πρόσκληση</string>
+    <string name="team_join_no_address">Η πρόσκληση αφορά μια διεύθυνση email και αυτή η σύνδεση δεν έχει. Προσθέστε πρώτα μία στον λογαριασμό σας.</string>
+    <string name="team_join_open">Άνοιγμα ομάδας</string>
     <string name="team_key_ephemeral">Προσωρινές συσκευές</string>
     <string name="team_key_ephemeral_note">Φεύγουν από την ομάδα όταν βγουν εκτός σύνδεσης.</string>
     <string name="team_key_still_waits">Μια συσκευή που προστίθεται με αυτό το κλειδί περιμένει ακόμη έγκριση.</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">%1$d από %2$d θέσεις σε χρήση</string>
     <string name="team_secret_once">Αντιγράψτε το τώρα. Εμφανίζεται μόνο μία φορά.</string>
     <string name="team_standing">Αυτό το δίκτυο είναι πλέον ομάδα. Συνδεθείτε ξανά για να δείτε τα άτομα και τις ρυθμίσεις του.</string>
+    <string name="team_switch_effect">Έτσι αποσυνδέεστε από το %1$s σε αυτή τη συσκευή. Μπορείτε να επιστρέψετε.</string>
     <string name="team_sync">Συγχρονισμός καταλόγου</string>
     <string name="team_sync_new_token">Δημιουργία νέου διακριτικού</string>
     <string name="team_sync_new_token_effect">Το τρέχον διακριτικό παύει να λειτουργεί. Θα δείτε το νέο μία φορά.</string>

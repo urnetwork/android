@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">कोई मेल खाता प्रकाशित एंडपॉइंट नहीं है।</string>
     <string name="bridge_own_device">आपका दूसरा डिवाइस</string>
     <string name="bridge_own_only">यहाँ सिर्फ़ आपके अपने डिवाइस हैं।</string>
+    <string name="bridge_part_unsaved">सेव नहीं हुआ</string>
     <string name="bridge_port_label">पोर्ट लेबल</string>
     <string name="bridge_port_map">पोर्ट मैपिंग</string>
     <string name="bridge_publish_unavailable">प्रकाशित करने की सहमति की पुष्टि नहीं हो सकी</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">टीम की जानकारी नहीं पढ़ी जा सकी।</string>
     <string name="team_identity_provider">पहचान प्रदाता</string>
     <string name="team_idp_options">OIDC साइन-इन, SCIM टोकन, डायरेक्टरी में बदलाव और समूह की भूमिकाएँ</string>
-    <string name="team_invite_email">ईमेल से आमंत्रित करें</string>
+    <string name="team_invite_email">किसी व्यक्ति को आमंत्रित करें</string>
+    <string name="team_invite_send">निमंत्रण आप खुद भेजते हैं। उनका पहला डिवाइस मंज़ूरी का इंतज़ार करता है।</string>
+    <string name="team_join">किसी टीम में शामिल हों</string>
+    <string name="team_join_as">आप इस नाम से शामिल होंगे</string>
+    <string name="team_join_done">आप टीम में हैं। वहाँ किसी के मंज़ूर करने पर इस डिवाइस को पहुँच मिलेगी।</string>
+    <string name="team_join_invalid">यह किसी टीम का निमंत्रण नहीं है।</string>
+    <string name="team_join_invitation">निमंत्रण</string>
+    <string name="team_join_no_address">निमंत्रण किसी ईमेल पते के लिए होता है, और इस साइन-इन में कोई ईमेल नहीं है। पहले अपने खाते में एक ईमेल जोड़ें।</string>
+    <string name="team_join_open">टीम खोलें</string>
     <string name="team_key_ephemeral">अस्थायी डिवाइस</string>
     <string name="team_key_ephemeral_note">ऑफ़लाइन होते ही वे टीम से हट जाते हैं।</string>
     <string name="team_key_still_waits">इस कुंजी से जुड़ा डिवाइस फिर भी मंज़ूरी का इंतज़ार करेगा।</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">%2$d में से %1$d सीटें इस्तेमाल में</string>
     <string name="team_secret_once">इसे अभी कॉपी करें। यह सिर्फ़ एक बार दिखता है।</string>
     <string name="team_standing">यह नेटवर्क अब एक टीम है। इसके लोग और सेटिंग्स देखने के लिए फिर से साइन इन करें।</string>
+    <string name="team_switch_effect">इससे आप इस डिवाइस पर %1$s से साइन आउट हो जाएँगे। आप वापस बदल सकते हैं।</string>
     <string name="team_sync">डायरेक्टरी सिंक</string>
     <string name="team_sync_new_token">नया टोकन बनाएँ</string>
     <string name="team_sync_new_token_effect">मौजूदा टोकन काम करना बंद कर देगा। नया टोकन एक बार दिखेगा।</string>

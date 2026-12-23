@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -20,11 +21,18 @@ import com.bringyour.network.ui.account.team.TeamAuditUi
 import com.bringyour.network.ui.account.team.TeamAuthKey
 import com.bringyour.network.ui.account.team.TeamAuthKeysFrame
 import com.bringyour.network.ui.account.team.TeamDomain
+import com.bringyour.network.ui.account.team.TeamDomainFrame
 import com.bringyour.network.ui.account.team.TeamDomainRecord
 import com.bringyour.network.ui.account.team.TeamDomainsActions
 import com.bringyour.network.ui.account.team.TeamDomainsFrame
 import com.bringyour.network.ui.account.team.TeamDomainsUi
 import com.bringyour.network.ui.account.team.TeamEntry
+import com.bringyour.network.ui.account.team.TeamJoinActions
+import com.bringyour.network.ui.account.team.TeamJoinFrame
+import com.bringyour.network.ui.account.team.TeamJoinUi
+import com.bringyour.network.ui.account.team.TeamNetwork
+import com.bringyour.network.ui.account.team.TeamNetworksActions
+import com.bringyour.network.ui.account.team.TeamNetworksFrame
 import com.bringyour.network.ui.account.team.TeamOverviewActions
 import com.bringyour.network.ui.account.team.TeamOverviewFrame
 import com.bringyour.network.ui.account.team.TeamPeopleActions
@@ -59,6 +67,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 /** Team's pages under the Account tab, each drawn from the state a controller gives, with made-up people. */
 class TeamScreenshotTest : ScreenshotTest() {
@@ -96,7 +106,7 @@ class TeamScreenshotTest : ScreenshotTest() {
     fun compactPersonalNetwork() = capture("team-plan-compact") {
         TeamOverviewFrame(
             owners().copy(
-                accountId = Sdk.SidecarTeamAccountPersonal, seats = null, attention = emptyList(), sections = emptyList(),
+                accountId = Sdk.SidecarTeamAccountPersonal, showJoin = true, seats = null, attention = emptyList(), sections = emptyList(),
                 showAdd = false, showServices = false, showDelete = false,
             ),
             host,
@@ -205,18 +215,60 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedDomains() = capture("team-admin-domain-expanded") {
-        val record = TeamDomainRecord(Sdk.SidecarTeamRecordOwnership, "TXT", "_urnetwork.example.test", "ur-verify=0000")
-        TeamDomainsFrame(
-            TeamDomainsUi(
-                content,
-                listOf(
-                    TeamDomain("example.test", Sdk.SidecarTeamDomainVerified, 0, 0, emptyList(), recordsUnread = false),
-                    TeamDomain("new.example.test", Sdk.SidecarTeamDomainMissing, 0, 0, listOf(record), recordsUnread = false),
+        TeamDomainsFrame(domains(), host, object : TeamDomainsActions {}, onBack = {})
+    }
+
+    // one domain: whether the network holds it, its records to copy, and its mail
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactDomain() = capture("team-domain-compact") {
+        val domains = domains()
+        TeamDomainFrame(domains, domains.domains.first(), host, object : TeamDomainsActions {}, onBack = {})
+    }
+
+    // TM2: joining from the invitation, before and after
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactJoin() = capture("team-join-compact") {
+        TeamJoinFrame(join(), TextFieldValue("ur-invite-example"), object : TeamJoinActions {}, onBack = {})
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactJoined() = capture("team-joined-compact") {
+        TeamJoinFrame(
+            join().copy(stateId = Sdk.SidecarTeamStepDone, canJoin = false, roleId = Sdk.SidecarTeamRoleMember),
+            TextFieldValue(),
+            object : TeamJoinActions {},
+            onBack = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
+    fun mediumJoinRefusedLargeTextRtl() = capture("team-join-refused-medium-rtl") {
+        TeamJoinFrame(
+            join().copy(addresses = emptyList(), signInReasonId = Sdk.SidecarTeamJoinNoAddress, inviteErrorId = Sdk.SidecarTeamFieldInvalid, canJoin = false),
+            TextFieldValue("example"),
+            object : TeamJoinActions {},
+            onBack = {},
+        )
+    }
+
+    // A3: the person's networks, this device's marked
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactNetworks() = capture("team-networks-compact") {
+        TeamNetworksFrame(
+            owners().copy(
+                networksRead = content,
+                networks = listOf(
+                    TeamNetwork("1", "Example Team", Sdk.SidecarTeamRoleOwner, "team", current = true),
+                    TeamNetwork("2", "alex", Sdk.SidecarTeamRoleOwner, "free", current = false),
                 ),
-                whole = true, changeReasonId = "", full = false, form = null, check = null, removal = null,
             ),
             host,
-            object : TeamDomainsActions {},
+            object : TeamNetworksActions {},
             onBack = {},
         )
     }
@@ -245,8 +297,9 @@ class TeamScreenshotTest : ScreenshotTest() {
                 content,
                 window(
                     listOf(
-                        TeamAuditEvent("2", hour, "alex@example.test", "member.role_set", "sam@example.test", "ok"),
-                        TeamAuditEvent("1", hour, "sam@example.test", "auth_key.create", "", "refused"),
+                        TeamAuditEvent("3", noon, "alex@example.test", "member.role_set", "sam@example.test", "ok", Sdk.SidecarDayToday),
+                        TeamAuditEvent("2", noon, "sam@example.test", "auth_key.create", "", "refused", Sdk.SidecarDayToday),
+                        TeamAuditEvent("1", noon, "alex@example.test", "member.remove", "kim@example.test", "ok", Sdk.SidecarDayYesterday),
                     ),
                 ),
                 webhooksRead = content, webhooks = emptyList(), webhooksReasonId = "", webhooksFull = false, change = null,
@@ -270,6 +323,26 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     // long enough ago that its words don't change while the test runs
     private val hour = System.currentTimeMillis() - 90 * 60 * 1000
+    // its time is told, and its day is the group's
+    private val noon = ZonedDateTime.of(2026, 1, 1, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    private fun join() = TeamJoinUi(
+        content, addresses = listOf("alex@example.test"), networkName = "alex", signInReasonId = "", inviteErrorId = "", canJoin = true,
+        stateId = "", error = null, roleId = "", opening = null,
+    )
+
+    private fun domains() = TeamDomainsUi(
+        content,
+        listOf(
+            TeamDomain(
+                "example.test", Sdk.SidecarTeamDomainVerified, hour, 0,
+                listOf(TeamDomainRecord(Sdk.SidecarTeamRecordOwnership, "TXT", "_urnetwork.example.test", "ur-verify=0000")),
+                recordsUnread = false,
+            ),
+            TeamDomain("new.example.test", Sdk.SidecarTeamDomainMissing, 0, 0, emptyList(), recordsUnread = false),
+        ),
+        whole = true, changeReasonId = "", full = false, form = null, check = null, removal = null,
+    )
 
     private fun entry(id: String, count: Long? = null, reasonId: String = "") =
         TeamEntry(id, count, countOver = false, enabled = reasonId.isEmpty(), reasonId = reasonId)

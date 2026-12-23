@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">Hakuna ncha za mawasiliano zilizochapishwa zinazolingana.</string>
     <string name="bridge_own_device">Kifaa chako kingine</string>
     <string name="bridge_own_only">Vifaa vyako tu ndivyo vimeorodheshwa hapa.</string>
+    <string name="bridge_part_unsaved">Haijahifadhiwa</string>
     <string name="bridge_port_label">Lebo ya mlango</string>
     <string name="bridge_port_map">Upangaji wa bandari</string>
     <string name="bridge_publish_unavailable">Idhini ya kuchapisha haikuweza kuthibitishwa</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">Timu haikuweza kusomwa.</string>
     <string name="team_identity_provider">Mtoa huduma wa utambulisho</string>
     <string name="team_idp_options">Kuingia kwa OIDC, tokeni za SCIM, mabadiliko ya saraka na majukumu ya vikundi</string>
-    <string name="team_invite_email">Alika kwa barua pepe</string>
+    <string name="team_invite_email">Alika mtu</string>
+    <string name="team_invite_send">Unatuma mwaliko mwenyewe. Kifaa cha kwanza cha mtu huyo husubiri idhini.</string>
+    <string name="team_join">Jiunge na timu</string>
+    <string name="team_join_as">Unajiunga kama</string>
+    <string name="team_join_done">Uko kwenye timu. Kifaa hiki kitapata ufikiaji mtu wa timu akikiidhinisha.</string>
+    <string name="team_join_invalid">Huu si mwaliko wa timu.</string>
+    <string name="team_join_invitation">Mwaliko</string>
+    <string name="team_join_no_address">Mwaliko ni wa anwani ya barua pepe, na njia hii ya kuingia haina. Ongeza moja kwenye akaunti yako kwanza.</string>
+    <string name="team_join_open">Fungua timu</string>
     <string name="team_key_ephemeral">Vifaa vya muda</string>
     <string name="team_key_ephemeral_note">Vinaondoka kwenye timu vinapokuwa nje ya mtandao.</string>
     <string name="team_key_still_waits">Kifaa kilichoongezwa kwa ufunguo huu bado kinasubiri idhini.</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">Nafasi %1$d kati ya %2$d zimetumika</string>
     <string name="team_secret_once">Nakili sasa. Inaonyeshwa mara moja tu.</string>
     <string name="team_standing">Mtandao huu sasa ni timu. Ingia tena ili uone watu na mipangilio yake.</string>
+    <string name="team_switch_effect">Hii itakuondoa kwenye %1$s kwenye kifaa hiki. Unaweza kurudi.</string>
     <string name="team_sync">Usawazishaji wa saraka</string>
     <string name="team_sync_new_token">Tengeneza tokeni mpya</string>
     <string name="team_sync_new_token_effect">Tokeni ya sasa itaacha kufanya kazi. Utaona mpya mara moja.</string>

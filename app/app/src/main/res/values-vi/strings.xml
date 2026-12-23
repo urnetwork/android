@@ -820,6 +820,7 @@
     <string name="bridge_no_matching">Không có điểm cuối đã công bố nào phù hợp.</string>
     <string name="bridge_own_device">Thiết bị khác của bạn</string>
     <string name="bridge_own_only">Ở đây chỉ có thiết bị của bạn.</string>
+    <string name="bridge_part_unsaved">Chưa lưu</string>
     <string name="bridge_port_label">Nhãn cổng</string>
     <string name="bridge_port_map">Ánh xạ cổng</string>
     <string name="bridge_publish_unavailable">Không thể xác minh sự đồng ý cho phép công bố</string>
@@ -4081,7 +4082,15 @@
     <string name="team_failed">Không đọc được thông tin nhóm.</string>
     <string name="team_identity_provider">Nhà cung cấp danh tính</string>
     <string name="team_idp_options">Đăng nhập OIDC, mã thông báo SCIM, thay đổi thư mục và vai trò nhóm</string>
-    <string name="team_invite_email">Mời qua email</string>
+    <string name="team_invite_email">Mời một người</string>
+    <string name="team_invite_send">Bạn tự gửi lời mời. Thiết bị đầu tiên của người đó chờ phê duyệt.</string>
+    <string name="team_join">Tham gia nhóm</string>
+    <string name="team_join_as">Bạn tham gia với tên</string>
+    <string name="team_join_done">Bạn đã vào nhóm. Thiết bị này có quyền truy cập khi có người trong nhóm phê duyệt.</string>
+    <string name="team_join_invalid">Đây không phải là lời mời vào nhóm.</string>
+    <string name="team_join_invitation">Lời mời</string>
+    <string name="team_join_no_address">Lời mời dành cho một địa chỉ email, nhưng lần đăng nhập này không có email. Hãy thêm email vào tài khoản trước.</string>
+    <string name="team_join_open">Mở nhóm</string>
     <string name="team_key_ephemeral">Thiết bị tạm thời</string>
     <string name="team_key_ephemeral_note">Chúng rời nhóm khi ngoại tuyến.</string>
     <string name="team_key_still_waits">Thiết bị thêm bằng khóa này vẫn phải chờ phê duyệt.</string>
@@ -4139,6 +4148,7 @@
     <string name="team_seats_used">Đã dùng %1$d trên %2$d chỗ</string>
     <string name="team_secret_once">Hãy sao chép ngay. Chỉ hiển thị một lần.</string>
     <string name="team_standing">Mạng này giờ là một nhóm. Hãy đăng nhập lại để xem thành viên và cài đặt.</string>
+    <string name="team_switch_effect">Thao tác này sẽ đăng xuất bạn khỏi %1$s trên thiết bị này. Bạn có thể chuyển lại.</string>
     <string name="team_sync">Đồng bộ danh bạ</string>
     <string name="team_sync_new_token">Tạo mã thông báo mới</string>
     <string name="team_sync_new_token_effect">Mã hiện tại sẽ ngừng hoạt động. Bạn chỉ thấy mã mới một lần.</string>
