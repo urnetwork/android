@@ -52,8 +52,9 @@ sealed interface SidecarHostState {
     // the host is opening the Sidecar and has no state from the core yet
     data object Starting : SidecarHostState
 
-    // the keychain is closed until the user unlocks the device (Direct Boot)
-    data object Locked : SidecarHostState
+    // the keychain is closed until the user unlocks the device (Direct Boot),
+    // or its key store doesn't open it; with what asks again
+    data class Locked(val retry: (() -> Unit)? = null) : SidecarHostState
 
     // the core's unenrolled, with its reason as the core names it: expired,
     // refused, parent_lost, session_ended or keystore_lost, or none before the
@@ -143,7 +144,7 @@ internal fun sidecarHostStateOf(
     "not_signed_in" -> SidecarHostState.NotSignedIn
     "paused" -> SidecarHostState.Paused
     "starting" -> SidecarHostState.Starting
-    SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
+    SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked(retry)
     SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online

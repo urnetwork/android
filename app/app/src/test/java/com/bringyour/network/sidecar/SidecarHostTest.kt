@@ -13,7 +13,9 @@ class SidecarHostTest {
 
     @Test
     fun theCoresFiveStatesMapWithTheirReasons() {
-        assertEquals(SidecarHostState.Locked, sidecarHostStateOf("locked", "", ""))
+        assertEquals(SidecarHostState.Locked(), sidecarHostStateOf("locked", "", ""))
+        val retry = {}
+        assertEquals(SidecarHostState.Locked(retry), sidecarHostStateOf("locked", "", "", retry = retry))
         assertEquals(SidecarHostState.Unenrolled("expired"), sidecarHostStateOf("unenrolled", "expired", ""))
         assertEquals(SidecarHostState.Unenrolled("keystore_lost"), sidecarHostStateOf("unenrolled", "keystore_lost", ""))
         assertEquals(

@@ -165,6 +165,7 @@ import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
+import com.bringyour.network.ui.components.onTouchDown
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
@@ -330,7 +331,7 @@ fun MainNavHost(
         // over every screen, to see where each touch goes down; its children
         // measure as they did directly in the window
         Box(
-            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor),
+            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor).onTouchDown(mainNavViewModel.touched),
             propagateMinConstraints = true,
         ) {
         // the flavors that sell outside a store share one crypto invoice in the

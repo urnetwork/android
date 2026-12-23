@@ -71,7 +71,7 @@ class NoSidecarNoNoticeTest {
         try {
             for (state in listOf(
                 SidecarHostState.Starting,
-                SidecarHostState.Locked,
+                SidecarHostState.Locked(),
                 SidecarHostState.Unenrolled(SidecarHostState.CORE_REASON_KEYSTORE_LOST),
                 SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_OTHER_SIGN_IN),
                 SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_PERSON_UNKNOWN),

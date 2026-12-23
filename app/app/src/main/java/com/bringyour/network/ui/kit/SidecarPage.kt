@@ -341,6 +341,12 @@ internal fun pageWords(
 /** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
 internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 
+private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
+    is SidecarHostState.Locked -> retry
+    is SidecarHostState.Unavailable -> retry
+    else -> null
+}
+
 private fun SidecarHostState.signInAct(): SidecarSignInAct? = when (this) {
     is SidecarHostState.Unenrolled -> signIn
     is SidecarHostState.Unavailable -> signIn
@@ -358,9 +364,7 @@ internal fun pageHostLine(host: SidecarHostState): String {
 /** What a person can do under [pageHostLine]. A new sign-in asks first, since the app signs them out for it. */
 @Composable
 internal fun pageHostAction(host: SidecarHostState): KitAction? {
-    (host as? SidecarHostState.Unavailable)?.retry?.let {
-        return KitAction(stringResource(R.string.retry), onClick = it)
-    }
+    host.retry()?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
     return when (host.signInAct()) {
         SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {
             KitAction(stringResource(R.string.add_sign_in_method), onClick = it)
