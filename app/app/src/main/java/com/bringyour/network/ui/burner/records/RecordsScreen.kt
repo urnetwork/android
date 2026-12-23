@@ -550,17 +550,19 @@ private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActi
     // the button says that it copies: the value goes to the clipboard once, as the approval's answer comes
     var copies by remember { mutableStateOf(false) }
     val record = step?.record.orEmpty()
+    // the card says that it was copied only once the clipboard has it
+    var copied by remember(record) { mutableStateOf(false) }
     LaunchedEffect(record) {
-        if (copies && record.isNotEmpty()) copy(label, record, true)
+        if (copies && record.isNotEmpty()) copy(label, record, true) { copied = true }
         copies = false
     }
     when {
         step == null -> Unit
         step.loading -> KitSkeleton(1)
         step.record.isNotEmpty() -> KitAttention(
-            title = stringResource(R.string.burner_records_guided_done),
+            title = if (copied) stringResource(R.string.burner_records_guided_done) else step.current + " → " + step.next,
             command = step.owner + "\n" + step.record,
-            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) }),
+            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) { copied = true } }),
         )
         step.id.isNotEmpty() -> KitAttention(
             title = step.current + " → " + step.next,
