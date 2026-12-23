@@ -543,7 +543,7 @@ private fun MainNavHostContent(
             }
         }
         landing.screenIds.forEach { screenId ->
-            navController.openShellScreen(screenId, landing.itemId, sidecarShell, landing.once)
+            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
         }
     }
 
@@ -2852,7 +2852,7 @@ private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement
  * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
  * [itemId] where there are many; [once] keeps the one that already shows.
  */
-private fun NavController.openShellScreen(screenId: String, itemId: String, shellOpen: Boolean, once: Boolean) {
+private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
     val route = when (screenId) {
         "settings" -> Route.Settings
         "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
