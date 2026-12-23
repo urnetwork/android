@@ -15,6 +15,9 @@ import com.bringyour.network.ui.account.bridge.BridgeLocalUi
 import com.bringyour.network.ui.account.bridge.BridgePortUi
 import com.bringyour.network.ui.account.bridge.BridgeRouteUi
 import com.bringyour.network.ui.account.bridge.BridgeRuleUi
+import com.bringyour.network.ui.account.bridge.BridgeSaveContent
+import com.bringyour.network.ui.account.bridge.BridgeSavePart
+import com.bringyour.network.ui.account.bridge.BridgeSaveUi
 import com.bringyour.network.ui.account.bridge.BridgeSignInActions
 import com.bringyour.network.ui.account.bridge.BridgeSignInFrame
 import com.bringyour.network.ui.account.bridge.BridgeSignInUi
@@ -22,6 +25,7 @@ import com.bringyour.network.ui.account.bridge.BridgeUi
 import com.bringyour.network.ui.account.connected.ConnectedAppsActions
 import com.bringyour.network.ui.account.connected.ConnectedAppsFrame
 import com.bringyour.network.ui.account.connected.ConnectedAppsUi
+import com.bringyour.network.ui.account.connected.ConnectedSiteFrame
 import com.bringyour.network.ui.account.connected.ConnectedSiteUi
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.kit.KitBody
@@ -120,11 +124,35 @@ class BridgeScreenshotTest : ScreenshotTest() {
                         site("notes.example.test", Sdk.SidecarConnectedAppsSignIns, paying = false),
                     ),
                 ),
-                showSearch = false, query = "", change = null,
+                showSearch = false, query = "", siteKey = "", site = null, change = null,
             ),
             host,
             object : ConnectedAppsActions {},
             onBack = {},
+        )
+    }
+
+    // A5: one site, with what it may charge and what it used
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactConnectedSite() = capture("connected-apps-site-compact", Route.ConnectedApps) {
+        ConnectedSiteFrame(site("shop.example.test", Sdk.SidecarConnectedAppsPaying, paying = true), busy = false, object : ConnectedAppsActions {})
+    }
+
+    // BR5: a save whose second part waits for the person at the publishing device
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactSaveParts() = capture("bridge-save-parts-compact", Route.Bridge) {
+        BridgeSaveContent(
+            BridgeSaveUi(
+                1, Sdk.SidecarBridgeSaveApproval, endsCharges = false, approvalId = "",
+                parts = listOf(
+                    BridgeSavePart(Sdk.SidecarBridgePartInvites, Sdk.SidecarBridgeStepDone),
+                    BridgeSavePart(Sdk.SidecarBridgePartRoutes, Sdk.SidecarBridgeSaveApproval),
+                    BridgeSavePart(Sdk.SidecarBridgePartSignIn, Sdk.SidecarBridgePartLeft),
+                ),
+            ),
+            object : BridgeSignInActions {},
         )
     }
 
@@ -190,7 +218,7 @@ class BridgeScreenshotTest : ScreenshotTest() {
     )
 
     private fun site(address: String, section: String, paying: Boolean) = ConnectedSiteUi(
-        key = "https://$address", version = 1, group = section, address = address, signedInMillis = hour, deviceName = "Phone",
+        key = "https://$address", group = section, address = address, signedInMillis = hour, deviceName = "Phone",
         paying = paying, refreshing = false, byteCount = 120_000_000, usageMonth = if (paying) YearMonth.of(2026, 12) else null,
         canRevoke = paying, canForget = true,
     )

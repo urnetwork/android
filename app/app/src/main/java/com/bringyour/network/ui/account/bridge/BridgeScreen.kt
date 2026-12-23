@@ -348,6 +348,7 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
     val sections = bridgeSections()
     val none = stringResource(if (ui?.filterId.orEmpty().isEmpty() && ui?.query.orEmpty().isEmpty()) R.string.bridge_no_endpoints else R.string.bridge_no_matching)
     val truncated = stringResource(R.string.bridge_list_truncated)
+    val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
     val updated = device?.updatedMillis?.takeIf { 0 < it }?.let { stringResource(R.string.widget_updated_ago, pageTime(it)) }
     KitScreen(title = device?.shownName() ?: stringResource(R.string.bridge_endpoints), onBack = onBack) {
         KitWindowList(
@@ -372,8 +373,16 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
         ) { entry ->
             KitRow(
                 title = entry.shownName(),
-                supporting = kitFacts(if (device == null) entry.deviceName.ifEmpty { null } else null, entry.kindWords(), entry.description),
-                end = KitEnd.Go(bridgeBadge(entry.badgeId)?.let { stringResource(it) }),
+                supporting = kitFacts(
+                    if (device == null) entry.deviceName.ifEmpty { null } else null,
+                    bridgeBadge(entry.badgeId)?.let { stringResource(it) },
+                    entry.kindWords(),
+                    entry.description,
+                ),
+                // what a person comes for; the page has the rest
+                end = if (!entry.canCopy) KitEnd.Go() else {
+                    KitEnd.Act(KitAction(stringResource(R.string.copy), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseCopy) }))
+                },
                 onClick = { actions.openEntry(entry.key) },
             )
         }
