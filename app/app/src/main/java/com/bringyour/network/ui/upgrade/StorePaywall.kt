@@ -98,7 +98,7 @@ object StorePaywall {
             ContextCompat.getMainExecutor(context).execute {
                 runCatching {
                     context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
-                }.onFailure { Log.i(TAG, "could not open the crypto checkout: ${it.message}") }
+                }.onFailure { Log.i(TAG, "could not open the crypto checkout: ${it.javaClass.simpleName}") }
             }
         }
         val api = deviceManager?.device?.api
