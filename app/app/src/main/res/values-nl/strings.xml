@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Het formaat van de machine is gewijzigd.</string>
     <string name="cloud_notice_signed_in">Dit apparaat kan de machine nu beheren.</string>
     <string name="cloud_price_about">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, gefactureerd door %2$s. Verkeer komt daar nog bij.</string>
-    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %4$s. Verkeer komt daar nog bij.</string>
+    <string name="cloud_price_billed_to">Ongeveer %1$s per maand tegen de lijstprijzen van %2$s, door %2$s gefactureerd aan %3$s. Verkeer komt daar nog bij.</string>
     <string name="cloud_price_needs_region">Kies een regio om de prijs te zien.</string>
     <string name="cloud_price_reading">Prijs wordt gelezen…</string>
     <string name="cloud_price_unread">De prijs kon niet worden gelezen.</string>

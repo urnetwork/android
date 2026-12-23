@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">تم تغيير حجم الجهاز.</string>
     <string name="cloud_notice_signed_in">يمكن لهذا الجهاز الآن إدارته.</string>
     <string name="cloud_price_about">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s. تُضاف حركة البيانات فوق ذلك.</string>
-    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %4$s. تُضاف حركة البيانات فوق ذلك.</string>
+    <string name="cloud_price_billed_to">حوالي %1$s شهريًا بأسعار %2$s المعلنة، تُدفع إلى %2$s على %3$s. تُضاف حركة البيانات فوق ذلك.</string>
     <string name="cloud_price_needs_region">اختر منطقة لرؤية السعر.</string>
     <string name="cloud_price_reading">جارٍ قراءة السعر…</string>
     <string name="cloud_price_unread">تعذّرت قراءة السعر.</string>

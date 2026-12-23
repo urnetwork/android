@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Zmieniono rozmiar maszyny.</string>
     <string name="cloud_notice_signed_in">To urządzenie może teraz nią zarządzać.</string>
     <string name="cloud_price_about">Około %1$s miesięcznie według cennika %2$s, rozlicza %2$s. Ruch jest liczony osobno.</string>
-    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %4$s. Ruch jest liczony osobno.</string>
+    <string name="cloud_price_billed_to">Około %1$s miesięcznie według cennika %2$s, %2$s obciąża %3$s. Ruch jest liczony osobno.</string>
     <string name="cloud_price_needs_region">Wybierz region, aby zobaczyć cenę.</string>
     <string name="cloud_price_reading">Odczytywanie ceny…</string>
     <string name="cloud_price_unread">Nie udało się odczytać ceny.</string>

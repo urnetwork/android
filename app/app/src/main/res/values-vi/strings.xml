@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Đã đổi kích thước máy.</string>
     <string name="cloud_notice_signed_in">Thiết bị này hiện có thể quản lý máy.</string>
     <string name="cloud_price_about">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính phí. Lưu lượng tính thêm.</string>
-    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %4$s. Lưu lượng tính thêm.</string>
+    <string name="cloud_price_billed_to">Khoảng %1$s mỗi tháng theo giá niêm yết của %2$s, do %2$s tính vào %3$s. Lưu lượng tính thêm.</string>
     <string name="cloud_price_needs_region">Chọn một khu vực để xem giá.</string>
     <string name="cloud_price_reading">Đang đọc giá…</string>
     <string name="cloud_price_unread">Không thể đọc giá.</string>

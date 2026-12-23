@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Размер машины изменён.</string>
     <string name="cloud_notice_signed_in">Теперь это устройство может ею управлять.</string>
     <string name="cloud_price_about">Около %1$s в месяц по прейскуранту %2$s, счёт выставляет %2$s. Трафик оплачивается отдельно.</string>
-    <string name="cloud_price_billed_to">Около %1$s в месяц по прейскуранту %2$s, %2$s выставляет счёт на %4$s. Трафик оплачивается отдельно.</string>
+    <string name="cloud_price_billed_to">Около %1$s в месяц по прейскуранту %2$s, %2$s выставляет счёт на %3$s. Трафик оплачивается отдельно.</string>
     <string name="cloud_price_needs_region">Выберите регион, чтобы увидеть цену.</string>
     <string name="cloud_price_reading">Чтение цены…</string>
     <string name="cloud_price_unread">Не удалось прочитать цену.</string>

@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">मशीन का आकार बदल दिया गया।</string>
     <string name="cloud_notice_signed_in">यह डिवाइस अब इसे प्रबंधित कर सकता है।</string>
     <string name="cloud_price_about">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, बिल %2$s करता है। ट्रैफ़िक अलग से।</string>
-    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %4$s को। ट्रैफ़िक अलग से।</string>
+    <string name="cloud_price_billed_to">%2$s की सूची कीमतों पर लगभग %1$s प्रति माह, %2$s का बिल %3$s को। ट्रैफ़िक अलग से।</string>
     <string name="cloud_price_needs_region">कीमत देखने के लिए क्षेत्र चुनें।</string>
     <string name="cloud_price_reading">कीमत पढ़ी जा रही है…</string>
     <string name="cloud_price_unread">कीमत पढ़ी नहीं जा सकी।</string>

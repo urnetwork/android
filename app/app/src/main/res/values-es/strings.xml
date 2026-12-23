@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Se cambió el tamaño de la máquina.</string>
     <string name="cloud_notice_signed_in">Este dispositivo ya puede gestionarla.</string>
     <string name="cloud_price_about">Unos %1$s al mes a los precios de lista de %2$s, facturados por %2$s. El tráfico se cobra aparte.</string>
-    <string name="cloud_price_billed_to">Unos %1$s al mes a los precios de lista de %2$s, facturados por %2$s a %4$s. El tráfico se cobra aparte.</string>
+    <string name="cloud_price_billed_to">Unos %1$s al mes a los precios de lista de %2$s, facturados por %2$s a %3$s. El tráfico se cobra aparte.</string>
     <string name="cloud_price_needs_region">Elige una región para ver el precio.</string>
     <string name="cloud_price_reading">Leyendo el precio…</string>
     <string name="cloud_price_unread">No se pudo leer el precio.</string>

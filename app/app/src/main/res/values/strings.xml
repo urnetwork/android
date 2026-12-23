@@ -1457,7 +1457,7 @@
     <string name="cloud_notice_resized">The machine was resized.</string>
     <string name="cloud_notice_signed_in">This device can manage it now.</string>
     <string name="cloud_price_about">About %1$s a month at %2$s’s list prices, billed by %2$s. Traffic comes on top.</string>
-    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %4$s. Traffic comes on top.</string>
+    <string name="cloud_price_billed_to">About %1$s a month at %2$s’s list prices, billed by %2$s to %3$s. Traffic comes on top.</string>
     <string name="cloud_price_needs_region">Choose a region to see the price.</string>
     <string name="cloud_price_reading">Reading the price…</string>
     <string name="cloud_price_unread">The price couldn’t be read.</string>

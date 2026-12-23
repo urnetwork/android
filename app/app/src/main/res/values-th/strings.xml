@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">ปรับขนาดเครื่องแล้ว</string>
     <string name="cloud_notice_signed_in">อุปกรณ์นี้จัดการเครื่องได้แล้ว</string>
     <string name="cloud_price_about">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s เรียกเก็บโดย %2$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
-    <string name="cloud_price_billed_to">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s โดย %2$s เรียกเก็บจาก %4$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
+    <string name="cloud_price_billed_to">ประมาณ %1$s ต่อเดือนตามราคาประกาศของ %2$s โดย %2$s เรียกเก็บจาก %3$s ค่าการรับส่งข้อมูลคิดเพิ่มต่างหาก</string>
     <string name="cloud_price_needs_region">เลือกภูมิภาคเพื่อดูราคา</string>
     <string name="cloud_price_reading">กำลังอ่านราคา…</string>
     <string name="cloud_price_unread">อ่านราคาไม่ได้</string>

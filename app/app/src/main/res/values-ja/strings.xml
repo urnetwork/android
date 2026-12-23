@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">マシンのサイズを変更しました。</string>
     <string name="cloud_notice_signed_in">このデバイスで管理できるようになりました。</string>
     <string name="cloud_price_about">%2$sの定価で月額 約%1$s。請求元は%2$sです。通信量は別途かかります。</string>
-    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%4$sに請求します。通信量は別途かかります。</string>
+    <string name="cloud_price_billed_to">%2$sの定価で月額 約%1$s。%2$sが%3$sに請求します。通信量は別途かかります。</string>
     <string name="cloud_price_needs_region">料金を見るにはリージョンを選択してください。</string>
     <string name="cloud_price_reading">料金を読み取り中…</string>
     <string name="cloud_price_unread">料金を読み取れませんでした。</string>

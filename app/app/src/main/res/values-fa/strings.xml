@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">اندازه ماشین تغییر کرد.</string>
     <string name="cloud_notice_signed_in">این دستگاه اکنون می‌تواند آن را مدیریت کند.</string>
     <string name="cloud_price_about">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s. ترافیک جداگانه حساب می‌شود.</string>
-    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %4$s. ترافیک جداگانه حساب می‌شود.</string>
+    <string name="cloud_price_billed_to">حدود %1$s در ماه با قیمت‌های اعلام‌شده %2$s، صورت‌حساب از %2$s برای %3$s. ترافیک جداگانه حساب می‌شود.</string>
     <string name="cloud_price_needs_region">برای دیدن قیمت یک منطقه انتخاب کنید.</string>
     <string name="cloud_price_reading">در حال خواندن قیمت…</string>
     <string name="cloud_price_unread">قیمت خوانده نشد.</string>

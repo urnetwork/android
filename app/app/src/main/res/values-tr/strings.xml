@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Makine yeniden boyutlandırıldı.</string>
     <string name="cloud_notice_signed_in">Bu cihaz artık onu yönetebilir.</string>
     <string name="cloud_price_about">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, faturayı %2$s keser. Trafik ayrıca ücretlendirilir.</string>
-    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %4$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
+    <string name="cloud_price_billed_to">%2$s liste fiyatlarıyla ayda yaklaşık %1$s, %2$s faturayı %3$s hesabına keser. Trafik ayrıca ücretlendirilir.</string>
     <string name="cloud_price_needs_region">Fiyatı görmek için bir bölge seçin.</string>
     <string name="cloud_price_reading">Fiyat okunuyor…</string>
     <string name="cloud_price_unread">Fiyat okunamadı.</string>

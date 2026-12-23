@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Το μέγεθος του μηχανήματος άλλαξε.</string>
     <string name="cloud_notice_signed_in">Αυτή η συσκευή μπορεί πλέον να το διαχειρίζεται.</string>
     <string name="cloud_price_about">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
-    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %4$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
+    <string name="cloud_price_billed_to">Περίπου %1$s τον μήνα με τις τιμές καταλόγου του %2$s, με χρέωση από το %2$s στο %3$s. Η κίνηση δεδομένων χρεώνεται επιπλέον.</string>
     <string name="cloud_price_needs_region">Επίλεξε περιοχή για να δεις την τιμή.</string>
     <string name="cloud_price_reading">Ανάγνωση της τιμής…</string>
     <string name="cloud_price_unread">Δεν ήταν δυνατή η ανάγνωση της τιμής.</string>

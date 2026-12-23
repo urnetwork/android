@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Velikost stroje byla změněna.</string>
     <string name="cloud_notice_signed_in">Toto zařízení ho teď může spravovat.</string>
     <string name="cloud_price_about">Asi %1$s měsíčně podle ceníku %2$s, účtuje %2$s. Provoz se platí navíc.</string>
-    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %4$s. Provoz se platí navíc.</string>
+    <string name="cloud_price_billed_to">Asi %1$s měsíčně podle ceníku %2$s, %2$s účtuje na %3$s. Provoz se platí navíc.</string>
     <string name="cloud_price_needs_region">Vyberte region a uvidíte cenu.</string>
     <string name="cloud_price_reading">Načítá se cena…</string>
     <string name="cloud_price_unread">Cenu se nepodařilo načíst.</string>

@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">已调整机器大小。</string>
     <string name="cloud_notice_signed_in">此设备现在可以管理它。</string>
     <string name="cloud_price_about">按 %2$s 标价每月约 %1$s，由 %2$s 收费。流量另计。</string>
-    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %4$s 收费。流量另计。</string>
+    <string name="cloud_price_billed_to">按 %2$s 标价每月约 %1$s，由 %2$s 向 %3$s 收费。流量另计。</string>
     <string name="cloud_price_needs_region">选择区域以查看价格。</string>
     <string name="cloud_price_reading">正在读取价格…</string>
     <string name="cloud_price_unread">无法读取价格。</string>

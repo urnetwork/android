@@ -1411,7 +1411,7 @@
     <string name="cloud_notice_resized">Ukubwa wa mashine umebadilishwa.</string>
     <string name="cloud_notice_signed_in">Kifaa hiki sasa kinaweza kuisimamia.</string>
     <string name="cloud_price_about">Takriban %1$s kwa mwezi kwa bei za orodha za %2$s, hutozwa na %2$s. Trafiki hulipiwa zaidi.</string>
-    <string name="cloud_price_billed_to">Takriban %1$s kwa mwezi kwa bei za orodha za %2$s, %2$s hutoza %4$s. Trafiki hulipiwa zaidi.</string>
+    <string name="cloud_price_billed_to">Takriban %1$s kwa mwezi kwa bei za orodha za %2$s, %2$s hutoza %3$s. Trafiki hulipiwa zaidi.</string>
     <string name="cloud_price_needs_region">Chagua eneo ili kuona bei.</string>
     <string name="cloud_price_reading">Inasoma bei…</string>
     <string name="cloud_price_unread">Bei haikuweza kusomwa.</string>
