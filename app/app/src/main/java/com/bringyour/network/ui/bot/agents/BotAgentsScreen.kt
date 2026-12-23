@@ -378,8 +378,13 @@ private fun botFeedText(item: BotFeedItem): String {
     }
     val reply = item.replies.lastOrNull()?.let { "${botSender(it)}: ${botMessage(it.text, it.withheld)}" }
     val more = (item.replyCount - 1).takeIf { 0 < it }?.let { pluralStringResource(R.plurals.bot_agents_more_replies, it, it) }
-    return listOfNotNull(facts, botMessage(item.text, item.withheld).ifEmpty { null }, reply, more).joinToString("\n")
+    return withoutEmptyLines(listOfNotNull(facts, botMessage(item.text, item.withheld).ifEmpty { null }, reply, more).joinToString("\n"))
 }
+
+/** [text] without its empty lines: where one were the last to be shown, the "…" of a cut text would stand alone on it. */
+internal fun withoutEmptyLines(text: String): String = text.replace(EMPTY_LINES, "\n")
+
+private val EMPTY_LINES = Regex("\\n[\\s\\p{Z}]+")
 
 /** Whom a thread is to, and what to know of it. */
 @Composable
