@@ -5,23 +5,37 @@ import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.NavigationLayout
+import com.bringyour.network.ui.components.WindowLayout
+import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitFrame
@@ -100,6 +114,59 @@ internal fun shellBarWords(bar: ShellBar): String {
             )
         }
     }
+}
+
+/**
+ * A tab's name under its icon, on one line at every text size: it grows less
+ * than the text of the screens, as the platform's own bar holds it, and shrinks
+ * where five names leave it less room. A screen reader says all of it.
+ */
+@Composable
+internal fun ShellTabName(name: String) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)),
+    ) {
+        Text(
+            text = name,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = TAB_NAME_MIN_FONT_SIZE,
+                maxFontSize = LocalTextStyle.current.fontSize,
+                stepSize = 0.5.sp,
+            ),
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+        )
+    }
+}
+
+private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
+private val TAB_NAME_MIN_FONT_SIZE = 8.sp
+
+/**
+ * The bar or the rail for the shell's [tabs]. With their names on they take
+ * the rail in a short window too, where it holds them all between the system's
+ * bars; the tabs the app always had keep the bar there.
+ */
+@Composable
+internal fun shellNavigationLayout(window: WindowLayout, titled: Boolean, tabs: Int): NavigationLayout {
+    val density = LocalDensity.current
+    val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+    val freeDp = window.heightDp - (bars.getTop(density) + bars.getBottom(density)) / density.density
+    return navigationLayoutFor(
+        window.widthDp, window.heightDp, window.tabletop,
+        railFits = titled && namedRailHeightDp(tabs, density.fontScale) <= freeDp,
+    )
+}
+
+/**
+ * What [tabs] with their names take in Material's rail (NavigationRail): each
+ * 56 dp, or its icon, its name's line and their paddings where that is more,
+ * with 4 dp between them and at both ends.
+ */
+internal fun namedRailHeightDp(tabs: Int, fontScale: Float): Float {
+    val tab = maxOf(56f, 40f + 16f * fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE))
+    return tabs * tab + (tabs + 1) * 4f
 }
 
 /** A tab's count of what the person has not read. */

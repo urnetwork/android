@@ -164,7 +164,6 @@ import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
-import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.OverlayMode
@@ -247,8 +246,10 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
+import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
+import com.bringyour.network.ui.shell.shellNavigationLayout
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -437,8 +438,9 @@ private fun MainNavHostContent(
 
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
-    // the bar otherwise and in tabletop (navigationLayoutFor)
-    val navigationLayout = navigationLayoutFor(windowLayout.widthDp, windowLayout.heightDp, windowLayout.tabletop)
+    // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
+    // named tabs take the rail in a lower window too, where it holds them
+    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -1177,7 +1179,7 @@ private fun MainNavHostContent(
 
                                     },
                                     label = if (titled) {
-                                        @Composable { Text(stringResource(id = screen.descriptionId)) }
+                                        @Composable { ShellTabName(stringResource(id = screen.descriptionId)) }
                                     } else {
                                         null
                                     },
