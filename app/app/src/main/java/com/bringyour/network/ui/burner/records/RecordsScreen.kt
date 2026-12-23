@@ -1,0 +1,716 @@
+package com.bringyour.network.ui.burner.records
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.ViewModel
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.burner.ReadPart
+import com.bringyour.network.ui.burner.taskWords
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitCode
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sdk
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
+internal class RecordsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val records = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openMailRecordsViewController(api) }, ::recordsController,
+        isLoading = { it.read.isLoading },
+    )
+}
+
+/** What the mail records ask for. */
+internal interface RecordsActions {
+    fun refresh() = Unit
+    fun checkNow() = Unit
+    fun turnOn() = Unit
+    fun show(domain: String) = Unit
+    fun moreDomains() = Unit
+    fun moreRecords() = Unit
+    fun openFix() = Unit
+    fun closeFix() = Unit
+    fun applyFix(id: String) = Unit
+    fun replaceKey(id: String, key: String) = Unit
+    fun allowHost(reviewId: String) = Unit
+    fun openStep() = Unit
+    fun closeStep() = Unit
+    fun copyStep(id: String) = Unit
+    fun setUp(domain: String, withDelivery: Boolean) = Unit
+    fun addDelivery(domain: String) = Unit
+    fun protect(domain: String) = Unit
+    fun manage(domain: String) = Unit
+    fun stopManaging(domain: String) = Unit
+    fun closeCopy() = Unit
+    fun openProvider(url: String) = Unit
+}
+
+/** The mail records of every domain (B21), or of the one that [domain] names (TM10, TM11). */
+@Composable
+internal fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, domain: String = "", openIndexer: (() -> Unit)? = null) {
+    val page = viewModel.records
+    val host by viewModel.hostState.collectAsState()
+    val uris = LocalUriHandler.current
+    LaunchedEffect(page.holder, domain) { if (domain.isNotEmpty()) page.controller?.showDomain(domain) }
+    val actions = remember(viewModel, uris) {
+        object : RecordsActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun checkNow() {
+                page.controller?.checkNow()
+            }
+
+            override fun turnOn() {
+                page.controller?.turnOnMail()
+            }
+
+            override fun show(domain: String) {
+                page.controller?.showDomain(domain)
+            }
+
+            override fun moreDomains() {
+                page.controller?.loadMoreDomains()
+            }
+
+            override fun moreRecords() {
+                page.controller?.loadMoreRecords()
+            }
+
+            override fun openFix() {
+                page.controller?.openFix()
+            }
+
+            override fun closeFix() {
+                page.controller?.closeFix()
+            }
+
+            override fun applyFix(id: String) {
+                page.controller?.applyFix(id)
+            }
+
+            override fun replaceKey(id: String, key: String) {
+                page.controller?.replaceKey(id, key)
+            }
+
+            override fun allowHost(reviewId: String) {
+                page.controller?.allowHost(reviewId)
+            }
+
+            override fun openStep() {
+                page.controller?.openStep()
+            }
+
+            override fun closeStep() {
+                page.controller?.closeStep()
+            }
+
+            override fun copyStep(id: String) {
+                page.controller?.copyStep(id)
+            }
+
+            override fun setUp(domain: String, withDelivery: Boolean) {
+                page.controller?.setUpDomain(domain, withDelivery)
+            }
+
+            override fun addDelivery(domain: String) {
+                page.controller?.addDelivery(domain)
+            }
+
+            override fun protect(domain: String) {
+                page.controller?.protectDomain(domain)
+            }
+
+            override fun manage(domain: String) {
+                page.controller?.manageDomain(domain)
+            }
+
+            override fun stopManaging(domain: String) {
+                page.controller?.stopManaging(domain)
+            }
+
+            override fun closeCopy() {
+                page.controller?.closeCopy()
+            }
+
+            override fun openProvider(url: String) {
+                // the check waits for the person to be back, so it is told only of a page that opened
+                if (runCatching { uris.openUri(url) }.isSuccess) page.controller?.openedProvider()
+            }
+        }
+    }
+    RecordsFrame(page.shown(), host, actions, onBack, one = domain.isNotEmpty(), openIndexer = openIndexer)
+}
+
+/** The records, drawn from state alone. */
+@Composable
+internal fun RecordsFrame(
+    ui: RecordsUi?,
+    host: SidecarHostState,
+    actions: RecordsActions,
+    onBack: () -> Unit,
+    // one domain alone, opened from Team: there is no list to go back to
+    one: Boolean = false,
+    openIndexer: (() -> Unit)? = null,
+) {
+    val page = ui?.page
+    if (one) {
+        DomainPane(ui, page, host, actions, onBack)
+    } else {
+        KitPanes(
+            detail = if (page == null) null else ({ DomainPane(ui, page, host, actions) { actions.show("") } }),
+            onCloseDetail = { actions.show("") },
+            list = { DomainList(ui, host, actions, onBack, openIndexer) },
+        )
+    }
+    ui?.fix?.let { fix -> FixSheet(fix, ui, host, actions) }
+    ui?.copy?.let { copy -> CopySheet(copy, actions) }
+}
+
+/** B21: whether the mail is on, and each domain with what it needs. */
+@Composable
+private fun DomainList(
+    ui: RecordsUi?,
+    host: SidecarHostState,
+    actions: RecordsActions,
+    onBack: () -> Unit,
+    openIndexer: (() -> Unit)?,
+) {
+    var turningOn by remember { mutableStateOf(false) }
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.burner_records_empty),
+        failed = stringResource(R.string.load_failed),
+    )
+    val said = ui?.let { recordsNotice(it) }
+    KitScreen(
+        title = stringResource(R.string.burner_records_title),
+        onBack = onBack,
+        foot = {
+            if (ui?.canTurnOn == true) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_enable)) { turningOn = true },
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = ui.act == Sdk.SidecarMailRecordsActTurnOn && ui.task.running,
+                )
+            } else if (ui?.canCheck == true) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_check), onClick = actions::checkNow),
+                    KitWeight.Secondary,
+                    fill = true,
+                    busy = ui.checking,
+                )
+            }
+        },
+    ) {
+        KitColumn {
+            if (said != null) note(said, key = "said")
+            group("mail") {
+                KitRow(
+                    title = stringResource(
+                        when (ui?.mailState) {
+                            Sdk.SidecarNetworkMailOn -> R.string.burner_records_on
+                            Sdk.SidecarNetworkMailOff -> R.string.burner_mail_off
+                            Sdk.SidecarNetworkMailUnknown -> R.string.burner_unavailable
+                            else -> R.string.burner_records_checking
+                        },
+                    ),
+                )
+                if (openIndexer != null) {
+                    KitRow(
+                        title = stringResource(R.string.burner_indexer),
+                        end = KitEnd.Go(ui?.receiver?.name?.ifEmpty { null }),
+                        onClick = openIndexer,
+                    )
+                }
+            }
+            read(read.shown, words, onRetry = actions::refresh) {
+                rows(ui?.domains.orEmpty(), key = { it.key }) { row ->
+                    KitRow(
+                        title = pageAddress(row.key),
+                        supporting = kitFacts(domainPrompt(row), domainChecked(row)),
+                        end = KitEnd.Go(),
+                        selected = row.key == ui?.page?.domain?.key,
+                        onClick = { actions.show(row.key) },
+                    )
+                }
+                more(ui?.moreDomains ?: KitMore.End, "", onMore = actions::moreDomains)
+            }
+        }
+    }
+    if (turningOn) {
+        KitConfirm(
+            title = stringResource(R.string.burner_records_enable),
+            body = stringResource(R.string.burner_records_enable_note),
+            confirm = KitAction(stringResource(R.string.burner_records_enable)) {
+                turningOn = false
+                actions.turnOn()
+            },
+            onDismiss = { turningOn = false },
+        )
+    }
+}
+
+/** What the last act came to, null for nothing to say. */
+@Composable
+private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.burner_group_write_unknown) { errorId ->
+    when (errorId) {
+        Sdk.SidecarMailErrorRecordsChanged -> R.string.burner_records_changed
+        Sdk.SidecarMailErrorRecordsRole -> R.string.burner_records_admin
+        else -> R.string.burner_unavailable
+    }
+}
+
+@Composable
+private fun domainPrompt(row: DomainRow): String = when (row.promptId) {
+    Sdk.SidecarMailDomainSet -> stringResource(R.string.burner_records_ready)
+    Sdk.SidecarMailDomainFix -> stringResource(R.string.burner_records_fix_count, row.fixCount.toString())
+    Sdk.SidecarMailDomainOnDevice -> stringResource(
+        R.string.burner_records_device,
+        row.device.ifEmpty { stringResource(R.string.burner_provider_other_device) },
+    )
+    Sdk.SidecarMailDomainAskAdmin -> stringResource(R.string.burner_records_admin)
+    Sdk.SidecarMailDomainChecking -> stringResource(R.string.burner_records_checking)
+    Sdk.SidecarMailDomainOurs -> stringResource(R.string.burner_records_ours)
+    Sdk.SidecarMailDomainRemove -> stringResource(R.string.burner_records_remove)
+    else -> stringResource(R.string.burner_unavailable)
+}
+
+@Composable
+private fun domainChecked(row: DomainRow): String? =
+    if (row.checkedMillis == 0L) null else stringResource(R.string.burner_records_checked, pageTime(row.checkedMillis))
+
+/** One domain: what it needs, its records, and for the person's own domain its set up and its policy. */
+@Composable
+private fun DomainPane(ui: RecordsUi?, page: DomainPage?, host: SidecarHostState, actions: RecordsActions, onClose: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.burner_records_empty),
+        failed = stringResource(R.string.load_failed),
+    )
+    val said = ui?.let { recordsNotice(it) }
+    val history = stringResource(R.string.burner_records_history)
+    val title = stringResource(R.string.burner_records_title)
+    var openKey by rememberSaveable { mutableStateOf("") }
+    val busy = ui?.task?.running == true
+    KitScreen(
+        title = page?.domain?.key?.let { pageAddress(it) } ?: title,
+        onBack = onClose,
+        foot = {
+            if (page?.canFix == true) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_fix), enabled = !busy, onClick = actions::openFix),
+                    KitWeight.Primary,
+                    fill = true,
+                )
+            } else if (ui?.canCheck == true) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_check), enabled = !busy, onClick = actions::checkNow),
+                    KitWeight.Secondary,
+                    fill = true,
+                    busy = ui.checking,
+                )
+            }
+        },
+    ) {
+        KitColumn {
+            if (said != null) note(said, key = "said")
+            read(read.shown, words, onRetry = actions::refresh) {
+                if (ui == null || page == null) {
+                    block("gone") { KitMessage(stringResource(R.string.burner_records_empty)) }
+                    return@read
+                }
+                block("prompt") { KitNote(kitFacts(domainPrompt(page.domain), domainChecked(page.domain)).orEmpty()) }
+                hostReview(page, actions, busy)
+                setUp(page, actions, busy)
+                policy(page, ui, actions, busy)
+                title(title, key = "records-title")
+                rows(page.records, key = { "record:" + it.key }) { record -> RecordRow(record) { openKey = record.key } }
+                more(page.moreRecords, "", key = "more-records", onMore = actions::moreRecords)
+                if (page.events.isNotEmpty()) {
+                    title(history, key = "history")
+                    rows(page.events.withIndex().toList(), key = { "event:" + it.index }) { (_, event) ->
+                        KitRow(
+                            title = recordPurpose(event.purposeId).first,
+                            supporting = eventWords(event),
+                            end = KitEnd.Value(pageTime(event.timeMillis)),
+                        )
+                    }
+                }
+            }
+        }
+    }
+    page?.records?.firstOrNull { it.key == openKey }?.let { record -> RecordSheet(record) { openKey = "" } }
+}
+
+/** The mail host of the person's domain, to allow only after what that gives is read whole. */
+private fun KitColumnScope.hostReview(page: DomainPage, actions: RecordsActions, busy: Boolean) {
+    val host = page.host ?: return
+    when (host.state) {
+        Sdk.SidecarMailHostLoading -> block("host") { KitSkeleton(1) }
+        Sdk.SidecarMailHostFailed -> block("host") {
+            KitMessage(
+                stringResource(R.string.load_failed),
+                action = KitAction(stringResource(R.string.retry), onClick = actions::refresh),
+                inCard = true,
+            )
+        }
+        Sdk.SidecarMailHostReview -> block("host") {
+            val known = host.disclosureId == Sdk.SidecarMailHostDisclosureWeak
+            KitAttention(
+                title = stringResource(R.string.burner_records_policy_allow),
+                // words this build does not have are never agreed to
+                body = stringResource(if (known) R.string.burner_records_policy_disclosure else R.string.burner_unavailable),
+                command = host.host + "\n" + host.owner,
+                actions = if (!known) {
+                    emptyList()
+                } else {
+                    listOf(KitAction(stringResource(R.string.burner_records_policy_allow), enabled = !busy) { actions.allowHost(host.reviewId) })
+                },
+            )
+        }
+        Sdk.SidecarMailHostApproved -> block("host") { KitNote(stringResource(R.string.burner_records_policy_allowed)) }
+        else -> Unit
+    }
+}
+
+private fun KitColumnScope.setUp(page: DomainPage, actions: RecordsActions, busy: Boolean) {
+    if (!page.canChange) return
+    if (page.needsSetUp) {
+        block("set-up") {
+            var delivery by remember(page.domain.key) { mutableStateOf(false) }
+            Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                KitNote(stringResource(R.string.burner_records_delegate))
+                if (page.canAddDelivery) {
+                    KitGroup {
+                        KitRow(
+                            title = stringResource(R.string.burner_consent_mx),
+                            end = KitEnd.Switch(delivery) { delivery = it },
+                        )
+                    }
+                }
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_setup), enabled = !busy) {
+                        actions.setUp(page.domain.key, delivery && page.canAddDelivery)
+                    },
+                    KitWeight.Primary,
+                    fill = true,
+                )
+            }
+        }
+    } else if (page.canAddDelivery) {
+        group("delivery") {
+            KitRow(
+                title = recordPurpose(Sdk.SidecarMailRecordDelivery).first,
+                supporting = recordPurpose(Sdk.SidecarMailRecordDelivery).second,
+                end = KitEnd.Act(
+                    KitAction(stringResource(R.string.copy), enabled = !busy) { actions.addDelivery(page.domain.key) },
+                ),
+            )
+        }
+    }
+}
+
+/** How the domain is protected from mail that fakes it: managed, or each step approved. */
+private fun KitColumnScope.policy(page: DomainPage, ui: RecordsUi, actions: RecordsActions, busy: Boolean) {
+    val policy = page.policy ?: return
+    block("policy") {
+        var stopping by remember { mutableStateOf(false) }
+        var manage by remember(page.domain.key) { mutableStateOf(false) }
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            KitNote(stringResource(R.string.burner_records_policy))
+            if (policy.managed || policy.leaving) {
+                KitGroup {
+                    KitRow(
+                        title = stringResource(R.string.burner_records_managed, policy.stage),
+                        supporting = kitFacts(
+                            if (policy.sinceMillis == 0L) null else pageTime(policy.sinceMillis),
+                            holdWords(policy),
+                        ),
+                    )
+                    if (page.canStopManaging) {
+                        KitRow(
+                            title = stringResource(R.string.burner_records_stop),
+                            end = KitEnd.Act(KitAction(stringResource(R.string.burner_records_stop), danger = true, enabled = !busy) { stopping = true }),
+                        )
+                    }
+                }
+            } else if (page.canChange) {
+                KitChoice(
+                    options = listOf(
+                        KitOption(
+                            false,
+                            stringResource(R.string.burner_records_approve),
+                            stringResource(R.string.burner_records_policy_note),
+                        ),
+                        KitOption(
+                            true,
+                            stringResource(R.string.burner_records_manage),
+                            stringResource(R.string.burner_records_manage_note),
+                        ),
+                    ),
+                    selected = manage,
+                    onSelect = { manage = it },
+                )
+                KitButton(
+                    KitAction(stringResource(R.string.continue_txt), enabled = !busy) {
+                        if (manage) actions.manage(page.domain.key) else actions.protect(page.domain.key)
+                    },
+                    KitWeight.Secondary,
+                    fill = true,
+                )
+                if (!manage) PolicyStep(page.step, ui, actions, busy)
+            }
+        }
+        if (stopping) {
+            KitConfirm(
+                title = stringResource(R.string.burner_records_stop),
+                body = stringResource(R.string.burner_records_replace_cname),
+                confirm = KitAction(stringResource(R.string.burner_records_stop), danger = true) {
+                    stopping = false
+                    actions.stopManaging(page.domain.key)
+                },
+                onDismiss = { stopping = false },
+            )
+        }
+    }
+}
+
+/** One step up of the policy: exactly what changes, approved once, and its record copied. */
+@Composable
+private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActions, busy: Boolean) {
+    val copy = rememberKitCopy()
+    val label = stringResource(R.string.burner_records_dmarc)
+    when {
+        step == null -> KitButton(
+            KitAction(stringResource(R.string.burner_records_approve), enabled = !busy, onClick = actions::openStep),
+            KitWeight.Text,
+        )
+        step.loading -> KitSkeleton(1)
+        step.none -> KitNote(stringResource(R.string.burner_records_reports))
+        step.record.isNotEmpty() -> KitAttention(
+            title = stringResource(R.string.burner_records_guided_done),
+            command = step.owner + "\n" + step.record,
+            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) }),
+        )
+        else -> KitAttention(
+            title = step.current + " → " + step.next,
+            body = stringResource(
+                if (step.next == "quarantine") R.string.burner_records_guided_quarantine else R.string.burner_records_guided_reject,
+            ),
+            command = step.owner,
+            actions = listOf(
+                KitAction(
+                    stringResource(R.string.burner_records_guided_approve),
+                    enabled = !busy && ui.act != Sdk.SidecarMailRecordsActStep,
+                ) { actions.copyStep(step.id) },
+                KitAction(stringResource(R.string.cancel), onClick = actions::closeStep),
+            ),
+        )
+    }
+}
+
+@Composable
+private fun holdWords(policy: DnsPolicy): String? = when (policy.holdId) {
+    Sdk.SidecarMailPolicyHoldNone -> null
+    Sdk.SidecarMailPolicyHoldUnsigned ->
+        stringResource(R.string.burner_records_unsigned, policy.holdCount.toString(), pageAddress(policy.holdNetwork))
+    Sdk.SidecarMailPolicyHoldReplaced -> stringResource(R.string.burner_records_replaced)
+    Sdk.SidecarMailPolicyHoldChecking -> stringResource(R.string.burner_records_checking)
+    else -> stringResource(R.string.burner_records_reports)
+}
+
+@Composable
+private fun RecordRow(record: DnsRecord, onOpen: (() -> Unit)? = null) {
+    val (name, purpose) = recordPurpose(record.purposeId)
+    val end = when (record.stateId) {
+        Sdk.SidecarMailRecordSet, Sdk.SidecarMailRecordNote -> KitEnd.Go(stringResource(recordState(record.stateId)))
+        else -> KitEnd.Chip(stringResource(recordState(record.stateId)), if (record.stateId in wrong) KitTone.Caution else KitTone.Neutral)
+    }
+    KitRow(title = name, supporting = purpose, end = end, onClick = onOpen)
+}
+
+private val wrong = setOf(Sdk.SidecarMailRecordMissing, Sdk.SidecarMailRecordUnexpected)
+
+@StringRes
+private fun recordState(stateId: String): Int = when (stateId) {
+    Sdk.SidecarMailRecordSet -> R.string.burner_cleanup_verified
+    Sdk.SidecarMailRecordMissing -> R.string.burner_records_missing
+    Sdk.SidecarMailRecordUnexpected -> R.string.burner_records_wrong
+    Sdk.SidecarMailRecordChecking -> R.string.burner_records_history_pending
+    Sdk.SidecarMailRecordNote -> R.string.burner_records_note
+    Sdk.SidecarMailRecordUnreachable -> R.string.burner_records_history_unreachable
+    else -> R.string.burner_check_failed
+}
+
+/** A record's short name and what it does: the shared words hold both, "DKIM · verifies the sender’s signature". */
+@Composable
+private fun recordPurpose(purposeId: String): Pair<String, String?> {
+    val words = stringResource(
+        when (purposeId) {
+            Sdk.SidecarMailRecordEncrypted -> R.string.burner_records_encrypted
+            Sdk.SidecarMailRecordSender -> R.string.burner_records_sender
+            Sdk.SidecarMailRecordSigning -> R.string.burner_records_signing
+            Sdk.SidecarMailRecordPolicy -> R.string.burner_records_policy
+            Sdk.SidecarMailRecordSecure -> R.string.burner_records_secure
+            Sdk.SidecarMailRecordReports -> R.string.burner_records_tls
+            else -> R.string.burner_records_delivery
+        },
+    )
+    return words.substringBefore(" · ") to words.substringAfter(" · ", "").ifEmpty { null }
+}
+
+@Composable
+private fun eventWords(event: DnsEvent): String = when (event.actionId) {
+    Sdk.SidecarMailRecordEventFixed -> stringResource(R.string.burner_records_fixed)
+    Sdk.SidecarMailRecordEventManaged -> stringResource(R.string.burner_records_managed, event.stage)
+    Sdk.SidecarMailRecordEventStopped -> stringResource(R.string.burner_records_stopped)
+    Sdk.SidecarMailRecordEventReplaced -> stringResource(R.string.burner_records_replaced)
+    Sdk.SidecarMailRecordEventHeld -> stringResource(R.string.burner_records_hold, event.stage)
+    Sdk.SidecarMailRecordEventWeakened -> stringResource(R.string.burner_records_history_weakened)
+    Sdk.SidecarMailRecordEventUnsigned -> stringResource(R.string.burner_records_history_bogus)
+    else -> stringResource(recordState(event.actionId))
+}
+
+/** One record whole: its name, its type and its value, each exactly as it is set. */
+@Composable
+private fun RecordSheet(record: DnsRecord, onClose: () -> Unit) {
+    KitSheet(title = recordPurpose(record.purposeId).first, onDismiss = onClose) { RecordDetail(record) }
+}
+
+@Composable
+private fun RecordDetail(record: DnsRecord) {
+    val copy = rememberKitCopy()
+    val label = stringResource(R.string.burner_records_title)
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitGroup { KitFacts(listOf(KitFact(record.type, stringResource(recordState(record.stateId))))) }
+        for (value in listOf(record.owner) + record.want.lines()) {
+            if (value.isBlank()) continue
+            KitCode(value)
+            if (record.canCopy) KitButton(KitAction(stringResource(R.string.copy)) { copy(label, value, true) }, KitWeight.Text)
+        }
+        if (record.have.isNotEmpty()) KitNote(stringResource(R.string.burner_records_current, record.have))
+    }
+}
+
+/** B22: exactly what Fix changes. A key that differs is put back by its own approval. */
+@Composable
+private fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
+    val busy = ui.task.running
+    KitSheet(
+        title = stringResource(R.string.burner_records_fix),
+        onDismiss = actions::closeFix,
+        foot = {
+            if (fix.canApply) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_fix), enabled = !busy) { actions.applyFix(fix.id) },
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = busy && ui.act == Sdk.SidecarMailRecordsActFix,
+                )
+            }
+        },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+            ReadPart(fix.read, host, stringResource(R.string.burner_records_ready), actions::openFix) {}
+            for (record in fix.replacements) {
+                KitAttention(
+                    title = recordPurpose(record.purposeId).first,
+                    body = stringResource(R.string.burner_records_replace),
+                    command = record.owner + "\n" + record.want,
+                    actions = listOf(
+                        KitAction(stringResource(R.string.burner_records_replace_button), enabled = !busy) { actions.replaceKey(fix.id, record.key) },
+                    ),
+                )
+            }
+            if (fix.changes.isNotEmpty()) {
+                KitNote(stringResource(R.string.burner_records_only))
+                for (record in fix.changes) RecordDetail(record)
+            }
+        }
+    }
+}
+
+/** The records to set at the domain's DNS host, or the host's own page for them, opened on a tap alone. */
+@Composable
+private fun CopySheet(copy: RecordsCopy, actions: RecordsActions) {
+    KitSheet(
+        title = stringResource(R.string.burner_consent_copy),
+        onDismiss = actions::closeCopy,
+        foot = {
+            if (copy.applyUrl.isNotEmpty() && !copy.loading) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_provider, copy.provider.ifEmpty { copy.applyHost })) {
+                        actions.openProvider(copy.applyUrl)
+                    },
+                    KitWeight.Primary,
+                    fill = true,
+                )
+            } else {
+                KitButton(KitAction(stringResource(R.string.burner_records_check), onClick = actions::checkNow), KitWeight.Secondary, fill = true)
+            }
+        },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+            if (copy.loading) {
+                KitSkeleton(2)
+            } else {
+                if (copy.provider.isNotEmpty()) KitNote(stringResource(R.string.burner_consent_dns, copy.provider))
+                if (copy.act == Sdk.SidecarMailRecordsActStop) KitNote(stringResource(R.string.burner_records_replace_cname))
+                for (record in copy.rows) RecordDetail(record)
+                KitNote(stringResource(R.string.burner_records_wait))
+            }
+        }
+    }
+}

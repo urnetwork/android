@@ -1,0 +1,522 @@
+package com.bringyour.network.screenshots
+
+import androidx.compose.runtime.Composable
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.burner.AddressForm
+import com.bringyour.network.ui.burner.BurnerFillState
+import com.bringyour.network.ui.burner.BurnerHomeActions
+import com.bringyour.network.ui.burner.BurnerHomeFrame
+import com.bringyour.network.ui.burner.BurnerHomeUi
+import com.bringyour.network.ui.burner.CategoryRow
+import com.bringyour.network.ui.burner.FillRow
+import com.bringyour.network.ui.burner.InboxRow
+import com.bringyour.network.ui.burner.LiveCode
+import com.bringyour.network.ui.burner.MailCount
+import com.bringyour.network.ui.burner.MailReceiver
+import com.bringyour.network.ui.burner.category.CategoryActions
+import com.bringyour.network.ui.burner.category.CategoryAddress
+import com.bringyour.network.ui.burner.category.CategoryFrame
+import com.bringyour.network.ui.burner.category.CategoryPageUi
+import com.bringyour.network.ui.burner.category.Login
+import com.bringyour.network.ui.burner.compose.BurnerOutboxFrame
+import com.bringyour.network.ui.burner.compose.ComposeActions
+import com.bringyour.network.ui.burner.compose.ComposeFrame
+import com.bringyour.network.ui.burner.compose.ComposeRecipient
+import com.bringyour.network.ui.burner.compose.ComposeRecipients
+import com.bringyour.network.ui.burner.compose.ComposeTexts
+import com.bringyour.network.ui.burner.compose.ComposeUi
+import com.bringyour.network.ui.burner.compose.OutboxRow
+import com.bringyour.network.ui.burner.compose.OutboxUi
+import com.bringyour.network.ui.burner.group.GroupActions
+import com.bringyour.network.ui.burner.group.GroupFrame
+import com.bringyour.network.ui.burner.group.GroupUi
+import com.bringyour.network.ui.burner.group.Person
+import com.bringyour.network.ui.burner.indexer.IndexerActions
+import com.bringyour.network.ui.burner.indexer.IndexerFrame
+import com.bringyour.network.ui.burner.indexer.IndexerMachine
+import com.bringyour.network.ui.burner.indexer.IndexerPlaces
+import com.bringyour.network.ui.burner.indexer.IndexerUi
+import com.bringyour.network.ui.burner.indexer.SearchDevice
+import com.bringyour.network.ui.burner.mail.MailChip
+import com.bringyour.network.ui.burner.mail.MailFile
+import com.bringyour.network.ui.burner.mail.MailListActions
+import com.bringyour.network.ui.burner.mail.MailListFrame
+import com.bringyour.network.ui.burner.mail.MailListUi
+import com.bringyour.network.ui.burner.mail.MailPlace
+import com.bringyour.network.ui.burner.mail.MailRow
+import com.bringyour.network.ui.burner.mail.Message
+import com.bringyour.network.ui.burner.mail.MessageAct
+import com.bringyour.network.ui.burner.mail.MessageActions
+import com.bringyour.network.ui.burner.mail.MessageContent
+import com.bringyour.network.ui.burner.mail.MessageFrame
+import com.bringyour.network.ui.burner.mail.MessageUi
+import com.bringyour.network.ui.burner.mail.TextPart
+import com.bringyour.network.ui.burner.mailtools.MailToolsActions
+import com.bringyour.network.ui.burner.mailtools.MailToolsFrame
+import com.bringyour.network.ui.burner.mailtools.MailToolsUi
+import com.bringyour.network.ui.burner.records.DnsRecord
+import com.bringyour.network.ui.burner.records.DomainPage
+import com.bringyour.network.ui.burner.records.DomainRow
+import com.bringyour.network.ui.burner.records.RecordsActions
+import com.bringyour.network.ui.burner.records.RecordsFrame
+import com.bringyour.network.ui.burner.records.RecordsNeed
+import com.bringyour.network.ui.burner.records.RecordsUi
+import com.bringyour.network.ui.burner.search.Match
+import com.bringyour.network.ui.burner.search.SearchActions
+import com.bringyour.network.ui.burner.search.SearchFrame
+import com.bringyour.network.ui.burner.search.SearchUi
+import com.bringyour.network.ui.burner.senders.BlockedActions
+import com.bringyour.network.ui.burner.senders.BlockedFrame
+import com.bringyour.network.ui.burner.senders.BlockedRow
+import com.bringyour.network.ui.burner.senders.BlockedUi
+import com.bringyour.network.ui.burner.senders.CleanupActions
+import com.bringyour.network.ui.burner.senders.CleanupFrame
+import com.bringyour.network.ui.burner.senders.CleanupPlace
+import com.bringyour.network.ui.burner.senders.CleanupUi
+import com.bringyour.network.ui.burner.senders.SenderCard
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.URTheme
+import com.bringyour.sdk.Sdk
+import org.junit.After
+import org.junit.Test
+import org.robolectric.annotation.Config
+
+private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
+private const val LARGEST_FONT_SCALE = 2.0f
+
+// 2026-03-02 09:41 UTC
+private const val AT = 1_772_444_460_000L
+
+/**
+ * Burner's screens (B1 to B26) drawn from invented mail, as its controllers
+ * would give it: the home in each window size and theme, first run, mail that
+ * is on another device, and one of each other screen.
+ */
+class BurnerScreenshotTest : ScreenshotTest() {
+
+    private val shown = PageRead(KitShown(KitBody.Content), updatedAtMillis = AT)
+
+    @After
+    fun restoreTheme() {
+        URTheme.colors = DarkURColors
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun home() = window("burner-home-compact") { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeLight() = window("burner-home-compact-light", light = true) { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.MEDIUM)
+    fun homeMedium() = window("burner-home-medium") { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun homeExpanded() = window("burner-home-expanded") { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun homeShortWindow() = window("burner-home-compact-height") { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun homeLargeFont() = window("burner-home-large-font-compact") { Home(home) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun homeRightToLeft() = window("burner-home-rtl-compact") { Home(home) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun homeLoading() = window("burner-home-loading-compact") {
+        Home(BurnerHomeUi(PageRead(KitShown(KitBody.Skeleton)), Sdk.SidecarBurnerHomeNone, indexer = Sdk.SidecarMailIndexerLoading))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun firstRun() = window("burner-home-first-run-compact") { FirstRun() }
+
+    // the approval makes no address by itself, and the page says so
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun addressWaits() = window("burner-home-address-waits-compact") { FirstRun(Sdk.SidecarAddressResultWaiting) }
+
+    @Composable
+    private fun FirstRun(result: String = Sdk.SidecarAddressResultNone) {
+        Home(
+            BurnerHomeUi(
+                read = shown,
+                body = Sdk.SidecarBurnerHomeMail,
+                indexer = Sdk.SidecarMailIndexerNone,
+                indexerAsk = Sdk.SidecarBurnerAskSetUp,
+                create = AddressForm(
+                    "sam.rivera", suffix = "@net.example", check = Sdk.SidecarAddressCheckAvailable, result = result, canCreate = true,
+                ),
+                sendWhenApproved = false,
+                inboxes = listOf(InboxRow("admin", Sdk.SidecarMailInboxAdmin, "admin@net.example")),
+                inboxCount = 1,
+            ),
+            outbox = null,
+            records = null,
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailElsewhere() = window("burner-home-elsewhere-compact") {
+        Home(
+            BurnerHomeUi(
+                read = shown,
+                body = Sdk.SidecarBurnerHomeElsewhere,
+                receiver = MailReceiver(Sdk.SidecarMailPlaceElsewhere, "studio", online = true, canPair = true, canStoreIndexer = true),
+                indexer = Sdk.SidecarMailIndexerNone,
+                indexerAsk = Sdk.SidecarBurnerAskSetUp,
+            ),
+            outbox = null,
+            records = null,
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun allInboxes() = window("burner-list-compact") { List(mail) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun allInboxesLight() = window("burner-list-compact-light", light = true) { List(mail) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun allInboxesLargeFont() = window("burner-list-large-font-compact") { List(mail) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun allInboxesRightToLeft() = window("burner-list-rtl-compact") { List(mail) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun allInboxesOffline() = window("burner-list-offline-compact") {
+        List(mail.copy(read = PageRead(KitShown(KitBody.Content, KitStale.Offline, retry = true), updatedAtMillis = AT)))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun message() = window("burner-message-compact") { Letter() }
+
+    @Test @Config(qualifiers = WindowSizes.MEDIUM)
+    fun messageMedium() = window("burner-message-medium") { Letter() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun category() = window("burner-category-compact") {
+        CategoryFrame(category, SidecarHostState.Online, object : CategoryActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun group() = window("burner-group-compact") {
+        GroupFrame(group, SidecarHostState.Online, object : GroupActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun search() = window("burner-search-compact") {
+        SearchFrame(
+            SearchUi(
+                read = shown, text = "lease", done = true, canSearchOlder = true,
+                matches = listOf(
+                    Match("1", "1", "Lee Park", "lee@post.example", "L", 2, "Lease renewal", "The new lease starts in April.", AT, "sam", Sdk.SidecarSearchHitConfirmed),
+                    Match("2", "2", "Example Homes", "office@homes.example", "E", 4, "Your keys", "Bring the signed lease with you.", AT - 90_000_000, "sam", Sdk.SidecarSearchHitConfirmed),
+                ),
+            ),
+            SidecarHostState.Online, object : SearchActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun compose() = window("burner-compose-compact") {
+        Compose(
+            draft.copy(
+                to = ComposeRecipients(listOf(ComposeRecipient("lee@post.example", bad = false), ComposeRecipient("kim@post", bad = true))),
+                canDiscard = true,
+            ),
+        )
+    }
+
+    // the approval sends nothing by itself, and the message says so
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeWaits() = window("burner-compose-waits-compact") {
+        Compose(draft.copy(locked = true, waiting = true, canSend = true, canEdit = true, canDiscard = true))
+    }
+
+    private val draft = ComposeUi(
+        kind = Sdk.SidecarMailComposeNew,
+        state = Sdk.SidecarMailComposeStateForm,
+        read = shown,
+        from = "sam@net.example",
+        froms = listOf("sam@net.example", "shop@net.example"),
+        to = ComposeRecipients(listOf(ComposeRecipient("lee@post.example", bad = false))),
+        recipientMaxCount = 100,
+        sendWhenApproved = false,
+    )
+
+    @Composable
+    private fun Compose(ui: ComposeUi) = ComposeFrame(ui, ComposeTexts(), SidecarHostState.Online, object : ComposeActions {}, onBack = {})
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun outbox() = window("burner-outbox-compact") { BurnerOutboxFrame(waiting, SidecarHostState.Online, onBack = {}, open = {}) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailTools() = window("burner-mail-tools-compact") {
+        MailToolsFrame(MailToolsUi(read = shown, cleanupRead = shown, cleanupCount = 12, canClean = true, calendarRead = shown), chosen = true, SidecarHostState.Online, object : MailToolsActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun cleanup() = window("burner-cleanup-compact") {
+        CleanupFrame(
+            CleanupUi(
+                read = shown,
+                page = Sdk.SidecarMailCleanupPageCard,
+                cards = listOf(
+                    SenderCard(
+                        "deals", "Example Deals", kind = "list", messageCount = 42, openedCount = 1,
+                        subjects = listOf("Last chance: spring sale", "Your weekly deals"), primary = Sdk.SidecarMailCleanupUnsubscribe,
+                    ),
+                ),
+                leftCount = 6,
+            ),
+            CleanupPlace.Senders(spam = false), SidecarHostState.Online, object : CleanupActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun blocked() = window("burner-blocked-compact") {
+        BlockedFrame(
+            BlockedUi(
+                read = shown, canChange = true, blockedCount = 2, keptCount = 1, canSearch = true,
+                rows = listOf(
+                    BlockedRow("a", "Example Deals", "list", Sdk.SidecarMailBlockedUnsubscribed, timeMillis = AT, canUnblock = true),
+                    BlockedRow("b", "win@prize.example", "sender", Sdk.SidecarMailBlockedBlocked, timeMillis = AT, canUnblock = true),
+                    BlockedRow("c", "Lee Park", "sender", Sdk.SidecarMailBlockedKept, timeMillis = AT),
+                ),
+            ),
+            SidecarHostState.Online, object : BlockedActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun records() = window("burner-records-compact") {
+        RecordsFrame(
+            RecordsUi(
+                read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, needCount = 1,
+                domains = listOf(
+                    DomainRow("mail.example", Sdk.SidecarMailDomainFix, fixCount = 1, checkedMillis = AT),
+                    DomainRow("net.example", Sdk.SidecarMailDomainSet, checkedMillis = AT),
+                ),
+            ),
+            SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsOfOneDomain() = window("burner-records-domain-compact") {
+        val domain = DomainRow("mail.example", Sdk.SidecarMailDomainFix, fixCount = 1, checkedMillis = AT)
+        RecordsFrame(
+            RecordsUi(
+                read = shown, mailState = Sdk.SidecarNetworkMailOn, canCheck = true, needCount = 1, domains = listOf(domain),
+                page = DomainPage(
+                    domain, canFix = true, canChange = true,
+                    records = listOf(
+                        DnsRecord("a", Sdk.SidecarMailRecordDelivery, Sdk.SidecarMailRecordSet, "mail.example", "MX", "10 mx.example"),
+                        DnsRecord("b", Sdk.SidecarMailRecordSigning, Sdk.SidecarMailRecordMissing, "a1._domainkey.mail.example", "CNAME", "a1.keys.example", canCopy = true),
+                    ),
+                ),
+            ),
+            SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun indexerSetup() = window("burner-indexer-setup-compact") {
+        Indexer(
+            IndexerUi(
+                read = shown, indexer = Sdk.SidecarMailIndexerNone, ask = Sdk.SidecarBurnerAskSetUp, optionsRead = shown,
+                options = listOf(Sdk.SidecarMailIndexerSellers, Sdk.SidecarMailIndexerCloud, Sdk.SidecarMailIndexerComputer),
+            ),
+        )
+    }
+
+    // which indexer stands was not read: there is a retry, and nothing to buy a second one with
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun indexerUnknown() = window("burner-indexer-unknown-compact") {
+        Indexer(IndexerUi(read = PageRead(KitShown(KitBody.Failed, retry = true)), indexer = Sdk.SidecarMailIndexerUnknown))
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun indexer() = window("burner-indexer-compact") {
+        Indexer(
+            IndexerUi(
+                read = shown, indexer = Sdk.SidecarMailIndexerStanding, receiver = "indexer-1", receiving = true, serving = true,
+                domains = listOf("net.example", "mail.example"), inboxCount = 3, machineRead = shown, canChange = true,
+                machines = listOf(
+                    IndexerMachine(
+                        "1", "indexer-1", "running", shape = "shared-1x", provider = "Example Cloud", label = "Community",
+                        disclosure = "Example Cloud runs this machine and can see that it is yours.", monthNanoUsd = 5_000_000_000, keeperName = "studio",
+                    ),
+                ),
+                searchRead = shown,
+                search = listOf(
+                    SearchDevice("a", "studio", "online", allowed = true),
+                    SearchDevice("b", "Lee’s laptop", "unreachable", own = false, memberId = "02", member = "Lee Park"),
+                ),
+            ),
+        )
+    }
+
+    private val home = BurnerHomeUi(
+        read = shown,
+        body = Sdk.SidecarBurnerHomeMail,
+        indexer = Sdk.SidecarMailIndexerStanding,
+        canAddInbox = true,
+        canWrite = true,
+        inboxCount = 4,
+        groupCount = 1,
+        categoryCount = 3,
+        burnedCount = 2,
+        inboxes = listOf(
+            InboxRow("all", Sdk.SidecarMailInboxAll, unread = MailCount(12)),
+            InboxRow("sam", Sdk.SidecarMailInboxMain, "sam@net.example", unread = MailCount(9)),
+            InboxRow("shop", Sdk.SidecarMailInboxOwn, "shop@net.example", name = "Shopping", unread = MailCount(3)),
+            InboxRow("admin", Sdk.SidecarMailInboxAdmin, "admin@net.example"),
+        ),
+        groups = listOf(
+            InboxRow(
+                "family", Sdk.SidecarMailInboxGroup, "family@net.example", name = "Family", unread = MailCount(999, more = true),
+                repoId = "family", you = true, people = listOf("Lee Park", "Kim Moss"), others = 2,
+            ),
+        ),
+        categories = listOf(
+            CategoryRow("otter-4821", "shop@otter-4821.net.example", listOf("Corner Shop", "Book Barn"), moreSites = 3, hasPassword = true, hasCode = true, unread = MailCount(2)),
+            CategoryRow("heron-0937", "bank@heron-0937.net.example", listOf("Example Bank"), hasPassword = true, hasPasskey = true, hasNotes = true),
+            CategoryRow("crane-7", "news@crane-7.net.example", paused = true),
+        ),
+        codes = listOf(LiveCode("otter-4821", "Corner Shop", "482913", "482 913")),
+    )
+
+    private val waiting = OutboxUi(
+        count = 3,
+        state = Sdk.SidecarMailOutboxNotSent,
+        rows = listOf(
+            OutboxRow("1", Sdk.SidecarMailOutboxNotSent, listOf("lee@post.example"), 1, "Lease renewal", canRemove = true),
+            OutboxRow("2", Sdk.SidecarMailOutboxWaiting, listOf("kim@post.example"), 3, "Saturday"),
+            OutboxRow("3", Sdk.SidecarMailOutboxSent, listOf("office@homes.example"), 1, "Keys", canRemove = true),
+        ),
+    )
+
+    private fun row(key: String, day: String, name: String, subject: String, snippet: String, at: Long) = MailRow(
+        key, day, name, "$key@post.example", name.take(1), name.length % 6, subject, snippet, at, inboxName = "sam",
+    )
+
+    private val mail = MailListUi(
+        read = shown,
+        place = Sdk.SidecarMailListAll,
+        inboxKind = Sdk.SidecarMailInboxAll,
+        unread = MailCount(12),
+        chips = listOf(MailChip("sam@net.example", "sam"), MailChip("shop@net.example", "Shopping"), MailChip("family@net.example", "Family")),
+        window = KitWindow(
+            listOf(
+                row("a", Sdk.SidecarDayToday, "Corner Shop", "Your sign-in code", "482 913 is your code. It ends in ten minutes.", AT)
+                    .copy(unread = true, code = "482913", codeText = "482 913"),
+                row("b", Sdk.SidecarDayToday, "Lee Park", "Lease renewal", "The new lease starts in April. Can you look at the third page?", AT - 3_600_000)
+                    .copy(unread = true, attachmentCount = 2, flagged = true),
+                row("c", Sdk.SidecarDayYesterday, "Kim Moss", "Saturday", "We could walk to the lake first and eat after.", AT - 90_000_000),
+                row("d", "2026-02", "Example Homes", "Your keys", "Bring the signed lease with you.", AT - 900_000_000),
+            ),
+            KitNewest.First,
+            older = KitMore.Ready,
+        ),
+    )
+
+    private val category = CategoryPageUi(
+        read = shown,
+        label = "otter-4821",
+        name = "Shopping",
+        state = Sdk.SidecarMailCategoryLive,
+        addresses = listOf(
+            CategoryAddress("shop@otter-4821.net.example", "otter-4821", current = true, receives = true),
+            CategoryAddress("shop@finch-11.net.example", "finch-11", current = false, receives = true, endsMillis = AT + 864_000_000),
+        ),
+        canManage = true,
+        canAddLogin = true,
+        canEditLogins = true,
+        loginCount = 2,
+        logins = listOf(
+            Login("1", "Corner Shop", "shopper", "shop@otter-4821.net.example", Sdk.SidecarMailLoginCurrent, hasPassword = true, hasNotes = true, hasCode = true),
+            Login("2", "Book Barn", "shop@finch-11.net.example", "shop@finch-11.net.example", Sdk.SidecarMailLoginEarlier, hasPassword = true, hasPasskey = true),
+        ),
+        mail = mail.window.rows.take(2),
+        mailRead = shown,
+        mailUnread = MailCount(2),
+    )
+
+    private val group = GroupUi(
+        read = shown,
+        address = "family@net.example",
+        name = "Family",
+        repoId = "family",
+        manages = true,
+        canManage = true,
+        personCount = 3,
+        persons = listOf(
+            Person("01", "Sam Rivera", "sam@net.example", "owner", me = true),
+            Person("02", "Lee Park", "lee@net.example", "member", canRemove = true),
+            Person("03", "Kim Moss", "kim@net.example", "member", canRemove = true),
+        ),
+        canAdd = true,
+        mail = mail.window.rows.takeLast(2),
+        mailRead = shown,
+        mailUnread = MailCount(999, more = true),
+    )
+
+    @Composable
+    private fun Home(ui: BurnerHomeUi, outbox: OutboxUi? = waiting, records: RecordsNeed? = RecordsNeed(1, canTurnOn = false)) =
+        BurnerHomeFrame(ui, SidecarHostState.Online, outbox, records, FillRow(BurnerFillState.OFF) {}, object : BurnerHomeActions {}, open = {})
+
+    @Composable
+    private fun List(ui: MailListUi) =
+        MailListFrame(ui, MailPlace.AllInboxes, SidecarHostState.Online, object : MailListActions {}, onBack = {}, open = {})
+
+    @Composable
+    private fun Letter() = MessageFrame(
+        "b",
+        MessageUi(
+            id = "b",
+            read = shown,
+            message = Message(
+                senderName = "Lee Park", senderAddress = "lee@post.example", senderInitial = "L", senderColor = 2, subject = "Lease renewal",
+                timeMillis = AT, address = "sam@net.example", label = Sdk.SidecarMailLabelValidated, replyFrom = "sam@net.example", canBlockSender = true,
+            ),
+            content = MessageContent(
+                listOf(
+                    listOf(TextPart("Hi Sam,")),
+                    listOf(TextPart("The new lease starts in April. It is at "), TextPart("homes.example/lease", "https://homes.example/lease", "homes.example"), TextPart(" for you to read.")),
+                    listOf(TextPart("Lee")),
+                ),
+                listOf("From" to "Lee Park <lee@post.example>", "Subject" to "Lease renewal"),
+            ),
+            files = listOf(MailFile("1", "lease.pdf", Sdk.SidecarMailFileDocument, 482_000), MailFile("2", "plan.png", Sdk.SidecarMailFileImage, 1_900_000)),
+            fileCount = 2,
+            fileByteCount = 2_382_000,
+            bar = listOf(MessageAct(Sdk.SidecarMailActReply), MessageAct(Sdk.SidecarMailChangeArchive, leaves = true), MessageAct(Sdk.SidecarMailChangeTrash, leaves = true)),
+            menu = listOf(MessageAct(Sdk.SidecarMailActForward), MessageAct(Sdk.SidecarMailChangeUnread), MessageAct(Sdk.SidecarMailChangeSpam, leaves = true)),
+        ),
+        SidecarHostState.Online,
+        object : MessageActions {},
+        onBack = {},
+        older = "c",
+    )
+
+    @Composable
+    private fun Indexer(ui: IndexerUi) = IndexerFrame(ui, SidecarHostState.Online, object : IndexerActions {}, IndexerPlaces(), onBack = {})
+
+    private fun window(name: String, light: Boolean = false, content: @Composable () -> Unit) {
+        if (light) URTheme.colors = LightURColors
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BURNER_CONTAINER, tabs = TopLevelTabs.open) { content() }
+        }
+        compose.captureWindow(name)
+    }
+}

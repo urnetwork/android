@@ -1,0 +1,463 @@
+package com.bringyour.network.ui.burner.mail
+
+import android.text.format.DateUtils
+import android.text.format.Formatter
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Forward
+import androidx.compose.material.icons.automirrored.outlined.Reply
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.AttachFile
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.lifecycle.ViewModel
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.burner.BurnerRoute
+import com.bringyour.network.ui.burner.LinkSheet
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitCode
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitRowIcon
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.network.ui.kit.text
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.TextDanger
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
+internal class MessageViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val message = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openMailMessageViewController(api) }, ::messageController,
+        isLoading = { it.read.isLoading },
+    )
+}
+
+/** What a message asks for. */
+internal interface MessageActions {
+    fun refresh() = Unit
+    fun change(change: String) = Unit
+    fun unsubscribe() = Unit
+    fun searchFiles(query: String) = Unit
+    fun moreFiles() = Unit
+    fun undo(number: Long) = Unit
+    fun dismiss(number: Long) = Unit
+}
+
+/** A message (B12). [neighbor] gives the one beside it in the list it was opened from, "" for none. */
+@Composable
+internal fun MessageScreen(
+    id: String,
+    viewModel: MessageViewModel,
+    // the list is beside it, and shows the notice of a change
+    besideList: Boolean,
+    onBack: () -> Unit,
+    neighbor: (id: String, older: Boolean) -> String,
+    // what the neighbors follow: the list as it is now
+    listed: Any?,
+    show: (id: String) -> Unit,
+    open: (BurnerRoute) -> Unit,
+) {
+    val page = viewModel.message
+    val host by viewModel.hostState.collectAsState()
+    LaunchedEffect(page.holder, id) { page.controller?.showMessage(id) }
+    val actions = remember(viewModel) {
+        object : MessageActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun change(change: String) {
+                page.controller?.change(change)
+            }
+
+            override fun unsubscribe() {
+                page.controller?.unsubscribe()
+            }
+
+            override fun searchFiles(query: String) {
+                page.controller?.searchFiles(query)
+            }
+
+            override fun moreFiles() {
+                page.controller?.loadMoreFiles()
+            }
+
+            override fun undo(number: Long) {
+                page.controller?.undo(number)
+            }
+
+            override fun dismiss(number: Long) {
+                page.controller?.dismissNotice(number)
+            }
+        }
+    }
+    val newer = remember(id, listed) { neighbor(id, false) }
+    val older = remember(id, listed) { neighbor(id, true) }
+    // what another message left on the page is not this one's
+    val ui = page.shown()?.takeIf { it.id == id }
+    MessageFrame(id, ui, host, actions, onBack, newer, older, show, open, noticeHere = !besideList)
+}
+
+/** A message, drawn from state alone. */
+@Composable
+internal fun MessageFrame(
+    id: String,
+    ui: MessageUi?,
+    host: SidecarHostState,
+    actions: MessageActions,
+    onBack: () -> Unit,
+    newer: String = "",
+    older: String = "",
+    show: (id: String) -> Unit = {},
+    open: (BurnerRoute) -> Unit = {},
+    noticeHere: Boolean = true,
+) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.burner_gone),
+        failed = stringResource(R.string.load_failed),
+        unavailable = if (read.errorId == Sdk.SidecarMailErrorNoMail) stringResource(R.string.burner_not_ready) else null,
+    )
+    val message = ui?.message?.takeIf { read.shown.body == KitBody.Content }
+    val act: (MessageAct) -> Unit = { act ->
+        when (act.act) {
+            Sdk.SidecarMailActReply -> open(BurnerRoute.Reply(id))
+            Sdk.SidecarMailActForward -> open(BurnerRoute.Forward(id))
+            else -> {
+                actions.change(act.act)
+                if (act.leaves) onBack()
+            }
+        }
+    }
+    val block = KitAction(stringResource(R.string.burner_cleanup_sender)) { open(BurnerRoute.BlockSender(id)) }
+    // the address the person tapped, which opens only once they say so
+    var asked by remember(id) { mutableStateOf<TextPart?>(null) }
+    val title = kitFacts(message?.categoryName?.ifEmpty { null }) ?: message?.address?.let { pageAddress(it.substringBefore('@') + "@") }
+    KitScreen(
+        title = title.orEmpty(),
+        onBack = onBack,
+        overflow = if (message == null) {
+            emptyList()
+        } else {
+            listOfNotNull(
+                KitAction(stringResource(R.string.burner_newer), Icons.Filled.KeyboardArrowUp) { show(newer) }.takeIf { newer.isNotEmpty() },
+                KitAction(stringResource(R.string.burner_older), Icons.Filled.KeyboardArrowDown) { show(older) }.takeIf { older.isNotEmpty() },
+                block.takeIf { message.canBlockSender },
+            ) + ui.menu.map { item -> KitAction(stringResource(actWord(item.act))) { act(item) } }
+        },
+        foot = when {
+            ui?.notice != null && noticeHere -> ({ MailNoticeBar(ui.notice, actions::undo, actions::dismiss) })
+            message != null && ui.bar.isNotEmpty() -> ({ MessageBar(ui.bar, act) })
+            else -> null
+        },
+    ) {
+        val textOnly = stringResource(R.string.burner_text_only)
+        val replies = when {
+            message == null -> null
+            message.replyFrom.isNotEmpty() -> stringResource(R.string.burner_replies_from, pageAddress(message.replyFrom))
+            message.replyBlocked == Sdk.SidecarMailReplyNoAddress -> stringResource(R.string.burner_no_reply)
+            else -> null
+        }
+        KitColumn {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
+                if (message == null) return@read
+                block("subject") { Subject(message.subject) }
+                block("from") { MessageFrom(message) { open(BurnerRoute.Category(message.category)) } }
+                standing(message)
+                unsubscribe(ui, actions)
+                if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
+                ui.content?.let { content -> text(content) { asked = it } }
+                note(textOnly, key = "text-only")
+                files(ui, actions)
+                if (replies != null) note(replies, key = "replies")
+                ui.content?.headers?.takeIf { it.isNotEmpty() }?.let { headers -> block("details") { Details(headers) } }
+            }
+        }
+    }
+    asked?.let { link -> LinkSheet(link.url, link.host) { asked = null } }
+}
+
+@Composable
+private fun Subject(subject: String) {
+    SelectionContainer {
+        Text(
+            subject.ifEmpty { stringResource(R.string.burner_no_subject) },
+            style = KitType.heading.merge(writtenText),
+            color = TextPrimary,
+            modifier = Modifier.semantics { heading() },
+        )
+    }
+}
+
+/** Who it says it is from with the address beside it, where it landed and when. */
+@Composable
+private fun MessageFrom(message: Message, onCategory: () -> Unit) {
+    val context = LocalContext.current
+    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+        SenderCircle(message.senderInitial, message.senderColor)
+        Column(Modifier.weight(1f)) {
+            SelectionContainer {
+                Column {
+                    Text(
+                        message.senderName.ifEmpty { message.senderAddress }.ifEmpty { stringResource(R.string.burner_no_sender) },
+                        style = KitType.body.copy(fontWeight = FontWeight.Bold).merge(writtenText),
+                        color = TextPrimary,
+                    )
+                    // the name is the sender's own claim
+                    if (message.senderName.isNotEmpty() && message.senderAddress.isNotEmpty()) KitNote(pageAddress(message.senderAddress))
+                    KitNote(
+                        kitFacts(
+                            stringResource(R.string.burner_to, pageAddress(message.address)),
+                            DateUtils.formatDateTime(
+                                context,
+                                message.timeMillis,
+                                DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+                            ),
+                        ).orEmpty(),
+                    )
+                }
+            }
+            if (message.category.isNotEmpty()) {
+                KitButton(KitAction(message.categoryName.ifEmpty { pageAddress(message.category) }, onClick = onCategory), KitWeight.Text)
+            }
+        }
+    }
+}
+
+/** Where it is when that is not its inbox, and what the receiver checked, in the receiver's own words. */
+private fun KitColumnScope.standing(message: Message) {
+    if (message.inSpam) {
+        group("spam") {
+            KitRow(title = stringResource(R.string.burner_in_spam), supporting = spamWords(message.spamReason, message.spamPercent))
+        }
+    }
+    if (message.inTrash) group("trash") { KitRow(title = stringResource(R.string.burner_in_trash)) }
+    if (message.label.isNotEmpty() || message.labelStatement.isNotEmpty()) {
+        block("label") {
+            val label = mailLabel(message.label)
+            SelectionContainer {
+                Column {
+                    if (label != null) Text(label.first, style = KitType.detail, color = label.second.text)
+                    if (message.labelStatement.isNotEmpty()) {
+                        Text(message.labelStatement, style = KitType.detail.merge(writtenText), color = TextMuted)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Unsubscribe, for a list's message, and what became of it. */
+private fun KitColumnScope.unsubscribe(ui: MessageUi, actions: MessageActions) {
+    if (ui.unsubscribe == Sdk.SidecarMailUnsubscribeNone) return
+    block("unsubscribe") {
+        Column {
+            unsubscribeWord(ui.unsubscribe, ui.unsubscribeErrorId)?.let { KitNote(stringResource(it)) }
+            val sending = ui.unsubscribe == Sdk.SidecarMailUnsubscribeSending
+            if (ui.canUnsubscribe || sending) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_mail_tools_unsubscribe), onClick = actions::unsubscribe),
+                    KitWeight.Secondary,
+                    busy = sending,
+                )
+            }
+        }
+    }
+}
+
+@StringRes
+internal fun unsubscribeWord(state: String, errorId: String): Int? = when (state) {
+    Sdk.SidecarMailUnsubscribeOffered, Sdk.SidecarMailUnsubscribeSending, Sdk.SidecarMailUnsubscribeNone -> null
+    Sdk.SidecarMailUnsubscribeSent -> R.string.burner_cleanup_sent
+    Sdk.SidecarMailUnsubscribeQueued -> R.string.burner_cleanup_wait
+    Sdk.SidecarMailUnsubscribeWaiting -> R.string.burner_waiting
+    Sdk.SidecarMailUnsubscribeRefused -> R.string.burner_cleanup_refused
+    Sdk.SidecarMailUnsubscribeUnknown -> R.string.burner_cleanup_timeout
+    else -> when (errorId) {
+        "MAIL_UNSUBSCRIBE_SIGNATURE" -> R.string.burner_spam_sender
+        "MAIL_UNSUBSCRIBE_EGRESS" -> R.string.burner_cleanup_delivery
+        else -> R.string.burner_cleanup_unsafe
+    }
+}
+
+/** The text, a block of it at a time. An address on the web is a thing to tap, and nothing of it is fetched. */
+private fun KitColumnScope.text(content: MessageContent, onLink: (TextPart) -> Unit) {
+    if (content.blocks.isEmpty()) {
+        block("text") { KitNote(stringResource(R.string.burner_no_text)) }
+        return
+    }
+    content.blocks.forEachIndexed { index, parts ->
+        block("text:$index") {
+            SelectionContainer {
+                Text(remember(parts) { linkedText(parts, onLink) }, style = KitType.body.merge(writtenText), color = TextPrimary)
+            }
+        }
+    }
+}
+
+private fun linkedText(parts: List<TextPart>, onLink: (TextPart) -> Unit): AnnotatedString = buildAnnotatedString {
+    val styles = TextLinkStyles(SpanStyle(color = BlueMedium, textDecoration = TextDecoration.Underline))
+    for (part in parts) {
+        if (part.url.isEmpty()) {
+            append(part.text)
+        } else {
+            withLink(LinkAnnotation.Clickable(tag = part.url, styles = styles) { onLink(part) }) { append(part.text) }
+        }
+    }
+}
+
+/** What came with it (B19). No call of the core opens one yet (AN-62). */
+private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
+    if (ui.fileCount == 0) return
+    block("files-head") {
+        val context = LocalContext.current
+        KitNote(
+            kitFacts(
+                pluralStringResource(R.plurals.burner_attachments, ui.fileCount, ui.fileCount),
+                Formatter.formatShortFileSize(context, ui.fileByteCount),
+                stringResource(R.string.burner_attachments_coming),
+            ).orEmpty(),
+        )
+    }
+    if (ui.canSearchFiles) {
+        block("files-search") {
+            var query by remember { mutableStateOf(TextFieldValue()) }
+            KitSearch(
+                value = query,
+                onChange = { next ->
+                    query = next
+                    actions.searchFiles(next.text)
+                },
+                label = stringResource(R.string.burner_search_title),
+            )
+        }
+    }
+    rows(ui.files, key = { "file:" + it.key }) { file ->
+        val context = LocalContext.current
+        KitRow(
+            title = file.name.ifEmpty { stringResource(R.string.burner_attachment) },
+            end = KitEnd.Value(Formatter.formatShortFileSize(context, file.byteCount)),
+            leading = { KitRowIcon(Icons.Outlined.AttachFile) },
+        )
+    }
+    more(ui.moreFiles, "", key = "files-more", onMore = actions::moreFiles)
+}
+
+/** The message's own header fields, folded away until they are asked for. */
+@Composable
+private fun Details(headers: List<Pair<String, String>>) {
+    var shown by rememberSaveable { mutableStateOf(false) }
+    Column {
+        KitButton(KitAction(stringResource(R.string.burner_details)) { shown = !shown }, KitWeight.Text)
+        // a field's own name, which no language changes
+        if (shown) KitCode(headers.joinToString("\n") { (name, value) -> "$name: $value" })
+    }
+}
+
+/** What the person can do with the message, in reach of the thumb. */
+@Composable
+private fun MessageBar(bar: List<MessageAct>, act: (MessageAct) -> Unit) {
+    Row(Modifier.fillMaxWidth()) {
+        for (item in bar) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(role = Role.Button) { act(item) }
+                    .heightIn(min = KitSpace.row),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(KitSpace.xs, Alignment.CenterVertically),
+            ) {
+                Icon(actIcon(item.act), contentDescription = null, tint = if (item.act == Sdk.SidecarMailChangeTrash) TextDanger else TextPrimary)
+                Text(stringResource(actWord(item.act)), style = KitType.caption, color = TextMuted, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** What an act is called. */
+@StringRes
+internal fun actWord(act: String): Int = when (act) {
+    Sdk.SidecarMailActReply -> R.string.burner_reply
+    Sdk.SidecarMailActForward -> R.string.burner_forward
+    Sdk.SidecarMailChangeArchive -> R.string.burner_archive
+    Sdk.SidecarMailChangeToInbox -> R.string.burner_move_inbox
+    Sdk.SidecarMailChangeTrash -> R.string.delete
+    Sdk.SidecarMailChangePutBack -> R.string.burner_put_back
+    Sdk.SidecarMailChangeNotSpam -> R.string.burner_not_spam
+    Sdk.SidecarMailChangeSpam -> R.string.burner_mark_spam
+    Sdk.SidecarMailChangeFlag -> R.string.burner_flag
+    Sdk.SidecarMailChangeUnflag -> R.string.burner_unflag
+    else -> R.string.burner_mark_unread
+}
+
+private fun actIcon(act: String): ImageVector = when (act) {
+    Sdk.SidecarMailActReply -> Icons.AutoMirrored.Outlined.Reply
+    Sdk.SidecarMailActForward -> Icons.AutoMirrored.Outlined.Forward
+    Sdk.SidecarMailChangeArchive -> Icons.Outlined.Archive
+    Sdk.SidecarMailChangeTrash -> Icons.Outlined.Delete
+    else -> Icons.Outlined.MoveToInbox
+}
