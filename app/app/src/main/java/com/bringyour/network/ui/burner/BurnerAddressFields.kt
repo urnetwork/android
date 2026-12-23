@@ -45,6 +45,9 @@ import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
 
+// what the shipped field leaves free under its line, for a line of its own
+private val FIELD_FOOT = KitSpace.xl
+
 /** What a form that makes an address asks for. */
 internal interface AddressActions {
     fun edit(text: String) = Unit
@@ -64,41 +67,44 @@ internal fun AddressField(form: AddressForm, actions: AddressActions, modifier: 
     LaunchedEffect(form.fillNumber) { field = TextFieldValue(form.text, TextRange(form.text.length)) }
     val label = stringResource(R.string.burner_address_label)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                Column(Modifier.weight(1f)) {
-                    URTextInput(
-                        value = field,
-                        onValueChange = { next ->
-                            val name = Sdk.sidecarMailNameOf(next.text)
-                            field = if (name == next.text) next else TextFieldValue(name, TextRange(name.length))
-                            actions.edit(name)
-                        },
-                        onDone = { if (form.canCreate) actions.create() },
-                        placeholder = stringResource(R.string.burner_name_hint),
-                        label = label,
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.None,
-                            autoCorrectEnabled = false,
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Done,
-                        ),
-                        isValidating = form.check == Sdk.SidecarAddressCheckChecking,
-                        enabled = !form.creating,
-                        modifier = Modifier.semantics { contentDescription = label },
+        // the check stands in the room the shipped field leaves free under its line
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs - FIELD_FOOT)) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                    Column(Modifier.weight(1f)) {
+                        URTextInput(
+                            value = field,
+                            onValueChange = { next ->
+                                val name = Sdk.sidecarMailNameOf(next.text)
+                                field = if (name == next.text) next else TextFieldValue(name, TextRange(name.length))
+                                actions.edit(name)
+                            },
+                            onDone = { if (form.canCreate) actions.create() },
+                            placeholder = stringResource(R.string.burner_name_hint),
+                            label = label,
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.None,
+                                autoCorrectEnabled = false,
+                                keyboardType = KeyboardType.Email,
+                                imeAction = ImeAction.Done,
+                            ),
+                            isValidating = form.check == Sdk.SidecarAddressCheckChecking,
+                            enabled = !form.creating,
+                            modifier = Modifier.semantics { contentDescription = label },
+                        )
+                    }
+                    Text(
+                        form.suffix,
+                        style = KitType.body,
+                        color = TextMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false).padding(bottom = FIELD_FOOT + KitSpace.s),
                     )
                 }
-                Text(
-                    form.suffix,
-                    style = KitType.body,
-                    color = TextMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false).padding(bottom = KitSpace.xl),
-                )
             }
+            AddressCheckLine(form, actions)
         }
-        AddressCheckLine(form, actions)
         addressResult(form)?.let { (line, tone) ->
             Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
                 Text(line, style = KitType.detail, color = tone.text)

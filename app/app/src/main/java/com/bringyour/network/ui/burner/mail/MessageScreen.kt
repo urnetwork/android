@@ -231,7 +231,7 @@ internal fun MessageFrame(
                 unsubscribe(ui, actions)
                 if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
                 ui.content?.let { content -> text(content) { asked = it } }
-                note(textOnly, key = "text-only")
+                block("text-only") { KitNote(textOnly) }
                 files(ui, actions)
                 if (replies != null) note(replies, key = "replies")
                 ui.content?.headers?.takeIf { it.isNotEmpty() }?.let { headers -> block("details") { Details(headers) } }

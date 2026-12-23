@@ -1,39 +1,57 @@
 package com.bringyour.network.ui.burner
 
-import android.graphics.drawable.GradientDrawable
+import android.graphics.Typeface
 import android.os.Build
 import android.text.InputType
 import android.util.TypedValue
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 
@@ -54,53 +72,117 @@ internal fun SecretField(
     enabled: Boolean,
     kind: SecretKind = SecretKind.Text,
 ) {
-    val edit by rememberUpdatedState(onEdit)
-    val density = LocalDensity.current
-    val padding = with(density) { KitSpace.l.roundToPx() }
-    val radius = with(density) { KitSpace.m.toPx() }
-    val textColor = TextPrimary.toArgb()
-    val hintColor = TextMuted.toArgb()
-    val fill = MainTintedBackgroundBase.toArgb()
-    val border = MainBorderBase.toArgb()
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         KitNote(label)
-        AndroidView(
-            modifier = Modifier.fillMaxWidth(),
-            factory = { context ->
-                EditText(context).apply {
-                    inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or when (kind) {
-                        SecretKind.Text, SecretKind.Search -> InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                        SecretKind.Password -> InputType.TYPE_TEXT_VARIATION_PASSWORD
-                        SecretKind.Lines -> InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                    }
-                    imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_FLAG_NO_EXTRACT_UI or
-                        if (kind == SecretKind.Search) EditorInfo.IME_ACTION_SEARCH else 0
-                    importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
-                    if (Build.VERSION_CODES.R <= Build.VERSION.SDK_INT) {
-                        importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
-                    }
-                    isSaveEnabled = false
-                    if (kind != SecretKind.Lines) maxLines = 1
-                    setPadding(padding, padding, padding, padding)
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, KitType.body.fontSize.value)
-                    background = GradientDrawable().apply { cornerRadius = radius }
-                    setText(begins)
-                    doAfterTextChanged { edit(it?.toString().orEmpty()) }
-                }
-            },
-            update = { field ->
-                field.isEnabled = enabled
-                field.contentDescription = label
-                // the theme's colors, set here so a change of theme reaches them
-                field.setTextColor(textColor)
-                field.setHintTextColor(hintColor)
-                (field.background as? GradientDrawable)?.apply {
-                    setColor(fill)
-                    setStroke(1, border)
-                }
-            },
+        SecretEdit(
+            label,
+            begins,
+            onEdit,
+            enabled,
+            kind,
+            inset = KitSpace.l,
+            Modifier
+                .fillMaxWidth()
+                .background(MainTintedBackgroundBase, KitShape.group)
+                .border(KitSpace.hairline, MainBorderBase, KitShape.group),
         )
     }
+}
+
+/** The search over mail: the kit's, with a [SecretField]'s rules for what is typed. */
+@Composable
+internal fun SecretSearch(label: String, begins: String, onEdit: (String) -> Unit) {
+    // the field is made anew with nothing in it
+    var clears by remember { mutableIntStateOf(0) }
+    var empty by remember { mutableStateOf(begins.isEmpty()) }
+    val clear = stringResource(R.string.clear)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = KitSpace.target)
+            .background(MainTintedBackgroundBase, KitShape.full)
+            .padding(start = KitSpace.m),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.Search, contentDescription = null, tint = TextMuted)
+        Box(Modifier.weight(1f)) {
+            key(clears) {
+                SecretEdit(
+                    label,
+                    if (clears == 0) begins else "",
+                    { text ->
+                        empty = text.isEmpty()
+                        onEdit(text)
+                    },
+                    enabled = true,
+                    SecretKind.Search,
+                    inset = KitSpace.m,
+                    Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        if (!empty) {
+            IconButton(onClick = {
+                clears += 1
+                empty = true
+                onEdit("")
+            }) { Icon(Icons.Filled.Clear, contentDescription = clear, tint = TextMuted) }
+        }
+    }
+}
+
+@Composable
+private fun SecretEdit(
+    label: String,
+    begins: String,
+    onEdit: (String) -> Unit,
+    enabled: Boolean,
+    kind: SecretKind,
+    // around the text, and part of what a tap finds
+    inset: Dp,
+    modifier: Modifier,
+) {
+    val edit by rememberUpdatedState(onEdit)
+    val textColor = TextPrimary.toArgb()
+    val hintColor = TextFaint.toArgb()
+    val padding = with(LocalDensity.current) { inset.roundToPx() }
+    val face = LocalFontFamilyResolver.current.resolve(KitType.body.fontFamily).value as? Typeface
+    AndroidView(
+        modifier = modifier,
+        factory = { context ->
+            EditText(context).apply {
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or when (kind) {
+                    SecretKind.Text, SecretKind.Search -> InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    SecretKind.Password -> InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    SecretKind.Lines -> InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                }
+                // after the input type, which sets a face of its own
+                typeface = face
+                imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or EditorInfo.IME_FLAG_NO_EXTRACT_UI or
+                    if (kind == SecretKind.Search) EditorInfo.IME_ACTION_SEARCH else 0
+                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                if (Build.VERSION_CODES.R <= Build.VERSION.SDK_INT) {
+                    importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
+                }
+                isSaveEnabled = false
+                if (kind != SecretKind.Lines) maxLines = 1
+                setPadding(padding, padding, padding, padding)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, KitType.body.fontSize.value)
+                background = null
+                setText(begins)
+                doAfterTextChanged { edit(it?.toString().orEmpty()) }
+            }
+        },
+        update = { field ->
+            field.isEnabled = enabled
+            field.contentDescription = label
+            // a search is named by what it searches; the others have a label over them
+            if (kind == SecretKind.Search) field.hint = label
+            // the theme's colors, set here so a change of theme reaches them
+            field.setTextColor(textColor)
+            field.setHintTextColor(hintColor)
+        },
+    )
 }
 
 /** A secret that shows, on a card, with its Copy, marked as one. It is kept nowhere but on the screen. */

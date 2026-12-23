@@ -10,7 +10,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,8 +23,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
-import com.bringyour.network.ui.burner.SecretField
-import com.bringyour.network.ui.burner.SecretKind
+import com.bringyour.network.ui.burner.SecretSearch
 import com.bringyour.network.ui.burner.mail.SenderCircle
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -179,33 +177,14 @@ private const val WHERE = "where"
 
 @Composable
 private fun SearchField(ui: SearchUi, actions: SearchActions, onScope: () -> Unit) {
-    // the field is made anew with nothing in it
-    var clears by remember { mutableIntStateOf(0) }
     val place = ui.scopeName
     val label = if (place.isEmpty()) {
         stringResource(R.string.burner_search_hint)
     } else {
         stringResource(R.string.burner_search_one, pageAddress(place))
     }
-    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-        key(clears) {
-            SecretField(
-                label = label,
-                begins = if (clears == 0) ui.text else "",
-                onEdit = actions::setText,
-                enabled = true,
-                kind = SecretKind.Search,
-            )
-        }
-        if (ui.text.isNotEmpty()) {
-            KitButton(
-                KitAction(stringResource(R.string.clear)) {
-                    clears += 1
-                    actions.setText("")
-                },
-                KitWeight.Text,
-            )
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        SecretSearch(label, begins = ui.text, onEdit = actions::setText)
         KitFilters(
             options = listOf(
                 KitOption(WHERE, if (place.isEmpty()) stringResource(R.string.burner_search_inboxes_categories) else pageAddress(place)),

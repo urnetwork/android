@@ -52,6 +52,7 @@ import com.bringyour.network.ui.burner.mail.MessageContent
 import com.bringyour.network.ui.burner.mail.MessageFrame
 import com.bringyour.network.ui.burner.mail.MessageUi
 import com.bringyour.network.ui.burner.mail.TextPart
+import com.bringyour.network.ui.burner.mailtools.LinkedCalendar
 import com.bringyour.network.ui.burner.mailtools.MailToolsActions
 import com.bringyour.network.ui.burner.mailtools.MailToolsFrame
 import com.bringyour.network.ui.burner.mailtools.MailToolsUi
@@ -242,6 +243,12 @@ class BurnerScreenshotTest : ScreenshotTest() {
         Compose(draft.copy(locked = true, waiting = true, canSend = true, canEdit = true, canDiscard = true))
     }
 
+    /** With "Send when approved" on, the approval sends it. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeGoesOnceApproved() = window("burner-compose-on-approval-compact") {
+        Compose(draft.copy(locked = true, onApproval = true, canEdit = true, sendWhenApproved = true))
+    }
+
     private val draft = ComposeUi(
         kind = Sdk.SidecarMailComposeNew,
         state = Sdk.SidecarMailComposeStateForm,
@@ -261,7 +268,13 @@ class BurnerScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun mailTools() = window("burner-mail-tools-compact") {
-        MailToolsFrame(MailToolsUi(read = shown, cleanupRead = shown, cleanupCount = 12, canClean = true, calendarRead = shown), chosen = true, SidecarHostState.Online, object : MailToolsActions {}, onBack = {})
+        MailToolsFrame(
+            MailToolsUi(
+                read = shown, target = Sdk.SidecarMailToolsAvailable, address = "sam@net.example", canClean = true, cleanupRead = shown, cleanupCount = 12,
+                calendarRead = shown, calendars = listOf(LinkedCalendar("a", "Work", "work", "calendar.example", writable = true, isDefault = true)),
+            ),
+            chosen = true, SidecarHostState.Online, object : MailToolsActions {}, onBack = {},
+        )
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -402,7 +415,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
         rows = listOf(
             OutboxRow("1", Sdk.SidecarMailOutboxNotSent, listOf("lee@post.example"), 1, "Lease renewal", canRemove = true),
             OutboxRow("2", Sdk.SidecarMailOutboxWaiting, listOf("kim@post.example"), 3, "Saturday"),
-            OutboxRow("3", Sdk.SidecarMailOutboxSent, listOf("office@homes.example"), 1, "Keys", canRemove = true),
+            OutboxRow("3", Sdk.SidecarMailOutboxOnWay, listOf("office@homes.example"), 1, "Keys", canRemove = true),
         ),
     )
 

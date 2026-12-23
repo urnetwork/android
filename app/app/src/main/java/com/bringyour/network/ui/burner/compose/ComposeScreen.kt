@@ -2,6 +2,8 @@ package com.bringyour.network.ui.burner.compose
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -287,17 +289,23 @@ private fun sendWhenApproved(on: Boolean, actions: ComposeActions) = KitAction(
 /** The fields, and the lines that stay whatever is written. Not lazy: a field keeps its focus while it is out of sight. */
 @Composable
 private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, actions: ComposeActions) {
-    Column(
-        Modifier
-            .tabletReadableColumn()
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
-        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
-    ) {
-        ComposeFields(ui, texts, actions)
-        if (ui.leavesFiles) KitNote(stringResource(R.string.burner_files_stay))
-        KitNote(stringResource(R.string.burner_keeps_draft))
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .tabletReadableColumn()
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+            // the lines stand over Send, or under a text that is longer than the page
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            ComposeFields(ui, texts, actions)
+            Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                if (ui.leavesFiles) KitNote(stringResource(R.string.burner_files_stay))
+                KitNote(stringResource(R.string.burner_keeps_draft))
+            }
+        }
     }
 }
 
@@ -342,7 +350,6 @@ private fun ColumnScope.SendFoot(ui: ComposeUi, actions: ComposeActions) {
             .heightIn(max = 120.dp)
             .verticalScroll(rememberScrollState())
             .semantics { liveRegion = LiveRegionMode.Polite },
-        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         SendLines(ui, actions)
     }
@@ -378,7 +385,7 @@ private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
     }
     if (ui.checkFailed) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
+            Box(Modifier.weight(1f)) {
                 if (ui.checkRefused) {
                     SendWords(stringResource(R.string.burner_check_message_refused), KitTone.Danger)
                 } else {
@@ -392,7 +399,8 @@ private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
 
 @Composable
 private fun SendWords(words: String, tone: KitTone, more: String? = null) {
-    Column {
+    // each keeps its own distance from the next one or Send, so nothing to say takes no room
+    Column(Modifier.padding(bottom = KitSpace.s)) {
         Text(words, style = KitType.detail, color = tone.text)
         if (more != null) KitNote(more)
     }
