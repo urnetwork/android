@@ -60,7 +60,7 @@ class SdkBittensorProofSession(
     override fun bridgeUrl(): String? = try {
         session.bridgeUrl()
     } catch (e: Exception) {
-        Log.i(TAG, "bridge url: ${e.message}")
+        Log.i(TAG, "bridge url: ${walletLogText(e.message)}")
         null
     }
 
@@ -126,7 +126,7 @@ suspend fun startBittensorProofSession(
                 session.setChallenge(result, nowMillis())
                 continuation.resume(Result.success(SdkBittensorProofSession(session)))
             } catch (e: Exception) {
-                Log.i(TAG, "wallet challenge: ${e.message}")
+                Log.i(TAG, "wallet challenge: ${walletLogText(e.message)}")
                 continuation.resume(Result.failure(e))
             }
         }
@@ -174,7 +174,7 @@ suspend fun startBittensorConsentSession(
                 session.setNetworkConsentChallenge(result, nowMillis())
                 continuation.resume(Result.success(SdkBittensorProofSession(session)))
             } catch (e: Exception) {
-                Log.i(TAG, "consent challenge: ${e.message}")
+                Log.i(TAG, "consent challenge: ${walletLogText(e.message)}")
                 continuation.resume(Result.failure(e))
             }
         }

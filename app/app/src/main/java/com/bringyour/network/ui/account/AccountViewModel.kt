@@ -58,6 +58,12 @@ class AccountViewModel @Inject constructor(
      * A legacy guest network (GuestAccount) shows the guest mode: no plan for
      * sale, and "create an account" adds a sign-in method to this network.
      */
+    /** The account as the sdk holds it, for a decision of the sdk's. Read off the main thread. */
+    suspend fun sdkNetworkUser(): com.bringyour.sdk.NetworkUser? {
+        val vc = networkUserVc ?: return null
+        return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { vc.networkUser }
+    }
+
     val setGuestNetwork: (Boolean) -> Unit = { isGuest ->
         isGuestNetwork = isGuest
         setLoginMode(GuestAccount.loginMode(jwtParsed, isGuestNetwork))

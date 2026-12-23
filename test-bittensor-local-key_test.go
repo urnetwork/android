@@ -457,7 +457,9 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	}
 	switcher := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/AccountSwitcher.kt")
 	bittensorKeyContainsAll(t, "Sign out", switcher,
-		"if (BittensorKeySignOut.needsBackup(context)) {\n                            keySignOutPending = true",
+		// the only sign out of the menu: the key's warning comes before it, inside
+		// the question to a guest that would lose what they paid for
+		"guestPaidGate.signOut {\n                            // warned first while the network's payout key isn't saved\n                            if (BittensorKeySignOut.needsBackup(context)) {\n                                keySignOutPending = true\n                            } else {\n                                signOut()\n                            }\n                        }",
 		"BittensorKeySignOutDialog(",
 		"BittensorKeyScreenRequests.request()",
 	)

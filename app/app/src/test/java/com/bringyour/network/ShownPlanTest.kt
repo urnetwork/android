@@ -130,14 +130,19 @@ class ShownPlanTest {
         assertTrue(viewModel.contains("val shownPlan: StateFlow<com.bringyour.network.ShownPlan> = jwtManager.plan"))
     }
 
-    /** Every plan card shows the sdk's plan, and sells Pro only on Free. */
+    /**
+     * Every plan card shows the sdk's plan. Connect's and Settings' sell Pro only
+     * on Free; the Account screen's button is the sdk's decision, which a read
+     * that is on its way or failed never hides (BuyProOfferWiringTest).
+     */
     @Test
     fun everyPlanCardShowsTheSdksPlan() {
         // the Account plan, in every flavor
         for (flavor in listOf("google", "ethos_dapp", "solana_dapp", "ungoogle")) {
             val row = source("$flavor/java/com/bringyour/network/ui/account/AccountRootSubscription.kt")
             assertTrue(flavor, row.contains("ShownPlanName("))
-            assertTrue(flavor, row.contains("if (shownPlan.sellsPro && "))
+            assertTrue(flavor, row.contains("if (buyPro != null && "))
+            assertFalse(flavor, row.contains("sellsPro"))
             assertFalse(flavor, row.contains("stringResource(id = R.string.free)"))
             assertFalse(flavor, row.contains("if (currentPlan == Plan.Basic"))
         }

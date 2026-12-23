@@ -30,7 +30,7 @@ import com.bringyour.network.ui.theme.TextMuted
 /**
  * The other-plan notice (owner, 2026-12-22), wherever the payment failed notice
  * shows (PaymentPastDueNotice) and laid out as it is, on every flavor: a crypto
- * payment was credited beside another plan. The sdk's state decides whether it
+ * or card payment was credited beside another plan. The sdk's state decides whether it
  * shows, its words and its page (SubscriptionState.OtherPlan,
  * SubscriptionBalanceViewModel.otherPlan):
  * - we turned the other plan's renewal off: the words, which the user can

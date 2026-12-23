@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
@@ -105,6 +106,14 @@ fun FullScreenOverlay(
                 popUpTo<OverlayRoute.None>()
                 launchSingleTop = true
             }
+        }
+    }
+
+    LaunchedEffect(overlayViewModel, navController) {
+        // the start entry comes first: an overlay asked for before it still waits
+        // in the requests, and shows right after
+        navController.currentBackStackEntryFlow.collect { entry ->
+            overlayViewModel.setShowing(!entry.destination.hasRoute<OverlayRoute.None>())
         }
     }
 

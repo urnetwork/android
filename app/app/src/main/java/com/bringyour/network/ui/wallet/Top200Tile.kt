@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.wallet
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,14 +30,12 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import com.bringyour.network.R
 import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
@@ -65,25 +62,25 @@ import com.bringyour.network.ui.theme.ReferralGoldText
 import com.bringyour.network.ui.theme.ReferralGoldStrongText
 import com.bringyour.network.ui.theme.TextPrimary
 
-// the ur.io route that walks a qualifying network through claiming a head spot
-const val TOP200_URL = "https://ur.io/app/account/top200"
-
 /**
  * The Top 200 tile (apple/LEADERTOP.md §8) for a network projected inside the
  * head seats that has not claimed: its projected position, margin and label,
- * as on the Protocol tab. With binding open, the existing claim flow: Claim
- * your spot on ur.io and Sign fleet binding, with the warning every claim
- * prompt carries. While binding is closed, the "Claiming opens soon" note in
- * their place and nothing that invites registering early (Q16).
+ * as on the Protocol tab. With binding open, the claim: what the one tap does
+ * and costs, as the Top 200 screen says it ([claim]), above Claim your spot,
+ * then Sign fleet binding for a fleet run by hand, with the warning every
+ * claim prompt carries. While binding is closed, the "Claiming opens soon"
+ * note in their place and nothing that invites registering early (Q16).
  */
 @Composable
 fun Top200Tile(
     state: Top200TileState.Projected,
     modifier: Modifier = Modifier,
+    claim: Top200ClaimUi = Top200ClaimUi(),
+    // the one tap, and the Top 200 screen
+    onClaimSpot: () -> Unit = {},
     onSignFleetBinding: () -> Unit = {},
     onSeeBoard: () -> Unit = {},
 ) {
-    val context = LocalContext.current
     val text = rememberProtocolText()
     val shape = RoundedCornerShape(16.dp)
 
@@ -132,11 +129,15 @@ fun Top200Tile(
             Spacer(modifier = Modifier.height(16.dp))
 
             if (state.bindingOpen) {
+                // read before the tap that starts it; without them the button only opens the screen
+                if (claim.tileTaps) {
+                    Top200ClaimTexts(claim = claim)
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
                 GoldPill(
                     text = stringResource(id = R.string.claim_your_spot),
-                    onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, TOP200_URL.toUri()))
-                    }
+                    onClick = onClaimSpot,
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -152,12 +153,15 @@ fun Top200Tile(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    stringResource(id = R.string.leaderboard_protocol_claim_warning),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextMuted
-                )
+                // once: the claim's own texts carry it above the button
+                if (!claim.tileTaps || claim.warningId.isEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        stringResource(id = R.string.leaderboard_protocol_claim_warning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted
+                    )
+                }
             } else {
                 ClaimingSoonNote()
             }
@@ -172,14 +176,15 @@ fun Top200Tile(
 /**
  * The claimed state: the network holds head spots. Each fleet's UID with the
  * validator's rank and selection (as in the leaderboard's detail sheet), the
- * eviction warning when the network is close to the line, and Sign fleet
- * binding once binding is open: bindings renew per epoch window and new
- * devices join the fleet.
+ * eviction warning when the network is close to the line, the way to the Top
+ * 200 screen, and Sign fleet binding once binding is open: bindings renew per
+ * epoch window and new devices join the fleet.
  */
 @Composable
 fun Top200BoundRow(
     state: Top200TileState.Claimed,
     modifier: Modifier = Modifier,
+    onOpenSpot: () -> Unit = {},
     onSignFleetBinding: () -> Unit = {},
     onSeeBoard: () -> Unit = {},
 ) {
@@ -216,8 +221,10 @@ fun Top200BoundRow(
                 color = Amber
             )
         }
+        Spacer(modifier = Modifier.height(4.dp))
+        TileLink(text = stringResource(id = R.string.top200_claim_open), onClick = onOpenSpot)
         if (state.bindingOpen) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
             SignFleetBindingButton(onClick = onSignFleetBinding)
         }
         Spacer(modifier = Modifier.height(4.dp))
@@ -344,9 +351,27 @@ private fun ClaimingSoonNote() {
     }
 }
 
+/** What the claim does and costs, and its warning, as the Top 200 screen says them. */
+@Composable
+private fun Top200ClaimTexts(claim: Top200ClaimUi) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for ((id, color) in listOf(claim.bodyId to TextPrimary, claim.detailId to TextPrimary, claim.warningId to Amber)) {
+            top200ClaimText(id, claim)?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = color)
+            }
+        }
+    }
+}
+
 /** The way to the leaderboard's Protocol tab. */
 @Composable
 private fun SeeBoardLink(
+    onClick: () -> Unit,
+) = TileLink(text = stringResource(id = R.string.earnings_top200_see_board), onClick = onClick)
+
+@Composable
+private fun TileLink(
+    text: String,
     onClick: () -> Unit,
 ) {
     TextButton(
@@ -354,7 +379,7 @@ private fun SeeBoardLink(
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
         Text(
-            stringResource(id = R.string.earnings_top200_see_board),
+            text,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = BlueMedium,
         )

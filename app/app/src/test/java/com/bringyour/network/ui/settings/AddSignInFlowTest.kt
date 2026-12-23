@@ -61,6 +61,35 @@ class AddSignInFlowTest {
         flow.add(AddedSignInMethod.PASSWORD, "email-args", " user@example.com ", onAdded, onError)
     }
 
+    /**
+     * An email added before whose code was never entered goes on with its code: a
+     * new one is sent, nothing is added again, and it counts once verified.
+     */
+    @Test
+    fun anAddressWithoutItsCodeGoesOnWithTheCode() {
+        val session = FakeSession()
+        val flow = AddSignInFlow(session) { 1_000_000L }
+        var added = 0
+
+        flow.resumeCode(" user@example.com ") { added += 1 }
+
+        assertEquals(AddSignInStep.ENTER_CODE, flow.step)
+        assertEquals(listOf("sendCode:user@example.com"), session.calls)
+        session.answerSend()
+        flow.submitCode("123456")
+        assertEquals("verifyCode:user@example.com:123456", session.calls.last())
+        assertEquals(0, added)
+        session.answerVerify()
+        assertEquals(1, added)
+
+        // no address: the choice of a sign-in, as ever
+        val plain = FakeSession()
+        val choice = AddSignInFlow(plain) { 1_000_000L }
+        choice.resumeCode(" ") {}
+        assertEquals(AddSignInStep.ENTER, choice.step)
+        assertEquals(emptyList<String>(), plain.calls)
+    }
+
     @Test
     fun addedEmailIsNotAddedUntilVerified() {
         val session = FakeSession()

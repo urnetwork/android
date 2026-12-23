@@ -63,6 +63,8 @@ class QuickConnectActivity : Activity() {
         const val ROUTE_UPGRADE = "upgrade"
         /** The payout key's reminder, tapped: Earnings with its Key screen (BittensorKeyReminderNotice). */
         const val ROUTE_EARNINGS_KEY = "earnings_key"
+        /** The Top 200 claim's notification, tapped: Earnings with the Top 200 screen (Top200ReminderNotice). */
+        const val ROUTE_TOP200_CLAIM = "top200_claim"
         /** The trial reminder, tapped: Settings, where the plan row shows the trial (TrialReminderNotice). */
         const val ROUTE_SUBSCRIPTION = "subscription"
         /** A hotspot proxy devices link, a join notification's tap: Settings > Hotspot proxy (HotspotProxyLinks). */

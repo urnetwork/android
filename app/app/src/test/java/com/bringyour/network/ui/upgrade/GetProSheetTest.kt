@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
+import com.bringyour.network.R
+import com.bringyour.network.ui.components.proBenefitsId
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -77,12 +79,15 @@ class GetProSheetTest {
     fun everyGetProScreenSaysWhatProAdds() {
         val header = source("main/java/com/bringyour/network/ui/components/UpgradeScreenHeader.kt")
         val benefits = between(header, "if (waitForRefresh == null && showsBenefits) {", "\n        }\n")
-        assertTrue(benefits, benefits.contains("stringResource(id = R.string.pro_benefits_tooltip)"))
+        assertTrue(benefits, benefits.contains("proBenefits(),"))
         // the Settings popup says it in the same words
-        assertTrue(
-            source("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt")
-                .contains("stringResource(id = R.string.pro_benefits_tooltip)")
-        )
+        val settings = source("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt")
+        assertTrue(settings.contains("proBenefits(),"))
+        assertFalse(settings.contains("R.string.pro_benefits_tooltip"))
+        // the sentence of before until the server reports hosted proxies as part of Pro
+        assertEquals(R.string.pro_benefits_tooltip, proBenefitsId(hostedProxiesPartOfPro = false))
+        assertEquals(R.string.pro_benefits_with_extension, proBenefitsId(hostedProxiesPartOfPro = true))
+        assertTrue(header.contains("stringResource(id = proBenefitsId(hostedProxies.partOfPro))"))
         // a blocked connect keeps its out-of-data words
         assertTrue(header.contains("stringResource(id = R.string.out_of_data_free_body)"))
 
@@ -101,9 +106,8 @@ class GetProSheetTest {
 
     @Test
     fun thePlanRowsOfferGetPro() {
-        val rows = flavors.map { "$it/java/com/bringyour/network/ui/account/AccountRootSubscription.kt" } +
-            "main/java/com/bringyour/network/ui/settings/SettingsScreen.kt"
-        for (path in rows) {
+        // the Account row's words are the sdk's (BuyProOfferWiringTest)
+        for (path in listOf("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt")) {
             val text = source(path)
             val sells = Regex("""if \(shownPlan\.sellsPro(?: && ![A-Za-z]+)?\) \{\n\s*// the free plan's plan row[^\n]*\n\s*Text\(\n\s*stringResource\(id = R\.string\.get_pro\),""")
             assertEquals(path, 1, sells.findAll(text).count())

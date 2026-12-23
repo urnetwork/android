@@ -12,8 +12,9 @@ import com.bringyour.sdk.AddAuthArgs
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 
 /**
- * A legacy guest's "create an account" and every upgrade entry while the network
- * is a guest (GuestAccount): the add-sign-in-method sheet, adding the method to
+ * A legacy guest's "create an account", the request to a guest that has paid
+ * (GuestPaidSignInAlert) and, on a server that refuses a guest's payment, every
+ * upgrade entry while the network is a guest (GuestAccount): the add-sign-in-method sheet, adding the method to
  * this same network through AddAuth, then re-signing the jwt. An email or phone is
  * then verified with a code before `onAdded` runs. The plan and balance
  * stay on the network; nothing logs out. Once a method exists the server stops
@@ -26,6 +27,9 @@ fun GuestConversionSheet(
     refreshJwt: () -> Unit,
     onAdded: () -> Unit,
     onDismiss: () -> Unit,
+    // an email or phone added before whose code was never entered: the sheet
+    // opens on its code (the sdk's GuestSignInCodeUserAuth); "" for none
+    codeUserAuth: String = "",
 ) {
     val isAddingAuth by settingsViewModel.isAddingAuth.collectAsState()
     val conversion = remember(settingsViewModel) {
@@ -48,6 +52,7 @@ fun GuestConversionSheet(
         addAuth = { args, onSuccess, onError ->
             conversion.addSignInMethod(args, onSuccess, onError)
         },
-        onAdded = onAdded
+        onAdded = onAdded,
+        codeUserAuth = codeUserAuth,
     )
 }
