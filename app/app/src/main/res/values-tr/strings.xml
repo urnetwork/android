@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Onayladığınızda bu adres oluşturulur.</string>
     <string name="burner_approval_sends">Onayladığınızda bu ileti gönderilir.</string>
     <string name="burner_archive">Arşivle</string>
+    <string name="burner_attach_adding">Ekleniyor…</string>
+    <string name="burner_attach_failed">Bir dosya eklenemedi. Tekrar deneyin.</string>
+    <string name="burner_attach_files">Dosya ekle (en fazla %1$s)</string>
+    <string name="burner_attach_not_sent">Bir dosya okunamadı. Kaldırıp yeniden ekleyin.</string>
+    <string name="burner_attach_other_device">Yalnızca %1$s dosya gönderebilir.</string>
+    <string name="burner_attach_too_large">%1$s eklenmedi. Tüm dosyalar birlikte en fazla %2$s olabilir.</string>
+    <string name="burner_attach_too_many">%1$s eklenmedi. En fazla dosya sayısı %2$d.</string>
     <string name="burner_attachment">Ek</string>
-    <string name="burner_attachments_coming">Ekleri açma yakında.</string>
     <string name="burner_autofill_app_not_linked">%1$s, bu uygulamanın girişlerini kullanabileceğini onaylamadı; bu yüzden Burner doldurmayacak.</string>
     <string name="burner_autofill_checking">%1$s ile kontrol ediliyor…</string>
     <string name="burner_autofill_choose">%1$s için bir giriş seçin</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Çöp kutusuna taşındı</string>
     <string name="burner_edit_inbox">Gelen kutusunu düzenle</string>
     <string name="burner_edit_message">İletiyi düzenle</string>
+    <string name="burner_file_failed">Dosya okunamadı. Tekrar deneyin.</string>
+    <string name="burner_file_name_says">Adı %1$s diyor, ama aslında %2$s.</string>
+    <string name="burner_file_other_kind">Adının söylediği türde bir dosya değil.</string>
+    <string name="burner_file_reading">Dosya alınıyor…</string>
+    <string name="burner_file_runs">Bu dosya kod çalıştırabilir. Yalnızca gönderene güveniyorsanız kaydedin.</string>
+    <string name="burner_file_save_failed">Dosya kaydedilmedi. Tekrar deneyin.</string>
+    <string name="burner_file_saved">Kaydedildi</string>
     <string name="burner_files_stay">Onunla gelen dosyalar henüz birlikte gitmiyor.</string>
     <string name="burner_fill_passwords">Parolaları doldurmak için Burner’ı kullan</string>
     <string name="burner_fill_passwords_turn_on">Aç</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Teslim edildi</string>
     <string name="burner_inside_unsure">Burner, hangisinin aldığını henüz bilemiyor.</string>
     <string name="burner_keeps_draft">Çıkarsanız, uygulama açık kaldıkça Giden kutusunda bekler.</string>
+    <string name="burner_keeps_draft_saved">Çıkarsanız, siz gönderene veya silene kadar Giden kutusunda bekler.</string>
     <string name="burner_label_member">Üye</string>
     <string name="burner_label_opportunistic">Fırsatçı</string>
     <string name="burner_label_validated">Doğrulandı</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Daha eski ileti</string>
     <string name="burner_outbox">Giden kutusu</string>
     <string name="burner_outbox_empty">Gönderilmeyi bekleyen bir şey yok.</string>
+    <string name="burner_outbox_kept">Göndermedikleriniz bu cihazda saklanır.</string>
     <string name="burner_outbox_line">Yalnızca uygulama açıkken tutulur.</string>
     <string name="burner_outcome_deferred">Yeniden gönderilecek: %1$s.</string>
     <string name="burner_outcome_failed">%1$s adresine gönderilemedi.</string>

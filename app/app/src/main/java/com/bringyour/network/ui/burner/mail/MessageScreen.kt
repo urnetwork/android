@@ -19,12 +19,14 @@ import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.AttachFile
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.MoveToInbox
+import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -102,6 +104,10 @@ internal interface MessageActions {
 
     /** A picture that came with the message, by its number. */
     suspend fun picture(id: String, number: Int): PictureRead = PictureRead()
+
+    /** A file that came with it, written for this app alone until [dropFile], another file or another message. */
+    suspend fun file(id: String, number: Int): MailFileRead = MailFileRead()
+    fun dropFile() = Unit
     fun undo(number: Long) = Unit
     fun dismiss(number: Long) = Unit
 }
@@ -123,7 +129,9 @@ internal fun MessageScreen(
     val page = viewModel.message
     val host by viewModel.hostState.collectAsState()
     LaunchedEffect(page.holder, id) { page.controller?.showMessage(id) }
+    val context = LocalContext.current
     val actions = remember(viewModel) {
+        val directory = mailFileDirectory(context)
         object : MessageActions {
             override fun refresh() {
                 page.controller?.refresh()
@@ -155,6 +163,18 @@ internal fun MessageScreen(
                     controller.readPicture(id, number.toLong()) { copy, _ -> answer.resume(copy) }
                 }
                 return if (copy.errorId.isEmpty()) decodedPicture(copy.data) else PictureRead(refused = copy.errorId == Sdk.SidecarMailPictureRefused)
+            }
+
+            override suspend fun file(id: String, number: Int): MailFileRead {
+                val controller = page.controller ?: return MailFileRead()
+                val copy = suspendCancellableCoroutine { answer ->
+                    controller.readFile(id, number.toLong(), directory) { copy, _ -> answer.resume(copy) }
+                }
+                return MailFileRead(copy.path, copy.errorId, copy.receiver)
+            }
+
+            override fun dropFile() {
+                page.controller?.dropFile()
             }
 
             override fun undo(number: Long) {
@@ -213,6 +233,8 @@ internal fun MessageFrame(
     val onLink: (MessageLink) -> Unit = remember(id, open) {
         { link -> if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link }
     }
+    // the file the person tapped, by its number: the system's dialog can outlive this screen
+    var opened by rememberSaveable(id) { mutableIntStateOf(0) }
     val pictures = remember(id, actions) { MessagePictures { number -> actions.picture(id, number) } }
     val title = kitFacts(message?.categoryName?.ifEmpty { null }) ?: message?.address?.let { pageAddress(it.substringBefore('@') + "@") }
     KitScreen(
@@ -252,13 +274,17 @@ internal fun MessageFrame(
                 if (message.code.isNotEmpty()) block("code") { CopyCode(message.code, message.codeText) }
                 ui.content?.let { content -> if (content.sent.isEmpty()) text(content, onLink) else sent(content.sent, pictures, onLink) }
                 if (missing != null) block("missing") { KitNote(missing) }
-                files(ui, actions)
+                files(ui, actions) { file -> opened = file.number }
                 if (replies != null) note(replies, key = "replies")
                 ui.content?.headers?.takeIf { it.isNotEmpty() }?.let { headers -> block("details") { Details(headers) } }
             }
         }
     }
     asked?.let { link -> LinkSheet(link.url, link.host, link.otherHost) { asked = null } }
+    // it goes with the message, where that is erased or another is shown
+    ui?.files?.takeIf { message != null }?.firstOrNull { it.number != 0 && it.number == opened }?.let { file ->
+        MailFileSheet(file, read = { actions.file(id, file.number) }, drop = actions::dropFile) { opened = 0 }
+    }
 }
 
 /** What the page does not show of the message, in at most two sentences; null for nothing. */
@@ -408,8 +434,8 @@ private fun linkedText(parts: List<TextPart>, onLink: (MessageLink) -> Unit): An
     }
 }
 
-/** What came with it (B19). No call of the core opens one yet (AN-62). */
-private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
+/** What came with it (B12, B19). A tap offers to save it or to open it, and nothing opens by itself. */
+private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions, onFile: (MailFile) -> Unit) {
     if (ui.fileCount == 0) return
     block("files-head") {
         val context = LocalContext.current
@@ -417,7 +443,6 @@ private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
             kitFacts(
                 pluralStringResource(R.plurals.burner_attachments, ui.fileCount, ui.fileCount),
                 Formatter.formatShortFileSize(context, ui.fileByteCount),
-                stringResource(R.string.burner_attachments_coming),
             ).orEmpty(),
         )
     }
@@ -438,8 +463,10 @@ private fun KitColumnScope.files(ui: MessageUi, actions: MessageActions) {
         val context = LocalContext.current
         KitRow(
             title = file.name.ifEmpty { stringResource(R.string.burner_attachment) },
-            end = KitEnd.Value(Formatter.formatShortFileSize(context, file.byteCount)),
-            leading = { KitRowIcon(Icons.Outlined.AttachFile) },
+            end = KitEnd.Value(kitFacts(file.format.ifEmpty { null }, Formatter.formatShortFileSize(context, file.byteCount)).orEmpty()),
+            onClick = if (file.canSave) ({ onFile(file) }) else null,
+            // the sheet says why
+            leading = { if (file.runs || file.disagrees) KitRowIcon(Icons.Outlined.WarningAmber, TextDanger) else KitRowIcon(Icons.Outlined.AttachFile) },
         )
     }
     more(ui.moreFiles, "", key = "files-more", onMore = actions::moreFiles)

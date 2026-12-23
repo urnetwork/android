@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Mit der Freigabe wird diese Adresse erstellt.</string>
     <string name="burner_approval_sends">Mit der Freigabe wird diese Nachricht gesendet.</string>
     <string name="burner_archive">Archivieren</string>
+    <string name="burner_attach_adding">Wird angehängt …</string>
+    <string name="burner_attach_failed">Eine Datei konnte nicht angehängt werden. Versuche es noch einmal.</string>
+    <string name="burner_attach_files">Dateien anhängen (bis %1$s)</string>
+    <string name="burner_attach_not_sent">Eine Datei konnte nicht gelesen werden. Entferne sie und hänge sie noch einmal an.</string>
+    <string name="burner_attach_other_device">Nur %1$s kann Dateien senden.</string>
+    <string name="burner_attach_too_large">%1$s ist nicht angehängt. Alle Dateien zusammen dürfen bis zu %2$s groß sein.</string>
+    <string name="burner_attach_too_many">%1$s ist nicht angehängt. Die Höchstzahl an Dateien ist %2$d.</string>
     <string name="burner_attachment">Anhang</string>
-    <string name="burner_attachments_coming">Anhänge öffnen folgt bald.</string>
     <string name="burner_autofill_app_not_linked">%1$s hat nicht bestätigt, dass diese App seine Anmeldungen verwenden darf, daher füllt Burner sie nicht aus.</string>
     <string name="burner_autofill_checking">Wird bei %1$s geprüft…</string>
     <string name="burner_autofill_choose">Anmeldung für %1$s auswählen</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">In den Papierkorb verschoben</string>
     <string name="burner_edit_inbox">Posteingang bearbeiten</string>
     <string name="burner_edit_message">Nachricht bearbeiten</string>
+    <string name="burner_file_failed">Die Datei konnte nicht gelesen werden. Versuche es noch einmal.</string>
+    <string name="burner_file_name_says">Dem Namen nach ist es %1$s, tatsächlich ist es %2$s.</string>
+    <string name="burner_file_other_kind">Es ist nicht die Art von Datei, die der Name angibt.</string>
+    <string name="burner_file_reading">Datei wird geholt …</string>
+    <string name="burner_file_runs">Diese Datei kann Code ausführen. Speichere sie nur, wenn du dem Absender vertraust.</string>
+    <string name="burner_file_save_failed">Die Datei wurde nicht gespeichert. Versuche es noch einmal.</string>
+    <string name="burner_file_saved">Gespeichert</string>
     <string name="burner_files_stay">Die mitgeschickten Dateien werden noch nicht weitergeleitet.</string>
     <string name="burner_fill_passwords">Passwörter mit Burner ausfüllen</string>
     <string name="burner_fill_passwords_turn_on">Einschalten</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Zugestellt</string>
     <string name="burner_inside_unsure">Burner kann noch nicht feststellen, wer davon sie erhalten hat.</string>
     <string name="burner_keeps_draft">Wenn du gehst, wartet die Nachricht im Postausgang, solange die App geöffnet ist.</string>
+    <string name="burner_keeps_draft_saved">Wenn du gehst, wartet die Nachricht im Postausgang, bis du sie sendest oder verwirfst.</string>
     <string name="burner_label_member">Mitglied</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Validiert</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Ältere Nachricht</string>
     <string name="burner_outbox">Postausgang</string>
     <string name="burner_outbox_empty">Nichts wartet auf den Versand.</string>
+    <string name="burner_outbox_kept">Was du nicht gesendet hast, bleibt auf diesem Gerät.</string>
     <string name="burner_outbox_line">Wird nur aufbewahrt, solange die App geöffnet ist.</string>
     <string name="burner_outcome_deferred">Nächster Versuch: %1$s.</string>
     <string name="burner_outcome_failed">Senden an %1$s war nicht möglich.</string>

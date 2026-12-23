@@ -1,6 +1,11 @@
 package com.bringyour.network.ui.burner.compose
 
+import android.content.Context
+import android.net.Uri
 import android.text.format.DateUtils
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -36,6 +42,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
@@ -67,6 +74,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailComposeViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 /** What a message is written for. */
 internal sealed interface ComposePlace {
@@ -92,6 +100,30 @@ internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: S
     // the fields of the message a controller writes
     var texts by mutableStateOf(ComposeTexts())
         private set
+
+    // the files the person picked, on their way to the message
+    var picks by mutableStateOf(ComposePicks())
+        private set
+
+    /** Attaches the files the person picked, each by a copy that the sdk removes. */
+    fun attach(context: Context, picked: List<Uri>, maxByteCount: Long) {
+        if (picked.isEmpty() || picks.busy) return
+        val controller = message.controller
+        picks = ComposePicks(busy = controller != null, failed = controller == null)
+        if (controller == null) return
+        viewModelScope.launch {
+            var failed = false
+            for (uri in picked) {
+                val file = copyPicked(context, uri, maxByteCount)
+                if (file == null) failed = true else controller.attachCopy(file.name, file.path)
+            }
+            picks = ComposePicks(failed = failed)
+        }
+    }
+
+    fun pickFailed() {
+        picks = ComposePicks(failed = true)
+    }
 
     // where the message is, for the next controller to go on with it
     private var key = ""
@@ -126,6 +158,10 @@ internal interface ComposeActions {
     fun removeRecipient(field: String, address: String) = Unit
     fun setSubject(text: String, number: Long) = Unit
     fun setText(text: String, number: Long) = Unit
+
+    /** Has the person choose files with the system's own dialog. */
+    fun attach() = Unit
+    fun removeFile(id: String) = Unit
     fun checkAgain() = Unit
     fun setSendWhenApproved(on: Boolean) = Unit
     fun send() = Unit
@@ -161,8 +197,17 @@ internal fun ComposeScreen(place: ComposePlace, viewModel: ComposeViewModel, onB
             viewModel.keep(if (ui.canDiscard || ui.locked || ui.sent != null) ui.key else "")
         }
     }
-    val actions = remember(viewModel) { ComposePageActions(viewModel) }
-    ComposeFrame(ui, texts, host, actions, onBack)
+    val maxByteCount by rememberUpdatedState(ui?.filesMaxByteCount ?: 0)
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { picked ->
+        viewModel.attach(context.applicationContext, picked, maxByteCount)
+    }
+    val actions = remember(viewModel, pick) {
+        ComposePageActions(viewModel) {
+            // a device can come without the system's dialog
+            runCatching { pick.launch(arrayOf("*/*")) }.onFailure { viewModel.pickFailed() }
+        }
+    }
+    ComposeFrame(ui, texts, host, actions, onBack, viewModel.picks)
 }
 
 @Composable
@@ -172,7 +217,7 @@ private fun quoteLine(quote: ComposeQuote, time: (Long) -> String): String = if 
     stringResource(R.string.burner_quote_line, time(quote.timeMillis), quote.sender)
 }
 
-private class ComposePageActions(private val viewModel: ComposeViewModel) : ComposeActions {
+private class ComposePageActions(private val viewModel: ComposeViewModel, private val pick: () -> Unit) : ComposeActions {
     private val controller get() = viewModel.message.controller
 
     override fun refresh() {
@@ -203,6 +248,12 @@ private class ComposePageActions(private val viewModel: ComposeViewModel) : Comp
         controller?.setText(text, number)
     }
 
+    override fun attach() = pick()
+
+    override fun removeFile(id: String) {
+        controller?.removeFile(id)
+    }
+
     override fun checkAgain() {
         controller?.checkAgain()
     }
@@ -230,7 +281,14 @@ private class ComposePageActions(private val viewModel: ComposeViewModel) : Comp
 
 /** A message, drawn from state alone but for the texts of its fields, which are ahead of it. */
 @Composable
-internal fun ComposeFrame(ui: ComposeUi?, texts: ComposeTexts, host: SidecarHostState, actions: ComposeActions, onBack: () -> Unit) {
+internal fun ComposeFrame(
+    ui: ComposeUi?,
+    texts: ComposeTexts,
+    host: SidecarHostState,
+    actions: ComposeActions,
+    onBack: () -> Unit,
+    picks: ComposePicks = ComposePicks(),
+) {
     var discards by rememberSaveable { mutableStateOf(false) }
     val sent = ui?.sent
     val form = ui?.state == Sdk.SidecarMailComposeStateForm
@@ -259,13 +317,13 @@ internal fun ComposeFrame(ui: ComposeUi?, texts: ComposeTexts, host: SidecarHost
             else -> emptyList()
         },
         foot = when {
-            form -> ({ SendFoot(ui, actions) })
+            form -> ({ SendFoot(ui, picks, actions) })
             sent != null -> ({ KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true) })
             else -> null
         },
     ) {
         if (form) {
-            ComposeForm(ui, texts, actions)
+            ComposeForm(ui, texts, picks, actions)
         } else {
             ComposeOther(ui, host, actions)
         }
@@ -273,7 +331,7 @@ internal fun ComposeFrame(ui: ComposeUi?, texts: ComposeTexts, host: SidecarHost
     if (discards) {
         KitConfirm(
             title = stringResource(R.string.burner_discard_title),
-            body = stringResource(R.string.burner_keeps_draft),
+            body = stringResource(keepsDraft(ui?.kept == true)),
             confirm = KitAction(stringResource(R.string.burner_discard), danger = true) {
                 discards = false
                 leave()
@@ -282,6 +340,10 @@ internal fun ComposeFrame(ui: ComposeUi?, texts: ComposeTexts, host: SidecarHost
         )
     }
 }
+
+/** What becomes of a message that is left as it is. */
+@StringRes
+private fun keepsDraft(kept: Boolean): Int = if (kept) R.string.burner_keeps_draft_saved else R.string.burner_keeps_draft
 
 /** The person's choice for this device, off until they make it: what waits for their approval goes out as they give it. */
 @Composable
@@ -292,7 +354,7 @@ private fun sendWhenApproved(on: Boolean, actions: ComposeActions) = KitAction(
 
 /** The fields, and the lines that stay whatever is written. Not lazy: a field keeps its focus while it is out of sight. */
 @Composable
-private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, actions: ComposeActions) {
+private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks, actions: ComposeActions) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -307,11 +369,11 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, actions: ComposeActi
             Column {
                 // before the fields: these are not the person's own words
                 if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))
-                ComposeFields(ui, texts, actions)
+                ComposeFields(ui, texts, picks, actions)
             }
             Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                 if (ui.leavesFiles) KitNote(stringResource(R.string.burner_files_stay))
-                KitNote(stringResource(R.string.burner_keeps_draft))
+                KitNote(stringResource(keepsDraft(ui.kept)))
             }
         }
     }
@@ -349,7 +411,7 @@ private fun ComposeOther(ui: ComposeUi?, host: SidecarHostState, actions: Compos
 
 /** What stands in the message's way, what the last try came to, and Send. */
 @Composable
-private fun ColumnScope.SendFoot(ui: ComposeUi, actions: ComposeActions) {
+private fun ColumnScope.SendFoot(ui: ComposeUi, picks: ComposePicks, actions: ComposeActions) {
     val keyboard = LocalSoftwareKeyboardController.current
     Column(
         Modifier
@@ -359,11 +421,16 @@ private fun ColumnScope.SendFoot(ui: ComposeUi, actions: ComposeActions) {
             .verticalScroll(rememberScrollState())
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
+        AttachLines(ui, picks)
         SendLines(ui, actions)
     }
     val again = ui.waiting || ui.maybeSent
     KitButton(
-        KitAction(stringResource(if (again) R.string.burner_send_again else R.string.burner_send), enabled = ui.canSend) {
+        KitAction(
+            stringResource(if (again) R.string.burner_send_again else R.string.burner_send),
+            // a file the person picked goes along
+            enabled = ui.canSend && !picks.busy,
+        ) {
             keyboard?.hide()
             actions.send()
         },
@@ -417,6 +484,7 @@ private fun SendWords(words: String, tone: KitTone, more: String? = null) {
 /** Why a message was not sent, by the sdk's id. */
 private fun sendRefusal(errorId: String): Int = when (errorId) {
     "MAIL_NO_MAILBOX" -> R.string.burner_no_from
+    Sdk.SidecarMailErrorFiles -> R.string.burner_attach_not_sent
     "MAIL_INVALID", "MAIL_REFUSED" -> R.string.burner_check_message_refused
     else -> R.string.burner_unavailable
 }

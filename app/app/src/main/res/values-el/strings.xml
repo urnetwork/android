@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Με την έγκριση θα δημιουργηθεί αυτή η διεύθυνση.</string>
     <string name="burner_approval_sends">Με την έγκριση θα σταλεί αυτό το μήνυμα.</string>
     <string name="burner_archive">Αρχειοθέτηση</string>
+    <string name="burner_attach_adding">Επισύναψη…</string>
+    <string name="burner_attach_failed">Δεν ήταν δυνατή η επισύναψη ενός αρχείου. Δοκιμάστε ξανά.</string>
+    <string name="burner_attach_files">Επισύναψη αρχείων (έως %1$s)</string>
+    <string name="burner_attach_not_sent">Δεν ήταν δυνατή η ανάγνωση ενός αρχείου. Αφαιρέστε το και επισυνάψτε το ξανά.</string>
+    <string name="burner_attach_other_device">Μόνο %1$s μπορεί να στείλει αρχεία.</string>
+    <string name="burner_attach_too_large">Το %1$s δεν επισυνάφθηκε. Όλα τα αρχεία μαζί μπορούν να είναι έως %2$s.</string>
+    <string name="burner_attach_too_many">Το %1$s δεν επισυνάφθηκε. Ο μέγιστος αριθμός αρχείων είναι %2$d.</string>
     <string name="burner_attachment">Συνημμένο</string>
-    <string name="burner_attachments_coming">Το άνοιγμα συνημμένων έρχεται σύντομα.</string>
     <string name="burner_autofill_app_not_linked">Το %1$s δεν επιβεβαίωσε ότι αυτή η εφαρμογή μπορεί να χρησιμοποιεί τα στοιχεία σύνδεσής του, οπότε το Burner δεν θα τη συμπληρώσει.</string>
     <string name="burner_autofill_checking">Έλεγχος με το %1$s…</string>
     <string name="burner_autofill_choose">Επιλέξτε στοιχεία σύνδεσης για το %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Μετακινήθηκε στον κάδο</string>
     <string name="burner_edit_inbox">Επεξεργασία εισερχομένων</string>
     <string name="burner_edit_message">Επεξεργασία μηνύματος</string>
+    <string name="burner_file_failed">Δεν ήταν δυνατή η ανάγνωση του αρχείου. Δοκιμάστε ξανά.</string>
+    <string name="burner_file_name_says">Το όνομά του λέει %1$s, αλλά στην πραγματικότητα είναι %2$s.</string>
+    <string name="burner_file_other_kind">Δεν είναι ο τύπος αρχείου που λέει το όνομά του.</string>
+    <string name="burner_file_reading">Λήψη του αρχείου…</string>
+    <string name="burner_file_runs">Αυτό το αρχείο μπορεί να εκτελέσει κώδικα. Αποθηκεύστε το μόνο αν εμπιστεύεστε τον αποστολέα.</string>
+    <string name="burner_file_save_failed">Το αρχείο δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
+    <string name="burner_file_saved">Αποθηκεύτηκε</string>
     <string name="burner_files_stay">Τα αρχεία που ήρθαν μαζί του δεν στέλνονται ακόμη.</string>
     <string name="burner_fill_passwords">Συμπλήρωση κωδικών με το Burner</string>
     <string name="burner_fill_passwords_turn_on">Ενεργοποίηση</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Παραδόθηκε</string>
     <string name="burner_inside_unsure">Το Burner δεν μπορεί ακόμη να ξέρει ποιος από αυτούς το έλαβε.</string>
     <string name="burner_keeps_draft">Αν φύγετε, περιμένει στα Εξερχόμενα όσο η εφαρμογή είναι ανοιχτή.</string>
+    <string name="burner_keeps_draft_saved">Αν φύγετε, περιμένει στα Εξερχόμενα μέχρι να το στείλετε ή να το απορρίψετε.</string>
     <string name="burner_label_member">Μέλος</string>
     <string name="burner_label_opportunistic">Ευκαιριακό</string>
     <string name="burner_label_validated">Επικυρωμένο</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Παλαιότερο μήνυμα</string>
     <string name="burner_outbox">Εξερχόμενα</string>
     <string name="burner_outbox_empty">Τίποτα δεν περιμένει να σταλεί.</string>
+    <string name="burner_outbox_kept">Ό,τι δεν έχετε στείλει φυλάσσεται σε αυτή τη συσκευή.</string>
     <string name="burner_outbox_line">Διατηρούνται μόνο όσο η εφαρμογή είναι ανοιχτή.</string>
     <string name="burner_outcome_deferred">Νέα αποστολή: %1$s.</string>
     <string name="burner_outcome_failed">Δεν ήταν δυνατή η αποστολή στο %1$s.</string>

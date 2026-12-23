@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">После одобрения этот адрес будет создан.</string>
     <string name="burner_approval_sends">После одобрения это сообщение будет отправлено.</string>
     <string name="burner_archive">В архив</string>
+    <string name="burner_attach_adding">Прикрепление…</string>
+    <string name="burner_attach_failed">Не удалось прикрепить файл. Повторите попытку.</string>
+    <string name="burner_attach_files">Прикрепить файлы (до %1$s)</string>
+    <string name="burner_attach_not_sent">Не удалось прочитать файл. Уберите его и прикрепите снова.</string>
+    <string name="burner_attach_other_device">Отправлять файлы может только %1$s.</string>
+    <string name="burner_attach_too_large">Файл %1$s не прикреплён. Все файлы вместе могут занимать до %2$s.</string>
+    <string name="burner_attach_too_many">Файл %1$s не прикреплён. Максимальное число файлов: %2$d.</string>
     <string name="burner_attachment">Вложение</string>
-    <string name="burner_attachments_coming">Открытие вложений скоро появится.</string>
     <string name="burner_autofill_app_not_linked">%1$s не подтвердил, что этому приложению можно использовать его данные для входа, поэтому Burner не будет его заполнять.</string>
     <string name="burner_autofill_checking">Проверка на %1$s…</string>
     <string name="burner_autofill_choose">Выберите данные для входа на %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Перемещено в корзину</string>
     <string name="burner_edit_inbox">Изменить ящик</string>
     <string name="burner_edit_message">Изменить письмо</string>
+    <string name="burner_file_failed">Не удалось прочитать файл. Повторите попытку.</string>
+    <string name="burner_file_name_says">Судя по имени, это %1$s, но на самом деле это %2$s.</string>
+    <string name="burner_file_other_kind">Это не тот тип файла, который указан в имени.</string>
+    <string name="burner_file_reading">Получение файла…</string>
+    <string name="burner_file_runs">Этот файл может запускать код. Сохраняйте его, только если доверяете отправителю.</string>
+    <string name="burner_file_save_failed">Файл не сохранён. Повторите попытку.</string>
+    <string name="burner_file_saved">Сохранено</string>
     <string name="burner_files_stay">Файлы, пришедшие с ним, пока не пересылаются.</string>
     <string name="burner_fill_passwords">Заполнять пароли с помощью Burner</string>
     <string name="burner_fill_passwords_turn_on">Включить</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Доставлено</string>
     <string name="burner_inside_unsure">Burner пока не знает, кто из них его получил.</string>
     <string name="burner_keeps_draft">Если вы уйдёте, письмо подождёт в Исходящих, пока приложение открыто.</string>
+    <string name="burner_keeps_draft_saved">Если вы уйдёте, письмо подождёт в Исходящих, пока вы его не отправите или не удалите.</string>
     <string name="burner_label_member">Участник</string>
     <string name="burner_label_opportunistic">Оппортунистическое</string>
     <string name="burner_label_validated">Проверено</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Более старое письмо</string>
     <string name="burner_outbox">Исходящие</string>
     <string name="burner_outbox_empty">Ничего не ждёт отправки.</string>
+    <string name="burner_outbox_kept">Неотправленное хранится на этом устройстве.</string>
     <string name="burner_outbox_line">Хранится, только пока приложение открыто.</string>
     <string name="burner_outcome_deferred">Повторная отправка: %1$s.</string>
     <string name="burner_outcome_failed">Не удалось отправить на %1$s.</string>

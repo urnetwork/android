@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">承認すると、このアドレスが作成されます。</string>
     <string name="burner_approval_sends">承認すると、このメッセージが送信されます。</string>
     <string name="burner_archive">アーカイブする</string>
+    <string name="burner_attach_adding">添付しています…</string>
+    <string name="burner_attach_failed">添付できなかったファイルがあります。もう一度お試しください。</string>
+    <string name="burner_attach_files">ファイルを添付（最大 %1$s）</string>
+    <string name="burner_attach_not_sent">読み取れないファイルがあります。削除してからもう一度添付してください。</string>
+    <string name="burner_attach_other_device">ファイルを送信できるのは %1$s だけです。</string>
+    <string name="burner_attach_too_large">%1$s は添付されていません。すべてのファイルの合計は最大 %2$s です。</string>
+    <string name="burner_attach_too_many">%1$s は添付されていません。ファイル数の上限は %2$d です。</string>
     <string name="burner_attachment">添付ファイル</string>
-    <string name="burner_attachments_coming">添付ファイルを開く機能は近日対応予定です。</string>
     <string name="burner_autofill_app_not_linked">%1$s がこのアプリによるログインの使用を確認しなかったため、Burner は入力しません。</string>
     <string name="burner_autofill_checking">%1$s に確認しています…</string>
     <string name="burner_autofill_choose">%1$s のログインを選択</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">ゴミ箱に移動しました</string>
     <string name="burner_edit_inbox">受信トレイを編集</string>
     <string name="burner_edit_message">メッセージを編集</string>
+    <string name="burner_file_failed">ファイルを読み取れませんでした。もう一度お試しください。</string>
+    <string name="burner_file_name_says">名前は %1$s ですが、実際は %2$s です。</string>
+    <string name="burner_file_other_kind">名前が示す種類のファイルではありません。</string>
+    <string name="burner_file_reading">ファイルを取得しています…</string>
+    <string name="burner_file_runs">このファイルはコードを実行できます。送信者を信頼できる場合だけ保存してください。</string>
+    <string name="burner_file_save_failed">ファイルは保存されませんでした。もう一度お試しください。</string>
+    <string name="burner_file_saved">保存しました</string>
     <string name="burner_files_stay">一緒に届いたファイルは、まだ転送されません。</string>
     <string name="burner_fill_passwords">Burner でパスワードを自動入力</string>
     <string name="burner_fill_passwords_turn_on">オンにする</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">配信済み</string>
     <string name="burner_inside_unsure">このうち誰に届いたかは、Burner にはまだわかりません。</string>
     <string name="burner_keeps_draft">画面を離れても、アプリを開いている間は送信トレイに残ります。</string>
+    <string name="burner_keeps_draft_saved">画面を離れても、送信または破棄するまで送信トレイに残ります。</string>
     <string name="burner_label_member">メンバー</string>
     <string name="burner_label_opportunistic">日和見</string>
     <string name="burner_label_validated">検証済み</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">古いメッセージ</string>
     <string name="burner_outbox">送信トレイ</string>
     <string name="burner_outbox_empty">送信待ちのものはありません。</string>
+    <string name="burner_outbox_kept">未送信のものはこのデバイスに保存されます。</string>
     <string name="burner_outbox_line">アプリを開いている間だけ保持されます。</string>
     <string name="burner_outcome_deferred">再送信: %1$s</string>
     <string name="burner_outcome_failed">%1$s に送信できませんでした。</string>

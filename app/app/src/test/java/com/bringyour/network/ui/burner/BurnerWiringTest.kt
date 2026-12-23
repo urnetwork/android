@@ -59,7 +59,13 @@ class BurnerWiringTest {
     @Test
     fun nothingOfTheMailIsLoggedOrSaved() {
         assertEquals(listOf<String>(), using(Regex("""Log\.\w+\(|println\(|Timber""")))
-        assertEquals(listOf<String>(), using(Regex("""SavedStateHandle|getSharedPreferences|openFileOutput|DataStore|(?<!Mail)File\(""")))
+        assertEquals(listOf<String>(), using(Regex("""SavedStateHandle|getSharedPreferences|openFileOutput|DataStore""")))
+        // a file is on its way to or from the system's own dialog, in the cache alone
+        assertEquals(listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt"), using(Regex("""\bFile\(""")))
+        assertEquals(
+            listOf<String>(),
+            listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt").filter { source(it).contains(Regex("""filesDir|getExternal|Environment\.""")) },
+        )
         // a password's field is Android's own, which saves nothing and which
         // no keyboard learns from and no autofill reads
         val field = source("SecretField.kt")
@@ -123,7 +129,8 @@ class BurnerWiringTest {
     @Test
     fun aLinkOpensOnlyOnceThePersonSawItWholeAndSaidSo() {
         // the question about a sender's link, and a domain's own provider, which the sdk names
-        assertEquals(listOf("LinkSheet.kt", "records/RecordsScreen.kt"), using(Regex("""openUri\(|ACTION_VIEW""")))
+        // and a file the person asked to open, by the app they choose
+        assertEquals(listOf("LinkSheet.kt", "mail/MailFileSheet.kt", "records/RecordsScreen.kt"), using(Regex("""openUri\(|ACTION_VIEW""")))
         val sheet = source("LinkSheet.kt")
         assertTrue(between(sheet, "KitAction(stringResource(R.string.burner_link_open)) {", "KitWeight.Primary").contains("uris.openUri(url)"))
         assertTrue(sheet.contains("KitCode(url)"))
@@ -137,6 +144,40 @@ class BurnerWiringTest {
         assertTrue(source("mail/MessageScreen.kt").contains("if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link"))
         assertTrue(source("compose/ComposeScreen.kt").contains("if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))"))
         assertTrue(source("senders/BlockedScreen.kt").contains("LinkSheet(asked, \"\")"))
+    }
+
+    @Test
+    fun aFileThatCameIsReadOnlyForTheSaveOrOpenThePersonTapped() {
+        val sheet = source("mail/MailFileSheet.kt")
+        // Open stands only where the sdk says that the file can be opened
+        assertTrue(between(sheet, "foot = {", "    ) {").contains("if (file.canOpen) {"))
+        assertEquals(1, Regex("""(?<!fun )openMailFile\(""").findAll(sheet).count())
+        assertTrue(between(sheet, "onOpen = {", "onClose = {").contains("openMailFile(context, File(copy.path))"))
+        // what was saved doesn't stay in the app
+        assertTrue(between(sheet, "saveMailFile(context, uri, read)", "MailFileSheetFrame(").contains("drop()"))
+        val screen = source("mail/MessageScreen.kt")
+        assertTrue(screen.contains("onClick = if (file.canSave) ({ onFile(file) }) else null"))
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\.readFile\(""")))
+        val app = File(burner, "../../MainApplication.kt").readText()
+        assertTrue(app.contains("startMailFiles(this)"))
+    }
+
+    @Test
+    fun onlyAFileThePersonPickedIsAttachedAndSendWaitsForIt() {
+        val screen = source("compose/ComposeScreen.kt")
+        assertEquals(listOf("compose/ComposeScreen.kt"), using(Regex("""\.attachCopy\(|\.attachFile\(""")))
+        assertTrue(screen.contains("rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments())"))
+        assertTrue(screen.contains("enabled = ui.canSend && !picks.busy"))
+        // how much a message takes is on the button, before a file is chosen
+        assertTrue(source("compose/ComposeFiles.kt").contains("R.string.burner_attach_files, Formatter.formatShortFileSize(context, ui.filesMaxByteCount)"))
+    }
+
+    @Test
+    fun aDraftIsSaidToStayOnlyWhereTheSdkKeepsIt() {
+        val screen = source("compose/ComposeScreen.kt")
+        assertTrue(screen.contains("if (kept) R.string.burner_keeps_draft_saved else R.string.burner_keeps_draft"))
+        assertEquals(1, Regex("""R\.string\.burner_keeps_draft\b""").findAll(screen).count())
+        assertTrue(source("compose/BurnerOutboxScreen.kt").contains("if (ui?.kept == true) R.string.burner_outbox_kept else R.string.burner_outbox_line"))
     }
 
     @Test

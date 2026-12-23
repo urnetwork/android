@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Khi bạn phê duyệt, địa chỉ này sẽ được tạo.</string>
     <string name="burner_approval_sends">Khi bạn phê duyệt, thư này sẽ được gửi.</string>
     <string name="burner_archive">Lưu trữ</string>
+    <string name="burner_attach_adding">Đang đính kèm…</string>
+    <string name="burner_attach_failed">Không đính kèm được một tệp. Hãy thử lại.</string>
+    <string name="burner_attach_files">Đính kèm tệp (tối đa %1$s)</string>
+    <string name="burner_attach_not_sent">Không đọc được một tệp. Hãy gỡ tệp rồi đính kèm lại.</string>
+    <string name="burner_attach_other_device">Chỉ %1$s mới có thể gửi tệp.</string>
+    <string name="burner_attach_too_large">%1$s chưa được đính kèm. Tổng tất cả tệp tối đa là %2$s.</string>
+    <string name="burner_attach_too_many">%1$s chưa được đính kèm. Số tệp tối đa là %2$d.</string>
     <string name="burner_attachment">Tệp đính kèm</string>
-    <string name="burner_attachments_coming">Sắp có tính năng mở tệp đính kèm.</string>
     <string name="burner_autofill_app_not_linked">%1$s không xác nhận rằng ứng dụng này được dùng thông tin đăng nhập của trang, nên Burner sẽ không điền.</string>
     <string name="burner_autofill_checking">Đang kiểm tra với %1$s…</string>
     <string name="burner_autofill_choose">Chọn thông tin đăng nhập cho %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Đã chuyển vào thùng rác</string>
     <string name="burner_edit_inbox">Sửa hộp thư</string>
     <string name="burner_edit_message">Sửa thư</string>
+    <string name="burner_file_failed">Không đọc được tệp. Hãy thử lại.</string>
+    <string name="burner_file_name_says">Tên tệp ghi %1$s, nhưng thực ra là %2$s.</string>
+    <string name="burner_file_other_kind">Đây không phải loại tệp như tên của nó.</string>
+    <string name="burner_file_reading">Đang lấy tệp…</string>
+    <string name="burner_file_runs">Tệp này có thể chạy mã. Chỉ lưu nếu bạn tin người gửi.</string>
+    <string name="burner_file_save_failed">Tệp chưa được lưu. Hãy thử lại.</string>
+    <string name="burner_file_saved">Đã lưu</string>
     <string name="burner_files_stay">Các tệp đi kèm chưa được gửi theo.</string>
     <string name="burner_fill_passwords">Dùng Burner để điền mật khẩu</string>
     <string name="burner_fill_passwords_turn_on">Bật</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Đã chuyển đến</string>
     <string name="burner_inside_unsure">Burner chưa biết ai trong số họ đã nhận.</string>
     <string name="burner_keeps_draft">Nếu bạn rời đi, thư sẽ chờ trong Hộp thư đi khi ứng dụng còn mở.</string>
+    <string name="burner_keeps_draft_saved">Nếu bạn rời đi, thư sẽ chờ trong Hộp thư đi cho đến khi bạn gửi hoặc bỏ thư.</string>
     <string name="burner_label_member">Thành viên</string>
     <string name="burner_label_opportunistic">Cơ hội</string>
     <string name="burner_label_validated">Đã xác thực</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Thư cũ hơn</string>
     <string name="burner_outbox">Hộp thư đi</string>
     <string name="burner_outbox_empty">Không có gì đang chờ gửi.</string>
+    <string name="burner_outbox_kept">Những gì bạn chưa gửi được giữ trên thiết bị này.</string>
     <string name="burner_outbox_line">Chỉ được giữ khi ứng dụng đang mở.</string>
     <string name="burner_outcome_deferred">Sẽ gửi lại lúc %1$s.</string>
     <string name="burner_outcome_failed">Không gửi được đến %1$s.</string>

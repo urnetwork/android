@@ -40,6 +40,7 @@ import com.bringyour.network.ui.burner.category.PasswordRotationContent
 import com.bringyour.network.ui.burner.category.PasswordRotationFoot
 import com.bringyour.network.ui.burner.compose.BurnerOutboxFrame
 import com.bringyour.network.ui.burner.compose.ComposeActions
+import com.bringyour.network.ui.burner.compose.ComposeFile
 import com.bringyour.network.ui.burner.compose.ComposeFrame
 import com.bringyour.network.ui.burner.compose.ComposeRecipient
 import com.bringyour.network.ui.burner.compose.ComposeRecipients
@@ -63,6 +64,8 @@ import com.bringyour.network.ui.burner.mail.InboxEditActions
 import com.bringyour.network.ui.burner.mail.InboxEditUi
 import com.bringyour.network.ui.burner.mail.MailChip
 import com.bringyour.network.ui.burner.mail.MailFile
+import com.bringyour.network.ui.burner.mail.MailFileFacts
+import com.bringyour.network.ui.burner.mail.MailFileStep
 import com.bringyour.network.ui.burner.mail.MailListActions
 import com.bringyour.network.ui.burner.mail.MailListFrame
 import com.bringyour.network.ui.burner.mail.MailListUi
@@ -352,6 +355,31 @@ class BurnerScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun composeRightToLeft() = window("burner-compose-rtl-compact") { ManyRecipients() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeFiles() = window("burner-compose-files-compact") { Compose(withFiles) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun composeFilesLargeFont() = window("burner-compose-files-large-font-compact") { Compose(withFiles) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun composeFilesRightToLeft() = window("burner-compose-files-rtl-compact") { Compose(withFiles) }
+
+    /** On a device that reads its mail through another, which alone sends files. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun composeFilesElsewhere() = window("burner-compose-files-elsewhere-compact") {
+        Compose(draft.copy(kept = true, filesOnReceiver = true, receiver = "sam-laptop"))
+    }
+
+    private val withFiles get() = draft.copy(
+        kept = true,
+        canAttach = true,
+        filesMaxByteCount = 35_000_000,
+        fileMaxCount = 50,
+        files = listOf(ComposeFile("1", "lease.pdf", "PDF", 482_000), ComposeFile("reading:2", "A walk through every room of the flat.mov", reading = true)),
+        attachErrorId = Sdk.SidecarMailAttachTooLarge,
+        attachErrorName = "backup.zip",
+    )
 
     @Composable
     private fun ManyRecipients() {
@@ -668,6 +696,25 @@ class BurnerScreenshotTest : ScreenshotTest() {
     )
 
     // each kind of block, and one that runs the other way
+    private val lease = MailFile("1", "lease.pdf", Sdk.SidecarMailFileDocument, 482_000, 1, "PDF", canSave = true, canOpen = true)
+
+    // a program under a document's name
+    private val invoice = MailFile(
+        "3", "invoice.pdf", Sdk.SidecarMailFileOther, 90_000, 3, "EXE", nameFormat = "PDF", disagrees = true, runs = true, canSave = true,
+    )
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun fileThatRuns() = sheet("burner-file-runs-compact") { FileFacts(MailFileStep.Reading) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun fileThatRunsLargeFont() = sheet("burner-file-runs-large-font-compact") { FileFacts(MailFileStep.None) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun fileThatRunsRightToLeft() = sheet("burner-file-runs-rtl-compact") { FileFacts(MailFileStep.NotRead(Sdk.SidecarMailFileCopyOffline, "sam-laptop")) }
+
+    @Composable
+    private fun FileFacts(step: MailFileStep) = Box(Modifier.padding(horizontal = KitSpace.edge)) { MailFileFacts(invoice, step) }
+
     private val asSent = MessageContent(
         headers = asText.headers,
         sent = listOf(
@@ -710,9 +757,9 @@ class BurnerScreenshotTest : ScreenshotTest() {
             ),
             content = content,
             canShowAsText = content.sent.isNotEmpty(),
-            files = listOf(MailFile("1", "lease.pdf", Sdk.SidecarMailFileDocument, 482_000), MailFile("2", "plan.png", Sdk.SidecarMailFileImage, 1_900_000)),
-            fileCount = 2,
-            fileByteCount = 2_382_000,
+            files = listOf(lease, MailFile("2", "plan.png", Sdk.SidecarMailFileImage, 1_900_000, 2, "PNG", canSave = true, canOpen = true), invoice),
+            fileCount = 3,
+            fileByteCount = 2_472_000,
             bar = listOf(MessageAct(Sdk.SidecarMailActReply), MessageAct(Sdk.SidecarMailChangeArchive, leaves = true), MessageAct(Sdk.SidecarMailChangeTrash, leaves = true)),
             menu = listOf(MessageAct(Sdk.SidecarMailActForward), MessageAct(Sdk.SidecarMailChangeUnread), MessageAct(Sdk.SidecarMailChangeSpam, leaves = true)),
         ),

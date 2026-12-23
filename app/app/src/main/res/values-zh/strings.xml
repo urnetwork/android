@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">批准后将创建此地址。</string>
     <string name="burner_approval_sends">批准后将发送这封邮件。</string>
     <string name="burner_archive">归档</string>
+    <string name="burner_attach_adding">正在添加…</string>
+    <string name="burner_attach_failed">有文件无法添加。请重试。</string>
+    <string name="burner_attach_files">添加附件（最大 %1$s）</string>
+    <string name="burner_attach_not_sent">有文件无法读取。请移除后重新添加。</string>
+    <string name="burner_attach_other_device">只有 %1$s 可以发送文件。</string>
+    <string name="burner_attach_too_large">%1$s 未添加。所有文件合计最大为 %2$s。</string>
+    <string name="burner_attach_too_many">%1$s 未添加。文件数量上限为 %2$d。</string>
     <string name="burner_attachment">附件</string>
-    <string name="burner_attachments_coming">即将支持打开附件。</string>
     <string name="burner_autofill_app_not_linked">%1$s 未确认此应用可以使用其登录信息，因此 Burner 不会填充。</string>
     <string name="burner_autofill_checking">正在向 %1$s 确认…</string>
     <string name="burner_autofill_choose">选择 %1$s 的登录信息</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">已移至回收站</string>
     <string name="burner_edit_inbox">编辑收件箱</string>
     <string name="burner_edit_message">编辑邮件</string>
+    <string name="burner_file_failed">无法读取文件。请重试。</string>
+    <string name="burner_file_name_says">文件名显示为 %1$s，但实际是 %2$s。</string>
+    <string name="burner_file_other_kind">它不是文件名所示的文件类型。</string>
+    <string name="burner_file_reading">正在获取文件…</string>
+    <string name="burner_file_runs">此文件可以运行代码。仅在信任发件人时保存。</string>
+    <string name="burner_file_save_failed">文件未保存。请重试。</string>
+    <string name="burner_file_saved">已保存</string>
     <string name="burner_files_stay">随它一起来的文件暂时不会一并转发。</string>
     <string name="burner_fill_passwords">使用 Burner 填充密码</string>
     <string name="burner_fill_passwords_turn_on">开启</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">已送达</string>
     <string name="burner_inside_unsure">Burner 还无法得知他们中谁收到了。</string>
     <string name="burner_keeps_draft">离开后，只要应用还开着，它就会留在发件箱。</string>
+    <string name="burner_keeps_draft_saved">离开后，它会留在发件箱，直到你发送或舍弃它。</string>
     <string name="burner_label_member">成员</string>
     <string name="burner_label_opportunistic">机会性</string>
     <string name="burner_label_validated">已验证</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">较早的邮件</string>
     <string name="burner_outbox">发件箱</string>
     <string name="burner_outbox_empty">没有等待发送的内容。</string>
+    <string name="burner_outbox_kept">你尚未发送的内容保存在此设备上。</string>
     <string name="burner_outbox_line">仅在应用打开期间保留。</string>
     <string name="burner_outcome_deferred">将于 %1$s 重新发送。</string>
     <string name="burner_outcome_failed">无法发送到 %1$s。</string>

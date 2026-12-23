@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Po zatwierdzeniu ten adres zostanie utworzony.</string>
     <string name="burner_approval_sends">Po zatwierdzeniu ta wiadomość zostanie wysłana.</string>
     <string name="burner_archive">Archiwizuj</string>
+    <string name="burner_attach_adding">Dołączanie…</string>
+    <string name="burner_attach_failed">Nie udało się dołączyć pliku. Spróbuj ponownie.</string>
+    <string name="burner_attach_files">Dołącz pliki (do %1$s)</string>
+    <string name="burner_attach_not_sent">Nie udało się odczytać pliku. Usuń go i dołącz ponownie.</string>
+    <string name="burner_attach_other_device">Pliki może wysyłać tylko %1$s.</string>
+    <string name="burner_attach_too_large">Plik %1$s nie został dołączony. Wszystkie pliki razem mogą mieć do %2$s.</string>
+    <string name="burner_attach_too_many">Plik %1$s nie został dołączony. Maksymalna liczba plików to %2$d.</string>
     <string name="burner_attachment">Załącznik</string>
-    <string name="burner_attachments_coming">Otwieranie załączników wkrótce.</string>
     <string name="burner_autofill_app_not_linked">%1$s nie potwierdził, że ta aplikacja może używać jego danych logowania, więc Burner jej nie wypełni.</string>
     <string name="burner_autofill_checking">Sprawdzanie w %1$s…</string>
     <string name="burner_autofill_choose">Wybierz dane logowania do %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Przeniesiono do kosza</string>
     <string name="burner_edit_inbox">Edytuj skrzynkę</string>
     <string name="burner_edit_message">Edytuj wiadomość</string>
+    <string name="burner_file_failed">Nie udało się odczytać pliku. Spróbuj ponownie.</string>
+    <string name="burner_file_name_says">Nazwa wskazuje %1$s, ale w rzeczywistości to %2$s.</string>
+    <string name="burner_file_other_kind">To nie jest rodzaj pliku, na który wskazuje nazwa.</string>
+    <string name="burner_file_reading">Pobieranie pliku…</string>
+    <string name="burner_file_runs">Ten plik może uruchamiać kod. Zapisz go tylko, jeśli ufasz nadawcy.</string>
+    <string name="burner_file_save_failed">Plik nie został zapisany. Spróbuj ponownie.</string>
+    <string name="burner_file_saved">Zapisano</string>
     <string name="burner_files_stay">Dołączone do niej pliki nie są jeszcze przesyłane.</string>
     <string name="burner_fill_passwords">Wypełniaj hasła za pomocą Burner</string>
     <string name="burner_fill_passwords_turn_on">Włącz</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Dostarczono</string>
     <string name="burner_inside_unsure">Burner jeszcze nie wie, kto z nich ją otrzymał.</string>
     <string name="burner_keeps_draft">Jeśli wyjdziesz, poczeka w Skrzynce nadawczej, dopóki aplikacja jest otwarta.</string>
+    <string name="burner_keeps_draft_saved">Jeśli wyjdziesz, poczeka w Skrzynce nadawczej, aż ją wyślesz lub odrzucisz.</string>
     <string name="burner_label_member">Członek</string>
     <string name="burner_label_opportunistic">Oportunistyczne</string>
     <string name="burner_label_validated">Zweryfikowano</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Starsza wiadomość</string>
     <string name="burner_outbox">Skrzynka nadawcza</string>
     <string name="burner_outbox_empty">Nic nie czeka na wysłanie.</string>
+    <string name="burner_outbox_kept">To, czego nie wysłano, pozostaje na tym urządzeniu.</string>
     <string name="burner_outbox_line">Przechowywane tylko, dopóki aplikacja jest otwarta.</string>
     <string name="burner_outcome_deferred">Kolejna próba: %1$s.</string>
     <string name="burner_outcome_failed">Nie udało się wysłać do %1$s.</string>

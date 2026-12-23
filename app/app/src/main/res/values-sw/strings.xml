@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Ukiidhinisha, anwani hii itaundwa.</string>
     <string name="burner_approval_sends">Ukiidhinisha, ujumbe huu utatumwa.</string>
     <string name="burner_archive">Weka kumbukumbu</string>
+    <string name="burner_attach_adding">Inaambatisha…</string>
+    <string name="burner_attach_failed">Faili moja haikuweza kuambatishwa. Jaribu tena.</string>
+    <string name="burner_attach_files">Ambatisha faili (hadi %1$s)</string>
+    <string name="burner_attach_not_sent">Faili moja haikuweza kusomwa. Iondoe kisha uiambatishe tena.</string>
+    <string name="burner_attach_other_device">Ni %1$s pekee inayoweza kutuma faili.</string>
+    <string name="burner_attach_too_large">%1$s haijaambatishwa. Faili zote pamoja zinaweza kuwa hadi %2$s.</string>
+    <string name="burner_attach_too_many">%1$s haijaambatishwa. Idadi ya juu ya faili ni %2$d.</string>
     <string name="burner_attachment">Kiambatisho</string>
-    <string name="burner_attachments_coming">Kufungua viambatisho kunakuja hivi karibuni.</string>
     <string name="burner_autofill_app_not_linked">%1$s haikuthibitisha kwamba programu hii inaweza kutumia maelezo yake ya kuingia, kwa hivyo Burner haitaijaza.</string>
     <string name="burner_autofill_checking">Inakagua na %1$s…</string>
     <string name="burner_autofill_choose">Chagua kuingia kwa %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Imehamishiwa tupio</string>
     <string name="burner_edit_inbox">Hariri kikasha</string>
     <string name="burner_edit_message">Hariri ujumbe</string>
+    <string name="burner_file_failed">Faili haikuweza kusomwa. Jaribu tena.</string>
+    <string name="burner_file_name_says">Jina lake linasema %1$s, lakini kwa kweli ni %2$s.</string>
+    <string name="burner_file_other_kind">Si aina ya faili ambayo jina lake linasema.</string>
+    <string name="burner_file_reading">Inaleta faili…</string>
+    <string name="burner_file_runs">Faili hii inaweza kuendesha msimbo. Ihifadhi tu ikiwa unamwamini aliyeituma.</string>
+    <string name="burner_file_save_failed">Faili haikuhifadhiwa. Jaribu tena.</string>
+    <string name="burner_file_saved">Imehifadhiwa</string>
     <string name="burner_files_stay">Faili zilizokuja nao bado hazitumwi pamoja.</string>
     <string name="burner_fill_passwords">Tumia Burner kujaza manenosiri</string>
     <string name="burner_fill_passwords_turn_on">Washa</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Umefikishwa</string>
     <string name="burner_inside_unsure">Burner bado haiwezi kujua nani kati yao aliupata.</string>
     <string name="burner_keeps_draft">Ukiondoka, unasubiri katika Kikasha toezi programu ikiwa wazi.</string>
+    <string name="burner_keeps_draft_saved">Ukiondoka, unasubiri katika Kikasha toezi hadi uutume au uutupe.</string>
     <string name="burner_label_member">Mwanachama</string>
     <string name="burner_label_opportunistic">Kwa fursa</string>
     <string name="burner_label_validated">Imethibitishwa</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Ujumbe wa zamani zaidi</string>
     <string name="burner_outbox">Kikasha toezi</string>
     <string name="burner_outbox_empty">Hakuna kinachosubiri kutumwa.</string>
+    <string name="burner_outbox_kept">Ambacho hujatuma kinahifadhiwa kwenye kifaa hiki.</string>
     <string name="burner_outbox_line">Huhifadhiwa tu programu ikiwa wazi.</string>
     <string name="burner_outcome_deferred">Itatumwa tena: %1$s.</string>
     <string name="burner_outcome_failed">Imeshindikana kutuma kwa %1$s.</string>

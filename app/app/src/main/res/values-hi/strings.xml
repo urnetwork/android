@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">मंज़ूरी देते ही यह पता बन जाएगा।</string>
     <string name="burner_approval_sends">मंज़ूरी देते ही यह संदेश भेज दिया जाएगा।</string>
     <string name="burner_archive">संग्रहित करें</string>
+    <string name="burner_attach_adding">अटैच हो रही है…</string>
+    <string name="burner_attach_failed">एक फ़ाइल अटैच नहीं हो सकी। फिर से कोशिश करें।</string>
+    <string name="burner_attach_files">फ़ाइलें अटैच करें (%1$s तक)</string>
+    <string name="burner_attach_not_sent">एक फ़ाइल पढ़ी नहीं जा सकी। उसे हटाकर फिर से अटैच करें।</string>
+    <string name="burner_attach_other_device">केवल %1$s फ़ाइलें भेज सकता है।</string>
+    <string name="burner_attach_too_large">%1$s अटैच नहीं हुई। सभी फ़ाइलें मिलाकर %2$s तक हो सकती हैं।</string>
+    <string name="burner_attach_too_many">%1$s अटैच नहीं हुई। फ़ाइलों की अधिकतम संख्या %2$d है।</string>
     <string name="burner_attachment">अटैचमेंट</string>
-    <string name="burner_attachments_coming">अटैचमेंट खोलना जल्द आ रहा है।</string>
     <string name="burner_autofill_app_not_linked">%1$s ने पुष्टि नहीं की कि यह ऐप उसके लॉगिन इस्तेमाल कर सकता है, इसलिए Burner इसे नहीं भरेगा।</string>
     <string name="burner_autofill_checking">%1$s से जाँच हो रही है…</string>
     <string name="burner_autofill_choose">%1$s के लिए लॉगिन चुनें</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">ट्रैश में ले जाया गया</string>
     <string name="burner_edit_inbox">इनबॉक्स बदलें</string>
     <string name="burner_edit_message">संदेश बदलें</string>
+    <string name="burner_file_failed">फ़ाइल पढ़ी नहीं जा सकी। फिर से कोशिश करें।</string>
+    <string name="burner_file_name_says">इसका नाम %1$s बताता है, लेकिन असल में यह %2$s है।</string>
+    <string name="burner_file_other_kind">यह उस तरह की फ़ाइल नहीं है जो इसका नाम बताता है।</string>
+    <string name="burner_file_reading">फ़ाइल लाई जा रही है…</string>
+    <string name="burner_file_runs">यह फ़ाइल कोड चला सकती है। इसे तभी सेव करें जब आपको भेजने वाले पर भरोसा हो।</string>
+    <string name="burner_file_save_failed">फ़ाइल सेव नहीं हुई। फिर से कोशिश करें।</string>
+    <string name="burner_file_saved">सेव हो गया</string>
     <string name="burner_files_stay">इसके साथ आई फ़ाइलें अभी साथ नहीं जातीं।</string>
     <string name="burner_fill_passwords">पासवर्ड भरने के लिए Burner का इस्तेमाल करें</string>
     <string name="burner_fill_passwords_turn_on">चालू करें</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">पहुँच गया</string>
     <string name="burner_inside_unsure">Burner अभी नहीं बता सकता कि इनमें से किसे मिला।</string>
     <string name="burner_keeps_draft">आप चले जाएँ, तो ऐप खुला रहने तक यह आउटबॉक्स में रहेगा।</string>
+    <string name="burner_keeps_draft_saved">आप चले जाएँ, तो भेजने या हटाने तक यह आउटबॉक्स में रहेगा।</string>
     <string name="burner_label_member">सदस्य</string>
     <string name="burner_label_opportunistic">अवसरवादी</string>
     <string name="burner_label_validated">सत्यापित</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">पुराना संदेश</string>
     <string name="burner_outbox">आउटबॉक्स</string>
     <string name="burner_outbox_empty">भेजने के लिए कुछ बाकी नहीं है।</string>
+    <string name="burner_outbox_kept">जो आपने नहीं भेजा, वह इसी डिवाइस पर रहता है।</string>
     <string name="burner_outbox_line">केवल ऐप खुला रहने तक रखा जाता है।</string>
     <string name="burner_outcome_deferred">फिर से भेजा जाएगा: %1$s।</string>
     <string name="burner_outcome_failed">%1$s को नहीं भेजा जा सका।</string>

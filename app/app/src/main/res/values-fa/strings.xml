@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">با تأیید، این نشانی ایجاد می‌شود.</string>
     <string name="burner_approval_sends">با تأیید، این پیام ارسال می‌شود.</string>
     <string name="burner_archive">بایگانی کردن</string>
+    <string name="burner_attach_adding">در حال پیوست…</string>
+    <string name="burner_attach_failed">یک فایل پیوست نشد. دوباره امتحان کنید.</string>
+    <string name="burner_attach_files">پیوست فایل (تا %1$s)</string>
+    <string name="burner_attach_not_sent">یک فایل خوانده نشد. آن را بردارید و دوباره پیوست کنید.</string>
+    <string name="burner_attach_other_device">فقط %1$s می‌تواند فایل بفرستد.</string>
+    <string name="burner_attach_too_large">%1$s پیوست نشد. همه فایل‌ها با هم حداکثر %2$s می‌توانند باشند.</string>
+    <string name="burner_attach_too_many">%1$s پیوست نشد. حداکثر تعداد فایل‌ها %2$d است.</string>
     <string name="burner_attachment">پیوست</string>
-    <string name="burner_attachments_coming">باز کردن پیوست‌ها به‌زودی.</string>
     <string name="burner_autofill_app_not_linked">%1$s تأیید نکرد که این برنامه می‌تواند از ورودهایش استفاده کند، پس Burner آن را پر نمی‌کند.</string>
     <string name="burner_autofill_checking">در حال بررسی با %1$s…</string>
     <string name="burner_autofill_choose">یک ورود برای %1$s انتخاب کنید</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">به زباله‌دان منتقل شد</string>
     <string name="burner_edit_inbox">ویرایش صندوق ورودی</string>
     <string name="burner_edit_message">ویرایش پیام</string>
+    <string name="burner_file_failed">فایل خوانده نشد. دوباره امتحان کنید.</string>
+    <string name="burner_file_name_says">نامش می‌گوید %1$s، اما در واقع %2$s است.</string>
+    <string name="burner_file_other_kind">این همان نوع فایلی نیست که نامش می‌گوید.</string>
+    <string name="burner_file_reading">در حال گرفتن فایل…</string>
+    <string name="burner_file_runs">این فایل می‌تواند کد اجرا کند. فقط اگر به فرستنده اعتماد دارید آن را ذخیره کنید.</string>
+    <string name="burner_file_save_failed">فایل ذخیره نشد. دوباره امتحان کنید.</string>
+    <string name="burner_file_saved">ذخیره شد</string>
     <string name="burner_files_stay">پرونده‌های همراه آن هنوز فرستاده نمی‌شوند.</string>
     <string name="burner_fill_passwords">پر کردن گذرواژه‌ها با Burner</string>
     <string name="burner_fill_passwords_turn_on">روشن کردن</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">تحویل شد</string>
     <string name="burner_inside_unsure">Burner هنوز نمی‌داند کدام یک آن را گرفته است.</string>
     <string name="burner_keeps_draft">اگر بروید، تا وقتی برنامه باز است در صندوق خروجی می‌ماند.</string>
+    <string name="burner_keeps_draft_saved">اگر بروید، تا وقتی آن را بفرستید یا دور بیندازید در صندوق خروجی می‌ماند.</string>
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">فرصت‌طلبانه</string>
     <string name="burner_label_validated">تأییدشده</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">پیام قدیمی‌تر</string>
     <string name="burner_outbox">صندوق خروجی</string>
     <string name="burner_outbox_empty">چیزی در انتظار ارسال نیست.</string>
+    <string name="burner_outbox_kept">آنچه نفرستاده‌اید روی همین دستگاه می‌ماند.</string>
     <string name="burner_outbox_line">فقط تا وقتی برنامه باز است نگه داشته می‌شود.</string>
     <string name="burner_outcome_deferred">ارسال دوباره: %1$s.</string>
     <string name="burner_outcome_failed">ارسال به %1$s ممکن نشد.</string>

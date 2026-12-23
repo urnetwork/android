@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">เมื่ออนุมัติแล้ว ระบบจะสร้างที่อยู่นี้</string>
     <string name="burner_approval_sends">เมื่ออนุมัติแล้ว ระบบจะส่งข้อความนี้</string>
     <string name="burner_archive">เก็บถาวร</string>
+    <string name="burner_attach_adding">กำลังแนบ…</string>
+    <string name="burner_attach_failed">แนบไฟล์หนึ่งไม่ได้ ลองอีกครั้ง</string>
+    <string name="burner_attach_files">แนบไฟล์ (สูงสุด %1$s)</string>
+    <string name="burner_attach_not_sent">อ่านไฟล์หนึ่งไม่ได้ นำออกแล้วแนบใหม่</string>
+    <string name="burner_attach_other_device">มีเพียง %1$s เท่านั้นที่ส่งไฟล์ได้</string>
+    <string name="burner_attach_too_large">ไม่ได้แนบ %1$s ไฟล์ทั้งหมดรวมกันได้ไม่เกิน %2$s</string>
+    <string name="burner_attach_too_many">ไม่ได้แนบ %1$s จำนวนไฟล์สูงสุดคือ %2$d</string>
     <string name="burner_attachment">ไฟล์แนบ</string>
-    <string name="burner_attachments_coming">การเปิดไฟล์แนบจะมาเร็ว ๆ นี้</string>
     <string name="burner_autofill_app_not_linked">%1$s ไม่ได้ยืนยันว่าแอปนี้ใช้ข้อมูลเข้าสู่ระบบของเว็บไซต์ได้ Burner จึงจะไม่กรอกให้</string>
     <string name="burner_autofill_checking">กำลังตรวจสอบกับ %1$s…</string>
     <string name="burner_autofill_choose">เลือกข้อมูลเข้าสู่ระบบสำหรับ %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">ย้ายไปถังขยะแล้ว</string>
     <string name="burner_edit_inbox">แก้ไขกล่องจดหมาย</string>
     <string name="burner_edit_message">แก้ไขข้อความ</string>
+    <string name="burner_file_failed">อ่านไฟล์ไม่ได้ ลองอีกครั้ง</string>
+    <string name="burner_file_name_says">ชื่อบอกว่าเป็น %1$s แต่จริงๆ แล้วเป็น %2$s</string>
+    <string name="burner_file_other_kind">ไม่ใช่ไฟล์ชนิดที่ชื่อบอกไว้</string>
+    <string name="burner_file_reading">กำลังดึงไฟล์…</string>
+    <string name="burner_file_runs">ไฟล์นี้อาจเรียกใช้โค้ดได้ บันทึกเฉพาะเมื่อคุณเชื่อถือผู้ส่ง</string>
+    <string name="burner_file_save_failed">ไฟล์ไม่ได้ถูกบันทึก ลองอีกครั้ง</string>
+    <string name="burner_file_saved">บันทึกแล้ว</string>
     <string name="burner_files_stay">ไฟล์ที่มาพร้อมกันยังไม่ถูกส่งไปด้วย</string>
     <string name="burner_fill_passwords">ใช้ Burner กรอกรหัสผ่าน</string>
     <string name="burner_fill_passwords_turn_on">เปิด</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">ส่งถึงแล้ว</string>
     <string name="burner_inside_unsure">Burner ยังไม่ทราบว่าใครในกลุ่มนี้ได้รับแล้ว</string>
     <string name="burner_keeps_draft">หากคุณออก ข้อความนี้จะรออยู่ในกล่องขาออกตราบที่แอปเปิดอยู่</string>
+    <string name="burner_keeps_draft_saved">หากคุณออก ข้อความนี้จะรออยู่ในกล่องขาออกจนกว่าคุณจะส่งหรือทิ้ง</string>
     <string name="burner_label_member">สมาชิก</string>
     <string name="burner_label_opportunistic">ฉวยโอกาส</string>
     <string name="burner_label_validated">ตรวจสอบแล้ว</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">ข้อความเก่ากว่า</string>
     <string name="burner_outbox">กล่องขาออก</string>
     <string name="burner_outbox_empty">ไม่มีอะไรรอส่ง</string>
+    <string name="burner_outbox_kept">สิ่งที่คุณยังไม่ได้ส่งจะเก็บไว้ในอุปกรณ์นี้</string>
     <string name="burner_outbox_line">เก็บไว้เฉพาะตอนที่แอปเปิดอยู่</string>
     <string name="burner_outcome_deferred">ส่งอีกครั้งเวลา %1$s</string>
     <string name="burner_outcome_failed">ส่งถึง %1$s ไม่ได้</string>

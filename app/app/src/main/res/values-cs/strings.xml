@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Schválením tuto adresu vytvoříte.</string>
     <string name="burner_approval_sends">Schválením tuto zprávu odešlete.</string>
     <string name="burner_archive">Archivovat</string>
+    <string name="burner_attach_adding">Připojování…</string>
+    <string name="burner_attach_failed">Soubor se nepodařilo připojit. Zkuste to znovu.</string>
+    <string name="burner_attach_files">Připojit soubory (max. %1$s)</string>
+    <string name="burner_attach_not_sent">Soubor se nepodařilo načíst. Odeberte ho a připojte znovu.</string>
+    <string name="burner_attach_other_device">Soubory může posílat jen %1$s.</string>
+    <string name="burner_attach_too_large">Soubor %1$s není připojen. Všechny soubory dohromady mohou mít nejvýš %2$s.</string>
+    <string name="burner_attach_too_many">Soubor %1$s není připojen. Nejvyšší počet souborů je %2$d.</string>
     <string name="burner_attachment">Příloha</string>
-    <string name="burner_attachments_coming">Otevírání příloh přijde brzy.</string>
     <string name="burner_autofill_app_not_linked">%1$s nepotvrdil, že tato aplikace smí používat jeho přihlášení, takže ji Burner nevyplní.</string>
     <string name="burner_autofill_checking">Ověřování u %1$s…</string>
     <string name="burner_autofill_choose">Vyberte přihlášení pro %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Přesunuto do koše</string>
     <string name="burner_edit_inbox">Upravit schránku</string>
     <string name="burner_edit_message">Upravit zprávu</string>
+    <string name="burner_file_failed">Soubor se nepodařilo načíst. Zkuste to znovu.</string>
+    <string name="burner_file_name_says">Podle názvu je to %1$s, ale ve skutečnosti je to %2$s.</string>
+    <string name="burner_file_other_kind">Není to ten typ souboru, který uvádí název.</string>
+    <string name="burner_file_reading">Načítání souboru…</string>
+    <string name="burner_file_runs">Tento soubor může spustit kód. Uložte ho, jen pokud odesílateli důvěřujete.</string>
+    <string name="burner_file_save_failed">Soubor nebyl uložen. Zkuste to znovu.</string>
+    <string name="burner_file_saved">Uloženo</string>
     <string name="burner_files_stay">Soubory, které s ní přišly, se zatím neposílají.</string>
     <string name="burner_fill_passwords">Vyplňovat hesla pomocí Burner</string>
     <string name="burner_fill_passwords_turn_on">Zapnout</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Doručeno</string>
     <string name="burner_inside_unsure">Burner zatím nepozná, kdo z nich ji dostal.</string>
     <string name="burner_keeps_draft">Když odejdete, zpráva počká ve složce K odeslání, dokud je aplikace otevřená.</string>
+    <string name="burner_keeps_draft_saved">Když odejdete, zpráva počká ve složce K odeslání, dokud ji neodešlete nebo nezahodíte.</string>
     <string name="burner_label_member">Člen</string>
     <string name="burner_label_opportunistic">Oportunistické</string>
     <string name="burner_label_validated">Ověřeno</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Starší zpráva</string>
     <string name="burner_outbox">K odeslání</string>
     <string name="burner_outbox_empty">Nic nečeká na odeslání.</string>
+    <string name="burner_outbox_kept">Co jste neodeslali, zůstává v tomto zařízení.</string>
     <string name="burner_outbox_line">Uchovává se, jen dokud je aplikace otevřená.</string>
     <string name="burner_outcome_deferred">Další pokus: %1$s.</string>
     <string name="burner_outcome_failed">Na %1$s se nepodařilo odeslat.</string>

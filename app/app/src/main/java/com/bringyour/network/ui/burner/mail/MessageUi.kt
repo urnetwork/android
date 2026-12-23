@@ -101,6 +101,16 @@ internal data class MailFile(
     // an Sdk.SidecarMailFile*
     val kind: String,
     val byteCount: Long,
+    // what the sdk reads it by, 0 where this device can only list it
+    val number: Int = 0,
+    // what it is in a few letters, "" for none, and what its name says where that is another kind
+    val format: String = "",
+    val nameFormat: String = "",
+    val disagrees: Boolean = false,
+    // opening it can run code
+    val runs: Boolean = false,
+    val canSave: Boolean = false,
+    val canOpen: Boolean = false,
 ) : KitRowValue {
     override fun toString() = "MailFile"
 }
@@ -170,4 +180,16 @@ private fun content(content: SidecarMailContent): MessageContent {
     )
 }
 
-private fun file(file: SidecarMailFile) = MailFile(file.key, file.name, file.kind, file.byteCount)
+private fun file(file: SidecarMailFile) = MailFile(
+    key = file.key,
+    name = file.name,
+    kind = file.kind,
+    byteCount = file.byteCount,
+    number = file.number.toInt(),
+    format = file.format,
+    nameFormat = file.nameFormat,
+    disagrees = file.disagrees,
+    runs = file.runs,
+    canSave = file.canSave,
+    canOpen = file.canOpen,
+)

@@ -946,8 +946,14 @@
     <string name="burner_approval_creates">Approving creates this address.</string>
     <string name="burner_approval_sends">Approving sends this message.</string>
     <string name="burner_archive">Archive</string>
+    <string name="burner_attach_adding">Attaching…</string>
+    <string name="burner_attach_failed">A file couldn’t be attached. Try again.</string>
+    <string name="burner_attach_files">Attach files (up to %1$s)</string>
+    <string name="burner_attach_not_sent">A file couldn’t be read. Remove it and attach it again.</string>
+    <string name="burner_attach_other_device">Only %1$s can send files.</string>
+    <string name="burner_attach_too_large">%1$s isn’t attached. All files together can be up to %2$s.</string>
+    <string name="burner_attach_too_many">%1$s isn’t attached. The maximum number of files is %2$d.</string>
     <string name="burner_attachment">Attachment</string>
-    <string name="burner_attachments_coming">Opening attachments is coming soon.</string>
     <string name="burner_autofill_app_not_linked">%1$s didn’t confirm that this app may use its logins, so Burner won’t fill it.</string>
     <string name="burner_autofill_checking">Checking with %1$s…</string>
     <string name="burner_autofill_choose">Choose a login for %1$s</string>
@@ -1071,6 +1077,13 @@
     <string name="burner_done_trash">Moved to Trash</string>
     <string name="burner_edit_inbox">Edit inbox</string>
     <string name="burner_edit_message">Edit message</string>
+    <string name="burner_file_failed">The file couldn’t be read. Try again.</string>
+    <string name="burner_file_name_says">Its name says %1$s, but it’s really %2$s.</string>
+    <string name="burner_file_other_kind">It’s not the kind of file its name says.</string>
+    <string name="burner_file_reading">Getting the file…</string>
+    <string name="burner_file_runs">This file can run code. Save it only if you trust who sent it.</string>
+    <string name="burner_file_save_failed">The file wasn’t saved. Try again.</string>
+    <string name="burner_file_saved">Saved</string>
     <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
     <string name="burner_fill_passwords_turn_on">Turn on</string>
@@ -1167,6 +1180,7 @@
     <string name="burner_inside_delivered">Delivered</string>
     <string name="burner_inside_unsure">Burner can’t tell yet which of them got it.</string>
     <string name="burner_keeps_draft">If you leave, this waits in the Outbox while the app is open.</string>
+    <string name="burner_keeps_draft_saved">If you leave, this waits in the Outbox until you send or discard it.</string>
     <string name="burner_label_member">Member</string>
     <string name="burner_label_opportunistic">Opportunistic</string>
     <string name="burner_label_validated">Validated</string>
@@ -1215,6 +1229,7 @@
     <string name="burner_older">Older message</string>
     <string name="burner_outbox">Outbox</string>
     <string name="burner_outbox_empty">Nothing is waiting to go out.</string>
+    <string name="burner_outbox_kept">What you haven’t sent is kept on this device.</string>
     <string name="burner_outbox_line">Kept only while the app is open.</string>
     <string name="burner_outcome_deferred">Sending again at %1$s.</string>
     <string name="burner_outcome_failed">Couldn’t send to %1$s.</string>

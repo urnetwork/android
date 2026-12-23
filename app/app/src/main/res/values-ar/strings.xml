@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">ستؤدي الموافقة إلى إنشاء هذا العنوان.</string>
     <string name="burner_approval_sends">ستؤدي الموافقة إلى إرسال هذه الرسالة.</string>
     <string name="burner_archive">أرشفة</string>
+    <string name="burner_attach_adding">جارٍ الإرفاق…</string>
+    <string name="burner_attach_failed">تعذّر إرفاق ملف. حاول مرة أخرى.</string>
+    <string name="burner_attach_files">إرفاق ملفات (حتى %1$s)</string>
+    <string name="burner_attach_not_sent">تعذّرت قراءة ملف. أزله وأرفقه مرة أخرى.</string>
+    <string name="burner_attach_other_device">يمكن لـ %1$s فقط إرسال الملفات.</string>
+    <string name="burner_attach_too_large">لم يُرفق %1$s. الحد الأقصى لجميع الملفات معًا هو %2$s.</string>
+    <string name="burner_attach_too_many">لم يُرفق %1$s. الحد الأقصى لعدد الملفات هو %2$d.</string>
     <string name="burner_attachment">مرفق</string>
-    <string name="burner_attachments_coming">فتح المرفقات قريبًا.</string>
     <string name="burner_autofill_app_not_linked">لم يؤكد %1$s أن هذا التطبيق يمكنه استخدام بيانات تسجيل الدخول الخاصة به، لذلك لن يملأه Burner.</string>
     <string name="burner_autofill_checking">جارٍ التحقق مع %1$s…</string>
     <string name="burner_autofill_choose">اختر بيانات تسجيل دخول لـ %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">نُقلت إلى المهملات</string>
     <string name="burner_edit_inbox">تعديل صندوق الوارد</string>
     <string name="burner_edit_message">تعديل الرسالة</string>
+    <string name="burner_file_failed">تعذّرت قراءة الملف. حاول مرة أخرى.</string>
+    <string name="burner_file_name_says">اسمه يقول %1$s، لكنه في الحقيقة %2$s.</string>
+    <string name="burner_file_other_kind">ليس من نوع الملفات الذي يدل عليه اسمه.</string>
+    <string name="burner_file_reading">جارٍ إحضار الملف…</string>
+    <string name="burner_file_runs">يمكن لهذا الملف تشغيل تعليمات برمجية. لا تحفظه إلا إذا كنت تثق بمن أرسله.</string>
+    <string name="burner_file_save_failed">لم يُحفظ الملف. حاول مرة أخرى.</string>
+    <string name="burner_file_saved">تم الحفظ</string>
     <string name="burner_files_stay">الملفات التي جاءت معها لا تُرسل معها بعد.</string>
     <string name="burner_fill_passwords">استخدم Burner لملء كلمات المرور</string>
     <string name="burner_fill_passwords_turn_on">تشغيل</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">تم التسليم</string>
     <string name="burner_inside_unsure">لا يستطيع Burner بعد معرفة من وصلته منهم.</string>
     <string name="burner_keeps_draft">إذا غادرت، تنتظر هذه الرسالة في صندوق الصادر ما دام التطبيق مفتوحًا.</string>
+    <string name="burner_keeps_draft_saved">إذا غادرت، تنتظر هذه الرسالة في صندوق الصادر حتى ترسلها أو تتجاهلها.</string>
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">انتهازي</string>
     <string name="burner_label_validated">تم التحقق</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">رسالة أقدم</string>
     <string name="burner_outbox">صندوق الصادر</string>
     <string name="burner_outbox_empty">لا شيء في انتظار الإرسال.</string>
+    <string name="burner_outbox_kept">ما لم ترسله محفوظ على هذا الجهاز.</string>
     <string name="burner_outbox_line">تُحفظ فقط ما دام التطبيق مفتوحًا.</string>
     <string name="burner_outcome_deferred">إعادة الإرسال: %1$s.</string>
     <string name="burner_outcome_failed">تعذّر الإرسال إلى %1$s.</string>

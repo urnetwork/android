@@ -902,8 +902,14 @@
     <string name="burner_approval_creates">Na goedkeuring wordt dit adres aangemaakt.</string>
     <string name="burner_approval_sends">Na goedkeuring wordt dit bericht verzonden.</string>
     <string name="burner_archive">Archiveren</string>
+    <string name="burner_attach_adding">Bijvoegen…</string>
+    <string name="burner_attach_failed">Een bestand kon niet worden bijgevoegd. Probeer het opnieuw.</string>
+    <string name="burner_attach_files">Bestanden bijvoegen (tot %1$s)</string>
+    <string name="burner_attach_not_sent">Een bestand kon niet worden gelezen. Verwijder het en voeg het opnieuw bij.</string>
+    <string name="burner_attach_other_device">Alleen %1$s kan bestanden verzenden.</string>
+    <string name="burner_attach_too_large">%1$s is niet bijgevoegd. Alle bestanden samen mogen tot %2$s groot zijn.</string>
+    <string name="burner_attach_too_many">%1$s is niet bijgevoegd. Het maximale aantal bestanden is %2$d.</string>
     <string name="burner_attachment">Bijlage</string>
-    <string name="burner_attachments_coming">Bijlagen openen komt binnenkort.</string>
     <string name="burner_autofill_app_not_linked">%1$s heeft niet bevestigd dat deze app zijn logins mag gebruiken, dus Burner vult niets in.</string>
     <string name="burner_autofill_checking">Controleren bij %1$s…</string>
     <string name="burner_autofill_choose">Kies een login voor %1$s</string>
@@ -1027,6 +1033,13 @@
     <string name="burner_done_trash">Verplaatst naar prullenbak</string>
     <string name="burner_edit_inbox">Postvak bewerken</string>
     <string name="burner_edit_message">Bericht bewerken</string>
+    <string name="burner_file_failed">Het bestand kon niet worden gelezen. Probeer het opnieuw.</string>
+    <string name="burner_file_name_says">De naam zegt %1$s, maar het is eigenlijk %2$s.</string>
+    <string name="burner_file_other_kind">Het is niet het soort bestand dat de naam aangeeft.</string>
+    <string name="burner_file_reading">Bestand ophalen…</string>
+    <string name="burner_file_runs">Dit bestand kan code uitvoeren. Bewaar het alleen als je de afzender vertrouwt.</string>
+    <string name="burner_file_save_failed">Het bestand is niet bewaard. Probeer het opnieuw.</string>
+    <string name="burner_file_saved">Bewaard</string>
     <string name="burner_files_stay">De meegestuurde bestanden gaan nog niet mee.</string>
     <string name="burner_fill_passwords">Burner gebruiken om wachtwoorden in te vullen</string>
     <string name="burner_fill_passwords_turn_on">Inschakelen</string>
@@ -1123,6 +1136,7 @@
     <string name="burner_inside_delivered">Afgeleverd</string>
     <string name="burner_inside_unsure">Burner kan nog niet zien wie van hen het heeft ontvangen.</string>
     <string name="burner_keeps_draft">Als je weggaat, wacht dit in Postvak UIT zolang de app open is.</string>
+    <string name="burner_keeps_draft_saved">Als je weggaat, wacht dit in Postvak UIT tot je het verzendt of weggooit.</string>
     <string name="burner_label_member">Lid</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Gevalideerd</string>
@@ -1171,6 +1185,7 @@
     <string name="burner_older">Ouder bericht</string>
     <string name="burner_outbox">Postvak UIT</string>
     <string name="burner_outbox_empty">Er wacht niets op verzending.</string>
+    <string name="burner_outbox_kept">Wat je niet hebt verzonden, blijft op dit apparaat.</string>
     <string name="burner_outbox_line">Alleen bewaard zolang de app open is.</string>
     <string name="burner_outcome_deferred">Volgende poging: %1$s.</string>
     <string name="burner_outcome_failed">Verzenden naar %1$s is niet gelukt.</string>
