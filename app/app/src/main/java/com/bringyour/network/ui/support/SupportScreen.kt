@@ -361,10 +361,12 @@ private fun SupportRowItem(
     val resources = LocalResources.current
     val context = LocalContext.current
     val sent = remember(row, resources) {
-        val files = row.files.map { "${it.name} · ${Formatter.formatShortFileSize(context, it.byteCount)}" }
+        val files = row.files.map { kitFacts(it.name, Formatter.formatShortFileSize(context, it.byteCount)).orEmpty() }
         val bundle = row.bundleEventCount?.let {
-            "${resources.getString(R.string.support_attach_bundle)} · " +
-                resources.getQuantityString(R.plurals.support_bundle_events, it.toInt(), it.toInt())
+            kitFacts(
+                resources.getString(R.string.support_attach_bundle),
+                resources.getQuantityString(R.plurals.support_bundle_events, it.toInt(), it.toInt()),
+            )
         }
         files + listOfNotNull(bundle)
     }

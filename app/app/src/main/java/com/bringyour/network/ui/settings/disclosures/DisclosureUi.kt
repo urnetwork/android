@@ -11,6 +11,7 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.SidecarDisclosureText
@@ -57,8 +58,10 @@ internal data class DisclosureWords(val exposed: String, val privateTitle: Strin
 internal fun disclosureWords(text: DisclosureUi) = DisclosureWords(
     exposed = stringResource(R.string.bot_run_exposed),
     privateTitle = stringResource(R.string.bot_run_private),
-    edition = stringResource(R.string.support_notice_version, text.id, kitCount(text.textVersion)) + " · " +
+    edition = kitFacts(
+        stringResource(R.string.support_notice_version, text.id, kitCount(text.textVersion)),
         stringResource(R.string.settings_auto_approval_revision, text.locale, kitCount(text.textRevision)),
+    ).orEmpty(),
 )
 
 /** A disclosure whole, in the policy's own words and order, and last which edition of it this is. */
