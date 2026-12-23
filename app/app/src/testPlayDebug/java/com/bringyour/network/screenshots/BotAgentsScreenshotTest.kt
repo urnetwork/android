@@ -180,7 +180,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         BotAgentsFeedItem.Approval(
             key = "approval:p1", atMillis = ago(2),
             approval = BotAgentsApproval(
-                "p1", "git push origin limiter-fix", "Push 2 commits to origin/limiter-fix", ago(2), setOf("approve", "deny"),
+                "p1", "git_push", "git push origin limiter-fix\nPush 2 commits to origin/limiter-fix", ago(2), setOf("approve", "deny"),
             ),
         ),
         BotAgentsFeedItem.Status("status:limiter-fix", ago(2), "limiter-fix", "build1", BotAgentState.WORKING, limiter.activity),
