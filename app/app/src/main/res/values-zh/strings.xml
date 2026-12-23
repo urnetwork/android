@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">导师 × %1$d</string>
     <string name="amp_mentor_line">搭配一个更强大的模型。它在智能体遇到困难时提供帮助，并在交付前检查工作，只需少量费用。</string>
     <string name="amp_no_mentor">不使用导师</string>
+    <string name="amp_none_found">没有与“%1$s”匹配的记忆内容。</string>
     <string name="amp_nothing_remembered">还没有记住任何内容</string>
     <string name="amp_parallel">并行尝试</string>
     <string name="amp_parallel_line">编程时同时尝试几种方法，保留通过测试的方法。</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">不在 TEE 中：提供商可以读取此内容</string>
     <string name="bot_run_badge_provider">受信任的提供商</string>
     <string name="bot_run_badge_tee">在 TEE 中</string>
+    <string name="bot_run_badge_tee_holder">在 TEE 中，持有者已知</string>
     <string name="bot_run_carries_on">在此期间智能体会继续工作。</string>
     <string name="bot_run_compact">压缩</string>
     <string name="bot_run_compact_context">已用上下文：%1$s / %2$s 个令牌</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">完整请求</string>
     <string name="delivery_review_blocker">阻碍交付的问题</string>
     <string name="delivery_review_check">审核者 · 1 次检查</string>
+    <string name="delivery_review_criterion">检查的内容</string>
     <string name="delivery_review_dont_send">不发送</string>
+    <string name="delivery_review_evidence">依据</string>
     <string name="delivery_review_failed">未通过审核</string>
     <string name="delivery_review_major">严重问题</string>
     <string name="delivery_review_minor">轻微问题</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">此地址看起来像一个知名名称，但拼写不同。</string>
     <string name="private_address_number">此地址是数字，不是名称。请确认你知道它通向哪里。</string>
     <string name="private_address_unreadable">无法读取此地址。请确认你知道它通向哪里。</string>
+    <string name="private_already_sent">已发送至：%1$s</string>
     <string name="private_call_length">字符数：%1$d</string>
     <string name="private_cannot_answer">此设备无法确认是你本人，因此无法回答。</string>
     <string name="private_commits">Git 提交不会更改。如果其中包含此文本，请更改密码或密钥。</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">决定</string>
     <string name="private_dns_open_settings">打开网络设置</string>
     <string name="private_dns_strict_notice">私人 DNS 已设置为 %1$s。Android 会直接向其发送查询，而不经过 URnetwork。如果网站无法加载，请将私人 DNS 设置为“自动”。</string>
+    <string name="private_egress_direct">直接连接互联网</string>
+    <string name="private_egress_network">通过 URnetwork 连接互联网</string>
+    <string name="private_egress_none">无互联网访问权限</string>
     <string name="private_ended">未发送任何内容</string>
     <string name="private_ended_check">此设备上的验证未通过。你的智能体可以再次请求。</string>
     <string name="private_ended_late">请求已超时。你的智能体可以再次请求。</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">跟随你的默认设置</string>
     <string name="programs_goal">目标</string>
+    <string name="programs_graph">显示关系图</string>
     <string name="programs_group_needs_you">需要你处理</string>
     <string name="programs_group_not_running">未在运行</string>
     <string name="programs_hourly">每小时</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">此内容无法使用。</string>
     <string name="programs_inputs">输入</string>
     <string name="programs_left_out">未包含的内容</string>
-    <string name="programs_link_warning">任何拥有链接的人都可以阅读说明。已验证的设备提供链接服务时，登录用户可以导入。</string>
+    <string name="programs_link_warning">任何拥有链接的人都能看到程序的名称、说明和您的网络名称。只有登录的您的网络成员才能查看其智能体并导入，且需有已验证的设备提供链接服务。</string>
     <string name="programs_local_month_saving">本月（UTC）在此设备上等待节省了 %1$s</string>
     <string name="programs_manifest">仅程序和指令</string>
     <string name="programs_merge">合并并推送</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">扫描二维码</string>
     <string name="search_apps_placeholder">搜索应用</string>
     <string name="search_exit_locations_placeholder">搜索国家、地区和城市</string>
+    <string name="search_none_found">没有与“%1$s”匹配的内容。</string>
     <string name="search_placeholder">搜索所有地点</string>
     <string name="secure_your_account">保护你的账户</string>
     <string name="see_world_content">查看所有\n世界内容</string>

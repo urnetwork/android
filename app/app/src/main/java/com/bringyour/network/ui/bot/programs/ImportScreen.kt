@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -94,7 +95,8 @@ private class ImportText(val notice: String, val untrusted: String, val agents: 
 
 private fun KitColumnScope.file(ui: ImportUi, file: ImportFile, text: ImportText, onPick: (String) -> Unit) {
     group("file") {
-        KitRow(title = untrusted(file.name), supporting = untrusted(file.description).ifEmpty { null })
+        // all that is said here is the file's own word
+        KitRow(title = untrusted(file.name), titleLines = KIT_WHOLE, supporting = kitFacts(text.untrusted, untrusted(file.description)))
         if (file.templateOrigin.isNotEmpty()) {
             KitRow(title = stringResource(R.string.programs_template_name), end = KitEnd.Value(untrusted(file.templateOrigin)))
         }
@@ -113,7 +115,6 @@ private fun KitColumnScope.file(ui: ImportUi, file: ImportFile, text: ImportText
     file.agents.forEach { agent ->
         group("agent:" + agent.name) { AgentRows(agent, ui.review.acting) { onPick(agent.name) } }
     }
-    note(text.untrusted, key = "untrusted")
 }
 
 /** One agent: what the core says of it, the model it needs, what it may use, and what it may spend. */
@@ -122,6 +123,7 @@ private fun AgentRows(agent: ImportAgent, acting: Boolean, onPick: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     KitRow(
         title = untrusted(agent.name),
+        titleLines = KIT_WHOLE,
         supporting = kitFacts(untrusted(agent.role), untrusted(agent.profile), untrusted(agent.checkText)),
         end = if (agent.needsModel) KitEnd.None else KitEnd.Value(untrusted(agent.model)),
     )

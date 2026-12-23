@@ -158,7 +158,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
     val read = ui?.read ?: pageReadOf(host)
     val failed = stringResource(R.string.load_failed)
     val words = pageWords(read = read, host = host, empty = stringResource(R.string.amp_nothing_remembered), failed = failed)
-    val none = stringResource(R.string.programs_none_found, ui?.query.orEmpty().trim())
+    val none = stringResource(R.string.amp_none_found, ui?.query.orEmpty().trim())
     val problem = ui?.failedId?.let { memoryProblem(it) }
     val counts = ui?.counts.orEmpty().map { (kind, count) -> KitCount(kind, kindWord(kind), count) }
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.query.orEmpty())) }
@@ -265,10 +265,10 @@ private fun MemorySheet(row: MemoryRow, canAct: Boolean, actions: MemoryActions,
             }
         },
     ) {
+        KitNote(stringResource(R.string.bot_run_untrusted_text))
         if (row.canChange) FormField(stringResource(R.string.amp_preference), typed, { typed = it }, maxLines = 8) else ReviewText(untrusted(row.text))
         listOf(row.why, row.how, row.passedCheck).filter { it.isNotEmpty() }.forEach { ReviewText(untrusted(it)) }
         if (row.ambiguous) KitNote(stringResource(R.string.amp_ambiguous))
-        KitNote(stringResource(R.string.bot_run_untrusted_text))
     }
 }
 

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
@@ -35,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -47,6 +49,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -417,8 +420,7 @@ fun FoldSafeModalBottomSheet(
         startOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr,
         anchorX = placement.anchorX,
     )
-    // the light theme's floating edge around the sheet
-    val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)
+    val edge = Modifier.sheetEdge(sheetState, BottomSheetDefaults.ExpandedShape)
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         // the sheet is centered in its window, which spans the app's: from
@@ -438,6 +440,19 @@ fun FoldSafeModalBottomSheet(
         content = content,
     )
 }
+
+/**
+ * The floating edge around a modal bottom sheet, wherever the sheet is.
+ * Material moves the sheet inside the modifier it is given, so an edge drawn
+ * there stays at the top of the window. This goes down with the sheet, draws
+ * the edge and goes back up, which leaves the sheet where Material puts it.
+ * The offset is read as the sheet is placed, so a drag composes nothing.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+private fun Modifier.sheetEdge(sheetState: SheetState, shape: Shape): Modifier = this
+    .offset { IntOffset(0, sheetState.requireOffset().roundToInt()) }
+    .floatingEdge(shape)
+    .offset { IntOffset(0, -sheetState.requireOffset().roundToInt()) }
 
 /**
  * A modal bottom sheet's state that keeps a tall sheet off the fold in

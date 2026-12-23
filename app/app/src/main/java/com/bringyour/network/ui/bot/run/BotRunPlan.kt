@@ -50,15 +50,16 @@ private fun BotRunPlanPage(route: BotRunPlanRoute, onBack: () -> Unit, pages: Bo
  * (T26), under the run's head: null for a run without a goal, which has no
  * bar. A tap opens its plan.
  */
-internal fun botRunWork(plan: PlanUi?, onOpen: () -> Unit): (@Composable () -> Unit)? {
+internal fun botRunWork(plan: PlanUi?, onOpen: () -> Unit): (@Composable (low: Boolean) -> Unit)? {
     val status = plan?.status ?: return null
     if (status.stateId != Sdk.SidecarWorkRun || status.kindId == Sdk.SidecarWorkKindNoGoal) return null
-    return {
+    return { low ->
         WorkStatusLines(
             status,
             Modifier.fillMaxWidth()
                 .clickable(role = Role.Button, onClickLabel = stringResource(R.string.bot_work_open_plan), onClick = onOpen)
-                .padding(vertical = KitSpace.s),
+                .padding(vertical = if (low) KitSpace.xs else KitSpace.s),
+            short = low,
         )
     }
 }

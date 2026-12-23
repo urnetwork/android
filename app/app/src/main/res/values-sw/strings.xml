@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mshauri × %1$d</string>
     <string name="amp_mentor_line">Unganisha modeli yenye nguvu zaidi. Husaidia wakala akikwama na kukagua kazi kabla ya kuiwasilisha kwa gharama ndogo.</string>
     <string name="amp_no_mentor">Hakuna mshauri</string>
+    <string name="amp_none_found">Hakuna kilichokumbukwa kinacholingana na “%1$s”.</string>
     <string name="amp_nothing_remembered">Bado hakuna kilichokumbukwa</string>
     <string name="amp_parallel">Majaribio sambamba</string>
     <string name="amp_parallel_line">Kwa msimbo hujaribu njia kadhaa kwa wakati mmoja na kuhifadhi iliyofaulu.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">si ndani ya TEE: mtoa huduma anaweza kusoma hili</string>
     <string name="bot_run_badge_provider">mtoa huduma anayeaminika</string>
     <string name="bot_run_badge_tee">ndani ya TEE</string>
+    <string name="bot_run_badge_tee_holder">ndani ya TEE, mshikaji anajulikana</string>
     <string name="bot_run_carries_on">Wakala anaendelea kwa sasa.</string>
     <string name="bot_run_compact">Bana</string>
     <string name="bot_run_compact_context">Muktadha unaotumika: tokeni %1$s kati ya %2$s</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Ombi lote</string>
     <string name="delivery_review_blocker">Tatizo linalozuia uwasilishaji</string>
     <string name="delivery_review_check">Mkaguzi · ukaguzi 1</string>
+    <string name="delivery_review_criterion">Kilichokaguliwa</string>
     <string name="delivery_review_dont_send">Usitume</string>
+    <string name="delivery_review_evidence">Msingi wake</string>
     <string name="delivery_review_failed">Haikupita ukaguzi</string>
     <string name="delivery_review_major">Tatizo kubwa</string>
     <string name="delivery_review_minor">Hoja ndogo</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">Anwani hii inafanana na jina linalojulikana, lakini imeandikwa tofauti.</string>
     <string name="private_address_number">Anwani hii ni nambari, si jina. Hakikisha unajua inaelekea wapi.</string>
     <string name="private_address_unreadable">Anwani hii haiwezi kusomwa. Hakikisha unajua inaelekea wapi.</string>
+    <string name="private_already_sent">Tayari imetumwa kwa %1$s</string>
     <string name="private_call_length">Herufi: %1$d</string>
     <string name="private_cannot_answer">Kifaa hiki hakiwezi kuthibitisha kuwa ni wewe, kwa hiyo hakiwezi kujibu.</string>
     <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">Uamuzi</string>
     <string name="private_dns_open_settings">Fungua mipangilio ya mtandao</string>
     <string name="private_dns_strict_notice">DNS ya Faragha imewekwa kuwa %1$s. Android hutuma hoja moja kwa moja huko badala ya kupitia URnetwork. Tovuti zikiacha kupakia, weka DNS ya Faragha kuwa Otomatiki.</string>
+    <string name="private_egress_direct">hufikia intaneti moja kwa moja</string>
+    <string name="private_egress_network">hufikia intaneti kupitia URnetwork</string>
+    <string name="private_egress_none">haina ufikiaji wa intaneti</string>
     <string name="private_ended">Hakuna kilichotumwa</string>
     <string name="private_ended_check">Ukaguzi kwenye kifaa hiki haukufaulu. Wakala wako anaweza kuomba tena.</string>
     <string name="private_ended_late">Muda wa ombi umeisha. Wakala wako anaweza kuomba tena.</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Inafuata chaguomsingi lako</string>
     <string name="programs_goal">Lengo</string>
+    <string name="programs_graph">Onyesha mchoro</string>
     <string name="programs_group_needs_you">Inahitaji umakini wako</string>
     <string name="programs_group_not_running">Haziendeshwi</string>
     <string name="programs_hourly">Kila saa</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">Hii haiwezi kutumika.</string>
     <string name="programs_inputs">Maingizo</string>
     <string name="programs_left_out">Vilivyoachwa nje</string>
-    <string name="programs_link_warning">Yeyote aliye na kiungo anaweza kusoma maelezo. Walioingia wanaweza kuleta wakati kifaa kilichothibitishwa kinatoa kiungo.</string>
+    <string name="programs_link_warning">Yeyote aliye na kiungo huona jina la programu, maelezo yake na jina la mtandao wako. Ni wanachama wa mtandao wako walioingia tu wanaoweza kuona mawakala wake na kuileta, wakati kifaa kilichothibitishwa kinatoa kiungo.</string>
     <string name="programs_local_month_saving">Umeokoa %1$s kwa kusubiri kwenye kifaa hiki mwezi huu (UTC)</string>
     <string name="programs_manifest">Programu na maagizo pekee</string>
     <string name="programs_merge">Unganisha na utume</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">Changanua msimbo wa QR</string>
     <string name="search_apps_placeholder">Tafuta programu</string>
     <string name="search_exit_locations_placeholder">Tafuta nchi, maeneo na miji</string>
+    <string name="search_none_found">Hakuna kinacholingana na “%1$s”.</string>
     <string name="search_placeholder">Tafuta maeneo yote</string>
     <string name="secure_your_account">Linda akaunti yako</string>
     <string name="see_world_content">Tazama yote\nmaudhui ya dunia</string>

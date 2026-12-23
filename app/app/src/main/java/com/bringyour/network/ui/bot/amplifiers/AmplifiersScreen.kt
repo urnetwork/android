@@ -8,7 +8,9 @@ import com.bringyour.network.ui.bot.programs.ReviewFoot
 import com.bringyour.network.ui.bot.programs.SentenceRow
 import com.bringyour.network.ui.bot.programs.reviewAsks
 import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -16,30 +18,19 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 
-/** What a program's models add to the page: null where the page is an agent's or the default's. */
-internal class ProgramAmplifiers(
-    val fallback: String,
-    // null where several attempts at once are no choice
-    val parallelAttempts: Boolean?,
-    val busy: Boolean,
-    val onParallelAttempts: (Boolean) -> Unit,
-    val onFallback: () -> Unit,
-)
-
-/** The memory switch of T30, for the page that also has the mentor's. */
-internal class MemorySwitch(val enabled: Boolean, val canAct: Boolean, val onEnabled: (Boolean) -> Unit, val onOpen: () -> Unit)
+/** The memory switch of T30, for the pages that also have a mentor's; [enabled] is null where it couldn't be read. */
+internal class MemorySwitch(val enabled: Boolean?, val canAct: Boolean, val onEnabled: (Boolean) -> Unit, val onOpen: () -> Unit)
 
 /**
  * T31 and T28 in their frame, drawn from state alone. What can be changed
- * comes first, each switch where it stands; the six that always run are said
- * once below.
+ * comes first, each switch where it stands; what always runs is said below. A
+ * program's are on its own page (T14).
  */
 @Composable
 internal fun AmplifiersFrame(
     ui: MentorUi?,
     host: SidecarHostState,
     memory: MemorySwitch?,
-    program: ProgramAmplifiers?,
     actions: MentorActions,
     onBack: () -> Unit,
 ) {
@@ -61,52 +52,43 @@ internal fun AmplifiersFrame(
                 if (terms != null) {
                     // another provider sees the work: its price and its disclosure whole, before it is added
                     group("terms") {
-                        KitRow(title = untrusted(terms.model), supporting = kitFacts(terms.label, terms.price))
+                        KitRow(title = untrusted(terms.model), titleLines = KIT_WHOLE, supporting = kitFacts(terms.label, terms.price))
                         if (terms.workerLabel.isNotEmpty()) {
-                            KitRow(title = untrusted(ui.worker), supporting = terms.workerLabel)
+                            KitRow(title = untrusted(ui.worker), titleLines = KIT_WHOLE, supporting = terms.workerLabel)
                         }
                     }
                     reviewAsks(ui.review, actions::refresh, actions::accept)
                     return@read
                 }
                 mentor(ui, actions)
-                if (memory != null || program != null) {
-                    group("choices") {
-                        program?.let { ProgramRows(it) }
-                        memory?.let {
-                            KitRow(
-                                title = stringResource(R.string.amp_memory),
-                                supporting = stringResource(R.string.amp_memory_line),
-                                end = KitEnd.Switch(it.enabled, it.onEnabled),
-                                enabled = it.canAct,
-                            )
-                            KitRow(title = stringResource(R.string.amp_what_it_remembers), end = KitEnd.Go(), onClick = it.onOpen)
-                        }
-                    }
-                }
-                title(always)
-                group("always") {
-                    listOf(R.string.amp_goal, R.string.amp_checks, R.string.amp_retries, R.string.amp_guardrails, R.string.amp_tuned)
-                        .forEach { SentenceRow(stringResource(it)) }
-                }
+                memory?.let { group("memory") { MemoryRows(it) } }
+                alwaysOn(always)
             }
         }
     }
 }
 
+/** Memory, on or off for every agent, and what it holds (T30). */
 @Composable
-private fun ProgramRows(program: ProgramAmplifiers) {
-    val attempts = stringResource(R.string.amp_parallel)
-    if (program.parallelAttempts != null) {
-        KitRow(
-            title = attempts,
-            supporting = stringResource(R.string.amp_parallel_line),
-            end = if (program.busy) KitEnd.Busy(attempts) else KitEnd.Switch(program.parallelAttempts, program.onParallelAttempts),
-        )
-    }
+internal fun MemoryRows(memory: MemorySwitch) {
     KitRow(
-        title = stringResource(R.string.amp_fallback),
-        end = KitEnd.Go(untrusted(program.fallback).ifEmpty { stringResource(R.string.none) }),
-        onClick = program.onFallback,
+        title = stringResource(R.string.amp_memory),
+        supporting = stringResource(R.string.amp_memory_line),
+        end = if (memory.enabled == null) {
+            KitEnd.Value(stringResource(R.string.templates_unavailable))
+        } else {
+            KitEnd.Switch(memory.enabled, memory.onEnabled)
+        },
+        enabled = memory.canAct,
     )
+    KitRow(title = stringResource(R.string.amp_what_it_remembers), end = KitEnd.Go(), onClick = memory.onOpen)
+}
+
+/** The amplifiers that no one turns off, each in its own words, under [title]. */
+internal fun KitColumnScope.alwaysOn(title: String) {
+    title(title)
+    group("always") {
+        listOf(R.string.amp_goal, R.string.amp_checks, R.string.amp_retries, R.string.amp_guardrails, R.string.amp_tuned)
+            .forEach { SentenceRow(stringResource(it)) }
+    }
 }

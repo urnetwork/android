@@ -28,6 +28,7 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.sdk.Sdk
@@ -197,7 +198,7 @@ private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: P
     if (terms.indexer && terms.provider != CATHEDRAL) KitNote(stringResource(R.string.compute_holder_indexer))
     val disclosure = launch.disclosure ?: return
     LaunchedEffect(disclosure.id, disclosure.version) { actions.disclosureShown(disclosure) }
-    KitSectionTitle(stringResource(R.string.support_notice_version, disclosure.id, disclosure.version.toString()))
+    KitSectionTitle(stringResource(R.string.support_notice_version, disclosure.id, kitCount(disclosure.version)))
     if (disclosure.label.isNotBlank()) KitNote(disclosure.label)
     KitNote(disclosure.asks)
     KitNote(disclosure.summary)

@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">ที่ปรึกษา × %1$d</string>
     <string name="amp_mentor_line">จับคู่กับโมเดลที่เก่งกว่า เพื่อช่วยเมื่อเอเจนต์ติดขัดและตรวจงานก่อนส่งโดยมีค่าใช้จ่ายเพียงเล็กน้อย</string>
     <string name="amp_no_mentor">ไม่มีที่ปรึกษา</string>
+    <string name="amp_none_found">ไม่มีสิ่งที่จำไว้ที่ตรงกับ “%1$s”</string>
     <string name="amp_nothing_remembered">ยังไม่มีสิ่งที่จำไว้</string>
     <string name="amp_parallel">ลองหลายวิธีพร้อมกัน</string>
     <string name="amp_parallel_line">เมื่อเขียนโค้ด โมเดลจะลองหลายวิธีพร้อมกันและเก็บวิธีที่ผ่านไว้</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">ไม่ได้อยู่ใน TEE: ผู้ให้บริการอ่านข้อมูลนี้ได้</string>
     <string name="bot_run_badge_provider">ผู้ให้บริการที่เชื่อถือได้</string>
     <string name="bot_run_badge_tee">ใน TEE</string>
+    <string name="bot_run_badge_tee_holder">ใน TEE ทราบผู้ถือครอง</string>
     <string name="bot_run_carries_on">ระหว่างนี้เอเจนต์ยังทำงานต่อไป</string>
     <string name="bot_run_compact">ย่อ</string>
     <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$s จาก %2$s โทเค็น</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">คำขอฉบับเต็ม</string>
     <string name="delivery_review_blocker">ปัญหาที่ขัดขวางการส่งมอบ</string>
     <string name="delivery_review_check">ผู้ตรวจสอบ · ตรวจ 1 ครั้ง</string>
+    <string name="delivery_review_criterion">สิ่งที่ตรวจสอบ</string>
     <string name="delivery_review_dont_send">ไม่ส่ง</string>
+    <string name="delivery_review_evidence">หลักฐานที่อ้างอิง</string>
     <string name="delivery_review_failed">ไม่ผ่านการตรวจสอบ</string>
     <string name="delivery_review_major">ปัญหาร้ายแรง</string>
     <string name="delivery_review_minor">ข้อสังเกตเล็กน้อย</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">ที่อยู่นี้ดูเหมือนชื่อที่รู้จักกันดี แต่สะกดต่างกัน</string>
     <string name="private_address_number">ที่อยู่นี้เป็นตัวเลข ไม่ใช่ชื่อ ตรวจให้แน่ใจว่าคุณรู้ว่าไปที่ไหน</string>
     <string name="private_address_unreadable">อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบให้แน่ใจว่าคุณรู้ว่าส่งไปที่ใด</string>
+    <string name="private_already_sent">ส่งไปแล้วที่: %1$s</string>
     <string name="private_call_length">จำนวนอักขระ: %1$d</string>
     <string name="private_cannot_answer">อุปกรณ์นี้ตรวจสอบไม่ได้ว่าเป็นคุณ จึงตอบไม่ได้</string>
     <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">การตัดสินใจ</string>
     <string name="private_dns_open_settings">เปิดการตั้งค่าเครือข่าย</string>
     <string name="private_dns_strict_notice">DNS ส่วนตัวตั้งค่าเป็น %1$s แล้ว Android จะส่งการค้นหาไปที่นั่นโดยตรงแทนที่จะผ่าน URnetwork หากเว็บไซต์โหลดไม่ได้ ให้ตั้งค่า DNS ส่วนตัวเป็นอัตโนมัติ</string>
+    <string name="private_egress_direct">เชื่อมต่ออินเทอร์เน็ตโดยตรง</string>
+    <string name="private_egress_network">เชื่อมต่ออินเทอร์เน็ตผ่าน URnetwork</string>
+    <string name="private_egress_none">ไม่มีการเข้าถึงอินเทอร์เน็ต</string>
     <string name="private_ended">ไม่มีการส่งข้อมูลใด</string>
     <string name="private_ended_check">การตรวจสอบบนอุปกรณ์นี้ไม่ผ่าน เอเจนต์ของคุณขอใหม่ได้</string>
     <string name="private_ended_late">คำขอหมดเวลา เอเจนต์ของคุณขอใหม่ได้</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">ตามค่าเริ่มต้นของคุณ</string>
     <string name="programs_goal">เป้าหมาย</string>
+    <string name="programs_graph">แสดงแผนภาพ</string>
     <string name="programs_group_needs_you">ต้องการให้คุณดำเนินการ</string>
     <string name="programs_group_not_running">ไม่ได้ทำงานอยู่</string>
     <string name="programs_hourly">ทุกชั่วโมง</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">ใช้สิ่งนี้ไม่ได้</string>
     <string name="programs_inputs">อินพุต</string>
     <string name="programs_left_out">สิ่งที่ไม่ได้รวมไว้</string>
-    <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
+    <string name="programs_link_warning">ทุกคนที่มีลิงก์เห็นชื่อโปรแกรม คำอธิบาย และชื่อเครือข่ายของคุณ เฉพาะสมาชิกในเครือข่ายของคุณที่เข้าสู่ระบบเท่านั้นที่ดูเอเจนต์และนำเข้าได้ ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
     <string name="programs_local_month_saving">ประหยัด %1$s จากการรอบนอุปกรณ์นี้ในเดือนนี้ (UTC)</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
     <string name="programs_merge">รวมและส่ง</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">สแกนรหัส QR</string>
     <string name="search_apps_placeholder">ค้นหาแอป</string>
     <string name="search_exit_locations_placeholder">ค้นหาประเทศ ภูมิภาค และเมือง</string>
+    <string name="search_none_found">ไม่มีอะไรตรงกับ “%1$s”</string>
     <string name="search_placeholder">ค้นหาทุกประเทศ</string>
     <string name="secure_your_account">ปกป้องบัญชีของคุณ</string>
     <string name="see_world_content">เข้าถึงทุกคอนเทนต์\nจากทั่วทุกมุมโลก</string>

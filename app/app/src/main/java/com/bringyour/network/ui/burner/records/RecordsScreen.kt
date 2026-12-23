@@ -46,6 +46,7 @@ import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -333,7 +334,7 @@ private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.
 @Composable
 private fun domainPrompt(row: DomainRow): String = when (row.promptId) {
     Sdk.SidecarMailDomainSet -> stringResource(R.string.burner_records_ready)
-    Sdk.SidecarMailDomainFix -> stringResource(R.string.burner_records_fix_count, row.fixCount.toString())
+    Sdk.SidecarMailDomainFix -> stringResource(R.string.burner_records_fix_count, kitCount(row.fixCount))
     Sdk.SidecarMailDomainOnDevice -> stringResource(
         R.string.burner_records_device,
         row.device.ifEmpty { stringResource(R.string.burner_provider_other_device) },
@@ -585,7 +586,7 @@ private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActi
 private fun holdWords(policy: DnsPolicy): String? = when (policy.holdId) {
     Sdk.SidecarMailPolicyHoldNone -> null
     Sdk.SidecarMailPolicyHoldUnsigned ->
-        stringResource(R.string.burner_records_unsigned, policy.holdCount.toString(), pageAddress(policy.holdNetwork))
+        stringResource(R.string.burner_records_unsigned, kitCount(policy.holdCount), pageAddress(policy.holdNetwork))
     Sdk.SidecarMailPolicyHoldReplaced -> stringResource(R.string.burner_records_replaced)
     Sdk.SidecarMailPolicyHoldChecking -> stringResource(R.string.burner_records_checking)
     else -> stringResource(R.string.burner_records_reports)

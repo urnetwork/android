@@ -44,7 +44,7 @@ class SupportScreenshotTest : ScreenshotTest() {
     fun conversationExpanded() = draw("support-expanded", conversation)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
     fun conversationRightToLeft() = draw("support-rtl", conversation)
 
     /** The shell's own parts (ST1): the migration bar over a tab, and the five tabs. */

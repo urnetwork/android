@@ -49,6 +49,7 @@ import com.bringyour.network.ui.bot.BotComposer
 import com.bringyour.network.ui.bot.review.DeliveriesActions
 import com.bringyour.network.ui.bot.review.DeliveriesUi
 import com.bringyour.network.ui.bot.review.deliveries
+import com.bringyour.network.ui.bot.takesMessage
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -77,6 +78,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
@@ -201,8 +203,8 @@ internal fun BotAgentsFrame(
     KitScreen(
         title = stringResource(R.string.bot_agents_title),
         onBack = onBack,
-        foot = if (content == null) null else {
-            { BotAgentsComposer(content.composer, draft, onDraft, actions) }
+        foot = if (content == null || !takesMessage(shown.body) && draft.text.isEmpty()) null else {
+            { BotAgentsComposer(content.composer, takesMessage(shown.body), draft, onDraft, actions) }
         },
     ) {
         KitWindowList(
@@ -235,7 +237,7 @@ internal fun BotAgentsFrame(
                         if (1 < content.hosts.size) {
                             block("hosts") {
                                 KitFilters(
-                                    content.hosts.map { KitOption(it.name, kitFacts(it.name, "${it.count}").orEmpty()) },
+                                    content.hosts.map { KitOption(it.name, kitFacts(it.name, kitCount(it.count)).orEmpty()) },
                                     setOf(content.hostName),
                                     onToggle = { actions.setHost(if (it == content.hostName) "" else it) },
                                 )
@@ -276,7 +278,7 @@ private fun BotAgentsStrip(ui: BotAgentsUi, actions: BotAgentsActions, onAgent: 
                         ui.activeCount == 0 -> stringResource(R.string.bot_agents_none_active)
                         else -> pluralStringResource(R.plurals.bot_agents_active, ui.activeCount, ui.activeCount)
                     },
-                    "+${ui.unlistedCount}".takeIf { 0 < ui.unlistedCount },
+                    "+${kitCount(ui.unlistedCount)}".takeIf { 0 < ui.unlistedCount },
                 ).orEmpty(),
                 style = KitType.detail,
                 color = TextMuted,
@@ -446,7 +448,9 @@ private fun BotThreadMessage(sender: String, verified: Boolean, atMillis: Long, 
 
 /** T6: the agents a typed mention may mean, whom the message goes to, and the message. */
 @Composable
-private fun BotAgentsComposer(composer: BotFeedComposer, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotAgentsActions) {
+private fun BotAgentsComposer(
+    composer: BotFeedComposer, takesMessage: Boolean, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotAgentsActions,
+) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         composer.mentions?.let { mentions ->
             if (mentions.isNotEmpty() || composer.mentionAll) {
@@ -481,6 +485,7 @@ private fun BotAgentsComposer(composer: BotFeedComposer, draft: TextFieldValue, 
             canSend = composer.canSend,
             sending = composer.sending,
             onSend = actions::send,
+            enabled = takesMessage,
         )
     }
 }

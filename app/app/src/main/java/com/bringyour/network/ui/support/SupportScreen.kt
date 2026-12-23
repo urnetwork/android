@@ -58,6 +58,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
@@ -327,7 +328,7 @@ private fun SupportConversation(
 /** The states items stand at, each with how many. */
 @Composable
 private fun SupportFilters(ui: SupportUi, actions: SupportActions) {
-    val options = ui.statusCounts.map { KitOption(it.statusId, "${supportStatus(it.statusId).orEmpty()} ${it.count}") }
+    val options = ui.statusCounts.map { KitOption(it.statusId, "${supportStatus(it.statusId).orEmpty()} ${kitCount(it.count)}") }
     KitFilters(options, setOf(ui.filterStatusId), onToggle = { actions.filter(if (it == ui.filterStatusId) "" else it) })
 }
 
@@ -360,10 +361,12 @@ private fun SupportRowItem(
     val resources = LocalResources.current
     val context = LocalContext.current
     val sent = remember(row, resources) {
-        val files = row.files.map { "${it.name} · ${Formatter.formatShortFileSize(context, it.byteCount)}" }
+        val files = row.files.map { kitFacts(it.name, Formatter.formatShortFileSize(context, it.byteCount)).orEmpty() }
         val bundle = row.bundleEventCount?.let {
-            "${resources.getString(R.string.support_attach_bundle)} · " +
-                resources.getQuantityString(R.plurals.support_bundle_events, it.toInt(), it.toInt())
+            kitFacts(
+                resources.getString(R.string.support_attach_bundle),
+                resources.getQuantityString(R.plurals.support_bundle_events, it.toInt(), it.toInt()),
+            )
         }
         files + listOfNotNull(bundle)
     }

@@ -232,6 +232,7 @@ private fun ProgramRow(
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val name = untrusted(program.name)
+    val running = 0 < program.agentsRunning
     // the whole program is one row of the list: chosen, all of it is marked
     Column(if (selected) Modifier.background(ConnectShapeHover).semantics { this.selected = true } else Modifier) {
         KitRow(
@@ -239,9 +240,13 @@ private fun ProgramRow(
             supporting = kitFacts(
                 if (program.failedId.isEmpty()) null else stringResource(R.string.connected_apps_unconfirmed),
                 if (program.favorite && program.group != Sdk.SidecarProgramSectionFavorites) stringResource(R.string.programs_favorite) else null,
-                programFrom(program.kindId, program.source),
-                programAgents(program.agentsRunning, program.agentsTotal, program.places, locale),
-                program.spendTodayNanoUsd?.let { stringResource(R.string.programs_row_spend_today, kitMoney(it, KitMoney.Balance, locale)) },
+                // where any other came from is on its own page
+                if (program.kindId == Sdk.SidecarProgramKindImport) programFrom(program.kindId, program.source) else null,
+                // no agents and no spend say nothing of a program that isn't running
+                if (running) programAgents(program.agentsRunning, program.agentsTotal, program.places, locale) else null,
+                program.spendTodayNanoUsd?.takeIf { running || 0 < it }?.let {
+                    stringResource(R.string.programs_row_spend_today, kitMoney(it, KitMoney.Balance, locale))
+                },
                 programNext(program.schedulePaused, program.nextRunAtMillis, locale),
                 if (program.problemCount == 0L) null else {
                     stringResource(R.string.bot_sessions_group_count, stringResource(R.string.programs_open_problems), program.problemCount.toInt())

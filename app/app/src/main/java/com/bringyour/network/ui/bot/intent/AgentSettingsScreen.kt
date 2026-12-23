@@ -40,6 +40,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.writtenIn
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import java.time.DayOfWeek
@@ -244,8 +245,10 @@ private fun DigestRows(digest: AgentDigestUi, actions: AgentSettingsActions, cho
     )
     if (!digest.on) return
     val context = LocalContext.current
-    val time = remember(digest.hour, digest.minute, context) {
-        LocalTime.of(digest.hour, digest.minute).format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"))
+    val locale = LocalConfiguration.current.locales[0]
+    val time = remember(digest.hour, digest.minute, context, locale) {
+        val pattern = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
+        LocalTime.of(digest.hour, digest.minute).format(DateTimeFormatter.ofPattern(pattern).writtenIn(locale))
     }
     KitRow(dayName(digest.day), end = KitEnd.Go(), onClick = { choose(AgentSheet.Day) })
     KitRow(time, end = KitEnd.Go(), onClick = { choose(AgentSheet.Time) })
