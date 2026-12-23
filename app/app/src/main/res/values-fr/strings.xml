@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">dans un TEE</string>
     <string name="bot_run_carries_on">L’agent continue en attendant.</string>
     <string name="bot_run_compact">Compacter</string>
-    <string name="bot_run_compact_context">Contexte utilisé : %1$d sur %2$d jetons</string>
+    <string name="bot_run_compact_context">Contexte utilisé : %1$s sur %2$s jetons</string>
     <string name="bot_run_compact_failed">Le contexte n’a pas été compacté</string>
     <string name="bot_run_compact_focus">Ce qu’il faut garder en tête (facultatif)</string>
     <string name="bot_run_compact_kept">La session complète est conservée.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">En attente : %1$s</string>
     <string name="bot_runs">Exécutions</string>
     <string name="bot_sessions_another_device">Un autre appareil</string>
+    <string name="bot_sessions_context_used">%1$s de son contexte utilisé</string>
     <string name="bot_sessions_current">Actuelle</string>
     <string name="bot_sessions_earlier">Plus anciennes</string>
     <string name="bot_sessions_empty">Aucune session pour l’instant. Lancez-en une nouvelle sur cet appareil.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">Remis en place</string>
     <string name="burner_done_spam">Marqué comme spam</string>
     <string name="burner_done_trash">Mis à la corbeille</string>
+    <string name="burner_edit_inbox">Modifier la boîte de réception</string>
     <string name="burner_edit_message">Modifier le message</string>
     <string name="burner_files_stay">Les fichiers joints ne partent pas encore avec lui.</string>
     <string name="burner_fill_passwords">Utiliser Burner pour remplir les mots de passe</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">Dans la corbeille</string>
     <string name="burner_inbox_admin">Administration. Le courrier de %1$s et %2$s arrive ici.</string>
     <string name="burner_inbox_agent">Un de vos agents</string>
+    <string name="burner_inbox_delete">Supprimer l’adresse</string>
+    <string name="burner_inbox_delete_line">Les nouveaux messages envoyés à %1$s seront refusés. Ceux que vous avez déjà restent.</string>
+    <string name="burner_inbox_delete_only">C’est votre seule adresse.</string>
     <string name="burner_inbox_in_all">Afficher dans Toutes les boîtes</string>
     <string name="burner_inbox_main">Principale</string>
     <string name="burner_inbox_name">Nom dans Burner</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">La messagerie n’est pas encore activée pour ce réseau</string>
     <string name="burner_mail_tools">Outils de messagerie</string>
     <string name="burner_mail_tools_checking_access">Vérification de l’accès aux outils de messagerie</string>
-    <string name="burner_mail_tools_events">Ajouter les événements des e-mails au calendrier automatiquement ou demander d’abord</string>
+    <string name="burner_mail_tools_events">Ajouter les événements des messages</string>
     <string name="burner_mail_tools_unsubscribe">Désabonnement en un geste</string>
     <string name="burner_mark_spam">Marquer comme spam</string>
     <string name="burner_mark_unread">Marquer comme non lu</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner ne peut pas dire ce qu’il est devenu.</string>
     <string name="burner_outcomes_failed">Impossible de savoir pour l’instant ce qu’il est devenu.</string>
     <string name="burner_password_capitals">Majuscules</string>
+    <string name="burner_password_length">Longueur</string>
     <string name="burner_password_numbers">Chiffres</string>
+    <string name="burner_password_rules">Modifier les règles</string>
     <string name="burner_password_symbols">Symboles</string>
     <string name="burner_paused">En pause</string>
     <string name="burner_provider_confirm">Continuer la vérification</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">Le DNS était inaccessible</string>
     <string name="burner_records_history_weakened">Politique DMARC moins stricte détectée</string>
     <string name="burner_records_hold">Politique maintenue à %1$s</string>
+    <string name="burner_records_key_step">Clé %1$s sur %2$s</string>
     <string name="burner_records_manage">Gérer pour moi</string>
     <string name="burner_records_manage_note">Pointez DMARC vers URnetwork. Nous renforcerons la politique lorsque les rapports confirmeront les signatures, sans jamais l’affaiblir. Arrêtez à tout moment.</string>
     <string name="burner_records_managed">Géré par URnetwork · %1$s</string>
     <string name="burner_records_missing">Manquant</string>
     <string name="burner_records_note">Aucune action requise</string>
     <string name="burner_records_on">Messagerie activée</string>
-    <string name="burner_records_only">Seuls ces enregistrements changeront. Touchez chacun pour voir les anciennes et nouvelles valeurs.</string>
+    <string name="burner_records_only">Seuls ces enregistrements changeront.</string>
     <string name="burner_records_ours">Nous réglons le problème. Vous n’avez rien à faire.</string>
     <string name="burner_records_policy">DMARC · protège contre l’usurpation d’adresse</string>
     <string name="burner_records_policy_allow">Autoriser le mode faible pour cet hôte</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">Envoyer dès l’approbation</string>
     <string name="burner_send_when_approved_address">Une adresse est aussi créée dès que vous l’approuvez.</string>
     <string name="burner_sent_from">de %1$s</string>
+    <string name="burner_settings">Réglages de Burner</string>
     <string name="burner_spam_filter">Votre filtre, sûr à %1$s</string>
     <string name="burner_spam_filter_plain">Votre filtre</string>
     <string name="burner_spam_sender">Échec du contrôle de l’expéditeur</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">Une partie de ce que cet appareil a enregistré est illisible. Nouvelle tentative…</string>
     <string name="sidecar_state_unavailable">Indisponible pour le moment</string>
     <string name="sidecar_state_unenrolled">Non configuré sur cet appareil</string>
+    <string name="sidecar_thread_link_denied">Cet appareil n’est pas autorisé à ouvrir des sessions sur %1$s.</string>
+    <string name="sidecar_thread_link_ended">Cette session est terminée sur %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s ne répond pas.</string>
+    <string name="sidecar_thread_link_older">Mettez URnetwork à jour sur %1$s pour ouvrir cette session ici.</string>
+    <string name="sidecar_thread_link_stopped">%1$s est à l’arrêt.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s est à l’arrêt jusqu’à l’ajout de crédit.</string>
     <string name="sign_in">Se connecter</string>
     <string name="sign_in_dgen1">Se connecter avec dGEN1</string>
     <string name="sign_in_method_add_failed">Nous n’avons pas pu ajouter la méthode de connexion. Réessayez.</string>

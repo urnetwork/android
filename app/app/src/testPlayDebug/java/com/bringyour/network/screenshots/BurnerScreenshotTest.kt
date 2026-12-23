@@ -1,6 +1,17 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.burner.AddressForm
@@ -19,6 +30,9 @@ import com.bringyour.network.ui.burner.category.CategoryAddress
 import com.bringyour.network.ui.burner.category.CategoryFrame
 import com.bringyour.network.ui.burner.category.CategoryPageUi
 import com.bringyour.network.ui.burner.category.Login
+import com.bringyour.network.ui.burner.category.PasswordRotation
+import com.bringyour.network.ui.burner.category.PasswordRotationContent
+import com.bringyour.network.ui.burner.category.PasswordRotationFoot
 import com.bringyour.network.ui.burner.compose.BurnerOutboxFrame
 import com.bringyour.network.ui.burner.compose.ComposeActions
 import com.bringyour.network.ui.burner.compose.ComposeFrame
@@ -38,6 +52,10 @@ import com.bringyour.network.ui.burner.indexer.IndexerMachine
 import com.bringyour.network.ui.burner.indexer.IndexerPlaces
 import com.bringyour.network.ui.burner.indexer.IndexerUi
 import com.bringyour.network.ui.burner.indexer.SearchDevice
+import com.bringyour.network.ui.burner.mail.EditInboxContent
+import com.bringyour.network.ui.burner.mail.EditInboxFoot
+import com.bringyour.network.ui.burner.mail.InboxEditActions
+import com.bringyour.network.ui.burner.mail.InboxEditUi
 import com.bringyour.network.ui.burner.mail.MailChip
 import com.bringyour.network.ui.burner.mail.MailFile
 import com.bringyour.network.ui.burner.mail.MailListActions
@@ -59,7 +77,10 @@ import com.bringyour.network.ui.burner.mailtools.MailToolsUi
 import com.bringyour.network.ui.burner.records.DnsRecord
 import com.bringyour.network.ui.burner.records.DomainPage
 import com.bringyour.network.ui.burner.records.DomainRow
+import com.bringyour.network.ui.burner.records.FixContent
+import com.bringyour.network.ui.burner.records.FixFoot
 import com.bringyour.network.ui.burner.records.RecordsActions
+import com.bringyour.network.ui.burner.records.RecordsFix
 import com.bringyour.network.ui.burner.records.RecordsFrame
 import com.bringyour.network.ui.burner.records.RecordsNeed
 import com.bringyour.network.ui.burner.records.RecordsUi
@@ -79,13 +100,17 @@ import com.bringyour.network.ui.burner.senders.SenderCard
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
 import org.junit.After
@@ -209,6 +234,41 @@ class BurnerScreenshotTest : ScreenshotTest() {
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun newPassword() = sheet("burner-new-password-compact") {
+        val rotation = PasswordRotation(
+            "1", "Corner Shop", drawn = shown, hasPassword = true, drawNumber = 1, length = 24, canDraw = true, canRotate = true,
+        )
+        val actions = object : CategoryActions {
+            override fun newPassword() = "Vq7-mNz4kTe!w9RcXb2_hYpL"
+        }
+        KitSheetContent(stringResource(R.string.burner_category_rotate_password), foot = { PasswordRotationFoot(rotation, actions) }) {
+            PasswordRotationContent(rotation, SidecarHostState.Online, actions)
+        }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun editInbox() = sheet("burner-edit-inbox-compact") {
+        val ui = InboxEditUi(read = shown, address = "sam@net.example", name = "Sam", canEdit = true, canSave = true, canDelete = true)
+        val actions = object : InboxEditActions {}
+        KitSheetContent(stringResource(R.string.burner_edit_inbox), foot = { EditInboxFoot(ui, actions) }) {
+            EditInboxContent(ui, SidecarHostState.Online, actions)
+        }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun keyToReplace() = sheet("burner-records-key-compact") {
+        val key = DnsRecord(
+            "b", Sdk.SidecarMailRecordSigning, Sdk.SidecarMailRecordUnexpected, "a1._domainkey.mail.example", "TXT", "v=DKIM1; k=ed25519; p=ours",
+            have = "v=DKIM1; k=ed25519; p=theirs",
+        )
+        val fix = RecordsFix(shown, id = "1", step = Sdk.SidecarMailFixStepKey, key = key, keyNumber = 1, keyCount = 2, canReplace = true)
+        val actions = object : RecordsActions {}
+        KitSheetContent(stringResource(R.string.burner_records_fix), foot = { FixFoot(fix, RecordsUi(shown, fix = fix), actions) }) {
+            FixContent(fix, SidecarHostState.Online, actions)
+        }
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun group() = window("burner-group-compact") {
         GroupFrame(group, SidecarHostState.Online, object : GroupActions {}, onBack = {})
     }
@@ -271,6 +331,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
         MailToolsFrame(
             MailToolsUi(
                 read = shown, target = Sdk.SidecarMailToolsAvailable, address = "sam@net.example", canClean = true, cleanupRead = shown, cleanupCount = 12,
+                eventsModeId = Sdk.SidecarAutoApprovalAsk,
                 calendarRead = shown, calendars = listOf(LinkedCalendar("a", "Work", "work", "calendar.example", writable = true, isDefault = true)),
             ),
             chosen = true, SidecarHostState.Online, object : MailToolsActions {}, onBack = {},
@@ -406,7 +467,7 @@ class BurnerScreenshotTest : ScreenshotTest() {
             CategoryRow("heron-0937", "bank@heron-0937.net.example", listOf("Example Bank"), hasPassword = true, hasPasskey = true, hasNotes = true),
             CategoryRow("crane-7", "news@crane-7.net.example", paused = true),
         ),
-        codes = listOf(LiveCode("otter-4821", "Corner Shop", "482913", "482 913")),
+        codes = listOf(LiveCode("otter-4821", "482913", "482 913")),
     )
 
     private val waiting = OutboxUi(
@@ -524,6 +585,16 @@ class BurnerScreenshotTest : ScreenshotTest() {
 
     @Composable
     private fun Indexer(ui: IndexerUi) = IndexerFrame(ui, SidecarHostState.Online, object : IndexerActions {}, IndexerPlaces(), onBack = {})
+
+    // a sheet's inside in place, since its own window is not in the capture
+    private fun sheet(name: String, content: @Composable ColumnScope.() -> Unit) = window(name) {
+        Box(Modifier.fillMaxSize().background(PageBackground)) {
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(SheetBackground).padding(vertical = KitSpace.l),
+                content = content,
+            )
+        }
+    }
 
     private fun window(name: String, light: Boolean = false, content: @Composable () -> Unit) {
         if (light) URTheme.colors = LightURColors

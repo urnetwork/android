@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">TEE 내부</string>
     <string name="bot_run_carries_on">그동안 에이전트는 계속 작업합니다.</string>
     <string name="bot_run_compact">압축</string>
-    <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$d 토큰 중 %1$d</string>
+    <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$s 토큰 중 %1$s</string>
     <string name="bot_run_compact_failed">컨텍스트를 압축하지 못했습니다</string>
     <string name="bot_run_compact_focus">유지할 핵심 내용(선택 사항)</string>
     <string name="bot_run_compact_kept">전체 세션은 그대로 보관됩니다.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">전송 대기 중: %1$s</string>
     <string name="bot_runs">실행</string>
     <string name="bot_sessions_another_device">다른 기기</string>
+    <string name="bot_sessions_context_used">컨텍스트의 %1$s 사용 중</string>
     <string name="bot_sessions_current">현재</string>
     <string name="bot_sessions_earlier">이전</string>
     <string name="bot_sessions_empty">아직 세션이 없습니다. 이 기기에서 새 세션을 시작하세요.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">되돌려 놓았습니다</string>
     <string name="burner_done_spam">스팸으로 표시했습니다</string>
     <string name="burner_done_trash">휴지통으로 옮겼습니다</string>
+    <string name="burner_edit_inbox">받은편지함 편집</string>
     <string name="burner_edit_message">메시지 수정</string>
     <string name="burner_files_stay">함께 온 파일은 아직 전달되지 않습니다.</string>
     <string name="burner_fill_passwords">Burner로 비밀번호 자동 입력</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">휴지통에 있음</string>
     <string name="burner_inbox_admin">관리자. %1$s와 %2$s로 온 메일도 여기로 옵니다.</string>
     <string name="burner_inbox_agent">내 에이전트 중 하나</string>
+    <string name="burner_inbox_delete">주소 삭제</string>
+    <string name="burner_inbox_delete_line">%1$s(으)로 오는 새 메일은 거부됩니다. 이미 받은 메일은 그대로 남습니다.</string>
+    <string name="burner_inbox_delete_only">유일한 주소입니다.</string>
     <string name="burner_inbox_in_all">모든 받은편지함에 표시</string>
     <string name="burner_inbox_main">기본</string>
     <string name="burner_inbox_name">Burner에서의 이름</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">이 네트워크에서 아직 메일이 켜져 있지 않습니다</string>
     <string name="burner_mail_tools">메일 도구</string>
     <string name="burner_mail_tools_checking_access">메일 도구 접근 권한 확인 중</string>
-    <string name="burner_mail_tools_events">이메일의 일정을 자동으로 또는 먼저 물어본 후 캘린더에 추가</string>
+    <string name="burner_mail_tools_events">메일에서 일정 추가</string>
     <string name="burner_mail_tools_unsubscribe">한 번의 탭으로 구독 취소</string>
     <string name="burner_mark_spam">스팸으로 표시</string>
     <string name="burner_mark_unread">읽지 않음으로 표시</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner가 결과를 알 수 없습니다.</string>
     <string name="burner_outcomes_failed">지금은 결과를 확인할 수 없습니다.</string>
     <string name="burner_password_capitals">대문자</string>
+    <string name="burner_password_length">길이</string>
     <string name="burner_password_numbers">숫자</string>
+    <string name="burner_password_rules">규칙 변경</string>
     <string name="burner_password_symbols">기호</string>
     <string name="burner_paused">일시중지됨</string>
     <string name="burner_provider_confirm">인증 계속하기</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS에 연결할 수 없었음</string>
     <string name="burner_records_history_weakened">더 약한 DMARC 정책 감지됨</string>
     <string name="burner_records_hold">정책이 %1$s 단계로 유지됨</string>
+    <string name="burner_records_key_step">키 %1$s/%2$s</string>
     <string name="burner_records_manage">관리 맡기기</string>
     <string name="burner_records_manage_note">DMARC가 URnetwork를 가리키도록 설정하세요. 보고서로 메일 서명이 확인되면 정책을 강화하며 완화하지 않습니다. 언제든 중지할 수 있습니다.</string>
     <string name="burner_records_managed">URnetwork에서 관리 · %1$s</string>
     <string name="burner_records_missing">누락됨</string>
     <string name="burner_records_note">조치 불필요</string>
     <string name="burner_records_on">메일 켜짐</string>
-    <string name="burner_records_only">아래 레코드만 변경됩니다. 각각 탭해 이전 값과 새 값을 확인하세요.</string>
+    <string name="burner_records_only">이 레코드만 변경됩니다.</string>
     <string name="burner_records_ours">문제를 해결 중입니다. 조치할 필요가 없습니다.</string>
     <string name="burner_records_policy">DMARC · 주소 위조 방지</string>
     <string name="burner_records_policy_allow">이 호스트에 약한 모드 허용</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">승인되면 보내기</string>
     <string name="burner_send_when_approved_address">주소도 승인하는 즉시 생성됩니다.</string>
     <string name="burner_sent_from">%1$s에서</string>
+    <string name="burner_settings">Burner 설정</string>
     <string name="burner_spam_filter">내 필터, 확신도 %1$s</string>
     <string name="burner_spam_filter_plain">내 필터</string>
     <string name="burner_spam_sender">발신자 확인 실패</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">이 기기에 저장된 일부 데이터를 읽을 수 없습니다. 다시 시도하는 중…</string>
     <string name="sidecar_state_unavailable">지금은 사용할 수 없습니다</string>
     <string name="sidecar_state_unenrolled">이 기기에 설정되지 않음</string>
+    <string name="sidecar_thread_link_denied">이 기기는 %1$s의 세션을 열 수 없습니다.</string>
+    <string name="sidecar_thread_link_ended">이 세션은 %1$s에서 종료되었습니다.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s에서 응답이 없습니다.</string>
+    <string name="sidecar_thread_link_older">이 세션을 여기에서 열려면 %1$s에서 URnetwork를 업데이트하세요.</string>
+    <string name="sidecar_thread_link_stopped">%1$s이(가) 중지되었습니다.</string>
+    <string name="sidecar_thread_link_stopped_credit">크레딧을 추가할 때까지 %1$s이(가) 중지됩니다.</string>
     <string name="sign_in">로그인</string>
     <string name="sign_in_dgen1">dGEN1로 로그인</string>
     <string name="sign_in_method_add_failed">로그인 방법을 추가할 수 없습니다. 다시 시도하세요.</string>

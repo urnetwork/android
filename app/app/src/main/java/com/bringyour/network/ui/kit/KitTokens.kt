@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,6 +67,8 @@ internal object KitType {
 
     /** Commands, paths and keys, to type or to copy (mmm/DESIGNSTYLE.md "Code": 15 on 24). */
     val code = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 24.sp)
+    /** A command, a path, an address or a program's output: left to right in every language, whatever letters it begins with. */
+    val command = code.copy(textDirection = TextDirection.Ltr)
 }
 
 /** The spacing: multiples of 4. */

@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">trong TEE</string>
     <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
     <string name="bot_run_compact">Thu gọn</string>
-    <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$d/%2$d token</string>
+    <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$s/%2$s token</string>
     <string name="bot_run_compact_failed">Ngữ cảnh chưa được thu gọn</string>
     <string name="bot_run_compact_focus">Điều cần giữ trọng tâm (không bắt buộc)</string>
     <string name="bot_run_compact_kept">Toàn bộ phiên được giữ lại.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
     <string name="bot_sessions_another_device">Thiết bị khác</string>
+    <string name="bot_sessions_context_used">Đã dùng %1$s ngữ cảnh</string>
     <string name="bot_sessions_current">Hiện tại</string>
     <string name="bot_sessions_earlier">Trước đó</string>
     <string name="bot_sessions_empty">Chưa có phiên nào. Hãy bắt đầu một phiên mới trên thiết bị này.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">Đã đưa trở lại</string>
     <string name="burner_done_spam">Đã đánh dấu là thư rác</string>
     <string name="burner_done_trash">Đã chuyển vào thùng rác</string>
+    <string name="burner_edit_inbox">Sửa hộp thư</string>
     <string name="burner_edit_message">Sửa thư</string>
     <string name="burner_files_stay">Các tệp đi kèm chưa được gửi theo.</string>
     <string name="burner_fill_passwords">Dùng Burner để điền mật khẩu</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">Trong Thùng rác</string>
     <string name="burner_inbox_admin">Quản trị. Thư gửi đến %1$s và %2$s vào đây.</string>
     <string name="burner_inbox_agent">Một trong các tác tử của bạn</string>
+    <string name="burner_inbox_delete">Xóa địa chỉ</string>
+    <string name="burner_inbox_delete_line">Thư mới gửi đến %1$s sẽ bị từ chối. Thư bạn đã có vẫn còn.</string>
+    <string name="burner_inbox_delete_only">Đây là địa chỉ duy nhất của bạn.</string>
     <string name="burner_inbox_in_all">Hiện trong Tất cả hộp thư</string>
     <string name="burner_inbox_main">Chính</string>
     <string name="burner_inbox_name">Tên trong Burner</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">Thư chưa được bật cho mạng này</string>
     <string name="burner_mail_tools">Công cụ email</string>
     <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
-    <string name="burner_mail_tools_events">Tự động thêm sự kiện từ email vào lịch hoặc hỏi trước</string>
+    <string name="burner_mail_tools_events">Thêm sự kiện từ thư</string>
     <string name="burner_mail_tools_unsubscribe">Hủy đăng ký bằng một lần nhấn</string>
     <string name="burner_mark_spam">Đánh dấu là thư rác</string>
     <string name="burner_mark_unread">Đánh dấu chưa đọc</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner không biết điều gì đã xảy ra với thư.</string>
     <string name="burner_outcomes_failed">Hiện chưa xem được điều gì đã xảy ra với thư.</string>
     <string name="burner_password_capitals">Chữ hoa</string>
+    <string name="burner_password_length">Độ dài</string>
     <string name="burner_password_numbers">Chữ số</string>
+    <string name="burner_password_rules">Đổi quy tắc</string>
     <string name="burner_password_symbols">Ký hiệu</string>
     <string name="burner_paused">Đã tạm dừng</string>
     <string name="burner_provider_confirm">Tiếp tục xác minh</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">Không thể kết nối với DNS</string>
     <string name="burner_records_history_weakened">Phát hiện chính sách DMARC yếu hơn</string>
     <string name="burner_records_hold">Giữ chính sách ở mức %1$s</string>
+    <string name="burner_records_key_step">Khóa %1$s/%2$s</string>
     <string name="burner_records_manage">Quản lý giúp tôi</string>
     <string name="burner_records_manage_note">Trỏ DMARC đến URnetwork. Chúng tôi sẽ siết chính sách khi báo cáo xác nhận thư đã ký. Chúng tôi không bao giờ nới lỏng. Bạn có thể dừng bất cứ lúc nào.</string>
     <string name="burner_records_managed">URnetwork quản lý · %1$s</string>
     <string name="burner_records_missing">Thiếu</string>
     <string name="burner_records_note">Không cần thao tác</string>
     <string name="burner_records_on">Đã bật thư</string>
-    <string name="burner_records_only">Chỉ các bản ghi bên dưới thay đổi. Chạm để xem giá trị cũ và mới.</string>
+    <string name="burner_records_only">Chỉ các bản ghi này thay đổi.</string>
     <string name="burner_records_ours">Chúng tôi đang sửa. Bạn không cần làm gì.</string>
     <string name="burner_records_policy">DMARC · chống giả mạo địa chỉ</string>
     <string name="burner_records_policy_allow">Cho phép chế độ yếu cho máy chủ này</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">Gửi khi được phê duyệt</string>
     <string name="burner_send_when_approved_address">Tùy chọn này cũng tạo địa chỉ ngay khi bạn phê duyệt.</string>
     <string name="burner_sent_from">từ %1$s</string>
+    <string name="burner_settings">Cài đặt Burner</string>
     <string name="burner_spam_filter">Bộ lọc của bạn, chắc %1$s</string>
     <string name="burner_spam_filter_plain">Bộ lọc của bạn</string>
     <string name="burner_spam_sender">Kiểm tra người gửi thất bại</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">Không đọc được một phần dữ liệu thiết bị này đã lưu. Đang thử lại…</string>
     <string name="sidecar_state_unavailable">Hiện không khả dụng</string>
     <string name="sidecar_state_unenrolled">Chưa được thiết lập trên thiết bị này</string>
+    <string name="sidecar_thread_link_denied">Thiết bị này không được phép mở phiên trên %1$s.</string>
+    <string name="sidecar_thread_link_ended">Phiên này đã kết thúc trên %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s không phản hồi.</string>
+    <string name="sidecar_thread_link_older">Hãy cập nhật URnetwork trên %1$s để mở phiên này tại đây.</string>
+    <string name="sidecar_thread_link_stopped">%1$s đang dừng.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_dgen1">Đăng nhập bằng dGEN1</string>
     <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>

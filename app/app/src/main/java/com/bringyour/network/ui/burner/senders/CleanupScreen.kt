@@ -3,7 +3,6 @@ package com.bringyour.network.ui.burner.senders
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -29,6 +28,7 @@ import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
@@ -154,6 +154,14 @@ internal fun CleanupFrame(
     KitScreen(
         title = stringResource(if (single) R.string.burner_cleanup_sender else R.string.burner_cleanup_title),
         onBack = { if (ui?.canBack == true) actions.back() else onBack() },
+        // the third choice of a card, away from the two it is about
+        action = if (shows && card != null && ui.page == Sdk.SidecarMailCleanupPageCard) {
+            KitAction(stringResource(choiceWord(Sdk.SidecarMailCleanupLater)), enabled = !ui.saving && !ui.task.running) {
+                actions.choose(card.key, Sdk.SidecarMailCleanupLater)
+            }
+        } else {
+            null
+        },
         overflow = if (single) emptyList() else listOf(KitAction(history) { open(BurnerRoute.Blocked) }),
         foot = if (!shows) null else ({ CleanupFoot(ui, card, actions, onBack) }),
     ) {
@@ -183,19 +191,22 @@ private fun CleanupFoot(ui: CleanupUi, card: SenderCard?, actions: CleanupAction
     val busy = ui.saving || ui.task.running
     when (ui.page) {
         Sdk.SidecarMailCleanupPageCard -> if (card != null) {
-            KitButton(
-                KitAction(stringResource(choiceWord(card.primary)), enabled = !busy) { actions.choose(card.key, card.primary) },
-                KitWeight.Primary,
-                fill = true,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                for (choice in listOf(Sdk.SidecarMailCleanupKeep, Sdk.SidecarMailCleanupLater)) {
+            KitButtonPair(
+                secondary = {
                     KitButton(
-                        KitAction(stringResource(choiceWord(choice)), enabled = !busy) { actions.choose(card.key, choice) },
-                        KitWeight.Text,
+                        KitAction(stringResource(choiceWord(Sdk.SidecarMailCleanupKeep)), enabled = !busy) {
+                            actions.choose(card.key, Sdk.SidecarMailCleanupKeep)
+                        },
+                        KitWeight.Secondary,
                     )
-                }
-            }
+                },
+                primary = {
+                    KitButton(
+                        KitAction(stringResource(choiceWord(card.primary)), enabled = !busy) { actions.choose(card.key, card.primary) },
+                        KitWeight.Primary,
+                    )
+                },
+            )
         }
         Sdk.SidecarMailCleanupPageSender -> if (card != null) {
             KitButton(

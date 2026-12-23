@@ -177,9 +177,13 @@ internal fun KitAttention(
     }
 }
 
-/** A command, a path or a key, exactly: selectable, wrapped and never cut (mmm/DESIGNSTYLE.md "Code"). */
+/**
+ * A command, a path or a key, exactly: selectable, wrapped, never cut and left
+ * to right in every language (mmm/DESIGNSTYLE.md "Code"). [words] is for a
+ * text that someone wrote, such as a mail, which keeps its own direction.
+ */
 @Composable
-internal fun KitCode(text: String, modifier: Modifier = Modifier) {
+internal fun KitCode(text: String, modifier: Modifier = Modifier, words: Boolean = false) {
     SelectionContainer(
         modifier
             .fillMaxWidth()
@@ -187,6 +191,6 @@ internal fun KitCode(text: String, modifier: Modifier = Modifier) {
             .background(MediumOverlay)
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
-        Text(text, style = KitType.code, color = TextPrimary)
+        Text(text, style = if (words) KitType.code else KitType.command, color = TextPrimary)
     }
 }

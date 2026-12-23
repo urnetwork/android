@@ -19,6 +19,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
@@ -95,13 +96,14 @@ internal fun BotQuestionParts(
                     part.options.forEach { option ->
                         KitRow(
                             title = option.label,
+                            titleLines = KIT_WHOLE,
                             supporting = kitFacts(recommended.takeIf { option.recommended }, option.about),
                             end = KitEnd.Choice(option.chosen),
                             enabled = enabled,
                             onClick = { onChoose(index, option.option, !(option.chosen && part.multiple)) },
                         )
                         if (option.preview.isNotEmpty()) {
-                            KitCode(option.preview, Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m))
+                            KitCode(option.preview, Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m), words = true)
                         }
                     }
                 }

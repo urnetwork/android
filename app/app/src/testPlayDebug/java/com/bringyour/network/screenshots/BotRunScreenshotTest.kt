@@ -38,6 +38,7 @@ import com.bringyour.network.ui.bot.run.BotRunIntent
 import com.bringyour.network.ui.bot.run.BotRunIntentRow
 import com.bringyour.network.ui.bot.run.BotRunModel
 import com.bringyour.network.ui.bot.run.BotRunNotice
+import com.bringyour.network.ui.bot.run.BotRunModelPrice
 import com.bringyour.network.ui.bot.run.BotRunQuestion
 import com.bringyour.network.ui.bot.run.BotRunQuestionActions
 import com.bringyour.network.ui.bot.run.BotRunQuestionCard
@@ -362,6 +363,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         options = listOf(
             BotRunRequestOption("Wait for the reset", Sdk.SidecarRunChoiceWaitForReset),
             BotRunRequestOption("Qwen3 8B on this device", Sdk.SidecarRunChoiceLocalModel),
+            BotRunRequestOption("paid", Sdk.SidecarRunChoicePaidModel, BotRunModelPrice("Qwen3.8 27B", 300_000_000, 60_000_000, 1_200_000_000)),
             BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
         ),
         canAlwaysWait = true, canAnswer = true,

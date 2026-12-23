@@ -88,25 +88,29 @@ internal fun KitScreen(
     modifier: Modifier = Modifier,
     action: KitAction? = null,
     overflow: List<KitAction> = emptyList(),
+    // the page's one button: at its foot, or as words in the bar where the window is too low to give it a line
+    primary: KitAction? = null,
     foot: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val short = LocalWindowLayout.current.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND
+    val inBar = short && action == null && foot == null
+    val atFoot = foot ?: primary?.takeUnless { inBar }?.let<KitAction, @Composable ColumnScope.() -> Unit> { { KitButton(it, KitWeight.Primary, fill = true) } }
     val scroll = if (short) TopAppBarDefaults.enterAlwaysScrollBehavior() else null
     KitFrame(KitSurface.Page) {
         Scaffold(
             modifier = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection),
             containerColor = PageBackground,
-            topBar = { KitBar(title, onBack, action, overflow, scroll) },
+            topBar = { KitBar(title, onBack, if (inBar) primary else action, overflow, scroll) },
             bottomBar = {
-                if (foot != null) {
+                if (atFoot != null) {
                     Column(
                         modifier = Modifier
                             .tabletReadableColumn()
                             .fillMaxWidth()
                             .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        content = foot,
+                        content = atFoot,
                     )
                 }
             },

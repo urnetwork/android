@@ -11,6 +11,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -20,7 +21,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
-import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFilters
@@ -33,10 +33,10 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStaleLine
-import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pagePercent
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -200,9 +200,7 @@ internal fun BotSessionsFrame(
     KitScreen(
         title = stringResource(R.string.bot_sessions_title),
         onBack = onBack,
-        foot = if (host != null) null else {
-            { KitButton(KitAction(stringResource(R.string.bot_run_new_session), onClick = onNewSession), KitWeight.Primary, fill = true) }
-        },
+        primary = if (host != null) null else KitAction(stringResource(R.string.bot_run_new_session), onClick = onNewSession),
     ) {
         KitWindowList(
             window = ui?.window.takeIf { host == null && shown.body == KitBody.Content } ?: KitWindow(emptyList(), KitNewest.First),
@@ -289,6 +287,7 @@ private fun BotSessionRow(
     onFile: (BotSessionFile) -> Unit,
 ) {
     val another = stringResource(R.string.bot_sessions_another_device)
+    val locale = LocalConfiguration.current.locales[0]
     val where = when {
         row.held -> stringResource(R.string.bot_sessions_join_holder, row.holderName.ifEmpty { another })
         row.inUseHere -> stringResource(R.string.bot_sessions_in_use_here)
@@ -302,9 +301,10 @@ private fun BotSessionRow(
             supporting = kitFacts(
                 stringResource(R.string.bot_sessions_current).takeIf { row.current },
                 stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" },
-                where,
+                // the current one is in use here
+                where.takeUnless { row.current },
                 // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
-                if (row.contextNearFull) stringResource(R.string.bot_run_compact_context, row.contextTokens, row.contextWindow) else null,
+                if (row.contextNearFull) stringResource(R.string.bot_sessions_context_used, pagePercent(row.contextPercent, locale)) else null,
                 row.lastMillis.takeIf { 0 < it }?.let { pageTime(it, nowMillis) },
             ),
             end = when (row.action) {

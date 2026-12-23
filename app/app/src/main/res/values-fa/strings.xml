@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">در TEE</string>
     <string name="bot_run_carries_on">عامل در این میان به کار ادامه می‌دهد.</string>
     <string name="bot_run_compact">فشرده‌سازی</string>
-    <string name="bot_run_compact_context">زمینه در حال استفاده: %1$d از %2$d توکن</string>
+    <string name="bot_run_compact_context">زمینه در حال استفاده: %1$s از %2$s توکن</string>
     <string name="bot_run_compact_failed">زمینه فشرده نشد</string>
     <string name="bot_run_compact_focus">چه چیزی در کانون بماند (اختیاری)</string>
     <string name="bot_run_compact_kept">نشست به‌طور کامل نگه داشته می‌شود.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">در انتظار ارسال: %1$s</string>
     <string name="bot_runs">اجراها</string>
     <string name="bot_sessions_another_device">دستگاهی دیگر</string>
+    <string name="bot_sessions_context_used">%1$s از زمینه‌اش استفاده شده</string>
     <string name="bot_sessions_current">کنونی</string>
     <string name="bot_sessions_earlier">قدیمی‌تر</string>
     <string name="bot_sessions_empty">هنوز نشستی نیست. یک نشست تازه در این دستگاه شروع کنید.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">برگردانده شد</string>
     <string name="burner_done_spam">هرزنامه علامت خورد</string>
     <string name="burner_done_trash">به زباله‌دان منتقل شد</string>
+    <string name="burner_edit_inbox">ویرایش صندوق ورودی</string>
     <string name="burner_edit_message">ویرایش پیام</string>
     <string name="burner_files_stay">پرونده‌های همراه آن هنوز فرستاده نمی‌شوند.</string>
     <string name="burner_fill_passwords">پر کردن گذرواژه‌ها با Burner</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">در زباله‌دان</string>
     <string name="burner_inbox_admin">مدیر. ایمیل‌های %1$s و %2$s اینجا می‌رسند.</string>
     <string name="burner_inbox_agent">یکی از عامل‌های شما</string>
+    <string name="burner_inbox_delete">حذف نشانی</string>
+    <string name="burner_inbox_delete_line">نامه‌های تازه به %1$s رد می‌شوند. نامه‌هایی که دارید می‌مانند.</string>
+    <string name="burner_inbox_delete_only">این تنها نشانی شماست.</string>
     <string name="burner_inbox_in_all">نمایش در همهٔ صندوق‌ها</string>
     <string name="burner_inbox_main">اصلی</string>
     <string name="burner_inbox_name">نام در Burner</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">ایمیل هنوز برای این شبکه روشن نشده است</string>
     <string name="burner_mail_tools">ابزارهای ایمیل</string>
     <string name="burner_mail_tools_checking_access">در حال بررسی دسترسی به ابزارهای ایمیل</string>
-    <string name="burner_mail_tools_events">افزودن رویدادهای ایمیل به تقویم به‌صورت خودکار یا پس از پرسیدن از شما</string>
+    <string name="burner_mail_tools_events">افزودن رویدادها از نامه‌ها</string>
     <string name="burner_mail_tools_unsubscribe">لغو اشتراک با یک ضربه</string>
     <string name="burner_mark_spam">علامت‌گذاری به‌عنوان هرزنامه</string>
     <string name="burner_mark_unread">علامت‌گذاری به‌عنوان خوانده‌نشده</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner نمی‌داند چه بر سر آن آمده است.</string>
     <string name="burner_outcomes_failed">اکنون نمی‌توان دید چه بر سر آن آمده است.</string>
     <string name="burner_password_capitals">حروف بزرگ</string>
+    <string name="burner_password_length">طول</string>
     <string name="burner_password_numbers">عددها</string>
+    <string name="burner_password_rules">تغییر قاعده‌ها</string>
     <string name="burner_password_symbols">نمادها</string>
     <string name="burner_paused">متوقف‌شده</string>
     <string name="burner_provider_confirm">ادامه برای تأیید</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">دسترسی به DNS ممکن نبود</string>
     <string name="burner_records_history_weakened">سیاست ضعیف‌تر DMARC شناسایی شد</string>
     <string name="burner_records_hold">سیاست در سطح %1$s باقی ماند</string>
+    <string name="burner_records_key_step">کلید %1$s از %2$s</string>
     <string name="burner_records_manage">برایم مدیریت کن</string>
     <string name="burner_records_manage_note">DMARC را به URnetwork هدایت کنید. با تأیید ایمیل امضاشده در گزارش‌ها سیاست را سخت‌گیرانه‌تر می‌کنیم. هرگز آن را ضعیف نمی‌کنیم. هر زمان خواستید متوقف کنید.</string>
     <string name="burner_records_managed">مدیریت با URnetwork · %1$s</string>
     <string name="burner_records_missing">موجود نیست</string>
     <string name="burner_records_note">اقدامی لازم نیست</string>
     <string name="burner_records_on">ایمیل فعال است</string>
-    <string name="burner_records_only">فقط رکوردهای زیر تغییر می‌کنند. برای مشاهده مقدار قبلی و جدید روی هرکدام بزنید.</string>
+    <string name="burner_records_only">فقط این رکوردها تغییر می‌کنند.</string>
     <string name="burner_records_ours">در حال رفع مشکل هستیم. کاری لازم نیست.</string>
     <string name="burner_records_policy">DMARC · جلوگیری از جعل نشانی</string>
     <string name="burner_records_policy_allow">اجازه دادن به حالت ضعیف برای این میزبان</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">ارسال پس از تأیید</string>
     <string name="burner_send_when_approved_address">همچنین نشانی را به محض تأیید شما ایجاد می‌کند.</string>
     <string name="burner_sent_from">از %1$s</string>
+    <string name="burner_settings">تنظیمات Burner</string>
     <string name="burner_spam_filter">فیلتر شما، %1$s مطمئن</string>
     <string name="burner_spam_filter_plain">فیلتر شما</string>
     <string name="burner_spam_sender">بررسی فرستنده ناموفق بود</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">بخشی از آنچه این دستگاه ذخیره کرده خوانده نمی‌شود. در حال تلاش دوباره…</string>
     <string name="sidecar_state_unavailable">در حال حاضر در دسترس نیست</string>
     <string name="sidecar_state_unenrolled">در این دستگاه پیکربندی نشده است</string>
+    <string name="sidecar_thread_link_denied">این دستگاه اجازهٔ باز کردن نشست‌ها در %1$s را ندارد.</string>
+    <string name="sidecar_thread_link_ended">این نشست در %1$s پایان یافته است.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s پاسخ نمی‌دهد.</string>
+    <string name="sidecar_thread_link_older">برای باز کردن این نشست در اینجا، URnetwork را در %1$s به‌روزرسانی کنید.</string>
+    <string name="sidecar_thread_link_stopped">%1$s متوقف است.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s تا افزودن اعتبار متوقف است.</string>
     <string name="sign_in">ورود</string>
     <string name="sign_in_dgen1">ورود با dGEN1</string>
     <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>

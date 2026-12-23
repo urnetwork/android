@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">TEE में</string>
     <string name="bot_run_carries_on">इस बीच एजेंट काम जारी रखे हुए है।</string>
     <string name="bot_run_compact">संक्षिप्त करें</string>
-    <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$d में से %1$d टोकन</string>
+    <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$s में से %1$s टोकन</string>
     <string name="bot_run_compact_failed">संदर्भ संक्षिप्त नहीं हुआ</string>
     <string name="bot_run_compact_focus">किस पर ध्यान बनाए रखें (वैकल्पिक)</string>
     <string name="bot_run_compact_kept">पूरा सत्र सुरक्षित रहता है।</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">भेजे जाने की प्रतीक्षा में: %1$s</string>
     <string name="bot_runs">रन</string>
     <string name="bot_sessions_another_device">दूसरा डिवाइस</string>
+    <string name="bot_sessions_context_used">इसके संदर्भ का %1$s उपयोग में</string>
     <string name="bot_sessions_current">मौजूदा</string>
     <string name="bot_sessions_earlier">पहले के</string>
     <string name="bot_sessions_empty">अभी कोई सत्र नहीं है। इस डिवाइस पर नया सत्र शुरू करें।</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">वापस रखा गया</string>
     <string name="burner_done_spam">स्पैम चिह्नित किया गया</string>
     <string name="burner_done_trash">ट्रैश में ले जाया गया</string>
+    <string name="burner_edit_inbox">इनबॉक्स बदलें</string>
     <string name="burner_edit_message">संदेश बदलें</string>
     <string name="burner_files_stay">इसके साथ आई फ़ाइलें अभी साथ नहीं जातीं।</string>
     <string name="burner_fill_passwords">पासवर्ड भरने के लिए Burner का इस्तेमाल करें</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">ट्रैश में</string>
     <string name="burner_inbox_admin">एडमिन। %1$s और %2$s का मेल यहीं आता है।</string>
     <string name="burner_inbox_agent">आपके एजेंटों में से एक</string>
+    <string name="burner_inbox_delete">पता हटाएँ</string>
+    <string name="burner_inbox_delete_line">%1$s पर नए मेल अस्वीकार किए जाएँगे। आपके पास पहले से मौजूद मेल बने रहेंगे।</string>
+    <string name="burner_inbox_delete_only">यह आपका एकमात्र पता है।</string>
     <string name="burner_inbox_in_all">सभी इनबॉक्स में दिखाएँ</string>
     <string name="burner_inbox_main">मुख्य</string>
     <string name="burner_inbox_name">Burner में नाम</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">इस नेटवर्क के लिए मेल अभी चालू नहीं है</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
     <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
-    <string name="burner_mail_tools_events">ईमेल के इवेंट कैलेंडर में अपने आप जोड़ें या पहले पूछें</string>
+    <string name="burner_mail_tools_events">मेल से इवेंट जोड़ें</string>
     <string name="burner_mail_tools_unsubscribe">एक टैप में सदस्यता छोड़ें</string>
     <string name="burner_mark_spam">स्पैम चिह्नित करें</string>
     <string name="burner_mark_unread">अपठित चिह्नित करें</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner नहीं बता सकता कि इसका क्या हुआ।</string>
     <string name="burner_outcomes_failed">इसका क्या हुआ, यह अभी पता नहीं चल सकता।</string>
     <string name="burner_password_capitals">बड़े अक्षर</string>
+    <string name="burner_password_length">लंबाई</string>
     <string name="burner_password_numbers">अंक</string>
+    <string name="burner_password_rules">नियम बदलें</string>
     <string name="burner_password_symbols">चिह्न</string>
     <string name="burner_paused">रुका हुआ</string>
     <string name="burner_provider_confirm">पुष्टि के लिए आगे बढ़ें</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS से संपर्क नहीं हो सका</string>
     <string name="burner_records_history_weakened">कमज़ोर DMARC नीति मिली</string>
     <string name="burner_records_hold">नीति %1$s पर बनी रही</string>
+    <string name="burner_records_key_step">%2$s में से कुंजी %1$s</string>
     <string name="burner_records_manage">मेरे लिए प्रबंधित करें</string>
     <string name="burner_records_manage_note">DMARC को URnetwork की ओर इंगित करें। रिपोर्ट में हस्ताक्षर की पुष्टि होने पर हम नीति सख्त करेंगे। इसे कभी कमज़ोर नहीं करेंगे। कभी भी रोकें।</string>
     <string name="burner_records_managed">URnetwork द्वारा प्रबंधित · %1$s</string>
     <string name="burner_records_missing">मौजूद नहीं</string>
     <string name="burner_records_note">कुछ करने की ज़रूरत नहीं है</string>
     <string name="burner_records_on">मेल चालू है</string>
-    <string name="burner_records_only">केवल नीचे के रिकॉर्ड बदलेंगे। पुराने और नए मान देखने के लिए हर एक पर टैप करें।</string>
+    <string name="burner_records_only">केवल ये रिकॉर्ड बदलेंगे।</string>
     <string name="burner_records_ours">हम इसे ठीक कर रहे हैं। आपको कुछ नहीं करना है।</string>
     <string name="burner_records_policy">DMARC · नकली पतों से बचाता है</string>
     <string name="burner_records_policy_allow">इस होस्ट के लिए कमज़ोर मोड की अनुमति दें</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">मंज़ूरी मिलते ही भेजें</string>
     <string name="burner_send_when_approved_address">आपकी मंज़ूरी मिलते ही यह पता भी बना देता है।</string>
     <string name="burner_sent_from">%1$s से</string>
+    <string name="burner_settings">Burner सेटिंग</string>
     <string name="burner_spam_filter">आपका फ़िल्टर, %1$s निश्चित</string>
     <string name="burner_spam_filter_plain">आपका फ़िल्टर</string>
     <string name="burner_spam_sender">प्रेषक की जाँच विफल</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">इस डिवाइस ने जो सहेजा है उसका कुछ हिस्सा पढ़ा नहीं जा सकता। फिर से कोशिश की जा रही है…</string>
     <string name="sidecar_state_unavailable">अभी उपलब्ध नहीं है</string>
     <string name="sidecar_state_unenrolled">इस डिवाइस पर सेट अप नहीं है</string>
+    <string name="sidecar_thread_link_denied">इस डिवाइस को %1$s पर सत्र खोलने की अनुमति नहीं है।</string>
+    <string name="sidecar_thread_link_ended">यह सत्र %1$s पर समाप्त हो गया है।</string>
+    <string name="sidecar_thread_link_not_answering">%1$s जवाब नहीं दे रहा है।</string>
+    <string name="sidecar_thread_link_older">यह सत्र यहाँ खोलने के लिए %1$s पर URnetwork अपडेट करें।</string>
+    <string name="sidecar_thread_link_stopped">%1$s रुका हुआ है।</string>
+    <string name="sidecar_thread_link_stopped_credit">क्रेडिट जुड़ने तक %1$s रुका रहेगा।</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_in_dgen1">dGEN1 से साइन इन करें</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>

@@ -187,8 +187,8 @@ internal fun KitButtonPair(
 
 /**
  * A card's or a page part's actions: the first two in view, the first as a
- * [lead] button and the second as words, and the rest in a menu
- * (kitActionsShown). They wrap rather than leave the card's edge.
+ * [lead] button and the second as words, and the rest in a menu at the far
+ * end (kitActionsShown). They wrap rather than leave the card's edge.
  */
 @Composable
 internal fun KitActions(
@@ -199,15 +199,24 @@ internal fun KitActions(
     lead: KitWeight = KitWeight.Secondary,
 ) {
     val shown = kitActionsShown(actions.size)
-    FlowRow(
-        modifier,
-        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        actions.take(shown).forEachIndexed { index, action ->
-            KitButton(action, if (index == 0) lead else KitWeight.Text)
+    val inView = @Composable { inner: Modifier ->
+        FlowRow(
+            inner,
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            actions.take(shown).forEachIndexed { index, action ->
+                KitButton(action, if (index == 0) lead else KitWeight.Text)
+            }
         }
-        if (shown < actions.size) KitMenuButton(actions.drop(shown), menuLabel)
+    }
+    if (shown == actions.size) {
+        inView(modifier)
+    } else {
+        Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            inView(Modifier.weight(1f))
+            KitMenuButton(actions.drop(shown), menuLabel)
+        }
     }
 }
 

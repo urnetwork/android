@@ -3,8 +3,10 @@ package com.bringyour.network.ui.bot.run
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,6 +22,7 @@ import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
 import com.bringyour.network.ui.bot.review.VerdictText
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitAttention
@@ -92,17 +95,17 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
                 if (card.canChangeDue) add(KitAction(stringResource(R.string.change), enabled = idle) { actions.change(card) })
                 if (card.canChangeDue && 0 < card.dueMillis) add(KitAction(stringResource(R.string.bot_deadline_none), enabled = idle) { actions.removeDue(card) })
             }
-            val decide = @Composable {
-                KitActions(buttons, stringResource(R.string.bot_deadline_extend), Modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+            val decide = @Composable { modifier: Modifier ->
+                KitActions(buttons, stringResource(R.string.bot_deadline_extend), modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
             }
             if (beside && buttons.isNotEmpty()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     time(Modifier.weight(1f))
-                    decide()
+                    decide(Modifier.width(IntrinsicSize.Max))
                 }
             } else {
                 time(Modifier)
-                if (buttons.isNotEmpty()) decide()
+                if (buttons.isNotEmpty()) decide(Modifier)
             }
         }
         if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
@@ -257,7 +260,9 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 KitGroup {
                     request.options.forEach { option ->
                         KitRow(
+                            // an answer is chosen by its words, and a paid model by its price
                             title = choiceWords(option),
+                            titleLines = KIT_WHOLE,
                             enabled = enabled,
                             end = KitEnd.Go(),
                             onClick = { actions.choose(request.key, option.option) },
@@ -310,10 +315,10 @@ private val reviewOrder = listOf(Sdk.SidecarRunChoiceSendAnyway, Sdk.SidecarRunC
 private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotRunRequestActions) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         KitAttention(stringResource(R.string.delivery_review_failed), actions = emptyList(), body = stringResource(R.string.delivery_review_reading))
-        if (request.review == null) KitCode(request.message) else KitGroup { VerdictText(request.review) }
+        if (request.review == null) KitCode(request.message, words = true) else KitGroup { VerdictText(request.review) }
         KitGroup {
             request.options.sortedBy { reviewOrder.indexOf(it.choice) }.forEach { option ->
-                KitRow(title = choiceWords(option), enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
+                KitRow(title = choiceWords(option), titleLines = KIT_WHOLE, enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
             }
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)

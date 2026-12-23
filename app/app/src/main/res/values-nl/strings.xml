@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">in een TEE</string>
     <string name="bot_run_carries_on">De agent gaat ondertussen door.</string>
     <string name="bot_run_compact">Comprimeren</string>
-    <string name="bot_run_compact_context">Context in gebruik: %1$d van %2$d tokens</string>
+    <string name="bot_run_compact_context">Context in gebruik: %1$s van %2$s tokens</string>
     <string name="bot_run_compact_failed">De context is niet gecomprimeerd</string>
     <string name="bot_run_compact_focus">Waar de focus op blijft (optioneel)</string>
     <string name="bot_run_compact_kept">De volledige sessie blijft bewaard.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Wacht: %1$s</string>
     <string name="bot_runs">Uitvoeringen</string>
     <string name="bot_sessions_another_device">Ander apparaat</string>
+    <string name="bot_sessions_context_used">%1$s van de context in gebruik</string>
     <string name="bot_sessions_current">Huidig</string>
     <string name="bot_sessions_earlier">Eerder</string>
     <string name="bot_sessions_empty">Nog geen sessies. Start een nieuwe op dit apparaat.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">Teruggezet</string>
     <string name="burner_done_spam">Gemarkeerd als spam</string>
     <string name="burner_done_trash">Verplaatst naar prullenbak</string>
+    <string name="burner_edit_inbox">Postvak bewerken</string>
     <string name="burner_edit_message">Bericht bewerken</string>
     <string name="burner_files_stay">De meegestuurde bestanden gaan nog niet mee.</string>
     <string name="burner_fill_passwords">Burner gebruiken om wachtwoorden in te vullen</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">In de prullenbak</string>
     <string name="burner_inbox_admin">Beheer. Mail aan %1$s en %2$s komt hier aan.</string>
     <string name="burner_inbox_agent">Een van je agents</string>
+    <string name="burner_inbox_delete">Adres verwijderen</string>
+    <string name="burner_inbox_delete_line">Nieuwe mail aan %1$s wordt geweigerd. De mail die je al hebt, blijft.</string>
+    <string name="burner_inbox_delete_only">Dit is je enige adres.</string>
     <string name="burner_inbox_in_all">Tonen in Alle inboxen</string>
     <string name="burner_inbox_main">Hoofdinbox</string>
     <string name="burner_inbox_name">Naam in Burner</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">Mail staat nog niet aan voor dit netwerk</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
-    <string name="burner_mail_tools_events">Afspraken uit e-mails automatisch aan je agenda toevoegen of het eerst vragen</string>
+    <string name="burner_mail_tools_events">Afspraken uit mail toevoegen</string>
     <string name="burner_mail_tools_unsubscribe">Afmelden met één tik</string>
     <string name="burner_mark_spam">Markeren als spam</string>
     <string name="burner_mark_unread">Markeren als ongelezen</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner kan niet zien wat ervan geworden is.</string>
     <string name="burner_outcomes_failed">Wat ervan geworden is, is nu niet te zien.</string>
     <string name="burner_password_capitals">Hoofdletters</string>
+    <string name="burner_password_length">Lengte</string>
     <string name="burner_password_numbers">Cijfers</string>
+    <string name="burner_password_rules">Regels wijzigen</string>
     <string name="burner_password_symbols">Symbolen</string>
     <string name="burner_paused">Gepauzeerd</string>
     <string name="burner_provider_confirm">Doorgaan met verificatie</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS was onbereikbaar</string>
     <string name="burner_records_history_weakened">Zwakker DMARC-beleid gedetecteerd</string>
     <string name="burner_records_hold">Beleid blijft op %1$s</string>
+    <string name="burner_records_key_step">Sleutel %1$s van %2$s</string>
     <string name="burner_records_manage">Voor mij beheren</string>
     <string name="burner_records_manage_note">Verwijs DMARC naar URnetwork. We scherpen het beleid aan zodra rapporten ondertekende e-mail bevestigen. We versoepelen het nooit. Je kunt altijd stoppen.</string>
     <string name="burner_records_managed">Beheerd door URnetwork · %1$s</string>
     <string name="burner_records_missing">Ontbreekt</string>
     <string name="burner_records_note">Geen actie nodig</string>
     <string name="burner_records_on">E-mail is ingeschakeld</string>
-    <string name="burner_records_only">Alleen deze records veranderen. Tik erop om de oude en nieuwe waarden te zien.</string>
+    <string name="burner_records_only">Alleen deze records veranderen.</string>
     <string name="burner_records_ours">We lossen dit op. Je hoeft niets te doen.</string>
     <string name="burner_records_policy">DMARC · beschermt tegen vervalste adressen</string>
     <string name="burner_records_policy_allow">Zwakke modus toestaan voor deze host</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">Verzenden na goedkeuring</string>
     <string name="burner_send_when_approved_address">Hiermee wordt ook een adres aangemaakt zodra je het goedkeurt.</string>
     <string name="burner_sent_from">van %1$s</string>
+    <string name="burner_settings">Burner-instellingen</string>
     <string name="burner_spam_filter">Jouw filter, %1$s zeker</string>
     <string name="burner_spam_filter_plain">Jouw filter</string>
     <string name="burner_spam_sender">Afzendercontrole mislukt</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">Een deel van wat dit apparaat heeft opgeslagen, kan niet worden gelezen. Opnieuw proberen…</string>
     <string name="sidecar_state_unavailable">Momenteel niet beschikbaar</string>
     <string name="sidecar_state_unenrolled">Niet ingesteld op dit apparaat</string>
+    <string name="sidecar_thread_link_denied">Dit apparaat mag geen sessies openen op %1$s.</string>
+    <string name="sidecar_thread_link_ended">Deze sessie is beëindigd op %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s reageert niet.</string>
+    <string name="sidecar_thread_link_older">Werk URnetwork op %1$s bij om deze sessie hier te openen.</string>
+    <string name="sidecar_thread_link_stopped">%1$s is gestopt.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s is gestopt tot er tegoed bijkomt.</string>
     <string name="sign_in">Log in</string>
     <string name="sign_in_dgen1">Inloggen met dGEN1</string>
     <string name="sign_in_method_add_failed">We konden de inlogmethode niet toevoegen. Probeer het opnieuw.</string>

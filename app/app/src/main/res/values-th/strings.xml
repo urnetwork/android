@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">ใน TEE</string>
     <string name="bot_run_carries_on">ระหว่างนี้เอเจนต์ยังทำงานต่อไป</string>
     <string name="bot_run_compact">ย่อ</string>
-    <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$d จาก %2$d โทเค็น</string>
+    <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$s จาก %2$s โทเค็น</string>
     <string name="bot_run_compact_failed">ไม่ได้ย่อบริบท</string>
     <string name="bot_run_compact_focus">สิ่งที่ต้องคงไว้เป็นหลัก (ไม่บังคับ)</string>
     <string name="bot_run_compact_kept">เซสชันทั้งหมดยังคงถูกเก็บไว้</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">รอส่ง: %1$s</string>
     <string name="bot_runs">การรัน</string>
     <string name="bot_sessions_another_device">อุปกรณ์อื่น</string>
+    <string name="bot_sessions_context_used">ใช้บริบทไปแล้ว %1$s</string>
     <string name="bot_sessions_current">ปัจจุบัน</string>
     <string name="bot_sessions_earlier">ก่อนหน้านี้</string>
     <string name="bot_sessions_empty">ยังไม่มีเซสชัน เริ่มเซสชันใหม่บนอุปกรณ์นี้</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">นำกลับคืนแล้ว</string>
     <string name="burner_done_spam">ทำเครื่องหมายว่าเป็นสแปมแล้ว</string>
     <string name="burner_done_trash">ย้ายไปถังขยะแล้ว</string>
+    <string name="burner_edit_inbox">แก้ไขกล่องจดหมาย</string>
     <string name="burner_edit_message">แก้ไขข้อความ</string>
     <string name="burner_files_stay">ไฟล์ที่มาพร้อมกันยังไม่ถูกส่งไปด้วย</string>
     <string name="burner_fill_passwords">ใช้ Burner กรอกรหัสผ่าน</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">อยู่ในถังขยะ</string>
     <string name="burner_inbox_admin">ผู้ดูแล อีเมลถึง %1$s และ %2$s จะมาที่นี่</string>
     <string name="burner_inbox_agent">หนึ่งในเอเจนต์ของคุณ</string>
+    <string name="burner_inbox_delete">ลบที่อยู่</string>
+    <string name="burner_inbox_delete_line">เมลใหม่ที่ส่งถึง %1$s จะถูกปฏิเสธ เมลที่คุณมีอยู่แล้วจะยังอยู่</string>
+    <string name="burner_inbox_delete_only">นี่คือที่อยู่เดียวของคุณ</string>
     <string name="burner_inbox_in_all">แสดงในกล่องจดหมายทั้งหมด</string>
     <string name="burner_inbox_main">หลัก</string>
     <string name="burner_inbox_name">ชื่อใน Burner</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">ยังไม่ได้เปิดใช้อีเมลสำหรับเครือข่ายนี้</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
-    <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากอีเมลลงในปฏิทินโดยอัตโนมัติหรือถามก่อน</string>
+    <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากเมล</string>
     <string name="burner_mail_tools_unsubscribe">ยกเลิกการสมัครรับอีเมลด้วยการแตะครั้งเดียว</string>
     <string name="burner_mark_spam">ทำเครื่องหมายว่าเป็นสแปม</string>
     <string name="burner_mark_unread">ทำเครื่องหมายว่ายังไม่ได้อ่าน</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner ไม่ทราบว่าเกิดอะไรขึ้นกับข้อความนี้</string>
     <string name="burner_outcomes_failed">ตอนนี้ยังดูไม่ได้ว่าเกิดอะไรขึ้นกับข้อความนี้</string>
     <string name="burner_password_capitals">ตัวพิมพ์ใหญ่</string>
+    <string name="burner_password_length">ความยาว</string>
     <string name="burner_password_numbers">ตัวเลข</string>
+    <string name="burner_password_rules">เปลี่ยนกฎ</string>
     <string name="burner_password_symbols">สัญลักษณ์</string>
     <string name="burner_paused">หยุดชั่วคราว</string>
     <string name="burner_provider_confirm">ดำเนินการต่อเพื่อยืนยัน</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">ไม่สามารถเข้าถึง DNS ได้</string>
     <string name="burner_records_history_weakened">ตรวจพบนโยบาย DMARC ที่อ่อนลง</string>
     <string name="burner_records_hold">คงนโยบายไว้ที่ %1$s</string>
+    <string name="burner_records_key_step">คีย์ %1$s จาก %2$s</string>
     <string name="burner_records_manage">จัดการให้ฉัน</string>
     <string name="burner_records_manage_note">ชี้ DMARC ไปที่ URnetwork เราจะเพิ่มความเข้มงวดเมื่อตรวจพบอีเมลลงนามในรายงาน เราจะไม่ลดความเข้มงวด คุณหยุดได้ทุกเมื่อ</string>
     <string name="burner_records_managed">จัดการโดย URnetwork · %1$s</string>
     <string name="burner_records_missing">ไม่พบ</string>
     <string name="burner_records_note">ไม่ต้องดำเนินการ</string>
     <string name="burner_records_on">เปิดอีเมลแล้ว</string>
-    <string name="burner_records_only">เฉพาะระเบียนด้านล่างจะเปลี่ยน แตะแต่ละรายการเพื่อดูค่าเดิมและค่าใหม่</string>
+    <string name="burner_records_only">เฉพาะระเบียนเหล่านี้จะเปลี่ยน</string>
     <string name="burner_records_ours">เรากำลังแก้ไข คุณไม่ต้องทำอะไร</string>
     <string name="burner_records_policy">DMARC · ป้องกันการปลอมแปลงที่อยู่</string>
     <string name="burner_records_policy_allow">อนุญาตโหมดอ่อนสำหรับโฮสต์นี้</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">ส่งเมื่ออนุมัติแล้ว</string>
     <string name="burner_send_when_approved_address">และจะสร้างที่อยู่ทันทีที่คุณอนุมัติด้วย</string>
     <string name="burner_sent_from">จาก %1$s</string>
+    <string name="burner_settings">การตั้งค่า Burner</string>
     <string name="burner_spam_filter">ตัวกรองของคุณ มั่นใจ %1$s</string>
     <string name="burner_spam_filter_plain">ตัวกรองของคุณ</string>
     <string name="burner_spam_sender">ตรวจสอบผู้ส่งไม่ผ่าน</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">อ่านข้อมูลบางส่วนที่อุปกรณ์นี้บันทึกไว้ไม่ได้ กำลังลองอีกครั้ง…</string>
     <string name="sidecar_state_unavailable">ไม่พร้อมใช้งานในขณะนี้</string>
     <string name="sidecar_state_unenrolled">ยังไม่ได้ตั้งค่าในอุปกรณ์นี้</string>
+    <string name="sidecar_thread_link_denied">อุปกรณ์นี้ไม่ได้รับอนุญาตให้เปิดเซสชันบน %1$s</string>
+    <string name="sidecar_thread_link_ended">เซสชันนี้สิ้นสุดแล้วบน %1$s</string>
+    <string name="sidecar_thread_link_not_answering">%1$s ไม่ตอบสนอง</string>
+    <string name="sidecar_thread_link_older">อัปเดต URnetwork บน %1$s เพื่อเปิดเซสชันนี้ที่นี่</string>
+    <string name="sidecar_thread_link_stopped">%1$s หยุดทำงานอยู่</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s หยุดทำงานจนกว่าจะเพิ่มเครดิต</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="sign_in_dgen1">ลงชื่อเข้าใช้ด้วย dGEN1</string>
     <string name="sign_in_method_add_failed">เพิ่มวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>

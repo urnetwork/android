@@ -321,20 +321,20 @@
     <string name="become_supporter">Get UR Pro</string>
     <string name="best_available_provider">Best available provider</string>
     <string name="best_value">Best value</string>
-    <string name="beta_app_bot_explainer">You need to be in the beta to turn on Bot. Request the beta and we\'ll add you from the waitlist; we add people every day.</string>
-    <string name="beta_app_bot_guest">You need to be in the beta to turn on Bot, and guest accounts can\'t join. Create an account, then request the beta.</string>
+    <string name="beta_app_bot_explainer">You need to be in the beta to turn on Bot. Request the beta and we’ll add you from the waitlist; we add people every day.</string>
+    <string name="beta_app_bot_guest">You need to be in the beta to turn on Bot, and guest accounts can’t join. Create an account, then request the beta.</string>
     <string name="beta_app_bot_title">Bot is in beta</string>
-    <string name="beta_app_bot_waiting">You\'re on the waitlist. Your place: %1$s of %2$s. We add people every day, and Bot turns on here when you\'re in.</string>
-    <string name="beta_app_burner_explainer">You need to be in the beta to turn on Burner. Request the beta and we\'ll add you from the waitlist; we add people every day.</string>
-    <string name="beta_app_burner_guest">You need to be in the beta to turn on Burner, and guest accounts can\'t join. Create an account, then request the beta.</string>
+    <string name="beta_app_bot_waiting">You’re on the waitlist. Your place: %1$s of %2$s. We add people every day, and Bot turns on here when you’re in.</string>
+    <string name="beta_app_burner_explainer">You need to be in the beta to turn on Burner. Request the beta and we’ll add you from the waitlist; we add people every day.</string>
+    <string name="beta_app_burner_guest">You need to be in the beta to turn on Burner, and guest accounts can’t join. Create an account, then request the beta.</string>
     <string name="beta_app_burner_title">Burner is in beta</string>
-    <string name="beta_app_burner_waiting">You\'re on the waitlist. Your place: %1$s of %2$s. We add people every day, and Burner turns on here when you\'re in.</string>
-    <string name="beta_card_bot_line">A private bot that remembers, on local models or models in a TEE, with every agent\'s work in view.</string>
-    <string name="beta_card_burner_line">Encrypted email whose mail server runs on your own device. Fully searchable, a fresh address for every site, and a password manager that keeps each one\'s login.</string>
+    <string name="beta_app_burner_waiting">You’re on the waitlist. Your place: %1$s of %2$s. We add people every day, and Burner turns on here when you’re in.</string>
+    <string name="beta_card_bot_line">A private bot that remembers, on local models or models in a TEE, with every agent’s work in view.</string>
+    <string name="beta_card_burner_line">Encrypted email whose mail server runs on your own device. Fully searchable, a fresh address for every site, and a password manager that keeps each one’s login.</string>
     <string name="beta_card_lead">Burner and Bot are in testing. Join the beta to turn them on in the apps and in ur.io/app.</string>
     <string name="beta_channel_line">Beta builds come through TestFlight on iPhone, iPad and Mac, and Google Play testing on Android, and the web.</string>
-    <string name="beta_guest">You\'re signed in as a guest. Guest accounts can\'t join the beta, because the beta stays with your account across devices. Create an account with an email, a phone, Apple, Google or a wallet, then request the beta.</string>
-    <string name="beta_honesty_line">Burner and Bot are new and haven\'t been audited yet. Cure53\'s November 2026 audit covered URnetwork\'s connect protocol, data plane, session encryption and peer identity, with 9 findings fixed and verified.</string>
+    <string name="beta_guest">You’re signed in as a guest. Guest accounts can’t join the beta, because the beta stays with your account across devices. Create an account with an email, a phone, Apple, Google or a wallet, then request the beta.</string>
+    <string name="beta_honesty_line">Burner and Bot are new and haven’t been audited yet. Cure53’s November 2026 audit covered URnetwork’s connect protocol, data plane, session encryption and peer identity, with 9 findings fixed and verified.</string>
     <string name="beta_how_title">How people get in</string>
     <string name="beta_in_android_channel">Google Play testing</string>
     <string name="beta_in_android_how">Open the link signed in to the Google account on your phone, tap Become a tester, then update URnetwork in Google Play.</string>
@@ -344,7 +344,7 @@
     <string name="beta_in_apple_open">Open in TestFlight</string>
     <string name="beta_in_body">Burner and Bot are on for %1$s. Install the beta build on each device where you want them.</string>
     <string name="beta_in_pro_testflight">Pro you already have stays with your account. Purchases in a TestFlight build are only tests, so buy or renew Pro in the App Store app or on ur.io.</string>
-    <string name="beta_in_title">You\'re in the beta</string>
+    <string name="beta_in_title">You’re in the beta</string>
     <string name="beta_in_web_how">Burner and Bot are in the sidebar. Nothing to install.</string>
     <string name="beta_in_web_mode">Beta mode is on</string>
     <string name="beta_in_web_open">Open ur.io/app</string>
@@ -356,7 +356,7 @@
     <string name="beta_pause_reason_capacity">while we add capacity</string>
     <string name="beta_pause_reason_fixing">while we fix a problem in the beta</string>
     <string name="beta_pause_reason_review">while a new beta build is in review</string>
-    <string name="beta_paused">We\'ve paused adding people to the beta %1$s. You stay on the waitlist, and adding starts again once that\'s done.</string>
+    <string name="beta_paused">We’ve paused adding people to the beta %1$s. You stay on the waitlist, and adding starts again once that’s done.</string>
     <string name="beta_place_bar_front">Front of the line</string>
     <string name="beta_place_bar_newest">Newest request</string>
     <string name="beta_place_note">Your place moves up as people ahead of you get in. Each day a few people are picked at random, so you could get in sooner.</string>
@@ -367,8 +367,8 @@
     <string name="beta_tag">Beta</string>
     <string name="beta_waiting_account">Account %1$s</string>
     <string name="beta_waiting_asked_on">Asked on %1$s</string>
-    <string name="beta_waiting_body">We add people every day. When you\'re in, this card shows your beta links, and the apps and ur.io/app turn on Burner and Bot.</string>
-    <string name="beta_waiting_title">You\'re on the waitlist</string>
+    <string name="beta_waiting_body">We add people every day. When you’re in, this card shows your beta links, and the apps and ur.io/app turn on Burner and Bot.</string>
+    <string name="beta_waiting_title">You’re on the waitlist</string>
     <string name="bittensor" translatable="false">Bittensor</string>
     <string name="bittensor_choose_wallet">Choose your Bittensor wallet</string>
     <string name="bittensor_continue_in_browser">Continue in your browser and approve the request in the %1$s extension.</string>
@@ -623,7 +623,7 @@
     <string name="bot_run_badge_tee">in a TEE</string>
     <string name="bot_run_carries_on">The agent is carrying on meanwhile.</string>
     <string name="bot_run_compact">Compact</string>
-    <string name="bot_run_compact_context">Context in use: %1$d of %2$d tokens</string>
+    <string name="bot_run_compact_context">Context in use: %1$s of %2$s tokens</string>
     <string name="bot_run_compact_failed">The context wasn’t compacted</string>
     <string name="bot_run_compact_focus">What to keep in focus (optional)</string>
     <string name="bot_run_compact_kept">The full session is kept.</string>
@@ -690,6 +690,7 @@
     <string name="bot_run_waiting_to_go">Waiting to go: %1$s</string>
     <string name="bot_runs">Runs</string>
     <string name="bot_sessions_another_device">Another device</string>
+    <string name="bot_sessions_context_used">%1$s of its context used</string>
     <string name="bot_sessions_current">Current</string>
     <string name="bot_sessions_earlier">Earlier</string>
     <string name="bot_sessions_empty">No sessions yet. Start a new one on this device.</string>
@@ -1039,6 +1040,7 @@
     <string name="burner_done_put_back">Put back</string>
     <string name="burner_done_spam">Marked as spam</string>
     <string name="burner_done_trash">Moved to Trash</string>
+    <string name="burner_edit_inbox">Edit inbox</string>
     <string name="burner_edit_message">Edit message</string>
     <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
@@ -1085,6 +1087,9 @@
     <string name="burner_in_trash">In Trash</string>
     <string name="burner_inbox_admin">Admin. Mail to %1$s and %2$s lands here.</string>
     <string name="burner_inbox_agent">One of your agents</string>
+    <string name="burner_inbox_delete">Delete address</string>
+    <string name="burner_inbox_delete_line">New mail to %1$s will be refused. The mail you already have stays.</string>
+    <string name="burner_inbox_delete_only">This is your only address.</string>
     <string name="burner_inbox_in_all">Show in All inboxes</string>
     <string name="burner_inbox_main">Main</string>
     <string name="burner_inbox_name">Name in Burner</string>
@@ -1144,7 +1149,7 @@
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
     <string name="burner_mail_tools">Mail tools</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
-    <string name="burner_mail_tools_events">Add events from mail to your calendar automatically or ask first</string>
+    <string name="burner_mail_tools_events">Add events from mail</string>
     <string name="burner_mail_tools_unsubscribe">One-tap unsubscribe</string>
     <string name="burner_mark_spam">Mark as spam</string>
     <string name="burner_mark_unread">Mark as unread</string>
@@ -1186,7 +1191,9 @@
     <string name="burner_outcome_unknown">Burner can’t tell what became of it.</string>
     <string name="burner_outcomes_failed">What became of it can’t be read right now.</string>
     <string name="burner_password_capitals">Capitals</string>
+    <string name="burner_password_length">Length</string>
     <string name="burner_password_numbers">Numbers</string>
+    <string name="burner_password_rules">Change the rules</string>
     <string name="burner_password_symbols">Symbols</string>
     <string name="burner_paused">Paused</string>
     <string name="burner_provider_confirm">Continue to verification</string>
@@ -1244,18 +1251,19 @@
     <string name="burner_records_history_unreachable">DNS was unreachable</string>
     <string name="burner_records_history_weakened">Weaker DMARC policy detected</string>
     <string name="burner_records_hold">Policy held at %1$s</string>
+    <string name="burner_records_key_step">Key %1$s of %2$s</string>
     <string name="burner_records_manage">Manage for me</string>
     <string name="burner_records_manage_note">Point DMARC at URnetwork. We’ll tighten the policy as reports confirm signed mail. We never lower it. Stop any time.</string>
     <string name="burner_records_managed">Managed by URnetwork · %1$s</string>
     <string name="burner_records_missing">Missing</string>
     <string name="burner_records_note">No action needed</string>
     <string name="burner_records_on">Mail is on</string>
-    <string name="burner_records_only">Only the records below will change. Tap each for the old and new values.</string>
+    <string name="burner_records_only">Only these records will change.</string>
     <string name="burner_records_ours">We’re fixing this. Nothing for you to do.</string>
     <string name="burner_records_policy">DMARC · protects against forged addresses</string>
     <string name="burner_records_policy_allow">Allow weak mode for this host</string>
     <string name="burner_records_policy_allowed">Weak mode approved for this host</string>
-    <string name="burner_records_policy_disclosure">Weak mode points this host into URnetwork\'s zone by CNAME. CAA discovery follows the CNAME, so URnetwork could publish a CAA record there admitting its own certificate authority account and obtain certificates for this host.</string>
+    <string name="burner_records_policy_disclosure">Weak mode points this host into URnetwork’s zone by CNAME. CAA discovery follows the CNAME, so URnetwork could publish a CAA record there admitting its own certificate authority account and obtain certificates for this host.</string>
     <string name="burner_records_policy_note">Approve each change. We keep your policy and add adkim=s where needed.</string>
     <string name="burner_records_provider">Set up with %1$s</string>
     <string name="burner_records_ready">Your mail records are set</string>
@@ -1323,6 +1331,7 @@
     <string name="burner_send_when_approved">Send when approved</string>
     <string name="burner_send_when_approved_address">This also creates an address as soon as you approve it.</string>
     <string name="burner_sent_from">from %1$s</string>
+    <string name="burner_settings">Burner settings</string>
     <string name="burner_spam_filter">Your filter, %1$s sure</string>
     <string name="burner_spam_filter_plain">Your filter</string>
     <string name="burner_spam_sender">Sender check failed</string>
@@ -1871,12 +1880,12 @@
     <string name="delivery_review_blocker">Blocking issue</string>
     <string name="delivery_review_check">Reviewer · 1 check</string>
     <string name="delivery_review_dont_send">Don\'t send</string>
-    <string name="delivery_review_failed">Didn\'t pass review</string>
+    <string name="delivery_review_failed">Didn’t pass review</string>
     <string name="delivery_review_major">Major issue</string>
     <string name="delivery_review_minor">Minor note</string>
     <string name="delivery_review_open">Open run</string>
     <string name="delivery_review_passed">Reviewed before delivery · passed</string>
-    <string name="delivery_review_reading">The reviewer\'s reading of the result</string>
+    <string name="delivery_review_reading">The reviewer’s reading of the result</string>
     <string name="delivery_review_scope">The reviewer sees only the task, the result and the evidence. It never sees the conversation. While this is on, the mentor skips delivery review.</string>
     <string name="delivery_review_send_anyway">Send anyway</string>
     <string name="delivery_review_title">Independent review before delivery</string>
@@ -2894,7 +2903,7 @@
     <string name="plan_limit_nothing_yet">Nothing runs and nothing is charged until you choose.</string>
     <string name="plan_limit_paid">Carry on with %1$s: %2$s in, %3$s out per million tokens</string>
     <string name="plan_limit_resets">It resets at %1$s</string>
-    <string name="plan_limit_resets_unknown">The company didn\'t say when it resets</string>
+    <string name="plan_limit_resets_unknown">The company didn’t say when it resets</string>
     <string name="plan_limit_title">Your %1$s plan reached its limit</string>
     <string name="plan_limit_wait">Wait until it resets</string>
     <string name="plan_monthly_equivalent_line">≈ %1$s/month · billed once a year</string>
@@ -2930,16 +2939,16 @@
     <string name="plans_error_no_copy">Only a device that holds this login can end it.</string>
     <string name="plans_error_not_ended">%1$s still has this login. Disconnect again.</string>
     <string name="plans_error_stopped">This enclave is stopped.</string>
-    <string name="plans_failed">Your plans couldn\'t be read.</string>
+    <string name="plans_failed">Your plans couldn’t be read.</string>
     <string name="plans_gateway_recorded">URnetwork keeps a full, encrypted copy of these calls in your own vault.</string>
     <string name="plans_gateway_row">%1$s on %2$s</string>
     <string name="plans_gateway_title">Other apps that may use it</string>
     <string name="plans_gateway_warning">%1$s gives this login to one app, and may block your account for using it in another.</string>
-    <string name="plans_grok_notice">xAI\'s page will say Grok Build, not URnetwork. xAI hasn\'t approved URnetwork, and may block this or suspend your Grok account.</string>
+    <string name="plans_grok_notice">xAI’s page will say Grok Build, not URnetwork. xAI hasn’t approved URnetwork, and may block this or suspend your Grok account.</string>
     <string name="plans_limit_reached">Limit reached</string>
     <string name="plans_limit_resets">Limit reached. Resets at %1$s</string>
-    <string name="plans_off">Your network\'s policy turned this plan off.</string>
-    <string name="plans_refused">%1$s: that didn\'t work</string>
+    <string name="plans_off">Your network’s policy turned this plan off.</string>
+    <string name="plans_refused">%1$s: that didn’t work</string>
     <string name="plans_rejected">This login stopped working. Replace it to sign in again.</string>
     <string name="plans_replace">Replace</string>
     <string name="plans_replace_body">This ends the login at %1$s on all your devices. Then you sign in again.</string>
@@ -3389,10 +3398,10 @@
     <string name="remote_dns_servers">Remote DNS servers</string>
     <string name="remote_doh_urls">Remote DoH URLs</string>
     <string name="remote_harnesses_devices">Your other devices</string>
-    <string name="remote_harnesses_failed">Couldn\'t load your other devices.</string>
+    <string name="remote_harnesses_failed">Couldn’t load your other devices.</string>
     <string name="remote_harnesses_join_hint">Open Sessions to join an active session.</string>
     <string name="remote_harnesses_none">None of your other devices is running ur.</string>
-    <string name="remote_harnesses_refused">Your other devices can\'t be listed for this account right now.</string>
+    <string name="remote_harnesses_refused">Your other devices can’t be listed for this account right now.</string>
     <string name="remote_harnesses_state_not_answering">Not answering</string>
     <string name="remote_harnesses_state_reachable">Reachable</string>
     <string name="remote_harnesses_state_unknown">Status unknown</string>
@@ -3608,6 +3617,12 @@
     <string name="sidecar_state_store_failed">Some of what this device saved can’t be read. Trying again…</string>
     <string name="sidecar_state_unavailable">Not available right now</string>
     <string name="sidecar_state_unenrolled">Not set up on this device</string>
+    <string name="sidecar_thread_link_denied">This device may not open sessions on %1$s.</string>
+    <string name="sidecar_thread_link_ended">This session has ended on %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s isn’t answering.</string>
+    <string name="sidecar_thread_link_older">Update URnetwork on %1$s to open this session here.</string>
+    <string name="sidecar_thread_link_stopped">%1$s is stopped.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s is stopped until credit is added.</string>
     <string name="sign_in">Sign in</string>
     <string name="sign_in_dgen1">Sign in with dGEN1</string>
     <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
@@ -4426,8 +4441,8 @@
         <item quantity="other">%1$d apps included</item>
     </plurals>
     <plurals name="beta_how_people_get_in">
-        <item quantity="one">We add people from the waitlist every day, %1$d a day, in the order they asked, with a small share picked at random. The beta is free. Getting in doesn\'t depend on your plan, a payment or inviting anyone.</item>
-        <item quantity="other">We add people from the waitlist every day, %1$d a day, in the order they asked, with a small share picked at random. The beta is free. Getting in doesn\'t depend on your plan, a payment or inviting anyone.</item>
+        <item quantity="one">We add people from the waitlist every day, %1$d a day, in the order they asked, with a small share picked at random. The beta is free. Getting in doesn’t depend on your plan, a payment or inviting anyone.</item>
+        <item quantity="other">We add people from the waitlist every day, %1$d a day, in the order they asked, with a small share picked at random. The beta is free. Getting in doesn’t depend on your plan, a payment or inviting anyone.</item>
     </plurals>
     <plurals name="bot_agent_run_entries">
         <item quantity="one">%1$d step</item>

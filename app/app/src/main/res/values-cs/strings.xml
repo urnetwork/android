@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">v TEE</string>
     <string name="bot_run_carries_on">Agent mezitím pokračuje.</string>
     <string name="bot_run_compact">Zhustit</string>
-    <string name="bot_run_compact_context">Využitý kontext: %1$d z %2$d tokenů</string>
+    <string name="bot_run_compact_context">Využitý kontext: %1$s z %2$s tokenů</string>
     <string name="bot_run_compact_failed">Kontext nebyl zhuštěn</string>
     <string name="bot_run_compact_focus">Na co se zaměřit (volitelné)</string>
     <string name="bot_run_compact_kept">Celá relace zůstává uložená.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Čeká na odeslání: %1$s</string>
     <string name="bot_runs">Běhy</string>
     <string name="bot_sessions_another_device">Jiné zařízení</string>
+    <string name="bot_sessions_context_used">Využito %1$s kontextu</string>
     <string name="bot_sessions_current">Aktuální</string>
     <string name="bot_sessions_earlier">Dřívější</string>
     <string name="bot_sessions_empty">Zatím žádné relace. Začněte novou na tomto zařízení.</string>
@@ -995,6 +996,7 @@
     <string name="burner_done_put_back">Vráceno zpět</string>
     <string name="burner_done_spam">Označeno jako spam</string>
     <string name="burner_done_trash">Přesunuto do koše</string>
+    <string name="burner_edit_inbox">Upravit schránku</string>
     <string name="burner_edit_message">Upravit zprávu</string>
     <string name="burner_files_stay">Soubory, které s ní přišly, se zatím neposílají.</string>
     <string name="burner_fill_passwords">Vyplňovat hesla pomocí Burner</string>
@@ -1041,6 +1043,9 @@
     <string name="burner_in_trash">V koši</string>
     <string name="burner_inbox_admin">Správce. Sem chodí pošta pro %1$s a %2$s.</string>
     <string name="burner_inbox_agent">Jeden z vašich agentů</string>
+    <string name="burner_inbox_delete">Smazat adresu</string>
+    <string name="burner_inbox_delete_line">Nová pošta na %1$s bude odmítnuta. Pošta, kterou už máte, zůstane.</string>
+    <string name="burner_inbox_delete_only">Je to vaše jediná adresa.</string>
     <string name="burner_inbox_in_all">Zobrazit ve všech schránkách</string>
     <string name="burner_inbox_main">Hlavní</string>
     <string name="burner_inbox_name">Název v Burneru</string>
@@ -1100,7 +1105,7 @@
     <string name="burner_mail_off">Pošta pro tuto síť zatím není zapnutá</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
-    <string name="burner_mail_tools_events">Přidávat události z e-mailů do kalendáře automaticky nebo se nejdřív zeptat</string>
+    <string name="burner_mail_tools_events">Přidávat události z pošty</string>
     <string name="burner_mail_tools_unsubscribe">Odhlášení odběru jedním klepnutím</string>
     <string name="burner_mark_spam">Označit jako spam</string>
     <string name="burner_mark_unread">Označit jako nepřečtené</string>
@@ -1142,7 +1147,9 @@
     <string name="burner_outcome_unknown">Burner nedokáže zjistit, co se s ní stalo.</string>
     <string name="burner_outcomes_failed">Teď nelze zjistit, co se s ní stalo.</string>
     <string name="burner_password_capitals">Velká písmena</string>
+    <string name="burner_password_length">Délka</string>
     <string name="burner_password_numbers">Číslice</string>
+    <string name="burner_password_rules">Změnit pravidla</string>
     <string name="burner_password_symbols">Symboly</string>
     <string name="burner_paused">Pozastaveno</string>
     <string name="burner_provider_confirm">Pokračovat k ověření</string>
@@ -1200,13 +1207,14 @@
     <string name="burner_records_history_unreachable">DNS nebylo dostupné</string>
     <string name="burner_records_history_weakened">Zjištěna slabší zásada DMARC</string>
     <string name="burner_records_hold">Zásady zůstávají na %1$s</string>
+    <string name="burner_records_key_step">Klíč %1$s z %2$s</string>
     <string name="burner_records_manage">Spravovat za mě</string>
     <string name="burner_records_manage_note">Nasměrujte DMARC na URnetwork. Po potvrzení podepsané pošty v hlášeních zpřísníme zásady. Nikdy je nezmírníme. Správu můžete kdykoli ukončit.</string>
     <string name="burner_records_managed">Spravuje URnetwork · %1$s</string>
     <string name="burner_records_missing">Chybí</string>
     <string name="burner_records_note">Není potřeba žádná akce</string>
     <string name="burner_records_on">Pošta je zapnutá</string>
-    <string name="burner_records_only">Změní se jen tyto záznamy. Klepnutím zobrazíte původní a nové hodnoty.</string>
+    <string name="burner_records_only">Změní se jen tyto záznamy.</string>
     <string name="burner_records_ours">Problém řešíme. Nemusíte nic dělat.</string>
     <string name="burner_records_policy">DMARC · chrání před podvrženými adresami</string>
     <string name="burner_records_policy_allow">Povolit slabý režim pro tohoto hostitele</string>
@@ -1279,6 +1287,7 @@
     <string name="burner_send_when_approved">Odeslat po schválení</string>
     <string name="burner_send_when_approved_address">Také vytvoří adresu, jakmile ji schválíte.</string>
     <string name="burner_sent_from">z %1$s</string>
+    <string name="burner_settings">Nastavení Burner</string>
     <string name="burner_spam_filter">Váš filtr, jistota %1$s</string>
     <string name="burner_spam_filter_plain">Váš filtr</string>
     <string name="burner_spam_sender">Kontrola odesílatele selhala</string>
@@ -3548,6 +3557,12 @@
     <string name="sidecar_state_store_failed">Část toho, co toto zařízení uložilo, nelze přečíst. Zkouší se to znovu…</string>
     <string name="sidecar_state_unavailable">Momentálně není k dispozici</string>
     <string name="sidecar_state_unenrolled">Na tomto zařízení není nastaveno</string>
+    <string name="sidecar_thread_link_denied">Toto zařízení nesmí otevírat relace na zařízení %1$s.</string>
+    <string name="sidecar_thread_link_ended">Tato relace na zařízení %1$s skončila.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s neodpovídá.</string>
+    <string name="sidecar_thread_link_older">Chcete-li tuto relaci otevřít zde, aktualizujte URnetwork na zařízení %1$s.</string>
+    <string name="sidecar_thread_link_stopped">Zařízení %1$s je zastavené.</string>
+    <string name="sidecar_thread_link_stopped_credit">Zařízení %1$s je zastavené, dokud nepřidáte kredit.</string>
     <string name="sign_in">Přihlásit se</string>
     <string name="sign_in_dgen1">Přihlásit se pomocí dGEN1</string>
     <string name="sign_in_method_add_failed">Způsob přihlášení se nepodařilo přidat. Zkuste to znovu.</string>
