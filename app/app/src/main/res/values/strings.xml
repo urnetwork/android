@@ -969,6 +969,7 @@
     <string name="burner_group_partial">Some people couldn’t be added.</string>
     <string name="burner_group_people_heading">People</string>
     <string name="burner_group_private">Private group</string>
+    <string name="burner_group_remove_line">Removing someone also ends their way in to the group’s mail.</string>
     <string name="burner_group_remove_person_accessibility">Remove %1$s from the group</string>
     <string name="burner_group_team_status_unavailable">Team status unavailable</string>
     <string name="burner_group_unavailable">Group isn’t available.</string>
@@ -1210,6 +1211,7 @@
     <string name="burner_unread_mark">Unread</string>
     <string name="burner_unreadable">Some mail here can’t be read on this device.</string>
     <string name="burner_waiting">Waiting for approval on another device</string>
+    <string name="burner_waiting_address_line">The address isn’t created yet. After you approve it there, try again.</string>
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
     <string name="burner_write">Write your message</string>
     <string name="burner_yesterday">Yesterday</string>

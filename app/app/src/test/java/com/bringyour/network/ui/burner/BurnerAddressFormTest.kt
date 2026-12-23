@@ -5,6 +5,7 @@ import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarAnswers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -23,7 +24,8 @@ class BurnerAddressFormTest {
     private val checks = ArrayDeque<Pair<String, (BurnerRead<BurnerAddressCheck>) -> Unit>>()
     private val creates = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
     private val answered = mutableListOf<Boolean>()
-    private lateinit var approval: (BurnerPendingApproval) -> Unit
+    // what an approval that finishes the address is told through, null for a plain create
+    private var approval: ((BurnerPendingApproval) -> Unit)? = null
     private var changes = 0
 
     // nothing can be asked while false: the app is in the background
@@ -308,13 +310,36 @@ class BurnerAddressFormTest {
     }
 
     @Test
-    fun aLocalAddressFinishesOnceWithoutAnotherPress() {
+    fun anApprovalNeverMakesTheAddressUnlessThePersonAskedForThat() {
         typed()
         model.create()
-        approval(BurnerPendingApproval { false })
+        // the plain create: its approval leaves the address to another press
+        assertNull(approval)
+        answerCreate(SidecarAnswer.ApprovalPending("01"))
+        assertEquals(BurnerCreateResult.Waiting, form.result)
+        assertTrue(creates.isEmpty())
+        model.create()
+        assertNull(approval)
+        answerCreate(SidecarAnswer.Done("sam@net.example"))
+        assertEquals(listOf(true), answered.filter { it })
+        // the choice is one press's, not the form's
+        model.settle()
+        typed()
+        model.create(finishOnApproval = true)
+        assertNotNull(approval)
+        answerCreate(SidecarAnswer.Refused(code = "MAIL_REFUSED", message = "synthetic"))
+        model.create()
+        assertNull(approval)
+    }
+
+    @Test
+    fun aLocalAddressFinishesOnceWithoutAnotherPress() {
+        typed()
+        model.create(finishOnApproval = true)
+        approval!!(BurnerPendingApproval { false })
         assertEquals(BurnerCreateResult.AwaitingApproval, form.result)
         assertFalse(form.canCreate)
-        model.create()
+        model.create(finishOnApproval = true)
         model.edit("changed")
         assertEquals("sam", form.text)
         assertEquals(1, creates.size)
@@ -330,9 +355,9 @@ class BurnerAddressFormTest {
     @Test
     fun editsWithdrawTheNameAndAStaleAnswerCannotReplaceIt() {
         typed()
-        model.create()
+        model.create(finishOnApproval = true)
         var withdrawals = 0
-        approval(BurnerPendingApproval {
+        approval!!(BurnerPendingApproval {
             withdrawals += 1
             true
          })
@@ -343,8 +368,8 @@ class BurnerAddressFormTest {
         assertEquals("samantha", form.text)
         runTimers()
         answerCheck()
-        model.create()
-        approval(BurnerPendingApproval {
+        model.create(finishOnApproval = true)
+        approval!!(BurnerPendingApproval {
             withdrawals += 1
             true
          })
@@ -358,8 +383,8 @@ class BurnerAddressFormTest {
     @Test
     fun aRefusedLiveAddressKeepsItsNameAndCanBeTriedManually() {
         typed()
-        model.create()
-        approval(BurnerPendingApproval { false })
+        model.create(finishOnApproval = true)
+        approval!!(BurnerPendingApproval { false })
         answerCreate(SidecarAnswer.Refused(code = "MAIL_REFUSED", message = "synthetic"))
         assertTrue(form.canCreate)
         assertEquals("sam", form.text)
