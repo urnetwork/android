@@ -2,6 +2,7 @@ package com.bringyour.network.ui.account.storage
 
 import android.content.ContentResolver
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import com.bringyour.sdk.Sdk
@@ -19,7 +20,11 @@ private const val DONE = 0
  *
  * Called on the sdk's threads, one call at a time, and never throws across.
  */
-internal class DocumentFolders(private val resolver: ContentResolver) : SidecarStorageFolders {
+internal class DocumentFolders(
+    private val resolver: ContentResolver,
+    // the open file goes to the sdk, which closes it
+    private val handOver: (ParcelFileDescriptor) -> Int = ParcelFileDescriptor::detachFd,
+) : SidecarStorageFolders {
     // the entries by name, for each directory of each tree by path
     private val directories = HashMap<String, HashMap<String, Entry>>()
 
@@ -31,13 +36,13 @@ internal class DocumentFolders(private val resolver: ContentResolver) : SidecarS
         val parent = directory(tree, path, make = true) ?: return@answer REFUSED
         if (file in entries(tree, path, parent)) return@answer REFUSED
         val made = create(tree, path, parent, BYTES, file) ?: return@answer REFUSED
-        resolver.openFileDescriptor(DocumentsContract.buildDocumentUriUsingTree(tree, made.id), "w")?.detachFd() ?: REFUSED
+        resolver.openFileDescriptor(DocumentsContract.buildDocumentUriUsingTree(tree, made.id), "w")?.let(handOver) ?: REFUSED
     }
 
     @Synchronized
     override fun openFile(dir: String, name: String): Int = answer(dir, REFUSED) { tree ->
         val document = file(tree, name) ?: return@answer REFUSED
-        resolver.openFileDescriptor(document, "r")?.detachFd() ?: REFUSED
+        resolver.openFileDescriptor(document, "r")?.let(handOver) ?: REFUSED
     }
 
     @Synchronized
