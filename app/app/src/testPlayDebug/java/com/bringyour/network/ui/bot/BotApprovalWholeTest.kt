@@ -8,21 +8,22 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.ui.bot.agents.BotAgentsActions
-import com.bringyour.network.ui.bot.agents.BotAgentsApproval
-import com.bringyour.network.ui.bot.agents.BotAgentsComposer
-import com.bringyour.network.ui.bot.agents.BotAgentsFeedItem
 import com.bringyour.network.ui.bot.agents.BotAgentsFrame
-import com.bringyour.network.ui.bot.agents.BotAgentsPart
-import com.bringyour.network.ui.bot.agents.BotAgentsRoster
-import com.bringyour.network.ui.bot.agents.BotAgentsSettings
 import com.bringyour.network.ui.bot.agents.BotAgentsUi
-import com.bringyour.network.ui.bot.agents.BotMentionChoice
+import com.bringyour.network.ui.bot.agents.BotApproval
+import com.bringyour.network.ui.bot.agents.BotApprovalsUi
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.theme.URNetworkTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -64,40 +65,36 @@ class BotApprovalWholeTest {
 
     @Test
     fun theFeedShowsTheWholeActionBesideApprove() {
-        val decided = mutableListOf<Pair<String, Boolean>>()
+        val decided = mutableListOf<Triple<String, Long, Boolean>>()
         val actions = object : BotAgentsActions {
-            override fun retry() = Unit
-            override fun setShowAll(on: Boolean) = Unit
-            override fun editDraft(text: String, cursor: Int) = Unit
-            override fun choose(choice: BotMentionChoice) = Unit
-            override fun send() = Unit
-            override fun decide(approvalId: String, approve: Boolean) {
-                decided += approvalId to approve
+            override fun decide(approval: BotApproval, approve: Boolean) {
+                decided += Triple(approval.key, approval.version, approve)
             }
-            override fun dismissNotice() = Unit
-            override fun returnFocusTaken() = Unit
         }
-        val item = BotAgentsFeedItem.Approval(
-            key = "approval:p1", atMillis = 1_000,
-            approval = BotAgentsApproval("p1", "mail_send", action, 1_000, setOf("approve", "deny")),
-        )
+        val approval = mutableStateOf(BotApproval("p1", version = 3, text = action, tainted = true, canApprove = true, canDeny = true))
+        val content = KitShown(KitBody.Content)
         compose.setContent {
             URNetworkTheme {
                 BotAgentsFrame(
-                    ui = BotAgentsUi(
-                        roster = BotAgentsPart.Ready(BotAgentsRoster(listOf(), me = "me", more = false)),
-                        feed = listOf(item),
-                        inbox = BotAgentsPart.Ready(Unit),
-                    ),
-                    composer = BotAgentsComposer(), actions = actions, settings = BotAgentsSettings.default(),
-                    nowMillis = 61_000, onBack = {}, onAgent = { _, _ -> },
+                    ui = BotAgentsUi(content, KitWindow(emptyList(), KitNewest.First), shown = content, window = KitWindow(emptyList(), KitNewest.First)),
+                    approvals = BotApprovalsUi(content, approvals = listOf(approval.value), waitingCount = 1),
+                    host = null, query = TextFieldValue(), draft = TextFieldValue(), nowMillis = 61_000, actions = actions,
+                    onQuery = {}, onDraft = {}, onBack = {}, onAgent = {}, onOpenRun = {},
                 )
             }
         }
         assertWhole(action)
+        compose.onNodeWithText("This run read outside content. Check the destination.").assertExists()
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()
             .performSemanticsAction(SemanticsActions.OnClick)
-        assertEquals(listOf("p1" to true), decided)
+        // the very request that was shown, once: while it is on its way there is nothing to tap
+        assertEquals(listOf(Triple("p1", 3L, true)), decided)
+        compose.runOnIdle { approval.value = approval.value.copy(deciding = true) }
+        compose.onNodeWithText("Approve").assertIsNotEnabled()
+        compose.onNodeWithText("Deny").assertIsNotEnabled()
+        compose.runOnIdle { approval.value = approval.value.copy(deciding = false, canApprove = false, canDeny = false) }
+        compose.onNodeWithText("Approve").assertDoesNotExist()
+        compose.onNodeWithText("Decide on another of your devices", substring = true).assertExists()
     }
 
     @Test
