@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Nie znaleziono pasujących opublikowanych punktów końcowych.</string>
     <string name="bridge_own_device">Twoje inne urządzenie</string>
     <string name="bridge_own_only">Tutaj są tylko Twoje urządzenia.</string>
+    <string name="bridge_part_unsaved">Nie zapisano</string>
     <string name="bridge_port_label">Etykieta portu</string>
     <string name="bridge_port_map">Mapowanie portu</string>
     <string name="bridge_publish_unavailable">Nie udało się potwierdzić zgody na publikację</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">Coś się zmieniło, więc nic nie zrobiono. Sprawdź ponownie.</string>
     <string name="team_failed">Nie udało się odczytać zespołu.</string>
     <string name="team_identity_provider">Dostawca tożsamości</string>
-    <string name="team_invite_email">Zaproś e-mailem</string>
+    <string name="team_invite_email">Zaproś osobę</string>
+    <string name="team_invite_send">Zaproszenie wysyłasz samodzielnie. Pierwsze urządzenie tej osoby czeka na zatwierdzenie.</string>
+    <string name="team_join">Dołącz do zespołu</string>
+    <string name="team_join_as">Dołączasz jako</string>
+    <string name="team_join_done">Jesteś w zespole. To urządzenie uzyska dostęp, gdy ktoś z zespołu je zatwierdzi.</string>
+    <string name="team_join_invalid">To nie jest zaproszenie do zespołu.</string>
+    <string name="team_join_invitation">Zaproszenie</string>
+    <string name="team_join_no_address">Zaproszenie jest dla adresu e-mail, a to logowanie go nie ma. Najpierw dodaj adres do konta.</string>
+    <string name="team_join_open">Otwórz zespół</string>
     <string name="team_key_ephemeral">Urządzenia tymczasowe</string>
     <string name="team_key_ephemeral_note">Opuszczają zespół, gdy przechodzą w tryb offline.</string>
     <string name="team_key_still_waits">Urządzenie dodane tym kluczem nadal czeka na zatwierdzenie.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">Zajęte miejsca: %1$d z %2$d</string>
     <string name="team_secret_once">Skopiuj teraz. Pokazujemy to tylko raz.</string>
     <string name="team_standing">Ta sieć jest teraz zespołem. Zaloguj się ponownie, aby zobaczyć jej osoby i ustawienia.</string>
+    <string name="team_switch_effect">Spowoduje to wylogowanie z sieci %1$s na tym urządzeniu. Możesz przełączyć się z powrotem.</string>
     <string name="team_sync">Synchronizacja katalogu</string>
     <string name="team_sync_new_token">Utwórz nowy token</string>
     <string name="team_sync_new_token_effect">Obecny token przestanie działać. Nowy zobaczysz tylko raz.</string>

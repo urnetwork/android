@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">هیچ نقطهٔ پایانی منتشرشده‌ای مطابق نیست.</string>
     <string name="bridge_own_device">دستگاه دیگر شما</string>
     <string name="bridge_own_only">اینجا فقط دستگاه‌های خودتان آمده است.</string>
+    <string name="bridge_part_unsaved">ذخیره نشده</string>
     <string name="bridge_port_label">برچسب درگاه</string>
     <string name="bridge_port_map">نگاشت درگاه</string>
     <string name="bridge_publish_unavailable">تأیید رضایت برای انتشار ممکن نشد</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">چیزی تغییر کرد و کاری انجام نشد. دوباره بررسی کنید.</string>
     <string name="team_failed">اطلاعات تیم خوانده نشد.</string>
     <string name="team_identity_provider">ارائه‌دهندهٔ هویت</string>
-    <string name="team_invite_email">دعوت با ایمیل</string>
+    <string name="team_invite_email">دعوت از یک نفر</string>
+    <string name="team_invite_send">دعوت را خودتان می‌فرستید. نخستین دستگاه آن شخص منتظر تأیید می‌ماند.</string>
+    <string name="team_join">پیوستن به یک تیم</string>
+    <string name="team_join_as">به‌عنوان این حساب می‌پیوندید</string>
+    <string name="team_join_done">اکنون در تیم هستید. این دستگاه وقتی دسترسی می‌گیرد که کسی در تیم تأییدش کند.</string>
+    <string name="team_join_invalid">این دعوت به تیم نیست.</string>
+    <string name="team_join_invitation">دعوت‌نامه</string>
+    <string name="team_join_no_address">دعوت برای یک نشانی ایمیل است و این ورود ایمیلی ندارد. اول یک ایمیل به حسابتان اضافه کنید.</string>
+    <string name="team_join_open">باز کردن تیم</string>
     <string name="team_key_ephemeral">دستگاه‌های موقت</string>
     <string name="team_key_ephemeral_note">با آفلاین شدن از تیم خارج می‌شوند.</string>
     <string name="team_key_still_waits">دستگاهی که با این کلید اضافه شود همچنان منتظر تأیید است.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">%1$d از %2$d جایگاه استفاده شده</string>
     <string name="team_secret_once">همین حالا کپی کنید. فقط یک بار نشان داده می‌شود.</string>
     <string name="team_standing">این شبکه اکنون یک تیم است. برای دیدن افراد و تنظیمات آن دوباره وارد شوید.</string>
+    <string name="team_switch_effect">با این کار در این دستگاه از %1$s خارج می‌شوید. می‌توانید برگردید.</string>
     <string name="team_sync">همگام‌سازی فهرست کاربران</string>
     <string name="team_sync_new_token">ساخت توکن تازه</string>
     <string name="team_sync_new_token_effect">توکن فعلی از کار می‌افتد. توکن تازه را یک بار می‌بینید.</string>

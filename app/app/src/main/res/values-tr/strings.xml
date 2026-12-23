@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Eşleşen yayımlanmış uç nokta yok.</string>
     <string name="bridge_own_device">Diğer cihazınız</string>
     <string name="bridge_own_only">Burada yalnızca kendi cihazlarınız listelenir.</string>
+    <string name="bridge_part_unsaved">Kaydedilmedi</string>
     <string name="bridge_port_label">Bağlantı noktası etiketi</string>
     <string name="bridge_port_map">Bağlantı noktası eşleme</string>
     <string name="bridge_publish_unavailable">Yayımlama izni doğrulanamadı</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">Bir şey değişti, bu yüzden hiçbir şey yapılmadı. Yeniden kontrol edin.</string>
     <string name="team_failed">Ekip okunamadı.</string>
     <string name="team_identity_provider">Kimlik sağlayıcısı</string>
-    <string name="team_invite_email">E-postayla davet et</string>
+    <string name="team_invite_email">Birini davet et</string>
+    <string name="team_invite_send">Daveti siz gönderirsiniz. Kişinin ilk cihazı onay bekler.</string>
+    <string name="team_join">Bir ekibe katıl</string>
+    <string name="team_join_as">Şu hesapla katılırsınız</string>
+    <string name="team_join_done">Ekiptesiniz. Ekipten biri onayladığında bu cihaz erişim kazanır.</string>
+    <string name="team_join_invalid">Bu, bir ekip daveti değil.</string>
+    <string name="team_join_invitation">Davet</string>
+    <string name="team_join_no_address">Davet bir e-posta adresi içindir ve bu oturumun e-postası yok. Önce hesabınıza bir adres ekleyin.</string>
+    <string name="team_join_open">Ekibi aç</string>
     <string name="team_key_ephemeral">Geçici cihazlar</string>
     <string name="team_key_ephemeral_note">Çevrimdışı olduklarında ekipten ayrılırlar.</string>
     <string name="team_key_still_waits">Bu anahtarla eklenen cihaz yine de onay bekler.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">%2$d koltuktan %1$d tanesi kullanılıyor</string>
     <string name="team_secret_once">Şimdi kopyalayın. Yalnızca bir kez gösterilir.</string>
     <string name="team_standing">Bu ağ artık bir ekip. Kişilerini ve ayarlarını görmek için yeniden oturum açın.</string>
+    <string name="team_switch_effect">Bu işlem, bu cihazda %1$s oturumunuzu kapatır. Geri geçebilirsiniz.</string>
     <string name="team_sync">Dizin eşitleme</string>
     <string name="team_sync_new_token">Yeni belirteç oluştur</string>
     <string name="team_sync_new_token_effect">Mevcut belirteç çalışmayı bırakır. Yenisini bir kez görürsünüz.</string>

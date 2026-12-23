@@ -860,6 +860,7 @@
     <string name="bridge_no_matching">No matching published endpoints.</string>
     <string name="bridge_own_device">Your other device</string>
     <string name="bridge_own_only">Only your own devices are listed here.</string>
+    <string name="bridge_part_unsaved">Not saved</string>
     <string name="bridge_port_label">Port label</string>
     <string name="bridge_port_map">Port map</string>
     <string name="bridge_publish_unavailable">Publishing consent could not be verified</string>
@@ -4040,7 +4041,15 @@
     <string name="team_error_changed">Something changed, so nothing was done. Check it again.</string>
     <string name="team_failed">The team couldn’t be read.</string>
     <string name="team_identity_provider">Identity provider</string>
-    <string name="team_invite_email">Invite by email</string>
+    <string name="team_invite_email">Invite a person</string>
+    <string name="team_invite_send">You send the invitation yourself. Their first device waits for approval.</string>
+    <string name="team_join">Join a Team</string>
+    <string name="team_join_as">You join as</string>
+    <string name="team_join_done">You’re in the team. This device gets access once someone there approves it.</string>
+    <string name="team_join_invalid">This isn’t an invitation to a team.</string>
+    <string name="team_join_invitation">Invitation</string>
+    <string name="team_join_no_address">An invitation is for an email address, and this sign-in has none. Add one to your account first.</string>
+    <string name="team_join_open">Open the team</string>
     <string name="team_key_ephemeral">Temporary devices</string>
     <string name="team_key_ephemeral_note">They leave the team when they go offline.</string>
     <string name="team_key_still_waits">A device added with this key still waits for approval.</string>
@@ -4094,6 +4103,7 @@
     <string name="team_seats_used">%1$d of %2$d seats used</string>
     <string name="team_secret_once">Copy it now. It’s shown only once.</string>
     <string name="team_standing">This network is a team now. Sign in again to see its people and settings.</string>
+    <string name="team_switch_effect">This signs you out of %1$s on this device. You can switch back.</string>
     <string name="team_sync">Directory sync</string>
     <string name="team_sync_new_token">Make a new token</string>
     <string name="team_sync_new_token_effect">The current token stops working. You’ll see the new one once.</string>

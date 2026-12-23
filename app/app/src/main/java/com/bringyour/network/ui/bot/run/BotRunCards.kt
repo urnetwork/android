@@ -150,8 +150,16 @@ internal fun BotRunIntentParts(intent: BotRunIntent) {
 private fun IntentPart(title: Int, parts: List<Pair<String, String>>) {
     val shown = parts.filter { it.first.isNotBlank() }
     if (shown.isEmpty()) return
-    KitSectionTitle(stringResource(title))
-    KitGroup { shown.forEach { (text, detail) -> KitRow(title = text, supporting = detail) } }
+    KitSectionTitle(stringResource(title), Modifier.padding(top = KitSpace.s))
+    KitGroup {
+        // what the run goes by is shown whole, where a row's title is cut
+        shown.forEach { (text, detail) ->
+            Column(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
+                Text(text, style = KitType.body)
+                if (detail.isNotBlank()) KitNote(detail)
+            }
+        }
+    }
 }
 
 /** One question of the run (T32): it waits with its answers, or says what it came to. */

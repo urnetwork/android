@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Žádné odpovídající zveřejněné koncové body.</string>
     <string name="bridge_own_device">Vaše další zařízení</string>
     <string name="bridge_own_only">Jsou tu jen vaše vlastní zařízení.</string>
+    <string name="bridge_part_unsaved">Neuloženo</string>
     <string name="bridge_port_label">Popisek portu</string>
     <string name="bridge_port_map">Mapování portu</string>
     <string name="bridge_publish_unavailable">Souhlas se zveřejněním se nepodařilo ověřit</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">Něco se změnilo, takže se nic nestalo. Zkontrolujte to znovu.</string>
     <string name="team_failed">Tým se nepodařilo načíst.</string>
     <string name="team_identity_provider">Poskytovatel identity</string>
-    <string name="team_invite_email">Pozvat e-mailem</string>
+    <string name="team_invite_email">Pozvat člověka</string>
+    <string name="team_invite_send">Pozvánku pošlete sami. První zařízení pozvaného čeká na schválení.</string>
+    <string name="team_join">Připojit se k týmu</string>
+    <string name="team_join_as">Připojíte se jako</string>
+    <string name="team_join_done">Jste v týmu. Toto zařízení získá přístup, až ho tam někdo schválí.</string>
+    <string name="team_join_invalid">Tohle není pozvánka do týmu.</string>
+    <string name="team_join_invitation">Pozvánka</string>
+    <string name="team_join_no_address">Pozvánka je vždy pro e-mailovou adresu a toto přihlášení žádnou nemá. Nejdřív si ji přidejte k účtu.</string>
+    <string name="team_join_open">Otevřít tým</string>
     <string name="team_key_ephemeral">Dočasná zařízení</string>
     <string name="team_key_ephemeral_note">Opustí tým, jakmile budou offline.</string>
     <string name="team_key_still_waits">Zařízení přidané tímto klíčem stále čeká na schválení.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">Využito míst: %1$d z %2$d</string>
     <string name="team_secret_once">Zkopírujte si to teď. Zobrazí se jen jednou.</string>
     <string name="team_standing">Tato síť je teď tým. Přihlaste se znovu, abyste viděli její lidi a nastavení.</string>
+    <string name="team_switch_effect">Tím se na tomto zařízení odhlásíte ze sítě %1$s. Můžete se přepnout zpět.</string>
     <string name="team_sync">Synchronizace adresáře</string>
     <string name="team_sync_new_token">Vytvořit nový token</string>
     <string name="team_sync_new_token_effect">Stávající token přestane fungovat. Nový uvidíte jen jednou.</string>

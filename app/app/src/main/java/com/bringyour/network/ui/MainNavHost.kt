@@ -123,6 +123,8 @@ import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.TeamInviteLinks
+import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
 import com.bringyour.network.ui.api_error.ApiErrorScreen
 import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
@@ -602,6 +604,18 @@ private fun MainNavHostContent(
         // the account stack it restores may already end on Earnings: that one
         // opens the Key screen, rather than a second Earnings on top of it
         navController.navigate(Route.Earnings) {
+            launchSingleTop = true
+        }
+    }
+
+    // an invitation to a Team, opened from its link: the page that joins takes it, once (TM2)
+    val teamInvite by TeamInviteLinks.waiting.collectAsState()
+    LaunchedEffect(teamInvite) {
+        if (teamInvite == null || navController.currentDestination?.hasRoute<Route.TeamJoin>() == true) {
+            return@LaunchedEffect
+        }
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
         }
     }
@@ -2496,7 +2510,17 @@ fun MainNavContent(
                         viewModel = hiltViewModel(entry),
                         onBack = { if (shows()) navController.popBackStack() },
                         onOpenDevices = { if (shows()) navController.navigate(Route.ManageDevices) },
+                        onJoin = { if (shows()) navController.navigate(Route.TeamJoin) },
                     )
+                }
+                // whoever was sent an invitation, whatever their own network has
+                composable<Route.TeamJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),

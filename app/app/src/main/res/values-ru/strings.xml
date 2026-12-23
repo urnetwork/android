@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Подходящих опубликованных конечных точек нет.</string>
     <string name="bridge_own_device">Ваше другое устройство</string>
     <string name="bridge_own_only">Здесь только ваши устройства.</string>
+    <string name="bridge_part_unsaved">Не сохранено</string>
     <string name="bridge_port_label">Метка порта</string>
     <string name="bridge_port_map">Сопоставление портов</string>
     <string name="bridge_publish_unavailable">Не удалось проверить согласие на публикацию</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">Что-то изменилось, поэтому ничего не сделано. Проверьте ещё раз.</string>
     <string name="team_failed">Не удалось прочитать данные команды.</string>
     <string name="team_identity_provider">Поставщик удостоверений</string>
-    <string name="team_invite_email">Пригласить по электронной почте</string>
+    <string name="team_invite_email">Пригласить человека</string>
+    <string name="team_invite_send">Приглашение вы отправляете сами. Первое устройство этого человека ждёт одобрения.</string>
+    <string name="team_join">Присоединиться к команде</string>
+    <string name="team_join_as">Вы присоединитесь как</string>
+    <string name="team_join_done">Вы в команде. Это устройство получит доступ, когда его там одобрят.</string>
+    <string name="team_join_invalid">Это не приглашение в команду.</string>
+    <string name="team_join_invitation">Приглашение</string>
+    <string name="team_join_no_address">Приглашение выдаётся на адрес эл. почты, а у этого входа его нет. Сначала добавьте адрес в аккаунт.</string>
+    <string name="team_join_open">Открыть команду</string>
     <string name="team_key_ephemeral">Временные устройства</string>
     <string name="team_key_ephemeral_note">Они покидают команду, когда отключаются от сети.</string>
     <string name="team_key_still_waits">Устройство, добавленное этим ключом, всё равно ждёт одобрения.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">Занято мест: %1$d из %2$d</string>
     <string name="team_secret_once">Скопируйте сейчас. Это показывается только один раз.</string>
     <string name="team_standing">Эта сеть теперь команда. Войдите снова, чтобы увидеть её участников и настройки.</string>
+    <string name="team_switch_effect">Вы выйдете из %1$s на этом устройстве. Можно переключиться обратно.</string>
     <string name="team_sync">Синхронизация каталога</string>
     <string name="team_sync_new_token">Создать новый токен</string>
     <string name="team_sync_new_token_effect">Текущий токен перестанет работать. Новый вы увидите один раз.</string>

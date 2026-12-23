@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">一致する公開済みエンドポイントはありません。</string>
     <string name="bridge_own_device">自分の別のデバイス</string>
     <string name="bridge_own_only">ここには自分のデバイスだけが表示されます。</string>
+    <string name="bridge_part_unsaved">未保存</string>
     <string name="bridge_port_label">ポートのラベル</string>
     <string name="bridge_port_map">ポートマッピング</string>
     <string name="bridge_publish_unavailable">公開への同意を確認できませんでした</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">内容が変わったため、何も実行していません。もう一度確認してください。</string>
     <string name="team_failed">チームを読み込めませんでした。</string>
     <string name="team_identity_provider">ID プロバイダー</string>
-    <string name="team_invite_email">メールで招待</string>
+    <string name="team_invite_email">メンバーを招待</string>
+    <string name="team_invite_send">招待は自分で送ってください。相手の最初のデバイスは承認待ちになります。</string>
+    <string name="team_join">チームに参加</string>
+    <string name="team_join_as">参加するアカウント</string>
+    <string name="team_join_done">チームに参加しました。このデバイスは、チームの誰かが承認するとアクセスできます。</string>
+    <string name="team_join_invalid">これはチームへの招待ではありません。</string>
+    <string name="team_join_invitation">招待</string>
+    <string name="team_join_no_address">招待はメールアドレス宛てですが、このサインインにはありません。先にアカウントに追加してください。</string>
+    <string name="team_join_open">チームを開く</string>
     <string name="team_key_ephemeral">一時的なデバイス</string>
     <string name="team_key_ephemeral_note">オフラインになるとチームから外れます。</string>
     <string name="team_key_still_waits">このキーで追加したデバイスにも承認が必要です。</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">%2$d 席中 %1$d 席を使用中</string>
     <string name="team_secret_once">今すぐコピーしてください。表示は一度だけです。</string>
     <string name="team_standing">このネットワークはチームになりました。メンバーと設定を見るには、もう一度サインインしてください。</string>
+    <string name="team_switch_effect">このデバイスで %1$s からサインアウトします。後で切り替えて戻せます。</string>
     <string name="team_sync">ディレクトリ同期</string>
     <string name="team_sync_new_token">新しいトークンを作成</string>
     <string name="team_sync_new_token_effect">現在のトークンは使えなくなります。新しいトークンは一度だけ表示されます。</string>

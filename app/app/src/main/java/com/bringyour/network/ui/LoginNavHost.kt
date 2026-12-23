@@ -57,10 +57,12 @@ import com.bringyour.network.ui.login.LoginVerify
 import com.bringyour.network.ui.login.LoginViewModel
 import com.bringyour.network.ui.login.SeedphraseDisplayScreen
 import com.bringyour.network.ui.login.SignInNotice
+import com.bringyour.network.ui.login.NetworkSwitchScreen
 import com.bringyour.network.ui.login.SignInNoticeAlert
 import com.bringyour.network.ui.login.SwitchAccountScreen
 import com.bringyour.network.ui.login.VerifySendError
 import com.bringyour.network.ui.login.signInClientFailureMessage
+import com.bringyour.network.ui.login.switchesNetwork
 import com.bringyour.network.ui.login.toWalletCreateBundle
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -127,6 +129,8 @@ fun LoginNavHost(
 
             if (isLoadingAuthCode) {
                 AuthCodeLoadingScreen()
+            } else if (switchesNetwork(loginViewModel.setLoginError)) {
+                NetworkSwitchScreen()
             } else {
 
                 // a new account's saved token without a device client: Finish

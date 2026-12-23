@@ -255,7 +255,8 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private val now = System.currentTimeMillis()
+    // a day that has passed or is to come reads the same on every other day
+    private val now = 1_796_736_000_000L
 
     private val run = BotRunUi(
         read = PageRead(KitShown(KitBody.Content)),

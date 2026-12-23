@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">Nenhum ponto de extremidade publicado corresponde.</string>
     <string name="bridge_own_device">Outro dispositivo seu</string>
     <string name="bridge_own_only">Aqui aparecem só os seus próprios dispositivos.</string>
+    <string name="bridge_part_unsaved">Não salvo</string>
     <string name="bridge_port_label">Rótulo da porta</string>
     <string name="bridge_port_map">Mapeamento de porta</string>
     <string name="bridge_publish_unavailable">Não foi possível verificar o consentimento para publicação</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">Algo mudou, então nada foi feito. Confira de novo.</string>
     <string name="team_failed">Não foi possível ler a equipe.</string>
     <string name="team_identity_provider">Provedor de identidade</string>
-    <string name="team_invite_email">Convidar por e-mail</string>
+    <string name="team_invite_email">Convidar uma pessoa</string>
+    <string name="team_invite_send">Você mesmo envia o convite. O primeiro dispositivo dessa pessoa aguarda aprovação.</string>
+    <string name="team_join">Entrar em uma equipe</string>
+    <string name="team_join_as">Você entra como</string>
+    <string name="team_join_done">Você está na equipe. Este dispositivo terá acesso quando alguém da equipe o aprovar.</string>
+    <string name="team_join_invalid">Isto não é um convite para uma equipe.</string>
+    <string name="team_join_invitation">Convite</string>
+    <string name="team_join_no_address">Um convite é para um endereço de e-mail, e este login não tem nenhum. Primeiro adicione um à sua conta.</string>
+    <string name="team_join_open">Abrir a equipe</string>
     <string name="team_key_ephemeral">Dispositivos temporários</string>
     <string name="team_key_ephemeral_note">Saem da equipe quando ficam offline.</string>
     <string name="team_key_still_waits">Um dispositivo adicionado com esta chave ainda aguarda aprovação.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">%1$d de %2$d lugares usados</string>
     <string name="team_secret_once">Copie agora. Só aparece uma vez.</string>
     <string name="team_standing">Esta rede agora é uma equipe. Entre novamente para ver as pessoas e as configurações.</string>
+    <string name="team_switch_effect">Isso encerra sua sessão em %1$s neste dispositivo. Você pode voltar depois.</string>
     <string name="team_sync">Sincronização do diretório</string>
     <string name="team_sync_new_token">Criar um novo token</string>
     <string name="team_sync_new_token_effect">O token atual para de funcionar. Você verá o novo uma vez.</string>

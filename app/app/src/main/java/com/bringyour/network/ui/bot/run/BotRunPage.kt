@@ -147,7 +147,7 @@ internal fun BotRunFrame(
         head = { height ->
             BotRunHead(ui, routes, actions, indicator)
             work?.invoke()
-            if (deadline != null && LOW_HEIGHT <= height) Box(Modifier.padding(top = KitSpace.s)) { deadline() }
+            if (deadline != null && LOW_HEIGHT <= height) Box(Modifier.padding(vertical = KitSpace.s)) { deadline() }
         },
         foot = { height ->
             val low = height < LOW_HEIGHT

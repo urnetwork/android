@@ -817,6 +817,7 @@
     <string name="bridge_no_matching">لا توجد نقاط نهاية منشورة مطابقة.</string>
     <string name="bridge_own_device">أحد أجهزتك الأخرى</string>
     <string name="bridge_own_only">تظهر هنا أجهزتك فقط.</string>
+    <string name="bridge_part_unsaved">لم يُحفظ</string>
     <string name="bridge_port_label">تسمية المنفذ</string>
     <string name="bridge_port_map">تعيين المنفذ</string>
     <string name="bridge_publish_unavailable">تعذر التحقق من الموافقة على النشر</string>
@@ -3974,7 +3975,15 @@
     <string name="team_error_changed">تغيّر شيء ما، لذلك لم يُنفَّذ أي إجراء. تحقّق منه مجددًا.</string>
     <string name="team_failed">تعذّرت قراءة بيانات الفريق.</string>
     <string name="team_identity_provider">موفّر الهوية</string>
-    <string name="team_invite_email">دعوة بالبريد الإلكتروني</string>
+    <string name="team_invite_email">دعوة شخص</string>
+    <string name="team_invite_send">سترسل الدعوة بنفسك. ينتظر أول جهاز لهذا الشخص الموافقة.</string>
+    <string name="team_join">الانضمام إلى فريق</string>
+    <string name="team_join_as">ستنضم باسم</string>
+    <string name="team_join_done">أصبحت في الفريق. يحصل هذا الجهاز على وصول عندما يوافق عليه أحد أعضائه.</string>
+    <string name="team_join_invalid">هذه ليست دعوة إلى فريق.</string>
+    <string name="team_join_invitation">الدعوة</string>
+    <string name="team_join_no_address">تكون الدعوة لعنوان بريد إلكتروني، وتسجيل الدخول هذا بلا عنوان. أضف بريدًا إلكترونيًا إلى حسابك أولًا.</string>
+    <string name="team_join_open">فتح الفريق</string>
     <string name="team_key_ephemeral">أجهزة مؤقتة</string>
     <string name="team_key_ephemeral_note">تغادر الفريق عندما تصبح غير متصلة.</string>
     <string name="team_key_still_waits">يظل الجهاز المضاف بهذا المفتاح في انتظار الموافقة.</string>
@@ -4028,6 +4037,7 @@
     <string name="team_seats_used">%1$d من %2$d مقاعد مستخدمة</string>
     <string name="team_secret_once">انسخه الآن. يظهر مرة واحدة فقط.</string>
     <string name="team_standing">أصبحت هذه الشبكة فريقًا. سجّل الدخول مجددًا لرؤية أعضائها وإعداداتها.</string>
+    <string name="team_switch_effect">سيؤدي هذا إلى تسجيل خروجك من %1$s على هذا الجهاز. يمكنك العودة لاحقًا.</string>
     <string name="team_sync">مزامنة الدليل</string>
     <string name="team_sync_new_token">إنشاء رمز جديد</string>
     <string name="team_sync_new_token_effect">يتوقف الرمز الحالي عن العمل. سترى الرمز الجديد مرة واحدة.</string>

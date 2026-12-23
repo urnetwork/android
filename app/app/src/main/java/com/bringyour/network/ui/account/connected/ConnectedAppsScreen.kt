@@ -24,10 +24,13 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitScreen
@@ -61,6 +64,9 @@ internal data class ConnectedAppsUi(
     val sites: KitWindow<ConnectedSiteUi>,
     val showSearch: Boolean,
     val query: String,
+    // the site whose page is open, "" for none, and the site as it is now: null once it isn't listed any more
+    val siteKey: String,
+    val site: ConnectedSiteUi?,
     val change: ConnectedAppsChangeUi?,
 )
 
@@ -68,8 +74,6 @@ internal data class ConnectedAppsUi(
 internal data class ConnectedSiteUi(
     // the site's origin
     override val key: String,
-    // what a change names, so it is made to the site as it was shown
-    val version: Long,
     override val group: String,
     val address: String,
     val signedInMillis: Long,
@@ -101,6 +105,8 @@ internal fun connectedAppsController(controller: SidecarConnectedAppsViewControl
                 sites = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
                 showSearch = snapshot.sizeId != Sdk.SidecarSizeSmall,
                 query = snapshot.query,
+                siteKey = snapshot.siteKey,
+                site = snapshot.site?.let(::connectedSite),
                 change = snapshot.change?.let { ConnectedAppsChangeUi(it.id, it.address, it.actId, it.stateId) },
             )
         }
@@ -108,7 +114,6 @@ internal fun connectedAppsController(controller: SidecarConnectedAppsViewControl
 
 private fun connectedSite(row: SidecarConnectedAppRow) = ConnectedSiteUi(
     key = row.key,
-    version = row.version,
     group = row.sectionId,
     address = row.address,
     signedInMillis = row.signedInMillis,
@@ -140,7 +145,9 @@ internal interface ConnectedAppsActions {
     fun earlier() = Unit
     fun atStart(atStart: Boolean) = Unit
     fun search(query: String) = Unit
-    fun open(site: ConnectedSiteUi, actId: String) = Unit
+    fun open(site: ConnectedSiteUi) = Unit
+    fun closeSite() = Unit
+    fun change(actId: String) = Unit
     fun confirm(id: Long) = Unit
     fun close(id: Long) = Unit
 }
@@ -171,8 +178,16 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
                 page.controller?.setQuery(query)
             }
 
-            override fun open(site: ConnectedSiteUi, actId: String) {
-                page.controller?.openChange(site.key, site.version, actId)
+            override fun open(site: ConnectedSiteUi) {
+                page.controller?.openSite(site.key)
+            }
+
+            override fun closeSite() {
+                page.controller?.closeSite()
+            }
+
+            override fun change(actId: String) {
+                page.controller?.openChange(actId)
             }
 
             override fun confirm(id: Long) {
@@ -184,7 +199,15 @@ internal fun ConnectedAppsScreen(viewModel: ConnectedAppsViewModel, onBack: () -
             }
         }
     }
-    ConnectedAppsFrame(ui, viewModel.hostState.now(), actions, onBack)
+    val site = ui?.site
+    // a site that was forgotten, here or on another device, takes its page with it
+    val gone = ui != null && ui.siteKey.isNotEmpty() && site == null && ui.read.shown.body != KitBody.Skeleton
+    LaunchedEffect(gone) { if (gone) actions.closeSite() }
+    KitPanes(
+        detail = if (site == null) null else ({ ConnectedSiteFrame(site, busy = ui.change != null, actions) }),
+        onCloseDetail = actions::closeSite,
+        list = { ConnectedAppsFrame(ui, viewModel.hostState.now(), actions, onBack) },
+    )
     ui?.change?.let { ConnectedAppsConfirm(it, actions) }
 }
 
@@ -232,31 +255,64 @@ internal fun ConnectedAppsFrame(ui: ConnectedAppsUi?, host: SidecarHostState, ac
                 }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {}
             },
-        ) { site -> ConnectedSite(site, busy = ui?.change != null, actions) }
+        ) { site -> ConnectedSite(site, selected = site.key == ui?.siteKey, onOpen = { actions.open(site) }) }
     }
 }
 
 private val noSites = KitWindow<ConnectedSiteUi>(emptyList(), KitNewest.First)
 
 @Composable
-private fun ConnectedSite(site: ConnectedSiteUi, busy: Boolean, actions: ConnectedAppsActions) {
-    val address = pageAddress(site.address)
-    val menu = listOfNotNull(
-        if (!site.canRevoke) null else {
-            KitAction(stringResource(R.string.connected_apps_revoke), danger = true, enabled = !busy, onClick = { actions.open(site, Sdk.SidecarConnectedAppsRevoke) })
-        },
-        if (!site.canForget) null else {
-            KitAction(stringResource(R.string.connected_apps_forget), danger = true, enabled = !busy, onClick = { actions.open(site, Sdk.SidecarConnectedAppsForget) })
-        },
-    )
-    val signedIn = if (site.signedInMillis == 0L) null else stringResource(R.string.sessions_signed_in, pageTime(site.signedInMillis))
+private fun ConnectedSite(site: ConnectedSiteUi, selected: Boolean, onOpen: () -> Unit) {
     KitRow(
-        title = address,
+        title = pageAddress(site.address),
         modifier = Modifier.semantics { isSensitiveData = true },
-        supporting = listOfNotNull(kitFacts(signedIn, site.deviceName), site.payment()).joinToString("\n").ifEmpty { null },
-        supportingLines = Int.MAX_VALUE,
-        end = if (menu.isEmpty()) KitEnd.None else KitEnd.Menu(menu, label = address),
+        supporting = kitFacts(site.signedIn(), site.deviceName),
+        end = KitEnd.Go(),
+        selected = selected,
+        onClick = onOpen,
     )
+}
+
+@Composable
+private fun ConnectedSiteUi.signedIn(): String? =
+    if (signedInMillis == 0L) null else stringResource(R.string.sessions_signed_in, pageTime(signedInMillis))
+
+/** One site: what it may charge and what it used, and taking back either its payment or its sign-in. */
+@Composable
+internal fun ConnectedSiteFrame(site: ConnectedSiteUi, busy: Boolean, actions: ConnectedAppsActions) {
+    val payment = site.payment()
+    KitScreen(title = pageAddress(site.address), onBack = actions::closeSite) {
+        KitColumn {
+            group("site") {
+                KitRow(
+                    title = site.signedIn() ?: stringResource(R.string.connected_apps_sign_in_only),
+                    modifier = Modifier.semantics { isSensitiveData = true },
+                    supporting = site.deviceName.ifEmpty { null },
+                )
+                if (payment != null) KitRow(title = stringResource(R.string.connected_apps_paying), supporting = payment)
+            }
+            if (site.canRevoke || site.canForget) {
+                group("change") {
+                    if (site.canRevoke) {
+                        KitRow(
+                            title = stringResource(R.string.connected_apps_revoke),
+                            supporting = stringResource(R.string.connected_apps_revoke_effect),
+                            enabled = !busy,
+                            onClick = { actions.change(Sdk.SidecarConnectedAppsRevoke) },
+                        )
+                    }
+                    if (site.canForget) {
+                        KitRow(
+                            title = stringResource(R.string.connected_apps_forget),
+                            supporting = stringResource(R.string.connected_apps_forget_effect),
+                            enabled = !busy,
+                            onClick = { actions.change(Sdk.SidecarConnectedAppsForget) },
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 // what it may charge and what it used, which a person decides on
