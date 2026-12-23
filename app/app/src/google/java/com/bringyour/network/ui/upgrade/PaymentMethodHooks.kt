@@ -28,6 +28,13 @@ internal const val CRYPTO_PAY_SUPPORTED = false
  */
 internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? = null
 
+/**
+ * The event product of a Solana Pay year the balance poll sees completed
+ * (SubscriptionBalanceViewModel): none, since this build records no Solana
+ * purchase, so the view model sends no event.
+ */
+internal fun solanaPurchaseEventProduct(): String? = null
+
 /** No crypto invoice to provide: the content as it is. */
 @Composable
 fun PaymentMethodsScope(content: @Composable () -> Unit) {

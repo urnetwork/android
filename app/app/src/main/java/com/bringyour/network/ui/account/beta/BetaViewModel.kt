@@ -22,11 +22,11 @@ class BetaViewModel @Inject constructor(
 ) : ViewModel() {
 
     val card: StateFlow<BetaCardUi> = access.status
-        .map { betaCard(access.testChannel, it.state) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, betaCard(access.testChannel, access.status.value.state))
+        .map { betaCard(access.testChannel, it) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, betaCard(access.testChannel, access.status.value))
 
     val explainer: StateFlow<BetaExplainerUi?> = access.status
-        .map { if (it.preview) betaExplainer(it.state) else null }
+        .map { if (it.view == EarlyAccessView.HIDDEN) null else betaExplainer(it) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val action: StateFlow<BetaAction> = access.action

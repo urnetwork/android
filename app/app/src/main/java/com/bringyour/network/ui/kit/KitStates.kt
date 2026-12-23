@@ -51,6 +51,8 @@ internal data class KitReadWords(
     // the one thing to do about an empty list, where the page has no button for it
     val emptyAction: KitAction? = null,
     val unlock: KitAction? = null,
+    // tries again, where that can help: a host that was refused. Null where this build or network has none
+    val unavailableAction: KitAction? = null,
 )
 
 /** The words a body without content shows; null while it loads or has content. */
@@ -148,7 +150,9 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
  * Something waits on the person: the only outlined surface, at the top of
  * its page or where the wait is. [command] is shown exactly and whole, in
  * the code face, and never cut. The first of [actions] is its button; no
- * more than two show. A thing that only went wrong is a [KitMessage].
+ * more than two show. With a [refuse] it is a question, whose yes is the
+ * one of [actions] (KitDecision). A thing that only went
+ * wrong is a [KitMessage].
  */
 @Composable
 internal fun KitAttention(
@@ -158,6 +162,7 @@ internal fun KitAttention(
     body: String? = null,
     command: String? = null,
     menuLabel: String = title,
+    refuse: KitAction? = null,
 ) {
     Column(
         modifier
@@ -171,13 +176,19 @@ internal fun KitAttention(
         Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
         if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
         if (command != null) KitCode(command)
-        if (actions.isNotEmpty()) KitActions(actions, menuLabel)
+        val accept = actions.singleOrNull()
+        val offered = listOfNotNull(refuse) + actions
+        if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)
     }
 }
 
-/** A command, a path or a key, exactly: selectable, wrapped and never cut (mmm/DESIGNSTYLE.md "Code"). */
+/**
+ * A command, a path or a key, exactly: selectable, wrapped, never cut and left
+ * to right in every language (mmm/DESIGNSTYLE.md "Code"). [words] is for a
+ * text that someone wrote, such as a mail, which keeps its own direction.
+ */
 @Composable
-internal fun KitCode(text: String, modifier: Modifier = Modifier) {
+internal fun KitCode(text: String, modifier: Modifier = Modifier, words: Boolean = false) {
     SelectionContainer(
         modifier
             .fillMaxWidth()
@@ -185,6 +196,6 @@ internal fun KitCode(text: String, modifier: Modifier = Modifier) {
             .background(MediumOverlay)
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
-        Text(text, style = KitType.code, color = TextPrimary)
+        Text(text, style = if (words) KitType.code else KitType.command, color = TextPrimary)
     }
 }

@@ -461,7 +461,7 @@ class SidecarSearchHostTest {
         assertTrue(window.contains("if (!gate.open.value) {\n            SidecarSearchWorker.cancel(context)\n            return\n        }"))
         assertTrue(window.contains("continuation.invokeOnCancellation { mainHandler.post { run.cancel() } }"))
         // the host opens a window's Sidecar only on its word
-        assertTrue(host.contains("setWindow = { open -> host.setSearchWindow(open) },"))
+        assertTrue(host.contains("host.setSearchWindow(if (open) settings.windowOpenTimeoutMillis"))
     }
 
     @Test
@@ -471,7 +471,7 @@ class SidecarSearchHostTest {
         assertTrue(start.contains("ProcessLifecycleOwner.get().lifecycle.addObserver("))
         assertTrue(start.contains("reports.setForeground(true)"))
         assertTrue(start.contains("reports.setForeground(false)"))
-        assertTrue(start.contains("combine(host.sidecar, host.windowSidecar) { app, window -> app ?: window }"))
+        assertTrue(start.contains("combine(host.frontSidecar, host.searchSidecar) { app, window -> app ?: window }"))
         assertTrue(start.contains("scope.launch { host.state.collect { reports.lookAgain() } }"))
         assertTrue(host.contains("surfaceOf = { sidecar -> runCatching { sidecar.search }.getOrNull()?.let { SdkSidecarSearchSurface(it) } },"))
         // the application starts it after the sidecar host, so it hears a
@@ -481,8 +481,8 @@ class SidecarSearchHostTest {
         assertTrue(initialize.indexOf("sidecarHost.start()") < initialize.indexOf("sidecarSearchHost.start()"))
         // a screen never sees the window's Sidecar
         val sdkHost = source("sidecar/SdkSidecarHost.kt")
-        assertTrue(sdkHost.contains("onWindowSessionChanged = { session -> windowSession.value = session as? SdkSidecarSession },"))
-        assertTrue(sdkHost.contains("internal val windowSidecar = windowSession.sessionHandles { it.sidecar }"))
+        assertTrue(sdkHost.contains("searchSession.value = session(snapshot.searchSessionId)"))
+        assertTrue(sdkHost.contains("internal val searchSidecar = searchSession.sessionHandles { it.sidecar }"))
     }
 
     @Test

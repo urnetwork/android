@@ -1,59 +1,50 @@
 package com.bringyour.network.ui.account.storage
 
+import android.content.ContentResolver
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
-import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.kit.sidecarPage
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.concurrent.Executors
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.launch
 
-/**
- * Account › Storage (ST3, ST4) over the sdk's Storage(): while the host's
- * Sidecar runs, a [SdkStorageController] over it is the screen's target, and
- * each open and close of the Sidecar (a background, a sign-out, another
- * network, the gate) takes a fresh one, so no answer outlives the Sidecar it
- * came from. With none, the screen shows the host's own words.
- */
 @HiltViewModel
-class StorageViewModel @Inject constructor(
+internal class StorageViewModel @Inject constructor(
     host: SidecarHost,
-    access: SidecarSdkAccess,
+    private val access: SidecarSdkAccess,
+    @ApplicationContext context: Context,
 ) : ViewModel() {
-    internal val model = StorageScreenModel(post = { block -> viewModelScope.launch { block() } })
+    val hostState = host.state
+    val storage = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
+    )
+    private val resolver: ContentResolver = context.contentResolver
 
-    // drawn in place of the storage while the sidecar's calls cannot run
-    val hostState: StateFlow<SidecarHostState> = host.state
-
-    private val worker = Executors.newSingleThreadExecutor()
-    private var controller: SdkStorageController? = null
-
-    init {
-        viewModelScope.launch {
-            combine(host.state, access.sidecar) { state, sidecar -> sidecar.takeIf { sidecarSurfaceRuns(state) } }
-                .distinctUntilChanged { old, new -> old === new }
-                .collect { sidecar ->
-                    val previous = controller
-                    val next = sidecar?.let { SdkStorageController(it, worker) }
-                    controller = next
-                    model.setTarget(next)
-                    previous?.close()
-                }
-        }
+    /** Exports into the folder the person picked, which the app may write until they take it back. */
+    fun export(folder: Uri) {
+        val grant = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        runCatching { resolver.takePersistableUriPermission(folder, grant) }
+        access.sidecar.value?.storage()?.setFolders(DocumentFolders(resolver))
+        storage.controller?.startExport(folder.toString())
     }
+}
 
-    internal fun setVisible(visible: Boolean) = model.setVisible(visible)
+@HiltViewModel
+internal class StoragePairViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val pairings = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStoragePairingViewController(api) }, ::storagePairController,
+    )
+}
 
-    override fun onCleared() {
-        model.close()
-        controller?.close()
-        controller = null
-        worker.shutdown()
-    }
+@HiltViewModel
+internal class StorageMoveViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val moves = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openStorageMoveViewController(api) }, ::storageMoveController, isLoading = { it.read.isLoading },
+    )
 }

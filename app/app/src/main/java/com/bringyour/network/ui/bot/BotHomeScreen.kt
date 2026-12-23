@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -29,47 +31,15 @@ import com.bringyour.network.ui.components.sidePaneWidth
 import com.bringyour.network.ui.theme.MainBorderBase
 
 /**
- * The Bot tab's first screen, T1 (DESIGN-UI.md Bot): this device's Harness,
- * its run as a terminal and the composer (BotRunScreen), whose model pill
- * opens Models (T4), agent pill the agents (T5), balance pill the compute
- * balance (T7), harness pill the harnesses (T2), session pill the sessions
- * (T9) and programs pill the programs (T13). On a wide window the agents'
- * feed (T5, [agentsPane]) shows beside the run.
+ * The Bot tab's first screen, T1 (DESIGN-UI.md Bot): the run of this device's
+ * harness, and on a wide window the agents' feed (T5, [agentsPane]) beside it.
  */
 @Composable
-fun BotHomeScreen(
-    openModels: (() -> Unit)? = null,
-    openBalance: (() -> Unit)? = null,
-    openAgents: (() -> Unit)? = null,
-    agentsPane: (@Composable (Modifier) -> Unit)? = null,
-    openSessions: (() -> Unit)? = null,
-    openHarnesses: (() -> Unit)? = null,
-    openPrograms: (() -> Unit)? = null,
-    openThreadPrivacy: (() -> Unit)? = null,
-    openThreadDraft: ((String) -> Unit)? = null,
-    pickerTask: String = "chat",
-    onPickerTask: (String) -> Unit = {},
-) {
-    val window = LocalWindowLayout.current
-    val run = @Composable {
-        BotRunScreen(
-            pickerTask = pickerTask,
-            onPickerTask = onPickerTask,
-            openModels = openModels,
-            openBalance = openBalance,
-            openAgents = openAgents,
-            openSessions = openSessions,
-            openHarnesses = openHarnesses,
-            openPrograms = openPrograms,
-            openThreadPrivacy = openThreadPrivacy,
-            openThreadDraft = openThreadDraft,
-        )
-    }
-    if (agentsPane == null || window.widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {
-        run()
-        return
-    }
-    BotHomeSideBySide(agentsPane) { run() }
+internal fun BotHomeScreen(destinations: BotRunDestinations, agentsPane: @Composable (Modifier) -> Unit) {
+    val at by rememberUpdatedState(destinations)
+    // the run keeps its place and what was typed when the window grows or folds
+    val run = remember { movableContentOf { BotRunScreen(at) } }
+    if (LocalWindowLayout.current.widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) run() else BotHomeSideBySide(agentsPane) { run() }
 }
 
 /**

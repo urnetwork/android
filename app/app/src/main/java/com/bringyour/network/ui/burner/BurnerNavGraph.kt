@@ -13,8 +13,7 @@ import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.account.cloud.CloudEntry
-import com.bringyour.network.ui.kit.shown
-import com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer
+import com.bringyour.network.ui.bot.balance.EnclaveOffer
 import com.bringyour.network.ui.burner.category.CategoryScreen
 import com.bringyour.network.ui.burner.category.NewCategoryScreen
 import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
@@ -35,6 +34,7 @@ import com.bringyour.network.ui.burner.senders.BlockedScreen
 import com.bringyour.network.ui.burner.senders.CleanupPlace
 import com.bringyour.network.ui.burner.senders.CleanupScreen
 import com.bringyour.network.ui.burner.tools.BurnerSetupActivity
+import com.bringyour.network.ui.kit.shown
 
 /**
  * Burner's screens, inside the Burner tab's graph (Route.BurnerContainer):
@@ -126,7 +126,7 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
                 onPair = onPair,
                 onMove = { navController.navigate(Route.Storage) },
                 onCredits = { navController.navigate(Route.ComputeBalance) },
-                sellers = { ComputeEnclaveOffer(indexer = true) },
+                sellers = { EnclaveOffer(indexer = true) },
             )
         }
         IndexerScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Indexer>(), places)

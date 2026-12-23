@@ -353,7 +353,9 @@ class SidecarSearchHost @Inject constructor(
     }
 
     private val windows = SidecarSearchWindows(
-        setWindow = { open -> host.setSearchWindow(open) },
+        setWindow = { open ->
+            host.setSearchWindow(if (open) settings.windowOpenTimeoutMillis + settings.windowBudgetMillis + settings.windowGraceMillis else 0)
+        },
         schedule = schedule,
         post = { block -> mainHandler.post(block) },
         settings = settings,
@@ -400,9 +402,9 @@ class SidecarSearchHost @Inject constructor(
                 reports.setForeground(false)
             }
         })
-        // at most one is open: the app's in the foreground, a window's in the background
+        // at most one runs: the app's in the foreground, a window's in the background
         scope.launch {
-            combine(host.sidecar, host.windowSidecar) { app, window -> app ?: window }
+            combine(host.frontSidecar, host.searchSidecar) { app, window -> app ?: window }
                 .collect { sidecar -> reports.setSidecar(sidecar) }
         }
         scope.launch { host.state.collect { reports.lookAgain() } }

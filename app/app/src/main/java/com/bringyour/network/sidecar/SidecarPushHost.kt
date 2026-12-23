@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.bringyour.network.ui.bot.programs.ProgramNotifications
 import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SdkSupportWakeSurface
 import com.bringyour.network.ui.support.SupportReplyNotification
@@ -13,7 +14,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -74,7 +74,7 @@ class SidecarPushHost @Inject constructor(
                 settings = settings,
             ),
         ),
-        setWindow = { open -> host.setWakeWindow(open) },
+        setWindow = { open -> host.setWakeWindow(if (open) settings.wakeBudgetMillis else 0) },
         schedule = schedule,
         post = post,
         settings = settings,
@@ -89,9 +89,10 @@ class SidecarPushHost @Inject constructor(
             return
         }
         started = true
-        // A pending approval read must never occupy the timed vendor wake worker.
-        val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-delivery") }
+        // A read of what waits for the member must never occupy the timed vendor wake worker.
+        val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-notices") }
         DeliveryNotifications(context, host, deliveryWorker, post).start(scope)
+        ProgramNotifications(context, host, deliveryWorker).start(scope)
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {
             host.state.collect { state ->
@@ -99,12 +100,9 @@ class SidecarPushHost @Inject constructor(
                 wakes.setHostRuns(sidecarWakeMayRun(state))
             }
         }
-        scope.launch { host.sidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
-        // a search window's Sidecar runs the core too, so a wake uses it where one is open
-        scope.launch {
-            combine(host.windowSidecar, host.wakeWindowSidecar) { search, wake -> search ?: wake }
-                .collect { sidecar -> wakes.setWindowSidecar(sidecar) }
-        }
+        // a paused one runs a wake under the window's own grant alone
+        scope.launch { host.frontSidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
+        scope.launch { host.wakeSidecar.collect { sidecar -> wakes.setWindowSidecar(sidecar) } }
     }
 
     /**

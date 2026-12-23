@@ -124,7 +124,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
     /** Anything else: a search field, a choice, an attention card, a chart. */
     fun block(key: Any, content: @Composable () -> Unit) {
         val gap = gapBefore(KitBlock.Other)
-        list.item(key) { Box(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
+        list.item(key) { Column(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
     }
 
     /**
@@ -162,6 +162,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
                             shown.retry -> KitAction(stringResource(R.string.retry), onClick = onRetry)
                             shown.body == KitBody.Empty -> words.emptyAction
                             shown.body == KitBody.Locked -> words.unlock
+                            shown.body == KitBody.Unavailable -> words.unavailableAction
                             else -> null
                         },
                         inCard = inCard,

@@ -1,0 +1,101 @@
+package com.bringyour.network.ui.account.team
+
+import android.content.Context
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.ViewModel
+import com.bringyour.network.DeviceManager
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.apiPage
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamJoinSnapshot
+import com.bringyour.sdk.SidecarTeamJoinViewController
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+
+/** Joining a Team with an invitation (TM2, sidecar_team_join_view_controller.go). */
+@Immutable
+internal data class TeamJoinUi(
+    // of the sign-in that would join
+    val read: PageRead,
+    val addresses: List<String>,
+    val networkName: String,
+    // Sdk.SidecarTeamJoinNoAddress, or "" for a sign-in that can join
+    val signInReasonId: String,
+    val inviteErrorId: String,
+    val canJoin: Boolean,
+    // Sdk.SidecarTeamStep*
+    val stateId: String,
+    val error: TeamRefusal?,
+    val roleId: String,
+    // going to the Team, null until it is asked for
+    val opening: TeamSwitchUi?,
+) {
+    val joined: Boolean get() = stateId == Sdk.SidecarTeamStepDone
+}
+
+internal fun teamJoinController(controller: SidecarTeamJoinViewController) = object : KitController<SidecarTeamJoinSnapshot, TeamJoinUi> {
+    override val viewController = controller
+    override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+    override fun snapshotSince(version: Long): SidecarTeamJoinSnapshot? = controller.snapshot
+    override fun version(snapshot: SidecarTeamJoinSnapshot) = snapshot.version
+    override fun close() = controller.close()
+
+    override fun read(snapshot: SidecarTeamJoinSnapshot, previous: TeamJoinUi?) = TeamJoinUi(
+        read = snapshot.read.toPage(),
+        addresses = sdkValues(snapshot.addresses.len(), snapshot.addresses::get) { it },
+        networkName = snapshot.networkName,
+        signInReasonId = snapshot.signInReasonId,
+        inviteErrorId = snapshot.inviteErrorId,
+        canJoin = snapshot.canJoin,
+        stateId = snapshot.stateId,
+        error = teamRefusal(snapshot.errorId, snapshot.errorMessage),
+        roleId = snapshot.roleId,
+        opening = snapshot.opening?.let { TeamSwitchUi("", it.stateId, it.byJwt, teamRefusal(it.errorId, it.errorMessage)) },
+    )
+}
+
+@HiltViewModel
+internal class TeamJoinViewModel @Inject constructor(
+    private val deviceManager: DeviceManager,
+    @ApplicationContext private val context: Context,
+) : ViewModel() {
+    val page = apiPage(deviceManager, { api -> api.openSidecarTeamJoinViewController() }, ::teamJoinController)
+
+    /** What the person typed, pasted or opened. A secret: this page's memory has it, and no saved state. */
+    var invite by mutableStateOf(TextFieldValue())
+        private set
+
+    fun type(text: TextFieldValue) {
+        invite = text
+        page.controller?.setInvite(text.text)
+    }
+
+    /** Tells a controller that just opened what stands in the field. */
+    fun tell() {
+        if (invite.text.isNotEmpty()) page.controller?.setInvite(invite.text)
+    }
+
+    /** Fills the field with the invitation a link brought. */
+    fun takeLink() {
+        TeamInviteLinks.take()?.let { type(TextFieldValue(it)) }
+    }
+
+    fun join() {
+        page.controller?.join(invite.text)
+    }
+
+    /** Lets go of an invitation that was used. */
+    fun forget() {
+        invite = TextFieldValue()
+    }
+
+    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt)
+}

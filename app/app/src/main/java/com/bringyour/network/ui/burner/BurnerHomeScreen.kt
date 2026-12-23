@@ -29,7 +29,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.bot.balance.ComputeFirstSuggestion
+import com.bringyour.network.ui.bot.balance.FirstSuggestion
 import com.bringyour.network.ui.burner.compose.OutboxUi
 import com.bringyour.network.ui.burner.compose.outboxState
 import com.bringyour.network.ui.burner.records.RecordsNeed
@@ -312,7 +312,7 @@ private fun KitColumnScope.mail(
                 }
                 IndexerRow(ui, open)
             }
-            ComputeFirstSuggestion(burner = true, used = ui.create == null, toCreate)
+            FirstSuggestion(burner = true, used = ui.create == null, toCreate)
         }
     }
     if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount) == KitTier.Large) {

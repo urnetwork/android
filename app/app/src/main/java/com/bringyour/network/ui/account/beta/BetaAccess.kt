@@ -55,9 +55,6 @@ interface BetaSdk {
      */
     fun followNetwork(onChange: (String?, () -> Boolean) -> Unit)
 
-    /** GET /sidecar/availability for the signed-in network: available or not, null when the read failed. */
-    fun readAvailability(answer: (Boolean?) -> Unit)
-
     /** POST /early-access/request {program: sidecar}. */
     fun request(answer: (BetaCallResult) -> Unit)
 
@@ -80,12 +77,13 @@ object BetaChannel {
 }
 
 /**
- * The beta for this process: [BetaMembership]'s decision over the sdk, and
- * the sidecar gate it opens. Burner and Bot turn on only while the build has
- * the switch and the signed-in account is admitted with the server's sidecar
- * availability open for it (Q1); leaving turns them off by closing the gate,
- * which closes the Sidecar and keeps every file on the device (Q19: the host
- * deletes nothing at a close, SidecarLifecycle).
+ * The beta for this process: where the signed-in account stands by its last
+ * plan read, which the sidecar gate is told. The gate turns Burner and Bot on
+ * only for an admitted account whose network the server has the sidecar open
+ * for (Q1); leaving turns them off by closing it, which closes the Sidecar and
+ * keeps every file on the device (Q19: the host deletes nothing at a close,
+ * the sdk's SidecarAppHost). A read for the sign-in before is dropped, so one
+ * account's admission never opens another's.
  *
  * Main-thread confined; the sdk's answers come back through [post].
  */
@@ -108,17 +106,21 @@ class BetaAccess(
         post = mainPoster(),
     )
 
-    private val membership = BetaMembership(testChannel)
+    private val statusFlow = MutableStateFlow(EarlyAccessState.HIDDEN)
 
-    /** The account's beta, as the card, the tabs and the gate read it. */
-    val status: StateFlow<BetaStatus> = membership.status
+    /**
+     * The last plan read for the signed-in account. HIDDEN in a build without
+     * the switch, before the first read, and for another account's read.
+     */
+    val status: StateFlow<EarlyAccessState> = statusFlow.asStateFlow()
 
     // A dialog and any pending call belong to the sign-in that started it.
     private val actionState = MutableStateFlow(BetaAction.IDLE)
     val action: StateFlow<BetaAction> = actionState.asStateFlow()
 
-    // the signed-in network as last followed
+    // the signed-in network as last followed, and the gate's id of its sign-in
     private var networkId: String? = null
+    private var signInId = 0L
 
     // Each sign-in and successful action starts a new set of reads. Replies
     // from the previous set cannot expose links or reopen the gate.
@@ -129,7 +131,6 @@ class BetaAccess(
     private var pendingCall: Any? = null
     private var isCurrent: () -> Boolean = { false }
     private var planEpoch = Any()
-    private var availabilityEpoch = Any()
 
     init {
         // a production build follows nothing and asks nothing
@@ -142,29 +143,25 @@ class BetaAccess(
         isCurrent = current
         pendingCall = null
         planEpoch = Any()
-        availabilityEpoch = Any()
         networkId = id
+        signInId = gate.signInId
         actionState.value = BetaAction.IDLE
-        membership.accountChanged(id)
         signIn.value = Any()
-        settle()
+        // not told to the gate, which goes by its last answer for the account until the plan is read
+        statusFlow.value = EarlyAccessState.HIDDEN
     }
 
     /** Capture the owner before a balance read. Production follows no plan. */
     fun beginPlanRead(): ((EarlyAccessState) -> Unit)? {
         if (!testChannel || !isCurrent()) return null
-        val id = networkId ?: return null
+        networkId ?: return null
         val epoch = planEpoch
         return { state ->
             if (planEpoch === epoch && isCurrent()) {
-                if (!state.isAdmitted) availabilityEpoch = Any()
-                if (state.isAdmitted != status.value.state.isAdmitted || state.isWaitlisted != status.value.state.isWaitlisted) {
+                if (state.isAdmitted != status.value.isAdmitted || state.isWaitlisted != status.value.isWaitlisted) {
                     cancelLeave()
                 }
-                if (membership.planRead(id, state)) {
-                    readAvailability(id)
-                }
-                settle()
+                settle(state)
             }
         }
     }
@@ -175,7 +172,7 @@ class BetaAccess(
      * nothing, when the account cannot ask now. Main thread.
      */
     fun request(onAnswer: (BetaCallResult) -> Unit): Boolean {
-        if (!isCurrent() || actionState.value == BetaAction.SENDING || status.value.state.view != EarlyAccessView.REQUEST) {
+        if (!isCurrent() || actionState.value == BetaAction.SENDING || status.value.view != EarlyAccessView.REQUEST) {
             return false
         }
         actionState.value = BetaAction.SENDING
@@ -194,7 +191,7 @@ class BetaAccess(
 
     /** Confirmation belongs only to the current account's waitlist or membership. */
     fun askLeave() {
-        val state = status.value.state
+        val state = status.value
         if (isCurrent() && actionState.value != BetaAction.SENDING && (state.isAdmitted || state.isWaitlisted)) {
             actionState.value = BetaAction.CONFIRMING_LEAVE
         }
@@ -213,7 +210,7 @@ class BetaAccess(
      * nothing to leave. Main thread.
      */
     fun leave(onAnswer: (BetaCallResult) -> Unit): Boolean {
-        val state = status.value.state
+        val state = status.value
         if (!isCurrent() || actionState.value == BetaAction.SENDING || (!state.isAdmitted && !state.isWaitlisted)) {
             return false
         }
@@ -236,14 +233,14 @@ class BetaAccess(
 
     /** A presentation posted before a plan or account change can arrive late. */
     fun cardShown(owner: Any) {
-        if (owner === signIn.value && isCurrent() && status.value.state.view != EarlyAccessView.HIDDEN) {
+        if (owner === signIn.value && isCurrent() && status.value.view != EarlyAccessView.HIDDEN) {
             sdk.send(BetaEvent.CardShown)
         }
     }
 
     /** A member opened a beta link. */
     fun linkTapped(link: BetaLink): Boolean {
-        val state = status.value.state
+        val state = status.value
         if (!isCurrent() || !state.isAdmitted || link !in memberLinks(state)) return false
         link.platform.eventPlatform?.let { sdk.send(BetaEvent.LinkTapped(it)) }
         return true
@@ -256,38 +253,24 @@ class BetaAccess(
         }
         if (result == BetaCallResult.TAKEN || result == BetaCallResult.GUEST) {
             planEpoch = Any()
-            availabilityEpoch = Any()
-            if (result == BetaCallResult.GUEST) {
-                networkId?.let { membership.planRead(it, EarlyAccessState(EarlyAccessView.GUEST)) }
-            } else {
-                membership.membershipChanged()
-            }
-            settle()
+            // Stay on Account › Beta for the confirming plan read. Nothing of
+            // the old admission (especially its links) can remain on the card.
+            settle(EarlyAccessState(if (result == BetaCallResult.GUEST) EarlyAccessView.GUEST else EarlyAccessView.REQUEST))
         }
         onAnswer(result)
     }
 
-    private fun readAvailability(id: String) {
-        if (!isCurrent() || !membership.startAvailabilityRead()) {
-            return
-        }
-        val epoch = availabilityEpoch
-        sdk.readAvailability { available ->
-            post {
-                if (availabilityEpoch !== epoch || !isCurrent()) return@post
-                if (available == null) {
-                    membership.availabilityFailed(id)
-                } else {
-                    membership.availabilityRead(id, available)
-                }
-                settle()
-            }
-        }
-    }
-
-    // the gate follows the decision: open while a member, closed otherwise
-    private fun settle() {
-        gate.setBetaMember(status.value.member, isCurrent)
+    // the gate reads the server again at each admitted plan read
+    private fun settle(state: EarlyAccessState) {
+        statusFlow.value = state
+        gate.setBeta(
+            when {
+                state.isAdmitted -> "member"
+                state.view == EarlyAccessView.HIDDEN -> "none"
+                else -> "offered"
+            },
+            signInId,
+        )
     }
 
     private companion object {

@@ -3339,6 +3339,28 @@ class MainApplication : Application(), Configuration.Provider {
         if (logout(signedOutDevice)) openSignInScreen()
     }
 
+    /** The switch to another of the person's networks that is on its way or failed, for the sign-in screen (NetworkSwitchStep). */
+    internal val networkSwitch = kotlinx.coroutines.flow.MutableStateFlow<NetworkSwitch?>(null)
+
+    /**
+     * Signs [signedOutDevice]'s network out and the person's other one of
+     * [byJwt] in (Team, DESIGN-UI.md A3 and TM2), as a switch of accounts
+     * does. The sign-in screen shows meanwhile. Main thread.
+     */
+    internal fun switchNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, byJwt: String) {
+        if (byJwt.isEmpty() || !logout(signedOutDevice)) return
+        beginLoginRequest()?.let { request ->
+            val switch = NetworkSwitch(byJwt, request)
+            networkSwitch.value = switch
+            authenticateNetworkSession(request, byJwt, newNetwork = false) { completion ->
+                // one that is done is over for a sign-in screen that opens later
+                if (completion is LoginClientCompletion.Ready) networkSwitch.compareAndSet(switch, null)
+                switch.completion.value = completion
+            }
+        }
+        openSignInScreen()
+    }
+
     fun logout() {
         // the sign-out acts on the restored session: in a process just
         // started, it runs once the startup has restored it
@@ -3357,6 +3379,7 @@ class MainApplication : Application(), Configuration.Provider {
         emailChangeFlows.reset()
         loginStartupTracker.loggedOut()
         activeLoginRequest = null
+        networkSwitch.value = null
         logoutInternal()
     }
 

@@ -8,6 +8,9 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.R
 
+// its own, so that a delivery's notice doesn't replace it
+private const val ID = 7_504
+
 /** A notification contains only words from this device's catalog. Opening
  * the app carries no run identifier, private text, or action to approve. */
 @SuppressLint("MissingPermission")
@@ -27,14 +30,13 @@ internal fun showBotFirstPass(context: Context) {
             .setContentTitle(label)
             .setAutoCancel(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-        val noticeId = 7_502
         context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { launch ->
             builder.setContentIntent(
                 PendingIntent.getActivity(
-                    context, noticeId, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    context, ID, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 ),
             )
         }
-        manager.notify(noticeId, builder.build())
+        manager.notify(ID, builder.build())
     }
 }

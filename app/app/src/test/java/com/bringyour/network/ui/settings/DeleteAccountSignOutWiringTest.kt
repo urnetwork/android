@@ -59,16 +59,20 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(screen.contains("R.string.delete_account_last_owner, it.networkName, it.networkId"))
     }
 
+    // the role, the exact name and the one send are the sdk's (sidecar_team_view_controller_test.go)
     @Test
-    fun teamDeletionHasItsOwnSignedRoleAndExactTuple() {
-        val screen = source("ui/account/team/TeamPeopleScreen.kt")
-        val controller = source("ui/account/team/TeamPeopleViewModel.kt")
-        assertTrue(screen.contains("TeamDeletionDialog(deletion)"))
-        assertTrue(controller.contains("sidecar.team().isOwnerForMemberWithApi(api, networkId, member)"))
-        assertTrue(controller.contains("api.teamDelete(target.networkId, target.networkName, target.memberId)"))
-        assertTrue(controller.contains("application.deletedTeam(device, target.networkId, keyReview)"))
+    fun teamDeletionEndsOnlyTheSignInItWasConfirmedIn() {
+        val screen = source("ui/account/team/TeamScreen.kt")
+        val controller = source("ui/account/team/TeamViewModel.kt")
+        assertTrue(screen.contains("onConfirm = { viewModel.confirmDeletion(deletion, it) }"))
+        val confirm = controller.substring(controller.indexOf("fun confirmDeletion("))
+        val same = confirm.indexOf(
+            "devices.device === device && devices.deviceGeneration == generation && devices.jwtFlow.value === signIn",
+        )
+        val ended = confirm.indexOf("application.deletedTeam(device, networkId, keyReview)")
+        assertTrue(confirm, 0 <= same && same < ended)
+        assertFalse(controller.contains("teamDelete("))
         assertFalse(controller.contains("networkDelete("))
-        assertFalse(controller.contains(".setApi("))
         val application = source("MainApplication.kt")
         assertTrue(application.contains("if (logout(signedOutDevice)) openSignInScreen()"))
     }

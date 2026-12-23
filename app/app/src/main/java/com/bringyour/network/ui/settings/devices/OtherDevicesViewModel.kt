@@ -1,0 +1,16 @@
+package com.bringyour.network.ui.settings.devices
+
+import androidx.lifecycle.ViewModel
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.kit.sidecarPage
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
+internal class OtherDevicesViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val devices = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openOtherDevicesViewController(api) }, ::otherDevicesController, isLoading = { it.read.isLoading },
+    )
+}

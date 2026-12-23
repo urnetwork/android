@@ -1,387 +1,354 @@
 package com.bringyour.network.ui.bot.programs
 
 import android.icu.text.ListFormatter
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.bot.balance.computeBalanceMoney
-import com.bringyour.network.ui.bot.models.ModelsScreen
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TextOnBackground
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitChip
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFilters
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSection
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitFolds
+import com.bringyour.network.ui.theme.ConnectShapeHover
+import com.bringyour.sdk.Sdk
 import java.util.Locale
 
-internal const val PROGRAMS_ROW_TAG = "programs_row"
+/** What the program list asks its controller for, and the pages it opens. */
+internal interface ProgramsActions {
+    fun refresh() = Unit
+    fun older() = Unit
+    fun newer() = Unit
+    fun atNewest(atNewest: Boolean) = Unit
+    fun search(text: String) = Unit
+    fun filter(activityId: String, kindId: String, placeId: String) = Unit
+    fun favorite(program: ProgramItem, on: Boolean) = Unit
+    fun stop(program: ProgramItem) = Unit
+}
+
+/** Where a program's row leads. */
+internal interface ProgramsLinks {
+    fun program(programId: String) = Unit
+    fun plan(programId: String, runId: String) = Unit
+    fun run(runId: String, name: String) = Unit
+    fun schedule(programId: String) = Unit
+    fun export(programId: String) = Unit
+    fun share(programId: String) = Unit
+    fun templates() = Unit
+    fun importFile() = Unit
+    fun skills() = Unit
+    fun importLink() = Unit
+    fun agent(name: String) = Unit
+}
 
 /**
- * T13 (DESIGN-UI T13) over [viewModel]: the member's programs, running and
- * scheduled ones first, then favorites, then recent, then the rest, each row
- * with its name, its agents running and in all, where they run, today's
- * spend, its next scheduled run and its status (ProgramRowStatus).
+ * T13 in its frame, drawn from state alone: every program, what works or
+ * waits first. A row opens the program, its bar the plan, and Needs you the
+ * run that asked.
  */
 @Composable
-internal fun ProgramsPage(
-    viewModel: ProgramsViewModel,
-    onBack: () -> Unit,
-    onRun: (String, String) -> Unit,
-    onAgent: (String) -> Unit,
-    onTalk: ((String) -> Unit)?,
-    openProblem: ((programId: String, threadId: String) -> Unit)? = null,
-    openTemplateUpdate: OpenTemplateUpdate? = null,
-) {
-    LifecycleResumeEffect(viewModel) {
-        viewModel.show()
-        onPauseOrDispose { viewModel.hide() }
-    }
-    val skills = viewModel.model.skills
-    val skillPage = skills.page
-    if (skillPage != null) {
-        SkillScreen(skillPage, skills, onTalk)
-        return
-    }
-    val templates = viewModel.model.templates
-    val page = templates.page
-    if (page != null) {
-        TemplateScreen(page, templates) { task, back, choose ->
-            ModelsScreen(onBack = back, initialTask = task, onModelChosen = choose)
-        }
-        return
-    }
-    ProgramsFrame(
-        viewModel.model.ui, viewModel.actions, onBack, onRun = onRun, onAgent = onAgent,
-        openProblem = openProblem,
-        openTemplateUpdate = openTemplateUpdate ?: { program, entry, template, repository, version, proposal ->
-            templates.open(TemplateUpgrade(program, entry, template, repository, version, proposal))
-        },
-        openTemplates = { templates.open() },
-        openSkills = { skills.open() },
-        imports = skills,
-        openTemplateDrafts = { templates.open(it) },
-        openTemplateChecks = templates::checks,
-        openTemplateReport = templates::report,
-    )
-}
-
-/** T13 in its frame, drawn from state alone. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 internal fun ProgramsFrame(
-    ui: ProgramsUi,
+    ui: ProgramsUi?,
+    host: SidecarHostState,
     actions: ProgramsActions,
+    links: ProgramsLinks,
     onBack: () -> Unit,
-    zone: ZoneId = ZoneId.systemDefault(),
-    onRun: (String, String) -> Unit = { _, _ -> },
-    onAgent: (String) -> Unit = {},
-    openProblem: ((programId: String, threadId: String) -> Unit)? = null,
-    openTemplateUpdate: OpenTemplateUpdate? = null,
-    openTemplates: (() -> Unit)? = null,
-    openSkills: (() -> Unit)? = null,
-    openTemplateChecks: ((String) -> Unit)? = null,
-    openTemplateReport: ((String) -> Unit)? = null,
-    openTemplateDrafts: ((TemplateUpgrade) -> Unit)? = null,
-    imports: SkillPageModel? = null,
+    // the program whose page is open beside the list
+    selected: String? = null,
 ) {
-    val programs = actions.programs
-    val selection = ui.selection
-    val pickFile = rememberProgramFilePicker(programs, selection)
-    val back: () -> Unit = { if (selection != null) programs.back(selection) else onBack() }
-    BackHandler(enabled = selection != null, onBack = back)
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        stringResource(id = R.string.bot_programs_title),
-                        style = TopBarTitleTextStyle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = back, modifier = Modifier.focusRing(shape = CircleShape)) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(id = R.string.back))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = PageBackground),
-            )
-        },
-    ) { padding ->
-        val body = Modifier.padding(padding).fillMaxSize()
-        val host = ui.host
-        if (host != null) {
-            ProgramsHostWords(host, body)
-            return@Scaffold
-        }
-        if (selection != null) {
-            ProgramDetailScreen(
-                selection, programs, ui.list, zone, onRun, onAgent, body.tabletReadableColumn(), pickFile,
-                openProblem, openTemplateUpdate, openTemplateChecks, openTemplateReport, openTemplateDrafts,
-            )
-            return@Scaffold
-        }
-        LazyColumn(
-            modifier = body.tabletReadableColumn(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            if (imports != null && imports.imports.isNotEmpty()) {
-                item(key = "installed-imports") { InstalledSkills(imports) }
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = stringResource(R.string.programs_empty),
+        failed = stringResource(R.string.programs_failed),
+    ).copy(emptyAction = KitAction(stringResource(R.string.programs_new_template), onClick = links::templates))
+    var stopping by remember { mutableStateOf<ProgramItem?>(null) }
+    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
+    val names = programGroupNames()
+    val partial = stringResource(R.string.programs_partial)
+    val none = stringResource(R.string.programs_none_found, ui?.search.orEmpty())
+    val external = stringResource(R.string.programs_external)
+    val row: @Composable (ProgramItem) -> Unit = { program ->
+        ProgramRow(program, program.key == selected, actions, links) { stopping = program }
+    }
+    val head: KitColumnScope.() -> Unit = {
+        if (ui != null && ui.canSearch) {
+            block("search") {
+                KitSearch(query, { query = it; actions.search(it.text) }, stringResource(R.string.programs_search))
             }
-            when (val list = ui.list) {
-                ProgramsPart.Loading -> item(key = "loading") { ProgramsProgress() }
-                ProgramsPart.Failed -> item(key = "failed") {
-                    ProgramsFailed(stringResource(id = R.string.programs_failed), actions::retry)
-                }
-                is ProgramsPart.Ready -> {
-                    if (openTemplates != null) {
-                        item(key = "templates") {
-                            TextButton(onClick = openTemplates) { Text(stringResource(R.string.templates)) }
-                        }
-                    }
-                    if (openSkills != null) {
-                        item(key = "skills") {
-                            TextButton(onClick = openSkills) { Text(stringResource(R.string.skills_featured)) }
-                        }
-                    }
-                    item(key = "import") {
-                        TextButton(onClick = programs::importFile) { Text(stringResource(R.string.programs_import)) }
-                    }
-                    if (list.partial) {
-                        item(key = "partial") { ProgramsFailed(stringResource(id = R.string.programs_partial), actions::retry) }
-                    }
-                    if (list.sections.isEmpty() && list.external.isEmpty()) {
-                        item(key = "empty") { ProgramsQuiet(stringResource(id = R.string.programs_empty)) }
-                    }
-                    list.sections.forEach { section ->
-                        item(key = "section-" + section.section.name) { ProgramsSectionTitle(section.section) }
-                        section.rows.forEach { row ->
-                            item(key = "row-" + row.row.programId) {
-                                ProgramsRowCard(row, zone, programs, onRun)
-                            }
-                        }
-                    }
-                    if (list.external.isNotEmpty()) {
-                        item(key = "external") {
-                            Text(stringResource(R.string.programs_external), modifier = Modifier.semantics { heading() })
-                        }
-                        list.external.forEach { agent ->
-                            item(key = "external-" + agent.name) {
-                                Column(Modifier.fillMaxWidth().clickable { onAgent(agent.name) }.padding(12.dp)) {
-                                    Text(agent.name, style = MaterialTheme.typography.titleMedium)
-                                    val active = if (agent.running) stringResource(R.string.bot_run_tool_running) else null
-                                    val place = when (agent.place?.kind) {
-                                        ProgramPlaceKind.THIS_DEVICE -> stringResource(R.string.programs_place_this_device)
-                                        ProgramPlaceKind.DEVICE -> agent.place.name.ifBlank { stringResource(R.string.programs_place_device) }
-                                        ProgramPlaceKind.ENCLAVE -> stringResource(R.string.programs_place_enclave)
-                                        null -> null
-                                    }
-                                    ProgramsQuiet(listOfNotNull(agent.harness, agent.model, active, place).joinToString(" · "))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            block("filters") { ProgramFilters(ui, actions) }
+        }
+        read(read.shown, words, onRetry = actions::refresh, skeletonRows = 5) {
+            if (ui != null && (ui.partial || ui.statusFailed)) note(partial)
+            if (ui != null && ui.found == 0L && 0L < ui.count) note(none)
         }
     }
-}
-
-@Composable
-private fun ProgramsHostWords(host: SidecarHostState, modifier: Modifier) {
-    val words = sidecarStateWords(host)
-    Column(
-        modifier = modifier.padding(32.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-    }
-}
-
-@Composable
-internal fun ProgramsProgress() {
-    Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp, color = TextMuted)
-    }
-}
-
-@Composable
-internal fun ProgramsQuiet(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = TextMuted, modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp))
-}
-
-@Composable
-internal fun ProgramsFailed(text: String, onRetry: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = TextOnBackground, modifier = Modifier.weight(1f))
-        TextButton(onClick = onRetry) { Text(stringResource(id = R.string.retry)) }
-    }
-}
-
-@Composable
-private fun ProgramsSectionTitle(section: ProgramsSection) {
-    Text(
-        stringResource(
-            id = when (section) {
-                ProgramsSection.RUNNING -> R.string.programs_section_running
-                ProgramsSection.SCHEDULED -> R.string.programs_section_scheduled
-                ProgramsSection.FAVORITES -> R.string.programs_section_favorites
-                ProgramsSection.RECENT -> R.string.programs_section_recent
-                ProgramsSection.OTHER -> R.string.programs_section_other
-            },
+    KitScreen(
+        title = stringResource(R.string.bot_programs_title),
+        onBack = onBack,
+        action = KitAction(stringResource(R.string.programs_new_template), icon = Icons.Filled.Add, onClick = links::templates),
+        overflow = listOf(
+            KitAction(stringResource(R.string.programs_import_file), onClick = links::importFile),
+            KitAction(stringResource(R.string.skills_featured), onClick = links::skills),
+            KitAction(stringResource(R.string.skills_link), onClick = links::importLink),
         ),
-        style = MaterialTheme.typography.labelMedium,
-        color = TextMuted,
-        modifier = Modifier.padding(horizontal = 4.dp).semantics { heading() },
-    )
-}
-
-/** The row opens the page. Needs you opens exactly the run that supplied that status. */
-@Composable
-private fun ProgramsRowCard(
-    row: ProgramsUiRow,
-    zone: ZoneId,
-    programs: ProgramActions,
-    onRun: (String, String) -> Unit,
-) {
-    val program = row.row
-    val locale = LocalConfiguration.current.locales[0]
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag(PROGRAMS_ROW_TAG)
-            .border(1.dp, MainBorderBase, RoundedCornerShape(12.dp))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(
-            Modifier.fillMaxWidth().clickable { programs.open(program) }.padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                program.name,
-                style = MaterialTheme.typography.titleMedium,
-                color = TextOnBackground,
-                modifier = Modifier.weight(1f),
+        if (ui != null && ui.large) {
+            KitWindowList(
+                window = ui.rows,
+                failed = words.failed,
+                onOlder = actions::older,
+                onNewer = actions::newer,
+                onFollowing = actions::atNewest,
+                groupTitle = { names[it].orEmpty() },
+                head = head,
+                row = row,
             )
-            if (program.favorite) {
-                Spacer(Modifier.width(8.dp))
-                Icon(
-                    Icons.Filled.Star,
-                    contentDescription = stringResource(id = R.string.programs_favorite),
-                    tint = TextMuted,
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-        }
-        if (program.problemCount > 0) {
-            Text(
-                stringResource(id = R.string.programs_open_problems) + " · " + program.problemCount,
-                style = MaterialTheme.typography.bodySmall,
-                color = TextOnBackground,
-            )
-        }
-        Text(programsRowFacts(program, locale), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        programsScheduleWords(program, locale, zone)?.let {
-            Text(it, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-        }
-        val run = row.needsRun
-        ProgramRowStatus(row.status, if (run == null) Modifier else Modifier.clickable { onRun(run, program.name) })
-        ProgramSource(program)
-        Row(Modifier.horizontalScroll(rememberScrollState())) {
-            for (action in listOf(ProgramAction.FAVORITE, ProgramAction.EXPORT, ProgramAction.SHARE, ProgramAction.SCHEDULE, ProgramAction.STOP)) {
-                if (action == ProgramAction.STOP && program.agentsRunning == 0) continue
-                if (action == ProgramAction.SCHEDULE && !program.trusted) continue
-                TextButton(onClick = { programs.open(program, action) }) {
-                    Text(programActionTitle(action, program))
+        } else {
+            val folds = rememberKitFolds((ui?.count ?: 0).toInt())
+            KitColumn {
+                head()
+                if (ui == null) return@KitColumn
+                sections(ui.sections(names), folds, key = { it.key }, selected = { it.key == selected }, row = row)
+                if (ui.external.isNotEmpty()) {
+                    title(external)
+                    rows(ui.external, key = { "external:" + it.name }) { ExternalRow(it) { links.agent(it.name) } }
                 }
             }
         }
     }
-}
-
-/** The row's facts: its agents running and in all, where they run, and today's spend where it was read. */
-@Composable
-internal fun programsRowFacts(program: ProgramRow, locale: Locale): String {
-    val agents = pluralStringResource(
-        R.plurals.programs_row_agents,
-        program.agentsTotal,
-        program.agentsRunning,
-        program.agentsTotal,
-    )
-    val places = program.places.map { place ->
-        when (place.kind) {
-            ProgramPlaceKind.THIS_DEVICE -> stringResource(id = R.string.programs_place_this_device)
-            ProgramPlaceKind.DEVICE -> place.name.ifEmpty { stringResource(id = R.string.programs_place_device) }
-            ProgramPlaceKind.ENCLAVE -> stringResource(id = R.string.programs_place_enclave)
-        }
-    }.distinct()
-    val spend = program.spendTodayNanoUsd?.let {
-        stringResource(id = R.string.programs_row_spend_today, computeBalanceMoney(it, locale))
+    stopping?.let { program ->
+        KitConfirm(
+            title = stringResource(R.string.programs_stop_title, untrusted(program.name)),
+            body = stringResource(R.string.programs_stop_local),
+            confirm = KitAction(stringResource(R.string.bot_run_stop), danger = true) {
+                stopping = null
+                actions.stop(program)
+            },
+            onDismiss = { stopping = null },
+        )
     }
-    val where = places.takeIf { it.isNotEmpty() }?.let { ListFormatter.getInstance(locale).format(it) }
-    return listOfNotNull(agents, where, spend).joinToString(" · ")
 }
 
-/** Its schedule's line: paused, or its next run; null with neither. */
+// the groups in the sdk's order, each with its rows
+private fun ProgramsUi.sections(names: Map<String, String>): List<KitSection<ProgramItem>> {
+    val byGroup = rows.rows.groupBy { it.group }
+    return groups.map { KitSection(it.id, names[it.id].orEmpty(), byGroup[it.id].orEmpty(), it.urgent) }
+}
+
+/** The names of the list's groups: by section in a short list, by what they do in a longer one. */
 @Composable
-internal fun programsScheduleWords(program: ProgramRow, locale: Locale, zone: ZoneId): String? {
-    if (program.schedulePaused) return stringResource(id = R.string.programs_row_schedule_paused)
-    val next = program.nextRunMillis ?: return null
-    val time = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(locale)
-        .format(Instant.ofEpochMilli(next).atZone(zone))
-    return stringResource(id = R.string.programs_row_next_run, time)
+private fun programGroupNames(): Map<String, String> = mapOf(
+    Sdk.SidecarProgramSectionRunning to stringResource(R.string.programs_section_running),
+    Sdk.SidecarProgramSectionScheduled to stringResource(R.string.programs_section_scheduled),
+    Sdk.SidecarProgramSectionFavorites to stringResource(R.string.programs_section_favorites),
+    Sdk.SidecarProgramSectionRecent to stringResource(R.string.programs_section_recent),
+    Sdk.SidecarProgramSectionOther to stringResource(R.string.programs_section_other),
+    Sdk.SidecarProgramNeedsYou to stringResource(R.string.programs_group_needs_you),
+    Sdk.SidecarProgramActive to stringResource(R.string.program_status_working),
+    Sdk.SidecarProgramIdle to stringResource(R.string.program_status_idle),
+    Sdk.SidecarProgramOffline to stringResource(R.string.program_status_offline),
+    Sdk.SidecarProgramNotRunning to stringResource(R.string.programs_group_not_running),
+    Sdk.SidecarProgramUnknown to stringResource(R.string.program_status_unavailable),
+)
+
+// one of each kind at a time, as the sdk filters by
+@Composable
+private fun ProgramFilters(ui: ProgramsUi, actions: ProgramsActions) {
+    val names = programGroupNames()
+    val activities = ui.groups.map { KitOption("a:" + it.id, names[it.id].orEmpty() + " " + it.count) }
+    val kinds = listOf(
+        Sdk.SidecarProgramKindPrompt to R.string.programs_prompt,
+        Sdk.SidecarProgramKindTemplate to R.string.templates,
+        Sdk.SidecarProgramKindImport to R.string.programs_imported,
+        Sdk.SidecarProgramKindDerived to R.string.programs_derived,
+    ).map { (id, name) -> KitOption("k:$id", stringResource(name)) }
+    val places = listOf(
+        Sdk.SidecarProgramPlaceThisDevice to R.string.manage_devices_this_device,
+        Sdk.SidecarProgramPlaceDevice to R.string.programs_place_device,
+        Sdk.SidecarProgramPlaceEnclave to R.string.programs_place_enclave,
+    ).map { (id, name) -> KitOption("p:$id", stringResource(name)) }
+    KitFilters(
+        options = activities + kinds + places,
+        selected = setOf("a:" + ui.activityId, "k:" + ui.kindId, "p:" + ui.placeId),
+        onToggle = { key ->
+            val id = key.drop(2)
+            when (key.take(1)) {
+                "a" -> actions.filter(if (id == ui.activityId) "" else id, ui.kindId, ui.placeId)
+                "k" -> actions.filter(ui.activityId, if (id == ui.kindId) "" else id, ui.placeId)
+                else -> actions.filter(ui.activityId, ui.kindId, if (id == ui.placeId) "" else id)
+            }
+        },
+    )
+}
+
+@Composable
+private fun ProgramRow(
+    program: ProgramItem,
+    selected: Boolean,
+    actions: ProgramsActions,
+    links: ProgramsLinks,
+    onStop: () -> Unit,
+) {
+    val locale = LocalConfiguration.current.locales[0]
+    val name = untrusted(program.name)
+    // the whole program is one row of the list: chosen, all of it is marked
+    Column(if (selected) Modifier.background(ConnectShapeHover).semantics { this.selected = true } else Modifier) {
+        KitRow(
+            title = name,
+            supporting = kitFacts(
+                if (program.failedId.isEmpty()) null else stringResource(R.string.connected_apps_unconfirmed),
+                if (program.favorite && program.group != Sdk.SidecarProgramSectionFavorites) stringResource(R.string.programs_favorite) else null,
+                programFrom(program.kindId, program.source),
+                programAgents(program.agentsRunning, program.agentsTotal, program.places, locale),
+                program.spendTodayNanoUsd?.let { stringResource(R.string.programs_row_spend_today, kitMoney(it, KitMoney.Balance, locale)) },
+                programNext(program.schedulePaused, program.nextRunAtMillis, locale),
+                if (program.problemCount == 0L) null else {
+                    stringResource(R.string.bot_sessions_group_count, stringResource(R.string.programs_open_problems), program.problemCount.toInt())
+                },
+                if (program.status.isRun) null else workProgressWords(program.status),
+            ),
+            end = if (program.makingId == Sdk.SidecarProgramActStop) {
+                KitEnd.Busy(stringResource(R.string.bot_run_stop))
+            } else {
+                KitEnd.Menu(programRowActions(program, actions, links, onStop), stringResource(R.string.burner_more) + " · " + name)
+            },
+            onClick = { links.program(program.key) },
+        )
+        if (program.status.isRun) {
+            WorkStatusLines(
+                program.status,
+                Modifier
+                    .clickable(onClickLabel = stringResource(R.string.bot_work_open_plan), role = Role.Button) {
+                        links.plan(program.key, program.runId)
+                    }
+                    .padding(horizontal = KitSpace.edge)
+                    .padding(bottom = if (0 < program.status.needsYou) 0.dp else KitSpace.m),
+            )
+        }
+        if (0 < program.status.needsYou) NeedsYou(program.status.needsYou) { links.run(program.runId, program.name) }
+    }
+}
+
+/** How many things wait for the person, which opens the run that asked. */
+@Composable
+internal fun NeedsYou(count: Long, onOpen: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    Box(
+        Modifier
+            .heightIn(min = KitSpace.target)
+            .clickable(role = Role.Button, onClick = onOpen)
+            .padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m),
+        // under the status it belongs to: the rest of its touch reaches up
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        KitChip(stringResource(R.string.program_status_needs_you, locale.count(count)), KitTone.Caution)
+    }
+}
+
+@Composable
+private fun programRowActions(
+    program: ProgramItem,
+    actions: ProgramsActions,
+    links: ProgramsLinks,
+    onStop: () -> Unit,
+): List<KitAction> = listOfNotNull(
+    KitAction(
+        stringResource(if (program.favorite) R.string.remove_from_favorites else R.string.add_to_favorites),
+        enabled = program.makingId.isEmpty(),
+    ) { actions.favorite(program, !program.favorite) },
+    KitAction(stringResource(R.string.programs_export)) { links.export(program.key) },
+    KitAction(stringResource(R.string.share)) { links.share(program.key) },
+    if (program.canSchedule) KitAction(stringResource(R.string.programs_schedule)) { links.schedule(program.key) } else null,
+    if (program.canStop) KitAction(stringResource(R.string.bot_run_stop), danger = true, onClick = onStop) else null,
+)
+
+/** Where a program came from: "From a prompt", or its kind and the source's own words. */
+@Composable
+internal fun programFrom(kindId: String, source: String): String? {
+    val kind = when (kindId) {
+        Sdk.SidecarProgramKindPrompt -> stringResource(R.string.programs_prompt)
+        Sdk.SidecarProgramKindTemplate -> null
+        Sdk.SidecarProgramKindImport -> stringResource(R.string.programs_imported)
+        Sdk.SidecarProgramKindDerived -> stringResource(R.string.programs_derived)
+        else -> null
+    }
+    return kitFacts(kind, untrusted(source))
+}
+
+/** "2 of 3 agents running · This device and nas". */
+@Composable
+internal fun programAgents(running: Long, total: Long, places: List<ProgramPlaceUi>, locale: Locale): String? = kitFacts(
+    pluralStringResource(R.plurals.programs_row_agents, total.toInt(), running.toInt(), total.toInt()),
+    places.map { programPlace(it) }.distinct().takeIf { it.isNotEmpty() }?.let { ListFormatter.getInstance(locale).format(it) },
+)
+
+@Composable
+internal fun programPlace(place: ProgramPlaceUi): String = untrusted(place.name).ifEmpty {
+    stringResource(
+        when (place.kindId) {
+            Sdk.SidecarProgramPlaceThisDevice -> R.string.manage_devices_this_device
+            Sdk.SidecarProgramPlaceEnclave -> R.string.programs_place_enclave
+            else -> R.string.programs_place_device
+        },
+    )
+}
+
+/** When its schedule runs it next, or that a run of the schedule waits on the person. */
+@Composable
+internal fun programNext(paused: Boolean, nextRunAtMillis: Long, locale: Locale): String? = when {
+    paused -> stringResource(R.string.programs_row_schedule_paused)
+    nextRunAtMillis == 0L -> null
+    else -> stringResource(R.string.programs_row_next_run, programTime(nextRunAtMillis, locale))
+}
+
+/** An agent of no program. Its row opens the agent's card (T8). */
+@Composable
+private fun ExternalRow(agent: ProgramExternal, onOpen: () -> Unit) {
+    KitRow(
+        title = untrusted(agent.name),
+        supporting = kitFacts(untrusted(agent.harness), untrusted(agent.model), agent.place?.let { programPlace(it) }),
+        end = if (agent.running) KitEnd.Status(KitDot.Working, stringResource(R.string.program_status_working)) else KitEnd.Go(),
+        onClick = onOpen,
+    )
 }
