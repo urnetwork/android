@@ -83,11 +83,26 @@ class BurnerWiringTest {
             "BurnerHomeScreen.kt" to "copy(label, code.code, true)",
             "mail/MailRowItem.kt" to "copy(label, code, true)",
             "SecretField.kt" to "copy(label, text, true)",
-            "category/CategorySheets.kt" to "copy(label, text, true)",
             "records/RecordsScreen.kt" to "copy(label, step.record, true)",
         )) {
             assertTrue(path, source(path).contains(copied))
         }
+        // a login's password, notes and code show in one place, which copies them marked
+        assertEquals(
+            listOf("SecretField.kt", "category/CategoryScreen.kt", "category/CategorySheets.kt", "category/NewCategoryScreen.kt"),
+            using(Regex("""SecretText\(""")),
+        )
+        // what is copied unmarked is an address or a link, and nothing else
+        val unmarked = Regex("""copy\(.*, false\)""")
+        assertEquals(
+            listOf(
+                "LinkSheet.kt" to listOf("""copy("", url, false)"""),
+                "category/CategoryScreen.kt" to listOf("copy(label, address.address, false)"),
+                "category/NewCategoryScreen.kt" to listOf("copy(address, created.address, false)"),
+                "group/GroupScreen.kt" to listOf("copy(label, ui.address, false)"),
+            ),
+            using(unmarked).map { path -> path to unmarked.findAll(source(path)).map { it.value }.toList() },
+        )
     }
 
     @Test

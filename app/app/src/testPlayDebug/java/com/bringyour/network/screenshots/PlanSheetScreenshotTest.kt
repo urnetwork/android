@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -78,10 +81,11 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         override fun manageRenewal(market: String) = Unit
     }
 
+    @OptIn(ExperimentalMaterial3Api::class)
     private fun sheet(name: String, ui: PlansUi) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
-                Column(Modifier.fillMaxSize().background(SheetBackground).padding(top = 20.dp)) {
+                Column(Modifier.widthIn(max = BottomSheetDefaults.SheetMaxWidth).fillMaxSize().background(SheetBackground).padding(top = 20.dp)) {
                     KitSheetContent(planSheetTitle(ui), foot = { PlanFoot(ui, Actions) }) { PlanSheetBody(ui, Actions, webLinks = true) }
                 }
             }
@@ -244,6 +248,19 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
             ),
         ),
     )
+
+    // T3: what Create remote harness opens over the harnesses
+    private val harness = choosing.copy(
+        sheet = Sdk.SidecarComputeSheetTask, launch = launch.copy(indexer = false, name = "build-box", enclaves = emptyList()),
+        button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonChooseSeller),
+    )
+
+    @Test
+    fun createHarness() = sheet("harness", harness)
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun createHarnessExpanded() = sheet("harness-expanded", harness)
 
     @Test
     fun suggestionsAndRequests() {

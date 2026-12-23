@@ -68,7 +68,7 @@ internal fun AddressField(form: AddressForm, actions: AddressActions, modifier: 
     val label = stringResource(R.string.burner_address_label)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         // the check stands in the room the shipped field leaves free under its line
-        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs - FIELD_FOOT)) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s - FIELD_FOOT)) {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                     Column(Modifier.weight(1f)) {

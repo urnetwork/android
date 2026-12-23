@@ -205,11 +205,24 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         saved = listOf(SavedSecret("3", 0, "Home router", "router.example", AT, lastUsedMillis = AT, canErase = true)),
     )
 
+    // every row, as the sdk's settingsRows gives them. The picture has no Model providers: that row waits for the app's own list of them
     private val settingRows = listOf(
-        "pending_approvals" to "approvals", "automatic_approvals" to "approvals", "privacy" to "privacy", "disclosures" to "privacy",
-        "other_devices" to "devices", "connected_services" to "devices", "calendars" to "devices", "agents" to "agents",
-        "models" to "agents", "widgets" to "more", "extenders" to "more", "check_ip" to "more", "review" to "more", "survey" to "",
-    ).map { (id, groupId) -> ShellRow(id, groupId, enabled = true) }
+        Sdk.SidecarShellGroupApprovals to listOf(
+            Sdk.SidecarShellRowPendingApprovals, Sdk.SidecarShellRowAutomaticApprovals, Sdk.SidecarShellRowModelProviders,
+        ),
+        Sdk.SidecarShellGroupPrivacy to listOf(Sdk.SidecarShellRowPrivacy, Sdk.SidecarShellRowDisclosures),
+        Sdk.SidecarShellGroupDevices to listOf(
+            Sdk.SidecarShellRowOtherDevices, Sdk.SidecarShellRowConnectedServices, Sdk.SidecarShellRowCalendars,
+        ),
+        Sdk.SidecarShellGroupAgents to listOf(
+            Sdk.SidecarShellRowAgents, Sdk.SidecarShellRowModels, Sdk.SidecarShellRowMemory, Sdk.SidecarShellRowDefaultMentor,
+        ),
+        Sdk.SidecarShellGroupMore to listOf(
+            Sdk.SidecarShellRowProvider, Sdk.SidecarShellRowBlockedLocations, Sdk.SidecarShellRowBalanceCodes, Sdk.SidecarShellRowEmbed,
+            Sdk.SidecarShellRowWidgets, Sdk.SidecarShellRowExtenders, Sdk.SidecarShellRowCheckIp, Sdk.SidecarShellRowReview,
+        ),
+        "" to listOf(Sdk.SidecarShellRowSurvey),
+    ).flatMap { (groupId, ids) -> ids.map { ShellRow(it, groupId, enabled = true) } }
 
     private val content = PageRead(KitShown(KitBody.Content), AT)
 

@@ -167,7 +167,7 @@ internal data class BotLeftOpenEffect(
     // a SidecarLeftOpenEffect* kind
     val kind: String,
     val text: String = "",
-    val description: String = "",
+    val about: String = "",
     val preview: String = "",
     val byteCount: Long = 0,
     // "untracked", "staged", "unstaged" or "staged_unstaged"
@@ -341,7 +341,7 @@ internal class SdkBotLeftOpenController(
         key = effect.key,
         kind = effect.kind,
         text = effect.text,
-        description = effect.description,
+        about = effect.description,
         preview = effect.preview,
         byteCount = effect.byteCount,
         change = effect.change,

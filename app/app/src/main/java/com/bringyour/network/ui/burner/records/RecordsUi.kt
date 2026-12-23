@@ -141,7 +141,12 @@ internal data class DnsPolicyStep(
 internal data class RecordsFix(
     val read: PageRead,
     val id: String = "",
-    val replacements: List<DnsRecord> = emptyList(),
+    // an Sdk.SidecarMailFixStep*: a key is a step of its own, before the changes (UI-90)
+    val step: String = "",
+    val key: DnsRecord? = null,
+    val keyNumber: Int = 0,
+    val keyCount: Int = 0,
+    val canReplace: Boolean = false,
     val changes: List<DnsRecord> = emptyList(),
     val canApply: Boolean = false,
 )
@@ -191,7 +196,7 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             canSearch = snapshot.canSearch,
             page = snapshot.page?.let { domainPage(it, previous?.page) },
             fix = snapshot.fix?.let(::recordsFix),
-            copy = snapshot.copy?.let(::recordsCopy),
+            copy = snapshot.copyRecords?.let(::recordsCopy),
             act = snapshot.act,
             actKey = snapshot.actKey,
             task = snapshot.task.toUi(),
@@ -257,7 +262,11 @@ private fun dnsStep(step: SidecarMailPolicyStep) = DnsPolicyStep(
 private fun recordsFix(fix: SidecarMailFix) = RecordsFix(
     read = fix.read.toPage(),
     id = fix.id,
-    replacements = fix.replacements.toUi(),
+    step = fix.step,
+    key = fix.key?.let(::dnsRecord),
+    keyNumber = fix.keyNumber.toInt(),
+    keyCount = fix.keyCount.toInt(),
+    canReplace = fix.canReplace,
     changes = fix.changes.toUi(),
     canApply = fix.canApply,
 )

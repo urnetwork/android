@@ -7,11 +7,10 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,8 +93,6 @@ internal interface BurnerHomeActions {
  */
 @Composable
 internal fun BurnerHomeScreen(
-    // the profile's name, "" while it is not known
-    profileName: String,
     open: (BurnerRoute) -> Unit,
     viewModel: BurnerHomeViewModel = hiltViewModel(),
     // what is open beside the home in a wide window, null for nothing
@@ -105,7 +102,6 @@ internal fun BurnerHomeScreen(
     val page = viewModel.home
     val host by viewModel.hostState.collectAsState()
     val ui = page.shown()
-    LaunchedEffect(page.holder, profileName) { page.controller?.setProfileName(profileName) }
     val actions = remember(viewModel) {
         object : BurnerHomeActions {
             override val address = object : AddressActions {
@@ -217,14 +213,15 @@ internal fun BurnerHomeFrame(
     val list = rememberLazyListState()
     val scroll = rememberCoroutineScope()
     val newMessage = stringResource(R.string.burner_new_message)
+    val settings = stringResource(R.string.burner_settings)
     KitScreen(
         title = stringResource(R.string.tab_burner),
         onBack = null,
-        action = if (ui?.canWrite == true) KitAction(newMessage, Icons.Outlined.Edit) { open(BurnerRoute.Compose()) } else null,
-        overflow = if (records == null) {
-            emptyList()
+        action = if (records == null) null else KitAction(settings, Icons.Outlined.Settings) { open(BurnerRoute.Records) },
+        foot = if (ui?.canWrite != true) {
+            null
         } else {
-            listOf(KitAction(stringResource(R.string.burner_records_title)) { open(BurnerRoute.Records) })
+            ({ KitButton(KitAction(newMessage) { open(BurnerRoute.Compose()) }, KitWeight.Primary, fill = true) })
         },
     ) {
         KitColumn(state = list) {
@@ -477,7 +474,7 @@ private fun categoryHolds(row: CategoryRow): String? = listOfNotNull(
     if (row.hasNotes) stringResource(R.string.burner_notes) else null,
 ).joinToString(", ").ifEmpty { null }
 
-/** A live code: whole, whose it is, and its copy. */
+/** A code that arrived by mail: whole, and its copy. A login's own asks for an unlock, in the category (UI-90). */
 @Composable
 private fun LiveCodeRow(code: LiveCode) {
     val copy = rememberKitCopy()
@@ -485,7 +482,6 @@ private fun LiveCodeRow(code: LiveCode) {
     KitRow(
         title = pageAddress(code.text),
         titleStyle = KitType.code,
-        supporting = code.site.ifEmpty { null },
         end = KitEnd.Act(KitAction(stringResource(R.string.burner_copy_code)) { copy(label, code.code, true) }),
     )
 }

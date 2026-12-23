@@ -159,7 +159,11 @@ private fun SupportFailure(ui: SupportUi) {
 private fun SupportAttached(ui: SupportUi, actions: SupportActions) {
     val files = if (ui.attached.filesChecked) ui.attached.files else emptyList()
     if (ui.replyEntry.isEmpty() && files.isEmpty() && !ui.attached.bundleChecked) return
-    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) {
         if (ui.replyEntry.isNotEmpty()) SupportTag(stringResource(R.string.support_reply_on, ui.replyEntry), !ui.sending, actions::clearReply)
         files.forEach { file -> SupportTag(file.name, !ui.sending) { actions.removeFile(file.key) } }
         if (ui.attached.bundleChecked) SupportTag(stringResource(R.string.support_attach_bundle), !ui.sending, actions::removeBundle)

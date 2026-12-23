@@ -55,17 +55,18 @@ internal fun KitColumnScope.peoplePicker(people: PeopleUi, actions: PeopleAction
                 }
             }
         }
-        Sdk.SidecarMailPeopleAlone, Sdk.SidecarMailPeopleNotSignedIn -> group("team") {
-            KitRow(
-                title = stringResource(
+        // the whole sentence shows, which a row's one line would cut
+        Sdk.SidecarMailPeopleAlone, Sdk.SidecarMailPeopleNotSignedIn -> block("team") {
+            KitMessage(
+                stringResource(
                     if (people.scope == Sdk.SidecarMailPeopleAlone) {
                         R.string.burner_group_create_team_to_add_people
                     } else {
                         R.string.burner_group_member_sign_in
                     },
                 ),
-                end = KitEnd.Go(),
-                onClick = onTeam,
+                action = KitAction(stringResource(R.string.account_team), onClick = onTeam),
+                inCard = true,
             )
         }
         else -> block("team-unknown") {

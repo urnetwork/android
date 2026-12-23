@@ -488,8 +488,9 @@ private fun KitColumnScope.making(ui: CloudSetupUi, links: CloudLinks) {
 
 /** Where a machine is, how big, and about what it costs. */
 @Composable
-internal fun cloudFacts(machine: CloudMachine): List<KitFact> = buildList {
-    add(KitFact(cloudName(machine.cloudId), cloudKind(machine.kindId)))
+internal fun cloudFacts(machine: CloudMachine, kind: Boolean = true): List<KitFact> = buildList {
+    // a page whose title says the kind leaves it out
+    if (kind) add(KitFact(cloudName(machine.cloudId), cloudKind(machine.kindId)))
     if (machine.accountName.isNotEmpty()) {
         add(KitFact(stringResource(if (machine.cloudId == Sdk.SidecarCloudAmazon) R.string.account else R.string.cloud_project), machine.accountName))
     }

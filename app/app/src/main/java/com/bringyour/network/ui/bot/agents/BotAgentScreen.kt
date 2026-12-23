@@ -21,7 +21,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
-import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
@@ -33,7 +32,6 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
-import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
@@ -127,9 +125,7 @@ internal fun BotAgentFrame(
     KitScreen(
         title = name,
         onBack = onBack,
-        foot = if (host != null || ui?.canMessage != true) null else {
-            { KitButton(KitAction(stringResource(R.string.bot_agent_message, name), onClick = onMessage), KitWeight.Primary, fill = true) }
-        },
+        primary = if (host != null || ui?.canMessage != true) null else KitAction(stringResource(R.string.bot_agent_message, name), onClick = onMessage),
     ) {
         KitColumn {
             read(shown, words, onRetry = actions::retry, skeletonRows = 4) {

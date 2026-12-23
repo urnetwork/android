@@ -168,7 +168,7 @@ internal fun BotAgentInstructionsFrame(ui: BotAgentInstructionsUi?, host: Sideca
                     if (instructions.hasNewer) {
                         block("newer") {
                             if (failure == null) KitNote(newer, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-                            KitCode(instructions.text)
+                            KitCode(instructions.text, words = true)
                         }
                     }
                 }

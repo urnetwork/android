@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner.records
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -19,6 +20,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.ReadPart
+import com.bringyour.network.ui.burner.count
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
@@ -77,6 +79,7 @@ internal interface RecordsActions {
     fun closeFix() = Unit
     fun applyFix(id: String) = Unit
     fun replaceKey(id: String, key: String) = Unit
+    fun skipKey(id: String, key: String) = Unit
     fun allowHost(reviewId: String) = Unit
     fun openStep() = Unit
     fun closeStep() = Unit
@@ -92,7 +95,13 @@ internal interface RecordsActions {
 
 /** The mail records of every domain (B21), or of the one that [domain] names (TM10, TM11). */
 @Composable
-internal fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, domain: String = "", openIndexer: (() -> Unit)? = null) {
+internal fun RecordsScreen(
+    viewModel: RecordsViewModel,
+    onBack: () -> Unit,
+    domain: String = "",
+    openIndexer: (() -> Unit)? = null,
+    openTools: () -> Unit = {},
+) {
     val page = viewModel.records
     val host by viewModel.hostState.collectAsState()
     val uris = LocalUriHandler.current
@@ -137,6 +146,10 @@ internal fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, doma
 
             override fun replaceKey(id: String, key: String) {
                 page.controller?.replaceKey(id, key)
+            }
+
+            override fun skipKey(id: String, key: String) {
+                page.controller?.skipKey(id, key)
             }
 
             override fun allowHost(reviewId: String) {
@@ -185,7 +198,7 @@ internal fun RecordsScreen(viewModel: RecordsViewModel, onBack: () -> Unit, doma
             }
         }
     }
-    RecordsFrame(page.shown(), host, actions, onBack, one = domain.isNotEmpty(), openIndexer = openIndexer)
+    RecordsFrame(page.shown(), host, actions, onBack, one = domain.isNotEmpty(), openIndexer = openIndexer, openTools = openTools)
 }
 
 /** The records, drawn from state alone. */
@@ -198,6 +211,7 @@ internal fun RecordsFrame(
     // one domain alone, opened from Team: there is no list to go back to
     one: Boolean = false,
     openIndexer: (() -> Unit)? = null,
+    openTools: () -> Unit = {},
 ) {
     val page = ui?.page
     if (one) {
@@ -206,7 +220,7 @@ internal fun RecordsFrame(
         KitPanes(
             detail = if (page == null) null else ({ DomainPane(ui, page, host, actions) { actions.show("") } }),
             onCloseDetail = { actions.show("") },
-            list = { DomainList(ui, host, actions, onBack, openIndexer) },
+            list = { DomainList(ui, host, actions, onBack, openIndexer, openTools) },
         )
     }
     ui?.fix?.let { fix -> FixSheet(fix, ui, host, actions) }
@@ -221,6 +235,7 @@ private fun DomainList(
     actions: RecordsActions,
     onBack: () -> Unit,
     openIndexer: (() -> Unit)?,
+    openTools: () -> Unit,
 ) {
     var turningOn by remember { mutableStateOf(false) }
     val read = ui?.read ?: pageReadOf(host)
@@ -231,8 +246,9 @@ private fun DomainList(
         failed = stringResource(R.string.load_failed),
     )
     val said = ui?.let { recordsNotice(it) }
+    val recordsTitle = stringResource(R.string.burner_records_title)
     KitScreen(
-        title = stringResource(R.string.burner_records_title),
+        title = stringResource(R.string.burner_settings),
         onBack = onBack,
         foot = {
             if (ui?.canTurnOn == true) {
@@ -272,7 +288,11 @@ private fun DomainList(
                         onClick = openIndexer,
                     )
                 }
+                if (ui?.mailState == Sdk.SidecarNetworkMailOn) {
+                    KitRow(title = stringResource(R.string.burner_mail_tools), end = KitEnd.Go(), onClick = openTools)
+                }
             }
+            title(recordsTitle, key = "records-title")
             read(read.shown, words, onRetry = actions::refresh) {
                 rows(ui?.domains.orEmpty(), key = { it.key }) { row ->
                     KitRow(
@@ -644,40 +664,50 @@ private fun RecordDetail(record: DnsRecord) {
     }
 }
 
-/** B22: exactly what Fix changes. A key that differs is put back by its own approval. */
+/** B22: a key that differs is put back first, each one by itself (UI-90), and then exactly what Fix changes. */
 @Composable
 private fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
-    val busy = ui.task.running
     KitSheet(
         title = stringResource(R.string.burner_records_fix),
         onDismiss = actions::closeFix,
-        foot = {
-            if (fix.canApply) {
-                KitButton(
-                    KitAction(stringResource(R.string.burner_records_fix), enabled = !busy) { actions.applyFix(fix.id) },
-                    KitWeight.Primary,
-                    fill = true,
-                    busy = busy && ui.act == Sdk.SidecarMailRecordsActFix,
-                )
-            }
-        },
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
-            ReadPart(fix.read, host, stringResource(R.string.burner_records_ready), actions::openFix) {}
-            for (record in fix.replacements) {
-                KitAttention(
-                    title = recordPurpose(record.purposeId).first,
-                    body = stringResource(R.string.burner_records_replace),
-                    command = record.owner + "\n" + record.want,
-                    actions = listOf(
-                        KitAction(stringResource(R.string.burner_records_replace_button), enabled = !busy) { actions.replaceKey(fix.id, record.key) },
-                    ),
-                )
-            }
-            if (fix.changes.isNotEmpty()) {
-                KitNote(stringResource(R.string.burner_records_only))
-                for (record in fix.changes) RecordDetail(record)
-            }
+        foot = { FixFoot(fix, ui, actions) },
+    ) { FixContent(fix, host, actions) }
+}
+
+@Composable
+internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: RecordsActions) {
+    val busy = ui.task.running
+    val key = fix.key
+    if (key != null) {
+        KitButton(
+            KitAction(stringResource(R.string.burner_records_replace_button), enabled = fix.canReplace && !busy) { actions.replaceKey(fix.id, key.key) },
+            KitWeight.Primary,
+            fill = true,
+            busy = busy,
+        )
+        KitButton(KitAction(stringResource(R.string.not_now), enabled = !busy) { actions.skipKey(fix.id, key.key) }, KitWeight.Text)
+    } else if (fix.canApply) {
+        KitButton(
+            KitAction(stringResource(R.string.burner_records_fix), enabled = !busy) { actions.applyFix(fix.id) },
+            KitWeight.Primary,
+            fill = true,
+            busy = busy && ui.act == Sdk.SidecarMailRecordsActFix,
+        )
+    }
+}
+
+@Composable
+internal fun ColumnScope.FixContent(fix: RecordsFix, host: SidecarHostState, actions: RecordsActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+        ReadPart(fix.read, host, stringResource(R.string.burner_records_ready), actions::openFix) {}
+        val key = fix.key
+        if (key != null) {
+            if (1 < fix.keyCount) KitNote(stringResource(R.string.burner_records_key_step, count(fix.keyNumber), count(fix.keyCount)))
+            KitNote(stringResource(R.string.burner_records_replace))
+            RecordDetail(key)
+        } else if (fix.changes.isNotEmpty()) {
+            KitNote(stringResource(R.string.burner_records_only))
+            for (record in fix.changes) RecordDetail(record)
         }
     }
 }

@@ -175,7 +175,12 @@ private fun Tools(
                     rows(ui.calendars, key = { "calendar:" + it.repoId }) { CalendarLine(it) }
                 }
                 group("events") {
-                    KitRow(title = stringResource(R.string.burner_mail_tools_events), end = KitEnd.Go(), onClick = openApprovals)
+                    val mode = when (ui.eventsModeId) {
+                        Sdk.SidecarAutoApprovalAsk -> stringResource(R.string.settings_auto_approval_ask)
+                        Sdk.SidecarAutoApprovalAuto -> stringResource(R.string.auto)
+                        else -> null
+                    }
+                    KitRow(title = stringResource(R.string.burner_mail_tools_events), supporting = mode, end = KitEnd.Go(), onClick = openApprovals)
                 }
             }
             Sdk.SidecarMailToolsUnavailable -> block("unavailable") {

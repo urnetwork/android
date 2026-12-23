@@ -28,11 +28,13 @@ internal data class BotSessionsUi(
     val errorId: String = "",
     val updatedAtMillis: Long = 0,
     val window: KitWindow<BotSessionItem>,
-    // the rows each heading stands over in the whole list, by its period: none for a short list
+    // the rows each heading stands over in the whole list, by its period
     val groupCounts: Map<String, Int> = emptyMap(),
     val sessionCount: Int = 0,
     val devices: List<BotSessionDevice> = emptyList(),
     val deviceId: String = "",
+    // there are enough sessions, on more than one device, to choose one
+    val canFilter: Boolean = false,
     val query: String = "",
     // a SidecarSessionSearch* value
     val search: String = SEARCH_NONE,
@@ -62,8 +64,8 @@ internal data class BotSessionItem(
     val here: Boolean = false,
     val inUseHere: Boolean = false,
     val current: Boolean = false,
-    val contextTokens: Long = 0,
-    val contextWindow: Long = 0,
+    // of what its model can hold
+    val contextPercent: Long = 0,
     val contextNearFull: Boolean = false,
     val holderName: String = "",
     val held: Boolean = false,
@@ -137,6 +139,7 @@ internal class SdkBotSessionsController(
             sessionCount = snapshot.sessionCount.toInt(),
             devices = sdkValues(devices.len(), devices::get) { BotSessionDevice(it.deviceId, it.name, it.here, it.count.toInt()) },
             deviceId = snapshot.deviceId,
+            canFilter = snapshot.canFilter,
             query = snapshot.query,
             search = snapshot.search,
             canRetrySearch = snapshot.canRetrySearch,
@@ -192,8 +195,7 @@ internal class SdkBotSessionsController(
             here = row.here,
             inUseHere = row.inUseHere,
             current = row.current,
-            contextTokens = row.contextTokens,
-            contextWindow = row.contextWindow,
+            contextPercent = row.contextPercent,
             contextNearFull = row.contextNearFull,
             holderName = row.holderName,
             held = row.holderDeviceId.isNotEmpty(),

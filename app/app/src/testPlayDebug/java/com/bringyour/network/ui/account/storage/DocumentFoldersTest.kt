@@ -48,7 +48,8 @@ class DocumentFoldersTest {
             readPermission = android.Manifest.permission.MANAGE_DOCUMENTS
             writePermission = android.Manifest.permission.MANAGE_DOCUMENTS
         })
-        folders = DocumentFolders(RuntimeEnvironment.getApplication().contentResolver)
+        // a JVM has no descriptor to detach
+        folders = DocumentFolders(RuntimeEnvironment.getApplication().contentResolver) { file -> file.close().let { 7 } }
     }
 
     @Test

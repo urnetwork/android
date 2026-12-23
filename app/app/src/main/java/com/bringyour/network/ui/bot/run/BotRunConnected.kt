@@ -10,13 +10,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenUi
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenCount
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenIndicator
 import com.bringyour.network.ui.bot.review.DeliveryCard
-import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
@@ -137,5 +136,4 @@ internal fun BotRunHere(
 
 @Composable
 private fun indicator(ui: BotLeftOpenUi?): BotRunIndicator? =
-    botLeftOpenIndicator(ui, narrow = LocalWindowLayout.current.widthDp < WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
-        ?.let { BotRunIndicator(it, amber = ui?.amber == true) }
+    botLeftOpenIndicator(ui)?.let { BotRunIndicator(it, amber = ui?.amber == true, short = botLeftOpenCount(ui) ?: it) }

@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -17,11 +18,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -68,7 +71,8 @@ internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) 
             Sdk.SidecarBotCompactEmpty -> KitNote(stringResource(R.string.bot_run_compact_nothing))
             Sdk.SidecarBotCompactBusy -> KitNote(stringResource(R.string.bot_work_working))
             else -> if (0 < compact.contextWindow) {
-                KitNote(stringResource(R.string.bot_run_compact_context, compact.contextTokens, compact.contextWindow))
+                val numbers = NumberFormat.getInstance(LocalConfiguration.current.locales[0])
+                KitNote(stringResource(R.string.bot_run_compact_context, numbers.format(compact.contextTokens), numbers.format(compact.contextWindow)))
             }
         }
         BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
@@ -93,7 +97,7 @@ internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version:
             )
         },
     ) {
-        KitGroup { KitRow(title = change.toModel, supporting = change.fromModel) }
+        KitGroup(Modifier.padding(bottom = KitSpace.s)) { KitRow(title = change.toModel, titleLines = KIT_WHOLE, supporting = change.fromModel) }
         when (change.state) {
             Sdk.SidecarBotModelChangeReading -> KitSkeleton(1)
             Sdk.SidecarBotModelChangeReady, Sdk.SidecarBotModelChangeChanging -> {
@@ -142,15 +146,22 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
                 },
             )
         },
-    ) {
-        if (disclosure == null) {
-            if (request.disclosureRead?.shown?.body == KitBody.Skeleton) {
-                KitSkeleton(3)
-            } else {
-                KitMessage(stringResource(R.string.bot_run_notice_unread), action = KitAction(stringResource(R.string.retry), onClick = actions::retry))
-            }
-            return@KitSheet
+    ) { BotDisclosureText(request, actions::retry) }
+}
+
+/** What the person accepts, every line of it whole, or why it can't be read yet. */
+@Composable
+internal fun BotDisclosureText(request: BotRunRequest, onRetry: () -> Unit) {
+    val disclosure = request.disclosure
+    if (disclosure == null) {
+        if (request.disclosureRead?.shown?.body == KitBody.Skeleton) {
+            KitSkeleton(3)
+        } else {
+            KitMessage(stringResource(R.string.bot_run_notice_unread), action = KitAction(stringResource(R.string.retry), onClick = onRetry))
         }
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         if (disclosure.label.isNotEmpty()) KitNote(disclosure.label)
         DisclosureLines(R.string.bot_run_exposed, disclosure.exposed)
         DisclosureLines(R.string.bot_run_private, disclosure.private)
@@ -162,16 +173,23 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
 @Composable
 private fun DisclosureLines(title: Int, lines: List<String>) {
     if (lines.isEmpty()) return
-    KitSectionTitle(stringResource(title))
-    KitGroup { lines.forEach { KitRow(title = it) } }
+    KitSectionTitle(stringResource(title), Modifier.padding(top = KitSpace.s))
+    KitGroup { lines.forEach { KitRow(title = it, titleLines = KIT_WHOLE) } }
 }
 
 /** The run's deadline whole (T1, T33): what it understood, the passes that ended with their checks (T29), what was cut and can come back, and the devices it works on. */
 @Composable
 internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions, onDismiss: () -> Unit) {
-    val card = ui?.card
-    val context = LocalContext.current
     KitSheet(title = session?.name?.ifEmpty { null } ?: stringResource(R.string.bot_run_new_session), onDismiss = onDismiss) {
+        BotRunDetails(session, ui, actions)
+    }
+}
+
+@Composable
+internal fun BotRunDetails(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        val card = ui?.card
+        val context = LocalContext.current
         val strength = when (session?.strengthId) {
             "strong" -> stringResource(R.string.bot_harness_strong)
             "weak" -> stringResource(R.string.bot_harness_weak)
@@ -179,10 +197,10 @@ internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, 
         }
         if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
         if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
-        if (card == null) return@KitSheet
-        KitGroup { KitRow(title = dueWords(card)) }
+        if (card == null) return@Column
+        KitGroup { KitRow(title = dueWords(card), titleLines = KIT_WHOLE) }
         card.intent?.let {
-            KitSectionTitle(stringResource(R.string.plan_understood))
+            KitSectionTitle(stringResource(R.string.plan_understood), Modifier.padding(top = KitSpace.s))
             BotRunIntentParts(it)
         }
         if (card.passes.isNotEmpty()) {
@@ -201,28 +219,34 @@ internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, 
                 }
             }
         }
-        if (card.movable.isNotEmpty() || card.cuts.isNotEmpty()) {
-            KitSectionTitle(stringResource(R.string.bot_deadline_later))
+        if (card.movable.isNotEmpty()) {
+            KitSectionTitle(stringResource(R.string.programs_plan_steps), Modifier.padding(top = KitSpace.s))
             KitGroup {
-                // the later work in its order, which the person sets by moving a step up
+                // the plan's later steps in their order, which the person sets by moving one up
                 card.movable.forEachIndexed { index, step ->
                     val up = KitAction(stringResource(R.string.bot_deadline_move_up), enabled = ui.act.isEmpty()) {
                         actions.moveStep(card, step.id, card.movable[index - 1].id)
                     }
                     KitRow(
                         title = step.title,
+                        titleLines = KIT_WHOLE,
                         supporting = if (0 < step.minutes) waitWords(step.minutes * MINUTE) else null,
                         end = if (0 < index) KitEnd.Act(up) else KitEnd.None,
                     )
                 }
+            }
+        }
+        if (card.cuts.isNotEmpty()) {
+            KitSectionTitle(stringResource(R.string.bot_deadline_later), Modifier.padding(top = KitSpace.s))
+            KitGroup {
                 card.cuts.forEach { cut ->
                     val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
-                    KitRow(title = cut.title, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)
+                    KitRow(title = cut.title, titleLines = KIT_WHOLE, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)
                 }
             }
         }
         if (card.hosts.isNotEmpty()) {
-            if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size))
+            if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size), Modifier.padding(top = KitSpace.s))
             KitGroup {
                 card.hosts.forEach { host ->
                     fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
