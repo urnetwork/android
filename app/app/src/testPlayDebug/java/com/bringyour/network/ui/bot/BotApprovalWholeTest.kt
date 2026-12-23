@@ -93,7 +93,7 @@ class BotApprovalWholeTest {
 
     @Test @Config(fontScale = 2f)
     fun norInLargestText() =
-        assertEquals(listOf("rm -rf ", "/srv/web/", "releases/2.9.4 ", "/srv/web/", "releases/3.0.0"), lines(328.dp))
+        assertEquals(listOf("rm -rf ", "/srv/web/releases/", "2.9.4 ", "/srv/web/releases/", "3.0.0"), lines(328.dp))
 
     @Test
     fun theFeedShowsTheWholeActionBesideApprove() {
