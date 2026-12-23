@@ -853,6 +853,11 @@ class LoginActivity : AppCompatActivity() {
         targetUrl: String?,
         defaultLocation: String?
     ) {
+        // nothing for a new main screen to read: the open one shows as it stands
+        if (targetUrl == null && defaultLocation == null && OpenMainScreens.show(this)) {
+            return
+        }
+
         val intent = Intent(this@LoginActivity, MainActivity::class.java)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
 
