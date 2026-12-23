@@ -3010,6 +3010,7 @@
     <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
     <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
     <string name="private_address_unreadable">This address can’t be read. Make sure you know where it goes.</string>
+    <string name="private_already_sent">Already sent to %1$s</string>
     <string name="private_call_length">Characters: %1$d</string>
     <string name="private_cannot_answer">This device can’t check that it’s you, so it can’t answer.</string>
     <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>

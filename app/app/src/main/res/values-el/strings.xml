@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Αυτή η διεύθυνση μοιάζει με γνωστό όνομα, αλλά γράφεται διαφορετικά.</string>
     <string name="private_address_number">Αυτή η διεύθυνση είναι αριθμός, όχι όνομα. Βεβαιωθείτε ότι ξέρετε πού οδηγεί.</string>
     <string name="private_address_unreadable">Δεν είναι δυνατή η ανάγνωση αυτής της διεύθυνσης. Βεβαιωθείτε ότι γνωρίζετε πού οδηγεί.</string>
+    <string name="private_already_sent">Στάλθηκε ήδη σε: %1$s</string>
     <string name="private_call_length">Χαρακτήρες: %1$d</string>
     <string name="private_cannot_answer">Αυτή η συσκευή δεν μπορεί να επαληθεύσει ότι είστε εσείς, οπότε δεν μπορεί να απαντήσει.</string>
     <string name="private_commits">Τα commits δεν αλλάζουν. Αν αυτό το κείμενο υπάρχει σε κάποιο, αλλάξτε τον κωδικό ή το κλειδί.</string>

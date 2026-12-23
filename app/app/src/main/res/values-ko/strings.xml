@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">이 주소는 잘 알려진 이름과 비슷하지만 철자가 다릅니다.</string>
     <string name="private_address_number">이 주소는 이름이 아니라 숫자입니다. 어디로 연결되는지 확인하세요.</string>
     <string name="private_address_unreadable">이 주소를 읽을 수 없습니다. 어디로 연결되는지 알고 있는지 확인하세요.</string>
+    <string name="private_already_sent">이미 보낸 곳: %1$s</string>
     <string name="private_call_length">글자 수: %1$d</string>
     <string name="private_cannot_answer">이 기기에서는 본인 확인을 할 수 없어 답할 수 없습니다.</string>
     <string name="private_commits">커밋은 변경되지 않습니다. 이 텍스트가 커밋에 있으면 비밀번호나 키를 변경하세요.</string>

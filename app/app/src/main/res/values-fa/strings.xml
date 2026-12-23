@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">این نشانی شبیه نامی شناخته‌شده است، اما املای آن فرق دارد.</string>
     <string name="private_address_number">این نشانی یک عدد است، نه نام. مطمئن شوید که می‌دانید به کجا می‌رود.</string>
     <string name="private_address_unreadable">این نشانی خوانا نیست. مطمئن شوید می‌دانید به کجا می‌رود.</string>
+    <string name="private_already_sent">پیش‌تر فرستاده شده به: %1$s</string>
     <string name="private_call_length">تعداد نویسه‌ها: %1$d</string>
     <string name="private_cannot_answer">این دستگاه نمی‌تواند بررسی کند که خود شما هستید، پس نمی‌تواند پاسخ دهد.</string>
     <string name="private_commits">کامیت‌ها تغییر نمی‌کنند. اگر این متن در یکی از آن‌هاست، گذرواژه یا کلید را عوض کنید.</string>

@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Tato adresa vypadá jako známé jméno, ale píše se jinak.</string>
     <string name="private_address_number">Tato adresa je číslo, ne jméno. Ujistěte se, že víte, kam vede.</string>
     <string name="private_address_unreadable">Tuto adresu nelze přečíst. Ujistěte se, že víte, kam vede.</string>
+    <string name="private_already_sent">Už odesláno: %1$s</string>
     <string name="private_call_length">Počet znaků: %1$d</string>
     <string name="private_cannot_answer">Toto zařízení nemůže ověřit, že jste to vy, takže nemůže odpovědět.</string>
     <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>

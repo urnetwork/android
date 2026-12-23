@@ -2950,6 +2950,7 @@
     <string name="private_address_lookalike">Anwani hii inafanana na jina linalojulikana, lakini imeandikwa tofauti.</string>
     <string name="private_address_number">Anwani hii ni nambari, si jina. Hakikisha unajua inaelekea wapi.</string>
     <string name="private_address_unreadable">Anwani hii haiwezi kusomwa. Hakikisha unajua inaelekea wapi.</string>
+    <string name="private_already_sent">Tayari imetumwa kwa %1$s</string>
     <string name="private_call_length">Herufi: %1$d</string>
     <string name="private_cannot_answer">Kifaa hiki hakiwezi kuthibitisha kuwa ni wewe, kwa hiyo hakiwezi kujibu.</string>
     <string name="private_commits">Commit hazibadilishwi. Ikiwa maandishi haya yako kwenye mojawapo, badilisha nenosiri au ufunguo.</string>

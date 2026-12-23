@@ -123,12 +123,13 @@ private fun PrivacyQuestion(entry: PrivacyEntry, onDecide: (PrivacyEntry, keep: 
     val tail = if (entry.tail.isEmpty()) null else stringResource(R.string.private_ends, pageAddress(entry.tail))
     KitAttention(
         title = kitFacts(kind, tail).orEmpty(),
-        body = (
-            listOfNotNull(if (entry.recommended) stringResource(R.string.private_recommended) else null, pageTime(entry.firstSeenMillis)) + entry.copies.words()
-            ).joinToString("\n"),
+        body = (listOfNotNull(kitFacts(stringResource(R.string.private_found_at), pageTime(entry.firstSeenMillis))) + entry.copies.words()).joinToString("\n"),
         command = entry.maskedContext.ifEmpty { null },
         actions = buildList {
-            if (entry.canRedact) add(KitAction(stringResource(R.string.private_redact)) { onDecide(entry, false, false) })
+            if (entry.canRedact) {
+                val recommended = if (entry.recommended) stringResource(R.string.private_recommended) else null
+                add(KitAction(kitFacts(stringResource(R.string.private_redact), recommended).orEmpty()) { onDecide(entry, false, false) })
+            }
             if (entry.canKeep) add(KitAction(stringResource(R.string.private_keep)) { onDecide(entry, true, false) })
             if (entry.canRedactAll) add(KitAction(stringResource(R.string.private_redact_all)) { onDecide(entry, false, true) })
         },
@@ -139,7 +140,7 @@ private fun PrivacyQuestion(entry: PrivacyEntry, onDecide: (PrivacyEntry, keep: 
 @Composable
 private fun List<PriorCopy>.words(): List<String> = map { copy ->
     listOfNotNull(
-        kitFacts(*copy.who.toTypedArray(), protectionWords(copy.label), pageTime(copy.atMillis)),
+        kitFacts(*copy.who.toTypedArray(), protectionWords(copy.label), pageTime(copy.atMillis))?.let { stringResource(R.string.private_already_sent, it) },
         if (copy.rotate) stringResource(R.string.private_sent) else null,
     ).joinToString("\n")
 }
