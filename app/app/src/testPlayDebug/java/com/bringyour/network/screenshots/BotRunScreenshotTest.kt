@@ -71,6 +71,7 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -145,7 +146,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theRunsDetails() {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Column(Modifier.fillMaxSize().background(SheetBackground).padding(top = 20.dp)) {
                     KitSheetContent("fix-login", foot = null) {
                         BotRunDetails(run.session, BotRunDeadlineUi("a1", card.copy(intent = understood, movable = later, cuts = cut)), object : BotRunDeadlineActions {})
@@ -194,7 +195,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         }
         val drawn = mutableStateOf(card)
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Frame(run, thread) {
                     BotRunDeadlineCard(BotRunDeadlineUi("a1", drawn.value), due, onOpen = {})
                     BotRunRequestCard(limit, asked)
@@ -219,7 +220,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             override fun stopTurn() { said += "stop" }
         }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(run.copy(canSend = true), thread, TextFieldValue("Also the docs"), actions) }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(run.copy(canSend = true), thread, TextFieldValue("Also the docs"), actions) }
         }
         compose.onNode(hasContentDescription("Send now to steer")).performClick()
         compose.onNode(hasContentDescription("Stop") and hasClickAction()).performClick()
@@ -250,7 +251,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         deadline: (@Composable () -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
     }
 

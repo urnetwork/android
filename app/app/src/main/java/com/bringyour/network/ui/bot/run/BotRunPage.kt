@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
@@ -179,7 +180,8 @@ internal fun BotConversation(
         BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).imePadding()) {
             val height = maxHeight
             Column(Modifier.fillMaxSize()) {
-                Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge)) { head(height) }
+                // over the transcript: a row that scrolls under it would take half of what it has to touch
+                Column(Modifier.zIndex(1f).fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge)) { head(height) }
                 Box(Modifier.weight(1f).fillMaxWidth()) { transcript() }
                 Column(
                     Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m),
@@ -321,7 +323,9 @@ private fun BotRunTranscript(
 @Composable
 internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
     if (state.following) return
-    Box(Modifier.fillMaxSize().padding(KitSpace.m), contentAlignment = Alignment.BottomCenter) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(KitSpace.m), contentAlignment = Alignment.BottomCenter) {
+        // where the window leaves less than its height, it would stand over the head
+        if (maxHeight < KitSpace.target) return@BoxWithConstraints
         IconButton(
             onClick = {
                 onNewest()

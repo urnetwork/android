@@ -88,7 +88,7 @@ class BotApprovalWholeTest {
             }
         }
         assertWhole(action)
-        compose.onNodeWithText("This run read outside content. Check the destination.").assertExists()
+        compose.onNodeWithText("This run read outside content. Check the destination.", substring = true).assertExists()
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()
             .performSemanticsAction(SemanticsActions.OnClick)
         // the very request that was shown, once: while it is on its way there is nothing to tap
@@ -127,7 +127,7 @@ class BotApprovalWholeTest {
                 }
             }
         }
-        compose.onNodeWithText("This run read outside content. Check the destination.").assertExists()
+        compose.onNodeWithText("This run read outside content. Check the destination.", substring = true).assertExists()
         assertWhole(action)
         compose.onNodeWithText("Approve").assertDoesNotExist()
     }

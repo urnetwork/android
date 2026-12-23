@@ -289,7 +289,7 @@ private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
             ),
         )
         else -> Column {
-            KitRow(title = effect.text, supporting = kitFacts(effectWords(effect), effect.description, bytes(effect.byteCount)))
+            KitRow(title = effect.text, supporting = kitFacts(effectWords(effect), effect.about, bytes(effect.byteCount)))
             if (effect.preview.isNotEmpty()) KitCode(effect.preview, Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m))
         }
     }

@@ -47,7 +47,7 @@ internal data class ProgramUi(
 internal data class ProgramPageUi(
     val item: ProgramItem,
     // untrusted
-    val description: String = "",
+    val description: String,
     val isOwner: Boolean = false,
     val trusted: Boolean = false,
     val nodes: List<ProgramNode> = emptyList(),

@@ -3,19 +3,23 @@ package com.bringyour.network.ui.bot.run
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
 import com.bringyour.network.ui.bot.review.VerdictText
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitAttention
@@ -66,14 +70,20 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
         else -> null
     }
     val idle = ui.act.isEmpty()
+    // on its side a phone has the width for the actions beside the time, and no height for them under it
+    val layout = LocalWindowLayout.current
+    val beside = layout.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND && WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND <= layout.widthDp
     Column {
         KitGroup {
-            KitRow(
-                title = title,
-                supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
-                end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
-                onClick = onOpen,
-            )
+            val time = @Composable { modifier: Modifier ->
+                KitRow(
+                    title = title,
+                    modifier = modifier,
+                    supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
+                    end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
+                    onClick = onOpen,
+                )
+            }
             val buttons = buildList {
                 if (card.canReview) add(KitAction(stringResource(R.string.bot_deadline_reviewed), enabled = idle) { actions.review(card) })
                 if (card.canExtend) add(KitAction("+" + waitWords(SHORT_EXTENSION * MINUTE), enabled = idle) { actions.extend(card, SHORT_EXTENSION) })
@@ -82,7 +92,18 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
                 if (card.canChangeDue) add(KitAction(stringResource(R.string.change), enabled = idle) { actions.change(card) })
                 if (card.canChangeDue && 0 < card.dueMillis) add(KitAction(stringResource(R.string.bot_deadline_none), enabled = idle) { actions.removeDue(card) })
             }
-            if (buttons.isNotEmpty()) KitActions(buttons, stringResource(R.string.bot_deadline_extend), Modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+            val decide = @Composable {
+                KitActions(buttons, stringResource(R.string.bot_deadline_extend), Modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+            }
+            if (beside && buttons.isNotEmpty()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    time(Modifier.weight(1f))
+                    decide()
+                }
+            } else {
+                time(Modifier)
+                if (buttons.isNotEmpty()) decide()
+            }
         }
         if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
     }

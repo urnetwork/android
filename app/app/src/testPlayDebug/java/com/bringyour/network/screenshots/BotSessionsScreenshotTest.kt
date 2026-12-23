@@ -18,17 +18,17 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.harnesses.BotHarnessAgent
-import com.bringyour.network.ui.bot.harnesses.BotHarnessHere
 import com.bringyour.network.ui.bot.harnesses.BotHarnessAgents
+import com.bringyour.network.ui.bot.harnesses.BotHarnessHere
 import com.bringyour.network.ui.bot.harnesses.BotHarnessItem
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesActions
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesFrame
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesUi
+import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.sessions.BotSessionDevice
 import com.bringyour.network.ui.bot.sessions.BotSessionFile
 import com.bringyour.network.ui.bot.sessions.BotSessionItem
 import com.bringyour.network.ui.bot.sessions.BotSessionJoined
-import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.sessions.BotSessionJoinedScreen
 import com.bringyour.network.ui.bot.sessions.BotSessionSwitch
 import com.bringyour.network.ui.bot.sessions.BotSessionsActions
@@ -43,6 +43,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
@@ -227,7 +228,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     private fun list(name: String, ui: BotSessionsUi = sample, query: String = "") {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotSessionsFrame(
                     ui = ui, host = null, query = TextFieldValue(query), nowMillis = now, actions = noActions,
                     onQuery = {}, onBack = {}, onCompact = {}, onNewSession = {}, onFile = {},
@@ -250,7 +251,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
             }
         }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotSessionsFrame(
                     ui = sample.copy(window = window(listOf(rows[1].copy(version = 7)))), host = null, query = TextFieldValue(),
                     nowMillis = now, actions = actions, onQuery = {}, onBack = {}, onCompact = {}, onNewSession = {}, onFile = {},
@@ -282,7 +283,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     // a sheet's inside where the sheet would be: a modal sheet is not in the window's picture
     private fun sheet(name: String, title: String, foot: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
                     Column(
                         modifier = Modifier
@@ -307,7 +308,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
             BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
         )
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotSessionJoinedScreen(
                     BotSessionJoined(
                         rows[2].key, label = "release-notes", deviceName = "workshop", state = "live",
@@ -345,7 +346,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     private fun harnesses(name: String) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotHarnessesFrame(
                     ui = harnessSample, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
                     onQuery = {}, onBack = {}, onCreate = {}, onSkills = {},

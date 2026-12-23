@@ -49,7 +49,7 @@ internal data class BotQuestionPart(
 internal data class BotQuestionOption(
     val option: Int,
     val label: String,
-    val description: String = "",
+    val about: String = "",
     val preview: String = "",
     val recommended: Boolean = false,
     val chosen: Boolean = false,
@@ -95,7 +95,7 @@ internal fun BotQuestionParts(
                     part.options.forEach { option ->
                         KitRow(
                             title = option.label,
-                            supporting = kitFacts(recommended.takeIf { option.recommended }, option.description),
+                            supporting = kitFacts(recommended.takeIf { option.recommended }, option.about),
                             end = KitEnd.Choice(option.chosen),
                             enabled = enabled,
                             onClick = { onChoose(index, option.option, !(option.chosen && part.multiple)) },

@@ -5,6 +5,7 @@ import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
@@ -106,6 +108,18 @@ internal fun interface BotDisclosureWords {
  */
 @Composable
 internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
+    Box(Modifier.padding(top = gapOver(row))) { RowContent(row, text, links, disclosures) }
+}
+
+// text that goes on stands at the row it goes on from, and a line about what is over it nearer than the next thing
+private fun gapOver(row: BotThreadRow): Dp = when {
+    row.continues -> KitSpace.none
+    row.part is BotThreadStatus || row.part is BotThreadLine -> KitSpace.s
+    else -> KitSpace.m
+}
+
+@Composable
+private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
     if (row.gone.isNotEmpty()) {
         KitNote(goneWords(row.gone))
         return
@@ -351,7 +365,7 @@ private fun PlanRow(plan: BotThreadPlan, onOpen: () -> Unit) {
             onClick = onOpen,
         )
         plan.steps.forEach { step ->
-            KitRow(title = step.title, supporting = step.note, supportingLines = 2, end = KitEnd.Value(stepWords(step.state)))
+            KitRow(title = step.title, supporting = step.note.ifEmpty { null }, supportingLines = 2, end = KitEnd.Value(stepWords(step.state)))
         }
     }
 }

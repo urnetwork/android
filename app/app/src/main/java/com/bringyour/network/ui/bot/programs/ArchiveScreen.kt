@@ -19,8 +19,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -314,7 +314,7 @@ internal fun DiffText(
                     .then(if (tone == null) Modifier else Modifier.background(tone.tint))
                     .fillMaxWidth()
                     .padding(horizontal = KitSpace.edge)
-                    .then(if (word == null) Modifier else Modifier.semantics { contentDescription = word + ": " + line.text }),
+                    .then(if (word == null) Modifier else Modifier.semantics { stateDescription = word }),
             )
         }
     }

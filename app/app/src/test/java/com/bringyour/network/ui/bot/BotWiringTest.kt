@@ -66,8 +66,8 @@ class BotWiringTest {
         val reaching = sources.filter { Regex("""import com\.bringyour\.sdk\.(?!Sdk\n)""").containsMatchIn(it.readText()) }.map { it.name }.sorted()
         assertEquals(
             listOf(
-                "BotAgentsController.kt", "BotAttachedController.kt", "BotHarnessesController.kt", "BotLeftOpenController.kt", "BotPageViewModel.kt", "BotQuestion.kt",
-                "BotRunController.kt", "BotRunPages.kt", "BotSessionsController.kt", "BotThreadController.kt",
+                "BotAgentsController.kt", "BotAttachedController.kt", "BotHarnessesController.kt", "BotLeftOpenController.kt",
+                "BotLeftOpenNavigation.kt", "BotPageViewModel.kt", "BotQuestion.kt", "BotRunController.kt", "BotRunPages.kt", "BotSessionsController.kt", "BotThreadController.kt",
             ),
             reaching,
         )
