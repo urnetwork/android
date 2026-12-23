@@ -8,6 +8,9 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.sdk.Sdk
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.NumberFormat
 import java.util.Locale
 
 /** The types of task, in the order they show. */
@@ -111,3 +114,14 @@ internal fun modelFileWords(file: ModelFileUi, locale: Locale): String? = kitFac
         R.plurals.models_speed, file.tokensPerSecond.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), file.tokensPerSecond, file.rateDevice,
     ),
 )
+
+/** A local model's size, in the locale's numbers: "1.2 GB", "850 MB". */
+internal fun modelsSize(byteCount: Long, locale: Locale): String {
+    val units = listOf("B" to 1L, "KB" to 1_000L, "MB" to 1_000_000L, "GB" to 1_000_000_000L, "TB" to 1_000_000_000_000L)
+    val (unit, scale) = units.last { (_, scale) -> byteCount >= scale || scale == 1L }
+    val format = NumberFormat.getNumberInstance(locale).apply {
+        maximumFractionDigits = if (scale >= 1_000_000_000L) 1 else 0
+        minimumFractionDigits = 0
+    }
+    return format.format(BigDecimal.valueOf(byteCount).divide(BigDecimal.valueOf(scale), 1, RoundingMode.HALF_UP)) + " " + unit
+}

@@ -75,9 +75,13 @@ internal class PickerViewModel @Inject constructor(
     private var task = ""
     private var page: SidecarPage<*, SidecarModelPickerViewController, PickerUi>? = null
 
-    /** The page of [target], the one before it closed. A personal picker opens on the last type that was chosen. */
+    /**
+     * The page of [target], the one before it closed. A personal picker opens
+     * on the last type that was chosen. One that is done is opened anew: it
+     * would close again at once, with the model it was closed with.
+     */
     fun open(target: PickerTarget): SidecarPage<*, SidecarModelPickerViewController, PickerUi> {
-        page?.takeIf { this.target == target }?.let { return it }
+        page?.takeIf { this.target == target && it.snapshot?.isDone != true }?.let { return it }
         page?.close()
         this.target = target
         task = target.task.ifEmpty { if (target.use == Sdk.SidecarModelUsePersonal) history.read() else "" }

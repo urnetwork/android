@@ -82,7 +82,7 @@ internal fun PickerScreen(
     val ui = page.shown() ?: PickerUi(read = pageReadOf(host), use = target.use, task = target.task)
     val done by rememberUpdatedState(onDone)
     val told by rememberUpdatedState(onTask)
-    LaunchedEffect(ui.saved, ui.chosen) { if (ui.saved || ui.chosen.isNotEmpty()) done(ui.chosen) }
+    LaunchedEffect(ui.saved, ui.chosen) { if (ui.isDone) done(ui.chosen) }
     LaunchedEffect(ui.task) { if (ui.task.isNotEmpty()) told(ui.task) }
     PickerFrame(ui, viewModel, onBack, routes, host)
 }

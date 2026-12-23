@@ -53,7 +53,10 @@ internal data class PickerUi(
     val chosen: String = "",
     val errorAct: String = "",
     val errorId: String = "",
-)
+) {
+    /** The pick is saved, or the caller's model chosen: the page has nothing left to ask. */
+    val isDone: Boolean get() = saved || chosen.isNotEmpty()
+}
 
 @Immutable
 internal data class ModelRowUi(
