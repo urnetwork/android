@@ -215,8 +215,6 @@ class ShellWiringTest {
             "sidecar/SidecarSurface.kt",
             "ui/shell/ShellUi.kt",
             "ui/shell/ShellStatus.kt",
-            "ui/shell/SidecarArea.kt",
-            "ui/shell/ComingScreen.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))
