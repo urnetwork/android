@@ -1,0 +1,113 @@
+package com.bringyour.network.ui.bot.models
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.sdk.Sdk
+import java.util.Locale
+
+/** The types of task, in the order they show. */
+internal val modelTasks = listOf(
+    Sdk.SidecarModelTaskChat, Sdk.SidecarModelTaskQuickFix, Sdk.SidecarModelTaskHardBug, Sdk.SidecarModelTaskBuild,
+    Sdk.SidecarModelTaskFiles, Sdk.SidecarModelTaskOps, Sdk.SidecarModelTaskResearch,
+)
+
+internal fun modelTaskWords(task: String): Int = when (task) {
+    Sdk.SidecarModelTaskQuickFix -> R.string.picker_quick_fix
+    Sdk.SidecarModelTaskHardBug -> R.string.picker_hard_bug
+    Sdk.SidecarModelTaskBuild -> R.string.picker_build
+    Sdk.SidecarModelTaskFiles -> R.string.picker_files
+    Sdk.SidecarModelTaskOps -> R.string.picker_ops
+    Sdk.SidecarModelTaskResearch -> R.string.picker_research
+    else -> R.string.picker_chat
+}
+
+/** What a type of task covers. */
+internal fun modelTaskExample(task: String): Int = when (task) {
+    Sdk.SidecarModelTaskQuickFix -> R.string.picker_quick_fix_example
+    Sdk.SidecarModelTaskHardBug -> R.string.picker_hard_bug_example
+    Sdk.SidecarModelTaskBuild -> R.string.picker_build_example
+    Sdk.SidecarModelTaskFiles -> R.string.picker_files_example
+    Sdk.SidecarModelTaskOps -> R.string.picker_ops_example
+    Sdk.SidecarModelTaskResearch -> R.string.picker_research_example
+    else -> R.string.picker_chat_example
+}
+
+internal fun modelGroupWords(group: String): Int = when (group) {
+    Sdk.SidecarModelGroupDevice -> R.string.picker_group_device
+    Sdk.SidecarModelGroupTee -> R.string.picker_group_tee
+    Sdk.SidecarModelGroupPlans -> R.string.picker_group_plans
+    Sdk.SidecarModelGroupProviders -> R.string.picker_group_providers
+    Sdk.SidecarModelGroupSessions -> R.string.models_harnesses
+    else -> R.string.picker_group_gone
+}
+
+/** Why a row is recommended, 0 for one that is not. */
+internal fun modelWhyWords(whyId: String): Int = when (whyId) {
+    Sdk.SidecarModelWhyBest -> R.string.picker_why_best
+    Sdk.SidecarModelWhyPrivateDevice -> R.string.picker_why_device
+    Sdk.SidecarModelWhyPrivateTee -> R.string.picker_group_tee
+    Sdk.SidecarModelWhyPlans -> R.string.picker_why_plans
+    else -> 0
+}
+
+/** Why a change wasn't made. */
+internal fun modelErrorWords(errorAct: String, errorId: String): Int = when {
+    errorId == Sdk.SidecarModelErrorChanged -> R.string.models_changed
+    errorId == Sdk.SidecarModelErrorRefused -> R.string.models_not_allowed
+    errorAct == Sdk.SidecarModelActDownload -> R.string.models_pull_failed
+    errorAct == Sdk.SidecarModelActRemove -> R.string.models_remove_failed
+    else -> R.string.models_change_failed
+}
+
+/** Why a download ended (CO-49). */
+internal fun modelFileErrorWords(errorId: String): Int = when (errorId) {
+    "download_corrupt" -> R.string.models_pull_corrupt
+    "download_unavailable" -> R.string.models_pull_unavailable
+    "download_no_space" -> R.string.models_pull_no_space
+    "model_refused" -> R.string.models_pull_refused
+    else -> R.string.models_pull_failed
+}
+
+internal fun modelSessionWords(state: String): Int = when (state) {
+    Sdk.SidecarModelSessionIdle -> R.string.bot_agent_status_idle
+    Sdk.SidecarModelSessionBusy -> R.string.attached_busy
+    Sdk.SidecarModelSessionClosed -> R.string.bot_agent_status_offline
+    Sdk.SidecarModelSessionTeamTeeOnly -> R.string.models_team_tee_floor
+    Sdk.SidecarModelSessionTeeOnly -> R.string.models_tee_only_active
+    Sdk.SidecarModelSessionTeamNotAllowed -> R.string.models_team_unsupported_harness
+    Sdk.SidecarModelSessionNotAllowed -> R.string.models_not_allowed
+    else -> R.string.sidecar_state_unavailable
+}
+
+/** "20×", with "projected" while no test measured it, or the words of a tag that has no number. */
+@Composable
+internal fun modelTagWords(tag: ModelTagUi): String = when (tag.state) {
+    Sdk.SidecarModelTagProjected -> kitFacts(tag.text, stringResource(R.string.picker_projected)).orEmpty()
+    Sdk.SidecarModelTagNone, "" -> stringResource(R.string.picker_no_tag)
+    else -> tag.text
+}
+
+/** What a model costs: "Local · free", its prices for a million tokens, or the catalog's own words for a plan or a pair. */
+@Composable
+internal fun modelPriceWords(row: ModelRowUi, locale: Locale): String = when {
+    row.local && row.free -> stringResource(R.string.picker_free)
+    0 <= row.inputNanoUsd && 0 <= row.outputNanoUsd -> stringResource(
+        R.string.models_price, kitMoney(row.inputNanoUsd, KitMoney.Price, locale), kitMoney(row.outputNanoUsd, KitMoney.Price, locale),
+    )
+    else -> row.price
+}
+
+/** A file's size, the memory it needs and its speed on the device the release measured. */
+@Composable
+internal fun modelFileWords(file: ModelFileUi, locale: Locale): String? = kitFacts(
+    if (file.byteCount == 0L) null else modelsSize(file.byteCount, locale),
+    if (file.memoryByteCount == 0L) null else stringResource(R.string.picker_memory, modelsSize(file.memoryByteCount, locale)),
+    if (file.tokensPerSecond == 0L) null else pluralStringResource(
+        R.plurals.models_speed, file.tokensPerSecond.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), file.tokensPerSecond, file.rateDevice,
+    ),
+)

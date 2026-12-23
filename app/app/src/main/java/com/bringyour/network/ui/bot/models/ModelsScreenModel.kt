@@ -69,7 +69,6 @@ internal class ModelsScreenModel(
     private val post: (() -> Unit) -> Unit,
     private val settings: ModelsScreenSettings,
 ) {
-    val picker = ModelPickerModel(post)
     var ui by mutableStateOf(ModelsUi())
         private set
 
@@ -92,13 +91,11 @@ internal class ModelsScreenModel(
             if (visible) {
                 read(Read.PULLS)
                 read(Read.SETTINGS)
-                picker.refresh()
             }
         }
     }
 
     fun setTarget(host: SidecarHostState, next: ModelsController?) {
-        picker.bind(if (sidecarSurfaceRuns(host)) next as? ModelPickerController else null)
         val changed = next !== controller
         if (changed) {
             generation += 1
@@ -124,7 +121,6 @@ internal class ModelsScreenModel(
     fun setVisible(next: Boolean) {
         if (visible == next) return
         visible = next
-        picker.show(next)
         if (next) readAll()
     }
 
@@ -290,7 +286,6 @@ internal class ModelsScreenModel(
     }
 
     fun close() {
-        picker.bind(null)
         generation += 1
         controller = null
         reading.clear()
