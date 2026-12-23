@@ -63,7 +63,6 @@ import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.account.beta.BetaAccess
 import com.bringyour.network.ui.account.beta.SdkBetaSdk
-import com.bringyour.network.ui.burner.actions.BurnerMailVisitModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.stats.BlockActionsViewModel
 import com.bringyour.network.ui.stats.BlockerViewModel
@@ -131,11 +130,6 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
     val pointsLeaderboard = keep(PointsLeaderboardViewModel(deviceManager, context))
     // the default leaderboard tab; with no device it has no board until a test gives it one
     val protocolLeaderboard = keep(ProtocolLeaderboardViewModel(deviceManager))
-
-    // The Team domain page observes the same unopened host and gate as the rest of this window.
-    fun prepareMailDomain() {
-        keep(BurnerMailVisitModel(sidecarHost, sidecarHost, sidecarGate))
-    }
 
     private fun <T : ViewModel> keep(viewModel: T): T {
         val factory = object : ViewModelProvider.Factory {

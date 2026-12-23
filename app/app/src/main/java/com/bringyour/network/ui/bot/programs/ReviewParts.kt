@@ -1,0 +1,164 @@
+package com.bringyour.network.ui.bot.programs
+
+import android.icu.text.ListFormatter
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.settings.disclosures.disclosureWords
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+
+/**
+ * What the person accepts before the act, each on a card of its own: the
+ * whole text first, and its switch under it. A text that could not be read
+ * has no switch, since nobody can accept what they were not shown.
+ */
+internal fun KitColumnScope.reviewAsks(
+    review: ReviewUi,
+    onRetry: () -> Unit,
+    onAccept: (version: Long, key: String, accepted: Boolean) -> Unit,
+) {
+    for (ask in review.asks) {
+        group("ask:" + ask.key) { ReviewAskCard(ask, enabled = !review.acting) { onAccept(review.version, ask.key, it) } }
+    }
+    if (review.textsUnread) {
+        block("asks-unread") {
+            KitMessage(
+                stringResource(R.string.review_text_unread),
+                action = KitAction(stringResource(R.string.retry), onClick = onRetry),
+                inCard = true,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReviewAskCard(ask: ReviewAsk, enabled: Boolean, onAccept: (Boolean) -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    val title = stringResource(
+        when (ask.kindId) {
+            Sdk.SidecarReviewAskReviewer -> R.string.delivery_review_title
+            Sdk.SidecarReviewAskDrafts -> R.string.templates_drafts
+            Sdk.SidecarReviewAskEditor -> R.string.programs_propose
+            Sdk.SidecarReviewAskFinish -> R.string.programs_allow_finish
+            Sdk.SidecarReviewAskMentor -> R.string.amp_mentor
+            else -> R.string.bot_run_models_title
+        },
+    )
+    val agents = ask.agents.map(::untrusted).takeIf { it.isNotEmpty() }?.let { ListFormatter.getInstance(locale).format(it) }
+    if (ask.disclosure == null) SentenceRow(title, agents) else DisclosureCardText(kitFacts(title, agents).orEmpty(), ask.disclosure)
+    if (!ask.unread) KitRow(title = stringResource(R.string.programs_accept), end = KitEnd.Switch(ask.accepted, onAccept), enabled = enabled)
+}
+
+/** A disclosure whole on one card, in the policy's words and order, and last which edition it is. */
+@Composable
+internal fun DisclosureCardText(title: String, text: DisclosureUi) {
+    val words = disclosureWords(text)
+    Column(
+        Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) {
+        Text(title, style = KitType.detail, color = TextMuted)
+        listOf(text.summary, text.labelText, text.asksText).filter { it.isNotEmpty() }.forEach { ReviewText(it) }
+        if (text.exposed.isNotEmpty()) {
+            Text(words.exposed, style = KitType.detail, color = TextMuted)
+            text.exposed.forEach { ReviewText(it) }
+        }
+        if (text.privateLines.isNotEmpty()) {
+            Text(words.privateTitle, style = KitType.detail, color = TextMuted)
+            text.privateLines.forEach { ReviewText(it) }
+        }
+        Text(words.edition, style = KitType.detail, color = TextMuted)
+    }
+}
+
+/**
+ * A sentence, or a name that must be seen to its end, on a card of rows. A
+ * row's title is cut at one line: what a person agrees to never is.
+ */
+@Composable
+internal fun SentenceRow(text: String, supporting: String? = null) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {}
+            .heightIn(min = KitSpace.row)
+            .padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        ReviewText(text)
+        if (!supporting.isNullOrEmpty()) KitNote(supporting)
+    }
+}
+
+@Composable
+internal fun ReviewText(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = KitType.body, color = TextPrimary)
+}
+
+/** An act that waits for an approval on another device, over what was reviewed. */
+internal fun KitColumnScope.reviewPending(review: ReviewUi) {
+    if (review.stageId != Sdk.SidecarReviewStagePending) return
+    block("pending") {
+        KitAttention(
+            title = stringResource(R.string.bot_run_approval_title),
+            body = stringResource(R.string.bot_run_approval_elsewhere),
+            actions = emptyList(),
+        )
+    }
+}
+
+/**
+ * The foot of a page that is reviewed first: why the last step didn't go
+ * through, then the one button. It reviews the form, then does the act.
+ */
+@Composable
+internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit) {
+    reviewProblemWords(review.problemId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
+    val reviewed = review.stageId == Sdk.SidecarReviewStageReview
+    if (review.stageId == Sdk.SidecarReviewStagePending || review.stageId == Sdk.SidecarReviewStageDone) return
+    KitButton(
+        KitAction(
+            if (reviewed) act else stringResource(R.string.bot_thr_review),
+            enabled = if (reviewed) review.canAct else review.canReview,
+        ) { if (reviewed) onAct(review.version) else onReview() },
+        KitWeight.Primary,
+        fill = true,
+        busy = review.reviewing || review.acting,
+    )
+}
+
+/** Why a review or its act stopped; null for nothing. */
+@Composable
+internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
+    "" -> null
+    Sdk.SidecarReviewProblemRefused -> stringResource(R.string.review_refused)
+    Sdk.SidecarReviewProblemExpired -> stringResource(R.string.review_expired)
+    Sdk.SidecarReviewProblemOffline -> stringResource(R.string.load_failed)
+    Sdk.SidecarReviewProblemUnavailable -> stringResource(R.string.sidecar_state_unavailable)
+    Sdk.SidecarReviewProblemNotAllowed -> stringResource(R.string.models_not_allowed)
+    else -> stringResource(R.string.connected_apps_unconfirmed)
+}

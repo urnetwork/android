@@ -60,8 +60,10 @@ data class ShellLanding(
     // reached as a tap on the tab reaches it, else shown as it was left
     val tap: Boolean,
     val screenIds: List<String>,
-    // where the last screen already shows, it stays
+    // where the last screen already shows, of the same item, it stays
     val once: Boolean,
+    // what the last screen shows, "" for a screen that is one
+    val itemId: String = "",
 )
 
 /** What a tap on a tab does (the sdk's SidecarShellTap ids). */

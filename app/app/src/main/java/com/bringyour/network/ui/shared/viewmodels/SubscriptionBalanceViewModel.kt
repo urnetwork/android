@@ -30,6 +30,7 @@ import com.bringyour.network.ui.upgrade.TrialReminderSnapshot
 import com.bringyour.network.ui.upgrade.TrialReminders
 import com.bringyour.network.ui.upgrade.TrialStatusSnapshot
 import com.bringyour.network.ui.upgrade.planStore
+import com.bringyour.network.ui.upgrade.solanaPurchaseEventProduct
 import com.bringyour.network.TAG
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
@@ -917,12 +918,15 @@ class SubscriptionBalanceViewModel @Inject constructor(
                             if (serverIsPro) {
                                 pendingSolanaPurchase?.let { (plan, amountUsd) ->
                                     pendingSolanaPurchase = null
-                                    // a USDC year: the sdk's product for the coin (pro_yearly_usdc)
-                                    com.bringyour.network.analytics.ClientEvents.purchaseCompleted(
-                                        Sdk.EventStoreSolana,
-                                        Sdk.cryptoPaymentEventProduct(Sdk.CryptoAssetUsdcSolana),
-                                        plan, false, amountUsd, "USD",
-                                    )
+                                    // a USDC year: the flavor's product for it (pro_yearly_usdc);
+                                    // none on Play, which records no Solana purchase
+                                    solanaPurchaseEventProduct()?.let { product ->
+                                        com.bringyour.network.analytics.ClientEvents.purchaseCompleted(
+                                            Sdk.EventStoreSolana,
+                                            product,
+                                            plan, false, amountUsd, "USD",
+                                        )
+                                    }
                                 }
                             }
                             val provideControlMode = deviceManager.provideControlMode

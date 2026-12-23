@@ -1,0 +1,331 @@
+package com.bringyour.network.ui.bot.run
+
+import android.text.format.DateFormat
+import android.text.format.Formatter
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.ui.bot.BotAnswerField
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZoneOffset
+
+/** T11: how much of the context is in use, what the summary is to keep, and Compact. */
+@Composable
+internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) -> Unit, onDismiss: () -> Unit) {
+    var focus by rememberSaveable { mutableStateOf(compact.focus) }
+    val busy = compact.state == Sdk.SidecarBotCompactCompacting
+    KitSheet(
+        title = stringResource(R.string.bot_run_compact_title),
+        onDismiss = onDismiss,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.bot_run_compact), enabled = compact.state == Sdk.SidecarBotCompactReady && !compact.offline) { onCompact(focus) },
+                KitWeight.Primary, fill = true, busy = busy,
+            )
+        },
+    ) {
+        when (compact.state) {
+            Sdk.SidecarBotCompactEmpty -> KitNote(stringResource(R.string.bot_run_compact_nothing))
+            Sdk.SidecarBotCompactBusy -> KitNote(stringResource(R.string.bot_work_working))
+            else -> if (0 < compact.contextWindow) {
+                KitNote(stringResource(R.string.bot_run_compact_context, compact.contextTokens, compact.contextWindow))
+            }
+        }
+        BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
+        KitNote(stringResource(R.string.bot_run_compact_kept))
+        if (compact.offline) KitNote(stringResource(R.string.sidecar_state_offline))
+        if (compact.failed) KitNote(kitFacts(stringResource(R.string.bot_run_compact_failed), compact.failedText).orEmpty())
+    }
+}
+
+/** What another model costs a session that is under way: it reads the whole context once at full price. */
+@Composable
+internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version: Long) -> Unit, onDismiss: () -> Unit) {
+    val changing = change.state == Sdk.SidecarBotModelChangeChanging
+    val locale = LocalConfiguration.current.locales[0]
+    KitSheet(
+        title = stringResource(R.string.bot_run_models_title),
+        onDismiss = onDismiss,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.continue_txt), enabled = change.state == Sdk.SidecarBotModelChangeReady) { onConfirm(change.version) },
+                KitWeight.Primary, fill = true, busy = changing,
+            )
+        },
+    ) {
+        KitGroup { KitRow(title = change.toModel, supporting = change.fromModel) }
+        when (change.state) {
+            Sdk.SidecarBotModelChangeReading -> KitSkeleton(1)
+            Sdk.SidecarBotModelChangeReady, Sdk.SidecarBotModelChangeChanging -> {
+                val share = NumberFormat.getPercentInstance(locale).format(change.cachedPercent / 100.0)
+                val tokens = NumberFormat.getInstance(locale).format(change.contextTokens)
+                // each digit of what is charged: the person agrees to it here
+                KitNote(
+                    stringResource(
+                        R.string.compute_tier_switch, tokens,
+                        kitMoney(change.writeNanoUsd, KitMoney.Exact, locale), kitMoney(change.readNanoUsd, KitMoney.Exact, locale), share,
+                    ),
+                )
+            }
+            else -> KitNote(
+                kitFacts(
+                    stringResource(R.string.bot_run_model_failed),
+                    if (change.offline) stringResource(R.string.bot_agent_status_offline) else change.failedText,
+                ).orEmpty(),
+            )
+        }
+    }
+}
+
+/** T22: the whole of what is accepted, at the version that the acknowledgment names. It isn't offered before it is read. */
+@Composable
+internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestActions, onDismiss: () -> Unit) {
+    val disclosure = request.disclosure
+    KitSheet(
+        title = disclosure?.summary ?: stringResource(R.string.bot_run_request_title),
+        onDismiss = onDismiss,
+        foot = {
+            KitButtonPair(
+                secondary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.bot_run_not_now), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) },
+                        KitWeight.Secondary, fill = true,
+                    )
+                },
+                primary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.bot_run_understand), enabled = disclosure != null && request.canAnswer) {
+                            if (disclosure != null) actions.acknowledge(request.key, disclosure)
+                        },
+                        KitWeight.Primary, fill = true, busy = request.sending,
+                    )
+                },
+            )
+        },
+    ) {
+        if (disclosure == null) {
+            if (request.disclosureRead?.shown?.body == KitBody.Skeleton) {
+                KitSkeleton(3)
+            } else {
+                KitMessage(stringResource(R.string.bot_run_notice_unread), action = KitAction(stringResource(R.string.retry), onClick = actions::retry))
+            }
+            return@KitSheet
+        }
+        if (disclosure.label.isNotEmpty()) KitNote(disclosure.label)
+        DisclosureLines(R.string.bot_run_exposed, disclosure.exposed)
+        DisclosureLines(R.string.bot_run_private, disclosure.private)
+        if (disclosure.asks.isNotEmpty()) KitNote(disclosure.asks)
+        if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
+    }
+}
+
+@Composable
+private fun DisclosureLines(title: Int, lines: List<String>) {
+    if (lines.isEmpty()) return
+    KitSectionTitle(stringResource(title))
+    KitGroup { lines.forEach { KitRow(title = it) } }
+}
+
+/** The run's deadline whole (T1, T33): what it understood, the passes that ended with their checks (T29), what was cut and can come back, and the devices it works on. */
+@Composable
+internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions, onDismiss: () -> Unit) {
+    KitSheet(title = session?.name?.ifEmpty { null } ?: stringResource(R.string.bot_run_new_session), onDismiss = onDismiss) {
+        BotRunDetails(session, ui, actions)
+    }
+}
+
+@Composable
+internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions) {
+    val card = ui?.card
+    val context = LocalContext.current
+    val strength = when (session?.strengthId) {
+        "strong" -> stringResource(R.string.bot_harness_strong)
+        "weak" -> stringResource(R.string.bot_harness_weak)
+        else -> null
+    }
+    if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
+    if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
+    if (card == null) return
+    KitGroup { KitRow(title = dueWords(card)) }
+    card.intent?.let {
+        KitSectionTitle(stringResource(R.string.plan_understood))
+        BotRunIntentParts(it)
+    }
+    if (card.passes.isNotEmpty()) {
+        KitGroup {
+            card.passes.forEach { pass ->
+                val title = when (pass.kind) {
+                    Sdk.SidecarRunResultFirstPass -> R.string.bot_deadline_first
+                    Sdk.SidecarRunResultNotKept -> R.string.bot_deadline_tried
+                    else -> R.string.bot_deadline_later
+                }
+                KitRow(
+                    title = stringResource(title),
+                    supporting = kitFacts(pass.checks, pass.detail, pass.review),
+                    end = if (0 < pass.atMillis) KitEnd.Value(clockTime(pass.atMillis)) else KitEnd.None,
+                )
+            }
+        }
+    }
+    if (card.movable.isNotEmpty()) {
+        KitSectionTitle(stringResource(R.string.programs_plan_steps))
+        KitGroup {
+            // the plan's later steps in their order, which the person sets by moving one up
+            card.movable.forEachIndexed { index, step ->
+                val up = KitAction(stringResource(R.string.bot_deadline_move_up), enabled = ui.act.isEmpty()) {
+                    actions.moveStep(card, step.id, card.movable[index - 1].id)
+                }
+                KitRow(
+                    title = step.title,
+                    supporting = if (0 < step.minutes) waitWords(step.minutes * MINUTE) else null,
+                    end = if (0 < index) KitEnd.Act(up) else KitEnd.None,
+                )
+            }
+        }
+    }
+    if (card.cuts.isNotEmpty()) {
+        KitSectionTitle(stringResource(R.string.bot_deadline_later))
+        KitGroup {
+            card.cuts.forEach { cut ->
+                val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
+                KitRow(title = cut.title, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)
+            }
+        }
+    }
+    if (card.hosts.isNotEmpty()) {
+        if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size))
+        KitGroup {
+            card.hosts.forEach { host ->
+                fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
+                KitRow(
+                    title = host.name.ifEmpty { host.deviceId },
+                    supporting = kitFacts(
+                        stringResource(R.string.bot_deadline_processor, host.cpuPercent),
+                        if (0 < host.memoryBytes) stringResource(R.string.bot_deadline_memory, size(host.memoryUsedBytes), size(host.memoryBytes)) else null,
+                        if (0 < host.diskBytes) stringResource(R.string.bot_deadline_storage, size(host.diskUsedBytes), size(host.diskBytes)) else null,
+                    ),
+                )
+            }
+        }
+    }
+    if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
+}
+
+/** What the next session starts with: whether it tries several ways at once, and the model that goes on where its own fails. */
+@Composable
+internal fun BotNextSessionSheet(next: BotRunNext, onSingleAttempt: (Boolean) -> Unit, onFallback: (() -> Unit)?, onNoFallback: () -> Unit, onAmplifiers: (() -> Unit)?, onDismiss: () -> Unit) {
+    KitSheet(title = stringResource(R.string.bot_run_new_session), onDismiss = onDismiss) {
+        KitGroup {
+            KitRow(
+                title = stringResource(R.string.amp_parallel),
+                supporting = stringResource(R.string.amp_parallel_line),
+                end = KitEnd.Switch(!next.singleAttempt) { onSingleAttempt(!it) },
+            )
+            val none = stringResource(R.string.none)
+            KitRow(
+                title = stringResource(R.string.amp_fallback),
+                supporting = next.fallback.ifEmpty { none },
+                end = if (next.fallback.isEmpty()) KitEnd.Go() else KitEnd.Act(KitAction(none, onClick = onNoFallback)),
+                onClick = onFallback,
+            )
+            if (onAmplifiers != null) KitRow(title = stringResource(R.string.amp_title), end = KitEnd.Go(), onClick = onAmplifiers)
+        }
+    }
+}
+
+/** Another time for the deadline: a day, then an hour. The controller refuses one that is past. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun BotDueSheet(card: BotRunCard, onSet: (dueMillis: Long) -> Unit, onDismiss: () -> Unit) {
+    val zone = remember { ZoneId.systemDefault() }
+    val from = remember(card.runId) { Instant.ofEpochMilli(maxOf(card.dueMillis, System.currentTimeMillis())).atZone(zone) }
+    val time = rememberTimePickerState(from.hour, from.minute, DateFormat.is24HourFormat(LocalContext.current))
+    val day = rememberDatePickerState(from.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+    KitSheet(
+        title = stringResource(R.string.bot_deadline_datetime, zone.id),
+        onDismiss = onDismiss,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.save), enabled = day.selectedDateMillis != null) {
+                    val date = Instant.ofEpochMilli(checkNotNull(day.selectedDateMillis)).atZone(ZoneOffset.UTC).toLocalDate()
+                    onSet(dueAt(date, LocalTime.of(time.hour, time.minute), zone))
+                    onDismiss()
+                },
+                KitWeight.Primary, fill = true,
+            )
+        },
+    ) {
+        DatePicker(day, title = null, showModeToggle = false)
+        TimeInput(time)
+    }
+}
+
+internal fun dueAt(day: LocalDate, time: LocalTime, zone: ZoneId): Long = day.atTime(time).atZone(zone).toInstant().toEpochMilli()
+
+/** A tool's whole output, a part at a time. */
+@Composable
+internal fun BotOutputSheet(output: BotThreadOutput, onPart: (offset: Long) -> Unit, onDismiss: () -> Unit) {
+    KitSheet(
+        title = stringResource(R.string.bot_run_output),
+        onDismiss = onDismiss,
+        foot = {
+            val next = output.nextOffset
+            if (output.offset <= 0 && output.byteCount <= next) return@KitSheet
+            KitButtonPair(
+                secondary = {
+                    KitButton(KitAction(stringResource(R.string.bot_run_output_start), enabled = 0 < output.offset) { onPart(0) }, KitWeight.Secondary, fill = true)
+                },
+                primary = {
+                    KitButton(KitAction(stringResource(R.string.next), enabled = next < output.byteCount) { onPart(next) }, KitWeight.Secondary, fill = true)
+                },
+            )
+        },
+    ) {
+        when (output.state) {
+            Sdk.SidecarReadLoading -> KitSkeleton(4)
+            Sdk.SidecarReadContent -> SelectionContainer { Text(output.text, style = KitType.code, color = TextPrimary) }
+            else -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { KitNote(stringResource(R.string.bot_run_gone_invalid)) }
+        }
+    }
+}

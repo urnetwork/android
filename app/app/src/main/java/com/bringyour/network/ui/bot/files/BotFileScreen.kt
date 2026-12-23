@@ -1,270 +1,278 @@
 package com.bringyour.network.ui.bot.files
 
-import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Redo
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
-import java.text.DateFormat
-import java.util.Date
+import com.bringyour.network.ui.bot.programs.DiffText
+import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.awaitCancellation
 
-/** This view replaces the terminal until the person returns. It is never
- * instanced by a tool call, an incoming event or a search response.
- */
+/** What the file's pages ask the editor for. */
+internal interface BotFileActions {
+    fun search(words: String, namesOnly: Boolean) = Unit
+    fun choose(key: String, draftId: String) = Unit
+    fun edit(revision: Long, edit: BotFileEdit, cursor: Int) = Unit
+    fun history(forward: Boolean) = Unit
+    fun find(words: String, next: Boolean) = Unit
+
+    // "" for the text as it is, or what to do with a conflict: mine, theirs, copy or resolve
+    fun save(choice: String) = Unit
+    fun export(share: Boolean) = Unit
+    fun back(discard: Boolean) = Unit
+}
+
+/** What the editor does for its pages. */
+internal class BotFileModelActions(private val model: BotFileScreenModel) : BotFileActions {
+    override fun search(words: String, namesOnly: Boolean) = model.act { search(words, namesOnly) }
+    override fun choose(key: String, draftId: String) = model.act { choose(key, draftId) }
+    override fun edit(revision: Long, edit: BotFileEdit, cursor: Int) =
+        model.act { editRange(revision, edit.start.toLong(), edit.end.toLong(), edit.text, cursor.toLong()) }
+    override fun history(forward: Boolean) = model.act { history(forward) }
+    override fun find(words: String, next: Boolean) = model.act { find(words, next) }
+    override fun save(choice: String) = model.act { save(choice) }
+    override fun export(share: Boolean) = model.act { export(share) }
+    override fun back(discard: Boolean) = model.act { back(discard) }
+}
+
+/** The file over the run, until the person goes back. No tool call, event or answer opens one. */
 @Composable
-internal fun BotFileScreen(ui: BotFileUi, model: BotFileScreenModel, host: BotFileHost) {
-    val selection = ui.selection ?: return
-    val file = ui.revision
+internal fun BotFileScreen(model: BotFileScreenModel, host: BotFileHost) {
+    val shown by model.shown.collectAsStateWithLifecycle()
+    if (shown.ui.closed) return
+    val actions = remember(model) { BotFileModelActions(model) }
     host.Pickers()
-    BackHandler { model.back() }
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(lifecycle, file?.session) {
-        if (file != null) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                try {
-                    awaitCancellation()
-                } finally {
-                    model.checkpoint()
-                }
-            }
-        }
-    }
-    Surface(Modifier.fillMaxSize()) {
-        Column(
-            Modifier.fillMaxSize().imePadding().padding(horizontal = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(enabled = !ui.busy, onClick = { model.back() }) {
-                    Text(stringResource(R.string.back))
-                }
-                if (file != null && ui.editable) {
-                    Button(enabled = ui.canSave, onClick = { model.save() }) {
-                        Text(stringResource(if (ui.waiter.isEmpty()) R.string.save else R.string.bot_file_save_now))
-                    }
-                }
-            }
-            if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if (ui.failed) {
-                Text(stringResource(R.string.dev_log_verbosity_unavailable), color = MaterialTheme.colorScheme.error)
-            }
-            if (file == null) {
-                BotFileResults(ui, selection, model)
-            } else {
-                Text(file.path, style = MaterialTheme.typography.titleMedium)
-                when {
-                    ui.conflict != null -> BotFileConflict(ui.conflict, ui.busy, model)
-                    else -> {
-                        BotFileActions(ui, file, model)
-                        BotFileText(ui, model, Modifier.weight(1f))
-                    }
-                }
-            }
-        }
-    }
+    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } })
 }
 
-/** Group expanded names by location in order of the best result. Only
- * materialize visible rows. The first five previews retain their ranking.
- */
+/** T44 to T46 in their frame, drawn from state alone. */
 @Composable
-private fun BotFileResults(ui: BotFileUi, selection: BotFileSelection, model: BotFileScreenModel) {
-    var words by remember(selection) { mutableStateOf(selection.query) }
-    val reply = ui.cards
-    if (reply?.items?.size != 1 || ui.list) {
-        Text(stringResource(R.string.bot_file_which), style = MaterialTheme.typography.titleLarge)
-    }
-    Row(Modifier.fillMaxWidth()) {
-        OutlinedTextField(
-            value = words,
-            onValueChange = { words = it },
-            label = { Text(stringResource(R.string.bot_sessions_search_action)) },
-            singleLine = true,
-            modifier = Modifier.weight(1f),
-        )
-        TextButton(enabled = !ui.busy && words.isNotBlank(), onClick = {
-            model.search(words, ui.list)
-        }) { Text(stringResource(R.string.bot_sessions_search_action)) }
-    }
-    if (ui.failed) {
-        TextButton(onClick = { model.search("", ui.list) }) { Text(stringResource(R.string.try_again)) }
-    }
-    if (reply == null) return
-    val groups = remember(reply, ui.list) { reply.items.groupBy { if (ui.list) it.location else "" } }
-    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(reply.coverage) { Text(it, color = MaterialTheme.colorScheme.error) }
-        if (ui.list || reply.items.isEmpty()) {
-            item { Text(stringResource(R.string.bot_sessions_returned_matches, reply.items.size)) }
-        }
-        groups.forEach { (location, cards) ->
-            if (location.isNotBlank()) item { Text(location, style = MaterialTheme.typography.titleSmall) }
-            items(cards) { card ->
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        BotFileDetails(card, namesOnly = ui.list)
-                        if (card.drafts.size > 1) {
-                            card.drafts.forEachIndexed { index, id ->
-                                TextButton(enabled = !ui.busy, onClick = { model.choose(card, id) }) {
-                                    Text(stringResource(R.string.migration_bar_open) + " " + (index + 1))
-                                }
-                            }
-                        } else if (ui.list || card.readOnly.isEmpty() || card.preview.isNotEmpty()) {
-                            TextButton(enabled = !ui.busy, onClick = { model.choose(card) }) {
-                                Text(stringResource(R.string.migration_bar_open))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if (reply.more > 0) item {
-            TextButton(enabled = ui.canList, onClick = { model.search("", true) }) {
-                Text(stringResource(R.string.bot_run_show_more) + " (" + reply.more + ")")
-            }
-        }
-    }
-}
-
-/** Use the same current metadata in the transcript and in the picker. */
-@Composable
-internal fun BotFileDetails(card: BotFileCard, namesOnly: Boolean = false) {
-    Text(card.name, style = MaterialTheme.typography.titleMedium)
-    Text(card.path, style = MaterialTheme.typography.bodySmall)
-    if (card.why.isNotEmpty()) Text(card.why)
-    if (namesOnly) return
-    val size = Formatter.formatFileSize(LocalContext.current, card.size)
-    Text(listOf(card.location, size).joinToString(" · "))
-    BotFileWriter(card.writer, card.modifiedSeconds)
-    if (card.preview.isNotEmpty()) Text(card.preview, fontFamily = FontFamily.Monospace)
-    if (card.readOnly.isNotEmpty()) Text(stringResource(R.string.bot_file_cant_edit))
-    if (card.drafts.isNotEmpty()) Text(stringResource(R.string.bot_file_draft))
-}
-
-/** The change credit is the one the host saw at the version check. */
-@Composable
-private fun BotFileWriter(writer: String, changed: Long) {
-    val time = if (changed > 0) DateFormat.getDateTimeInstance().format(Date(changed * 1000L)) else ""
-    val parts = listOf(writer, time).filter(String::isNotBlank)
-    if (parts.isNotEmpty()) Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-}
-
-/** Keep each consequential choice explicit. Back keeps the saved checkpoint. */
-@Composable
-private fun BotFileConflict(conflict: BotFileRevision, busy: Boolean, model: BotFileScreenModel) {
-    Text(stringResource(R.string.bot_file_conflict), style = MaterialTheme.typography.titleMedium)
-    BotFileWriter(conflict.writer, conflict.changedSeconds)
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            SelectionContainer { Text(conflict.text, fontFamily = FontFamily.Monospace) }
-        }
-        listOf(
-            BotFileChoice.Mine to R.string.bot_file_keep,
-            BotFileChoice.Theirs to R.string.bot_file_take,
-            BotFileChoice.Copy to R.string.bot_file_copy,
-            BotFileChoice.Resolve to R.string.bot_file_resolve,
-        ).forEach { (choice, label) ->
-            TextButton(enabled = !busy, onClick = { model.save(choice) }) { Text(stringResource(label)) }
-        }
-    }
-}
-
-/** Share and Export require a saved revision. The warning precedes the platform picker. */
-@Composable
-private fun BotFileActions(ui: BotFileUi, file: BotFileRevision, model: BotFileScreenModel) {
-    var confirm by remember(file.session) { mutableStateOf<Int?>(null) }
-    var finding by remember(file.session) { mutableStateOf(false) }
+internal fun BotFileFrame(shown: BotFileShown, actions: BotFileActions, onHidden: () -> Unit = {}) {
+    val ui = shown.ui
+    val file = ui.file
+    val conflict = ui.conflict
     when {
-        ui.waiter.isNotBlank() -> Text(ui.waiter + " · " + stringResource(R.string.bot_file_wants))
-        file.readOnly.isNotEmpty() -> Text(stringResource(R.string.calendar_links_read_only) + " · " + file.readOnly)
-        file.state == "waiting" -> Text(stringResource(R.string.bot_file_waiting))
-        ui.dirty -> Text(stringResource(R.string.bot_file_draft))
-        file.state == "merged" -> {
-            Text(stringResource(R.string.bot_file_merged))
-            BotFileWriter(file.writer, file.changedSeconds)
-        }
+        file == null -> FilesFrame(ui, actions)
+        conflict != null -> ConflictFrame(ui, file, conflict, actions)
+        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden)
     }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-        TextButton(onClick = { finding = !finding }) { Text(stringResource(R.string.bot_sessions_search_action)) }
-        TextButton(enabled = ui.undo, onClick = { model.history(false) }) {
-            Text(stringResource(R.string.burner_undo))
-        }
-        TextButton(enabled = ui.redo, onClick = { model.history(true) }) {
-            Text(stringResource(R.string.bot_file_redo))
-        }
-        if (ui.dirty) {
-            TextButton(enabled = ui.canDiscard, onClick = { confirm = R.string.burner_discard }) {
-                Text(stringResource(R.string.burner_discard))
-            }
-        } else {
-            listOf(R.string.share, R.string.bot_file_export).forEach { label ->
-                TextButton(enabled = ui.canExport, onClick = { confirm = label }) { Text(stringResource(label)) }
-            }
-        }
+}
+
+/** T44: the text, with one quiet line for where it stands. */
+@Composable
+private fun EditorFrame(ui: BotFileUi, file: BotFile, text: BotFileText, actions: BotFileActions, onHidden: () -> Unit) {
+    val typing = remember(file.path) { BotFileTyping(actions::edit) }
+    remember(typing, text) { typing.take(text) }
+    var finding by rememberSaveable(file.path) { mutableStateOf(false) }
+    // a string resource, what the person is asked before it is done
+    var asking by remember(file.path) { mutableStateOf<Int?>(null) }
+    val back = {
+        typing.flush()
+        actions.back(false)
     }
-    if (finding) {
-        Row(Modifier.fillMaxWidth()) {
-            OutlinedTextField(
-                value = ui.query,
-                onValueChange = { model.find(it, false) },
-                supportingText = { Text(stringResource(R.string.bot_sessions_returned_matches, ui.matches)) },
-                singleLine = true,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(enabled = ui.canAdvance, onClick = { model.find(ui.query, true) }) {
-                Text(stringResource(R.string.next))
+    BackHandler { if (finding) finding = false else back() }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle, typing) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            try {
+                awaitCancellation()
+            } finally {
+                // the app is left: what was typed is kept as a draft
+                typing.flush()
+                onHidden()
             }
         }
     }
-    confirm?.let { action ->
-        val discard = action == R.string.burner_discard
-        AlertDialog(
-            onDismissRequest = { confirm = null },
-            title = { Text(stringResource(action)) },
-            text = { Text(stringResource(if (discard) R.string.bot_file_draft else R.string.bot_file_warning)) },
-            dismissButton = {
-                TextButton(onClick = { confirm = null }) { Text(stringResource(R.string.cancel)) }
+    KitScreen(
+        title = untrusted(file.path.substringAfterLast('/')),
+        onBack = back,
+        modifier = Modifier.imePadding(),
+        action = if (file.readOnly.isNotEmpty()) null else {
+            KitAction(stringResource(if (ui.waiter.isEmpty()) R.string.save else R.string.bot_file_save_now), enabled = ui.canSave) {
+                typing.flush()
+                actions.save("")
+            }
+        },
+        overflow = listOfNotNull(
+            if (ui.canExport) KitAction(stringResource(R.string.share)) { asking = R.string.share } else null,
+            if (ui.canExport) KitAction(stringResource(R.string.bot_file_export)) { asking = R.string.bot_file_export } else null,
+            if (ui.canDiscard) KitAction(stringResource(R.string.burner_discard), danger = true) { asking = R.string.burner_discard } else null,
+        ),
+    ) {
+        Column(Modifier.fillMaxSize().padding(horizontal = KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            // what was not done says that the changes are kept too
+            KitNote(fileProblem(ui) ?: fileStands(ui, file))
+            BotFileField(typing, ui, Modifier.weight(1f))
+            if (finding) FindRow(ui, actions)
+            EditorTools(ui, typing, actions, finding) {
+                finding = !finding
+                if (!finding) actions.find("", false)
+            }
+        }
+    }
+    asking?.let { act ->
+        val discard = act == R.string.burner_discard
+        KitConfirm(
+            title = stringResource(act),
+            body = stringResource(if (discard) R.string.bot_file_discard_body else R.string.bot_file_warning),
+            confirm = KitAction(stringResource(act), danger = discard) {
+                asking = null
+                if (discard) actions.back(true) else actions.export(act == R.string.share)
             },
-            confirmButton = {
-                Button(onClick = {
-                    confirm = null
-                    if (discard) model.back(discard = true) else model.export(action == R.string.share)
-                }) { Text(stringResource(action)) }
-            },
+            onDismiss = { asking = null },
         )
     }
+}
+
+/** What stands between the person and this file, or where it is: the first of them that is true. */
+@Composable
+private fun fileStands(ui: BotFileUi, file: BotFile): String = when {
+    ui.waiter.isNotEmpty() -> kitFacts(stringResource(R.string.bot_file_wants), untrusted(ui.waiter)).orEmpty()
+    file.readOnly.isNotEmpty() -> kitFacts(stringResource(R.string.calendar_links_read_only), untrusted(file.readOnly)).orEmpty()
+    file.stateId == "waiting" -> stringResource(R.string.bot_file_waiting)
+    ui.dirty -> stringResource(R.string.bot_file_draft)
+    file.stateId == "merged" -> kitFacts(stringResource(R.string.bot_file_merged), changedBy(file.writer, file.changedAtMillis)).orEmpty()
+    else -> kitFacts(untrusted(file.path.substringBeforeLast('/', "")), changedBy(file.writer, file.changedAtMillis)).orEmpty()
+}
+
+/** "Changed 14:02 by build-helper", with what is known of it. */
+@Composable
+internal fun changedBy(writer: String, atMillis: Long): String? = when {
+    atMillis != 0L && writer.isNotEmpty() -> stringResource(R.string.bot_file_changed_by, pageTime(atMillis), untrusted(writer))
+    atMillis != 0L -> stringResource(R.string.bot_file_changed, pageTime(atMillis))
+    writer.isNotEmpty() -> untrusted(writer)
+    else -> null
+}
+
+/** What was not done. Leaving and saving keep the draft, and say so. */
+@Composable
+private fun fileProblem(ui: BotFileUi): String? = when (ui.failedId) {
+    "" -> null
+    Sdk.FileEditorActSave, Sdk.FileEditorActDraft -> stringResource(if (ui.offline) R.string.bot_file_save_offline else R.string.bot_file_save_failed)
+    Sdk.FileEditorActExport -> stringResource(R.string.bot_file_export_failed)
+    else -> stringResource(R.string.load_failed)
+}
+
+/** Over the keyboard, under the thumb: undo, redo and find. */
+@Composable
+private fun EditorTools(ui: BotFileUi, typing: BotFileTyping, actions: BotFileActions, finding: Boolean, onFind: () -> Unit) {
+    val move = { forward: Boolean ->
+        typing.flush()
+        actions.history(forward)
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { move(false) }, enabled = ui.canUndo) {
+            Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.burner_undo), tint = if (ui.canUndo) TextPrimary else TextMuted)
+        }
+        IconButton(onClick = { move(true) }, enabled = ui.canRedo) {
+            Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.bot_file_redo), tint = if (ui.canRedo) TextPrimary else TextMuted)
+        }
+        IconButton(onClick = onFind) {
+            Icon(Icons.Filled.Search, stringResource(if (finding) R.string.done else R.string.bot_sessions_search_action), tint = TextPrimary)
+        }
+    }
+}
+
+@Composable
+private fun FindRow(ui: BotFileUi, actions: BotFileActions) {
+    var typed by remember { mutableStateOf(TextFieldValue(ui.find)) }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) {
+            KitSearch(
+                value = typed,
+                onChange = {
+                    val changed = it.text != typed.text
+                    typed = it
+                    if (changed) actions.find(it.text, false)
+                },
+                label = stringResource(R.string.bot_file_find, ui.matchCount),
+                onSearch = { if (ui.canAdvance) actions.find(ui.find, true) },
+            )
+        }
+        KitButton(KitAction(stringResource(R.string.next), enabled = ui.canAdvance) { actions.find(ui.find, true) }, KitWeight.Text)
+    }
+}
+
+/** T45: who changed it and when, both texts line by line, then what to do with the two. */
+@Composable
+private fun ConflictFrame(ui: BotFileUi, file: BotFile, conflict: BotFileConflict, actions: BotFileActions) {
+    val yours = stringResource(R.string.bot_file_yours)
+    val theirs = stringResource(R.string.bot_file_theirs)
+    val changed = changedBy(conflict.writer, conflict.changedAtMillis)
+    val sides = "− $yours   + $theirs"
+    BackHandler { actions.back(false) }
+    KitScreen(
+        title = stringResource(R.string.bot_file_conflict),
+        onBack = { actions.back(false) },
+        foot = {
+            fileProblem(ui)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
+            KitButton(
+                KitAction(stringResource(R.string.bot_file_resolve), enabled = !ui.busy) { actions.save("resolve") },
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.busy,
+            )
+        },
+    ) {
+        KitColumn {
+            group("file") { KitRow(title = untrusted(file.path.substringAfterLast('/')), supporting = changed) }
+            note(sides, key = "sides")
+            block("changes") {
+                if (conflict.changes.isEmpty()) KitNote(stringResource(R.string.bot_file_unseen)) else DiffText(conflict.changes, added = theirs, removed = yours)
+            }
+            group("choices") {
+                ChoiceRow(R.string.bot_file_copy, R.string.bot_file_copy_line, ui.busy) { actions.save("copy") }
+                ChoiceRow(R.string.bot_file_keep, R.string.bot_file_keep_line, ui.busy) { actions.save("mine") }
+                ChoiceRow(R.string.bot_file_take, R.string.bot_file_take_line, ui.busy) { actions.save("theirs") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChoiceRow(title: Int, line: Int, busy: Boolean, onClick: () -> Unit) {
+    KitRow(title = stringResource(title), supporting = stringResource(line), end = KitEnd.Go(), enabled = !busy, onClick = onClick)
 }

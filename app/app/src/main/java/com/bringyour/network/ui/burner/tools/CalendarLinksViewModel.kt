@@ -12,7 +12,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -26,16 +25,13 @@ class CalendarLinksViewModel @Inject constructor(
     internal val model = CalendarLinksScreenModel(post = { block -> viewModelScope.launch { block() } })
     private var controller: SdkCalendarLinksController? = null
     private val reads = Channel<() -> Unit>(Channel.CONFLATED)
-    private val launch = MutableStateFlow<BurnerMailToolsLaunch?>(null)
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
             for (read in reads) read()
         }
         viewModelScope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges, launch) {
-                _, _, _, _, _ -> Unit
-            }
+            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
                 .collectLatest { syncSource() }
         }
     }
@@ -45,18 +41,7 @@ class CalendarLinksViewModel @Inject constructor(
         reads.close()
     }
 
-    internal fun show(fromBurner: BurnerMailToolsLaunch?) {
-        if (launch.value !== fromBurner) {
-            model.hide()
-            controller = null
-            model.setSource(SidecarHostState.Starting, null)
-            launch.value = fromBurner
-        }
-        model.show()
-    }
-
     private suspend fun syncSource() {
-        val origin = launch.value
         val sidecar = access.sidecar.value
         val currentHost = host.state.value
         val retained = controller?.takeIf { it.sidecar === sidecar && it.current }
@@ -65,14 +50,6 @@ class CalendarLinksViewModel @Inject constructor(
             model.setSource(currentHost, retained)
             return
         }
-        if (origin != null) {
-            val captured = origin.takeIf { it.sidecar === sidecar && it.current }
-            val source = captured?.let { SdkCalendarLinksController(sidecar, it.enrollment, it) }
-            controller = source
-            model.setSource(currentHost, source)
-            return
-        }
-
         val unavailable = if (access.teamSignIn(sidecar)?.current == true) {
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
         } else {
@@ -81,10 +58,8 @@ class CalendarLinksViewModel @Inject constructor(
         controller = null
         model.setSource(unavailable, null)
         val enrollment = withContext(Dispatchers.IO) { access.memberEnrollment(sidecar) }
-        if (launch.value != null || access.sidecar.value !== sidecar ||
-            host.state.value != currentHost || enrollment?.current != true
-        ) return
-        val source = SdkCalendarLinksController(sidecar, enrollment, null)
+        if (access.sidecar.value !== sidecar || host.state.value != currentHost || enrollment?.current != true) return
+        val source = SdkCalendarLinksController(sidecar, enrollment)
         controller = source
         model.setSource(currentHost, source)
     }
@@ -92,11 +67,8 @@ class CalendarLinksViewModel @Inject constructor(
     private inner class SdkCalendarLinksController(
         val sidecar: Sidecar,
         private val enrollment: SidecarMemberEnrollment,
-        private val origin: BurnerMailToolsLaunch?,
     ) : CalendarLinksController {
-        override val current: Boolean
-            get() = access.sidecar.value === sidecar && enrollment.current && launch.value === origin &&
-                (origin == null || origin.current)
+        override val current: Boolean get() = access.sidecar.value === sidecar && enrollment.current
 
         override val runnable: Boolean get() = current && sidecarSurfaceRuns(host.state.value)
 

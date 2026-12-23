@@ -1,130 +1,81 @@
 package com.bringyour.network.ui.bot.files
 
+import com.bringyour.sdk.FileEditorViewController
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/** A short set of previews or a complete, bounded list of names. */
-internal data class BotFileCards(
-    val items: List<BotFileCard>,
-    val more: Int = 0,
-    val coverage: List<String> = emptyList(),
-)
-
-/** All text is ephemeral. This object never goes in navigation arguments or a saved state handle. */
-internal data class BotFileUi(
-    val version: Long = 0,
-    val selection: BotFileSelection? = null,
-    val busy: Boolean = false,
-    val failed: Boolean = false,
-    val cards: BotFileCards? = null,
-    val list: Boolean = false,
-    val revision: BotFileRevision? = null,
-    val text: String = "",
-    val cursor: Int = 0,
-    val conflict: BotFileRevision? = null,
-    val dirty: Boolean = false,
-    val editable: Boolean = false,
-    val undo: Boolean = false,
-    val redo: Boolean = false,
-    val waiter: String = "",
-    val query: String = "",
-    val matches: Int = 0,
-    val canSave: Boolean = false,
-    val canDiscard: Boolean = false,
-    val canExport: Boolean = false,
-    val canList: Boolean = false,
-    val canAdvance: Boolean = false,
-)
-
-/** The SDK owns editor behavior. Android only binds a device, draws a snapshot and forwards gestures. */
+/** The sdk's file editor as this app holds it: whether it is still this member's, and when it changed. */
 internal interface BotFilePort {
+    val controller: FileEditorViewController
+
     fun current(): Boolean
-    fun observe(draw: (BotFileUi) -> Unit)
+    fun listen(changed: () -> Unit)
     fun close()
-    fun show(words: String, agent: String, exact: Boolean)
-    fun search(words: String, namesOnly: Boolean)
-    fun choose(path: String, draft: String)
-    fun edit(text: String, cursor: Int)
-    fun history(forward: Boolean)
-    fun find(query: String, advance: Boolean)
-    fun save(choice: String)
-    fun export(share: Boolean)
-    fun back(discard: Boolean)
-    fun checkpoint()
 }
 
-/** Confined to the main thread. A callback for a detached device is never drawn. */
-internal class BotFileScreenModel {
+/** What is drawn: the state, and the text of its revision. */
+internal data class BotFileShown(val ui: BotFileUi = BotFileUi(), val text: BotFileText? = null)
+
+/**
+ * The editor's state for Compose. The sdk owns the editing; here each change
+ * is read off the main thread, the text only when it is not what the person
+ * typed, and nothing of an editor that was replaced is drawn.
+ */
+internal class BotFileScreenModel(
+    private val scope: CoroutineScope,
+    private val reading: CoroutineDispatcher = Dispatchers.Default,
+) {
     private var port: BotFilePort? = null
-    private data class DraftOpening(
-        val path: String, val agent: String, val id: String, val after: Long, val current: () -> Boolean,
-    )
-    private var opening: DraftOpening? = null
-    private val state = MutableStateFlow(BotFileUi())
-    val ui = state.asStateFlow()
+    private var follower: Job? = null
+    private val state = MutableStateFlow(BotFileShown())
+    val shown: StateFlow<BotFileShown> = state.asStateFlow()
 
     fun bind(next: BotFilePort?) {
         if (port === next) return
-        opening = null
-        val previous = port
+        follower?.cancel()
+        port?.close()
         port = next
-        state.value = BotFileUi()
-        previous?.close()
-        next?.observe { view ->
-            if (next === port) {
-                if (!next.current()) bind(null)
-                else if (view.version >= state.value.version) {
-                    state.value = view
-                    val draft = opening
-                    if (draft != null && view.version > draft.after && !view.busy) {
-                        opening = null
-                        val selected = BotFileSelection(path = draft.path, agent = draft.agent)
-                        val card = view.cards?.items?.singleOrNull()
-                        if (!view.failed && !view.list && view.revision == null && view.selection == selected &&
-                            card != null && card.path == draft.path && card.drafts.count { it == draft.id } == 1 &&
-                            draft.current() && next.current()
-                        ) next.choose(draft.path, draft.id)
+        state.value = BotFileShown()
+        if (next == null) return
+        // changes that come while one is read are read once
+        val changes = Channel<Unit>(Channel.CONFLATED)
+        next.listen { changes.trySend(Unit) }
+        follower = scope.launch {
+            for (change in changes) {
+                if (!next.current()) return@launch bind(null)
+                val held = state.value
+                val read = withContext(reading) {
+                    val ui = next.controller.view.toUi()
+                    // a file alone has a text, and its revision is read after the text it is of
+                    val text = when {
+                        ui.file == null -> null
+                        held.text?.revision == ui.textRevision -> held.text
+                        else -> next.controller.text.toUi()
                     }
+                    BotFileShown(ui, text)
                 }
+                if (next !== port) return@launch
+                if (held.ui.version <= read.ui.version) state.value = read
             }
         }
     }
 
-    private fun active(): BotFilePort? {
-        val live = port ?: return null
-        if (live.current()) return live
-        bind(null)
-        return null
+    /** Runs [act] on the editor that is shown now, if it is still this member's. */
+    fun act(act: FileEditorViewController.() -> Unit) {
+        val live = port ?: return
+        if (live.current()) live.controller.act() else bind(null)
     }
 
-    fun openDraft(path: String, agent: String, id: String, current: () -> Boolean) {
-        val bound = active() ?: return
-        val previous = state.value
-        if (opening != null || previous.selection != null || previous.busy || !current()) return
-        opening = DraftOpening(path, agent, id, previous.version, current)
-        bound.show(path, agent, true)
-    }
+    fun show(words: String, agent: String, exact: Boolean = false) = act { show(words, agent, exact) }
 
-    fun show(words: String, agent: String, exact: Boolean = false) {
-        opening = null
-        active()?.show(words, agent, exact)
-    }
-    fun search(words: String, namesOnly: Boolean) {
-        opening = null
-        active()?.search(words, namesOnly)
-    }
-    fun choose(card: BotFileCard, draft: String = "") {
-        opening = null
-        active()?.choose(card.path, draft)
-    }
-    fun edit(text: String, cursor: Int) { active()?.edit(text, cursor) }
-    fun history(forward: Boolean) { active()?.history(forward) }
-    fun find(query: String, advance: Boolean) { active()?.find(query, advance) }
-    fun save(choice: BotFileChoice = BotFileChoice.Save) { active()?.save(choice.wire) }
-    fun export(share: Boolean) { active()?.export(share) }
-    fun back(discard: Boolean = false) {
-        opening = null
-        active()?.back(discard)
-    }
-    fun checkpoint() { active()?.checkpoint() }
+    /** One of the person's drafts, opened only while [path] still names one file that has it. */
+    fun openDraft(path: String, agent: String, id: String) = act { showDraft(path, agent, id) }
 }

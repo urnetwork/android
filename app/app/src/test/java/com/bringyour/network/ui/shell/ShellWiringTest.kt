@@ -89,10 +89,12 @@ class ShellWiringTest {
         assertTrue(burner.contains("burnerScreens("))
         val bot = between(host, "navigation<Route.BotContainer>(", "composable<Route.SupportConversation>(")
         assertTrue(bot.contains("startDestination = Route.BotHome,"))
-        assertTrue(bot.contains("BotHomeScreen("))
-        assertTrue(bot.contains("openAgents = { navController.navigate(BotAgentsFeedRoute) },"))
+        // the run and the screens it opens (BotWiringTest)
+        assertTrue(bot.contains("botRunScreens(navController, "))
         // T5 beside the run on a wide window
-        assertTrue(bot.contains("agentsPane = { modifier -> BotAgentsPane(navController, modifier) },"))
+        val run = source("ui/bot/run/BotRunNavigation.kt")
+        assertTrue(run.contains("composable<Route.BotHome> {"))
+        assertTrue(run.contains("BotHomeScreen(destinations, agentsPane = { modifier -> BotAgentsPane(navController, modifier) })"))
         assertTrue(bot.contains("botAgentsScreens(navController)"))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
             .contains("SupportScreen(openRate = openFeedbackSurvey)"))
@@ -126,7 +128,7 @@ class ShellWiringTest {
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
-        assertTrue(openComputeBalance.contains("ComputeBalanceScreen(onBack = { navController.popBackStack() })"))
+        assertTrue(openComputeBalance.contains("BalanceScreen(onBack = { navController.popBackStack() })"))
         assertTrue(computeBalance.contains("if (currentEntry === entry) navController.popBackStack()"))
         val connectedApps = between(accountGraph, "composable<Route.ConnectedApps>(", "composable<Route.Storage>(")
         val openConnectedApps = between(connectedApps, "if (sidecarShell) {", "} else {")
@@ -213,8 +215,6 @@ class ShellWiringTest {
             "sidecar/SidecarSurface.kt",
             "ui/shell/ShellUi.kt",
             "ui/shell/ShellStatus.kt",
-            "ui/shell/SidecarArea.kt",
-            "ui/shell/ComingScreen.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

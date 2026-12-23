@@ -90,6 +90,22 @@ class TeamScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // A4: what the Team plan adds. No store sells it yet, so no price and no button
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactPersonalNetwork() = capture("team-plan-compact") {
+        TeamOverviewFrame(
+            owners().copy(
+                accountId = Sdk.SidecarTeamAccountPersonal, seats = null, attention = emptyList(), sections = emptyList(),
+                showAdd = false, showServices = false, showDelete = false,
+            ),
+            host,
+            selected = null,
+            overview,
+            onBack = {},
+        )
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.MEDIUM)
     fun mediumDirectoryRefusal() = capture("team-people-refused-medium") {
@@ -119,7 +135,7 @@ class TeamScreenshotTest : ScreenshotTest() {
     )
 
     private fun request(groups: List<String>) = TeamWaitingRequest(
-        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, compared = true, canApprove = true, sending = false, error = null,
+        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, compared = true, canApprove = true, canRefuse = false, sending = false, error = null,
     )
 
     @Test

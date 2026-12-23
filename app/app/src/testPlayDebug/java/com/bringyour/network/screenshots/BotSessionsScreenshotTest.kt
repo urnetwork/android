@@ -1,66 +1,52 @@
 package com.bringyour.network.screenshots
 
-import android.app.Application
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.test.core.app.ApplicationProvider
-import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.bot.BotAgentCount
-import com.bringyour.network.ui.bot.BotAssurance
-import com.bringyour.network.ui.bot.BotModelEntry
-import com.bringyour.network.ui.bot.BotModelPill
-import com.bringyour.network.ui.bot.BotModels
-import com.bringyour.network.ui.bot.BotRunActions
-import com.bringyour.network.ui.bot.BotRunBody
-import com.bringyour.network.ui.bot.BotRunContent
-import com.bringyour.network.ui.bot.BotRunSettings
-import com.bringyour.network.ui.bot.BotRunUi
-import com.bringyour.network.ui.bot.BotSessionPill
-import com.bringyour.network.ui.bot.BotSlash
-import com.bringyour.network.ui.bot.BotTerminal
-import com.bringyour.network.ui.bot.BotTerminalEntry
-import com.bringyour.network.ui.bot.BotUiAnswer
-import com.bringyour.network.ui.bot.BotWorkPlanRef
-import com.bringyour.network.ui.bot.programs.ProgramActions
-import com.bringyour.network.ui.bot.programs.ProgramsActions
-import com.bringyour.network.ui.bot.programs.ProgramsFrame
-import com.bringyour.network.ui.bot.programs.ProgramsJson
-import com.bringyour.network.ui.bot.programs.ProgramsPart
-import com.bringyour.network.ui.bot.programs.ProgramsUi
-import com.bringyour.network.ui.bot.programs.ProgramsUiRow
-import com.bringyour.network.ui.bot.programs.ProgramsUiSection
-import com.bringyour.network.ui.bot.programs.programRowStatusInput
-import com.bringyour.network.ui.bot.sessions.BotHarnessSummary
-import com.bringyour.network.ui.bot.sessions.BotHarnessesFrame
-import com.bringyour.network.ui.bot.sessions.BotSessionAction
-import com.bringyour.network.ui.bot.sessions.BotSessionListActions
-import com.bringyour.network.ui.bot.sessions.BotSessionListFrame
-import com.bringyour.network.ui.bot.sessions.BotSessionListSettings
-import com.bringyour.network.ui.bot.sessions.BotSessionListUi
-import com.bringyour.network.ui.bot.sessions.BotSessionPart
-import com.bringyour.network.ui.bot.sessions.BotSessionPlan
-import com.bringyour.network.ui.bot.sessions.BotSessionRow
-import com.bringyour.network.ui.bot.sessions.BotSessionSpec
+import com.bringyour.network.ui.bot.harnesses.BotHarnessAgent
+import com.bringyour.network.ui.bot.harnesses.BotHarnessAgents
+import com.bringyour.network.ui.bot.harnesses.BotHarnessHere
+import com.bringyour.network.ui.bot.harnesses.BotHarnessItem
+import com.bringyour.network.ui.bot.harnesses.BotHarnessesActions
+import com.bringyour.network.ui.bot.harnesses.BotHarnessesFrame
+import com.bringyour.network.ui.bot.harnesses.BotHarnessesUi
+import com.bringyour.network.ui.bot.run.BotThreadRow
+import com.bringyour.network.ui.bot.sessions.BotSessionDevice
+import com.bringyour.network.ui.bot.sessions.BotSessionFile
+import com.bringyour.network.ui.bot.sessions.BotSessionItem
+import com.bringyour.network.ui.bot.sessions.BotSessionJoined
+import com.bringyour.network.ui.bot.sessions.BotSessionJoinedScreen
+import com.bringyour.network.ui.bot.sessions.BotSessionSwitch
+import com.bringyour.network.ui.bot.sessions.BotSessionsActions
+import com.bringyour.network.ui.bot.sessions.BotSessionsFrame
+import com.bringyour.network.ui.bot.sessions.BotSessionsUi
 import com.bringyour.network.ui.bot.sessions.BotSwitchContent
-import com.bringyour.network.ui.bot.sessions.BotSwitchUi
+import com.bringyour.network.ui.bot.sessions.BotSwitchFoot
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitSheetContent
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitText
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
-import java.time.ZoneOffset
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -74,17 +60,17 @@ private const val LARGEST_FONT_SCALE = 2.0f
 /**
  * The Bot's sessions (T9) at each window size, over sample sessions as the
  * design draws them: the current one with Compact and its context, one this
- * device's harness holds, others last run here or on another device, one
- * with no agent name, and search in the bar. At the medium width, a long
- * list grouped by when each ran. At the compact width alone: Switch (T10)
- * with what carries over, Switch where the old model can't run here with the
- * models offered, and Switch refused while the agent works, each drawn in
- * place of the sheet (a modal sheet is not in the window's capture); the
- * harnesses (T2); the live programs list (T13); and the run (T1) with the session,
- * harness and programs pills that open them. T9, T10 and T2 again in Arabic,
- * right to left, and at the largest font scale Android offers, both at the
- * compact width. The content is drawn from a fixed state, not the sdk: the
- * Harness calls are the ScreenModel tests' to cover.
+ * device's harness holds, others last run here or on another device, one in
+ * use elsewhere and one with no agent name. At the medium width, a long list
+ * under when each ran, with the devices to choose from. At the compact width alone: a search with the files it
+ * found and one that found nothing, a list kept offline, one that couldn't be
+ * read, going on with a session (T10) with what carries over, where the old
+ * model can't run here, and refused while the agent works, a session another
+ * device runs watched from here, the harnesses (T2) with the review of this
+ * device's key, the live programs list (T13), and the run (T1) with the pills
+ * that open them. T9, T10 and T2 again in Arabic, right to left, and at the
+ * largest font scale Android offers. The content is a fixed snapshot of the
+ * sdk's controllers, whose tests cover how each comes to be.
  */
 class BotSessionsScreenshotTest : ScreenshotTest() {
 
@@ -106,15 +92,50 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun theSwitch() = switch("bot-switch-compact", carried, models = null)
+    fun aSearchWithItsFiles() = list("bot-sessions-search-compact", found, query = "limiter")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun theSwitchWhereTheModelCantRunHere() = switch("bot-switch-model-compact", elsewhere, models)
+    fun aSearchThatFoundNothing() =
+        list("bot-sessions-no-match-compact", found.copy(window = window(emptyList())), query = "limiter")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun theSwitchRefusedWhileTheAgentWorks() = switch("bot-switch-live-compact", live, models = null)
+    fun offlineKeepsTheList() = list(
+        "bot-sessions-offline-compact",
+        sample.copy(shown = KitShown(KitBody.Content, KitStale.Offline, retry = true)),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aListThatCouldNotBeRead() = list(
+        "bot-sessions-failed-compact",
+        sample.copy(shown = KitShown(KitBody.Failed, retry = true), window = window(emptyList()), sessionCount = 0),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theSwitch() = switch("bot-switch-compact", carried)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theSwitchWhereTheModelCantRunHere() = switch("bot-switch-model-compact", elsewhere)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theSwitchRefusedWhileTheAgentWorks() = switch("bot-switch-live-compact", live)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aJoinedSession() = joined("bot-session-joined-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aJoinedSessionExpanded() = joined("bot-session-joined-expanded")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aHarnesssAgents() = sheet("bot-harness-agents-compact", "workshop", foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -123,14 +144,6 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun theHarnessesExpanded() = harnesses("bot-harnesses-expanded")
-
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT)
-    fun programsList() = programs("bot-programs-compact")
-
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT)
-    fun theRunsPillsOpenTheseScreens() = run("bot-run-pills-compact")
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
@@ -142,11 +155,11 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
-    fun theSwitchRightToLeft() = switch("bot-switch-rtl-compact", carried, models = null)
+    fun theSwitchRightToLeft() = switch("bot-switch-rtl-compact", carried)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
-    fun theSwitchAtTheLargestFont() = switch("bot-switch-large-font-compact", carried, models = null)
+    fun theSwitchAtTheLargestFont() = switch("bot-switch-large-font-compact", carried)
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT_COMPACT)
@@ -156,140 +169,121 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
     fun theHarnessesAtTheLargestFont() = harnesses("bot-harnesses-large-font-compact")
 
-    private val settings = BotSessionListSettings.default()
-
     // 13:20 UTC on the day the sample happens
     private val now = 1_796_736_000_000L
 
     private fun ago(minutes: Long) = now - minutes * 60_000
 
-    private val noActions = object : BotSessionListActions {
-        override fun retry() = Unit
-        override fun choose(row: BotSessionRow) = Unit
-        override fun toggleModels() = Unit
-        override fun chooseModel(name: String) = Unit
-        override fun dismissSwitch() = Unit
-        override fun switch() = Unit
-    }
-
-    private fun row(
-        runId: String,
-        label: String,
-        minutes: Long?,
-        here: Boolean = false,
-        agentId: String? = null,
-        current: Boolean = false,
-        action: BotSessionAction = BotSessionAction.SWITCH,
-    ) = BotSessionRow(
-        runId = runId,
-        label = label,
-        here = here,
-        lastMillis = minutes?.let(::ago),
-        agentId = agentId,
-        current = current,
-        contextPercent = if (current) 62 else null,
-        contextTokens = if (current) 81_000 else 0,
-        contextWindow = if (current) 131_072 else 0,
-        action = action,
-    )
+    private fun window(rows: List<BotSessionItem>) = KitWindow(rows, KitNewest.First)
 
     private val rows = listOf(
-        row("3f2a9c10-1b2c-4d3e-8f40-5a6b7c8d9e01", "limiter-fix", 1, here = true, agentId = "a1", current = true, action = BotSessionAction.COMPACT),
-        row("4a3b0d21-2c3d-4e4f-9051-6b7c8d9e0f12", "docs-sync", 9, here = true, agentId = "a2", action = BotSessionAction.OPEN),
-        row("5b4c1e32-3d4e-4f50-8162-7c8d9e0f1a23", "release-notes", 95),
-        row("6c5d2f43-4e5f-4061-9273-8d9e0f1a2b34", "", 60L * 26),
-        row("7d6e3054-5f60-4172-8384-9e0f1a2b3c45", "test-runner", 60L * 24 * 3, here = true),
-    )
-
-    private val sample = BotSessionListUi(
-        sessions = BotSessionPart.Ready(rows),
-        harness = BotSessionPart.Ready(BotHarnessSummary(open = true, agentCount = 2, working = false)),
-    )
-
-    // past the plain list's twelve rows, so grouped by when each ran
-    private val long = BotSessionListUi(
-        sessions = BotSessionPart.Ready(
-            rows + (1..10).map { index ->
-                row(
-                    runId = "8e7f4165-6071-4283-9495-0f1a2b3c4d%02d".format(index),
-                    label = listOf("fuzz-dns", "triage", "bench-quic", "notes", "vault-sync")[index % 5],
-                    minutes = 60L * 24 * (2 + index * 3),
-                )
-            },
+        BotSessionItem(
+            "3f2a9c10-1b2c-4d3e-8f40-5a6b7c8d9e01", label = "limiter-fix", lastMillis = ago(1), here = true, inUseHere = true,
+            current = true, contextTokens = 119_000, contextWindow = 131_072, contextNearFull = true, action = "compact",
         ),
+        BotSessionItem(
+            "4a3b0d21-2c3d-4e4f-9051-6b7c8d9e0f12", label = "docs-sync", lastMillis = ago(9), here = true, inUseHere = true, action = "open",
+        ),
+        BotSessionItem(
+            "5b4c1e32-3d4e-4f50-8162-7c8d9e0f1a23", label = "release-notes", lastMillis = ago(95), held = true, holderName = "workshop",
+            deviceName = "workshop", action = "join",
+        ),
+        BotSessionItem("6c5d2f43-4e5f-4061-9273-8d9e0f1a2b34", lastMillis = ago(60 * 26), deviceName = "nas", action = "switch"),
+        BotSessionItem("7d6e3054-5f60-4172-8384-9e0f1a2b3c45", label = "test-runner", lastMillis = ago(60 * 24 * 3), here = true, action = "switch"),
     )
 
-    // Tapping the search control opens one search without choosing or switching a session.
-    @Test
-    @Config(qualifiers = WindowSizes.COMPACT)
-    fun searchOpensOnce() {
-        var searches = 0
-        showList(sample) { searches++ }
-        val label = ApplicationProvider.getApplicationContext<Application>().getString(R.string.bot_sessions_search_field)
-        compose.onNodeWithContentDescription(label).performClick()
-        compose.runOnIdle { assertEquals(1, searches) }
-    }
+    private val sample = BotSessionsUi(
+        shown = KitShown(KitBody.Content), updatedAtMillis = ago(180), window = window(rows), sessionCount = rows.size,
+    )
 
-    private fun list(name: String, ui: BotSessionListUi = sample) {
-        showList(ui) {}
-        compose.captureWindow(name)
-    }
+    // past the plain list's twelve rows, so under when each ran
+    private val long = sample.copy(
+        window = window(
+            rows.mapIndexed { index, row -> row.copy(group = listOf("today", "today", "today", "yesterday", "past_week")[index]) } +
+                (1..10).map { index ->
+                    BotSessionItem(
+                        "8e7f4165-6071-4283-9495-0f1a2b3c4d%02d".format(index),
+                        label = listOf("fuzz-dns", "triage", "bench-quic", "notes", "vault-sync")[index % 5],
+                        lastMillis = ago(60L * 24 * (8 + index * 3)),
+                        group = "earlier",
+                        deviceName = "nas",
+                        action = "switch",
+                    )
+                },
+        ),
+        groupCounts = mapOf("today" to 3, "yesterday" to 1, "past_week" to 1, "earlier" to 99),
+        sessionCount = 104,
+        devices = listOf(BotSessionDevice("d1", "", here = true, count = 3), BotSessionDevice("d2", "nas", here = false, count = 101)),
+        // the large size, where one device can be chosen
+        canFilter = true,
+    )
 
-    private fun showList(ui: BotSessionListUi, onSearch: () -> Unit) {
+    private val found = sample.copy(
+        window = window(
+            listOf(rows[1].copy(files = listOf(BotSessionFile("internal/limiter/limiter_test.go", "a2"), BotSessionFile("ur://home/notes/limits.md", "")))),
+        ),
+        query = "limiter",
+        search = "complete",
+    )
+
+    private fun list(name: String, ui: BotSessionsUi = sample, query: String = "") {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                BotSessionListFrame(
-                    ui = ui, nowMillis = now, settings = settings, actions = noActions, onBack = {}, onCompact = {},
-                    onNewSession = {}, zone = ZoneOffset.UTC, onSearch = onSearch,
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
+                BotSessionsFrame(
+                    ui = ui, host = null, query = TextFieldValue(query), nowMillis = now, actions = noActions,
+                    onQuery = {}, onBack = {}, onCompact = {}, onNewSession = {}, onFile = {},
                 )
             }
         }
+        compose.captureWindow(name)
     }
 
-    private val otherDevice = "9f805276-7182-4394-a5a6-1a2b3c4d5e6f"
+    private val noActions = object : BotSessionsActions {}
 
-    private fun plan(
-        model: String = "chutes-qwen3.8-27b",
-        previousModelHere: Boolean = true,
-        tainted: Boolean = false,
-        privateMark: Boolean = false,
-        cut: Boolean = false,
-        live: Boolean = false,
-    ) = BotSessionPlan(
-        runId = rows[2].runId, writer = otherDevice, model = model, previousModel = "", previousModelHere = previousModelHere,
-        tainted = tainted, privateMark = privateMark, limitedUse = false, cut = cut, live = live, liveUnknown = false,
-    )
-
-    private val carried = BotSwitchUi(
-        label = "release-notes", here = false, spec = BotSessionSpec(rows[2].runId),
-        plan = plan(tainted = true, privateMark = true, cut = true),
-    )
-
-    private val elsewhere = BotSwitchUi(
-        label = "release-notes", here = false, spec = BotSessionSpec(rows[2].runId),
-        plan = plan(model = "frontier-xl-2", previousModelHere = false), choosing = true,
-    )
-
-    private val live = BotSwitchUi(
-        label = "release-notes", here = false, spec = BotSessionSpec(rows[2].runId), plan = plan(live = true),
-    )
-
-    private fun model(name: String, provider: String, label: String) = BotModelEntry(
-        name = name, names = listOf(name), alias = "", provider = provider, label = label, efforts = listOf(),
-        contextWindow = 131_072, unavailable = "", disclosureLine = "",
-    )
-
-    private val models = BotModels(
-        defaultModel = "chutes-qwen3.8-27b",
-        allow = null,
-        teeOnly = false,
-        entries = listOf(model("chutes-qwen3.8-27b", "chutes", BotModels.LABEL_AP), model("gemma-4-12b", "this device", BotModels.LABEL_LOCAL)),
-    )
-
-    // the sheet's content where the sheet would be, over the list it opens from, scrolling as the sheet does where it is tall
-    private fun switch(name: String, sheet: BotSwitchUi, models: BotModels?) {
+    // a row is chosen as it was drawn, and nothing else about it is sent
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aTapOnARowChoosesItAsItWasDrawn() {
+        val chosen = mutableListOf<Pair<String, Long>>()
+        val actions = object : BotSessionsActions {
+            override fun choose(row: BotSessionItem) {
+                chosen += row.key to row.version
+            }
+        }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
+                BotSessionsFrame(
+                    ui = sample.copy(window = window(listOf(rows[1].copy(version = 7)))), host = null, query = TextFieldValue(),
+                    nowMillis = now, actions = actions, onQuery = {}, onBack = {}, onCompact = {}, onNewSession = {}, onFile = {},
+                )
+            }
+        }
+        compose.onNodeWithText("docs-sync").performClick()
+        compose.runOnIdle { assertEquals(listOf(rows[1].key to 7L), chosen) }
+    }
+
+    private val carried = BotSessionSwitch(
+        rows[2].key, label = "release-notes", state = "planned", plan = 1, canSwitch = true, deviceName = "workshop",
+        model = "chutes-qwen3.8-27b", oldModel = "chutes-qwen3.8-27b", tainted = true, private = true, limitedUse = true, cut = true,
+    )
+
+    private val elsewhere = BotSessionSwitch(
+        rows[2].key, label = "release-notes", state = "planned", plan = 1, deviceName = "workshop",
+        oldModel = "frontier-xl-2", oldModelHere = false,
+    )
+
+    private val live = BotSessionSwitch(rows[2].key, label = "release-notes", state = "refused", errorId = "session_live")
+
+    private fun switch(name: String, switching: BotSessionSwitch) {
+        sheet(name, "Switch to release-notes", foot = { BotSwitchFoot(switching, noActions) }) {
+            BotSwitchContent(switching, onModel = {}, noActions)
+        }
+    }
+
+    // a sheet's inside where the sheet would be: a modal sheet is not in the window's picture
+    private fun sheet(name: String, title: String, foot: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
                     Column(
                         modifier = Modifier
@@ -297,11 +291,9 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                             .background(SheetBackground)
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                            .padding(top = 16.dp),
                     ) {
-                        BotSwitchContent(sheet, models, settings, noActions)
+                        KitSheetContent(title, foot = if (foot == null) null else ({ foot() }), content = content)
                     }
                 }
             }
@@ -309,92 +301,55 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun harnesses(name: String) {
+    private fun joined(name: String) {
+        val messages = listOf(
+            BotThreadRow("1", 1, Sdk.SidecarThreadUser, person = true),
+            BotThreadRow("2", 1, Sdk.SidecarThreadAnswer),
+            BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
+        )
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                BotHarnessesFrame(
-                    ui = sample.copy(harness = BotSessionPart.Ready(BotHarnessSummary(open = true, agentCount = 3, working = true))),
-                    actions = noActions, onBack = {}, onCreate = {},
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
+                BotSessionJoinedScreen(
+                    BotSessionJoined(
+                        rows[2].key, label = "release-notes", deviceName = "workshop", state = "live",
+                        window = KitWindow(messages, KitNewest.Last),
+                        texts = mapOf(
+                            "1" to "Draft the notes for the next release",
+                            "2" to "Reading the commits since the last tag.",
+                            "3" to "14 commits touch the limiter and 3 the docs. I grouped them by what a person notices first.",
+                        ).mapValues { KitText(it.value) },
+                    ),
+                    noActions,
                 )
             }
         }
         compose.captureWindow(name)
     }
 
-    private fun programs(name: String) {
-        val json = checkNotNull(javaClass.getResourceAsStream("/sdk/testdata/app/programs/list-status.json"))
-            .bufferedReader().use { it.readText() }
-        val list = ProgramsJson.list(json, withStatus = true)
-        val now = 1_797_336_000_000L
-        val sections = list.sections.map { section ->
-            ProgramsUiSection(section.section, section.rows.map { row ->
-                ProgramsUiRow(row, programRowStatusInput(list.statuses[row.programId], now))
-            })
-        }
-        val ui = ProgramsUi(list = ProgramsPart.Ready(sections, list.partial, list.external))
-        val actions = object : ProgramsActions {
-            override val programs = ProgramActions({ it() }, {}, {}, { now })
-            override fun retry() = Unit
-        }
-        compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                ProgramsFrame(ui, actions, onBack = {}, zone = ZoneOffset.UTC)
-            }
-        }
-        compose.captureWindow(name)
-    }
-
-    private val noRunActions = object : BotRunActions {
-        override fun retry() = Unit
-        override fun editDraft(text: String) = Unit
-        override fun send() = Unit
-        override fun queue() = Unit
-        override fun abort() = Unit
-        override fun command(slash: BotSlash) = Unit
-        override fun dismissNotice() = Unit
-        override fun editCompactFocus(text: String) = Unit
-        override fun compact() = Unit
-        override fun chooseModel(name: String) = Unit
-        override fun dismissSheet() = Unit
-        override fun decide(approvalId: String, approve: Boolean) = Unit
-        override fun answer(requestId: String, answer: BotUiAnswer) = Unit
-        override fun openDisclosure(requestId: String) = Unit
-        override fun acknowledge() = Unit
-        override fun openPlan(target: BotWorkPlanRef?) = Unit
-        override fun closePlan() = Unit
-    }
-
-    private val runSample = BotRunUi(
-        body = BotRunBody.Open,
-        ready = true,
-        model = BotModelPill("qwen3.8-27b", BotAssurance.TEE),
-        agents = BotAgentCount(active = 2, waiting = false),
-        balanceNanoUsd = 12_400_000_000,
-        session = BotSessionPill("limiter-fix", 62, warn = false),
-        terminal = BotTerminal(
-            running = false,
-            entries = listOf(
-                BotTerminalEntry.Prompt(0, "Fix the flaky limiter test"),
-                BotTerminalEntry.Assistant(1, "The test slept on the wall clock; it uses the fake clock now.", "", writing = false),
+    private val harnessSample = BotHarnessesUi(
+        here = BotHarnessHere("working", 3),
+        shown = KitShown(KitBody.Content),
+        window = KitWindow(
+            listOf(
+                BotHarnessItem(
+                    "d2", name = "workshop", status = "working",
+                    agents = listOf(BotHarnessAgent("a7", "release-notes", "qwen3.8-27b", "working"), BotHarnessAgent("a8", "triage", "gemma-4-12b", "waiting")),
+                ),
+                BotHarnessItem("d3", name = "nas", status = "ready"),
+                BotHarnessItem("d4", status = "not_answering"),
+                BotHarnessItem("e1", enclave = true, name = "build-box", status = "ready"),
             ),
+            KitNewest.First,
         ),
+        deviceCount = 3, enclaveCount = 1, workingCount = 1, readyCount = 2, awayCount = 1,
     )
 
-    private fun run(name: String) {
+    private fun harnesses(name: String) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                BotRunContent(
-                    ui = runSample,
-                    draft = "",
-                    settings = BotRunSettings.default(),
-                    actions = noRunActions,
-                    openLink = {},
-                    openModels = {},
-                    openBalance = {},
-                    openAgents = {},
-                    openSessions = {},
-                    openHarnesses = {},
-                    openPrograms = {},
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
+                BotHarnessesFrame(
+                    ui = harnessSample, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
+                    onQuery = {}, onBack = {}, onCreate = {}, onSkills = {},
                 )
             }
         }

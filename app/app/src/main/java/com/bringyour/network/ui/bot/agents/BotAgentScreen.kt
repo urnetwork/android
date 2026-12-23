@@ -1,0 +1,293 @@
+package com.bringyour.network.ui.bot.agents
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageStale
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+
+/**
+ * T8 (DESIGN-UI T8) over [viewModel]: what the agent is and does, and a row
+ * for its summaries, its threads, the agents it started and its runs on this
+ * device, each of which opens on a page of its own.
+ */
+@Composable
+internal fun BotAgentPage(
+    viewModel: BotAgentViewModel,
+    onBack: () -> Unit,
+    onAgent: (name: String) -> Unit,
+    onMessage: () -> Unit,
+    onRun: (runId: String) -> Unit,
+    onReviewer: () -> Unit,
+    onAmplifiers: (agentId: String) -> Unit,
+) {
+    val ui = viewModel.sidecar.shown()
+    val host by viewModel.host.collectAsStateWithLifecycle()
+    val now = rememberMinute()
+    var part by rememberSaveable { mutableStateOf<BotAgentPart?>(null) }
+    BotAgentFrame(
+        name = viewModel.name,
+        ui = ui,
+        host = host.takeIf { ui == null },
+        nowMillis = now,
+        actions = viewModel.actions,
+        onBack = onBack,
+        onAgent = onAgent,
+        onMessage = onMessage,
+        onRun = onRun,
+        onReviewer = onReviewer,
+        onAmplifiers = onAmplifiers,
+        part = part,
+        onPart = { part = it },
+    )
+    ui?.threadShown?.let { BotThreadSheet(ui.thread, it, now, viewModel.actions::closeThread, viewModel.actions::retry) }
+}
+
+/** What of an agent opens on a page of its own from T8. */
+internal enum class BotAgentPart { Summaries, Threads, Children, Runs }
+
+/** T8 drawn from state alone: what the agent is, then a row for each thing it has, which opens it. [part] is the one that is open. */
+@Composable
+internal fun BotAgentFrame(
+    name: String,
+    ui: BotAgentUi?,
+    host: SidecarHostState?,
+    nowMillis: Long,
+    actions: BotAgentActions,
+    onBack: () -> Unit,
+    onAgent: (String) -> Unit,
+    onMessage: () -> Unit,
+    onRun: (String) -> Unit,
+    onReviewer: (() -> Unit)? = null,
+    onAmplifiers: ((agentId: String) -> Unit)? = null,
+    part: BotAgentPart? = null,
+    onPart: (BotAgentPart?) -> Unit = {},
+) {
+    val unavailable = stringResource(R.string.sidecar_state_unavailable)
+    val words = KitReadWords(
+        empty = stringResource(R.string.bot_agent_gone),
+        failed = stringResource(R.string.something_went_wrong),
+        unavailable = if (host != null) stringResource(sidecarStateWords(host).lineId) else unavailable,
+        notAllowed = unavailable,
+        stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+    )
+    val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
+    val facts = ui?.facts
+    if (part != null && facts != null) {
+        BackHandler { onPart(null) }
+        KitScreen(title = partTitle(part, name, ui), onBack = { onPart(null) }) {
+            KitColumn {
+                read(shown, words, onRetry = actions::retry, skeletonRows = 4) {}
+                when (part) {
+                    BotAgentPart.Summaries -> group("summaries") { ui.summaries.forEach { BotAgentSummaryText(it, nowMillis) } }
+                    BotAgentPart.Threads -> rows(ui.threads, key = { it.key }) { BotAgentThreadRow(it, nowMillis, actions) }
+                    BotAgentPart.Children -> rows(ui.children, key = { it.key }) { BotAgentChildRow(it, onAgent) }
+                    BotAgentPart.Runs -> rows(ui.runs, key = { it.key }) { BotAgentRunRow(it, nowMillis, onRun) }
+                }
+            }
+        }
+        return
+    }
+    KitScreen(
+        title = name,
+        onBack = onBack,
+        foot = if (host != null || ui?.canMessage != true) null else {
+            { KitButton(KitAction(stringResource(R.string.bot_agent_message, name), onClick = onMessage), KitWeight.Primary, fill = true) }
+        },
+    ) {
+        KitColumn {
+            read(shown, words, onRetry = actions::retry, skeletonRows = 4) {
+                if (facts == null) return@read
+                group("facts") { KitFacts(agentFacts(facts)) }
+                group("parts") {
+                    BotAgentStartedRow(facts, nowMillis, onAgent)
+                    val latest = ui.summaries.firstOrNull()
+                    KitRow(
+                        title = stringResource(R.string.bot_agent_summary),
+                        supporting = when {
+                            latest == null -> stringResource(R.string.bot_agent_no_summaries)
+                            latest.withheld -> stringResource(R.string.bot_agent_summary_withheld)
+                            else -> latest.text
+                        },
+                        supportingLines = 2,
+                        end = if (latest == null) KitEnd.None else KitEnd.Go(),
+                        onClick = if (latest == null) null else ({ onPart(BotAgentPart.Summaries) }),
+                    )
+                    PartRow(stringResource(R.string.bot_agent_threads), ui.threadCount, stringResource(R.string.bot_agent_no_threads)) { onPart(BotAgentPart.Threads) }
+                    if (0 < ui.childCount) PartRow(stringResource(R.string.bot_agents_started_by, name), ui.childCount, "") { onPart(BotAgentPart.Children) }
+                    if (ui.runsShown.body == KitBody.Failed) {
+                        val retry = KitAction(stringResource(R.string.retry), onClick = actions::retry)
+                        KitRow(title = stringResource(R.string.bot_runs), supporting = stringResource(R.string.something_went_wrong), end = KitEnd.Act(retry))
+                    } else {
+                        val none = when (ui.runsShown.body) {
+                            KitBody.Skeleton -> stringResource(R.string.loading)
+                            KitBody.Content, KitBody.Empty -> stringResource(R.string.bot_agent_no_runs)
+                            // no harness runs on this device, so there is nothing its runs could be read through
+                            else -> unavailable
+                        }
+                        PartRow(stringResource(R.string.bot_runs), ui.runCount, none) { onPart(BotAgentPart.Runs) }
+                    }
+                    if (!facts.retired) {
+                        onReviewer?.let { KitRow(title = stringResource(R.string.delivery_review_title), end = KitEnd.Go(), onClick = it) }
+                        // its mentor and its memory are chosen on the session that is open here
+                        if (onAmplifiers != null && facts.openAgentId.isNotEmpty()) {
+                            KitRow(title = stringResource(R.string.amp_title), end = KitEnd.Go(), onClick = { onAmplifiers(facts.openAgentId) })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A thing the agent has: how many, and a way to them; or that there are none. */
+@Composable
+private fun PartRow(title: String, count: Int, none: String, onOpen: () -> Unit) {
+    if (count == 0) KitRow(title = title, supporting = none) else KitRow(title = title, end = KitEnd.Go("$count"), onClick = onOpen)
+}
+
+@Composable
+private fun partTitle(part: BotAgentPart, name: String, ui: BotAgentUi): String = when (part) {
+    BotAgentPart.Summaries -> stringResource(R.string.bot_agent_summary)
+    BotAgentPart.Threads -> counted(stringResource(R.string.bot_agent_threads), ui.threadCount, ui.threads.size)
+    BotAgentPart.Children -> counted(stringResource(R.string.bot_agents_started_by, name), ui.childCount, ui.children.size)
+    BotAgentPart.Runs -> counted(stringResource(R.string.bot_runs), ui.runCount, ui.runs.size)
+}
+
+@Composable
+private fun BotAgentStartedRow(facts: BotAgentFacts, nowMillis: Long, onAgent: (String) -> Unit) {
+    val started = facts.startedAtMillis.takeIf { 0 < it }?.let { pageTime(it, nowMillis) }
+    if (facts.parentName.isNotEmpty()) {
+        KitRow(
+            title = if (started == null) {
+                stringResource(R.string.bot_agents_started_by, facts.parentName)
+            } else {
+                stringResource(R.string.bot_agent_started_by_at, facts.parentName, started)
+            },
+            end = KitEnd.Go(),
+            onClick = { onAgent(facts.parentName) },
+        )
+    } else if (started != null) {
+        KitRow(title = stringResource(R.string.bot_agent_started_by_you_at, started))
+    }
+}
+
+@Composable
+private fun BotAgentChildRow(child: BotAgent, onAgent: (String) -> Unit) {
+    KitRow(
+        title = child.key,
+        supporting = kitFacts(child.hostName, child.task),
+        supportingLines = 1,
+        end = KitEnd.Status(botAgentDot(child.state, child.retired), stringResource(botAgentStateWords(child.state, child.retired))),
+        onClick = { onAgent(child.key) },
+    )
+}
+
+@Composable
+private fun BotAgentRunRow(run: BotAgentRun, nowMillis: Long, onRun: (String) -> Unit) {
+    KitRow(
+        title = pageTime(run.lastMillis, nowMillis),
+        supporting = kitFacts(run.model, pluralStringResource(R.plurals.bot_agent_run_entries, run.entryCount, run.entryCount)),
+        end = if (run.open) KitEnd.Chip(stringResource(R.string.bot_agent_run_open), KitTone.Info) else KitEnd.Go(),
+        onClick = { onRun(run.key) },
+    )
+}
+
+// how many there are, where not all of them are here
+@Composable
+private fun counted(title: String, count: Int, shown: Int): String =
+    if (shown < count) stringResource(R.string.bot_sessions_group_count, title, count) else title
+
+@Composable
+private fun agentFacts(facts: BotAgentFacts): List<KitFact> = buildList {
+    val state = stringResource(botAgentStateWords(facts.state, facts.retired))
+    if (facts.trusted) {
+        add(KitFact(stringResource(R.string.bot_agent_status), state))
+    } else {
+        add(KitFact(stringResource(R.string.bot_agent_status), kitFacts(state, stringResource(R.string.bot_agents_unverified)).orEmpty(), KitTone.Caution))
+    }
+    fun add(label: String, value: String) {
+        if (value.isNotBlank()) add(KitFact(label, value))
+    }
+    add(stringResource(R.string.bot_agent_task), kitFacts(facts.task, facts.activity).orEmpty())
+    add(stringResource(R.string.bot_agent_runs_on), facts.hostName)
+    add(stringResource(R.string.bot_agent_model), facts.model)
+    add(
+        stringResource(R.string.bot_agent_harness),
+        kitFacts(
+            facts.harness,
+            when (facts.strength) {
+                "strong" -> stringResource(R.string.bot_harness_strong)
+                "weak" -> stringResource(R.string.bot_harness_weak)
+                else -> null
+            },
+        ).orEmpty(),
+    )
+}
+
+@Composable
+private fun BotAgentSummaryText(summary: BotAgentSummary, nowMillis: Long) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
+    ) {
+        if (0 < summary.atMillis) Text(pageTime(summary.atMillis, nowMillis), style = KitType.detail, color = TextMuted)
+        SelectionContainer {
+            Text(
+                if (summary.withheld) stringResource(R.string.bot_agent_summary_withheld) else summary.text,
+                style = KitType.body,
+                color = if (summary.withheld) TextMuted else TextPrimary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun BotAgentThreadRow(thread: BotAgentThread, nowMillis: Long, actions: BotAgentActions) {
+    val you = stringResource(R.string.bot_agents_you)
+    KitRow(
+        title = (listOfNotNull(you.takeIf { thread.person }) + thread.names).joinToString(", "),
+        supporting = kitFacts(
+            pluralStringResource(R.plurals.bot_agent_thread_messages, thread.messageCount, thread.messageCount),
+            stringResource(R.string.bot_agents_closed).takeIf { thread.closed },
+        ),
+        end = KitEnd.Value(pageTime(thread.lastMillis, nowMillis)),
+        onClick = { actions.openThread(thread.key) },
+    )
+}

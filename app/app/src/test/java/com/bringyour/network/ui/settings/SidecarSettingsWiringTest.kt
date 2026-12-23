@@ -6,8 +6,12 @@ import org.junit.Test
 
 /** Each of the sidecar's pages in Settings opens, and only in the five-tab shell. */
 class SidecarSettingsWiringTest {
-    private val nav = listOf("", "app/", "app/app/")
-        .map { File(it + "src/main/java/com/bringyour/network/ui/MainNavHost.kt") }.first { it.isFile }.readText()
+    private fun source(name: String) = listOf("", "app/", "app/app/")
+        .map { File(it + "src/main/java/com/bringyour/network/ui/$name") }.first { it.isFile }.readText()
+
+    private val nav = source("MainNavHost.kt")
+    // Memory and Default mentor are the programs' own pages
+    private val programs = source("bot/programs/ProgramsNavigation.kt")
     private val open = nav.substringAfter("private fun NavController.openSidecarSetting(").substringBefore("\n}\n")
 
     @Test
@@ -29,8 +33,8 @@ class SidecarSettingsWiringTest {
         for (setting in SidecarSetting.entries) {
             val route = Regex("SidecarSetting\\.${setting.name} -> (?:\\{\\s*)?navigate\\((?:if \\(signedIn\\) )?([\\w.]+)").find(open)
             assertTrue("$setting opens nothing", route != null)
-            val page = nav.substringAfter("composable<${route!!.groupValues[1]}>(", "").substringBefore("composable<")
-            assertTrue("$setting has no page", page.isNotEmpty())
+            val name = route!!.groupValues[1]
+            assertTrue("$setting has no page", nav.contains("composable<$name>(") || programs.contains("programsPage<$name> {"))
         }
     }
 }
