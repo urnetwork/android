@@ -4486,7 +4486,7 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s op %3$s staat nog niet op %4$s</item>
-        <item quantity="other">%1$d repo\'s, %2$s op %3$s staan nog niet op %4$s</item>
+        <item quantity="other">%1$d repo’s, %2$s op %3$s staan nog niet op %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

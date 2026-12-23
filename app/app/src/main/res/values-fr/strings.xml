@@ -1363,7 +1363,7 @@
     <string name="clients">Clients</string>
     <string name="close">Fermer</string>
     <string name="cloud_aws_bills">AWS vous facture directement, à ses propres tarifs. Rien ne passe par URnetwork.</string>
-    <string name="cloud_aws_enclave_regions">Ses enclaves ne tournent qu\'en US East (Ohio) et Europe (Ireland).</string>
+    <string name="cloud_aws_enclave_regions">Ses enclaves ne tournent qu’en US East (Ohio) et Europe (Ireland).</string>
     <string name="cloud_aws_sign_in_console">Vous vous connectez à AWS dans sa propre console, jamais dans cette app.</string>
     <string name="cloud_choose">Choisir</string>
     <string name="cloud_cost">Coût</string>
@@ -1387,9 +1387,9 @@
     <string name="cloud_google_bills">Google Cloud vous facture directement, à ses propres tarifs. Rien ne passe par URnetwork.</string>
     <string name="cloud_google_sign_in_stays">Votre connexion Google reste sur cet appareil. URnetwork ne la voit jamais.</string>
     <string name="cloud_key_keeps">Une clé qui peut démarrer, arrêter, redimensionner et supprimer ce que cette app crée, lire les messages de démarrage de la machine, et ajouter ou retirer l’accès de vos appareils à celle-ci, et rien d’autre, pas même créer une nouvelle machine. Elle reste dans le trousseau de cet appareil.</string>
-    <string name="cloud_kind_agents_enclave">Une enclave d\'agents pour vous</string>
+    <string name="cloud_kind_agents_enclave">Une enclave d’agents pour vous</string>
     <string name="cloud_kind_indexer">Un indexeur</string>
-    <string name="cloud_kind_indexer_enclave">L\'enclave d\'indexation du réseau</string>
+    <string name="cloud_kind_indexer_enclave">L’enclave d’indexation du réseau</string>
     <string name="cloud_label_sev_google">AP · Google Cloud. Vos appareils vérifient le rapport de sa puce et son micrologiciel ; Google se porte garant du reste de ce qu’elle démarre.</string>
     <string name="cloud_label_tdx">A1 · Google Cloud. Vos appareils vérifient tout ce qu’elle démarre.</string>
     <string name="cloud_machines_none">Cet appareil ne gère aucune machine cloud.</string>
@@ -1431,7 +1431,7 @@
     <string name="cloud_setup_empty">Aucun cloud ne peut encore être configuré depuis cet appareil.</string>
     <string name="cloud_setup_entry">Dans votre propre cloud</string>
     <string name="cloud_setup_entry_line">Un indexeur ou une enclave dans votre compte Google Cloud ou AWS, facturé là-bas.</string>
-    <string name="cloud_setup_not_here">La configuration de votre propre cloud n\'est pas disponible sur cet appareil pour le moment.</string>
+    <string name="cloud_setup_not_here">La configuration de votre propre cloud n’est pas disponible sur cet appareil pour le moment.</string>
     <string name="cloud_setup_title">Choisissez un cloud</string>
     <string name="cloud_setup_unavailable">Impossible de lire les clouds.</string>
     <string name="cloud_sign_in_here">Se connecter ici</string>
@@ -3738,7 +3738,7 @@
     <string name="step_two">Étape 2</string>
     <string name="still_working">Toujours en cours…</string>
     <string name="storage_act_check">Aucune réponse pour cette modification. Vérifiez ce qui est affiché ici.</string>
-    <string name="storage_act_refused">Cette modification n\'a pas été appliquée.</string>
+    <string name="storage_act_refused">Cette modification n’a pas été appliquée.</string>
     <string name="storage_backup_line">La sauvegarde chez Google ne contient que des copies scellées, et les clés ne la suivent que si la sauvegarde de votre téléphone les contient.</string>
     <string name="storage_backup_not_yet">Pas encore dans la sauvegarde de ce téléphone</string>
     <string name="storage_backup_switch">Inclure dans la sauvegarde de ce téléphone</string>
@@ -3759,12 +3759,12 @@
     <string name="storage_clash_no_admin">Cet appareil n’a pas le droit de le déplacer</string>
     <string name="storage_clash_singleton">Votre réseau n’en garde qu’un seul</string>
     <string name="storage_clash_skip_means">Il reste seulement sur %1$s jusqu’à ce que vous l’y déplaciez ou supprimiez</string>
-    <string name="storage_cloud_vm_memory_aws">AWS peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu\'elle stocke reste scellé.</string>
-    <string name="storage_cloud_vm_memory_gcp">Google Cloud peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu\'elle stocke reste scellé.</string>
+    <string name="storage_cloud_vm_memory_aws">AWS peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu’elle stocke reste scellé.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud peut lire la mémoire de cette VM, comme celle de tout serveur loué, tandis que ce qu’elle stocke reste scellé.</string>
     <string name="storage_devices_own">Chacun de vos appareils garde le sien. Associez-les pour atteindre l’un depuis l’autre, ou configurez un indexeur pour garder un seul stockage pour tous.</string>
     <string name="storage_enclave_cloud_aws">Vos données sont sur votre VM confidentielle du compte AWS %1$s. Elles sont scellées : Amazon voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_enclave_cloud_gcp">Vos données sont sur votre VM confidentielle du projet Google Cloud %1$s. Elles sont scellées : Google voit leurs tailles et leur rythme, jamais leur contenu.</string>
-    <string name="storage_enclave_provider">Vos données sont sur votre enclave d\'indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
+    <string name="storage_enclave_provider">Vos données sont sur votre enclave d’indexation, sur son disque chez %1$s. Elles sont scellées : %1$s voit leurs tailles et leur rythme, jamais leur contenu.</string>
     <string name="storage_ends_on">Ce stockage prend fin le %1$s, sauf si vous le déplacez</string>
     <string name="storage_export_about">Une copie scellée de tout le stockage de votre réseau dans un dossier de votre choix. Elle reste chiffrée : seules les clés de votre réseau l’ouvrent.</string>
     <string name="storage_export_choose">Choisir un dossier</string>
@@ -3841,7 +3841,7 @@
     <string name="storage_pair_wait">En attente de l’autre appareil</string>
     <string name="storage_part_cache">Copies sur cet appareil</string>
     <string name="storage_part_store">Stocké sur cet appareil</string>
-    <string name="storage_part_unread">Une partie de votre stockage n\'a pas pu être lue.</string>
+    <string name="storage_part_unread">Une partie de votre stockage n’a pas pu être lue.</string>
     <string name="storage_repo_checked">Vérifié</string>
     <string name="storage_repo_elsewhere">Depuis un autre appareil</string>
     <string name="storage_repo_moved">Déplacé</string>
@@ -4485,7 +4485,7 @@
         <item quantity="other">%1$d en connexion</item>
     </plurals>
     <plurals name="migration_bar_waiting">
-        <item quantity="one">%1$d dépôt, %2$s sur %3$s n\'est pas encore sur %4$s</item>
+        <item quantity="one">%1$d dépôt, %2$s sur %3$s n’est pas encore sur %4$s</item>
         <item quantity="other">%1$d dépôts, %2$s sur %3$s ne sont pas encore sur %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
