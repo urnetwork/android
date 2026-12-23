@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,6 +8,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -77,6 +83,7 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -117,11 +124,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun compactHeight() = page("bot-run-compact-height")
+    fun compactHeight() {
+        page("bot-run-compact-height")
+        // the last pill whole beside the session's name, and clear of the menu
+        val last = compose.onNodeWithText("5 to check").fetchSemanticsNode()
+        assertEquals(last.size.width.toFloat(), last.boundsInRoot.width, 1f)
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun noSessionYet() = page("bot-run-empty-compact", run.copy(session = null, canStop = false, canQueue = false), thread = null)
+    fun noSessionYet() = page("bot-run-empty-compact", noSession, thread = null)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -174,6 +186,11 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    // a name and a time in one line stay whole beside Arabic
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -283,6 +300,58 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
+    // nothing to read or to press lies under the clock, the status icons or the camera
+    private fun underTheBars(name: String, top: Int, ui: BotRunUi = run, label: String = "fix-login", cutOutAtTheStart: Int = 0) {
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, if (ui.session == null) null else thread) }
+        }
+        compose.runOnUiThread { setSystemBars(view, top, cutOutAtTheStart) }
+        val head = compose.onNodeWithText(label).getUnclippedBoundsInRoot()
+        assertTrue("under the camera: $head", cutOutAtTheStart.dp <= head.left)
+        val bar = with(compose.density) { top.dp.toPx() }
+        val shown = compose.onAllNodes(hasClickAction() or hasText("", substring = true)).fetchSemanticsNodes()
+        assertTrue("the head, its pills, its menu and the tabs are all looked at: ${shown.size}", 8 < shown.size)
+        for (node in shown) {
+            val words = node.config.getOrNull(SemanticsProperties.Text) ?: node.config.getOrNull(SemanticsProperties.ContentDescription)
+            assertTrue("$words is under the status bar: ${node.boundsInRoot}", bar <= node.boundsInRoot.top || node.boundsInRoot.isEmpty)
+        }
+        compose.captureWindow(name)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theHeadStandsUnderTheStatusBar() = underTheBars("bot-run-bars-compact", top = 48)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun theHeadStandsBesideTheCamera() = underTheBars("bot-run-bars-compact-height", top = 24, cutOutAtTheStart = 48)
+
+    // as the emulator showed it, "New session" under the clock and the menu under the status icons
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBar() = underTheBars("bot-run-bars-large-font-compact", top = 48, noSession, "New session")
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBarFromRightToLeft() = underTheBars("bot-run-bars-large-font-rtl-compact", top = 48, noSession, "جلسة جديدة")
+
+    // nobody can take a message there: the field is gone, and a text that was typed stays
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatCannotOpenKeepsWhatWasTyped() {
+        val failed = BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true)))
+        val draft = mutableStateOf(TextFieldValue())
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(failed, null, draft.value) } }
+        compose.onNodeWithContentDescription("Message the agent").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Send").assertDoesNotExist()
+        draft.value = TextFieldValue("Keep the old format too")
+        compose.onNodeWithContentDescription("Message the agent").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Send").assertIsNotEnabled()
+        compose.captureWindow("bot-run-failed-typed-compact")
+    }
+
     // a day that has passed or is to come reads the same on every other day
     private val now = 1_796_736_000_000L
 
@@ -292,6 +361,8 @@ class BotRunScreenshotTest : ScreenshotTest() {
         model = BotRunModel("engy/qwen3.8-27b", "Qwen3.8 27B", seen = Sdk.SidecarBotModelSeenTee),
         agentCount = 3, agentsWait = true, balanceNanoUsd = 12_400_000_000, canStop = true, canQueue = true,
     )
+
+    private val noSession = run.copy(session = null, canStop = false, canQueue = false)
 
     private fun row(key: String, kind: String, part: BotThreadPart? = null, person: Boolean = false) = BotThreadRow(key, 1, kind, now, person = person, part = part)
 

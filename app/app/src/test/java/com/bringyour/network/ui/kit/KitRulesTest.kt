@@ -178,6 +178,17 @@ class KitRulesTest {
     }
 
     @Test
+    fun factsStayWholeFromRightToLeft() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("ar"))
+            assertEquals("\u2068nas\u2069 · \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    @Test
     fun aSmallAmountIsNeverShownAsNothing() {
         for (case in cases("money")) {
             val form = checkNotNull(case.enum<KitMoney>("form"))

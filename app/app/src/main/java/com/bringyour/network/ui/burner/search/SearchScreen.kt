@@ -27,6 +27,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.SecretSearch
 import com.bringyour.network.ui.burner.mail.SenderCircle
+import com.bringyour.network.ui.burner.mail.mailTimeText
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -45,7 +46,6 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
@@ -332,7 +332,7 @@ private fun MatchRow(match: Match, grouped: Boolean, onOpen: () -> Unit) {
             facts,
         ).joinToString("\n"),
         supportingLines = 4,
-        end = if (match.timeMillis == 0L) KitEnd.None else KitEnd.Value(pageTime(match.timeMillis)),
+        end = if (match.timeMillis == 0L) KitEnd.None else KitEnd.Value(mailTimeText(LocalContext.current, match.timeMillis)),
         leading = { SenderCircle(match.senderInitial, match.senderColor) },
         onClick = onOpen,
     )

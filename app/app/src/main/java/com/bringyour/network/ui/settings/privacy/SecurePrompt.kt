@@ -7,6 +7,7 @@ import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -25,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -53,6 +56,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -159,7 +163,7 @@ internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
     }
     if (prompt.destination.isNotEmpty()) Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
     addressWords(prompt)?.let { Text(it, style = KitType.body, color = Amber) }
-    kitFacts(prompt.provider, prompt.label, prompt.egress)?.let { KitNote(it) }
+    kitFacts(prompt.provider, protectionWords(prompt.label, whole = true), egressWords(prompt.egress))?.let { KitNote(it) }
 }
 
 // about what a phone shows of it at once
@@ -204,11 +208,14 @@ private fun PrivateDialog(content: @Composable ColumnScope.() -> Unit) = Dialog(
     onDismissRequest = {},
     properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false, securePolicy = SecureFlagPolicy.SecureOn),
 ) {
-    Surface(shape = KitShape.group, color = SheetBackground) {
-        Column(
-            Modifier.padding(KitSpace.l).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.m), content = content,
-        )
-    }
+    PrivateSurface(content)
+}
+
+@Composable
+internal fun PrivateSurface(content: @Composable ColumnScope.() -> Unit) = Surface(shape = KitShape.group, color = SheetBackground) {
+    Column(
+        Modifier.padding(KitSpace.l).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.m), content = content,
+    )
 }
 
 /** The dialog's inside: the request, a field for each value it asks for, and Submit, after which the device checks the person. */
@@ -233,14 +240,25 @@ internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (Side
     PrivateInputHeader(prompt)
     prompt.fields.forEachIndexed { index, field ->
         val slot = slots[index]
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             Text(field.label, style = KitType.detail, color = TextMuted)
             if (field.saved) {
                 KitNote(stringResource(R.string.private_saved_check))
             } else {
+                // the platform's field takes its colors from the system's look, which the app's own may differ from
+                val ink = TextPrimary.toArgb()
+                val (side, above) = with(LocalDensity.current) { KitSpace.l.roundToPx() to KitSpace.m.roundToPx() }
                 AndroidView(
-                    factory = { PrivateEditText(it).also { editor -> slot.field = editor } },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = KitSpace.target).semantics { contentDescription = field.label },
+                    factory = {
+                        PrivateEditText(it).also { editor ->
+                            editor.background = null
+                            editor.setPadding(side, above, side, above)
+                            slot.field = editor
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = KitSpace.target).border(KitSpace.hairline, TextFaint, KitShape.group)
+                        .semantics { contentDescription = field.label },
+                    update = { it.setTextColor(ink) },
                 )
             }
         }

@@ -150,8 +150,8 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
  * Something waits on the person: the only outlined surface, at the top of
  * its page or where the wait is. [command] is shown exactly and whole, in
  * the code face, and never cut. The first of [actions] is its button; no
- * more than two show. With a [refuse] it is a question, whose yes is the first
- * of [actions] and which has no others (KitDecision). A thing that only went
+ * more than two show. With a [refuse] it is a question, whose yes is the
+ * one of [actions] (KitDecision). A thing that only went
  * wrong is a [KitMessage].
  */
 @Composable
@@ -176,11 +176,9 @@ internal fun KitAttention(
         Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
         if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
         if (command != null) KitCode(command)
-        if (refuse != null) {
-            KitDecision(refuse, actions.first())
-        } else if (actions.isNotEmpty()) {
-            KitActions(actions, menuLabel)
-        }
+        val accept = actions.singleOrNull()
+        val offered = listOfNotNull(refuse) + actions
+        if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)
     }
 }
 

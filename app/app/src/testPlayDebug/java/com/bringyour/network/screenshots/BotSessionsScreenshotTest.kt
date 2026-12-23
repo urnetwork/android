@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,10 +13,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.harnesses.BotHarnessAgent
 import com.bringyour.network.ui.bot.harnesses.BotHarnessAgents
@@ -48,6 +53,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -135,7 +141,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aHarnesssAgents() = sheet("bot-harness-agents-compact", "workshop", foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
+    fun aHarnesssAgents() = sheet("bot-harness-agents-compact", { "workshop" }, foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -277,13 +283,13 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     private val live = BotSessionSwitch(rows[2].key, label = "release-notes", state = "refused", errorId = "session_live")
 
     private fun switch(name: String, switching: BotSessionSwitch) {
-        sheet(name, "Switch to release-notes", foot = { BotSwitchFoot(switching, noActions) }) {
+        sheet(name, { stringResource(R.string.bot_sessions_switch_title, "release-notes") }, foot = { BotSwitchFoot(switching, noActions) }) {
             BotSwitchContent(switching, onModel = {}, noActions)
         }
     }
 
     // a sheet's inside where the sheet would be: a modal sheet is not in the window's picture
-    private fun sheet(name: String, title: String, foot: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+    private fun sheet(name: String, title: @Composable () -> String, foot: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
@@ -295,7 +301,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                             .background(SheetBackground)
                             .padding(top = 16.dp),
                     ) {
-                        KitSheetContent(title, foot = if (foot == null) null else ({ foot() }), content = content)
+                        KitSheetContent(title(), foot = if (foot == null) null else ({ foot() }), content = content)
                     }
                 }
             }
@@ -303,13 +309,16 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private fun joined(name: String) {
+    // [barTop] is a status bar, under which nothing of the page may lie
+    private fun joined(name: String, barTop: Int = 0) {
+        lateinit var view: View
         val messages = listOf(
             BotThreadRow("1", 1, Sdk.SidecarThreadUser, person = true),
             BotThreadRow("2", 1, Sdk.SidecarThreadAnswer),
             BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
         )
         compose.setContent {
+            view = LocalView.current
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotSessionJoinedScreen(
                     BotSessionJoined(
@@ -325,8 +334,19 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                 )
             }
         }
+        if (0 < barTop) {
+            compose.runOnUiThread { setSystemBars(view, barTop) }
+            for (words in listOf("release-notes", "Leave")) {
+                val place = compose.onNodeWithText(words).getUnclippedBoundsInRoot()
+                assertTrue("$words is under the status bar: $place", barTop.dp <= place.top)
+            }
+        }
         compose.captureWindow(name)
     }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aJoinedSessionStandsUnderTheStatusBar() = joined("bot-session-joined-bars-compact", barTop = 48)
 
     private val harnessSample = BotHarnessesUi(
         here = BotHarnessHere("working", 3),

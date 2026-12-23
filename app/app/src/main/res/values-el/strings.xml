@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Μέντορας × %1$d</string>
     <string name="amp_mentor_line">Σύνδεσε ένα ισχυρότερο μοντέλο. Βοηθά όταν κολλάει ο πράκτορας και ελέγχει τη δουλειά πριν την παράδοση με μικρό κόστος.</string>
     <string name="amp_no_mentor">Χωρίς μέντορα</string>
+    <string name="amp_none_found">Τίποτα από όσα έχουν απομνημονευτεί δεν ταιριάζει με «%1$s».</string>
     <string name="amp_nothing_remembered">Δεν θυμάται τίποτα ακόμη</string>
     <string name="amp_parallel">Παράλληλες προσπάθειες</string>
     <string name="amp_parallel_line">Στον κώδικα δοκιμάζει παράλληλα λύσεις και κρατά εκείνη που περνά.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">όχι σε TEE: ο πάροχος μπορεί να το διαβάσει</string>
     <string name="bot_run_badge_provider">αξιόπιστος πάροχος</string>
     <string name="bot_run_badge_tee">σε TEE</string>
+    <string name="bot_run_badge_tee_holder">σε TEE, γνωστός κάτοχος</string>
     <string name="bot_run_carries_on">Ο πράκτορας συνεχίζει στο μεταξύ.</string>
     <string name="bot_run_compact">Συμπύκνωση</string>
     <string name="bot_run_compact_context">Περιβάλλον σε χρήση: %1$s από %2$s tokens</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Ολόκληρο το αίτημα</string>
     <string name="delivery_review_blocker">Πρόβλημα που εμποδίζει την παράδοση</string>
     <string name="delivery_review_check">Ελεγκτής · 1 έλεγχος</string>
+    <string name="delivery_review_criterion">Τι ελέγχθηκε</string>
     <string name="delivery_review_dont_send">Μη αποστολή</string>
+    <string name="delivery_review_evidence">Πού βασίζεται</string>
     <string name="delivery_review_failed">Δεν πέρασε τον έλεγχο</string>
     <string name="delivery_review_major">Σοβαρό πρόβλημα</string>
     <string name="delivery_review_minor">Μικρή παρατήρηση</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">Απόφαση</string>
     <string name="private_dns_open_settings">Άνοιγμα ρυθμίσεων δικτύου</string>
     <string name="private_dns_strict_notice">Το Ιδιωτικό DNS έχει οριστεί σε %1$s. Το Android στέλνει τα ερωτήματα απευθείας εκεί αντί μέσω του URnetwork. Αν οι ιστότοποι σταματήσουν να φορτώνουν, ορίστε το Ιδιωτικό DNS σε Αυτόματο.</string>
+    <string name="private_egress_direct">συνδέεται απευθείας στο διαδίκτυο</string>
+    <string name="private_egress_network">συνδέεται στο διαδίκτυο μέσω του URnetwork</string>
+    <string name="private_egress_none">χωρίς πρόσβαση στο διαδίκτυο</string>
     <string name="private_ended">Δεν στάλθηκε τίποτα</string>
     <string name="private_ended_check">Ο έλεγχος σε αυτή τη συσκευή δεν πέτυχε. Ο πράκτοράς σας μπορεί να ρωτήσει ξανά.</string>
     <string name="private_ended_late">Ο χρόνος του αιτήματος έληξε. Ο πράκτοράς σας μπορεί να ρωτήσει ξανά.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Ακολουθεί το προεπιλεγμένο μοντέλο σας</string>
     <string name="programs_goal">Στόχος</string>
+    <string name="programs_graph">Εμφάνιση διαγράμματος</string>
     <string name="programs_group_needs_you">Σας χρειάζονται</string>
     <string name="programs_group_not_running">Δεν εκτελούνται</string>
     <string name="programs_hourly">Κάθε ώρα</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">Σάρωση κωδικού QR</string>
     <string name="search_apps_placeholder">Αναζήτηση εφαρμογών</string>
     <string name="search_exit_locations_placeholder">Αναζήτηση χωρών, περιοχών και πόλεων</string>
+    <string name="search_none_found">Τίποτα δεν ταιριάζει με «%1$s».</string>
     <string name="search_placeholder">Αναζήτηση σε όλες τις τοποθεσίες</string>
     <string name="secure_your_account">Ασφαλίστε τον λογαριασμό σας</string>
     <string name="see_world_content">Δείτε όλο\nτο περιεχόμενο\nτου κόσμου</string>

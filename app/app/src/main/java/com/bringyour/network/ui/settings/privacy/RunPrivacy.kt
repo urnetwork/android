@@ -31,6 +31,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -107,7 +108,7 @@ internal fun RunPrivacyCard(
         pluralStringResource(R.plurals.private_run_questions, asked.size, asked.size, runName)
     }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        KitGroup { KitRow(title = title, end = if (open) KitEnd.None else KitEnd.Go(), onClick = { open = !open }) }
+        KitGroup { KitRow(title = title, titleLines = KIT_WHOLE, end = if (open) KitEnd.None else KitEnd.Go(), onClick = { open = !open }) }
         if (!open) return@Column
         asked.forEach { PrivacyQuestion(it, onDecide) }
         if (ui.deviceOnly) KitNote(stringResource(R.string.private_local))
@@ -138,7 +139,7 @@ private fun PrivacyQuestion(entry: PrivacyEntry, onDecide: (PrivacyEntry, keep: 
 @Composable
 private fun List<PriorCopy>.words(): List<String> = map { copy ->
     listOfNotNull(
-        kitFacts(*copy.who.toTypedArray(), pageTime(copy.atMillis)),
+        kitFacts(*copy.who.toTypedArray(), protectionWords(copy.label), pageTime(copy.atMillis)),
         if (copy.rotate) stringResource(R.string.private_sent) else null,
     ).joinToString("\n")
 }
@@ -163,7 +164,7 @@ private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
         repositories = if (names == null) emptyList() else sdkValues(names.len(), names::get) { it },
         copies = if (sent == null) emptyList() else {
             sdkValues(sent.len(), sent::get) { copy ->
-                PriorCopy(listOf(copy.provider, copy.model, copy.label).filter(String::isNotBlank), copy.atMs, copy.rotate || copy.possible)
+                PriorCopy(listOf(copy.provider, copy.model).filter(String::isNotBlank), copy.atMs, copy.rotate || copy.possible, copy.label)
             }
         },
     )

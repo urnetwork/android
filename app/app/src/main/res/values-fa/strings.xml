@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">راهنما × %1$d</string>
     <string name="amp_mentor_line">این مدل را با مدلی قوی‌تر جفت کنید. با هزینه‌ای کم هنگام دشواری کمک می‌کند و کار را پیش از تحویل بررسی می‌کند.</string>
     <string name="amp_no_mentor">بدون راهنما</string>
+    <string name="amp_none_found">هیچ‌یک از موارد به‌خاطرسپرده با «%1$s» مطابقت ندارد.</string>
     <string name="amp_nothing_remembered">هنوز چیزی به خاطر سپرده نشده است</string>
     <string name="amp_parallel">تلاش‌های موازی</string>
     <string name="amp_parallel_line">برای کدنویسی چند روش را هم‌زمان می‌آزماید و روش موفق را نگه می‌دارد.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">خارج از TEE: ارائه‌دهنده می‌تواند این را بخواند</string>
     <string name="bot_run_badge_provider">ارائه‌دهنده مورد اعتماد</string>
     <string name="bot_run_badge_tee">در TEE</string>
+    <string name="bot_run_badge_tee_holder">در TEE، دارنده شناخته‌شده</string>
     <string name="bot_run_carries_on">عامل در این میان به کار ادامه می‌دهد.</string>
     <string name="bot_run_compact">فشرده‌سازی</string>
     <string name="bot_run_compact_context">زمینه در حال استفاده: %1$s از %2$s توکن</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">کل درخواست</string>
     <string name="delivery_review_blocker">مانع تحویل</string>
     <string name="delivery_review_check">بازبین · ۱ بررسی</string>
+    <string name="delivery_review_criterion">آنچه بررسی شد</string>
     <string name="delivery_review_dont_send">ارسال نشود</string>
+    <string name="delivery_review_evidence">مبنای آن</string>
     <string name="delivery_review_failed">در بازبینی تأیید نشد</string>
     <string name="delivery_review_major">مشکل جدی</string>
     <string name="delivery_review_minor">نکتهٔ جزئی</string>
@@ -2955,6 +2959,9 @@
     <string name="private_decision">تصمیم</string>
     <string name="private_dns_open_settings">باز کردن تنظیمات شبکه</string>
     <string name="private_dns_strict_notice">گزینهٔ «DNS خصوصی» روی %1$s تنظیم شده است. Android درخواست‌های DNS را مستقیماً به آنجا می‌فرستد، نه از طریق URnetwork. اگر سایت‌ها دیگر باز نشدند، «DNS خصوصی» را روی «خودکار» تنظیم کنید.</string>
+    <string name="private_egress_direct">مستقیم به اینترنت وصل می‌شود</string>
+    <string name="private_egress_network">از طریق URnetwork به اینترنت وصل می‌شود</string>
+    <string name="private_egress_none">بدون دسترسی به اینترنت</string>
     <string name="private_ended">چیزی فرستاده نشد</string>
     <string name="private_ended_check">بررسی در این دستگاه موفق نبود. عامل شما می‌تواند دوباره بپرسد.</string>
     <string name="private_ended_late">مهلت درخواست تمام شد. عامل شما می‌تواند دوباره بپرسد.</string>
@@ -3093,6 +3100,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">مطابق پیش‌فرض شما</string>
     <string name="programs_goal">هدف</string>
+    <string name="programs_graph">نمایش نمودار</string>
     <string name="programs_group_needs_you">به توجه شما نیاز دارد</string>
     <string name="programs_group_not_running">در حال اجرا نیست</string>
     <string name="programs_hourly">هر ساعت</string>
@@ -3413,6 +3421,7 @@
     <string name="scan_qr_code">اسکن کد QR</string>
     <string name="search_apps_placeholder">جست‌وجوی برنامه‌ها</string>
     <string name="search_exit_locations_placeholder">جست‌وجوی کشورها، مناطق و شهرها</string>
+    <string name="search_none_found">هیچ موردی با «%1$s» مطابقت ندارد.</string>
     <string name="search_placeholder">جست‌وجو در همهٔ مکان‌ها</string>
     <string name="secure_your_account">حساب خود را ایمن کنید</string>
     <string name="see_world_content">همهٔ محتوای\nجهان را ببینید</string>

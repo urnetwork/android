@@ -17,16 +17,18 @@ import androidx.compose.ui.test.performClick
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.settings.privacy.PriorCopy
 import com.bringyour.network.ui.settings.privacy.PrivacyEntry
 import com.bringyour.network.ui.settings.privacy.PrivacyPreview
 import com.bringyour.network.ui.settings.privacy.PrivacyPreviewDialog
 import com.bringyour.network.ui.settings.privacy.PrivacyUi
-import com.bringyour.network.ui.settings.privacy.PriorCopy
 import com.bringyour.network.ui.settings.privacy.PrivateField
 import com.bringyour.network.ui.settings.privacy.PrivateInputForm
 import com.bringyour.network.ui.settings.privacy.PrivatePrompt
+import com.bringyour.network.ui.settings.privacy.PrivateSurface
 import com.bringyour.network.ui.settings.privacy.RunPrivacyCard
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.sdk.SidecarPrivateInputs
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -67,7 +69,7 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aPrivateInput() {
-        compose.setContent { OnPage { PrivateInputForm(prompt, onSubmit = {}, onCancel = {}) } }
+        compose.setContent { OnPage { InDialog(prompt, onSubmit = {}, onCancel = {}) } }
         compose.captureWindow("private-input-compact")
         val toggles = compose.onAllNodes(isToggleable())
         toggles.assertCountEquals(2)
@@ -89,7 +91,7 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun aPrivateInputInAWideWindow() {
-        compose.setContent { OnPage { PrivateInputForm(prompt, onSubmit = {}, onCancel = {}) } }
+        compose.setContent { OnPage { InDialog(prompt, onSubmit = {}, onCancel = {}) } }
         compose.captureWindow("private-input-expanded")
     }
 
@@ -97,7 +99,7 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aPrivateInputThatCantBeAnsweredHere() {
-        compose.setContent { OnPage { PrivateInputForm(prompt.copy(answer = "unavailable", flag = "lookalike", pending = 1), onSubmit = {}, onCancel = {}) } }
+        compose.setContent { OnPage { InDialog(prompt.copy(answer = "unavailable", flag = "lookalike", pending = 1), onSubmit = {}, onCancel = {}) } }
         compose.captureWindow("private-input-unavailable-compact")
         compose.onNodeWithText("Submit").assertDoesNotExist()
         compose.onNodeWithText("Cancel").assertIsDisplayed()
@@ -108,10 +110,15 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aPrivateInputForALongCall() {
         val call = "deploy --notes \"" + "release notes ".repeat(90) + "\" --password ⟦ask:password:Docker Hub password⟧"
-        compose.setContent { OnPage { PrivateInputForm(prompt.copy(call = call, flag = "plain_http", pending = 1), onSubmit = {}, onCancel = {}) } }
+        compose.setContent { OnPage { InDialog(prompt.copy(call = call, flag = "plain_http", pending = 1), onSubmit = {}, onCancel = {}) } }
         compose.captureWindow("private-input-long-compact")
         compose.onNodeWithText(call).assertExists()
     }
+
+    // the dialog's own surface: a dialog is a window beside the page and not in its picture
+    @Composable
+    private fun InDialog(prompt: PrivatePrompt, onSubmit: (SidecarPrivateInputs) -> Unit, onCancel: () -> Unit) =
+        PrivateSurface { PrivateInputForm(prompt, onSubmit, onCancel) }
 
     @Composable
     private fun OnPage(content: @Composable ColumnScope.() -> Unit) = AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
@@ -126,7 +133,7 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
             PrivacyEntry(
                 "1", 0, "GitHub token", maskedContext = "GITHUB_TOKEN=••••••••", tail = "4f2a", firstSeenMillis = now - 600_000,
                 canRedact = true, canKeep = true, canRedactAll = true, recommended = true,
-                copies = listOf(PriorCopy(listOf("Example provider", "Example model", "B0"), now - 600_000, rotate = true)),
+                copies = listOf(PriorCopy(listOf("Example provider", "Example model"), now - 600_000, rotate = true, label = "none")),
             ),
             PrivacyEntry("2", 1, maskedContext = "password: ••••••••", firstSeenMillis = now - 500_000, canRedact = true, canKeep = true, canRedactAll = true),
             PrivacyEntry("3", 2, "AWS key", tail = "9QXZ", firstSeenMillis = now - 900_000, decidedMillis = now - 800_000),

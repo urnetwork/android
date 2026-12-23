@@ -1,6 +1,10 @@
 package com.bringyour.network.ui.settings.privacy
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.ui.bot.run.modelSeenWords
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.sdk.SidecarPrivacyCaveat
 import com.bringyour.sdk.SidecarPrivacyRow
@@ -48,7 +52,13 @@ internal data class PrivacyEntry(
 
 /** Someone who was sent the value before it was redacted, or may have been. */
 @Immutable
-internal data class PriorCopy(val who: List<String>, val atMillis: Long, val rotate: Boolean)
+internal data class PriorCopy(
+    val who: List<String>,
+    val atMillis: Long,
+    val rotate: Boolean,
+    // what protected it there, as the core's evidence names it (protectionWords)
+    val label: String = "",
+)
 
 @Immutable
 internal data class SavedSecret(
@@ -95,4 +105,26 @@ private fun SidecarPrivacyRow.toEntry(index: Long) = PrivacyEntry(
 )
 
 private fun SidecarPrivacyCaveat.toCopy() =
-    PriorCopy(listOf(provider, model, label).filter(String::isNotBlank), atMs, rotate || possible)
+    PriorCopy(listOf(provider, model).filter(String::isNotBlank), atMs, rotate || possible, label)
+
+/** The levels of evidence of a TEE, whose code stands beside its words where one value is read closely. */
+internal val TEE_LEVELS = setOf("A1", "A2", "AP")
+
+/**
+ * What protects a secret where it goes or went, by which the person decides:
+ * each level in words of its own, and a level this build doesn't know as its
+ * code, never left out. [whole] where nothing behind it says more: there a
+ * machine whose holder is known says so.
+ */
+@Composable
+internal fun protectionWords(label: String, whole: Boolean = false): String? =
+    if (whole && label == "A2") stringResource(R.string.bot_run_badge_tee_holder) else modelSeenWords(label) ?: label.ifBlank { null }
+
+/** How an enclave reaches the internet. Null where this build has no words that are surely true. */
+@Composable
+internal fun egressWords(egress: String): String? = when (egress) {
+    "none" -> stringResource(R.string.private_egress_none)
+    "direct" -> stringResource(R.string.private_egress_direct)
+    "auto", "exits" -> stringResource(R.string.private_egress_network)
+    else -> null
+}

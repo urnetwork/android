@@ -95,6 +95,9 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
     fun templates() = page("bot-templates-compact") { Templates(TemplatesUi(read = read, templates = listOf(template))) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateChoices() = page("bot-template-choices-compact") { Templates(TemplatesUi(read = read, form = form, review = ReviewUi(canReview = true))) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templatePlan() = page("bot-template-plan-compact") {
         Templates(TemplatesUi(read = read, form = form, plan = plan, review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, asks = listOf(ask()))))
     }
