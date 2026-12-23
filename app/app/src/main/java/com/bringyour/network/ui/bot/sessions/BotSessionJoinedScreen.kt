@@ -75,7 +75,7 @@ internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessio
         ) { message ->
             Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
                 Text(if (message.person) you else agent, style = KitType.detail, color = TextMuted)
-                SelectionContainer { Text(joined.texts[message.key].orEmpty(), style = KitType.body, color = TextPrimary) }
+                SelectionContainer { Text(joined.texts[message.key]?.string.orEmpty(), style = KitType.body, color = TextPrimary) }
             }
         }
     }

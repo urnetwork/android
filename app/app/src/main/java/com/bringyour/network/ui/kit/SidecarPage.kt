@@ -327,5 +327,5 @@ internal fun <R : KitRowValue> SidecarListWindow.toWindow(rows: List<R>, newest:
     KitWindow(rows, newest, kitMore(hasOlder, older), kitMore(hasNewer, newer), version)
 
 /** The streamed texts by row after a snapshot, whose window says whether they start anew: [reset]. */
-internal fun SidecarTextEditList.texts(previous: Map<String, String>?, reset: Boolean): Map<String, String> =
+internal fun SidecarTextEditList.texts(previous: Map<String, KitText>?, reset: Boolean): Map<String, KitText> =
     kitTexts(previous.orEmpty(), reset, sdkValues(len(), ::get) { KitTextEdit(it.key, it.text, it.append, it.drop) })

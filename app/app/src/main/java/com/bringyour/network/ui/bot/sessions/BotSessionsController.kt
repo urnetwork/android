@@ -5,6 +5,7 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.rows
@@ -107,7 +108,7 @@ internal data class BotSessionJoined(
     val sending: Boolean = false,
     val sentCount: Long = 0,
     val window: KitWindow<BotSessionMessage>,
-    val texts: Map<String, String> = emptyMap(),
+    val texts: Map<String, KitText> = emptyMap(),
 )
 
 @Immutable
