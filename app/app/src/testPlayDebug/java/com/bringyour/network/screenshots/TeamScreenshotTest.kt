@@ -246,14 +246,19 @@ class TeamScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.MEDIUM, fontScale = 1.5f)
-    fun mediumJoinRefusedLargeTextRtl() = capture("team-join-refused-medium-rtl") {
-        TeamJoinFrame(
-            join().copy(addresses = emptyList(), signInReasonId = Sdk.SidecarTeamJoinNoAddress, inviteErrorId = Sdk.SidecarTeamFieldInvalid, canJoin = false),
-            TextFieldValue("example"),
-            object : TeamJoinActions {},
-            onBack = {},
-        )
-    }
+    fun mediumJoinRefusedLargeTextRtl() = capture("team-join-refused-medium-rtl") { JoinRefused() }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
+    fun compactJoinRefusedLargestTextRtl() = capture("team-join-refused-largest-rtl") { JoinRefused() }
+
+    @Composable
+    private fun JoinRefused() = TeamJoinFrame(
+        join().copy(addresses = emptyList(), signInReasonId = Sdk.SidecarTeamJoinNoAddress, inviteErrorId = Sdk.SidecarTeamFieldInvalid, canJoin = false),
+        TextFieldValue("example"),
+        object : TeamJoinActions {},
+        onBack = {},
+    )
 
     // A3: the person's networks, this device's marked
     @Test

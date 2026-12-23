@@ -18,7 +18,6 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
-import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -146,12 +145,12 @@ internal fun TeamOverviewFrame(
         onBack = onBack,
         foot = if (ui?.showAdd != true) null else {
             {
+                TeamFootNote(teamReason(ui.addReasonId))
                 KitButton(
                     KitAction(stringResource(R.string.team_add), enabled = ui.addReasonId.isEmpty(), onClick = actions::add),
                     KitWeight.Primary,
                     fill = true,
                 )
-                teamReason(ui.addReasonId)?.let { KitNote(it) }
             }
         },
     ) {

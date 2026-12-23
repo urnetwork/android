@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.bridge
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -40,6 +42,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -294,7 +297,7 @@ private fun BridgeDisclosureSheet(live: BridgeLiveUi, text: BridgeDisclosureUi, 
         title = stringResource(R.string.bridge_live_updates),
         onDismiss = onDismiss,
         foot = {
-            if (live.failed) KitNote(stringResource(R.string.bridge_publish_unavailable))
+            if (live.failed) KitNote(stringResource(R.string.bridge_publish_unavailable), Modifier.padding(bottom = KitSpace.s))
             KitButtonPair(
                 secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = onDismiss), KitWeight.Secondary, fill = true) },
                 primary = {

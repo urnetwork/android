@@ -270,12 +270,12 @@ private fun teamRevoke(reasonId: String, onRevoke: () -> Unit): KitEnd =
 private fun teamNewButton(ui: TeamAddUi?, wayId: String, actions: TeamAddActions): (@Composable ColumnScope.() -> Unit)? {
     val way = ui?.ways?.firstOrNull { it.id == wayId } ?: return null
     return {
+        TeamFootNote(teamReason(way.reasonId))
         KitButton(
             KitAction(stringResource(R.string.create), enabled = way.reasonId.isEmpty(), onClick = { actions.open(wayId) }),
             KitWeight.Primary,
             fill = true,
         )
-        teamReason(way.reasonId)?.let { KitNote(it) }
     }
 }
 
@@ -335,8 +335,8 @@ internal fun TeamAddContent(form: TeamAddFormUi, actions: TeamAddActions) {
             }
             else -> KeyFields(form, enabled, actions)
         }
-        teamReason(form.sendReasonId)?.let { KitNote(it) }
-        form.error?.let { KitNote(teamRefusalText(it)) }
+        TeamFormNote(teamReason(form.sendReasonId))
+        TeamFormNote(form.error?.let { teamRefusalText(it) })
     }
 }
 
@@ -372,7 +372,7 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
         onSelect = { actions.days(form.id, it) },
     )
     KitNote(stringResource(R.string.team_invite_send))
-    if (form.seatsFull) KitNote(stringResource(R.string.team_seats_full))
+    if (form.seatsFull) TeamFormNote(stringResource(R.string.team_seats_full))
 }
 
 @Composable
@@ -460,7 +460,7 @@ internal fun TeamKeyEndConfirm(end: TeamKeyEndUi, actions: TeamAddActions) {
             },
         ) {
             KitNote(end.error?.let { teamRefusalText(it) } ?: stringResource(R.string.other_device_revoked))
-            if (end.keyStillAdmits) KitNote(stringResource(R.string.team_remove_key_admits))
+            if (end.keyStillAdmits) TeamFormNote(stringResource(R.string.team_remove_key_admits))
         }
         return
     }

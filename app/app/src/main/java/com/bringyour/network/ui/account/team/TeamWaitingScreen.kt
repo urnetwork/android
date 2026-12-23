@@ -18,8 +18,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -125,7 +128,17 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
             onNewer = actions::newer,
             onFollowing = actions::atNewest,
             head = {
-                approved.forEach { note(it, key = it) }
+                // a card of its own: words alone would head the list of those who still wait
+                if (approved != null) {
+                    group("approved") {
+                        KitRow(
+                            title = approved.title,
+                            supporting = approved.next,
+                            titleLines = KIT_WHOLE,
+                            leading = { KitDotMark(approved.dot) },
+                        )
+                    }
+                }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {}
             },
         ) { device ->
@@ -142,13 +155,16 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
 
 private val noDevices = KitWindow<TeamWaitingDevice>(emptyList(), KitNewest.First)
 
-/** What the last approval did: "Approved", and what is left to do. */
+/** What the last approval did, and what is left to do. */
+private class TeamApproved(val dot: KitDot, val title: String, val next: String? = null)
+
 @Composable
-private fun teamApprovedWords(id: String): List<String> = when (id) {
-    Sdk.SidecarTeamApprovedOwn -> listOf(stringResource(R.string.bot_run_approved))
-    Sdk.SidecarTeamApprovedColleague -> listOf(stringResource(R.string.bot_run_approved), stringResource(R.string.team_wait_confirm_own))
-    Sdk.SidecarTeamApprovedSigned -> listOf(stringResource(R.string.other_device_pending))
-    else -> emptyList()
+private fun teamApprovedWords(id: String): TeamApproved? = when (id) {
+    Sdk.SidecarTeamApprovedOwn -> TeamApproved(KitDot.Good, stringResource(R.string.bot_run_approved))
+    Sdk.SidecarTeamApprovedColleague ->
+        TeamApproved(KitDot.Good, stringResource(R.string.bot_run_approved), stringResource(R.string.team_wait_confirm_own))
+    Sdk.SidecarTeamApprovedSigned -> TeamApproved(KitDot.Waiting, stringResource(R.string.other_device_pending))
+    else -> null
 }
 
 // their address, else the id the Team knows them by

@@ -1,11 +1,15 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
@@ -136,6 +140,18 @@ internal fun teamTier(id: String): String? = when (id) {
     "pro" -> stringResource(R.string.supporter)
     "team" -> stringResource(R.string.account_team)
     else -> null
+}
+
+/** What stands in the way of the button under it, or what went wrong with it, at the foot of a page. */
+@Composable
+internal fun TeamFootNote(text: String?) {
+    if (text != null) KitNote(text, Modifier.padding(bottom = KitSpace.s))
+}
+
+/** The same among a sheet's own words, apart from what stands over it. */
+@Composable
+internal fun TeamFormNote(text: String?) {
+    if (text != null) KitNote(text, Modifier.padding(top = KitSpace.s))
 }
 
 /** Why a thing on a Team page can't be done now, in a row's supporting line; null where nothing is in the way. */

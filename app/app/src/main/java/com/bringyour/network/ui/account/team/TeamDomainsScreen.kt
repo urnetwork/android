@@ -214,6 +214,7 @@ internal fun TeamDomainsFrame(ui: TeamDomainsUi?, host: SidecarHostState, action
         onBack = onBack,
         foot = if (ui == null || ui.changeReasonId == Sdk.SidecarTeamNotRole) null else {
             {
+                TeamFootNote(teamReason(ui.changeReasonId))
                 KitButton(
                     KitAction(
                         stringResource(R.string.team_domain_add),
@@ -223,7 +224,6 @@ internal fun TeamDomainsFrame(ui: TeamDomainsUi?, host: SidecarHostState, action
                     KitWeight.Primary,
                     fill = true,
                 )
-                teamReason(ui.changeReasonId)?.let { KitNote(it) }
             }
         },
     ) {
@@ -352,8 +352,8 @@ private fun TeamDomainSheet(form: TeamDomainFormUi, actions: TeamDomainsActions)
             modifier = Modifier.onFocusChanged { if (!it.isFocused && domain.text.isNotEmpty()) actions.domainLeft(form.id) },
         )
         KitNote(stringResource(R.string.team_domain_add_note))
-        teamReason(form.sendReasonId)?.let { KitNote(it) }
-        form.error?.let { KitNote(teamRefusalText(it)) }
+        TeamFormNote(teamReason(form.sendReasonId))
+        TeamFormNote(form.error?.let { teamRefusalText(it) })
     }
 }
 

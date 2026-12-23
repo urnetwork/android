@@ -281,7 +281,7 @@ internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
                     else -> stringResource(R.string.team_removed)
                 },
             )
-            if (removal.keyStillAdmits) KitNote(stringResource(R.string.team_remove_key_admits))
+            if (removal.keyStillAdmits) TeamFormNote(stringResource(R.string.team_remove_key_admits))
         }
         else -> {
             KitNote(stringResource(R.string.team_remove_effect))

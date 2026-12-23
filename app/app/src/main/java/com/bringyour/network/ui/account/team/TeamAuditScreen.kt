@@ -295,6 +295,7 @@ internal fun TeamWebhooksFrame(ui: TeamAuditUi?, host: SidecarHostState, actions
         onBack = onBack,
         foot = if (ui?.webhooksRead == null) null else {
             {
+                TeamFootNote(teamReason(ui.webhooksReasonId))
                 KitButton(
                     KitAction(
                         stringResource(R.string.team_webhook_add),
@@ -304,7 +305,6 @@ internal fun TeamWebhooksFrame(ui: TeamAuditUi?, host: SidecarHostState, actions
                     KitWeight.Primary,
                     fill = true,
                 )
-                teamReason(ui.webhooksReasonId)?.let { KitNote(it) }
             }
         },
     ) {
@@ -396,7 +396,7 @@ internal fun TeamWebhookStep(change: TeamWebhookChangeUi, actions: TeamAuditActi
             enabled = !sending && !over,
             modifier = Modifier.onFocusChanged { if (!it.isFocused && url.text.isNotEmpty()) actions.urlLeft(change.id) },
         )
-        teamReason(change.sendReasonId)?.let { KitNote(it) }
-        change.error?.let { KitNote(teamRefusalText(it)) }
+        TeamFormNote(teamReason(change.sendReasonId))
+        TeamFormNote(change.error?.let { teamRefusalText(it) })
     }
 }
