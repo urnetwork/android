@@ -165,6 +165,7 @@ class MainActivity: AppCompatActivity() {
             return
         }
         createdWithApplicationState = true
+        app.finishMainScreenWhenAnotherSignsIn(this)
 
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 
