@@ -1,0 +1,73 @@
+package com.bringyour.network.ui.shell
+
+import com.bringyour.network.ui.TopLevelScaffoldRoutes
+
+/** The sdk's shell snapshot as plain values (SidecarShellSnapshot, whose ids are these strings). */
+data class ShellUi(
+    // another at each snapshot, so that what follows the shell hears each one
+    val version: Long,
+    val open: Boolean,
+    // each tab with its title under its icon
+    val titled: Boolean,
+    val tabs: List<ShellTab>,
+    val accountRows: List<ShellRow> = emptyList(),
+    val settingsRows: List<ShellRow> = emptyList(),
+    val bar: ShellBar? = null,
+) {
+    companion object {
+        /** The tabs the app always had, until the sdk's shell says which show. */
+        val CLOSED = ShellUi(
+            version = 0,
+            open = false,
+            titled = false,
+            tabs = listOf(
+                ShellTab("connect", "connect"),
+                ShellTab("account", "account"),
+                ShellTab("leaderboard", "leaderboard"),
+                ShellTab("support", "survey"),
+            ),
+        )
+    }
+}
+
+/** One tab: its place in the bar, the first screen it draws, and its badge; 0 for none. */
+data class ShellTab(val id: String, val screenId: String, val badgeCount: Int = 0, val badgeOver: Boolean = false) {
+    /** Null for a screen this app does not have. */
+    val route: TopLevelScaffoldRoutes? get() = TopLevelScaffoldRoutes.entries.firstOrNull { it.screenId == screenId }
+}
+
+/** One row the sidecar adds to Account or Settings. */
+data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
+
+/** The migration bar's one line above every tab (ST1, ST17). */
+data class ShellBar(
+    // waiting, moving, skipped or countdown
+    val kindId: String,
+    val repoCount: Long,
+    val byteCount: Long,
+    val movedByteCount: Long,
+    val holderName: String,
+    val destinationName: String,
+    val skippedRepoNames: List<String>,
+    val endsAtMillis: Long,
+    // move, open, review, or empty for no button
+    val actionId: String,
+    val screenId: String,
+)
+
+/** Where a link lands: a tab, or the selected one, and the screens to put on it in order. */
+data class ShellLanding(
+    val tabId: String,
+    // reached as a tap on the tab reaches it, else shown as it was left
+    val tap: Boolean,
+    val screenIds: List<String>,
+    // where the last screen already shows, it stays
+    val once: Boolean,
+)
+
+/** What a tap on a tab does (the sdk's SidecarShellTap ids). */
+internal object ShellTap {
+    const val OPEN = "open"
+    const val POP_TO_ROOT = "pop_to_root"
+    const val FOLD_DRAWER = "fold_drawer"
+}

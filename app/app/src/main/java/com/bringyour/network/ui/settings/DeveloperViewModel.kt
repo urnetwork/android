@@ -49,7 +49,7 @@ class DeveloperViewModel @Inject constructor(
 
     /**
      * The sidecar gate's developer switch (debug builds alone): on, the app
-     * shows the five-tab shell (ui/shell/TopLevelTabs.kt). Stored with the
+     * shows the five-tab shell. Stored with the
      * app, and read as off by a release build whatever it stored.
      */
     val sidecarShell: StateFlow<Boolean> get() = sidecarAppGate.developerShell

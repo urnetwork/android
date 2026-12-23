@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * The app binds [SdkSidecarHost] (SidecarModule), which opens the sdk's
  * Sidecar while the gate is open, a network is signed in and the app is in
- * the foreground (owner decision 197), and hands the Sidecar itself to the
+ * the foreground (owner decision 197), pauses it for a few minutes once the
+ * person leaves (owner decision 1097), and hands the Sidecar itself to the
  * screens' sdk adapters through [SidecarSdkAccess], which no JVM test
  * touches. [UnavailableSidecarHost] is the host of a build that runs none.
  */
@@ -36,8 +37,8 @@ sealed interface SidecarHostState {
     data object NotSignedIn : SidecarHostState
 
     // the gate is open and a network is signed in, but the app is in the
-    // background, where the sidecar role does not run (owner decision 197):
-    // the host closed it, and opens it again at the next foreground
+    // background, where the sidecar role takes on no work (owner decisions
+    // 197, 1097): what a screen holds stays for the way back
     data object Paused : SidecarHostState
 
     // the host is opening the Sidecar and has no state from the core yet
@@ -61,8 +62,13 @@ sealed interface SidecarHostState {
 
     // the host cannot run the sidecar for this network: a refusal's code, such
     // as an enrollment refused not_preview (AN-2), or a state it cannot read;
-    // with the sdk's own message for a person where it wrote one
-    data class Unavailable(val code: String, val message: String = "") : SidecarHostState
+    // with the sdk's own message for a person where it wrote one, and what
+    // tries again where that can mend it
+    data class Unavailable(
+        val code: String,
+        val message: String = "",
+        val retry: (() -> Unit)? = null,
+    ) : SidecarHostState
 
     companion object {
         // the core's state names (the sdk's Sidecar.GetState)
@@ -97,21 +103,30 @@ sealed interface SidecarHostState {
 
         // NewSidecarLocal refused, or the network id names no instance
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
-
-        /**
-         * The state the core reports (the sdk's GetState and GetStateReason).
-         * A name the app does not know is Unavailable, never Online: a newer
-         * core's state is not taken for one that lets the screens act.
-         */
-        fun fromCore(state: String, reason: String): SidecarHostState = when (state) {
-            CORE_STATE_LOCKED -> Locked
-            CORE_STATE_UNENROLLED -> Unenrolled(reason)
-            CORE_STATE_OFFLINE -> Offline(reason)
-            CORE_STATE_ONLINE -> Online
-            CORE_STATE_REVOKED -> Revoked
-            else -> Unavailable(UNAVAILABLE_UNKNOWN_STATE)
-        }
     }
+}
+
+/**
+ * The state the sdk's host names (sidecar_app_host.go's SidecarAppHost*). A
+ * name the app does not know is unavailable, never one that lets a screen act.
+ */
+internal fun sidecarHostStateOf(
+    stateId: String,
+    reasonId: String,
+    message: String,
+    retry: (() -> Unit)? = null,
+): SidecarHostState = when (stateId) {
+    "off" -> SidecarHostState.Off
+    "not_signed_in" -> SidecarHostState.NotSignedIn
+    "paused" -> SidecarHostState.Paused
+    "starting" -> SidecarHostState.Starting
+    SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
+    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId)
+    SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
+    SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
+    SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked
+    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry)
+    else -> SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
 }
 
 /**

@@ -223,6 +223,26 @@
             </intent-filter>
         </activity>
 
+        <!-- the sidecar's sign-ins to other services, in the person's browser
+             (sidecar/SidecarConnectPages.kt), and the links that end them -->
+        <activity
+            android:name=".sidecar.SidecarConnectActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".sidecar.SidecarConnectRedirectActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" />
+            </intent-filter>
+        </activity>
+
         <!-- Home Screen widgets (Jetpack Glance): dashboard, provider globe, contracts -->
         <receiver
             android:name=".widgets.DashboardWidgetReceiver"

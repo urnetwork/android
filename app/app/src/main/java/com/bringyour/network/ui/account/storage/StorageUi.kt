@@ -1,0 +1,126 @@
+package com.bringyour.network.ui.account.storage
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.sdk.SidecarStorageExport
+import com.bringyour.sdk.SidecarStorageSnapshot
+import com.bringyour.sdk.SidecarStorageViewController
+import com.bringyour.sdk.SidecarStorageWhere
+
+/** Account > Storage (sdk, sidecar_storage_view_controller.go). */
+@Immutable
+internal data class StorageUi(
+    val read: PageRead,
+    // null when the storage does not say enough of it
+    val where: StoragePlace? = null,
+    val part: StoragePart? = null,
+    val sync: StorageSync? = null,
+    val fullHolderName: String = "",
+    // null where this phone's store goes into no backup, which is then not spoken of
+    val backup: StorageBackup? = null,
+    val keysMissing: Boolean = false,
+    val canPair: Boolean = false,
+    val pairedCount: Long = 0,
+    val canChooseIndexer: Boolean = false,
+    val canExport: Boolean = false,
+    val exportWaitsForName: String = "",
+    val export: StorageExport? = null,
+    val partsUnread: Boolean = false,
+    // an Sdk.SidecarStorageAct*, being saved
+    val actId: String = "",
+    // an Sdk.SidecarStorageNotice*, with the core's words
+    val noticeId: String = "",
+    val noticeText: String = "",
+)
+
+/** Where the network's data lives. [id] is an Sdk.SidecarStorageWhere*. */
+@Immutable
+internal data class StoragePlace(
+    val id: String,
+    val holderName: String = "",
+    val providerName: String = "",
+    val cloudId: String = "",
+    val accountName: String = "",
+    val endsAtMillis: Long = 0,
+    val graceEndsAtMillis: Long = 0,
+)
+
+/** What of it this device holds. [id] is an Sdk.SidecarStoragePart*; a cap of 0 is none. */
+@Immutable
+internal data class StoragePart(
+    val id: String,
+    val usedByteCount: Long = 0,
+    val capByteCount: Long = 0,
+    val diskByteCount: Long = 0,
+    val diskFreeByteCount: Long = 0,
+)
+
+@Immutable
+internal data class StorageSync(val stateId: String, val holderName: String, val queuedCount: Long)
+
+@Immutable
+internal data class StorageBackup(val on: Boolean, val applied: Boolean)
+
+/** The export this app runs or the last it ran. [stateId] is an Sdk.SidecarStorageExport*. */
+@Immutable
+internal data class StorageExport(
+    val stateId: String,
+    val objectCount: Long = 0,
+    val byteCount: Long = 0,
+    val errorText: String = "",
+)
+
+internal fun storageController(controller: SidecarStorageViewController) =
+    object : KitController<SidecarStorageSnapshot, StorageUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarStorageSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarStorageSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarStorageSnapshot, previous: StorageUi?) = StorageUi(
+            read = snapshot.read.toPage(),
+            where = snapshot.where?.let(::storagePlace),
+            part = snapshot.part?.let { StoragePart(it.id, it.usedByteCount, it.capByteCount, it.diskByteCount, it.diskFreeByteCount) },
+            sync = snapshot.sync?.let { StorageSync(it.stateId, it.holderName, it.queuedCount) },
+            fullHolderName = snapshot.fullHolderName,
+            backup = snapshot.backup?.let { StorageBackup(it.on, it.applied) },
+            keysMissing = snapshot.keysMissing,
+            canPair = snapshot.canPair,
+            pairedCount = snapshot.pairedCount,
+            canChooseIndexer = snapshot.canChooseIndexer,
+            canExport = snapshot.canExport,
+            exportWaitsForName = snapshot.exportWaitsForName,
+            export = snapshot.export?.let(::storageExport),
+            partsUnread = snapshot.unreadPartIds.len() != 0L,
+            actId = snapshot.actId,
+            noticeId = snapshot.noticeId,
+            noticeText = snapshot.noticeText,
+        )
+    }
+
+private fun storagePlace(where: SidecarStorageWhere) = StoragePlace(
+    id = where.id,
+    holderName = where.holderName,
+    providerName = where.providerName,
+    cloudId = where.cloudId,
+    accountName = where.accountName,
+    endsAtMillis = where.endsAtMillis,
+    graceEndsAtMillis = where.graceEndsAtMillis,
+)
+
+private fun storageExport(export: SidecarStorageExport) =
+    StorageExport(export.stateId, export.objectCount, export.byteCount, export.errorText)
+
+/** The sizes a cap can have: whole ones up to the disk's, and the one it has now. 0 is no cap. */
+internal fun capChoices(part: StoragePart): List<Long> =
+    (listOf(1, 2, 5, 10, 20, 50, 100, 200, 500, 1000).map { it * GIGABYTE } + part.capByteCount)
+        .filter { it == part.capByteCount || part.diskByteCount == 0L || it <= part.diskByteCount }
+        .filter { it != 0L }
+        .distinct()
+        .sorted()
+        .let { listOf(0L) + it }
+
+private const val GIGABYTE = 1_000_000_000L

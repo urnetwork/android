@@ -2,46 +2,38 @@ package com.bringyour.network.ui
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarAppGate
-import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.shell.MigrationBar
-import com.bringyour.network.ui.shell.StorageBarSource
+import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 
 @HiltViewModel
 class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
-    sidecarAppGate: SidecarAppGate,
-    storageBarSource: StorageBarSource,
-    private val betaAccess: BetaAccess,
+    private val gate: SidecarAppGate,
 ): ViewModel() {
 
-    // the five-tab shell while the sidecar gate is open (DESIGN-UI.md Tabs);
-    // closed, today's four tabs exactly (ui/shell/TopLevelTabs.kt)
-    val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open
+    // the tabs that show, the migration bar and the sidecar's rows, as the
+    // sdk's shell says them (DESIGN-UI.md Tabs; ui/shell/ShellUi.kt)
+    val shell: StateFlow<ShellUi> = gate.ui
 
-    // the Play testing build's beta preview: the account is offered the
-    // Burner and Bot beta and is not in it, so the bar shows their tabs with
-    // the explainer (TopLevelTabs.betaPreviewTabs); always false in a
-    // production build (ui/account/beta)
-    val betaPreview: StateFlow<Boolean> = betaAccess.status
-        .map { it.preview }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, betaAccess.status.value.preview)
+    // what a tap on a tab does (ShellTap), and the tab that stays once the bar's tabs changed
+    val tabTap: (selected: TopLevelScaffoldRoutes, tapped: TopLevelScaffoldRoutes, atRoot: Boolean) -> String =
+        { selected, tapped, atRoot -> gate.tap(selected.tabId, tapped.tabId, atRoot) }
 
-    // the migration bar (ST1) the shell shows above each tab's content
-    val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar
+    val tabAfterChange: (TopLevelScaffoldRoutes) -> String = { selected -> gate.tabAfterChange(selected.tabId) }
+
+    // where a widget's, a notification's or an email's link lands, and the feedback survey
+    val landing: (link: String) -> ShellLanding? = gate::land
+    val surveyLanding: () -> ShellLanding? = gate::landSurvey
 
     private val _currentTopLevelRoute = MutableStateFlow(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
     val currentTopLevelRoute: StateFlow<TopLevelScaffoldRoutes> = _currentTopLevelRoute.asStateFlow()
@@ -149,8 +141,7 @@ sealed class Route {
     @Serializable object AutomaticApprovals : Route()
     @Serializable object PendingApprovals : Route()
     @Serializable object Privacy : Route()
-    @Serializable object PersonalDisclosures : Route()
-    @Serializable object NetworkDisclosures : Route()
+    @Serializable object Disclosures : Route()
     @Serializable object OtherDevices : Route()
     // Settings -> Manage devices, and the client limit notice's Manage devices:
     // the network's devices, each removable to free a slot (ManageDevicesScreen)
@@ -202,10 +193,8 @@ sealed class Route {
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
     // Account in the shell and beside its list from medium width (Q-UI-17)
     @Serializable object AccountLeaderboard : Route()
-    // Account's rows that open an area the sdk does not serve yet (A1), each
-    // its coming screen until the area's track builds it: Compute balance
-    // (T7), Team (TM1), Bridge (BR1), Connected apps (A5), Plans (A6),
-    // Storage (ST3)
+    // Account's rows (A1): Compute balance (T7), Team (TM1), Bridge (BR1),
+    // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
     @Serializable object Bridge : Route()
@@ -214,9 +203,14 @@ sealed class Route {
     // T4 opens T61 without carrying an account, machine, offer, code or URL.
     @Serializable object GooglePlans : Route()
     @Serializable object Storage : Route()
+    // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
+    @Serializable object StoragePairing : Route()
+    @Serializable object StorageMove : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
-    // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name
-    @Serializable data class CloudSetup(val entry: String) : Route()
+    // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name,
+    // key a machine it goes on making. CL10: the machines, with key's open
+    @Serializable data class CloudSetup(val entry: String, val key: String = "") : Route()
+    @Serializable data class CloudMachines(val key: String = "") : Route()
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
@@ -302,9 +296,9 @@ fun NavController.navigateToSettingsForProductUpdatesPrompt() {
 
 
 /**
- * The app's tabs. Which of them the bar shows, and in what order, is
- * ui/shell/TopLevelTabs.kt's: today's four while the sidecar gate is closed,
- * the five-tab shell's while it is open.
+ * The app's tabs. Which of them the bar shows, in what order and what a tap
+ * does is the sdk's shell controller's (ui/shell/ShellUi.kt): the four the
+ * app always had, or the sidecar's five.
  */
 enum class TopLevelScaffoldRoutes(
     val selectedIcon: Int,
@@ -315,6 +309,9 @@ enum class TopLevelScaffoldRoutes(
     // how the device tests find the tab; never shown or read out
     val testTag: String,
     val route: Route,
+    // the sdk's ids of the tab's place and of the first screen it draws
+    val tabId: String,
+    val screenId: String,
     // the tab's first screen, which a tap on the selected tab returns to
     val root: Route = route,
 ) {
@@ -324,6 +321,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.connect,
         "acceptance.nav.connect",
         route = Route.ConnectContainer,
+        tabId = "connect",
+        screenId = "connect",
         root = Route.Connect,
     ),
     ACCOUNT_CONTAINER(
@@ -332,6 +331,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.account,
         "acceptance.nav.account",
         route = Route.AccountContainer,
+        tabId = "account",
+        screenId = "account",
         root = Route.Account,
     ),
     LEADERBOARD(
@@ -339,14 +340,18 @@ enum class TopLevelScaffoldRoutes(
         R.drawable.main_nav_user,
         R.string.leaderboard,
         "acceptance.nav.leaderboard",
-        route = Route.Leaderboard
+        route = Route.Leaderboard,
+        tabId = "leaderboard",
+        screenId = "leaderboard",
     ),
     SUPPORT(
         R.drawable.main_nav_chat_filled,
         R.drawable.main_nav_chat,
         R.string.support,
         "acceptance.nav.support",
-        route = Route.Support
+        route = Route.Support,
+        tabId = "support",
+        screenId = "survey",
     ),
     // the five-tab shell's tabs that today's four do not have
     BURNER_CONTAINER(
@@ -355,6 +360,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.tab_burner,
         "acceptance.nav.burner",
         route = Route.BurnerContainer,
+        tabId = "burner",
+        screenId = "burner",
         root = Route.BurnerHome,
     ),
     BOT_CONTAINER(
@@ -363,6 +370,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.tab_bot,
         "acceptance.nav.bot",
         route = Route.BotContainer,
+        tabId = "bot",
+        screenId = "bot",
         root = Route.BotHome,
     ),
     // Support as the conversation with support (S1), where today's Support
@@ -373,15 +382,18 @@ enum class TopLevelScaffoldRoutes(
         R.string.support,
         "acceptance.nav.support_conversation",
         route = Route.SupportConversation,
+        tabId = "support",
+        screenId = "support_conversation",
     ),
-    // the beta preview's Burner and Bot (TopLevelTabs.betaPreviewTabs): the
-    // same icons and names, the explainer in place of the tab's screens
+    // early access's Burner and Bot: the same icons and names, the explainer in place of the tab's screens
     BETA_BURNER(
         R.drawable.main_nav_burner_filled,
         R.drawable.main_nav_burner,
         R.string.tab_burner,
         "acceptance.nav.beta_burner",
         route = Route.BetaBurner,
+        tabId = "burner",
+        screenId = "burner_explainer",
     ),
     BETA_BOT(
         R.drawable.main_nav_bot_filled,
@@ -389,5 +401,7 @@ enum class TopLevelScaffoldRoutes(
         R.string.tab_bot,
         "acceptance.nav.beta_bot",
         route = Route.BetaBot,
+        tabId = "bot",
+        screenId = "bot_explainer",
     ),
 }

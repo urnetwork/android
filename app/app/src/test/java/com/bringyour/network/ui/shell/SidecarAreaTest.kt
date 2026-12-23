@@ -11,8 +11,7 @@ import org.junit.Test
 /**
  * The areas the shell draws as coming: each in every state the host can be
  * in, each with its own name and line, the tab roots and Account's rows on
- * the areas they open, and the migration bar, which shows nothing without
- * the sdk's Storage().
+ * the areas they open.
  */
 class SidecarAreaTest {
 
@@ -93,10 +92,5 @@ class SidecarAreaTest {
             assertEquals("$row", area, row.area)
             assertEquals("$row", area.nameId, row.titleId)
         }
-    }
-
-    @Test
-    fun theMigrationBarShowsNothingWithoutStorage() {
-        assertEquals(MigrationBar.None, NoStorageBarSource().bar.value)
     }
 }

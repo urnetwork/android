@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.settings
 
-import com.bringyour.network.ui.bot.amplifiers.AmplifierPanel
-import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
 
 import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
@@ -161,7 +159,6 @@ import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
 import com.bringyour.network.ui.components.ProvidePowerModePicker
 import com.bringyour.network.ui.components.ProvideShareLimitsPicker
-import com.bringyour.network.ui.components.focusRing
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
 import com.bringyour.network.location.MockLocationStatus
@@ -215,20 +212,11 @@ fun SettingsScreen(
     // opens Rate URnetwork, the feedback survey, in the five-tab shell
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
-    openCalendarLinks: (() -> Unit)? = null,
-    openConnectedServices: (() -> Unit)? = null,
-    openModelsSettings: (() -> Unit)? = null,
-    openAgentSettings: (() -> Unit)? = null,
-    openAutomaticApprovals: (() -> Unit)? = null,
-    openPendingApprovals: (() -> Unit)? = null,
-    openPrivacy: (() -> Unit)? = null,
-    openPersonalDisclosures: (() -> Unit)? = null,
+    // the sidecar's pages, in the five-tab shell alone; null leaves them out
+    sidecarSettings: SidecarSettingsLinks? = null,
     productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
-    openNetworkDisclosures: (() -> Unit)? = null,
-    // this member's other devices and their revocation review (L18); null leaves the row out
-    openOtherDevices: (() -> Unit)? = null,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
@@ -552,16 +540,7 @@ fun SettingsScreen(
             navController.navigate(Route.LogViewer)
         },
         openRateUrnetwork = openRateUrnetwork,
-        openCalendarLinks = openCalendarLinks,
-        openConnectedServices = openConnectedServices,
-        openModelsSettings = openModelsSettings,
-        openAgentSettings = openAgentSettings,
-        openAutomaticApprovals = openAutomaticApprovals,
-        openPendingApprovals = openPendingApprovals,
-        openPrivacy = openPrivacy,
-        openPersonalDisclosures = openPersonalDisclosures,
-        openNetworkDisclosures = openNetworkDisclosures,
-        openOtherDevices = openOtherDevices,
+        sidecarSettings = sidecarSettings,
     )
 
     if (isPresentingRenameDevice) {
@@ -875,16 +854,8 @@ private fun SettingsScreen(
     // the Rate URnetwork row under Stay in touch, in the five-tab shell
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
-    openCalendarLinks: (() -> Unit)? = null,
-    openConnectedServices: (() -> Unit)? = null,
-    openModelsSettings: (() -> Unit)? = null,
-    openAgentSettings: (() -> Unit)? = null,
-    openAutomaticApprovals: (() -> Unit)? = null,
-    openPendingApprovals: (() -> Unit)? = null,
-    openPrivacy: (() -> Unit)? = null,
-    openPersonalDisclosures: (() -> Unit)? = null,
-    openNetworkDisclosures: (() -> Unit)? = null,
-    openOtherDevices: (() -> Unit)? = null,
+    // the sidecar's pages, in the five-tab shell alone; null leaves them out
+    sidecarSettings: SidecarSettingsLinks? = null,
 ) {
 
     val context = LocalContext.current
@@ -1198,42 +1169,9 @@ private fun SettingsScreen(
              */
             AppearanceSettingsRow()
 
-            if (openPendingApprovals != null) {
-                SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
-                com.bringyour.network.ui.bot.providers.ProviderSettingsRow { open ->
-                    SidecarSettingsRow(R.string.overrun_title, onClick = open)
-                }
-            }
-            if (openAutomaticApprovals != null) {
-                SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)
-            }
-            if (openPrivacy != null) {
-                SidecarSettingsRow(R.string.private_title, onClick = openPrivacy)
-            }
-            if (openPersonalDisclosures != null) {
-                SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
-            }
-            if (openNetworkDisclosures != null) {
-                SidecarSettingsRow(R.string.network_disclosures_title, onClick = openNetworkDisclosures)
-            }
-            if (openOtherDevices != null) {
-                SidecarSettingsRow(R.string.other_device_title, onClick = openOtherDevices)
-            }
-            if (openCalendarLinks != null) {
-                SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
-            }
-            if (openModelsSettings != null) {
-                SidecarSettingsRow(R.string.models_title, onClick = openModelsSettings)
-                var target by remember { mutableStateOf<AmplifierScope?>(null) }
-                SidecarSettingsRow(R.string.amp_memory) { target = AmplifierScope(memoryOnly = true) }
-                SidecarSettingsRow(R.string.amp_default) { target = AmplifierScope() }
-                target?.let { AmplifierPanel(it, { target = null }) }
-            }
-            if (openConnectedServices != null) {
-                SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
-            }
-            if (openAgentSettings != null) {
-                SidecarSettingsRow(R.string.bot_agents_title, onClick = openAgentSettings)
+            if (sidecarSettings != null) {
+                Spacer(modifier = Modifier.height(32.dp))
+                SidecarSettings(sidecarSettings)
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -2103,24 +2041,27 @@ private fun SettingsScreen(
                 )
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        navController.navigate(Route.Developer)
-                    }
-                    .padding(vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    stringResource(id = R.string.dev_open_tools),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = TextFaint,
-                )
+            // the five-tab shell has them in Account
+            if (sidecarSettings == null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            navController.navigate(Route.Developer)
+                        }
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        stringResource(id = R.string.dev_open_tools),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextFaint,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -2880,17 +2821,4 @@ internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String 
     SeedphraseLine.GenerateOutcomeUnknown -> context.getString(R.string.seedphrase_generate_outcome_unknown)
     SeedphraseLine.Busy -> context.getString(R.string.api_error_busy)
     SeedphraseLine.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
-}
-
-@Composable
-private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
-    }
 }

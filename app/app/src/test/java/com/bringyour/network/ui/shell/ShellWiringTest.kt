@@ -1,10 +1,6 @@
 package com.bringyour.network.ui.shell
 
 import java.io.File
-import com.bringyour.network.sidecar.SidecarAppGate
-import com.bringyour.network.sidecar.SidecarGateStore
-import com.bringyour.network.sidecar.SidecarSignIns
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -12,11 +8,12 @@ import org.junit.Test
 
 /**
  * The five-tab shell as wired into the app, read from the sources: the bar
- * draws the gate's tab set, the shell's screens are in the graph (Account's
+ * draws the tabs the sdk's shell says, the shell's screens are in the graph (Account's
  * inside its graph, so they open beside its list), what only the shell shows
  * waits on the gate, the developer switch is a debug build's alone, and the
  * screenshot frame keeps today's four tabs. The compose tree needs a device,
- * which these JVM tests do not have; the rules are TopLevelTabsTest's.
+ * which these JVM tests do not have; the rules are the sdk's
+ * (sidecar_shell_rules_test.go).
  */
 class ShellWiringTest {
     companion object {
@@ -45,52 +42,42 @@ class ShellWiringTest {
     }
 
     @Test
-    fun theBarDrawsTheGatesTabSetWithTitlesOnlyInTheShell() {
+    fun theBarDrawsTheShellsTabsWithTheirTitlesAndBadges() {
         val host = source("ui/MainNavHost.kt")
         val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
-        // the beta preview's set is the Play testing build's alone (BetaWiringTest)
-        assertTrue(items.contains("TopLevelTabs.forGate(sidecarShell, betaPreview).forEach { screen ->"))
-        assertTrue(items.contains("val titled = TopLevelTabs.titled(sidecarShell, betaPreview)"))
-        // a titled tab's icon says nothing more; today's icons keep their names
+        assertTrue(items.contains("shell.tabs.forEach { tab ->"))
+        assertTrue(items.contains("val titled = shell.titled"))
+        // a titled tab's icon says nothing more; an icon alone keeps its name
         assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
         assertTrue(items.contains("label = if (titled) {"))
-        assertFalse(host.contains("TopLevelScaffoldRoutes.entries.forEach"))
-        // the gate is the view model's, read from SidecarAppGate
-        assertTrue(host.contains("val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()"))
-        assertTrue(source("ui/MainNavViewModel.kt").contains("val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open"))
+        assertTrue(items.contains("ShellTabBadge(tab)"))
+        assertTrue(host.contains("val shell by mainNavViewModel.shell.collectAsState()"))
+        assertTrue(source("ui/MainNavViewModel.kt").contains("val shell: StateFlow<ShellUi> = gate.ui"))
     }
 
     @Test
-    fun aReleaseBuildFollowsAvailabilityBetweenTheTwoTabSets() {
-        val gate = SidecarAppGate(false, object : SidecarGateStore {
-            override fun readDeveloperShell() = true
-            override fun writeDeveloperShell(open: Boolean) = Unit
-        })
-        val signIns = SidecarSignIns<Any>()
-        val device = Any()
-        signIns.set(device)
-        val binding = signIns.bind(device, { true }, { it })
-        assertEquals(TopLevelTabs.closed, TopLevelTabs.forGate(gate.open.value))
-        gate.refreshAvailability(binding) { _, answer -> answer(true) }
-        assertEquals(TopLevelTabs.open, TopLevelTabs.forGate(gate.open.value))
-        assertTrue(TopLevelTabs.titled(gate.open.value))
-        gate.refreshAvailability(binding) { _, answer -> answer(false) }
-        assertEquals(TopLevelTabs.closed, TopLevelTabs.forGate(gate.open.value))
-        assertFalse(TopLevelTabs.titled(gate.open.value))
-    }
-
-    @Test
-    fun tabTapsScreensAndLinksGoThroughTheShellsRules() {
+    fun tapsAndLinksGoWhereTheSdksShellSays() {
         val host = source("ui/MainNavHost.kt")
-        assertTrue(host.contains("when (val selection = tabSelection(currentTopLevelRoute, screen, currentRoute)) {"))
-        assertTrue(host.contains("tabForDestination(route)?.let { tab ->"))
-        assertTrue(host.contains("openLinkLanding(linkLanding(route, gateOpen = sidecarShell))"))
-        assertTrue(host.contains("val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell, betaPreview)"))
+        assertTrue(host.contains("when (mainNavViewModel.tabTap(currentTopLevelRoute, screen, currentRoute == screen.root)) {"))
+        assertTrue(host.contains("mainNavViewModel.landing(route)?.let(openLanding)"))
+        assertTrue(host.contains("val tabId = mainNavViewModel.tabAfterChange(currentTopLevelRoute)"))
         // the welcome-back sheet's Something else opens the survey where the set keeps it
         assertTrue(host.contains("openFeedback = openFeedbackSurvey,"))
         val survey = between(host, "val openFeedbackSurvey: () -> Unit = {", "\n    }\n")
-        assertTrue(survey.contains("openLinkLanding(feedbackSurvey(gateOpen = true))"))
+        assertTrue(survey.contains("mainNavViewModel.surveyLanding()?.let(openLanding)"))
         assertTrue(survey.contains("selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)"))
+    }
+
+    // each screen the sdk's shell can name, but the tabs' own first screens
+    @Test
+    fun everyScreenALinkOpensIsMapped() {
+        val opener = between(source("ui/MainNavHost.kt"), "private fun NavController.openShellScreen(", "\n}\n")
+        for (screenId in listOf(
+            "settings", "survey", "widgets", "needs_you", "provider_locations", "contract_stats", "storage",
+            "storage_move", "upgrade_for_balance", "upgrade_for_email", "earnings_key",
+        )) {
+            assertTrue(screenId, opener.contains("\"$screenId\" -> "))
+        }
     }
 
     @Test
@@ -108,7 +95,7 @@ class ShellWiringTest {
         assertTrue(bot.contains("agentsPane = { modifier -> BotAgentsPane(navController, modifier) },"))
         assertTrue(bot.contains("botAgentsScreens(navController)"))
         assertTrue(between(host, "composable<Route.SupportConversation>(", "composable<Route.GuestConversion>")
-            .contains("SupportConversationScreen(openFeedback = openFeedbackSurvey)"))
+            .contains("SupportScreen(openRate = openFeedbackSurvey)"))
     }
 
     @Test
@@ -129,7 +116,11 @@ class ShellWiringTest {
         assertTrue(openBridge.contains("onBack = { navController.popBackStack() }"))
         assertTrue(bridge.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         val storage = between(accountGraph, "composable<Route.Storage>(", "\n                }\n")
-        assertTrue(storage.contains("StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())"))
+        assertTrue(storage.contains("StorageScreen("))
+        assertTrue(storage.contains("pair = { navController.navigate(Route.StoragePairing) },"))
+        for (page in listOf("Storage", "StoragePairing", "StorageMove")) {
+            assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains("if (sidecarShell) {"))
+        }
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")
         val openComputeBalance = between(computeBalance, "if (sidecarShell) {", "} else {")
@@ -152,25 +143,16 @@ class ShellWiringTest {
     @Test
     fun whatOnlyTheShellShowsWaitsOnTheGate() {
         val host = source("ui/MainNavHost.kt")
-        // Account's rows (A1), none while the gate is closed
-        val rows = between(host, "sidecarRows = if (sidecarShell) {", "\n            },")
-        assertTrue(rows.contains("AccountSidecarRowsState("))
-        assertTrue(rows.contains("} else {\n                null"))
+        // Account's rows (A1), those the sdk's shell lists: none while the gate is closed
+        assertTrue(host.contains("sidecarRows = shell.accountRows.mapNotNull(::accountSidecarRow).takeIf { it.isNotEmpty() }?.let { rows ->"))
         val account = source("ui/account/AccountScreen.kt")
         assertTrue(between(account, "if (sidecarRows != null) {", "}").contains("AccountSidecarRows("))
         // Settings' Rate URnetwork row
         assertTrue(between(host, "openRateUrnetwork = if (sidecarShell) {", "},").contains("navController.navigate(Route.RateUrnetwork)"))
         val settings = source("ui/settings/SettingsScreen.kt")
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
-        // the migration bar's slot (ST1)
-        // its Move, Open and Review open Account › Storage until the wizard (ST7) exists
-        assertTrue(
-            between(host, "Column {", "MainNavContent(").contains(
-                "if (sidecarShell) {\n                                MigrationBarSlot(\n" +
-                    "                                    bar = migrationBar,\n" +
-                    "                                    onOpen = { navController.navigate(Route.Storage) },\n",
-            ),
-        )
+        // the migration bar (ST1), whose button opens the screen it names
+        assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
     }
 
     @Test
@@ -219,32 +201,22 @@ class ShellWiringTest {
         // android-ui-host's host, which opens the sdk's Sidecar behind the gate
         assertTrue(module.contains("abstract fun bindSidecarHost(host: SdkSidecarHost): SidecarHost"))
         assertTrue(module.contains("abstract fun bindSidecarSdkAccess(host: SdkSidecarHost): SidecarSdkAccess"))
-        // the migration bar over the sdk's Storage() (android-ui-storage)
-        assertTrue(module.contains("abstract fun bindStorageBarSource(source: SdkStorageBarSource): StorageBarSource"))
         // nothing of the shell, or of the host's seams and rules, reaches the
         // sdk, so a JVM test loads none of its gomobile classes
         for (path in listOf(
-            "sidecar/SidecarAppGate.kt",
             "sidecar/SidecarHost.kt",
             "sidecar/UnavailableSidecarHost.kt",
             "sidecar/SidecarModule.kt",
-            "sidecar/SidecarLifecycle.kt",
             "sidecar/SidecarAnswers.kt",
             "sidecar/SidecarJson.kt",
             "sidecar/SidecarStatePresentation.kt",
             "sidecar/SidecarSurface.kt",
-            "ui/shell/TopLevelTabs.kt",
+            "ui/shell/ShellUi.kt",
+            "ui/shell/ShellStatus.kt",
             "ui/shell/SidecarArea.kt",
             "ui/shell/ComingScreen.kt",
-            "ui/shell/MigrationBarSlot.kt",
             "ui/account/AccountSidecarRows.kt",
             "ui/account/AccountLeaderboardRankModel.kt",
-            "ui/account/storage/StorageController.kt",
-            "ui/account/storage/StorageJson.kt",
-            "ui/account/storage/StoragePresentation.kt",
-            "ui/account/storage/StorageScreenModel.kt",
-            "ui/account/storage/StorageBarReader.kt",
-            "ui/account/storage/StorageSyncStatusPresentation.kt",
         )) {
             // any reference to an sdk type or member, imported or qualified
             assertFalse(path, Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source(path)))

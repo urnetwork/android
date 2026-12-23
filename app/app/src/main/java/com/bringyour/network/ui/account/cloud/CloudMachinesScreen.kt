@@ -1,0 +1,356 @@
+package com.bringyour.network.ui.account.cloud
+
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarCloudMachinesViewController
+
+/** What the machines' page asks for. Each act names the machine or the price it was shown with. */
+internal interface CloudMachinesActions {
+    fun refresh() = Unit
+    fun open(key: String) = Unit
+    fun close() = Unit
+    fun signInHere(machine: CloudMachine) = Unit
+    fun start(machine: CloudMachine) = Unit
+    fun stop(machine: CloudMachine) = Unit
+    fun setSize(sizeId: String, diskGib: Long) = Unit
+    fun resize(price: CloudPrice) = Unit
+    fun delete(machine: CloudMachine, withStore: Boolean) = Unit
+    fun dismissNotice() = Unit
+}
+
+/** Where a machine leads: the setup, for a new one with "" or one still being made, and moving the storage off it. */
+internal class CloudMachineLinks(
+    val setup: (key: String, kindId: String) -> Unit = { _, _ -> },
+    val moveStorage: (() -> Unit)? = null,
+)
+
+/** CL10: the machines in the person's own cloud that this device manages. [openKey] is one to open at first. */
+@Composable
+internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: String, links: CloudMachineLinks, onBack: () -> Unit) {
+    val page = viewModel.machines
+    val host by viewModel.hostState.collectAsState()
+    val actions = remember(viewModel) {
+        object : CloudMachinesActions {
+            private inline fun ask(act: SidecarCloudMachinesViewController.() -> Unit) {
+                page.controller?.act()
+            }
+
+            override fun refresh() = ask { refresh() }
+            override fun open(key: String) = ask { open(key) }
+            override fun close() = ask { closeMachine() }
+            override fun signInHere(machine: CloudMachine) = ask { signInHere(machine.key) }
+            override fun start(machine: CloudMachine) = ask { startMachine(machine.key) }
+            override fun stop(machine: CloudMachine) = ask { stopMachine(machine.key) }
+            override fun setSize(sizeId: String, diskGib: Long) = ask { setSize(sizeId, diskGib) }
+            override fun resize(price: CloudPrice) = ask { resize(price.version) }
+            override fun delete(machine: CloudMachine, withStore: Boolean) = ask { delete(machine.key, withStore) }
+            override fun dismissNotice() = ask { dismissNotice() }
+        }
+    }
+    val ui = page.shown()
+    var opened by rememberSaveable { mutableStateOf(openKey.isEmpty()) }
+    if (!opened && ui != null) {
+        LaunchedEffect(openKey) {
+            actions.open(openKey)
+            opened = true
+        }
+    }
+    CloudMachinesFrame(ui, host, actions, links, onBack)
+}
+
+/** The page in its frame, drawn from state alone. */
+@Composable
+internal fun CloudMachinesFrame(
+    ui: CloudMachinesUi?,
+    host: SidecarHostState,
+    actions: CloudMachinesActions,
+    links: CloudMachineLinks,
+    onBack: () -> Unit,
+) {
+    KitPanes(
+        detail = if (ui == null || ui.openKey.isEmpty()) null else ({ MachinePane(ui, host, actions, links) }),
+        onCloseDetail = actions::close,
+        list = { MachineList(ui, host, actions, links, onBack) },
+    )
+}
+
+@Composable
+private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(read, host, empty = stringResource(R.string.cloud_machines_none), failed = stringResource(R.string.cloud_machines_unread))
+    val notice = ui?.notice?.takeIf { ui.openKey.isEmpty() }?.let { machineNotice(it, "") }
+    val new = stringResource(R.string.cloud_setup_entry)
+    KitScreen(title = stringResource(R.string.cloud_machines_title), onBack = onBack) {
+        KitColumn {
+            if (notice != null) {
+                block("notice") {
+                    KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+                }
+            }
+            read(read.shown, words, onRetry = actions::refresh) {
+                rows(ui?.machines.orEmpty(), key = { it.key }) { machine ->
+                    KitRow(
+                        title = cloudKind(machine.kindId),
+                        supporting = kitFacts(cloudName(machine.cloudId), machine.regionId, machine.accountName),
+                        end = cloudState(machine.stateId),
+                        selected = machine.key == ui?.openKey,
+                        onClick = {
+                            when (machine.stateId) {
+                                Sdk.SidecarCloudMachineCreating, Sdk.SidecarCloudMachineFailed -> links.setup(machine.key, machine.kindId)
+                                else -> actions.open(machine.key)
+                            }
+                        },
+                    )
+                }
+            }
+            if (read.shown.body == KitBody.Content || read.shown.body == KitBody.Empty) {
+                group("new") { KitRow(title = new, end = KitEnd.Go(), onClick = { links.setup("", "") }) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun machineNotice(notice: CloudNotice, cloudId: String): String = when (notice.id) {
+    Sdk.SidecarCloudMachineNoticeSignedIn -> stringResource(R.string.cloud_notice_signed_in)
+    Sdk.SidecarCloudMachineNoticeResized -> stringResource(R.string.cloud_notice_resized)
+    Sdk.SidecarCloudMachineNoticeDeleted -> stringResource(R.string.cloud_notice_deleted)
+    Sdk.SidecarCloudMachineNoticeCheck -> stringResource(R.string.storage_act_check)
+    else -> cloudError(notice.errorId, notice.text, cloudId)
+}
+
+private const val SIZE = "size"
+private const val DISK = "disk"
+private const val STOP = "stop"
+private const val RESIZE = "resize"
+private const val DELETE = "delete"
+
+@Composable
+private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks) {
+    val machine = ui.machine
+    var asked by rememberSaveable(ui.openKey) { mutableStateOf("") }
+    val unread = stringResource(R.string.cloud_machines_unread)
+    val words = pageWords(ui.machineRead, host, empty = unread, failed = unread)
+    // what the list knows of it stands while it is read, and when it can't be
+    val shown = ui.machineRead.shown.let { read ->
+        when {
+            machine == null || read.body == KitBody.Content -> read
+            read.body == KitBody.Skeleton || ui.needsSignIn -> KitShown(KitBody.Content)
+            else -> KitShown(KitBody.Content, KitStale.RefreshFailed, read.retry)
+        }
+    }
+    val notice = ui.notice?.let { machineNotice(it, machine?.cloudId.orEmpty()) }
+    val idle = ui.actId.isEmpty()
+    val stopped = machine?.reasonText?.ifEmpty { null }?.let { stringResource(R.string.cloud_stopped_by, cloudName(machine.cloudId), pageName(it)) }
+    val label = machine?.let { cloudLabel(it.kindId, it.cloudId, it.confidentialId) }
+    val bills = machine?.let { cloudBills(it.cloudId) }
+    KitScreen(
+        title = machine?.let { cloudKind(it.kindId) } ?: stringResource(R.string.cloud_machines_title),
+        onBack = actions::close,
+        overflow = listOfNotNull(
+            if (machine == null || ui.needsSignIn) null else {
+                KitAction(stringResource(R.string.delete), danger = true, enabled = idle) { asked = DELETE }
+            },
+        ),
+        foot = machineFoot(ui, actions) { asked = STOP },
+    ) {
+        KitColumn {
+            if (notice != null) {
+                block("notice") {
+                    KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+                }
+            }
+            if (ui.needsSignIn) block("sign-in") { KitMessage(stringResource(R.string.cloud_error_sign_in), inCard = true) }
+            stopped?.let { note(it, key = "reason") }
+            if (ui.needsSignIn && machine == null) return@KitColumn
+            read(shown, words, onRetry = actions::refresh) {
+                if (machine == null) return@read
+                group("state") {
+                    KitRow(title = cloudName(machine.cloudId), end = cloudState(machine.stateId))
+                    KitFacts(cloudFacts(machine))
+                }
+                label?.let { note(it, key = "label") }
+                bills?.let { note(it, key = "bills") }
+            }
+            if (machine != null && !ui.needsSignIn && ui.sizeIds.isNotEmpty()) {
+                block("size") { MachineSize(ui, machine, actions, asked) { asked = it } }
+            }
+        }
+    }
+    if (machine == null) return
+    when (asked) {
+        STOP -> KitConfirm(
+            title = stringResource(R.string.cloud_stop_ask),
+            body = stringResource(R.string.cloud_stop_means, cloudName(machine.cloudId)),
+            confirm = KitAction(stringResource(R.string.bot_run_stop), danger = true) {
+                actions.stop(machine)
+                asked = ""
+            },
+            onDismiss = { asked = "" },
+        )
+        DELETE -> DeleteMachine(machine, actions, links) { asked = "" }
+    }
+}
+
+private fun machineFoot(ui: CloudMachinesUi, actions: CloudMachinesActions, onStop: () -> Unit): (@Composable ColumnScope.() -> Unit)? {
+    val machine = ui.machine
+    val stateId = machine?.stateId
+    return when {
+        ui.needsSignIn -> ({
+            // a machine whose first read was refused is known by its key alone
+            val here = machine ?: CloudMachine(key = ui.openKey, cloudId = "", stateId = "")
+            KitButton(
+                KitAction(stringResource(R.string.cloud_sign_in_here), enabled = ui.canSignIn) { actions.signInHere(here) },
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActSignIn,
+            )
+        })
+        stateId == Sdk.SidecarCloudMachineStopped -> ({
+            KitButton(
+                KitAction(stringResource(R.string.svc_start_action), enabled = ui.actId.isEmpty() || ui.actId == Sdk.SidecarCloudMachineActStart) { actions.start(machine) },
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActStart,
+            )
+        })
+        stateId == Sdk.SidecarCloudMachineRunning -> ({
+            KitButton(
+                KitAction(stringResource(R.string.bot_run_stop), enabled = ui.actId.isEmpty() || ui.actId == Sdk.SidecarCloudMachineActStop, onClick = onStop),
+                KitWeight.Secondary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActStop,
+            )
+        })
+        else -> null
+    }
+}
+
+/** The size and the disk to change to, with the price of that, and the change itself once it differs. */
+@Composable
+private fun MachineSize(ui: CloudMachinesUi, machine: CloudMachine, actions: CloudMachinesActions, asked: String, onAsk: (String) -> Unit) {
+    val price = ui.price
+    val idle = ui.actId.isEmpty()
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.storage_move_size),
+            end = KitEnd.Go(cloudSize(ui.sizeId)),
+            enabled = idle,
+            onClick = { onAsk(SIZE) },
+        )
+        KitRow(
+            title = stringResource(R.string.cloud_disk),
+            end = KitEnd.Go(cloudDisk(ui.diskGib)),
+            enabled = idle,
+            onClick = { onAsk(DISK) },
+        )
+        if (ui.sizeId != machine.sizeId || ui.diskGib != machine.diskGib) {
+            KitRow(
+                title = stringResource(R.string.cloud_resize),
+                supporting = when {
+                    price != null -> stringResource(R.string.cloud_cost_month, cloudMoney(price.monthlyMicros))
+                    ui.priceRead.shown.retry -> stringResource(R.string.cloud_price_unread)
+                    else -> stringResource(R.string.cloud_price_reading)
+                },
+                end = when {
+                    ui.actId == Sdk.SidecarCloudMachineActResize -> KitEnd.Busy(stringResource(R.string.cloud_resize))
+                    else -> KitEnd.Act(KitAction(stringResource(R.string.change), enabled = ui.canResize) { onAsk(RESIZE) })
+                },
+            )
+        }
+    }
+    when (asked) {
+        SIZE -> CloudPick(
+            title = stringResource(R.string.storage_move_size),
+            ids = ui.sizeIds,
+            chosen = ui.sizeId,
+            words = { cloudSize(it) },
+            onPick = { actions.setSize(it, ui.diskGib) },
+            onDismiss = { onAsk("") },
+        )
+        DISK -> CloudPick(
+            title = stringResource(R.string.cloud_disk),
+            ids = remember(ui.diskGib, machine.diskGib) { cloudDisks(ui.diskGib, least = machine.diskGib) },
+            chosen = ui.diskGib,
+            words = { cloudDisk(it) },
+            onPick = { actions.setSize(ui.sizeId, it) },
+            onDismiss = { onAsk("") },
+        )
+        RESIZE -> if (price != null) {
+            KitConfirm(
+                title = stringResource(R.string.cloud_resize_ask),
+                body = stringResource(R.string.cloud_resize_means, cloudMoney(price.monthlyMicros), cloudName(machine.cloudId)),
+                confirm = KitAction(stringResource(R.string.cloud_resize)) {
+                    actions.resize(price)
+                    onAsk("")
+                },
+                onDismiss = { onAsk("") },
+            )
+        }
+    }
+}
+
+/** Never deletes the network's store silently: one that holds it says so, offers the move, and takes a second yes. */
+@Composable
+private fun DeleteMachine(machine: CloudMachine, actions: CloudMachinesActions, links: CloudMachineLinks, onDismiss: () -> Unit) {
+    var withStore by rememberSaveable(machine.key) { mutableStateOf(false) }
+    KitConfirm(
+        title = stringResource(R.string.cloud_delete_ask),
+        body = stringResource(if (machine.holdsStore) R.string.cloud_error_holds_store else R.string.cloud_delete_means),
+        confirm = KitAction(stringResource(R.string.delete), danger = true, enabled = !machine.holdsStore || withStore) {
+            actions.delete(machine, withStore)
+            onDismiss()
+        },
+        onDismiss = onDismiss,
+        extra = if (!machine.holdsStore) null else ({
+            KitGroup {
+                links.moveStorage?.let { move ->
+                    KitRow(
+                        title = stringResource(R.string.storage_move_title),
+                        end = KitEnd.Go(),
+                        onClick = {
+                            onDismiss()
+                            move()
+                        },
+                    )
+                }
+                KitRow(
+                    title = stringResource(R.string.cloud_delete_store_too),
+                    supporting = stringResource(R.string.cloud_delete_means),
+                    end = KitEnd.Switch(withStore) { withStore = it },
+                )
+            }
+        }),
+    )
+}

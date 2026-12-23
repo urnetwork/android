@@ -51,6 +51,8 @@ internal data class KitReadWords(
     // the one thing to do about an empty list, where the page has no button for it
     val emptyAction: KitAction? = null,
     val unlock: KitAction? = null,
+    // tries again, where that can help: a host that was refused. Null where this build or network has none
+    val unavailableAction: KitAction? = null,
 )
 
 /** The words a body without content shows; null while it loads or has content. */
