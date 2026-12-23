@@ -3116,7 +3116,7 @@
     <string name="programs_input_unfit">इसका इस्तेमाल नहीं किया जा सकता।</string>
     <string name="programs_inputs">इनपुट</string>
     <string name="programs_left_out">शामिल नहीं किया गया</string>
-    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति विवरण पढ़ सकता है। सत्यापित डिवाइस से लिंक उपलब्ध होने पर साइन इन करके आयात किया जा सकता है।</string>
+    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति प्रोग्राम का नाम, उसका विवरण और आपके नेटवर्क का नाम देख सकता है। केवल आपके नेटवर्क के साइन इन किए हुए सदस्य उसके एजेंट देख सकते हैं और उसे आयात कर सकते हैं, जब तक कोई सत्यापित डिवाइस लिंक उपलब्ध कराता है।</string>
     <string name="programs_local_month_saving">इस महीने (UTC) इस डिवाइस पर इंतज़ार करके %1$s बचाए</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
     <string name="programs_merge">मर्ज करें और पुश करें</string>

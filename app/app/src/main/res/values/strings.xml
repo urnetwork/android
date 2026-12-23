@@ -3176,7 +3176,7 @@
     <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
     <string name="programs_left_out">Left out</string>
-    <string name="programs_link_warning">Anyone with the link can read the description. Signed-in viewers can import while a verified device serves the link.</string>
+    <string name="programs_link_warning">Anyone with the link sees the program’s name, its description and your network’s name. Only members of your network who sign in can see its agents and import it, while a verified device serves the link.</string>
     <string name="programs_local_month_saving">Saved %1$s by waiting on this device this month (UTC)</string>
     <string name="programs_manifest">Program and instructions only</string>
     <string name="programs_merge">Merge and push</string>

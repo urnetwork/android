@@ -3116,7 +3116,7 @@
     <string name="programs_input_unfit">ใช้สิ่งนี้ไม่ได้</string>
     <string name="programs_inputs">อินพุต</string>
     <string name="programs_left_out">สิ่งที่ไม่ได้รวมไว้</string>
-    <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
+    <string name="programs_link_warning">ทุกคนที่มีลิงก์เห็นชื่อโปรแกรม คำอธิบาย และชื่อเครือข่ายของคุณ เฉพาะสมาชิกในเครือข่ายของคุณที่เข้าสู่ระบบเท่านั้นที่ดูเอเจนต์และนำเข้าได้ ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
     <string name="programs_local_month_saving">ประหยัด %1$s จากการรอบนอุปกรณ์นี้ในเดือนนี้ (UTC)</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
     <string name="programs_merge">รวมและส่ง</string>

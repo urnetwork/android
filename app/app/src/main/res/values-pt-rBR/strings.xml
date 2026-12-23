@@ -3116,7 +3116,7 @@
     <string name="programs_input_unfit">Isto não pode ser usado.</string>
     <string name="programs_inputs">Dados de entrada</string>
     <string name="programs_left_out">Não incluído</string>
-    <string name="programs_link_warning">Qualquer pessoa com o link pode ler a descrição. Após entrar, pode importar enquanto um dispositivo verificado disponibilizar o link.</string>
+    <string name="programs_link_warning">Qualquer pessoa com o link vê o nome do programa, a descrição dele e o nome da sua rede. Só os membros da sua rede que entrarem na conta podem ver os agentes e importar o programa, enquanto um dispositivo verificado disponibilizar o link.</string>
     <string name="programs_local_month_saving">Você economizou %1$s por esperar neste dispositivo este mês (UTC)</string>
     <string name="programs_manifest">Apenas programa e instruções</string>
     <string name="programs_merge">Integrar e enviar</string>

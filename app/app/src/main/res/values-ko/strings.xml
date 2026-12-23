@@ -3116,7 +3116,7 @@
     <string name="programs_input_unfit">사용할 수 없습니다.</string>
     <string name="programs_inputs">입력값</string>
     <string name="programs_left_out">제외된 항목</string>
-    <string name="programs_link_warning">링크가 있는 사람은 누구나 설명을 읽을 수 있습니다. 확인된 기기가 링크를 제공하는 동안 로그인한 사용자는 가져올 수 있습니다.</string>
+    <string name="programs_link_warning">링크가 있는 사람은 누구나 프로그램의 이름과 설명, 내 네트워크의 이름을 볼 수 있습니다. 로그인한 내 네트워크 구성원만 에이전트를 보고 가져올 수 있으며, 확인된 기기가 링크를 제공하는 동안에만 가능합니다.</string>
     <string name="programs_local_month_saving">이번 달(UTC)에 이 기기에서 기다려 %1$s을 절약했습니다</string>
     <string name="programs_manifest">프로그램 및 지침만</string>
     <string name="programs_merge">병합 및 푸시</string>
