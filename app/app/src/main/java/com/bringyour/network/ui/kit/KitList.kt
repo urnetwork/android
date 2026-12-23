@@ -2,7 +2,6 @@ package com.bringyour.network.ui.kit
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -100,12 +99,12 @@ internal class KitColumnScope(private val list: LazyListScope) {
         list.item(key) { KitGroup(Modifier.padding(top = gap), content) }
     }
 
-    /** The person's things, one row each on one card, composed only as they scroll into view. */
+    /** The person's things on one card, composed only as they scroll into view. One that needs more than a row has them under one another. */
     fun <T> rows(items: List<T>, key: (T) -> Any, row: @Composable (T) -> Unit) {
         if (items.isEmpty()) return
         val gap = gapBefore(KitBlock.Card)
         list.itemsIndexed(items, key = { _, item -> key(item) }, contentType = { _, _ -> ROW }) { index, item ->
-            Box(
+            Column(
                 Modifier
                     .padding(top = if (index == 0) gap else KitSpace.none)
                     .kitSegment(kitPlace(index, items.size), kitCardColor(), MainBorderBase),
