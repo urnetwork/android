@@ -47,7 +47,7 @@ class ShadowByJwt {
     var network: Id? = null
     var user: Id? = null
     var guest = false
-    var pro = false
+    var paid = false
 
     @Implementation
     fun getNetworkId(): Id? = network
@@ -59,7 +59,7 @@ class ShadowByJwt {
     fun getGuestMode(): Boolean = guest
 
     @Implementation
-    fun getPro(): Boolean = pro
+    fun getPro(): Boolean = paid
 }
 
 /** A main screen, with MainActivity's calls of MainScreens. What it built counts as the person's content. */
@@ -111,7 +111,7 @@ class MainScreenPersonTest {
             this.network = id(network)
             this.user = id(user)
             this.guest = guest
-            this.pro = pro
+            this.paid = pro
         }
     }
 
