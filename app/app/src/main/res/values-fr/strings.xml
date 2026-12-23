@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Copier l’adresse de l’extendeur</string>
     <string name="copy_share_text">Copier le texte de partage</string>
     <string name="could_not_get_google_id_token">Impossible d\'obtenir le jeton d\'identification Google</string>
+    <string name="couldn_t_restore_purchases">Impossible de restaurer les achats. Réessayez.</string>
     <string name="couldnt_open_wallet">Impossible d\'ouvrir le portefeuille. Veuillez l\'installer et réessayer.</string>
     <string name="countries">Pays</string>
     <string name="country">Pays</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Aucun fichier journal trouvé</string>
     <string name="no_open_contracts">Aucun contrat ouvert</string>
     <string name="no_points_yet">Aucune époque pour l’instant. Les points apparaissent après votre première époque finalisée.</string>
+    <string name="no_previous_purchases_were_found">Aucun achat précédent n’a été trouvé.</string>
     <string name="no_providers_found">Nous n\'avons trouvé aucun fournisseur.</string>
     <string name="no_redeemed_balance_codes_found">Aucun code de solde utilisé trouvé</string>
     <string name="no_solana_wallet_found">Aucune application de portefeuille trouvée pour le paiement Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Fourniture</string>
     <string name="providing_disabled">La fourniture est désactivée</string>
     <string name="purchase_could_not_be_verified">Cet achat n’a pas pu être vérifié auprès de Google Play, il ne peut donc pas être appliqué à votre compte. Si vous avez été débité et que votre forfait ne se met pas à jour, contactez l’assistance.</string>
+    <string name="purchase_found_confirming_your_plan">Achat trouvé. Confirmation de votre forfait — il se mettra à jour automatiquement.</string>
     <string name="purchase_pending_body">Votre achat est en attente d’approbation. UR Pro s’activera tout seul dès qu’il sera validé — inutile d’acheter à nouveau.</string>
     <string name="purchase_pending_title">Presque terminé.</string>
     <string name="qr_code_not_found">Aucun code QR n’a été trouvé dans l’image.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">E-mail de réinitialisation du mot de passe envoyé à %1$s</string>
     <string name="resolvers">Résolveurs</string>
     <string name="restore_default_transports">Rétablir les transports par défaut</string>
+    <string name="restore_purchases">Restaurer les achats</string>
     <string name="retry">Réessayer</string>
     <string name="review_our_app">Souhaitez-vous évaluer notre application ?</string>
     <string name="route_internet">Internet</string>

@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Nakili anwani ya kipanuzi</string>
     <string name="copy_share_text">Nakili maandishi ya kushiriki</string>
     <string name="could_not_get_google_id_token">Imeshindwa kupata tokeni ya kitambulisho cha Google</string>
+    <string name="couldn_t_restore_purchases">Imeshindwa kurejesha ununuzi. Tafadhali jaribu tena.</string>
     <string name="couldnt_open_wallet">Imeshindwa kufungua pochi. Tafadhali isakinishe kisha ujaribu tena.</string>
     <string name="countries">Nchi</string>
     <string name="country">Nchi</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Hakuna faili la logi lililopatikana</string>
     <string name="no_open_contracts">Hakuna mikataba wazi</string>
     <string name="no_points_yet">Bado hakuna vipindi. Pointi huonekana baada ya kipindi chako cha kwanza kukamilika.</string>
+    <string name="no_previous_purchases_were_found">Hakuna ununuzi wa awali uliopatikana.</string>
     <string name="no_providers_found">Hatukupata watoa huduma wowote.</string>
     <string name="no_redeemed_balance_codes_found">Hakuna msimbo wa salio uliokombolewa uliopatikana</string>
     <string name="no_solana_wallet_found">Hakuna programu ya pochi iliyopatikana kwa malipo ya Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Inatoa</string>
     <string name="providing_disabled">Utoaji umezimwa</string>
     <string name="purchase_could_not_be_verified">Ununuzi huu haukuweza kuthibitishwa na Google Play, kwa hiyo hauwezi kutumika kwenye akaunti yako. Ikiwa umetozwa na mpango wako hausasishwi, tafadhali wasiliana na usaidizi.</string>
+    <string name="purchase_found_confirming_your_plan">Ununuzi umepatikana. Tunathibitisha mpango wako — utasasishwa kiotomatiki.</string>
     <string name="purchase_pending_body">Ununuzi wako unasubiri idhini. UR Pro itawashwa yenyewe mara utakapokamilika — hakuna haja ya kununua tena.</string>
     <string name="purchase_pending_title">Karibu tayari.</string>
     <string name="qr_code_not_found">Hakuna msimbo wa QR uliopatikana kwenye picha.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">Barua pepe ya kuweka upya nywila imetumwa kwa %1$s</string>
     <string name="resolvers">Visuluhishi</string>
     <string name="restore_default_transports">Rejesha usafirishaji chaguomsingi</string>
+    <string name="restore_purchases">Rejesha ununuzi</string>
     <string name="retry">Jaribu tena</string>
     <string name="review_our_app">Je, ungependa kukagua programu yetu?</string>
     <string name="route_internet">Intaneti</string>

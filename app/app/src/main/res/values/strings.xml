@@ -428,6 +428,7 @@
     <string name="copy_extender_address">Copy extender address</string>
     <string name="copy_share_text">Copy share text</string>
     <string name="could_not_get_google_id_token">Could not get Google ID token</string>
+    <string name="couldn_t_restore_purchases">Couldn\'t restore purchases. Please try again.</string>
     <string name="couldnt_open_wallet">Couldn\'t open wallet. Please install it and try again.</string>
     <string name="countries">Countries</string>
     <string name="country">Country</string>
@@ -1219,6 +1220,7 @@
     <string name="no_log_files_found">No log file found</string>
     <string name="no_open_contracts">No open contracts</string>
     <string name="no_points_yet">No epochs yet. Points appear after your first finalized epoch.</string>
+    <string name="no_previous_purchases_were_found">No previous purchases were found.</string>
     <string name="no_providers_found">We could not find any providers.</string>
     <string name="no_redeemed_balance_codes_found">No redeemed balance codes found</string>
     <string name="no_solana_wallet_found">No wallet app found to handle the Solana payment.</string>
@@ -1458,6 +1460,7 @@
     <string name="providing">Providing</string>
     <string name="providing_disabled">Providing is disabled</string>
     <string name="purchase_could_not_be_verified">This purchase could not be verified with Google Play, so it can\'t be applied to your account. If you were charged and your plan doesn\'t update, please contact support.</string>
+    <string name="purchase_found_confirming_your_plan">Purchase found. Confirming your plan — it will update automatically.</string>
     <string name="purchase_pending_body">Your purchase is waiting for approval. UR Pro will turn on by itself once it goes through — there\'s no need to buy again.</string>
     <string name="purchase_pending_title">Almost there.</string>
     <string name="qr_code_not_found">No QR code was found in the image.</string>
@@ -1541,6 +1544,7 @@
     <string name="reset_password_email_sent">Reset password email sent to %1$s</string>
     <string name="resolvers">Resolvers</string>
     <string name="restore_default_transports">Restore default transports</string>
+    <string name="restore_purchases">Restore purchases</string>
     <string name="retry">Retry</string>
     <string name="review_our_app">Would you like to review our app?</string>
     <string name="route_internet">Internet</string>

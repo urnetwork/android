@@ -425,6 +425,7 @@
     <string name="copy_extender_address">エクステンダーのアドレスをコピー</string>
     <string name="copy_share_text">共有テキストをコピー</string>
     <string name="could_not_get_google_id_token">Google ID トークンを取得できませんでした</string>
+    <string name="couldn_t_restore_purchases">購入を復元できませんでした。もう一度お試しください。</string>
     <string name="couldnt_open_wallet">ウォレットを開けませんでした。インストールしてからもう一度お試しください。</string>
     <string name="countries">国</string>
     <string name="country">国</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">ログファイルが見つかりません</string>
     <string name="no_open_contracts">有効な契約はありません</string>
     <string name="no_points_yet">まだエポックがありません。最初のエポックが確定するとポイントが表示されます。</string>
+    <string name="no_previous_purchases_were_found">以前の購入は見つかりませんでした。</string>
     <string name="no_providers_found">プロバイダーが見つかりませんでした。</string>
     <string name="no_redeemed_balance_codes_found">引き換え済みの残高コードが見つかりません</string>
     <string name="no_solana_wallet_found">Solana の支払いを処理できるウォレットアプリが見つかりません。</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">提供中</string>
     <string name="providing_disabled">提供は無効です</string>
     <string name="purchase_could_not_be_verified">この購入を Google Play で確認できなかったため、アカウントに適用できません。請求されたのにプランが更新されない場合は、サポートにお問い合わせください。</string>
+    <string name="purchase_found_confirming_your_plan">購入が見つかりました。プランを確認しています。自動的に更新されます。</string>
     <string name="purchase_pending_body">購入は承認待ちです。承認されると UR Pro が自動的に有効になります。再度購入する必要はありません。</string>
     <string name="purchase_pending_title">あと少しです。</string>
     <string name="qr_code_not_found">画像から QR コードが見つかりませんでした。</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">パスワードリセットのメールが %1$s に送信されました</string>
     <string name="resolvers">リゾルバー</string>
     <string name="restore_default_transports">デフォルトのトランスポートに戻す</string>
+    <string name="restore_purchases">購入を復元</string>
     <string name="retry">再試行</string>
     <string name="review_our_app">私たちのアプリをレビューしていただけますか？</string>
     <string name="route_internet">インターネット</string>

@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Скопировать адрес экстендера</string>
     <string name="copy_share_text">Скопировать текст кода</string>
     <string name="could_not_get_google_id_token">Не удалось получить токен идентификатора Google</string>
+    <string name="couldn_t_restore_purchases">Не удалось восстановить покупки. Попробуйте снова.</string>
     <string name="couldnt_open_wallet">Не удалось открыть кошелек. Установите его и попробуйте снова.</string>
     <string name="countries">Страны</string>
     <string name="country">Страна</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Файл логов не найден</string>
     <string name="no_open_contracts">Нет открытых контрактов</string>
     <string name="no_points_yet">Эпох пока нет. Очки появятся после вашей первой завершённой эпохи.</string>
+    <string name="no_previous_purchases_were_found">Предыдущие покупки не найдены.</string>
     <string name="no_providers_found">Нам не удалось найти провайдеров.</string>
     <string name="no_redeemed_balance_codes_found">Не найдено активированных кодов баланса</string>
     <string name="no_solana_wallet_found">Не найдено приложение кошелька для оплаты через Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Предоставление</string>
     <string name="providing_disabled">Предоставление отключено</string>
     <string name="purchase_could_not_be_verified">Эту покупку не удалось подтвердить в Google Play, поэтому её нельзя применить к вашему аккаунту. Если с вас списали оплату, а тариф не обновился, обратитесь в поддержку.</string>
+    <string name="purchase_found_confirming_your_plan">Покупка найдена. Подтверждаем ваш тариф — он обновится автоматически.</string>
     <string name="purchase_pending_body">Ваша покупка ожидает подтверждения. UR Pro включится сам, как только она пройдёт, — покупать повторно не нужно.</string>
     <string name="purchase_pending_title">Почти готово.</string>
     <string name="qr_code_not_found">На изображении не найден QR-код.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">Письмо для сброса пароля отправлено на %1$s</string>
     <string name="resolvers">Резолверы</string>
     <string name="restore_default_transports">Восстановить транспорты по умолчанию</string>
+    <string name="restore_purchases">Восстановить покупки</string>
     <string name="retry">Повторить попытку</string>
     <string name="review_our_app">Хотели бы вы оставить отзыв о нашем приложении?</string>
     <string name="route_internet">Интернет</string>

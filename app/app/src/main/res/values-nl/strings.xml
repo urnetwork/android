@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Extender-adres kopiëren</string>
     <string name="copy_share_text">Deeltekst kopiëren</string>
     <string name="could_not_get_google_id_token">Kan Google ID-token niet ophalen</string>
+    <string name="couldn_t_restore_purchases">Aankopen konden niet worden hersteld. Probeer het opnieuw.</string>
     <string name="couldnt_open_wallet">Kon de wallet niet openen. Installeer deze en probeer het opnieuw.</string>
     <string name="countries">Landen</string>
     <string name="country">Land</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Geen logbestand gevonden</string>
     <string name="no_open_contracts">Geen open contracten</string>
     <string name="no_points_yet">Nog geen epochs. Punten verschijnen na je eerste afgeronde epoch.</string>
+    <string name="no_previous_purchases_were_found">Er zijn geen eerdere aankopen gevonden.</string>
     <string name="no_providers_found">We konden geen aanbieders vinden.</string>
     <string name="no_redeemed_balance_codes_found">Geen ingewisselde saldocodes gevonden</string>
     <string name="no_solana_wallet_found">Geen wallet-app gevonden voor de Solana-betaling.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Verstrekken</string>
     <string name="providing_disabled">Leveren is uitgeschakeld</string>
     <string name="purchase_could_not_be_verified">Deze aankoop kon niet worden geverifieerd bij Google Play, dus kan hij niet op je account worden toegepast. Als er geld is afgeschreven en je abonnement niet wordt bijgewerkt, neem dan contact op met support.</string>
+    <string name="purchase_found_confirming_your_plan">Aankoop gevonden. Je abonnement wordt bevestigd — het wordt automatisch bijgewerkt.</string>
     <string name="purchase_pending_body">Je aankoop wacht op goedkeuring. UR Pro gaat vanzelf aan zodra die rond is — je hoeft niet opnieuw te kopen.</string>
     <string name="purchase_pending_title">Bijna klaar.</string>
     <string name="qr_code_not_found">Er is geen QR-code in de afbeelding gevonden.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">E-mail voor wachtwoordherstel verzonden naar %1$s</string>
     <string name="resolvers">Resolvers</string>
     <string name="restore_default_transports">Standaardtransports herstellen</string>
+    <string name="restore_purchases">Aankopen herstellen</string>
     <string name="retry">Opnieuw proberen</string>
     <string name="review_our_app">Wil je onze app beoordelen?</string>
     <string name="route_internet">Internet</string>

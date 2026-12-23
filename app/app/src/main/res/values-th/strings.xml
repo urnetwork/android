@@ -425,6 +425,7 @@
     <string name="copy_extender_address">คัดลอกที่อยู่ของตัวขยาย</string>
     <string name="copy_share_text">คัดลอกข้อความแชร์</string>
     <string name="could_not_get_google_id_token">ไม่สามารถรับโทเค็น ID ของ Google ได้</string>
+    <string name="couldn_t_restore_purchases">กู้คืนการซื้อไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="couldnt_open_wallet">ไม่สามารถเปิดกระเป๋าเงินได้ กรุณาติดตั้งแล้วลองใหม่อีกครั้ง</string>
     <string name="countries">ประเทศ</string>
     <string name="country">ประเทศ</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">ไม่พบไฟล์บันทึก</string>
     <string name="no_open_contracts">ไม่มีสัญญาที่เปิดอยู่</string>
     <string name="no_points_yet">ยังไม่มีอีพอค คะแนนจะปรากฏหลังอีพอคแรกของคุณสรุปแล้ว</string>
+    <string name="no_previous_purchases_were_found">ไม่พบการซื้อก่อนหน้า</string>
     <string name="no_providers_found">ไม่สามารถหาผู้ให้บริการที่ตรงกับคำค้นหา</string>
     <string name="no_redeemed_balance_codes_found">ไม่พบรหัสยอดเงินที่แลกแล้ว</string>
     <string name="no_solana_wallet_found">ไม่พบแอปกระเป๋าเงินสำหรับการชำระเงินด้วย Solana</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">กำลังให้บริการ</string>
     <string name="providing_disabled">การให้บริการถูกปิดอยู่</string>
     <string name="purchase_could_not_be_verified">ไม่สามารถยืนยันการซื้อนี้กับ Google Play ได้ จึงนำไปใช้กับบัญชีของคุณไม่ได้ หากคุณถูกเรียกเก็บเงินและแพ็กเกจไม่อัปเดต โปรดติดต่อฝ่ายสนับสนุน</string>
+    <string name="purchase_found_confirming_your_plan">พบการซื้อแล้ว กำลังยืนยันแพ็กเกจของคุณ — แพ็กเกจจะอัปเดตโดยอัตโนมัติ</string>
     <string name="purchase_pending_body">การซื้อของคุณกำลังรอการอนุมัติ UR Pro จะเปิดใช้งานเองเมื่อการซื้อเสร็จสมบูรณ์ — ไม่ต้องซื้อซ้ำ</string>
     <string name="purchase_pending_title">ใกล้เสร็จแล้ว</string>
     <string name="qr_code_not_found">ไม่พบรหัส QR ในรูปภาพ</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">อีเมลรีเซ็ตรหัสผ่านถูกส่งไปที่ %1$s</string>
     <string name="resolvers">รีโซลเวอร์</string>
     <string name="restore_default_transports">คืนค่าทรานสปอร์ตเริ่มต้น</string>
+    <string name="restore_purchases">กู้คืนการซื้อ</string>
     <string name="retry">ลองอีกครั้ง</string>
     <string name="review_our_app">ช่วยรีวิวแอปของพวกเราได้หรือเปล่า?</string>
     <string name="route_internet">อินเทอร์เน็ต</string>

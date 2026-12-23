@@ -30,6 +30,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.PendingPurchaseReconcileWorker
 import com.bringyour.network.PurchaseReportPolicy
 import com.bringyour.network.PurchaseReporter
+import com.bringyour.network.PurchaseRestorer
 import com.bringyour.network.R
 import com.bringyour.network.TAG
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -768,6 +769,29 @@ class PlanViewModel @Inject constructor(
             if (credited) {
                 _restoredSubscriptionSequence.update { it + 1L }
             }
+        }
+    }
+
+    /** "Restore purchases" is running: its row shows a spinner and takes no tap. */
+    var isRestoringPurchases by mutableStateOf(false)
+        private set
+
+    /**
+     * Restores the purchases (PurchaseRestorer) on a billing client of its own, so
+     * a purchase in progress keeps its. It goes on when the user leaves Settings.
+     */
+    internal fun restorePurchases(onOutcome: (PurchaseReportPolicy.RestoreOutcome) -> Unit) {
+        if (isRestoringPurchases) {
+            return
+        }
+        isRestoringPurchases = true
+        viewModelScope.launch {
+            val outcome = try {
+                PurchaseRestorer.restore(context)
+            } finally {
+                isRestoringPurchases = false
+            }
+            onOutcome(outcome)
         }
     }
 

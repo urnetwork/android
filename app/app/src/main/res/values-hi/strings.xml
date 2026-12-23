@@ -425,6 +425,7 @@
     <string name="copy_extender_address">एक्सटेंडर का पता कॉपी करें</string>
     <string name="copy_share_text">शेयर टेक्स्ट कॉपी करें</string>
     <string name="could_not_get_google_id_token">Google ID टोकन प्राप्त नहीं हो सका</string>
+    <string name="couldn_t_restore_purchases">खरीदारियाँ बहाल नहीं हो सकीं। दोबारा कोशिश करें।</string>
     <string name="couldnt_open_wallet">वॉलेट खोला नहीं जा सका। कृपया इसे इंस्टॉल करें और पुनः प्रयास करें।</string>
     <string name="countries">देश</string>
     <string name="country">देश</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">कोई लॉग फ़ाइल नहीं मिली</string>
     <string name="no_open_contracts">कोई खुला कॉन्ट्रैक्ट नहीं</string>
     <string name="no_points_yet">अभी कोई एपोक नहीं। आपके पहले पूर्ण एपोक के बाद पॉइंट दिखेंगे।</string>
+    <string name="no_previous_purchases_were_found">कोई पिछली खरीदारी नहीं मिली।</string>
     <string name="no_providers_found">हमें कोई प्रदाता नहीं मिला।</string>
     <string name="no_redeemed_balance_codes_found">कोई रिडीम किए गए बैलेंस कोड नहीं मिले</string>
     <string name="no_solana_wallet_found">Solana भुगतान के लिए कोई वॉलेट ऐप नहीं मिला।</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">प्रदान कर रहा है</string>
     <string name="providing_disabled">प्रदान करना बंद है</string>
     <string name="purchase_could_not_be_verified">इस खरीदारी को Google Play से सत्यापित नहीं किया जा सका, इसलिए इसे आपके खाते पर लागू नहीं किया जा सकता। अगर आपसे शुल्क लिया गया है और आपका प्लान अपडेट नहीं होता, तो कृपया सपोर्ट से संपर्क करें।</string>
+    <string name="purchase_found_confirming_your_plan">खरीदारी मिल गई। आपके प्लान की पुष्टि हो रही है — यह अपने-आप अपडेट हो जाएगा।</string>
     <string name="purchase_pending_body">आपकी खरीदारी अनुमोदन की प्रतीक्षा में है। पूरी होते ही UR Pro अपने आप चालू हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
     <string name="purchase_pending_title">बस थोड़ा और।</string>
     <string name="qr_code_not_found">इमेज में कोई QR कोड नहीं मिला।</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">पासवर्ड रीसेट ईमेल %1$s पर भेजा गया है</string>
     <string name="resolvers">रिज़ॉल्वर</string>
     <string name="restore_default_transports">डिफ़ॉल्ट ट्रांसपोर्ट बहाल करें</string>
+    <string name="restore_purchases">खरीदारियाँ बहाल करें</string>
     <string name="retry">पुनः प्रयास करें</string>
     <string name="review_our_app">क्या आप हमारे ऐप की समीक्षा करना चाहेंगे?</string>
     <string name="route_internet">इंटरनेट</string>

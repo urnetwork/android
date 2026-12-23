@@ -204,6 +204,8 @@ fun SettingsScreen(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (isPro) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // follows a restored purchase until the plan shows it (RestorePurchasesRow)
+    pollSubscriptionBalance: () -> Unit = {},
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
     productUpdatesOpenedByPrompt: Boolean = false,
@@ -444,6 +446,13 @@ fun SettingsScreen(
                 onEmailEdited = { settingsViewModel.clearProductUpdatesError() },
                 landHere = productUpdatesOpenedByPrompt && !productUpdatesLanded,
                 onLanded = { productUpdatesLanded = true },
+            )
+        },
+        restorePurchasesRow = {
+            RestorePurchasesRow(
+                planViewModel = planViewModel,
+                snackbarHostState = snackbarHostState,
+                pollSubscriptionBalance = pollSubscriptionBalance,
             )
         },
         earningsEmailRow = {
@@ -790,6 +799,8 @@ private fun SettingsScreen(
     productUpdatesRow: @Composable () -> Unit = {},
     // the "Send me earnings emails" row under it (EarningsEmailRow)
     earningsEmailRow: @Composable () -> Unit = {},
+    // "Restore purchases" under the balance codes, on the Play build (RestorePurchasesRow)
+    restorePurchasesRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -1011,6 +1022,7 @@ private fun SettingsScreen(
                 )
             }
 
+            restorePurchasesRow()
 
             Spacer(modifier = Modifier.height(32.dp))
 

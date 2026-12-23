@@ -136,4 +136,26 @@ class PurchaseReportPolicyTest {
         assertEquals(2, store.attempts["token"])
         assertEquals("already_credited", store.terminal["token"])
     }
+
+    /** "Restore purchases" says one line for all the purchases it reported. */
+    @Test
+    fun aRestoreNamesTheBestNews() {
+        val credited = PurchaseReportPolicy.Outcome.Credited
+        val wrongNetwork = PurchaseReportPolicy.Outcome.WrongNetwork
+        val deferred = PurchaseReportPolicy.Outcome.Deferred
+        val invalid = PurchaseReportPolicy.Outcome.Invalid
+        val notThisNetwork = PurchaseReportPolicy.Outcome.NotThisNetwork
+
+        fun restored(vararg outcomes: PurchaseReportPolicy.Outcome, hasPending: Boolean = false) =
+            PurchaseReportPolicy.restoreOutcomeOf(outcomes.toList(), hasPending)
+
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.Restored, restored(invalid, deferred, wrongNetwork, credited, hasPending = true))
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.WrongNetwork, restored(invalid, deferred, wrongNetwork))
+        // no answer yet: a new try can still find it, so it is not "none found"
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.Failed, restored(notThisNetwork, invalid, deferred))
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.Unverified, restored(notThisNetwork, invalid, hasPending = true))
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.AwaitingApproval, restored(notThisNetwork, hasPending = true))
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.NoneFound, restored(notThisNetwork))
+        assertEquals(PurchaseReportPolicy.RestoreOutcome.NoneFound, restored())
+    }
 }

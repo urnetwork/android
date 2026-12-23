@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Αντιγραφή διεύθυνσης επεκτατή</string>
     <string name="copy_share_text">Αντιγραφή κειμένου κοινοποίησης</string>
     <string name="could_not_get_google_id_token">Δεν ήταν δυνατή η λήψη του διακριτικού Google ID</string>
+    <string name="couldn_t_restore_purchases">Δεν ήταν δυνατή η επαναφορά των αγορών. Δοκιμάστε ξανά.</string>
     <string name="couldnt_open_wallet">Δεν ήταν δυνατό το άνοιγμα του πορτοφολιού. Εγκαταστήστε το και δοκιμάστε ξανά.</string>
     <string name="countries">Χώρες</string>
     <string name="country">Χώρα</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Δεν βρέθηκε αρχείο καταγραφής</string>
     <string name="no_open_contracts">Δεν υπάρχουν ανοιχτά συμβόλαια</string>
     <string name="no_points_yet">Δεν υπάρχουν ακόμη εποχές. Οι πόντοι εμφανίζονται μετά την πρώτη οριστικοποιημένη εποχή σας.</string>
+    <string name="no_previous_purchases_were_found">Δεν βρέθηκαν προηγούμενες αγορές.</string>
     <string name="no_providers_found">Δεν βρέθηκαν πάροχοι.</string>
     <string name="no_redeemed_balance_codes_found">Δεν βρέθηκαν εξαργυρωμένοι κωδικοί υπολοίπου</string>
     <string name="no_solana_wallet_found">Δεν βρέθηκε εφαρμογή πορτοφολιού για την πληρωμή Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Παροχή</string>
     <string name="providing_disabled">Η παροχή είναι απενεργοποιημένη</string>
     <string name="purchase_could_not_be_verified">Δεν ήταν δυνατή η επαλήθευση αυτής της αγοράς με το Google Play, οπότε δεν μπορεί να εφαρμοστεί στον λογαριασμό σας. Αν χρεωθήκατε και το πρόγραμμά σας δεν ενημερωθεί, επικοινωνήστε με την υποστήριξη.</string>
+    <string name="purchase_found_confirming_your_plan">Η αγορά βρέθηκε. Επιβεβαιώνουμε το πρόγραμμά σας — θα ενημερωθεί αυτόματα.</string>
     <string name="purchase_pending_body">Η αγορά σας αναμένει έγκριση. Το UR Pro θα ενεργοποιηθεί αυτόματα μόλις ολοκληρωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
     <string name="purchase_pending_title">Σχεδόν έτοιμο.</string>
     <string name="qr_code_not_found">Δεν βρέθηκε κωδικός QR στην εικόνα.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">Το email επαναφοράς κωδικού στάλθηκε στο %1$s</string>
     <string name="resolvers">Επιλυτές</string>
     <string name="restore_default_transports">Επαναφορά προεπιλεγμένων μεταφορών</string>
+    <string name="restore_purchases">Επαναφορά αγορών</string>
     <string name="retry">Προσπαθήστε ξανά</string>
     <string name="review_our_app">Θα θέλατε να αξιολογήσετε την εφαρμογή μας;</string>
     <string name="route_internet">Διαδίκτυο</string>

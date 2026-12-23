@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Genişletici adresini kopyala</string>
     <string name="copy_share_text">Paylaşım metnini kopyala</string>
     <string name="could_not_get_google_id_token">Google kimlik belirteci alınamadı</string>
+    <string name="couldn_t_restore_purchases">Satın alımlar geri yüklenemedi. Lütfen tekrar deneyin.</string>
     <string name="couldnt_open_wallet">Cüzdan açılamadı. Lütfen cüzdan uygulamasını yükleyip tekrar deneyin.</string>
     <string name="countries">Ülkeler</string>
     <string name="country">Ülke</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Günlük dosyası bulunamadı</string>
     <string name="no_open_contracts">Açık sözleşme yok</string>
     <string name="no_points_yet">Henüz dönem yok. Puanlar, ilk kesinleşen döneminizden sonra görünür.</string>
+    <string name="no_previous_purchases_were_found">Önceki satın alma işlemi bulunamadı.</string>
     <string name="no_providers_found">Hiçbir sağlayıcı bulamadık.</string>
     <string name="no_redeemed_balance_codes_found">Kullanılmış bakiye kodu bulunamadı</string>
     <string name="no_solana_wallet_found">Solana ödemesini gerçekleştirecek bir cüzdan uygulaması bulunamadı.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Sağlama</string>
     <string name="providing_disabled">Sağlama devre dışı</string>
     <string name="purchase_could_not_be_verified">Bu satın alma işlemi Google Play ile doğrulanamadı, bu nedenle hesabınıza uygulanamıyor. Sizden ücret alındıysa ve planınız güncellenmezse lütfen destekle iletişime geçin.</string>
+    <string name="purchase_found_confirming_your_plan">Satın alma bulundu. Planınız doğrulanıyor — otomatik olarak güncellenecek.</string>
     <string name="purchase_pending_body">Satın alma işleminiz onay bekliyor. İşlem tamamlandığında UR Pro kendiliğinden etkinleşecek — tekrar satın almanıza gerek yok.</string>
     <string name="purchase_pending_title">Neredeyse tamam.</string>
     <string name="qr_code_not_found">Görselde QR kodu bulunamadı.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">Şifre sıfırlama e-postası %1$s adresine gönderildi</string>
     <string name="resolvers">Çözümleyiciler</string>
     <string name="restore_default_transports">Varsayılan aktarımları geri yükle</string>
+    <string name="restore_purchases">Satın alımları geri yükle</string>
     <string name="retry">Tekrar dene</string>
     <string name="review_our_app">Uygulamamızı değerlendirmek ister misiniz?</string>
     <string name="route_internet">İnternet</string>
