@@ -1,0 +1,330 @@
+package com.bringyour.network.ui.kit
+
+import android.text.BidiFormatter
+import android.text.TextDirectionHeuristics
+import android.text.format.DateUtils
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.sdk.Api
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarListWindow
+import com.bringyour.sdk.SidecarReadState
+import com.bringyour.sdk.SidecarTextEditList
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.runningFold
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Whom a page's controller is opened for, and [handles], which opens it. */
+internal class PageSignIn<T>(
+    // the app's session with its Sidecar, by identity: gomobile holds any two of its values equal
+    val session: Any,
+    // the sign-in in the app, which lasts through a background
+    val signIn: String,
+    val network: String,
+    // the device's enrollment and the member it proves; 0 and "" where the page needs none and there is none
+    val enrollment: Long,
+    val member: String,
+    val handles: T,
+) {
+    /** Whether the controller opened for this one still stands for [now]. An enrollment that begins ends nothing. */
+    fun standsFor(now: PageSignIn<T>): Boolean =
+        session === now.session && samePerson(now) && (enrollment == 0L || enrollment == now.enrollment)
+
+    /** Whether what was shown to this one may be shown to [other]. */
+    fun samePerson(other: PageSignIn<T>): Boolean = signIn == other.signIn && network == other.network &&
+        (member == other.member || member.isEmpty() || other.member.isEmpty())
+}
+
+/**
+ * The person signed in on the app's open Sidecar, or null while there is
+ * none: with [enrolled], also while this device has no enrollment it can run.
+ * It reads the sdk, so not on the main thread.
+ */
+private fun SidecarSdkAccess.signedIn(enrolled: Boolean): PageSignIn<Pair<Sidecar, Api>>? {
+    val now = sidecar.value ?: return null
+    val signIn = teamSignIn(now) ?: return null
+    val api = signIn.api() ?: return null
+    val network = teamNetworkId(now) ?: return null
+    val enrollment = memberEnrollment(now)
+    if (enrollment == null && enrolled) return null
+    return PageSignIn(
+        session = now,
+        signIn = signIn.fillGeneration,
+        network = network,
+        enrollment = enrollment?.generation ?: 0,
+        member = enrollment?.expectedMemberId.orEmpty(),
+        handles = now to api,
+    ).takeIf { signIn.current && sidecar.value === now }
+}
+
+/**
+ * The page over the sdk controller that [open] opens on the app's Sidecar and
+ * [adapt] adapts to the kit, closed with this view model. A page that works
+ * before this device is enrolled, as Team does, passes false for [enrolled].
+ * Where [isLoading] tells a snapshot that has nothing yet, what the same person
+ * saw before a background stays until there is something. A page whose snapshot
+ * can hold a secret, as a made auth key (TM4), leaves [isLoading] out and keeps
+ * nothing: the sdk clears a secret as its controller ends and tells no one.
+ */
+internal fun <C : Any, S : Any> ViewModel.sidecarPage(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    open: (Sidecar, Api) -> C?,
+    adapt: (C) -> KitController<*, S>,
+    enrolled: Boolean = true,
+    isLoading: ((S) -> Boolean)? = null,
+): SidecarPage<*, C, S> = sidecarPage(viewModelScope, host, access, open, adapt, enrolled, isLoading).also(::addCloseable)
+
+/** The same for a page that another takes the place of: whoever opens it closes it. */
+internal fun <C : Any, S : Any> sidecarPage(
+    scope: CoroutineScope,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    open: (Sidecar, Api) -> C?,
+    adapt: (C) -> KitController<*, S>,
+    enrolled: Boolean = true,
+    isLoading: ((S) -> Boolean)? = null,
+): SidecarPage<*, C, S> = SidecarPage(
+    scope = scope,
+    host = host.state,
+    signIns = access.teamSignInChanges,
+    changes = combine(host.state, access.sidecar, access.memberEnrollmentChanges) { _, _, _ -> },
+    signedIn = { access.signedIn(enrolled) },
+    open = { (sidecar, api) -> open(sidecar, api) },
+    adapt = adapt,
+    isLoading = isLoading,
+)
+
+/**
+ * A page over one sdk controller [C], for the person signed in on the open
+ * Sidecar. The sdk's controller belongs to the sign-in and the enrollment it
+ * was opened under and shows nothing past them, so this opens it once they
+ * are there, and again for the next ones. Over a background, which closes the
+ * Sidecar, the same person's page keeps what it showed until the next
+ * controller has read, where [isLoading] tells that. Another person's never does.
+ *
+ * Main thread, and on [scope]'s, which is the view model's.
+ */
+@Stable
+internal class SidecarPage<T, C : Any, S : Any>(
+    private val scope: CoroutineScope,
+    private val host: StateFlow<SidecarHostState>,
+    // each sign-in and sign-out of the app
+    signIns: Flow<Unit>,
+    // anything else that may change who is signed in, or whether they can be read
+    changes: Flow<Unit>,
+    private val signedIn: () -> PageSignIn<T>?,
+    // off the main thread. It opens, and reads nothing; null where what it opens on is gone
+    private val open: (T) -> C?,
+    private val adapt: (C) -> KitController<*, S>,
+    // the snapshot has nothing of its own yet: what the page showed stays. Null keeps nothing
+    private val isLoading: ((S) -> Boolean)?,
+    private val workContext: CoroutineContext = Dispatchers.Default,
+) : AutoCloseable {
+
+    /** The controller for the page's actions, which it offers while there is one: null over a background. */
+    var controller: C? by mutableStateOf(null)
+        private set
+
+    /** Its snapshot, or the one the same person's last controller showed until this one has read. */
+    val snapshot: S?
+        get() {
+            val now = holder?.snapshot
+            return if (now == null || isLoading?.invoke(now) == true) kept ?: now else now
+        }
+
+    internal var holder: KitHolder<*, S>? by mutableStateOf(null)
+        private set
+    private var kept: S? by mutableStateOf(null)
+
+    // whose snapshot is kept, and whose controller is open
+    private var keptOf: PageSignIn<T>? = null
+    private var owner: PageSignIn<T>? = null
+    private var closed = false
+
+    private val following = scope.launch {
+        // counted, so a sign-out and a sign-in that arrive as one are a change still
+        val signInCounts = signIns.runningFold(0) { count, _ -> count + 1 }
+        var lastCount = 0
+        combine(signInCounts, changes) { count, _ -> count }.conflate().collect { count ->
+            // the first is the sign-in that is there
+            follow(signedInAgain = 1 < count && count != lastCount)
+            lastCount = count
+        }
+    }
+
+    private suspend fun follow(signedInAgain: Boolean) {
+        val next = withContext(workContext) { signedIn() }
+        if (closed) return
+        if (next != null && owner?.standsFor(next) == true) {
+            owner = next
+            return
+        }
+        val stays = if (next == null) !signedInAgain else (owner ?: keptOf)?.samePerson(next) == true
+        leave(keep = stays && sidecarSurfaceShows(host.value))
+        if (next != null) take(next)
+    }
+
+    // one that the page was closed before it could take is closed
+    private suspend fun take(next: PageSignIn<T>) {
+        var opened: C? = null
+        var adapted: KitController<*, S>? = null
+        try {
+            withContext(workContext) {
+                opened = open(next.handles)
+                adapted = opened?.let(adapt)
+            }
+        } catch (e: CancellationException) {
+            adapted?.close()
+            throw e
+        }
+        val taken = adapted ?: return
+        if (closed) {
+            taken.close()
+            return
+        }
+        owner = next
+        controller = opened
+        holder = KitHolder(scope, taken, workContext)
+    }
+
+    private fun leave(keep: Boolean) {
+        if (!keep || isLoading == null) {
+            forget()
+        } else if (holder != null) {
+            kept = snapshot
+            keptOf = owner
+        }
+        holder?.close()
+        holder = null
+        controller = null
+        owner = null
+    }
+
+    /** Lets go of what was kept once the controller has read: a later load is its own. */
+    internal fun settle() {
+        val now = holder?.snapshot ?: return
+        if (kept != null && isLoading?.invoke(now) != true) forget()
+    }
+
+    private fun forget() {
+        kept = null
+        keptOf = null
+    }
+
+    override fun close() {
+        if (closed) return
+        closed = true
+        following.cancel()
+        leave(keep = false)
+    }
+}
+
+/**
+ * The page's snapshot, with its controller running while this shows on a
+ * started screen. Null while there is no controller, which the host's state
+ * explains ([pageReadOf]).
+ */
+@Composable
+internal fun <S : Any> SidecarPage<*, *, S>.shown(): S? {
+    holder?.shown()
+    SideEffect { settle() }
+    return snapshot
+}
+
+/** What a read shows, with when it is from and the id of its refusal. */
+@Immutable
+internal data class PageRead(
+    val shown: KitShown,
+    val updatedAtMillis: Long = 0,
+    val errorId: String = "",
+    val refreshing: Boolean = false,
+) {
+    val isLoading: Boolean get() = shown.body == KitBody.Skeleton
+}
+
+internal fun SidecarReadState.toPage() = PageRead(kitShown(state, stale, canRetry), updatedAtMillis, errorId, refreshing)
+
+/** What stands on a page that has no controller: the host is on its way, or its line says why not. */
+internal fun pageReadOf(host: SidecarHostState) =
+    PageRead(KitShown(if (sidecarSurfaceShows(host)) KitBody.Skeleton else KitBody.Unavailable))
+
+/**
+ * The words of a page's [read]. [unavailable] answers for the page's own
+ * refusal ids. For the others the host's line says it, which names what to do.
+ */
+@Composable
+internal fun pageWords(
+    read: PageRead,
+    host: SidecarHostState,
+    empty: String,
+    failed: String,
+    notAllowed: String = failed,
+    unavailable: String? = null,
+) = KitReadWords(
+    empty = empty,
+    failed = failed,
+    unavailable = unavailable ?: stringResource(
+        if (host == SidecarHostState.Online) R.string.sidecar_state_unavailable else sidecarStateWords(host).lineId,
+    ),
+    notAllowed = notAllowed,
+    stale = pageStale(read.shown, read.updatedAtMillis),
+)
+
+/** "Offline · Updated 3 hr. ago": why what is shown is old, and when it is from. Null while it isn't old. */
+@Composable
+internal fun pageStale(shown: KitShown, updatedAtMillis: Long): String? {
+    if (shown.stale == KitStale.None) return null
+    val updated = if (updatedAtMillis <= 0) null else stringResource(R.string.widget_updated_ago, pageTime(updatedAtMillis))
+    val offline = if (shown.stale == KitStale.Offline) stringResource(R.string.bot_agent_status_offline) else null
+    return kitFacts(offline, updated) ?: stringResource(R.string.sidecar_state_unavailable)
+}
+
+/** When a thing was or will be, as the shipped app says it: "9 min. ago", and its date once that is over a week away. */
+internal fun pageTime(atMillis: Long, nowMillis: Long = System.currentTimeMillis()): String =
+    DateUtils.getRelativeTimeSpanString(atMillis, nowMillis, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+
+/** An address, a domain or an id: read left to right in every language. */
+internal fun pageAddress(text: String): String = BidiFormatter.getInstance().unicodeWrap(text, TextDirectionHeuristics.LTR)
+
+/** A name inside a sentence of another script: it keeps its own direction and moves nothing around it. */
+internal fun pageName(text: String): String = BidiFormatter.getInstance().unicodeWrap(text)
+
+/** The values of one of the sdk's lists, which have no common type: [at] is its get. */
+internal inline fun <T : Any, V> sdkValues(count: Long, at: (Long) -> T?, value: (T) -> V): List<V> =
+    List(count.toInt()) { index -> value(checkNotNull(at(index.toLong()))) }
+
+/** The rows of a windowed list after a snapshot: [at] gives the added ones, in the order of the window's edits. */
+internal fun <T : Any, V : Any> SidecarListWindow.rows(previous: List<V>?, at: (Long) -> T?, value: (T) -> V): List<V> {
+    val edits = sdkValues(edits.len(), edits::get) { KitEdit(it.start.toInt(), it.removed.toInt(), it.added.toInt()) }
+    return kitSpliced(previous.orEmpty(), reset, edits) { value(checkNotNull(at(it.toLong()))) }
+}
+
+internal fun <R : KitRowValue> SidecarListWindow.toWindow(rows: List<R>, newest: KitNewest, version: Long) =
+    KitWindow(rows, newest, kitMore(hasOlder, older), kitMore(hasNewer, newer), version)
+
+/** The streamed texts by row after a snapshot, whose window says whether they start anew: [reset]. */
+internal fun SidecarTextEditList.texts(previous: Map<String, String>?, reset: Boolean): Map<String, String> =
+    kitTexts(previous.orEmpty(), reset, sdkValues(len(), ::get) { KitTextEdit(it.key, it.text, it.append, it.drop) })
