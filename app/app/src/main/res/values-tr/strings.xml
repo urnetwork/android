@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Cüzdanınızda onaylayın</string>
     <string name="top200_claim_window_body">Uygulamayı bu tarihten sonra açın, kendiliğinden devam eder: %1$s. Daha erken kaydolmak, yerin başlamadan kaybedilmesine yol açabilir. Kayıt ücreti henüz ödenmedi.</string>
     <string name="top200_claim_window_title">Kayıt daha sonra açılır</string>
+    <string name="top200_copy_address">Adresi kopyala</string>
     <string name="top200_demotion_warning">Skorunuz çıkarılma eşiğine yakın. Yerinizi korumak için yönlendirilebilir IP\'ler ekleyin.</string>
     <string name="top200_detail">Ağınız, yönlendirilebilir IP çeşitliliğinde üst sıra yerleri arasında yaklaşık #%1$d / %2$d sırada. Üst sıradaki madenciler her tempoda yerel olarak SN25α kazanır.</string>
     <string name="top200_sign_action">Bu cihazla imzala</string>

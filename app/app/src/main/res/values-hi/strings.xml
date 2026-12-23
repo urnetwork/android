@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">अपने वॉलेट में मंज़ूरी दें</string>
     <string name="top200_claim_window_body">इस समय के बाद ऐप खोलें और वह अपने आप आगे बढ़ेगा: %1$s। इससे पहले रजिस्टर करने पर जगह शुरू होने से पहले ही जा सकती है। रजिस्ट्रेशन की लागत अभी नहीं दी गई है।</string>
     <string name="top200_claim_window_title">रजिस्ट्रेशन बाद में खुलेगा</string>
+    <string name="top200_copy_address">पता कॉपी करें</string>
     <string name="top200_demotion_warning">आपका स्कोर निष्कासन सीमा के करीब है। अपनी जगह बनाए रखने के लिए रूट करने योग्य IP जोड़ें।</string>
     <string name="top200_detail">आपके नेटवर्क के रूट करने योग्य IP का दायरा %2$d शीर्ष स्थानों में लगभग #%1$d पर है। शीर्ष माइनर हर tempo में सीधे SN25α कमाते हैं।</string>
     <string name="top200_sign_action">इस डिवाइस से हस्ताक्षर करें</string>

@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Zatwierdź w swoim portfelu</string>
     <string name="top200_claim_window_body">Otwórz aplikację po tym terminie, a sama przejdzie dalej: %1$s. Przy wcześniejszej rejestracji miejsce mogłoby przepaść, zanim się zacznie. Koszt rejestracji nie został jeszcze zapłacony.</string>
     <string name="top200_claim_window_title">Rejestracja będzie dostępna później</string>
+    <string name="top200_copy_address">Kopiuj adres</string>
     <string name="top200_demotion_warning">Twój wynik jest blisko progu usunięcia. Dodaj routowalne adresy IP, aby utrzymać miejsce.</string>
     <string name="top200_detail">Zasięg routowalnych adresów IP twojej sieci plasuje się mniej więcej na miejscu #%1$d z %2$d czołowych miejsc. Czołowi górnicy zarabiają SN25α natywnie, w każdym tempie.</string>
     <string name="top200_sign_action">Podpisz tym urządzeniem</string>

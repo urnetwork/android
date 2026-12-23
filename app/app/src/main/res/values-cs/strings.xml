@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Schvalte ve své peněžence</string>
     <string name="top200_claim_window_body">Otevřete aplikaci po tomto termínu a bude pokračovat sama: %1$s. Při dřívější registraci byste mohli o místo přijít, než začne. Náklady na registraci ještě nejsou zaplacené.</string>
     <string name="top200_claim_window_title">Registrace se otevře později</string>
+    <string name="top200_copy_address">Kopírovat adresu</string>
     <string name="top200_demotion_warning">Vaše skóre je blízko hranice vyřazení. Přidejte směrovatelné IP adresy, abyste si místo udrželi.</string>
     <string name="top200_detail">Rozsah směrovatelných IP adres vaší sítě je zhruba na #%1$d. místě z %2$d předních míst. Přední těžaři získávají SN25α nativně, v každém tempu.</string>
     <string name="top200_sign_action">Podepsat tímto zařízením</string>

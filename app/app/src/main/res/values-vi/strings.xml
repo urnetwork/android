@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Phê duyệt trong ví</string>
     <string name="top200_claim_window_body">Hãy mở ứng dụng sau thời điểm này và ứng dụng sẽ tự tiếp tục: %1$s. Đăng ký sớm hơn có thể làm mất chỗ trước khi chỗ bắt đầu. Chi phí đăng ký chưa được trả.</string>
     <string name="top200_claim_window_title">Đăng ký sẽ mở sau</string>
+    <string name="top200_copy_address">Sao chép địa chỉ</string>
     <string name="top200_demotion_warning">Điểm của bạn đang gần ngưỡng loại. Hãy thêm IP có thể định tuyến để giữ chỗ.</string>
     <string name="top200_detail">Độ đa dạng IP có thể định tuyến của mạng bạn xếp khoảng hạng #%1$d trong %2$d vị trí dẫn đầu. Các thợ đào dẫn đầu kiếm SN25α trực tiếp, mỗi tempo.</string>
     <string name="top200_sign_action">Ký bằng thiết bị này</string>

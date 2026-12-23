@@ -1911,6 +1911,7 @@
     <string name="top200_claim_wallet_sign_title">Approve in your wallet</string>
     <string name="top200_claim_window_body">Open the app after %1$s and it goes on by itself. Registering earlier could lose the spot before it starts. The registration cost isn\'t paid yet.</string>
     <string name="top200_claim_window_title">Registering opens later</string>
+    <string name="top200_copy_address">Copy address</string>
     <string name="top200_demotion_warning">Your score is close to the eviction floor. Add routable IPs to keep the spot.</string>
     <string name="top200_detail">Your network\'s routable IP breadth ranks about #%1$d of %2$d head spots. Head miners earn SN25α natively, every tempo.</string>
     <string name="top200_sign_action">Sign with this device</string>

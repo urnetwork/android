@@ -143,7 +143,7 @@ object SubscriptionStateText {
     @StringRes
     fun buyProLabel(labelKey: String): Int? = when (labelKey) {
         Sdk.BuyProLabelGetPro -> R.string.get_pro
-        Sdk.BuyProLabelRenew -> R.string.crypto_term_renew
+        Sdk.BuyProLabelRenew -> R.string.pro_ending_renew
         Sdk.BuyProLabelAddYear -> R.string.buy_pro_add_year
         Sdk.BuyProLabelChangeToYearly -> R.string.buy_pro_change_to_yearly
         else -> null

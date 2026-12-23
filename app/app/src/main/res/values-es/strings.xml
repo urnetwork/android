@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Aprueba en tu billetera</string>
     <string name="top200_claim_window_body">Abre la app después de esta fecha y seguirá sola: %1$s. Si te registras antes, el puesto podría perderse antes de empezar. El costo de registro aún no se ha pagado.</string>
     <string name="top200_claim_window_title">El registro abre más tarde</string>
+    <string name="top200_copy_address">Copiar dirección</string>
     <string name="top200_demotion_warning">Tu puntuación está cerca del umbral de expulsión. Añade IP enrutables para conservar el puesto.</string>
     <string name="top200_detail">La variedad de IP enrutables de tu red ocupa aproximadamente el puesto #%1$d de %2$d puestos principales. Los mineros principales ganan SN25α de forma nativa en cada tempo.</string>
     <string name="top200_sign_action">Firmar con este dispositivo</string>

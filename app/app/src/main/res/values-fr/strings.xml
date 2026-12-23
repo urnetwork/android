@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Approuver dans votre portefeuille</string>
     <string name="top200_claim_window_body">Ouvrez l’application après cette date et elle continuera toute seule : %1$s. Un enregistrement plus tôt pourrait faire perdre la place avant son début. Le coût d’enregistrement n’est pas encore payé.</string>
     <string name="top200_claim_window_title">L’enregistrement ouvre plus tard</string>
+    <string name="top200_copy_address">Copier l’adresse</string>
     <string name="top200_demotion_warning">Votre score est proche du seuil d’éviction. Ajoutez des IP routables pour garder la place.</string>
     <string name="top200_detail">La diversité d’IP routables de votre réseau se classe environ #%1$d sur %2$d places de tête. Les mineurs de tête gagnent des SN25α nativement, à chaque tempo.</string>
     <string name="top200_sign_action">Signer avec cet appareil</string>

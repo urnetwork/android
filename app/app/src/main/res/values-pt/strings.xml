@@ -1892,6 +1892,7 @@
     <string name="top200_claim_wallet_sign_title">Aprove na sua carteira</string>
     <string name="top200_claim_window_body">Abra a app depois desta data e ela continua sozinha: %1$s. Um registo mais cedo poderia fazer perder o lugar antes de começar. O custo de registo ainda não foi pago.</string>
     <string name="top200_claim_window_title">O registo abre mais tarde</string>
+    <string name="top200_copy_address">Copiar endereço</string>
     <string name="top200_demotion_warning">A sua pontuação está perto do limiar de expulsão. Adicione IPs encaminháveis para manter o lugar.</string>
     <string name="top200_detail">A variedade de IPs encaminháveis da sua rede está por volta da posição #%1$d de %2$d lugares principais. Os mineradores principais ganham SN25α nativamente, em cada tempo.</string>
     <string name="top200_sign_action">Assinar com este dispositivo</string>
