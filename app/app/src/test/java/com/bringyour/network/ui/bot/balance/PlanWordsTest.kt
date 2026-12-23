@@ -1,0 +1,107 @@
+package com.bringyour.network.ui.bot.balance
+
+import com.bringyour.network.R
+import com.bringyour.network.ui.kit.kitShown
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Test
+
+/** What is said of a payment, by the sdk's own ids. */
+class PlanWordsTest {
+
+    private val errors = listOf(
+        Sdk.SidecarComputeErrorOfferChanged, Sdk.SidecarComputeErrorOffline, Sdk.SidecarComputeErrorBusy, Sdk.SidecarComputeErrorMayNotBuy,
+        Sdk.SidecarComputeErrorSalesClosed, Sdk.SidecarComputeErrorOtherStore, Sdk.SidecarComputeErrorCurrentPlan,
+        Sdk.SidecarComputeErrorBalanceCap, Sdk.SidecarComputeErrorDailyLimit, Sdk.SidecarComputeErrorGuest,
+        Sdk.SidecarComputeErrorGuestUnknown, Sdk.SidecarComputeErrorNoBrowser, Sdk.SidecarComputeErrorStore,
+        Sdk.SidecarComputeErrorStoreMissing, Sdk.SidecarComputeErrorStorePending, Sdk.SidecarComputeErrorStoreOtherNetwork,
+        Sdk.SidecarComputeErrorStoreOtherAccount, Sdk.SidecarComputeErrorStoreTwoPlans, Sdk.SidecarComputeErrorTermsChanged,
+    )
+
+    @Test
+    fun eachErrorHasItsOwnWords() {
+        val words = errors.map { planErrorWords(it, 0) }
+        words.forEach { assertNotEquals(0, it) }
+        assertEquals(errors.size, words.toSet().size)
+        assertEquals(7, planErrorWords("a later build's", 7))
+    }
+
+    @Test
+    fun theIndexersOfferSaysIncludedInComputeMiniOnlyToANetworkOnIt() {
+        assertEquals(R.string.compute_tier_indexer, enclaveOfferWords("mini", indexer = true))
+        // "" is a plan that was not read
+        for (other in listOf("", "community", "network_pro", "pro", "ultra", "team")) {
+            assertEquals(R.string.cloud_kind_indexer_enclave, enclaveOfferWords(other, indexer = true))
+        }
+        assertEquals(R.string.compute_service_enclaves, enclaveOfferWords("mini", indexer = false))
+    }
+
+    /** After a charge nothing says that it failed to be read, or that nothing was charged. */
+    @Test
+    fun aChargeIsSaidFirst() {
+        val charged = listOf(
+            PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes) to R.string.compute_pay_adding,
+            PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, Sdk.SidecarComputeErrorOffline) to R.string.compute_pay_adding,
+            PlanPurchase(Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyYes, Sdk.SidecarComputeErrorPaidNotAccepted) to
+                R.string.compute_pay_paid_not_accepted,
+            PlanPurchase(Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyYes, Sdk.SidecarComputeErrorPaidOtherNetwork) to
+                R.string.compute_pay_paid_other_network,
+            PlanPurchase(Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyUnknown, Sdk.SidecarComputeErrorUnanswered) to
+                R.string.compute_pay_unknown,
+        )
+        for ((purchase, words) in charged) assertEquals(PlanSays(words), planSays(purchase))
+    }
+
+    @Test
+    fun aFailedReadIsNotToldAfterACharge() {
+        val failed = PlansUi(read = kitShown("failed", "", true))
+        assertEquals(true, planReadFails(failed))
+        for ((money, told) in listOf(
+            Sdk.SidecarComputeMoneyNo to true, Sdk.SidecarComputeMoneyYes to false, Sdk.SidecarComputeMoneyUnknown to false,
+        )) assertEquals(money, told, planReadFails(failed.copy(purchase = PlanPurchase(moneyMoved = money))))
+        assertEquals(false, planReadFails(PlansUi()))
+        assertEquals(false, planReadFails(PlansUi(read = kitShown("content", "", false))))
+    }
+
+    @Test
+    fun aRefusalSaysThatNothingWasChargedAndWhy() {
+        for (error in errors) {
+            val says = planSays(PlanPurchase(Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyNo, error))
+            assertEquals(PlanSays(R.string.compute_pay_not_charged, planErrorWords(error, 0)), says)
+        }
+        assertEquals(
+            PlanSays(R.string.compute_pay_not_charged),
+            planSays(PlanPurchase(Sdk.SidecarComputePurchaseNotPaid, Sdk.SidecarComputeMoneyNo)),
+        )
+    }
+
+    /** What becomes of another store's plan, before the payment: who ends its renewal is never left out. */
+    @Test
+    fun aPlanOfAnotherStoreIsSaidBeforeThePayment() {
+        for ((market, renewal, words) in listOf(
+            Triple("google_play", Sdk.SidecarComputeRenewalStopping, R.string.compute_takes_over_google_play),
+            Triple("stripe", Sdk.SidecarComputeRenewalStopping, R.string.compute_takes_over_stripe),
+            Triple("app_store", Sdk.SidecarComputeRenewalOn, R.string.compute_takes_over_app_store),
+            Triple("app_store", Sdk.SidecarComputeRenewalOff, R.string.compute_takes_over_ended),
+        )) assertEquals(market + renewal, words, takesOverWords(OtherPlan("Compute Mini", market, renewal, 25)))
+    }
+
+    /** A button that is off says why, unless the sheet says it already. */
+    @Test
+    fun aButtonThatIsOffSaysWhy() {
+        val said = listOf(
+            Sdk.SidecarComputeReasonNoPlan, Sdk.SidecarComputeReasonMayNotBuy, Sdk.SidecarComputeReasonSalesClosed,
+            Sdk.SidecarComputeReasonCurrentPlan, Sdk.SidecarComputeReasonSmallerPlan,
+            Sdk.SidecarComputeReasonBetaBuild, Sdk.SidecarComputeReasonNotSoldHere, Sdk.SidecarComputeReasonStoreMissing,
+            Sdk.SidecarComputeReasonNameNeeded, Sdk.SidecarComputeReasonChooseSeller, Sdk.SidecarComputeReasonNoSellers,
+            Sdk.SidecarComputeReasonDisclosure, Sdk.SidecarComputeReasonNoCredits,
+        )
+        said.forEach { assertNotEquals(it, 0, planReasonWords(it)) }
+        // the button's own spinner, a payment's words, and a request's
+        for (reason in listOf(
+            Sdk.SidecarComputeReasonLoading, Sdk.SidecarComputeReasonCrediting, Sdk.SidecarComputeReasonStorePending,
+            Sdk.SidecarComputeReasonSent,
+        )) assertEquals(reason, 0, planReasonWords(reason))
+    }
+}
