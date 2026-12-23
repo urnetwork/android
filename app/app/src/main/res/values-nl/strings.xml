@@ -930,6 +930,7 @@
     <string name="burner_group_partial">Sommige personen konden niet worden toegevoegd.</string>
     <string name="burner_group_people_heading">Personen</string>
     <string name="burner_group_private">Privégroep</string>
+    <string name="burner_group_remove_line">Wie wordt verwijderd, heeft ook geen toegang meer tot de mail van de groep.</string>
     <string name="burner_group_remove_person_accessibility">%1$s uit de groep verwijderen</string>
     <string name="burner_group_team_status_unavailable">Teamstatus niet beschikbaar</string>
     <string name="burner_group_unavailable">De groep is niet beschikbaar.</string>
@@ -1171,6 +1172,7 @@
     <string name="burner_unread_mark">Ongelezen</string>
     <string name="burner_unreadable">Sommige mail is op dit apparaat niet te lezen.</string>
     <string name="burner_waiting">Wacht op goedkeuring op een ander apparaat</string>
+    <string name="burner_waiting_address_line">Het adres is nog niet aangemaakt. Probeer het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_waiting_line">Er is nog niets verzonden. Verzend het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_write">Schrijf je bericht</string>
     <string name="burner_yesterday">Gisteren</string>

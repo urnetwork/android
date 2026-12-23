@@ -73,6 +73,8 @@ internal data class KitAction(
     // it deletes, stops or signs out: drawn in the danger color
     val danger: Boolean = false,
     val enabled: Boolean = true,
+    // null for a plain action. In a menu, and there alone, a setting: on with a check, or off
+    val checked: Boolean? = null,
     val onClick: () -> Unit,
 )
 

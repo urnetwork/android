@@ -45,7 +45,9 @@ internal fun readBurnerIndexerStatus(
     if (!current()) return BurnerIndexerStatus.Unavailable
     val standing = readIndexerValue(readMailStanding)
     if (!current()) return BurnerIndexerStatus.Unavailable
-    if (standing != true) return BurnerIndexerStatus.Setup
+    // An unread status may be of an indexer that stands: setup could buy a second one.
+    if (standing == null) return BurnerIndexerStatus.Unavailable
+    if (!standing) return BurnerIndexerStatus.Setup
     val indexers = readIndexerValue(readSearchIndexers).orEmpty().filter {
         it.id.isNotBlank() && it.name.isNotBlank()
     }

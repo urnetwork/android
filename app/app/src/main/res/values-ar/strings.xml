@@ -930,6 +930,7 @@
     <string name="burner_group_partial">تعذرت إضافة بعض الأشخاص.</string>
     <string name="burner_group_people_heading">الأشخاص</string>
     <string name="burner_group_private">مجموعة خاصة</string>
+    <string name="burner_group_remove_line">إزالة شخص تنهي أيضًا وصوله إلى بريد المجموعة.</string>
     <string name="burner_group_remove_person_accessibility">إزالة %1$s من المجموعة</string>
     <string name="burner_group_team_status_unavailable">حالة الفريق غير متاحة</string>
     <string name="burner_group_unavailable">المجموعة غير متاحة.</string>
@@ -1171,6 +1172,7 @@
     <string name="burner_unread_mark">غير مقروءة</string>
     <string name="burner_unreadable">بعض البريد هنا لا يمكن قراءته على هذا الجهاز.</string>
     <string name="burner_waiting">في انتظار الموافقة على جهاز آخر</string>
+    <string name="burner_waiting_address_line">لم يُنشأ العنوان بعد. بعد الموافقة هناك، أعد المحاولة.</string>
     <string name="burner_waiting_line">لم يُرسل شيء بعد. بعد الموافقة هناك، أعد الإرسال.</string>
     <string name="burner_write">اكتب رسالتك</string>
     <string name="burner_yesterday">أمس</string>

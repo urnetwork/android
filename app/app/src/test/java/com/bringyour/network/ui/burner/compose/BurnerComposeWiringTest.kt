@@ -114,7 +114,11 @@ class BurnerComposeWiringTest {
             assertFalse(file.name, file.readText().contains("ImeAction.Send"))
         }
         val model = source("ui/burner/compose/BurnerSendsModel.kt")
-        assertEquals(1, Regex("""opened\.send\(""").findAll(model).count())
+        // one call or the other: the approval sends it only where the person asked
+        assertEquals(
+            listOf("if (finishOnApproval) opened.send(draft, pending, answer) else opened.send(draft, answer)"),
+            model.lines().filter { it.contains("opened.send(") }.map { it.trim() },
+        )
         assertFalse(model.contains("schedule(settings"))
     }
 

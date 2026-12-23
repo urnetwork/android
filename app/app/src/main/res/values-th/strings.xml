@@ -930,6 +930,7 @@
     <string name="burner_group_partial">เพิ่มบางคนไม่ได้</string>
     <string name="burner_group_people_heading">สมาชิก</string>
     <string name="burner_group_private">กลุ่มส่วนตัว</string>
+    <string name="burner_group_remove_line">ผู้ที่ถูกนำออกจะเข้าถึงเมลของกลุ่มไม่ได้อีกด้วย</string>
     <string name="burner_group_remove_person_accessibility">นำ %1$s ออกจากกลุ่ม</string>
     <string name="burner_group_team_status_unavailable">ไม่สามารถตรวจสอบสถานะทีมได้</string>
     <string name="burner_group_unavailable">ไม่สามารถใช้กลุ่มนี้ได้</string>
@@ -1171,6 +1172,7 @@
     <string name="burner_unread_mark">ยังไม่ได้อ่าน</string>
     <string name="burner_unreadable">อีเมลบางฉบับอ่านบนอุปกรณ์นี้ไม่ได้</string>
     <string name="burner_waiting">กำลังรอการอนุมัติบนอุปกรณ์อื่น</string>
+    <string name="burner_waiting_address_line">ยังไม่ได้สร้างที่อยู่นี้ หลังจากอนุมัติบนอุปกรณ์นั้นแล้ว โปรดลองอีกครั้ง</string>
     <string name="burner_waiting_line">ยังไม่มีอะไรถูกส่ง หลังจากอนุมัติที่นั่นแล้ว ให้ส่งอีกครั้ง</string>
     <string name="burner_write">เขียนข้อความของคุณ</string>
     <string name="burner_yesterday">เมื่อวาน</string>
