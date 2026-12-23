@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.balance
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -594,11 +595,16 @@ private fun ComputeReview(ui: ComputePlanUi, actions: ComputePlanActions) {
     }
 }
 
+/** Compute Mini includes the indexer's enclave: only a network known to be on it is told so. */
+@StringRes
+internal fun computeIndexerOfferId(plans: ComputePlans?): Int =
+    if (plans?.current == "mini") R.string.compute_tier_indexer else R.string.cloud_kind_indexer_enclave
+
 @Composable
 internal fun ComputeEnclaveOffer(indexer: Boolean) {
     val plans = LocalComputePlans.current ?: return
     OutlinedButton(onClick = { plans.open("enclave", if (indexer) "enclave" else "task") }, enabled = !plans.ui.busy) {
-        Text(if (indexer) stringResource(R.string.compute_tier_indexer) else stringResource(R.string.compute_service_enclaves))
+        Text(stringResource(if (indexer) computeIndexerOfferId(plans.ui.catalog) else R.string.compute_service_enclaves))
     }
 }
 

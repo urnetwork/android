@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.balance
 
+import com.bringyour.network.R
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -49,6 +50,23 @@ class ComputePlanTest {
         assertFalse(mini.copy(mayBuy = false).subscribe(direct, "pro"))
         assertFalse(mini.copy(period = active.copy(market = "app_store")).subscribe(direct, "pro"))
         assertTrue(runCatching { ComputePlans.decode(tiers.replace("\"plan\":\"team\"", "\"plan\":\"ultra\"")) }.isFailure)
+    }
+
+    @Test
+    fun theIndexersOfferSaysIncludedInComputeMiniOnlyToANetworkOnIt() {
+        val plans = ComputePlans.decode(tiers)
+        val mini = ComputePaidPeriod("mini", "active", "stripe", 1L)
+        assertEquals(R.string.compute_tier_indexer, computeIndexerOfferId(plans.copy(period = mini)))
+        assertEquals(R.string.compute_tier_indexer, computeIndexerOfferId(plans.copy(networkPlan = "mini")))
+        for (other in listOf(
+            // no plan was read, or it is another
+            null, plans, plans.copy(networkPlan = "community"),
+            plans.copy(period = mini.copy(tier = "pro")), plans.copy(period = mini.copy(tier = "ultra")),
+            // it was on Compute Mini, and that ended
+            plans.copy(period = mini.copy(state = "ended")),
+        )) {
+            assertEquals(R.string.cloud_kind_indexer_enclave, computeIndexerOfferId(other))
+        }
     }
 
     @Test
