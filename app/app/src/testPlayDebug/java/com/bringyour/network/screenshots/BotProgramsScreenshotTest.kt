@@ -85,7 +85,10 @@ import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
 import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
+import java.time.Instant
+import java.util.TimeZone
 import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -134,6 +137,14 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun program() = page("bot-program-compact") { ProgramPage() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun programHowItRuns() = page("bot-program-how-compact") {
+        ProgramFrame(
+            program.copy(runCount = 0, runs = none(), page = program.page?.copy(nodes = emptyList(), hereRunId = "")),
+            SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {}, notificationsOff = true,
+        )
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun plan() = page("bot-plan-compact") { Plan(planned) }
@@ -203,7 +214,23 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
+    // a time of day shows in local time: the samples are drawn in UTC on every machine
+    private var zone: TimeZone? = null
+
+    @Before
+    fun drawInUtc() {
+        zone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+    }
+
+    @After
+    fun restoreZone() {
+        zone?.let(TimeZone::setDefault)
+    }
+
     private val now = System.currentTimeMillis()
+    // a day and a time of day are the same at every run; an age counts back from now by whole days
+    private val later = Instant.parse("2031-01-05T02:00:00Z").toEpochMilli()
     private val hour = 3_600_000L
     private val read = PageRead(KitShown(KitBody.Content), updatedAtMillis = now)
     private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
@@ -218,7 +245,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     private val limiter = ProgramItem(
         key = "limiter", group = Sdk.SidecarProgramSectionRunning, name = "Nightly fixes", kindId = Sdk.SidecarProgramKindPrompt, favorite = true,
-        agentsRunning = 3, agentsTotal = 4, places = listOf(here, laptop), spendTodayNanoUsd = 1_840_000_000, nextRunAtMillis = now + 9 * hour,
+        agentsRunning = 3, agentsTotal = 4, places = listOf(here, laptop), spendTodayNanoUsd = 1_840_000_000, nextRunAtMillis = later,
         status = run(
             "Make every flaky test in the limiter pass 100 times", 5, 9, "",
             KitProgress.Segments(listOf(KitPart(1f, 0f), KitPart(1f, 0f), KitPart(1f, 0f), KitPart(0.4f, 0f), KitPart(0f, 0f))),
@@ -237,7 +264,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
 
     private val idle = ProgramItem(
         key = "notes", group = Sdk.SidecarProgramSectionScheduled, name = "Release notes", kindId = Sdk.SidecarProgramKindImport, agentsTotal = 2,
-        places = listOf(laptop), nextRunAtMillis = now + 63 * hour, schedulePaused = true,
+        places = listOf(laptop), nextRunAtMillis = later, schedulePaused = true,
         status = WorkStatus(Sdk.SidecarWorkNoRuns), canSchedule = true,
     )
 
@@ -267,19 +294,20 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
                 ProgramNode("tester", "Runs each test 100 times", "qwen3.8-27b", running = true, place = laptop),
             ),
             hereRunId = "run-1",
-            times = ProgramTimes("t1", now + 9 * hour, paused = false, monthSavingNanoUsd = 4_200_000_000),
-            links = listOf(ProgramLink("l1", "ur.io", history = false, createdAtMillis = now - 26 * hour)),
+            times = ProgramTimes("t1", later, paused = false, monthSavingNanoUsd = 4_200_000_000),
+            links = listOf(ProgramLink("l1", "ur.io", history = false, createdAtMillis = now - 24 * hour)),
             problems = listOf(ProgramProblemUi("p1", "The limiter's clock is not injected", "Two tests read the wall clock", 3)),
             models = ProgramModels("v1", "coding", "qwen3.8-27b", "qwen3.8-27b", "claude-opus-5", "", parallelAttempts = true),
             reviewer = reviewed, canRun = true, canStop = true, canExport = true, canShare = true, canSchedule = true, canUnschedule = true,
             canRunBy = true,
         ),
+        notifies = true,
         runCount = 14,
         runs = KitWindow(
             listOf(
                 ProgramRun("run-1", "writer", now - hour, running = true, agentCount = 3, status = limiter.status, spendNanoUsd = 1_840_000_000),
                 ProgramRun(
-                    "run-0", "writer", now - 25 * hour, running = false, agentCount = 2, spendNanoUsd = 960_000_000,
+                    "run-0", "writer", now - 24 * hour, running = false, agentCount = 2, spendNanoUsd = 960_000_000,
                     status = limiter.status.copy(finished = 9, outcomeId = Sdk.SidecarWorkOutcomeDone, progress = null),
                 ),
             ),
@@ -411,7 +439,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     )
 
     private fun memory(key: String, kind: String, text: String) = MemoryRow(
-        key = key, version = 1, kindId = kind, text = text, why = "", how = "", passedCheck = "", ambiguous = false, timeMillis = now - 30 * hour,
+        key = key, version = 1, kindId = kind, text = text, why = "", how = "", passedCheck = "", ambiguous = false, timeMillis = now - 48 * hour,
         canChange = kind == Sdk.SidecarMemoryPreference,
     )
 }

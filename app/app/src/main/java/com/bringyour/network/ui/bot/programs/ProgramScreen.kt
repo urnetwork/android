@@ -313,7 +313,7 @@ private fun KitColumnScope.how(
         page.models?.let { ModelRows(it, ui.makingId == Sdk.SidecarProgramActAttempts, links, onAsk) }
         page.reviewer?.let { reviewer ->
             KitRow(
-                title = stringResource(R.string.delivery_review_title),
+                title = stringResource(R.string.programs_reviewer),
                 supporting = reviewerPrice(reviewer, locale),
                 end = KitEnd.Go(reviewerWord(reviewer)),
                 onClick = links::reviewer,

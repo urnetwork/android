@@ -272,7 +272,7 @@ private fun CostRows(plan: TemplatePlan, review: ReviewUi, actions: TemplatesAct
     }
     plan.agents.forEach { agent ->
         KitRow(
-            title = stringResource(R.string.delivery_review_title),
+            title = stringResource(R.string.programs_reviewer),
             supporting = kitFacts(untrusted(agent.name), untrusted(agent.model), agent.label, reviewerPrice(agent, locale)),
             end = KitEnd.Go(reviewerWord(agent)),
             enabled = !review.acting,

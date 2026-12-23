@@ -27,6 +27,9 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
+import java.time.Instant
+import java.util.TimeZone
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -94,7 +97,23 @@ class BotFilesScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
+    // a time of day shows in local time: the samples are drawn in UTC on every machine
+    private var zone: TimeZone? = null
+
+    @Before
+    fun drawInUtc() {
+        zone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+    }
+
+    @After
+    fun restoreZone() {
+        zone?.let(TimeZone::setDefault)
+    }
+
     private val now = System.currentTimeMillis()
+    // a day and a time of day are the same at every run; an age counts back from now by whole days
+    private val later = Instant.parse("2031-01-05T02:00:00Z").toEpochMilli()
 
     private fun card(key: String, location: String, preview: String, readOnly: String = "", drafts: List<String> = emptyList()) = BotFileCard(
         key = key, name = "bucket.go", path = "limiter/bucket.go", location = location, preview = preview, why = "", readOnly = readOnly,
@@ -158,7 +177,7 @@ class BotFilesScreenshotTest : ScreenshotTest() {
                     ),
                     actionText = "", result = emptyList(),
                 ),
-                text = "", expiresAtMillis = now + 50 * MINUTE, canSend = true, canRefuse = true, acting = false, problemId = "",
+                text = "", expiresAtMillis = later, canSend = true, canRefuse = true, acting = false, problemId = "",
             ),
         ),
     )
