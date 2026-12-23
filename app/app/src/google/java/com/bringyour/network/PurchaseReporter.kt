@@ -11,6 +11,7 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.VerifyPlayPurchaseArgs
 import com.bringyour.sdk.VerifyPlayPurchaseCallback
+import com.bringyour.sdk.VerifyStorePurchaseResult
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
@@ -86,6 +87,11 @@ object PurchaseReporter {
         val acknowledged: Boolean,
         /** The purchase carries an obfuscated account id (isLinkedToAccount). */
         val linkedToAccount: Boolean = true,
+        /**
+         * The day a refused restore can succeed (Sdk.purchaseRestoreRetryDayMillis), 0
+         * when the answer names none.
+         */
+        val retryDayMillis: Long = 0L,
     ) {
         /** The server actually credited this network -- the only success signal. */
         val credited: Boolean
@@ -221,7 +227,8 @@ object PurchaseReporter {
      *
      * A null `api` (network space not up, e.g. a worker run before login state
      * loads) counts as a transport failure: not terminal, retry later. A terminal
-     * answer sets the token's reported-terminal flag.
+     * answer sets the token's reported-terminal flag. `onAnswer` gets each answer the
+     * server gives, the terminal one last.
      */
     suspend fun report(
         context: Context,
@@ -229,13 +236,14 @@ object PurchaseReporter {
         productId: String,
         purchaseToken: String,
         maxAttempts: Int = MAX_REPORT_ATTEMPTS_PER_SESSION,
+        onAnswer: (VerifyStorePurchaseResult) -> Unit = {},
     ): String? {
         val status = PurchaseReportPolicy.reportUntilTerminal(
             store(context),
             productId,
             purchaseToken,
             maxAttempts,
-            verifyOnce = { if (api == null) null else verifyOnce(api, productId, purchaseToken) },
+            verifyOnce = { if (api == null) null else verifyOnce(api, productId, purchaseToken)?.also(onAnswer)?.status },
             isTerminal = { Sdk.isPurchaseReportTerminal(it) },
             backoffMillis = { Sdk.purchaseReportBackoffMillis(it) },
         )
@@ -266,12 +274,14 @@ object PurchaseReporter {
         purchase: Purchase,
         maxAttempts: Int = MAX_REPORT_ATTEMPTS_PER_SESSION,
     ): Result {
+        var retryDayMillis = 0L
         val status = report(
             context,
             api,
             productIdOf(purchase),
             purchase.purchaseToken,
-            maxAttempts
+            maxAttempts,
+            onAnswer = { retryDayMillis = Sdk.purchaseRestoreRetryDayMillis(it) },
         ) ?: return Result(
             status = null,
             acknowledged = false,
@@ -282,7 +292,7 @@ object PurchaseReporter {
             // a legacy purchase acknowledged before the report path existed, or a
             // proof whose acknowledge landed but whose clear was lost to process death
             clear(context, purchase.purchaseToken)
-            return Result(status, acknowledged = true, linkedToAccount = isLinkedToAccount(purchase))
+            return Result(status, acknowledged = true, linkedToAccount = isLinkedToAccount(purchase), retryDayMillis = retryDayMillis)
         }
 
         val ackParams = AcknowledgePurchaseParams.newBuilder()
@@ -291,7 +301,7 @@ object PurchaseReporter {
         val ackResult = billingClient.acknowledgePurchase(ackParams)
         return if (ackResult.responseCode == BillingResponseCode.OK) {
             clear(context, purchase.purchaseToken)
-            Result(status, acknowledged = true, linkedToAccount = isLinkedToAccount(purchase))
+            Result(status, acknowledged = true, linkedToAccount = isLinkedToAccount(purchase), retryDayMillis = retryDayMillis)
         } else {
             Log.i(
                 TAG,
@@ -299,7 +309,7 @@ object PurchaseReporter {
                         "${ackResult.responseCode} ${ackResult.debugMessage}"
             )
             PendingPurchaseReconcileWorker.markPendingSeen(context)
-            Result(status, acknowledged = false, linkedToAccount = isLinkedToAccount(purchase))
+            Result(status, acknowledged = false, linkedToAccount = isLinkedToAccount(purchase), retryDayMillis = retryDayMillis)
         }
     }
 
@@ -307,7 +317,7 @@ object PurchaseReporter {
         api: Api,
         productId: String,
         purchaseToken: String,
-    ): String? = suspendCancellableCoroutine { continuation ->
+    ): VerifyStorePurchaseResult? = suspendCancellableCoroutine { continuation ->
         val args = VerifyPlayPurchaseArgs()
         args.productId = productId
         args.purchaseToken = purchaseToken
@@ -317,10 +327,10 @@ object PurchaseReporter {
         api.verifyPlayPurchase(args, VerifyPlayPurchaseCallback { result, err ->
             if (resumed.compareAndSet(false, true)) {
                 if (err != null || result == null) {
-                    // transport failure: no status, never terminal
+                    // transport failure: no answer, never terminal
                     continuation.resume(null)
                 } else {
-                    continuation.resume(result.status)
+                    continuation.resume(result)
                 }
             }
         })

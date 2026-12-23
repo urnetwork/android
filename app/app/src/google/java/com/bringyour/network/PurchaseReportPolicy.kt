@@ -2,6 +2,7 @@ package com.bringyour.network
 
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * The platform-free half of the Play purchase report (UPGRADE.md N1): the
@@ -91,6 +92,13 @@ internal object PurchaseReportPolicy {
         /** The purchase belongs to a different network. */
         WrongNetwork,
 
+        /**
+         * The purchase is on a guest account with no sign-in that was used in the last
+         * 30 days: once nobody uses it any more, a restore from the day the server
+         * named on moves it here.
+         */
+        UsedLately,
+
         /** The server will never credit the purchase. */
         Unverified,
 
@@ -104,12 +112,29 @@ internal object PurchaseReportPolicy {
         NoneFound,
     }
 
+    /** How long a restore waits for one answer of Play's. */
+    const val RESTORE_PLAY_ANSWER_MILLIS = 20_000L
+
+    /**
+     * Play's answer to a restore, or null when it gives none in time. Play can leave a
+     * connection unanswered, and the row takes no tap while a restore runs.
+     */
+    suspend fun <T : Any> restorePlayAnswer(
+        timeoutMillis: Long = RESTORE_PLAY_ANSWER_MILLIS,
+        ask: suspend () -> T,
+    ): T? = withTimeoutOrNull(timeoutMillis) { ask() }
+
+    /** A restore's outcome, with the day to try again when it is UsedLately. */
+    data class Restore(val outcome: RestoreOutcome, val retryDayMillis: Long = 0L)
+
     /**
      * The one line for all the purchases a restore reported: the best news first,
-     * in the order of the apple app's restore.
+     * in the order of the apple app's restore. `retryDayMillis` is the day a refused
+     * restore can succeed (Sdk.purchaseRestoreRetryDayMillis), 0 for none.
      */
-    fun restoreOutcomeOf(outcomes: List<Outcome>, hasPending: Boolean): RestoreOutcome = when {
+    fun restoreOutcomeOf(outcomes: List<Outcome>, hasPending: Boolean, retryDayMillis: Long = 0L): RestoreOutcome = when {
         Outcome.Credited in outcomes -> RestoreOutcome.Restored
+        0L < retryDayMillis -> RestoreOutcome.UsedLately
         Outcome.WrongNetwork in outcomes -> RestoreOutcome.WrongNetwork
         Outcome.Deferred in outcomes -> RestoreOutcome.Failed
         Outcome.Invalid in outcomes -> RestoreOutcome.Unverified

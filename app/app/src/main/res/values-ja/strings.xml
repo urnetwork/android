@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">リセットリンクを次のアドレスに送信しました：</string>
     <string name="reset_password_email_sent">パスワードリセットのメールが %1$s に送信されました</string>
     <string name="resolvers">リゾルバー</string>
+    <string name="restore_account_used_lately">このプランは、過去30日以内に使用されたアカウントにあります。すでに手元にない携帯電話で使用されていた場合は、%1$s以降に「購入を復元」をもう一度タップしてください。</string>
     <string name="restore_default_transports">デフォルトのトランスポートに戻す</string>
     <string name="restore_purchases">購入を復元</string>
     <string name="retry">再試行</string>

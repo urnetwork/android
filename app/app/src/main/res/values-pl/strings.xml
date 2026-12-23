@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Link do resetowania wysłany na adres</string>
     <string name="reset_password_email_sent">E-mail do resetowania hasła wysłano na %1$s</string>
     <string name="resolvers">Resolvery</string>
+    <string name="restore_account_used_lately">Ten plan jest na koncie, którego używano w ciągu ostatnich 30 dni. Jeśli było to na telefonie, którego już nie masz, od %1$s ponownie dotknij „Przywróć zakupy”.</string>
     <string name="restore_default_transports">Przywróć domyślne transporty</string>
     <string name="restore_purchases">Przywróć zakupy</string>
     <string name="retry">Spróbuj ponownie</string>

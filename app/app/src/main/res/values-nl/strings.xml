@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Herstellink verzonden naar</string>
     <string name="reset_password_email_sent">E-mail voor wachtwoordherstel verzonden naar %1$s</string>
     <string name="resolvers">Resolvers</string>
+    <string name="restore_account_used_lately">Dit abonnement staat op een account dat in de afgelopen 30 dagen is gebruikt. Was dat op een telefoon die je niet meer hebt, tik dan vanaf %1$s opnieuw op “Aankopen herstellen”.</string>
     <string name="restore_default_transports">Standaardtransports herstellen</string>
     <string name="restore_purchases">Aankopen herstellen</string>
     <string name="retry">Opnieuw proberen</string>

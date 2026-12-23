@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Kiungo cha kuweka upya kimetumwa kwa</string>
     <string name="reset_password_email_sent">Barua pepe ya kuweka upya nywila imetumwa kwa %1$s</string>
     <string name="resolvers">Visuluhishi</string>
+    <string name="restore_account_used_lately">Mpango huu uko kwenye akaunti iliyotumika katika siku 30 zilizopita. Ikiwa ilitumika kwenye simu ambayo huna tena, gusa “Rejesha ununuzi” tena kuanzia tarehe %1$s.</string>
     <string name="restore_default_transports">Rejesha usafirishaji chaguomsingi</string>
     <string name="restore_purchases">Rejesha ununuzi</string>
     <string name="retry">Jaribu tena</string>

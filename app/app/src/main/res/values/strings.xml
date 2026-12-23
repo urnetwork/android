@@ -1543,6 +1543,7 @@
     <string name="reset_link_sent_to">Reset link sent to</string>
     <string name="reset_password_email_sent">Reset password email sent to %1$s</string>
     <string name="resolvers">Resolvers</string>
+    <string name="restore_account_used_lately">This plan is on an account that was used in the last 30 days. If that was on a phone you no longer have, tap Restore purchases again from %1$s.</string>
     <string name="restore_default_transports">Restore default transports</string>
     <string name="restore_purchases">Restore purchases</string>
     <string name="retry">Retry</string>

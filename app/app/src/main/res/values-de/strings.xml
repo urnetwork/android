@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Link zum Zurücksetzen gesendet an</string>
     <string name="reset_password_email_sent">E-Mail zum Zurücksetzen des Passworts wurde an %1$s gesendet</string>
     <string name="resolvers">Resolver</string>
+    <string name="restore_account_used_lately">Dieser Plan gehört zu einem Konto, das in den letzten 30 Tagen genutzt wurde. Wenn das auf einem Telefon war, das du nicht mehr hast, tippe ab dem %1$s noch einmal auf „Käufe wiederherstellen“.</string>
     <string name="restore_default_transports">Standard-Transporte wiederherstellen</string>
     <string name="restore_purchases">Käufe wiederherstellen</string>
     <string name="retry">Erneut versuchen</string>

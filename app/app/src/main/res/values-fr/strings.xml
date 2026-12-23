@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Lien de réinitialisation envoyé à</string>
     <string name="reset_password_email_sent">E-mail de réinitialisation du mot de passe envoyé à %1$s</string>
     <string name="resolvers">Résolveurs</string>
+    <string name="restore_account_used_lately">Ce forfait se trouve sur un compte utilisé au cours des 30 derniers jours. Si c’était sur un téléphone que vous n’avez plus, touchez à nouveau « Restaurer les achats » à partir du %1$s.</string>
     <string name="restore_default_transports">Rétablir les transports par défaut</string>
     <string name="restore_purchases">Restaurer les achats</string>
     <string name="retry">Réessayer</string>

@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Đã gửi liên kết đặt lại đến</string>
     <string name="reset_password_email_sent">Đã gửi email đặt lại mật khẩu đến %1$s</string>
     <string name="resolvers">Bộ phân giải</string>
+    <string name="restore_account_used_lately">Gói này nằm trên một tài khoản đã được sử dụng trong 30 ngày qua. Nếu đó là trên một chiếc điện thoại bạn không còn nữa, hãy nhấn lại vào “Khôi phục giao dịch mua” từ ngày %1$s.</string>
     <string name="restore_default_transports">Khôi phục phương thức truyền tải mặc định</string>
     <string name="restore_purchases">Khôi phục giao dịch mua</string>
     <string name="retry">Thử lại</string>

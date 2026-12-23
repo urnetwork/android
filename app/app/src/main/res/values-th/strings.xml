@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">ลิงก์ตั้งรหัสส่งไปที่</string>
     <string name="reset_password_email_sent">อีเมลรีเซ็ตรหัสผ่านถูกส่งไปที่ %1$s</string>
     <string name="resolvers">รีโซลเวอร์</string>
+    <string name="restore_account_used_lately">แพ็กเกจนี้อยู่ในบัญชีที่มีการใช้งานในช่วง 30 วันที่ผ่านมา หากเป็นการใช้งานบนโทรศัพท์ที่คุณไม่มีแล้ว ให้แตะ “กู้คืนการซื้อ” อีกครั้งตั้งแต่วันที่ %1$s</string>
     <string name="restore_default_transports">คืนค่าทรานสปอร์ตเริ่มต้น</string>
     <string name="restore_purchases">กู้คืนการซื้อ</string>
     <string name="retry">ลองอีกครั้ง</string>

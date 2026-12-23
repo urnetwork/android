@@ -780,18 +780,18 @@ class PlanViewModel @Inject constructor(
      * Restores the purchases (PurchaseRestorer) on a billing client of its own, so
      * a purchase in progress keeps its. It goes on when the user leaves Settings.
      */
-    internal fun restorePurchases(onOutcome: (PurchaseReportPolicy.RestoreOutcome) -> Unit) {
+    internal fun restorePurchases(onRestored: (PurchaseReportPolicy.Restore) -> Unit) {
         if (isRestoringPurchases) {
             return
         }
         isRestoringPurchases = true
         viewModelScope.launch {
-            val outcome = try {
+            val restore = try {
                 PurchaseRestorer.restore(context)
             } finally {
                 isRestoringPurchases = false
             }
-            onOutcome(outcome)
+            onRestored(restore)
         }
     }
 

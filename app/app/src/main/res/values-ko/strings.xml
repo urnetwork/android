@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">재설정 링크가 다음 주소로 전송되었습니다:</string>
     <string name="reset_password_email_sent">비밀번호 재설정 이메일이 %1$s로 전송되었습니다</string>
     <string name="resolvers">리졸버</string>
+    <string name="restore_account_used_lately">이 요금제는 최근 30일 이내에 사용된 계정에 있습니다. 더 이상 가지고 있지 않은 휴대폰에서 사용된 경우 %1$s부터 “구매 복원”을 다시 탭하세요.</string>
     <string name="restore_default_transports">기본 전송 방식 복원</string>
     <string name="restore_purchases">구매 복원</string>
     <string name="retry">다시 시도</string>

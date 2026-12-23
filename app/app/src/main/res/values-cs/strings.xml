@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Odkaz pro obnovení zaslán na</string>
     <string name="reset_password_email_sent">E-mail pro reset hesla byl odeslán na %1$s</string>
     <string name="resolvers">Resolvery</string>
+    <string name="restore_account_used_lately">Tento tarif je na účtu, který byl za posledních 30 dní použit. Pokud to bylo na telefonu, který už nemáte, klepněte od %1$s znovu na „Obnovit nákupy“.</string>
     <string name="restore_default_transports">Obnovit výchozí transporty</string>
     <string name="restore_purchases">Obnovit nákupy</string>
     <string name="retry">Zkusit znovu</string>

@@ -1528,6 +1528,7 @@
     <string name="reset_link_sent_to">Sıfırlama bağlantısı şu adrese gönderildi:</string>
     <string name="reset_password_email_sent">Şifre sıfırlama e-postası %1$s adresine gönderildi</string>
     <string name="resolvers">Çözümleyiciler</string>
+    <string name="restore_account_used_lately">Bu plan, son 30 gün içinde kullanılan bir hesapta. Hesap artık sizde olmayan bir telefonda kullanıldıysa %1$s tarihinden itibaren “Satın alımları geri yükle” seçeneğine yeniden dokunun.</string>
     <string name="restore_default_transports">Varsayılan aktarımları geri yükle</string>
     <string name="restore_purchases">Satın alımları geri yükle</string>
     <string name="retry">Tekrar dene</string>
