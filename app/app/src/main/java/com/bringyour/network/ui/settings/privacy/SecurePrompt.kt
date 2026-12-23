@@ -9,17 +9,14 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -29,7 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -38,6 +37,24 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitCode
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarPrivateInputs
 import java.nio.CharBuffer
@@ -97,37 +114,42 @@ internal enum class PrivateUse { Once, Run, Save }
 /** Only the SDK can offer either kind of reuse. */
 @Composable
 internal fun PrivateUseChoices(canUseForRun: Boolean, canSave: Boolean, use: PrivateUse, choose: (PrivateUse) -> Unit) {
-    if (canUseForRun) Row {
-        Checkbox(use == PrivateUse.Run, onCheckedChange = { choose(if (it) PrivateUse.Run else PrivateUse.Once) })
-        Text(stringResource(R.string.private_use_run))
-    }
-    if (canSave) Row {
-        Checkbox(use == PrivateUse.Save, onCheckedChange = { choose(if (it) PrivateUse.Save else PrivateUse.Once) })
-        Text(stringResource(R.string.private_save))
+    if (!canUseForRun && !canSave) return
+    KitGroup {
+        if (canUseForRun) {
+            KitRow(
+                title = stringResource(R.string.private_use_run),
+                end = KitEnd.Switch(use == PrivateUse.Run) { choose(if (it) PrivateUse.Run else PrivateUse.Once) },
+            )
+        }
+        if (canSave) {
+            KitRow(
+                title = stringResource(R.string.private_save),
+                end = KitEnd.Switch(use == PrivateUse.Save) { choose(if (it) PrivateUse.Save else PrivateUse.Once) },
+            )
+        }
     }
 }
 
-/** Only public request metadata can appear above the secure fields. */
+/**
+ * Who asks, for what, and where it goes: what the person checks before they
+ * type. What a run read from outside comes first, and the call and the
+ * address are whole.
+ */
 @Composable
-internal fun PrivateInputHeader(
-    tainted: Boolean,
-    agent: String,
-    task: String,
-    call: String,
-    destination: String,
-    warning: String,
-    provider: String,
-    label: String,
-    egress: String,
-) {
-    if (tainted) Text(stringResource(R.string.private_outside), color = MaterialTheme.colorScheme.error)
-    Text(stringResource(R.string.private_prompt), style = MaterialTheme.typography.titleLarge)
-    Text(agent)
-    if (task.isNotBlank()) Text(task)
-    Text(call)
-    Text(destination, style = MaterialTheme.typography.titleMedium)
-    if (warning.isNotBlank()) Text(warning, color = MaterialTheme.colorScheme.error)
-    listOf(provider, label, egress).filter(String::isNotBlank).forEach { Text(it) }
+internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
+    if (prompt.tainted) Text(stringResource(R.string.private_outside), style = KitType.body, color = Amber)
+    val asked = prompt.fields.joinToString(", ") { it.label }
+    Text(
+        if (prompt.agent.isEmpty() || asked.isEmpty()) stringResource(R.string.private_prompt) else stringResource(R.string.private_prompt_agent, prompt.agent, asked),
+        Modifier.semantics { heading() },
+        style = KitType.heading, color = TextPrimary,
+    )
+    if (prompt.task.isNotBlank()) KitNote(prompt.task)
+    KitCode(prompt.call)
+    Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
+    if (prompt.warning.isNotBlank()) Text(prompt.warning, style = KitType.body, color = Amber)
+    kitFacts(prompt.provider, prompt.label, prompt.egress)?.let { KitNote(it) }
 }
 
 /** T42. Closing the app leaves unanswered requests parked. */
@@ -140,71 +162,98 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
     val reading by model.reading.collectAsStateWithLifecycle()
     val displayed = reading ?: return
     val prompt = displayed.prompt ?: return
-    if (!prompt.canSubmit) return
-    key(displayed) {
-        val fields = prompt.fields
-        val slots = remember { List(fields.len().toInt()) { PrivateSlot() } }
-        DisposableEffect(slots) {
-            onDispose {
-                slots.forEach { slot ->
-                    slot.field?.text?.clear()
-                    slot.field = null
-                }
-            }
+    if (!prompt.canSubmit) {
+        if (prompt.ended.isNotEmpty()) PrivateEnded(prompt.ended) { model.dismissEnded(displayed) }
+        return
+    }
+    // a request that changed, or another one, has fields of its own: what was typed is never sent with it
+    key(prompt.version) {
+        PrivateDialog {
+            PrivateInputForm(prompt, onSubmit = { model.submit(displayed, it) }, onCancel = { model.decline(displayed) })
         }
-        Dialog(
-            onDismissRequest = {},
-            properties = DialogProperties(
-                dismissOnBackPress = false,
-                dismissOnClickOutside = false,
-                securePolicy = SecureFlagPolicy.SecureOn,
-            ),
-        ) {
-            Surface(shape = MaterialTheme.shapes.large) {
-                Column(
-                    Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    PrivateInputHeader(
-                        prompt.tainted, prompt.agent, prompt.task, prompt.call, prompt.destination,
-                        prompt.warning, prompt.provider, prompt.label, prompt.egress,
-                    )
-                    slots.forEachIndexed { i, slot ->
-                        val field = fields.get(i.toLong())
-                        Text(field.label, style = MaterialTheme.typography.titleMedium)
-                        if (field.saved) {
-                            Text(stringResource(R.string.private_saved_check))
-                        } else {
-                            AndroidView(
-                                factory = { PrivateEditText(it).also { editor -> slot.field = editor } },
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                        PrivateUseChoices(field.canUseForRun, field.canSave, slot.use) { slot.use = it }
-                    }
-                    Button(onClick = {
-                        val values = Sdk.newSidecarPrivateInputs()
-                        try {
-                            slots.forEachIndexed { i, slot ->
-                                if (fields.get(i.toLong()).saved) {
-                                    values.add(byteArrayOf(), false, false)
-                                } else {
-                                    checkNotNull(slot.field).transfer(
-                                        values, slot.use == PrivateUse.Run, slot.use == PrivateUse.Save,
-                                    )
-                                }
-                            }
-                            model.submit(displayed, values)
-                        } catch (_: Exception) {
-                            values.close()
-                            slots.forEach { it.field?.text?.clear() }
-                        }
-                    }) {
-                        Text(stringResource(R.string.private_submit))
-                    }
-                    TextButton(onClick = { model.decline(displayed) }) { Text(stringResource(R.string.cancel)) }
-                }
+    }
+}
+
+/** Neither a tap beside it nor Back answers for the person, and no screenshot shows it. */
+@Composable
+private fun PrivateDialog(content: @Composable ColumnScope.() -> Unit) = Dialog(
+    onDismissRequest = {},
+    properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false, securePolicy = SecureFlagPolicy.SecureOn),
+) {
+    Surface(shape = KitShape.group, color = SheetBackground) {
+        Column(
+            Modifier.padding(KitSpace.l).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.m), content = content,
+        )
+    }
+}
+
+/** The dialog's inside: the request, a field for each value it asks for, and Submit, after which the device checks the person. */
+@Composable
+internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (SidecarPrivateInputs) -> Unit, onCancel: () -> Unit) {
+    val slots = remember { List(prompt.fields.size) { PrivateSlot() } }
+    DisposableEffect(slots) {
+        onDispose {
+            slots.forEach { slot ->
+                slot.field?.text?.clear()
+                slot.field = null
             }
         }
     }
+    PrivateInputHeader(prompt)
+    prompt.fields.forEachIndexed { index, field ->
+        val slot = slots[index]
+        Column {
+            Text(field.label, style = KitType.detail, color = TextMuted)
+            if (field.saved) {
+                KitNote(stringResource(R.string.private_saved_check))
+            } else {
+                AndroidView(
+                    factory = { PrivateEditText(it).also { editor -> slot.field = editor } },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = KitSpace.target).semantics { contentDescription = field.label },
+                )
+            }
+        }
+        PrivateUseChoices(field.canUseForRun, field.canSave, slot.use) { slot.use = it }
+    }
+    KitButtonPair(
+        secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Secondary, fill = true) },
+        primary = {
+            KitButton(KitAction(stringResource(R.string.private_submit)) { privateInputs(prompt, slots)?.let(onSubmit) }, KitWeight.Primary, fill = true)
+        },
+    )
+}
+
+/** The fields' bytes, which leave the fields empty; null where one couldn't be taken, and then nothing is kept. */
+private fun privateInputs(prompt: PrivatePrompt, slots: List<PrivateSlot>): SidecarPrivateInputs? {
+    val values = Sdk.newSidecarPrivateInputs()
+    return try {
+        slots.forEachIndexed { index, slot ->
+            if (prompt.fields[index].saved) {
+                values.add(byteArrayOf(), false, false)
+            } else {
+                checkNotNull(slot.field).transfer(values, slot.use == PrivateUse.Run, slot.use == PrivateUse.Save)
+            }
+        }
+        values
+    } catch (_: Exception) {
+        values.close()
+        slots.forEach { it.field?.text?.clear() }
+        null
+    }
+}
+
+/** A request that ended without the person's word: nothing was sent, and it says why. */
+@Composable
+internal fun PrivateEnded(reason: String, onDismiss: () -> Unit) = PrivateDialog {
+    Text(stringResource(R.string.private_ended), Modifier.semantics { heading() }, style = KitType.heading, color = TextPrimary)
+    KitNote(
+        stringResource(
+            when (reason) {
+                Sdk.SidecarHumanInputNotConfirmed -> R.string.private_ended_check
+                Sdk.SidecarHumanInputExpired -> R.string.private_ended_late
+                else -> R.string.private_ended_run
+            },
+        ),
+    )
+    KitButton(KitAction(stringResource(R.string.close), onClick = onDismiss), KitWeight.Primary, fill = true)
 }

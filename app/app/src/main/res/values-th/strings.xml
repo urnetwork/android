@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">กำลังสร้างดัชนีโฟลเดอร์…</string>
     <string name="agent_prefs_instructions">คำสั่ง</string>
     <string name="agent_prefs_merge">รวม</string>
-    <string name="agent_prefs_minutes">นาที</string>
     <string name="agent_prefs_moved">มีการเปลี่ยนบนอุปกรณ์อื่น นี่คือค่าปัจจุบัน</string>
     <string name="agent_prefs_no_folders">ยืนยันโฟลเดอร์อื่นสำหรับบัญชีนี้ไม่ได้</string>
     <string name="agent_prefs_pull">คำขอรวมโค้ด</string>
     <string name="agent_prefs_revoke">เพิกถอน</string>
     <string name="agent_prefs_saved">บันทึกการเปลี่ยนแปลงแล้ว</string>
     <string name="agent_prefs_standing">ทำให้เสร็จโดยไม่ถาม</string>
-    <string name="agent_prefs_time">เวลาท้องถิ่น (HH:mm)</string>
     <string name="agent_prefs_unavailable">ยืนยันการตั้งค่าไม่ได้ โปรดโหลดใหม่ก่อนแก้ไข</string>
     <string name="agent_prefs_update">อัปเดตแอปเพื่อเปลี่ยนการตั้งค่านี้</string>
     <string name="allow_local_connections">เปิดให้เชื่อมต่อจากอุปกรณ์ในเครือข่ายเดียวกัน</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s ไม่อยู่</string>
     <string name="attached_busy">ไม่ว่าง</string>
     <string name="attached_failed">ยืนยันคำขอไม่ได้ ตรวจสอบเซสชันก่อนลองอีกครั้ง</string>
-    <string name="attached_left_open">ยังเปิดอยู่</string>
     <string name="attached_no_session">ไม่มีเซสชันเปิดสำหรับโมเดลนี้</string>
     <string name="attached_no_stop">หยุดจากที่นี่ไม่ได้</string>
     <string name="attached_none">ยังไม่มีการส่งงานไปยังเซสชันที่เปิดอยู่</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">ยังไม่มีการรัน</string>
     <string name="bot_agent_no_summaries">ไม่มีสรุปที่พร้อมใช้งาน</string>
     <string name="bot_agent_no_threads">ยังไม่มีบทสนทนา</string>
-    <string name="bot_agent_program">โปรแกรม</string>
     <string name="bot_agent_retired">ปลดระวางแล้ว</string>
     <string name="bot_agent_run_open">กำลังดำเนินการ</string>
     <string name="bot_agent_runs_on">ทำงานบน</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">ไฟล์ที่ส่งออกจะไม่ได้รับการปกป้องจาก sidecar อีกต่อไป</string>
     <string name="bot_file_which">ไฟล์ไหน</string>
     <string name="bot_file_yours">เวอร์ชันของคุณ</string>
-    <string name="bot_harness_measured">วัดแล้ว</string>
     <string name="bot_harness_strength_explanation">เพิ่มโครงสร้างสำหรับโมเดลขนาดเล็ก และลดโครงสร้างสำหรับโมเดลที่มีประสิทธิภาพสูง</string>
     <string name="bot_harness_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
-    <string name="bot_harness_unmeasured">ยังไม่ได้วัด</string>
     <string name="bot_harness_weak">สภาพแวดล้อมการทำงานแบบอ่อน</string>
     <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
     <string name="bot_harnesses_create_line">harness ใน enclave บนเครื่องและผู้ให้บริการที่คุณเลือก คิดราคาเป็นรายชั่วโมง</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">ใน TEE</string>
     <string name="bot_run_carries_on">ระหว่างนี้เอเจนต์ยังทำงานต่อไป</string>
     <string name="bot_run_compact">ย่อ</string>
-    <string name="bot_run_compact_auto">การย่ออัตโนมัติที่ %1$d%% กำลังจะมา</string>
     <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$d จาก %2$d โทเค็น</string>
     <string name="bot_run_compact_failed">ไม่ได้ย่อบริบท</string>
     <string name="bot_run_compact_focus">สิ่งที่ต้องคงไว้เป็นหลัก (ไม่บังคับ)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">คำตอบนี้ %1$s</string>
     <string name="bot_run_cost_run">การทำงานนี้ %1$s</string>
-    <string name="bot_run_decide_failed">ไม่ได้รับการตัดสินใจของคุณ</string>
     <string name="bot_run_denied">ปฏิเสธแล้ว</string>
     <string name="bot_run_deny">ปฏิเสธ</string>
     <string name="bot_run_duration">%1$s วิ</string>
-    <string name="bot_run_empty">ขอให้ทำบางอย่างบนอุปกรณ์นี้ งานของเอเจนต์จะแสดงที่นี่ระหว่างที่ดำเนินการ</string>
     <string name="bot_run_ended">เซสชันนี้สิ้นสุดลงเมื่อแอปไปทำงานเบื้องหลัง ข้อความใหม่จะเริ่มเซสชันใหม่</string>
     <string name="bot_run_exited">%1$s ทำงานเสร็จแล้ว</string>
     <string name="bot_run_exposed">อาจถูกเปิดเผย</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">การทำงานต้องให้คุณอ่านประกาศก่อนดำเนินการต่อ</string>
     <string name="bot_run_notice_unread">ไม่สามารถอ่านประกาศนี้ได้ที่นี่</string>
     <string name="bot_run_open_failed">ไม่สามารถเตรียมอุปกรณ์นี้ให้พร้อมเรียกใช้เอเจนต์ได้</string>
-    <string name="bot_run_opening">กำลังเตรียมอุปกรณ์นี้…</string>
     <string name="bot_run_output">ผลลัพธ์</string>
     <string name="bot_run_output_start">ตั้งแต่ต้น</string>
     <string name="bot_run_placeholder">ส่งข้อความถึงเอเจนต์</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">ดูข้อความและส่งคำสั่ง หากเอเจนต์กำลังทำงานอยู่ คำสั่งของคุณจะรอในคิว</string>
     <string name="bot_sessions_last_active">ใช้งานล่าสุด: %1$s</string>
     <string name="bot_sessions_list_failed">อ่านเซสชันไม่ได้</string>
-    <string name="bot_sessions_loading">กำลังค้นหาเซสชัน</string>
     <string name="bot_sessions_no_harness">เซสชันจะแสดงที่นี่เมื่ออุปกรณ์นี้พร้อมเรียกใช้เอเจนต์</string>
     <string name="bot_sessions_no_matches">ไม่พบเซสชันที่ตรงกันบนอุปกรณ์นี้</string>
     <string name="bot_sessions_partial">ไม่สามารถค้นหาประวัติเซสชันบางส่วนได้</string>
     <string name="bot_sessions_refused">การเข้าถึงประวัติเซสชันถูกปฏิเสธ</string>
-    <string name="bot_sessions_returned_matches">จำนวนผลลัพธ์ที่พบ: %1$d</string>
     <string name="bot_sessions_run_id">เซสชัน %1$s</string>
     <string name="bot_sessions_search_action">ค้นหา</string>
     <string name="bot_sessions_search_field">ค้นหาเซสชัน</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">รอคุณ</string>
     <string name="bot_thr_why">เหตุที่ยังค้าง</string>
     <string name="bot_thr_zero">ไม่มีรายการค้าง</string>
-    <string name="bot_wait_holds_agent">เอเจนต์</string>
-    <string name="bot_wait_holds_call">การเรียก</string>
     <string name="bot_wait_holds_run">การทำงาน</string>
     <string name="bot_wait_holds_session">เซสชัน</string>
     <string name="bot_wait_job">งาน</string>
     <string name="bot_wait_parked">หยุดชั่วคราว</string>
     <string name="bot_wait_waited">รอ %2$s เป็นเวลา %1$s</string>
-    <string name="bot_wait_waiting_on_you">กำลังรอคุณ (%1$d)</string>
-    <string name="bot_work_active_ago">ใช้งาน %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d จาก %3$d</string>
-    <string name="bot_work_ended_at">จบที่ %1$d จาก %2$d</string>
-    <string name="bot_work_failed_at">ล้มเหลวที่ %1$d จาก %2$d</string>
     <string name="bot_work_final_unknown">ไม่ทราบว่าการทำงานรอบนี้จบลงอย่างไร</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">ว่าง</string>
-    <string name="bot_work_last_observed">เห็นล่าสุด: %1$s</string>
-    <string name="bot_work_loading">กำลังโหลดแผน…</string>
     <string name="bot_work_needs_you">ต้องการคุณ (%1$d)</string>
     <string name="bot_work_new_goal">เป้าหมายใหม่</string>
-    <string name="bot_work_no_goal">ไม่มีเป้าหมาย</string>
     <string name="bot_work_no_goal_reported">ไม่มีการรายงานเป้าหมาย</string>
     <string name="bot_work_of">%1$d จาก %2$d</string>
-    <string name="bot_work_offline">ออฟไลน์</string>
     <string name="bot_work_open_plan">เปิดแผน</string>
     <string name="bot_work_plan_updated">อัปเดตแผนแล้ว</string>
-    <string name="bot_work_progress_unavailable">ไม่มีข้อมูลความคืบหน้า</string>
     <string name="bot_work_reported">รายงานโดยโปรแกรม</string>
     <string name="bot_work_seen_ago">เห็นล่าสุด %1$s</string>
     <string name="bot_work_step_blocked">ติดขัด</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">ล้มเหลว</string>
     <string name="bot_work_step_skipped">ข้ามแล้ว</string>
     <string name="bot_work_step_todo">ต้องทำ</string>
-    <string name="bot_work_stopped_at">หยุดที่ %1$d จาก %2$d</string>
     <string name="bot_work_unavailable">ยังดูแผนไม่ได้ในขณะนี้</string>
     <string name="bot_work_waiting">กำลังรอ</string>
     <string name="bot_work_working">กำลังทำงาน</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">เสร็จเมื่อ</string>
     <string name="plan_earlier_goals">เป้าหมายก่อนหน้า</string>
     <string name="plan_limit_always_wait">รอเสมอ</string>
-    <string name="plan_limit_local">ทำต่อด้วย %1$s บนอุปกรณ์นี้</string>
     <string name="plan_limit_nothing_yet">จะไม่มีการทำงานหรือเรียกเก็บเงินใดๆ จนกว่าคุณจะเลือก</string>
     <string name="plan_limit_paid">ทำต่อด้วย %1$s: ขาเข้า %2$s ขาออก %3$s ต่อล้านโทเค็น</string>
     <string name="plan_limit_resets">รีเซ็ต: %1$s</string>
@@ -4511,29 +4483,11 @@
     <plurals name="bot_work_added">
         <item quantity="other">เพิ่ม %1$d</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="other">เอเจนต์ทำงานอยู่ %1$d ตัว</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="other">ติดขัด %1$d</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="other">เสร็จ %1$d รายการใน 24 ชม.</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="other">เสร็จ %1$d</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">ล้มเหลว %1$d</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">เหลืออีกประมาณ %1$d ชั่วโมง</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">เหลืออีกประมาณ %1$d นาที</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="other">เปิดอยู่ %1$d</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">ข้าม %1$d</item>

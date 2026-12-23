@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Indeksowanie folderu…</string>
     <string name="agent_prefs_instructions">Instrukcje</string>
     <string name="agent_prefs_merge">Scal</string>
-    <string name="agent_prefs_minutes">minuty</string>
     <string name="agent_prefs_moved">Zmieniono to na innym urządzeniu. Oto obecne ustawienie.</string>
     <string name="agent_prefs_no_folders">Nie można zweryfikować innych folderów dla tego konta.</string>
     <string name="agent_prefs_pull">Pull request</string>
     <string name="agent_prefs_revoke">Cofnij zgodę</string>
     <string name="agent_prefs_saved">Zmiana zapisana</string>
     <string name="agent_prefs_standing">Zakończ bez pytania</string>
-    <string name="agent_prefs_time">Czas lokalny (HH:mm)</string>
     <string name="agent_prefs_unavailable">Nie można zweryfikować ustawień. Odśwież je przed zmianą.</string>
     <string name="agent_prefs_update">Zaktualizuj aplikację, aby to zmienić.</string>
     <string name="allow_local_connections">Zezwalaj na lokalne połączenia</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">Urządzenie %1$s jest niedostępne</string>
     <string name="attached_busy">Zajęta</string>
     <string name="attached_failed">Nie potwierdzono żądania. Przed kolejną próbą sprawdź sesję.</string>
-    <string name="attached_left_open">Nadal otwarte</string>
     <string name="attached_no_session">Brak otwartych sesji dla tego modelu.</string>
     <string name="attached_no_stop">Nie można zatrzymać stąd</string>
     <string name="attached_none">Do otwartej sesji nic jeszcze nie wysłano.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Brak uruchomień</string>
     <string name="bot_agent_no_summaries">Brak dostępnych podsumowań</string>
     <string name="bot_agent_no_threads">Brak wątków</string>
-    <string name="bot_agent_program">Program</string>
     <string name="bot_agent_retired">Wycofany</string>
     <string name="bot_agent_run_open">W toku</string>
     <string name="bot_agent_runs_on">Działa na</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Wyeksportowane pliki nie są już chronione przez sidecar.</string>
     <string name="bot_file_which">Który plik?</string>
     <string name="bot_file_yours">Twoja wersja</string>
-    <string name="bot_harness_measured">Zmierzono</string>
     <string name="bot_harness_strength_explanation">Więcej struktury dla mniejszych modeli, mniej dla silnych.</string>
     <string name="bot_harness_strong">Silne środowisko uruchomieniowe</string>
-    <string name="bot_harness_unmeasured">Jeszcze nie zmierzono</string>
     <string name="bot_harness_weak">Słabe środowisko uruchomieniowe</string>
     <string name="bot_harnesses_create">Utwórz zdalny harness</string>
     <string name="bot_harnesses_create_line">Harness w enklawie, na wybranej maszynie i u wybranego dostawcy, z ceną za godzinę.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">w TEE</string>
     <string name="bot_run_carries_on">Agent w tym czasie pracuje dalej.</string>
     <string name="bot_run_compact">Kompaktuj</string>
-    <string name="bot_run_compact_auto">Automatyczne kompaktowanie przy %1$d%% już wkrótce</string>
     <string name="bot_run_compact_context">Używany kontekst: %1$d z %2$d tokenów</string>
     <string name="bot_run_compact_failed">Kontekst nie został skompaktowany</string>
     <string name="bot_run_compact_focus">Na czym się skupić (opcjonalnie)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">ta odpowiedź %1$s</string>
     <string name="bot_run_cost_run">to uruchomienie %1$s</string>
-    <string name="bot_run_decide_failed">Twoja decyzja nie została przyjęta</string>
     <string name="bot_run_denied">Odrzucono</string>
     <string name="bot_run_deny">Odrzuć</string>
     <string name="bot_run_duration">%1$s s</string>
-    <string name="bot_run_empty">Poproś o zrobienie czegoś na tym urządzeniu. Praca agenta pojawia się tutaj na bieżąco.</string>
     <string name="bot_run_ended">Ta sesja zakończyła się, gdy aplikacja przeszła w tło. Nowa wiadomość rozpocznie nową.</string>
     <string name="bot_run_exited">Zakończono: %1$s</string>
     <string name="bot_run_exposed">Może zostać ujawnione</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">Zanim uruchomienie będzie kontynuowane, musisz przeczytać powiadomienie</string>
     <string name="bot_run_notice_unread">Nie udało się tu odczytać tego powiadomienia</string>
     <string name="bot_run_open_failed">Nie udało się przygotować tego urządzenia do uruchamiania agentów</string>
-    <string name="bot_run_opening">Przygotowywanie tego urządzenia…</string>
     <string name="bot_run_output">Wynik</string>
     <string name="bot_run_output_start">Od początku</string>
     <string name="bot_run_placeholder">Napisz do agenta</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Czytaj wiadomości i wysyłaj polecenia. Gdy agent jest zajęty, polecenie poczeka.</string>
     <string name="bot_sessions_last_active">Ostatnia aktywność: %1$s</string>
     <string name="bot_sessions_list_failed">Nie udało się odczytać sesji.</string>
-    <string name="bot_sessions_loading">Trwa wyszukiwanie sesji</string>
     <string name="bot_sessions_no_harness">Sesje pojawią się tutaj, gdy to urządzenie będzie gotowe do uruchamiania agentów.</string>
     <string name="bot_sessions_no_matches">Brak pasujących sesji na tym urządzeniu.</string>
     <string name="bot_sessions_partial">Nie udało się przeszukać części historii sesji.</string>
     <string name="bot_sessions_refused">Odmówiono dostępu do historii sesji.</string>
-    <string name="bot_sessions_returned_matches">Znalezione wyniki: %1$d</string>
     <string name="bot_sessions_run_id">Sesja %1$s</string>
     <string name="bot_sessions_search_action">Szukaj</string>
     <string name="bot_sessions_search_field">Szukaj sesji</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Czeka na ciebie</string>
     <string name="bot_thr_why">Dlaczego jest otwarte</string>
     <string name="bot_thr_zero">Nic nie pozostało</string>
-    <string name="bot_wait_holds_agent">Agent</string>
-    <string name="bot_wait_holds_call">Wywołanie</string>
     <string name="bot_wait_holds_run">Uruchomienie</string>
     <string name="bot_wait_holds_session">Sesja</string>
     <string name="bot_wait_job">Zadanie</string>
     <string name="bot_wait_parked">Wstrzymano</string>
     <string name="bot_wait_waited">Czas oczekiwania na %2$s to %1$s</string>
-    <string name="bot_wait_waiting_on_you">Czeka na Ciebie (%1$d)</string>
-    <string name="bot_work_active_ago">aktywny %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
-    <string name="bot_work_ended_at">Zakończono na %1$d z %2$d</string>
-    <string name="bot_work_failed_at">Niepowodzenie na %1$d z %2$d</string>
     <string name="bot_work_final_unknown">Nie wiadomo, jak zakończyło się to uruchomienie</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Bezczynny</string>
-    <string name="bot_work_last_observed">Ostatnio widziane: %1$s</string>
-    <string name="bot_work_loading">Wczytywanie planu…</string>
     <string name="bot_work_needs_you">Czeka na ciebie (%1$d)</string>
     <string name="bot_work_new_goal">Nowy cel</string>
-    <string name="bot_work_no_goal">Brak celu</string>
     <string name="bot_work_no_goal_reported">Nie zgłoszono celu</string>
     <string name="bot_work_of">%1$d z %2$d</string>
-    <string name="bot_work_offline">Offline</string>
     <string name="bot_work_open_plan">Otwórz plan</string>
     <string name="bot_work_plan_updated">Plan zaktualizowany</string>
-    <string name="bot_work_progress_unavailable">Postęp jest niedostępny</string>
     <string name="bot_work_reported">Zgłoszone przez program</string>
     <string name="bot_work_seen_ago">ostatnio widziany %1$s</string>
     <string name="bot_work_step_blocked">Zablokowane</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Niepowodzenie</string>
     <string name="bot_work_step_skipped">Pominięto</string>
     <string name="bot_work_step_todo">Do zrobienia</string>
-    <string name="bot_work_stopped_at">Zatrzymano na %1$d z %2$d</string>
     <string name="bot_work_unavailable">Plan jest teraz niedostępny</string>
     <string name="bot_work_waiting">Czeka</string>
     <string name="bot_work_working">Pracuje</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Warunek ukończenia</string>
     <string name="plan_earlier_goals">Poprzednie cele</string>
     <string name="plan_limit_always_wait">Zawsze czekaj</string>
-    <string name="plan_limit_local">Kontynuuj z %1$s na tym urządzeniu</string>
     <string name="plan_limit_nothing_yet">Dopóki nie wybierzesz, nic się nie uruchomi i nic nie zostanie naliczone.</string>
     <string name="plan_limit_paid">Kontynuuj z %1$s: %2$s za wejście, %3$s za wyjście na milion tokenów</string>
     <string name="plan_limit_resets">Odnowi się: %1$s</string>
@@ -4550,53 +4522,17 @@
         <item quantity="many">%1$d dodanych</item>
         <item quantity="other">%1$d dodanego</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d agent działa</item>
-        <item quantity="few">%1$d agenty działają</item>
-        <item quantity="many">%1$d agentów działa</item>
-        <item quantity="other">%1$d agenta działa</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d zablokowany</item>
         <item quantity="few">%1$d zablokowane</item>
         <item quantity="many">%1$d zablokowanych</item>
         <item quantity="other">%1$d zablokowanego</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">%1$d gotowy w 24 h</item>
-        <item quantity="few">%1$d gotowe w 24 h</item>
-        <item quantity="many">%1$d gotowych w 24 h</item>
-        <item quantity="other">%1$d gotowego w 24 h</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d gotowy</item>
-        <item quantity="few">%1$d gotowe</item>
-        <item quantity="many">%1$d gotowych</item>
-        <item quantity="other">%1$d gotowego</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d nieudany</item>
         <item quantity="few">%1$d nieudane</item>
         <item quantity="many">%1$d nieudanych</item>
         <item quantity="other">%1$d nieudanego</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">została ok. %1$d godz.</item>
-        <item quantity="few">zostały ok. %1$d godz.</item>
-        <item quantity="many">zostało ok. %1$d godz.</item>
-        <item quantity="other">zostało ok. %1$d godz.</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">zostało ok. %1$d min</item>
-        <item quantity="few">zostały ok. %1$d min</item>
-        <item quantity="many">zostało ok. %1$d min</item>
-        <item quantity="other">zostało ok. %1$d min</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d otwarty</item>
-        <item quantity="few">%1$d otwarte</item>
-        <item quantity="many">%1$d otwartych</item>
-        <item quantity="other">%1$d otwartego</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d pominięty</item>

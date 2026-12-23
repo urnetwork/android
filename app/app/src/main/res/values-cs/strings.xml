@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Probíhá indexování složky…</string>
     <string name="agent_prefs_instructions">Pokyny</string>
     <string name="agent_prefs_merge">Sloučení</string>
-    <string name="agent_prefs_minutes">minuty</string>
     <string name="agent_prefs_moved">Změnilo se to na jiném zařízení. Tady je aktuální nastavení.</string>
     <string name="agent_prefs_no_folders">Pro tento účet nelze ověřit další složky.</string>
     <string name="agent_prefs_pull">Pull request</string>
     <string name="agent_prefs_revoke">Odvolat</string>
     <string name="agent_prefs_saved">Změna uložena</string>
     <string name="agent_prefs_standing">Dokončit bez dotazu</string>
-    <string name="agent_prefs_time">Místní čas (HH:mm)</string>
     <string name="agent_prefs_unavailable">Nastavení se nepodařilo ověřit. Před změnou je znovu načtěte.</string>
     <string name="agent_prefs_update">Chcete-li to změnit, aktualizujte aplikaci.</string>
     <string name="allow_local_connections">Povolit místní připojení</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">Zařízení %1$s je pryč</string>
     <string name="attached_busy">Zaneprázdněno</string>
     <string name="attached_failed">Požadavek nelze potvrdit. Před dalším pokusem zkontrolujte relaci.</string>
-    <string name="attached_left_open">Zůstalo otevřeno</string>
     <string name="attached_no_session">Pro tento model není otevřená relace.</string>
     <string name="attached_no_stop">Odtud nelze zastavit</string>
     <string name="attached_none">Do otevřené relace zatím nic nebylo odesláno.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Zatím žádné běhy</string>
     <string name="bot_agent_no_summaries">Žádné dostupné souhrny</string>
     <string name="bot_agent_no_threads">Zatím žádné konverzace</string>
-    <string name="bot_agent_program">Program</string>
     <string name="bot_agent_retired">Vyřazen</string>
     <string name="bot_agent_run_open">Probíhá</string>
     <string name="bot_agent_runs_on">Běží na</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Exportované soubory již sidecar nechrání.</string>
     <string name="bot_file_which">Který soubor?</string>
     <string name="bot_file_yours">Vaše verze</string>
-    <string name="bot_harness_measured">Změřeno</string>
     <string name="bot_harness_strength_explanation">Více struktury pro menší modely, méně pro ty silné.</string>
     <string name="bot_harness_strong">Silné běhové prostředí</string>
-    <string name="bot_harness_unmeasured">Zatím nezměřeno</string>
     <string name="bot_harness_weak">Slabé běhové prostředí</string>
     <string name="bot_harnesses_create">Vytvořit vzdálený harness</string>
     <string name="bot_harnesses_create_line">Harness v enklávě, na stroji a u poskytovatele podle vašeho výběru, s hodinovou cenou.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">v TEE</string>
     <string name="bot_run_carries_on">Agent mezitím pokračuje.</string>
     <string name="bot_run_compact">Zhustit</string>
-    <string name="bot_run_compact_auto">Automatické zhušťování při %1$d %% připravujeme</string>
     <string name="bot_run_compact_context">Využitý kontext: %1$d z %2$d tokenů</string>
     <string name="bot_run_compact_failed">Kontext nebyl zhuštěn</string>
     <string name="bot_run_compact_focus">Na co se zaměřit (volitelné)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d %%</string>
     <string name="bot_run_cost_answer">tato odpověď %1$s</string>
     <string name="bot_run_cost_run">tento běh %1$s</string>
-    <string name="bot_run_decide_failed">Vaše rozhodnutí nebylo přijato</string>
     <string name="bot_run_denied">Zamítnuto</string>
     <string name="bot_run_deny">Zamítnout</string>
     <string name="bot_run_duration">%1$s s</string>
-    <string name="bot_run_empty">Požádejte o něco, co se má na tomto zařízení udělat. Práce agenta se tu zobrazuje průběžně.</string>
     <string name="bot_run_ended">Tato relace skončila, když aplikace přešla do pozadí. Nová zpráva zahájí novou.</string>
     <string name="bot_run_exited">%1$s skončil</string>
     <string name="bot_run_exposed">Může být odhaleno</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">Než běh bude pokračovat, musíte si přečíst upozornění</string>
     <string name="bot_run_notice_unread">Toto upozornění zde nelze přečíst</string>
     <string name="bot_run_open_failed">Toto zařízení se nepodařilo připravit ke spouštění agentů</string>
-    <string name="bot_run_opening">Připravuje se toto zařízení…</string>
     <string name="bot_run_output">Výstup</string>
     <string name="bot_run_output_start">Od začátku</string>
     <string name="bot_run_placeholder">Napište agentovi</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Sledujte zprávy a posílejte požadavky. Pokud agent pracuje, požadavek počká.</string>
     <string name="bot_sessions_last_active">Poslední aktivita: %1$s</string>
     <string name="bot_sessions_list_failed">Relace se nepodařilo načíst.</string>
-    <string name="bot_sessions_loading">Hledají se relace</string>
     <string name="bot_sessions_no_harness">Relace se tu zobrazí, až bude toto zařízení připravené spouštět agenty.</string>
     <string name="bot_sessions_no_matches">Na tomto zařízení nejsou žádné odpovídající relace.</string>
     <string name="bot_sessions_partial">Část historie relací se nepodařilo prohledat.</string>
     <string name="bot_sessions_refused">Přístup k historii relací byl zamítnut.</string>
-    <string name="bot_sessions_returned_matches">Nalezené shody: %1$d</string>
     <string name="bot_sessions_run_id">Relace %1$s</string>
     <string name="bot_sessions_search_action">Hledat</string>
     <string name="bot_sessions_search_field">Hledat relace</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Čeká na vás</string>
     <string name="bot_thr_why">Proč je to otevřené</string>
     <string name="bot_thr_zero">Nic nezůstalo otevřené</string>
-    <string name="bot_wait_holds_agent">Agent</string>
-    <string name="bot_wait_holds_call">Volání</string>
     <string name="bot_wait_holds_run">Běh</string>
     <string name="bot_wait_holds_session">Relace</string>
     <string name="bot_wait_job">Úloha</string>
     <string name="bot_wait_parked">Pozastaveno</string>
     <string name="bot_wait_waited">Čekání na %2$s trvalo %1$s</string>
-    <string name="bot_wait_waiting_on_you">Čeká na vás (%1$d)</string>
-    <string name="bot_work_active_ago">aktivní %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d z %3$d</string>
-    <string name="bot_work_ended_at">Skončilo na %1$d z %2$d</string>
-    <string name="bot_work_failed_at">Selhalo na %1$d z %2$d</string>
     <string name="bot_work_final_unknown">Není známo, jak tento běh skončil</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Nečinný</string>
-    <string name="bot_work_last_observed">Naposledy: %1$s</string>
-    <string name="bot_work_loading">Načítá se plán…</string>
     <string name="bot_work_needs_you">Potřebuje vás (%1$d)</string>
     <string name="bot_work_new_goal">Nový cíl</string>
-    <string name="bot_work_no_goal">Žádný cíl</string>
     <string name="bot_work_no_goal_reported">Nebyl nahlášen žádný cíl</string>
     <string name="bot_work_of">%1$d z %2$d</string>
-    <string name="bot_work_offline">Offline</string>
     <string name="bot_work_open_plan">Otevřít plán</string>
     <string name="bot_work_plan_updated">Plán aktualizován</string>
-    <string name="bot_work_progress_unavailable">Průběh není k dispozici</string>
     <string name="bot_work_reported">Hlášeno programem</string>
     <string name="bot_work_seen_ago">naposledy viděn %1$s</string>
     <string name="bot_work_step_blocked">Blokováno</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Selhalo</string>
     <string name="bot_work_step_skipped">Přeskočeno</string>
     <string name="bot_work_step_todo">K provedení</string>
-    <string name="bot_work_stopped_at">Zastaveno na %1$d z %2$d</string>
     <string name="bot_work_unavailable">Plán teď není k dispozici</string>
     <string name="bot_work_waiting">Čeká</string>
     <string name="bot_work_working">Pracuje</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Hotovo, když</string>
     <string name="plan_earlier_goals">Dřívější cíle</string>
     <string name="plan_limit_always_wait">Vždy počkat</string>
-    <string name="plan_limit_local">Pokračovat s %1$s na tomto zařízení</string>
     <string name="plan_limit_nothing_yet">Dokud nevyberete, nic se nespustí a nic se neúčtuje.</string>
     <string name="plan_limit_paid">Pokračovat s %1$s: %2$s vstup, %3$s výstup za milion tokenů</string>
     <string name="plan_limit_resets">Obnoví se: %1$s</string>
@@ -4550,53 +4522,17 @@
         <item quantity="many">%1$d přidáno</item>
         <item quantity="other">%1$d přidáno</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d agent běží</item>
-        <item quantity="few">%1$d agenti běží</item>
-        <item quantity="many">%1$d agenta běží</item>
-        <item quantity="other">%1$d agentů běží</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d blokován</item>
         <item quantity="few">%1$d blokovány</item>
         <item quantity="many">%1$d blokováno</item>
         <item quantity="other">%1$d blokováno</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">%1$d hotový za 24 h</item>
-        <item quantity="few">%1$d hotové za 24 h</item>
-        <item quantity="many">%1$d hotových za 24 h</item>
-        <item quantity="other">%1$d hotových za 24 h</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d hotový</item>
-        <item quantity="few">%1$d hotové</item>
-        <item quantity="many">%1$d hotových</item>
-        <item quantity="other">%1$d hotových</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d selhal</item>
         <item quantity="few">%1$d selhaly</item>
         <item quantity="many">%1$d selhalo</item>
         <item quantity="other">%1$d selhalo</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">zbývá asi %1$d h</item>
-        <item quantity="few">zbývají asi %1$d h</item>
-        <item quantity="many">zbývá asi %1$d h</item>
-        <item quantity="other">zbývá asi %1$d h</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">zbývá asi %1$d min</item>
-        <item quantity="few">zbývají asi %1$d min</item>
-        <item quantity="many">zbývá asi %1$d min</item>
-        <item quantity="other">zbývá asi %1$d min</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d otevřený</item>
-        <item quantity="few">%1$d otevřené</item>
-        <item quantity="many">%1$d otevřených</item>
-        <item quantity="other">%1$d otevřených</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d přeskočen</item>

@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -17,7 +18,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.bot.BotModels
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -36,10 +36,10 @@ import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
+import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
 import java.time.Instant
 import java.time.ZoneId
@@ -69,8 +69,10 @@ internal interface BotSessionsRunActions {
 @Composable
 internal fun BotSessionsPage(
     viewModel: BotSessionsViewModel,
+    // what /open looks for, "" for all
+    words: String,
     currentAgent: String?,
-    models: BotModels?,
+    onModel: SwitchModel,
     run: BotSessionsRunActions,
     onBack: () -> Unit,
 ) {
@@ -84,7 +86,7 @@ internal fun BotSessionsPage(
     // a new controller is told again what the page says of itself
     LaunchedEffect(holder, today, zone) { actions.setDay(now, zone) }
     LaunchedEffect(holder, currentAgent) { actions.setCurrentAgent(currentAgent.orEmpty()) }
-    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(words)) }
     LaunchedEffect(holder) { if (query.text.isNotEmpty()) actions.setQuery(query.text) }
 
     fun leaveTo(open: () -> Unit) {
@@ -115,12 +117,23 @@ internal fun BotSessionsPage(
             )
         }
     }
-    BotSessionSheets(ui, models, actions, onOpen = { agentId -> leaveTo { run.select(agentId) } })
+    BotSessionSheets(ui, onModel, actions, onOpen = { agentId -> leaveTo { run.select(agentId) } })
 }
+
+/** The choice of a switch's model, which is made on a page of its own (T4): [chosen] is "" until it is, and [onTaken] says it was heard. */
+internal class SwitchModel(val chosen: State<String>, val onTaken: () -> Unit, val onOpen: () -> Unit)
 
 /** What going on with a session opens over a page: Switch (T10), and at the end the agent T1 takes. */
 @Composable
-internal fun BotSessionSheets(ui: BotSessionsUi?, models: BotModels?, actions: BotSessionsActions, onOpen: (String) -> Unit) {
+internal fun BotSessionSheets(ui: BotSessionsUi?, model: SwitchModel, actions: BotSessionsActions, onOpen: (String) -> Unit) {
+    val chosen = model.chosen.value
+    LaunchedEffect(chosen, ui?.switching != null) {
+        if (chosen.isNotEmpty()) {
+            // where the switch is gone, so is the choice for it
+            if (ui?.switching != null) actions.chooseModel(chosen)
+            model.onTaken()
+        }
+    }
     val openAgent = ui?.openAgentId.orEmpty()
     LaunchedEffect(openAgent) {
         if (openAgent.isNotEmpty()) {
@@ -128,7 +141,7 @@ internal fun BotSessionSheets(ui: BotSessionsUi?, models: BotModels?, actions: B
             onOpen(openAgent)
         }
     }
-    ui?.switching?.let { BotSwitchSheet(it, models, actions) }
+    ui?.switching?.let { BotSwitchSheet(it, model.onOpen, actions) }
 }
 
 /** The clock the rows' times and headings are drawn against, once a minute. */

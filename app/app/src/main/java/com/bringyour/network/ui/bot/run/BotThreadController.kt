@@ -1,0 +1,338 @@
+package com.bringyour.network.ui.bot.run
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitText
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.texts
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.SidecarSessionThreadViewController
+import com.bringyour.sdk.SidecarThreadRow
+import com.bringyour.sdk.SidecarThreadSnapshot
+import com.bringyour.sdk.StringList
+import com.bringyour.sdk.Sub
+
+/** A run's transcript as T1 draws it: the sdk's SidecarThreadSnapshot. */
+@Immutable
+internal data class BotThreadUi(
+    val read: PageRead,
+    // an Sdk.SidecarThread* value: live, reconnecting or recorded
+    val follow: String = "",
+    val window: KitWindow<BotThreadRow> = KitWindow(emptyList(), KitNewest.Last),
+    val texts: Map<String, KitText> = emptyMap(),
+    // approvals and dialogs that wait on the person, whole
+    val waiting: List<BotThreadRow> = emptyList(),
+    val running: Boolean = false,
+    val closed: Boolean = false,
+    val runNanoUsd: Long = 0,
+    // what the person sent that the agent has not taken yet
+    val steering: List<String> = emptyList(),
+    val followUp: List<String> = emptyList(),
+    val waits: List<BotThreadWait> = emptyList(),
+    val olderUnavailable: Boolean = false,
+    val output: BotThreadOutput? = null,
+)
+
+/** One row, whose [part] its [kind] names. Its text is in BotThreadUi.texts. */
+@Immutable
+internal data class BotThreadRow(
+    override val key: String,
+    val version: Long,
+    // an Sdk.SidecarThread* kind
+    val kind: String,
+    val timeMillis: Long = 0,
+    // the text goes on from the row before it
+    val continues: Boolean = false,
+    val writing: Boolean = false,
+    // a person wrote it, not a program, a job or another agent
+    val person: Boolean = false,
+    // text from outside, which the run read
+    val untrusted: Boolean = false,
+    // an Sdk.SidecarThreadGone* reason for a row with no text
+    val gone: String = "",
+    val part: BotThreadPart? = null,
+) : KitRowValue
+
+@Immutable
+internal sealed interface BotThreadPart
+
+@Immutable
+internal data class BotThreadTool(
+    val name: String,
+    val summary: String = "",
+    // an Sdk.SidecarThreadTool* state
+    val state: String,
+    // -1 when it is not known
+    val durationMillis: Long = -1,
+    // of the output's beginning, which the row leaves out; -1 when it is not known
+    val omittedLineCount: Long = 0,
+    val outputByteCount: Long = -1,
+    val canReadOutput: Boolean = false,
+    val diff: BotThreadDiff? = null,
+    val search: BotThreadSearch? = null,
+    val jobReason: String = "",
+    val jobError: String = "",
+    // what it is parked for, and what became of it once that was decided
+    val parkedOn: String = "",
+    val parkedOutcome: String = "",
+) : BotThreadPart
+
+@Immutable
+internal data class BotThreadDiff(val lines: List<BotThreadDiffLine>, val addedCount: Long, val removedCount: Long, val omittedLineCount: Long = 0)
+
+@Immutable
+internal data class BotThreadDiffLine(val text: String, val added: Boolean = false, val removed: Boolean = false)
+
+@Immutable
+internal data class BotThreadSearch(
+    val objective: String,
+    val results: List<BotThreadSearchResult>,
+    val nanoUsd: Long = 0,
+    val disclosureId: String = "",
+    val disclosureVersion: Long = 0,
+)
+
+/** [url] is an https link that opens when the person asks, or "". */
+@Immutable
+internal data class BotThreadSearchResult(val title: String, val url: String, val site: String)
+
+@Immutable
+internal data class BotThreadStatus(
+    val model: String = "",
+    // local, A1, A2, AP or none; "" for not known
+    val label: String = "",
+    val nanoUsd: Long = 0,
+    val runNanoUsd: Long = 0,
+    val mentorCount: Long = 0,
+    val mentorNanoUsd: Long = 0,
+    val attempt: Long = 0,
+) : BotThreadPart
+
+@Immutable
+internal data class BotThreadApproval(
+    val approvalId: String,
+    // the whole of what is approved, unless it is [shortened], which this screen then can't approve
+    val text: String,
+    val shortened: Boolean = false,
+    val tainted: Boolean = false,
+    // "" while it waits, else approved, denied, expired, cancelled or resolved
+    val state: String = "",
+    // this device's own check decided it, not the person
+    val automatic: Boolean = false,
+    val note: String = "",
+    // the agent goes on meanwhile
+    val parked: Boolean = false,
+    // a new request took its place
+    val changed: Boolean = false,
+) : BotThreadPart
+
+/** A dialog that was answered. The one that waits is the requests controller's (BotRunRequest). */
+@Immutable
+internal data class BotThreadRequest(val requestId: String, val title: String, val message: String = "", val closed: Boolean = false) : BotThreadPart
+
+@Immutable
+internal data class BotThreadPlan(
+    val goal: String,
+    val newGoal: Boolean = false,
+    val steps: List<BotThreadPlanStep> = emptyList(),
+    val totalStepCount: Long = 0,
+    val doneCount: Long = 0,
+    val addedCount: Long = 0,
+    val failedCount: Long = 0,
+    val skippedCount: Long = 0,
+    val blockedCount: Long = 0,
+    val removedCount: Long = 0,
+) : BotThreadPart
+
+/** [state] is todo, doing, done, failed, skipped or blocked. */
+@Immutable
+internal data class BotThreadPlanStep(val id: String, val title: String, val note: String, val state: String)
+
+@Immutable
+internal data class BotThreadReview(
+    val model: String,
+    val nanoUsd: Long,
+    val passed: Boolean,
+    // none, minor, major or blocker
+    val severity: String,
+    val reasons: List<BotThreadReviewReason> = emptyList(),
+) : BotThreadPart
+
+@Immutable
+internal data class BotThreadReviewReason(val criterion: String, val finding: String, val evidence: String)
+
+@Immutable
+internal data class BotThreadResult(
+    // passed, failed or none
+    val check: String,
+    val checkDetail: String = "",
+    val attempts: List<BotThreadAttempt> = emptyList(),
+    val leftOpen: List<BotThreadOpen> = emptyList(),
+    val remembered: List<BotThreadMemory> = emptyList(),
+    // three tries failed: offer another with a stronger model
+    val canRetry: Boolean = false,
+) : BotThreadPart
+
+@Immutable
+internal data class BotThreadAttempt(val index: Long, val status: String, val nanoUsd: Long)
+
+/** Something the run left open, which T35 has by [id] where [canPreview]. */
+@Immutable
+internal data class BotThreadOpen(val id: String, val title: String, val why: String, val untrusted: Boolean = false, val canPreview: Boolean = false)
+
+@Immutable
+internal data class BotThreadMemory(val id: String, val text: String)
+
+/** [what] is an Sdk.SidecarThreadLine* value, which says what the others hold. */
+@Immutable
+internal data class BotThreadLine(val what: String, val text: String = "", val detail: String = "", val first: Long = 0, val second: Long = 0) : BotThreadPart
+
+/** What the run waits for now. */
+@Immutable
+internal data class BotThreadWait(val cause: String, val on: String, val holds: String, val startedMillis: Long)
+
+/** A part of a tool's whole output, [offset] bytes in. */
+@Immutable
+internal data class BotThreadOutput(
+    val key: String,
+    val offset: Long,
+    // loading, content, failed or empty
+    val state: String,
+    val text: String = "",
+    val nextOffset: Long = 0,
+    val byteCount: Long = 0,
+    val gone: String = "",
+)
+
+/** The sdk's controller of one run's transcript (SidecarSessionThreadViewController). */
+internal class SdkBotThreadController(
+    override val viewController: SidecarSessionThreadViewController,
+) : KitController<SidecarThreadSnapshot, BotThreadUi> {
+
+    override fun listen(changed: () -> Unit): Sub? = viewController.addListener { changed() }
+
+    override fun snapshotSince(version: Long): SidecarThreadSnapshot? = viewController.getSnapshotSince(version)
+
+    override fun version(snapshot: SidecarThreadSnapshot): Long = snapshot.version
+
+    override fun close() = viewController.close()
+
+    override fun read(snapshot: SidecarThreadSnapshot, previous: BotThreadUi?): BotThreadUi {
+        val list = snapshot.list
+        val rows = snapshot.rows
+        val waiting = snapshot.waiting
+        val waits = snapshot.waits
+        return BotThreadUi(
+            read = snapshot.read.toPage(),
+            follow = snapshot.follow,
+            window = list.toWindow(list.rows(previous?.window?.rows, rows::get, ::botThreadRow), KitNewest.Last, snapshot.version),
+            texts = snapshot.texts.texts(previous?.texts, list.reset),
+            waiting = sdkValues(waiting.len(), waiting::get, ::botThreadRow),
+            running = snapshot.running,
+            closed = snapshot.closed,
+            runNanoUsd = snapshot.runNanoUsd,
+            steering = snapshot.steering.values(),
+            followUp = snapshot.followUp.values(),
+            waits = sdkValues(waits.len(), waits::get) { BotThreadWait(it.cause, it.on, it.holds, it.startedMillis) },
+            olderUnavailable = snapshot.olderUnavailable,
+            output = snapshot.output?.let { BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone) },
+        )
+    }
+}
+
+internal fun StringList.values(): List<String> = List(len().toInt()) { get(it.toLong()) }
+
+private fun botThreadRow(row: SidecarThreadRow) = BotThreadRow(
+    key = row.key,
+    version = row.version,
+    kind = row.kind,
+    timeMillis = row.timeMillis,
+    continues = row.continues,
+    writing = row.writing,
+    person = row.person,
+    untrusted = row.untrusted,
+    gone = row.gone,
+    part = botThreadPart(row),
+)
+
+private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
+    row.tool?.let { tool ->
+        return BotThreadTool(
+            name = tool.name,
+            summary = tool.summary,
+            state = tool.state,
+            durationMillis = tool.durationMillis,
+            omittedLineCount = tool.omittedLineCount,
+            outputByteCount = tool.outputByteCount,
+            canReadOutput = tool.canReadOutput,
+            diff = tool.diff?.let { diff ->
+                val lines = diff.lines
+                BotThreadDiff(
+                    sdkValues(lines.len(), lines::get) { BotThreadDiffLine(it.text, it.added, it.removed) },
+                    diff.addedCount, diff.removedCount, diff.omittedLineCount,
+                )
+            },
+            search = tool.search?.let { search ->
+                val results = search.results
+                BotThreadSearch(
+                    search.objective,
+                    sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site) },
+                    search.nanoUsd, search.disclosureId, search.disclosureVersion,
+                )
+            },
+            jobReason = tool.jobReason,
+            jobError = tool.jobError,
+            parkedOn = tool.parkedOn,
+            parkedOutcome = tool.parkedOutcome,
+        )
+    }
+    row.status?.let {
+        return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt)
+    }
+    row.approval?.let {
+        return BotThreadApproval(it.approvalId, it.text, it.shortened, it.tainted, it.state, it.automatic, it.note, it.parked, it.changed)
+    }
+    row.request?.let { return BotThreadRequest(it.requestId, it.title, it.message, it.closed) }
+    row.plan?.let { plan ->
+        val steps = plan.steps
+        return BotThreadPlan(
+            goal = plan.goal,
+            newGoal = plan.newGoal,
+            steps = sdkValues(steps.len(), steps::get) { BotThreadPlanStep(it.id, it.title, it.note, it.state) },
+            totalStepCount = plan.totalStepCount,
+            doneCount = plan.doneCount,
+            addedCount = plan.addedCount,
+            failedCount = plan.failedCount,
+            skippedCount = plan.skippedCount,
+            blockedCount = plan.blockedCount,
+            removedCount = plan.removedCount,
+        )
+    }
+    row.review?.let { review ->
+        val reasons = review.reasons
+        return BotThreadReview(
+            review.model, review.nanoUsd, review.passed, review.severity,
+            sdkValues(reasons.len(), reasons::get) { BotThreadReviewReason(it.criterion, it.finding, it.evidence) },
+        )
+    }
+    row.result?.let { result ->
+        val attempts = result.attempts
+        val open = result.leftOpen
+        val remembered = result.remembered
+        return BotThreadResult(
+            check = result.check,
+            checkDetail = result.checkDetail,
+            attempts = sdkValues(attempts.len(), attempts::get) { BotThreadAttempt(it.index, it.status, it.nanoUsd) },
+            leftOpen = sdkValues(open.len(), open::get) { BotThreadOpen(it.id, it.title, it.why, it.untrusted, it.canPreview) },
+            remembered = sdkValues(remembered.len(), remembered::get) { BotThreadMemory(it.id, it.text) },
+            canRetry = result.canRetry,
+        )
+    }
+    return row.line?.let { BotThreadLine(it.what, it.text, it.detail, it.first, it.second) }
+}

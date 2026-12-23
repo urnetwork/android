@@ -1,0 +1,307 @@
+package com.bringyour.network.ui.bot.run
+
+import android.text.format.DateFormat
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.bringyour.network.R
+import com.bringyour.network.ui.bot.BotAnswerField
+import com.bringyour.network.ui.bot.BotQuestionParts
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitActions
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.sdk.Sdk
+import java.util.Date
+
+/** What the person can do to a run's deadline. Each names the run and the revision that was drawn. */
+internal interface BotRunDeadlineActions {
+    fun extend(card: BotRunCard, minutes: Long) = Unit
+    // opens the sheet that asks for another time
+    fun change(card: BotRunCard) = Unit
+    fun setDue(card: BotRunCard, dueMillis: Long) = Unit
+    fun removeDue(card: BotRunCard) = Unit
+    fun stop(card: BotRunCard) = Unit
+    fun review(card: BotRunCard) = Unit
+    fun moveStep(card: BotRunCard, stepId: String, beforeStepId: String) = Unit
+    fun moveBack(card: BotRunCard, stepId: String) = Unit
+}
+
+/** The run's deadline (T1): where the first pass stands, when it is due, and Extend and Stop now in view. */
+@Composable
+internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineActions, onOpen: () -> Unit) {
+    val card = ui.card ?: return
+    val ready = 0 < card.readyMillis
+    val title = when {
+        card.phase == Sdk.SidecarRunStopped -> stringResource(R.string.bot_run_stopped)
+        0 < card.overdueMinutes -> stringResource(R.string.bot_deadline_overdue, waitWords(card.overdueMinutes * MINUTE))
+        ready -> stringResource(R.string.bot_deadline_ready)
+        card.skeletonWorking -> stringResource(R.string.bot_deadline_skeleton)
+        0 < card.remainingMinutes -> stringResource(R.string.bot_deadline_estimate, waitWords(card.remainingMinutes * MINUTE))
+        else -> stringResource(R.string.bot_deadline_first)
+    }
+    val due = if (card.dueMillis <= 0) stringResource(R.string.bot_deadline_none) else stringResource(R.string.bot_deadline_due, clockTime(card.dueMillis))
+    val delivered = if (ready) stringResource(R.string.bot_deadline_delivered, clockTime(card.readyMillis)) else null
+    val parts = when {
+        ready && 0 < card.laterCount -> stringResource(R.string.bot_deadline_later) + " " + stringResource(R.string.bot_work_of, card.laterKeptCount, card.laterCount)
+        !ready && 0 < card.firstCount -> stringResource(R.string.bot_work_of, card.firstCheckedCount, card.firstCount)
+        else -> null
+    }
+    val idle = ui.act.isEmpty()
+    Column {
+        KitGroup {
+            KitRow(
+                title = title,
+                supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
+                end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
+                onClick = onOpen,
+            )
+            val buttons = buildList {
+                if (card.canReview) add(KitAction(stringResource(R.string.bot_deadline_reviewed), enabled = idle) { actions.review(card) })
+                if (card.canExtend) add(KitAction("+" + waitWords(SHORT_EXTENSION * MINUTE), enabled = idle) { actions.extend(card, SHORT_EXTENSION) })
+                if (card.canStop) add(KitAction(stringResource(R.string.bot_deadline_stop), danger = true, enabled = idle) { actions.stop(card) })
+                if (card.canExtend) add(KitAction("+" + waitWords(LONG_EXTENSION * MINUTE), enabled = idle) { actions.extend(card, LONG_EXTENSION) })
+                if (card.canChangeDue) add(KitAction(stringResource(R.string.change), enabled = idle) { actions.change(card) })
+                if (card.canChangeDue && 0 < card.dueMillis) add(KitAction(stringResource(R.string.bot_deadline_none), enabled = idle) { actions.removeDue(card) })
+            }
+            if (buttons.isNotEmpty()) KitActions(buttons, stringResource(R.string.bot_deadline_extend), Modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+        }
+        if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
+    }
+}
+
+/** What the run understood (T33), said before it starts and kept in reach while it works. */
+@Composable
+internal fun BotRunIntentParts(intent: BotRunIntent) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (intent.goal.isNotEmpty()) Text(intent.goal, style = KitType.body)
+        IntentPart(R.string.plan_request, intent.asks.ifEmpty { listOf(intent.ask to "") })
+        IntentPart(R.string.plan_done_when, listOf(intent.done to ""))
+        IntentPart(R.string.bot_deadline_first, intent.firstPass.map { it to "" })
+        IntentPart(R.string.bot_deadline_later, intent.later)
+        IntentPart(R.string.plan_offer, intent.offers)
+        IntentPart(R.string.plan_assumption, intent.unclear)
+    }
+}
+
+@Composable
+private fun IntentPart(title: Int, parts: List<Pair<String, String>>) {
+    val shown = parts.filter { it.first.isNotBlank() }
+    if (shown.isEmpty()) return
+    KitSectionTitle(stringResource(title))
+    KitGroup { shown.forEach { (text, detail) -> KitRow(title = text, supporting = detail) } }
+}
+
+/** One question of the run (T32): it waits with its answers, or says what it came to. */
+@Composable
+internal fun BotRunQuestionCard(question: BotRunQuestion, actions: BotRunQuestionActions) {
+    val waits = question.state == Sdk.SidecarRunQuestionWaiting
+    val sending = question.state == Sdk.SidecarRunQuestionSending
+    if (!waits && !sending) {
+        QuestionOutcome(question)
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (question.tainted) KitNote(stringResource(R.string.bot_run_untrusted_text))
+        BotQuestionParts(
+            question.parts,
+            enabled = !sending,
+            onChoose = { part, option, chosen -> actions.choose(question.key, part, option, chosen) },
+            onOther = { part, chosen, text -> actions.setOther(question.key, part, chosen, text) },
+        )
+        val working = if (question.working) stringResource(R.string.plan_work_continues) else null
+        val until = if (0 < question.deadlineMillis) clockTime(question.deadlineMillis) else null
+        kitFacts(working, until)?.let { KitNote(it) }
+        if (question.failedReason.isNotEmpty()) FailedLine(question.failedReason)
+        val buttons = buildList {
+            if (!question.oneTap || question.canSend) {
+                add(KitAction(stringResource(R.string.send), enabled = question.canSend && !sending) { actions.send(question.key) })
+            }
+            if (question.canSendRecommended) add(KitAction(stringResource(R.string.plan_use_recommendation), enabled = !sending) { actions.sendRecommended(question.key) })
+        }
+        KitActions(buttons, stringResource(R.string.send))
+    }
+}
+
+@Composable
+private fun QuestionOutcome(question: BotRunQuestion) {
+    val state = when (question.state) {
+        Sdk.SidecarRunQuestionDecided -> stringResource(R.string.plan_decided)
+        Sdk.SidecarRunQuestionWithdrawn -> stringResource(R.string.plan_withdrawn)
+        Sdk.SidecarRunQuestionAnswered -> stringResource(R.string.bot_run_request_answered)
+        else -> stringResource(R.string.plan_unanswered)
+    }
+    KitGroup {
+        KitRow(
+            title = question.parts.firstOrNull()?.question.orEmpty(),
+            supporting = kitFacts(state, question.why, question.answers.joinToString(" · ") { it.second }.ifEmpty { null }),
+        )
+    }
+}
+
+internal interface BotRunQuestionActions {
+    fun choose(key: String, part: Int, option: Int, chosen: Boolean) = Unit
+    fun setOther(key: String, part: Int, chosen: Boolean, text: String) = Unit
+    fun send(key: String) = Unit
+    fun sendRecommended(key: String) = Unit
+}
+
+/** The answers to what the run waits for. */
+internal interface BotRunRequestActions {
+    fun choose(key: String, option: String) = Unit
+    fun confirm(key: String, confirmed: Boolean) = Unit
+    fun setText(key: String, text: String) = Unit
+    fun sendText(key: String) = Unit
+    fun cancel(key: String) = Unit
+    // opens the whole of what is accepted
+    fun openDisclosure(key: String) = Unit
+    fun acknowledge(key: String, disclosure: BotRunDisclosure) = Unit
+    fun setAlwaysWait(plan: String, wait: Boolean) = Unit
+    fun retry() = Unit
+}
+
+/** What the run waits for the person to say: a choice, a yes or no, a word, or a notice to read (T22). A plan's limit is T23. */
+@Composable
+internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions) {
+    val enabled = request.canAnswer && !request.sending
+    val cancel = KitAction(stringResource(R.string.cancel), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) }
+    val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
+    val title = when {
+        limit -> stringResource(R.string.plan_limit_title, request.plan)
+        request.title.isNotEmpty() -> request.title
+        else -> stringResource(R.string.bot_run_request_title)
+    }
+    val body = listOfNotNull(
+        if (request.untrusted) stringResource(R.string.bot_run_untrusted_text) else null,
+        request.message.ifEmpty { null },
+        if (limit) limitWords(request) else null,
+    ).joinToString("\n\n").ifEmpty { null }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        when (request.kind) {
+            Sdk.SidecarRunRequestSelect -> {
+                KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = body)
+                KitGroup {
+                    request.options.forEach { option ->
+                        KitRow(
+                            title = choiceWords(option),
+                            enabled = enabled,
+                            end = KitEnd.Go(),
+                            onClick = { actions.choose(request.key, option.option) },
+                        )
+                    }
+                    if (request.canAlwaysWait) {
+                        KitRow(
+                            title = stringResource(R.string.plan_limit_always_wait),
+                            end = KitEnd.Switch(request.alwaysWait) { actions.setAlwaysWait(request.plan, it) },
+                        )
+                    }
+                }
+                if (request.alwaysWaitFailed) FailedLine("")
+            }
+            Sdk.SidecarRunRequestConfirm -> KitAttention(
+                title,
+                actions = listOf(
+                    KitAction(stringResource(R.string.yes), enabled = enabled) { actions.confirm(request.key, true) },
+                    KitAction(stringResource(R.string.no), enabled = enabled) { actions.confirm(request.key, false) },
+                ),
+                body = body,
+            )
+            Sdk.SidecarRunRequestInput -> {
+                KitAttention(title, actions = emptyList(), body = body)
+                BotAnswerField(request.text, request.placeholder.ifEmpty { stringResource(R.string.bot_thr_reply) }, enabled = !request.sending) {
+                    actions.setText(request.key, it)
+                }
+                KitActions(listOf(KitAction(stringResource(R.string.send), enabled = enabled) { actions.sendText(request.key) }, cancel), title)
+            }
+            Sdk.SidecarRunRequestDisclosure -> KitAttention(
+                title,
+                actions = listOf(
+                    KitAction(stringResource(R.string.bot_run_read_notice), enabled = !request.sending) { actions.openDisclosure(request.key) },
+                    KitAction(stringResource(R.string.bot_run_not_now), enabled = cancel.enabled, onClick = cancel.onClick),
+                ),
+                body = listOfNotNull(body, stringResource(R.string.bot_run_notice_asks)).joinToString("\n\n"),
+            )
+            // a connection is made on its own page, and one this build does not know is answered elsewhere
+            else -> KitAttention(title, actions = listOf(cancel), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
+        }
+        if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
+    }
+}
+
+@Composable
+private fun limitWords(request: BotRunRequest): String {
+    val reset = if (0 < request.resetMillis) stringResource(R.string.plan_limit_resets, clockTime(request.resetMillis)) else stringResource(R.string.plan_limit_resets_unknown)
+    return reset + "\n" + stringResource(R.string.plan_limit_nothing_yet)
+}
+
+/** An answer the app has words for; else the program's own. */
+@Composable
+private fun choiceWords(option: BotRunRequestOption): String = when (option.choice) {
+    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.option
+    Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
+    Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
+    Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
+    Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
+    else -> option.option
+}
+
+@Composable
+private fun modelPriceWords(cost: BotRunModelPrice): String =
+    stringResource(R.string.plan_limit_paid, cost.model, price(cost.inputNanoUsd), price(cost.outputNanoUsd))
+
+/** An answer or a change that was not taken, and why. */
+@Composable
+internal fun FailedLine(reason: String) {
+    val words = stringResource(
+        when (reason) {
+            "offline" -> R.string.bot_thr_offline
+            "changed" -> R.string.bot_thr_changed
+            else -> R.string.bot_run_answer_failed
+        },
+    )
+    KitNote(words, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+}
+
+/** "3:40 PM", with its day where it is not today. */
+@Composable
+internal fun clockTime(atMillis: Long): String {
+    val context = LocalContext.current
+    val time = DateFormat.getTimeFormat(context).format(Date(atMillis))
+    return if (android.text.format.DateUtils.isToday(atMillis)) time else DateFormat.getMediumDateFormat(context).format(Date(atMillis)) + " " + time
+}
+
+private const val MINUTE = 60_000L
+private const val SHORT_EXTENSION = 15L
+private const val LONG_EXTENSION = 60L
+
+/** An approval that this device may not decide: what is asked, whole, and where to decide. One that is cut says so. */
+@Composable
+internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
+    KitAttention(
+        title = stringResource(R.string.bot_run_approval_title),
+        actions = emptyList(),
+        body = listOfNotNull(
+            if (approval.tainted) stringResource(R.string.private_outside) else null,
+            if (approval.parked) stringResource(R.string.bot_run_carries_on) else null,
+            stringResource(R.string.bot_run_approval_elsewhere),
+            if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
+        ).joinToString("\n\n"),
+        command = approval.text,
+    )
+}

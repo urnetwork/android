@@ -5,11 +5,13 @@ import androidx.lifecycle.ViewModel
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.bot.review.DeliveriesUi
+import com.bringyour.network.ui.bot.review.deliveriesController
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.sidecarPage
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import kotlinx.coroutines.flow.StateFlow
 
 /** What T5 and T6 let the person do. */
 internal interface BotAgentsActions {
@@ -38,6 +40,10 @@ internal interface BotAgentsActions {
     // on the very request that was shown
     fun decide(approval: BotApproval, approve: Boolean) = Unit
     fun retryApprovals() = Unit
+
+    // what a run would send although its review failed (T71), as it was shown
+    fun send(delivery: String, revision: Long) = Unit
+    fun refuse(delivery: String, revision: Long) = Unit
 }
 
 /** The agents' feed (T5, T6) and what the agents ask the person to approve: the sdk's controllers, for the person signed in. */
@@ -61,6 +67,14 @@ class BotAgentsViewModel @Inject constructor(host: SidecarHost, access: SidecarS
         isLoading = { ui: BotApprovalsUi -> ui.shown.body == KitBody.Skeleton },
         adapt = ::SdkBotApprovalsController,
         open = { sidecar, api -> sidecar.openAgentApprovalsViewController(api) },
+    )
+
+    internal val deliveries = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: DeliveriesUi -> ui.read.isLoading },
+        adapt = ::deliveriesController,
+        open = { sidecar, api -> sidecar.openDeliveriesViewController(api) },
     )
 
     internal val actions: BotAgentsActions = object : BotAgentsActions {
@@ -88,6 +102,8 @@ class BotAgentsViewModel @Inject constructor(host: SidecarHost, access: SidecarS
             approvals.controller?.decide(approval.key, approval.version, if (approve) "approve" else "deny") ?: Unit
 
         override fun retryApprovals() = approvals.controller?.retry() ?: Unit
+        override fun send(delivery: String, revision: Long) = deliveries.controller?.send(delivery, revision) ?: Unit
+        override fun refuse(delivery: String, revision: Long) = deliveries.controller?.refuse(delivery, revision) ?: Unit
     }
 }
 

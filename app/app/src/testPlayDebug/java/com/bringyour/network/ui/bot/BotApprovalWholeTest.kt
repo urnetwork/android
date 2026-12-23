@@ -19,7 +19,10 @@ import com.bringyour.network.ui.bot.agents.BotAgentsActions
 import com.bringyour.network.ui.bot.agents.BotAgentsFrame
 import com.bringyour.network.ui.bot.agents.BotAgentsUi
 import com.bringyour.network.ui.bot.agents.BotApproval
+import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.agents.BotApprovalsUi
+import com.bringyour.network.ui.bot.run.BotApprovalElsewhere
+import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
@@ -78,6 +81,7 @@ class BotApprovalWholeTest {
                 BotAgentsFrame(
                     ui = BotAgentsUi(content, KitWindow(emptyList(), KitNewest.First), shown = content, window = KitWindow(emptyList(), KitNewest.First)),
                     approvals = BotApprovalsUi(content, approvals = listOf(approval.value), waitingCount = 1),
+                    deliveries = null,
                     host = null, query = TextFieldValue(), draft = TextFieldValue(), nowMillis = 61_000, actions = actions,
                     onQuery = {}, onDraft = {}, onBack = {}, onAgent = {}, onOpenRun = {},
                 )
@@ -99,45 +103,32 @@ class BotApprovalWholeTest {
 
     @Test
     fun theRunSaysWhenItReadOutsideContent() {
-        val tainted = mutableStateOf(true)
+        val approval = mutableStateOf(BotApproval("p1", version = 1, text = action, tainted = true, canApprove = true, canDeny = true))
         compose.setContent {
             URNetworkTheme {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    BotTerminalEntryRow(
-                        BotTerminalEntry.Approval(1, "p1", "mail_send", action, tainted.value, state = "", automatic = false),
-                        BotRunUi(
-                            decidable = mapOf("p1" to BotPendingApproval("p1", "mail_send", action, setOf("approve", "deny"))),
-                        ),
-                        BotRunSettings.default(), noRunActions, {}, rememberBotWorkLabels(),
-                    )
-                }
+                Column(Modifier.verticalScroll(rememberScrollState())) { BotApprovalCard(approval.value, onDecide = {}) }
             }
         }
         val mark = "This run read outside content. Check the destination."
         compose.onNodeWithText(mark).assertExists()
         assertWhole(action)
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()
-        compose.runOnIdle { tainted.value = false }
+        compose.runOnIdle { approval.value = approval.value.copy(tainted = false) }
         compose.onNodeWithText(mark).assertDoesNotExist()
     }
 
-    private val noRunActions = object : BotRunActions {
-        override fun retry() = Unit
-        override fun editDraft(text: String) = Unit
-        override fun send() = Unit
-        override fun queue() = Unit
-        override fun abort() = Unit
-        override fun command(slash: BotSlash) = Unit
-        override fun dismissNotice() = Unit
-        override fun editCompactFocus(text: String) = Unit
-        override fun compact() = Unit
-        override fun chooseModel(name: String) = Unit
-        override fun dismissSheet() = Unit
-        override fun decide(approvalId: String, approve: Boolean) = Unit
-        override fun answer(requestId: String, answer: BotUiAnswer) = Unit
-        override fun openDisclosure(requestId: String) = Unit
-        override fun acknowledge() = Unit
-        override fun openPlan(target: BotWorkPlanRef?) = Unit
-        override fun closePlan() = Unit
+    // where another device decides, the action is as whole
+    @Test
+    fun anApprovalForAnotherDeviceIsWholeToo() {
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    BotApprovalElsewhere(BotThreadApproval("p1", action, tainted = true, parked = false))
+                }
+            }
+        }
+        compose.onNodeWithText("This run read outside content. Check the destination.").assertExists()
+        assertWhole(action)
+        compose.onNodeWithText("Approve").assertDoesNotExist()
     }
 }

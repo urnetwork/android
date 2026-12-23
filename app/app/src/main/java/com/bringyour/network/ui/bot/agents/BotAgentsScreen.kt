@@ -46,6 +46,9 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.bot.review.DeliveriesActions
+import com.bringyour.network.ui.bot.review.DeliveriesUi
+import com.bringyour.network.ui.bot.review.deliveries
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -73,11 +76,11 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
+import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.theme.TextMuted
@@ -122,6 +125,7 @@ internal fun BotAgentsPage(
     BotAgentsFrame(
         ui = ui,
         approvals = approvals,
+        deliveries = viewModel.deliveries.shown(),
         host = host.takeIf { ui == null },
         query = query,
         draft = draft,
@@ -164,6 +168,7 @@ private const val MINUTE_MILLIS = 60_000L
 internal fun BotAgentsFrame(
     ui: BotAgentsUi?,
     approvals: BotApprovalsUi?,
+    deliveries: DeliveriesUi?,
     host: SidecarHostState?,
     query: TextFieldValue,
     draft: TextFieldValue,
@@ -186,6 +191,13 @@ internal fun BotAgentsFrame(
     val content = ui?.takeIf { host == null }
     val searchLabel = stringResource(R.string.bot_agents_search)
     val noMatch = stringResource(R.string.bot_agents_no_match)
+    val waiting = remember(actions, onOpenRun) {
+        object : DeliveriesActions {
+            override fun send(key: String, revision: Long) = actions.send(key, revision)
+            override fun refuse(key: String, revision: Long) = actions.refuse(key, revision)
+            override fun openRun(runId: String) = onOpenRun(runId)
+        }
+    }
     KitScreen(
         title = stringResource(R.string.bot_agents_title),
         onBack = onBack,
@@ -203,9 +215,10 @@ internal fun BotAgentsFrame(
                 if (content != null) {
                     approvals?.approvals?.forEach { approval ->
                         block("approval:${approval.key}") {
-                            BotApprovalCard(approval, onDecide = { actions.decide(approval, it) }, onOpenRun = onOpenRun)
+                            BotApprovalCard(approval, onDecide = { actions.decide(approval, it) })
                         }
                     }
+                    if (deliveries != null) deliveries(deliveries, waiting)
                     // the requests couldn't be read, which is not that there are none
                     if (approvals?.shown?.body == KitBody.Failed) {
                         block("approvals:failed") { BotApprovalsFailed(actions::retryApprovals) }

@@ -1,10 +1,10 @@
 package com.bringyour.network.ui.bot.agents
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.layout.Box
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavGraphBuilder
@@ -14,6 +14,7 @@ import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
 import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.sessions.BotSessionOpener
 import com.bringyour.network.ui.components.LocalWindowLayout
 import kotlinx.serialization.Serializable
@@ -88,6 +89,8 @@ internal fun NavGraphBuilder.botAgentsScreens(navController: NavHostController) 
                     }
                 },
                 onRun = { run -> open(run, viewModel.name) },
+                onReviewer = { navController.navigate(BotProgramsPage.Reviewer(agent = viewModel.name)) },
+                onAmplifiers = { agentId -> navController.navigate(BotProgramsPage.Amplifiers(agentId)) },
             )
         }
     }

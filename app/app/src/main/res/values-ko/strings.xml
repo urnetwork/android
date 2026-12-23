@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">폴더 색인 생성 중…</string>
     <string name="agent_prefs_instructions">지침</string>
     <string name="agent_prefs_merge">병합</string>
-    <string name="agent_prefs_minutes">분</string>
     <string name="agent_prefs_moved">다른 기기에서 변경되었습니다. 현재 값을 표시합니다.</string>
     <string name="agent_prefs_no_folders">이 계정에서 확인할 수 있는 다른 폴더가 없습니다.</string>
     <string name="agent_prefs_pull">풀 리퀘스트</string>
     <string name="agent_prefs_revoke">권한 취소</string>
     <string name="agent_prefs_saved">변경 사항이 저장됨</string>
     <string name="agent_prefs_standing">묻지 않고 완료</string>
-    <string name="agent_prefs_time">현지 시간 (HH:mm)</string>
     <string name="agent_prefs_unavailable">설정을 확인할 수 없습니다. 변경하기 전에 새로고침하세요.</string>
     <string name="agent_prefs_update">변경하려면 앱을 업데이트하세요.</string>
     <string name="allow_local_connections">로컬 연결 허용</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s 자리 비움</string>
     <string name="attached_busy">사용 중</string>
     <string name="attached_failed">요청을 확인하지 못했습니다. 다시 시도하기 전에 세션을 확인하세요.</string>
-    <string name="attached_left_open">열려 있는 항목</string>
     <string name="attached_no_session">이 모델에 열린 세션이 없습니다.</string>
     <string name="attached_no_stop">여기서 중지할 수 없습니다</string>
     <string name="attached_none">열린 세션으로 보낸 작업이 아직 없습니다.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">아직 실행이 없습니다</string>
     <string name="bot_agent_no_summaries">사용할 수 있는 요약 없음</string>
     <string name="bot_agent_no_threads">아직 대화가 없습니다</string>
-    <string name="bot_agent_program">프로그램</string>
     <string name="bot_agent_retired">은퇴</string>
     <string name="bot_agent_run_open">진행 중</string>
     <string name="bot_agent_runs_on">실행 위치</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">내보낸 파일은 더 이상 sidecar의 보호를 받지 않습니다.</string>
     <string name="bot_file_which">어떤 파일인가요?</string>
     <string name="bot_file_yours">내 버전</string>
-    <string name="bot_harness_measured">측정됨</string>
     <string name="bot_harness_strength_explanation">작은 모델에는 더 많은 구조를, 강력한 모델에는 더 적은 구조를 적용합니다.</string>
     <string name="bot_harness_strong">강한 하네스</string>
-    <string name="bot_harness_unmeasured">아직 측정하지 않음</string>
     <string name="bot_harness_weak">약한 하네스</string>
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
     <string name="bot_harnesses_create_line">선택한 머신과 공급자에서 실행되는 엔클레이브 안의 하네스로, 시간 단위로 요금이 매겨집니다.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">TEE 내부</string>
     <string name="bot_run_carries_on">그동안 에이전트는 계속 작업합니다.</string>
     <string name="bot_run_compact">압축</string>
-    <string name="bot_run_compact_auto">%1$d%%에서 자동 압축 기능이 곧 제공됩니다</string>
     <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$d 토큰 중 %1$d</string>
     <string name="bot_run_compact_failed">컨텍스트를 압축하지 못했습니다</string>
     <string name="bot_run_compact_focus">유지할 핵심 내용(선택 사항)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">이 답변 %1$s</string>
     <string name="bot_run_cost_run">이번 실행 %1$s</string>
-    <string name="bot_run_decide_failed">결정이 반영되지 않았습니다</string>
     <string name="bot_run_denied">거부됨</string>
     <string name="bot_run_deny">거부</string>
     <string name="bot_run_duration">%1$s초</string>
-    <string name="bot_run_empty">이 기기에서 할 일을 요청하세요. 에이전트의 작업이 진행되는 대로 여기에 표시됩니다.</string>
     <string name="bot_run_ended">앱이 백그라운드로 전환되어 이 세션이 종료되었습니다. 새 메시지를 보내면 새 세션이 시작됩니다.</string>
     <string name="bot_run_exited">%1$s 완료됨</string>
     <string name="bot_run_exposed">노출될 수 있음</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">계속하려면 안내문을 읽어야 합니다</string>
     <string name="bot_run_notice_unread">이 안내문을 여기에서 읽을 수 없습니다</string>
     <string name="bot_run_open_failed">이 기기에서 에이전트를 실행할 준비를 하지 못했습니다</string>
-    <string name="bot_run_opening">이 기기를 준비하는 중…</string>
     <string name="bot_run_output">출력</string>
     <string name="bot_run_output_start">처음부터</string>
     <string name="bot_run_placeholder">에이전트에게 메시지 보내기</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">메시지를 보고 지시를 보내세요. 에이전트가 작업 중이면 지시가 대기열에 들어갑니다.</string>
     <string name="bot_sessions_last_active">마지막 활동: %1$s</string>
     <string name="bot_sessions_list_failed">세션을 읽을 수 없습니다.</string>
-    <string name="bot_sessions_loading">세션 검색 중</string>
     <string name="bot_sessions_no_harness">이 기기가 에이전트를 실행할 준비가 되면 여기에 세션이 표시됩니다.</string>
     <string name="bot_sessions_no_matches">이 기기에 일치하는 세션이 없습니다.</string>
     <string name="bot_sessions_partial">일부 세션 기록을 검색하지 못했습니다.</string>
     <string name="bot_sessions_refused">세션 기록에 대한 접근이 거부되었습니다.</string>
-    <string name="bot_sessions_returned_matches">반환된 검색 결과: %1$d</string>
     <string name="bot_sessions_run_id">세션 %1$s</string>
     <string name="bot_sessions_search_action">검색하기</string>
     <string name="bot_sessions_search_field">세션 검색</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">내 응답 대기</string>
     <string name="bot_thr_why">남아 있는 이유</string>
     <string name="bot_thr_zero">남은 항목 없음</string>
-    <string name="bot_wait_holds_agent">에이전트</string>
-    <string name="bot_wait_holds_call">호출</string>
     <string name="bot_wait_holds_run">실행</string>
     <string name="bot_wait_holds_session">세션</string>
     <string name="bot_wait_job">작업</string>
     <string name="bot_wait_parked">보류 중</string>
     <string name="bot_wait_waited">%2$s에 대해 %1$s 동안 대기함</string>
-    <string name="bot_wait_waiting_on_you">응답 대기 중(%1$d)</string>
-    <string name="bot_work_active_ago">%1$s 활동</string>
-    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
-    <string name="bot_work_ended_at">%1$d/%2$d에서 종료됨</string>
-    <string name="bot_work_failed_at">%1$d/%2$d에서 실패함</string>
     <string name="bot_work_final_unknown">이 실행이 어떻게 끝났는지 알 수 없습니다</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">유휴</string>
-    <string name="bot_work_last_observed">마지막 확인: %1$s</string>
-    <string name="bot_work_loading">계획을 불러오는 중…</string>
     <string name="bot_work_needs_you">확인 필요 (%1$d)</string>
     <string name="bot_work_new_goal">새 목표</string>
-    <string name="bot_work_no_goal">목표 없음</string>
     <string name="bot_work_no_goal_reported">보고된 목표 없음</string>
     <string name="bot_work_of">%1$d/%2$d</string>
-    <string name="bot_work_offline">오프라인</string>
     <string name="bot_work_open_plan">계획 열기</string>
     <string name="bot_work_plan_updated">계획 업데이트됨</string>
-    <string name="bot_work_progress_unavailable">진행 상황을 볼 수 없습니다</string>
     <string name="bot_work_reported">프로그램이 보고함</string>
     <string name="bot_work_seen_ago">마지막 확인 %1$s</string>
     <string name="bot_work_step_blocked">막힘</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">실패</string>
     <string name="bot_work_step_skipped">건너뜀</string>
     <string name="bot_work_step_todo">할 일</string>
-    <string name="bot_work_stopped_at">%1$d/%2$d에서 중지됨</string>
     <string name="bot_work_unavailable">지금은 계획을 볼 수 없습니다</string>
     <string name="bot_work_waiting">대기 중</string>
     <string name="bot_work_working">작업 중</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">완료 조건</string>
     <string name="plan_earlier_goals">이전 목표</string>
     <string name="plan_limit_always_wait">항상 기다리기</string>
-    <string name="plan_limit_local">이 기기의 %1$s(으)로 계속하기</string>
     <string name="plan_limit_nothing_yet">선택하기 전에는 아무것도 실행되거나 청구되지 않습니다.</string>
     <string name="plan_limit_paid">%1$s(으)로 계속하기: 100만 토큰당 입력 %2$s, 출력 %3$s</string>
     <string name="plan_limit_resets">초기화: %1$s</string>
@@ -4511,29 +4483,11 @@
     <plurals name="bot_work_added">
         <item quantity="other">%1$d개 추가됨</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="other">실행 중인 에이전트 %1$d개</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="other">%1$d개 막힘</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="other">24시간 동안 %1$d개 완료</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="other">%1$d개 완료</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d개 실패</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">약 %1$d시간 남음</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">약 %1$d분 남음</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="other">열림 %1$d개</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d개 건너뜀</item>

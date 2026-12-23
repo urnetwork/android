@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">フォルダのインデックスを作成中…</string>
     <string name="agent_prefs_instructions">指示</string>
     <string name="agent_prefs_merge">マージ</string>
-    <string name="agent_prefs_minutes">分</string>
     <string name="agent_prefs_moved">別のデバイスで変更されました。現在の設定を表示しています。</string>
     <string name="agent_prefs_no_folders">このアカウントで確認できる他のフォルダはありません。</string>
     <string name="agent_prefs_pull">プルリクエスト</string>
     <string name="agent_prefs_revoke">取り消す</string>
     <string name="agent_prefs_saved">変更を保存しました</string>
     <string name="agent_prefs_standing">確認せずに完了</string>
-    <string name="agent_prefs_time">現地時刻 (HH:mm)</string>
     <string name="agent_prefs_unavailable">設定を確認できません。変更前に再読み込みしてください。</string>
     <string name="agent_prefs_update">変更するにはアプリを更新してください。</string>
     <string name="allow_local_connections">ローカル接続を許可</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s は離席中です</string>
     <string name="attached_busy">使用中</string>
     <string name="attached_failed">リクエストを確認できませんでした。再試行する前にセッションを確認してください。</string>
-    <string name="attached_left_open">未完了の項目</string>
     <string name="attached_no_session">このモデルのセッションは開いていません。</string>
     <string name="attached_no_stop">ここからは停止できません</string>
     <string name="attached_none">開いているセッションにはまだ何も送信していません。</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">実行はまだありません</string>
     <string name="bot_agent_no_summaries">利用できる要約はありません</string>
     <string name="bot_agent_no_threads">スレッドはまだありません</string>
-    <string name="bot_agent_program">プログラム</string>
     <string name="bot_agent_retired">引退済み</string>
     <string name="bot_agent_run_open">実行中</string>
     <string name="bot_agent_runs_on">実行先</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">書き出したファイルは sidecar で保護されなくなります。</string>
     <string name="bot_file_which">どのファイルですか？</string>
     <string name="bot_file_yours">自分の版</string>
-    <string name="bot_harness_measured">測定済み</string>
     <string name="bot_harness_strength_explanation">小さなモデルには多くの枠組みを、強力なモデルには少なめの枠組みを適用します。</string>
     <string name="bot_harness_strong">強いハーネス</string>
-    <string name="bot_harness_unmeasured">未測定</string>
     <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
     <string name="bot_harnesses_create_line">選んだマシンとプロバイダーで動く、エンクレーブ内のハーネス。料金は時間単位です。</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">TEE 内</string>
     <string name="bot_run_carries_on">その間もエージェントは作業を続けています。</string>
     <string name="bot_run_compact">圧縮</string>
-    <string name="bot_run_compact_auto">%1$d%% での自動圧縮は近日対応予定です</string>
     <string name="bot_run_compact_context">使用中のコンテキスト: %2$d トークン中 %1$d</string>
     <string name="bot_run_compact_failed">コンテキストは圧縮されませんでした</string>
     <string name="bot_run_compact_focus">重視する内容（任意）</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">この回答 %1$s</string>
     <string name="bot_run_cost_run">この実行 %1$s</string>
-    <string name="bot_run_decide_failed">決定は反映されませんでした</string>
     <string name="bot_run_denied">拒否済み</string>
     <string name="bot_run_deny">拒否</string>
     <string name="bot_run_duration">%1$s 秒</string>
-    <string name="bot_run_empty">このデバイスでしてほしいことを頼んでください。エージェントの作業はここにリアルタイムで表示されます。</string>
     <string name="bot_run_ended">アプリがバックグラウンドに移ったため、このセッションは終了しました。新しいメッセージで新しいセッションが始まります。</string>
     <string name="bot_run_exited">%1$s が終了しました</string>
     <string name="bot_run_exposed">公開される可能性があるもの</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">続行する前に、お知らせを読む必要があります</string>
     <string name="bot_run_notice_unread">このお知らせをここで読み込めませんでした</string>
     <string name="bot_run_open_failed">このデバイスでエージェントを実行する準備ができませんでした</string>
-    <string name="bot_run_opening">このデバイスを準備しています…</string>
     <string name="bot_run_output">出力</string>
     <string name="bot_run_output_start">最初から</string>
     <string name="bot_run_placeholder">エージェントにメッセージ</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">メッセージを確認して指示を送れます。エージェントが作業中の場合、指示は順番待ちになります。</string>
     <string name="bot_sessions_last_active">最終アクティブ日時: %1$s</string>
     <string name="bot_sessions_list_failed">セッションを読み込めませんでした。</string>
-    <string name="bot_sessions_loading">セッションを検索中</string>
     <string name="bot_sessions_no_harness">このデバイスでエージェントを実行できるようになると、ここにセッションが表示されます。</string>
     <string name="bot_sessions_no_matches">このデバイスに一致するセッションはありません。</string>
     <string name="bot_sessions_partial">セッション履歴の一部を検索できませんでした。</string>
     <string name="bot_sessions_refused">セッション履歴へのアクセスが拒否されました。</string>
-    <string name="bot_sessions_returned_matches">一致した件数: %1$d</string>
     <string name="bot_sessions_run_id">セッション %1$s</string>
     <string name="bot_sessions_search_action">検索する</string>
     <string name="bot_sessions_search_field">セッションを検索</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">あなたの対応待ち</string>
     <string name="bot_thr_why">残っている理由</string>
     <string name="bot_thr_zero">未完了の項目なし</string>
-    <string name="bot_wait_holds_agent">エージェント</string>
-    <string name="bot_wait_holds_call">呼び出し</string>
     <string name="bot_wait_holds_run">実行</string>
     <string name="bot_wait_holds_session">セッション</string>
     <string name="bot_wait_job">ジョブ</string>
     <string name="bot_wait_parked">保留中</string>
     <string name="bot_wait_waited">%2$sを%1$s待機</string>
-    <string name="bot_wait_waiting_on_you">あなたの対応待ち（%1$d）</string>
-    <string name="bot_work_active_ago">%1$sに稼働</string>
-    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
-    <string name="bot_work_ended_at">%1$d/%2$d で終了</string>
-    <string name="bot_work_failed_at">%1$d/%2$d で失敗</string>
     <string name="bot_work_final_unknown">この実行がどう終わったかは不明です</string>
-    <string name="bot_work_group">%1$s（%2$d）</string>
-    <string name="bot_work_idle">アイドル</string>
-    <string name="bot_work_last_observed">最後の確認: %1$s</string>
-    <string name="bot_work_loading">計画を読み込んでいます…</string>
     <string name="bot_work_needs_you">対応が必要 (%1$d)</string>
     <string name="bot_work_new_goal">新しい目標</string>
-    <string name="bot_work_no_goal">目標なし</string>
     <string name="bot_work_no_goal_reported">目標の報告はありません</string>
     <string name="bot_work_of">%1$d/%2$d</string>
-    <string name="bot_work_offline">オフライン</string>
     <string name="bot_work_open_plan">計画を開く</string>
     <string name="bot_work_plan_updated">計画を更新</string>
-    <string name="bot_work_progress_unavailable">進捗は表示できません</string>
     <string name="bot_work_reported">プログラムによる報告</string>
     <string name="bot_work_seen_ago">最終確認 %1$s</string>
     <string name="bot_work_step_blocked">ブロック中</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">失敗</string>
     <string name="bot_work_step_skipped">スキップ</string>
     <string name="bot_work_step_todo">未着手</string>
-    <string name="bot_work_stopped_at">%1$d/%2$d で停止</string>
     <string name="bot_work_unavailable">現在、計画を表示できません</string>
     <string name="bot_work_waiting">待機中</string>
     <string name="bot_work_working">作業中</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">完了条件</string>
     <string name="plan_earlier_goals">以前の目標</string>
     <string name="plan_limit_always_wait">常に待つ</string>
-    <string name="plan_limit_local">このデバイスの %1$s で続ける</string>
     <string name="plan_limit_nothing_yet">選ぶまでは何も実行されず、料金も発生しません。</string>
     <string name="plan_limit_paid">%1$s で続ける：100 万トークンあたり入力 %2$s、出力 %3$s</string>
     <string name="plan_limit_resets">リセット: %1$s</string>
@@ -4511,29 +4483,11 @@
     <plurals name="bot_work_added">
         <item quantity="other">%1$d 件追加</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="other">実行中のエージェント %1$d</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="other">%1$d 件ブロック中</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="other">24 時間で %1$d 件完了</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="other">%1$d 件完了</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 件失敗</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">残り約 %1$d 時間</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">残り約 %1$d 分</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="other">未完了 %1$d</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d 件スキップ</item>

@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">در حال نمایه‌سازی پوشه…</string>
     <string name="agent_prefs_instructions">دستورها</string>
     <string name="agent_prefs_merge">ادغام</string>
-    <string name="agent_prefs_minutes">دقیقه</string>
     <string name="agent_prefs_moved">این مورد در دستگاه دیگری تغییر کرده است. مقدار کنونی را می‌بینید.</string>
     <string name="agent_prefs_no_folders">پوشهٔ دیگری برای این حساب تأیید نمی‌شود.</string>
     <string name="agent_prefs_pull">درخواست ادغام</string>
     <string name="agent_prefs_revoke">لغو مجوز</string>
     <string name="agent_prefs_saved">تغییر ذخیره شد</string>
     <string name="agent_prefs_standing">اتمام بدون پرسش</string>
-    <string name="agent_prefs_time">زمان محلی (HH:mm)</string>
     <string name="agent_prefs_unavailable">تنظیمات تأیید نشد. پیش از تغییر دوباره بارگیری کنید.</string>
     <string name="agent_prefs_update">برای تغییر این مورد، برنامه را به‌روز کنید.</string>
     <string name="allow_local_connections">اجازهٔ اتصال‌های محلی</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s در دسترس نیست</string>
     <string name="attached_busy">مشغول</string>
     <string name="attached_failed">درخواست تأیید نشد. پیش از تلاش دوباره نشست را بررسی کنید.</string>
-    <string name="attached_left_open">باز مانده</string>
     <string name="attached_no_session">نشستی برای این مدل باز نیست.</string>
     <string name="attached_no_stop">از اینجا نمی‌توان متوقف کرد</string>
     <string name="attached_none">هنوز چیزی به یک نشست باز فرستاده نشده است.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">هنوز اجرایی نیست</string>
     <string name="bot_agent_no_summaries">هیچ خلاصه‌ای در دسترس نیست</string>
     <string name="bot_agent_no_threads">هنوز گفتگویی نیست</string>
-    <string name="bot_agent_program">برنامه</string>
     <string name="bot_agent_retired">بازنشسته</string>
     <string name="bot_agent_run_open">در حال اجرا</string>
     <string name="bot_agent_runs_on">اجرا روی</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">فایل‌های صادرشده دیگر تحت محافظت sidecar نیستند.</string>
     <string name="bot_file_which">کدام فایل؟</string>
     <string name="bot_file_yours">نسخهٔ شما</string>
-    <string name="bot_harness_measured">اندازه‌گیری شده</string>
     <string name="bot_harness_strength_explanation">ساختار بیشتر برای مدل‌های کوچک‌تر و کمتر برای مدل‌های قوی.</string>
     <string name="bot_harness_strong">محیط اجرای قوی</string>
-    <string name="bot_harness_unmeasured">هنوز اندازه‌گیری نشده</string>
     <string name="bot_harness_weak">محیط اجرای ضعیف</string>
     <string name="bot_harnesses_create">ساخت هارنس راه‌دور</string>
     <string name="bot_harnesses_create_line">یک هارنس در یک محفظه، روی ماشین و ارائه‌دهنده‌ای که انتخاب می‌کنید، با قیمت ساعتی.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">در TEE</string>
     <string name="bot_run_carries_on">عامل در این میان به کار ادامه می‌دهد.</string>
     <string name="bot_run_compact">فشرده‌سازی</string>
-    <string name="bot_run_compact_auto">فشرده‌سازی خودکار در %1$d٪ به‌زودی می‌آید</string>
     <string name="bot_run_compact_context">زمینه در حال استفاده: %1$d از %2$d توکن</string>
     <string name="bot_run_compact_failed">زمینه فشرده نشد</string>
     <string name="bot_run_compact_focus">چه چیزی در کانون بماند (اختیاری)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d٪</string>
     <string name="bot_run_cost_answer">این پاسخ %1$s</string>
     <string name="bot_run_cost_run">این اجرا %1$s</string>
-    <string name="bot_run_decide_failed">تصمیم شما ثبت نشد</string>
     <string name="bot_run_denied">رد شد</string>
     <string name="bot_run_deny">رد</string>
     <string name="bot_run_duration">%1$s ثانیه</string>
-    <string name="bot_run_empty">بخواهید کاری روی این دستگاه انجام شود. کار عامل همان‌طور که انجام می‌شود اینجا نمایش داده می‌شود.</string>
     <string name="bot_run_ended">این جلسه وقتی برنامه به پس‌زمینه رفت پایان یافت. پیام جدید جلسه جدیدی را شروع می‌کند.</string>
     <string name="bot_run_exited">%1$s تمام شد</string>
     <string name="bot_run_exposed">ممکن است افشا شود</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">اجرا پیش از ادامه نیاز دارد که اطلاعیه‌ای را بخوانید</string>
     <string name="bot_run_notice_unread">این اطلاعیه اینجا خوانده نشد</string>
     <string name="bot_run_open_failed">این دستگاه برای اجرای عامل‌ها آماده نشد</string>
-    <string name="bot_run_opening">در حال آماده‌سازی این دستگاه…</string>
     <string name="bot_run_output">خروجی</string>
     <string name="bot_run_output_start">از ابتدا</string>
     <string name="bot_run_placeholder">به عامل پیام دهید</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">پیام‌ها را ببینید و درخواست بفرستید. اگر عامل مشغول باشد، درخواستتان منتظر می‌ماند.</string>
     <string name="bot_sessions_last_active">آخرین فعالیت: %1$s</string>
     <string name="bot_sessions_list_failed">نشست‌ها خوانده نشدند.</string>
-    <string name="bot_sessions_loading">در حال جستجوی نشست‌ها</string>
     <string name="bot_sessions_no_harness">نشست‌ها وقتی این دستگاه برای اجرای عامل‌ها آماده شود، اینجا نشان داده می‌شوند.</string>
     <string name="bot_sessions_no_matches">هیچ نشست مطابقی در این دستگاه پیدا نشد.</string>
     <string name="bot_sessions_partial">جستجو در بخشی از سابقهٔ نشست‌ها ممکن نبود.</string>
     <string name="bot_sessions_refused">دسترسی به سابقهٔ نشست‌ها رد شد.</string>
-    <string name="bot_sessions_returned_matches">نتایج منطبقِ برگشتی: %1$d</string>
     <string name="bot_sessions_run_id">نشست %1$s</string>
     <string name="bot_sessions_search_action">جستجو کنید</string>
     <string name="bot_sessions_search_field">جستجوی نشست‌ها</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">منتظر شما</string>
     <string name="bot_thr_why">چرا باز است</string>
     <string name="bot_thr_zero">چیزی باقی نمانده</string>
-    <string name="bot_wait_holds_agent">عامل</string>
-    <string name="bot_wait_holds_call">فراخوانی</string>
     <string name="bot_wait_holds_run">اجرا</string>
     <string name="bot_wait_holds_session">نشست</string>
     <string name="bot_wait_job">کار</string>
     <string name="bot_wait_parked">متوقف‌شده</string>
     <string name="bot_wait_waited">%1$s برای %2$s منتظر ماند</string>
-    <string name="bot_wait_waiting_on_you">منتظر شما (%1$d)</string>
-    <string name="bot_work_active_ago">فعال %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d از %3$d</string>
-    <string name="bot_work_ended_at">در %1$d از %2$d پایان یافت</string>
-    <string name="bot_work_failed_at">در %1$d از %2$d ناموفق شد</string>
     <string name="bot_work_final_unknown">معلوم نیست این اجرا چگونه پایان یافت</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">بیکار</string>
-    <string name="bot_work_last_observed">آخرین وضعیت دیده‌شده: %1$s</string>
-    <string name="bot_work_loading">در حال بارگیری طرح…</string>
     <string name="bot_work_needs_you">به شما نیاز دارد (%1$d)</string>
     <string name="bot_work_new_goal">هدف جدید</string>
-    <string name="bot_work_no_goal">بدون هدف</string>
     <string name="bot_work_no_goal_reported">هدفی گزارش نشده است</string>
     <string name="bot_work_of">%1$d از %2$d</string>
-    <string name="bot_work_offline">آفلاین</string>
     <string name="bot_work_open_plan">باز کردن طرح</string>
     <string name="bot_work_plan_updated">طرح به‌روز شد</string>
-    <string name="bot_work_progress_unavailable">پیشرفت در دسترس نیست</string>
     <string name="bot_work_reported">گزارش‌شده توسط برنامه</string>
     <string name="bot_work_seen_ago">آخرین بازدید %1$s</string>
     <string name="bot_work_step_blocked">مسدود</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">ناموفق</string>
     <string name="bot_work_step_skipped">رد شد</string>
     <string name="bot_work_step_todo">انجام‌نشده</string>
-    <string name="bot_work_stopped_at">در %1$d از %2$d متوقف شد</string>
     <string name="bot_work_unavailable">طرح اکنون در دسترس نیست</string>
     <string name="bot_work_waiting">در انتظار</string>
     <string name="bot_work_working">در حال کار</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">شرط تکمیل</string>
     <string name="plan_earlier_goals">هدف‌های قبلی</string>
     <string name="plan_limit_always_wait">همیشه صبر کن</string>
-    <string name="plan_limit_local">ادامه با %1$s روی این دستگاه</string>
     <string name="plan_limit_nothing_yet">تا انتخاب نکنید، چیزی اجرا نمی‌شود و هزینه‌ای گرفته نمی‌شود.</string>
     <string name="plan_limit_paid">ادامه با %1$s: %2$s ورودی، %3$s خروجی برای هر میلیون توکن</string>
     <string name="plan_limit_resets">بازنشانی: %1$s</string>
@@ -4524,37 +4496,13 @@
         <item quantity="one">%1$d اضافه شد</item>
         <item quantity="other">%1$d اضافه شد</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d عامل در حال اجرا</item>
-        <item quantity="other">%1$d عامل در حال اجرا</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d مسدود شد</item>
         <item quantity="other">%1$d مسدود شد</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">%1$d انجام‌شده در 24 ساعت</item>
-        <item quantity="other">%1$d انجام‌شده در 24 ساعت</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d انجام شد</item>
-        <item quantity="other">%1$d انجام شد</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d ناموفق</item>
         <item quantity="other">%1$d ناموفق</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">حدود %1$d ساعت مانده</item>
-        <item quantity="other">حدود %1$d ساعت مانده</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">حدود %1$d دقیقه مانده</item>
-        <item quantity="other">حدود %1$d دقیقه مانده</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d باز</item>
-        <item quantity="other">%1$d باز</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d رد شد</item>

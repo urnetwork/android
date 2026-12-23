@@ -7,17 +7,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
-import com.bringyour.network.ui.bot.amplifiers.AmplifierPanel
-import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
 import com.bringyour.network.ui.bot.providers.ProviderSettingsRow
 import com.bringyour.network.ui.components.HelpButton
 import com.bringyour.network.ui.components.HelpTopic
@@ -41,6 +36,8 @@ enum class SidecarSetting(val id: String, @StringRes val nameId: Int) {
     Calendars("calendars", R.string.calendar_links_title),
     Agents("agents", R.string.bot_agents_title),
     Models("models", R.string.models_title),
+    Memory("memory", R.string.amp_memory),
+    DefaultMentor("default_mentor", R.string.amp_default),
     Widgets("widgets", R.string.widgets),
     Extenders("extenders", R.string.extenders),
 }
@@ -51,18 +48,16 @@ class SidecarSettingsLinks(val rows: List<ShellRow>, val open: (SidecarSetting) 
 /** The sidecar's part of Settings: what asks the person, what is shown to whom, what is theirs, and the agents. */
 @Composable
 internal fun SidecarSettings(links: SidecarSettingsLinks) {
-    var amplifier by remember { mutableStateOf<AmplifierScope?>(null) }
     val groups = remember(links.rows) { links.rows.filter { it.enabled }.groupBy { it.groupId } }
     KitFrame(KitSurface.Page) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
             groups.forEach { (groupId, rows) ->
                 if (groupId !in groupTitles) return@forEach
                 groupTitles[groupId]?.let { KitSectionTitle(stringResource(it)) }
-                KitGroup { rows.forEach { SettingRow(it.id, links.open) { amplifier = it } } }
+                KitGroup { rows.forEach { SettingRow(it.id, links.open) } }
             }
         }
     }
-    amplifier?.let { AmplifierPanel(it, { amplifier = null }) }
 }
 
 // the survey has no group: it stays with the app's own ways to keep in touch
@@ -76,10 +71,8 @@ private val groupTitles = mapOf(
 )
 
 @Composable
-private fun SettingRow(id: String, open: (SidecarSetting) -> Unit, openAmplifier: (AmplifierScope) -> Unit) = when (id) {
+private fun SettingRow(id: String, open: (SidecarSetting) -> Unit) = when (id) {
     "model_providers" -> ProviderSettingsRow { onOpen -> SettingRow(R.string.overrun_title, onOpen) }
-    "memory" -> SettingRow(R.string.amp_memory) { openAmplifier(AmplifierScope(memoryOnly = true)) }
-    "default_mentor" -> SettingRow(R.string.amp_default) { openAmplifier(AmplifierScope()) }
     "check_ip" -> {
         val uriHandler = LocalUriHandler.current
         SettingRow(R.string.check_ip) { uriHandler.openUri("https://ur.io/ip") }

@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">جارٍ فهرسة المجلد…</string>
     <string name="agent_prefs_instructions">التعليمات</string>
     <string name="agent_prefs_merge">دمج</string>
-    <string name="agent_prefs_minutes">دقائق</string>
     <string name="agent_prefs_moved">تغيّر هذا على جهاز آخر. إليك قيمته الآن.</string>
     <string name="agent_prefs_no_folders">تعذر التحقق من مجلدات أخرى لهذا الحساب.</string>
     <string name="agent_prefs_pull">طلب سحب</string>
     <string name="agent_prefs_revoke">إلغاء الإذن</string>
     <string name="agent_prefs_saved">حُفظ التغيير</string>
     <string name="agent_prefs_standing">إنهاء دون سؤال</string>
-    <string name="agent_prefs_time">الوقت المحلي (HH:mm)</string>
     <string name="agent_prefs_unavailable">تعذر التحقق من هذه الإعدادات. أعد تحميلها قبل التغيير.</string>
     <string name="agent_prefs_update">حدّث التطبيق لتغيير هذا.</string>
     <string name="allow_local_connections">السماح بالاتصالات المحلية</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">الجهاز %1$s غائب</string>
     <string name="attached_busy">مشغول</string>
     <string name="attached_failed">تعذر تأكيد الطلب. تحقق من الجلسة قبل المحاولة مجددًا.</string>
-    <string name="attached_left_open">ما زال مفتوحًا</string>
     <string name="attached_no_session">لا توجد جلسة مفتوحة لهذا النموذج.</string>
     <string name="attached_no_stop">لا يمكن إيقافه من هنا</string>
     <string name="attached_none">لم يُرسل شيء إلى جلسة مفتوحة بعد.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">لا عمليات تشغيل بعد</string>
     <string name="bot_agent_no_summaries">لا تتوفر ملخصات</string>
     <string name="bot_agent_no_threads">لا محادثات بعد</string>
-    <string name="bot_agent_program">البرنامج</string>
     <string name="bot_agent_retired">متقاعد</string>
     <string name="bot_agent_run_open">قيد التنفيذ</string>
     <string name="bot_agent_runs_on">يعمل على</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">لم تعد الملفات المُصدَّرة محمية بواسطة sidecar.</string>
     <string name="bot_file_which">أي ملف؟</string>
     <string name="bot_file_yours">نسختك</string>
-    <string name="bot_harness_measured">تم القياس</string>
     <string name="bot_harness_strength_explanation">تنظيم أكثر للنماذج الصغيرة وأقل للنماذج القوية.</string>
     <string name="bot_harness_strong">بيئة تشغيل قوية</string>
-    <string name="bot_harness_unmeasured">لم تُقَس بعد</string>
     <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
     <string name="bot_harnesses_create_line">أداة تشغيل داخل جيب آمن، على الجهاز والمزوّد اللذين تختارهما، بسعر بالساعة.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">داخل TEE</string>
     <string name="bot_run_carries_on">يواصل الوكيل العمل في هذه الأثناء.</string>
     <string name="bot_run_compact">ضغط</string>
-    <string name="bot_run_compact_auto">الضغط التلقائي عند %1$d٪ قادم قريبًا</string>
     <string name="bot_run_compact_context">السياق المستخدم: %1$d من %2$d رمز</string>
     <string name="bot_run_compact_failed">لم يُضغط السياق</string>
     <string name="bot_run_compact_focus">ما الذي يجب التركيز عليه (اختياري)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d٪</string>
     <string name="bot_run_cost_answer">هذه الإجابة %1$s</string>
     <string name="bot_run_cost_run">هذا التشغيل %1$s</string>
-    <string name="bot_run_decide_failed">لم يُعتمد قرارك</string>
     <string name="bot_run_denied">تم الرفض</string>
     <string name="bot_run_deny">رفض</string>
     <string name="bot_run_duration">%1$s ث</string>
-    <string name="bot_run_empty">اطلب إنجاز شيء على هذا الجهاز. يظهر عمل الوكيل هنا أثناء حدوثه.</string>
     <string name="bot_run_ended">انتهت هذه الجلسة عندما انتقل التطبيق إلى الخلفية. تبدأ رسالة جديدة جلسة جديدة.</string>
     <string name="bot_run_exited">انتهى %1$s</string>
     <string name="bot_run_exposed">قد يُكشف</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">يحتاج التشغيل إلى أن تقرأ إشعارًا قبل المتابعة</string>
     <string name="bot_run_notice_unread">تعذّرت قراءة هذا الإشعار هنا</string>
     <string name="bot_run_open_failed">تعذّر تجهيز هذا الجهاز لتشغيل الوكلاء</string>
-    <string name="bot_run_opening">جارٍ تجهيز هذا الجهاز…</string>
     <string name="bot_run_output">المخرجات</string>
     <string name="bot_run_output_start">من البداية</string>
     <string name="bot_run_placeholder">راسل الوكيل</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">شاهد الرسائل وأرسل طلباتك. ينتظر طلبك إذا كان الوكيل مشغولًا.</string>
     <string name="bot_sessions_last_active">آخر نشاط: %1$s</string>
     <string name="bot_sessions_list_failed">تعذّرت قراءة الجلسات.</string>
-    <string name="bot_sessions_loading">جارٍ البحث في الجلسات</string>
     <string name="bot_sessions_no_harness">تظهر الجلسات هنا عندما يصبح هذا الجهاز جاهزًا لتشغيل الوكلاء.</string>
     <string name="bot_sessions_no_matches">لا توجد جلسات مطابقة على هذا الجهاز.</string>
     <string name="bot_sessions_partial">تعذّر البحث في جزء من سجل الجلسات.</string>
     <string name="bot_sessions_refused">رُفض الوصول إلى سجل الجلسات.</string>
-    <string name="bot_sessions_returned_matches">النتائج المطابقة المُعادة: %1$d</string>
     <string name="bot_sessions_run_id">الجلسة %1$s</string>
     <string name="bot_sessions_search_action">ابحث</string>
     <string name="bot_sessions_search_field">البحث في الجلسات</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">بانتظارك</string>
     <string name="bot_thr_why">سبب بقائه مفتوحًا</string>
     <string name="bot_thr_zero">لم يتبقَّ شيء</string>
-    <string name="bot_wait_holds_agent">وكيل</string>
-    <string name="bot_wait_holds_call">استدعاء</string>
     <string name="bot_wait_holds_run">تشغيل</string>
     <string name="bot_wait_holds_session">جلسة</string>
     <string name="bot_wait_job">مهمة</string>
     <string name="bot_wait_parked">معلّق</string>
     <string name="bot_wait_waited">انتظر %1$s من أجل %2$s</string>
-    <string name="bot_wait_waiting_on_you">بانتظارك (%1$d)</string>
-    <string name="bot_work_active_ago">نشط %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d من %3$d</string>
-    <string name="bot_work_ended_at">انتهى عند %1$d من %2$d</string>
-    <string name="bot_work_failed_at">فشل عند %1$d من %2$d</string>
     <string name="bot_work_final_unknown">لا يُعرف كيف انتهى هذا التشغيل</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">خامل</string>
-    <string name="bot_work_last_observed">آخر ما شوهد: %1$s</string>
-    <string name="bot_work_loading">جارٍ تحميل الخطة…</string>
     <string name="bot_work_needs_you">يحتاج إليك (%1$d)</string>
     <string name="bot_work_new_goal">هدف جديد</string>
-    <string name="bot_work_no_goal">لا هدف</string>
     <string name="bot_work_no_goal_reported">لم يُبلَّغ عن هدف</string>
     <string name="bot_work_of">%1$d من %2$d</string>
-    <string name="bot_work_offline">غير متصل</string>
     <string name="bot_work_open_plan">فتح الخطة</string>
     <string name="bot_work_plan_updated">تم تحديث الخطة</string>
-    <string name="bot_work_progress_unavailable">التقدم غير متاح</string>
     <string name="bot_work_reported">أبلغ عنه البرنامج</string>
     <string name="bot_work_seen_ago">آخر ظهور %1$s</string>
     <string name="bot_work_step_blocked">معلّق</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">فشل</string>
     <string name="bot_work_step_skipped">تم التخطي</string>
     <string name="bot_work_step_todo">للتنفيذ</string>
-    <string name="bot_work_stopped_at">توقف عند %1$d من %2$d</string>
     <string name="bot_work_unavailable">الخطة غير متاحة الآن</string>
     <string name="bot_work_waiting">ينتظر</string>
     <string name="bot_work_working">يعمل</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">يكتمل العمل عندما</string>
     <string name="plan_earlier_goals">الأهداف السابقة</string>
     <string name="plan_limit_always_wait">الانتظار دائمًا</string>
-    <string name="plan_limit_local">المتابعة باستخدام %1$s على هذا الجهاز</string>
     <string name="plan_limit_nothing_yet">لن يُشغَّل شيء ولن تُفرض أي رسوم حتى تختار.</string>
     <string name="plan_limit_paid">المتابعة باستخدام %1$s: %2$s للإدخال و%3$s للإخراج لكل مليون رمز</string>
     <string name="plan_limit_resets">يُعاد ضبطه: %1$s</string>
@@ -4576,14 +4548,6 @@
         <item quantity="many">أُضيف %1$d</item>
         <item quantity="other">أُضيف %1$d</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="zero">لا وكلاء قيد التشغيل</item>
-        <item quantity="one">وكيل واحد قيد التشغيل</item>
-        <item quantity="two">وكيلان قيد التشغيل</item>
-        <item quantity="few">%1$d وكلاء قيد التشغيل</item>
-        <item quantity="many">%1$d وكيلًا قيد التشغيل</item>
-        <item quantity="other">%1$d وكيل قيد التشغيل</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="zero">%1$d معلّقة</item>
         <item quantity="one">%1$d معلّقة</item>
@@ -4592,22 +4556,6 @@
         <item quantity="many">%1$d معلّقة</item>
         <item quantity="other">%1$d معلّقة</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="zero">أُنجز %1$d خلال 24 ساعة</item>
-        <item quantity="one">أُنجز %1$d خلال 24 ساعة</item>
-        <item quantity="two">أُنجز %1$d خلال 24 ساعة</item>
-        <item quantity="few">أُنجز %1$d خلال 24 ساعة</item>
-        <item quantity="many">أُنجز %1$d خلال 24 ساعة</item>
-        <item quantity="other">أُنجز %1$d خلال 24 ساعة</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="zero">أُنجز %1$d</item>
-        <item quantity="one">أُنجز %1$d</item>
-        <item quantity="two">أُنجز %1$d</item>
-        <item quantity="few">أُنجز %1$d</item>
-        <item quantity="many">أُنجز %1$d</item>
-        <item quantity="other">أُنجز %1$d</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="zero">فشل %1$d</item>
         <item quantity="one">فشل %1$d</item>
@@ -4615,30 +4563,6 @@
         <item quantity="few">فشل %1$d</item>
         <item quantity="many">فشل %1$d</item>
         <item quantity="other">فشل %1$d</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="zero">تبقّى نحو %1$d ساعة</item>
-        <item quantity="one">تبقّى نحو ساعة واحدة</item>
-        <item quantity="two">تبقّى نحو ساعتين</item>
-        <item quantity="few">تبقّى نحو %1$d ساعات</item>
-        <item quantity="many">تبقّى نحو %1$d ساعة</item>
-        <item quantity="other">تبقّى نحو %1$d ساعة</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="zero">تبقّى نحو %1$d دقيقة</item>
-        <item quantity="one">تبقّى نحو دقيقة واحدة</item>
-        <item quantity="two">تبقّى نحو دقيقتين</item>
-        <item quantity="few">تبقّى نحو %1$d دقائق</item>
-        <item quantity="many">تبقّى نحو %1$d دقيقة</item>
-        <item quantity="other">تبقّى نحو %1$d دقيقة</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="zero">مفتوحة: %1$d</item>
-        <item quantity="one">مفتوحة: %1$d</item>
-        <item quantity="two">مفتوحة: %1$d</item>
-        <item quantity="few">مفتوحة: %1$d</item>
-        <item quantity="many">مفتوحة: %1$d</item>
-        <item quantity="other">مفتوحة: %1$d</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="zero">تم تخطي %1$d</item>

@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Đang lập chỉ mục thư mục…</string>
     <string name="agent_prefs_instructions">Chỉ dẫn</string>
     <string name="agent_prefs_merge">Hợp nhất</string>
-    <string name="agent_prefs_minutes">phút</string>
     <string name="agent_prefs_moved">Mục này đã được thay đổi trên thiết bị khác. Đây là giá trị hiện tại.</string>
     <string name="agent_prefs_no_folders">Không thể xác minh thư mục khác cho tài khoản này.</string>
     <string name="agent_prefs_pull">Yêu cầu hợp nhất</string>
     <string name="agent_prefs_revoke">Thu hồi</string>
     <string name="agent_prefs_saved">Đã lưu thay đổi</string>
     <string name="agent_prefs_standing">Hoàn tất không cần hỏi</string>
-    <string name="agent_prefs_time">Giờ địa phương (HH:mm)</string>
     <string name="agent_prefs_unavailable">Không thể xác minh cài đặt. Hãy tải lại trước khi thay đổi.</string>
     <string name="agent_prefs_update">Hãy cập nhật ứng dụng để thay đổi mục này.</string>
     <string name="allow_local_connections">Cho phép kết nối cục bộ</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s đang vắng mặt</string>
     <string name="attached_busy">Bận</string>
     <string name="attached_failed">Không thể xác nhận yêu cầu. Hãy kiểm tra phiên trước khi thử lại.</string>
-    <string name="attached_left_open">Còn mở</string>
     <string name="attached_no_session">Không có phiên mở cho mô hình này.</string>
     <string name="attached_no_stop">Không thể dừng từ đây</string>
     <string name="attached_none">Chưa có gì được gửi đến phiên đang mở.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Chưa có lần chạy nào</string>
     <string name="bot_agent_no_summaries">Không có bản tóm tắt nào</string>
     <string name="bot_agent_no_threads">Chưa có cuộc trò chuyện nào</string>
-    <string name="bot_agent_program">Chương trình</string>
     <string name="bot_agent_retired">Đã ngừng hoạt động</string>
     <string name="bot_agent_run_open">Đang chạy</string>
     <string name="bot_agent_runs_on">Chạy trên</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Các tệp đã xuất sẽ không còn được sidecar bảo vệ.</string>
     <string name="bot_file_which">Tệp nào?</string>
     <string name="bot_file_yours">Bản của bạn</string>
-    <string name="bot_harness_measured">Đã đo</string>
     <string name="bot_harness_strength_explanation">Thêm cấu trúc cho mô hình nhỏ, giảm cấu trúc cho mô hình mạnh.</string>
     <string name="bot_harness_strong">Môi trường thực thi mạnh</string>
-    <string name="bot_harness_unmeasured">Chưa đo</string>
     <string name="bot_harness_weak">Môi trường thực thi yếu</string>
     <string name="bot_harnesses_create">Tạo harness từ xa</string>
     <string name="bot_harnesses_create_line">Một harness trong enclave, trên máy và nhà cung cấp bạn chọn, tính giá theo giờ.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">trong TEE</string>
     <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
     <string name="bot_run_compact">Thu gọn</string>
-    <string name="bot_run_compact_auto">Tính năng tự động thu gọn ở mức %1$d%% sắp có</string>
     <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$d/%2$d token</string>
     <string name="bot_run_compact_failed">Ngữ cảnh chưa được thu gọn</string>
     <string name="bot_run_compact_focus">Điều cần giữ trọng tâm (không bắt buộc)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">câu trả lời này %1$s</string>
     <string name="bot_run_cost_run">lần chạy này %1$s</string>
-    <string name="bot_run_decide_failed">Quyết định của bạn chưa được ghi nhận</string>
     <string name="bot_run_denied">Đã từ chối</string>
     <string name="bot_run_deny">Từ chối</string>
     <string name="bot_run_duration">%1$s giây</string>
-    <string name="bot_run_empty">Hãy yêu cầu làm việc gì đó trên thiết bị này. Công việc của tác tử hiện ở đây khi đang diễn ra.</string>
     <string name="bot_run_ended">Phiên này đã kết thúc khi ứng dụng chuyển xuống nền. Tin nhắn mới sẽ bắt đầu phiên mới.</string>
     <string name="bot_run_exited">%1$s đã xong</string>
     <string name="bot_run_exposed">Có thể bị lộ</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">Lần chạy cần bạn đọc một thông báo trước khi tiếp tục</string>
     <string name="bot_run_notice_unread">Không thể đọc thông báo này tại đây</string>
     <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác tử</string>
-    <string name="bot_run_opening">Đang chuẩn bị thiết bị này…</string>
     <string name="bot_run_output">Kết quả</string>
     <string name="bot_run_output_start">Từ đầu</string>
     <string name="bot_run_placeholder">Nhắn cho tác tử</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Xem tin nhắn và gửi yêu cầu. Nếu tác nhân đang bận, yêu cầu của bạn sẽ chờ.</string>
     <string name="bot_sessions_last_active">Hoạt động gần nhất: %1$s</string>
     <string name="bot_sessions_list_failed">Không thể đọc các phiên.</string>
-    <string name="bot_sessions_loading">Đang tìm kiếm phiên</string>
     <string name="bot_sessions_no_harness">Các phiên sẽ hiện ở đây khi thiết bị này sẵn sàng chạy tác tử.</string>
     <string name="bot_sessions_no_matches">Không có phiên nào khớp trên thiết bị này.</string>
     <string name="bot_sessions_partial">Không thể tìm kiếm một phần lịch sử phiên.</string>
     <string name="bot_sessions_refused">Quyền truy cập lịch sử phiên đã bị từ chối.</string>
-    <string name="bot_sessions_returned_matches">Kết quả tìm được: %1$d</string>
     <string name="bot_sessions_run_id">Phiên %1$s</string>
     <string name="bot_sessions_search_action">Tìm kiếm</string>
     <string name="bot_sessions_search_field">Tìm kiếm phiên</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Đang chờ bạn</string>
     <string name="bot_thr_why">Vì sao còn mở</string>
     <string name="bot_thr_zero">Không còn mục nào</string>
-    <string name="bot_wait_holds_agent">Tác nhân</string>
-    <string name="bot_wait_holds_call">Lệnh gọi</string>
     <string name="bot_wait_holds_run">Lượt chạy</string>
     <string name="bot_wait_holds_session">Phiên</string>
     <string name="bot_wait_job">Tác vụ</string>
     <string name="bot_wait_parked">Tạm dừng</string>
     <string name="bot_wait_waited">Đã chờ %2$s trong %1$s</string>
-    <string name="bot_wait_waiting_on_you">Đang chờ bạn (%1$d)</string>
-    <string name="bot_work_active_ago">hoạt động %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
-    <string name="bot_work_ended_at">Đã kết thúc ở %1$d/%2$d</string>
-    <string name="bot_work_failed_at">Thất bại ở %1$d/%2$d</string>
     <string name="bot_work_final_unknown">Không rõ lần chạy này đã kết thúc thế nào</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Rảnh</string>
-    <string name="bot_work_last_observed">Lần cuối thấy: %1$s</string>
-    <string name="bot_work_loading">Đang tải kế hoạch…</string>
     <string name="bot_work_needs_you">Cần bạn (%1$d)</string>
     <string name="bot_work_new_goal">Mục tiêu mới</string>
-    <string name="bot_work_no_goal">Không có mục tiêu</string>
     <string name="bot_work_no_goal_reported">Không có mục tiêu nào được báo cáo</string>
     <string name="bot_work_of">%1$d/%2$d</string>
-    <string name="bot_work_offline">Ngoại tuyến</string>
     <string name="bot_work_open_plan">Mở kế hoạch</string>
     <string name="bot_work_plan_updated">Đã cập nhật kế hoạch</string>
-    <string name="bot_work_progress_unavailable">Không có thông tin tiến độ</string>
     <string name="bot_work_reported">Do chương trình báo cáo</string>
     <string name="bot_work_seen_ago">thấy lần cuối %1$s</string>
     <string name="bot_work_step_blocked">Bị chặn</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Thất bại</string>
     <string name="bot_work_step_skipped">Đã bỏ qua</string>
     <string name="bot_work_step_todo">Cần làm</string>
-    <string name="bot_work_stopped_at">Đã dừng ở %1$d/%2$d</string>
     <string name="bot_work_unavailable">Hiện không xem được kế hoạch</string>
     <string name="bot_work_waiting">Đang chờ</string>
     <string name="bot_work_working">Đang làm việc</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Hoàn tất khi</string>
     <string name="plan_earlier_goals">Mục tiêu trước đây</string>
     <string name="plan_limit_always_wait">Luôn chờ</string>
-    <string name="plan_limit_local">Tiếp tục với %1$s trên thiết bị này</string>
     <string name="plan_limit_nothing_yet">Không có gì chạy và không bị tính phí cho đến khi bạn chọn.</string>
     <string name="plan_limit_paid">Tiếp tục với %1$s: %2$s đầu vào, %3$s đầu ra mỗi triệu token</string>
     <string name="plan_limit_resets">Đặt lại lúc: %1$s</string>
@@ -4511,29 +4483,11 @@
     <plurals name="bot_work_added">
         <item quantity="other">đã thêm %1$d</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="other">%1$d tác tử đang chạy</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="other">%1$d bị chặn</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="other">%1$d xong trong 24 giờ</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="other">%1$d xong</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d thất bại</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">còn khoảng %1$d giờ</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">còn khoảng %1$d phút</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="other">%1$d đang mở</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">đã bỏ qua %1$d</item>

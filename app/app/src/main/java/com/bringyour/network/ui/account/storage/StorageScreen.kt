@@ -21,7 +21,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.bot.balance.ComputePlanSummary
+import com.bringyour.network.ui.bot.balance.StorageKept
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -160,7 +160,7 @@ private fun StorageList(
                     group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
                 }
                 about.forEach { note(it) }
-                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { ComputePlanSummary(storageOnly = true) } }
+                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
                 if (ui.part != null || ui.backup != null) {
                     title(thisDevice, key = "part-title")
                     group("part") {

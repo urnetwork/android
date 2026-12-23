@@ -14,16 +14,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.bot.balance.ComputeEnclaveOffer
+import com.bringyour.network.ui.bot.balance.EnclaveOffer
 import com.bringyour.network.ui.bot.programs.InstalledSkills
-import com.bringyour.network.ui.bot.programs.ProgramsViewModel
-import com.bringyour.network.ui.bot.programs.SkillPageModel
-import com.bringyour.network.ui.bot.programs.SkillScreen
+import com.bringyour.network.ui.bot.programs.SkillsUi
+import com.bringyour.network.ui.bot.programs.skillsUi
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -62,21 +60,11 @@ import com.bringyour.network.ui.theme.TextMuted
 @Composable
 internal fun BotHarnessesPage(
     viewModel: BotHarnessesViewModel,
-    programs: ProgramsViewModel,
-    onTalk: ((String) -> Unit)?,
+    onSkills: () -> Unit,
+    onImport: (name: String) -> Unit,
     onBack: () -> Unit,
     onCreate: () -> Unit,
 ) {
-    LifecycleResumeEffect(programs) {
-        programs.show()
-        onPauseOrDispose { programs.hide() }
-    }
-    val skills = programs.model.skills
-    val page = skills.page
-    if (page != null) {
-        SkillScreen(page, skills, onTalk)
-        return
-    }
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
@@ -93,8 +81,9 @@ internal fun BotHarnessesPage(
         },
         onBack = onBack,
         onCreate = onCreate,
-        onSkills = { skills.open() },
-        imports = skills,
+        onSkills = onSkills,
+        imports = skillsUi(),
+        onImport = onImport,
     )
 }
 
@@ -109,7 +98,8 @@ internal fun BotHarnessesFrame(
     onBack: () -> Unit,
     onCreate: () -> Unit,
     onSkills: (() -> Unit)? = null,
-    imports: SkillPageModel? = null,
+    imports: SkillsUi? = null,
+    onImport: (name: String) -> Unit = {},
 ) {
     val failed = stringResource(R.string.remote_harnesses_failed)
     val refused = stringResource(R.string.remote_harnesses_refused)
@@ -154,7 +144,7 @@ internal fun BotHarnessesFrame(
                         BotHarnessHereRow(ui?.here)
                         if (ui != null) BotHarnessKeyRow(ui, actions)
                     }
-                    if (imports != null && imports.imports.isNotEmpty()) block("skills") { InstalledSkills(imports) }
+                    if (imports != null && imports.imports.isNotEmpty()) block("skills") { InstalledSkills(imports, onImport) }
                     title(devices)
                 }
                 if (ui != null && shown.body == KitBody.Content) {
@@ -166,7 +156,7 @@ internal fun BotHarnessesFrame(
                     if (0 < ui.workingCount) note(join)
                 }
                 read(shown, words, onRetry = actions::retry, inCard = host == null) {}
-                if (ui != null && shown.body == KitBody.Content && !ui.enclavesListed) block("enclave") { ComputeEnclaveOffer(indexer = false) }
+                if (ui != null && shown.body == KitBody.Content && !ui.enclavesListed) block("enclave") { EnclaveOffer(indexer = false) }
             },
         ) { row -> BotHarnessRow(row) }
     }
@@ -288,7 +278,7 @@ internal fun BotCreateHarnessScreen(onBack: () -> Unit) {
     KitScreen(title = stringResource(R.string.bot_harnesses_create), onBack = onBack) {
         KitColumn {
             note(line)
-            block("offer") { ComputeEnclaveOffer(indexer = false) }
+            block("offer") { EnclaveOffer(indexer = false) }
         }
     }
 }

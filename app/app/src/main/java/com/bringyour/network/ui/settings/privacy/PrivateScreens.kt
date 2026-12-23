@@ -6,7 +6,6 @@ import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.sdk.SidecarHumanInputSnapshot
 import com.bringyour.sdk.SidecarHumanInputViewController
 import com.bringyour.sdk.SidecarPrivacySnapshot
 import com.bringyour.sdk.SidecarPrivacyViewController
@@ -30,7 +29,7 @@ import kotlinx.coroutines.withContext
 /** A new binding has a distinct identity even if gomobile equates the handles. */
 internal class PrivateReading(
     val privacy: SidecarPrivacySnapshot? = null,
-    val prompt: SidecarHumanInputSnapshot? = null,
+    val prompt: PrivatePrompt? = null,
     val canRegister: Boolean = false,
     // the same as values: Settings > Privacy, or one run's part of it
     val page: PrivacyUi? = null,
@@ -103,7 +102,7 @@ class PrivateScreens @Inject constructor(
                         val next = withContext(Dispatchers.IO) {
                             val privacy = reading.privacy?.snapshot
                             val data = PrivateReading(
-                                privacy, reading.input?.snapshot, reading.register != null,
+                                privacy, reading.input?.snapshot?.toUi(), reading.register != null,
                                 page = privacy?.toUi(),
                             )
                             data.takeIf { valid() }
@@ -204,4 +203,7 @@ class PrivateScreens @Inject constructor(
     /** Reject the current request only. */
     internal fun decline(displayed: PrivateReading) =
         act(displayed) { it.input?.decline(displayed.prompt!!.version) }
+
+    /** The person read why the last request ended. */
+    internal fun dismissEnded(displayed: PrivateReading) = act(displayed) { it.input?.dismissEnded() }
 }

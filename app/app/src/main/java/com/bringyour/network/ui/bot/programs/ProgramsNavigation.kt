@@ -1,18 +1,19 @@
 package com.bringyour.network.ui.bot.programs
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
-import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.bot.BotPageViewModel
 import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
 import com.bringyour.network.ui.bot.host
-import com.bringyour.network.ui.bot.models.ModelPickerProgram
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.memory.MemoryPage
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import kotlinx.serialization.Serializable
@@ -112,10 +113,10 @@ private fun ProgramModelPage(programId: String, onBack: () -> Unit, pages: BotPa
         // until the version it edits is read, and where it can't be, its page says why
         ProgramFrame(ui, pages.host(), object : ProgramActions {}, object : ProgramLinks {}, onBack)
     } else {
-        ModelsScreen(
+        PickerScreen(
+            target = remember(programId, models.version) { PickerTarget(models.task, programId, models.version, models.pickId) },
             onBack = onBack,
-            program = ModelPickerProgram(programId, models.version, models.task, models.pickId),
-            onProgramSaved = onBack,
+            onDone = { onBack() },
         )
     }
 }

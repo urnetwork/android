@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Indexing folder…</string>
     <string name="agent_prefs_instructions">Instructions</string>
     <string name="agent_prefs_merge">Merge</string>
-    <string name="agent_prefs_minutes">minutes</string>
     <string name="agent_prefs_moved">This was changed on another device. Here is what it is now.</string>
     <string name="agent_prefs_no_folders">No other folders can be verified for this account.</string>
     <string name="agent_prefs_pull">Pull request</string>
     <string name="agent_prefs_revoke">Revoke</string>
     <string name="agent_prefs_saved">Change saved</string>
     <string name="agent_prefs_standing">Finish without asking</string>
-    <string name="agent_prefs_time">Local time (HH:mm)</string>
     <string name="agent_prefs_unavailable">These settings couldn’t be verified. Reload them before making changes.</string>
     <string name="agent_prefs_update">Update the app to change this.</string>
     <string name="allow_local_connections">Allow local connections</string>
@@ -266,7 +264,6 @@
     <string name="attached_away">%1$s is away</string>
     <string name="attached_busy">Busy</string>
     <string name="attached_failed">The request couldn’t be confirmed. Check the session before trying again.</string>
-    <string name="attached_left_open">Left open</string>
     <string name="attached_no_session">No session is open for this model.</string>
     <string name="attached_no_stop">Can’t be stopped from here</string>
     <string name="attached_none">Nothing has been sent to an open session yet.</string>
@@ -496,7 +493,6 @@
     <string name="bot_agent_no_runs">No runs yet</string>
     <string name="bot_agent_no_summaries">No summaries available</string>
     <string name="bot_agent_no_threads">No threads yet</string>
-    <string name="bot_agent_program">Program</string>
     <string name="bot_agent_retired">Retired</string>
     <string name="bot_agent_run_open">In progress</string>
     <string name="bot_agent_runs_on">Runs on</string>
@@ -589,10 +585,8 @@
     <string name="bot_file_warning">Exported files are no longer protected by sidecar.</string>
     <string name="bot_file_which">Which file?</string>
     <string name="bot_file_yours">Yours</string>
-    <string name="bot_harness_measured">Measured</string>
     <string name="bot_harness_strength_explanation">More structure for smaller models, less for strong ones.</string>
     <string name="bot_harness_strong">Strong harness</string>
-    <string name="bot_harness_unmeasured">Not yet measured</string>
     <string name="bot_harness_weak">Weak harness</string>
     <string name="bot_harnesses_create">Create remote harness</string>
     <string name="bot_harnesses_create_line">A harness in an enclave, on the machine and provider you choose, priced by the hour.</string>
@@ -628,7 +622,6 @@
     <string name="bot_run_badge_tee">in a TEE</string>
     <string name="bot_run_carries_on">The agent is carrying on meanwhile.</string>
     <string name="bot_run_compact">Compact</string>
-    <string name="bot_run_compact_auto">Compacting automatically at %1$d%% is coming</string>
     <string name="bot_run_compact_context">Context in use: %1$d of %2$d tokens</string>
     <string name="bot_run_compact_failed">The context wasn’t compacted</string>
     <string name="bot_run_compact_focus">What to keep in focus (optional)</string>
@@ -640,11 +633,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">this answer %1$s</string>
     <string name="bot_run_cost_run">this run %1$s</string>
-    <string name="bot_run_decide_failed">Your decision wasn’t taken</string>
     <string name="bot_run_denied">Denied</string>
     <string name="bot_run_deny">Deny</string>
     <string name="bot_run_duration">%1$s s</string>
-    <string name="bot_run_empty">Ask for something to be done on this device. The agent’s work shows here as it happens.</string>
     <string name="bot_run_ended">This session ended when the app went to the background. A new message starts a new one.</string>
     <string name="bot_run_exited">%1$s finished</string>
     <string name="bot_run_exposed">Could be exposed</string>
@@ -663,7 +654,6 @@
     <string name="bot_run_notice_asks">The run needs you to read a notice before it goes on</string>
     <string name="bot_run_notice_unread">This notice couldn’t be read here</string>
     <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>
-    <string name="bot_run_opening">Getting this device ready…</string>
     <string name="bot_run_output">Output</string>
     <string name="bot_run_output_start">From the start</string>
     <string name="bot_run_placeholder">Message the agent</string>
@@ -712,12 +702,10 @@
     <string name="bot_sessions_join_scope">Watch messages and send prompts. If the agent is busy, your prompt waits.</string>
     <string name="bot_sessions_last_active">Last active %1$s</string>
     <string name="bot_sessions_list_failed">Sessions couldn’t be read.</string>
-    <string name="bot_sessions_loading">Searching sessions</string>
     <string name="bot_sessions_no_harness">Sessions show here once this device is ready to run agents.</string>
     <string name="bot_sessions_no_matches">No matching sessions on this device.</string>
     <string name="bot_sessions_partial">Some session history could not be searched.</string>
     <string name="bot_sessions_refused">Session history access was refused.</string>
-    <string name="bot_sessions_returned_matches">Returned matches: %1$d</string>
     <string name="bot_sessions_run_id">Session %1$s</string>
     <string name="bot_sessions_search_action">Search</string>
     <string name="bot_sessions_search_field">Search sessions</string>
@@ -825,33 +813,18 @@
     <string name="bot_thr_waiting">Waiting on you</string>
     <string name="bot_thr_why">Why it’s open</string>
     <string name="bot_thr_zero">Nothing left behind</string>
-    <string name="bot_wait_holds_agent">Agent</string>
-    <string name="bot_wait_holds_call">Call</string>
     <string name="bot_wait_holds_run">Run</string>
     <string name="bot_wait_holds_session">Session</string>
     <string name="bot_wait_job">Job</string>
     <string name="bot_wait_parked">Parked</string>
     <string name="bot_wait_waited">Waited %1$s on %2$s</string>
-    <string name="bot_wait_waiting_on_you">%1$d waiting on you</string>
-    <string name="bot_work_active_ago">active %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d of %3$d</string>
-    <string name="bot_work_ended_at">Ended at %1$d of %2$d</string>
-    <string name="bot_work_failed_at">Failed at %1$d of %2$d</string>
     <string name="bot_work_final_unknown">How this run ended isn\'t known</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Idle</string>
-    <string name="bot_work_last_observed">Last seen: %1$s</string>
-    <string name="bot_work_loading">Loading the plan…</string>
     <string name="bot_work_needs_you">Needs you (%1$d)</string>
     <string name="bot_work_new_goal">New goal</string>
-    <string name="bot_work_no_goal">No goal</string>
     <string name="bot_work_no_goal_reported">No goal reported</string>
     <string name="bot_work_of">%1$d of %2$d</string>
-    <string name="bot_work_offline">Offline</string>
     <string name="bot_work_open_plan">Open the plan</string>
-    <string name="bot_work_parts" translatable="false">%1$s · %2$s</string>
     <string name="bot_work_plan_updated">Plan updated</string>
-    <string name="bot_work_progress_unavailable">Progress isn\'t available</string>
     <string name="bot_work_reported">Reported by the program</string>
     <string name="bot_work_seen_ago">last seen %1$s</string>
     <string name="bot_work_step_blocked">Blocked</string>
@@ -860,7 +833,6 @@
     <string name="bot_work_step_failed">Failed</string>
     <string name="bot_work_step_skipped">Skipped</string>
     <string name="bot_work_step_todo">To do</string>
-    <string name="bot_work_stopped_at">Stopped at %1$d of %2$d</string>
     <string name="bot_work_unavailable">The plan isn\'t available right now</string>
     <string name="bot_work_waiting">Waiting</string>
     <string name="bot_work_working">Working</string>
@@ -2987,7 +2959,6 @@
     <string name="plan_done_when">Done when</string>
     <string name="plan_earlier_goals">Earlier goals</string>
     <string name="plan_limit_always_wait">Always wait</string>
-    <string name="plan_limit_local">Carry on with %1$s on this device</string>
     <string name="plan_limit_nothing_yet">Nothing runs and nothing is charged until you choose.</string>
     <string name="plan_limit_paid">Carry on with %1$s: %2$s in, %3$s out per million tokens</string>
     <string name="plan_limit_resets">It resets at %1$s</string>
@@ -4603,37 +4574,13 @@
         <item quantity="one">%1$d added</item>
         <item quantity="other">%1$d added</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d agent running</item>
-        <item quantity="other">%1$d agents running</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d blocked</item>
         <item quantity="other">%1$d blocked</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">%1$d done in 24 h</item>
-        <item quantity="other">%1$d done in 24 h</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d done</item>
-        <item quantity="other">%1$d done</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d failed</item>
         <item quantity="other">%1$d failed</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">about %1$d h left</item>
-        <item quantity="other">about %1$d h left</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">about %1$d min left</item>
-        <item quantity="other">about %1$d min left</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d open</item>
-        <item quantity="other">%1$d open</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d skipped</item>

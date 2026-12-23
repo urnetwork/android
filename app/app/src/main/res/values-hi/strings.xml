@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">फ़ोल्डर की अनुक्रमणिका बन रही है…</string>
     <string name="agent_prefs_instructions">निर्देश</string>
     <string name="agent_prefs_merge">मर्ज करें</string>
-    <string name="agent_prefs_minutes">मिनट</string>
     <string name="agent_prefs_moved">इसे दूसरे डिवाइस पर बदला गया है। अब यह ऐसा है।</string>
     <string name="agent_prefs_no_folders">इस खाते के लिए कोई और फ़ोल्डर सत्यापित नहीं किया जा सकता।</string>
     <string name="agent_prefs_pull">पुल अनुरोध</string>
     <string name="agent_prefs_revoke">अनुमति वापस लें</string>
     <string name="agent_prefs_saved">बदलाव सेव हुआ</string>
     <string name="agent_prefs_standing">बिना पूछे पूरा करें</string>
-    <string name="agent_prefs_time">स्थानीय समय (HH:mm)</string>
     <string name="agent_prefs_unavailable">सेटिंग सत्यापित नहीं हो सकीं। बदलाव से पहले फिर लोड करें।</string>
     <string name="agent_prefs_update">इसे बदलने के लिए ऐप अपडेट करें।</string>
     <string name="allow_local_connections">स्थानीय कनेक्शन की अनुमति दें</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s उपलब्ध नहीं है</string>
     <string name="attached_busy">व्यस्त</string>
     <string name="attached_failed">अनुरोध की पुष्टि नहीं हुई। दोबारा कोशिश करने से पहले सत्र जाँचें।</string>
-    <string name="attached_left_open">खुला रह गया</string>
     <string name="attached_no_session">इस मॉडल के लिए कोई सत्र खुला नहीं है।</string>
     <string name="attached_no_stop">यहाँ से नहीं रोक सकते</string>
     <string name="attached_none">अभी तक किसी खुले सत्र को कुछ नहीं भेजा गया है।</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">अभी कोई रन नहीं</string>
     <string name="bot_agent_no_summaries">कोई सारांश उपलब्ध नहीं है</string>
     <string name="bot_agent_no_threads">अभी कोई बातचीत नहीं</string>
-    <string name="bot_agent_program">प्रोग्राम</string>
     <string name="bot_agent_retired">रिटायर्ड</string>
     <string name="bot_agent_run_open">जारी है</string>
     <string name="bot_agent_runs_on">यहाँ चलता है</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">एक्सपोर्ट की गई फ़ाइलों को अब sidecar की सुरक्षा नहीं मिलती।</string>
     <string name="bot_file_which">कौन सी फ़ाइल?</string>
     <string name="bot_file_yours">आपका संस्करण</string>
-    <string name="bot_harness_measured">मापा गया</string>
     <string name="bot_harness_strength_explanation">छोटे मॉडल के लिए ज़्यादा संरचना और शक्तिशाली मॉडल के लिए कम।</string>
     <string name="bot_harness_strong">मज़बूत रनटाइम परिवेश</string>
-    <string name="bot_harness_unmeasured">अभी मापा नहीं गया</string>
     <string name="bot_harness_weak">कमज़ोर रनटाइम परिवेश</string>
     <string name="bot_harnesses_create">रिमोट हार्नेस बनाएं</string>
     <string name="bot_harnesses_create_line">एक एन्क्लेव में हार्नेस, आपकी चुनी मशीन और प्रदाता पर, घंटे के हिसाब से कीमत के साथ।</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">TEE में</string>
     <string name="bot_run_carries_on">इस बीच एजेंट काम जारी रखे हुए है।</string>
     <string name="bot_run_compact">संक्षिप्त करें</string>
-    <string name="bot_run_compact_auto">%1$d%% पर अपने-आप संक्षिप्त करना जल्द आ रहा है</string>
     <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$d में से %1$d टोकन</string>
     <string name="bot_run_compact_failed">संदर्भ संक्षिप्त नहीं हुआ</string>
     <string name="bot_run_compact_focus">किस पर ध्यान बनाए रखें (वैकल्पिक)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">यह जवाब %1$s</string>
     <string name="bot_run_cost_run">यह रन %1$s</string>
-    <string name="bot_run_decide_failed">आपका फ़ैसला दर्ज नहीं हुआ</string>
     <string name="bot_run_denied">अस्वीकार किया गया</string>
     <string name="bot_run_deny">अस्वीकार करें</string>
     <string name="bot_run_duration">%1$s से॰</string>
-    <string name="bot_run_empty">इस डिवाइस पर कुछ करवाने के लिए कहें। एजेंट का काम होते ही यहाँ दिखता है।</string>
     <string name="bot_run_ended">ऐप के बैकग्राउंड में जाने पर यह सत्र समाप्त हो गया। नया संदेश नया सत्र शुरू करता है।</string>
     <string name="bot_run_exited">%1$s पूरा हुआ</string>
     <string name="bot_run_exposed">उजागर हो सकता है</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">आगे बढ़ने से पहले रन चाहता है कि आप एक सूचना पढ़ें</string>
     <string name="bot_run_notice_unread">यह सूचना यहाँ पढ़ी नहीं जा सकी</string>
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>
-    <string name="bot_run_opening">यह डिवाइस तैयार हो रहा है…</string>
     <string name="bot_run_output">आउटपुट</string>
     <string name="bot_run_output_start">शुरुआत से</string>
     <string name="bot_run_placeholder">एजेंट को संदेश भेजें</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">संदेश देखें और निर्देश भेजें। अगर एजेंट व्यस्त है, तो आपका निर्देश कतार में रहेगा।</string>
     <string name="bot_sessions_last_active">पिछली गतिविधि: %1$s</string>
     <string name="bot_sessions_list_failed">सत्र पढ़े नहीं जा सके।</string>
-    <string name="bot_sessions_loading">सत्र खोजे जा रहे हैं</string>
     <string name="bot_sessions_no_harness">जब यह डिवाइस एजेंट चलाने के लिए तैयार होगा, सत्र यहां दिखेंगे।</string>
     <string name="bot_sessions_no_matches">इस डिवाइस पर कोई मेल खाता सत्र नहीं मिला।</string>
     <string name="bot_sessions_partial">सत्र इतिहास के कुछ हिस्सों में खोज नहीं हो सकी।</string>
     <string name="bot_sessions_refused">सत्र इतिहास की पहुँच अस्वीकार कर दी गई।</string>
-    <string name="bot_sessions_returned_matches">मिले नतीजे: %1$d</string>
     <string name="bot_sessions_run_id">सत्र %1$s</string>
     <string name="bot_sessions_search_action">खोजें</string>
     <string name="bot_sessions_search_field">सत्र खोजें</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">आपका इंतज़ार</string>
     <string name="bot_thr_why">यह क्यों बाकी है</string>
     <string name="bot_thr_zero">कुछ भी बाकी नहीं</string>
-    <string name="bot_wait_holds_agent">एजेंट</string>
-    <string name="bot_wait_holds_call">कॉल</string>
     <string name="bot_wait_holds_run">रन</string>
     <string name="bot_wait_holds_session">सत्र</string>
     <string name="bot_wait_job">काम</string>
     <string name="bot_wait_parked">रुका हुआ</string>
     <string name="bot_wait_waited">%2$s के लिए %1$s इंतज़ार किया</string>
-    <string name="bot_wait_waiting_on_you">आपके जवाब की प्रतीक्षा में (%1$d)</string>
-    <string name="bot_work_active_ago">%1$s सक्रिय</string>
-    <string name="bot_work_batch">%1$s: %3$d में से %2$d</string>
-    <string name="bot_work_ended_at">%2$d में से %1$d पर समाप्त</string>
-    <string name="bot_work_failed_at">%2$d में से %1$d पर विफल</string>
     <string name="bot_work_final_unknown">पता नहीं कि यह रन कैसे समाप्त हुआ</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">निष्क्रिय</string>
-    <string name="bot_work_last_observed">आख़िरी बार देखा गया: %1$s</string>
-    <string name="bot_work_loading">योजना लोड हो रही है…</string>
     <string name="bot_work_needs_you">आपकी ज़रूरत है (%1$d)</string>
     <string name="bot_work_new_goal">नया लक्ष्य</string>
-    <string name="bot_work_no_goal">कोई लक्ष्य नहीं</string>
     <string name="bot_work_no_goal_reported">कोई लक्ष्य नहीं बताया गया</string>
     <string name="bot_work_of">%2$d में से %1$d</string>
-    <string name="bot_work_offline">ऑफ़लाइन</string>
     <string name="bot_work_open_plan">योजना खोलें</string>
     <string name="bot_work_plan_updated">योजना अपडेट हुई</string>
-    <string name="bot_work_progress_unavailable">प्रगति उपलब्ध नहीं है</string>
     <string name="bot_work_reported">प्रोग्राम द्वारा बताया गया</string>
     <string name="bot_work_seen_ago">%1$s आख़िरी बार देखा गया</string>
     <string name="bot_work_step_blocked">अवरुद्ध</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">विफल</string>
     <string name="bot_work_step_skipped">छोड़ा गया</string>
     <string name="bot_work_step_todo">करना है</string>
-    <string name="bot_work_stopped_at">%2$d में से %1$d पर रोका गया</string>
     <string name="bot_work_unavailable">योजना अभी उपलब्ध नहीं है</string>
     <string name="bot_work_waiting">प्रतीक्षा में</string>
     <string name="bot_work_working">काम कर रहा है</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">पूरा होने की शर्त</string>
     <string name="plan_earlier_goals">पहले के लक्ष्य</string>
     <string name="plan_limit_always_wait">हमेशा रुकें</string>
-    <string name="plan_limit_local">इस डिवाइस पर %1$s के साथ जारी रखें</string>
     <string name="plan_limit_nothing_yet">जब तक आप नहीं चुनते, न कुछ चलेगा और न कोई शुल्क लगेगा।</string>
     <string name="plan_limit_paid">%1$s के साथ जारी रखें: प्रति दस लाख टोकन %2$s इनपुट, %3$s आउटपुट</string>
     <string name="plan_limit_resets">रीसेट होगा: %1$s</string>
@@ -4524,37 +4496,13 @@
         <item quantity="one">%1$d जोड़ा गया</item>
         <item quantity="other">%1$d जोड़े गए</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d एजेंट चल रहा है</item>
-        <item quantity="other">%1$d एजेंट चल रहे हैं</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d अवरुद्ध</item>
         <item quantity="other">%1$d अवरुद्ध</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">24 घंटे में %1$d पूरा</item>
-        <item quantity="other">24 घंटे में %1$d पूरे</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d पूरा</item>
-        <item quantity="other">%1$d पूरे</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d विफल</item>
         <item quantity="other">%1$d विफल</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">लगभग %1$d घंटा बाकी</item>
-        <item quantity="other">लगभग %1$d घंटे बाकी</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">लगभग %1$d मिनट बाकी</item>
-        <item quantity="other">लगभग %1$d मिनट बाकी</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d खुला</item>
-        <item quantity="other">%1$d खुले</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d छोड़ा गया</item>

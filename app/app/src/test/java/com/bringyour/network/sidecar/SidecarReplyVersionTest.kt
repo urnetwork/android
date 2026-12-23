@@ -1,6 +1,5 @@
 package com.bringyour.network.sidecar
 
-import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.support.supportNotificationOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -29,14 +28,6 @@ class SidecarReplyVersionTest {
             for (legacyAllowed in listOf(false, true)) {
                 assertThrows(IllegalArgumentException::class.java) { checkedSidecarReply(reply, legacyAllowed) }
             }
-        }
-    }
-
-    @Test
-    fun unreadableDisclosureRepliesNeverIndicateSuccess() {
-        for (field in invalidFields) {
-            val bad = sdkReply("disclosures/policy").replaceFirst("\"v\": 1", field)
-            assertThrows(IllegalArgumentException::class.java) { BotRunJson.disclosures(bad) }
         }
     }
 

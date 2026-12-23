@@ -7,21 +7,7 @@ import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.bot.BotAgentCount
-import com.bringyour.network.ui.bot.BotAssurance
 import com.bringyour.network.ui.bot.BotHomeSideBySide
-import com.bringyour.network.ui.bot.BotModelPill
-import com.bringyour.network.ui.bot.BotRunActions
-import com.bringyour.network.ui.bot.BotRunBody
-import com.bringyour.network.ui.bot.BotRunContent
-import com.bringyour.network.ui.bot.BotRunSettings
-import com.bringyour.network.ui.bot.BotRunUi
-import com.bringyour.network.ui.bot.BotSessionPill
-import com.bringyour.network.ui.bot.BotSlash
-import com.bringyour.network.ui.bot.BotTerminal
-import com.bringyour.network.ui.bot.BotTerminalEntry
-import com.bringyour.network.ui.bot.BotUiAnswer
-import com.bringyour.network.ui.bot.BotWorkPlanRef
 import com.bringyour.network.ui.bot.agents.BotAgent
 import com.bringyour.network.ui.bot.agents.BotAgentActions
 import com.bringyour.network.ui.bot.agents.BotAgentFacts
@@ -179,34 +165,15 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     @Composable
     private fun Feed(ui: BotAgentsUi, draft: String, waiting: BotApprovalsUi, onBack: (() -> Unit)?) = BotAgentsFrame(
-        ui = ui, approvals = waiting, host = null, query = TextFieldValue(), draft = TextFieldValue(draft, TextRange(draft.length)),
+        ui = ui, approvals = waiting, deliveries = null, host = null, query = TextFieldValue(), draft = TextFieldValue(draft, TextRange(draft.length)),
         nowMillis = now, actions = object : BotAgentsActions {}, onQuery = {}, onDraft = {}, onBack = onBack, onAgent = {}, onOpenRun = {},
-    )
-
-    private val run = BotRunUi(
-        body = BotRunBody.Open,
-        ready = true,
-        model = BotModelPill("qwen3.8-27b", BotAssurance.TEE),
-        agents = BotAgentCount(active = 4, waiting = true),
-        balanceNanoUsd = 12_400_000_000,
-        session = BotSessionPill("limiter-fix", 62, warn = false),
-        terminal = BotTerminal(
-            running = true,
-            entries = listOf(
-                BotTerminalEntry.Prompt(0, "Fix the flaky limiter test"),
-                BotTerminalEntry.Assistant(1, "I'll run the test to see how it fails.", "", writing = false),
-            ),
-        ),
     )
 
     private fun home(name: String) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotHomeSideBySide(pane = { modifier -> Box(modifier) { Feed(sample, "", waiting, onBack = null) } }) {
-                    BotRunContent(
-                        ui = run, draft = "", settings = BotRunSettings.default(), actions = noRunActions,
-                        openLink = {}, openModels = {}, openBalance = {}, openAgents = {},
-                    )
+                    BotRunSample()
                 }
             }
         }
@@ -218,7 +185,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         name = "limiter-fix",
         facts = BotAgentFacts(
             hostName = "build1", harness = "ur-harness 1.4", model = "chutes-qwen3.8-27b", strength = "weak", state = "working",
-            activity = "Running go test ./limiter -count 20", task = limiter.task, startedAtMillis = ago(140),
+            activity = "Running go test ./limiter -count 20", task = limiter.task, startedAtMillis = ago(140), openAgentId = "a1",
         ),
         summaries = listOf(
             BotAgentSummary("Found the flake: the test slept on the wall clock. It uses the fake clock now, and 20 runs pass.", ago(11)),
@@ -245,31 +212,11 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotAgentFrame(
                     name = "limiter-fix", ui = page, host = null, nowMillis = now, actions = object : BotAgentActions {},
-                    onBack = {}, onAgent = {}, onMessage = {}, onRun = {},
+                    onBack = {}, onAgent = {}, onMessage = {}, onRun = {}, onReviewer = {}, onAmplifiers = {},
                 )
             }
         }
         if (scrollTo != null) compose.onNode(hasScrollToIndexAction()).performScrollToKey(scrollTo)
         compose.captureWindow(name)
-    }
-
-    private val noRunActions = object : BotRunActions {
-        override fun retry() = Unit
-        override fun editDraft(text: String) = Unit
-        override fun send() = Unit
-        override fun queue() = Unit
-        override fun abort() = Unit
-        override fun command(slash: BotSlash) = Unit
-        override fun dismissNotice() = Unit
-        override fun editCompactFocus(text: String) = Unit
-        override fun compact() = Unit
-        override fun chooseModel(name: String) = Unit
-        override fun dismissSheet() = Unit
-        override fun decide(approvalId: String, approve: Boolean) = Unit
-        override fun answer(requestId: String, answer: BotUiAnswer) = Unit
-        override fun openDisclosure(requestId: String) = Unit
-        override fun acknowledge() = Unit
-        override fun openPlan(target: BotWorkPlanRef?) = Unit
-        override fun closePlan() = Unit
     }
 }

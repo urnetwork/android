@@ -7,20 +7,11 @@ import android.view.MenuItem
 import android.widget.TextView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,180 +22,176 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
-import com.bringyour.sdk.SidecarPrivacyCaveatList
-import com.bringyour.sdk.SidecarPrivacyRow
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.sdk.SidecarPrivacyPreview
 import java.nio.CharBuffer
-import java.text.DateFormat
-import java.util.Date
 
-/** Show recorded times in the device's language and time zone. */
-private fun timeLabel(ms: Long): String = DateFormat.getDateTimeInstance().format(Date(ms))
-
-/** A previous recipient, recorded at the time of sending. */
-@Composable
-private fun PriorCopies(list: SidecarPrivacyCaveatList?) {
-    if (list == null) return
-    for (i in 0L until list.len()) {
-        val item = list.get(i)
-        Text(listOf(item.provider, item.model, item.label, timeLabel(item.atMs)).filter(String::isNotBlank).joinToString(" · "))
-        if (item.rotate || item.possible) Text(stringResource(R.string.private_sent))
-    }
-}
-
-/** The SDK decides actions, recommendation, and question grouping. */
-@Composable
-private fun DecisionRow(model: PrivateScreens, displayed: PrivateReading, index: Long, row: SidecarPrivacyRow) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(listOf(row.kind, row.tail).filter(String::isNotBlank).joinToString(" · "))
-            if (row.maskedContext.isNotEmpty()) Text(row.maskedContext)
-            Text(listOf(row.place, row.run, timeLabel(row.firstSeenMs)).filter(String::isNotBlank).joinToString(" · "))
-            if (row.kept) Text(stringResource(R.string.private_kept))
-            if (!row.kept && !row.canKeep && !row.canRedact) Text(stringResource(R.string.private_redacted))
-            if (row.decidedBy.isNotEmpty()) Text(row.decidedBy)
-            PriorCopies(row.caveats)
-            DecisionActions(row.recommended, row.canRedact, row.canKeep, row.canRedactAll) { keep, all ->
-                model.decide(displayed, index, keep, all)
-            }
-        }
-    }
-}
-
-/** Only the controls offered for this snapshot are actionable. */
-@Composable
-internal fun DecisionActions(
-    recommended: Boolean,
-    canRedact: Boolean,
-    canKeep: Boolean,
-    canRedactAll: Boolean,
-    decide: (keep: Boolean, all: Boolean) -> Unit,
-) {
-    if (recommended) Text(stringResource(R.string.private_recommended))
-    if (canRedact) Button(onClick = { decide(false, false) }) { Text(stringResource(R.string.private_redact)) }
-    if (canKeep) TextButton(onClick = { decide(true, false) }) { Text(stringResource(R.string.private_keep)) }
-    if (canRedactAll) TextButton(onClick = { decide(false, true) }) { Text(stringResource(R.string.private_redact_all)) }
-}
-
-/** The menu acts on this run's visible text, never a clipboard entry. */
+/** The menu acts on this run's visible text, never on what was copied. */
 private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?> { null }
 
-/** Install the action for this run without exposing it to other composables. */
+/** Gives the texts in [content] Redact beside Copy; [select] gets the bytes that are selected. */
 @Composable
 internal fun RunSelection(select: ((ByteArray) -> Unit)?, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalPrivacyAction provides select, content = content)
 }
 
-/** Review all decisions without passing the run, a question or any value into navigation. */
+/**
+ * The secrets that were found in [run] (T38), for as long as it shows: Redact
+ * is offered on its texts (T39), and [content] gets the card of its open
+ * questions, null for none. Nothing waits on it, so it interrupts nothing.
+ */
 @Composable
-internal fun RunPrivacyScope(deviceOnly: Boolean, openPrivacy: (() -> Unit)?) {
-    if (deviceOnly) Text(stringResource(R.string.private_local))
-    if (openPrivacy != null) {
-        TextButton(onClick = openPrivacy) { Text(stringResource(R.string.private_title)) }
+internal fun RunPrivacy(
+    run: String,
+    runName: String,
+    openPrivacy: (() -> Unit)?,
+    model: PrivateScreens = hiltViewModel(key = "private-run"),
+    content: @Composable (card: (@Composable () -> Unit)?) -> Unit,
+) {
+    if (run.isNotEmpty()) {
+        LifecycleResumeEffect(model, run) {
+            model.show(run = run)
+            onPauseOrDispose { model.hide() }
+        }
+    }
+    val reading by model.reading.collectAsStateWithLifecycle()
+    // what is still there of the run before it doesn't show
+    val displayed = reading?.takeIf { run.isNotEmpty() && it.privacy?.run == run }
+    val ui = displayed?.page
+    val preview = remember(displayed) { displayed?.privacy?.preview?.toUi() }
+    val decide: (PrivacyEntry, Boolean, Boolean) -> Unit = { entry, keep, all ->
+        if (displayed != null) model.decide(displayed, entry.index, keep, all)
+    }
+    val asks = ui != null && ui.entries.any { it.canKeep }
+    RunSelection(if (displayed == null) null else ({ bytes -> model.preview(displayed, bytes) })) {
+        content(if (ui == null || !asks) null else ({ RunPrivacyCard(ui, run, runName, decide, openPrivacy) }))
+    }
+    if (displayed != null && ui != null && preview != null) {
+        PrivacyPreviewDialog(ui, preview, onDecide = { model.confirm(displayed, it) })
     }
 }
 
-/** Present the current run's question card without interrupting the run. */
+/** One line in the run, which opens to a question for each value. */
 @Composable
-internal fun RunPrivacy(
-    run: String?,
-    revision: Long?,
+internal fun RunPrivacyCard(
+    ui: PrivacyUi,
+    run: String,
+    runName: String,
+    onDecide: (PrivacyEntry, keep: Boolean, all: Boolean) -> Unit,
     openPrivacy: (() -> Unit)?,
-    model: PrivateScreens = hiltViewModel(),
-    content: @Composable () -> Unit,
 ) {
-    if (run == null) {
-        content()
-        return
+    var open by remember(run) { mutableStateOf(false) }
+    val asked = ui.entries.filter { it.canKeep }
+    val title = if (runName.isEmpty()) stringResource(R.string.private_questions, asked.size) else {
+        pluralStringResource(R.plurals.private_run_questions, asked.size, asked.size, runName)
     }
-    LifecycleResumeEffect(model, run) {
-        model.show(run = run)
-        onPauseOrDispose { model.hide() }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitGroup { KitRow(title = title, end = if (open) KitEnd.None else KitEnd.Go(), onClick = { open = !open }) }
+        if (!open) return@Column
+        asked.forEach { PrivacyQuestion(it, onDecide) }
+        if (ui.deviceOnly) KitNote(stringResource(R.string.private_local))
+        if (openPrivacy != null) KitButton(KitAction(stringResource(R.string.private_title), onClick = openPrivacy), KitWeight.Text)
     }
-    val reading by model.reading.collectAsStateWithLifecycle()
-    val displayed = reading
-    val data = displayed?.privacy
-    LaunchedEffect(revision) {
-        if (displayed != null && data != null && data.run == run && data.preview == null) model.refresh(displayed)
-    }
-    if (displayed == null || data == null || data.run != run) {
-        content()
-        return
-    }
-    val select: (ByteArray) -> Unit = { model.preview(displayed, it) }
-    RunSelection(select) {
-        Column(Modifier.fillMaxSize()) {
-            if (data.questions > 0) {
-                var show by remember(run) { mutableStateOf(false) }
-                TextButton(onClick = { show = !show }) {
-                    Text(stringResource(R.string.private_questions, data.questions))
-                }
-                if (show) Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    RunPrivacyScope(data.deviceOnly, openPrivacy)
-                    for (i in 0L until data.entries.len()) {
-                        DecisionRow(model, displayed, i, data.entries.get(i))
-                    }
-                }
-            }
-            if (data.rewritePending) Text(stringResource(R.string.private_copies))
-            Column(Modifier.weight(1f)) { content() }
-        }
-    }
-    val preview = data.preview ?: return
-    AlertDialog(
-        properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
-        onDismissRequest = { model.confirm(displayed, false) },
-        title = { Text(stringResource(R.string.private_redact)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PreviewCounts(preview.placeCount, preview.runCount, preview.exportCount, preview.complete)
-                if (preview.sample) {
-                    for (i in 0L until preview.places.len()) {
-                        val place = preview.places.get(i)
-                        Text(place.kind + " · " + timeLabel(place.firstSeenMs))
-                    }
-                }
-                for (i in 0L until preview.fileRepositories.len()) {
-                    Text(stringResource(R.string.private_repository, preview.fileRepositories.get(i)))
-                }
-                PriorCopies(preview.caveats)
-                Text(stringResource(R.string.private_local))
-                Text(stringResource(R.string.private_copies))
-            }
-        },
-        confirmButton = {
-            Button(onClick = { model.confirm(displayed, true) }) { Text(stringResource(R.string.private_redact)) }
-        },
-        dismissButton = {
-            TextButton(onClick = { model.confirm(displayed, false) }) { Text(stringResource(R.string.cancel)) }
+}
+
+/** The question for one value. Only what the sdk offers for it can be answered, and nothing while an answer is on its way. */
+@Composable
+private fun PrivacyQuestion(entry: PrivacyEntry, onDecide: (PrivacyEntry, keep: Boolean, all: Boolean) -> Unit) {
+    val kind = entry.kind.ifEmpty { stringResource(R.string.private_secret) }
+    val tail = if (entry.tail.isEmpty()) null else stringResource(R.string.private_ends, pageAddress(entry.tail))
+    KitAttention(
+        title = kitFacts(kind, tail).orEmpty(),
+        body = (
+            listOfNotNull(if (entry.recommended) stringResource(R.string.private_recommended) else null, pageTime(entry.firstSeenMillis)) + entry.copies.words()
+            ).joinToString("\n"),
+        command = entry.maskedContext.ifEmpty { null },
+        actions = buildList {
+            if (entry.canRedact) add(KitAction(stringResource(R.string.private_redact)) { onDecide(entry, false, false) })
+            if (entry.canKeep) add(KitAction(stringResource(R.string.private_keep)) { onDecide(entry, true, false) })
+            if (entry.canRedactAll) add(KitAction(stringResource(R.string.private_redact_all)) { onDecide(entry, false, true) })
         },
     )
 }
 
-/** A partial preview must not imply that its counts are exhaustive. */
+/** Each place it went as it was, with the advice to replace it: a redaction does not reach there. */
 @Composable
-internal fun PreviewCounts(places: Long, runs: Long, exports: Long, complete: Boolean) {
-    Text(stringResource(R.string.private_counts, places, runs, exports))
-    if (!complete) Text(stringResource(R.string.private_incomplete))
+private fun List<PriorCopy>.words(): List<String> = map { copy ->
+    listOfNotNull(
+        kitFacts(*copy.who.toTypedArray(), pageTime(copy.atMillis)),
+        if (copy.rotate) stringResource(R.string.private_sent) else null,
+    ).joinToString("\n")
 }
 
-/** UTF-8 bytes of exactly the selected text. A split surrogate or empty
- * selection cannot enter the review.
- */
+/** What a redaction of the selected text would reach (T39). */
+@Immutable
+internal data class PrivacyPreview(
+    val placeCount: Long,
+    val runCount: Long,
+    val exportCount: Long,
+    val complete: Boolean,
+    // those that have it in the name of a file
+    val repositories: List<String> = emptyList(),
+    val copies: List<PriorCopy> = emptyList(),
+)
+
+private fun SidecarPrivacyPreview.toUi(): PrivacyPreview {
+    val names = fileRepositories
+    val sent = caveats
+    return PrivacyPreview(
+        placeCount, runCount, exportCount, complete,
+        repositories = if (names == null) emptyList() else sdkValues(names.len(), names::get) { it },
+        copies = if (sent == null) emptyList() else {
+            sdkValues(sent.len(), sent::get) { copy ->
+                PriorCopy(listOf(copy.provider, copy.model, copy.label).filter(String::isNotBlank), copy.atMs, copy.rotate || copy.possible)
+            }
+        },
+    )
+}
+
+/** T39: how much of the history has the selected text, where it went, and what redacting it does not reach. */
+@Composable
+internal fun PrivacyPreviewDialog(ui: PrivacyUi, preview: PrivacyPreview, onDecide: (confirm: Boolean) -> Unit) {
+    val body = listOfNotNull(
+        stringResource(R.string.private_counts, preview.placeCount, preview.runCount, preview.exportCount),
+        // a count that is not whole is never said as one that is
+        if (preview.complete) null else stringResource(R.string.private_incomplete),
+    ) + preview.repositories.map { stringResource(R.string.private_repository, it) } + preview.copies.words() + listOfNotNull(
+        if (ui.deviceOnly) stringResource(R.string.private_local) else null,
+        stringResource(R.string.private_copies),
+    )
+    PrivateConfirm(
+        title = stringResource(R.string.private_redact), body = body.joinToString("\n\n"),
+        confirm = KitAction(stringResource(R.string.private_redact), enabled = !ui.busy) { onDecide(true) },
+        onDismiss = { onDecide(false) },
+    )
+}
+
+/** UTF-8 bytes of exactly the selected text. A split surrogate or an empty selection is none. */
 internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArray? {
     val start = minOf(anchor, focus)
     val end = maxOf(anchor, focus)
-    if (start < 0 || end > text.length || start >= end) return null
+    if (start < 0 || text.length < end || end <= start) return null
     if (text[start].isLowSurrogate() || text[end - 1].isHighSurrogate()) return null
     val encoded = Charsets.UTF_8.encode(CharBuffer.wrap(text, start, end))
     return try {
@@ -215,23 +202,21 @@ internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArr
 }
 
 /**
- * Preserve the row's typography when selection becomes available.
- * Redact hands only the selected range directly to the SDK without copying.
+ * A text of the run that can be selected. Where the run can be redacted it is
+ * the platform's own view, the only one that gives the selected range to
+ * Redact without the clipboard.
  */
 @Composable
-internal fun RunSelectableText(text: String, color: Color, style: TextStyle? = null) {
+internal fun RunSelectableText(text: String, color: Color, style: TextStyle, modifier: Modifier = Modifier) {
     val action = LocalPrivacyAction.current
-    val rowStyle = style ?: MaterialTheme.typography.bodyMedium
     if (action == null) {
-        Text(text, style = rowStyle, color = color)
+        SelectionContainer(modifier) { Text(text, style = style, color = color) }
         return
     }
     val onSelected by rememberUpdatedState(action)
-    // Ordinary answers keep the platform face. Resolve explicit prompt and tool styles as Compose does.
-    val face = if (style == null) Typeface.DEFAULT else LocalFontFamilyResolver.current.resolve(
-        style.fontFamily, style.fontWeight ?: FontWeight.Normal,
-    ).value as Typeface
+    val face = LocalFontFamilyResolver.current.resolve(style.fontFamily, style.fontWeight ?: FontWeight.Normal).value as Typeface
     AndroidView(
+        modifier = modifier,
         factory = { context ->
             TextView(context).apply {
                 setTextIsSelectable(true)
@@ -260,7 +245,7 @@ internal fun RunSelectableText(text: String, color: Color, style: TextStyle? = n
         update = { view ->
             if (view.text.toString() != text) view.text = text
             view.setTextColor(color.toArgb())
-            view.textSize = rowStyle.fontSize.value
+            view.textSize = style.fontSize.value
             view.typeface = face
         },
     )

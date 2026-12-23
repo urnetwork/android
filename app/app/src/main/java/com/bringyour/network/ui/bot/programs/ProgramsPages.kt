@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.bot.BotPageViewModel
 import com.bringyour.network.ui.bot.amplifiers.AmplifiersFrame
 import com.bringyour.network.ui.bot.amplifiers.MemorySwitch
@@ -30,14 +29,18 @@ import com.bringyour.network.ui.bot.amplifiers.mentorController
 import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
 import com.bringyour.network.ui.bot.host
-import com.bringyour.network.ui.bot.models.ModelsScreen
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
 import com.bringyour.network.ui.bot.review.ReviewerActions
 import com.bringyour.network.ui.bot.review.ReviewerFrame
 import com.bringyour.network.ui.bot.review.ReviewerUi
 import com.bringyour.network.ui.bot.review.reviewerController
 import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.SidecarPage
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.memory.memoryController
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarPlanViewController
 import com.bringyour.sdk.SidecarReviewerViewController
 import java.time.ZoneId
 import kotlinx.coroutines.launch
@@ -180,30 +183,33 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
 @Composable
 internal fun PickModel(task: String, onBack: () -> Unit, onPick: (String) -> Unit) {
     BackHandler(onBack = onBack)
-    ModelsScreen(onBack = onBack, initialTask = task, onModelChosen = onPick)
+    PickerScreen(target = remember(task) { PickerTarget(task = task, choice = true) }, onBack = onBack, onDone = onPick)
+}
+
+/** What a plan lets the person do, over the controller that [page] holds. */
+@Composable
+internal fun planActions(page: SidecarPage<*, SidecarPlanViewController, PlanUi>): PlanActions = remember(page) {
+    object : PlanActions {
+        private val controller get() = page.controller
+
+        override fun refresh() { controller?.refresh() }
+        override fun earlier() { controller?.loadEarlier() }
+        override fun openStep(key: String) { controller?.openStep(key) }
+        override fun closeStep() { controller?.closeStep() }
+        override fun itemsState(stateId: String) { controller?.setItemsState(stateId) }
+        override fun itemsSearch(text: String) { controller?.setItemsSearch(text) }
+        override fun nextItems() { controller?.loadNextItems() }
+        override fun previousItems() { controller?.loadPreviousItems() }
+        override fun refreshItems() { controller?.refreshItems() }
+        override fun itemsAtStart(atStart: Boolean) { controller?.setItemsAtStart(atStart) }
+    }
 }
 
 /** T25 and T27. */
 @Composable
 internal fun PlanPage(programId: String, runId: String, routes: ProgramsRoutes, pages: BotPageViewModel = botPageViewModel()) {
     val page = pages.controller("plan", { sidecar, api -> sidecar.openProgramPlanViewController(api, programId, runId) }, ::planController, isLoading = { it.read.isLoading })
-    val actions = remember(page) {
-        object : PlanActions {
-            private val controller get() = page.controller
-
-            override fun refresh() { controller?.refresh() }
-            override fun earlier() { controller?.loadEarlier() }
-            override fun openStep(key: String) { controller?.openStep(key) }
-            override fun closeStep() { controller?.closeStep() }
-            override fun itemsState(stateId: String) { controller?.setItemsState(stateId) }
-            override fun itemsSearch(text: String) { controller?.setItemsSearch(text) }
-            override fun nextItems() { controller?.loadNextItems() }
-            override fun previousItems() { controller?.loadPreviousItems() }
-            override fun refreshItems() { controller?.refreshItems() }
-            override fun itemsAtStart(atStart: Boolean) { controller?.setItemsAtStart(atStart) }
-        }
-    }
-    PlanFrame(page.shown(), pages.host(), actions, routes::back, onNeedsYou = { routes.run(runId, "") })
+    PlanFrame(page.shown(), pages.host(), planActions(page), routes::back, onNeedsYou = { routes.run(runId, "") })
 }
 
 /** T18. */

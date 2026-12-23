@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.bot.balance.ComputeRequestInbox
+import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -100,7 +100,7 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
             }
         }
     }
-    ApprovalsFrame(page.shown(), host, actions, onBack, planRequests = { ComputeRequestInbox() })
+    ApprovalsFrame(page.shown(), host, actions, onBack, planRequests = { PlanRequests() })
 }
 
 /** The page in its frame, drawn from state alone. */

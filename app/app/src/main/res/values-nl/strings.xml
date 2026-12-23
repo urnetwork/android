@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Map wordt geïndexeerd…</string>
     <string name="agent_prefs_instructions">Instructies</string>
     <string name="agent_prefs_merge">Samenvoegen</string>
-    <string name="agent_prefs_minutes">minuten</string>
     <string name="agent_prefs_moved">Dit is op een ander apparaat gewijzigd. Zo staat het nu ingesteld.</string>
     <string name="agent_prefs_no_folders">Er zijn geen andere mappen te verifiëren voor dit account.</string>
     <string name="agent_prefs_pull">Pull request</string>
     <string name="agent_prefs_revoke">Intrekken</string>
     <string name="agent_prefs_saved">Wijziging opgeslagen</string>
     <string name="agent_prefs_standing">Afronden zonder vragen</string>
-    <string name="agent_prefs_time">Lokale tijd (HH:mm)</string>
     <string name="agent_prefs_unavailable">Instellingen konden niet worden geverifieerd. Laad ze opnieuw voordat je ze wijzigt.</string>
     <string name="agent_prefs_update">Werk de app bij om dit te wijzigen.</string>
     <string name="allow_local_connections">Sta lokale verbindingen toe</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s is afwezig</string>
     <string name="attached_busy">Bezet</string>
     <string name="attached_failed">Verzoek niet bevestigd. Controleer de sessie voordat je het opnieuw probeert.</string>
-    <string name="attached_left_open">Nog open</string>
     <string name="attached_no_session">Geen open sessie voor dit model.</string>
     <string name="attached_no_stop">Kan hier niet worden gestopt</string>
     <string name="attached_none">Er is nog niets naar een open sessie gestuurd.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Nog geen uitvoeringen</string>
     <string name="bot_agent_no_summaries">Geen samenvattingen beschikbaar</string>
     <string name="bot_agent_no_threads">Nog geen gesprekken</string>
-    <string name="bot_agent_program">Programma</string>
     <string name="bot_agent_retired">Buiten dienst</string>
     <string name="bot_agent_run_open">Bezig</string>
     <string name="bot_agent_runs_on">Draait op</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Geëxporteerde bestanden worden niet meer beschermd door sidecar.</string>
     <string name="bot_file_which">Welk bestand?</string>
     <string name="bot_file_yours">Van jou</string>
-    <string name="bot_harness_measured">Gemeten</string>
     <string name="bot_harness_strength_explanation">Meer structuur voor kleinere modellen, minder voor sterke.</string>
     <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
-    <string name="bot_harness_unmeasured">Nog niet gemeten</string>
     <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
     <string name="bot_harnesses_create_line">Een harness in een enclave, op de machine en bij de provider die je kiest, met een uurprijs.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">in een TEE</string>
     <string name="bot_run_carries_on">De agent gaat ondertussen door.</string>
     <string name="bot_run_compact">Comprimeren</string>
-    <string name="bot_run_compact_auto">Automatisch comprimeren bij %1$d%% komt eraan</string>
     <string name="bot_run_compact_context">Context in gebruik: %1$d van %2$d tokens</string>
     <string name="bot_run_compact_failed">De context is niet gecomprimeerd</string>
     <string name="bot_run_compact_focus">Waar de focus op blijft (optioneel)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">dit antwoord %1$s</string>
     <string name="bot_run_cost_run">deze run %1$s</string>
-    <string name="bot_run_decide_failed">Je beslissing is niet verwerkt</string>
     <string name="bot_run_denied">Geweigerd</string>
     <string name="bot_run_deny">Weigeren</string>
     <string name="bot_run_duration">%1$s s</string>
-    <string name="bot_run_empty">Vraag om iets op dit apparaat te doen. Het werk van de agent verschijnt hier terwijl het gebeurt.</string>
     <string name="bot_run_ended">Deze sessie eindigde toen de app naar de achtergrond ging. Een nieuw bericht start een nieuwe.</string>
     <string name="bot_run_exited">%1$s is klaar</string>
     <string name="bot_run_exposed">Kan worden blootgesteld</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">De run heeft nodig dat je een melding leest voordat hij verdergaat</string>
     <string name="bot_run_notice_unread">Deze melding kon hier niet worden gelezen</string>
     <string name="bot_run_open_failed">Dit apparaat kon niet worden voorbereid om agents uit te voeren</string>
-    <string name="bot_run_opening">Dit apparaat wordt voorbereid…</string>
     <string name="bot_run_output">Uitvoer</string>
     <string name="bot_run_output_start">Vanaf het begin</string>
     <string name="bot_run_placeholder">Bericht aan de agent</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Bekijk berichten en stuur opdrachten. Als de agent bezig is, wacht je opdracht.</string>
     <string name="bot_sessions_last_active">Laatst actief: %1$s</string>
     <string name="bot_sessions_list_failed">Sessies konden niet worden gelezen.</string>
-    <string name="bot_sessions_loading">Sessies zoeken</string>
     <string name="bot_sessions_no_harness">Sessies verschijnen hier zodra dit apparaat klaar is om agents uit te voeren.</string>
     <string name="bot_sessions_no_matches">Geen overeenkomende sessies op dit apparaat.</string>
     <string name="bot_sessions_partial">Een deel van de sessiegeschiedenis kon niet worden doorzocht.</string>
     <string name="bot_sessions_refused">Toegang tot de sessiegeschiedenis is geweigerd.</string>
-    <string name="bot_sessions_returned_matches">Gevonden resultaten: %1$d</string>
     <string name="bot_sessions_run_id">Sessie %1$s</string>
     <string name="bot_sessions_search_action">Zoeken</string>
     <string name="bot_sessions_search_field">Sessies zoeken</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Wacht op jou</string>
     <string name="bot_thr_why">Waarom het openstaat</string>
     <string name="bot_thr_zero">Niets meer open</string>
-    <string name="bot_wait_holds_agent">Agent</string>
-    <string name="bot_wait_holds_call">Aanroep</string>
     <string name="bot_wait_holds_run">Uitvoering</string>
     <string name="bot_wait_holds_session">Sessie</string>
     <string name="bot_wait_job">Taak</string>
     <string name="bot_wait_parked">Gepauzeerd</string>
     <string name="bot_wait_waited">%1$s gewacht op %2$s</string>
-    <string name="bot_wait_waiting_on_you">Wacht op jou (%1$d)</string>
-    <string name="bot_work_active_ago">actief %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d van %3$d</string>
-    <string name="bot_work_ended_at">Geëindigd bij %1$d van %2$d</string>
-    <string name="bot_work_failed_at">Mislukt bij %1$d van %2$d</string>
     <string name="bot_work_final_unknown">Hoe deze run eindigde, is niet bekend</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Inactief</string>
-    <string name="bot_work_last_observed">Laatst gezien: %1$s</string>
-    <string name="bot_work_loading">Plan laden…</string>
     <string name="bot_work_needs_you">Heeft je nodig (%1$d)</string>
     <string name="bot_work_new_goal">Nieuw doel</string>
-    <string name="bot_work_no_goal">Geen doel</string>
     <string name="bot_work_no_goal_reported">Geen doel gemeld</string>
     <string name="bot_work_of">%1$d van %2$d</string>
-    <string name="bot_work_offline">Offline</string>
     <string name="bot_work_open_plan">Plan openen</string>
     <string name="bot_work_plan_updated">Plan bijgewerkt</string>
-    <string name="bot_work_progress_unavailable">Voortgang niet beschikbaar</string>
     <string name="bot_work_reported">Gemeld door het programma</string>
     <string name="bot_work_seen_ago">laatst gezien %1$s</string>
     <string name="bot_work_step_blocked">Geblokkeerd</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Mislukt</string>
     <string name="bot_work_step_skipped">Overgeslagen</string>
     <string name="bot_work_step_todo">Te doen</string>
-    <string name="bot_work_stopped_at">Gestopt bij %1$d van %2$d</string>
     <string name="bot_work_unavailable">Het plan is nu niet beschikbaar</string>
     <string name="bot_work_waiting">Wacht</string>
     <string name="bot_work_working">Bezig</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Klaar wanneer</string>
     <string name="plan_earlier_goals">Eerdere doelen</string>
     <string name="plan_limit_always_wait">Altijd wachten</string>
-    <string name="plan_limit_local">Doorgaan met %1$s op dit apparaat</string>
     <string name="plan_limit_nothing_yet">Er draait niets en er wordt niets in rekening gebracht tot je kiest.</string>
     <string name="plan_limit_paid">Doorgaan met %1$s: %2$s in, %3$s uit per miljoen tokens</string>
     <string name="plan_limit_resets">Wordt gereset: %1$s</string>
@@ -4524,37 +4496,13 @@
         <item quantity="one">%1$d toegevoegd</item>
         <item quantity="other">%1$d toegevoegd</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d agent actief</item>
-        <item quantity="other">%1$d agents actief</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d geblokkeerd</item>
         <item quantity="other">%1$d geblokkeerd</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">%1$d klaar in 24 uur</item>
-        <item quantity="other">%1$d klaar in 24 uur</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d klaar</item>
-        <item quantity="other">%1$d klaar</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d mislukt</item>
         <item quantity="other">%1$d mislukt</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">nog ongeveer %1$d uur</item>
-        <item quantity="other">nog ongeveer %1$d uur</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">nog ongeveer %1$d min</item>
-        <item quantity="other">nog ongeveer %1$d min</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d open</item>
-        <item quantity="other">%1$d open</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d overgeslagen</item>

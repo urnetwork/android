@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Klasör dizine ekleniyor…</string>
     <string name="agent_prefs_instructions">Talimatlar</string>
     <string name="agent_prefs_merge">Birleştir</string>
-    <string name="agent_prefs_minutes">dakika</string>
     <string name="agent_prefs_moved">Bu, başka bir cihazda değiştirildi. Şu anki hali burada.</string>
     <string name="agent_prefs_no_folders">Bu hesap için başka klasör doğrulanamıyor.</string>
     <string name="agent_prefs_pull">Çekme isteği</string>
     <string name="agent_prefs_revoke">İzni kaldır</string>
     <string name="agent_prefs_saved">Değişiklik kaydedildi</string>
     <string name="agent_prefs_standing">Sormadan bitir</string>
-    <string name="agent_prefs_time">Yerel saat (HH:mm)</string>
     <string name="agent_prefs_unavailable">Ayarlar doğrulanamadı. Değiştirmeden önce yeniden yükleyin.</string>
     <string name="agent_prefs_update">Bunu değiştirmek için uygulamayı güncelleyin.</string>
     <string name="allow_local_connections">Yerel bağlantılara izin ver</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s uzakta</string>
     <string name="attached_busy">Meşgul</string>
     <string name="attached_failed">İstek doğrulanamadı. Yeniden denemeden önce oturumu kontrol edin.</string>
-    <string name="attached_left_open">Açık kalanlar</string>
     <string name="attached_no_session">Bu model için açık oturum yok.</string>
     <string name="attached_no_stop">Buradan durdurulamaz</string>
     <string name="attached_none">Açık bir oturuma henüz bir şey gönderilmedi.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Henüz çalıştırma yok</string>
     <string name="bot_agent_no_summaries">Kullanılabilir özet yok</string>
     <string name="bot_agent_no_threads">Henüz konuşma yok</string>
-    <string name="bot_agent_program">Program</string>
     <string name="bot_agent_retired">Emekli</string>
     <string name="bot_agent_run_open">Sürüyor</string>
     <string name="bot_agent_runs_on">Çalıştığı yer</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Dışa aktarılan dosyalar artık sidecar tarafından korunmaz.</string>
     <string name="bot_file_which">Hangi dosya?</string>
     <string name="bot_file_yours">Sizin sürümünüz</string>
-    <string name="bot_harness_measured">Ölçüldü</string>
     <string name="bot_harness_strength_explanation">Küçük modeller için daha fazla, güçlü modeller için daha az yapı.</string>
     <string name="bot_harness_strong">Güçlü çalıştırma ortamı</string>
-    <string name="bot_harness_unmeasured">Henüz ölçülmedi</string>
     <string name="bot_harness_weak">Zayıf çalıştırma ortamı</string>
     <string name="bot_harnesses_create">Uzak harness oluştur</string>
     <string name="bot_harnesses_create_line">Seçtiğiniz makinede ve sağlayıcıda, bir enklav içinde çalışan, saatlik ücretli bir harness.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">bir TEE içinde</string>
     <string name="bot_run_carries_on">Ajan bu arada çalışmaya devam ediyor.</string>
     <string name="bot_run_compact">Sıkıştır</string>
-    <string name="bot_run_compact_auto">%%%1$d doluluğunda otomatik sıkıştırma yakında geliyor</string>
     <string name="bot_run_compact_context">Kullanılan bağlam: %2$d belirteçten %1$d</string>
     <string name="bot_run_compact_failed">Bağlam sıkıştırılmadı</string>
     <string name="bot_run_compact_focus">Odakta tutulacak konu (isteğe bağlı)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%%%1$d</string>
     <string name="bot_run_cost_answer">bu yanıt %1$s</string>
     <string name="bot_run_cost_run">bu çalıştırma %1$s</string>
-    <string name="bot_run_decide_failed">Kararınız alınmadı</string>
     <string name="bot_run_denied">Reddedildi</string>
     <string name="bot_run_deny">Reddet</string>
     <string name="bot_run_duration">%1$s sn</string>
-    <string name="bot_run_empty">Bu cihazda yapılmasını istediğiniz bir şey isteyin. Ajanın çalışması gerçekleştikçe burada görünür.</string>
     <string name="bot_run_ended">Uygulama arka plana geçtiğinde bu oturum sona erdi. Yeni bir mesaj yeni bir oturum başlatır.</string>
     <string name="bot_run_exited">%1$s bitti</string>
     <string name="bot_run_exposed">Açığa çıkabilir</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">Çalıştırmanın devam etmesi için bir bildirimi okumanız gerekiyor</string>
     <string name="bot_run_notice_unread">Bu bildirim burada okunamadı</string>
     <string name="bot_run_open_failed">Bu cihaz ajan çalıştırmaya hazırlanamadı</string>
-    <string name="bot_run_opening">Bu cihaz hazırlanıyor…</string>
     <string name="bot_run_output">Çıktı</string>
     <string name="bot_run_output_start">Baştan</string>
     <string name="bot_run_placeholder">Ajana mesaj yazın</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Mesajları izleyin ve talimat gönderin. Aracı meşgulse talimatınız bekler.</string>
     <string name="bot_sessions_last_active">Son etkinlik: %1$s</string>
     <string name="bot_sessions_list_failed">Oturumlar okunamadı.</string>
-    <string name="bot_sessions_loading">Oturumlar aranıyor</string>
     <string name="bot_sessions_no_harness">Bu cihaz ajan çalıştırmaya hazır olduğunda oturumlar burada görünür.</string>
     <string name="bot_sessions_no_matches">Bu cihazda eşleşen oturum yok.</string>
     <string name="bot_sessions_partial">Oturum geçmişinin bir bölümünde arama yapılamadı.</string>
     <string name="bot_sessions_refused">Oturum geçmişine erişim reddedildi.</string>
-    <string name="bot_sessions_returned_matches">Bulunan eşleşmeler: %1$d</string>
     <string name="bot_sessions_run_id">Oturum %1$s</string>
     <string name="bot_sessions_search_action">Ara</string>
     <string name="bot_sessions_search_field">Oturumları ara</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Sizi bekliyor</string>
     <string name="bot_thr_why">Neden açık</string>
     <string name="bot_thr_zero">Bekleyen iş yok</string>
-    <string name="bot_wait_holds_agent">Aracı</string>
-    <string name="bot_wait_holds_call">Çağrı</string>
     <string name="bot_wait_holds_run">Çalıştırma</string>
     <string name="bot_wait_holds_session">Oturum</string>
     <string name="bot_wait_job">Görev</string>
     <string name="bot_wait_parked">Beklemede</string>
     <string name="bot_wait_waited">%2$s için %1$s beklendi</string>
-    <string name="bot_wait_waiting_on_you">Sizi bekleyenler (%1$d)</string>
-    <string name="bot_work_active_ago">%1$s etkindi</string>
-    <string name="bot_work_batch">%1$s: %2$d/%3$d</string>
-    <string name="bot_work_ended_at">%1$d/%2$d noktasında sona erdi</string>
-    <string name="bot_work_failed_at">%1$d/%2$d noktasında başarısız oldu</string>
     <string name="bot_work_final_unknown">Bu çalıştırmanın nasıl bittiği bilinmiyor</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Boşta</string>
-    <string name="bot_work_last_observed">Son görülen: %1$s</string>
-    <string name="bot_work_loading">Plan yükleniyor…</string>
     <string name="bot_work_needs_you">Sizi bekliyor (%1$d)</string>
     <string name="bot_work_new_goal">Yeni hedef</string>
-    <string name="bot_work_no_goal">Hedef yok</string>
     <string name="bot_work_no_goal_reported">Bildirilen hedef yok</string>
     <string name="bot_work_of">%1$d/%2$d</string>
-    <string name="bot_work_offline">Çevrimdışı</string>
     <string name="bot_work_open_plan">Planı aç</string>
     <string name="bot_work_plan_updated">Plan güncellendi</string>
-    <string name="bot_work_progress_unavailable">İlerleme kullanılamıyor</string>
     <string name="bot_work_reported">Program tarafından bildirildi</string>
     <string name="bot_work_seen_ago">son görülme %1$s</string>
     <string name="bot_work_step_blocked">Engellendi</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Başarısız</string>
     <string name="bot_work_step_skipped">Atlandı</string>
     <string name="bot_work_step_todo">Yapılacak</string>
-    <string name="bot_work_stopped_at">%1$d/%2$d noktasında durduruldu</string>
     <string name="bot_work_unavailable">Plan şu anda kullanılamıyor</string>
     <string name="bot_work_waiting">Bekliyor</string>
     <string name="bot_work_working">Çalışıyor</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Tamamlanma koşulu</string>
     <string name="plan_earlier_goals">Önceki hedefler</string>
     <string name="plan_limit_always_wait">Her zaman bekle</string>
-    <string name="plan_limit_local">Bu cihazda %1$s ile devam et</string>
     <string name="plan_limit_nothing_yet">Siz seçene kadar hiçbir şey çalışmaz ve ücret alınmaz.</string>
     <string name="plan_limit_paid">%1$s ile devam et: milyon token başına giriş %2$s, çıkış %3$s</string>
     <string name="plan_limit_resets">Sıfırlanma: %1$s</string>
@@ -4524,37 +4496,13 @@
         <item quantity="one">%1$d eklendi</item>
         <item quantity="other">%1$d eklendi</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d ajan çalışıyor</item>
-        <item quantity="other">%1$d ajan çalışıyor</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">%1$d engellendi</item>
         <item quantity="other">%1$d engellendi</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">24 saatte %1$d tamamlandı</item>
-        <item quantity="other">24 saatte %1$d tamamlandı</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">%1$d tamamlandı</item>
-        <item quantity="other">%1$d tamamlandı</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d başarısız</item>
         <item quantity="other">%1$d başarısız</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">yaklaşık %1$d sa kaldı</item>
-        <item quantity="other">yaklaşık %1$d sa kaldı</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">yaklaşık %1$d dk kaldı</item>
-        <item quantity="other">yaklaşık %1$d dk kaldı</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">%1$d açık</item>
-        <item quantity="other">%1$d açık</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d atlandı</item>

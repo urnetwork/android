@@ -8,19 +8,13 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.bot.models.ModelsPart
-import com.bringyour.network.ui.bot.models.ModelsViewModel
-import com.bringyour.network.ui.bot.review.DeliveryReviewRow
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -56,16 +50,12 @@ internal fun BotAgentPage(
     onAgent: (name: String) -> Unit,
     onMessage: () -> Unit,
     onRun: (runId: String) -> Unit,
-    reviewModels: ModelsViewModel = hiltViewModel(),
+    onReviewer: () -> Unit,
+    onAmplifiers: (agentId: String) -> Unit,
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
     val now = rememberMinute()
-    val reviewer = remember(reviewModels, viewModel.name) { reviewModels.reviewer(viewModel.name) }
-    LifecycleResumeEffect(reviewer) {
-        reviewModels.showAgentReview(reviewer)
-        onPauseOrDispose { reviewModels.showAgentReview(null) }
-    }
     BotAgentFrame(
         name = viewModel.name,
         ui = ui,
@@ -76,14 +66,8 @@ internal fun BotAgentPage(
         onAgent = onAgent,
         onMessage = onMessage,
         onRun = onRun,
-        review = {
-            val models = reviewModels.model.ui
-            val catalog = (models.catalog as? ModelsPart.Ready)?.value
-            val settings = (models.settings as? ModelsPart.Ready)?.value
-            if (models.host == null && catalog != null && settings?.unreadable == false) {
-                DeliveryReviewRow(reviewer, catalog.entries.filter { it.signed && reviewModels.model.choosable(it) }.flatMap { it.names })
-            }
-        },
+        onReviewer = onReviewer,
+        onAmplifiers = onAmplifiers,
     )
     ui?.threadShown?.let { BotThreadSheet(ui.thread, it, now, viewModel.actions::closeThread, viewModel.actions::retry) }
 }
@@ -100,7 +84,8 @@ internal fun BotAgentFrame(
     onAgent: (String) -> Unit,
     onMessage: () -> Unit,
     onRun: (String) -> Unit,
-    review: (@Composable () -> Unit)? = null,
+    onReviewer: (() -> Unit)? = null,
+    onAmplifiers: ((agentId: String) -> Unit)? = null,
 ) {
     val failed = stringResource(R.string.something_went_wrong)
     val unavailable = stringResource(R.string.sidecar_state_unavailable)
@@ -123,6 +108,8 @@ internal fun BotAgentFrame(
     val threadsTitle = counted(stringResource(R.string.bot_agent_threads), ui?.threadCount ?: 0, ui?.threads?.size ?: 0)
     val childrenTitle = counted(stringResource(R.string.bot_agents_started_by, name), ui?.childCount ?: 0, ui?.children?.size ?: 0)
     val runsTitle = counted(stringResource(R.string.bot_runs), ui?.runCount ?: 0, ui?.runs?.size ?: 0)
+    val reviewer = stringResource(R.string.delivery_review_title)
+    val amplifiers = stringResource(R.string.amp_title)
     KitScreen(
         title = name,
         onBack = onBack,
@@ -184,7 +171,15 @@ internal fun BotAgentFrame(
                         )
                     }
                 }
-                if (review != null && !facts.retired) block("review") { review() }
+                if (!facts.retired && (onReviewer != null || onAmplifiers != null)) {
+                    group("choices") {
+                        onReviewer?.let { KitRow(title = reviewer, end = KitEnd.Go(), onClick = it) }
+                        // its mentor and its memory are chosen on the session that is open here
+                        if (onAmplifiers != null && facts.openAgentId.isNotEmpty()) {
+                            KitRow(title = amplifiers, end = KitEnd.Go(), onClick = { onAmplifiers(facts.openAgentId) })
+                        }
+                    }
+                }
             }
         }
     }

@@ -224,6 +224,8 @@ internal data class BotAgentFacts(
     val harness: String = "",
     val model: String = "",
     val strength: String = "",
+    // its session that is open in this device's harness, "" for none
+    val openAgentId: String = "",
     val state: String,
     val activity: String = "",
     val task: String = "",
@@ -287,6 +289,7 @@ internal class SdkBotAgentController(
                     harness = it.harness,
                     model = it.model,
                     strength = it.strength,
+                    openAgentId = it.openAgentId,
                     state = it.state,
                     activity = it.activity,
                     task = it.task,
@@ -337,8 +340,6 @@ internal data class BotApproval(
     val text: String,
     // its run read content from outside
     val tainted: Boolean = false,
-    // a result that did not pass its review is read and decided on its own page
-    val reviewRunId: String = "",
     val canApprove: Boolean = false,
     val canDeny: Boolean = false,
     val deciding: Boolean = false,
@@ -364,7 +365,8 @@ internal class SdkBotApprovalsController(
         return BotApprovalsUi(
             shown = kitShown(snapshot.read.state, snapshot.read.stale, snapshot.read.canRetry),
             agentId = snapshot.agentId,
-            approvals = sdkValues(approvals.len(), approvals::get, ::approvalOf),
+            // a result that did not pass its review is decided on its own card (T71)
+            approvals = sdkValues(approvals.len(), approvals::get) { if (it.reviewRunId.isEmpty()) approvalOf(it) else null }.filterNotNull(),
             waitingCount = snapshot.waitingCount.toInt(),
         )
     }
@@ -378,7 +380,6 @@ internal class SdkBotApprovalsController(
             atMillis = detail.atMillis,
             text = detail.text,
             tainted = approval.tainted,
-            reviewRunId = approval.reviewRunId,
             canApprove = detail.canApprove,
             canDeny = detail.canDeny,
             deciding = approval.decidingId.isNotEmpty(),

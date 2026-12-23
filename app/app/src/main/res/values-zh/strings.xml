@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">正在为文件夹编制索引…</string>
     <string name="agent_prefs_instructions">指令</string>
     <string name="agent_prefs_merge">合并</string>
-    <string name="agent_prefs_minutes">分钟</string>
     <string name="agent_prefs_moved">此项已在另一台设备上更改。这是现在的设置。</string>
     <string name="agent_prefs_no_folders">无法为此账号验证其他文件夹。</string>
     <string name="agent_prefs_pull">拉取请求</string>
     <string name="agent_prefs_revoke">撤销</string>
     <string name="agent_prefs_saved">更改已保存</string>
     <string name="agent_prefs_standing">无需询问即可完成</string>
-    <string name="agent_prefs_time">本地时间 (HH:mm)</string>
     <string name="agent_prefs_unavailable">无法验证这些设置。更改前请重新加载。</string>
     <string name="agent_prefs_update">请更新应用后再更改此项。</string>
     <string name="allow_local_connections">允许本地连接</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">%1$s 暂时离开</string>
     <string name="attached_busy">忙碌</string>
     <string name="attached_failed">无法确认请求。请先检查会话再重试。</string>
-    <string name="attached_left_open">尚未完成</string>
     <string name="attached_no_session">此模型没有打开的会话。</string>
     <string name="attached_no_stop">无法从这里停止</string>
     <string name="attached_none">尚未向打开的会话发送任何内容。</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">暂无运行</string>
     <string name="bot_agent_no_summaries">没有可用的摘要</string>
     <string name="bot_agent_no_threads">暂无会话</string>
-    <string name="bot_agent_program">计划</string>
     <string name="bot_agent_retired">已退役</string>
     <string name="bot_agent_run_open">进行中</string>
     <string name="bot_agent_runs_on">运行于</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">导出的文件将不再受 sidecar 保护。</string>
     <string name="bot_file_which">哪个文件？</string>
     <string name="bot_file_yours">你的版本</string>
-    <string name="bot_harness_measured">已测量</string>
     <string name="bot_harness_strength_explanation">为较小的模型提供更多结构，为强大的模型提供更少结构。</string>
     <string name="bot_harness_strong">强运行框架</string>
-    <string name="bot_harness_unmeasured">尚未测量</string>
     <string name="bot_harness_weak">弱运行框架</string>
     <string name="bot_harnesses_create">创建远程 harness</string>
     <string name="bot_harnesses_create_line">在飞地中运行的 harness，使用你选择的机器和提供商，按小时计价。</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">在 TEE 中</string>
     <string name="bot_run_carries_on">在此期间智能体会继续工作。</string>
     <string name="bot_run_compact">压缩</string>
-    <string name="bot_run_compact_auto">%1$d%% 时自动压缩即将推出</string>
     <string name="bot_run_compact_context">已用上下文：%1$d / %2$d 个令牌</string>
     <string name="bot_run_compact_failed">上下文未压缩</string>
     <string name="bot_run_compact_focus">需要保留的重点（可选）</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">本次回答 %1$s</string>
     <string name="bot_run_cost_run">本次运行 %1$s</string>
-    <string name="bot_run_decide_failed">你的决定未被采纳</string>
     <string name="bot_run_denied">已拒绝</string>
     <string name="bot_run_deny">拒绝</string>
     <string name="bot_run_duration">%1$s 秒</string>
-    <string name="bot_run_empty">请让它在此设备上完成某件事。智能体的工作会在进行时显示在这里。</string>
     <string name="bot_run_ended">应用转入后台时此会话已结束。发送新消息将开始新会话。</string>
     <string name="bot_run_exited">%1$s 已完成</string>
     <string name="bot_run_exposed">可能会暴露</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">继续之前，运行需要你阅读一则通知</string>
     <string name="bot_run_notice_unread">无法在此读取此通知</string>
     <string name="bot_run_open_failed">无法让此设备准备好运行智能体</string>
-    <string name="bot_run_opening">正在准备此设备…</string>
     <string name="bot_run_output">输出</string>
     <string name="bot_run_output_start">从头开始</string>
     <string name="bot_run_placeholder">给智能体发消息</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">查看消息并发送指令。智能体忙碌时，指令会排队等候。</string>
     <string name="bot_sessions_last_active">上次活动：%1$s</string>
     <string name="bot_sessions_list_failed">无法读取会话。</string>
-    <string name="bot_sessions_loading">正在搜索会话</string>
     <string name="bot_sessions_no_harness">此设备准备好运行智能体后，会话会显示在这里。</string>
     <string name="bot_sessions_no_matches">此设备上没有匹配的会话。</string>
     <string name="bot_sessions_partial">无法搜索部分会话历史记录。</string>
     <string name="bot_sessions_refused">会话历史记录的访问请求被拒绝。</string>
-    <string name="bot_sessions_returned_matches">返回的匹配项：%1$d</string>
     <string name="bot_sessions_run_id">会话 %1$s</string>
     <string name="bot_sessions_search_action">搜索</string>
     <string name="bot_sessions_search_field">搜索会话</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">等你处理</string>
     <string name="bot_thr_why">为何未完成</string>
     <string name="bot_thr_zero">无未完成事项</string>
-    <string name="bot_wait_holds_agent">智能体</string>
-    <string name="bot_wait_holds_call">调用</string>
     <string name="bot_wait_holds_run">运行</string>
     <string name="bot_wait_holds_session">会话</string>
     <string name="bot_wait_job">任务</string>
     <string name="bot_wait_parked">已挂起</string>
     <string name="bot_wait_waited">等待%2$s用了%1$s</string>
-    <string name="bot_wait_waiting_on_you">等你处理（%1$d）</string>
-    <string name="bot_work_active_ago">%1$s活跃</string>
-    <string name="bot_work_batch">%1$s：%2$d/%3$d</string>
-    <string name="bot_work_ended_at">在 %1$d/%2$d 处结束</string>
-    <string name="bot_work_failed_at">在 %1$d/%2$d 处失败</string>
     <string name="bot_work_final_unknown">不清楚这次运行是如何结束的</string>
-    <string name="bot_work_group">%1$s（%2$d）</string>
-    <string name="bot_work_idle">空闲</string>
-    <string name="bot_work_last_observed">最后看到：%1$s</string>
-    <string name="bot_work_loading">正在加载计划…</string>
     <string name="bot_work_needs_you">需要你处理（%1$d）</string>
     <string name="bot_work_new_goal">新目标</string>
-    <string name="bot_work_no_goal">无目标</string>
     <string name="bot_work_no_goal_reported">未报告目标</string>
     <string name="bot_work_of">%1$d/%2$d</string>
-    <string name="bot_work_offline">离线</string>
     <string name="bot_work_open_plan">打开计划</string>
     <string name="bot_work_plan_updated">计划已更新</string>
-    <string name="bot_work_progress_unavailable">无法显示进度</string>
     <string name="bot_work_reported">由程序报告</string>
     <string name="bot_work_seen_ago">最后在线 %1$s</string>
     <string name="bot_work_step_blocked">受阻</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">失败</string>
     <string name="bot_work_step_skipped">已跳过</string>
     <string name="bot_work_step_todo">待办</string>
-    <string name="bot_work_stopped_at">在 %1$d/%2$d 处停止</string>
     <string name="bot_work_unavailable">计划暂时不可用</string>
     <string name="bot_work_waiting">等待中</string>
     <string name="bot_work_working">工作中</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">完成条件</string>
     <string name="plan_earlier_goals">先前的目标</string>
     <string name="plan_limit_always_wait">始终等待</string>
-    <string name="plan_limit_local">在此设备上使用 %1$s 继续</string>
     <string name="plan_limit_nothing_yet">在你选择之前，不会运行任何内容，也不会收取任何费用。</string>
     <string name="plan_limit_paid">使用 %1$s 继续：每百万 token 输入 %2$s，输出 %3$s</string>
     <string name="plan_limit_resets">重置时间：%1$s</string>
@@ -4511,29 +4483,11 @@
     <plurals name="bot_work_added">
         <item quantity="other">新增 %1$d 项</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="other">%1$d 个智能体正在运行</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="other">%1$d 项受阻</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="other">24 小时内完成 %1$d 项</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="other">完成 %1$d 项</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 个失败</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">大约还剩 %1$d 小时</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">大约还剩 %1$d 分钟</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="other">%1$d 项未完成</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">跳过 %1$d 项</item>

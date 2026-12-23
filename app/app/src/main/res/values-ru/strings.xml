@@ -95,14 +95,12 @@
     <string name="agent_prefs_indexing">Индексация папки…</string>
     <string name="agent_prefs_instructions">Инструкции</string>
     <string name="agent_prefs_merge">Слияние</string>
-    <string name="agent_prefs_minutes">минуты</string>
     <string name="agent_prefs_moved">Это изменили на другом устройстве. Вот текущее значение.</string>
     <string name="agent_prefs_no_folders">Для этой учётной записи нельзя подтвердить другие папки.</string>
     <string name="agent_prefs_pull">Запрос на слияние</string>
     <string name="agent_prefs_revoke">Отозвать</string>
     <string name="agent_prefs_saved">Изменение сохранено</string>
     <string name="agent_prefs_standing">Завершать без запроса</string>
-    <string name="agent_prefs_time">Местное время (HH:mm)</string>
     <string name="agent_prefs_unavailable">Не удалось проверить настройки. Загрузите их снова перед изменением.</string>
     <string name="agent_prefs_update">Обновите приложение, чтобы изменить это.</string>
     <string name="allow_local_connections">Разрешить локальные подключения</string>
@@ -264,7 +262,6 @@
     <string name="attached_away">Устройство %1$s не отвечает</string>
     <string name="attached_busy">Занят</string>
     <string name="attached_failed">Запрос не подтверждён. Перед повторной попыткой проверьте сеанс.</string>
-    <string name="attached_left_open">Осталось открытым</string>
     <string name="attached_no_session">Для этой модели нет открытых сеансов.</string>
     <string name="attached_no_stop">Отсюда остановить нельзя</string>
     <string name="attached_none">В открытый сеанс пока ничего не отправлено.</string>
@@ -453,7 +450,6 @@
     <string name="bot_agent_no_runs">Запусков пока нет</string>
     <string name="bot_agent_no_summaries">Нет доступных сводок</string>
     <string name="bot_agent_no_threads">Переписок пока нет</string>
-    <string name="bot_agent_program">Программа</string>
     <string name="bot_agent_retired">Выведен из работы</string>
     <string name="bot_agent_run_open">Выполняется</string>
     <string name="bot_agent_runs_on">Работает на</string>
@@ -546,10 +542,8 @@
     <string name="bot_file_warning">Экспортированные файлы больше не защищены sidecar.</string>
     <string name="bot_file_which">Какой файл?</string>
     <string name="bot_file_yours">Ваша версия</string>
-    <string name="bot_harness_measured">Измерено</string>
     <string name="bot_harness_strength_explanation">Больше структуры для небольших моделей, меньше для мощных.</string>
     <string name="bot_harness_strong">Сильная среда выполнения</string>
-    <string name="bot_harness_unmeasured">Пока не измерено</string>
     <string name="bot_harness_weak">Слабая среда выполнения</string>
     <string name="bot_harnesses_create">Создать удалённую оболочку</string>
     <string name="bot_harnesses_create_line">Оболочка в анклаве, на выбранной вами машине и у выбранного поставщика, с почасовой оплатой.</string>
@@ -585,7 +579,6 @@
     <string name="bot_run_badge_tee">в TEE</string>
     <string name="bot_run_carries_on">Агент тем временем продолжает работу.</string>
     <string name="bot_run_compact">Сжать</string>
-    <string name="bot_run_compact_auto">Автоматическое сжатие при %1$d%% скоро появится</string>
     <string name="bot_run_compact_context">Используется контекста: %1$d из %2$d токенов</string>
     <string name="bot_run_compact_failed">Контекст не сжат</string>
     <string name="bot_run_compact_focus">На чём сосредоточиться (необязательно)</string>
@@ -597,11 +590,9 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">этот ответ %1$s</string>
     <string name="bot_run_cost_run">этот запуск %1$s</string>
-    <string name="bot_run_decide_failed">Ваше решение не принято</string>
     <string name="bot_run_denied">Отклонено</string>
     <string name="bot_run_deny">Отклонить</string>
     <string name="bot_run_duration">%1$s с</string>
-    <string name="bot_run_empty">Попросите сделать что-нибудь на этом устройстве. Работа агента появляется здесь по ходу дела.</string>
     <string name="bot_run_ended">Этот сеанс завершился, когда приложение ушло в фон. Новое сообщение начнёт новый.</string>
     <string name="bot_run_exited">%1$s завершил работу</string>
     <string name="bot_run_exposed">Может стать доступным</string>
@@ -620,7 +611,6 @@
     <string name="bot_run_notice_asks">Чтобы продолжить, вам нужно прочитать уведомление</string>
     <string name="bot_run_notice_unread">Не удалось прочитать это уведомление здесь</string>
     <string name="bot_run_open_failed">Не удалось подготовить устройство к запуску агентов</string>
-    <string name="bot_run_opening">Подготовка устройства…</string>
     <string name="bot_run_output">Вывод</string>
     <string name="bot_run_output_start">С начала</string>
     <string name="bot_run_placeholder">Сообщение агенту</string>
@@ -669,12 +659,10 @@
     <string name="bot_sessions_join_scope">Читайте сообщения и отправляйте запросы. Если агент занят, ваш запрос подождёт.</string>
     <string name="bot_sessions_last_active">Последняя активность: %1$s</string>
     <string name="bot_sessions_list_failed">Не удалось прочитать сеансы.</string>
-    <string name="bot_sessions_loading">Поиск сеансов</string>
     <string name="bot_sessions_no_harness">Сеансы появятся здесь, когда это устройство будет готово запускать агентов.</string>
     <string name="bot_sessions_no_matches">На этом устройстве нет подходящих сеансов.</string>
     <string name="bot_sessions_partial">Не удалось выполнить поиск по части истории сеансов.</string>
     <string name="bot_sessions_refused">В доступе к истории сеансов отказано.</string>
-    <string name="bot_sessions_returned_matches">Найдено совпадений: %1$d</string>
     <string name="bot_sessions_run_id">Сеанс %1$s</string>
     <string name="bot_sessions_search_action">Найти</string>
     <string name="bot_sessions_search_field">Найти сеансы</string>
@@ -782,32 +770,18 @@
     <string name="bot_thr_waiting">Ждёт вас</string>
     <string name="bot_thr_why">Почему открыто</string>
     <string name="bot_thr_zero">Ничего не осталось</string>
-    <string name="bot_wait_holds_agent">Агент</string>
-    <string name="bot_wait_holds_call">Вызов</string>
     <string name="bot_wait_holds_run">Запуск</string>
     <string name="bot_wait_holds_session">Сеанс</string>
     <string name="bot_wait_job">Задача</string>
     <string name="bot_wait_parked">Приостановлено</string>
     <string name="bot_wait_waited">Ожидание %2$s заняло %1$s</string>
-    <string name="bot_wait_waiting_on_you">Ждут вас (%1$d)</string>
-    <string name="bot_work_active_ago">был активен %1$s</string>
-    <string name="bot_work_batch">%1$s: %2$d из %3$d</string>
-    <string name="bot_work_ended_at">Завершено на %1$d из %2$d</string>
-    <string name="bot_work_failed_at">Сбой на %1$d из %2$d</string>
     <string name="bot_work_final_unknown">Неизвестно, чем закончился этот запуск</string>
-    <string name="bot_work_group">%1$s (%2$d)</string>
-    <string name="bot_work_idle">Простаивает</string>
-    <string name="bot_work_last_observed">Последнее известное: %1$s</string>
-    <string name="bot_work_loading">Загрузка плана…</string>
     <string name="bot_work_needs_you">Ждёт вас (%1$d)</string>
     <string name="bot_work_new_goal">Новая цель</string>
-    <string name="bot_work_no_goal">Нет цели</string>
     <string name="bot_work_no_goal_reported">Цель не указана</string>
     <string name="bot_work_of">%1$d из %2$d</string>
-    <string name="bot_work_offline">Не в сети</string>
     <string name="bot_work_open_plan">Открыть план</string>
     <string name="bot_work_plan_updated">План обновлён</string>
-    <string name="bot_work_progress_unavailable">Прогресс недоступен</string>
     <string name="bot_work_reported">По данным программы</string>
     <string name="bot_work_seen_ago">был в сети %1$s</string>
     <string name="bot_work_step_blocked">Заблокировано</string>
@@ -816,7 +790,6 @@
     <string name="bot_work_step_failed">Сбой</string>
     <string name="bot_work_step_skipped">Пропущено</string>
     <string name="bot_work_step_todo">К выполнению</string>
-    <string name="bot_work_stopped_at">Остановлено на %1$d из %2$d</string>
     <string name="bot_work_unavailable">План сейчас недоступен</string>
     <string name="bot_work_waiting">Ожидает</string>
     <string name="bot_work_working">Работает</string>
@@ -2926,7 +2899,6 @@
     <string name="plan_done_when">Условие завершения</string>
     <string name="plan_earlier_goals">Предыдущие цели</string>
     <string name="plan_limit_always_wait">Всегда ждать</string>
-    <string name="plan_limit_local">Продолжить с %1$s на этом устройстве</string>
     <string name="plan_limit_nothing_yet">Пока вы не выберете, ничего не запустится и ничего не будет списано.</string>
     <string name="plan_limit_paid">Продолжить с %1$s: %2$s за ввод, %3$s за вывод за миллион токенов</string>
     <string name="plan_limit_resets">Сбросится: %1$s</string>
@@ -4550,53 +4522,17 @@
         <item quantity="many">добавлено: %1$d</item>
         <item quantity="other">добавлено: %1$d</item>
     </plurals>
-    <plurals name="bot_work_agents_running">
-        <item quantity="one">%1$d агент работает</item>
-        <item quantity="few">%1$d агента работают</item>
-        <item quantity="many">%1$d агентов работают</item>
-        <item quantity="other">%1$d агента работают</item>
-    </plurals>
     <plurals name="bot_work_blocked">
         <item quantity="one">заблокировано: %1$d</item>
         <item quantity="few">заблокировано: %1$d</item>
         <item quantity="many">заблокировано: %1$d</item>
         <item quantity="other">заблокировано: %1$d</item>
     </plurals>
-    <plurals name="bot_work_done_24h">
-        <item quantity="one">выполнено за 24 ч: %1$d</item>
-        <item quantity="few">выполнено за 24 ч: %1$d</item>
-        <item quantity="many">выполнено за 24 ч: %1$d</item>
-        <item quantity="other">выполнено за 24 ч: %1$d</item>
-    </plurals>
-    <plurals name="bot_work_done_count">
-        <item quantity="one">выполнено: %1$d</item>
-        <item quantity="few">выполнено: %1$d</item>
-        <item quantity="many">выполнено: %1$d</item>
-        <item quantity="other">выполнено: %1$d</item>
-    </plurals>
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d сбой</item>
         <item quantity="few">%1$d сбоя</item>
         <item quantity="many">%1$d сбоев</item>
         <item quantity="other">%1$d сбоя</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">осталось около %1$d ч</item>
-        <item quantity="few">осталось около %1$d ч</item>
-        <item quantity="many">осталось около %1$d ч</item>
-        <item quantity="other">осталось около %1$d ч</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">осталось около %1$d мин</item>
-        <item quantity="few">осталось около %1$d мин</item>
-        <item quantity="many">осталось около %1$d мин</item>
-        <item quantity="other">осталось около %1$d мин</item>
-    </plurals>
-    <plurals name="bot_work_open">
-        <item quantity="one">открыто: %1$d</item>
-        <item quantity="few">открыто: %1$d</item>
-        <item quantity="many">открыто: %1$d</item>
-        <item quantity="other">открыто: %1$d</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">пропущено: %1$d</item>
