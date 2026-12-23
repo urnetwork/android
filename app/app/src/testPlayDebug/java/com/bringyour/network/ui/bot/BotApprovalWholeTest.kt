@@ -29,6 +29,8 @@ import com.bringyour.network.ui.bot.agents.BotAgentsUi
 import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.agents.BotApprovalsUi
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenEffect
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenEffectRow
 import com.bringyour.network.ui.bot.run.BotApprovalElsewhere
 import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.kit.KitBody
@@ -79,6 +81,10 @@ class BotApprovalWholeTest {
 
     private fun lines(width: Dp): List<String> {
         compose.setContent { KitCode(command, Modifier.width(width)) }
+        return shownLines()
+    }
+
+    private fun shownLines(): List<String> {
         val layouts = mutableListOf<TextLayoutResult>()
         compose.onNodeWithText(command).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
         val layout = layouts.single()
@@ -94,6 +100,30 @@ class BotApprovalWholeTest {
     @Test @Config(fontScale = 2f)
     fun norInLargestText() =
         assertEquals(listOf("rm -rf ", "/srv/web/releases/", "2.9.4 ", "/srv/web/releases/", "3.0.0"), lines(328.dp))
+
+    // what a review does stands in rows, whose titles are else cut after a line (T35)
+    @Test
+    fun aReviewShowsAWholeCommand() {
+        compose.setContent { URNetworkTheme { Box(Modifier.width(360.dp)) { BotLeftOpenEffectRow(BotLeftOpenEffect("1", "command", command)) } } }
+        assertWhole(command)
+        assertEquals(listOf("rm -rf /srv/web/releases/2.9.4 ", "/srv/web/releases/3.0.0"), shownLines())
+    }
+
+    @Test
+    fun aReviewShowsAWholePathAndSentence() {
+        val path = "services/api/internal/limits/very_long_package_name/token_bucket_test.go"
+        val answer = "Merge it once the tests of the whole service have passed on the machine in the office"
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.width(360.dp)) {
+                    BotLeftOpenEffectRow(BotLeftOpenEffect("1", "commit_file", path, change = "untracked"))
+                    BotLeftOpenEffectRow(BotLeftOpenEffect("2", "other", answer))
+                }
+            }
+        }
+        assertWhole(path)
+        assertWhole(answer)
+    }
 
     @Test
     fun theFeedShowsTheWholeActionBesideApprove() {

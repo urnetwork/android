@@ -21,6 +21,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -254,14 +255,15 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     else -> kitFacts(note.id.replace('_', ' '), note.text).orEmpty()
 }
 
-/** One line of what a review does. */
+/** One line of what a review does, whole: the person confirms it. */
 @Composable
-private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
+internal fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
     val step = effect.step
     val loss = effect.loss
     when {
         step != null -> KitRow(
             title = step.repository,
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(
                 stringResource(R.string.bot_thr_step_conflict).takeIf { step.conflict },
                 if (step.practice == "pull_request") {
@@ -280,6 +282,7 @@ private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
         )
         loss != null -> KitRow(
             title = loss.title,
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(
                 loss.repository,
                 loss.branch,
@@ -290,11 +293,14 @@ private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
             ),
         )
         else -> Column {
-            KitRow(title = effect.text, supporting = kitFacts(effectWords(effect), effect.about, bytes(effect.byteCount)))
+            KitRow(title = effect.text, titleLines = KIT_WHOLE, titleStyle = if (effect.kind in EXACT_EFFECTS) KitType.command else KitType.body, supporting = kitFacts(effectWords(effect), effect.about, bytes(effect.byteCount)))
             if (effect.preview.isNotEmpty()) KitCode(effect.preview, Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m), words = true)
         }
     }
 }
+
+// the lines whose text is a command or a path
+private val EXACT_EFFECTS = setOf("check", "command", "commit_file", "file", "ignored_file")
 
 /** What a line's text is. */
 @Composable

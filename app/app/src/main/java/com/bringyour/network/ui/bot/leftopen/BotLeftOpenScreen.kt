@@ -299,7 +299,7 @@ internal fun BotLeftOpenItemFrame(
                 title(runsTitle, key = "runs:title")
                 rows(item.runIds.distinct(), key = { "run:$it" }) { KitRow(title = it) }
             }
-            rows(item.paths.distinct(), key = { "path:$it" }) { KitRow(title = it) }
+            rows(item.paths.distinct(), key = { "path:$it" }) { KitRow(title = it, titleStyle = KitType.command) }
         }
     }
 }
