@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Badge
 import androidx.compose.material3.LocalTextStyle
@@ -124,7 +125,9 @@ internal fun shellBarWords(bar: ShellBar): String {
 /**
  * A tab's name under its icon, on one line at every text size: it grows less
  * than the text of the screens, as the platform's own bar holds it, and shrinks
- * where five names leave it less room. A screen reader says all of it.
+ * where five names leave it less room. A screen reader says all of it. Every
+ * name takes the one line of its style, so that the tabs stand evenly: the
+ * font of a script such as Arabic asks for more than its letters use.
  */
 @Composable
 internal fun ShellTabName(name: String) {
@@ -134,6 +137,9 @@ internal fun ShellTabName(name: String) {
     ) {
         Text(
             text = name,
+            modifier = Modifier
+                .height(with(LocalDensity.current) { LocalTextStyle.current.lineHeight.toDp() })
+                .wrapContentHeight(unbounded = true),
             autoSize = TextAutoSize.StepBased(
                 minFontSize = TAB_NAME_MIN_FONT_SIZE,
                 maxFontSize = LocalTextStyle.current.fontSize,
