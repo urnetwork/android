@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">نمایش نماد UR هنگام اتصال</string>
     <string name="show_kill_switch_exception">نمایش استثنای کلید قطع اضطراری</string>
     <string name="show_on_points_leaderboard">نمایش نام شبکهٔ من</string>
+    <string name="sidecar_sign_in_again_body">با این کار در این دستگاه از حساب خارج می‌شوید و اتصال VPN قطع می‌شود. سپس می‌توانید دوباره وارد شوید.</string>
+    <string name="sidecar_sign_in_again_title">دوباره وارد می‌شوید؟</string>
     <string name="sidecar_state_enroll_refused">پیکربندی در این دستگاه ممکن نشد</string>
     <string name="sidecar_state_keystore_failed">کلیدهای این دستگاه برای این شبکه باز نمی‌شوند</string>
     <string name="sidecar_state_keystore_lost">این دستگاه کلیدهای خود را برای این شبکه از دست داده است</string>

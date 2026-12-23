@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Hiện biểu tượng UR khi đã kết nối</string>
     <string name="show_kill_switch_exception">Hiện ngoại lệ của Kill switch</string>
     <string name="show_on_points_leaderboard">Hiển thị tên mạng của tôi</string>
+    <string name="sidecar_sign_in_again_body">Thao tác này sẽ đăng xuất bạn trên thiết bị này và ngắt kết nối VPN. Sau đó bạn có thể đăng nhập lại.</string>
+    <string name="sidecar_sign_in_again_title">Đăng nhập lại?</string>
     <string name="sidecar_state_enroll_refused">Không thể thiết lập tính năng này trên thiết bị này</string>
     <string name="sidecar_state_keystore_failed">Không thể mở khóa của thiết bị này cho mạng này</string>
     <string name="sidecar_state_keystore_lost">Thiết bị này đã mất khóa của mạng này</string>

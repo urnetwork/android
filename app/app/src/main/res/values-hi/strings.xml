@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">कनेक्ट होने पर UR आइकन दिखाएँ</string>
     <string name="show_kill_switch_exception">किल स्विच अपवाद दिखाएँ</string>
     <string name="show_on_points_leaderboard">मेरे नेटवर्क का नाम दिखाएँ</string>
+    <string name="sidecar_sign_in_again_body">इससे आप इस डिवाइस पर साइन आउट हो जाएँगे और VPN कनेक्शन खत्म हो जाएगा। इसके बाद आप फिर से साइन इन कर सकते हैं।</string>
+    <string name="sidecar_sign_in_again_title">फिर से साइन इन करें?</string>
     <string name="sidecar_state_enroll_refused">इसे इस डिवाइस पर सेट अप नहीं किया जा सका</string>
     <string name="sidecar_state_keystore_failed">इस नेटवर्क के लिए इस डिवाइस की कुंजियाँ खोली नहीं जा सकतीं</string>
     <string name="sidecar_state_keystore_lost">इस डिवाइस ने इस नेटवर्क के लिए अपनी कुंजियाँ खो दी हैं</string>

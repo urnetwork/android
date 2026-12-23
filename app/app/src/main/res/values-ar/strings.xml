@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">عرض أيقونة UR عند الاتصال</string>
     <string name="show_kill_switch_exception">عرض استثناء مفتاح الإيقاف</string>
     <string name="show_on_points_leaderboard">إظهار اسم شبكتي</string>
+    <string name="sidecar_sign_in_again_body">سيؤدي هذا إلى تسجيل خروجك على هذا الجهاز وإنهاء اتصال VPN. بعدها يمكنك تسجيل الدخول من جديد.</string>
+    <string name="sidecar_sign_in_again_title">هل تريد تسجيل الدخول من جديد؟</string>
     <string name="sidecar_state_enroll_refused">تعذّر إعداد هذه الميزة على هذا الجهاز</string>
     <string name="sidecar_state_keystore_failed">تعذّر فتح مفاتيح هذا الجهاز لهذه الشبكة</string>
     <string name="sidecar_state_keystore_lost">فقد هذا الجهاز مفاتيحه لهذه الشبكة</string>

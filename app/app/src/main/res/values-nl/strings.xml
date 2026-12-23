@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Toon UR-pictogram bij verbinding</string>
     <string name="show_kill_switch_exception">Kill switch-uitzondering tonen</string>
     <string name="show_on_points_leaderboard">Mijn netwerknaam tonen</string>
+    <string name="sidecar_sign_in_again_body">Je wordt op dit apparaat uitgelogd en de VPN-verbinding stopt. Daarna kun je opnieuw inloggen.</string>
+    <string name="sidecar_sign_in_again_title">Opnieuw inloggen?</string>
     <string name="sidecar_state_enroll_refused">Kon dit niet instellen op dit apparaat</string>
     <string name="sidecar_state_keystore_failed">De sleutels van dit apparaat voor dit netwerk kunnen niet worden geopend</string>
     <string name="sidecar_state_keystore_lost">Dit apparaat is zijn sleutels voor dit netwerk kwijt</string>

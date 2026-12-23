@@ -15,6 +15,7 @@ class SidecarHostTest {
         assertEquals(SidecarHostState.Locked, sidecarHostStateOf("locked", "", ""))
         assertEquals(SidecarHostState.Unenrolled("expired"), sidecarHostStateOf("unenrolled", "expired", ""))
         assertEquals(SidecarHostState.Unenrolled("keystore_lost"), sidecarHostStateOf("unenrolled", "keystore_lost", ""))
+        assertEquals(SidecarHostState.Unenrolled("session_ended", signIn = true), sidecarHostStateOf("unenrolled", "session_ended", "", signIn = true))
         assertEquals(
             SidecarHostState.Offline("subprotocol_store_failed"),
             sidecarHostStateOf("offline", "subprotocol_store_failed", ""),

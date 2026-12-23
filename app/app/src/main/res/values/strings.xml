@@ -3586,6 +3586,8 @@
     <string name="show_icon_when_connected">Show UR icon when connected</string>
     <string name="show_kill_switch_exception">Show kill switch exception</string>
     <string name="show_on_points_leaderboard">Show my network name</string>
+    <string name="sidecar_sign_in_again_body">This signs you out on this device and ends the VPN connection. Then you can sign in again.</string>
+    <string name="sidecar_sign_in_again_title">Sign in again?</string>
     <string name="sidecar_state_enroll_refused">Couldn’t set this up on this device</string>
     <string name="sidecar_state_keystore_failed">This device’s keys for this network can’t be opened</string>
     <string name="sidecar_state_keystore_lost">This device lost its keys for this network</string>

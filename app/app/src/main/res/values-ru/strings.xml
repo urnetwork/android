@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Показывать значок UR при подключении</string>
     <string name="show_kill_switch_exception">Показать исключение для Kill switch</string>
     <string name="show_on_points_leaderboard">Показывать название моей сети</string>
+    <string name="sidecar_sign_in_again_body">Вы выйдете из аккаунта на этом устройстве, и VPN-подключение завершится. После этого можно войти снова.</string>
+    <string name="sidecar_sign_in_again_title">Войти снова?</string>
     <string name="sidecar_state_enroll_refused">Не удалось настроить это на этом устройстве</string>
     <string name="sidecar_state_keystore_failed">Не удаётся открыть ключи этого устройства для этой сети</string>
     <string name="sidecar_state_keystore_lost">Это устройство потеряло свои ключи для этой сети</string>

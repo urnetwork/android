@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Bağlıyken UR simgesini göster</string>
     <string name="show_kill_switch_exception">Kill switch istisnasını göster</string>
     <string name="show_on_points_leaderboard">Ağ adımı göster</string>
+    <string name="sidecar_sign_in_again_body">Bu cihazda oturumunuz kapatılır ve VPN bağlantısı sona erer. Ardından yeniden giriş yapabilirsiniz.</string>
+    <string name="sidecar_sign_in_again_title">Yeniden giriş yapılsın mı?</string>
     <string name="sidecar_state_enroll_refused">Bu, bu cihazda kurulamadı</string>
     <string name="sidecar_state_keystore_failed">Bu cihazın bu ağ için anahtarları açılamıyor</string>
     <string name="sidecar_state_keystore_lost">Bu cihaz bu ağın anahtarlarını kaybetti</string>

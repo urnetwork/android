@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Εμφάνιση του εικονιδίου UR όταν είστε συνδεδεμένοι</string>
     <string name="show_kill_switch_exception">Εμφάνιση εξαίρεσης Kill switch</string>
     <string name="show_on_points_leaderboard">Εμφάνιση του ονόματος του δικτύου μου</string>
+    <string name="sidecar_sign_in_again_body">Έτσι θα αποσυνδεθείτε σε αυτήν τη συσκευή και η σύνδεση VPN θα τερματιστεί. Μετά μπορείτε να συνδεθείτε ξανά.</string>
+    <string name="sidecar_sign_in_again_title">Σύνδεση ξανά;</string>
     <string name="sidecar_state_enroll_refused">Δεν ήταν δυνατή η ρύθμιση σε αυτή τη συσκευή</string>
     <string name="sidecar_state_keystore_failed">Τα κλειδιά αυτής της συσκευής για αυτό το δίκτυο δεν μπορούν να ανοίξουν</string>
     <string name="sidecar_state_keystore_lost">Αυτή η συσκευή έχασε τα κλειδιά της για αυτό το δίκτυο</string>

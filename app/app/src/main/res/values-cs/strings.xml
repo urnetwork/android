@@ -3526,6 +3526,8 @@
     <string name="show_icon_when_connected">Zobrazit ikonu UR po připojení</string>
     <string name="show_kill_switch_exception">Zobrazit výjimku z kill switche</string>
     <string name="show_on_points_leaderboard">Zobrazit název mé sítě</string>
+    <string name="sidecar_sign_in_again_body">Tím se na tomto zařízení odhlásíte a připojení VPN se ukončí. Potom se můžete znovu přihlásit.</string>
+    <string name="sidecar_sign_in_again_title">Znovu se přihlásit?</string>
     <string name="sidecar_state_enroll_refused">Na tomto zařízení se to nepodařilo nastavit</string>
     <string name="sidecar_state_keystore_failed">Klíče tohoto zařízení k této síti nelze otevřít</string>
     <string name="sidecar_state_keystore_lost">Toto zařízení ztratilo své klíče k této síti</string>

@@ -9,6 +9,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -21,6 +22,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.components.rememberSignOut
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarListWindow
@@ -327,8 +329,35 @@ internal fun pageWords(
     ),
     notAllowed = notAllowed,
     stale = pageStale(read.shown, read.updatedAtMillis),
-    unavailableAction = (host as? SidecarHostState.Unavailable)?.retry?.let { KitAction(stringResource(R.string.retry), onClick = it) },
+    unavailableAction = pageHostAction(host),
 )
+
+/**
+ * What a person can do where the host's line stands: try again, or sign in
+ * again where the sdk says that only that helps and that they can. It asks
+ * first, since the app signs them out for it.
+ */
+@Composable
+internal fun pageHostAction(host: SidecarHostState): KitAction? {
+    val unavailable = host as? SidecarHostState.Unavailable
+    val signIn = unavailable?.signIn ?: (host as? SidecarHostState.Unenrolled)?.signIn ?: false
+    unavailable?.retry?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
+    if (!signIn) return null
+    var asks by rememberSaveable { mutableStateOf(false) }
+    val signOut = rememberSignOut()
+    if (asks) {
+        KitConfirm(
+            title = stringResource(R.string.sidecar_sign_in_again_title),
+            body = stringResource(R.string.sidecar_sign_in_again_body),
+            confirm = KitAction(stringResource(R.string.sign_out), danger = true) {
+                asks = false
+                signOut()
+            },
+            onDismiss = { asks = false },
+        )
+    }
+    return KitAction(stringResource(R.string.sign_in)) { asks = true }
+}
 
 /** "Offline · Updated 3 hr. ago": why what is shown is old, and when it is from. Null while it isn't old. */
 @Composable
