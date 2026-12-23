@@ -46,7 +46,11 @@ class ShellWiringTest {
         val host = source("ui/MainNavHost.kt")
         val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
         assertTrue(items.contains("shell.tabs.forEach { tab ->"))
-        assertTrue(items.contains("val titled = shell.titled"))
+        assertTrue(items.contains("val titled = navigation.named"))
+        // a low rail's smaller icons and lower tabs (ShellNavigationTest)
+        assertTrue(host.contains("shellNavigation(windowLayout, shell.titled, shell.tabs.size)"))
+        assertTrue(items.contains("modifier = navigation.icon.testTag(screen.testTag)"))
+        assertTrue(items.contains("modifier = navigation.tab,"))
         // a titled tab's icon says nothing more; an icon alone keeps its name
         assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
         assertTrue(items.contains("label = if (titled) {"))

@@ -67,7 +67,7 @@ import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.TopLevelTabs
-import com.bringyour.network.ui.shell.shellNavigationLayout
+import com.bringyour.network.ui.shell.shellNavigation
 import com.bringyour.network.ui.stats.BlockActionsViewModel
 import com.bringyour.network.ui.stats.BlockerViewModel
 import com.bringyour.network.ui.stats.DnsSettingsViewModel
@@ -147,7 +147,7 @@ internal class ScreenshotViewModels(context: Context) : ViewModelStoreOwner {
 /**
  * A screen in the app's window as MainNavHost frames it: the window's layout
  * read as MainNavHost reads it (rememberWindowLayout), the theme, and the
- * navigation suite, the bar or the rail by shellNavigationLayout. The frame
+ * navigation suite, the bar or the rail by shellNavigation. The frame
  * mirrors MainNavHostContent's NavigationSuiteScaffold: keep them in step.
  */
 @Composable
@@ -163,8 +163,9 @@ internal fun AppWindow(
         LocalViewModelStoreOwner provides viewModels,
     ) {
         URNetworkTheme {
-            val titled = TopLevelTabs.titled(tabs == TopLevelTabs.open)
-            val navigationLayout = shellNavigationLayout(windowLayout, titled, tabs.size)
+            val navigation = shellNavigation(windowLayout, TopLevelTabs.titled(tabs == TopLevelTabs.open), tabs.size)
+            val navigationLayout = navigation.layout
+            val titled = navigation.named
             val navItemColors = NavigationSuiteDefaults.itemColors(
                 navigationBarItemColors = NavigationBarItemDefaults.colors(
                     indicatorColor = Color.Transparent,
@@ -210,6 +211,7 @@ internal fun AppWindow(
                                                 id = if (route == selected) route.selectedIcon else route.unselectedIcon
                                             ),
                                             contentDescription = if (titled) null else stringResource(id = route.descriptionId),
+                                            modifier = navigation.icon,
                                         )
                                     }
                                 },
@@ -220,6 +222,7 @@ internal fun AppWindow(
                                 selected = route == selected,
                                 onClick = {},
                                 colors = navItemColors,
+                                modifier = navigation.tab,
                             )
                         }
                     },

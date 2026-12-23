@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.text.TextAutoSize
@@ -18,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,6 +34,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.coerceIn
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.NavigationLayout
@@ -143,31 +148,60 @@ internal fun ShellTabName(name: String) {
 private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
 private val TAB_NAME_MIN_FONT_SIZE = 8.sp
 
+/** The top-level tabs in this window: at its side or below, and how each is drawn. */
+@Immutable
+internal data class ShellNavigation(
+    val layout: NavigationLayout,
+    /** A name stands under each icon. Without it the icon carries the name for a screen reader. */
+    val named: Boolean,
+    /** What a low rail asks of each icon and of each tab. */
+    val icon: Modifier = Modifier,
+    val tab: Modifier = Modifier,
+)
+
 /**
- * The bar or the rail for the shell's [tabs]. With their names on they take
- * the rail in a short window too, where it holds them all between the system's
+ * The bar or the rail for the shell's [tabs]. The five named ones take the
+ * rail in a short window too, where it holds them all between the system's
  * bars; the tabs the app always had keep the bar there.
  */
 @Composable
-internal fun shellNavigationLayout(window: WindowLayout, titled: Boolean, tabs: Int): NavigationLayout {
+internal fun shellNavigation(window: WindowLayout, titled: Boolean, tabs: Int): ShellNavigation {
     val density = LocalDensity.current
     val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     val freeDp = window.heightDp - (bars.getTop(density) + bars.getBottom(density)) / density.density
-    return navigationLayoutFor(
-        window.widthDp, window.heightDp, window.tabletop,
-        railFits = titled && namedRailHeightDp(tabs, density.fontScale) <= freeDp,
-    )
+    return shellNavigationFor(window, titled, tabs, freeDp, density.fontScale)
 }
 
 /**
- * What [tabs] with their names take in Material's rail (NavigationRail): each
- * 56 dp, or its icon, its name's line and their paddings where that is more,
- * with 4 dp between them and at both ends.
+ * [shellNavigation] by the height that is free between the system's bars,
+ * reckoned as Material's NavigationRail lays its tabs out. Where the named
+ * tabs don't fit, their icons get smaller and so the tabs closer; then the
+ * icons stand alone, in tabs no lower than a finger needs; and where even
+ * those don't fit, the bar has them.
  */
-internal fun namedRailHeightDp(tabs: Int, fontScale: Float): Float {
-    val tab = maxOf(56f, 40f + 16f * fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE))
-    return tabs * tab + (tabs + 1) * 4f
+internal fun shellNavigationFor(window: WindowLayout, titled: Boolean, tabs: Int, freeDp: Float, fontScale: Float): ShellNavigation {
+    // the rail keeps 4 dp between the tabs and at both ends
+    val roomDp = (freeDp - (tabs + 1) * 4f) / tabs
+    val layout = navigationLayoutFor(
+        window.widthDp, window.heightDp, window.tabletop,
+        railFits = titled && KitSpace.target.value <= roomDp,
+    )
+    if (!titled || layout == NavigationLayout.BottomBar) return ShellNavigation(layout, named = titled)
+    // a name's line, with 8 dp to its icon and 4 dp above and below them
+    val nameDp = 16f + 16f * fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)
+    return when {
+        TAB_ICON.value + nameDp <= roomDp -> ShellNavigation(layout, named = true)
+        maxOf(RAIL_TAB.value, SMALL_TAB_ICON.value + nameDp) <= roomDp ->
+            ShellNavigation(layout, named = true, icon = Modifier.size(SMALL_TAB_ICON))
+        else -> ShellNavigation(layout, named = false, tab = Modifier.height(roomDp.dp.coerceIn(KitSpace.target, RAIL_TAB)))
+    }
 }
+
+private val TAB_ICON = 32.dp
+private val SMALL_TAB_ICON = 24.dp
+
+/** The least height that Material gives a rail's tab by itself. */
+private val RAIL_TAB = 56.dp
 
 /** A tab's count of what the person has not read. */
 @Composable

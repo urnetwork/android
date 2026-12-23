@@ -249,7 +249,7 @@ import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
-import com.bringyour.network.ui.shell.shellNavigationLayout
+import com.bringyour.network.ui.shell.shellNavigation
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -439,8 +439,10 @@ private fun MainNavHostContent(
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
     // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
-    // named tabs take the rail in a lower window too, where it holds them
-    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
+    // named tabs take the rail in a lower window too, where it holds them,
+    // smaller or without their names where the height is short
+    val navigation = shellNavigation(windowLayout, shell.titled, shell.tabs.size)
+    val navigationLayout = navigation.layout
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -1155,7 +1157,7 @@ private fun MainNavHostContent(
                             // the tabs the app always had are icons alone;
                             // the shell's have their titles (Q-UI-18), which
                             // name them, so the icon says nothing more
-                            val titled = shell.titled
+                            val titled = navigation.named
                             shell.tabs.forEach { tab ->
                                 val screen = tab.route ?: return@forEach
                                 item(
@@ -1173,7 +1175,7 @@ private fun MainNavHostContent(
                                             Icon(
                                                 painter = painterResource(id = iconRes),
                                                 contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
-                                                modifier = Modifier.testTag(screen.testTag)
+                                                modifier = navigation.icon.testTag(screen.testTag)
                                             )
                                         }
 
@@ -1192,6 +1194,7 @@ private fun MainNavHostContent(
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,
+                                    modifier = navigation.tab,
                                 )
                             }
                         }
