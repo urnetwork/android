@@ -56,7 +56,7 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
         0 < card.remainingMinutes -> stringResource(R.string.bot_deadline_estimate, waitWords(card.remainingMinutes * MINUTE))
         else -> stringResource(R.string.bot_deadline_first)
     }
-    val due = if (card.dueMillis <= 0) stringResource(R.string.bot_deadline_none) else stringResource(R.string.bot_deadline_due, clockTime(card.dueMillis))
+    val due = dueWords(card)
     val delivered = if (ready) stringResource(R.string.bot_deadline_delivered, clockTime(card.readyMillis)) else null
     val parts = when {
         ready && 0 < card.laterCount -> stringResource(R.string.bot_deadline_later) + " " + stringResource(R.string.bot_work_of, card.laterKeptCount, card.laterCount)
@@ -86,6 +86,28 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
     }
 }
 
+/** When the run is due and who said so: the person, or the agent's own proposal (T33). */
+@Composable
+internal fun dueWords(card: BotRunCard): String {
+    if (card.dueMillis <= 0) return stringResource(R.string.bot_deadline_none)
+    val from = when (card.dueFrom) {
+        Sdk.SidecarRunDuePerson -> R.string.bot_agents_you
+        Sdk.SidecarRunDueProposal -> R.string.plan_agent_proposal
+        Sdk.SidecarRunDueDefault -> R.string.bot_deadline_default
+        Sdk.SidecarRunDueProgram -> R.string.bot_agent_program
+        else -> null
+    }
+    return kitFacts(stringResource(R.string.bot_deadline_due, clockTime(card.dueMillis)), from?.let { stringResource(it) }).orEmpty()
+}
+
+/** A run without a deadline says what it understood by its goal alone, which opens the whole (T33). */
+@Composable
+internal fun BotRunIntentRow(intent: BotRunIntent, onOpen: () -> Unit) {
+    KitGroup {
+        KitRow(title = stringResource(R.string.plan_understood), supporting = intent.goal.ifEmpty { intent.ask }, supportingLines = 2, end = KitEnd.Go(), onClick = onOpen)
+    }
+}
+
 /** What the run understood (T33), said before it starts and kept in reach while it works. */
 @Composable
 internal fun BotRunIntentParts(intent: BotRunIntent) {
@@ -94,6 +116,7 @@ internal fun BotRunIntentParts(intent: BotRunIntent) {
         IntentPart(R.string.plan_request, intent.asks.ifEmpty { listOf(intent.ask to "") })
         IntentPart(R.string.plan_done_when, listOf(intent.done to ""))
         IntentPart(R.string.bot_deadline_first, intent.firstPass.map { it to "" })
+        if (0 < intent.firstPassMinutes) KitNote(stringResource(R.string.bot_deadline_estimate, waitWords(intent.firstPassMinutes * MINUTE)))
         IntentPart(R.string.bot_deadline_later, intent.later)
         IntentPart(R.string.plan_offer, intent.offers)
         IntentPart(R.string.plan_assumption, intent.unclear)
@@ -286,7 +309,7 @@ internal fun clockTime(atMillis: Long): String {
     return if (android.text.format.DateUtils.isToday(atMillis)) time else DateFormat.getMediumDateFormat(context).format(Date(atMillis)) + " " + time
 }
 
-private const val MINUTE = 60_000L
+internal const val MINUTE = 60_000L
 private const val SHORT_EXTENSION = 15L
 private const val LONG_EXTENSION = 60L
 

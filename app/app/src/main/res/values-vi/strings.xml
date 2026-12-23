@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Chưa có lần chạy nào</string>
     <string name="bot_agent_no_summaries">Không có bản tóm tắt nào</string>
     <string name="bot_agent_no_threads">Chưa có cuộc trò chuyện nào</string>
+    <string name="bot_agent_program">Chương trình</string>
     <string name="bot_agent_retired">Đã ngừng hoạt động</string>
     <string name="bot_agent_run_open">Đang chạy</string>
     <string name="bot_agent_runs_on">Chạy trên</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Thời hạn dài nhất tác nhân có thể đề xuất</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Chuyển lại</string>
+    <string name="bot_deadline_move_up">Chuyển lên</string>
     <string name="bot_deadline_none">Không có hạn</string>
     <string name="bot_deadline_notify">Báo khi lượt đầu sẵn sàng</string>
     <string name="bot_deadline_overdue">Quá hạn %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">Đang dùng trên %1$s</string>
     <string name="bot_sessions_join_scope">Xem tin nhắn và gửi yêu cầu. Nếu tác nhân đang bận, yêu cầu của bạn sẽ chờ.</string>
     <string name="bot_sessions_last_active">Hoạt động gần nhất: %1$s</string>
+    <string name="bot_sessions_leave">Rời khỏi</string>
     <string name="bot_sessions_list_failed">Không thể đọc các phiên.</string>
     <string name="bot_sessions_no_harness">Các phiên sẽ hiện ở đây khi thiết bị này sẵn sàng chạy tác tử.</string>
     <string name="bot_sessions_no_matches">Không có phiên nào khớp trên thiết bị này.</string>

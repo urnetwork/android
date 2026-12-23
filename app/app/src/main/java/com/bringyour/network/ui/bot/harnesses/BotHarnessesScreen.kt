@@ -1,6 +1,6 @@
 package com.bringyour.network.ui.bot.harnesses
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.Memory
@@ -18,7 +18,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.bot.balance.EnclaveOffer
 import com.bringyour.network.ui.bot.programs.InstalledSkills
 import com.bringyour.network.ui.bot.programs.SkillsUi
 import com.bringyour.network.ui.bot.programs.skillsUi
@@ -26,7 +25,6 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitCount
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
@@ -63,7 +61,8 @@ internal fun BotHarnessesPage(
     onSkills: () -> Unit,
     onImport: (name: String) -> Unit,
     onBack: () -> Unit,
-    onCreate: () -> Unit,
+    // null where no machine can be bought (T3)
+    onCreate: (() -> Unit)?,
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
@@ -96,7 +95,7 @@ internal fun BotHarnessesFrame(
     actions: BotHarnessesActions,
     onQuery: (TextFieldValue) -> Unit,
     onBack: () -> Unit,
-    onCreate: () -> Unit,
+    onCreate: (() -> Unit)?,
     onSkills: (() -> Unit)? = null,
     imports: SkillsUi? = null,
     onImport: (name: String) -> Unit = {},
@@ -122,6 +121,8 @@ internal fun BotHarnessesFrame(
         KitCount("away", stringResource(R.string.remote_harnesses_state_not_answering), ui?.awayCount ?: 0),
     )
     val count = if (ui == null) 0 else ui.deviceCount + ui.enclaveCount
+    // the harness whose agents are open, "" for none
+    var openKey by rememberSaveable { mutableStateOf("") }
     KitScreen(
         title = stringResource(R.string.bot_harnesses_title),
         onBack = onBack,
@@ -130,7 +131,9 @@ internal fun BotHarnessesFrame(
         } else {
             emptyList()
         },
-        foot = { KitButton(KitAction(stringResource(R.string.bot_harnesses_create), onClick = onCreate), KitWeight.Primary, fill = true) },
+        foot = if (onCreate == null) null else {
+            { KitButton(KitAction(stringResource(R.string.bot_harnesses_create), onClick = onCreate), KitWeight.Primary, fill = true) }
+        },
     ) {
         KitWindowList(
             window = ui?.window.takeIf { host == null } ?: KitWindow(emptyList(), KitNewest.First),
@@ -156,9 +159,11 @@ internal fun BotHarnessesFrame(
                     if (0 < ui.workingCount) note(join)
                 }
                 read(shown, words, onRetry = actions::retry, inCard = host == null) {}
-                if (ui != null && shown.body == KitBody.Content && !ui.enclavesListed) block("enclave") { EnclaveOffer(indexer = false) }
             },
-        ) { row -> BotHarnessRow(row) }
+        ) { row -> BotHarnessRow(row) { openKey = row.key } }
+    }
+    ui?.window?.rows?.firstOrNull { it.key == openKey }?.let { row ->
+        KitSheet(title = botHarnessName(row), onDismiss = { openKey = "" }) { BotHarnessAgents(row) }
     }
     ui?.key?.takeIf { it.state == "review" || it.state == "sending" }?.let { BotHarnessKeySheet(it, actions) }
 }
@@ -183,24 +188,35 @@ private fun BotHarnessHereRow(here: BotHarnessHere?) {
     )
 }
 
-/** One harness and the agents there, whose names and models are other people's and models' text. */
+/** One harness: its name, how many agents are there and how it stands. A tap opens the agents. */
 @Composable
-private fun BotHarnessRow(row: BotHarnessItem) {
-    Column {
-        KitRow(
-            title = row.name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) },
-            end = when (row.status) {
-                "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
-                "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))
-                "denied" -> KitEnd.Status(KitDot.Offline, stringResource(R.string.bot_run_denied))
-                "not_answering" -> KitEnd.Status(KitDot.Offline, stringResource(R.string.remote_harnesses_state_not_answering))
-                "stopped" -> KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_harnesses_not_ready))
-                else -> KitEnd.Status(KitDot.Idle, stringResource(R.string.remote_harnesses_state_unknown))
-            },
-            leading = {
-                Icon(if (row.enclave) Icons.Outlined.Memory else Icons.Outlined.Computer, contentDescription = null, tint = TextMuted)
-            },
-        )
+private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
+    val count = row.agents.size
+    KitRow(
+        title = botHarnessName(row),
+        supporting = if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
+        end = when (row.status) {
+            "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
+            "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))
+            "denied" -> KitEnd.Status(KitDot.Offline, stringResource(R.string.bot_run_denied))
+            "not_answering" -> KitEnd.Status(KitDot.Offline, stringResource(R.string.remote_harnesses_state_not_answering))
+            "stopped" -> KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_harnesses_not_ready))
+            else -> KitEnd.Status(KitDot.Idle, stringResource(R.string.remote_harnesses_state_unknown))
+        },
+        onClick = if (count == 0) null else onOpen,
+        leading = {
+            Icon(if (row.enclave) Icons.Outlined.Memory else Icons.Outlined.Computer, contentDescription = null, tint = TextMuted)
+        },
+    )
+}
+
+@Composable
+private fun botHarnessName(row: BotHarnessItem): String = row.name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) }
+
+/** What runs on one harness. The agents' names and models are other people's and models' text. */
+@Composable
+internal fun ColumnScope.BotHarnessAgents(row: BotHarnessItem) {
+    KitGroup {
         row.agents.forEach { agent ->
             KitRow(
                 title = agent.name.ifEmpty { agent.id },
@@ -268,17 +284,5 @@ private fun BotHarnessKeySheet(key: BotHarnessKey, actions: BotHarnessesActions)
             )
         }
         KitNote(stringResource(R.string.bot_harnesses_key_scope))
-    }
-}
-
-/** T3: the signed launch review on the current enrolled device. */
-@Composable
-internal fun BotCreateHarnessScreen(onBack: () -> Unit) {
-    val line = stringResource(R.string.bot_harnesses_create_line)
-    KitScreen(title = stringResource(R.string.bot_harnesses_create), onBack = onBack) {
-        KitColumn {
-            note(line)
-            block("offer") { EnclaveOffer(indexer = false) }
-        }
     }
 }

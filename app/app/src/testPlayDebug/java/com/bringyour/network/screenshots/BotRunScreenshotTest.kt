@@ -118,7 +118,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aDeadline() = page("bot-run-deadline-compact") { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) }
+    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -180,12 +180,13 @@ class BotRunScreenshotTest : ScreenshotTest() {
         thread: BotThreadUi?,
         draft: TextFieldValue = TextFieldValue(),
         actions: BotRunActions = object : BotRunActions {},
+        deadline: (@Composable () -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) = BotRunFrame(
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
         routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, leftOpen = {}, details = {}),
         actions = actions, links = object : BotThreadLinks {}, disclosures = { null },
-        indicator = BotRunIndicator("5 open", amber = false), waiting = waiting,
+        indicator = BotRunIndicator("5 open", amber = false), deadline = deadline, waiting = waiting,
     )
 
     private fun page(
@@ -193,9 +194,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
         ui: BotRunUi? = run,
         thread: BotThreadUi? = this.thread,
         draft: TextFieldValue = TextFieldValue(),
+        deadline: (@Composable () -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(ui, thread, draft, waiting = waiting) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
     }
 
@@ -227,7 +229,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground, jobReason = "It takes longer than a minute")),
         row(
             "7", Sdk.SidecarThreadPlan,
-            BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2),
+            BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),
         ),
         row(
             "8", Sdk.SidecarThreadResult,
@@ -256,7 +258,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     )
 
     private val card = BotRunCard(
-        "r1", 7, Sdk.SidecarRunFirstPass, dueMillis = now + 34 * 60_000, remainingMinutes = 4, firstCount = 3, firstCheckedCount = 1,
+        "r1", 7, Sdk.SidecarRunFirstPass, dueMillis = now + 34 * 60_000, dueFrom = Sdk.SidecarRunDueProposal, remainingMinutes = 4, firstCount = 3, firstCheckedCount = 1,
         canChangeDue = true, canExtend = true, canStop = true,
     )
 

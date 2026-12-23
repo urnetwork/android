@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Bado hakuna mizunguko ya utekelezaji</string>
     <string name="bot_agent_no_summaries">Hakuna mihtasari inayopatikana</string>
     <string name="bot_agent_no_threads">Bado hakuna mazungumzo</string>
+    <string name="bot_agent_program">Programu</string>
     <string name="bot_agent_retired">Amestaafu</string>
     <string name="bot_agent_run_open">Inaendelea</string>
     <string name="bot_agent_runs_on">Inaendeshwa kwenye</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Muda mrefu zaidi ambao wakala anaweza kupendekeza</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Rudisha</string>
+    <string name="bot_deadline_move_up">Sogeza juu</string>
     <string name="bot_deadline_none">Hakuna kikomo cha muda</string>
     <string name="bot_deadline_notify">Nijulishe awamu ya kwanza ikiwa tayari</string>
     <string name="bot_deadline_overdue">Imechelewa kwa %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">Inatumika kwenye %1$s</string>
     <string name="bot_sessions_join_scope">Tazama ujumbe na utume maelekezo. Ikiwa wakala ana shughuli, maelekezo yako yatasubiri.</string>
     <string name="bot_sessions_last_active">Shughuli ya mwisho: %1$s</string>
+    <string name="bot_sessions_leave">Ondoka</string>
     <string name="bot_sessions_list_failed">Vipindi havikuweza kusomwa.</string>
     <string name="bot_sessions_no_harness">Vipindi vitaonekana hapa kifaa hiki kikiwa tayari kuendesha mawakala.</string>
     <string name="bot_sessions_no_matches">Hakuna vipindi vinavyolingana kwenye kifaa hiki.</string>

@@ -276,8 +276,8 @@ private fun SearchResults(search: BotThreadSearch, disclosure: String, links: Bo
     search.results.forEach { result ->
         KitRow(
             title = result.title.ifEmpty { result.url },
-            supporting = result.site,
-            supportingLines = 1,
+            supporting = listOf(result.site, result.excerpt).filter { it.isNotBlank() }.joinToString("\n"),
+            supportingLines = 3,
             end = if (result.url.isEmpty()) KitEnd.None else KitEnd.Go(),
             onClick = if (result.url.isEmpty()) null else ({ links.link(result.url) }),
         )
@@ -340,6 +340,7 @@ private fun PlanRow(plan: BotThreadPlan, onOpen: () -> Unit) {
         countWords(R.plurals.bot_work_failed, plan.failedCount),
         countWords(R.plurals.bot_work_blocked, plan.blockedCount),
         countWords(R.plurals.bot_work_skipped, plan.skippedCount),
+        if (1 < plan.togetherCount) stringResource(R.string.plan_simultaneous, plan.togetherCount) else null,
     )
     KitGroup {
         KitRow(

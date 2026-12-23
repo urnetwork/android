@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Ainda sem execuções</string>
     <string name="bot_agent_no_summaries">Sem resumos disponíveis</string>
     <string name="bot_agent_no_threads">Ainda sem conversas</string>
+    <string name="bot_agent_program">Programa</string>
     <string name="bot_agent_retired">Retirado</string>
     <string name="bot_agent_run_open">Em curso</string>
     <string name="bot_agent_runs_on">Executa-se em</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Prazo máximo que um agente pode propor</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Voltar a incluir</string>
+    <string name="bot_deadline_move_up">Mover para cima</string>
     <string name="bot_deadline_none">Sem prazo</string>
     <string name="bot_deadline_notify">Avisar quando a primeira etapa estiver pronta</string>
     <string name="bot_deadline_overdue">Atraso de %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">Em uso em %1$s</string>
     <string name="bot_sessions_join_scope">Veja mensagens e envie instruções. Se o agente estiver ocupado, a sua instrução ficará em espera.</string>
     <string name="bot_sessions_last_active">Última atividade: %1$s</string>
+    <string name="bot_sessions_leave">Sair</string>
     <string name="bot_sessions_list_failed">Não foi possível ler as sessões.</string>
     <string name="bot_sessions_no_harness">As sessões aparecem aqui quando este dispositivo estiver pronto para executar agentes.</string>
     <string name="bot_sessions_no_matches">Nenhuma sessão corresponde à pesquisa neste dispositivo.</string>

@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">अभी कोई रन नहीं</string>
     <string name="bot_agent_no_summaries">कोई सारांश उपलब्ध नहीं है</string>
     <string name="bot_agent_no_threads">अभी कोई बातचीत नहीं</string>
+    <string name="bot_agent_program">प्रोग्राम</string>
     <string name="bot_agent_retired">रिटायर्ड</string>
     <string name="bot_agent_run_open">जारी है</string>
     <string name="bot_agent_runs_on">यहाँ चलता है</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">एजेंट की सुझाई जा सकने वाली अधिकतम समय सीमा</string>
     <string name="bot_deadline_memory">रैम %1$s / %2$s</string>
     <string name="bot_deadline_move_back">वापस लाएँ</string>
+    <string name="bot_deadline_move_up">ऊपर ले जाएँ</string>
     <string name="bot_deadline_none">कोई समय सीमा नहीं</string>
     <string name="bot_deadline_notify">पहला चरण तैयार होने पर मुझे बताएँ</string>
     <string name="bot_deadline_overdue">%1$s की देरी</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">%1$s पर इस्तेमाल में है</string>
     <string name="bot_sessions_join_scope">संदेश देखें और निर्देश भेजें। अगर एजेंट व्यस्त है, तो आपका निर्देश कतार में रहेगा।</string>
     <string name="bot_sessions_last_active">पिछली गतिविधि: %1$s</string>
+    <string name="bot_sessions_leave">छोड़ें</string>
     <string name="bot_sessions_list_failed">सत्र पढ़े नहीं जा सके।</string>
     <string name="bot_sessions_no_harness">जब यह डिवाइस एजेंट चलाने के लिए तैयार होगा, सत्र यहां दिखेंगे।</string>
     <string name="bot_sessions_no_matches">इस डिवाइस पर कोई मेल खाता सत्र नहीं मिला।</string>

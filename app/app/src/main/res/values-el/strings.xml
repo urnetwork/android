@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Καμία εκτέλεση ακόμη</string>
     <string name="bot_agent_no_summaries">Δεν υπάρχουν διαθέσιμες συνόψεις</string>
     <string name="bot_agent_no_threads">Καμία συζήτηση ακόμη</string>
+    <string name="bot_agent_program">Πρόγραμμα</string>
     <string name="bot_agent_retired">Αποσυρμένος</string>
     <string name="bot_agent_run_open">Σε εξέλιξη</string>
     <string name="bot_agent_runs_on">Εκτελείται σε</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Μέγιστη προθεσμία που μπορεί να προτείνει ένας βοηθός</string>
     <string name="bot_deadline_memory">Μνήμη RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Επαναφορά</string>
+    <string name="bot_deadline_move_up">Μετακίνηση πάνω</string>
     <string name="bot_deadline_none">Χωρίς προθεσμία</string>
     <string name="bot_deadline_notify">Ειδοποίηση όταν το πρώτο πέρασμα είναι έτοιμο</string>
     <string name="bot_deadline_overdue">Καθυστέρηση %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">Σε χρήση στο %1$s</string>
     <string name="bot_sessions_join_scope">Διαβάστε μηνύματα και στείλτε αιτήματα. Αν ο πράκτορας είναι απασχολημένος, το αίτημά σας περιμένει.</string>
     <string name="bot_sessions_last_active">Τελευταία δραστηριότητα: %1$s</string>
+    <string name="bot_sessions_leave">Αποχώρηση</string>
     <string name="bot_sessions_list_failed">Δεν ήταν δυνατή η ανάγνωση των συνεδριών.</string>
     <string name="bot_sessions_no_harness">Οι συνεδρίες εμφανίζονται εδώ όταν αυτή η συσκευή είναι έτοιμη να εκτελεί πράκτορες.</string>
     <string name="bot_sessions_no_matches">Δεν υπάρχουν συνεδρίες που να ταιριάζουν σε αυτή τη συσκευή.</string>

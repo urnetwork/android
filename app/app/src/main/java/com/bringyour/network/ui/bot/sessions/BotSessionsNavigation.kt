@@ -19,7 +19,7 @@ import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
-import com.bringyour.network.ui.bot.harnesses.BotCreateHarnessScreen
+import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesPage
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
@@ -43,10 +43,6 @@ internal data object BotSwitchModelRoute
 /** T2, opened from T1's harness pill. */
 @Serializable
 internal data object BotHarnessesRoute
-
-/** T3, opened from T2's Create remote harness: the signed launch review on this device. */
-@Serializable
-internal data object BotCreateHarnessRoute
 
 /**
  * The run screen's model (T1), which holds the session T9 marks current and
@@ -129,7 +125,7 @@ internal inline fun <reified T : Any> NavGraphBuilder.botPage(crossinline page: 
     ) { page(it) }
 }
 
-/** The routes of T9, T10's model, T2, T3 and T13's pages, in the Bot tab's graph. */
+/** The routes of T9, T10's model, T2 and T13's pages, in the Bot tab's graph. */
 internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController) {
     botPage<BotSessionListRoute> { entry ->
         val run = botRunViewModel(navController)
@@ -169,15 +165,15 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         )
     }
     botPage<BotHarnessesRoute> {
+        val plans = LocalPlanSheets.current
         BotHarnessesPage(
             viewModel = hiltViewModel(),
             onSkills = { navController.navigate(BotProgramsPage.Skills) },
             onImport = { name -> navController.navigate(BotProgramsPage.SkillImport(name)) },
             onBack = { navController.popBackStack() },
-            onCreate = { navController.navigate(BotCreateHarnessRoute) },
+            onCreate = plans?.let { { it.openEnclave(false) } },
         )
     }
-    botPage<BotCreateHarnessRoute> { BotCreateHarnessScreen(onBack = { navController.popBackStack() }) }
     botProgramsScreens(navController) { page ->
         val run = botRunViewModel(navController)
         BotSessionOpener(navController) { openRun ->

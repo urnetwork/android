@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">아직 실행이 없습니다</string>
     <string name="bot_agent_no_summaries">사용할 수 있는 요약 없음</string>
     <string name="bot_agent_no_threads">아직 대화가 없습니다</string>
+    <string name="bot_agent_program">프로그램</string>
     <string name="bot_agent_retired">은퇴</string>
     <string name="bot_agent_run_open">진행 중</string>
     <string name="bot_agent_runs_on">실행 위치</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">에이전트가 제안할 수 있는 최대 기한</string>
     <string name="bot_deadline_memory">메모리 %1$s / %2$s</string>
     <string name="bot_deadline_move_back">다시 옮기기</string>
+    <string name="bot_deadline_move_up">위로 이동</string>
     <string name="bot_deadline_none">마감 없음</string>
     <string name="bot_deadline_notify">첫 단계가 완료되면 알림</string>
     <string name="bot_deadline_overdue">%1$s 초과</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">%1$s에서 사용 중</string>
     <string name="bot_sessions_join_scope">메시지를 보고 지시를 보내세요. 에이전트가 작업 중이면 지시가 대기열에 들어갑니다.</string>
     <string name="bot_sessions_last_active">마지막 활동: %1$s</string>
+    <string name="bot_sessions_leave">나가기</string>
     <string name="bot_sessions_list_failed">세션을 읽을 수 없습니다.</string>
     <string name="bot_sessions_no_harness">이 기기가 에이전트를 실행할 준비가 되면 여기에 세션이 표시됩니다.</string>
     <string name="bot_sessions_no_matches">이 기기에 일치하는 세션이 없습니다.</string>

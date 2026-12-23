@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">ยังไม่มีการรัน</string>
     <string name="bot_agent_no_summaries">ไม่มีสรุปที่พร้อมใช้งาน</string>
     <string name="bot_agent_no_threads">ยังไม่มีบทสนทนา</string>
+    <string name="bot_agent_program">โปรแกรม</string>
     <string name="bot_agent_retired">ปลดระวางแล้ว</string>
     <string name="bot_agent_run_open">กำลังดำเนินการ</string>
     <string name="bot_agent_runs_on">ทำงานบน</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">กำหนดส่งนานที่สุดที่เอเจนต์เสนอได้</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">ย้ายกลับ</string>
+    <string name="bot_deadline_move_up">เลื่อนขึ้น</string>
     <string name="bot_deadline_none">ไม่มีกำหนดส่ง</string>
     <string name="bot_deadline_notify">แจ้งเมื่อรอบแรกพร้อม</string>
     <string name="bot_deadline_overdue">เกินกำหนด %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">กำลังใช้งานบน %1$s</string>
     <string name="bot_sessions_join_scope">ดูข้อความและส่งคำสั่ง หากเอเจนต์กำลังทำงานอยู่ คำสั่งของคุณจะรอในคิว</string>
     <string name="bot_sessions_last_active">ใช้งานล่าสุด: %1$s</string>
+    <string name="bot_sessions_leave">ออก</string>
     <string name="bot_sessions_list_failed">อ่านเซสชันไม่ได้</string>
     <string name="bot_sessions_no_harness">เซสชันจะแสดงที่นี่เมื่ออุปกรณ์นี้พร้อมเรียกใช้เอเจนต์</string>
     <string name="bot_sessions_no_matches">ไม่พบเซสชันที่ตรงกันบนอุปกรณ์นี้</string>

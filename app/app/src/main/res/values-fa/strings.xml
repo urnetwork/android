@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">هنوز اجرایی نیست</string>
     <string name="bot_agent_no_summaries">هیچ خلاصه‌ای در دسترس نیست</string>
     <string name="bot_agent_no_threads">هنوز گفتگویی نیست</string>
+    <string name="bot_agent_program">برنامه</string>
     <string name="bot_agent_retired">بازنشسته</string>
     <string name="bot_agent_run_open">در حال اجرا</string>
     <string name="bot_agent_runs_on">اجرا روی</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">طولانی‌ترین مهلتی که عامل می‌تواند پیشنهاد کند</string>
     <string name="bot_deadline_memory">رم %1$s / %2$s</string>
     <string name="bot_deadline_move_back">بازگرداندن</string>
+    <string name="bot_deadline_move_up">انتقال به بالا</string>
     <string name="bot_deadline_none">بدون مهلت</string>
     <string name="bot_deadline_notify">وقتی مرحلهٔ اول آماده شد خبرم کن</string>
     <string name="bot_deadline_overdue">تأخیر %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">در حال استفاده در %1$s</string>
     <string name="bot_sessions_join_scope">پیام‌ها را ببینید و درخواست بفرستید. اگر عامل مشغول باشد، درخواستتان منتظر می‌ماند.</string>
     <string name="bot_sessions_last_active">آخرین فعالیت: %1$s</string>
+    <string name="bot_sessions_leave">ترک</string>
     <string name="bot_sessions_list_failed">نشست‌ها خوانده نشدند.</string>
     <string name="bot_sessions_no_harness">نشست‌ها وقتی این دستگاه برای اجرای عامل‌ها آماده شود، اینجا نشان داده می‌شوند.</string>
     <string name="bot_sessions_no_matches">هیچ نشست مطابقی در این دستگاه پیدا نشد.</string>

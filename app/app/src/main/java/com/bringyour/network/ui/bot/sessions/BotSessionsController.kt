@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.bot.sessions
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
@@ -12,6 +13,7 @@ import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.texts
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarSessionJoinRow
 import com.bringyour.sdk.SidecarSessionRow
 import com.bringyour.sdk.SidecarSessionsSnapshot
@@ -107,12 +109,9 @@ internal data class BotSessionJoined(
     val state: String,
     val sending: Boolean = false,
     val sentCount: Long = 0,
-    val window: KitWindow<BotSessionMessage>,
+    val window: KitWindow<BotThreadRow>,
     val texts: Map<String, KitText> = emptyMap(),
 )
-
-@Immutable
-internal data class BotSessionMessage(override val key: String, val person: Boolean) : KitRowValue
 
 /** The sdk's sessions controller (SidecarSessionsViewController), which decides everything of T9 and T10. */
 internal class SdkBotSessionsController(
@@ -203,7 +202,9 @@ internal class SdkBotSessionsController(
         )
     }
 
-    private fun message(row: SidecarSessionJoinRow) = BotSessionMessage(row.key, row.person)
+    // a message is a row of T1's transcript: the person's, or the agent's answer
+    private fun message(row: SidecarSessionJoinRow) =
+        BotThreadRow(row.key, row.version, if (row.person) Sdk.SidecarThreadUser else Sdk.SidecarThreadAnswer, person = row.person)
 
     override fun close() = viewController.close()
 }

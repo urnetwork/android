@@ -30,8 +30,6 @@ internal data class BotHarnessesUi(
     val workingCount: Int = 0,
     val readyCount: Int = 0,
     val awayCount: Int = 0,
-    // this build can list the enclaves
-    val enclavesListed: Boolean = false,
     val filter: String = "",
     val noMatch: Boolean = false,
     val key: BotHarnessKey = BotHarnessKey(),
@@ -91,7 +89,6 @@ internal class SdkBotHarnessesController(
             workingCount = snapshot.workingCount.toInt(),
             readyCount = snapshot.readyCount.toInt(),
             awayCount = snapshot.awayCount.toInt(),
-            enclavesListed = snapshot.enclavesListed,
             filter = snapshot.filter,
             noMatch = snapshot.noMatch,
             key = BotHarnessKey(key.state, key.review, key.networkId, key.deviceId, key.fingerprint),

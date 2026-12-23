@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Henüz çalıştırma yok</string>
     <string name="bot_agent_no_summaries">Kullanılabilir özet yok</string>
     <string name="bot_agent_no_threads">Henüz konuşma yok</string>
+    <string name="bot_agent_program">Program</string>
     <string name="bot_agent_retired">Emekli</string>
     <string name="bot_agent_run_open">Sürüyor</string>
     <string name="bot_agent_runs_on">Çalıştığı yer</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Aracının önerebileceği en uzun süre</string>
     <string name="bot_deadline_memory">RAM %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Geri taşı</string>
+    <string name="bot_deadline_move_up">Yukarı taşı</string>
     <string name="bot_deadline_none">Son tarih yok</string>
     <string name="bot_deadline_notify">İlk aşama hazır olduğunda bildir</string>
     <string name="bot_deadline_overdue">%1$s gecikti</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">%1$s üzerinde kullanımda</string>
     <string name="bot_sessions_join_scope">Mesajları izleyin ve talimat gönderin. Aracı meşgulse talimatınız bekler.</string>
     <string name="bot_sessions_last_active">Son etkinlik: %1$s</string>
+    <string name="bot_sessions_leave">Ayrıl</string>
     <string name="bot_sessions_list_failed">Oturumlar okunamadı.</string>
     <string name="bot_sessions_no_harness">Bu cihaz ajan çalıştırmaya hazır olduğunda oturumlar burada görünür.</string>
     <string name="bot_sessions_no_matches">Bu cihazda eşleşen oturum yok.</string>

@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">実行はまだありません</string>
     <string name="bot_agent_no_summaries">利用できる要約はありません</string>
     <string name="bot_agent_no_threads">スレッドはまだありません</string>
+    <string name="bot_agent_program">プログラム</string>
     <string name="bot_agent_retired">引退済み</string>
     <string name="bot_agent_run_open">実行中</string>
     <string name="bot_agent_runs_on">実行先</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">エージェントが提案できる最長の期限</string>
     <string name="bot_deadline_memory">メモリ %1$s / %2$s</string>
     <string name="bot_deadline_move_back">元に戻す</string>
+    <string name="bot_deadline_move_up">上へ移動</string>
     <string name="bot_deadline_none">期限なし</string>
     <string name="bot_deadline_notify">初回作業が完了したら知らせる</string>
     <string name="bot_deadline_overdue">%1$s 超過</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">%1$s で使用中</string>
     <string name="bot_sessions_join_scope">メッセージを確認して指示を送れます。エージェントが作業中の場合、指示は順番待ちになります。</string>
     <string name="bot_sessions_last_active">最終アクティブ日時: %1$s</string>
+    <string name="bot_sessions_leave">退出</string>
     <string name="bot_sessions_list_failed">セッションを読み込めませんでした。</string>
     <string name="bot_sessions_no_harness">このデバイスでエージェントを実行できるようになると、ここにセッションが表示されます。</string>
     <string name="bot_sessions_no_matches">このデバイスに一致するセッションはありません。</string>

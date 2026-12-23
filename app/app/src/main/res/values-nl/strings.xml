@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Nog geen uitvoeringen</string>
     <string name="bot_agent_no_summaries">Geen samenvattingen beschikbaar</string>
     <string name="bot_agent_no_threads">Nog geen gesprekken</string>
+    <string name="bot_agent_program">Programma</string>
     <string name="bot_agent_retired">Buiten dienst</string>
     <string name="bot_agent_run_open">Bezig</string>
     <string name="bot_agent_runs_on">Draait op</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Langste termijn die een agent mag voorstellen</string>
     <string name="bot_deadline_memory">Werkgeheugen %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Terugzetten</string>
+    <string name="bot_deadline_move_up">Omhoog</string>
     <string name="bot_deadline_none">Geen deadline</string>
     <string name="bot_deadline_notify">Meld wanneer de eerste ronde klaar is</string>
     <string name="bot_deadline_overdue">%1$s te laat</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">In gebruik op %1$s</string>
     <string name="bot_sessions_join_scope">Bekijk berichten en stuur opdrachten. Als de agent bezig is, wacht je opdracht.</string>
     <string name="bot_sessions_last_active">Laatst actief: %1$s</string>
+    <string name="bot_sessions_leave">Verlaten</string>
     <string name="bot_sessions_list_failed">Sessies konden niet worden gelezen.</string>
     <string name="bot_sessions_no_harness">Sessies verschijnen hier zodra dit apparaat klaar is om agents uit te voeren.</string>
     <string name="bot_sessions_no_matches">Geen overeenkomende sessies op dit apparaat.</string>

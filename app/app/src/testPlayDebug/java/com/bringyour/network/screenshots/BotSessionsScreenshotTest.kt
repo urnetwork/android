@@ -27,8 +27,8 @@ import com.bringyour.network.ui.bot.sessions.BotSessionDevice
 import com.bringyour.network.ui.bot.sessions.BotSessionFile
 import com.bringyour.network.ui.bot.sessions.BotSessionItem
 import com.bringyour.network.ui.bot.sessions.BotSessionJoined
+import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.sessions.BotSessionJoinedScreen
-import com.bringyour.network.ui.bot.sessions.BotSessionMessage
 import com.bringyour.network.ui.bot.sessions.BotSessionSwitch
 import com.bringyour.network.ui.bot.sessions.BotSessionsActions
 import com.bringyour.network.ui.bot.sessions.BotSessionsFrame
@@ -293,7 +293,11 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     }
 
     private fun joined(name: String) {
-        val messages = listOf(BotSessionMessage("1", person = true), BotSessionMessage("2", person = false), BotSessionMessage("3", person = false))
+        val messages = listOf(
+            BotThreadRow("1", 1, Sdk.SidecarThreadUser, person = true),
+            BotThreadRow("2", 1, Sdk.SidecarThreadAnswer),
+            BotThreadRow("3", 1, Sdk.SidecarThreadAnswer),
+        )
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotSessionJoinedScreen(
@@ -328,7 +332,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
             ),
             KitNewest.First,
         ),
-        deviceCount = 3, enclaveCount = 1, workingCount = 1, readyCount = 2, awayCount = 1, enclavesListed = true,
+        deviceCount = 3, enclaveCount = 1, workingCount = 1, readyCount = 2, awayCount = 1,
     )
 
     private fun harnesses(name: String) {

@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Aucune exécution pour l’instant</string>
     <string name="bot_agent_no_summaries">Aucun résumé disponible</string>
     <string name="bot_agent_no_threads">Aucune conversation pour l’instant</string>
+    <string name="bot_agent_program">Programme</string>
     <string name="bot_agent_retired">Retiré</string>
     <string name="bot_agent_run_open">En cours</string>
     <string name="bot_agent_runs_on">S’exécute sur</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Délai maximal que peut proposer un agent</string>
     <string name="bot_deadline_memory">Mémoire vive %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Réintégrer</string>
+    <string name="bot_deadline_move_up">Monter</string>
     <string name="bot_deadline_none">Sans échéance</string>
     <string name="bot_deadline_notify">Me prévenir quand le premier passage est prêt</string>
     <string name="bot_deadline_overdue">Retard de %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">En cours sur %1$s</string>
     <string name="bot_sessions_join_scope">Suivez les messages et envoyez des consignes. Si l’agent est occupé, votre consigne attendra.</string>
     <string name="bot_sessions_last_active">Dernière activité : %1$s</string>
+    <string name="bot_sessions_leave">Quitter</string>
     <string name="bot_sessions_list_failed">Impossible de lire les sessions.</string>
     <string name="bot_sessions_no_harness">Les sessions s’afficheront ici dès que cet appareil sera prêt à exécuter des agents.</string>
     <string name="bot_sessions_no_matches">Aucune session correspondante sur cet appareil.</string>

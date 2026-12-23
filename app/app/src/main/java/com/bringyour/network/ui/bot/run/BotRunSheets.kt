@@ -180,6 +180,7 @@ internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, 
         if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
         if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
         if (card == null) return@KitSheet
+        KitGroup { KitRow(title = dueWords(card)) }
         card.intent?.let {
             KitSectionTitle(stringResource(R.string.plan_understood))
             BotRunIntentParts(it)
@@ -200,9 +201,20 @@ internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, 
                 }
             }
         }
-        if (card.cuts.isNotEmpty()) {
+        if (card.movable.isNotEmpty() || card.cuts.isNotEmpty()) {
             KitSectionTitle(stringResource(R.string.bot_deadline_later))
             KitGroup {
+                // the later work in its order, which the person sets by moving a step up
+                card.movable.forEachIndexed { index, step ->
+                    val up = KitAction(stringResource(R.string.bot_deadline_move_up), enabled = ui.act.isEmpty()) {
+                        actions.moveStep(card, step.id, card.movable[index - 1].id)
+                    }
+                    KitRow(
+                        title = step.title,
+                        supporting = if (0 < step.minutes) waitWords(step.minutes * MINUTE) else null,
+                        end = if (0 < index) KitEnd.Act(up) else KitEnd.None,
+                    )
+                }
                 card.cuts.forEach { cut ->
                     val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
                     KitRow(title = cut.title, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)

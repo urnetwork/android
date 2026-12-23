@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">暂无运行</string>
     <string name="bot_agent_no_summaries">没有可用的摘要</string>
     <string name="bot_agent_no_threads">暂无会话</string>
+    <string name="bot_agent_program">计划</string>
     <string name="bot_agent_retired">已退役</string>
     <string name="bot_agent_run_open">进行中</string>
     <string name="bot_agent_runs_on">运行于</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">智能体可提议的最长期限</string>
     <string name="bot_deadline_memory">内存 %1$s / %2$s</string>
     <string name="bot_deadline_move_back">移回</string>
+    <string name="bot_deadline_move_up">上移</string>
     <string name="bot_deadline_none">无截止时间</string>
     <string name="bot_deadline_notify">第一轮就绪时通知我</string>
     <string name="bot_deadline_overdue">已超时 %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">正在 %1$s 上使用</string>
     <string name="bot_sessions_join_scope">查看消息并发送指令。智能体忙碌时，指令会排队等候。</string>
     <string name="bot_sessions_last_active">上次活动：%1$s</string>
+    <string name="bot_sessions_leave">离开</string>
     <string name="bot_sessions_list_failed">无法读取会话。</string>
     <string name="bot_sessions_no_harness">此设备准备好运行智能体后，会话会显示在这里。</string>
     <string name="bot_sessions_no_matches">此设备上没有匹配的会话。</string>

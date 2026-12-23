@@ -2,8 +2,6 @@ package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.test.hasScrollToIndexAction
-import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -12,6 +10,7 @@ import com.bringyour.network.ui.bot.agents.BotAgent
 import com.bringyour.network.ui.bot.agents.BotAgentActions
 import com.bringyour.network.ui.bot.agents.BotAgentFacts
 import com.bringyour.network.ui.bot.agents.BotAgentFrame
+import com.bringyour.network.ui.bot.agents.BotAgentPart
 import com.bringyour.network.ui.bot.agents.BotAgentRun
 import com.bringyour.network.ui.bot.agents.BotAgentSummary
 import com.bringyour.network.ui.bot.agents.BotAgentThread
@@ -95,7 +94,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun anAgentsPageAtItsRuns() = agent("agents-card-runs-compact", scrollTo = "run:r2")
+    fun anAgentsRuns() = agent("agents-card-runs-compact", BotAgentPart.Runs)
 
     // 13:20 on the day the sample happens
     private val now = 1_796_736_000_000L
@@ -206,17 +205,15 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         canMessage = true,
     )
 
-    // [scrollTo] is the key of the row scrolled into view first
-    private fun agent(name: String, scrollTo: String? = null) {
+    private fun agent(name: String, part: BotAgentPart? = null) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 BotAgentFrame(
                     name = "limiter-fix", ui = page, host = null, nowMillis = now, actions = object : BotAgentActions {},
-                    onBack = {}, onAgent = {}, onMessage = {}, onRun = {}, onReviewer = {}, onAmplifiers = {},
+                    onBack = {}, onAgent = {}, onMessage = {}, onRun = {}, onReviewer = {}, onAmplifiers = {}, part = part,
                 )
             }
         }
-        if (scrollTo != null) compose.onNode(hasScrollToIndexAction()).performScrollToKey(scrollTo)
         compose.captureWindow(name)
     }
 }

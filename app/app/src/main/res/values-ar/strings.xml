@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">لا عمليات تشغيل بعد</string>
     <string name="bot_agent_no_summaries">لا تتوفر ملخصات</string>
     <string name="bot_agent_no_threads">لا محادثات بعد</string>
+    <string name="bot_agent_program">البرنامج</string>
     <string name="bot_agent_retired">متقاعد</string>
     <string name="bot_agent_run_open">قيد التنفيذ</string>
     <string name="bot_agent_runs_on">يعمل على</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">أطول مهلة يمكن للوكيل اقتراحها</string>
     <string name="bot_deadline_memory">ذاكرة الوصول العشوائي %1$s / %2$s</string>
     <string name="bot_deadline_move_back">إرجاع</string>
+    <string name="bot_deadline_move_up">نقل لأعلى</string>
     <string name="bot_deadline_none">بلا موعد نهائي</string>
     <string name="bot_deadline_notify">أخبرني عند جاهزية المرحلة الأولى</string>
     <string name="bot_deadline_overdue">متأخر %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">قيد الاستخدام على %1$s</string>
     <string name="bot_sessions_join_scope">شاهد الرسائل وأرسل طلباتك. ينتظر طلبك إذا كان الوكيل مشغولًا.</string>
     <string name="bot_sessions_last_active">آخر نشاط: %1$s</string>
+    <string name="bot_sessions_leave">مغادرة</string>
     <string name="bot_sessions_list_failed">تعذّرت قراءة الجلسات.</string>
     <string name="bot_sessions_no_harness">تظهر الجلسات هنا عندما يصبح هذا الجهاز جاهزًا لتشغيل الوكلاء.</string>
     <string name="bot_sessions_no_matches">لا توجد جلسات مطابقة على هذا الجهاز.</string>

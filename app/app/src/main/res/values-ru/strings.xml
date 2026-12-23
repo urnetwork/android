@@ -450,6 +450,7 @@
     <string name="bot_agent_no_runs">Запусков пока нет</string>
     <string name="bot_agent_no_summaries">Нет доступных сводок</string>
     <string name="bot_agent_no_threads">Переписок пока нет</string>
+    <string name="bot_agent_program">Программа</string>
     <string name="bot_agent_retired">Выведен из работы</string>
     <string name="bot_agent_run_open">Выполняется</string>
     <string name="bot_agent_runs_on">Работает на</string>
@@ -502,6 +503,7 @@
     <string name="bot_deadline_maximum">Максимальный срок, который может предложить агент</string>
     <string name="bot_deadline_memory">ОЗУ %1$s / %2$s</string>
     <string name="bot_deadline_move_back">Вернуть</string>
+    <string name="bot_deadline_move_up">Переместить выше</string>
     <string name="bot_deadline_none">Без срока</string>
     <string name="bot_deadline_notify">Сообщить о готовности первого этапа</string>
     <string name="bot_deadline_overdue">Просрочено на %1$s</string>
@@ -658,6 +660,7 @@
     <string name="bot_sessions_join_holder">Используется на %1$s</string>
     <string name="bot_sessions_join_scope">Читайте сообщения и отправляйте запросы. Если агент занят, ваш запрос подождёт.</string>
     <string name="bot_sessions_last_active">Последняя активность: %1$s</string>
+    <string name="bot_sessions_leave">Выйти</string>
     <string name="bot_sessions_list_failed">Не удалось прочитать сеансы.</string>
     <string name="bot_sessions_no_harness">Сеансы появятся здесь, когда это устройство будет готово запускать агентов.</string>
     <string name="bot_sessions_no_matches">На этом устройстве нет подходящих сеансов.</string>

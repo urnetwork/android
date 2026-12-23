@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.BotComposer
@@ -58,6 +61,7 @@ import com.bringyour.network.ui.kit.KitSurface
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -118,7 +122,8 @@ internal data class BotRunIndicator(val text: String, val amber: Boolean)
  * what waits on the person, and the composer. [waiting] has the cards over
  * the composer, which scroll among themselves and take at most half of the
  * window, so what is typed and what it answers stay in view. [work] is the
- * bar of the session's program (T26).
+ * bar of the session's program (T26). [deadline] heads the run, and stands
+ * among the cards where the window is too low for both.
  */
 @Composable
 internal fun BotRunFrame(
@@ -134,33 +139,59 @@ internal fun BotRunFrame(
     disclosures: BotDisclosureWords,
     indicator: BotRunIndicator? = null,
     work: (@Composable () -> Unit)? = null,
+    deadline: (@Composable () -> Unit)? = null,
     waiting: (@Composable () -> Unit)? = null,
+) {
+    BotConversation(
+        head = { height ->
+            BotRunHead(ui, routes, actions, indicator)
+            work?.invoke()
+            if (deadline != null && LOW_HEIGHT <= height) Box(Modifier.padding(top = KitSpace.s)) { deadline() }
+        },
+        foot = { height ->
+            val low = height < LOW_HEIGHT
+            if (waiting != null || deadline != null && low) {
+                Column(
+                    Modifier.heightIn(max = height / 2).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(KitSpace.m),
+                ) {
+                    if (low) deadline?.invoke()
+                    waiting?.invoke()
+                }
+            }
+            BotRunFoot(ui, thread, draft, onDraft, actions)
+        },
+    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
+}
+
+/**
+ * The shape of T1, which a session joined from another device takes too (T9):
+ * what names it, its transcript, and under that what is typed. [head] and
+ * [foot] are given the window's height over the keyboard.
+ */
+@Composable
+internal fun BotConversation(
+    head: @Composable ColumnScope.(height: Dp) -> Unit,
+    foot: @Composable ColumnScope.(height: Dp) -> Unit,
+    transcript: @Composable () -> Unit,
 ) {
     KitFrame(KitSurface.Page) {
         BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).imePadding()) {
-            val most = maxHeight / 2
+            val height = maxHeight
             Column(Modifier.fillMaxSize()) {
-                Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge)) {
-                    BotRunHead(ui, routes, actions, indicator)
-                    work?.invoke()
-                }
-                Box(Modifier.weight(1f).fillMaxWidth()) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
+                Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge)) { head(height) }
+                Box(Modifier.weight(1f).fillMaxWidth()) { transcript() }
                 Column(
                     Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m),
                     verticalArrangement = Arrangement.spacedBy(KitSpace.s),
-                ) {
-                    if (waiting != null) {
-                        Column(
-                            Modifier.heightIn(max = most).verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(KitSpace.m),
-                        ) { waiting() }
-                    }
-                    BotRunFoot(ui, thread, draft, onDraft, actions)
-                }
+                ) { foot(height) }
             }
         }
     }
 }
+
+// under this the head, the deadline and the composer leave no room to read: a phone on its side, or with its keyboard open
+private val LOW_HEIGHT = 480.dp
 
 /** The session, which opens the others (T9), and under it the four pills and what's left open. */
 @Composable
@@ -283,16 +314,21 @@ private fun BotRunTranscript(
             if (thread != null && thread.olderUnavailable) note(trimmed)
         },
     ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), links, disclosures) }
-    if (!state.following && thread != null) {
-        Box(Modifier.fillMaxSize().padding(KitSpace.m), contentAlignment = Alignment.BottomCenter) {
-            IconButton(
-                onClick = {
-                    actions.goToNewest()
-                    state.follow()
-                },
-                modifier = Modifier.clip(KitShape.full).background(PageBackground).border(KitSpace.hairline, MainBorderBase, KitShape.full),
-            ) { Icon(Icons.Filled.ArrowDownward, contentDescription = stringResource(R.string.bot_run_newest), tint = TextPrimary) }
-        }
+    if (thread != null) BotToNewest(state, actions::goToNewest)
+}
+
+/** The way back to the newest row of a transcript, while the person reads above it. */
+@Composable
+internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
+    if (state.following) return
+    Box(Modifier.fillMaxSize().padding(KitSpace.m), contentAlignment = Alignment.BottomCenter) {
+        IconButton(
+            onClick = {
+                onNewest()
+                state.follow()
+            },
+            modifier = Modifier.clip(KitShape.full).background(PageBackground).border(KitSpace.hairline, MainBorderBase, KitShape.full),
+        ) { Icon(Icons.Filled.ArrowDownward, contentDescription = stringResource(R.string.bot_run_newest), tint = TextPrimary) }
     }
 }
 

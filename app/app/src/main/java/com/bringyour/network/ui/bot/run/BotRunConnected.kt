@@ -94,9 +94,13 @@ internal fun BotRunHere(
             calls.setDraft(it.text)
         },
         routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = indicator(pages.leftOpen.shown()), work = work,
-        waiting = if (aside == null && !hasCard && waits.isEmpty() && asked.isEmpty() && approvals.isEmpty() && deliveries.isEmpty() && elsewhere.isEmpty()) null else {
+        deadline = when {
+            hasCard && deadline != null -> ({ BotRunDeadlineCard(deadline, calls, onOpen = { details = true }) })
+            thread?.running == true && card?.intent != null -> ({ BotRunIntentRow(card.intent, onOpen = { details = true }) })
+            else -> null
+        },
+        waiting = if (aside == null && waits.isEmpty() && asked.isEmpty() && approvals.isEmpty() && deliveries.isEmpty() && elsewhere.isEmpty()) null else {
             {
-                if (hasCard && deadline != null) BotRunDeadlineCard(deadline, calls, onOpen = { details = true })
                 approvals.forEach { approval -> BotApprovalCard(approval, onDecide = { calls.decide(approval, it) }) }
                 deliveries.forEach { DeliveryCard(it, calls) }
                 elsewhere.forEach { BotApprovalElsewhere(it) }

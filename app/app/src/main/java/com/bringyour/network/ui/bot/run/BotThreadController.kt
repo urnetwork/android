@@ -34,7 +34,6 @@ internal data class BotThreadUi(
     // what the person sent that the agent has not taken yet
     val steering: List<String> = emptyList(),
     val followUp: List<String> = emptyList(),
-    val waits: List<BotThreadWait> = emptyList(),
     val olderUnavailable: Boolean = false,
     val output: BotThreadOutput? = null,
 )
@@ -72,14 +71,12 @@ internal data class BotThreadTool(
     val durationMillis: Long = -1,
     // of the output's beginning, which the row leaves out; -1 when it is not known
     val omittedLineCount: Long = 0,
-    val outputByteCount: Long = -1,
     val canReadOutput: Boolean = false,
     val diff: BotThreadDiff? = null,
     val search: BotThreadSearch? = null,
     val jobReason: String = "",
     val jobError: String = "",
-    // what it is parked for, and what became of it once that was decided
-    val parkedOn: String = "",
+    // what became of a parked one once that was decided
     val parkedOutcome: String = "",
 ) : BotThreadPart
 
@@ -91,16 +88,14 @@ internal data class BotThreadDiffLine(val text: String, val added: Boolean = fal
 
 @Immutable
 internal data class BotThreadSearch(
-    val objective: String,
     val results: List<BotThreadSearchResult>,
     val nanoUsd: Long = 0,
     val disclosureId: String = "",
-    val disclosureVersion: Long = 0,
 )
 
 /** [url] is an https link that opens when the person asks, or "". */
 @Immutable
-internal data class BotThreadSearchResult(val title: String, val url: String, val site: String)
+internal data class BotThreadSearchResult(val title: String, val url: String, val site: String, val excerpt: String = "")
 
 @Immutable
 internal data class BotThreadStatus(
@@ -148,6 +143,8 @@ internal data class BotThreadPlan(
     val skippedCount: Long = 0,
     val blockedCount: Long = 0,
     val removedCount: Long = 0,
+    // the steps at work at once, 0 for fewer than two
+    val togetherCount: Long = 0,
 ) : BotThreadPart
 
 /** [state] is todo, doing, done, failed, skipped or blocked. */
@@ -193,10 +190,6 @@ internal data class BotThreadMemory(val id: String, val text: String)
 @Immutable
 internal data class BotThreadLine(val what: String, val text: String = "", val detail: String = "", val first: Long = 0, val second: Long = 0) : BotThreadPart
 
-/** What the run waits for now. */
-@Immutable
-internal data class BotThreadWait(val cause: String, val on: String, val holds: String, val startedMillis: Long)
-
 /** A part of a tool's whole output, [offset] bytes in. */
 @Immutable
 internal data class BotThreadOutput(
@@ -227,7 +220,6 @@ internal class SdkBotThreadController(
         val list = snapshot.list
         val rows = snapshot.rows
         val waiting = snapshot.waiting
-        val waits = snapshot.waits
         return BotThreadUi(
             read = snapshot.read.toPage(),
             follow = snapshot.follow,
@@ -240,7 +232,6 @@ internal class SdkBotThreadController(
             runNanoUsd = snapshot.runNanoUsd,
             steering = snapshot.steering.values(),
             followUp = snapshot.followUp.values(),
-            waits = sdkValues(waits.len(), waits::get) { BotThreadWait(it.cause, it.on, it.holds, it.startedMillis) },
             olderUnavailable = snapshot.olderUnavailable,
             output = snapshot.output?.let {
                 previous?.output.kept(it.key, it.offset, it.state, it.nextOffset, it.byteCount)
@@ -282,7 +273,6 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             state = tool.state,
             durationMillis = tool.durationMillis,
             omittedLineCount = tool.omittedLineCount,
-            outputByteCount = tool.outputByteCount,
             canReadOutput = tool.canReadOutput,
             diff = tool.diff?.let { diff ->
                 val lines = diff.lines
@@ -294,14 +284,12 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             search = tool.search?.let { search ->
                 val results = search.results
                 BotThreadSearch(
-                    search.objective,
-                    sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site) },
-                    search.nanoUsd, search.disclosureId, search.disclosureVersion,
+                    sdkValues(results.len(), results::get) { BotThreadSearchResult(it.title, it.url, it.site, it.excerpt) },
+                    search.nanoUsd, search.disclosureId,
                 )
             },
             jobReason = tool.jobReason,
             jobError = tool.jobError,
-            parkedOn = tool.parkedOn,
             parkedOutcome = tool.parkedOutcome,
         )
     }
@@ -325,6 +313,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             skippedCount = plan.skippedCount,
             blockedCount = plan.blockedCount,
             removedCount = plan.removedCount,
+            togetherCount = plan.togetherCount,
         )
     }
     row.review?.let { review ->
