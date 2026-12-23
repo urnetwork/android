@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Weiterleiten</string>
     <string name="burner_forwarded_line">Weitergeleitete Nachricht</string>
     <string name="burner_from">Von</string>
+    <string name="burner_from_link">Ein Link hat das ausgefüllt. Prüfe es, bevor du es sendest.</string>
     <string name="burner_gone">Diese Nachricht ist nicht mehr hier.</string>
     <string name="burner_group">Gruppe</string>
     <string name="burner_group_add_people">Personen hinzufügen</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">du</string>
     <string name="burner_groups">Gruppen</string>
     <string name="burner_groups_empty">Gemeinsame Adressen für die Personen in deinem Netzwerk.</string>
+    <string name="burner_image">Bild</string>
+    <string name="burner_image_failed">Dieses Bild konnte nicht geladen werden.</string>
     <string name="burner_in_spam">Im Spam</string>
     <string name="burner_in_trash">Im Papierkorb</string>
     <string name="burner_inbox_admin">Admin. E-Mails an %1$s und %2$s landen hier.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Mitglied</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Validiert</string>
+    <string name="burner_left_out_end">Diese Nachricht ist länger, als dieses Gerät anzeigen kann.</string>
+    <string name="burner_left_out_parts">Einige Teile dieser Nachricht können hier nicht angezeigt werden.</string>
+    <string name="burner_left_out_text">Das ist nur der Text der Nachricht. Dieses Gerät kann sie nicht so anzeigen, wie sie gesendet wurde.</string>
     <string name="burner_link_line">Er öffnet sich in deinem Browser. Prüfe, ob du weißt, wem er gehört.</string>
     <string name="burner_link_open">Link öffnen</string>
+    <string name="burner_link_other">Im Text steht %1$s, aber der Link öffnet %2$s.</string>
     <string name="burner_link_title">Diesen Link öffnen?</string>
     <string name="burner_live_from">Live von %1$s</string>
     <string name="burner_login_mail_from">Wer geschrieben hat</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Damit wird auch eine Adresse erstellt, sobald du sie freigibst.</string>
     <string name="burner_sent_from">von %1$s</string>
     <string name="burner_settings">Burner-Einstellungen</string>
+    <string name="burner_show_as_text">Als Text anzeigen</string>
     <string name="burner_spam_filter">Dein Filter, zu %1$s sicher</string>
     <string name="burner_spam_filter_plain">Dein Filter</string>
     <string name="burner_spam_sender">Absenderprüfung fehlgeschlagen</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Wartet auf Freigabe auf einem anderen Gerät</string>
     <string name="burner_waiting_address_line">Die Adresse ist noch nicht erstellt. Versuch es erneut, sobald du sie dort freigegeben hast.</string>
     <string name="burner_waiting_line">Es wurde noch nichts gesendet. Sende erneut, sobald du es dort freigegeben hast.</string>
+    <string name="burner_web_images">Bilder aus dem Web werden nicht geladen.</string>
     <string name="burner_write">Schreib deine Nachricht</string>
     <string name="burner_yesterday">Gestern</string>
     <string name="calendar_links_default">Standardkalender</string>

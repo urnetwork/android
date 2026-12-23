@@ -1042,6 +1042,7 @@
     <string name="burner_forward">转发</string>
     <string name="burner_forwarded_line">转发的邮件</string>
     <string name="burner_from">发件人</string>
+    <string name="burner_from_link">这是由链接填写的。发送前请检查。</string>
     <string name="burner_gone">这封邮件已不在这里。</string>
     <string name="burner_group">群组</string>
     <string name="burner_group_add_people">添加成员</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">你</string>
     <string name="burner_groups">群组</string>
     <string name="burner_groups_empty">供你网络中的人共用的地址。</string>
+    <string name="burner_image">图片</string>
+    <string name="burner_image_failed">无法加载此图片。</string>
     <string name="burner_in_spam">在垃圾邮件中</string>
     <string name="burner_in_trash">在回收站中</string>
     <string name="burner_inbox_admin">管理员。发往 %1$s 和 %2$s 的邮件会到这里。</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">成员</string>
     <string name="burner_label_opportunistic">机会性</string>
     <string name="burner_label_validated">已验证</string>
+    <string name="burner_left_out_end">这封邮件太长，此设备无法完整显示。</string>
+    <string name="burner_left_out_parts">这封邮件的某些部分无法在此显示。</string>
+    <string name="burner_left_out_text">这只是邮件的文本。此设备无法按发送时的样子显示。</string>
     <string name="burner_link_line">将在浏览器中打开。请确认你知道它属于谁。</string>
     <string name="burner_link_open">打开链接</string>
+    <string name="burner_link_other">文字写的是 %1$s，但此链接打开的是 %2$s。</string>
     <string name="burner_link_title">打开此链接？</string>
     <string name="burner_live_from">实时来自 %1$s</string>
     <string name="burner_login_mail_from">谁发来过邮件</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">你批准后，地址也会立即创建。</string>
     <string name="burner_sent_from">发自 %1$s</string>
     <string name="burner_settings">Burner 设置</string>
+    <string name="burner_show_as_text">以文本显示</string>
     <string name="burner_spam_filter">你的过滤器，%1$s 确定</string>
     <string name="burner_spam_filter_plain">你的过滤器</string>
     <string name="burner_spam_sender">发件人检查未通过</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">正在等待另一台设备批准</string>
     <string name="burner_waiting_address_line">地址尚未创建。在那台设备上批准后，请重试。</string>
     <string name="burner_waiting_line">尚未发送任何内容。在那台设备上批准后，请重新发送。</string>
+    <string name="burner_web_images">不会加载网页上的图片。</string>
     <string name="burner_write">写邮件</string>
     <string name="burner_yesterday">昨天</string>
     <string name="calendar_links_default">默认日历</string>

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Doorsturen</string>
     <string name="burner_forwarded_line">Doorgestuurd bericht</string>
     <string name="burner_from">Van</string>
+    <string name="burner_from_link">Een link heeft dit ingevuld. Controleer het voordat je het verstuurt.</string>
     <string name="burner_gone">Dit bericht is hier niet meer.</string>
     <string name="burner_group">Groep</string>
     <string name="burner_group_add_people">Personen toevoegen</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">jij</string>
     <string name="burner_groups">Groepen</string>
     <string name="burner_groups_empty">Gedeelde adressen voor de mensen in je netwerk.</string>
+    <string name="burner_image">Afbeelding</string>
+    <string name="burner_image_failed">Deze afbeelding kon niet worden geladen.</string>
     <string name="burner_in_spam">In Spam</string>
     <string name="burner_in_trash">In de prullenbak</string>
     <string name="burner_inbox_admin">Beheer. Mail aan %1$s en %2$s komt hier aan.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Lid</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Gevalideerd</string>
+    <string name="burner_left_out_end">Dit bericht is langer dan dit apparaat kan tonen.</string>
+    <string name="burner_left_out_parts">Sommige delen van dit bericht kunnen hier niet worden getoond.</string>
+    <string name="burner_left_out_text">Dit is alleen de tekst van het bericht. Dit apparaat kan het niet tonen zoals het is verzonden.</string>
     <string name="burner_link_line">De link opent in je browser. Controleer of je weet van wie die is.</string>
     <string name="burner_link_open">Link openen</string>
+    <string name="burner_link_other">In de tekst staat %1$s, maar deze link opent %2$s.</string>
     <string name="burner_link_title">Deze link openen?</string>
     <string name="burner_live_from">Live vanaf %1$s</string>
     <string name="burner_login_mail_from">Wie heeft gemaild</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Hiermee wordt ook een adres aangemaakt zodra je het goedkeurt.</string>
     <string name="burner_sent_from">van %1$s</string>
     <string name="burner_settings">Burner-instellingen</string>
+    <string name="burner_show_as_text">Als tekst tonen</string>
     <string name="burner_spam_filter">Jouw filter, %1$s zeker</string>
     <string name="burner_spam_filter_plain">Jouw filter</string>
     <string name="burner_spam_sender">Afzendercontrole mislukt</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Wacht op goedkeuring op een ander apparaat</string>
     <string name="burner_waiting_address_line">Het adres is nog niet aangemaakt. Probeer het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_waiting_line">Er is nog niets verzonden. Verzend het opnieuw nadat je het daar hebt goedgekeurd.</string>
+    <string name="burner_web_images">Afbeeldingen van het web worden niet geladen.</string>
     <string name="burner_write">Schrijf je bericht</string>
     <string name="burner_yesterday">Gisteren</string>
     <string name="calendar_links_default">Standaardagenda</string>

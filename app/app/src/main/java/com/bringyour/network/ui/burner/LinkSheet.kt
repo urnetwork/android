@@ -19,11 +19,12 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextPrimary
 
 /** A link a sender wrote, whole, before it opens: nothing in a message opens at one tap. */
 @Composable
-internal fun LinkSheet(url: String, host: String, onClose: () -> Unit) {
+internal fun LinkSheet(url: String, host: String, otherHost: String = "", onClose: () -> Unit) {
     val uris = LocalUriHandler.current
     val copy = rememberKitCopy()
     KitSheet(
@@ -49,6 +50,10 @@ internal fun LinkSheet(url: String, host: String, onClose: () -> Unit) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
             if (host.isNotEmpty()) Text(pageAddress(host), style = KitType.body.copy(fontWeight = FontWeight.Bold), color = TextPrimary)
+            // the words said another place than the one that opens
+            if (otherHost.isNotEmpty()) {
+                Text(stringResource(R.string.burner_link_other, pageAddress(otherHost), pageAddress(host)), style = KitType.body, color = TextDanger)
+            }
             KitCode(url)
             KitNote(stringResource(R.string.burner_link_line))
         }

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Transférer</string>
     <string name="burner_forwarded_line">Message transféré</string>
     <string name="burner_from">De</string>
+    <string name="burner_from_link">Un lien a rempli ce message. Vérifiez-le avant de l’envoyer.</string>
     <string name="burner_gone">Ce message n’est plus ici.</string>
     <string name="burner_group">Groupe</string>
     <string name="burner_group_add_people">Ajouter des personnes</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">vous</string>
     <string name="burner_groups">Groupes</string>
     <string name="burner_groups_empty">Des adresses partagées pour les personnes de votre réseau.</string>
+    <string name="burner_image">Image</string>
+    <string name="burner_image_failed">Cette image n’a pas pu être chargée.</string>
     <string name="burner_in_spam">Dans Spam</string>
     <string name="burner_in_trash">Dans la corbeille</string>
     <string name="burner_inbox_admin">Administration. Le courrier de %1$s et %2$s arrive ici.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Membre</string>
     <string name="burner_label_opportunistic">Opportuniste</string>
     <string name="burner_label_validated">Validé</string>
+    <string name="burner_left_out_end">Ce message est plus long que ce que cet appareil peut afficher.</string>
+    <string name="burner_left_out_parts">Certaines parties de ce message ne peuvent pas être affichées ici.</string>
+    <string name="burner_left_out_text">Ce n’est que le texte du message. Cet appareil ne peut pas l’afficher tel qu’il a été envoyé.</string>
     <string name="burner_link_line">Il s’ouvre dans votre navigateur. Vérifiez que vous savez à qui il appartient.</string>
     <string name="burner_link_open">Ouvrir le lien</string>
+    <string name="burner_link_other">Le texte indique %1$s, mais ce lien ouvre %2$s.</string>
     <string name="burner_link_title">Ouvrir ce lien ?</string>
     <string name="burner_live_from">En direct de %1$s</string>
     <string name="burner_login_mail_from">Qui a envoyé des e-mails</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Une adresse est aussi créée dès que vous l’approuvez.</string>
     <string name="burner_sent_from">de %1$s</string>
     <string name="burner_settings">Réglages de Burner</string>
+    <string name="burner_show_as_text">Afficher en texte</string>
     <string name="burner_spam_filter">Votre filtre, sûr à %1$s</string>
     <string name="burner_spam_filter_plain">Votre filtre</string>
     <string name="burner_spam_sender">Échec du contrôle de l’expéditeur</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">En attente d’approbation sur un autre appareil</string>
     <string name="burner_waiting_address_line">L’adresse n’est pas encore créée. Après l’avoir approuvée là-bas, réessayez.</string>
     <string name="burner_waiting_line">Rien n’a encore été envoyé. Après l’avoir approuvé là-bas, envoyez-le à nouveau.</string>
+    <string name="burner_web_images">Les images du web ne sont pas chargées.</string>
     <string name="burner_write">Écrivez votre message</string>
     <string name="burner_yesterday">Hier</string>
     <string name="calendar_links_default">Calendrier par défaut</string>

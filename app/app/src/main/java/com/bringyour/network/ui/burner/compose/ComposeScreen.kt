@@ -75,6 +75,9 @@ internal sealed interface ComposePlace {
 
     data class Reply(val messageId: String) : ComposePlace
 
+    /** As a link of a message asks for it, by its number there. */
+    data class Link(val messageId: String, val number: Int) : ComposePlace
+
     data class Forward(val messageId: String) : ComposePlace
 
     // one the Outbox holds, by its key
@@ -103,6 +106,7 @@ internal class ComposeViewModel @Inject constructor(host: SidecarHost, access: S
             // another Sidecar opened under the screen: the Outbox has what was written
             key.isNotEmpty() -> controller.continue_(key)
             place is ComposePlace.New -> controller.write(place.from)
+            place is ComposePlace.Link -> controller.writeFromLink(place.messageId, place.number.toLong())
             place is ComposePlace.Reply -> controller.reply(place.messageId)
             place is ComposePlace.Forward -> controller.forward(place.messageId)
             place is ComposePlace.Kept -> controller.continue_(place.key)
@@ -300,7 +304,11 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, actions: ComposeActi
             // the lines stand over Send, or under a text that is longer than the page
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            ComposeFields(ui, texts, actions)
+            Column {
+                // before the fields: these are not the person's own words
+                if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))
+                ComposeFields(ui, texts, actions)
+            }
             Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                 if (ui.leavesFiles) KitNote(stringResource(R.string.burner_files_stay))
                 KitNote(stringResource(R.string.burner_keeps_draft))

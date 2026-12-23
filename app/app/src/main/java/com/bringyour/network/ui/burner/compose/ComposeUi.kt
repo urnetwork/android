@@ -55,6 +55,8 @@ internal data class ComposeUi(
     val canEdit: Boolean = false,
     val canDiscard: Boolean = false,
     val leavesFiles: Boolean = false,
+    // a link of a message filled it in
+    val fromLink: Boolean = false,
     // the person's choice that their approval sends it, null where this device can't do that
     val sendWhenApproved: Boolean? = null,
     val sent: ComposeSent? = null,
@@ -165,6 +167,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             canEdit = snapshot.canEdit,
             canDiscard = snapshot.canDiscard,
             leavesFiles = snapshot.leavesFiles,
+            fromLink = snapshot.fromLink,
             sendWhenApproved = snapshot.sendWhenApproved.takeIf { snapshot.offersSendWhenApproved },
             sent = snapshot.sent?.let(::sent),
         )

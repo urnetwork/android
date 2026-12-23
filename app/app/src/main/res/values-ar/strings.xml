@@ -1042,6 +1042,7 @@
     <string name="burner_forward">إعادة توجيه</string>
     <string name="burner_forwarded_line">رسالة مُعاد توجيهها</string>
     <string name="burner_from">من</string>
+    <string name="burner_from_link">ملأ رابط هذه الرسالة. راجعها قبل إرسالها.</string>
     <string name="burner_gone">لم تعد هذه الرسالة هنا.</string>
     <string name="burner_group">المجموعة</string>
     <string name="burner_group_add_people">إضافة أشخاص</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">أنت</string>
     <string name="burner_groups">المجموعات</string>
     <string name="burner_groups_empty">عناوين مشتركة لأشخاص شبكتك.</string>
+    <string name="burner_image">صورة</string>
+    <string name="burner_image_failed">تعذّر تحميل هذه الصورة.</string>
     <string name="burner_in_spam">في غير المرغوب فيه</string>
     <string name="burner_in_trash">في المهملات</string>
     <string name="burner_inbox_admin">المشرف. يصل هنا البريد المرسل إلى %1$s و%2$s.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">انتهازي</string>
     <string name="burner_label_validated">تم التحقق</string>
+    <string name="burner_left_out_end">هذه الرسالة أطول مما يمكن لهذا الجهاز عرضه.</string>
+    <string name="burner_left_out_parts">لا يمكن عرض بعض أجزاء هذه الرسالة هنا.</string>
+    <string name="burner_left_out_text">هذا نص الرسالة فقط. لا يستطيع هذا الجهاز عرضها كما أُرسلت.</string>
     <string name="burner_link_line">يُفتح في متصفحك. تأكد أنك تعرف صاحبه.</string>
     <string name="burner_link_open">فتح الرابط</string>
+    <string name="burner_link_other">النص يذكر %1$s، لكن هذا الرابط يفتح %2$s.</string>
     <string name="burner_link_title">هل تريد فتح هذا الرابط؟</string>
     <string name="burner_live_from">مباشرة من %1$s</string>
     <string name="burner_login_mail_from">من أرسل بريدًا</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">وهذا ينشئ أيضًا العنوان بمجرد موافقتك عليه.</string>
     <string name="burner_sent_from">من %1$s</string>
     <string name="burner_settings">إعدادات Burner</string>
+    <string name="burner_show_as_text">عرض كنص</string>
     <string name="burner_spam_filter">المرشّح لديك، متأكد بنسبة %1$s</string>
     <string name="burner_spam_filter_plain">المرشّح لديك</string>
     <string name="burner_spam_sender">فشل التحقق من المرسل</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">في انتظار الموافقة على جهاز آخر</string>
     <string name="burner_waiting_address_line">لم يُنشأ العنوان بعد. بعد الموافقة هناك، أعد المحاولة.</string>
     <string name="burner_waiting_line">لم يُرسل شيء بعد. بعد الموافقة هناك، أعد الإرسال.</string>
+    <string name="burner_web_images">لا تُحمَّل الصور من الويب.</string>
     <string name="burner_write">اكتب رسالتك</string>
     <string name="burner_yesterday">أمس</string>
     <string name="calendar_links_default">التقويم الافتراضي</string>

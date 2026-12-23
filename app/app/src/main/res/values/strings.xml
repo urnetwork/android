@@ -1086,6 +1086,7 @@
     <string name="burner_forward">Forward</string>
     <string name="burner_forwarded_line">Forwarded message</string>
     <string name="burner_from">From</string>
+    <string name="burner_from_link">A link filled this in. Check it before you send it.</string>
     <string name="burner_gone">This message isn’t here any more.</string>
     <string name="burner_group">Group</string>
     <string name="burner_group_add_people">Add people</string>
@@ -1112,6 +1113,8 @@
     <string name="burner_group_you">you</string>
     <string name="burner_groups">Groups</string>
     <string name="burner_groups_empty">Shared addresses for the people on your network.</string>
+    <string name="burner_image">Image</string>
+    <string name="burner_image_failed">This image couldn’t be loaded.</string>
     <string name="burner_in_spam">In Spam</string>
     <string name="burner_in_trash">In Trash</string>
     <string name="burner_inbox_admin">Admin. Mail to %1$s and %2$s lands here.</string>
@@ -1167,8 +1170,12 @@
     <string name="burner_label_member">Member</string>
     <string name="burner_label_opportunistic">Opportunistic</string>
     <string name="burner_label_validated">Validated</string>
+    <string name="burner_left_out_end">This message is longer than this device can show.</string>
+    <string name="burner_left_out_parts">Some parts of this message can’t be shown here.</string>
+    <string name="burner_left_out_text">This is only the message’s text. This device can’t show it as it was sent.</string>
     <string name="burner_link_line">It opens in your browser. Check that you know who it belongs to.</string>
     <string name="burner_link_open">Open link</string>
+    <string name="burner_link_other">The text says %1$s, but this opens %2$s.</string>
     <string name="burner_link_title">Open this link?</string>
     <string name="burner_live_from">Live from %1$s</string>
     <string name="burner_login_mail_from">Who has sent mail</string>
@@ -1361,6 +1368,7 @@
     <string name="burner_send_when_approved_address">This also creates an address as soon as you approve it.</string>
     <string name="burner_sent_from">from %1$s</string>
     <string name="burner_settings">Burner settings</string>
+    <string name="burner_show_as_text">Show as text</string>
     <string name="burner_spam_filter">Your filter, %1$s sure</string>
     <string name="burner_spam_filter_plain">Your filter</string>
     <string name="burner_spam_sender">Sender check failed</string>
@@ -1389,6 +1397,7 @@
     <string name="burner_waiting">Waiting for approval on another device</string>
     <string name="burner_waiting_address_line">The address isn’t created yet. After you approve it there, try again.</string>
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
+    <string name="burner_web_images">Images from the web aren’t loaded.</string>
     <string name="burner_write">Write your message</string>
     <string name="burner_yesterday">Yesterday</string>
     <string name="calendar_links_default">Default calendar</string>

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Переслать</string>
     <string name="burner_forwarded_line">Пересланное письмо</string>
     <string name="burner_from">От</string>
+    <string name="burner_from_link">Это заполнено по ссылке. Проверьте перед отправкой.</string>
     <string name="burner_gone">Этого письма здесь больше нет.</string>
     <string name="burner_group">Группа</string>
     <string name="burner_group_add_people">Добавить людей</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">вы</string>
     <string name="burner_groups">Группы</string>
     <string name="burner_groups_empty">Общие адреса для людей в вашей сети.</string>
+    <string name="burner_image">Изображение</string>
+    <string name="burner_image_failed">Не удалось загрузить это изображение.</string>
     <string name="burner_in_spam">В спаме</string>
     <string name="burner_in_trash">В корзине</string>
     <string name="burner_inbox_admin">Администратор. Сюда приходят письма для %1$s и %2$s.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Участник</string>
     <string name="burner_label_opportunistic">Оппортунистическое</string>
     <string name="burner_label_validated">Проверено</string>
+    <string name="burner_left_out_end">Это письмо длиннее, чем может показать устройство.</string>
+    <string name="burner_left_out_parts">Некоторые части этого письма нельзя показать здесь.</string>
+    <string name="burner_left_out_text">Это только текст письма. Устройство не может показать его таким, каким оно было отправлено.</string>
     <string name="burner_link_line">Откроется в браузере. Убедитесь, что знаете, чья она.</string>
     <string name="burner_link_open">Открыть ссылку</string>
+    <string name="burner_link_other">В тексте указано %1$s, но ссылка открывает %2$s.</string>
     <string name="burner_link_title">Открыть эту ссылку?</string>
     <string name="burner_live_from">В реальном времени с %1$s</string>
     <string name="burner_login_mail_from">Кто присылал письма</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Адрес тоже создаётся сразу после вашего одобрения.</string>
     <string name="burner_sent_from">с %1$s</string>
     <string name="burner_settings">Настройки Burner</string>
+    <string name="burner_show_as_text">Показать как текст</string>
     <string name="burner_spam_filter">Ваш фильтр, уверенность %1$s</string>
     <string name="burner_spam_filter_plain">Ваш фильтр</string>
     <string name="burner_spam_sender">Отправитель не прошёл проверку</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Ожидает одобрения на другом устройстве</string>
     <string name="burner_waiting_address_line">Адрес ещё не создан. После одобрения на том устройстве попробуйте снова.</string>
     <string name="burner_waiting_line">Пока ничего не отправлено. Одобрите там и отправьте снова.</string>
+    <string name="burner_web_images">Изображения из интернета не загружаются.</string>
     <string name="burner_write">Напишите письмо</string>
     <string name="burner_yesterday">Вчера</string>
     <string name="calendar_links_default">Календарь по умолчанию</string>

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">İlet</string>
     <string name="burner_forwarded_line">İletilen ileti</string>
     <string name="burner_from">Kimden</string>
+    <string name="burner_from_link">Bunu bir bağlantı doldurdu. Göndermeden önce kontrol edin.</string>
     <string name="burner_gone">Bu ileti artık burada değil.</string>
     <string name="burner_group">Grup</string>
     <string name="burner_group_add_people">Kişi ekle</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">siz</string>
     <string name="burner_groups">Gruplar</string>
     <string name="burner_groups_empty">Ağınızdaki kişiler için ortak adresler.</string>
+    <string name="burner_image">Görsel</string>
+    <string name="burner_image_failed">Bu görsel yüklenemedi.</string>
     <string name="burner_in_spam">Spam’de</string>
     <string name="burner_in_trash">Çöp kutusunda</string>
     <string name="burner_inbox_admin">Yönetici. %1$s ve %2$s adreslerine gelen e-postalar buraya düşer.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Üye</string>
     <string name="burner_label_opportunistic">Fırsatçı</string>
     <string name="burner_label_validated">Doğrulandı</string>
+    <string name="burner_left_out_end">Bu ileti, bu cihazın gösterebileceğinden daha uzun.</string>
+    <string name="burner_left_out_parts">Bu iletinin bazı bölümleri burada gösterilemiyor.</string>
+    <string name="burner_left_out_text">Bu yalnızca iletinin metni. Bu cihaz onu gönderildiği gibi gösteremiyor.</string>
     <string name="burner_link_line">Tarayıcınızda açılır. Kime ait olduğunu bildiğinizden emin olun.</string>
     <string name="burner_link_open">Bağlantıyı aç</string>
+    <string name="burner_link_other">Metinde %1$s yazıyor, ancak bu bağlantı %2$s adresini açıyor.</string>
     <string name="burner_link_title">Bu bağlantı açılsın mı?</string>
     <string name="burner_live_from">%1$s üzerinden canlı</string>
     <string name="burner_login_mail_from">Kimler e-posta gönderdi</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Bir adres de siz onaylar onaylamaz oluşturulur.</string>
     <string name="burner_sent_from">%1$s adresinden</string>
     <string name="burner_settings">Burner ayarları</string>
+    <string name="burner_show_as_text">Metin olarak göster</string>
     <string name="burner_spam_filter">Filtreniz, %1$s emin</string>
     <string name="burner_spam_filter_plain">Filtreniz</string>
     <string name="burner_spam_sender">Gönderen denetimi başarısız</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Başka bir cihazda onay bekleniyor</string>
     <string name="burner_waiting_address_line">Adres henüz oluşturulmadı. Orada onayladıktan sonra yeniden deneyin.</string>
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
+    <string name="burner_web_images">Web’deki görseller yüklenmez.</string>
     <string name="burner_write">İletinizi yazın</string>
     <string name="burner_yesterday">Dün</string>
     <string name="calendar_links_default">Varsayılan takvim</string>

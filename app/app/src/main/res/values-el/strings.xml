@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Προώθηση</string>
     <string name="burner_forwarded_line">Προωθημένο μήνυμα</string>
     <string name="burner_from">Από</string>
+    <string name="burner_from_link">Αυτό το συμπλήρωσε ένας σύνδεσμος. Ελέγξτε το πριν το στείλετε.</string>
     <string name="burner_gone">Αυτό το μήνυμα δεν είναι πια εδώ.</string>
     <string name="burner_group">Ομάδα</string>
     <string name="burner_group_add_people">Προσθήκη ατόμων</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">εσείς</string>
     <string name="burner_groups">Ομάδες</string>
     <string name="burner_groups_empty">Κοινές διευθύνσεις για τα άτομα του δικτύου σας.</string>
+    <string name="burner_image">Εικόνα</string>
+    <string name="burner_image_failed">Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας.</string>
     <string name="burner_in_spam">Στα ανεπιθύμητα</string>
     <string name="burner_in_trash">Στον κάδο</string>
     <string name="burner_inbox_admin">Διαχειριστής. Εδώ φτάνουν τα μηνύματα προς %1$s και %2$s.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Μέλος</string>
     <string name="burner_label_opportunistic">Ευκαιριακό</string>
     <string name="burner_label_validated">Επικυρωμένο</string>
+    <string name="burner_left_out_end">Αυτό το μήνυμα είναι μεγαλύτερο από όσο μπορεί να εμφανίσει η συσκευή.</string>
+    <string name="burner_left_out_parts">Ορισμένα μέρη αυτού του μηνύματος δεν μπορούν να εμφανιστούν εδώ.</string>
+    <string name="burner_left_out_text">Αυτό είναι μόνο το κείμενο του μηνύματος. Η συσκευή δεν μπορεί να το εμφανίσει όπως στάλθηκε.</string>
     <string name="burner_link_line">Ανοίγει στο πρόγραμμα περιήγησης. Ελέγξτε ότι γνωρίζετε σε ποιον ανήκει.</string>
     <string name="burner_link_open">Άνοιγμα συνδέσμου</string>
+    <string name="burner_link_other">Το κείμενο λέει %1$s, αλλά ο σύνδεσμος ανοίγει το %2$s.</string>
     <string name="burner_link_title">Άνοιγμα αυτού του συνδέσμου;</string>
     <string name="burner_live_from">Ζωντανά από %1$s</string>
     <string name="burner_login_mail_from">Ποιος έχει στείλει</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Δημιουργεί επίσης μια διεύθυνση μόλις την εγκρίνετε.</string>
     <string name="burner_sent_from">από %1$s</string>
     <string name="burner_settings">Ρυθμίσεις Burner</string>
+    <string name="burner_show_as_text">Εμφάνιση ως κείμενο</string>
     <string name="burner_spam_filter">Το φίλτρο σας, %1$s βέβαιο</string>
     <string name="burner_spam_filter_plain">Το φίλτρο σας</string>
     <string name="burner_spam_sender">Ο έλεγχος αποστολέα απέτυχε</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Αναμονή έγκρισης σε άλλη συσκευή</string>
     <string name="burner_waiting_address_line">Η διεύθυνση δεν έχει δημιουργηθεί ακόμη. Αφού την εγκρίνετε εκεί, δοκιμάστε ξανά.</string>
     <string name="burner_waiting_line">Δεν στάλθηκε τίποτα ακόμη. Αφού το εγκρίνετε εκεί, στείλτε το ξανά.</string>
+    <string name="burner_web_images">Οι εικόνες από τον ιστό δεν φορτώνονται.</string>
     <string name="burner_write">Γράψτε το μήνυμά σας</string>
     <string name="burner_yesterday">Χθες</string>
     <string name="calendar_links_default">Προεπιλεγμένο ημερολόγιο</string>

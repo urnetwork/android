@@ -1042,6 +1042,7 @@
     <string name="burner_forward">ارسال به دیگری</string>
     <string name="burner_forwarded_line">پیام بازارسال‌شده</string>
     <string name="burner_from">از</string>
+    <string name="burner_from_link">یک پیوند این را پر کرده است. پیش از فرستادن آن را بررسی کنید.</string>
     <string name="burner_gone">این پیام دیگر اینجا نیست.</string>
     <string name="burner_group">گروه</string>
     <string name="burner_group_add_people">افزودن افراد</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">شما</string>
     <string name="burner_groups">گروه‌ها</string>
     <string name="burner_groups_empty">نشانی‌های مشترک برای افراد شبکهٔ شما.</string>
+    <string name="burner_image">تصویر</string>
+    <string name="burner_image_failed">این تصویر بارگیری نشد.</string>
     <string name="burner_in_spam">در هرزنامه</string>
     <string name="burner_in_trash">در زباله‌دان</string>
     <string name="burner_inbox_admin">مدیر. ایمیل‌های %1$s و %2$s اینجا می‌رسند.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">فرصت‌طلبانه</string>
     <string name="burner_label_validated">تأییدشده</string>
+    <string name="burner_left_out_end">این پیام طولانی‌تر از آن است که این دستگاه بتواند نشان دهد.</string>
+    <string name="burner_left_out_parts">بعضی از بخش‌های این پیام را نمی‌توان اینجا نشان داد.</string>
+    <string name="burner_left_out_text">این فقط متن پیام است. این دستگاه نمی‌تواند آن را همان‌طور که فرستاده شده نشان دهد.</string>
     <string name="burner_link_line">در مرورگر شما باز می‌شود. مطمئن شوید صاحب آن را می‌شناسید.</string>
     <string name="burner_link_open">باز کردن پیوند</string>
+    <string name="burner_link_other">متن می‌گوید %1$s، اما این پیوند %2$s را باز می‌کند.</string>
     <string name="burner_link_title">این پیوند باز شود؟</string>
     <string name="burner_live_from">زنده از %1$s</string>
     <string name="burner_login_mail_from">چه کسی ایمیل فرستاده</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">همچنین نشانی را به محض تأیید شما ایجاد می‌کند.</string>
     <string name="burner_sent_from">از %1$s</string>
     <string name="burner_settings">تنظیمات Burner</string>
+    <string name="burner_show_as_text">نمایش به‌صورت متن</string>
     <string name="burner_spam_filter">فیلتر شما، %1$s مطمئن</string>
     <string name="burner_spam_filter_plain">فیلتر شما</string>
     <string name="burner_spam_sender">بررسی فرستنده ناموفق بود</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">در انتظار تأیید روی دستگاهی دیگر</string>
     <string name="burner_waiting_address_line">این نشانی هنوز ایجاد نشده است. پس از تأیید آنجا، دوباره امتحان کنید.</string>
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
+    <string name="burner_web_images">تصویرهای وب بارگیری نمی‌شوند.</string>
     <string name="burner_write">پیام خود را بنویسید</string>
     <string name="burner_yesterday">دیروز</string>
     <string name="calendar_links_default">تقویم پیش‌فرض</string>

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Sambaza</string>
     <string name="burner_forwarded_line">Ujumbe uliosambazwa</string>
     <string name="burner_from">Kutoka</string>
+    <string name="burner_from_link">Kiungo kilijaza hii. Ikague kabla ya kutuma.</string>
     <string name="burner_gone">Ujumbe huu haupo tena hapa.</string>
     <string name="burner_group">Kikundi</string>
     <string name="burner_group_add_people">Ongeza watu</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">wewe</string>
     <string name="burner_groups">Vikundi</string>
     <string name="burner_groups_empty">Anwani za pamoja kwa watu wa mtandao wako.</string>
+    <string name="burner_image">Picha</string>
+    <string name="burner_image_failed">Picha hii haikuweza kupakiwa.</string>
     <string name="burner_in_spam">Kwenye barua taka</string>
     <string name="burner_in_trash">Kwenye tupio</string>
     <string name="burner_inbox_admin">Msimamizi. Barua za %1$s na %2$s hufika hapa.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Mwanachama</string>
     <string name="burner_label_opportunistic">Kwa fursa</string>
     <string name="burner_label_validated">Imethibitishwa</string>
+    <string name="burner_left_out_end">Ujumbe huu ni mrefu kuliko kifaa hiki kinavyoweza kuonyesha.</string>
+    <string name="burner_left_out_parts">Baadhi ya sehemu za ujumbe huu haziwezi kuonyeshwa hapa.</string>
+    <string name="burner_left_out_text">Haya ni maandishi ya ujumbe tu. Kifaa hiki hakiwezi kuuonyesha kama ulivyotumwa.</string>
     <string name="burner_link_line">Kinafunguka kwenye kivinjari chako. Hakikisha unajua ni cha nani.</string>
     <string name="burner_link_open">Fungua kiungo</string>
+    <string name="burner_link_other">Maandishi yanasema %1$s, lakini kiungo hiki kinafungua %2$s.</string>
     <string name="burner_link_title">Ufungue kiungo hiki?</string>
     <string name="burner_live_from">Moja kwa moja kutoka %1$s</string>
     <string name="burner_login_mail_from">Nani ametuma barua pepe</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Hii pia huunda anwani mara tu unapoiidhinisha.</string>
     <string name="burner_sent_from">kutoka %1$s</string>
     <string name="burner_settings">Mipangilio ya Burner</string>
+    <string name="burner_show_as_text">Onyesha kama maandishi</string>
     <string name="burner_spam_filter">Kichujio chako, uhakika %1$s</string>
     <string name="burner_spam_filter_plain">Kichujio chako</string>
     <string name="burner_spam_sender">Ukaguzi wa mtumaji umeshindwa</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Inasubiri idhini kwenye kifaa kingine</string>
     <string name="burner_waiting_address_line">Anwani bado haijaundwa. Baada ya kuiidhinisha kule, jaribu tena.</string>
     <string name="burner_waiting_line">Hakuna kilichotumwa bado. Ukishaidhinisha huko, tuma tena.</string>
+    <string name="burner_web_images">Picha kutoka kwenye wavuti hazipakiwi.</string>
     <string name="burner_write">Andika ujumbe wako</string>
     <string name="burner_yesterday">Jana</string>
     <string name="calendar_links_default">Kalenda chaguomsingi</string>

@@ -1042,6 +1042,7 @@
     <string name="burner_forward">転送</string>
     <string name="burner_forwarded_line">転送されたメッセージ</string>
     <string name="burner_from">差出人</string>
+    <string name="burner_from_link">リンクによって入力されました。送信する前に確認してください。</string>
     <string name="burner_gone">このメッセージはもうありません。</string>
     <string name="burner_group">グループ</string>
     <string name="burner_group_add_people">メンバーを追加</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">あなた</string>
     <string name="burner_groups">グループ</string>
     <string name="burner_groups_empty">ネットワークのメンバーで共有するアドレスです。</string>
+    <string name="burner_image">画像</string>
+    <string name="burner_image_failed">この画像を読み込めませんでした。</string>
     <string name="burner_in_spam">迷惑メール内</string>
     <string name="burner_in_trash">ゴミ箱内</string>
     <string name="burner_inbox_admin">管理者。%1$s と %2$s 宛のメールもここに届きます。</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">メンバー</string>
     <string name="burner_label_opportunistic">日和見</string>
     <string name="burner_label_validated">検証済み</string>
+    <string name="burner_left_out_end">このメッセージは、このデバイスで表示できる長さを超えています。</string>
+    <string name="burner_left_out_parts">このメッセージの一部はここでは表示できません。</string>
+    <string name="burner_left_out_text">メッセージの本文のみです。このデバイスでは送信時の形で表示できません。</string>
     <string name="burner_link_line">ブラウザで開きます。誰のものか分かっているか確かめてください。</string>
     <string name="burner_link_open">リンクを開く</string>
+    <string name="burner_link_other">文中には %1$s とありますが、開くのは %2$s です。</string>
     <string name="burner_link_title">このリンクを開きますか？</string>
     <string name="burner_live_from">%1$s からリアルタイムで表示中</string>
     <string name="burner_login_mail_from">メールの送信元</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">アドレスも、承認するとすぐに作成されます。</string>
     <string name="burner_sent_from">%1$s から</string>
     <string name="burner_settings">Burner の設定</string>
+    <string name="burner_show_as_text">テキストで表示</string>
     <string name="burner_spam_filter">フィルター、確度 %1$s</string>
     <string name="burner_spam_filter_plain">フィルター</string>
     <string name="burner_spam_sender">差出人の確認に失敗</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">ほかのデバイスでの承認待ちです</string>
     <string name="burner_waiting_address_line">アドレスはまだ作成されていません。そちらで承認してから、もう一度お試しください。</string>
     <string name="burner_waiting_line">まだ何も送信されていません。そのデバイスで承認してから、もう一度送信してください。</string>
+    <string name="burner_web_images">ウェブ上の画像は読み込まれません。</string>
     <string name="burner_write">メッセージを入力</string>
     <string name="burner_yesterday">昨日</string>
     <string name="calendar_links_default">デフォルトのカレンダー</string>

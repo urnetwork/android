@@ -134,6 +134,10 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     burnerScreen<BurnerRoute.Compose> { entry ->
         ComposeScreen(ComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from), hiltViewModel(), navController.backFrom<BurnerRoute.Compose>())
     }
+    burnerScreen<BurnerRoute.ComposeLink> { entry ->
+        val place = entry.toRoute<BurnerRoute.ComposeLink>()
+        ComposeScreen(ComposePlace.Link(place.id, place.link), hiltViewModel(), navController.backFrom<BurnerRoute.ComposeLink>())
+    }
     burnerScreen<BurnerRoute.Reply> { entry ->
         ComposeScreen(ComposePlace.Reply(entry.toRoute<BurnerRoute.Reply>().id), hiltViewModel(), navController.backFrom<BurnerRoute.Reply>())
     }

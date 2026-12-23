@@ -1042,6 +1042,7 @@
     <string name="burner_forward">Chuyển tiếp</string>
     <string name="burner_forwarded_line">Thư được chuyển tiếp</string>
     <string name="burner_from">Từ</string>
+    <string name="burner_from_link">Một liên kết đã điền nội dung này. Hãy kiểm tra trước khi gửi.</string>
     <string name="burner_gone">Thư này không còn ở đây.</string>
     <string name="burner_group">Nhóm</string>
     <string name="burner_group_add_people">Thêm người</string>
@@ -1068,6 +1069,8 @@
     <string name="burner_group_you">bạn</string>
     <string name="burner_groups">Nhóm</string>
     <string name="burner_groups_empty">Địa chỉ dùng chung cho những người trong mạng của bạn.</string>
+    <string name="burner_image">Hình ảnh</string>
+    <string name="burner_image_failed">Không thể tải hình ảnh này.</string>
     <string name="burner_in_spam">Trong Thư rác</string>
     <string name="burner_in_trash">Trong Thùng rác</string>
     <string name="burner_inbox_admin">Quản trị. Thư gửi đến %1$s và %2$s vào đây.</string>
@@ -1123,8 +1126,12 @@
     <string name="burner_label_member">Thành viên</string>
     <string name="burner_label_opportunistic">Cơ hội</string>
     <string name="burner_label_validated">Đã xác thực</string>
+    <string name="burner_left_out_end">Thư này dài hơn mức thiết bị này có thể hiển thị.</string>
+    <string name="burner_left_out_parts">Một số phần của thư này không thể hiển thị ở đây.</string>
+    <string name="burner_left_out_text">Đây chỉ là phần văn bản của thư. Thiết bị này không thể hiển thị thư như khi được gửi.</string>
     <string name="burner_link_line">Liên kết mở trong trình duyệt. Hãy chắc rằng bạn biết nó của ai.</string>
     <string name="burner_link_open">Mở liên kết</string>
+    <string name="burner_link_other">Văn bản ghi %1$s, nhưng liên kết này mở %2$s.</string>
     <string name="burner_link_title">Mở liên kết này?</string>
     <string name="burner_live_from">Trực tiếp từ %1$s</string>
     <string name="burner_login_mail_from">Ai đã gửi thư</string>
@@ -1317,6 +1324,7 @@
     <string name="burner_send_when_approved_address">Tùy chọn này cũng tạo địa chỉ ngay khi bạn phê duyệt.</string>
     <string name="burner_sent_from">từ %1$s</string>
     <string name="burner_settings">Cài đặt Burner</string>
+    <string name="burner_show_as_text">Hiển thị dạng văn bản</string>
     <string name="burner_spam_filter">Bộ lọc của bạn, chắc %1$s</string>
     <string name="burner_spam_filter_plain">Bộ lọc của bạn</string>
     <string name="burner_spam_sender">Kiểm tra người gửi thất bại</string>
@@ -1345,6 +1353,7 @@
     <string name="burner_waiting">Đang chờ phê duyệt trên thiết bị khác</string>
     <string name="burner_waiting_address_line">Địa chỉ chưa được tạo. Sau khi bạn phê duyệt ở đó, hãy thử lại.</string>
     <string name="burner_waiting_line">Chưa có gì được gửi. Sau khi phê duyệt ở đó, hãy gửi lại.</string>
+    <string name="burner_web_images">Hình ảnh từ web không được tải.</string>
     <string name="burner_write">Viết thư của bạn</string>
     <string name="burner_yesterday">Hôm qua</string>
     <string name="calendar_links_default">Lịch mặc định</string>

@@ -106,13 +106,18 @@ class BurnerWiringTest {
     }
 
     @Test
-    fun aMessageIsTextAloneAndNothingInItIsFetched() {
-        // Q-UI-21: nothing that loads a picture or a page is anywhere here
+    fun aMessageIsDrawnHereAndNothingInItIsFetched() {
+        // Q-UI-21: nothing that loads a page or an address is anywhere here
         assertEquals(
             listOf<String>(),
-            using(Regex("WebView|AsyncImage|coil|Glide|Picasso|URLConnection|OkHttp|fromHtml|BitmapFactory|toBitmap")),
+            using(Regex("WebView|AsyncImage|coil|Glide|Picasso|URLConnection|OkHttp|fromHtml|toBitmap|setDataSource|ImageDecoder")),
         )
-        assertTrue(source("mail/MessageScreen.kt").contains("R.string.burner_text_only"))
+        // the one decoder reads what the sdk wrote for the picture's number, never the message
+        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""BitmapFactory\.""")))
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\bdecodedPicture\((?!data)""")))
+        val read = between(source("mail/MessageScreen.kt"), "override suspend fun picture(", "override fun undo(")
+        assertTrue(read.contains("controller.readPicture(id, number.toLong())"))
+        assertTrue(read.contains("decodedPicture(copy.data)"))
     }
 
     @Test
@@ -124,7 +129,13 @@ class BurnerWiringTest {
         assertTrue(sheet.contains("KitCode(url)"))
         // a tap on the text only asks
         assertEquals(listOf<String>(), using(Regex("""LinkAnnotation\.Url\(""")))
-        assertTrue(source("mail/MessageScreen.kt").contains("LinkAnnotation.Clickable("))
+        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""LinkAnnotation\.""")).filter { it.startsWith("mail/") })
+        // one whose words name another place says so before it opens
+        assertTrue(source("mail/MessageScreen.kt").contains("LinkSheet(link.url, link.host, link.otherHost)"))
+        assertTrue(sheet.contains("R.string.burner_link_other"))
+        // one to write to opens the message, which the person sends
+        assertTrue(source("mail/MessageScreen.kt").contains("if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link"))
+        assertTrue(source("compose/ComposeScreen.kt").contains("if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))"))
         assertTrue(source("senders/BlockedScreen.kt").contains("LinkSheet(asked, \"\")"))
     }
 
@@ -142,6 +153,12 @@ class BurnerWiringTest {
             passed.findAll(source("compose/ComposeScreen.kt")).map { it.value }.toList(),
         )
         assertEquals(listOf<String>(), using(Regex("""\b(?:send|createAddress|createInbox)\((?:true|false)""")))
+    }
+
+    @Test
+    fun noPageShowsWhatTheSdkSaysOfAFailure() {
+        // a refusal's message is written for a log: "http request attempts exhausted"
+        assertEquals(listOf<String>(), using(Regex("""words\.message|\bstate\.message|error\.message|\.localizedMessage""")))
     }
 
     @Test

@@ -83,6 +83,10 @@ sealed interface BurnerRoute {
     @Serializable
     data class Compose(val from: String = "") : BurnerRoute
 
+    // a new message as a link of another asks for it, by that message's id and the link's number
+    @Serializable
+    data class ComposeLink(val id: String, val link: Int) : BurnerRoute
+
     // an answer to a message, by its id
     @Serializable
     data class Reply(val id: String) : BurnerRoute
