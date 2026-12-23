@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">en un TEE</string>
     <string name="bot_run_carries_on">El agente sigue trabajando mientras tanto.</string>
     <string name="bot_run_compact">Compactar</string>
-    <string name="bot_run_compact_context">Contexto en uso: %1$d de %2$d tokens</string>
+    <string name="bot_run_compact_context">Contexto en uso: %1$s de %2$s tokens</string>
     <string name="bot_run_compact_failed">No se compactó el contexto</string>
     <string name="bot_run_compact_focus">Qué mantener en el foco (opcional)</string>
     <string name="bot_run_compact_kept">Se conserva la sesión completa.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">En espera: %1$s</string>
     <string name="bot_runs">Ejecuciones</string>
     <string name="bot_sessions_another_device">Otro dispositivo</string>
+    <string name="bot_sessions_context_used">%1$s de su contexto en uso</string>
     <string name="bot_sessions_current">Actual</string>
     <string name="bot_sessions_earlier">Anteriores</string>
     <string name="bot_sessions_empty">Aún no hay sesiones. Inicia una nueva en este dispositivo.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Conservado por ti</string>
     <string name="private_local">Solo en este dispositivo</string>
     <string name="private_network">Red privada</string>
+    <string name="private_no_matches">No hay coincidencias.</string>
     <string name="private_none">No hay decisiones guardadas.</string>
     <string name="private_outside">Esta ejecución leyó contenido externo. Comprueba el destino.</string>
     <string name="private_prompt">Tu agente solicita datos privados</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">No se puede leer parte de lo que guardó este dispositivo. Reintentando…</string>
     <string name="sidecar_state_unavailable">No disponible en este momento</string>
     <string name="sidecar_state_unenrolled">No configurado en este dispositivo</string>
+    <string name="sidecar_thread_link_denied">Este dispositivo no puede abrir sesiones en %1$s.</string>
+    <string name="sidecar_thread_link_ended">Esta sesión terminó en %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s no responde.</string>
+    <string name="sidecar_thread_link_older">Actualiza URnetwork en %1$s para abrir esta sesión aquí.</string>
+    <string name="sidecar_thread_link_stopped">%1$s está en pausa.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s está en pausa hasta que se agregue crédito.</string>
     <string name="sign_in">Iniciar sesión</string>
     <string name="sign_in_dgen1">Iniciar sesión con dGEN1</string>
     <string name="sign_in_method_add_failed">No pudimos agregar el método de inicio de sesión. Inténtalo de nuevo.</string>

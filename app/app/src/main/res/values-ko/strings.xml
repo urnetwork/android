@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">TEE 내부</string>
     <string name="bot_run_carries_on">그동안 에이전트는 계속 작업합니다.</string>
     <string name="bot_run_compact">압축</string>
-    <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$d 토큰 중 %1$d</string>
+    <string name="bot_run_compact_context">사용 중인 컨텍스트: %2$s 토큰 중 %1$s</string>
     <string name="bot_run_compact_failed">컨텍스트를 압축하지 못했습니다</string>
     <string name="bot_run_compact_focus">유지할 핵심 내용(선택 사항)</string>
     <string name="bot_run_compact_kept">전체 세션은 그대로 보관됩니다.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">전송 대기 중: %1$s</string>
     <string name="bot_runs">실행</string>
     <string name="bot_sessions_another_device">다른 기기</string>
+    <string name="bot_sessions_context_used">컨텍스트의 %1$s 사용 중</string>
     <string name="bot_sessions_current">현재</string>
     <string name="bot_sessions_earlier">이전</string>
     <string name="bot_sessions_empty">아직 세션이 없습니다. 이 기기에서 새 세션을 시작하세요.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">유지하기로 선택함</string>
     <string name="private_local">이 기기에서만 적용</string>
     <string name="private_network">프라이빗 네트워크</string>
+    <string name="private_no_matches">일치하는 항목이 없습니다.</string>
     <string name="private_none">저장된 결정이 없습니다.</string>
     <string name="private_outside">이 실행에서 외부 콘텐츠를 읽었습니다. 전송 대상을 확인하세요.</string>
     <string name="private_prompt">에이전트가 비공개 입력을 요청합니다</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">이 기기에 저장된 일부 데이터를 읽을 수 없습니다. 다시 시도하는 중…</string>
     <string name="sidecar_state_unavailable">지금은 사용할 수 없습니다</string>
     <string name="sidecar_state_unenrolled">이 기기에 설정되지 않음</string>
+    <string name="sidecar_thread_link_denied">이 기기는 %1$s의 세션을 열 수 없습니다.</string>
+    <string name="sidecar_thread_link_ended">이 세션은 %1$s에서 종료되었습니다.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s에서 응답이 없습니다.</string>
+    <string name="sidecar_thread_link_older">이 세션을 여기에서 열려면 %1$s에서 URnetwork를 업데이트하세요.</string>
+    <string name="sidecar_thread_link_stopped">%1$s이(가) 중지되었습니다.</string>
+    <string name="sidecar_thread_link_stopped_credit">크레딧을 추가할 때까지 %1$s이(가) 중지됩니다.</string>
     <string name="sign_in">로그인</string>
     <string name="sign_in_dgen1">dGEN1로 로그인</string>
     <string name="sign_in_method_add_failed">로그인 방법을 추가할 수 없습니다. 다시 시도하세요.</string>

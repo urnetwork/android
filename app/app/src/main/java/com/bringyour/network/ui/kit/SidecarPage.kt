@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.kit
 
+import android.icu.text.NumberFormat
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
 import android.text.format.DateUtils
@@ -25,6 +26,7 @@ import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarListWindow
 import com.bringyour.sdk.SidecarReadState
 import com.bringyour.sdk.SidecarTextEditList
+import java.util.Locale
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -340,6 +342,9 @@ internal fun pageStale(shown: KitShown, updatedAtMillis: Long): String? {
 /** When a thing was or will be, as the shipped app says it: "9 min. ago", and its date once that is over a week away. */
 internal fun pageTime(atMillis: Long, nowMillis: Long = System.currentTimeMillis()): String =
     DateUtils.getRelativeTimeSpanString(atMillis, nowMillis, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+
+/** A share of a hundred, in the digits that [pageTime] has too: both are the system's. */
+internal fun pagePercent(percent: Long, locale: Locale): String = NumberFormat.getPercentInstance(locale).format(percent / 100.0)
 
 /** An address, a domain or an id: read left to right in every language. */
 internal fun pageAddress(text: String): String = BidiFormatter.getInstance().unicodeWrap(text, TextDirectionHeuristics.LTR)

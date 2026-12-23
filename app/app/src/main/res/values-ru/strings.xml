@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">в TEE</string>
     <string name="bot_run_carries_on">Агент тем временем продолжает работу.</string>
     <string name="bot_run_compact">Сжать</string>
-    <string name="bot_run_compact_context">Используется контекста: %1$d из %2$d токенов</string>
+    <string name="bot_run_compact_context">Используется контекста: %1$s из %2$s токенов</string>
     <string name="bot_run_compact_failed">Контекст не сжат</string>
     <string name="bot_run_compact_focus">На чём сосредоточиться (необязательно)</string>
     <string name="bot_run_compact_kept">Сеанс сохраняется полностью.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Ожидает отправки: %1$s</string>
     <string name="bot_runs">Запуски</string>
     <string name="bot_sessions_another_device">Другое устройство</string>
+    <string name="bot_sessions_context_used">Использовано %1$s контекста</string>
     <string name="bot_sessions_current">Текущий</string>
     <string name="bot_sessions_earlier">Более ранние</string>
     <string name="bot_sessions_empty">Сеансов пока нет. Начните новый на этом устройстве.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Вы решили оставить</string>
     <string name="private_local">Только на этом устройстве</string>
     <string name="private_network">Частная сеть</string>
+    <string name="private_no_matches">Ничего не найдено.</string>
     <string name="private_none">Нет сохранённых решений.</string>
     <string name="private_outside">При этом запуске были прочитаны внешние данные. Проверьте получателя.</string>
     <string name="private_prompt">Агент запрашивает конфиденциальные данные</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Часть сохранённых на этом устройстве данных не читается. Повторная попытка…</string>
     <string name="sidecar_state_unavailable">Сейчас недоступно</string>
     <string name="sidecar_state_unenrolled">Не настроено на этом устройстве</string>
+    <string name="sidecar_thread_link_denied">Этому устройству не разрешено открывать сеансы на устройстве %1$s.</string>
+    <string name="sidecar_thread_link_ended">Этот сеанс на устройстве %1$s завершён.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s не отвечает.</string>
+    <string name="sidecar_thread_link_older">Обновите URnetwork на устройстве %1$s, чтобы открыть этот сеанс здесь.</string>
+    <string name="sidecar_thread_link_stopped">Устройство %1$s остановлено.</string>
+    <string name="sidecar_thread_link_stopped_credit">Устройство %1$s остановлено до пополнения баланса.</string>
     <string name="sign_in">Войти</string>
     <string name="sign_in_dgen1">Войти с помощью dGEN1</string>
     <string name="sign_in_method_add_failed">Не удалось добавить способ входа. Попробуйте ещё раз.</string>

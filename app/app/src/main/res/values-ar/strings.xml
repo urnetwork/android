@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">داخل TEE</string>
     <string name="bot_run_carries_on">يواصل الوكيل العمل في هذه الأثناء.</string>
     <string name="bot_run_compact">ضغط</string>
-    <string name="bot_run_compact_context">السياق المستخدم: %1$d من %2$d رمز</string>
+    <string name="bot_run_compact_context">السياق المستخدم: %1$s من %2$s رمز</string>
     <string name="bot_run_compact_failed">لم يُضغط السياق</string>
     <string name="bot_run_compact_focus">ما الذي يجب التركيز عليه (اختياري)</string>
     <string name="bot_run_compact_kept">تُحفظ الجلسة كاملة.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">في انتظار الإرسال: %1$s</string>
     <string name="bot_runs">عمليات التشغيل</string>
     <string name="bot_sessions_another_device">جهاز آخر</string>
+    <string name="bot_sessions_context_used">استُخدم %1$s من سياقها</string>
     <string name="bot_sessions_current">الحالية</string>
     <string name="bot_sessions_earlier">أقدم</string>
     <string name="bot_sessions_empty">لا توجد جلسات بعد. ابدأ جلسة جديدة على هذا الجهاز.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">اخترت الإبقاء عليه</string>
     <string name="private_local">على هذا الجهاز فقط</string>
     <string name="private_network">شبكة خاصة</string>
+    <string name="private_no_matches">لا توجد نتائج مطابقة.</string>
     <string name="private_none">لا توجد قرارات محفوظة.</string>
     <string name="private_outside">قرأت عملية التشغيل هذه محتوى خارجيًا. تحقق من الوجهة.</string>
     <string name="private_prompt">يطلب وكيلك إدخال بيانات خاصة</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">تعذّرت قراءة بعض ما حفظه هذا الجهاز. جارٍ المحاولة مرة أخرى…</string>
     <string name="sidecar_state_unavailable">غير متاح حاليًا</string>
     <string name="sidecar_state_unenrolled">غير مُعدّ على هذا الجهاز</string>
+    <string name="sidecar_thread_link_denied">لا يُسمح لهذا الجهاز بفتح الجلسات على %1$s.</string>
+    <string name="sidecar_thread_link_ended">انتهت هذه الجلسة على %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s لا يستجيب.</string>
+    <string name="sidecar_thread_link_older">حدّث URnetwork على %1$s لفتح هذه الجلسة هنا.</string>
+    <string name="sidecar_thread_link_stopped">تم إيقاف %1$s.</string>
+    <string name="sidecar_thread_link_stopped_credit">تم إيقاف %1$s حتى يُضاف رصيد.</string>
     <string name="sign_in">تسجيل الدخول</string>
     <string name="sign_in_dgen1">تسجيل الدخول باستخدام dGEN1</string>
     <string name="sign_in_method_add_failed">تعذّر علينا إضافة طريقة تسجيل الدخول. حاول مرة أخرى.</string>

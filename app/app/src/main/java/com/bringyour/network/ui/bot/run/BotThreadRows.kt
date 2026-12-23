@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.Dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
@@ -207,16 +208,16 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
             verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                Text(callWords(tool), Modifier.weight(1f), style = KitType.code, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
+                Text(callWords(tool), Modifier.weight(1f), style = KitType.command, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                 ToolState(tool)
             }
             toolLine(tool)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
-                Text(diffWords(lines, open), style = KitType.code, color = TextMuted)
+                Text(diffWords(lines, open), style = KitType.command, color = TextMuted)
                 if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
             }
             if (tool.diff == null && tool.search == null && output.isNotBlank()) {
-                RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.code)
+                RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
         // a search shows what it found only under the words the person accepted it with
@@ -401,7 +402,7 @@ private fun ReviewRow(review: BotThreadReview) {
                 supporting = kitFacts(review.model, stringResource(R.string.delivery_review_check), price(review.nanoUsd)),
                 end = if (severity == null) KitEnd.None else KitEnd.Chip(severity, if (review.passed) KitTone.Neutral else KitTone.Danger),
             )
-            review.reasons.forEach { KitRow(title = it.criterion, supporting = listOf(it.finding, it.evidence).filter(String::isNotBlank).joinToString("\n")) }
+            review.reasons.forEach { KitRow(title = it.criterion, titleLines = KIT_WHOLE, supporting = listOf(it.finding, it.evidence).filter(String::isNotBlank).joinToString("\n")) }
         }
         if (review.reasons.isNotEmpty()) KitNote(stringResource(R.string.delivery_review_reading))
     }
@@ -430,7 +431,7 @@ private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
                 result.attempts.forEach {
                     KitRow(title = stringResource(R.string.amp_attempt, it.index), supporting = it.status, end = KitEnd.Value(price(it.nanoUsd)))
                 }
-                result.remembered.forEach { KitRow(title = it.text, supporting = stringResource(R.string.amp_memory)) }
+                result.remembered.forEach { KitRow(title = it.text, titleLines = KIT_WHOLE, supporting = stringResource(R.string.amp_memory)) }
             }
         }
         if (result.leftOpen.isNotEmpty()) {

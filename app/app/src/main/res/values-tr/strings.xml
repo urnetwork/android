@@ -558,7 +558,7 @@
     <string name="bot_harnesses_not_ready">Hazır değil</string>
     <string name="bot_harnesses_ready">Hazır</string>
     <string name="bot_harnesses_search">Harness ve ajan ara</string>
-    <string name="bot_harnesses_title">Harness\'ler</string>
+    <string name="bot_harnesses_title">Harness’ler</string>
     <string name="bot_harnesses_working">Çalışıyor</string>
     <string name="bot_programs_line">Ajanlarınızın çalıştırdığı her program; nereden geldiği, zamanlaması, ilerlemesi ve harcamasıyla.</string>
     <string name="bot_programs_title">Programlar</string>
@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">bir TEE içinde</string>
     <string name="bot_run_carries_on">Ajan bu arada çalışmaya devam ediyor.</string>
     <string name="bot_run_compact">Sıkıştır</string>
-    <string name="bot_run_compact_context">Kullanılan bağlam: %2$d belirteçten %1$d</string>
+    <string name="bot_run_compact_context">Kullanılan bağlam: %2$s belirteçten %1$s</string>
     <string name="bot_run_compact_failed">Bağlam sıkıştırılmadı</string>
     <string name="bot_run_compact_focus">Odakta tutulacak konu (isteğe bağlı)</string>
     <string name="bot_run_compact_kept">Oturumun tamamı saklanır.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Gönderilmeyi bekliyor: %1$s</string>
     <string name="bot_runs">Çalıştırmalar</string>
     <string name="bot_sessions_another_device">Başka bir cihaz</string>
+    <string name="bot_sessions_context_used">Bağlamının %1$s kadarı kullanılıyor</string>
     <string name="bot_sessions_current">Geçerli</string>
     <string name="bot_sessions_earlier">Daha eski</string>
     <string name="bot_sessions_empty">Henüz oturum yok. Bu cihazda yeni bir oturum başlatın.</string>
@@ -1364,7 +1365,7 @@
     <string name="close">Kapat</string>
     <string name="cloud_aws_bills">AWS sizi kendi fiyatlarıyla doğrudan faturalandırır. Hiçbir şey URnetwork üzerinden geçmez.</string>
     <string name="cloud_aws_enclave_regions">Enklavları yalnızca US East (Ohio) ve Europe (Ireland) bölgelerinde çalışır.</string>
-    <string name="cloud_aws_sign_in_console">AWS\'de oturumu AWS\'nin kendi konsolunda açarsınız, asla bu uygulamada değil.</string>
+    <string name="cloud_aws_sign_in_console">AWS’de oturumu AWS’nin kendi konsolunda açarsınız, asla bu uygulamada değil.</string>
     <string name="cloud_choose">Seç</string>
     <string name="cloud_cost">Maliyet</string>
     <string name="cloud_cost_month">Ayda yaklaşık %1$s</string>
@@ -2875,7 +2876,7 @@
     <string name="plans_gateway_row">%2$s üzerinde %1$s</string>
     <string name="plans_gateway_title">Bunu kullanabilecek diğer uygulamalar</string>
     <string name="plans_gateway_warning">%1$s bu oturumu tek bir uygulamaya verir ve başka bir uygulamada kullanırsanız hesabınızı engelleyebilir.</string>
-    <string name="plans_grok_notice">xAI\'ın sayfasında URnetwork değil, Grok Build yazacak. xAI, URnetwork\'ü onaylamadı ve bunu engelleyebilir ya da Grok hesabınızı askıya alabilir.</string>
+    <string name="plans_grok_notice">xAI’ın sayfasında URnetwork değil, Grok Build yazacak. xAI, URnetwork’ü onaylamadı ve bunu engelleyebilir ya da Grok hesabınızı askıya alabilir.</string>
     <string name="plans_limit_reached">Sınıra ulaşıldı</string>
     <string name="plans_limit_resets">Sınıra ulaşıldı. Sıfırlanma: %1$s</string>
     <string name="plans_off">Ağınızın ilkesi bu planı kapattı.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Sizin tarafınızdan korundu</string>
     <string name="private_local">Yalnızca bu cihazda</string>
     <string name="private_network">Özel ağ</string>
+    <string name="private_no_matches">Eşleşme yok.</string>
     <string name="private_none">Kayıtlı karar yok.</string>
     <string name="private_outside">Bu çalıştırmada dış içerik okundu. Hedefi kontrol edin.</string>
     <string name="private_prompt">Aracınız özel bilgi istiyor</string>
@@ -3511,7 +3513,7 @@
     <string name="settings_group_approvals">Onaylar</string>
     <string name="settings_group_devices">Cihazlar ve hizmetler</string>
     <string name="settings_pending_approvals">Bekleyen onaylar</string>
-    <string name="settings_rate_urnetwork">URnetwork\'ü değerlendirin</string>
+    <string name="settings_rate_urnetwork">URnetwork’ü değerlendirin</string>
     <string name="settings_trial_reminder">Ücretsiz deneme hatırlatıcısı</string>
     <string name="settings_trial_reminder_description">Ücretsiz denemem bitmeden 2 gün önce bana bildir</string>
     <string name="share">Paylaş</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Bu cihazın kaydettiklerinin bir kısmı okunamıyor. Yeniden deneniyor…</string>
     <string name="sidecar_state_unavailable">Şu anda kullanılamıyor</string>
     <string name="sidecar_state_unenrolled">Bu cihazda kurulmadı</string>
+    <string name="sidecar_thread_link_denied">Bu cihazın %1$s cihazında oturum açmasına izin verilmiyor.</string>
+    <string name="sidecar_thread_link_ended">Bu oturum %1$s cihazında sona erdi.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s yanıt vermiyor.</string>
+    <string name="sidecar_thread_link_older">Bu oturumu burada açmak için %1$s cihazında URnetwork’ü güncelleyin.</string>
+    <string name="sidecar_thread_link_stopped">%1$s durduruldu.</string>
+    <string name="sidecar_thread_link_stopped_credit">Kredi eklenene kadar %1$s durduruldu.</string>
     <string name="sign_in">Giriş yap</string>
     <string name="sign_in_dgen1">dGEN1 ile giriş yap</string>
     <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
@@ -3738,7 +3746,7 @@
     <string name="still_working">Hâlâ devam ediyor…</string>
     <string name="storage_act_check">Bu değişiklik için yanıt gelmedi. Burada görünene bakın.</string>
     <string name="storage_act_refused">Bu değişiklik uygulanamadı.</string>
-    <string name="storage_backup_line">Google\'daki yedek yalnızca mühürlü kopyaları tutar; anahtarlar ancak telefonunuzun yedeği onları taşıyorsa onunla gider.</string>
+    <string name="storage_backup_line">Google’daki yedek yalnızca mühürlü kopyaları tutar; anahtarlar ancak telefonunuzun yedeği onları taşıyorsa onunla gider.</string>
     <string name="storage_backup_not_yet">Henüz bu telefonun yedeğinde değil</string>
     <string name="storage_backup_switch">Bu telefonun yedeğine dahil et</string>
     <string name="storage_cap">Depolama sınırı</string>
@@ -3758,11 +3766,11 @@
     <string name="storage_clash_no_admin">Bu cihaz bunu taşıyamaz</string>
     <string name="storage_clash_singleton">Ağınız bundan yalnızca bir tane tutar</string>
     <string name="storage_clash_skip_means">Orada taşıyana veya silene kadar yalnızca %1$s üzerinde kalır</string>
-    <string name="storage_cloud_vm_memory_aws">AWS, kiralık her sunucuda olduğu gibi o VM\'nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
-    <string name="storage_cloud_vm_memory_gcp">Google Cloud, kiralık her sunucuda olduğu gibi o VM\'nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
+    <string name="storage_cloud_vm_memory_aws">AWS, kiralık her sunucuda olduğu gibi o VM’nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
+    <string name="storage_cloud_vm_memory_gcp">Google Cloud, kiralık her sunucuda olduğu gibi o VM’nin belleğini okuyabilir; ancak depoladıkları mühürlü kalır.</string>
     <string name="storage_devices_own">Her cihazınız kendi depolamasını tutar. Birinden diğerine ulaşmak için eşleştirin veya hepsi için tek depolama tutmak üzere bir depo dizinleyici kurun.</string>
-    <string name="storage_enclave_cloud_aws">Verileriniz AWS hesabı %1$s içindeki gizli VM\'nizde durur. Mühürlüdür: Amazon boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
-    <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM\'nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
+    <string name="storage_enclave_cloud_aws">Verileriniz AWS hesabı %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Amazon boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
+    <string name="storage_enclave_cloud_gcp">Verileriniz Google Cloud projesi %1$s içindeki gizli VM’nizde durur. Mühürlüdür: Google boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_enclave_provider">Verileriniz dizinleyici enklavınızda, %1$s üzerindeki diskinde durur. Mühürlüdür: %1$s boyutlarını ve zamanlamasını görür, içeriğini asla görmez.</string>
     <string name="storage_ends_on">Taşımazsanız bu depolama %1$s tarihinde sona erer</string>
     <string name="storage_export_about">Ağınızın tüm depolamasının seçtiğiniz klasörde mühürlü bir kopyası. Şifreli kalır; yalnızca ağınızın anahtarları açar.</string>
@@ -3812,8 +3820,8 @@
     <string name="storage_move_title">Depolamayı taşı</string>
     <string name="storage_move_where">Nereye</string>
     <string name="storage_move_which">Hangi taşıma</string>
-    <string name="storage_on_cloud_vm_aws">%1$s üzerinde, AWS hesabı %2$s içindeki VM\'nizde</string>
-    <string name="storage_on_cloud_vm_gcp">%1$s üzerinde, Google Cloud projesi %2$s içindeki VM\'nizde</string>
+    <string name="storage_on_cloud_vm_aws">%1$s üzerinde, AWS hesabı %2$s içindeki VM’nizde</string>
+    <string name="storage_on_cloud_vm_gcp">%1$s üzerinde, Google Cloud projesi %2$s içindeki VM’nizde</string>
     <string name="storage_on_enclave">Depolama güvenli bölgenizde</string>
     <string name="storage_on_indexer">%1$s üzerinde, depo dizinleyicinizde</string>
     <string name="storage_on_this_device">Bu cihazda</string>
@@ -3850,7 +3858,7 @@
     <string name="storage_sync_offline">%1$s çevrimdışı</string>
     <string name="storage_unread">Depolamanız okunamadı.</string>
     <string name="storage_used_now">Şu anda %1$s kullanılıyor</string>
-    <string name="storage_where_devices">Verileriniz cihazlarınızda ve yedekleme açıksa telefonunuzun Apple veya Google\'daki şifreli yedeğinde durur.</string>
+    <string name="storage_where_devices">Verileriniz cihazlarınızda ve yedekleme açıksa telefonunuzun Apple veya Google’daki şifreli yedeğinde durur.</string>
     <string name="storage_where_devices_only">Verileriniz cihazlarınızda durur.</string>
     <string name="store_paywall_pay_crypto">ur.io\'da kriptoyla öde</string>
     <string name="store_paywall_redeem_gift_code">Hediye kodu kullan</string>

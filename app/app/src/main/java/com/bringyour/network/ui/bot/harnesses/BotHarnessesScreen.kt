@@ -131,9 +131,7 @@ internal fun BotHarnessesFrame(
         } else {
             emptyList()
         },
-        foot = if (onCreate == null) null else {
-            { KitButton(KitAction(stringResource(R.string.bot_harnesses_create), onClick = onCreate), KitWeight.Primary, fill = true) }
-        },
+        primary = onCreate?.let { KitAction(stringResource(R.string.bot_harnesses_create), onClick = it) },
     ) {
         KitWindowList(
             window = ui?.window.takeIf { host == null } ?: KitWindow(emptyList(), KitNewest.First),

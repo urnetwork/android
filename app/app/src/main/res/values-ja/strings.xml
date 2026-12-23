@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">TEE 内</string>
     <string name="bot_run_carries_on">その間もエージェントは作業を続けています。</string>
     <string name="bot_run_compact">圧縮</string>
-    <string name="bot_run_compact_context">使用中のコンテキスト: %2$d トークン中 %1$d</string>
+    <string name="bot_run_compact_context">使用中のコンテキスト: %2$s トークン中 %1$s</string>
     <string name="bot_run_compact_failed">コンテキストは圧縮されませんでした</string>
     <string name="bot_run_compact_focus">重視する内容（任意）</string>
     <string name="bot_run_compact_kept">セッション全体は保存されます。</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">送信待ち: %1$s</string>
     <string name="bot_runs">実行</string>
     <string name="bot_sessions_another_device">別のデバイス</string>
+    <string name="bot_sessions_context_used">コンテキストの %1$s を使用中</string>
     <string name="bot_sessions_current">現在</string>
     <string name="bot_sessions_earlier">それ以前</string>
     <string name="bot_sessions_empty">セッションはまだありません。このデバイスで新しいセッションを始めましょう。</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">保持を選択済み</string>
     <string name="private_local">このデバイスのみ</string>
     <string name="private_network">プライベートネットワーク</string>
+    <string name="private_no_matches">一致するものはありません。</string>
     <string name="private_none">保存された決定はありません。</string>
     <string name="private_outside">この実行では外部コンテンツを読み込みました。送信先を確認してください。</string>
     <string name="private_prompt">エージェントが非公開の入力を求めています</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">このデバイスに保存されたデータの一部を読み取れません。再試行しています…</string>
     <string name="sidecar_state_unavailable">現在は利用できません</string>
     <string name="sidecar_state_unenrolled">このデバイスでは設定されていません</string>
+    <string name="sidecar_thread_link_denied">このデバイスには %1$s のセッションを開く権限がありません。</string>
+    <string name="sidecar_thread_link_ended">このセッションは %1$s で終了しました。</string>
+    <string name="sidecar_thread_link_not_answering">%1$s が応答していません。</string>
+    <string name="sidecar_thread_link_older">このセッションをここで開くには、%1$s の URnetwork を更新してください。</string>
+    <string name="sidecar_thread_link_stopped">%1$s は停止しています。</string>
+    <string name="sidecar_thread_link_stopped_credit">クレジットが追加されるまで、%1$s は停止しています。</string>
     <string name="sign_in">サインイン</string>
     <string name="sign_in_dgen1">dGEN1でサインイン</string>
     <string name="sign_in_method_add_failed">サインイン方法を追加できませんでした。もう一度お試しください。</string>

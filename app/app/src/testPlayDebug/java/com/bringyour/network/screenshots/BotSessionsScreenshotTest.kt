@@ -179,7 +179,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     private val rows = listOf(
         BotSessionItem(
             "3f2a9c10-1b2c-4d3e-8f40-5a6b7c8d9e01", label = "limiter-fix", lastMillis = ago(1), here = true, inUseHere = true,
-            current = true, contextTokens = 119_000, contextWindow = 131_072, contextNearFull = true, action = "compact",
+            current = true, contextPercent = 90, contextNearFull = true, action = "compact",
         ),
         BotSessionItem(
             "4a3b0d21-2c3d-4e4f-9051-6b7c8d9e0f12", label = "docs-sync", lastMillis = ago(9), here = true, inUseHere = true, action = "open",

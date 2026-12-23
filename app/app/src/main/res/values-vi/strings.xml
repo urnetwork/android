@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">trong TEE</string>
     <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
     <string name="bot_run_compact">Thu gọn</string>
-    <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$d/%2$d token</string>
+    <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$s/%2$s token</string>
     <string name="bot_run_compact_failed">Ngữ cảnh chưa được thu gọn</string>
     <string name="bot_run_compact_focus">Điều cần giữ trọng tâm (không bắt buộc)</string>
     <string name="bot_run_compact_kept">Toàn bộ phiên được giữ lại.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
     <string name="bot_sessions_another_device">Thiết bị khác</string>
+    <string name="bot_sessions_context_used">Đã dùng %1$s ngữ cảnh</string>
     <string name="bot_sessions_current">Hiện tại</string>
     <string name="bot_sessions_earlier">Trước đó</string>
     <string name="bot_sessions_empty">Chưa có phiên nào. Hãy bắt đầu một phiên mới trên thiết bị này.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Bạn đã chọn giữ lại</string>
     <string name="private_local">Chỉ trên thiết bị này</string>
     <string name="private_network">Mạng riêng tư</string>
+    <string name="private_no_matches">Không có mục nào khớp.</string>
     <string name="private_none">Không có quyết định nào được lưu.</string>
     <string name="private_outside">Lượt chạy này đã đọc nội dung bên ngoài. Hãy kiểm tra đích đến.</string>
     <string name="private_prompt">Tác nhân yêu cầu bạn nhập thông tin riêng tư</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Không đọc được một phần dữ liệu thiết bị này đã lưu. Đang thử lại…</string>
     <string name="sidecar_state_unavailable">Hiện không khả dụng</string>
     <string name="sidecar_state_unenrolled">Chưa được thiết lập trên thiết bị này</string>
+    <string name="sidecar_thread_link_denied">Thiết bị này không được phép mở phiên trên %1$s.</string>
+    <string name="sidecar_thread_link_ended">Phiên này đã kết thúc trên %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s không phản hồi.</string>
+    <string name="sidecar_thread_link_older">Hãy cập nhật URnetwork trên %1$s để mở phiên này tại đây.</string>
+    <string name="sidecar_thread_link_stopped">%1$s đang dừng.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_in_dgen1">Đăng nhập bằng dGEN1</string>
     <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>

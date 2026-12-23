@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">ใน TEE</string>
     <string name="bot_run_carries_on">ระหว่างนี้เอเจนต์ยังทำงานต่อไป</string>
     <string name="bot_run_compact">ย่อ</string>
-    <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$d จาก %2$d โทเค็น</string>
+    <string name="bot_run_compact_context">บริบทที่ใช้อยู่: %1$s จาก %2$s โทเค็น</string>
     <string name="bot_run_compact_failed">ไม่ได้ย่อบริบท</string>
     <string name="bot_run_compact_focus">สิ่งที่ต้องคงไว้เป็นหลัก (ไม่บังคับ)</string>
     <string name="bot_run_compact_kept">เซสชันทั้งหมดยังคงถูกเก็บไว้</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">รอส่ง: %1$s</string>
     <string name="bot_runs">การรัน</string>
     <string name="bot_sessions_another_device">อุปกรณ์อื่น</string>
+    <string name="bot_sessions_context_used">ใช้บริบทไปแล้ว %1$s</string>
     <string name="bot_sessions_current">ปัจจุบัน</string>
     <string name="bot_sessions_earlier">ก่อนหน้านี้</string>
     <string name="bot_sessions_empty">ยังไม่มีเซสชัน เริ่มเซสชันใหม่บนอุปกรณ์นี้</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">คุณเลือกเก็บไว้</string>
     <string name="private_local">เฉพาะในอุปกรณ์นี้</string>
     <string name="private_network">เครือข่ายส่วนตัว</string>
+    <string name="private_no_matches">ไม่มีรายการที่ตรงกัน</string>
     <string name="private_none">ไม่มีการตัดสินใจที่บันทึกไว้</string>
     <string name="private_outside">การทำงานนี้อ่านเนื้อหาภายนอก โปรดตรวจสอบปลายทาง</string>
     <string name="private_prompt">เอเจนต์ของคุณขอให้ป้อนข้อมูลส่วนตัว</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">อ่านข้อมูลบางส่วนที่อุปกรณ์นี้บันทึกไว้ไม่ได้ กำลังลองอีกครั้ง…</string>
     <string name="sidecar_state_unavailable">ไม่พร้อมใช้งานในขณะนี้</string>
     <string name="sidecar_state_unenrolled">ยังไม่ได้ตั้งค่าในอุปกรณ์นี้</string>
+    <string name="sidecar_thread_link_denied">อุปกรณ์นี้ไม่ได้รับอนุญาตให้เปิดเซสชันบน %1$s</string>
+    <string name="sidecar_thread_link_ended">เซสชันนี้สิ้นสุดแล้วบน %1$s</string>
+    <string name="sidecar_thread_link_not_answering">%1$s ไม่ตอบสนอง</string>
+    <string name="sidecar_thread_link_older">อัปเดต URnetwork บน %1$s เพื่อเปิดเซสชันนี้ที่นี่</string>
+    <string name="sidecar_thread_link_stopped">%1$s หยุดทำงานอยู่</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s หยุดทำงานจนกว่าจะเพิ่มเครดิต</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="sign_in_dgen1">ลงชื่อเข้าใช้ด้วย dGEN1</string>
     <string name="sign_in_method_add_failed">เพิ่มวิธีลงชื่อเข้าใช้ไม่ได้ ลองอีกครั้ง</string>

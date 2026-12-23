@@ -158,7 +158,7 @@ internal fun DeliveryCard(delivery: Delivery, actions: DeliveriesActions) {
     val review = delivery.review
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         // what waits and why, before the buttons that decide it
-        if (review == null) KitCode(untrusted(delivery.text)) else KitGroup { VerdictText(review) }
+        if (review == null) KitCode(untrusted(delivery.text), words = true) else KitGroup { VerdictText(review) }
         KitAttention(
             title = stringResource(R.string.delivery_review_failed),
             body = kitFacts(
@@ -178,7 +178,7 @@ internal fun DeliveryCard(delivery: Delivery, actions: DeliveriesActions) {
         )
         deliveryProblem(delivery.problemId)?.let { KitNote(it) }
     }
-    if (whole) KitSheet(title = stringResource(R.string.delivery_request), onDismiss = { whole = false }) { KitCode(untrusted(delivery.text)) }
+    if (whole) KitSheet(title = stringResource(R.string.delivery_request), onDismiss = { whole = false }) { KitCode(untrusted(delivery.text), words = true) }
 }
 
 /** The reviewer's reasons with their evidence, then what it would send, every value of it. */
@@ -191,7 +191,7 @@ internal fun VerdictText(review: DeliveryVerdict) {
             KitNote(kitFacts(untrusted(reason.criterion), untrusted(reason.evidence)).orEmpty())
         }
         if (review.actionText.isNotEmpty()) {
-            KitCode(untrusted(review.actionText))
+            KitCode(untrusted(review.actionText), words = true)
         } else {
             review.actions.forEach { ActionText(it) }
         }

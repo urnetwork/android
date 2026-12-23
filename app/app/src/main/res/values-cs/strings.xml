@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">v TEE</string>
     <string name="bot_run_carries_on">Agent mezitím pokračuje.</string>
     <string name="bot_run_compact">Zhustit</string>
-    <string name="bot_run_compact_context">Využitý kontext: %1$d z %2$d tokenů</string>
+    <string name="bot_run_compact_context">Využitý kontext: %1$s z %2$s tokenů</string>
     <string name="bot_run_compact_failed">Kontext nebyl zhuštěn</string>
     <string name="bot_run_compact_focus">Na co se zaměřit (volitelné)</string>
     <string name="bot_run_compact_kept">Celá relace zůstává uložená.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Čeká na odeslání: %1$s</string>
     <string name="bot_runs">Běhy</string>
     <string name="bot_sessions_another_device">Jiné zařízení</string>
+    <string name="bot_sessions_context_used">Využito %1$s kontextu</string>
     <string name="bot_sessions_current">Aktuální</string>
     <string name="bot_sessions_earlier">Dřívější</string>
     <string name="bot_sessions_empty">Zatím žádné relace. Začněte novou na tomto zařízení.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Ponecháno vámi</string>
     <string name="private_local">Pouze na tomto zařízení</string>
     <string name="private_network">Soukromá síť</string>
+    <string name="private_no_matches">Nic neodpovídá.</string>
     <string name="private_none">Žádná uložená rozhodnutí.</string>
     <string name="private_outside">Při tomto spuštění se četl externí obsah. Zkontrolujte cíl.</string>
     <string name="private_prompt">Agent žádá o soukromé údaje</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Část toho, co toto zařízení uložilo, nelze přečíst. Zkouší se to znovu…</string>
     <string name="sidecar_state_unavailable">Momentálně není k dispozici</string>
     <string name="sidecar_state_unenrolled">Na tomto zařízení není nastaveno</string>
+    <string name="sidecar_thread_link_denied">Toto zařízení nesmí otevírat relace na zařízení %1$s.</string>
+    <string name="sidecar_thread_link_ended">Tato relace na zařízení %1$s skončila.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s neodpovídá.</string>
+    <string name="sidecar_thread_link_older">Chcete-li tuto relaci otevřít zde, aktualizujte URnetwork na zařízení %1$s.</string>
+    <string name="sidecar_thread_link_stopped">Zařízení %1$s je zastavené.</string>
+    <string name="sidecar_thread_link_stopped_credit">Zařízení %1$s je zastavené, dokud nepřidáte kredit.</string>
     <string name="sign_in">Přihlásit se</string>
     <string name="sign_in_dgen1">Přihlásit se pomocí dGEN1</string>
     <string name="sign_in_method_add_failed">Způsob přihlášení se nepodařilo přidat. Zkuste to znovu.</string>

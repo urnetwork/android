@@ -111,6 +111,9 @@ internal sealed interface KitEnd {
     data class Busy(val label: String) : KitEnd
 }
 
+/** As many lines as a text needs. */
+internal const val KIT_WHOLE = Int.MAX_VALUE
+
 /**
  * The one list element: an optional [leading] icon or avatar, a [title] on
  * one line, at most one [supporting] line whose facts are joined by " · "
@@ -121,7 +124,9 @@ internal sealed interface KitEnd {
  * whole. A value or a state too long to stand beside the title goes under
  * it (kitSplit). [supporting] wraps and is never cut, since a permission, a
  * price or a warning may be in it; pass [supportingLines] for text someone
- * else wrote, such as a message's first line.
+ * else wrote, such as a message's first line. A title that the person decides
+ * by, such as an answer to choose or a line of a disclosure, passes
+ * [KIT_WHOLE] as its [titleLines], so that no part of it is cut.
  */
 @Composable
 internal fun KitRow(
@@ -132,7 +137,9 @@ internal fun KitRow(
     // the row whose detail is open beside the list
     selected: Boolean = false,
     enabled: Boolean = true,
-    supportingLines: Int = Int.MAX_VALUE,
+    supportingLines: Int = KIT_WHOLE,
+    // 0 for a title's own: one, and two where the person reads large text
+    titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
     // what a tap does, to a screen reader, where the title doesn't say it
     onClickLabel: String? = null,
@@ -154,11 +161,11 @@ internal fun KitRow(
         }
         val beside = kitEndText(end)
         if (beside == null) {
-            KitRowText(title, titleStyle, supporting, supportingLines, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, titleLines, supporting, supportingLines, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, supporting, supportingLines, enabled) },
+                start = { KitRowText(title, titleStyle, titleLines, supporting, supportingLines, enabled) },
                 end = beside,
             )
         }
@@ -189,6 +196,7 @@ private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, onClickLabel: St
 private fun KitRowText(
     title: String,
     titleStyle: TextStyle,
+    titleLines: Int,
     supporting: String?,
     supportingLines: Int,
     enabled: Boolean,
@@ -200,7 +208,7 @@ private fun KitRowText(
             style = titleStyle,
             // the supporting line, which says why, keeps its contrast
             color = if (enabled) TextPrimary else TextMuted,
-            maxLines = kitTitleLines(LocalDensity.current.fontScale),
+            maxLines = if (0 < titleLines) titleLines else kitTitleLines(LocalDensity.current.fontScale),
             overflow = TextOverflow.Ellipsis,
         )
         // a controller's "" is no second line

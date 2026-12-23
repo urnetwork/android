@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">in einer TEE</string>
     <string name="bot_run_carries_on">Der Agent arbeitet inzwischen weiter.</string>
     <string name="bot_run_compact">Verdichten</string>
-    <string name="bot_run_compact_context">Belegter Kontext: %1$d von %2$d Tokens</string>
+    <string name="bot_run_compact_context">Belegter Kontext: %1$s von %2$s Tokens</string>
     <string name="bot_run_compact_failed">Der Kontext wurde nicht verdichtet</string>
     <string name="bot_run_compact_focus">Worauf der Fokus bleiben soll (optional)</string>
     <string name="bot_run_compact_kept">Die ganze Sitzung bleibt erhalten.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Wartet: %1$s</string>
     <string name="bot_runs">Ausführungen</string>
     <string name="bot_sessions_another_device">Anderes Gerät</string>
+    <string name="bot_sessions_context_used">%1$s des Kontexts belegt</string>
     <string name="bot_sessions_current">Aktuell</string>
     <string name="bot_sessions_earlier">Ältere</string>
     <string name="bot_sessions_empty">Noch keine Sitzungen. Starte eine neue auf diesem Gerät.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Von dir behalten</string>
     <string name="private_local">Nur auf diesem Gerät</string>
     <string name="private_network">Privates Netzwerk</string>
+    <string name="private_no_matches">Keine Treffer.</string>
     <string name="private_none">Keine gespeicherten Entscheidungen.</string>
     <string name="private_outside">Bei diesem Lauf wurden externe Inhalte gelesen. Prüfe das Ziel.</string>
     <string name="private_prompt">Dein Agent bittet um eine private Eingabe</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Einiges, was dieses Gerät gespeichert hat, kann nicht gelesen werden. Neuer Versuch…</string>
     <string name="sidecar_state_unavailable">Gerade nicht verfügbar</string>
     <string name="sidecar_state_unenrolled">Auf diesem Gerät nicht eingerichtet</string>
+    <string name="sidecar_thread_link_denied">Dieses Gerät darf keine Sitzungen auf %1$s öffnen.</string>
+    <string name="sidecar_thread_link_ended">Diese Sitzung auf %1$s ist beendet.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s antwortet nicht.</string>
+    <string name="sidecar_thread_link_older">Aktualisiere URnetwork auf %1$s, um diese Sitzung hier zu öffnen.</string>
+    <string name="sidecar_thread_link_stopped">%1$s ist gestoppt.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s ist gestoppt, bis Guthaben aufgeladen wird.</string>
     <string name="sign_in">Anmelden</string>
     <string name="sign_in_dgen1">Mit dGEN1 anmelden</string>
     <string name="sign_in_method_add_failed">Wir konnten die Anmeldemethode nicht hinzufügen. Versuche es erneut.</string>

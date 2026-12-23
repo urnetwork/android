@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">num TEE</string>
     <string name="bot_run_carries_on">O agente continua entretanto.</string>
     <string name="bot_run_compact">Compactar</string>
-    <string name="bot_run_compact_context">Contexto em uso: %1$d de %2$d tokens</string>
+    <string name="bot_run_compact_context">Contexto em uso: %1$s de %2$s tokens</string>
     <string name="bot_run_compact_failed">O contexto não foi compactado</string>
     <string name="bot_run_compact_focus">O que manter em foco (opcional)</string>
     <string name="bot_run_compact_kept">A sessão completa é mantida.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">A aguardar: %1$s</string>
     <string name="bot_runs">Execuções</string>
     <string name="bot_sessions_another_device">Outro dispositivo</string>
+    <string name="bot_sessions_context_used">%1$s do contexto em uso</string>
     <string name="bot_sessions_current">Atual</string>
     <string name="bot_sessions_earlier">Anteriores</string>
     <string name="bot_sessions_empty">Ainda não há sessões. Inicie uma nova neste dispositivo.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Mantido por si</string>
     <string name="private_local">Apenas neste dispositivo</string>
     <string name="private_network">Rede privada</string>
+    <string name="private_no_matches">Sem correspondências.</string>
     <string name="private_none">Sem decisões guardadas.</string>
     <string name="private_outside">Esta execução leu conteúdo externo. Confirme o destino.</string>
     <string name="private_prompt">O seu agente pede dados privados</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Não é possível ler parte do que este dispositivo guardou. A tentar novamente…</string>
     <string name="sidecar_state_unavailable">Indisponível de momento</string>
     <string name="sidecar_state_unenrolled">Não configurado neste dispositivo</string>
+    <string name="sidecar_thread_link_denied">Este dispositivo não pode abrir sessões em %1$s.</string>
+    <string name="sidecar_thread_link_ended">Esta sessão terminou em %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s não está a responder.</string>
+    <string name="sidecar_thread_link_older">Atualize o URnetwork em %1$s para abrir esta sessão aqui.</string>
+    <string name="sidecar_thread_link_stopped">%1$s não está em execução.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s não está em execução até ser adicionado crédito.</string>
     <string name="sign_in">Iniciar sessão</string>
     <string name="sign_in_dgen1">Iniciar sessão com dGEN1</string>
     <string name="sign_in_method_add_failed">Não foi possível adicionar o método de início de sessão. Tente novamente.</string>

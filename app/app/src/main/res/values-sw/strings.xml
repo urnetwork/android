@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">ndani ya TEE</string>
     <string name="bot_run_carries_on">Wakala anaendelea kwa sasa.</string>
     <string name="bot_run_compact">Bana</string>
-    <string name="bot_run_compact_context">Muktadha unaotumika: tokeni %1$d kati ya %2$d</string>
+    <string name="bot_run_compact_context">Muktadha unaotumika: tokeni %1$s kati ya %2$s</string>
     <string name="bot_run_compact_failed">Muktadha haukubanwa</string>
     <string name="bot_run_compact_focus">Cha kuzingatia (si lazima)</string>
     <string name="bot_run_compact_kept">Kipindi kizima kinahifadhiwa.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Inasubiri kutumwa: %1$s</string>
     <string name="bot_runs">Mizunguko ya utekelezaji</string>
     <string name="bot_sessions_another_device">Kifaa kingine</string>
+    <string name="bot_sessions_context_used">%1$s ya muktadha wake inatumika</string>
     <string name="bot_sessions_current">Cha sasa</string>
     <string name="bot_sessions_earlier">Vya awali</string>
     <string name="bot_sessions_empty">Bado hakuna vipindi. Anzisha kipya kwenye kifaa hiki.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Umechagua kuiacha</string>
     <string name="private_local">Kwenye kifaa hiki pekee</string>
     <string name="private_network">Mtandao wa kibinafsi</string>
+    <string name="private_no_matches">Hakuna kinacholingana.</string>
     <string name="private_none">Hakuna maamuzi yaliyohifadhiwa.</string>
     <string name="private_outside">Utekelezaji huu ulisoma maudhui ya nje. Kagua unakopeleka taarifa.</string>
     <string name="private_prompt">Wakala wako anaomba taarifa za faragha</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Baadhi ya vitu ambavyo kifaa hiki kilihifadhi haviwezi kusomwa. Inajaribu tena…</string>
     <string name="sidecar_state_unavailable">Haipatikani kwa sasa</string>
     <string name="sidecar_state_unenrolled">Haijawekwa kwenye kifaa hiki</string>
+    <string name="sidecar_thread_link_denied">Kifaa hiki hakiruhusiwi kufungua vipindi kwenye %1$s.</string>
+    <string name="sidecar_thread_link_ended">Kipindi hiki kimekwisha kwenye %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s haijibu.</string>
+    <string name="sidecar_thread_link_older">Sasisha URnetwork kwenye %1$s ili kufungua kipindi hiki hapa.</string>
+    <string name="sidecar_thread_link_stopped">%1$s imesimamishwa.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s imesimamishwa hadi salio liongezwe.</string>
     <string name="sign_in">Ingia</string>
     <string name="sign_in_dgen1">Ingia kwa dGEN1</string>
     <string name="sign_in_method_add_failed">Hatukuweza kuongeza njia ya kuingia. Jaribu tena.</string>

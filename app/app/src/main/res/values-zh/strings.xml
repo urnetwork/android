@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">在 TEE 中</string>
     <string name="bot_run_carries_on">在此期间智能体会继续工作。</string>
     <string name="bot_run_compact">压缩</string>
-    <string name="bot_run_compact_context">已用上下文：%1$d / %2$d 个令牌</string>
+    <string name="bot_run_compact_context">已用上下文：%1$s / %2$s 个令牌</string>
     <string name="bot_run_compact_failed">上下文未压缩</string>
     <string name="bot_run_compact_focus">需要保留的重点（可选）</string>
     <string name="bot_run_compact_kept">完整会话会保留。</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
     <string name="bot_runs">运行</string>
     <string name="bot_sessions_another_device">其他设备</string>
+    <string name="bot_sessions_context_used">已用 %1$s 的上下文</string>
     <string name="bot_sessions_current">当前</string>
     <string name="bot_sessions_earlier">更早</string>
     <string name="bot_sessions_empty">还没有会话。在此设备上开始一个新会话。</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">你选择了保留</string>
     <string name="private_local">仅在此设备上</string>
     <string name="private_network">私有网络</string>
+    <string name="private_no_matches">没有匹配项。</string>
     <string name="private_none">没有已保存的决定。</string>
     <string name="private_outside">本次运行读取了外部内容。请核对目标位置。</string>
     <string name="private_prompt">你的智能体请求输入隐私信息</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">此设备保存的部分数据无法读取。正在重试…</string>
     <string name="sidecar_state_unavailable">暂时不可用</string>
     <string name="sidecar_state_unenrolled">尚未在此设备上设置</string>
+    <string name="sidecar_thread_link_denied">此设备无权打开 %1$s 上的会话。</string>
+    <string name="sidecar_thread_link_ended">此会话已在 %1$s 上结束。</string>
+    <string name="sidecar_thread_link_not_answering">%1$s 无响应。</string>
+    <string name="sidecar_thread_link_older">请更新 %1$s 上的 URnetwork，以便在此打开这个会话。</string>
+    <string name="sidecar_thread_link_stopped">%1$s 已停止。</string>
+    <string name="sidecar_thread_link_stopped_credit">在充值之前，%1$s 会保持停止。</string>
     <string name="sign_in">登录</string>
     <string name="sign_in_dgen1">使用 dGEN1 登录</string>
     <string name="sign_in_method_add_failed">无法添加登录方式。请重试。</string>

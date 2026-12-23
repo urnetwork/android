@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">در TEE</string>
     <string name="bot_run_carries_on">عامل در این میان به کار ادامه می‌دهد.</string>
     <string name="bot_run_compact">فشرده‌سازی</string>
-    <string name="bot_run_compact_context">زمینه در حال استفاده: %1$d از %2$d توکن</string>
+    <string name="bot_run_compact_context">زمینه در حال استفاده: %1$s از %2$s توکن</string>
     <string name="bot_run_compact_failed">زمینه فشرده نشد</string>
     <string name="bot_run_compact_focus">چه چیزی در کانون بماند (اختیاری)</string>
     <string name="bot_run_compact_kept">نشست به‌طور کامل نگه داشته می‌شود.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">در انتظار ارسال: %1$s</string>
     <string name="bot_runs">اجراها</string>
     <string name="bot_sessions_another_device">دستگاهی دیگر</string>
+    <string name="bot_sessions_context_used">%1$s از زمینه‌اش استفاده شده</string>
     <string name="bot_sessions_current">کنونی</string>
     <string name="bot_sessions_earlier">قدیمی‌تر</string>
     <string name="bot_sessions_empty">هنوز نشستی نیست. یک نشست تازه در این دستگاه شروع کنید.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">به انتخاب شما حفظ شد</string>
     <string name="private_local">فقط در این دستگاه</string>
     <string name="private_network">شبکهٔ خصوصی</string>
+    <string name="private_no_matches">موردی مطابقت ندارد.</string>
     <string name="private_none">تصمیم ذخیره‌شده‌ای نیست.</string>
     <string name="private_outside">این اجرا محتوای بیرونی خوانده است. مقصد را بررسی کنید.</string>
     <string name="private_prompt">عامل شما ورودی خصوصی می‌خواهد</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">بخشی از آنچه این دستگاه ذخیره کرده خوانده نمی‌شود. در حال تلاش دوباره…</string>
     <string name="sidecar_state_unavailable">در حال حاضر در دسترس نیست</string>
     <string name="sidecar_state_unenrolled">در این دستگاه پیکربندی نشده است</string>
+    <string name="sidecar_thread_link_denied">این دستگاه اجازهٔ باز کردن نشست‌ها در %1$s را ندارد.</string>
+    <string name="sidecar_thread_link_ended">این نشست در %1$s پایان یافته است.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s پاسخ نمی‌دهد.</string>
+    <string name="sidecar_thread_link_older">برای باز کردن این نشست در اینجا، URnetwork را در %1$s به‌روزرسانی کنید.</string>
+    <string name="sidecar_thread_link_stopped">%1$s متوقف است.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s تا افزودن اعتبار متوقف است.</string>
     <string name="sign_in">ورود</string>
     <string name="sign_in_dgen1">ورود با dGEN1</string>
     <string name="sign_in_method_add_failed">نتوانستیم روش ورود را اضافه کنیم. دوباره امتحان کنید.</string>

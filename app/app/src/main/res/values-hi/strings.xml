@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">TEE में</string>
     <string name="bot_run_carries_on">इस बीच एजेंट काम जारी रखे हुए है।</string>
     <string name="bot_run_compact">संक्षिप्त करें</string>
-    <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$d में से %1$d टोकन</string>
+    <string name="bot_run_compact_context">उपयोग में संदर्भ: %2$s में से %1$s टोकन</string>
     <string name="bot_run_compact_failed">संदर्भ संक्षिप्त नहीं हुआ</string>
     <string name="bot_run_compact_focus">किस पर ध्यान बनाए रखें (वैकल्पिक)</string>
     <string name="bot_run_compact_kept">पूरा सत्र सुरक्षित रहता है।</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">भेजे जाने की प्रतीक्षा में: %1$s</string>
     <string name="bot_runs">रन</string>
     <string name="bot_sessions_another_device">दूसरा डिवाइस</string>
+    <string name="bot_sessions_context_used">इसके संदर्भ का %1$s उपयोग में</string>
     <string name="bot_sessions_current">मौजूदा</string>
     <string name="bot_sessions_earlier">पहले के</string>
     <string name="bot_sessions_empty">अभी कोई सत्र नहीं है। इस डिवाइस पर नया सत्र शुरू करें।</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">आपने रखने का विकल्प चुना</string>
     <string name="private_local">केवल इस डिवाइस पर</string>
     <string name="private_network">निजी नेटवर्क</string>
+    <string name="private_no_matches">कोई मेल नहीं मिला।</string>
     <string name="private_none">कोई सहेजा गया निर्णय नहीं।</string>
     <string name="private_outside">इस रन ने बाहरी सामग्री पढ़ी है। गंतव्य जाँचें।</string>
     <string name="private_prompt">आपका एजेंट निजी जानकारी माँग रहा है</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">इस डिवाइस ने जो सहेजा है उसका कुछ हिस्सा पढ़ा नहीं जा सकता। फिर से कोशिश की जा रही है…</string>
     <string name="sidecar_state_unavailable">अभी उपलब्ध नहीं है</string>
     <string name="sidecar_state_unenrolled">इस डिवाइस पर सेट अप नहीं है</string>
+    <string name="sidecar_thread_link_denied">इस डिवाइस को %1$s पर सत्र खोलने की अनुमति नहीं है।</string>
+    <string name="sidecar_thread_link_ended">यह सत्र %1$s पर समाप्त हो गया है।</string>
+    <string name="sidecar_thread_link_not_answering">%1$s जवाब नहीं दे रहा है।</string>
+    <string name="sidecar_thread_link_older">यह सत्र यहाँ खोलने के लिए %1$s पर URnetwork अपडेट करें।</string>
+    <string name="sidecar_thread_link_stopped">%1$s रुका हुआ है।</string>
+    <string name="sidecar_thread_link_stopped_credit">क्रेडिट जुड़ने तक %1$s रुका रहेगा।</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_in_dgen1">dGEN1 से साइन इन करें</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>

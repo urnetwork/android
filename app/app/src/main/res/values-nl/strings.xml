@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">in een TEE</string>
     <string name="bot_run_carries_on">De agent gaat ondertussen door.</string>
     <string name="bot_run_compact">Comprimeren</string>
-    <string name="bot_run_compact_context">Context in gebruik: %1$d van %2$d tokens</string>
+    <string name="bot_run_compact_context">Context in gebruik: %1$s van %2$s tokens</string>
     <string name="bot_run_compact_failed">De context is niet gecomprimeerd</string>
     <string name="bot_run_compact_focus">Waar de focus op blijft (optioneel)</string>
     <string name="bot_run_compact_kept">De volledige sessie blijft bewaard.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Wacht: %1$s</string>
     <string name="bot_runs">Uitvoeringen</string>
     <string name="bot_sessions_another_device">Ander apparaat</string>
+    <string name="bot_sessions_context_used">%1$s van de context in gebruik</string>
     <string name="bot_sessions_current">Huidig</string>
     <string name="bot_sessions_earlier">Eerder</string>
     <string name="bot_sessions_empty">Nog geen sessies. Start een nieuwe op dit apparaat.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Door jou behouden</string>
     <string name="private_local">Alleen op dit apparaat</string>
     <string name="private_network">Privénetwerk</string>
+    <string name="private_no_matches">Geen overeenkomsten.</string>
     <string name="private_none">Geen bewaarde beslissingen.</string>
     <string name="private_outside">Deze uitvoering heeft externe inhoud gelezen. Controleer de bestemming.</string>
     <string name="private_prompt">Je agent vraagt om privégegevens</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Een deel van wat dit apparaat heeft opgeslagen, kan niet worden gelezen. Opnieuw proberen…</string>
     <string name="sidecar_state_unavailable">Momenteel niet beschikbaar</string>
     <string name="sidecar_state_unenrolled">Niet ingesteld op dit apparaat</string>
+    <string name="sidecar_thread_link_denied">Dit apparaat mag geen sessies openen op %1$s.</string>
+    <string name="sidecar_thread_link_ended">Deze sessie is beëindigd op %1$s.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s reageert niet.</string>
+    <string name="sidecar_thread_link_older">Werk URnetwork op %1$s bij om deze sessie hier te openen.</string>
+    <string name="sidecar_thread_link_stopped">%1$s is gestopt.</string>
+    <string name="sidecar_thread_link_stopped_credit">%1$s is gestopt tot er tegoed bijkomt.</string>
     <string name="sign_in">Log in</string>
     <string name="sign_in_dgen1">Inloggen met dGEN1</string>
     <string name="sign_in_method_add_failed">We konden de inlogmethode niet toevoegen. Probeer het opnieuw.</string>
@@ -4485,7 +4493,7 @@
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s op %3$s staat nog niet op %4$s</item>
-        <item quantity="other">%1$d repo\'s, %2$s op %3$s staan nog niet op %4$s</item>
+        <item quantity="other">%1$d repo’s, %2$s op %3$s staan nog niet op %4$s</item>
     </plurals>
     <plurals name="models_allow_some">
         <item quantity="one">%1$d model</item>

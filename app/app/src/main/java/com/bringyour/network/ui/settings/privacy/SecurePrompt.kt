@@ -145,7 +145,13 @@ internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
         Modifier.semantics { heading() },
         style = KitType.heading, color = TextPrimary,
     )
-    if (prompt.task.isNotBlank()) KitNote(prompt.task)
+    // the agent wrote it: under its name, so it never reads as a sentence of ours
+    if (prompt.task.isNotBlank()) {
+        Column {
+            Text(stringResource(R.string.bot_agent_task), style = KitType.detail, color = TextMuted)
+            Text(prompt.task, style = KitType.body, color = TextPrimary)
+        }
+    }
     KitCode(prompt.call)
     Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
     if (prompt.warning.isNotBlank()) Text(prompt.warning, style = KitType.body, color = Amber)

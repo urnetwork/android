@@ -580,7 +580,7 @@
     <string name="bot_run_badge_tee">w TEE</string>
     <string name="bot_run_carries_on">Agent w tym czasie pracuje dalej.</string>
     <string name="bot_run_compact">Kompaktuj</string>
-    <string name="bot_run_compact_context">Używany kontekst: %1$d z %2$d tokenów</string>
+    <string name="bot_run_compact_context">Używany kontekst: %1$s z %2$s tokenów</string>
     <string name="bot_run_compact_failed">Kontekst nie został skompaktowany</string>
     <string name="bot_run_compact_focus">Na czym się skupić (opcjonalnie)</string>
     <string name="bot_run_compact_kept">Cała sesja zostaje zachowana.</string>
@@ -647,6 +647,7 @@
     <string name="bot_run_waiting_to_go">Czeka: %1$s</string>
     <string name="bot_runs">Uruchomienia</string>
     <string name="bot_sessions_another_device">Inne urządzenie</string>
+    <string name="bot_sessions_context_used">Użyto %1$s kontekstu</string>
     <string name="bot_sessions_current">Bieżąca</string>
     <string name="bot_sessions_earlier">Wcześniejsze</string>
     <string name="bot_sessions_empty">Nie ma jeszcze sesji. Rozpocznij nową na tym urządzeniu.</string>
@@ -2931,6 +2932,7 @@
     <string name="private_kept">Zachowane przez Ciebie</string>
     <string name="private_local">Tylko na tym urządzeniu</string>
     <string name="private_network">Sieć prywatna</string>
+    <string name="private_no_matches">Brak wyników.</string>
     <string name="private_none">Brak zapisanych decyzji.</string>
     <string name="private_outside">Podczas tego uruchomienia odczytano treści zewnętrzne. Sprawdź miejsce docelowe.</string>
     <string name="private_prompt">Agent prosi o prywatne dane</string>
@@ -3544,6 +3546,12 @@
     <string name="sidecar_state_store_failed">Części danych zapisanych na tym urządzeniu nie można odczytać. Ponawianie próby…</string>
     <string name="sidecar_state_unavailable">Obecnie niedostępne</string>
     <string name="sidecar_state_unenrolled">Nie skonfigurowano na tym urządzeniu</string>
+    <string name="sidecar_thread_link_denied">To urządzenie nie może otwierać sesji na urządzeniu %1$s.</string>
+    <string name="sidecar_thread_link_ended">Ta sesja na urządzeniu %1$s została zakończona.</string>
+    <string name="sidecar_thread_link_not_answering">%1$s nie odpowiada.</string>
+    <string name="sidecar_thread_link_older">Zaktualizuj URnetwork na urządzeniu %1$s, aby otworzyć tę sesję tutaj.</string>
+    <string name="sidecar_thread_link_stopped">Urządzenie %1$s jest zatrzymane.</string>
+    <string name="sidecar_thread_link_stopped_credit">Urządzenie %1$s jest zatrzymane do czasu dodania środków.</string>
     <string name="sign_in">Zaloguj się</string>
     <string name="sign_in_dgen1">Zaloguj się za pomocą dGEN1</string>
     <string name="sign_in_method_add_failed">Nie udało się dodać metody logowania. Spróbuj ponownie.</string>
