@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">يؤكد كل شخص الجهاز الجديد على أحد أجهزته قبل أن يتمكن من قراءة مشاريعه الشخصية.</string>
     <string name="team_wait_empty">لم يُتحقَّق من أي طلب لانضمام جهاز لهذا الدخول.</string>
     <string name="team_wait_gone">لم يعد هذا الجهاز في الانتظار.</string>
-    <string name="team_wait_leave">لا تعرف جهازًا؟ اتركه هنا. لن يحصل على وصول حتى يوافق عليه أحد.</string>
+    <string name="team_wait_leave">لا يمكنك رفض جهاز بعد. إذا كنت لا تعرف هذا الجهاز، فاتركه. لن يحصل على وصول حتى يوافق عليه أحد.</string>
     <string name="team_wait_no_number">لا يوجد رقم أمان بعد، لذلك لا يوجد ما يمكن مقارنته.</string>
     <string name="team_wait_number">رقم الأمان</string>
     <string name="team_wait_other">يجب أن يوافق مالك أو مشرف أو مشرف تقنية المعلومات على هذا الجهاز.</string>

@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Chaque personne confirme le nouvel appareil sur l’un des siens avant qu’il puisse lire ses projets personnels.</string>
     <string name="team_wait_empty">Aucune demande d’admission d’appareil n’a été vérifiée pour cette connexion.</string>
     <string name="team_wait_gone">Cet appareil n’est plus en attente.</string>
-    <string name="team_wait_leave">Vous ne connaissez pas un appareil ? Laissez-le ici. Il n’a aucun accès sans approbation.</string>
+    <string name="team_wait_leave">Vous ne pouvez pas encore refuser un appareil. Si vous ne connaissez pas celui-ci, laissez-le. Il n’a aucun accès sans approbation.</string>
     <string name="team_wait_no_number">Pas encore de numéro de sécurité, donc rien à comparer.</string>
     <string name="team_wait_number">Numéro de sécurité</string>
     <string name="team_wait_other">Un propriétaire, un administrateur ou un administrateur informatique doit approuver cet appareil.</string>

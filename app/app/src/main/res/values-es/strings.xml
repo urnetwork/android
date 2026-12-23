@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Cada persona confirma el dispositivo nuevo en uno suyo antes de que pueda leer sus proyectos personales.</string>
     <string name="team_wait_empty">No se verificó ninguna solicitud de admisión de dispositivos para este inicio de sesión.</string>
     <string name="team_wait_gone">Este dispositivo ya no está esperando.</string>
-    <string name="team_wait_leave">¿No conoces un dispositivo? Déjalo aquí. No tendrá acceso hasta que alguien lo apruebe.</string>
+    <string name="team_wait_leave">Todavía no se puede rechazar un dispositivo. Si no conoces este, déjalo. No tendrá acceso hasta que alguien lo apruebe.</string>
     <string name="team_wait_no_number">Aún no hay número de seguridad, así que no hay nada que comparar.</string>
     <string name="team_wait_number">Número de seguridad</string>
     <string name="team_wait_other">Un propietario, administrador o administrador de TI tiene que aprobar este dispositivo.</string>

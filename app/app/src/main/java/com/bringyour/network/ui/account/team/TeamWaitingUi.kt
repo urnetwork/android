@@ -50,6 +50,8 @@ internal data class TeamWaitingRequest(
     val safetyNumber: List<String>,
     val compared: Boolean,
     val canApprove: Boolean,
+    // no app can refuse a device yet
+    val canRefuse: Boolean,
     val sending: Boolean,
     val error: TeamRefusal?,
 )
@@ -74,6 +76,7 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
                         safetyNumber = sdkValues(it.safetyNumber.len(), it.safetyNumber::get) { group -> group },
                         compared = it.compared,
                         canApprove = it.canApprove,
+                        canRefuse = snapshot.refuseReasonId.isEmpty(),
                         sending = it.stateId == Sdk.SidecarTeamStepSending,
                         error = teamRefusal(it.errorId, it.errorMessage),
                     )

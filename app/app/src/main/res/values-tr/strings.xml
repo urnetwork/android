@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Yeni cihaz kişisel projeleri okuyabilmeden önce herkes onu kendi cihazlarından birinde onaylar.</string>
     <string name="team_wait_empty">Bu oturum için doğrulanmış bir cihaz katılma isteği bulunamadı.</string>
     <string name="team_wait_gone">Bu cihaz artık beklemiyor.</string>
-    <string name="team_wait_leave">Bir cihazı tanımıyor musunuz? Burada bırakın. Biri onaylayana kadar erişemez.</string>
+    <string name="team_wait_leave">Bir cihazı henüz reddedemezsiniz. Bunu tanımıyorsanız olduğu gibi bırakın. Biri onaylayana kadar erişemez.</string>
     <string name="team_wait_no_number">Henüz güvenlik numarası yok, bu yüzden karşılaştırılacak bir şey yok.</string>
     <string name="team_wait_number">Güvenlik numarası</string>
     <string name="team_wait_other">Bu cihazı bir sahip, yönetici veya BT yöneticisi onaylamalı.</string>

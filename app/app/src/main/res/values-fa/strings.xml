@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">هر فرد دستگاه تازه را در یکی از دستگاه‌های خود تأیید می‌کند تا بتواند پروژه‌های شخصی او را بخواند.</string>
     <string name="team_wait_empty">هیچ درخواست ورود دستگاهی برای این نشست تأیید نشد.</string>
     <string name="team_wait_gone">این دستگاه دیگر در انتظار نیست.</string>
-    <string name="team_wait_leave">دستگاهی را نمی‌شناسید؟ همین‌جا رهایش کنید. تا کسی تأییدش نکند دسترسی ندارد.</string>
+    <string name="team_wait_leave">هنوز نمی‌توانید دستگاهی را رد کنید. اگر این را نمی‌شناسید، رهایش کنید. تا کسی تأییدش نکند دسترسی ندارد.</string>
     <string name="team_wait_no_number">هنوز شمارهٔ امنیتی نیست، پس چیزی برای مقایسه وجود ندارد.</string>
     <string name="team_wait_number">شمارهٔ امنیتی</string>
     <string name="team_wait_other">یک مالک، مدیر یا مدیر فناوری اطلاعات باید این دستگاه را تأیید کند.</string>

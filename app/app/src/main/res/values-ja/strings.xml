@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">新しいデバイスが個人のプロジェクトを読むには、本人が自分の別のデバイスで確認する必要があります。</string>
     <string name="team_wait_empty">このサインインで確認できた端末の参加申請はありません。</string>
     <string name="team_wait_gone">このデバイスはもう待機していません。</string>
-    <string name="team_wait_leave">知らないデバイスは、そのままにしてください。誰かが承認するまでアクセスできません。</string>
+    <string name="team_wait_leave">デバイスはまだ拒否できません。知らないデバイスなら、そのままにしてください。誰かが承認するまでアクセスできません。</string>
     <string name="team_wait_no_number">安全番号がまだないため、比較できません。</string>
     <string name="team_wait_number">安全番号</string>
     <string name="team_wait_other">このデバイスは、オーナー、管理者、または IT 管理者の承認が必要です。</string>

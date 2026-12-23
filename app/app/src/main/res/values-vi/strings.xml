@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Mỗi người xác nhận thiết bị mới trên một thiết bị của mình trước khi nó đọc được dự án cá nhân.</string>
     <string name="team_wait_empty">Không có yêu cầu tiếp nhận thiết bị nào được xác minh cho phiên đăng nhập này.</string>
     <string name="team_wait_gone">Thiết bị này không còn chờ nữa.</string>
-    <string name="team_wait_leave">Không nhận ra thiết bị? Cứ để đó. Thiết bị không có quyền truy cập cho đến khi có người phê duyệt.</string>
+    <string name="team_wait_leave">Chưa thể từ chối thiết bị. Nếu bạn không nhận ra thiết bị này, cứ để đó. Thiết bị không có quyền truy cập cho đến khi có người phê duyệt.</string>
     <string name="team_wait_no_number">Chưa có số an toàn nên chưa có gì để so sánh.</string>
     <string name="team_wait_number">Số an toàn</string>
     <string name="team_wait_other">Chủ sở hữu, quản trị viên hoặc quản trị viên CNTT phải phê duyệt thiết bị này.</string>

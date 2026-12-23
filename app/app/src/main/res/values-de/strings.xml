@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Jede Person bestätigt das neue Gerät auf einem eigenen, bevor es ihre persönlichen Projekte lesen kann.</string>
     <string name="team_wait_empty">Für diese Anmeldung wurden keine Geräteaufnahmen bestätigt.</string>
     <string name="team_wait_gone">Dieses Gerät wartet nicht mehr.</string>
-    <string name="team_wait_leave">Du kennst ein Gerät nicht? Lass es hier. Ohne Genehmigung bekommt es keinen Zugriff.</string>
+    <string name="team_wait_leave">Geräte lassen sich noch nicht ablehnen. Wenn du dieses nicht kennst, lass es stehen. Ohne Genehmigung bekommt es keinen Zugriff.</string>
     <string name="team_wait_no_number">Noch keine Sicherheitsnummer, also gibt es nichts zu vergleichen.</string>
     <string name="team_wait_number">Sicherheitsnummer</string>
     <string name="team_wait_other">Ein Inhaber, Admin oder IT-Admin muss dieses Gerät genehmigen.</string>

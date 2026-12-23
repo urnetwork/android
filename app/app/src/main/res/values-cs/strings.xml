@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Každý potvrdí nové zařízení na některém ze svých, než bude moci číst jeho osobní projekty.</string>
     <string name="team_wait_empty">Pro toto přihlášení nebylo ověřeno žádné přijetí zařízení.</string>
     <string name="team_wait_gone">Toto zařízení už nečeká.</string>
-    <string name="team_wait_leave">Neznáte nějaké zařízení? Nechte ho tady. Bez schválení nezíská přístup.</string>
+    <string name="team_wait_leave">Zařízení zatím nejde odmítnout. Pokud ho neznáte, nechte ho být. Bez schválení nezíská přístup.</string>
     <string name="team_wait_no_number">Bezpečnostní číslo zatím není, takže není co porovnat.</string>
     <string name="team_wait_number">Bezpečnostní číslo</string>
     <string name="team_wait_other">Toto zařízení musí schválit vlastník, správce nebo správce IT.</string>

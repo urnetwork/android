@@ -4145,7 +4145,7 @@
     <string name="team_wait_confirm_own">Each person confirms the new device on one of their own before it can read their personal projects.</string>
     <string name="team_wait_empty">No device admissions were verified for this sign-in.</string>
     <string name="team_wait_gone">This device is no longer waiting.</string>
-    <string name="team_wait_leave">Don’t know a device? Leave it here. It gets no access until someone approves it.</string>
+    <string name="team_wait_leave">You can’t refuse a device yet. If you don’t know this one, leave it. It gets no access until someone approves it.</string>
     <string name="team_wait_no_number">No safety number yet, so there’s nothing to compare.</string>
     <string name="team_wait_number">Safety number</string>
     <string name="team_wait_other">An Owner, Admin or IT admin has to approve this device.</string>

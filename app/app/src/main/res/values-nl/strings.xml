@@ -4078,7 +4078,7 @@
     <string name="team_wait_confirm_own">Iedereen bevestigt het nieuwe apparaat op een eigen apparaat voordat het persoonlijke projecten kan lezen.</string>
     <string name="team_wait_empty">Voor deze aanmelding zijn geen toelatingsverzoeken van apparaten geverifieerd.</string>
     <string name="team_wait_gone">Dit apparaat wacht niet meer.</string>
-    <string name="team_wait_leave">Ken je een apparaat niet? Laat het staan. Het krijgt geen toegang tot iemand het goedkeurt.</string>
+    <string name="team_wait_leave">Je kunt een apparaat nog niet weigeren. Ken je dit niet? Laat het staan. Het krijgt geen toegang tot iemand het goedkeurt.</string>
     <string name="team_wait_no_number">Nog geen veiligheidsnummer, dus er valt niets te vergelijken.</string>
     <string name="team_wait_number">Veiligheidsnummer</string>
     <string name="team_wait_other">Een eigenaar, beheerder of IT-beheerder moet dit apparaat goedkeuren.</string>
