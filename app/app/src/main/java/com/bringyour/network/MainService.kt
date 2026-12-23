@@ -644,6 +644,9 @@ import com.bringyour.network.ui.theme.DarkURColors
         // up is only reconfigured, if at all, and its run goes on
         if (packetFlow?.isActive() != true) app.noteTunnelStart()
         attachToCurrentDevice()
+        // and the installed apps are read again, should a package change have
+        // been missed; the tunnel follows the answer if it is another one
+        tunnelApps.refresh()
         reconcilePfd()
     }
 
@@ -671,6 +674,7 @@ import com.bringyour.network.ui.theme.DarkURColors
             connectRequested = app.device?.connectEnabled == true,
             includedAppIds = apps.allowed,
             excludedAppIds = apps.disallowed,
+            appUids = apps.appUids,
             dnsIpv4s = vpnDnsServersForClient(boundIpv4, deviceDnsIpv4s, dnsIpv4s),
             clientIpv4 = clientIpv4,
             dnsIpv6s = vpnDnsServersIpv6ForClient(boundIpv6, deviceDnsIpv6s, dnsIpv6s),

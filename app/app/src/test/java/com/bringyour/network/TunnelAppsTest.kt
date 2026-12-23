@@ -76,6 +76,7 @@ class TunnelAppsTest {
 
         assertEquals(setOf("com.example.a"), apps.disallowed)
         assertEquals(0, packages.lists)
+        // once each, though the uid is needed too
         assertEquals(listOf("com.example.a", ABSENT), packages.asked)
     }
 
@@ -96,6 +97,7 @@ class TunnelAppsTest {
             assertEquals(1, packages.lists)
             assertEquals(installed.keys, apps.allowed)
             assertEquals(emptySet<String>(), apps.disallowed)
+            assertEquals(installed, apps.appUids)
             assertEquals(mapOf(10_002 to "com.example.b"), apps.pinnedByUid)
             assertNull(apps.fallbackAppIds)
         }
@@ -148,7 +150,7 @@ class TunnelAppsTest {
         reader = TunnelAppsReader(
             queue = VpnStartQueue(executor = queueExecutor, postToMain = { main.execute(it) }),
             read = { sets ->
-                // the apps installed when it was asked for
+                // the apps installed when the read runs
                 val apps = appsOf(sets, packages, denylistBypassAppIds = setOf("com.example.bypass"))
                 events += "read on ${Thread.currentThread().name}"
                 hold?.let { assertTrue("timed out", it.await(10, TimeUnit.SECONDS)) }
@@ -232,6 +234,53 @@ class TunnelAppsTest {
             events.filter { it.startsWith("allowed") },
         )
     }
+
+    /**
+     * The queue is busy, with an establish for one, while a named app is removed and installed again: both reads see
+     * the same names, and the interface that is up knows the old uid only, so the app would run outside an allowlist.
+     */
+    @Test
+    fun aReinstallBetweenTwoReadsIsAnotherTunnel() {
+        for (sets in listOf(allowlist("com.example.a"), denylist("com.example.a"))) {
+            packages = Packages(mapOf("com.example.a" to 10_001))
+            onMain { reader.apply(sets) }
+            drain()
+            val applied = configuration(onMain { reader.apps }!!)
+
+            val busy = CountDownLatch(1)
+            queueExecutor.execute { busy.await(10, TimeUnit.SECONDS) }
+            packages.installed = emptyMap()
+            onMain { reader.refresh() }
+            packages.installed = mapOf("com.example.a" to 10_009)
+            onMain { reader.refresh() }
+            busy.countDown()
+            drain()
+
+            val desired = configuration(onMain { reader.apps }!!)
+            assertEquals(applied.includedAppIds, desired.includedAppIds)
+            assertEquals(applied.excludedAppIds, desired.excludedAppIds)
+            assertTrue(vpnPacketFlowNeedsRebuild(packetFlowActive = true, applied = applied, desired = desired))
+
+            // an update keeps the uid, and the tunnel
+            onMain { reader.refresh() }
+            drain()
+            assertFalse(vpnPacketFlowNeedsRebuild(packetFlowActive = true, applied = desired, desired = configuration(onMain { reader.apps }!!)))
+        }
+    }
+
+    private fun configuration(apps: TunnelApps) = VpnPacketFlowConfiguration(
+        offline = false,
+        connected = true,
+        killSwitch = false,
+        connectRequested = true,
+        includedAppIds = apps.allowed,
+        excludedAppIds = apps.disallowed,
+        dnsIpv4s = listOf("192.0.2.53"),
+        clientIpv4 = "192.0.2.10",
+        dnsIpv6s = emptyList(),
+        clientIpv6 = null,
+        appUids = apps.appUids,
+    )
 
     /** A new plan or a detach comes first: the answer to the older ask is dropped. */
     @Test

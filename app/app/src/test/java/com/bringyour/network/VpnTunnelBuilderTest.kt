@@ -386,6 +386,24 @@ class VpnTunnelBuilderTest {
     }
 
     /**
+     * Every included app was removed after the installed apps were read: Android takes the empty allowlist as every
+     * app, and the owner stays out of its own tunnel until the next read answers.
+     */
+    @Test
+    fun anAllowlistWithNoAppLeftKeepsTheOwnerOut() {
+        val configuration = configuration(
+            connected = true,
+            killSwitch = false,
+            connectRequested = true,
+            includedAppIds = setOf(ABSENT_APP),
+        )
+        assertEquals(VpnPacketFlowMode.PER_APP_ALLOWLIST, configuration.packetFlowMode)
+        val builder = build(configuration, 33)
+        assertTrue(builder.allowedPackageNames.isEmpty())
+        assertEquals(listOf(OWNER), builder.disallowedPackageNames)
+    }
+
+    /**
      * Denylist: the owner first, then the plan's bypass apps (the user's and
      * the sdk's default rules alike), absent ones skipped.
      */

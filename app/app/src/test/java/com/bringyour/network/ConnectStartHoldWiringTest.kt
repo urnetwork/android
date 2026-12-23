@@ -196,7 +196,11 @@ class ConnectStartHoldWiringTest {
         )
     }
 
-    /** A service asks its tunnel's establish before it posts its notification, a call to the system. */
+    /**
+     * A service whose device is bound asks its tunnel's establish before it posts its notification, a call to the
+     * system. One that binds it here reads the app rules' installed apps first when the rules name any (TunnelApps):
+     * its establish follows that answer, and the notification doesn't wait for it.
+     */
     @Test
     fun theServiceAsksTheEstablishBeforeTheNotification() {
         val service = normalized(MAIN_SERVICE)

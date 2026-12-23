@@ -118,6 +118,10 @@ class SplitAppsOffMainWiringTest {
             "addBlockActionOverridesChangeListener { Handler(mainLooper).post { if (boundDevice === currentDevice) tunnelApps.rulesChanged() } }",
         )
         assertTrue(functions(service).getValue("onReceive").contains("if (changedPackage != null && !tunnelApps.namesPackage(changedPackage)) { return } tunnelApps.refresh()"))
+        // the user's Reconnect reads again, should a broadcast have been missed
+        assertInOrder(functions(service).getValue("rebuildTunnelNow"), "attachToCurrentDevice()", "tunnelApps.refresh()", "reconcilePfd()")
+        // and a reinstalled app's new uid is another configuration
+        assertTrue(functions(service).getValue("desiredTunnelConfiguration").contains("appUids = apps.appUids,"))
         assertTrue(functions(service).getValue("detachDeviceBindings").contains("blockActionOverridesSub?.close() blockActionOverridesSub = null tunnelApps.clear()"))
     }
 }

@@ -36,6 +36,11 @@ internal data class VpnPacketFlowConfiguration(
     // has its destination the flow starts on this same interface
     // (vpnTunnelStep), with no second establish.
     val held: Boolean = false,
+    // The uids of the included and excluded apps. Android resolves the names
+    // to uids when the interface is established: an app removed and installed
+    // again has the same name and a new uid, which that interface doesn't
+    // know, so it is another configuration.
+    val appUids: Map<String, Int> = emptyMap(),
 )
 
 /**

@@ -17,12 +17,14 @@ import android.os.Build
 
 /**
  * The plan's apps as the system has them: the VpnService builder's [allowed]
- * and [disallowed] packages ([tunnelAppSplitForPlan]), and the pinned apps that
+ * and [disallowed] packages ([tunnelAppSplitForPlan]) with their uids
+ * ([VpnPacketFlowConfiguration.appUids]), and the pinned apps that
  * [PinnedAppFlowLookup] answers for, by uid.
  */
 internal data class TunnelApps(
     val allowed: Set<String>,
     val disallowed: Set<String>,
+    val appUids: Map<String, Int>,
     val pinnedByUid: Map<Int, String>,
     // the rules' denylist that stands in for an allowlist with no installed
     // app; null when the plan's own sets are used
@@ -30,7 +32,7 @@ internal data class TunnelApps(
 ) {
     companion object {
         /** No app rules: every app uses the tunnel, and none is pinned. */
-        val NONE = TunnelApps(emptySet(), emptySet(), emptyMap(), null)
+        val NONE = TunnelApps(emptySet(), emptySet(), emptyMap(), emptyMap(), null)
     }
 }
 
@@ -48,13 +50,18 @@ internal fun tunnelAppsOf(
         denylistBypassAppIds = { denylistBypassAppIds().also { fallbackAppIds = it } },
         isPackageInstalled = { installed.uid(it) != null },
     )
+    val appUids = buildMap {
+        for (packageName in allowed + disallowed) {
+            installed.uid(packageName)?.let { put(packageName, it) }
+        }
+    }
     val pinnedByUid = buildMap {
         for (packageName in sets.pinnedAppIds) {
             // an uninstalled pinned app matches nothing, which is correct
             installed.uid(packageName)?.let { put(it, packageName) }
         }
     }
-    return TunnelApps(allowed, disallowed, pinnedByUid, fallbackAppIds)
+    return TunnelApps(allowed, disallowed, appUids, pinnedByUid, fallbackAppIds)
 }
 
 /**
@@ -71,7 +78,7 @@ internal const val LIST_INSTALLED_APPS_FROM = 100
  * [readAll] lists them all in one call; an app that the list leaves out is
  * asked about alone with [readOne]. So a system that hands out a short list,
  * or none (some do until the user allows more), gets the same answers as
- * asking app by app.
+ * asking app by app. Each app is asked about once, so one read holds one answer.
  */
 internal class InstalledAppUids(
     private val appCount: Int,
@@ -82,7 +89,13 @@ internal class InstalledAppUids(
         if (LIST_INSTALLED_APPS_FROM <= appCount) runCatching(readAll).getOrDefault(emptyMap()) else emptyMap()
     }
 
-    fun uid(packageName: String): Int? = listed[packageName] ?: readOne(packageName)
+    // null for an app that is not installed
+    private val answers = mutableMapOf<String, Int?>()
+
+    fun uid(packageName: String): Int? {
+        if (packageName !in answers) answers[packageName] = listed[packageName] ?: readOne(packageName)
+        return answers[packageName]
+    }
 }
 
 /** The apps installed now, read from the package manager. Off the main thread. */

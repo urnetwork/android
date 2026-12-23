@@ -132,12 +132,18 @@ internal fun configureVpnTunnel(
             // included apps use the tunnel. tunnelAppsOf sanitizes the VPN
             // owner before this mode decision, so a stale self-only rule
             // cannot create an empty Android UID set.
+            var allowsAnApp = false
             for (includedPackageName in configuration.includedAppIds) {
                 try {
                     builder.addAllowedApplication(includedPackageName)
+                    allowsAnApp = true
                 } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
                 }
             }
+            // every included app was removed since the installed apps were
+            // read: the empty set puts every app in the tunnel until the next
+            // read, and the tunnel owner must stay out of its own tunnel
+            if (!allowsAnApp) builder.addDisallowedApplication(packageName)
         }
         VpnPacketFlowMode.DENYLIST -> {
             // denylist mode: everything not the tunnel owner uses the tunnel,
