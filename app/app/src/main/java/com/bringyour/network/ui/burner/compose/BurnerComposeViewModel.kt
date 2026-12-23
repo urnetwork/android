@@ -267,6 +267,7 @@ private fun domainOutcome(domain: SidecarSendDomain) = BurnerDomainOutcome(
     retryAtMillis = domain.retryAtMillis,
     replyCode = domain.replyCode,
     readable = domain.tlsLabel.orEmpty().isNotEmpty(),
+    limit = burnerSendLimit(domain.limitKey, domain.limitCount),
 )
 
 private fun sidecarDraft(draft: BurnerDraft): SidecarDraft = SidecarDraft().apply {

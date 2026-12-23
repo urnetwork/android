@@ -887,6 +887,9 @@
     <string name="burner_label_member">メンバー</string>
     <string name="burner_label_opportunistic">日和見</string>
     <string name="burner_label_validated">検証済み</string>
+    <string name="burner_limit_bytes">ネットワークがプランの1日のメール容量の上限に達しました: %1$s</string>
+    <string name="burner_limit_recipients">ネットワークがプランの1日の宛先数の上限に達しました: %1$s</string>
+    <string name="burner_limit_sends">ネットワークがプランの1日の送信回数の上限に達しました: %1$s</string>
     <string name="burner_link_line">ブラウザで開きます。誰のものか分かっているか確かめてください。</string>
     <string name="burner_link_open">リンクを開く</string>
     <string name="burner_link_title">このリンクを開きますか？</string>

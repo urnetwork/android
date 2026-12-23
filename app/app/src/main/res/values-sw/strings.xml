@@ -887,6 +887,9 @@
     <string name="burner_label_member">Mwanachama</string>
     <string name="burner_label_opportunistic">Kwa fursa</string>
     <string name="burner_label_validated">Imethibitishwa</string>
+    <string name="burner_limit_bytes">Mtandao wako umefikia kikomo cha kila siku cha ukubwa wa barua pepe cha mpango wake: %1$s.</string>
+    <string name="burner_limit_recipients">Mtandao wako umefikia kikomo cha kila siku cha wapokeaji cha mpango wake: %1$s.</string>
+    <string name="burner_limit_sends">Mtandao wako umefikia kikomo cha kila siku cha kutuma cha mpango wake: %1$s.</string>
     <string name="burner_link_line">Kinafunguka kwenye kivinjari chako. Hakikisha unajua ni cha nani.</string>
     <string name="burner_link_open">Fungua kiungo</string>
     <string name="burner_link_title">Ufungue kiungo hiki?</string>

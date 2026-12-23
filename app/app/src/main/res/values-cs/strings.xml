@@ -887,6 +887,9 @@
     <string name="burner_label_member">Člen</string>
     <string name="burner_label_opportunistic">Oportunistické</string>
     <string name="burner_label_validated">Ověřeno</string>
+    <string name="burner_limit_bytes">Vaše síť dosáhla denního limitu objemu pošty ve svém tarifu: %1$s.</string>
+    <string name="burner_limit_recipients">Vaše síť dosáhla denního limitu příjemců ve svém tarifu: %1$s.</string>
+    <string name="burner_limit_sends">Vaše síť dosáhla denního limitu odeslání ve svém tarifu: %1$s.</string>
     <string name="burner_link_line">Otevře se v prohlížeči. Ověřte, že víte, komu patří.</string>
     <string name="burner_link_open">Otevřít odkaz</string>
     <string name="burner_link_title">Otevřít tento odkaz?</string>

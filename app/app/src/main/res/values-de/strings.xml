@@ -887,6 +887,9 @@
     <string name="burner_label_member">Mitglied</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Validiert</string>
+    <string name="burner_limit_bytes">Dein Netzwerk hat das Tageslimit seines Plans für die E-Mail-Menge erreicht: %1$s.</string>
+    <string name="burner_limit_recipients">Dein Netzwerk hat das Tageslimit seines Plans für Empfänger erreicht: %1$s.</string>
+    <string name="burner_limit_sends">Dein Netzwerk hat das Tageslimit seines Plans für Sendungen erreicht: %1$s.</string>
     <string name="burner_link_line">Er öffnet sich in deinem Browser. Prüfe, ob du weißt, wem er gehört.</string>
     <string name="burner_link_open">Link öffnen</string>
     <string name="burner_link_title">Diesen Link öffnen?</string>

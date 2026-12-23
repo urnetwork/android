@@ -887,6 +887,9 @@
     <string name="burner_label_member">Üye</string>
     <string name="burner_label_opportunistic">Fırsatçı</string>
     <string name="burner_label_validated">Doğrulandı</string>
+    <string name="burner_limit_bytes">Ağınız, planının günlük e-posta boyutu sınırına ulaştı: %1$s.</string>
+    <string name="burner_limit_recipients">Ağınız, planının günlük alıcı sınırına ulaştı: %1$s.</string>
+    <string name="burner_limit_sends">Ağınız, planının günlük gönderim sınırına ulaştı: %1$s.</string>
     <string name="burner_link_line">Tarayıcınızda açılır. Kime ait olduğunu bildiğinizden emin olun.</string>
     <string name="burner_link_open">Bağlantıyı aç</string>
     <string name="burner_link_title">Bu bağlantı açılsın mı?</string>

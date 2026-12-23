@@ -95,6 +95,20 @@ internal data class BurnerDomainCheck(
     override fun toString(): String = "BurnerDomainCheck"
 }
 
+/** What a plan's daily limit on mail counts (DESIGN.md §20.4's keys). */
+internal enum class BurnerSendLimitKind(val key: String) {
+    SENDS("smtp_connections_per_day"),
+    RECIPIENTS("smtp_recipients_per_day"),
+    BYTES("smtp_bytes_per_day"),
+}
+
+/** A daily limit the network has used up, and how much it allows. */
+internal data class BurnerSendLimit(val kind: BurnerSendLimitKind, val count: Long)
+
+/** A limit as the sdk names it: none for no limit, or one the app does not know. */
+internal fun burnerSendLimit(key: String?, count: Long): BurnerSendLimit? =
+    BurnerSendLimitKind.entries.firstOrNull { it.key == key && 0 < count }?.let { BurnerSendLimit(it, count) }
+
 /** What became of a message at one domain. */
 internal enum class BurnerOutcomeKind(val word: String) {
     // the domain's mail server took it
@@ -129,6 +143,8 @@ internal data class BurnerDomainOutcome(
     val replyCode: Int,
     // sent: it went where an active URnetwork edge could read it (I-11)
     val readable: Boolean,
+    // deferred: the daily limit of the network's plan that holds it until the next day
+    val limit: BurnerSendLimit? = null,
 ) {
     override fun toString(): String = "BurnerDomainOutcome"
 }

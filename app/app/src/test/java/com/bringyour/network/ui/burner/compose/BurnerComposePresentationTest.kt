@@ -145,6 +145,21 @@ class BurnerComposePresentationTest {
     }
 
     @Test
+    fun aSendHeldByTheDayLimitNamesIt() {
+        val limit = burnerSendLimit("smtp_connections_per_day", 5)
+        assertEquals(BurnerSendLimit(BurnerSendLimitKind.SENDS, 5), limit)
+        assertEquals(BurnerSendLimitKind.RECIPIENTS, burnerSendLimit("smtp_recipients_per_day", 100)?.kind)
+        assertEquals(BurnerSendLimitKind.BYTES, burnerSendLimit("smtp_bytes_per_day", 50_000_000)?.kind)
+        val held = outcome(BurnerOutcomeKind.DEFERRED, retryAtMillis = 7)
+        assertEquals(BurnerOutcomeLine.Deferred(7, limit), burnerOutcomeRow(held.copy(limit = limit), listOf()).line)
+        assertEquals(BurnerOutcomeLine.Deferred(7), burnerOutcomeRow(held, listOf()).line)
+        // no limit, and one the app does not know, leave the time alone
+        assertEquals(null, burnerSendLimit("", 0))
+        assertEquals(null, burnerSendLimit("smtp_connections_per_day", 0))
+        assertEquals(null, burnerSendLimit("smtp_messages_per_moon", 3))
+    }
+
+    @Test
     fun aHostThatCannotRunSaysSoWhateverWasWritten() {
         for (host in listOf(
             SidecarHostState.Off, SidecarHostState.NotSignedIn, SidecarHostState.Locked, SidecarHostState.Revoked,

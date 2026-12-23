@@ -887,6 +887,9 @@
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">فرصت‌طلبانه</string>
     <string name="burner_label_validated">تأییدشده</string>
+    <string name="burner_limit_bytes">شبکهٔ شما به سقف روزانهٔ حجم ایمیل در طرح خود رسیده است: %1$s.</string>
+    <string name="burner_limit_recipients">شبکهٔ شما به سقف روزانهٔ گیرندگان در طرح خود رسیده است: %1$s.</string>
+    <string name="burner_limit_sends">شبکهٔ شما به سقف روزانهٔ ارسال در طرح خود رسیده است: %1$s.</string>
     <string name="burner_link_line">در مرورگر شما باز می‌شود. مطمئن شوید صاحب آن را می‌شناسید.</string>
     <string name="burner_link_open">باز کردن پیوند</string>
     <string name="burner_link_title">این پیوند باز شود؟</string>

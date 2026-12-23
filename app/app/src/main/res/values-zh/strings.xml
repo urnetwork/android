@@ -887,6 +887,9 @@
     <string name="burner_label_member">成员</string>
     <string name="burner_label_opportunistic">机会性</string>
     <string name="burner_label_validated">已验证</string>
+    <string name="burner_limit_bytes">你的网络已达到套餐的每日邮件总量上限：%1$s。</string>
+    <string name="burner_limit_recipients">你的网络已达到套餐的每日收件人数上限：%1$s。</string>
+    <string name="burner_limit_sends">你的网络已达到套餐的每日发送次数上限：%1$s。</string>
     <string name="burner_link_line">将在浏览器中打开。请确认你知道它属于谁。</string>
     <string name="burner_link_open">打开链接</string>
     <string name="burner_link_title">打开此链接？</string>
