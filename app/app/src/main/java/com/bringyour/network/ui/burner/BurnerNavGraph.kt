@@ -45,17 +45,13 @@ import com.bringyour.network.ui.burner.tools.BurnerSetupActivity
  * In a wide window the home, and where it fits the list of mail, stand beside
  * the NavHost (BurnerStartPanes), so their own places here draw nothing.
  */
-internal fun NavGraphBuilder.burnerScreens(
-    navController: NavController,
-    // the profile's name, "" while it is not known (B2 fills it in)
-    profileName: String,
-) {
+internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     val open: (BurnerRoute) -> Unit = { route -> navController.navigate(route) { launchSingleTop = true } }
     composable<Route.BurnerHome> {
         if (1 < rememberBurnerPanes(navController).count) {
             BurnerPanePlaceholder()
         } else {
-            BurnerHomeScreen(profileName = profileName, open = open, onPair = rememberPair())
+            BurnerHomeScreen(open = open, onPair = rememberPair())
         }
     }
     burnerScreen<BurnerRoute.AllInboxes> { MailPlaceScreen(navController, MailPlace.AllInboxes) }
@@ -117,7 +113,10 @@ internal fun NavGraphBuilder.burnerScreens(
     }
     burnerScreen<BurnerRoute.Blocked> { BlockedScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Blocked>(), open) }
     burnerScreen<BurnerRoute.Records> {
-        RecordsScreen(hiltViewModel(), navController.backFrom<BurnerRoute.Records>(), openIndexer = { open(BurnerRoute.Indexer) })
+        RecordsScreen(
+            hiltViewModel(), navController.backFrom<BurnerRoute.Records>(),
+            openIndexer = { open(BurnerRoute.Indexer) }, openTools = { open(BurnerRoute.MailTools("", "")) },
+        )
     }
     burnerScreen<BurnerRoute.Indexer> {
         val onPair = rememberPair()

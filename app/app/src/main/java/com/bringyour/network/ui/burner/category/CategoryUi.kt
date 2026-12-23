@@ -36,9 +36,12 @@ internal data class CategoryPageUi(
     val logins: List<Login> = emptyList(),
     val moreLogins: KitMore = KitMore.End,
     val loginCount: Int = 0,
+    // the headings the logins stand under and how many each has, none for a few
+    val loginDays: List<LoginDay> = emptyList(),
     val canSearchLogins: Boolean = false,
     val canAddLogin: Boolean = false,
     val canEditLogins: Boolean = false,
+    val unlock: Unlock? = null,
     val reveal: Reveal? = null,
     val form: LoginForm? = null,
     val addressRotation: AddressRotation? = null,
@@ -76,6 +79,14 @@ internal data class Login(
     val canRotate: Boolean = false,
 ) : KitRowValue
 
+/** An Sdk.SidecarDay*, a month as "2026-11", Sdk.SidecarMailLoginArchived, or "" where it is not known when they changed. */
+@Immutable
+internal data class LoginDay(val day: String, val count: Int)
+
+/** The device is to be unlocked once for one look at one secret, and [number] answered (UI-90). */
+@Immutable
+internal data class Unlock(val number: Long, val name: String, val secret: String)
+
 /** What shows of one secret. Its text is asked for by [number] and is never in here. */
 @Immutable
 internal data class Reveal(val number: Long, val entryId: String, val secret: String, val read: PageRead)
@@ -109,6 +120,8 @@ internal data class PasswordRotation(
     val entryId: String,
     val name: String,
     val drawn: PageRead,
+    // the controller still holds the one drawn: it shows until its answer is known or the screen went
+    val hasPassword: Boolean = false,
     val drawNumber: Long = 0,
     val length: Int = 0,
     val capital: Boolean = true,
@@ -141,9 +154,11 @@ internal fun categoryController(controller: SidecarMailCategoryViewController) =
             logins = snapshot.loginList.rows(previous?.logins, snapshot.logins::get, ::login),
             moreLogins = kitMore(snapshot.loginList.hasOlder, snapshot.loginList.older),
             loginCount = snapshot.loginCount.toInt(),
+            loginDays = sdkValues(snapshot.loginDays.len(), snapshot.loginDays::get) { LoginDay(it.day, it.count.toInt()) },
             canSearchLogins = snapshot.canSearchLogins,
             canAddLogin = snapshot.canAddLogin,
             canEditLogins = snapshot.canEditLogins,
+            unlock = snapshot.unlock?.let { Unlock(it.number, it.name, it.secret) },
             reveal = snapshot.reveal?.let { Reveal(it.number, it.entryId, it.secret, it.read.toPage()) },
             form = snapshot.form?.let {
                 LoginForm(it.entryId, it.address, it.name, it.username, it.hasPassword, it.notes?.toPage(), it.canSave, it.task.toUi())
@@ -153,7 +168,7 @@ internal fun categoryController(controller: SidecarMailCategoryViewController) =
             },
             passwordRotation = snapshot.passwordRotation?.let {
                 PasswordRotation(
-                    it.entryId, it.name, it.drawn.toPage(), it.drawNumber, it.length.toInt(), it.capital, it.digits, it.symbols, it.canDraw,
+                    it.entryId, it.name, it.drawn.toPage(), it.hasPassword, it.drawNumber, it.length.toInt(), it.capital, it.digits, it.symbols, it.canDraw,
                     it.canRotate, it.task.toUi(),
                 )
             },

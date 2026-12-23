@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -20,6 +21,7 @@ import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.SecretText
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.burner.mail.MailRowItem
+import com.bringyour.network.ui.burner.mail.rememberDays
 import com.bringyour.network.ui.burner.taskWords
 import com.bringyour.network.ui.burner.unreadText
 import com.bringyour.network.ui.kit.KitAction
@@ -40,9 +42,12 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.text.DateFormat
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.util.Date
 import javax.inject.Inject
 
@@ -60,6 +65,7 @@ internal interface CategoryActions {
     fun searchLogins(query: String) = Unit
     fun moreLogins() = Unit
     fun reveal(entryId: String, secret: String) = Unit
+    fun unlocked(number: Long, ok: Boolean) = Unit
     fun hideReveal() = Unit
     fun revealed(number: Long): String = ""
     fun showUses(entryId: String) = Unit
@@ -111,6 +117,10 @@ private class CategoryPageActions(private val viewModel: CategoryViewModel) : Ca
 
     override fun reveal(entryId: String, secret: String) {
         controller?.reveal(entryId, secret)
+    }
+
+    override fun unlocked(number: Long, ok: Boolean) {
+        controller?.unlocked(number, ok)
     }
 
     override fun hideReveal() {
@@ -218,7 +228,12 @@ internal fun CategoryScreen(
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) { CategoryPageActions(viewModel) }
     val ui = page.shown()
-    LaunchedEffect(page.holder, label) { page.controller?.showCategory(label) }
+    LaunchedEffect(page.holder, label) {
+        val zone = ZonedDateTime.now()
+        page.controller?.setTimeZone(ZoneId.systemDefault().id, zone.offset.totalSeconds.toLong())
+        page.controller?.showCategory(label)
+    }
+    ui?.unlock?.let { AskToUnlock(it, actions) }
     var adding by remember { mutableStateOf(addSite) }
     LaunchedEffect(ui?.canAddLogin) {
         if (adding && ui?.canAddLogin == true) {
@@ -227,6 +242,22 @@ internal fun CategoryScreen(
         }
     }
     CategoryFrame(ui, host, actions, onBack, open)
+}
+
+/** The device's own prompt, once for each secret that is asked for. It names the site and what is shown of it. */
+@Composable
+private fun AskToUnlock(unlock: Unlock, actions: CategoryActions) {
+    val context = LocalContext.current
+    val title = kitFacts(unlock.name.ifEmpty { null }, stringResource(secretWord(unlock.secret))).orEmpty()
+    LaunchedEffect(unlock.number) {
+        actions.unlocked(unlock.number, BittensorDeviceAuthenticator.authenticate(context, title))
+    }
+}
+
+private fun secretWord(secret: String): Int = when (secret) {
+    Sdk.SidecarMailSecretPassword -> R.string.password_label
+    Sdk.SidecarMailSecretCode -> R.string.burner_code
+    else -> R.string.burner_notes
 }
 
 /** A category, drawn from state alone. */
@@ -266,13 +297,15 @@ internal fun CategoryFrame(
         val inbox = stringResource(R.string.burner_folder_inbox)
         val sites = pluralStringResource(R.plurals.burner_sites, ui?.loginCount ?: 0, ui?.loginCount ?: 0)
         val add = KitAction(stringResource(R.string.burner_category_add_site)) { actions.openLogin("") }
+        val days = rememberDays()
+        val archived = stringResource(R.string.burner_category_burned)
         KitColumn {
             if (said != null) note(said, key = "said")
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
                 if (ui == null) return@read
                 addresses(ui)
                 title(sites, key = "sites", action = add.takeIf { ui.canAddLogin })
-                logins(ui, actions)
+                logins(ui, actions) { day -> if (day == Sdk.SidecarMailLoginArchived) archived else days(day) }
                 title(inbox, key = "inbox")
                 mail(ui, open)
             }
@@ -321,8 +354,8 @@ private fun KitColumnScope.addresses(ui: CategoryPageUi) {
 @Composable
 internal fun dateText(millis: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(millis))
 
-/** The login of each site. A tap opens what there is of it. */
-private fun KitColumnScope.logins(ui: CategoryPageUi, actions: CategoryActions) {
+/** The login of each site, many of them under when they last changed. */
+private fun KitColumnScope.logins(ui: CategoryPageUi, actions: CategoryActions, dayWord: (String) -> String) {
     if (ui.vaultErrorId.isNotEmpty()) {
         block("vault") { KitMessage(vaultWords(ui.vaultErrorId), action = KitAction(stringResource(R.string.retry), onClick = actions::refresh), inCard = true) }
         return
@@ -340,7 +373,14 @@ private fun KitColumnScope.logins(ui: CategoryPageUi, actions: CategoryActions) 
             )
         }
     }
-    rows(ui.logins, key = { "login:" + it.key }) { login -> LoginCard(login, ui, actions) }
+    var from = 0
+    // a list and its headings are of one snapshot, and are drawn whole if they ever were not
+    val days = ui.loginDays.takeIf { days -> days.sumOf { it.count } == ui.logins.size } ?: listOf(LoginDay("", ui.logins.size))
+    for (day in days) {
+        if (day.day.isNotEmpty()) title(dayWord(day.day), key = "login-day:" + day.day)
+        rows(ui.logins.subList(from, from + day.count), key = { "login:" + it.key }) { login -> LoginCard(login, ui, actions) }
+        from += day.count
+    }
     more(ui.moreLogins, "", key = "logins-more", onMore = actions::moreLogins)
 }
 
@@ -355,7 +395,11 @@ private fun LoginCard(login: Login, ui: CategoryPageUi, actions: CategoryActions
     val name = login.name.ifEmpty { pageAddress(login.address) }
     val archived = login.state == Sdk.SidecarMailLoginArchived
     val shown = ui.reveal?.takeIf { it.entryId == login.key }
-    fun secret(secret: String): () -> Unit = { if (shown?.secret == secret) actions.hideReveal() else actions.reveal(login.key, secret) }
+    fun secret(secret: String): () -> Unit = {
+        // one that shows or is on its way is hidden, and one that failed is read again
+        val shows = shown?.secret == secret && shown.read.shown.body.let { it == KitBody.Content || it == KitBody.Skeleton }
+        if (shows) actions.hideReveal() else actions.reveal(login.key, secret)
+    }
     val menu = listOfNotNull(
         KitAction(stringResource(R.string.burner_notes), onClick = secret(Sdk.SidecarMailSecretNotes)).takeIf { login.hasNotes },
         KitAction(stringResource(R.string.burner_category_edit_login)) { actions.openLogin(login.key) }.takeIf { ui.canEditLogins },
