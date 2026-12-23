@@ -44,7 +44,7 @@ class ShellWiringTest {
     @Test
     fun theBarDrawsTheShellsTabsWithTheirTitlesAndBadges() {
         val host = source("ui/MainNavHost.kt")
-        val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
+        val items = between(host, "navigationSuiteItems = {", "\n                        }\n")
         assertTrue(items.contains("shell.tabs.forEach { tab ->"))
         assertTrue(items.contains("val titled = navigation.named"))
         // a low rail's smaller icons and lower tabs (ShellNavigationTest)
