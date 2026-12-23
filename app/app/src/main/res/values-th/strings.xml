@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">ออฟไลน์ กำลังเชื่อมต่อใหม่…</string>
     <string name="sidecar_state_online">ออนไลน์</string>
     <string name="sidecar_state_open_failed">เริ่มทำงานในอุปกรณ์นี้ไม่ได้</string>
+    <string name="sidecar_state_other_sign_in">อุปกรณ์นี้ตั้งค่าไว้สำหรับคนอื่นในเครือข่ายของคุณ</string>
     <string name="sidecar_state_paused">หยุดชั่วคราวขณะที่แอปทำงานอยู่เบื้องหลัง</string>
     <string name="sidecar_state_revoked">อุปกรณ์นี้ถูกนำออกจากเครือข่ายนี้แล้ว</string>
     <string name="sidecar_state_session_ended">ออกจากระบบจากอุปกรณ์อื่นแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อใช้งานส่วนนี้</string>

@@ -3608,6 +3608,7 @@
     <string name="sidecar_state_offline">Offline. Reconnecting…</string>
     <string name="sidecar_state_online">Online</string>
     <string name="sidecar_state_open_failed">Couldn’t start on this device</string>
+    <string name="sidecar_state_other_sign_in">This device is set up for another person in your network</string>
     <string name="sidecar_state_paused">Paused while the app is in the background</string>
     <string name="sidecar_state_revoked">This device was removed from this network</string>
     <string name="sidecar_state_session_ended">Signed out from another device. Sign in again to use this.</string>

@@ -77,6 +77,15 @@ class HostSignInTest : ScreenshotTest() {
         }
     }
 
+    /** The page says whose it is and offers nothing, since nothing the app can do mends it. */
+    @Test
+    fun anotherPersonsHasNoButton() {
+        host = SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_OTHER_SIGN_IN)
+        show()
+        compose.onNodeWithText("This device is set up for another person in your network").assertExists()
+        assertOffers(null)
+    }
+
     @Test
     fun aGuestAddsASignInAndIsNeverSignedOut() {
         host = ended(SidecarSignInAct.ADD_SIGN_IN)

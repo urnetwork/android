@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Не в сети. Повторное подключение…</string>
     <string name="sidecar_state_online">В сети</string>
     <string name="sidecar_state_open_failed">Не удалось запустить на этом устройстве</string>
+    <string name="sidecar_state_other_sign_in">Это устройство настроено для другого человека в вашей сети</string>
     <string name="sidecar_state_paused">Приостановлено, пока приложение в фоне</string>
     <string name="sidecar_state_revoked">Это устройство удалено из этой сети</string>
     <string name="sidecar_state_session_ended">Выполнен выход с другого устройства. Войдите снова, чтобы пользоваться этим.</string>

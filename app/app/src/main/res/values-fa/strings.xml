@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">آفلاین. در حال اتصال دوباره…</string>
     <string name="sidecar_state_online">آنلاین</string>
     <string name="sidecar_state_open_failed">در این دستگاه راه‌اندازی نشد</string>
+    <string name="sidecar_state_other_sign_in">این دستگاه برای شخص دیگری در شبکهٔ شما تنظیم شده است</string>
     <string name="sidecar_state_paused">تا وقتی برنامه در پس‌زمینه است، متوقف است</string>
     <string name="sidecar_state_revoked">این دستگاه از این شبکه حذف شد</string>
     <string name="sidecar_state_session_ended">از دستگاه دیگری خارج شدید. برای استفاده دوباره وارد شوید.</string>

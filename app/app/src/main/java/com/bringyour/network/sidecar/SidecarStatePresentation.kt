@@ -56,6 +56,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED -> R.string.sidecar_state_keystore_failed
             SidecarHostState.UNAVAILABLE_OPEN_FAILED -> R.string.sidecar_state_open_failed
             SidecarHostState.UNAVAILABLE_PERSON_UNKNOWN -> R.string.sidecar_state_not_signed_in
+            SidecarHostState.UNAVAILABLE_OTHER_SIGN_IN -> R.string.sidecar_state_other_sign_in
             else -> R.string.sidecar_state_unavailable
         },
         message = state.message,

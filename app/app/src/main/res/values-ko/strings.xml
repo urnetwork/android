@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">오프라인. 다시 연결하는 중…</string>
     <string name="sidecar_state_online">온라인</string>
     <string name="sidecar_state_open_failed">이 기기에서 시작할 수 없었습니다</string>
+    <string name="sidecar_state_other_sign_in">이 기기는 네트워크의 다른 사람용으로 설정되어 있습니다</string>
     <string name="sidecar_state_paused">앱이 백그라운드에 있는 동안 일시 중지됨</string>
     <string name="sidecar_state_revoked">이 기기는 이 네트워크에서 제거되었습니다</string>
     <string name="sidecar_state_session_ended">다른 기기에서 로그아웃되었습니다. 사용하려면 다시 로그인하세요.</string>

@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Offline. Opnieuw verbinden…</string>
     <string name="sidecar_state_online">Online</string>
     <string name="sidecar_state_open_failed">Kon niet starten op dit apparaat</string>
+    <string name="sidecar_state_other_sign_in">Dit apparaat is ingesteld voor iemand anders in je netwerk</string>
     <string name="sidecar_state_paused">Gepauzeerd zolang de app op de achtergrond staat</string>
     <string name="sidecar_state_revoked">Dit apparaat is uit dit netwerk verwijderd</string>
     <string name="sidecar_state_session_ended">Afgemeld vanaf een ander apparaat. Log opnieuw in om dit te gebruiken.</string>

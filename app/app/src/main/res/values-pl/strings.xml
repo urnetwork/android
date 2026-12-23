@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Offline. Ponowne łączenie…</string>
     <string name="sidecar_state_online">Online</string>
     <string name="sidecar_state_open_failed">Nie udało się uruchomić na tym urządzeniu</string>
+    <string name="sidecar_state_other_sign_in">To urządzenie jest skonfigurowane dla innej osoby w Twojej sieci</string>
     <string name="sidecar_state_paused">Wstrzymano, gdy aplikacja działa w tle</string>
     <string name="sidecar_state_revoked">To urządzenie zostało usunięte z tej sieci</string>
     <string name="sidecar_state_session_ended">Wylogowano z innego urządzenia. Zaloguj się ponownie, aby z tego korzystać.</string>

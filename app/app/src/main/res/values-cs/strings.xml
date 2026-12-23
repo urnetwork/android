@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Offline. Znovu se připojuje…</string>
     <string name="sidecar_state_online">Online</string>
     <string name="sidecar_state_open_failed">Na tomto zařízení se nepodařilo spustit</string>
+    <string name="sidecar_state_other_sign_in">Toto zařízení je nastavené pro jinou osobu ve vaší síti</string>
     <string name="sidecar_state_paused">Pozastaveno, dokud je aplikace na pozadí</string>
     <string name="sidecar_state_revoked">Toto zařízení bylo z této sítě odebráno</string>
     <string name="sidecar_state_session_ended">Odhlášeno z jiného zařízení. Pro použití se znovu přihlaste.</string>

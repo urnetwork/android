@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Ngoại tuyến. Đang kết nối lại…</string>
     <string name="sidecar_state_online">Trực tuyến</string>
     <string name="sidecar_state_open_failed">Không thể khởi động trên thiết bị này</string>
+    <string name="sidecar_state_other_sign_in">Thiết bị này được thiết lập cho một người khác trong mạng của bạn</string>
     <string name="sidecar_state_paused">Tạm dừng khi ứng dụng chạy nền</string>
     <string name="sidecar_state_revoked">Thiết bị này đã bị xóa khỏi mạng này</string>
     <string name="sidecar_state_session_ended">Đã đăng xuất từ thiết bị khác. Đăng nhập lại để sử dụng tính năng này.</string>

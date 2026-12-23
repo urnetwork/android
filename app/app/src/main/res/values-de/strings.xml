@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Offline. Verbindung wird wiederhergestellt…</string>
     <string name="sidecar_state_online">Online</string>
     <string name="sidecar_state_open_failed">Konnte auf diesem Gerät nicht gestartet werden</string>
+    <string name="sidecar_state_other_sign_in">Dieses Gerät ist für eine andere Person in deinem Netzwerk eingerichtet</string>
     <string name="sidecar_state_paused">Pausiert, solange die App im Hintergrund ist</string>
     <string name="sidecar_state_revoked">Dieses Gerät wurde aus diesem Netzwerk entfernt</string>
     <string name="sidecar_state_session_ended">Von einem anderen Gerät abgemeldet. Melde dich erneut an, um das zu nutzen.</string>

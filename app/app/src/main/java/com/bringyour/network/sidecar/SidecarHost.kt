@@ -115,6 +115,10 @@ sealed interface SidecarHostState {
         // new sign-in mends it
         const val UNAVAILABLE_PERSON_UNKNOWN = "person_unknown"
 
+        // what is set up here is another member's of the network: nothing of
+        // it is shown, and the app can offer nothing that would mend it
+        const val UNAVAILABLE_OTHER_SIGN_IN = "other_sign_in"
+
         // NewSidecarLocal refused
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
     }

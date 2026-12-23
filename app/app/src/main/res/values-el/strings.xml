@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Εκτός σύνδεσης. Επανασύνδεση…</string>
     <string name="sidecar_state_online">Σε σύνδεση</string>
     <string name="sidecar_state_open_failed">Δεν ήταν δυνατή η εκκίνηση σε αυτή τη συσκευή</string>
+    <string name="sidecar_state_other_sign_in">Αυτή η συσκευή έχει ρυθμιστεί για άλλο άτομο στο δίκτυό σας</string>
     <string name="sidecar_state_paused">Σε παύση όσο η εφαρμογή είναι στο παρασκήνιο</string>
     <string name="sidecar_state_revoked">Αυτή η συσκευή αφαιρέθηκε από αυτό το δίκτυο</string>
     <string name="sidecar_state_session_ended">Έγινε αποσύνδεση από άλλη συσκευή. Συνδεθείτε ξανά για να το χρησιμοποιήσετε.</string>

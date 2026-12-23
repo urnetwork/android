@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Hors ligne. Reconnexion…</string>
     <string name="sidecar_state_online">En ligne</string>
     <string name="sidecar_state_open_failed">Impossible de démarrer sur cet appareil</string>
+    <string name="sidecar_state_other_sign_in">Cet appareil est configuré pour une autre personne de votre réseau</string>
     <string name="sidecar_state_paused">En pause tant que l’application est en arrière-plan</string>
     <string name="sidecar_state_revoked">Cet appareil a été retiré de ce réseau</string>
     <string name="sidecar_state_session_ended">Déconnecté depuis un autre appareil. Reconnectez-vous pour utiliser cette fonction.</string>

@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">离线。正在重新连接…</string>
     <string name="sidecar_state_online">在线</string>
     <string name="sidecar_state_open_failed">无法在此设备上启动</string>
+    <string name="sidecar_state_other_sign_in">此设备已为你网络中的其他人设置</string>
     <string name="sidecar_state_paused">应用在后台时已暂停</string>
     <string name="sidecar_state_revoked">此设备已从该网络中移除</string>
     <string name="sidecar_state_session_ended">已在另一台设备上退出登录。请重新登录后使用。</string>

@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">ऑफ़लाइन। फिर से कनेक्ट हो रहा है…</string>
     <string name="sidecar_state_online">ऑनलाइन</string>
     <string name="sidecar_state_open_failed">इस डिवाइस पर शुरू नहीं हो सका</string>
+    <string name="sidecar_state_other_sign_in">यह डिवाइस आपके नेटवर्क के किसी दूसरे व्यक्ति के लिए सेट अप किया गया है</string>
     <string name="sidecar_state_paused">ऐप बैकग्राउंड में होने तक रुका हुआ है</string>
     <string name="sidecar_state_revoked">यह डिवाइस इस नेटवर्क से हटा दिया गया</string>
     <string name="sidecar_state_session_ended">किसी दूसरे डिवाइस से साइन आउट किया गया। इसका उपयोग करने के लिए फिर से साइन इन करें।</string>

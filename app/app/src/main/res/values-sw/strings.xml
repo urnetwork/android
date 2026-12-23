@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Nje ya mtandao. Inaunganisha tena…</string>
     <string name="sidecar_state_online">Mtandaoni</string>
     <string name="sidecar_state_open_failed">Imeshindwa kuanza kwenye kifaa hiki</string>
+    <string name="sidecar_state_other_sign_in">Kifaa hiki kimewekwa kwa ajili ya mtu mwingine katika mtandao wako</string>
     <string name="sidecar_state_paused">Imesitishwa wakati programu iko chinichini</string>
     <string name="sidecar_state_revoked">Kifaa hiki kimeondolewa kwenye mtandao huu</string>
     <string name="sidecar_state_session_ended">Umeondolewa kutoka kifaa kingine. Ingia tena ili utumie hiki.</string>

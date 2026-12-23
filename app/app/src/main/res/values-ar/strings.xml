@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">غير متصل. جارٍ إعادة الاتصال…</string>
     <string name="sidecar_state_online">متصل</string>
     <string name="sidecar_state_open_failed">تعذّر البدء على هذا الجهاز</string>
+    <string name="sidecar_state_other_sign_in">هذا الجهاز مُعَدّ لشخص آخر في شبكتك</string>
     <string name="sidecar_state_paused">متوقف مؤقتًا أثناء عمل التطبيق في الخلفية</string>
     <string name="sidecar_state_revoked">أُزيل هذا الجهاز من هذه الشبكة</string>
     <string name="sidecar_state_session_ended">تم تسجيل الخروج من جهاز آخر. سجّل الدخول من جديد لاستخدام هذه الميزة.</string>

@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">オフライン。再接続しています…</string>
     <string name="sidecar_state_online">オンライン</string>
     <string name="sidecar_state_open_failed">このデバイスで起動できませんでした</string>
+    <string name="sidecar_state_other_sign_in">このデバイスは、ネットワーク内の別の人用に設定されています</string>
     <string name="sidecar_state_paused">アプリがバックグラウンドにある間は一時停止中</string>
     <string name="sidecar_state_revoked">このデバイスはこのネットワークから削除されました</string>
     <string name="sidecar_state_session_ended">別のデバイスからサインアウトされました。使用するにはもう一度サインインしてください。</string>

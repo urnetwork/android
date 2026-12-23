@@ -3548,6 +3548,7 @@
     <string name="sidecar_state_offline">Çevrimdışı. Yeniden bağlanılıyor…</string>
     <string name="sidecar_state_online">Çevrimiçi</string>
     <string name="sidecar_state_open_failed">Bu cihazda başlatılamadı</string>
+    <string name="sidecar_state_other_sign_in">Bu cihaz ağınızdaki başka bir kişi için ayarlanmış</string>
     <string name="sidecar_state_paused">Uygulama arka plandayken duraklatıldı</string>
     <string name="sidecar_state_revoked">Bu cihaz bu ağdan kaldırıldı</string>
     <string name="sidecar_state_session_ended">Başka bir cihazdan oturum kapatıldı. Bunu kullanmak için yeniden giriş yapın.</string>
