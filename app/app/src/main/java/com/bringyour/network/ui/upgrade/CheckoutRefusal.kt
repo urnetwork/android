@@ -39,10 +39,16 @@ sealed interface StripeSheetFailure {
  *   was refused before it was sent (not_sent): the network credential it
  *   needs was dropped after the server rejected it at a renewal, and every
  *   retry is refused the same way until the person signs in again, as the
- *   Windows and Linux apps and ur.io say. Any other kind reads the screen's
- *   own line alone. A sheet whose outcome is unknown is safe to ask for
- *   again: nothing is charged until the person confirms (android audit
+ *   Windows and Linux apps and ur.io say. Any other kind says that the
+ *   checkout may not have started and that nothing was charged
+ *   ([startUnknownLine]): nothing is charged until the person confirms, so a
+ *   sheet whose outcome is unknown is safe to ask for again (android audit
  *   AND-11).
+ *
+ * Every line a failed payment ends with says whether money moved (owner
+ * 2026-12-22): [notChargedLine] when certainly none did, [outcomeUnknownLine]
+ * when the app cannot know, so the person looks at the plan before paying
+ * again.
  * `guest_sign_in_required` never gets here: it opens the add-sign-in sheet
  * (GuestAccount.purchaseRefusal). The non-Play flavors word a refused crypto
  * invoice start, and a card purchase the server refused when it was reported
@@ -66,6 +72,29 @@ object CheckoutRefusal {
     // without the native sdk
     const val CARD_DECLINED = Sdk.PurchaseErrorCodeCardDeclined
 
+    /** The payment certainly failed and nothing was charged. */
+    @StringRes
+    val notChargedLine: Int = R.string.payment_failed_not_charged
+
+    /** The payment was sent and no answer says how it ended: money may have moved. */
+    @StringRes
+    val outcomeUnknownLine: Int = R.string.payment_outcome_unknown
+
+    /** A checkout, sheet or invoice start without an answer: nothing was charged. */
+    @StringRes
+    val startUnknownLine: Int = R.string.site_payment_error_outcome_unknown
+
+    /**
+     * The line for a Stripe sheet that ended with an error. A trial's sheet
+     * only saves the card ([savesCardOnly]), and Stripe answers a declined or
+     * refused payment with a 4xx [stripeStatus]: nothing was charged. Any other
+     * error of a sheet that charges (no answer, a fault at Stripe, a purchase
+     * the recreated screen lost) leaves the charge unknown.
+     */
+    @StringRes
+    fun sheetFailedLine(savesCardOnly: Boolean, stripeStatus: Int?): Int =
+        if (savesCardOnly || stripeStatus in 400..499) notChargedLine else outcomeUnknownLine
+
     /**
      * The translated line for a refusal code, or null when the screen's own
      * line words it. Codes compare exactly, like the guest code.
@@ -81,15 +110,22 @@ object CheckoutRefusal {
 
     /**
      * The error text for [failure]. [screenLine] is the screen's own line
-     * (payment_not_completed), and [text] reads a string resource.
+     * ([notChargedLine] for a start), and [text] reads a string resource.
      */
     fun message(failure: StripeSheetFailure, screenLine: String, text: (Int) -> String): String =
         when (failure) {
             is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine, text)
-            // busy or sign in again by the sdk's kind, else the screen's line
-            is StripeSheetFailure.NoAnswer ->
-                apiFailureCommonLineRes(ApiFailure(failure.errorKind))?.let(text) ?: screenLine
+            // busy or sign in again by the sdk's kind, else that nothing was charged
+            is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind))
         }
+
+    /**
+     * The line for a start (a sheet's or a crypto invoice's) whose call failed,
+     * by the sdk's kind (Sdk.ApiErrorKind*).
+     */
+    @StringRes
+    fun startFailedLine(errorKind: String): Int =
+        apiFailureCommonLineRes(ApiFailure(errorKind)) ?: startUnknownLine
 
     /** The error text for a refusal: the server's [code] (empty when it sent none) and its [words]. */
     fun refusedMessage(code: String, words: String, screenLine: String, text: (Int) -> String): String {

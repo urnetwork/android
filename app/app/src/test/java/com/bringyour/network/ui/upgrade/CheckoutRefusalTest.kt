@@ -2,6 +2,7 @@ package com.bringyour.network.ui.upgrade
 
 import com.bringyour.network.R
 import com.bringyour.sdk.Sdk
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -12,11 +13,12 @@ import org.junit.Test
  * `POST /subscription/stripe/payment-sheet` as "Your payment could not be
  * completed." with the server's English message under it. The server now
  * sends a stable code with each refusal (its PurchaseErrorCode* values), and
- * the purchase words the codes the way ur.io does.
+ * the purchase words the codes the way ur.io does. That line didn't say whether
+ * money was taken either; every failed payment says so now.
  */
 class CheckoutRefusalTest {
 
-    private val screenLine = "Your payment could not be completed."
+    private val screenLine = "Your payment didn't go through, and nothing was charged. Try again, or pay another way."
 
     // a string resource read as its id, so each check sees which line was picked
     private val text: (Int) -> String = { id -> "string resource $id" }
@@ -84,14 +86,53 @@ class CheckoutRefusalTest {
         }
     }
 
-    // no answer (android audit AND-11): the screen's line alone, never the
-    // call's Go or JSON text; a sheet whose outcome is unknown is safe to ask
-    // for again, since nothing is charged until the person confirms
+    // no answer (android audit AND-11): never the call's Go or JSON text; a
+    // sheet whose outcome is unknown is safe to ask for again, since nothing is
+    // charged until the person confirms, and the line says so
     @Test
-    fun noAnswerReadsTheScreenLineAlone() {
-        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindOutcomeUnknown)))
-        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindInProgress)))
-        assertEquals(screenLine, shown(StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindFailed)))
+    fun noAnswerSaysThatNothingWasCharged() {
+        for (kind in listOf(Sdk.ApiErrorKindOutcomeUnknown, Sdk.ApiErrorKindInProgress, Sdk.ApiErrorKindFailed)) {
+            assertEquals(kind, "string resource ${R.string.site_payment_error_outcome_unknown}", shown(StripeSheetFailure.NoAnswer(kind)))
+        }
+    }
+
+    // a crypto invoice's start is worded by the same kinds
+    @Test
+    fun aStartWithoutAnAnswerReadsTheSameLineForEveryWayToPay() {
+        for (kind in listOf(
+            Sdk.ApiErrorKindOutcomeUnknown, Sdk.ApiErrorKindInProgress, Sdk.ApiErrorKindFailed,
+            Sdk.ApiErrorKindRetryShortly, Sdk.ApiErrorKindNotSent,
+        )) {
+            assertEquals(kind, shown(StripeSheetFailure.NoAnswer(kind)), "string resource ${CheckoutRefusal.startFailedLine(kind)}")
+        }
+    }
+
+    // whether money moved (owner 2026-12-22): a sheet that failed said only that
+    // the payment could not be completed
+    @Test
+    fun aFailedSheetSaysWhetherMoneyMoved() {
+        // a trial's sheet only saves the card
+        for (status in listOf(null, 0, 402, 500)) {
+            assertEquals("$status", R.string.payment_failed_not_charged, CheckoutRefusal.sheetFailedLine(savesCardOnly = true, stripeStatus = status))
+        }
+        // Stripe refused the payment
+        for (status in listOf(400, 402, 499)) {
+            assertEquals("$status", R.string.payment_failed_not_charged, CheckoutRefusal.sheetFailedLine(savesCardOnly = false, stripeStatus = status))
+        }
+        // no answer, a fault at Stripe, or an error that isn't Stripe's
+        for (status in listOf(null, 0, 399, 500, 503)) {
+            assertEquals("$status", R.string.payment_outcome_unknown, CheckoutRefusal.sheetFailedLine(savesCardOnly = false, stripeStatus = status))
+        }
+    }
+
+    /** "Your payment could not be completed." leaves the reader to guess whether money was taken. */
+    @Test
+    fun noSourceUsesTheLineThatDoesNotSayWhetherMoneyMoved() {
+        val used = File("src").walkTopDown()
+            .filter { it.isFile && it.extension == "kt" && !it.path.contains("test", ignoreCase = true) }
+            .filter { it.readText().contains("R.string.payment_not_completed") }
+            .map { it.path }.toList()
+        assertEquals(emptyList<String>(), used)
     }
 
     // a busy server ran nothing: say so, so the person tries again in a moment

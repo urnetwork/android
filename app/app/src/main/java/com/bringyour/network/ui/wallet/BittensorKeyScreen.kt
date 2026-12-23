@@ -787,7 +787,7 @@ private fun BittensorKeyBullet(text: String) {
 
 /** A notice in a tinted box: an icon or a spinner, then its text. */
 @Composable
-private fun BittensorKeyNotice(
+internal fun BittensorKeyNotice(
     icon: ImageVector? = null,
     tint: Color = BlueMedium,
     progress: Boolean = false,

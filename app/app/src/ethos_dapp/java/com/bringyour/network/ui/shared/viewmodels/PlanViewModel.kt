@@ -186,19 +186,21 @@ class PlanViewModel @Inject constructor(
     private var freeTrialDaysLoading = false
 
     /**
-     * Reads the trial from the server's prices while it is not known: at init,
-     * and each time a plan picker shows (SubscriptionOptions), so a read made
-     * before sign-in, or one that failed, is made again.
+     * Reads the trial from the server's prices: at init, and each time a plan
+     * picker shows (SubscriptionOptions). A payment since the last read changes
+     * the answer: a card year has no trial while time already paid for runs.
+     * The app never works the trial out itself. A read that fails keeps the
+     * last answer.
      */
     fun refreshFreeTrialDays() {
-        if (0 < freeTrialDays || freeTrialDaysLoading) return
+        if (freeTrialDaysLoading) return
         val signedInApi = api ?: return
         freeTrialDaysLoading = true
         signedInApi.stripePrices("") { result, err ->
             val days = com.bringyour.sdk.Sdk.stripeYearlyTrialDays(if (err == null) result else null).toInt()
             viewModelScope.launch {
                 freeTrialDaysLoading = false
-                freeTrialDays = days
+                if (err == null) freeTrialDays = days
             }
         }
     }

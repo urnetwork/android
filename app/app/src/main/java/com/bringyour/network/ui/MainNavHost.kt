@@ -38,6 +38,7 @@ import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.OtherPlanNotice
+import com.bringyour.network.ui.upgrade.ChangeToYearlyScreen
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
@@ -156,6 +157,9 @@ import androidx.navigation.toRoute
 import com.bringyour.network.ui.account.AccountViewModel
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.GuestConversionSheet
+import com.bringyour.network.ui.account.GuestPaidSignInAlert
+import com.bringyour.network.ui.account.GuestPaidSignOut
+import com.bringyour.network.ui.account.LocalGuestPaidSignOut
 import com.bringyour.network.ui.account.IntroFunnel
 import com.bringyour.network.ui.account.UpgradeEntry
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
@@ -170,10 +174,13 @@ import com.bringyour.network.ui.settings.SettingsScreen
 import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.HotspotProxyScreen
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.wallet.BittensorConvertScreen
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.EarningsScreen
 import com.bringyour.network.ui.wallet.NetworkReliabilityReading
+import com.bringyour.network.ui.wallet.Top200ClaimScreen
+import com.bringyour.network.ui.wallet.Top200ReminderPermissionEffect
 import com.bringyour.network.ui.wallet.Top200SignLinks
 import com.bringyour.network.ui.wallet.Top200SignScreen
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
@@ -207,7 +214,6 @@ import com.bringyour.network.ui.stats.SplitRulesScreen
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.NavSelected
-import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -478,6 +484,15 @@ private fun MainNavHostContent(
             BittensorKeyScreenRequests.request()
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_TOP200_CLAIM) {
+            // the Top 200 claim's notification, tapped: its screen over Earnings, one of
+            // each, from the account root as the hotspot proxy's below
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.Earnings)
+            navController.navigate(Route.Top200Claim)
+            return@LaunchedEffect
+        }
         if (route == com.bringyour.network.QuickConnectActivity.ROUTE_SUBSCRIPTION) {
             // the trial reminder, tapped: Settings, where the plan row shows the trial
             selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
@@ -563,6 +578,9 @@ private fun MainNavHostContent(
         navController.navigate(Route.Top200Sign)
     }
 
+    // the notification permission, once the Top 200 claim first has a moment to say
+    Top200ReminderPermissionEffect()
+
     InsufficientBalanceNoticeEffect(
         connectViewModel = connectViewModel,
         isPro = isPro,
@@ -634,6 +652,34 @@ private fun MainNavHostContent(
         },
     )
 
+    // a Play purchase was paid in this session: it cannot be refused, so a network
+    // the balance then reads as a legacy guest adds its sign-in method now
+    // (a server that takes a guest's payment says when to ask: the alert below)
+    var purchasePaid by rememberSaveable { mutableStateOf(false) }
+    val guestCanPayAfterPurchase by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+    LaunchedEffect(purchasePaid, isGuestNetworkForIntro) {
+        if (GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro, guestCanPay = guestCanPayAfterPurchase)) {
+            purchasePaid = false
+            navController.navigate(Route.GuestConversion)
+        }
+    }
+
+    // a guest that has paid is asked to add a sign-in: the sdk says when, this
+    // start and every later one until there is one. After the celebration of the
+    // payment, and not over the intro funnel
+    val guestSignInAsked by subscriptionBalanceViewModel.guestSignInAsked.collectAsState()
+    val overlayShowing by overlayViewModel.showing.collectAsState()
+    if (guestSignInAsked && !overlayShowing && !displayIntroFunnel) {
+        GuestPaidSignInAlert(
+            addSignIn = {
+                // asked for this start: closing the sheet without one doesn't ask again
+                subscriptionBalanceViewModel.putOffGuestSignIn()
+                navController.navigate(Route.GuestConversion)
+            },
+            putOff = { subscriptionBalanceViewModel.putOffGuestSignIn() },
+        )
+    }
+
     /**
      * On upgrade success, if in the intro funnel, close flow
      */
@@ -642,6 +688,7 @@ private fun MainNavHostContent(
             if (!planViewModel.consumeUpgradeSuccessSequence(sequence)) {
                 return@collect
             }
+            purchasePaid = true
 
             // the celebration flight plays over the "Nicely done" overlay
             overlayViewModel.launchSunglassesFlight()
@@ -767,6 +814,7 @@ private fun MainNavHostContent(
                 return@collect
             }
 
+            purchasePaid = true
             showConfirmationDelayedDialog = true
         }
     }
@@ -846,14 +894,16 @@ private fun MainNavHostContent(
     }
 
     purchaseRefusal?.let { refusal ->
-        val notCompleted = stringResource(id = R.string.payment_not_completed)
+        // the person has paid: a refusal without a line of its own doesn't say
+        // whether the money comes back
+        val outcomeUnknown = stringResource(id = CheckoutRefusal.outcomeUnknownLine)
         val refusalContext = LocalContext.current
         FoldSafeAlertDialog(
             onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
             title = { Text(stringResource(id = R.string.payment_problem)) },
             text = {
                 // the reader's line for the code, else the server's words
-                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, notCompleted) { id -> refusalContext.getString(id) })
+                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
             },
             confirmButton = {
                 TextButton(
@@ -1126,40 +1176,53 @@ private fun MainNavHostContent(
                                 )
                             }
 
-                            MainNavContent(
-                                settingsViewModel = settingsViewModel,
-                                planViewModel = planViewModel,
-                                overlayViewModel = overlayViewModel,
-                                navController = navController,
-                                earningsViewModel = earningsViewModel,
-                                connectViewModel = connectViewModel,
-                                locationsListViewModel = locationsListViewModel,
-                                activityResultSender = activityResultSender,
-                                subscriptionBalanceViewModel = subscriptionBalanceViewModel,
-                                referralCodeViewModel = referralCodeViewModel,
-                                bundleStore = bundleStore,
-                                reliabilityWindow = reliabilityWindow,
-                                totalReferralCount = totalReferralCount,
-                                isPro = isPro,
-                                connectActionsSheetState = connectActionsSheetState,
-                                // the Protocol card's "Claim on Earnings": Earnings at its Top 200 tile
-                                openEarningsTop200 = {
-                                    earningsViewModel.requestTop200Focus()
-                                    selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-                                    // the account stack it restores may already end on Earnings:
-                                    // that one shows the tile, rather than a second on top of it
-                                    navController.navigate(Route.Earnings) {
-                                        launchSingleTop = true
-                                    }
-                                },
-                                // the Top 200 tile's "See the Protocol leaderboard"
-                                openProtocolLeaderboard = {
-                                    mainNavViewModel.requestProtocolTab()
-                                    selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
-                                },
-                                protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
-                                consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
-                            )
+                            // a sign out that would lose what a guest paid for asks first, and its
+                            // first button opens what the request after the payment opens
+                            val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
+                                GuestPaidSignOut(
+                                    asks = subscriptionBalanceViewModel::asksBeforeSignOut,
+                                    addSignIn = {
+                                        subscriptionBalanceViewModel.putOffGuestSignIn()
+                                        navController.navigate(Route.GuestConversion)
+                                    },
+                                )
+                            }
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut) {
+                                MainNavContent(
+                                    settingsViewModel = settingsViewModel,
+                                    planViewModel = planViewModel,
+                                    overlayViewModel = overlayViewModel,
+                                    navController = navController,
+                                    earningsViewModel = earningsViewModel,
+                                    connectViewModel = connectViewModel,
+                                    locationsListViewModel = locationsListViewModel,
+                                    activityResultSender = activityResultSender,
+                                    subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+                                    referralCodeViewModel = referralCodeViewModel,
+                                    bundleStore = bundleStore,
+                                    reliabilityWindow = reliabilityWindow,
+                                    totalReferralCount = totalReferralCount,
+                                    isPro = isPro,
+                                    connectActionsSheetState = connectActionsSheetState,
+                                    // the Protocol card's "Claim on Earnings": Earnings at its Top 200 tile
+                                    openEarningsTop200 = {
+                                        earningsViewModel.requestTop200Focus()
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+                                        // the account stack it restores may already end on Earnings:
+                                        // that one shows the tile, rather than a second on top of it
+                                        navController.navigate(Route.Earnings) {
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    // the Top 200 tile's "See the Protocol leaderboard"
+                                    openProtocolLeaderboard = {
+                                        mainNavViewModel.requestProtocolTab()
+                                        selectTopLevelRoute(TopLevelScaffoldRoutes.LEADERBOARD)
+                                    },
+                                    protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
+                                    consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
+                                )
+                            }
                         }
                     }
                 }
@@ -1747,7 +1810,15 @@ fun MainNavContent(
             }
 
             composable<Route.GuestConversion> {
+                // an email or phone added before, whose code was never entered: its
+                // code, not the choice of a sign-in again. null while it is read
+                var codeUserAuth by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) {
+                    codeUserAuth = subscriptionBalanceViewModel.guestSignInCodeUserAuth(accountViewModel.sdkNetworkUser())
+                }
+                val readCodeUserAuth = codeUserAuth ?: return@composable
                 GuestConversionSheet(
+                    codeUserAuth = readCodeUserAuth,
                     settingsViewModel = settingsViewModel,
                     activityResultSender = activityResultSender,
                     refreshJwt = subscriptionBalanceViewModel.refreshJwt,
@@ -1766,10 +1837,20 @@ fun MainNavContent(
                 popEnterTransition = NavigationAnimations.popEnterTransition(),
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) { backStackEntry ->
-                // every upgrade entry lands here; a guest network has no login to
-                // come back to, so it adds a sign-in method first and is not sold a
-                // plan, and nothing is sold until the server says whether it is one
-                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestStatusKnown = guestStatusKnown)) {
+                val guestCanPay by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+                // whether the network is a guest is still being read: the plans
+                // show and sell meanwhile, and the answer is asked for now, as is
+                // whether the server takes a guest's payment
+                LaunchedEffect(backStackEntry) {
+                    if (!guestStatusKnown || (isGuestNetwork && !guestCanPay)) {
+                        subscriptionBalanceViewModel.refreshSubscriptionBalance()
+                    }
+                }
+                // every upgrade entry lands here; a guest network pays first and adds
+                // a sign-in after (GuestPaidSignInAlert). Where the server refuses its
+                // payment it adds the sign-in first, unless the answer that says so
+                // arrives while it is paying
+                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestCanPay = guestCanPay, purchaseInProgress = planViewModel.inProgress)) {
                     UpgradeEntry.AddSignInMethod -> {
                         GuestConversionSheet(
                             settingsViewModel = settingsViewModel,
@@ -1777,15 +1858,6 @@ fun MainNavContent(
                             refreshJwt = subscriptionBalanceViewModel.refreshJwt,
                             onAdded = { subscriptionBalanceViewModel.fetchSubscriptionBalance() },
                             onDismiss = { navController.popBackStack() }
-                        )
-                        return@composable
-                    }
-                    UpgradeEntry.WaitForGuestStatus -> {
-                        val balanceReadFailed by subscriptionBalanceViewModel.errorFetchingSubscriptionBalance.collectAsState()
-                        UpgradeGuestStatusPending(
-                            readFailed = balanceReadFailed && !subscriptionBalanceViewModel.isRefreshingSubscriptionBalance,
-                            readBalance = subscriptionBalanceViewModel.refreshSubscriptionBalance,
-                            onBack = { navController.popBackStack() },
                         )
                         return@composable
                     }
@@ -1868,6 +1940,31 @@ fun MainNavContent(
                         },
                     )
                 }
+            }
+
+            // a monthly card plan changes to yearly (Account's button, BuyProOffer.kt)
+            composable<Route.ChangeToYearly>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                ChangeToYearlyScreen(
+                    close = { changed ->
+                        // the plan, its details and the button beside it are read again
+                        subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                        subscriptionBalanceViewModel.refreshSubscriptionState()
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        if (changed) {
+                            overlayViewModel.launchSunglassesFlight()
+                            overlayViewModel.launch(OverlayMode.Upgrade)
+                        }
+                    },
+                    openPlans = {
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointGetPro)
+                    },
+                )
             }
 
             // the device list, top level like the upgrade: the client limit
@@ -2135,6 +2232,36 @@ fun MainNavContent(
                 ) {
                     Top200SignScreen(
                         navController = navController,
+                    )
+                }
+
+                composable<Route.Top200Claim>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    Top200ClaimScreen(
+                        onBack = { navController.popBackStack() },
+                        // Earnings at its payout card, the one below this screen if there is one
+                        onSetUpPayouts = {
+                            earningsViewModel.requestPayoutCardFocus()
+                            if (!navController.popBackStack(Route.Earnings, inclusive = false)) {
+                                navController.navigate(Route.Earnings)
+                            }
+                        },
+                        onSeeProtocolBoard = openProtocolLeaderboard,
+                    )
+                }
+
+                composable<Route.BittensorConvert>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    BittensorConvertScreen(
+                        onBack = { navController.popBackStack() },
                     )
                 }
 

@@ -19,6 +19,7 @@ import com.bringyour.sdk.Sub
 import com.bringyour.sdk.SubscriptionBalanceResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -152,6 +153,9 @@ class CryptoPayViewModel @Inject constructor(
 
     private class StartRequest(val asset: String, val plan: String)
 
+    // a coin tapped before the device was up: its start goes on once it is
+    private var waitingStart: Job? = null
+
     init {
         removeDeviceChangeListener = deviceManager.addDeviceChangeListener { next ->
             viewModelScope.launch { setDevice(next) }
@@ -258,23 +262,32 @@ class CryptoPayViewModel @Inject constructor(
      * A coin's button: starts an invoice for [asset] and [plan] and shows the
      * sheet. One invoice at a time (CONTRACT §6.2.1): a saved invoice in
      * progress shows instead, and "Pay another way" is the way out of it. A
-     * start already in flight is not started twice. Without a device to start
-     * it on it is refused as the card purchase is (PurchaseStart.AccountNotReady).
+     * start already in flight is not started twice. Without a device yet to
+     * start it on, the same tap goes on once there is one, and it is refused as
+     * the card purchase is when none comes (PurchaseStart.AccountNotReady).
      *
-     * Returns whether an invoice was started.
+     * [onStarted]: an invoice was started.
      */
-    fun startInvoice(asset: String, plan: String, storefrontCountry: String): Boolean {
-        if (startRequest != null) {
-            return false
+    fun startInvoice(asset: String, plan: String, storefrontCountry: String, onStarted: () -> Unit = {}) {
+        if (startRequest != null || waitingStart != null) {
+            return
         }
         // a paid confirmation still on show: it shows again, and Done is the way on
         if (_paidConfirmation.value != null) {
             _sheetVisible.value = true
-            return false
+            return
         }
         val opened = controller ?: run {
-            refuse(CryptoStartRefusal.AccountNotReady)
-            return false
+            waitingStart = viewModelScope.launch {
+                val ready = awaitPurchaseAccount { controller }
+                waitingStart = null
+                if (ready == null) {
+                    refuse(CryptoStartRefusal.AccountNotReady)
+                } else {
+                    startInvoice(asset, plan, storefrontCountry, onStarted)
+                }
+            }
+            return
         }
         // the network's saved invoice, if the launch could not bring it back yet
         if (_invoice.value.phase == Sdk.CryptoInvoicePhaseNone) {
@@ -283,7 +296,7 @@ class CryptoPayViewModel @Inject constructor(
         }
         if (CryptoPayment.coinTap(_invoice.value) == CoinTap.ShowHeld) {
             _sheetVisible.value = true
-            return false
+            return
         }
         // the controller is starting once this returns, and drops any answer
         // for the invoice it held: what it reports from here is this start's
@@ -296,7 +309,7 @@ class CryptoPayViewModel @Inject constructor(
         _sheetVisible.value = true
         opened.startInvoice(asset, plan, "", storefrontCountry)
         refresh()
-        return true
+        onStarted()
     }
 
     /** The account screen appeared: brings back the network's saved invoice, unless one is shown. */

@@ -42,7 +42,7 @@ class WalletDisconnectFlow(
     private val scope: CoroutineScope,
     private val sourceOf: () -> EarningsProtocolSource,
     private val nowMillis: () -> Long = System::currentTimeMillis,
-    private val log: (String) -> Unit = { Log.i(TAG, it) },
+    private val log: (String) -> Unit = { Log.i(TAG, walletLogText(it)) },
 ) {
     companion object {
         // a code that may still be on its way gets a minute before a new one voids it

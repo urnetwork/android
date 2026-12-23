@@ -27,7 +27,7 @@ fun SubscriptionOptions(
     val winbackOffer by subscriptionBalanceViewModel.winbackOffer.collectAsState()
     val presentation = rememberPlanPresentation(planViewModel, priceTier, onboardingOffer, winbackOffer)
     val purchaser = rememberPlanPurchaser(planViewModel, subscriptionBalanceViewModel, onPurchaseSuccess = onStripePaymentSuccess)
-    // the yearly trial is the server's: read it while it is not known
+    // the yearly trial is the server's: read again each time the plans show
     LaunchedEffect(Unit) {
         planViewModel.refreshFreeTrialDays()
     }

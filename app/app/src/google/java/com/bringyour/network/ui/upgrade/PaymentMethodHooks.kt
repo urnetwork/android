@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
 import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
@@ -100,3 +101,24 @@ fun rememberPayWithCryptoAction(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     openUpgrade: () -> Unit,
 ): (() -> Unit)? = null
+
+/**
+ * The Account button's "Change to yearly" (BuyProOffer.kt): the plans with the
+ * yearly one chosen, whose purchase replaces the monthly plan
+ * (MainActivity.upgradePlan). Google Play sells the change.
+ */
+@Composable
+fun rememberChangeToYearlyAction(
+    planViewModel: PlanViewModel,
+    openUpgrade: () -> Unit,
+    openChangeToYearly: () -> Unit,
+): () -> Unit = {
+    planViewModel.setSelectedPlan(PlanType.YEARLY)
+    openUpgrade()
+}
+
+/** The change of a monthly card plan is billing outside Play Billing: never opened here. */
+@Composable
+fun ChangeToYearlyScreen(close: (changed: Boolean) -> Unit, openPlans: () -> Unit) {
+    LaunchedEffect(Unit) { openPlans() }
+}

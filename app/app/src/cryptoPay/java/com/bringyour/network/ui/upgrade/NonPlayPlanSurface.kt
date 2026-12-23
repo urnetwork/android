@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.upgrade
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,6 +31,7 @@ fun NonPlayPlanSurface(
     freeTrialDays: Int,
 ) {
     var selectedPlan by rememberSaveable { mutableStateOf(PlanType.YEARLY) }
+    val planNotes by subscriptionBalanceViewModel.planNotes.collectAsState()
 
     PlanPicker(
         presentation = presentation,
@@ -40,6 +42,7 @@ fun NonPlayPlanSurface(
         surface = surface,
         experiment = subscriptionBalanceViewModel.offerExperiment,
         freeTrialDays = freeTrialDays,
+        planNotes = planNotes,
         methodSlot = rememberPlanMethodSlot(
             presentation = presentation,
             subscriptionBalanceViewModel = subscriptionBalanceViewModel,
