@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.harnesses.BotHarnessAgent
 import com.bringyour.network.ui.bot.harnesses.BotHarnessHere
+import com.bringyour.network.ui.bot.harnesses.BotHarnessAgents
 import com.bringyour.network.ui.bot.harnesses.BotHarnessItem
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesActions
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesFrame
@@ -59,7 +60,7 @@ private const val LARGEST_FONT_SCALE = 2.0f
  * design draws them: the current one with Compact and its context, one this
  * device's harness holds, others last run here or on another device, one in
  * use elsewhere and one with no agent name. At the medium width, a long list
- * under when each ran. At the compact width alone: a search with the files it
+ * under when each ran, with the devices to choose from. At the compact width alone: a search with the files it
  * found and one that found nothing, a list kept offline, one that couldn't be
  * read, going on with a session (T10) with what carries over, where the old
  * model can't run here, and refused while the agent works, a session another
@@ -129,6 +130,10 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun aJoinedSessionExpanded() = joined("bot-session-joined-expanded")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aHarnesssAgents() = sheet("bot-harness-agents-compact", "workshop", foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -204,9 +209,11 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                     )
                 },
         ),
-        groupCounts = mapOf("today" to 3, "yesterday" to 1, "past_week" to 1, "earlier" to 10),
-        sessionCount = 15,
-        devices = listOf(BotSessionDevice("d1", "", here = true, count = 3), BotSessionDevice("d2", "nas", here = false, count = 12)),
+        groupCounts = mapOf("today" to 3, "yesterday" to 1, "past_week" to 1, "earlier" to 99),
+        sessionCount = 104,
+        devices = listOf(BotSessionDevice("d1", "", here = true, count = 3), BotSessionDevice("d2", "nas", here = false, count = 101)),
+        // the large size, where one device can be chosen
+        canFilter = true,
     )
 
     private val found = sample.copy(
@@ -272,7 +279,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     }
 
     // a sheet's inside where the sheet would be: a modal sheet is not in the window's picture
-    private fun sheet(name: String, title: String, foot: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    private fun sheet(name: String, title: String, foot: (@Composable () -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
                 Box(modifier = Modifier.fillMaxSize().background(PageBackground)) {
@@ -284,7 +291,7 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
                             .background(SheetBackground)
                             .padding(top = 16.dp),
                     ) {
-                        KitSheetContent(title, foot = { foot() }, content = content)
+                        KitSheetContent(title, foot = if (foot == null) null else ({ foot() }), content = content)
                     }
                 }
             }

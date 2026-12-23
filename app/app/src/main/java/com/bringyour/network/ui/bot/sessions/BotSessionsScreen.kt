@@ -216,7 +216,7 @@ internal fun BotSessionsFrame(
                     if (0 < ui.sessionCount) {
                         block("search") { KitSearch(query, onQuery, searchLabel, onSearch = actions::search) }
                     }
-                    if (1 < ui.devices.size && SMALL_COUNT < ui.sessionCount) {
+                    if (ui.canFilter) {
                         block("devices") {
                             KitFilters(
                                 ui.devices.map { KitOption(it.id, kitFacts(it.name.ifEmpty { if (it.here) thisDevice else anotherDevice }, "${it.count}").orEmpty()) },
@@ -234,9 +234,6 @@ internal fun BotSessionsFrame(
         ) { row -> BotSessionRow(row, nowMillis, actions, onCompact, onFile) }
     }
 }
-
-// the design's small size: a list of this many has no headings and no filters
-private const val SMALL_COUNT = 12
 
 /** What the search came to where its rows alone don't say it; null where they do. */
 @StringRes

@@ -1,7 +1,12 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -9,20 +14,28 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
 import com.bringyour.network.ui.bot.BotQuestionPart
 import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
+import com.bringyour.network.ui.bot.review.DeliveryAct
+import com.bringyour.network.ui.bot.review.DeliveryReason
+import com.bringyour.network.ui.bot.review.DeliveryVerdict
 import com.bringyour.network.ui.bot.run.BotApprovalElsewhere
 import com.bringyour.network.ui.bot.run.BotRunActions
 import com.bringyour.network.ui.bot.run.BotRunCard
+import com.bringyour.network.ui.bot.run.BotRunCut
 import com.bringyour.network.ui.bot.run.BotRunDeadlineActions
 import com.bringyour.network.ui.bot.run.BotRunDeadlineCard
 import com.bringyour.network.ui.bot.run.BotRunDeadlineUi
+import com.bringyour.network.ui.bot.run.BotRunDetails
 import com.bringyour.network.ui.bot.run.BotRunFrame
 import com.bringyour.network.ui.bot.run.BotRunIndicator
+import com.bringyour.network.ui.bot.run.BotRunIntent
+import com.bringyour.network.ui.bot.run.BotRunIntentRow
 import com.bringyour.network.ui.bot.run.BotRunModel
 import com.bringyour.network.ui.bot.run.BotRunNotice
 import com.bringyour.network.ui.bot.run.BotRunQuestion
@@ -34,6 +47,7 @@ import com.bringyour.network.ui.bot.run.BotRunRequestCard
 import com.bringyour.network.ui.bot.run.BotRunRequestOption
 import com.bringyour.network.ui.bot.run.BotRunRoutes
 import com.bringyour.network.ui.bot.run.BotRunSession
+import com.bringyour.network.ui.bot.run.BotRunStep
 import com.bringyour.network.ui.bot.run.BotRunUi
 import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.bot.run.BotThreadDiff
@@ -51,11 +65,13 @@ import com.bringyour.network.ui.bot.run.BotThreadTool
 import com.bringyour.network.ui.bot.run.BotThreadUi
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -117,12 +133,41 @@ class BotRunScreenshotTest : ScreenshotTest() {
     }
 
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun aDeadlineInALowWindow() = page("bot-run-deadline-compact-height", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    // no deadline: what it understood is one row, which opens the rest
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRunWithNoDeadline() = page("bot-run-understood-compact", deadline = { BotRunIntentRow(understood, onOpen = {}) })
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theRunsDetails() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+                Column(Modifier.fillMaxSize().background(SheetBackground).padding(top = 20.dp)) {
+                    KitSheetContent("fix-login", foot = null) {
+                        BotRunDetails(run.session, BotRunDeadlineUi("a1", card.copy(intent = understood, movable = later, cuts = cut)), object : BotRunDeadlineActions {})
+                    }
+                }
+            }
+        }
+        compose.captureWindow("bot-run-details-compact")
+    }
+
+    @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aQuestionWaits() = page("bot-run-question-compact") { BotRunQuestionCard(question, object : BotRunQuestionActions {}) }
+
+    // the reviewer's reasons and the mail that would go out are read before Send anyway (T70)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aFailedReviewWaits() = page("bot-run-review-compact") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -262,6 +307,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
         canChangeDue = true, canExtend = true, canStop = true,
     )
 
+    private val understood = BotRunIntent(
+        goal = "People stay signed in while they use the site",
+        ask = "Find out why the login form signs people out, and fix it", done = "A session lasts an hour from its last use",
+        firstPass = listOf("Read the clock on each check"), firstPassMinutes = 25,
+        unclear = listOf("How long a session lasts" to "One hour, as now"),
+    )
+
+    private val later = listOf(BotRunStep("s5", "Cover the clock in a test", 10), BotRunStep("s6", "Say it in the changelog", 5))
+    private val cut = listOf(BotRunCut("s7", "Sign out on every device", "It needs its own table", canMoveBack = true))
+
     private val question = BotRunQuestion(
         "q1", 1, Sdk.SidecarRunQuestionWaiting, working = true,
         parts = listOf(
@@ -274,6 +329,22 @@ class BotRunScreenshotTest : ScreenshotTest() {
             ),
         ),
         oneTap = true, canSendRecommended = true,
+    )
+
+    private val review = BotRunRequest(
+        "delivery_review/1", 1, Sdk.SidecarRunRequestSelect, Sdk.SidecarRunPurposeDeliveryReview, untrusted = true,
+        review = DeliveryVerdict(
+            Sdk.SidecarReviewSeverityMajor, "Gemma 4 31B",
+            reasons = listOf(DeliveryReason("The tests pass", "Two tests of the session fail", "go test ./auth: FAIL TestSessionEnds")),
+            actions = listOf(DeliveryAct("mail_send", listOf("recipients" to "ada@example.com"), "The login fix is in", listOf("All tests pass."), emptyList())),
+            actionText = "", result = emptyList(),
+        ),
+        options = listOf(
+            BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
+            BotRunRequestOption("Send anyway", Sdk.SidecarRunChoiceSendAnyway),
+            BotRunRequestOption("Retry", Sdk.SidecarRunChoiceRetry),
+        ),
+        canAnswer = true,
     )
 
     private val limit = BotRunRequest(

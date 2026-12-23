@@ -94,6 +94,10 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun anAgentsThreads() = agent("agents-card-threads-compact", BotAgentPart.Threads)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun anAgentsRuns() = agent("agents-card-runs-compact", BotAgentPart.Runs)
 
     // 13:20 on the day the sample happens

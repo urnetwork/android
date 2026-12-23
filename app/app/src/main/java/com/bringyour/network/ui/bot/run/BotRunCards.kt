@@ -15,9 +15,11 @@ import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
+import com.bringyour.network.ui.bot.review.VerdictText
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNote
@@ -203,6 +205,10 @@ internal interface BotRunRequestActions {
 @Composable
 internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestActions) {
     val enabled = request.canAnswer && !request.sending
+    if (request.purpose == Sdk.SidecarRunPurposeDeliveryReview) {
+        BotRunReview(request, enabled, actions)
+        return
+    }
     val cancel = KitAction(stringResource(R.string.cancel), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) }
     val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
     val title = when {
@@ -267,6 +273,24 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     }
 }
 
+// T70's order; one that this app does not know stands first, in its own words
+private val reviewOrder = listOf(Sdk.SidecarRunChoiceSendAnyway, Sdk.SidecarRunChoiceRetry, Sdk.SidecarRunChoiceStop)
+
+/** What the run made did not pass its review (T70): the reviewer's reasons and what would go out, whole, and then what to do with it. */
+@Composable
+private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotRunRequestActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitAttention(stringResource(R.string.delivery_review_failed), actions = emptyList(), body = stringResource(R.string.delivery_review_reading))
+        if (request.review == null) KitCode(request.message) else KitGroup { VerdictText(request.review) }
+        KitGroup {
+            request.options.sortedBy { reviewOrder.indexOf(it.choice) }.forEach { option ->
+                KitRow(title = choiceWords(option), enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
+            }
+        }
+        if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
+    }
+}
+
 @Composable
 private fun limitWords(request: BotRunRequest): String {
     val reset = if (0 < request.resetMillis) stringResource(R.string.plan_limit_resets, clockTime(request.resetMillis)) else stringResource(R.string.plan_limit_resets_unknown)
@@ -281,6 +305,7 @@ private fun choiceWords(option: BotRunRequestOption): String = when (option.choi
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
+    Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
     else -> option.option
 }
 

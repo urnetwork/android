@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -169,76 +170,86 @@ private fun DisclosureLines(title: Int, lines: List<String>) {
 /** The run's deadline whole (T1, T33): what it understood, the passes that ended with their checks (T29), what was cut and can come back, and the devices it works on. */
 @Composable
 internal fun BotRunDetailsSheet(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions, onDismiss: () -> Unit) {
+    KitSheet(title = session?.name?.ifEmpty { null } ?: stringResource(R.string.bot_run_new_session), onDismiss = onDismiss) {
+        BotRunDetails(session, ui, actions)
+    }
+}
+
+@Composable
+internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadlineUi?, actions: BotRunDeadlineActions) {
     val card = ui?.card
     val context = LocalContext.current
-    KitSheet(title = session?.name?.ifEmpty { null } ?: stringResource(R.string.bot_run_new_session), onDismiss = onDismiss) {
-        val strength = when (session?.strengthId) {
-            "strong" -> stringResource(R.string.bot_harness_strong)
-            "weak" -> stringResource(R.string.bot_harness_weak)
-            else -> null
-        }
-        if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
-        if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
-        if (card == null) return@KitSheet
-        KitGroup { KitRow(title = dueWords(card)) }
-        card.intent?.let {
-            KitSectionTitle(stringResource(R.string.plan_understood))
-            BotRunIntentParts(it)
-        }
-        if (card.passes.isNotEmpty()) {
-            KitGroup {
-                card.passes.forEach { pass ->
-                    val title = when (pass.kind) {
-                        Sdk.SidecarRunResultFirstPass -> R.string.bot_deadline_first
-                        Sdk.SidecarRunResultNotKept -> R.string.bot_deadline_tried
-                        else -> R.string.bot_deadline_later
-                    }
-                    KitRow(
-                        title = stringResource(title),
-                        supporting = kitFacts(pass.checks, pass.detail, pass.review),
-                        end = if (0 < pass.atMillis) KitEnd.Value(clockTime(pass.atMillis)) else KitEnd.None,
-                    )
-                }
-            }
-        }
-        if (card.movable.isNotEmpty() || card.cuts.isNotEmpty()) {
-            KitSectionTitle(stringResource(R.string.bot_deadline_later))
-            KitGroup {
-                // the later work in its order, which the person sets by moving a step up
-                card.movable.forEachIndexed { index, step ->
-                    val up = KitAction(stringResource(R.string.bot_deadline_move_up), enabled = ui.act.isEmpty()) {
-                        actions.moveStep(card, step.id, card.movable[index - 1].id)
-                    }
-                    KitRow(
-                        title = step.title,
-                        supporting = if (0 < step.minutes) waitWords(step.minutes * MINUTE) else null,
-                        end = if (0 < index) KitEnd.Act(up) else KitEnd.None,
-                    )
-                }
-                card.cuts.forEach { cut ->
-                    val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
-                    KitRow(title = cut.title, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)
-                }
-            }
-        }
-        if (card.hosts.isNotEmpty()) {
-            if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size))
-            KitGroup {
-                card.hosts.forEach { host ->
-                    fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
-                    KitRow(
-                        title = host.name.ifEmpty { host.deviceId },
-                        supporting = kitFacts(
-                            stringResource(R.string.bot_deadline_processor, host.cpuPercent),
-                            if (0 < host.memoryBytes) stringResource(R.string.bot_deadline_memory, size(host.memoryUsedBytes), size(host.memoryBytes)) else null,
-                            if (0 < host.diskBytes) stringResource(R.string.bot_deadline_storage, size(host.diskUsedBytes), size(host.diskBytes)) else null,
-                        ),
-                    )
-                }
-            }
-        }
-        if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
+    val strength = when (session?.strengthId) {
+        "strong" -> stringResource(R.string.bot_harness_strong)
+        "weak" -> stringResource(R.string.bot_harness_weak)
+        else -> null
     }
+    if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
+    if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
+    if (card == null) return
+    KitGroup { KitRow(title = dueWords(card)) }
+    card.intent?.let {
+        KitSectionTitle(stringResource(R.string.plan_understood))
+        BotRunIntentParts(it)
+    }
+    if (card.passes.isNotEmpty()) {
+        KitGroup {
+            card.passes.forEach { pass ->
+                val title = when (pass.kind) {
+                    Sdk.SidecarRunResultFirstPass -> R.string.bot_deadline_first
+                    Sdk.SidecarRunResultNotKept -> R.string.bot_deadline_tried
+                    else -> R.string.bot_deadline_later
+                }
+                KitRow(
+                    title = stringResource(title),
+                    supporting = kitFacts(pass.checks, pass.detail, pass.review),
+                    end = if (0 < pass.atMillis) KitEnd.Value(clockTime(pass.atMillis)) else KitEnd.None,
+                )
+            }
+        }
+    }
+    if (card.movable.isNotEmpty()) {
+        KitSectionTitle(stringResource(R.string.programs_plan_steps))
+        KitGroup {
+            // the plan's later steps in their order, which the person sets by moving one up
+            card.movable.forEachIndexed { index, step ->
+                val up = KitAction(stringResource(R.string.bot_deadline_move_up), enabled = ui.act.isEmpty()) {
+                    actions.moveStep(card, step.id, card.movable[index - 1].id)
+                }
+                KitRow(
+                    title = step.title,
+                    supporting = if (0 < step.minutes) waitWords(step.minutes * MINUTE) else null,
+                    end = if (0 < index) KitEnd.Act(up) else KitEnd.None,
+                )
+            }
+        }
+    }
+    if (card.cuts.isNotEmpty()) {
+        KitSectionTitle(stringResource(R.string.bot_deadline_later))
+        KitGroup {
+            card.cuts.forEach { cut ->
+                val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
+                KitRow(title = cut.title, supporting = cut.why, end = if (cut.canMoveBack) KitEnd.Act(back) else KitEnd.None)
+            }
+        }
+    }
+    if (card.hosts.isNotEmpty()) {
+        if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size))
+        KitGroup {
+            card.hosts.forEach { host ->
+                fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
+                KitRow(
+                    title = host.name.ifEmpty { host.deviceId },
+                    supporting = kitFacts(
+                        stringResource(R.string.bot_deadline_processor, host.cpuPercent),
+                        if (0 < host.memoryBytes) stringResource(R.string.bot_deadline_memory, size(host.memoryUsedBytes), size(host.memoryBytes)) else null,
+                        if (0 < host.diskBytes) stringResource(R.string.bot_deadline_storage, size(host.diskUsedBytes), size(host.diskBytes)) else null,
+                    ),
+                )
+            }
+        }
+    }
+    if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
 }
 
 /** What the next session starts with: whether it tries several ways at once, and the model that goes on where its own fails. */

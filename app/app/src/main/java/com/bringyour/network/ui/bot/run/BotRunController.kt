@@ -3,6 +3,8 @@ package com.bringyour.network.ui.bot.run
 import androidx.compose.runtime.Immutable
 import com.bringyour.network.ui.bot.BotQuestionPart
 import com.bringyour.network.ui.bot.botQuestionParts
+import com.bringyour.network.ui.bot.review.DeliveryVerdict
+import com.bringyour.network.ui.bot.review.toVerdict
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
@@ -406,6 +408,8 @@ internal data class BotRunRequest(
     // the plan at its limit, and when that ends, 0 where the company did not say
     val plan: String = "",
     val resetMillis: Long = 0,
+    // of a delivery review, null where [message] has the whole of it
+    val review: DeliveryVerdict? = null,
     val canAlwaysWait: Boolean = false,
     val alwaysWait: Boolean = false,
     val alwaysWaitFailed: Boolean = false,
@@ -489,6 +493,7 @@ internal class SdkBotRunRequestsController(
                         buyer = request.buyer,
                         plan = request.plan,
                         resetMillis = request.resetMillis,
+                        review = request.review?.toVerdict(),
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,
                         alwaysWaitFailed = request.alwaysWaitFailed,

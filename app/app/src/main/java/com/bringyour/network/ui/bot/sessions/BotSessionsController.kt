@@ -33,6 +33,8 @@ internal data class BotSessionsUi(
     val sessionCount: Int = 0,
     val devices: List<BotSessionDevice> = emptyList(),
     val deviceId: String = "",
+    // there are enough sessions, on more than one device, to choose one
+    val canFilter: Boolean = false,
     val query: String = "",
     // a SidecarSessionSearch* value
     val search: String = SEARCH_NONE,
@@ -137,6 +139,7 @@ internal class SdkBotSessionsController(
             sessionCount = snapshot.sessionCount.toInt(),
             devices = sdkValues(devices.len(), devices::get) { BotSessionDevice(it.deviceId, it.name, it.here, it.count.toInt()) },
             deviceId = snapshot.deviceId,
+            canFilter = snapshot.canFilter,
             query = snapshot.query,
             search = snapshot.search,
             canRetrySearch = snapshot.canRetrySearch,

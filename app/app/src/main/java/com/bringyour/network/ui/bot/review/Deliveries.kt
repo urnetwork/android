@@ -112,7 +112,7 @@ private fun SidecarDelivery.toUi() = Delivery(
     key = key,
     revision = revision,
     runId = runId,
-    review = review?.toUi(),
+    review = review?.toVerdict(),
     text = text,
     expiresAtMillis = expiresAtMillis,
     canSend = canSend,
@@ -121,7 +121,7 @@ private fun SidecarDelivery.toUi() = Delivery(
     problemId = problem,
 )
 
-private fun SidecarDeliveryReview.toUi() = DeliveryVerdict(
+internal fun SidecarDeliveryReview.toVerdict() = DeliveryVerdict(
     severityId = severity,
     model = model,
     reasons = sdkValues(reasons.len(), reasons::get) { DeliveryReason(it.criterion, it.finding, it.evidence) },
