@@ -5,6 +5,7 @@ import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -189,7 +191,7 @@ internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadli
     if (card == null) return
     KitGroup { KitRow(title = dueWords(card)) }
     card.intent?.let {
-        KitSectionTitle(stringResource(R.string.plan_understood))
+        KitSectionTitle(stringResource(R.string.plan_understood), Modifier.padding(top = KitSpace.s))
         BotRunIntentParts(it)
     }
     if (card.passes.isNotEmpty()) {
@@ -209,7 +211,7 @@ internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadli
         }
     }
     if (card.movable.isNotEmpty()) {
-        KitSectionTitle(stringResource(R.string.programs_plan_steps))
+        KitSectionTitle(stringResource(R.string.programs_plan_steps), Modifier.padding(top = KitSpace.s))
         KitGroup {
             // the plan's later steps in their order, which the person sets by moving one up
             card.movable.forEachIndexed { index, step ->
@@ -225,7 +227,7 @@ internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadli
         }
     }
     if (card.cuts.isNotEmpty()) {
-        KitSectionTitle(stringResource(R.string.bot_deadline_later))
+        KitSectionTitle(stringResource(R.string.bot_deadline_later), Modifier.padding(top = KitSpace.s))
         KitGroup {
             card.cuts.forEach { cut ->
                 val back = KitAction(stringResource(R.string.bot_deadline_move_back), enabled = ui.act.isEmpty()) { actions.moveBack(card, cut.id) }
@@ -234,7 +236,7 @@ internal fun ColumnScope.BotRunDetails(session: BotRunSession?, ui: BotRunDeadli
         }
     }
     if (card.hosts.isNotEmpty()) {
-        if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size))
+        if (0 <= card.cpuPercent) KitSectionTitle(stringResource(R.string.bot_deadline_cpu, card.cpuPercent, card.hosts.size), Modifier.padding(top = KitSpace.s))
         KitGroup {
             card.hosts.forEach { host ->
                 fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)

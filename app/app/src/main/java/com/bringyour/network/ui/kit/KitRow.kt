@@ -203,7 +203,8 @@ private fun KitRowText(
             maxLines = kitTitleLines(LocalDensity.current.fontScale),
             overflow = TextOverflow.Ellipsis,
         )
-        if (supporting != null) {
+        // a controller's "" is no second line
+        if (!supporting.isNullOrEmpty()) {
             Text(supporting, style = KitType.detail, color = TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
         }
     }
