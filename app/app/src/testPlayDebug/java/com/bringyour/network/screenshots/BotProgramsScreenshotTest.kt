@@ -248,6 +248,8 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
         }
     }
 
+    private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
+
     // a lead, the two it launches, and the rest folded under it: what the sdk lays out in two columns
     private val bigNodes = listOf(
         ProgramNode("lead", "Splits the work", "claude-opus-5", running = true, activityId = Sdk.SidecarWorkActivityWaiting, place = here),
@@ -305,7 +307,6 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     private val later = Instant.parse("2031-01-05T02:00:00Z").toEpochMilli()
     private val hour = 3_600_000L
     private val read = PageRead(KitShown(KitBody.Content), updatedAtMillis = now)
-    private val here = ProgramPlaceUi(Sdk.SidecarProgramPlaceThisDevice, "")
     private val laptop = ProgramPlaceUi(Sdk.SidecarProgramPlaceDevice, "studio-laptop")
 
     private fun <R : KitRowValue> none() = KitWindow<R>(emptyList(), KitNewest.First)
