@@ -129,7 +129,7 @@ internal fun configureVpnTunnel(
         }
         VpnPacketFlowMode.PER_APP_ALLOWLIST -> {
             // per-app inclusions take precedence: allowlist mode, only the
-            // included apps use the tunnel. tunnelAppSplit sanitizes the VPN
+            // included apps use the tunnel. tunnelAppsOf sanitizes the VPN
             // owner before this mode decision, so a stale self-only rule
             // cannot create an empty Android UID set.
             for (includedPackageName in configuration.includedAppIds) {
