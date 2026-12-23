@@ -53,7 +53,9 @@ class BurnerWiringTest {
         // one JSON reader is left, for the autofill service and the passkey sheet
         assertEquals(listOf("BurnerRead.kt"), using(Regex("""kotlinx\.serialization\.json|JSONObject|JSONArray|checkedSidecarReply""")))
         // no screen polls or has a thread of its own beside the controllers': the notice of a change only goes by itself
-        assertEquals(listOf("BurnerRead.kt", "mail/MailNoticeBar.kt"), using(Regex("""import kotlinx\.coroutines\.(delay|Dispatchers)|Thread\(|Timer\(""")))
+        assertEquals(listOf("BurnerRead.kt", "mail/MailNoticeBar.kt"), using(Regex("""import kotlinx\.coroutines\.delay|Thread\(|Timer\(""")))
+        // what leaves the main thread draws nothing and decides nothing: it decodes a picture
+        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""\bDispatchers\.""")))
     }
 
     @Test
