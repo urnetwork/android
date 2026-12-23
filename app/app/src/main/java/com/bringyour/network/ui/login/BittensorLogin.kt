@@ -12,6 +12,7 @@ import com.bringyour.network.ui.wallet.BittensorWallets
 import com.bringyour.network.ui.wallet.bittensorProofRoute
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
 import com.bringyour.network.ui.wallet.startBittensorProofSession
+import com.bringyour.network.ui.wallet.walletLogText
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.AuthLoginArgs
 import com.bringyour.sdk.WalletAuthArgs
@@ -129,7 +130,7 @@ class BittensorLoginController(
                     }
                 }
                 .onFailure {
-                    Log.i(TAG, "challenge: ${it.message}")
+                    Log.i(TAG, "challenge: ${walletLogText(it.message)}")
                     flow.sessionFailed(request)
                 }
         }

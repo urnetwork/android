@@ -243,6 +243,18 @@ class EarningsViewModel @Inject constructor(
         _top200FocusRequested.value = false
     }
 
+    // the Top 200 screen's "Set up payouts": Earnings opens scrolled to the payout card
+    private val _payoutCardFocusRequested = MutableStateFlow(false)
+    val payoutCardFocusRequested: StateFlow<Boolean> = _payoutCardFocusRequested.asStateFlow()
+
+    fun requestPayoutCardFocus() {
+        _payoutCardFocusRequested.value = true
+    }
+
+    fun consumePayoutCardFocus() {
+        _payoutCardFocusRequested.value = false
+    }
+
     private val _claimDialog = MutableStateFlow<ClaimDialogState?>(null)
     val claimDialog: StateFlow<ClaimDialogState?> = _claimDialog.asStateFlow()
 
@@ -434,7 +446,7 @@ class EarningsViewModel @Inject constructor(
     private suspend fun refreshWallet() {
         val s = source
         val load = loadWallet(s, _wallet.value)
-        load.error?.let { Log.i(TAG, "fetch wallet: ${it.message}") }
+        load.error?.let { Log.i(TAG, "fetch wallet: ${walletLogText(it.message)}") }
         _wallet.value = load.wallet
         _walletFailed.value = load.load == SectionLoad.Failed
         _walletLoaded.value = true
@@ -445,7 +457,7 @@ class EarningsViewModel @Inject constructor(
     private suspend fun refreshEpochs() {
         source.accountEpochs()
             .onSuccess { _epochs.value = it.sortedByDescending { e -> e.epoch } }
-            .onFailure { Log.i(TAG, "account epochs: ${it.message}") }
+            .onFailure { Log.i(TAG, "account epochs: ${walletLogText(it.message)}") }
         _epochsLoaded.value = true
     }
 
@@ -453,7 +465,7 @@ class EarningsViewModel @Inject constructor(
     private suspend fun refreshTop() {
         source.topMe()
             .onSuccess { _top.value = it }
-            .onFailure { Log.i(TAG, "sn top me: ${it.message}") }
+            .onFailure { Log.i(TAG, "sn top me: ${walletLogText(it.message)}") }
     }
 
     /**
@@ -479,7 +491,7 @@ class EarningsViewModel @Inject constructor(
         val gasRead = gasReads.start()
         s.gasBalance()
             .onSuccess { if (gasReads.apply(gasRead)) _gasBalance.value = it }
-            .onFailure { Log.i(TAG, "gas balance: ${it.message}") }
+            .onFailure { Log.i(TAG, "gas balance: ${walletLogText(it.message)}") }
         val read = claimsReads.start()
         // the read out keeps the last known total, the sdk's rule
         _claimsTotal.value = claimsTotalReadStarted(_claimsTotal.value)
@@ -493,7 +505,7 @@ class EarningsViewModel @Inject constructor(
                 }
             }
             .onFailure {
-                Log.i(TAG, "claims: ${it.message}")
+                Log.i(TAG, "claims: ${walletLogText(it.message)}")
                 if (claimsReads.applies(read)) {
                     _claimsError.value = claimsReadFailure(it)
                     _claimsTotal.value = claimsTotalAfterRead(_claimsTotal.value, answered = false, 0)
@@ -612,7 +624,7 @@ class EarningsViewModel @Inject constructor(
                     }
                 }
                 .onFailure {
-                    Log.i(TAG, "wallet challenge: ${it.message}")
+                    Log.i(TAG, "wallet challenge: ${walletLogText(it.message)}")
                     proofFlow.sessionFailed(request)
                 }
         }
@@ -701,7 +713,7 @@ class EarningsViewModel @Inject constructor(
         }
         _connectState.value = WalletConnectState.Validating(a)
         val validation = s.validateWallet(a).getOrElse { e ->
-            Log.i(TAG, "validate wallet: ${e.message}")
+            Log.i(TAG, "validate wallet: ${walletLogText(e.message)}")
             _connectState.value = WalletConnectState.Failed(e.message)
             return
         }
@@ -724,7 +736,7 @@ class EarningsViewModel @Inject constructor(
                 refreshSettlements()
             }
             .onFailure {
-                Log.i(TAG, "connect wallet: ${it.message}")
+                Log.i(TAG, "connect wallet: ${walletLogText(it.message)}")
                 _connectState.value = walletConnectFailure(it, manualWalletId)
             }
     }
@@ -958,7 +970,7 @@ class EarningsViewModel @Inject constructor(
             // read on the answer's thread: each field is a call over JNI
             val refusal = result?.error
             val success = result?.success == true
-            Log.i(TAG, "[verifySeekerHolder] success = $success, refused = ${refusal != null}, error = $error")
+            Log.i(TAG, "[verifySeekerHolder] success = $success, refused = ${refusal != null}, error = ${walletLogText(error?.message)}")
             val notice = SeekerVerifyNotice.fromVerifyResult(
                 requestFailed = error != null || result == null,
                 success = success,

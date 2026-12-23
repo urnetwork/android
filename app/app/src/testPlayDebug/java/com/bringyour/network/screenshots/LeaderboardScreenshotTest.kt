@@ -38,6 +38,11 @@ class LeaderboardScreenshotTest : ScreenshotTest() {
         // screen is drawn as it stands once the notice is gone.
         shadowOf(Looper.getMainLooper()).idle()
         viewModels.leaderboard.setDisplayErrorMsg(false)
+        // The "Show my network name" switch is the points controller's
+        // (pointsViewModel.me?.isPublic), and with no device the controller
+        // never answers: the card is drawn as it stands before that answer,
+        // the switch disabled and the title the network's own row name (the
+        // caller's own, from their sign-in), not hidden as an "off" would.
         viewModels.protocolLeaderboard.useClient(SampleProtocolTopClient())
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.LEADERBOARD) {

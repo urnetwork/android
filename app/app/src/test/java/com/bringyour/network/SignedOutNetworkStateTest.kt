@@ -29,6 +29,7 @@ import com.bringyour.network.ui.wallet.BittensorProofSession
 import com.bringyour.network.ui.wallet.BittensorWallets
 import com.bringyour.network.ui.wallet.SnConsentReturn
 import com.bringyour.network.ui.wallet.SnConsentReturns
+import com.bringyour.network.ui.wallet.Top200WalletReturns
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -168,6 +169,16 @@ class SignedOutNetworkStateTest {
         clear(listOf(), PendingSolanaPaymentStore(MemoryPrefs()), BittensorBridgeReturns())
 
         assertNull(SnConsentReturns.take())
+    }
+
+    // nor the approval of network A's Top 200 spot
+    @Test
+    fun aSignOutDropsTheWalletReturnWaitingForTheTop200Screen() {
+        Top200WalletReturns.deliver(SnConsentReturn.Expired)
+
+        clear(listOf(), PendingSolanaPaymentStore(MemoryPrefs()), BittensorBridgeReturns())
+
+        assertNull(Top200WalletReturns.take())
     }
 
     // a Solana payment network A left waiting for its check is not checked, or

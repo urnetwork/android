@@ -14,10 +14,15 @@ import com.bringyour.network.ui.settings.AddAuthRefusal
  * - the server's subscription-balance `guest`, read from the live auth methods,
  *   so it stays true after a refresh and turns false once a login method exists
  *
- * A guest is never sold a plan. It converts in place instead: a sign-in method
- * is added to its own network with AddAuth, then the jwt is re-signed. Nothing
- * logs out, because logging out to create a new account is what stranded the
- * guest's paid balance on a network with no way back.
+ * A guest pays first and adds a sign-in after (owner, 2026-12-22), as soon as
+ * its server takes a guest's payment (`guest_can_pay`): right after the payment,
+ * and at every start until one is added (GuestPaidSignInAlert, the sdk's
+ * GuestSignIn). An older server refuses the payment, so there a guest the app
+ * knows of adds the sign-in first, and one not known yet to be a guest right
+ * after it ([asksForSignIn]). It converts in place: a sign-in method is added to
+ * its own network with AddAuth, then the jwt is re-signed. Nothing logs out,
+ * because logging out to create a new account is what stranded the guest's paid
+ * balance on a network with no way back.
  */
 object GuestAccount {
 
@@ -39,17 +44,29 @@ object GuestAccount {
 
     /**
      * Where an upgrade or "create an account" entry leads, and whether a store
-     * checkout may open. A guest adds a sign-in method first. A refreshed guest
-     * reads as an account until the server's `guest` has loaded
-     * ([guestStatusKnown]), so until then nothing is sold: a Play purchase is
-     * paid before the server sees it and cannot be refused (support inbox 7334).
+     * checkout may open. [guestCanPay]: the server takes a guest's payment, so
+     * the checkout opens for a guest too. Without it, as from an older server, a
+     * guest adds a sign-in method first. Buying never waits
+     * for the server to say whether the network is one: a refreshed guest reads
+     * as an account until then, and buys. The server refuses its card or crypto
+     * payment ([purchaseRefusal]); a Play purchase it cannot refuse (support
+     * inbox 7334), so that guest adds the sign-in method right after paying
+     * ([asksForSignIn]). [purchaseInProgress]: an answer that arrives during a
+     * purchase does not take the checkout away.
      */
-    fun upgradeEntry(isGuest: Boolean, guestStatusKnown: Boolean): UpgradeEntry {
-        return when {
-            isGuest -> UpgradeEntry.AddSignInMethod
-            !guestStatusKnown -> UpgradeEntry.WaitForGuestStatus
-            else -> UpgradeEntry.Checkout
-        }
+    fun upgradeEntry(isGuest: Boolean, guestCanPay: Boolean, purchaseInProgress: Boolean = false): UpgradeEntry {
+        return if (isGuest && !guestCanPay && !purchaseInProgress) UpgradeEntry.AddSignInMethod else UpgradeEntry.Checkout
+    }
+
+    /**
+     * Whether the add-sign-in sheet opens by itself: this session bought a plan
+     * and the network turned out to be a guest, which nothing could sign back in
+     * to (support inbox 7334). For a server that does not say `guest_can_pay`;
+     * with one that does, the sdk decides (GuestPaidSignInAlert), so that a guest
+     * is asked once.
+     */
+    fun asksForSignIn(purchased: Boolean, isGuest: Boolean, guestCanPay: Boolean): Boolean {
+        return purchased && isGuest && !guestCanPay
     }
 
     /**
@@ -99,7 +116,7 @@ object GuestAccount {
     ): IntroFunnel {
         return when {
             isPro -> IntroFunnel.Hide
-            upgradeEntry(isGuest = isGuest, guestStatusKnown = guestStatusKnown) != UpgradeEntry.Checkout -> IntroFunnel.Hide
+            isGuest || !guestStatusKnown -> IntroFunnel.Hide
             allowPrompt -> IntroFunnel.Show
             else -> IntroFunnel.Unchanged
         }
@@ -119,8 +136,6 @@ enum class UpgradeEntry {
     Checkout,
     // add a sign-in method to the current network first; no checkout
     AddSignInMethod,
-    // the guest status is not known yet: the balance is read, and no checkout opens
-    WaitForGuestStatus,
 }
 
 /** What a refused purchase leads to (GuestAccount.purchaseRefusal). */

@@ -47,6 +47,8 @@ fun PlanPicker(
     freeTrialDays: Int,
     countryName: String? = null,
     methodSlot: PlanMethodSlot? = null,
+    // when the plan starts, for someone with time left that they paid for
+    planNotes: PlanNotes = PlanNotes(),
 ) {
     val offer = presentation.offer
     val alternative = methodSlot?.alternative
@@ -128,6 +130,11 @@ fun PlanPicker(
         }
 
         Spacer(modifier = Modifier.height(8.dp))
+
+        (if (yearlySelected) planNotes.yearly else planNotes.monthly)?.let { note ->
+            PlanFinePrintLine(stringResource(id = note))
+            Spacer(modifier = Modifier.height(4.dp))
+        }
 
         if (alternative != null) {
             PlanFinePrintLine(alternative.finePrint)

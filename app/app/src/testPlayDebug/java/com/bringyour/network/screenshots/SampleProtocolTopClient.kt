@@ -59,30 +59,44 @@ internal class SampleProtocolTopClient(
     // the projected score falls from 312.4 at the top to the line's 41.2 at 200
     private fun score(position: Long): Double = 41.2 * Math.pow(312.4 / 41.2, (200.0 - position) / 199.0)
 
+    /**
+     * Whether a row is close to the Top 200 line, as the sdk sets it on every
+     * row it reads (SnTopRow.CloseToLine, SnTopCloseToLine in sn_top.go):
+     * borderline, or an estimate within 20% of the line either way.
+     */
+    private fun closeToLine(label: ProtocolLabel, margin: Double): Boolean = when (label) {
+        ProtocolLabel.BORDERLINE -> true
+        ProtocolLabel.LIKELY, ProtocolLabel.UNLIKELY, ProtocolLabel.NOT_MEASURABLE -> false
+        ProtocolLabel.ESTIMATE -> Math.abs(margin) < 0.20
+    }
+
     private fun row(position: Long): ProtocolRow {
         val isMe = position == mePosition
         val claimed = position == 1L || position == 202L
         val measurable = position % 7L != 4L || isMe
         val named = position % 3L == 2L && !claimed
+        val margin = (score(position) - 41.2) / 41.2
+        val label = when {
+            !measurable -> ProtocolLabel.NOT_MEASURABLE
+            isMe -> meLabel
+            else -> ProtocolLabel.ESTIMATE
+        }
         return ProtocolRow(
             position = position,
             name = if (named) names[(position % names.size).toInt()] else "",
             // no emoji tags: the JVM's fonts draw them differently from a device's
             tag = "",
             projectedScore = score(position),
-            margin = (score(position) - 41.2) / 41.2,
+            margin = margin,
             trend = when (position % 4L) {
                 0L -> 1L
                 1L -> -2L
                 else -> 0L
             },
-            label = when {
-                !measurable -> ProtocolLabel.NOT_MEASURABLE
-                isMe -> meLabel
-                else -> ProtocolLabel.ESTIMATE
-            },
+            label = label,
             measurable = measurable,
             claimPrompt = measurable && position <= 200,
+            closeToLine = closeToLine(label, margin),
             isMe = isMe,
             fleets = if (claimed) listOf(fleet(if (position == 1L) 81 else 77)) else listOf(),
         )
