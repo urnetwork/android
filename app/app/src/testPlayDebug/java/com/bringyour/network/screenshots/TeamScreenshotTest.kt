@@ -365,7 +365,6 @@ class TeamScreenshotTest : ScreenshotTest() {
                 listOf(
                     entry(Sdk.SidecarTeamRowAuthKeys),
                     entry(Sdk.SidecarTeamRowOauthClients),
-                    entry(Sdk.SidecarTeamRowRoles, reasonId = Sdk.SidecarViewNotBuilt),
                 ),
             ),
             TeamSection(
@@ -374,7 +373,6 @@ class TeamScreenshotTest : ScreenshotTest() {
                     entry(Sdk.SidecarTeamRowIdentityProvider),
                     entry(Sdk.SidecarTeamRowCustomDomain),
                     entry(Sdk.SidecarTeamRowAuditLog),
-                    entry(Sdk.SidecarTeamRowBilling, reasonId = Sdk.SidecarViewNotBuilt),
                 ),
             ),
         ),
