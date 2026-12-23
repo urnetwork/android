@@ -1,267 +1,378 @@
 package com.bringyour.network.ui.bot.intent
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import android.text.format.DateFormat
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.isSensitiveData
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import java.time.Instant
-import java.time.ZoneId
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
+import java.time.DayOfWeek
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import java.time.format.TextStyle
 import kotlinx.serialization.Serializable
 
-/** The route contains no vault, drafts, private preferences, authority or open-work details. */
+/** The route names nothing of the person's. */
 @Serializable
 internal data object AgentSettingsRoute
 
+// the deadlines to choose from, in minutes; the one in force is always among them
+private val DEFAULT_MINUTES = listOf(15L, 30L, 60L, 120L, 240L, 480L)
+private val LONGEST_MINUTES = listOf(60L, 120L, 240L, 480L, 1440L)
+
+private enum class AgentSheet { None, DefaultDeadline, LongestDeadline, Day, Time }
+
+/** T72. */
 @Composable
-internal fun AgentSettingsScreen(onBack: () -> Unit, model: AgentSettingsModel = hiltViewModel()) {
-    LifecycleResumeEffect(model) {
-        model.visible(true)
-        onPauseOrDispose { model.visible(false) }
-    }
-    AgentSettingsPage(model.page, onBack, model::refresh, model::confirm)
+internal fun AgentSettingsScreen(
+    onBack: () -> Unit,
+    // T34, null while the app has no page of it
+    openInstructions: (() -> Unit)? = null,
+    viewModel: AgentSettingsViewModel = hiltViewModel(),
+) {
+    val host by viewModel.host.collectAsState()
+    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host)
 }
 
+/** T72 over its values: what a run takes where nothing else says, then what is read for work left open. */
 @Composable
-internal fun AgentSettingsPage(
-    page: SettingsPage,
+internal fun AgentSettingsFrame(
+    ui: AgentSettingsUi,
+    actions: AgentSettingsActions,
     onBack: () -> Unit,
-    retry: () -> Unit,
-    confirm: (SettingsPage.Ready, SettingsChange) -> Unit,
+    openInstructions: (() -> Unit)? = null,
+    host: SidecarHostState = SidecarHostState.Online,
 ) {
-    CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
-        AgentSettingsContent(page, onBack, retry, confirm)
-    }
-}
-
-@Composable
-private fun AgentSettingsContent(
-    page: SettingsPage,
-    onBack: () -> Unit,
-    retry: () -> Unit,
-    confirm: (SettingsPage.Ready, SettingsChange) -> Unit,
-) {
-    Surface(modifier = Modifier.fillMaxSize().semantics { isSensitiveData = true }) {
-        Column(Modifier.safeDrawingPadding().imePadding().padding(horizontal = 16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
-                Text(stringResource(R.string.bot_agents_title), style = MaterialTheme.typography.titleLarge)
+    val unread = stringResource(R.string.agent_prefs_unavailable)
+    val titles = AgentTitles(
+        hedge = stringResource(R.string.agent_prefs_hedge),
+        busy = stringResource(R.string.agent_prefs_busy),
+        folders = stringResource(R.string.agent_prefs_folders),
+        standing = stringResource(R.string.agent_prefs_standing),
+        hedgeHelp = stringResource(R.string.agent_prefs_hedge_help),
+        busyHelp = stringResource(R.string.agent_prefs_busy_help),
+        deadlineHelp = stringResource(R.string.agent_prefs_deadline_help),
+        foldersHelp = stringResource(R.string.agent_prefs_folders_help),
+        update = stringResource(R.string.agent_prefs_update),
+        failed = unread,
+    )
+    val words = listOf(ui.read, ui.digestRead, ui.foldersRead).map { pageWords(it, host, empty = unread, failed = unread) }
+    var sheet by rememberSaveable { mutableStateOf(AgentSheet.None) }
+    KitScreen(title = stringResource(R.string.bot_agents_title), onBack = onBack) {
+        KitColumn {
+            notice(ui, actions)
+            read(ui.read.shown, words[0], actions::refresh, skeletonRows = 5) {
+                if (openInstructions != null) group("instructions") { InstructionsRow(ui, openInstructions) }
+                defaults(ui, actions, titles) { sheet = it }
             }
-            key(page) {
-                when {
-                    page == SettingsPage.Loading -> Text(stringResource(R.string.loading))
-                    page is SettingsPage.Ready && page.current() -> {
-                        Column(
-                            Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-                            verticalArrangement = Arrangement.spacedBy(14.dp),
-                        ) {
-                            var pending by remember { mutableStateOf<SettingsChange?>(null) }
-                            page.personal?.let { prefs ->
-                                PersonalDefaults(prefs) { pending = SettingsChange.Personal(it) }
-                            } ?: SettingsUnavailable(retry)
-                            page.open?.let { open ->
-                                OpenWorkDefaults(open, page.candidates, retry) { pending = SettingsChange.Open(it) }
-                            } ?: SettingsUnavailable(retry)
-                            pending?.let { change ->
-                                ConfirmSettingsChange(
-                                    change,
-                                    dismiss = { pending = null },
-                                    confirm = {
-                                        pending = null
-                                        confirm(page, change)
-                                    },
-                                )
-                            }
-                        }
-                    }
-                    else -> SettingsUnavailable(retry)
+            if (ui.read.isLoading) return@KitColumn
+            read(ui.digestRead.shown, words[1], actions::refresh, key = "digest", skeletonRows = 1, inCard = true) {
+                group("digest:rows") { DigestRows(ui.digest, actions) { sheet = it } }
+            }
+            title(titles.folders)
+            read(ui.foldersRead.shown, words[2], actions::refresh, key = "folders", inCard = true) {
+                rows(ui.folders, { "folder:" + it.path }) { FolderRow(it, actions) }
+                more(if (ui.moreFolders) KitMore.Ready else KitMore.End, titles.failed, "folders:more", actions::loadMoreFolders)
+            }
+            // no picker here can prove that a folder is this member's, so the page says why none is added
+            group("add") {
+                KitRow(stringResource(R.string.agent_prefs_add), supporting = stringResource(R.string.agent_prefs_no_folders), enabled = false)
+            }
+            note(titles.foldersHelp)
+            if (ui.approvals.isEmpty()) return@KitColumn
+            title(titles.standing)
+            rows(ui.approvals, { "approval:" + it.key }) { ApprovalRow(it, actions) }
+            more(if (ui.moreApprovals) KitMore.Ready else KitMore.End, titles.failed, "approvals:more", actions::loadMoreApprovals)
+        }
+    }
+    AgentSheets(ui, sheet, actions) { sheet = AgentSheet.None }
+    ui.review?.let { AgentReview(it, actions) }
+}
+
+private class AgentTitles(
+    val hedge: String,
+    val busy: String,
+    val folders: String,
+    val standing: String,
+    val hedgeHelp: String,
+    val busyHelp: String,
+    val deadlineHelp: String,
+    val foldersHelp: String,
+    val update: String,
+    val failed: String,
+)
+
+/** What the last change came to: Undo for a while, or why it wasn't kept. */
+private fun KitColumnScope.notice(ui: AgentSettingsUi, actions: AgentSettingsActions) {
+    if (ui.errorId.isNotEmpty()) {
+        block("error") {
+            KitMessage(
+                stringResource(if (ui.errorId == Sdk.SidecarAgentErrorChanged) R.string.agent_prefs_moved else R.string.models_change_failed),
+                action = KitAction(stringResource(R.string.got_it), onClick = actions::clearError),
+                inCard = true,
+            )
+        }
+    } else if (ui.undoSetting.isNotEmpty()) {
+        block("undo") {
+            KitMessage(
+                stringResource(R.string.agent_prefs_saved),
+                action = KitAction(stringResource(R.string.burner_undo), onClick = actions::undo),
+                inCard = true,
+            )
+        }
+    }
+}
+
+@Composable
+private fun InstructionsRow(ui: AgentSettingsUi, open: () -> Unit) {
+    val changed = if (ui.instructionsChangedMillis <= 0) null else {
+        stringResource(R.string.agent_prefs_changed) + " " + pageTime(ui.instructionsChangedMillis)
+    }
+    KitRow(
+        stringResource(R.string.agent_prefs_instructions),
+        supporting = if (ui.instructionsByteCount == 0L) stringResource(R.string.none) else changed,
+        end = KitEnd.Go(),
+        onClick = open,
+    )
+}
+
+private fun KitColumnScope.defaults(ui: AgentSettingsUi, actions: AgentSettingsActions, titles: AgentTitles, choose: (AgentSheet) -> Unit) {
+    title(titles.hedge)
+    if (ui.hedge.isEmpty()) note(titles.update, "hedge:update") else block("hedge") {
+        KitChoice(
+            listOf(
+                KitOption(Sdk.SidecarAgentHedgeAuto, stringResource(R.string.auto), enabled = ui.canChange),
+                KitOption(Sdk.SidecarAgentHedgeOn, stringResource(R.string.on), enabled = ui.canChange),
+                KitOption(Sdk.SidecarAgentHedgeOff, stringResource(R.string.off), enabled = ui.canChange),
+            ),
+            ui.hedge,
+            actions::setHedge,
+        )
+    }
+    note(titles.hedgeHelp)
+    title(titles.busy)
+    if (ui.whenBusy.isEmpty()) note(titles.update, "busy:update") else block("busy") {
+        KitChoice(
+            listOf(
+                KitOption(Sdk.SidecarAgentWhenBusyAuto, stringResource(R.string.auto), enabled = ui.canChange),
+                KitOption(Sdk.SidecarAgentWhenBusyNewSession, stringResource(R.string.bot_run_new_session), enabled = ui.canChange),
+                KitOption(Sdk.SidecarAgentWhenBusyQueue, stringResource(R.string.bot_run_queue), enabled = ui.canChange),
+            ),
+            ui.whenBusy,
+            actions::setWhenBusy,
+        )
+    }
+    note(titles.busyHelp)
+    if (ui.defaultMinutes == 0L) return
+    group("deadlines") {
+        KitRow(
+            stringResource(R.string.bot_deadline_default),
+            end = KitEnd.Go(minutesWords(ui.defaultMinutes)),
+            enabled = ui.canChange,
+            onClick = { choose(AgentSheet.DefaultDeadline) },
+        )
+        KitRow(
+            stringResource(R.string.bot_deadline_maximum),
+            end = KitEnd.Go(minutesWords(ui.proposalCapMinutes)),
+            enabled = ui.canChange,
+            onClick = { choose(AgentSheet.LongestDeadline) },
+        )
+        KitRow(
+            stringResource(R.string.bot_deadline_notify),
+            enabled = ui.canChange,
+            end = KitEnd.Switch(ui.notifyFirstPass, actions::setNotifyFirstPass),
+        )
+    }
+    note(titles.deadlineHelp)
+}
+
+/** "1 hr, 30 min", in the person's language. */
+@Composable
+private fun minutesWords(minutes: Long): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(minutes, locale) {
+        val parts = listOfNotNull(
+            Measure(minutes / 60, MeasureUnit.HOUR).takeIf { 60 <= minutes },
+            Measure(minutes % 60, MeasureUnit.MINUTE).takeIf { minutes < 60 || minutes % 60 != 0L },
+        )
+        MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).formatMeasures(*parts.toTypedArray())
+    }
+}
+
+@Composable
+private fun DigestRows(digest: AgentDigestUi, actions: AgentSettingsActions, choose: (AgentSheet) -> Unit) {
+    KitRow(
+        stringResource(R.string.agent_prefs_digest),
+        supporting = stringResource(R.string.agent_prefs_digest_help),
+        end = KitEnd.Switch(digest.on) { actions.setDigest(digest.copy(on = it)) },
+    )
+    if (!digest.on) return
+    val context = LocalContext.current
+    val time = remember(digest.hour, digest.minute, context) {
+        LocalTime.of(digest.hour, digest.minute).format(DateTimeFormatter.ofPattern(if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"))
+    }
+    KitRow(dayName(digest.day), end = KitEnd.Go(), onClick = { choose(AgentSheet.Day) })
+    KitRow(time, end = KitEnd.Go(), onClick = { choose(AgentSheet.Time) })
+}
+
+/** 0 is Sunday. */
+@Composable
+private fun dayName(day: Int): String =
+    DayOfWeek.of(if (day == 0) 7 else day).getDisplayName(TextStyle.FULL_STANDALONE, LocalConfiguration.current.locales[0])
+
+@Composable
+private fun FolderRow(folder: AgentFolderUi, actions: AgentSettingsActions) {
+    val numbers = NumberFormat.getInstance(LocalConfiguration.current.locales[0])
+    KitRow(
+        folder.path,
+        supporting = kitFacts(
+            when (folder.state) {
+                Sdk.SidecarAgentFolderReady ->
+                    stringResource(R.string.agent_prefs_index_totals, numbers.format(folder.fileCount), numbers.format(folder.repositoryCount))
+                Sdk.SidecarAgentFolderIndexing -> stringResource(R.string.agent_prefs_indexing)
+                else -> stringResource(R.string.agent_prefs_index_unavailable)
+            },
+            when (folder.warning) {
+                Sdk.SidecarAgentFolderPeriodic -> stringResource(R.string.agent_prefs_index_periodic)
+                Sdk.SidecarAgentFolderCache -> stringResource(R.string.agent_prefs_index_cache)
+                else -> null
+            },
+        ),
+        end = KitEnd.Act(KitAction(stringResource(R.string.remove)) { actions.askRemoveFolder(folder.path) }),
+    )
+}
+
+/** How a repository's work finishes. The standing approval is taken back here, and given in a Finish (T36). */
+@Composable
+private fun ApprovalRow(approval: AgentApprovalUi, actions: AgentSettingsActions) {
+    KitRow(
+        approval.repository,
+        supporting = approvalWords(approval),
+        end = if (approval.standing) {
+            KitEnd.Act(KitAction(stringResource(R.string.agent_prefs_revoke)) { actions.askRevoke(approval.key) })
+        } else {
+            KitEnd.Value(stringResource(R.string.off))
+        },
+    )
+}
+
+@Composable
+private fun approvalWords(approval: AgentApprovalUi): String = kitFacts(
+    "→ " + approval.target,
+    stringResource(if (approval.practice == "merge") R.string.agent_prefs_merge else R.string.agent_prefs_pull),
+    approval.destination,
+).orEmpty()
+
+@Composable
+private fun AgentReview(review: AgentReviewUi, actions: AgentSettingsActions) {
+    val approval = review.approval
+    when (review.kind) {
+        Sdk.SidecarAgentReviewHedge -> KitConfirm(
+            title = stringResource(R.string.agent_prefs_hedge),
+            body = stringResource(R.string.agent_prefs_hedge_help),
+            confirm = KitAction(stringResource(R.string.on)) { actions.confirm(review.revision) },
+            onDismiss = actions::cancelReview,
+        )
+        Sdk.SidecarAgentReviewRevoke -> KitConfirm(
+            title = stringResource(R.string.agent_prefs_standing),
+            body = if (approval == null) "" else kitFacts(approval.repository, approvalWords(approval)).orEmpty(),
+            confirm = KitAction(stringResource(R.string.agent_prefs_revoke), danger = true) { actions.confirm(review.revision) },
+            onDismiss = actions::cancelReview,
+        )
+        Sdk.SidecarAgentReviewRemove -> KitConfirm(
+            title = stringResource(R.string.remove),
+            body = review.path,
+            confirm = KitAction(stringResource(R.string.remove), danger = true) { actions.confirm(review.revision) },
+            onDismiss = actions::cancelReview,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AgentSheets(ui: AgentSettingsUi, sheet: AgentSheet, actions: AgentSettingsActions, onDismiss: () -> Unit) {
+    when (sheet) {
+        AgentSheet.None -> {}
+        AgentSheet.DefaultDeadline ->
+            MinutesSheet(R.string.bot_deadline_default, DEFAULT_MINUTES, ui.defaultMinutes, onDismiss, actions::setDefaultMinutes)
+        AgentSheet.LongestDeadline ->
+            MinutesSheet(R.string.bot_deadline_maximum, LONGEST_MINUTES, ui.proposalCapMinutes, onDismiss, actions::setProposalCapMinutes)
+        AgentSheet.Day -> KitSheet(title = stringResource(R.string.agent_prefs_day), onDismiss = onDismiss) {
+            KitGroup {
+                for (day in 0..6) {
+                    KitRow(dayName(day), end = KitEnd.Choice(day == ui.digest.day), onClick = {
+                        if (day != ui.digest.day) actions.setDigest(ui.digest.copy(day = day))
+                        onDismiss()
+                    })
                 }
             }
         }
-    }
-}
-
-@Composable
-internal fun SettingsUnavailable(retry: () -> Unit) {
-    Text(stringResource(R.string.agent_prefs_unavailable))
-    TextButton(onClick = retry) { Text(stringResource(R.string.retry)) }
-}
-
-@Composable
-internal fun SettingsHeading(@StringRes title: Int) {
-    Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-}
-
-@Composable
-private fun PersonalDefaults(prefs: AgentPreferences, review: (PreferenceChange) -> Unit) {
-    val original = prefs.instructions
-    var text by remember { mutableStateOf(original.text) }
-    SettingsHeading(R.string.agent_prefs_instructions)
-    Text(stringResource(R.string.agent_prefs_explanation))
-    original.changed?.let {
-        val time = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-            .withZone(ZoneId.systemDefault()).format(Instant.parse(it))
-        Text(stringResource(R.string.agent_prefs_changed) + " " + time)
-    }
-    OutlinedTextField(
-        value = text,
-        onValueChange = { text = it },
-        label = { Text(stringResource(R.string.agent_prefs_instructions)) },
-        supportingText = {
-            Text(stringResource(R.string.agent_prefs_byte_count, text.toByteArray().size, original.bytes))
-        },
-        readOnly = !original.writable,
-        isError = text != original.text && !original.accepts(text),
-        minLines = 3,
-        maxLines = 12,
-        modifier = Modifier.fillMaxWidth(),
-    )
-    if (original.writable) {
-        TextButton(
-            enabled = original.accepts(text),
-            onClick = { review(PreferenceChange.Edit(text)) },
-        ) { Text(stringResource(R.string.save)) }
-    }
-    prefs.parallel?.let { originalTiming ->
-        var timing by remember { mutableStateOf(originalTiming) }
-        SettingsHeading(R.string.agent_prefs_hedge)
-        Text(stringResource(R.string.agent_prefs_hedge_help))
-        for ((value, label) in hedgeLabels) {
-            Choice(timing.hedge == value, label, original.writable) { timing = timing.copy(hedge = value) }
-        }
-        SettingsHeading(R.string.agent_prefs_busy)
-        Text(stringResource(R.string.agent_prefs_busy_help))
-        for ((value, label) in busyLabels) {
-            Choice(timing.busy == value, label, original.writable) { timing = timing.copy(busy = value) }
-        }
-        if (original.writable) {
-            TextButton(
-                enabled = timing.valid && timing != originalTiming,
-                onClick = { review(PreferenceChange.Timing(timing)) },
-            ) { Text(stringResource(R.string.save)) }
-        }
-    }
-    prefs.deadlines?.let { originalLimit ->
-        var minutes by remember { mutableStateOf(originalLimit.minutes.toString()) }
-        var maximum by remember { mutableStateOf(originalLimit.maximum.toString()) }
-        var notify by remember { mutableStateOf(originalLimit.notify) }
-        val limits = Deadlines(minutes.toLongOrNull() ?: 0L, maximum.toLongOrNull() ?: 0L, notify)
-        SettingsHeading(R.string.bot_deadline_default)
-        Text(stringResource(R.string.agent_prefs_deadline_help))
-        Minutes(R.string.bot_deadline_default, minutes, original.writable) { minutes = it }
-        Minutes(R.string.bot_deadline_maximum, maximum, original.writable) { maximum = it }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.bot_deadline_notify), Modifier.weight(1f))
-            Switch(checked = notify, enabled = original.writable, onCheckedChange = { notify = it })
-        }
-        if (original.writable) {
-            TextButton(
-                enabled = limits.valid && limits != originalLimit,
-                onClick = { review(PreferenceChange.Limit(limits)) },
-            ) { Text(stringResource(R.string.save)) }
+        AgentSheet.Time -> {
+            val time = rememberTimePickerState(ui.digest.hour, ui.digest.minute, DateFormat.is24HourFormat(LocalContext.current))
+            KitSheet(
+                title = stringResource(R.string.agent_prefs_digest),
+                onDismiss = onDismiss,
+                foot = {
+                    KitButton(
+                        KitAction(stringResource(R.string.save)) {
+                            actions.setDigest(ui.digest.copy(hour = time.hour, minute = time.minute))
+                            onDismiss()
+                        },
+                        KitWeight.Primary,
+                        fill = true,
+                    )
+                },
+            ) { TimeInput(time) }
         }
     }
 }
 
-private val hedgeLabels = mapOf("auto" to R.string.auto, "on" to R.string.on, "off" to R.string.off)
-private val busyLabels = mapOf("auto" to R.string.auto, "new_session" to R.string.bot_run_new_session, "queue" to R.string.bot_run_queue)
-
 @Composable
-private fun Choice(selected: Boolean, @StringRes label: Int, enabled: Boolean, choose: () -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(selected, onClick = choose, enabled = enabled)
-        TextButton(onClick = choose, enabled = enabled) { Text(stringResource(label)) }
-    }
-}
-
-@Composable
-private fun Minutes(@StringRes label: Int, value: String, writable: Boolean, edit: (String) -> Unit) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = { next -> if (next.all { it in '0'..'9' }) edit(next) },
-        label = { Text(stringResource(label)) },
-        suffix = { Text(stringResource(R.string.agent_prefs_minutes)) },
-        readOnly = !writable,
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
-}
-
-@Composable
-private fun ConfirmSettingsChange(change: SettingsChange, dismiss: () -> Unit, confirm: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = dismiss,
-        title = { Text(stringResource(R.string.bot_agents_title)) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                when (change) {
-                    is SettingsChange.Personal -> when (val option = change.value) {
-                        is PreferenceChange.Edit -> {
-                            SettingsHeading(R.string.agent_prefs_instructions)
-                            Text(stringResource(R.string.agent_prefs_explanation))
-                            Text(option.text.ifEmpty { stringResource(R.string.remove) })
-                        }
-                        is PreferenceChange.Timing -> {
-                            SettingsHeading(R.string.agent_prefs_hedge)
-                            Text(stringResource(hedgeLabels.getValue(option.next.hedge)))
-                            Text(stringResource(R.string.agent_prefs_hedge_help))
-                            SettingsHeading(R.string.agent_prefs_busy)
-                            Text(stringResource(busyLabels.getValue(option.next.busy)))
-                        }
-                        is PreferenceChange.Limit -> {
-                            SettingsHeading(R.string.bot_deadline_default)
-                            Text("${option.next.minutes} " + stringResource(R.string.agent_prefs_minutes))
-                            SettingsHeading(R.string.bot_deadline_maximum)
-                            Text("${option.next.maximum} " + stringResource(R.string.agent_prefs_minutes))
-                            SettingsHeading(R.string.bot_deadline_notify)
-                            Text(stringResource(if (option.next.notify) R.string.on else R.string.off))
-                        }
-                    }
-                    is SettingsChange.Open -> OpenWorkReview(change.value)
-                }
+private fun MinutesSheet(title: Int, choices: List<Long>, chosen: Long, onDismiss: () -> Unit, onChoose: (Long) -> Unit) {
+    KitSheet(title = stringResource(title), onDismiss = onDismiss) {
+        KitGroup {
+            (choices + chosen).distinct().sorted().forEach { minutes ->
+                KitRow(minutesWords(minutes), end = KitEnd.Choice(minutes == chosen), onClick = {
+                    if (minutes != chosen) onChoose(minutes)
+                    onDismiss()
+                })
             }
-        },
-        confirmButton = {
-            TextButton(onClick = confirm) { Text(stringResource(R.string.save)) }
-        },
-        dismissButton = {
-            TextButton(onClick = dismiss) { Text(stringResource(R.string.cancel)) }
-        },
-    )
+        }
+    }
 }
