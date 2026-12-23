@@ -151,8 +151,10 @@ class SupportScreenshotTest : ScreenshotTest() {
 
     private val notice = DisclosureUi(
         version = 1, id = "support", textVersion = 3, textRevision = 1, locale = "en", labelText = "",
-        summary = "URnetwork’s support team reads what you send here.",
-        exposed = listOf("Your message and what you attach", "The app’s version"),
+        // the core's own first line and the start of its next (support:urnetwork, version 1)
+        summary = "Not end-to-end encrypted: URnetwork, and Anthropic for it, read everything you and your agents send to support, " +
+            "and nothing else of yours.",
+        exposed = listOf("Each message, each file and log sent with it, and each reply is kept readable on URnetwork's support service"),
         privateLines = listOf("Your mail, passwords and storage"),
         asksText = "", acknowledged = true,
     )
