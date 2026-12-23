@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">メンター × %1$d</string>
     <string name="amp_mentor_line">より強力なモデルと組み合わせます。少ない費用で、エージェントが行き詰まったときに支援し、提出前に作業をチェックします。</string>
     <string name="amp_no_mentor">メンターなし</string>
+    <string name="amp_none_found">「%1$s」に一致する記憶はありません。</string>
     <string name="amp_nothing_remembered">まだ何も記憶していません</string>
     <string name="amp_parallel">並列試行</string>
     <string name="amp_parallel_line">コーディングでは複数の方法を同時に試し、合格した方法を残します。</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">リクエスト全体</string>
     <string name="delivery_review_blocker">提出を妨げる問題</string>
     <string name="delivery_review_check">レビュアー · 確認 1 回</string>
+    <string name="delivery_review_criterion">確認した点</string>
     <string name="delivery_review_dont_send">送信しない</string>
+    <string name="delivery_review_evidence">その根拠</string>
     <string name="delivery_review_failed">レビュー不合格</string>
     <string name="delivery_review_major">重大な問題</string>
     <string name="delivery_review_minor">軽微な指摘</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">既定の設定に従う</string>
     <string name="programs_goal">目標</string>
+    <string name="programs_graph">関係図を表示</string>
     <string name="programs_group_needs_you">対応が必要</string>
     <string name="programs_group_not_running">実行中ではないもの</string>
     <string name="programs_hourly">毎時</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">QR コードをスキャン</string>
     <string name="search_apps_placeholder">アプリを検索</string>
     <string name="search_exit_locations_placeholder">国、地域、都市を検索</string>
+    <string name="search_none_found">「%1$s」に一致するものはありません。</string>
     <string name="search_placeholder">全てのロケーションを検索</string>
     <string name="secure_your_account">アカウントを保護</string>
     <string name="see_world_content">世界中のコンテンツを\n見る</string>

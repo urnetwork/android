@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">ที่ปรึกษา × %1$d</string>
     <string name="amp_mentor_line">จับคู่กับโมเดลที่เก่งกว่า เพื่อช่วยเมื่อเอเจนต์ติดขัดและตรวจงานก่อนส่งโดยมีค่าใช้จ่ายเพียงเล็กน้อย</string>
     <string name="amp_no_mentor">ไม่มีที่ปรึกษา</string>
+    <string name="amp_none_found">ไม่มีสิ่งที่จำไว้ที่ตรงกับ “%1$s”</string>
     <string name="amp_nothing_remembered">ยังไม่มีสิ่งที่จำไว้</string>
     <string name="amp_parallel">ลองหลายวิธีพร้อมกัน</string>
     <string name="amp_parallel_line">เมื่อเขียนโค้ด โมเดลจะลองหลายวิธีพร้อมกันและเก็บวิธีที่ผ่านไว้</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">คำขอฉบับเต็ม</string>
     <string name="delivery_review_blocker">ปัญหาที่ขัดขวางการส่งมอบ</string>
     <string name="delivery_review_check">ผู้ตรวจสอบ · ตรวจ 1 ครั้ง</string>
+    <string name="delivery_review_criterion">สิ่งที่ตรวจสอบ</string>
     <string name="delivery_review_dont_send">ไม่ส่ง</string>
+    <string name="delivery_review_evidence">หลักฐานที่อ้างอิง</string>
     <string name="delivery_review_failed">ไม่ผ่านการตรวจสอบ</string>
     <string name="delivery_review_major">ปัญหาร้ายแรง</string>
     <string name="delivery_review_minor">ข้อสังเกตเล็กน้อย</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">ตามค่าเริ่มต้นของคุณ</string>
     <string name="programs_goal">เป้าหมาย</string>
+    <string name="programs_graph">แสดงแผนภาพ</string>
     <string name="programs_group_needs_you">ต้องการให้คุณดำเนินการ</string>
     <string name="programs_group_not_running">ไม่ได้ทำงานอยู่</string>
     <string name="programs_hourly">ทุกชั่วโมง</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">สแกนรหัส QR</string>
     <string name="search_apps_placeholder">ค้นหาแอป</string>
     <string name="search_exit_locations_placeholder">ค้นหาประเทศ ภูมิภาค และเมือง</string>
+    <string name="search_none_found">ไม่มีอะไรตรงกับ “%1$s”</string>
     <string name="search_placeholder">ค้นหาทุกประเทศ</string>
     <string name="secure_your_account">ปกป้องบัญชีของคุณ</string>
     <string name="see_world_content">เข้าถึงทุกคอนเทนต์\nจากทั่วทุกมุมโลก</string>

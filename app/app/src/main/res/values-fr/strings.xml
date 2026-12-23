@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Associez un modèle plus puissant. Il aide l’agent bloqué et contrôle le travail avant livraison pour un faible coût.</string>
     <string name="amp_no_mentor">Aucun mentor</string>
+    <string name="amp_none_found">Rien de mémorisé ne correspond à « %1$s ».</string>
     <string name="amp_nothing_remembered">Rien n’est retenu pour l’instant</string>
     <string name="amp_parallel">Essais en parallèle</string>
     <string name="amp_parallel_line">Pour le code, il essaie plusieurs méthodes en parallèle et garde celle qui réussit.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">La demande complète</string>
     <string name="delivery_review_blocker">Problème bloquant</string>
     <string name="delivery_review_check">Vérificateur · 1 contrôle</string>
+    <string name="delivery_review_criterion">Ce qui a été contrôlé</string>
     <string name="delivery_review_dont_send">Ne pas envoyer</string>
+    <string name="delivery_review_evidence">Sur quoi cela repose</string>
     <string name="delivery_review_failed">Échec de la vérification</string>
     <string name="delivery_review_major">Problème majeur</string>
     <string name="delivery_review_minor">Remarque mineure</string>
@@ -2824,7 +2827,7 @@
     <string name="programs_due_passed">Ce moment est déjà passé.</string>
     <string name="programs_due_within">Échéance après le début</string>
     <string name="programs_edit">Modifier</string>
-    <string name="programs_empty">Aucun programme pour l\'instant</string>
+    <string name="programs_empty">Aucun programme pour l’instant</string>
     <string name="programs_export">Exporter</string>
     <string name="programs_external">Agents externes</string>
     <string name="programs_failed">Impossible de charger vos programmes.</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Suit votre modèle par défaut</string>
     <string name="programs_goal">Objectif</string>
+    <string name="programs_graph">Afficher le schéma</string>
     <string name="programs_group_needs_you">Ont besoin de vous</string>
     <string name="programs_group_not_running">À l’arrêt</string>
     <string name="programs_hourly">Chaque heure</string>
@@ -2870,7 +2874,7 @@
     <string name="programs_once_at">Une fois, le %1$s à %2$s</string>
     <string name="programs_open">Ouvrir le programme</string>
     <string name="programs_open_problems">Problèmes en cours</string>
-    <string name="programs_partial">Certains détails de vos programmes n\'ont pas pu être lus.</string>
+    <string name="programs_partial">Certains détails de vos programmes n’ont pas pu être lus.</string>
     <string name="programs_pause">Attente d’autorisation</string>
     <string name="programs_place_device">Autre appareil</string>
     <string name="programs_place_enclave">Enclave</string>
@@ -2910,7 +2914,7 @@
     <string name="programs_revoke_title">Révoquer ce lien ?</string>
     <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
     <string name="programs_row_schedule_paused">Planification en pause</string>
-    <string name="programs_row_spend_today">%1$s aujourd\'hui</string>
+    <string name="programs_row_spend_today">%1$s aujourd’hui</string>
     <string name="programs_run">Exécuter</string>
     <string name="programs_run_again">Exécuter à nouveau</string>
     <string name="programs_run_budget">USD par exécution</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">Scanner un code QR</string>
     <string name="search_apps_placeholder">Rechercher des applications</string>
     <string name="search_exit_locations_placeholder">Rechercher des pays, régions et villes</string>
+    <string name="search_none_found">Rien ne correspond à « %1$s ».</string>
     <string name="search_placeholder">Rechercher tous les emplacements</string>
     <string name="secure_your_account">Sécurisez votre compte</string>
     <string name="see_world_content">Voir tout\nle contenu\ndu monde</string>

@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Připojte výkonnější model. Za nízkou cenu pomůže, když agent uvázne, a před odevzdáním práci zkontroluje.</string>
     <string name="amp_no_mentor">Bez mentora</string>
+    <string name="amp_none_found">Hledanému výrazu „%1$s“ neodpovídá nic zapamatovaného.</string>
     <string name="amp_nothing_remembered">Zatím si nic nepamatuje</string>
     <string name="amp_parallel">Souběžné pokusy</string>
     <string name="amp_parallel_line">Při programování zkusí několik řešení najednou a ponechá úspěšné.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">Celá žádost</string>
     <string name="delivery_review_blocker">Překážka předání</string>
     <string name="delivery_review_check">Kontrolor · 1 kontrola</string>
+    <string name="delivery_review_criterion">Co se kontrolovalo</string>
     <string name="delivery_review_dont_send">Neodesílat</string>
+    <string name="delivery_review_evidence">O co se to opírá</string>
     <string name="delivery_review_failed">Kontrolou neprošlo</string>
     <string name="delivery_review_major">Závažný problém</string>
     <string name="delivery_review_minor">Drobná připomínka</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Používá váš výchozí model</string>
     <string name="programs_goal">Cíl</string>
+    <string name="programs_graph">Zobrazit diagram</string>
     <string name="programs_group_needs_you">Potřebují vás</string>
     <string name="programs_group_not_running">Neběží</string>
     <string name="programs_hourly">Každou hodinu</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">Naskenovat QR kód</string>
     <string name="search_apps_placeholder">Hledat aplikace</string>
     <string name="search_exit_locations_placeholder">Hledat země, regiony a města</string>
+    <string name="search_none_found">Výrazu „%1$s“ nic neodpovídá.</string>
     <string name="search_placeholder">Hledat všechna místa</string>
     <string name="secure_your_account">Zabezpečte svůj účet</string>
     <string name="see_world_content">Zobrazit veškerý\nkontent světa</string>

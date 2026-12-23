@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">مرشد × %1$d</string>
     <string name="amp_mentor_line">أقرن هذا النموذج بنموذج أقوى. يساعد الوكيل عند التعثر ويفحص العمل قبل تسليمه بتكلفة قليلة.</string>
     <string name="amp_no_mentor">بلا مرشد</string>
+    <string name="amp_none_found">لا شيء من المحفوظ في الذاكرة يطابق «%1$s».</string>
     <string name="amp_nothing_remembered">لا شيء في الذاكرة بعد</string>
     <string name="amp_parallel">محاولات متوازية</string>
     <string name="amp_parallel_line">عند البرمجة يجرّب عدة طرق معًا ويحتفظ بالناجحة.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">الطلب كاملًا</string>
     <string name="delivery_review_blocker">مشكلة تمنع التسليم</string>
     <string name="delivery_review_check">المراجع · تحقق واحد</string>
+    <string name="delivery_review_criterion">ما تم فحصه</string>
     <string name="delivery_review_dont_send">عدم الإرسال</string>
+    <string name="delivery_review_evidence">ما يستند إليه</string>
     <string name="delivery_review_failed">لم يجتز المراجعة</string>
     <string name="delivery_review_major">مشكلة كبيرة</string>
     <string name="delivery_review_minor">ملاحظة بسيطة</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">يتبع إعدادك الافتراضي</string>
     <string name="programs_goal">الهدف</string>
+    <string name="programs_graph">إظهار المخطط</string>
     <string name="programs_group_needs_you">يحتاج إلى تدخلك</string>
     <string name="programs_group_not_running">ليست قيد التشغيل</string>
     <string name="programs_hourly">كل ساعة</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">مسح رمز QR</string>
     <string name="search_apps_placeholder">البحث في التطبيقات</string>
     <string name="search_exit_locations_placeholder">ابحث عن البلدان والمناطق والمدن</string>
+    <string name="search_none_found">لا شيء يطابق «%1$s».</string>
     <string name="search_placeholder">البحث في جميع المواقع</string>
     <string name="secure_your_account">أمّن حسابك</string>
     <string name="see_world_content">شاهد كل\nمحتوى\nالعالم</string>

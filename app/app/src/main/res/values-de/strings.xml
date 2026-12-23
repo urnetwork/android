@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Kopple ein stärkeres Modell. Es hilft dem Agenten, wenn er feststeckt, und prüft die Arbeit vor der Übergabe für wenig Geld.</string>
     <string name="amp_no_mentor">Kein Mentor</string>
+    <string name="amp_none_found">Nichts Gemerktes passt zu „%1$s“.</string>
     <string name="amp_nothing_remembered">Noch nichts gemerkt</string>
     <string name="amp_parallel">Parallele Versuche</string>
     <string name="amp_parallel_line">Beim Programmieren probiert das Modell mehrere Wege zugleich und behält den erfolgreichen.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">Die ganze Anfrage</string>
     <string name="delivery_review_blocker">Blockierendes Problem</string>
     <string name="delivery_review_check">Prüfinstanz · 1 Prüfung</string>
+    <string name="delivery_review_criterion">Was geprüft wurde</string>
     <string name="delivery_review_dont_send">Nicht senden</string>
+    <string name="delivery_review_evidence">Worauf es sich stützt</string>
     <string name="delivery_review_failed">Prüfung nicht bestanden</string>
     <string name="delivery_review_major">Schwerwiegendes Problem</string>
     <string name="delivery_review_minor">Kleiner Hinweis</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Folgt deinem Standard</string>
     <string name="programs_goal">Ziel</string>
+    <string name="programs_graph">Diagramm anzeigen</string>
     <string name="programs_group_needs_you">Braucht dich</string>
     <string name="programs_group_not_running">Läuft nicht</string>
     <string name="programs_hourly">Stündlich</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">QR-Code scannen</string>
     <string name="search_apps_placeholder">Apps suchen</string>
     <string name="search_exit_locations_placeholder">Länder, Regionen und Städte suchen</string>
+    <string name="search_none_found">Nichts passt zu „%1$s“.</string>
     <string name="search_placeholder">Alle Standorte durchsuchen</string>
     <string name="secure_your_account">Sichere dein Konto</string>
     <string name="see_world_content">Sieh alle\nInhalte\nder Welt</string>

@@ -1,21 +1,36 @@
 package com.bringyour.network.ui.bot.programs
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -23,14 +38,17 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitCount
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFilters
 import com.bringyour.network.ui.kit.KitFolds
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSection
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
@@ -41,6 +59,12 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitFolds
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.StatusGreen
+import com.bringyour.network.ui.theme.StatusRed
+import com.bringyour.network.ui.theme.StatusYellow
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.util.Locale
@@ -53,6 +77,10 @@ internal interface PlanActions {
     fun closeStep() = Unit
     fun itemsState(stateId: String) = Unit
     fun itemsSearch(text: String) = Unit
+
+    // one cell's items alone, -1 for all; and how many cells fit
+    fun itemsCell(index: Int) = Unit
+    fun itemsCellCount(count: Int) = Unit
     fun nextItems() = Unit
     fun previousItems() = Unit
     fun refreshItems() = Unit
@@ -263,6 +291,7 @@ private fun KitColumnScope.earlierGoals(ui: PlanUi, text: PlanText, actions: Pla
 private fun PlanItemsPane(ui: PlanUi, items: PlanItems, host: SidecarHostState, actions: PlanActions) {
     val step = ui.steps.firstOrNull { it.key == items.stepKey }
     var typed by rememberSaveable(items.stepKey, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(items.search)) }
+    val locale = LocalConfiguration.current.locales[0]
     val search = stringResource(R.string.programs_plan_search)
     val elsewhere = stringResource(R.string.programs_plan_elsewhere)
     val failed = stringResource(R.string.load_failed)
@@ -270,7 +299,7 @@ private fun PlanItemsPane(ui: PlanUi, items: PlanItems, host: SidecarHostState, 
     val words = pageWords(
         read = items.read,
         host = host,
-        empty = if (items.search.isBlank()) none else stringResource(R.string.programs_none_found, items.search.trim()),
+        empty = if (items.search.isBlank()) none else stringResource(R.string.search_none_found, items.search.trim()),
         failed = failed,
     )
     val counts = step?.items.orEmpty().map { KitCount(it.stateId, stepWord(it.stateId), it.count.toInt(), stepTone(it.stateId)) }
@@ -282,10 +311,13 @@ private fun PlanItemsPane(ui: PlanUi, items: PlanItems, host: SidecarHostState, 
             onNewer = actions::previousItems,
             onFollowing = actions::itemsAtStart,
             head = {
-                if (1 < counts.size) {
-                    counts(counts, if (items.stateId.isEmpty()) emptySet() else setOf(items.stateId)) { state ->
-                        actions.itemsState(if (state == items.stateId) "" else state)
-                    }
+                val state = if (items.stateId.isEmpty()) emptySet() else setOf(items.stateId)
+                val onState: (String) -> Unit = { actions.itemsState(if (it == items.stateId) "" else it) }
+                if (!items.elsewhere && (items.cells.isNotEmpty() || items.read.isLoading)) {
+                    block("cells") { PlanCells(items, actions) }
+                    if (1 < counts.size) block("states") { KitFilters(counts.map { KitOption(it.key, it.label + " " + locale.count(it.count.toLong())) }, state, onState) }
+                } else if (1 < counts.size) {
+                    counts(counts, state, onToggle = onState)
                 }
                 if (items.elsewhere) {
                     note(elsewhere, key = "elsewhere")
@@ -308,6 +340,58 @@ private fun PlanItemsPane(ui: PlanUi, items: PlanItems, host: SidecarHostState, 
             KitRow(title = untrusted(item.name), supporting = untrusted(item.note).ifEmpty { null }, end = stepEnd(item.stateId))
         }
     }
+}
+
+/**
+ * The whole list as cells, each a run of its items in the color of the one that
+ * needs a look first. A tap shows a cell's items alone, and another tap all of
+ * them. It keeps its height until the cells are read.
+ */
+@Composable
+private fun PlanCells(items: PlanItems, actions: PlanActions) {
+    val locale = LocalConfiguration.current.locales[0]
+    BoxWithConstraints(Modifier.fillMaxWidth().height(KitSpace.target)) {
+        // each wide enough to touch
+        val count = (maxWidth / KitSpace.target).toInt().coerceAtLeast(1)
+        LaunchedEffect(count) { actions.itemsCellCount(count) }
+        Row(Modifier.fillMaxSize()) {
+            var before = 0L
+            items.cells.forEachIndexed { index, cell ->
+                val first = locale.count(before + 1)
+                before += cell.count
+                val range = if (cell.count == 1L) first else first + "–" + locale.count(before)
+                val spoken = stringResource(R.string.bot_work_parts, range, stepWord(cell.stateId))
+                val selected = index == items.cell
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .focusRing(KitShape.small)
+                        .selectable(selected = selected, onClick = { actions.itemsCell(if (selected) -1 else index) })
+                        .semantics { contentDescription = spoken }
+                        .padding(horizontal = KitSpace.hairline),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            // the one that is open stands out by its height, not by its color alone
+                            .height(if (selected) KitSpace.xxl else KitSpace.l)
+                            .background(cellColor(cell.stateId), KitShape.small),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun cellColor(stateId: String): Color = when (stateId) {
+    Sdk.SidecarWorkStepFailed -> StatusRed
+    Sdk.SidecarWorkStepBlocked -> StatusYellow
+    Sdk.SidecarWorkStepDoing -> BlueMedium
+    Sdk.SidecarWorkStepDone -> StatusGreen
+    Sdk.SidecarWorkStepSkipped -> MainBorderBase
+    else -> TextFaint
 }
 
 private fun stepTone(stateId: String): KitTone = when (stateId) {

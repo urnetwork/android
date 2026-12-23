@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">Наставник × %1$d</string>
     <string name="amp_mentor_line">Подключите более мощную модель. За небольшую плату она поможет агенту при затруднениях и проверит работу перед сдачей.</string>
     <string name="amp_no_mentor">Без наставника</string>
+    <string name="amp_none_found">В памяти ничего не найдено по запросу «%1$s».</string>
     <string name="amp_nothing_remembered">Пока ничего не запомнено</string>
     <string name="amp_parallel">Параллельные попытки</string>
     <string name="amp_parallel_line">При написании кода пробует несколько способов одновременно и оставляет прошедший проверку.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">Запрос целиком</string>
     <string name="delivery_review_blocker">Блокирующая проблема</string>
     <string name="delivery_review_check">Проверяющий · 1 проверка</string>
+    <string name="delivery_review_criterion">Что проверялось</string>
     <string name="delivery_review_dont_send">Не отправлять</string>
+    <string name="delivery_review_evidence">На чём это основано</string>
     <string name="delivery_review_failed">Проверка не пройдена</string>
     <string name="delivery_review_major">Серьёзная проблема</string>
     <string name="delivery_review_minor">Небольшое замечание</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Использует вашу модель по умолчанию</string>
     <string name="programs_goal">Цель</string>
+    <string name="programs_graph">Показать схему</string>
     <string name="programs_group_needs_you">Ждут вас</string>
     <string name="programs_group_not_running">Не запущены</string>
     <string name="programs_hourly">Каждый час</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">Сканировать QR-код</string>
     <string name="search_apps_placeholder">Поиск приложений</string>
     <string name="search_exit_locations_placeholder">Поиск стран, регионов и городов</string>
+    <string name="search_none_found">По запросу «%1$s» ничего не найдено.</string>
     <string name="search_placeholder">Поиск по всем локациям</string>
     <string name="secure_your_account">Защитите свой аккаунт</string>
     <string name="see_world_content">Смотрите контент\nсо всего мира</string>

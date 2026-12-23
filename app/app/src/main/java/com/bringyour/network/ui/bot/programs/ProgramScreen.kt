@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +21,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.amplifiers.MemoryRows
+import com.bringyour.network.ui.bot.amplifiers.MemorySwitch
+import com.bringyour.network.ui.bot.amplifiers.alwaysOn
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -30,6 +35,7 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -60,6 +66,12 @@ internal interface ProgramActions {
     fun reviewRefine(on: Boolean, model: String) = Unit
     fun confirm(reviewVersion: Long) = Unit
     fun closeSheet() = Unit
+
+    // how many agents fit side by side in the drawing, 0 for none
+    fun graphColumns(count: Int) = Unit
+
+    // draws more of the agents that are folded under one
+    fun openFold(name: String) = Unit
 }
 
 /** Where a program's page leads. */
@@ -100,6 +112,8 @@ internal fun ProgramFrame(
     actions: ProgramActions,
     links: ProgramLinks,
     onBack: () -> Unit,
+    // null until it is read
+    memory: MemorySwitch? = null,
     // the system shows none of this app's notifications
     notificationsOff: Boolean = false,
 ) {
@@ -110,6 +124,10 @@ internal fun ProgramFrame(
     val text = programPageText()
     var ask by remember { mutableStateOf<ProgramAsk?>(null) }
     var allRuns by rememberSaveable { mutableStateOf(false) }
+    // the drawing stands over the agents' rows where there is room, and in a sheet where there isn't
+    val wide = LocalWindowLayout.current.isMediumWidthOrWider
+    var drawn by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(wide, drawn) { if (!wide && !drawn) actions.graphColumns(0) }
     KitScreen(
         title = page?.let { untrusted(it.item.name) } ?: stringResource(R.string.bot_programs_title),
         onBack = onBack,
@@ -141,15 +159,19 @@ internal fun ProgramFrame(
                 if (ui.failedId.isNotEmpty()) note(text.unconfirmed)
                 if (page.partial || ui.statusFailed) note(text.partial)
                 now(page, links)
-                agents(page, text, links)
+                agents(ui, page, text, wide, actions, links, onDraw = { drawn = true })
                 runs(ui, text, allRuns, links, onAll = { allRuns = true }, onOlder = actions::olderRuns)
-                how(ui, page, text, actions, links, notificationsOff) { ask = it }
+                how(ui, page, text, actions, links, notificationsOff)
+                amplifiers(ui, page, text, memory, links) { ask = it }
                 about(ui, page, text, links) { ask = it }
             }
         }
     }
     if (page != null) ask?.let { ProgramAskDialog(it, page, actions) { ask = null } }
     if (ui != null) ProgramSheets(ui, actions)
+    if (ui != null && page != null && drawn && !wide) {
+        KitSheet(title = text.agents, onDismiss = { drawn = false }) { Drawing(ui.graph, page, actions, links) }
+    }
 }
 
 @Composable
@@ -172,8 +194,11 @@ private class ProgramPageText(
     val partial: String,
     val unconfirmed: String,
     val agents: String,
+    val graph: String,
     val runs: String,
     val how: String,
+    val amplifiers: String,
+    val always: String,
     val about: String,
 )
 
@@ -182,8 +207,11 @@ private fun programPageText() = ProgramPageText(
     partial = stringResource(R.string.programs_partial),
     unconfirmed = stringResource(R.string.connected_apps_unconfirmed),
     agents = stringResource(R.string.bot_agents_title),
+    graph = stringResource(R.string.programs_graph),
     runs = stringResource(R.string.bot_runs),
     how = stringResource(R.string.programs_how),
+    amplifiers = stringResource(R.string.amp_title),
+    always = stringResource(R.string.amp_always),
     about = stringResource(R.string.programs_about),
 )
 
@@ -232,9 +260,25 @@ private fun DeadlineRow(page: ProgramPageUi, links: ProgramLinks) {
     }
 }
 
-private fun KitColumnScope.agents(page: ProgramPageUi, text: ProgramPageText, links: ProgramLinks) {
+/** The agents drawn: who launches whom, and who sends whom messages. */
+@Composable
+internal fun Drawing(graph: ProgramGraph?, page: ProgramPageUi, actions: ProgramActions, links: ProgramLinks) =
+    ProgramGraphView(graph, page.nodes, onColumns = actions::graphColumns, onFold = actions::openFold, onAgent = links::agent)
+
+private fun KitColumnScope.agents(
+    ui: ProgramUi,
+    page: ProgramPageUi,
+    text: ProgramPageText,
+    wide: Boolean,
+    actions: ProgramActions,
+    links: ProgramLinks,
+    onDraw: () -> Unit,
+) {
     if (page.nodes.isEmpty()) return
-    title(text.agents)
+    // one agent alone is no drawing
+    val draws = 1 < page.nodes.size
+    title(text.agents, action = if (draws && !wide) KitAction(text.graph, onClick = onDraw) else null)
+    if (draws && wide) block("graph") { Drawing(ui.graph, page, actions, links) }
     rows(page.nodes, key = { "agent:" + it.name }) { node ->
         val edges = page.edges.filter { it.from == node.name }.map { edge ->
             stringResource(if (edge.launches) R.string.programs_node_launches else R.string.programs_node_messages, untrusted(edge.to))
@@ -304,13 +348,14 @@ private fun KitColumnScope.how(
     actions: ProgramActions,
     links: ProgramLinks,
     notificationsOff: Boolean,
-    onAsk: (ProgramAsk) -> Unit,
 ) {
     if (page.models == null && page.reviewer == null && page.times == null && !page.canSchedule && !page.canRefine && ui.notifies == null) return
     title(text.how)
     group("how") {
         val locale = LocalConfiguration.current.locales[0]
-        page.models?.let { ModelRows(it, ui.makingId == Sdk.SidecarProgramActAttempts, links, onAsk) }
+        page.models?.let {
+            KitRow(title = stringResource(R.string.bot_run_models_title), end = KitEnd.Go(untrusted(it.worker)), onClick = links::model)
+        }
         page.reviewer?.let { reviewer ->
             KitRow(
                 title = stringResource(R.string.programs_reviewer),
@@ -337,26 +382,46 @@ private fun KitColumnScope.how(
     }
 }
 
+// T31 for this program: what the person sets for it, then what always runs, each with what it does
+private fun KitColumnScope.amplifiers(
+    ui: ProgramUi,
+    page: ProgramPageUi,
+    text: ProgramPageText,
+    memory: MemorySwitch?,
+    links: ProgramLinks,
+    onAsk: (ProgramAsk) -> Unit,
+) {
+    title(text.amplifiers)
+    if (page.models != null || memory != null) {
+        group("amplifiers") {
+            page.models?.let { AmplifierRows(it, ui.makingId == Sdk.SidecarProgramActAttempts, links, onAsk) }
+            memory?.let { MemoryRows(it) }
+        }
+    }
+    alwaysOn(text.always)
+}
+
 @Composable
-private fun ModelRows(models: ProgramModels, making: Boolean, links: ProgramLinks, onAsk: (ProgramAsk) -> Unit) {
-    val fallback = if (models.fallback.isEmpty()) null else stringResource(R.string.amp_fallback) + " " + untrusted(models.fallback)
-    KitRow(
-        title = stringResource(R.string.bot_run_models_title),
-        supporting = fallback,
-        end = KitEnd.Go(untrusted(models.worker)),
-        onClick = links::model,
-    )
+private fun AmplifierRows(models: ProgramModels, making: Boolean, links: ProgramLinks, onAsk: (ProgramAsk) -> Unit) {
+    val none = stringResource(R.string.none)
     KitRow(
         title = stringResource(R.string.amp_mentor),
-        end = KitEnd.Go(untrusted(models.mentor).ifEmpty { stringResource(R.string.none) }),
+        supporting = stringResource(R.string.amp_mentor_line),
+        end = KitEnd.Go(untrusted(models.mentor).ifEmpty { none }),
         onClick = links::mentor,
     )
-    val on = models.parallelAttempts ?: return
-    val attempts = stringResource(R.string.amp_parallel)
+    models.parallelAttempts?.let { on ->
+        val attempts = stringResource(R.string.amp_parallel)
+        KitRow(
+            title = attempts,
+            supporting = stringResource(R.string.amp_parallel_line),
+            end = if (making) KitEnd.Busy(attempts) else KitEnd.Switch(on) { onAsk(ProgramAsk.Attempts(it)) },
+        )
+    }
     KitRow(
-        title = attempts,
-        supporting = stringResource(R.string.amp_parallel_line),
-        end = if (making) KitEnd.Busy(attempts) else KitEnd.Switch(on) { onAsk(ProgramAsk.Attempts(it)) },
+        title = stringResource(R.string.amp_fallback),
+        end = KitEnd.Go(untrusted(models.fallback).ifEmpty { none }),
+        onClick = links::model,
     )
 }
 

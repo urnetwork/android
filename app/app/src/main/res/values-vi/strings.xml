@@ -134,6 +134,7 @@
     <string name="amp_mentor_count">Cố vấn × %1$d</string>
     <string name="amp_mentor_line">Ghép với mô hình mạnh hơn. Với chi phí nhỏ, mô hình này giúp khi tác nhân gặp khó và kiểm tra công việc trước khi bàn giao.</string>
     <string name="amp_no_mentor">Không có cố vấn</string>
+    <string name="amp_none_found">Không có điều gì đã ghi nhớ khớp với “%1$s”.</string>
     <string name="amp_nothing_remembered">Chưa ghi nhớ điều gì</string>
     <string name="amp_parallel">Các lần thử song song</string>
     <string name="amp_parallel_line">Khi lập trình, mô hình thử nhiều cách cùng lúc và giữ cách vượt qua kiểm tra.</string>
@@ -1633,7 +1634,9 @@
     <string name="delivery_request">Toàn bộ yêu cầu</string>
     <string name="delivery_review_blocker">Vấn đề cản trở việc bàn giao</string>
     <string name="delivery_review_check">Người đánh giá · 1 lần kiểm tra</string>
+    <string name="delivery_review_criterion">Điều đã được kiểm tra</string>
     <string name="delivery_review_dont_send">Không gửi</string>
+    <string name="delivery_review_evidence">Căn cứ</string>
     <string name="delivery_review_failed">Không đạt yêu cầu đánh giá</string>
     <string name="delivery_review_major">Vấn đề nghiêm trọng</string>
     <string name="delivery_review_minor">Lưu ý nhỏ</string>
@@ -2832,6 +2835,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Theo mặc định của bạn</string>
     <string name="programs_goal">Mục tiêu</string>
+    <string name="programs_graph">Hiện sơ đồ</string>
     <string name="programs_group_needs_you">Cần bạn xử lý</string>
     <string name="programs_group_not_running">Không chạy</string>
     <string name="programs_hourly">Hằng giờ</string>
@@ -3157,6 +3161,7 @@
     <string name="scan_qr_code">Quét mã QR</string>
     <string name="search_apps_placeholder">Tìm ứng dụng</string>
     <string name="search_exit_locations_placeholder">Tìm quốc gia, khu vực và thành phố</string>
+    <string name="search_none_found">Không có gì khớp với “%1$s”.</string>
     <string name="search_placeholder">Tìm kiếm tất cả vị trí</string>
     <string name="secure_your_account">Bảo mật tài khoản của bạn</string>
     <string name="see_world_content">Xem tất cả\nnội dung thế giới</string>
