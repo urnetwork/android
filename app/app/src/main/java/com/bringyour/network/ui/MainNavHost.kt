@@ -164,6 +164,7 @@ import com.bringyour.network.ui.bot.agents.BotAgentsPane
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.agents.botAgentsScreens
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenScreens
 import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
 import com.bringyour.network.ui.bot.sessions.BotProgramsRoute
 import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
@@ -1964,9 +1965,10 @@ fun MainNavContent(
                     val initialTask = remember(home) { history.read().id }
                     val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
                     BotHomeScreen(
-                        openThreadPrivacy = if (sidecarShell) {
+                        openPrivacy = if (sidecarShell) {
                             { navController.navigate(Route.Privacy) }
                         } else null,
+                        openLeftOpen = { route -> navController.navigate(route) },
                         pickerTask = pickerTask,
                         onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
                         openModels = { navController.navigate(Route.BotModels) },
@@ -2010,6 +2012,7 @@ fun MainNavContent(
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
+                botLeftOpenScreens(navController, openPrivacy = if (sidecarShell) ({ navController.navigate(Route.Privacy) }) else null)
             }
 
             composable<Route.SupportConversation>(

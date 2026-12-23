@@ -108,7 +108,7 @@ internal fun meterWords(meter: AmplifierMeter): List<String> = buildList {
 internal fun RunCheckCard(
     check: RunCheck,
     retry: (() -> Unit)? = null,
-    openThreadWork: ((String) -> Unit)? = null,
+    openLeftOpenWork: ((String) -> Unit)? = null,
 ) {
     var expanded by remember(check) { mutableStateOf(false) }
     val status = stringResource(when (check.check) {
@@ -138,8 +138,8 @@ internal fun RunCheckCard(
                     Text(botSanitize(item.title))
                     if (item.why.isNotBlank()) Text(botSanitize(item.why))
                     if (item.next.isNotBlank()) Text(botSanitize(item.next))
-                    if (item.canPreview && openThreadWork != null) {
-                        OutlinedButton(onClick = { openThreadWork(item.id) }) { Text(stringResource(R.string.other_device_review)) }
+                    if (item.canPreview && openLeftOpenWork != null) {
+                        OutlinedButton(onClick = { openLeftOpenWork(item.id) }) { Text(stringResource(R.string.other_device_review)) }
                     }
                 }
             }

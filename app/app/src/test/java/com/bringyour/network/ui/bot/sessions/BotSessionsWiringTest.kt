@@ -136,9 +136,10 @@ class BotSessionsWiringTest {
                 assertEquals("$name $id", placeholders(english!!.getValue("other")), placeholders(forms["other"].orEmpty()))
             }
         }
-        // no word of these screens is left that nothing uses, but where another screen says it too
+        // no word of these screens is left that nothing uses, but where another screen says it too, as moving a storage
+        // does with an agent's addresses (ST7)
         val elsewhere = ui.walk().filter { it.name.endsWith(".kt") && it.parentFile!!.name !in setOf("sessions", "harnesses") }
             .flatMap { Regex("""R\.(?:string|plurals)\.(\w+)""").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
-        assertEquals(listOf<String>(), (base.strings.keys + base.plurals.keys).filter { ownWord(it) && it !in used && it !in plurals && it !in elsewhere })
+        assertEquals(listOf("bot_agent_addresses"), (base.strings.keys + base.plurals.keys).filter { ownWord(it) && it !in used && it !in plurals && it !in elsewhere })
     }
 }

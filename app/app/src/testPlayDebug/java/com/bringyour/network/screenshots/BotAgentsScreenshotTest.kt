@@ -127,7 +127,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     private val waiting = BotApprovalsUi(
         content,
-        listOf(
+        approvals = listOf(
             BotApproval(
                 key = "p1", version = 1, runId = "r2", atMillis = ago(2),
                 text = "git push origin limiter-fix\nPush 2 commits to origin/limiter-fix",

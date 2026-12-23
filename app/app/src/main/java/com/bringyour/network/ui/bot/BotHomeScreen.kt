@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.mainPaneWidth
 import com.bringyour.network.ui.components.sideBySideSplit
@@ -37,7 +38,7 @@ import com.bringyour.network.ui.theme.MainBorderBase
  * feed (T5, [agentsPane]) shows beside the run.
  */
 @Composable
-fun BotHomeScreen(
+internal fun BotHomeScreen(
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
     openAgents: (() -> Unit)? = null,
@@ -45,8 +46,8 @@ fun BotHomeScreen(
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
-    openThreadPrivacy: (() -> Unit)? = null,
-    openThreadDraft: ((String) -> Unit)? = null,
+    openPrivacy: (() -> Unit)? = null,
+    openLeftOpen: ((BotLeftOpenRoute) -> Unit)? = null,
     pickerTask: String = "chat",
     onPickerTask: (String) -> Unit = {},
 ) {
@@ -61,8 +62,8 @@ fun BotHomeScreen(
             openSessions = openSessions,
             openHarnesses = openHarnesses,
             openPrograms = openPrograms,
-            openThreadPrivacy = openThreadPrivacy,
-            openThreadDraft = openThreadDraft,
+            openPrivacy = openPrivacy,
+            openLeftOpen = openLeftOpen,
         )
     }
     if (agentsPane == null || window.widthDp < WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND) {

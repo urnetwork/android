@@ -309,6 +309,9 @@ internal fun pageTime(atMillis: Long, nowMillis: Long = System.currentTimeMillis
 /** An address, a domain or an id: read left to right in every language. */
 internal fun pageAddress(text: String): String = BidiFormatter.getInstance().unicodeWrap(text, TextDirectionHeuristics.LTR)
 
+/** A name inside a sentence of another script: it keeps its own direction and moves nothing around it. */
+internal fun pageName(text: String): String = BidiFormatter.getInstance().unicodeWrap(text)
+
 /** The values of one of the sdk's lists, which have no common type: [at] is its get. */
 internal inline fun <T : Any, V> sdkValues(count: Long, at: (Long) -> T?, value: (T) -> V): List<V> =
     List(count.toInt()) { index -> value(checkNotNull(at(index.toLong()))) }

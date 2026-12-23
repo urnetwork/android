@@ -96,6 +96,13 @@ import com.bringyour.network.ui.bot.limit.planLimitActions
 import com.bringyour.network.ui.bot.intent.QuestionCard
 import com.bringyour.network.ui.bot.intent.WhatIUnderstood
 import com.bringyour.network.ui.bot.intent.confirmedIntent
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenUi
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenViewModel
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenIndicator
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.components.LocalWindowLayout
+import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.Amber
@@ -120,16 +127,17 @@ import com.bringyour.network.ui.theme.SheetBackground
  * [openSessions] (T9) and the programs pill [openPrograms] (T13), where given.
  */
 @Composable
-fun BotRunScreen(
+internal fun BotRunScreen(
     viewModel: BotRunViewModel = hiltViewModel(),
+    leftOpen: BotLeftOpenViewModel = hiltViewModel(),
     openModels: (() -> Unit)? = null,
     openBalance: (() -> Unit)? = null,
     openAgents: (() -> Unit)? = null,
     openSessions: (() -> Unit)? = null,
     openHarnesses: (() -> Unit)? = null,
     openPrograms: (() -> Unit)? = null,
-    openThreadPrivacy: (() -> Unit)? = null,
-    openThreadDraft: ((String) -> Unit)? = null,
+    openPrivacy: (() -> Unit)? = null,
+    openLeftOpen: ((BotLeftOpenRoute) -> Unit)? = null,
     pickerTask: String = "chat",
     onPickerTask: (String) -> Unit = {},
 ) {
@@ -154,14 +162,6 @@ fun BotRunScreen(
     LifecycleResumeEffect(viewModel) {
         viewModel.limits.setVisible(true)
         onPauseOrDispose { viewModel.limits.setVisible(false) }
-    }
-    if (viewModel.threads.ui.showing) {
-        BotThreadScreen(
-            viewModel.threads,
-            privacy = openThreadPrivacy,
-            editor = openThreadDraft ?: viewModel::openThreadDraft,
-        )
-        return
     }
     val gallery = remember(viewModel) { mutableStateOf<PersonalGallery?>(null) }
     val shown = gallery.value
@@ -188,11 +188,12 @@ fun BotRunScreen(
     RunPrivacy(
         run = viewModel.ui.planOpens?.run,
         revision = viewModel.ui.terminal.entries.lastOrNull()?.key,
-        openPrivacy = openThreadPrivacy,
+        openPrivacy = openPrivacy,
     ) {
         BotRunContent(
             ui = viewModel.ui,
-            threads = viewModel.threads,
+            leftOpen = leftOpen.sidecar.shown(),
+            openLeftOpen = openLeftOpen,
             work = viewModel.work,
             draft = viewModel.draft,
             settings = viewModel.settings,
@@ -215,10 +216,6 @@ fun BotRunScreen(
             openSessions = openSessions,
             openHarnesses = openHarnesses,
             openPrograms = openPrograms,
-            openThreadWork = viewModel.threads.workRoute { pair ->
-                val current = viewModel.ui
-                pair == current.terminal.resultOwner && pair == current.planOpens && pair.agent == current.sessionAgent
-            },
             limits = viewModel.limits.ui,
             limitActions = planLimitActions(viewModel.limits),
             sessions = {
@@ -251,9 +248,10 @@ internal fun BotRunContent(
     // T23's cards, a plan's limit each, where given
     limits: PlanLimitUi = PlanLimitUi(),
     limitActions: PlanLimitActions? = null,
-    threads: BotThreadModel? = null,
+    // what the Bot left open (T35)
+    leftOpen: BotLeftOpenUi? = null,
+    openLeftOpen: ((BotLeftOpenRoute) -> Unit)? = null,
     sessions: @Composable () -> Unit = {},
-    openThreadWork: ((BotWorkPair, String) -> Unit)? = null,
 ) {
     val workLabels = rememberBotWorkLabels()
     // the run's place, kept while the plan shows over it
@@ -290,7 +288,8 @@ internal fun BotRunContent(
         BotPills(
             ui, work, workLabels, settings.workTiers, actions, openModels, openBalance, openAgents,
             BotPillsOpen(sessions = openSessions, harnesses = openHarnesses, programs = openPrograms),
-            threads,
+            leftOpen,
+            openLeftOpen,
         )
         BotRunDeadline(ui.deadline, ui.deadlinePending, ui.deadlineError, actions::deadline)
         sessions()
@@ -302,10 +301,10 @@ internal fun BotRunContent(
         ui.terminal.result?.let { check ->
             Column(Modifier.heightIn(max = 184.dp).verticalScroll(rememberScrollState())) {
                 val owner = ui.terminal.resultOwner?.takeIf { it == ui.planOpens && it.agent == ui.sessionAgent }
-                val preview: ((String) -> Unit)? = if (owner != null && openThreadWork != null) {
-                    { id -> openThreadWork(owner, id) }
+                val preview: ((String) -> Unit)? = if (owner != null && openLeftOpen != null) {
+                    { id -> openLeftOpen(BotLeftOpenRoute(runId = owner.run, agentId = owner.agent, itemKey = id)) }
                 } else null
-                RunCheckCard(check, retry = { actions.command(BotSlash.Model("")) }, openThreadWork = preview)
+                RunCheckCard(check, retry = { actions.command(BotSlash.Model("")) }, openLeftOpenWork = preview)
             }
         }
         ui.session?.let { BotHarnessStrength(it.strength, settings = it.harnessSettings) }
@@ -406,7 +405,8 @@ private fun BotPills(
     openBalance: (() -> Unit)?,
     openAgents: (() -> Unit)?,
     opens: BotPillsOpen,
-    threads: BotThreadModel?,
+    leftOpen: BotLeftOpenUi?,
+    openLeftOpen: ((BotLeftOpenRoute) -> Unit)?,
 ) {
     Column(modifier = Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -479,9 +479,18 @@ private fun BotPills(
             ) {
                 Text(ui.balanceNanoUsd?.let(::botUsd) ?: "—", style = MaterialTheme.typography.labelMedium, color = TextOnBackground)
             }
-            threads?.let { current ->
-                BotPill(onClick = current::open, icon = { BotPillIcon(Icons.Outlined.Schedule) }) {
-                    BotThreadBadge(current.ui.review)
+            if (openLeftOpen != null) {
+                BotPill(onClick = { openLeftOpen(BotLeftOpenRoute()) }, icon = { BotPillIcon(Icons.Outlined.Schedule) }) {
+                    Text(
+                        botLeftOpenIndicator(leftOpen, narrow = LocalWindowLayout.current.widthDp < WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND) ?: stringResource(R.string.bot_thr_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (leftOpen?.amber == true) Amber else TextOnBackground,
+                        maxLines = 1,
+                    )
+                    if (leftOpen?.hasReminder == true) {
+                        Spacer(Modifier.width(4.dp))
+                        Box(Modifier.size(6.dp).clip(CircleShape).background(Amber))
+                    }
                 }
             }
         }

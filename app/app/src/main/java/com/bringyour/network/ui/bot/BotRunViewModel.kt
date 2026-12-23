@@ -26,6 +26,7 @@ import com.bringyour.network.ui.bot.files.BotFileHost
 import com.bringyour.network.ui.bot.files.BotFileScreenModel
 import com.bringyour.network.ui.bot.files.BotFileSdk
 import com.bringyour.network.ui.bot.limit.ComingPlanLimitController
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenItem
 import com.bringyour.network.ui.bot.limit.PlanLimitController
 import com.bringyour.network.ui.bot.limit.PlanLimitScreenModel
 import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
@@ -68,7 +69,6 @@ class BotRunViewModel @Inject constructor(
 ) : ViewModel() {
 
     internal val settings = BotRunSettings.default()
-    internal val threads = BotThreadModel()
 
     internal val models: BotModels? get() = model.models
 
@@ -105,22 +105,18 @@ class BotRunViewModel @Inject constructor(
         } else bound.close()
     }
 
-    /** The thread page re-read the selected row. The editor also checks its own current
-     * native device, active session and exact card before exposing this one draft. */
-    internal fun openThreadDraft(id: String) {
+    /**
+     * Opens the draft that [item] is of, one the Bot left open (T35), while [isShown] says it is still that one. The
+     * editor checks its own device, the session and the exact card before it shows it.
+     */
+    internal fun openLeftOpenDraft(item: BotLeftOpenItem, isShown: () -> Boolean) {
         val bound = fileAccess ?: return
-        val row = threads.ui.review?.rows?.singleOrNull {
-            it.id == id && it.kind == "work" && it.open && it.what == "editor draft" && !it.unverified
-        } ?: return
-        val path = row.paths.singleOrNull()?.takeIf { it.isNotBlank() && it == it.trim() } ?: return
+        val path = item.paths.singleOrNull()?.takeIf { it.isNotBlank() && it == it.trim() } ?: return
         val agent = if (path.startsWith("ur://")) "" else ui.sessionAgent?.takeIf { it.isNotBlank() } ?: return
-        val current = {
-            bound === fileAccess && bound.current() && threads.ui.showing &&
-                (agent.isEmpty() || agent == ui.sessionAgent) &&
-                threads.ui.review?.rows?.singleOrNull { it.id == id } == row
-        }
+        val id = item.row.key
+        val current = { bound === fileAccess && bound.current() && (agent.isEmpty() || agent == ui.sessionAgent) && isShown() }
         viewModelScope.launch {
-            if (current() && bound.previewDraft(path, agent, row.device, id) && current()) {
+            if (current() && bound.previewDraft(path, agent, item.row.deviceId.replace("-", ""), id) && current()) {
                 files.openDraft(path, agent, id, current)
             }
         }
@@ -197,20 +193,6 @@ class BotRunViewModel @Inject constructor(
     internal fun selectSession(agentId: String) = model.select(agentId)
 
     init {
-        viewModelScope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
-                .collect {
-                    val owner = access.sidecar.value
-                    val signIn = owner?.let { access.teamSignIn(it) }
-                    if (owner == null || signIn == null || !signIn.current || !sidecarSurfaceRuns(host.state.value)) {
-                        threads.bind(null)
-                    } else {
-                        threads.bind(SdkBotThreadSource(owner, access, {
-                            signIn.current && sidecarSurfaceRuns(host.state.value)
-                        }, worker, viewModelScope))
-                    }
-                }
-        }
         viewModelScope.launch { host.state.collect { model.setHost(it) } }
         viewModelScope.launch {
             combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
@@ -239,7 +221,6 @@ class BotRunViewModel @Inject constructor(
     override fun onCleared() {
         files.bind(null)
         removeFileDeviceListener()
-        threads.bind(null)
         model.close()
         limits.close()
         boundLimits?.close()

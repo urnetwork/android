@@ -77,7 +77,7 @@ class BotApprovalWholeTest {
             URNetworkTheme {
                 BotAgentsFrame(
                     ui = BotAgentsUi(content, KitWindow(emptyList(), KitNewest.First), shown = content, window = KitWindow(emptyList(), KitNewest.First)),
-                    approvals = BotApprovalsUi(content, listOf(approval.value), waitingCount = 1),
+                    approvals = BotApprovalsUi(content, approvals = listOf(approval.value), waitingCount = 1),
                     host = null, query = TextFieldValue(), draft = TextFieldValue(), nowMillis = 61_000, actions = actions,
                     onQuery = {}, onDraft = {}, onBack = {}, onAgent = {}, onOpenRun = {},
                 )

@@ -19,6 +19,7 @@ import com.bringyour.network.ui.bot.BotSlash
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.harnesses.BotCreateHarnessScreen
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesPage
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.programs.ProgramsPage
 import com.bringyour.network.ui.kit.shown
 import kotlinx.serialization.Serializable
@@ -77,8 +78,8 @@ internal fun BotSessionOpener(
     val viewModel: BotSessionsViewModel = hiltViewModel()
     val home = botRunViewModel(navController)
     val ui = viewModel.sidecar.shown()
-    val controller = viewModel.sidecar.controller
-    LaunchedEffect(controller, run) { if (controller != null) viewModel.actions.openRun(run.runId, run.label) }
+    val holder = viewModel.sidecar.holder
+    LaunchedEffect(holder, run) { if (holder != null) viewModel.actions.openRun(run.runId, run.label) }
     BotSessionSheets(ui, home?.models, viewModel.actions) { navController.openInRun(home, it) }
 }
 
@@ -138,10 +139,9 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
     }
     botPage<BotCreateHarnessRoute> { BotCreateHarnessScreen(onBack = { navController.popBackStack() }) }
     botPage<BotProgramsRoute> {
-        val run = botRunViewModel(navController)
         BotSessionOpener(navController) { open ->
             ProgramsPage(
-                openProblem = run?.threads?.problemRoute { navController.popBackStack() },
+                openProblem = { programId, itemKey -> navController.navigate(BotLeftOpenRoute(programId = programId, itemKey = itemKey)) },
                 viewModel = hiltViewModel(),
                 onBack = { navController.popBackStack() },
                 onRun = open,

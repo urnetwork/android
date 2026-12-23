@@ -40,8 +40,9 @@ class BotRunWiringTest {
         for (open in listOf("openModels", "openBalance", "openAgents", "openSessions", "openHarnesses", "openPrograms")) {
             assertTrue(open, home.contains("$open = $open,"))
         }
-        assertTrue(home.contains("openThreadPrivacy = openThreadPrivacy,"))
-        assertTrue(source("BotRunScreen.kt").contains("openPrivacy = openThreadPrivacy,"))
+        assertTrue(home.contains("openPrivacy = openPrivacy,"))
+        assertTrue(home.contains("openLeftOpen = openLeftOpen,"))
+        assertTrue(source("BotRunScreen.kt").contains("openPrivacy = openPrivacy,"))
         assertFalse(home.contains("SidecarAreaScreen"))
     }
 
@@ -116,7 +117,7 @@ class BotRunWiringTest {
         // the session pill's T9 title and the programs pill's T13 one
         assertEquals(
             setOf(
-                "back", "bot_programs_title", "bot_sessions_title", "cancel", "collapsed", "expanded", "models_title", "no",
+                "back", "bot_programs_title", "bot_sessions_title", "bot_thr_title", "cancel", "collapsed", "expanded", "models_title", "no",
                 "delivery_review_blocker", "delivery_review_check", "delivery_review_dont_send", "delivery_review_failed",
                 "delivery_review_major", "delivery_review_minor", "delivery_review_passed", "delivery_review_reading",
                 "delivery_review_send_anyway", "retry",

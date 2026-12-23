@@ -80,8 +80,8 @@ internal fun BotHarnessesPage(
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    val controller = viewModel.sidecar.controller
-    LaunchedEffect(controller) { if (query.text.isNotEmpty()) viewModel.actions.search("", query.text) }
+    val holder = viewModel.sidecar.holder
+    LaunchedEffect(holder) { if (query.text.isNotEmpty()) viewModel.actions.search("", query.text) }
     BotHarnessesFrame(
         ui = ui,
         host = host.takeIf { ui == null },
