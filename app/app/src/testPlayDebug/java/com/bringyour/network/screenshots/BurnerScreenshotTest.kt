@@ -433,7 +433,16 @@ class BurnerScreenshotTest : ScreenshotTest() {
 
     /** TM10: the host to allow, and one choice of the policy with the step up that is suggested. */
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun policyOfOneDomain() = window("burner-records-policy-compact") {
+    fun policyOfOneDomain() = window("burner-records-policy-compact") { PolicyOfOneDomain() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun policyOfOneDomainLargeFont() = window("burner-records-policy-large-font-compact") { PolicyOfOneDomain() }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun policyOfOneDomainRightToLeft() = window("burner-records-policy-rtl-compact") { PolicyOfOneDomain() }
+
+    @Composable
+    private fun PolicyOfOneDomain() {
         val domain = DomainRow("mail.example", Sdk.SidecarMailDomainSet, checkedMillis = AT)
         RecordsFrame(
             RecordsUi(
