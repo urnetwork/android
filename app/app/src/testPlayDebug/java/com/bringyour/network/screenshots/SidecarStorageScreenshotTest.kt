@@ -44,6 +44,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -194,7 +195,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     }
 
     private fun draw(name: String, page: @Composable () -> Unit) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) { page() } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { page() } }
         compose.captureWindow(name)
     }
 

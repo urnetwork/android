@@ -240,6 +240,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="${applicationId}" />
+                <!-- ChatGPT's return (T67): the same in every app, SidecarPlanAppScheme in the sdk -->
+                <data android:scheme="network.ur" />
             </intent-filter>
         </activity>
 

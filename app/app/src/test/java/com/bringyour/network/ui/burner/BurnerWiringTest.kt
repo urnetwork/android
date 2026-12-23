@@ -94,6 +94,15 @@ class BurnerWiringTest {
     }
 
     @Test
+    fun noScreenLetsAnApprovalSendOrMakeAnythingByItself() {
+        // QD-2011: only where the person asked for that, and no screen asks them yet
+        val asking = moduleFile("$SOURCE_DIR/ui/burner").walk().filter { it.extension == "kt" }
+            .filter { Regex("""finishOnApproval\s*=\s*[^f]""").containsMatchIn(it.readText()) }
+            .map { it.name }.toList()
+        assertEquals(listOf<String>(), asking)
+    }
+
+    @Test
     fun theIndexerCardKeepsItsDestinationAndUsesOneNamedLoadingSlot() {
         val adapter = source("ui/burner/BurnerHomeViewModel.kt")
         assertFalse(adapter.contains("sidecar.search"))

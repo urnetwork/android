@@ -33,12 +33,16 @@ class BurnerSendsModelTest {
         var closed = false
         lateinit var approval: (BurnerPendingApproval) -> Unit
 
+        // the sends an approval would finish by itself
+        var finishing = 0
+
         override fun send(
             draft: BurnerDraft,
             pending: (BurnerPendingApproval) -> Unit,
             answer: (SidecarAnswer) -> Unit,
         ) {
             approval = pending
+            finishing += 1
             send(draft, answer)
         }
 
@@ -84,8 +88,13 @@ class BurnerSendsModelTest {
         model.setSidecar(FakeSidecar(owner))
     }
 
-    private fun send(id: String = "", form: BurnerComposeForm = this.form, outside: Set<String>? = null, owner: String = "a") =
-        model.send(owner, id, BurnerComposeKind.NEW, form, draft(form), outside)
+    private fun send(
+        id: String = "",
+        form: BurnerComposeForm = this.form,
+        outside: Set<String>? = null,
+        owner: String = "a",
+        finishOnApproval: Boolean = false,
+    ) = model.send(owner, id, BurnerComposeKind.NEW, form, draft(form), outside, finishOnApproval)
 
     private fun answer(answer: SidecarAnswer) {
         controller.sends.removeFirst().second(answer)
@@ -157,9 +166,25 @@ class BurnerSendsModelTest {
     }
 
     @Test
+    fun anApprovalNeverSendsUnlessThePersonAskedForThat() {
+        open()
+        // exactly what the screens call
+        val id = model.send("a", "", BurnerComposeKind.NEW, form, draft(), null)
+        assertEquals(0, controller.finishing)
+        answer(SidecarAnswer.ApprovalPending("approval"))
+        assertEquals(BurnerSendStage.Waiting, only().stage)
+        assertTrue(controller.sends.isEmpty())
+        // the choice was one message's: the next press does not carry it on
+        send(finishOnApproval = true)
+        assertEquals(1, controller.finishing)
+        send(id)
+        assertEquals(1, controller.finishing)
+    }
+
+    @Test
     fun aLiveApprovalHoldsTheMessageAndCompletesOnlyTheOriginalPress() {
         open()
-        val id = send()
+        val id = send(finishOnApproval = true)
         controller.approval(BurnerPendingApproval { false })
         runPosted()
         assertEquals(BurnerSendStage.AwaitingApproval, only().stage)
@@ -179,7 +204,7 @@ class BurnerSendsModelTest {
     @Test
     fun editingWithdrawsAndLateAnswersCannotFinishAnotherAttempt() {
         open()
-        val id = send()
+        val id = send(finishOnApproval = true)
         var withdrawals = 0
         controller.approval(BurnerPendingApproval {
             withdrawals += 1
@@ -189,7 +214,7 @@ class BurnerSendsModelTest {
         model.edit(id)
         assertEquals(1, withdrawals)
         assertEquals(BurnerSendStage.Draft, only().stage)
-        send(id, form.copy(subject = "changed"))
+        send(id, form.copy(subject = "changed"), finishOnApproval = true)
         done("stale")
         assertEquals(BurnerSendStage.Sending, only().stage)
         assertTrue(controller.results.isEmpty())
@@ -204,7 +229,7 @@ class BurnerSendsModelTest {
     @Test
     fun aLateWaitAfterAnOwnerChangeIsWithdrawn() {
         open()
-        send()
+        send(finishOnApproval = true)
         val previous = controller
         open("b")
         var withdrawn = false

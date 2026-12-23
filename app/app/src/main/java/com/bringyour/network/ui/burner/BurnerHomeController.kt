@@ -31,7 +31,8 @@ internal interface BurnerHomeController : BurnerSource {
     // have to approve. Asked again once approved, it goes through
     fun createAddress(localPart: String, answer: (SidecarAnswer) -> Unit)
 
-    // The listener is invoked only on a host that can finish this address on approval.
+    // Makes it as soon as it is approved, only where the person asked for that
+    // (QD-2011). [pending] is told only on a host that can.
     fun createAddress(localPart: String, pending: (BurnerPendingApproval) -> Unit, answer: (SidecarAnswer) -> Unit) =
         createAddress(localPart, answer)
 }
