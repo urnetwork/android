@@ -199,7 +199,9 @@ internal class BotRunScreenModel<S : Any>(
     private val reading = mutableSetOf<Read>()
     private val readAgain = mutableSetOf<Read>()
 
-    private var models: BotModels? = null
+    // also what Switch (T10) offers to go on with
+    internal var models by mutableStateOf<BotModels?>(null)
+        private set
     private var pendingLocal: BotAttachedHold? = null
     private var modelsCurrent = false
     private var agentCount: BotAgentCount? = null

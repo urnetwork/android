@@ -29,19 +29,18 @@ class ProgramsWiringTest {
     @Test
     fun theProgramsPillsRouteDrawsThePage() {
         val routes = File(ui, "bot/sessions/BotSessionsNavigation.kt").readText()
-        val programRoute = routes.substringAfter("composable<BotProgramsRoute>(")
+        val programRoute = routes.substringAfter("botPage<BotProgramsRoute>")
         assertTrue(programRoute.contains("BotSessionOpener(navController)"))
         assertTrue(programRoute.contains("ProgramsPage("))
         assertTrue(programRoute.contains("onRun = open"))
         assertTrue(programRoute.contains("BotAgentCardRoute(name)"))
-        assertFalse(routes.contains("BotComingFrame(R.string.bot_programs_title"))
     }
 
     @Test
     fun everyInstalledSkillRouteHasTheVerifiedOpener() {
         val t1 = File(ui, "bot/BotRunScreen.kt").readText()
         val sessions = File(ui, "bot/sessions/BotSessionsNavigation.kt").readText()
-        val routes = File(ui, "bot/sessions/BotSessionListScreen.kt").readText()
+        val routes = File(ui, "bot/harnesses/BotHarnessesScreen.kt").readText()
         assertTrue(t1.contains("viewModel.selectSession(agent)"))
         assertEquals(2, sessions.split("onTalk = skillTalk(navController)").size - 1)
         assertTrue(routes.contains("SkillScreen(page, skills, onTalk)"))

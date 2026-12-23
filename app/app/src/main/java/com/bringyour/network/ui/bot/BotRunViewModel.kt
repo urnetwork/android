@@ -70,6 +70,8 @@ class BotRunViewModel @Inject constructor(
     internal val settings = BotRunSettings.default()
     internal val threads = BotThreadModel()
 
+    internal val models: BotModels? get() = model.models
+
     private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-run") }
 
     // File operations and draft state belong to the bound SDK device.
