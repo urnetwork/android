@@ -188,6 +188,24 @@ internal fun BurnerGroupScreen(
             },
         )
     }
+    ui.confirmingRemove?.let { person ->
+        FoldSafeAlertDialog(
+            onDismissRequest = model::cancelRemove,
+            title = { Text(stringResource(R.string.burner_group_remove_person_accessibility, personTitle(person))) },
+            text = { Text(stringResource(id = R.string.burner_group_remove_line)) },
+            confirmButton = {
+                Button(
+                    onClick = model::remove,
+                    colors = ButtonDefaults.buttonColors(containerColor = CoralFill, contentColor = InkOnBright),
+                ) {
+                    Text(stringResource(id = R.string.remove))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = model::cancelRemove) { Text(stringResource(id = R.string.cancel)) }
+            },
+        )
+    }
     if (ui.inviting || ui.invitation != null) {
         InviteDialog(ui, model, copiedMillis)
     }
@@ -381,7 +399,7 @@ private fun LazyListScope.groupDetails(
             if (group.manages && !person.me) {
                 val action = stringResource(id = R.string.remove)
                 val description = stringResource(R.string.burner_group_remove_person_accessibility, personTitle(person))
-                TextButton(onClick = { model.remove(person.id, group.repoId) }, enabled = ui.canManage) {
+                TextButton(onClick = { model.askRemove(person.id, group.repoId) }, enabled = ui.canManage) {
                     Text(action, Modifier.clearAndSetSemantics { contentDescription = description })
                 }
             }

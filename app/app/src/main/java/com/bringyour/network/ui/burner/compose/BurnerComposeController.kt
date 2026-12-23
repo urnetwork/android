@@ -39,7 +39,8 @@ internal interface BurnerSendsController : BurnerSource {
     // very same draft asked again after the approval goes out
     fun send(draft: BurnerDraft, answer: (SidecarAnswer) -> Unit)
 
-    // Legacy hosts answer once with their usual second-press result.
+    // Sends it as soon as it is approved, only where the person asked for that
+    // for this very message (QD-2011). A host that cannot answers like [send].
     fun send(draft: BurnerDraft, pending: (BurnerPendingApproval) -> Unit, answer: (SidecarAnswer) -> Unit) =
         send(draft, answer)
 
