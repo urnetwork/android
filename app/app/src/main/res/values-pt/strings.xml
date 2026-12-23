@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Não foi possível adicionar algumas pessoas.</string>
     <string name="burner_group_people_heading">Pessoas</string>
     <string name="burner_group_private">Grupo privado</string>
+    <string name="burner_group_remove_line">Quem é removido também perde o acesso ao correio do grupo.</string>
     <string name="burner_group_remove_person_accessibility">Remover %1$s do grupo</string>
     <string name="burner_group_team_status_unavailable">Estado da equipa indisponível</string>
     <string name="burner_group_unavailable">O grupo não está disponível.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Não lido</string>
     <string name="burner_unreadable">Algum correio não pode ser lido neste dispositivo.</string>
     <string name="burner_waiting">À espera de aprovação noutro dispositivo</string>
+    <string name="burner_waiting_address_line">O endereço ainda não foi criado. Depois de o aprovar lá, tente novamente.</string>
     <string name="burner_waiting_line">Ainda nada foi enviado. Depois de aprovar lá, envie novamente.</string>
     <string name="burner_write">Escreva a sua mensagem</string>
     <string name="burner_yesterday">Ontem</string>

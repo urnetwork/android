@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Nie udało się dodać niektórych osób.</string>
     <string name="burner_group_people_heading">Osoby</string>
     <string name="burner_group_private">Grupa prywatna</string>
+    <string name="burner_group_remove_line">Usunięta osoba traci też dostęp do poczty grupy.</string>
     <string name="burner_group_remove_person_accessibility">Usuń członka %1$s z grupy</string>
     <string name="burner_group_team_status_unavailable">Status zespołu jest niedostępny</string>
     <string name="burner_group_unavailable">Grupa jest niedostępna.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Nieprzeczytane</string>
     <string name="burner_unreadable">Części poczty nie można odczytać na tym urządzeniu.</string>
     <string name="burner_waiting">Oczekiwanie na zatwierdzenie na innym urządzeniu</string>
+    <string name="burner_waiting_address_line">Adres nie został jeszcze utworzony. Po zatwierdzeniu go tam spróbuj ponownie.</string>
     <string name="burner_waiting_line">Nic jeszcze nie wysłano. Po zatwierdzeniu tam wyślij ponownie.</string>
     <string name="burner_write">Napisz wiadomość</string>
     <string name="burner_yesterday">Wczoraj</string>

@@ -858,6 +858,7 @@
     <string name="burner_group_partial">افزودن بعضی افراد ممکن نشد.</string>
     <string name="burner_group_people_heading">افراد</string>
     <string name="burner_group_private">گروه خصوصی</string>
+    <string name="burner_group_remove_line">با حذف هر فرد، دسترسی او به نامه‌های گروه هم پایان می‌یابد.</string>
     <string name="burner_group_remove_person_accessibility">حذف %1$s از گروه</string>
     <string name="burner_group_team_status_unavailable">وضعیت تیم در دسترس نیست</string>
     <string name="burner_group_unavailable">گروه در دسترس نیست.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">خوانده‌نشده</string>
     <string name="burner_unreadable">برخی نامه‌ها در این دستگاه خوانده نمی‌شوند.</string>
     <string name="burner_waiting">در انتظار تأیید روی دستگاهی دیگر</string>
+    <string name="burner_waiting_address_line">این نشانی هنوز ایجاد نشده است. پس از تأیید آنجا، دوباره امتحان کنید.</string>
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
     <string name="burner_write">پیام خود را بنویسید</string>
     <string name="burner_yesterday">دیروز</string>

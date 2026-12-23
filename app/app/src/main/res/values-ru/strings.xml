@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Не удалось добавить некоторых людей.</string>
     <string name="burner_group_people_heading">Люди</string>
     <string name="burner_group_private">Закрытая группа</string>
+    <string name="burner_group_remove_line">Удалённый участник также теряет доступ к почте группы.</string>
     <string name="burner_group_remove_person_accessibility">Удалить %1$s из группы</string>
     <string name="burner_group_team_status_unavailable">Статус команды недоступен</string>
     <string name="burner_group_unavailable">Группа недоступна.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Не прочитано</string>
     <string name="burner_unreadable">Часть писем нельзя прочитать на этом устройстве.</string>
     <string name="burner_waiting">Ожидает одобрения на другом устройстве</string>
+    <string name="burner_waiting_address_line">Адрес ещё не создан. После одобрения на том устройстве попробуйте снова.</string>
     <string name="burner_waiting_line">Пока ничего не отправлено. Одобрите там и отправьте снова.</string>
     <string name="burner_write">Напишите письмо</string>
     <string name="burner_yesterday">Вчера</string>

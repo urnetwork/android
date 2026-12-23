@@ -20,10 +20,10 @@ class BurnerIndexerStatusModelTest {
     }
 
     @Test
-    fun unknownOrRefusedMailStandingKeepsTheExistingComingScreen() {
+    fun unknownOrRefusedMailStandingNeverOpensSetup() {
         val noSearch = { throw AssertionError("Unknown mail must not read search indexers") }
-        assertEquals(BurnerIndexerStatus.Setup, readBurnerIndexerStatus({ true }, { null }, noSearch))
-        assertEquals(BurnerIndexerStatus.Setup, readBurnerIndexerStatus({ true }, { error("Refused") }, noSearch))
+        assertEquals(BurnerIndexerStatus.Unavailable, readBurnerIndexerStatus({ true }, { null }, noSearch))
+        assertEquals(BurnerIndexerStatus.Unavailable, readBurnerIndexerStatus({ true }, { error("Refused") }, noSearch))
     }
 
     @Test

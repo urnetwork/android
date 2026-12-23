@@ -96,6 +96,13 @@ class BurnerHomeScreenModelTest {
             creates.addLast(localPart to answer)
         }
 
+        // no screen lets the approval make the address by itself (QD-2011)
+        override fun createAddress(
+            localPart: String,
+            pending: (BurnerPendingApproval) -> Unit,
+            answer: (SidecarAnswer) -> Unit,
+        ) = throw AssertionError("The person did not ask for that")
+
         override fun close() {
             closed = true
             events.add("$name:close")

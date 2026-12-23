@@ -858,6 +858,7 @@
     <string name="burner_group_partial">一部の人を追加できませんでした。</string>
     <string name="burner_group_people_heading">メンバー</string>
     <string name="burner_group_private">非公開グループ</string>
+    <string name="burner_group_remove_line">削除された人は、グループのメールにもアクセスできなくなります。</string>
     <string name="burner_group_remove_person_accessibility">グループから%1$sを削除</string>
     <string name="burner_group_team_status_unavailable">チームの状態を確認できません</string>
     <string name="burner_group_unavailable">グループを利用できません。</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">未読</string>
     <string name="burner_unreadable">この端末では読めないメールがあります。</string>
     <string name="burner_waiting">ほかのデバイスでの承認待ちです</string>
+    <string name="burner_waiting_address_line">アドレスはまだ作成されていません。そちらで承認してから、もう一度お試しください。</string>
     <string name="burner_waiting_line">まだ何も送信されていません。そのデバイスで承認してから、もう一度送信してください。</string>
     <string name="burner_write">メッセージを入力</string>
     <string name="burner_yesterday">昨日</string>

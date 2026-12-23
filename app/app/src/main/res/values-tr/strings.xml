@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Bazı kişiler eklenemedi.</string>
     <string name="burner_group_people_heading">Kişiler</string>
     <string name="burner_group_private">Özel grup</string>
+    <string name="burner_group_remove_line">Çıkarılan kişi grubun postalarına erişimini de kaybeder.</string>
     <string name="burner_group_remove_person_accessibility">%1$s adlı kişiyi gruptan çıkar</string>
     <string name="burner_group_team_status_unavailable">Ekip durumu kullanılamıyor</string>
     <string name="burner_group_unavailable">Grup kullanılamıyor.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Okunmadı</string>
     <string name="burner_unreadable">Bazı postalar bu cihazda okunamıyor.</string>
     <string name="burner_waiting">Başka bir cihazda onay bekleniyor</string>
+    <string name="burner_waiting_address_line">Adres henüz oluşturulmadı. Orada onayladıktan sonra yeniden deneyin.</string>
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
     <string name="burner_write">İletinizi yazın</string>
     <string name="burner_yesterday">Dün</string>

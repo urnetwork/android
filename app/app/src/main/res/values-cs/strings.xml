@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Některé lidi se nepodařilo přidat.</string>
     <string name="burner_group_people_heading">Lidé</string>
     <string name="burner_group_private">Soukromá skupina</string>
+    <string name="burner_group_remove_line">Odebraná osoba ztratí také přístup k poště skupiny.</string>
     <string name="burner_group_remove_person_accessibility">Odebrat %1$s ze skupiny</string>
     <string name="burner_group_team_status_unavailable">Stav týmu není k dispozici</string>
     <string name="burner_group_unavailable">Skupina není dostupná.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Nepřečteno</string>
     <string name="burner_unreadable">Část pošty nelze na tomto zařízení přečíst.</string>
     <string name="burner_waiting">Čeká se na schválení na jiném zařízení</string>
+    <string name="burner_waiting_address_line">Adresa zatím není vytvořená. Až to tam schválíte, zkuste to znovu.</string>
     <string name="burner_waiting_line">Zatím se nic neodeslalo. Až to tam schválíte, odešlete zprávu znovu.</string>
     <string name="burner_write">Napište zprávu</string>
     <string name="burner_yesterday">Včera</string>

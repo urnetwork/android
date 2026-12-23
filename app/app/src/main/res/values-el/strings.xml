@@ -858,6 +858,7 @@
     <string name="burner_group_partial">Δεν ήταν δυνατή η προσθήκη ορισμένων ατόμων.</string>
     <string name="burner_group_people_heading">Άτομα</string>
     <string name="burner_group_private">Ιδιωτική ομάδα</string>
+    <string name="burner_group_remove_line">Όποιος αφαιρείται χάνει και την πρόσβαση στα email της ομάδας.</string>
     <string name="burner_group_remove_person_accessibility">Αφαίρεση του μέλους %1$s από την ομάδα</string>
     <string name="burner_group_team_status_unavailable">Η κατάσταση της ομάδας δεν είναι διαθέσιμη</string>
     <string name="burner_group_unavailable">Η ομάδα δεν είναι διαθέσιμη.</string>
@@ -1099,6 +1100,7 @@
     <string name="burner_unread_mark">Μη αναγνωσμένο</string>
     <string name="burner_unreadable">Κάποια αλληλογραφία δεν διαβάζεται σε αυτή τη συσκευή.</string>
     <string name="burner_waiting">Αναμονή έγκρισης σε άλλη συσκευή</string>
+    <string name="burner_waiting_address_line">Η διεύθυνση δεν έχει δημιουργηθεί ακόμη. Αφού την εγκρίνετε εκεί, δοκιμάστε ξανά.</string>
     <string name="burner_waiting_line">Δεν στάλθηκε τίποτα ακόμη. Αφού το εγκρίνετε εκεί, στείλτε το ξανά.</string>
     <string name="burner_write">Γράψτε το μήνυμά σας</string>
     <string name="burner_yesterday">Χθες</string>
