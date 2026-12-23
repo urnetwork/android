@@ -1,6 +1,10 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.kit.KitBody
@@ -11,6 +15,7 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.GuestSettingsScreen
+import com.bringyour.network.ui.settings.SidecarSettings
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
 import com.bringyour.network.ui.settings.approvals.ApprovalField
@@ -49,6 +54,7 @@ import com.bringyour.network.ui.settings.privacy.PrivacyFrame
 import com.bringyour.network.ui.settings.privacy.PrivacyUi
 import com.bringyour.network.ui.settings.privacy.SavedSecret
 import com.bringyour.network.ui.shell.ShellRow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -149,6 +155,13 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun privacyWide() = draw("settings-privacy-expanded") { Privacy(privacy) }
 
+    /** The sidecar's part of Settings, without the app's own rows around it. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun settingsRows() = draw("settings-compact") {
+        Column(Modifier.padding(16.dp)) { SidecarSettings(SidecarSettingsLinks(settingRows) {}) }
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun guestSettings() = draw("settings-guest-compact") {
@@ -156,7 +169,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     }
 
     private fun draw(name: String, page: @Composable () -> Unit) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) { page() } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { page() } }
         compose.captureWindow(name)
     }
 

@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.sidecar.SidecarHostState
@@ -11,6 +12,9 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
+import com.bringyour.network.ui.shell.ShellBar
+import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.support.SupportActions
 import com.bringyour.network.ui.support.SupportAgents
 import com.bringyour.network.ui.support.SupportAttachments
@@ -42,6 +46,15 @@ class SupportScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
     fun conversationRightToLeft() = draw("support-rtl", conversation)
+
+    /** The shell's own parts (ST1): the migration bar over a tab, and the five tabs. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun migrationBar() = drawBar("shell-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun migrationBarExpanded() = drawBar("shell-expanded")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -106,10 +119,27 @@ class SupportScreenshotTest : ScreenshotTest() {
 
     private fun draw(name: String, ui: SupportUi, text: String = "") {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) { Support(ui, text) }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) { Support(ui, text) }
         }
         compose.captureWindow(name)
     }
+
+    private fun drawBar(name: String) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
+                Column {
+                    ShellBarLine(bar) {}
+                    Support(conversation, "")
+                }
+            }
+        }
+        compose.captureWindow(name)
+    }
+
+    private val bar = ShellBar(
+        kindId = "waiting", repoCount = 3, byteCount = 1_200_000_000, movedByteCount = 0, holderName = "sam-phone",
+        destinationName = "nas", skippedRepoNames = emptyList(), endsAtMillis = 0, actionId = "move", screenId = "storage_move",
+    )
 
     @Composable
     private fun Support(ui: SupportUi, text: String) =
