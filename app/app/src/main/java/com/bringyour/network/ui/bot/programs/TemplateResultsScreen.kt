@@ -96,7 +96,7 @@ private class ResultsText(
     val agentsDraft: String,
 )
 
-private fun checkName(check: ResultCheck): String = listOf(check.tool, check.language).filter { it.isNotEmpty() }.joinToString(" · ")
+private fun checkName(check: ResultCheck): String = kitFacts(check.tool, check.language).orEmpty()
 
 private fun KitColumnScope.pulls(checks: ResultChecks) {
     if (checks.open == null && checks.changes == null) return

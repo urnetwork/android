@@ -2,6 +2,7 @@ package com.bringyour.network.ui.kit
 
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
@@ -368,14 +369,23 @@ private fun cleanPart(part: KitPart): KitPart {
 /**
  * The facts of a row's one supporting line, the blank ones left out: "This
  * device · 9 min. ago". Null for none. In a language written from right to
- * left each stays whole: a Latin name before it would take a time apart.
+ * left each stays whole: a Latin name before it would take a time apart. Where
+ * the app writes Arabic-Indic or Persian digits a comma stands between them:
+ * their zero is a dot, and "2 · 2 of 4" would be read as 202.
  */
-internal fun kitFacts(vararg facts: String?): String? {
-    val rightToLeft = Locale.getDefault().language in RIGHT_TO_LEFT
-    return facts.filter { !it.isNullOrBlank() }.joinToString(" · ") { if (rightToLeft) "\u2068$it\u2069" else it.orEmpty() }.ifEmpty { null }
+internal fun kitFacts(vararg facts: String?): String? = kitFacts(facts.asList())
+
+internal fun kitFacts(facts: List<String?>): String? {
+    val locale = Locale.getDefault()
+    val rightToLeft = locale.language in RIGHT_TO_LEFT
+    val between = if (DecimalFormatSymbols.getInstance(locale).zeroDigit in DOT_ZEROS) "\u060c " else " · "
+    return facts.filter { !it.isNullOrBlank() }.joinToString(between) { if (rightToLeft) "\u2068$it\u2069" else it.orEmpty() }.ifEmpty { null }
 }
 
 private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")
+
+/** The Arabic-Indic and the Persian zero. */
+private const val DOT_ZEROS = "\u0660\u06f0"
 
 /** How exact an amount of money is. */
 internal enum class KitMoney {
@@ -403,9 +413,12 @@ internal fun kitMoney(nanoUsd: Long, form: KitMoney, locale: Locale): String {
             KitMoney.Exact -> NANO_DIGITS
         }
     }
+    // a line written from right to left would turn "US$" into "$US"
+    fun words(amount: BigDecimal) =
+        format.format(amount).let { if (locale.language in RIGHT_TO_LEFT) it.replace("US$", "US$\u200e") else it }
     val roundsToZero = nanoUsd != 0L && amount.setScale(format.maximumFractionDigits, RoundingMode.HALF_UP).signum() == 0
-    if (!roundsToZero) return format.format(amount)
-    val least = format.format(BigDecimal.ONE.movePointLeft(format.maximumFractionDigits).multiply(BigDecimal(amount.signum())))
+    if (!roundsToZero) return words(amount)
+    val least = words(BigDecimal.ONE.movePointLeft(format.maximumFractionDigits).multiply(BigDecimal(amount.signum())))
     return if (0 < nanoUsd) "< $least" else "> $least"
 }
 

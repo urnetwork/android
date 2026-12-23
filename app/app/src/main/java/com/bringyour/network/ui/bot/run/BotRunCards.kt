@@ -208,7 +208,7 @@ private fun QuestionOutcome(question: BotRunQuestion) {
     KitGroup {
         KitRow(
             title = question.parts.firstOrNull()?.question.orEmpty(),
-            supporting = kitFacts(state, question.why, question.answers.joinToString(" · ") { it.second }.ifEmpty { null }),
+            supporting = kitFacts(listOf(state, question.why) + question.answers.map { it.second }),
         )
     }
 }

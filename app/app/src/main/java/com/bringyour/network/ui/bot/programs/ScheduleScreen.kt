@@ -490,7 +490,7 @@ private fun AllowedRows(terms: ScheduleTerms) {
         )
     }
     terms.finishes.forEach { finish ->
-        SentenceRow(untrusted(finish.repository) + " · " + untrusted(finish.branch), finishWords(finish))
+        SentenceRow(kitFacts(untrusted(finish.repository), untrusted(finish.branch)).orEmpty(), finishWords(finish))
     }
 }
 

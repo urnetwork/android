@@ -303,9 +303,9 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
         val widest = maxWidth / 2
+        fun size(pill: BotRunPill) = measurer.measure(pill.text, KitType.detail, softWrap = false, maxLines = 1).size
         fun width(pill: BotRunPill): Dp {
-            val text = with(density) { measurer.measure(pill.text, KitType.detail, softWrap = false, maxLines = 1).size.width.toDp() }
-            val whole = text + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
+            val whole = with(density) { size(pill).width.toDp() } + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
             return if (pill.isName) whole.coerceAtMost(widest) else whole
         }
         val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary) }
@@ -315,8 +315,10 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
         // the fullest words that stand whole on one line; the shortest scroll where even they don't
         val rows = if (wide) listOf(row(named, open), row(named, counted), row(marked, counted)) else listOf(row(marked, open), row(marked, counted))
         val pills = rows.firstOrNull { row -> row.fold(-gap) { sum, pill -> sum + width(pill) + gap } <= maxWidth } ?: rows.last()
+        // some scripts have taller lines than others, a model's name beside an Arabic word
+        val line = with(density) { pills.maxOf { size(it).height }.toDp() }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
-            pills.forEach { Pill(it, side, widest = if (it.isName) widest else Dp.Infinity) }
+            pills.forEach { Pill(it, side, line, widest = if (it.isName) widest else Dp.Infinity) }
         }
     }
 }
@@ -331,9 +333,9 @@ private data class BotRunPill(
     @DrawableRes val icon: Int? = null,
 )
 
-/** A short fact with its page behind it, whole up to [widest]. */
+/** A short fact with its page behind it, whole up to [widest], on a line [line] high. */
 @Composable
-private fun Pill(pill: BotRunPill, side: Dp, widest: Dp) {
+private fun Pill(pill: BotRunPill, side: Dp, line: Dp, widest: Dp) {
     Box(
         Modifier
             .then(if (pill.onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = pill.onOpen))
@@ -344,7 +346,8 @@ private fun Pill(pill: BotRunPill, side: Dp, widest: Dp) {
             Modifier
                 .widthIn(max = widest)
                 .border(KitSpace.hairline, MainBorderBase, KitShape.full)
-                .padding(horizontal = side, vertical = KitSpace.xs),
+                .padding(horizontal = side, vertical = KitSpace.xs)
+                .heightIn(min = line),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {

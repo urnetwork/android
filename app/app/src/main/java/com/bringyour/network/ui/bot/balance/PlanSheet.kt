@@ -328,7 +328,7 @@ private fun PlanComparison(ui: PlansUi) {
             KitFacts(
                 listOfNotNull(
                     KitFact(stringResource(R.string.compute_tier_community_pro), stringResource(R.string.compute_tier_local)),
-                    KitFact(ui.plans.filter { it.compute }.joinToString(" · ") { it.name }, stringResource(R.string.compute_tier_includes)),
+                    KitFact(kitFacts(ui.plans.filter { it.compute }.map { it.name }).orEmpty(), stringResource(R.string.compute_tier_includes)),
                     ui.plan("team")?.let { KitFact(it.name, stringResource(R.string.compute_tier_team)) },
                     price(R.string.compute_service_enclaves, ui.enclaveMonthNanoUsd) {
                         stringResource(R.string.compute_per_month, kitMoney(it, KitMoney.Exact, locale))

@@ -182,6 +182,9 @@ class KitRulesTest {
         val before = Locale.getDefault()
         try {
             Locale.setDefault(Locale.forLanguageTag("ar"))
+            assertEquals("\u2068nas\u2069\u060c \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
+            // in the Emirates Arabic is written with Latin digits, which a dot can stand beside
+            Locale.setDefault(Locale.forLanguageTag("ar-AE"))
             assertEquals("\u2068nas\u2069 · \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
         } finally {
             Locale.setDefault(before)
@@ -194,6 +197,14 @@ class KitRulesTest {
             val form = checkNotNull(case.enum<KitMoney>("form"))
             assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
         }
+    }
+
+    // the mark after it keeps "US$" from being turned round
+    @Test
+    fun theDollarStaysTheRightWayRoundFromRightToLeft() {
+        val arabic = kitMoney(12_400_000_000, KitMoney.Balance, Locale.forLanguageTag("ar"))
+        assertTrue(arabic, "US$\u200e" in arabic)
+        assertTrue("\u200e" !in kitMoney(12_400_000_000, KitMoney.Balance, Locale.CANADA_FRENCH))
     }
 
     // in no shared vector: only this list asks for the places, the other apps' own layouts give them

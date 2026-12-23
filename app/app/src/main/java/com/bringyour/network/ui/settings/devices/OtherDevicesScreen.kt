@@ -33,6 +33,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
@@ -265,7 +266,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
     val cosign = if (1 < revocation.signatureCount) stringResource(R.string.other_device_admin_approval) else null
     val presence = if (revocation.noPresence) stringResource(R.string.other_device_no_key_here) else null
     val lost = stringResource(R.string.other_device_lost_effect)
-    val effects = revocation.counts.mapValues { (effect, count) -> stringResource(revokeEffect(effect)) + " · " + count }
+    val effects = revocation.counts.mapValues { (effect, count) -> kitFacts(stringResource(revokeEffect(effect)), count.toString()).orEmpty() }
     KitScreen(
         title = name,
         onBack = actions::back,
