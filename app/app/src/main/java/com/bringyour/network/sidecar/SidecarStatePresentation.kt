@@ -24,8 +24,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
     SidecarHostState.Off -> SidecarStateWords(R.string.sidecar_state_off)
     SidecarHostState.NotSignedIn -> SidecarStateWords(R.string.sidecar_state_not_signed_in)
     SidecarHostState.Paused -> SidecarStateWords(R.string.sidecar_state_paused)
-    SidecarHostState.Starting,
-    SidecarHostState.StartingForAnother -> SidecarStateWords(R.string.sidecar_state_starting)
+    SidecarHostState.Starting -> SidecarStateWords(R.string.sidecar_state_starting)
     SidecarHostState.Locked -> SidecarStateWords(R.string.sidecar_state_locked)
     is SidecarHostState.Unenrolled -> SidecarStateWords(
         when (state.reason) {

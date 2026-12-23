@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.support
 
-import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -43,9 +41,9 @@ internal class SupportNotifications(private val notifier: SupportNotifier) {
         if (next) notifier.withdrawAll()
     }
 
-    /** The state of the host: what was notified goes with the person it was for. */
-    fun setHost(host: SidecarHostState) {
-        if (sidecarSurfaceForgets(host)) setOwner("")
+    /** What was notified goes with the person it was for (SidecarHost.forgets). */
+    fun setForgets(forgets: Boolean) {
+        if (forgets) setOwner("")
     }
 
     /** Whose Sidecar is open, by its id. */
