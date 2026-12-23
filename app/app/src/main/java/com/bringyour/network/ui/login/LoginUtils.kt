@@ -121,7 +121,7 @@ fun launchBittensorBridge(context: Context, url: String): Boolean {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
             true
         } catch (e: Exception) {
-            Log.i("LoginUtils", "unable to open the bittensor bridge: ${e.message}")
+            Log.i("LoginUtils", "unable to open the bittensor bridge: ${e.javaClass.simpleName}")
             false
         }
     }
@@ -171,7 +171,7 @@ fun launchBittensorSignMessage(
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
             true
         } catch (e: Exception) {
-            Log.i("LoginUtils", "unable to launch bittensor sign message: ${e.message}")
+            Log.i("LoginUtils", "unable to launch bittensor sign message: ${e.javaClass.simpleName}")
             false
         }
     }
@@ -796,7 +796,7 @@ fun finishBrowserSignIn(
     } catch (e: Exception) {
         val message = e.message ?: ""
         val code = errorCodeOf(message)
-        log("${provider.authJwtType} sign-in: $message")
+        log("${provider.authJwtType} sign-in: $code")
         if (code == Sdk.BrowserSignInErrorCodeNotThisAttempt) {
             return BrowserSignInOutcome.Ignored
         }
@@ -873,7 +873,7 @@ private fun launchInBrowser(context: Context, uri: Uri): Boolean {
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
             true
         } catch (e: Exception) {
-            Log.i("LoginUtils", "unable to open the browser: ${e.message}")
+            Log.i("LoginUtils", "unable to open the browser: ${e.javaClass.simpleName}")
             false
         }
     }
