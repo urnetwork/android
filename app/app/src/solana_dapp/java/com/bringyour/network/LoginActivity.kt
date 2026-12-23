@@ -174,7 +174,7 @@ class LoginActivity : AppCompatActivity() {
                         forwardSsoAddSignInReturn(this, SsoProvider.APPLE, u, MainActivity::class.java)
                         return
                     }
-                    Log.i(TAG, "appleOAuthLogin $u")
+                    Log.i(TAG, "appleOAuthLogin")
                     appleOAuthLogin(u)
                 } else if (browserSignIn != null) {
                     // Microsoft's and X's returns, the sdk's browser flow
@@ -222,11 +222,11 @@ class LoginActivity : AppCompatActivity() {
                     }
                     if (bridgeUri.getQueryParameter("purpose") == BITTENSOR_SIGN_PURPOSE_CONNECT && app.device != null) {
                         // the earnings screen's wallet connect: the main activity owns that flow
-                        Log.i(TAG, "forwardWalletConnectToMain $bridgeUri")
+                        Log.i(TAG, "forwardWalletConnectToMain")
                         forwardWalletConnectToMain(bridgeUri)
                         return
                     }
-                    Log.i(TAG, "bittensorSignMessageLogin $bridgeUri")
+                    Log.i(TAG, "bittensorSignMessageLogin")
                     bittensorSignMessageLogin(bridgeUri)
                 } else if (Top200Bindings.isSignLink(u.scheme, u.host, u.path)) {
                     // Earnings › Top 200 › Sign fleet binding: the link only fills the screen's
@@ -238,7 +238,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
-                    Log.i(TAG, "createWithUri $u")
+                    Log.i(TAG, "createWithUri ${u.scheme}://${u.host}${u.path}")
                     createWithUri(u)
                 }
             }
@@ -430,7 +430,7 @@ class LoginActivity : AppCompatActivity() {
                         isLoadingAuthCode = false
                         sessionLimitMessage?.let { loginViewModel.setLoginError(it) }
                     }
-                    Log.i(TAG, "authCodeLogin: error: result is: $result")
+                    Log.i(TAG, "authCodeLogin: error: code=${result?.error?.code}")
                 }
 
             } ?: run {
@@ -480,7 +480,7 @@ class LoginActivity : AppCompatActivity() {
             intent.putExtra(SnWalletConnectExtras.SIGNATURE, signature)
             intent.putExtra(SnWalletConnectExtras.MESSAGE, message)
         } else {
-            Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
+            Log.i(TAG, "wallet connect: error")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
         ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
@@ -515,7 +515,7 @@ class LoginActivity : AppCompatActivity() {
             }
         }
         if (error != null || authJwt.isNullOrEmpty()) {
-            Log.i(TAG, "appleOAuthLogin: error: $error")
+            Log.i(TAG, "appleOAuthLogin: error")
             loginViewModel.setLoginError(signInRefusalLine(error, getString(R.string.login_error)))
             return
         }
@@ -705,7 +705,7 @@ class LoginActivity : AppCompatActivity() {
             message.isNullOrEmpty() ||
             (purpose != BITTENSOR_SIGN_PURPOSE_LOGIN && purpose != BITTENSOR_SIGN_PURPOSE_CREATE)
         ) {
-            Log.i(TAG, "bittensorSignMessageLogin: error: code=$errorCode message=$errorMessage")
+            Log.i(TAG, "bittensorSignMessageLogin: error")
             loginViewModel.setLoginError(errorMessage ?: getString(R.string.login_error))
             return
         }
