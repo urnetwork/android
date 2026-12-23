@@ -30,11 +30,8 @@ internal class AutofillBookController(
 ) : AutofillFillController {
     override fun watchComponents(changed: () -> Unit) = watch(changed)
 
-    override fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit) =
-        read(answer) { book ->
-            val request = AutofillJson.query(target, limit)
-            AutofillJson.logins(book.fillLogins(request), target, limit)
-        }
+    override fun logins(ask: AutofillAsk, answer: (BurnerRead<AutofillPage<AutofillLogin>>) -> Unit) =
+        read(answer) { book -> AutofillJson.logins(book.fillLogins(AutofillJson.query(ask)), ask) }
 
     override fun secret(entryId: String, site: AutofillSite, answer: (BurnerRead<AutofillSecret>) -> Unit) =
         read(answer) { book ->
