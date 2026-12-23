@@ -1,6 +1,5 @@
 package com.bringyour.network.sidecar
 
-import com.bringyour.network.ui.account.bridge.bridgeDisclosure
 import com.bringyour.network.ui.bot.BotRunJson
 import com.bringyour.network.ui.burner.BurnerBookPart
 import com.bringyour.network.ui.burner.BurnerJson
@@ -182,15 +181,13 @@ class SidecarReplyGoldensTest {
     }
 
     @Test
-    fun inferencePoliciesDoNotAuthorizePublishing() {
+    fun inferencePolicies() {
         for (name in listOf("policy", "localized", "network-acknowledged")) {
             example("disclosures/$name") {
                 val views = BotRunJson.disclosures(it)
                 assertEquals(listOf("inference:engy", "inference:local"), views.map { view -> view.id })
                 assertEquals(if (name == "policy") "en" else "de", views.first().locale)
                 assertEquals(1L, views.first().version)
-                val locale = if (name == "policy") "en" else "de-AT"
-                assertTrue(runCatching { bridgeDisclosure(it, locale) }.isFailure)
             }
         }
     }

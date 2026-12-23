@@ -1,6 +1,5 @@
 package com.bringyour.network.ui
 
-import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
 import com.bringyour.network.ui.introduction.LocalIntroConnector
@@ -1586,6 +1585,7 @@ fun MainNavContent(
     betaViewModel: BetaViewModel = hiltViewModel<BetaViewModel>(),
 ) {
     val sidecarShell = shell.open
+    val betaPreview = shell.titled && !shell.open
     val betaCardUi by betaViewModel.card.collectAsState()
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
