@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.MainBorderBase
 
@@ -99,13 +100,11 @@ internal fun <R : KitRowValue> KitWindowList(
     AskNearEnds(window, state, onBefore, onAfter)
     val tellFollowing by rememberUpdatedState(onFollowing)
     LaunchedEffect(state.following) { tellFollowing(state.following) }
-    // a thread shorter than the page stands at its end, by the field that answers it
-    val atEnd = window.newest == KitNewest.Last && window.rows.isNotEmpty()
     LazyColumn(
         modifier.tabletReadableColumn().fillMaxSize(),
         state.list,
         contentPadding = kitColumnPadding,
-        verticalArrangement = if (atEnd) Arrangement.Bottom else Arrangement.Top,
+        verticalArrangement = if (window.newest == KitNewest.Last) ThreadAtEnd(entries.size) else Arrangement.Top,
     ) {
         val column = KitColumnScope(this)
         column.head()
@@ -123,6 +122,13 @@ internal fun <R : KitRowValue> KitWindowList(
                 }
             }
         }
+    }
+}
+
+// A thread shorter than its page: its [count] entries stand at the end, by the field that answers it, and the head stays at the top.
+private data class ThreadAtEnd(val count: Int) : Arrangement.Vertical {
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+        kitThreadPlaces(totalSize, sizes, count).copyInto(outPositions)
     }
 }
 

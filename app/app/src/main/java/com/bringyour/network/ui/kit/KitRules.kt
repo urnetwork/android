@@ -386,5 +386,26 @@ internal fun kitMoney(nanoUsd: Long, form: KitMoney, locale: Locale): String {
     return if (0 < nanoUsd) "< $least" else "> $least"
 }
 
+/**
+ * Where each piece of a thread stands on a page [height] high that holds them
+ * all: what is over the rows from the top, and the last [count] pieces, the
+ * rows, at the end.
+ */
+internal fun kitThreadPlaces(height: Int, sizes: IntArray, count: Int): IntArray {
+    val places = IntArray(sizes.size)
+    val head = (sizes.size - count).coerceAtLeast(0)
+    var top = 0
+    for (i in 0 until head) {
+        places[i] = top
+        top += sizes[i]
+    }
+    var end = height
+    for (i in sizes.lastIndex downTo head) {
+        end -= sizes[i]
+        places[i] = end
+    }
+    return places
+}
+
 private const val NANO_DIGITS = 9
 private val CENT = BigDecimal("0.01")

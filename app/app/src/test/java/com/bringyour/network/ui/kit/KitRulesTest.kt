@@ -35,6 +35,8 @@ class KitRulesTest {
 
     private fun JsonElement.floats(): List<Float> = (this as JsonArray).map { it.jsonPrimitive.float }
 
+    private fun JsonObject.ints(key: String): IntArray = getValue(key).jsonArray.map { it.jsonPrimitive.int }.toIntArray()
+
     @Test
     fun aListTakesItsFormFromItsSize() {
         for (case in cases("tiers")) {
@@ -171,6 +173,14 @@ class KitRulesTest {
         for (case in cases("money")) {
             val form = checkNotNull(case.enum<KitMoney>("form"))
             assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
+        }
+    }
+
+    @Test
+    fun aShortThreadStandsAtItsEndUnderItsHead() {
+        for (case in cases("thread_places")) {
+            val places = kitThreadPlaces(case.getValue("height").jsonPrimitive.int, case.ints("sizes"), case.getValue("rows").jsonPrimitive.int)
+            assertEquals("$case", case.ints("places").toList(), places.toList())
         }
     }
 }

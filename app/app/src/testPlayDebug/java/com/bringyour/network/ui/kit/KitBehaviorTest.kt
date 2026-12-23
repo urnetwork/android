@@ -141,13 +141,13 @@ class KitBehaviorTest : ScreenshotTest() {
     private fun held(rows: List<Line>, older: KitMore = KitMore.End, newer: KitMore = KitMore.End, newest: KitNewest = KitNewest.Last) =
         KitWindow(rows, newest, older, newer, version = window.version + 1)
 
-    private fun thread() = compose.setContent {
+    private fun thread(head: KitColumnScope.() -> Unit = {}) = compose.setContent {
         URNetworkTheme {
             state = rememberKitWindowState()
             Box(Modifier.fillMaxWidth().height(height.dp)) {
                 KitWindowList(
                     window, "Older messages couldn’t be read.", { older++ }, { newer++ },
-                    state = state, onFollowing = { following += it }, onCard = false,
+                    state = state, onFollowing = { following += it }, onCard = false, head = head,
                 ) {
                     Text("line ${it.id}", Modifier.height((it.lines * 60).dp))
                 }
@@ -177,6 +177,23 @@ class KitBehaviorTest : ScreenshotTest() {
         compose.waitForIdle()
         assertFalse(state.list.canScrollForward)
         assertTrue(state.following)
+    }
+
+    @Test
+    fun aShortThreadStandsAtItsEndAndItsHeadAtTheTop() {
+        window = held(lines(1..2))
+        thread { block("head") { Text("what may be sent") } }
+        fun bounds(text: String) = compose.onNodeWithText(text).getUnclippedBoundsInRoot()
+        val head = bounds("what may be sent").top
+        val end = bounds("line 2").bottom
+        assertTrue("the head at the top, $head", head.value < 60)
+        assertTrue("the newest at the end, $end", 520 < end.value)
+        window = held(lines(1..3))
+        assertEquals(end.value, bounds("line 3").bottom.value, 0.5f)
+        assertEquals(head.value, bounds("what may be sent").top.value, 0.5f)
+        // a search that finds nothing moves neither
+        window = held(listOf())
+        assertEquals(head.value, bounds("what may be sent").top.value, 0.5f)
     }
 
     @Test
