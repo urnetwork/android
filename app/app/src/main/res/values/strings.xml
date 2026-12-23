@@ -396,7 +396,6 @@
     <string name="blocked_locations_load_failed">Couldn\'t load your blocked locations. Pull down to try again.</string>
     <string name="blocks">Blocks</string>
     <string name="bonus_referral_code_label">Bonus referral code</string>
-    <string name="bot_agent_addresses">Addresses</string>
     <string name="bot_agent_gone">This agent is no longer available</string>
     <string name="bot_agent_harness">Harness</string>
     <string name="bot_agent_host">Host</string>
@@ -409,7 +408,6 @@
     <string name="bot_agent_retired">Retired</string>
     <string name="bot_agent_run_open">In progress</string>
     <string name="bot_agent_runs_on">Runs on</string>
-    <string name="bot_agent_started_at">Started %1$s</string>
     <string name="bot_agent_started_by_at">Started by %1$s %2$s</string>
     <string name="bot_agent_started_by_you_at">Started by you %1$s</string>
     <string name="bot_agent_status">Status</string>
@@ -432,9 +430,12 @@
     <string name="bot_agents_live_unavailable">Live updates stopped</string>
     <string name="bot_agents_message_withheld">Withheld: the sender isn’t verified</string>
     <string name="bot_agents_needs_approval">Needs your approval</string>
+    <string name="bot_agents_no_match">Nothing here matches.</string>
     <string name="bot_agents_none_active">No agents are active</string>
     <string name="bot_agents_not_sent">Your message wasn’t sent</string>
     <string name="bot_agents_not_sent_to">Not sent to %1$s</string>
+    <string name="bot_agents_search">Search agents and messages</string>
+    <string name="bot_agents_send_unsure">Your message may have arrived. Look for it here before you send it again.</string>
     <string name="bot_agents_show_all">Show all</string>
     <string name="bot_agents_started_by">Started by %1$s</string>
     <string name="bot_agents_summary_tag">Summary</string>

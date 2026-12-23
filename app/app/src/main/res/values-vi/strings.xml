@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Không thể tải các vị trí bạn đã chặn. Kéo xuống để thử lại.</string>
     <string name="blocks">Khối</string>
     <string name="bonus_referral_code_label">Mã giới thiệu thưởng</string>
-    <string name="bot_agent_addresses">Địa chỉ</string>
     <string name="bot_agent_gone">Tác tử này không còn khả dụng</string>
     <string name="bot_agent_harness">Môi trường thực thi</string>
     <string name="bot_agent_host">Máy chủ</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Đã ngừng hoạt động</string>
     <string name="bot_agent_run_open">Đang chạy</string>
     <string name="bot_agent_runs_on">Chạy trên</string>
-    <string name="bot_agent_started_at">Bắt đầu %1$s</string>
     <string name="bot_agent_started_by_at">%1$s đã bắt đầu %2$s</string>
     <string name="bot_agent_started_by_you_at">Bạn đã bắt đầu %1$s</string>
     <string name="bot_agent_status">Trạng thái</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Cập nhật trực tiếp đã dừng</string>
     <string name="bot_agents_message_withheld">Đã ẩn: người gửi chưa được xác minh</string>
     <string name="bot_agents_needs_approval">Cần bạn phê duyệt</string>
+    <string name="bot_agents_no_match">Không có gì khớp ở đây.</string>
     <string name="bot_agents_none_active">Không có tác tử nào đang hoạt động</string>
     <string name="bot_agents_not_sent">Tin nhắn của bạn chưa được gửi</string>
     <string name="bot_agents_not_sent_to">Chưa gửi tới %1$s</string>
+    <string name="bot_agents_search">Tìm tác tử và tin nhắn</string>
+    <string name="bot_agents_send_unsure">Tin nhắn của bạn có thể đã đến. Hãy tìm nó ở đây trước khi gửi lại.</string>
     <string name="bot_agents_show_all">Hiện tất cả</string>
     <string name="bot_agents_started_by">Được khởi chạy bởi %1$s</string>
     <string name="bot_agents_summary_tag">Tóm tắt</string>

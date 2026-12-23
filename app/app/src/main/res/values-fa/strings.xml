@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">مکان‌های مسدودشدهٔ شما بارگیری نشد. برای تلاش دوباره، صفحه را به پایین بکشید.</string>
     <string name="blocks">بلوک‌ها</string>
     <string name="bonus_referral_code_label">کد دعوت پاداش</string>
-    <string name="bot_agent_addresses">نشانی‌ها</string>
     <string name="bot_agent_gone">این عامل دیگر در دسترس نیست</string>
     <string name="bot_agent_harness">محیط اجرا</string>
     <string name="bot_agent_host">میزبان</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">بازنشسته</string>
     <string name="bot_agent_run_open">در حال اجرا</string>
     <string name="bot_agent_runs_on">اجرا روی</string>
-    <string name="bot_agent_started_at">شروع: %1$s</string>
     <string name="bot_agent_started_by_at">%1$s شروعش کرد، %2$s</string>
     <string name="bot_agent_started_by_you_at">شما شروعش کردید، %1$s</string>
     <string name="bot_agent_status">وضعیت</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">به‌روزرسانی زنده متوقف شد</string>
     <string name="bot_agents_message_withheld">نگه داشته شد: فرستنده تأیید نشده است</string>
     <string name="bot_agents_needs_approval">به تأیید شما نیاز دارد</string>
+    <string name="bot_agents_no_match">چیزی مطابق اینجا نیست.</string>
     <string name="bot_agents_none_active">هیچ عاملی فعال نیست</string>
     <string name="bot_agents_not_sent">پیام شما ارسال نشد</string>
     <string name="bot_agents_not_sent_to">به %1$s ارسال نشد</string>
+    <string name="bot_agents_search">جستجوی عامل‌ها و پیام‌ها</string>
+    <string name="bot_agents_send_unsure">شاید پیام شما رسیده باشد. پیش از ارسال دوباره، همین‌جا دنبال آن بگردید.</string>
     <string name="bot_agents_show_all">نمایش همه</string>
     <string name="bot_agents_started_by">آغازشده توسط %1$s</string>
     <string name="bot_agents_summary_tag">خلاصه</string>

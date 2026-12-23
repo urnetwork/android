@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Je geblokkeerde locaties konden niet worden geladen. Trek omlaag om het opnieuw te proberen.</string>
     <string name="blocks">Blokken</string>
     <string name="bonus_referral_code_label">Bonus-verwijzingscode</string>
-    <string name="bot_agent_addresses">Adressen</string>
     <string name="bot_agent_gone">Deze agent is niet meer beschikbaar</string>
     <string name="bot_agent_harness">Uitvoeringsomgeving</string>
     <string name="bot_agent_host">Host</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Buiten dienst</string>
     <string name="bot_agent_run_open">Bezig</string>
     <string name="bot_agent_runs_on">Draait op</string>
-    <string name="bot_agent_started_at">Gestart %1$s</string>
     <string name="bot_agent_started_by_at">Door %1$s gestart %2$s</string>
     <string name="bot_agent_started_by_you_at">Door jou gestart %1$s</string>
     <string name="bot_agent_status">Status</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Live-updates gestopt</string>
     <string name="bot_agents_message_withheld">Achtergehouden: afzender niet geverifieerd</string>
     <string name="bot_agents_needs_approval">Wacht op je goedkeuring</string>
+    <string name="bot_agents_no_match">Niets komt hier overeen.</string>
     <string name="bot_agents_none_active">Geen actieve agents</string>
     <string name="bot_agents_not_sent">Je bericht is niet verzonden</string>
     <string name="bot_agents_not_sent_to">Niet verzonden naar %1$s</string>
+    <string name="bot_agents_search">Agents en berichten zoeken</string>
+    <string name="bot_agents_send_unsure">Je bericht is misschien aangekomen. Zoek het hier op voordat je het opnieuw verzendt.</string>
     <string name="bot_agents_show_all">Alles tonen</string>
     <string name="bot_agents_started_by">Gestart door %1$s</string>
     <string name="bot_agents_summary_tag">Samenvatting</string>

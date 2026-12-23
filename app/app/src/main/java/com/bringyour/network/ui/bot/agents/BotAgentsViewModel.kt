@@ -1,327 +1,126 @@
 package com.bringyour.network.ui.bot.agents
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.bringyour.network.sidecar.SidecarAnswer
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.SidecarSubs
-import com.bringyour.network.sidecar.executeOrDrop
-import com.bringyour.network.sidecar.sidecarAnswerOf
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.network.ui.bot.BotRead
-import com.bringyour.network.ui.bot.BotRunJson
-import com.bringyour.network.ui.bot.botSanitize
-import com.bringyour.network.ui.bot.review.DELIVERY_REVIEW
-import com.bringyour.network.ui.bot.review.DeliveryRequest
-import com.bringyour.sdk.Sdk
-import com.bringyour.sdk.Sidecar
-import com.bringyour.sdk.SidecarAgentsListener
-import com.bringyour.sdk.SidecarApprovalListener
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.sidecarPage
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.launch
 
 /** What T5 and T6 let the person do. */
 internal interface BotAgentsActions {
-    fun retry()
-    fun setShowAll(on: Boolean)
-    fun editDraft(text: String, cursor: Int)
-    fun choose(choice: BotMentionChoice)
-    fun send()
-    fun decide(approvalId: String, approve: Boolean)
-    fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) = Unit
-    fun dismissNotice()
-    fun returnFocusTaken()
+    fun retry() = Unit
+    fun loadOlder() = Unit
+    fun loadNewer() = Unit
+    fun setAtNewest(atNewest: Boolean) = Unit
+    fun loadMoreAgents() = Unit
+    fun loadPreviousAgents() = Unit
+    fun setAgentsAtStart(atStart: Boolean) = Unit
+    fun setShowAll(showAll: Boolean) = Unit
+    fun setHost(hostName: String) = Unit
+    fun setQuery(query: String) = Unit
+    fun openItem(key: String) = Unit
+    fun closeItem() = Unit
+
+    // [cursor] in UTF-16 units, as the field counts
+    fun setDraft(text: String, cursor: Int) = Unit
+
+    // the agent a typed mention means, "" for every agent
+    fun chooseMention(name: String) = Unit
+    fun messageAgent(name: String) = Unit
+    fun send() = Unit
+    fun dismissSendOutcome() = Unit
+
+    // on the very request that was shown
+    fun decide(approval: BotApproval, approve: Boolean) = Unit
+    fun retryApprovals() = Unit
 }
 
-/**
- * T5, T6 and T8 (DESIGN-UI T5, T6, T8): binds [BotAgentsScreenModel] to the
- * sidecar host and the open Sidecar under its current sign-in. One model
- * serves the Bot tab's agents pages, the feed beside the run on a wide
- * window, the feed on its own and an agent's card, so the card the person
- * opened and what they were writing stay theirs from page to page and go
- * with the sign-in. Every call runs on a worker thread; a read is taken only
- * while the sign-in is current and the member enrollment verifies, checked
- * before the call and again after it, and an act only where it verifies
- * first.
- */
+/** The agents' feed (T5, T6) and what the agents ask the person to approve: the sdk's controllers, for the person signed in. */
 @HiltViewModel
-class BotAgentsViewModel @Inject constructor(
-    private val host: SidecarHost,
-    private val access: SidecarSdkAccess,
-    private val harnesses: BotHarnessHolder,
-) : ViewModel() {
-    private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "bot-agents") }
+class BotAgentsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
 
-    internal val settings = BotAgentsSettings.default()
+    // why the page has no controller, where it has none
+    internal val host: StateFlow<SidecarHostState> = host.state
 
-    internal val model = BotAgentsScreenModel(
-        post = { block -> viewModelScope.launch { block() } },
-        clock = System::currentTimeMillis,
-        settings = settings,
+    internal val feed = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: BotAgentsUi -> ui.shown.body == KitBody.Skeleton && ui.agentsShown.body == KitBody.Skeleton },
+        adapt = ::SdkBotAgentsController,
+        open = { sidecar, api -> sidecar.openAgentsFeedViewController(api) },
+    )
+
+    internal val approvals = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: BotApprovalsUi -> ui.shown.body == KitBody.Skeleton },
+        adapt = ::SdkBotApprovalsController,
+        open = { sidecar, api -> sidecar.openAgentApprovalsViewController(api) },
     )
 
     internal val actions: BotAgentsActions = object : BotAgentsActions {
-        override fun retry() = model.retry()
-        override fun setShowAll(on: Boolean) = model.setShowAll(on)
-        override fun editDraft(text: String, cursor: Int) = model.editDraft(text, cursor)
-        override fun choose(choice: BotMentionChoice) = model.choose(choice)
-        override fun send() = model.send()
-        override fun decide(approvalId: String, approve: Boolean) = model.decide(approvalId, approve)
-        override fun decideDelivery(approvalId: String, review: DeliveryRequest, approve: Boolean) =
-            model.decide(approvalId, approve, review)
-        override fun dismissNotice() = model.dismissNotice()
-        override fun returnFocusTaken() = model.returnFocusTaken()
-    }
+        private val controller get() = feed.controller
 
-    init {
-        viewModelScope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
-                .collect { bind() }
-        }
-    }
+        override fun retry() = controller?.retry() ?: Unit
+        override fun loadOlder() = controller?.loadOlder() ?: Unit
+        override fun loadNewer() = controller?.loadNewer() ?: Unit
+        override fun setAtNewest(atNewest: Boolean) = controller?.setAtNewest(atNewest) ?: Unit
+        override fun loadMoreAgents() = controller?.loadMoreAgents() ?: Unit
+        override fun loadPreviousAgents() = controller?.loadPreviousAgents() ?: Unit
+        override fun setAgentsAtStart(atStart: Boolean) = controller?.setAgentsAtStart(atStart) ?: Unit
+        override fun setShowAll(showAll: Boolean) = controller?.setShowAll(showAll) ?: Unit
+        override fun setHost(hostName: String) = controller?.setHost(hostName) ?: Unit
+        override fun setQuery(query: String) = controller?.setQuery(query) ?: Unit
+        override fun openItem(key: String) = controller?.openItem(key) ?: Unit
+        override fun closeItem() = controller?.closeItem() ?: Unit
+        override fun setDraft(text: String, cursor: Int) = controller?.setDraft(text, cursor.toLong()) ?: Unit
+        override fun chooseMention(name: String) = controller?.chooseMention(name) ?: Unit
+        override fun messageAgent(name: String) = controller?.messageAgent(name) ?: Unit
+        override fun send() = controller?.send() ?: Unit
+        override fun dismissSendOutcome() = controller?.dismissSendOutcome() ?: Unit
 
-    internal fun show(page: String) = model.show(page)
+        override fun decide(approval: BotApproval, approve: Boolean) =
+            approvals.controller?.decide(approval.key, approval.version, if (approve) "approve" else "deny") ?: Unit
 
-    internal fun hide(page: String) = model.hide(page)
-
-    internal fun openAgent(name: String) = model.openAgent(name)
-
-    internal fun closeAgent(name: String) = model.closeAgent(name)
-
-    internal fun returnTo(key: String) = model.returnTo(key)
-
-    internal fun retryAgent() = model.retryAgent()
-
-    internal fun messageAgent(name: String) = model.messageAgent(name)
-
-    private fun bind() {
-        val state = host.state.value
-        val sidecar = access.sidecar.value
-        val signIn = sidecar?.let { access.teamSignIn(it) }?.takeIf { it.current }
-        val target = when {
-            !sidecarSurfaceRuns(state) -> state
-            sidecar == null -> SidecarHostState.Starting
-            signIn == null -> SidecarHostState.NotSignedIn
-            else -> state
-        }
-        if (sidecar == null || signIn == null) {
-            model.setTarget(target, null, null)
-            return
-        }
-        model.setTarget(target, Binding(sidecar, signIn)) { listener ->
-            SdkBotAgentsController(sidecar, worker, listener, harnesses) {
-                access.sidecar.value === sidecar && signIn.current && sidecarSurfaceRuns(host.state.value) &&
-                    access.memberEnrollment(sidecar)?.verifiedForRead() == true &&
-                    access.sidecar.value === sidecar && signIn.current
-            }
-        }
-    }
-
-    override fun onCleared() {
-        model.close()
-        worker.shutdown()
-        super.onCleared()
-    }
-
-    /** A Sidecar under one sign-in, the same only for the same two objects. */
-    private class Binding(val sidecar: Sidecar, val signIn: Any) {
-        override fun equals(other: Any?): Boolean = other is Binding && other.sidecar === sidecar && other.signIn === signIn
-
-        override fun hashCode(): Int = System.identityHashCode(sidecar) * 31 + System.identityHashCode(signIn)
+        override fun retryApprovals() = approvals.controller?.retry() ?: Unit
     }
 }
 
-/**
- * [BotAgentsController] over the sdk's Agents(), the pending approvals and
- * the Harness T1 opened. An exception of the sdk's is a failure; a listener
- * never throws back across the binding, and hears nothing once this
- * controller closes or stops listening.
- */
-private class SdkBotAgentsController(
-    private val sidecar: Sidecar,
-    private val worker: ExecutorService,
-    private val listener: BotAgentsListener,
-    private val harnesses: BotHarnessHolder,
-    private val verified: () -> Boolean,
-) : BotAgentsController {
-    // the listeners while a page shows, added and closed on the worker under the lock
-    private val lock = Any()
-    private var subs: SidecarSubs? = null
+/** What T8 lets the person do with the agent itself. */
+internal interface BotAgentActions {
+    fun retry() = Unit
+    fun openThread(key: String) = Unit
+    fun closeThread() = Unit
+}
 
-    @Volatile
-    private var closed = false
+/** One agent (T8), by the name in its route: the sdk's controller, for the person signed in. */
+@HiltViewModel
+class BotAgentViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess, route: SavedStateHandle) : ViewModel() {
 
-    @Volatile
-    private var listening = false
+    // why the page has no controller, where it has none
+    internal val host: StateFlow<SidecarHostState> = host.state
 
-    override fun roster(answer: (BotRead<BotAgentsRoster>) -> Unit) = read(answer) {
-        BotAgentsJson.roster(sidecar.agents().list(), System.currentTimeMillis())
-    }
+    // BotAgentCardRoute's
+    internal val name: String = route.get<String>("name").orEmpty()
 
-    override fun retired(answer: (BotRead<List<BotAgent>>) -> Unit) = read(answer) {
-        BotAgentsJson.retired(sidecar.agents().graph(BotAgentsJson.retiredRequest()), System.currentTimeMillis())
-    }
+    internal val sidecar = sidecarPage(
+        host = host,
+        access = access,
+        isLoading = { ui: BotAgentUi -> ui.shown.body == KitBody.Skeleton },
+        adapt = ::SdkBotAgentController,
+        open = { sidecar, api -> sidecar.openAgentViewController(api, name) },
+    )
 
-    override fun inbox(answer: (BotRead<List<BotAgentsThread>>) -> Unit) = read(answer) {
-        BotAgentsJson.inbox(sidecar.agents().inbox(BotAgentsJson.inboxRequest()))
-    }
+    internal val actions: BotAgentActions = object : BotAgentActions {
+        private val controller get() = sidecar.controller
 
-    override fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit) = read(answer) {
-        val approvals = sidecar.approvals
-        val list = approvals.pending ?: throw IllegalStateException()
-        (0L until list.len()).mapNotNull { i ->
-            val item = list.get(i) ?: return@mapNotNull null
-            val id = item.approvalId?.idStr ?: return@mapNotNull null
-            // an agent's request this device may decide; the device approvals are Account's
-            if (item.kind != KIND_REQUEST || !item.refused.isNullOrEmpty()) return@mapNotNull null
-            val review = if (item.action == DELIVERY_REVIEW) {
-                DeliveryRequest.read(item, approvals, worker) { !closed && verified() } ?: return@mapNotNull null
-            } else null
-            val offered = item.decisions
-            val decisions = (if (offered == null) listOf() else (0L until offered.len()).mapNotNull { offered.get(it) })
-                .filter { it == DECISION_APPROVE || it == DECISION_DENY }
-                .toSet()
-            if (decisions.isEmpty()) return@mapNotNull null
-            BotAgentsApproval(
-                approvalId = id,
-                review = review,
-                action = botAgentsLine(item.action.orEmpty()),
-                text = botSanitize(item.text.orEmpty()),
-                raisedMillis = item.raisedMillis.takeIf { 0 < it },
-                decisions = decisions,
-            )
-        }
-    }
-
-    override fun graph(name: String, answer: (BotRead<BotAgentGraph?>) -> Unit) = read(answer) {
-        BotAgentsJson.graph(sidecar.agents().graph(BotAgentsJson.graphRequest(name)), name, System.currentTimeMillis())
-    }
-
-    override fun runs(name: String, answer: (BotRead<List<BotAgentRun>?>) -> Unit) = read(answer) {
-        harnesses.harnessOf(sidecar)?.let { harness ->
-            val agents = runCatching { BotRunJson.harnessAgents(harness.agents()) }.getOrDefault(listOf())
-            val strengths = agents.associate { it.run to it.strength }
-            val settings = agents.associate { it.run to it.harnessSettings }
-            BotAgentsJson.runs(harness.runs(BotAgentsJson.runsRequest(name)), name, strengths, settings)
-        }
-    }
-
-    override fun send(to: String, body: String, answer: (BotRead<Unit>) -> Unit) =
-        act(answer) { sidecar.agents().send(BotAgentsJson.sendRequest(to, body)) }
-
-    override fun broadcast(body: String, answer: (BotRead<Unit>) -> Unit) =
-        act(answer) { sidecar.agents().broadcast(BotAgentsJson.broadcastRequest(body)) }
-
-    override fun decide(approvalId: String, decision: String, answer: (BotRead<Unit>) -> Unit) {
-        worker.executeOrDrop {
-            if (closed || !verified()) {
-                runCatching { answer(BotRead.Failed("")) }
-                return@executeOrDrop
-            }
-            val asked = runCatching {
-                sidecar.approvals.decide(Sdk.parseId(approvalId), decision) { result, error ->
-                    val done = sidecarAnswerOf(result, error) is SidecarAnswer.Done
-                    runCatching { answer(if (done) BotRead.Ok(Unit) else BotRead.Failed("")) }
-                }
-            }
-            if (asked.isFailure) runCatching { answer(BotRead.Failed("")) }
-        }
-    }
-
-    override fun listen(on: Boolean) {
-        listening = on
-        worker.executeOrDrop {
-            synchronized(lock) {
-                if (!listening || closed) {
-                    subs?.close()
-                    subs = null
-                    return@executeOrDrop
-                }
-                if (subs != null) return@executeOrDrop
-                val agents = runCatching {
-                    sidecar.agents().addListener(object : SidecarAgentsListener {
-                        override fun onThreadMessage(messageJson: String?) {
-                            if (closed || !listening) return
-                            runCatching { BotAgentsJson.threadMessage(messageJson.orEmpty())?.let(listener::onThreadMessage) }
-                        }
-
-                        override fun onNotification(notificationJson: String?) = Unit
-
-                        override fun onAgentsChanged() {
-                            if (!closed && listening) runCatching { listener.onAgentsChanged() }
-                        }
-                    })
-                }.getOrNull()
-                if (agents == null) {
-                    runCatching { listener.onLiveFailed() }
-                    return@executeOrDrop
-                }
-                val held = SidecarSubs()
-                held.add { agents }
-                held.add {
-                    sidecar.approvals.addPendingListener(
-                        SidecarApprovalListener { if (!closed && listening) runCatching { listener.onApprovalsChanged() } },
-                    )
-                }
-                subs = held
-            }
-        }
-    }
-
-    override fun close() {
-        closed = true
-        worker.executeOrDrop {
-            synchronized(lock) {
-                subs?.close()
-                subs = null
-            }
-        }
-    }
-
-    // a read: verified before the call and again after it
-    private fun <T> read(answer: (BotRead<T>) -> Unit, call: () -> T) {
-        worker.executeOrDrop {
-            val result = try {
-                if (closed || !verified()) {
-                    BotRead.Failed("")
-                } else {
-                    val value = call()
-                    if (closed || !verified()) BotRead.Failed("") else BotRead.Ok(value)
-                }
-            } catch (e: Throwable) {
-                BotRead.Failed("")
-            }
-            runCatching { answer(result) }
-        }
-    }
-
-    // an act of the person's: verified before it is sent
-    private fun act(answer: (BotRead<Unit>) -> Unit, call: () -> Unit) {
-        worker.executeOrDrop {
-            val result = try {
-                if (closed || !verified()) {
-                    BotRead.Failed("")
-                } else {
-                    call()
-                    BotRead.Ok(Unit)
-                }
-            } catch (e: Throwable) {
-                BotRead.Failed("")
-            }
-            runCatching { answer(result) }
-        }
-    }
-
-    private companion object {
-        // §16.8's requests: an agent's action that waits for the person
-        const val KIND_REQUEST = "request"
-        const val DECISION_APPROVE = "approve"
-        const val DECISION_DENY = "deny"
+        override fun retry() = controller?.retry() ?: Unit
+        override fun openThread(key: String) = controller?.openThread(key) ?: Unit
+        override fun closeThread() = controller?.closeThread() ?: Unit
     }
 }

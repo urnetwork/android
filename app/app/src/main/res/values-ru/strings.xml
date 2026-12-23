@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Не удалось загрузить заблокированные локации. Потяните вниз, чтобы попробовать ещё раз.</string>
     <string name="blocks">Блоки</string>
     <string name="bonus_referral_code_label">Бонусный реферальный код</string>
-    <string name="bot_agent_addresses">Адреса</string>
     <string name="bot_agent_gone">Этот агент больше недоступен</string>
     <string name="bot_agent_harness">Среда выполнения</string>
     <string name="bot_agent_host">Хост</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Выведен из работы</string>
     <string name="bot_agent_run_open">Выполняется</string>
     <string name="bot_agent_runs_on">Работает на</string>
-    <string name="bot_agent_started_at">Запущен %1$s</string>
     <string name="bot_agent_started_by_at">Запустил %1$s %2$s</string>
     <string name="bot_agent_started_by_you_at">Запущен вами %1$s</string>
     <string name="bot_agent_status">Состояние</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Обновления в реальном времени остановились</string>
     <string name="bot_agents_message_withheld">Скрыто: отправитель не подтверждён</string>
     <string name="bot_agents_needs_approval">Нужно ваше одобрение</string>
+    <string name="bot_agents_no_match">Ничего не найдено.</string>
     <string name="bot_agents_none_active">Нет активных агентов</string>
     <string name="bot_agents_not_sent">Ваше сообщение не отправлено</string>
     <string name="bot_agents_not_sent_to">Не отправлено: %1$s</string>
+    <string name="bot_agents_search">Поиск агентов и сообщений</string>
+    <string name="bot_agents_send_unsure">Возможно, сообщение дошло. Поищите его здесь, прежде чем отправлять снова.</string>
     <string name="bot_agents_show_all">Показать всех</string>
     <string name="bot_agents_started_by">Запустил %1$s</string>
     <string name="bot_agents_summary_tag">Сводка</string>

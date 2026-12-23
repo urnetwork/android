@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Impossible de charger vos emplacements bloqués. Tirez vers le bas pour réessayer.</string>
     <string name="blocks">Blocs</string>
     <string name="bonus_referral_code_label">Code de parrainage bonus</string>
-    <string name="bot_agent_addresses">Adresses</string>
     <string name="bot_agent_gone">Cet agent n’est plus disponible</string>
     <string name="bot_agent_harness">Environnement d’exécution</string>
     <string name="bot_agent_host">Hôte</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Retiré</string>
     <string name="bot_agent_run_open">En cours</string>
     <string name="bot_agent_runs_on">S’exécute sur</string>
-    <string name="bot_agent_started_at">Lancé %1$s</string>
     <string name="bot_agent_started_by_at">Lancé par %1$s %2$s</string>
     <string name="bot_agent_started_by_you_at">Lancé par vous %1$s</string>
     <string name="bot_agent_status">État</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Les mises à jour en direct se sont arrêtées</string>
     <string name="bot_agents_message_withheld">Masqué : l’expéditeur n’est pas vérifié</string>
     <string name="bot_agents_needs_approval">Nécessite votre approbation</string>
+    <string name="bot_agents_no_match">Rien ne correspond ici.</string>
     <string name="bot_agents_none_active">Aucun agent actif</string>
     <string name="bot_agents_not_sent">Votre message n’a pas été envoyé</string>
     <string name="bot_agents_not_sent_to">Non envoyé à %1$s</string>
+    <string name="bot_agents_search">Rechercher des agents et des messages</string>
+    <string name="bot_agents_send_unsure">Votre message est peut-être arrivé. Cherchez-le ici avant de l’envoyer à nouveau.</string>
     <string name="bot_agents_show_all">Tout afficher</string>
     <string name="bot_agents_started_by">Lancé par %1$s</string>
     <string name="bot_agents_summary_tag">Résumé</string>

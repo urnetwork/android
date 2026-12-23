@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">ブロックした場所を読み込めませんでした。下に引っ張ってもう一度お試しください。</string>
     <string name="blocks">ブロック</string>
     <string name="bonus_referral_code_label">ボーナス紹介コード</string>
-    <string name="bot_agent_addresses">アドレス</string>
     <string name="bot_agent_gone">このエージェントは利用できなくなりました</string>
     <string name="bot_agent_harness">実行環境</string>
     <string name="bot_agent_host">ホスト</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">引退済み</string>
     <string name="bot_agent_run_open">実行中</string>
     <string name="bot_agent_runs_on">実行先</string>
-    <string name="bot_agent_started_at">%1$sに開始</string>
     <string name="bot_agent_started_by_at">%2$sに %1$s が開始</string>
     <string name="bot_agent_started_by_you_at">%1$sにあなたが開始</string>
     <string name="bot_agent_status">状態</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">ライブ更新が停止しました</string>
     <string name="bot_agents_message_withheld">非表示: 送信者が確認されていません</string>
     <string name="bot_agents_needs_approval">承認が必要です</string>
+    <string name="bot_agents_no_match">一致するものはありません。</string>
     <string name="bot_agents_none_active">稼働中のエージェントはありません</string>
     <string name="bot_agents_not_sent">メッセージは送信されませんでした</string>
     <string name="bot_agents_not_sent_to">%1$s には送信されませんでした</string>
+    <string name="bot_agents_search">エージェントとメッセージを検索</string>
+    <string name="bot_agents_send_unsure">メッセージは届いている可能性があります。もう一度送る前に、ここで確認してください。</string>
     <string name="bot_agents_show_all">すべて表示</string>
     <string name="bot_agents_started_by">%1$s が開始</string>
     <string name="bot_agents_summary_tag">要約</string>

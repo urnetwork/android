@@ -10,7 +10,7 @@ import org.junit.Test
 import org.w3c.dom.Element
 
 /**
- * T9, T10, T2 and T13's entry, read from their sources: the Bot tab routes
+ * T9, T10, T2, T5, T6, T8 and T13's entry, read from their sources: the Bot tab routes
  * them (T13's page itself is ui/bot/programs), an agent's card (T8) opens a
  * run's session through them, what they show and do is the sdk's controllers'
  * alone, and each word they show is in every catalog the app ships with the
@@ -28,7 +28,9 @@ class BotSessionsWiringTest {
 
     private fun sourcesOf(path: String): List<File> = File(ui, path).listFiles()!!.filter { it.name.endsWith(".kt") }
 
-    private val sources: List<File> get() = sourcesOf("bot/sessions") + sourcesOf("bot/harnesses")
+    private val sources: List<File> get() = sourcesOf("bot/sessions") + sourcesOf("bot/harnesses") +
+        // T1 hands its harness over there until it is on its own controller
+        sourcesOf("bot/agents").filter { it.name != "BotHarnessHolder.kt" }
 
     @Test
     fun theBotTabRoutesTheSessionsTheHarnessesAndThePrograms() {
@@ -37,13 +39,15 @@ class BotSessionsWiringTest {
         assertTrue(host.contains("openHarnesses = { navController.navigate(BotHarnessesRoute) },"))
         assertTrue(host.contains("openPrograms = { navController.navigate(BotProgramsRoute) },"))
         assertTrue(host.contains("botSessionsScreens(navController)"))
+        assertTrue(host.contains("agentsPane = { modifier -> BotAgentsPane(navController, modifier) },"))
+        assertTrue(host.contains("botAgentsScreens(navController)"))
     }
 
     @Test
     fun anAgentsCardOpensARunsSessionInTheRunScreen() {
         val routes = File(ui, "bot/agents/BotAgentsNavigation.kt").readText()
         assertTrue(routes.contains("BotSessionOpener(navController) { open ->"))
-        assertTrue(routes.contains("override fun openRun(run: String) = open(run, name)"))
+        assertTrue(routes.contains("onRun = { run -> open(run, viewModel.name) },"))
         // the opener hands T1 the agent and returns to it
         val opener = File(ui, "bot/sessions/BotSessionsNavigation.kt").readText()
         assertTrue(opener.contains("run?.selectSession(agentId)"))
@@ -53,9 +57,9 @@ class BotSessionsWiringTest {
     @Test
     fun onlyTheSdksControllersReadAndDoWhatTheseScreensShow() {
         val reaching = sources.filter { it.readText().contains("import com.bringyour.sdk.") }.map { it.name }.sorted()
-        assertEquals(listOf("BotHarnessesController.kt", "BotSessionsController.kt"), reaching)
+        assertEquals(listOf("BotAgentsController.kt", "BotHarnessesController.kt", "BotSessionsController.kt"), reaching)
         val opening = sources.filter { Regex("""\.open\w+ViewController\(""").containsMatchIn(it.readText()) }.map { it.name }.sorted()
-        assertEquals(listOf("BotHarnessesViewModel.kt", "BotSessionsViewModel.kt"), opening)
+        assertEquals(listOf("BotAgentsViewModel.kt", "BotHarnessesViewModel.kt", "BotSessionsViewModel.kt"), opening)
         // a Harness opened here would take the place of the one T1 shows, and nothing here asks one by itself
         for (forbidden in listOf("newHarness(", ".harness(", ".continue_(", ".manage(", ".attach(", ".steer(", ".abort(", ".registerRemoteKey(", "JSONObject", "SidecarJson")) {
             assertTrue(forbidden, sources.none { it.readText().contains(forbidden) })
@@ -95,7 +99,7 @@ class BotSessionsWiringTest {
         sources.flatMap { Regex("""R\.$kind\.(\w+)""").findAll(it.readText()).map { m -> m.groupValues[1] } }.toSet()
 
     // T13's words are its own page's (ui/bot/programs, ProgramsWiringTest); its route stays registered here
-    private fun ownWord(id: String) = listOf("bot_sessions_", "bot_harnesses_", "remote_harnesses_").any(id::startsWith)
+    private fun ownWord(id: String) = listOf("bot_sessions_", "bot_harnesses_", "remote_harnesses_", "bot_agents_", "bot_agent_").any(id::startsWith)
 
     @Test
     fun everyWordOfTheseScreensIsInEveryCatalogWithItsPlaceholders() {
@@ -118,7 +122,10 @@ class BotSessionsWiringTest {
         }
         // the counts, in each language's forms: every form there, and other with English's number
         val plurals = uses("plurals")
-        assertEquals(setOf("bot_harnesses_agents"), plurals)
+        assertEquals(
+            setOf("bot_harnesses_agents", "bot_agent_run_entries", "bot_agent_thread_messages", "bot_agents_active", "bot_agents_more_replies"),
+            plurals,
+        )
         for (id in plurals) {
             val english = base.plurals[id]
             assertNotNull(id, english)

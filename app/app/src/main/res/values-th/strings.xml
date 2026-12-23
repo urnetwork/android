@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">โหลดตำแหน่งที่คุณบล็อกไม่ได้ ดึงลงเพื่อลองอีกครั้ง</string>
     <string name="blocks">บล็อก</string>
     <string name="bonus_referral_code_label">รหัสแนะนำโบนัส</string>
-    <string name="bot_agent_addresses">ที่อยู่</string>
     <string name="bot_agent_gone">เอเจนต์นี้ไม่พร้อมใช้งานแล้ว</string>
     <string name="bot_agent_harness">สภาพแวดล้อมการทำงาน</string>
     <string name="bot_agent_host">โฮสต์</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">ปลดระวางแล้ว</string>
     <string name="bot_agent_run_open">กำลังดำเนินการ</string>
     <string name="bot_agent_runs_on">ทำงานบน</string>
-    <string name="bot_agent_started_at">เริ่ม %1$s</string>
     <string name="bot_agent_started_by_at">%1$s เริ่ม %2$s</string>
     <string name="bot_agent_started_by_you_at">คุณเริ่ม %1$s</string>
     <string name="bot_agent_status">สถานะ</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">การอัปเดตสดหยุดแล้ว</string>
     <string name="bot_agents_message_withheld">ซ่อนไว้: ผู้ส่งยังไม่ได้รับการยืนยัน</string>
     <string name="bot_agents_needs_approval">ต้องได้รับการอนุมัติจากคุณ</string>
+    <string name="bot_agents_no_match">ไม่มีสิ่งที่ตรงกันที่นี่</string>
     <string name="bot_agents_none_active">ไม่มีเอเจนต์ที่ทำงานอยู่</string>
     <string name="bot_agents_not_sent">ไม่ได้ส่งข้อความของคุณ</string>
     <string name="bot_agents_not_sent_to">ไม่ได้ส่งถึง %1$s</string>
+    <string name="bot_agents_search">ค้นหาเอเจนต์และข้อความ</string>
+    <string name="bot_agents_send_unsure">ข้อความของคุณอาจไปถึงแล้ว ดูที่นี่ก่อนส่งอีกครั้ง</string>
     <string name="bot_agents_show_all">แสดงทั้งหมด</string>
     <string name="bot_agents_started_by">เริ่มโดย %1$s</string>
     <string name="bot_agents_summary_tag">สรุป</string>

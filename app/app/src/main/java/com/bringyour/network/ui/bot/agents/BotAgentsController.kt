@@ -1,189 +1,391 @@
 package com.bringyour.network.ui.bot.agents
 
-import com.bringyour.network.ui.bot.BotRead
-import com.bringyour.network.ui.bot.review.DeliveryRequest
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.kitShown
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.SidecarAgentApproval
+import com.bringyour.sdk.SidecarAgentApprovalsSnapshot
+import com.bringyour.sdk.SidecarAgentApprovalsViewController
+import com.bringyour.sdk.SidecarAgentSnapshot
+import com.bringyour.sdk.SidecarAgentViewController
+import com.bringyour.sdk.SidecarAgentsFeedSnapshot
+import com.bringyour.sdk.SidecarAgentsFeedViewController
+import com.bringyour.sdk.SidecarFeedAgent
+import com.bringyour.sdk.SidecarFeedReply
+import com.bringyour.sdk.SidecarFeedRow
+import com.bringyour.sdk.StringList
+import com.bringyour.sdk.Sub
 
-/*
- * T5, T6 and T8's seam (DESIGN-UI T5, T6, T8; DESIGN-COMPUTE §20.5-§20.8):
- * the sdk's Agents(), the requests that wait for the person's approval
- * (§16.8) and the Harness's runs (§24.10), in the app's own types, so the
- * state machine and its tests load nothing of the sdk.
- */
+/** What T5 draws, and T6 in its composer: the sdk's SidecarAgentsFeedSnapshot. */
+@Immutable
+internal data class BotAgentsUi(
+    val agentsShown: KitShown,
+    val agents: KitWindow<BotAgent>,
+    val activeCount: Int = 0,
+    val unlistedCount: Int = 0,
+    val showAll: Boolean = false,
+    val retiredFailed: Boolean = false,
+    val shown: KitShown,
+    val updatedAtMillis: Long = 0,
+    val window: KitWindow<BotFeedItem>,
+    val itemCount: Int = 0,
+    val hosts: List<BotFeedHost> = emptyList(),
+    val hostName: String = "",
+    val query: String = "",
+    val liveEnded: Boolean = false,
+    // the item that is open, whole
+    val open: BotFeedItem? = null,
+    val composer: BotFeedComposer = BotFeedComposer(),
+)
 
-/** An agent's state as its status writes it (§20.6); offline once the status is older than the core's OfflineAfter. */
-internal enum class BotAgentState { WORKING, WAITING, IDLE, BLOCKED, OFFLINE, UNKNOWN }
-
-/** One of the member's agents, as List or Graph has it. Every text is the agent's own, sanitized, never the app's. */
+/** One of the member's agents. Its words are its own. */
+@Immutable
 internal data class BotAgent(
-    val name: String,
-    // the client name of the sidecar it runs on, "" for none
-    val host: String,
-    val harness: String,
-    val model: String,
-    // the agent that started it, "" for none
-    val parent: String,
-    val startedMillis: Long?,
-    // a retired agent: Graph lists them only when asked
-    val retired: Boolean,
-    val state: BotAgentState,
-    // when its status was written, null where unknown
-    val updatedMillis: Long?,
-    val activity: String,
-    val task: String,
-    // its newest summary, "" for none, and when it was written
-    val summary: String,
-    val summaryAtMillis: Long?,
-    // every text of it is a writer's the core trusts (IC-12)
-    val trusted: Boolean,
-)
+    // its name
+    override val key: String,
+    val hostName: String = "",
+    // a SidecarAgentState* value
+    val state: String,
+    val task: String = "",
+    val retired: Boolean = false,
+) : KitRowValue
 
-/** List: the member's agents, the person's own card apart. */
-internal data class BotAgentsRoster(
-    val agents: List<BotAgent>,
-    // the person's me, "" where List names none
-    val me: String,
-    // List answered fewer agents than the member has
-    val more: Boolean,
-)
+@Immutable
+internal data class BotFeedHost(val name: String, val count: Int)
 
-/** Who wrote a message, as the core verified it (§20.7). */
-internal enum class BotAgentsTrust { PERSON, MEMBER_RUN, UNTRUSTED, SUPPORT, REFUSED }
-
-/** One message of a thread. */
-internal data class BotAgentsMessage(
-    val thread: String,
-    val id: String,
-    val seq: Long,
-    // message, reply, close or support; an ack never reaches the screen
+/** One item of the feed (SidecarFeedRow): [kind] is a SidecarFeedKind* value. */
+@Immutable
+internal data class BotFeedItem(
+    override val key: String,
     val kind: String,
-    // the sender: an agent's name, "" for the person or a sender with no name
-    val from: String,
-    val fromPerson: Boolean,
-    // the core verified the sender; an unverified one is marked
-    val fromVerified: Boolean,
-    // every agent, or an agent's name
-    val toAll: Boolean,
-    val to: String,
-    val subject: String,
-    val body: String,
-    // its text was held back from this view
-    val withheld: Boolean,
-    val trust: BotAgentsTrust,
-    val createdMillis: Long,
-)
+    val atMillis: Long,
+    val agentName: String = "",
+    val hostName: String = "",
+    val state: String = "",
+    val text: String = "",
+    val cut: Boolean = false,
+    val parentName: String = "",
+    // the person wrote its first message
+    val person: Boolean = false,
+    val verified: Boolean = true,
+    val toNames: List<String> = emptyList(),
+    val withheld: Boolean = false,
+    val closed: Boolean = false,
+    val replies: List<BotFeedReply> = emptyList(),
+    val replyCount: Int = 0,
+) : KitRowValue
 
-/** One of the person's threads, its messages oldest first. */
-internal data class BotAgentsThread(
-    val thread: String,
-    val toAll: Boolean,
-    val closed: Boolean,
-    val messages: List<BotAgentsMessage>,
-)
-
-/** An agent's request waiting for the person (§16.8), with the decisions this device may make on it now. */
-internal data class BotAgentsApproval(
-    val approvalId: String,
-    // the action's kind, such as git_push or mail_send
-    val action: String,
-    // the action as the core built it, the agent's words under their untrusted heading: printable, never acted on
+@Immutable
+internal data class BotFeedReply(
+    val key: String,
+    val agentName: String,
+    val person: Boolean = false,
+    val verified: Boolean = true,
     val text: String,
-    val raisedMillis: Long?,
-    // approve and deny, those this device may decide
-    val decisions: Set<String>,
-    val review: DeliveryRequest? = null,
+    val cut: Boolean = false,
+    val withheld: Boolean = false,
+    val atMillis: Long,
 )
 
-/** One of an agent's runs in the network's history. */
-internal data class BotAgentRun(
-    val run: String,
-    val model: String,
-    val firstMillis: Long,
-    val lastMillis: Long,
-    // its session entries
-    val nodeCount: Int,
-    // open in this device's Harness now
-    val open: Boolean,
+/** T6: what is written, whom it goes to, and the agents a mention may mean while one is typed. */
+@Immutable
+internal data class BotFeedComposer(
+    // the field takes the draft when draftVersion rises, and is ahead of it otherwise
+    val draft: String = "",
+    val draftVersion: Long = 0,
+    val draftCursor: Int = 0,
+    val tooLong: Boolean = false,
+    // a SidecarFeedTo* value, and the names it is about
+    val recipients: String = "all",
+    val names: List<String> = emptyList(),
+    val canSend: Boolean = false,
+    val sending: Boolean = false,
+    // null while no mention is typed
+    val mentions: List<BotAgent>? = null,
+    val mentionCount: Int = 0,
+    val mentionAll: Boolean = false,
+    // a SidecarFeedSend* value, and the agents the last message did not reach
+    val outcome: String = "",
+    val outcomeNames: List<String> = emptyList(),
+)
+
+private fun StringList.values(): List<String> = sdkValues(len(), ::get) { it }
+
+private fun agentOf(agent: SidecarFeedAgent) = BotAgent(agent.key, agent.hostName, agent.state, agent.task, agent.retired)
+
+internal fun feedItemOf(row: SidecarFeedRow): BotFeedItem {
+    val replies = row.replies
+    return BotFeedItem(
+        key = row.key,
+        kind = row.kind,
+        atMillis = row.atMillis,
+        agentName = row.agentName,
+        hostName = row.hostName,
+        state = row.state,
+        text = row.text,
+        cut = row.textCut,
+        parentName = row.parentName,
+        person = row.person,
+        verified = row.verified,
+        toNames = row.toNames.values(),
+        withheld = row.withheld,
+        closed = row.closed,
+        replies = sdkValues(replies.len(), replies::get, ::replyOf),
+        replyCount = row.replyCount.toInt(),
+    )
+}
+
+private fun replyOf(reply: SidecarFeedReply) =
+    BotFeedReply(reply.key, reply.agentName, reply.person, reply.verified, reply.text, reply.textCut, reply.withheld, reply.atMillis)
+
+/** The sdk's feed controller (SidecarAgentsFeedViewController), which decides everything of T5 and T6. */
+internal class SdkBotAgentsController(
+    override val viewController: SidecarAgentsFeedViewController,
+) : KitController<SidecarAgentsFeedSnapshot, BotAgentsUi> {
+
+    override fun listen(changed: () -> Unit): Sub? = viewController.addListener { changed() }
+
+    override fun snapshotSince(version: Long): SidecarAgentsFeedSnapshot? = viewController.getSnapshotSince(version)
+
+    override fun version(snapshot: SidecarAgentsFeedSnapshot): Long = snapshot.version
+
+    override fun read(snapshot: SidecarAgentsFeedSnapshot, previous: BotAgentsUi?): BotAgentsUi {
+        val agentsRead = snapshot.agentsRead
+        val read = snapshot.read
+        val hosts = snapshot.hosts
+        val mentions = snapshot.mentions
+        return BotAgentsUi(
+            agentsShown = kitShown(agentsRead.state, agentsRead.stale, agentsRead.canRetry),
+            agents = snapshot.agentList.toWindow(snapshot.agentList.rows(previous?.agents?.rows, snapshot.agents::get, ::agentOf), KitNewest.First, snapshot.version),
+            activeCount = snapshot.activeCount.toInt(),
+            unlistedCount = snapshot.unlistedCount.toInt(),
+            showAll = snapshot.showAll,
+            retiredFailed = snapshot.retiredFailed,
+            shown = kitShown(read.state, read.stale, read.canRetry),
+            updatedAtMillis = read.updatedAtMillis,
+            window = snapshot.list.toWindow(snapshot.list.rows(previous?.window?.rows, snapshot.rows::get, ::feedItemOf), KitNewest.First, snapshot.version),
+            itemCount = snapshot.itemCount.toInt(),
+            hosts = sdkValues(hosts.len(), hosts::get) { BotFeedHost(it.name, it.count.toInt()) },
+            hostName = snapshot.hostName,
+            query = snapshot.query,
+            liveEnded = snapshot.liveEnded,
+            open = snapshot.open?.let(::feedItemOf),
+            composer = BotFeedComposer(
+                draft = snapshot.draft,
+                draftVersion = snapshot.draftVersion,
+                draftCursor = snapshot.draftCursor.toInt(),
+                tooLong = 0 < snapshot.draftOverByteCount,
+                recipients = snapshot.recipients.kind,
+                names = snapshot.recipients.names.values(),
+                canSend = snapshot.canSend,
+                sending = snapshot.sending,
+                mentions = if (snapshot.mentioning) sdkValues(mentions.len(), mentions::get, ::agentOf) else null,
+                mentionCount = snapshot.mentionCount.toInt(),
+                mentionAll = snapshot.mentionAll,
+                outcome = snapshot.sendOutcome,
+                outcomeNames = snapshot.sendNames.values(),
+            ),
+        )
+    }
+
+    override fun close() = viewController.close()
+}
+
+/** What T8 draws: the sdk's SidecarAgentSnapshot. */
+@Immutable
+internal data class BotAgentUi(
+    val shown: KitShown,
+    val updatedAtMillis: Long = 0,
+    val name: String,
+    val facts: BotAgentFacts? = null,
+    val summaries: List<BotAgentSummary> = emptyList(),
+    val threads: List<BotAgentThread> = emptyList(),
+    val threadCount: Int = 0,
+    val children: List<BotAgent> = emptyList(),
+    val childCount: Int = 0,
+    val runsShown: KitShown,
+    val runs: List<BotAgentRun> = emptyList(),
+    val runCount: Int = 0,
+    val canMessage: Boolean = false,
+    val threadShown: KitShown? = null,
+    val thread: BotFeedItem? = null,
+)
+
+@Immutable
+internal data class BotAgentFacts(
+    val hostName: String = "",
+    val harness: String = "",
+    val model: String = "",
     val strength: String = "",
-    val harnessSettings: Map<String, String> = emptyMap(),
+    val state: String,
+    val activity: String = "",
+    val task: String = "",
+    val runId: String = "",
+    // "" for the person
+    val parentName: String = "",
+    val retired: Boolean = false,
+    val trusted: Boolean = true,
+    val startedAtMillis: Long = 0,
 )
 
-/** An agent's newest summary, or why there is none to show. */
-internal sealed interface BotAgentSummary {
-    data class Text(val text: String, val atMillis: Long?) : BotAgentSummary
+@Immutable
+internal data class BotAgentSummary(val text: String, val atMillis: Long, val withheld: Boolean = false)
 
-    // Graph lists no summary of it
-    data object NoneAvailable : BotAgentSummary
+@Immutable
+internal data class BotAgentThread(
+    val key: String,
+    val names: List<String> = emptyList(),
+    val person: Boolean = false,
+    val messageCount: Int = 0,
+    val closed: Boolean = false,
+    val lastMillis: Long = 0,
+)
 
-    // its newest summary was written by an untrusted writer's run and held back
-    data object Withheld : BotAgentSummary
+@Immutable
+internal data class BotAgentRun(
+    val key: String,
+    val model: String = "",
+    val lastMillis: Long = 0,
+    val entryCount: Int = 0,
+    val open: Boolean = false,
+)
 
-    // Graph said nothing of its summaries
-    data object Unavailable : BotAgentSummary
+/** The sdk's controller of one agent (SidecarAgentViewController), which decides everything of T8. */
+internal class SdkBotAgentController(
+    override val viewController: SidecarAgentViewController,
+) : KitController<SidecarAgentSnapshot, BotAgentUi> {
+
+    override fun listen(changed: () -> Unit): Sub? = viewController.addListener { changed() }
+
+    // its lists are short, so each snapshot has them whole
+    override fun snapshotSince(version: Long): SidecarAgentSnapshot? = viewController.snapshot
+
+    override fun version(snapshot: SidecarAgentSnapshot): Long = snapshot.version
+
+    override fun read(snapshot: SidecarAgentSnapshot, previous: BotAgentUi?): BotAgentUi {
+        val read = snapshot.read
+        val runsRead = snapshot.runsRead
+        val threadRead = snapshot.threadRead
+        val summaries = snapshot.summaries
+        val threads = snapshot.threads
+        val children = snapshot.children
+        val runs = snapshot.runs
+        return BotAgentUi(
+            shown = kitShown(read.state, read.stale, read.canRetry),
+            updatedAtMillis = read.updatedAtMillis,
+            name = snapshot.name,
+            facts = snapshot.facts?.let {
+                BotAgentFacts(
+                    hostName = it.hostName,
+                    harness = it.harness,
+                    model = it.model,
+                    strength = it.strength,
+                    state = it.state,
+                    activity = it.activity,
+                    task = it.task,
+                    runId = it.runId,
+                    parentName = it.parentName,
+                    retired = it.retired,
+                    trusted = it.trusted,
+                    startedAtMillis = it.startedAtMillis,
+                )
+            },
+            summaries = sdkValues(summaries.len(), summaries::get) { BotAgentSummary(it.text, it.atMillis, it.withheld) },
+            threads = sdkValues(threads.len(), threads::get) { BotAgentThread(it.key, it.names.values(), it.person, it.messageCount.toInt(), it.closed, it.lastMillis) },
+            threadCount = snapshot.threadCount.toInt(),
+            children = sdkValues(children.len(), children::get, ::agentOf),
+            childCount = snapshot.childCount.toInt(),
+            runsShown = kitShown(runsRead.state, runsRead.stale, runsRead.canRetry),
+            runs = sdkValues(runs.len(), runs::get) { BotAgentRun(it.key, it.model, it.lastMillis, it.entryCount.toInt(), it.open) },
+            runCount = snapshot.runCount.toInt(),
+            canMessage = snapshot.canMessage,
+            threadShown = if (snapshot.openThreadKey.isEmpty()) null else kitShown(threadRead.state, threadRead.stale, threadRead.canRetry),
+            thread = snapshot.thread?.let(::feedItemOf),
+        )
+    }
+
+    override fun close() = viewController.close()
 }
 
-/** One of an agent's threads, with whom where the graph's edges say. */
-internal data class BotAgentThreadRow(
-    val thread: String,
-    val messages: Int,
-    val closed: Boolean,
-    // the other side: an agent's name, every agent, or "" where the graph names none
-    val with: String,
-    val withAll: Boolean,
-    val latestMillis: Long?,
+/** What the member's agents ask to be approved: the sdk's SidecarAgentApprovalsSnapshot. */
+@Immutable
+internal data class BotApprovalsUi(
+    val shown: KitShown,
+    // the agent whose requests these are, "" for all agents
+    val agentId: String = "",
+    // the newest first
+    val approvals: List<BotApproval> = emptyList(),
+    // those that are not shown here among them
+    val waitingCount: Int = 0,
 )
 
-/** Graph with agent: its card, its newest summary, its threads and the agents it started. */
-internal data class BotAgentGraph(
-    val agent: BotAgent,
-    val summary: BotAgentSummary,
-    val threads: List<BotAgentThreadRow>,
-    val started: List<BotAgent>,
+/** One request, whole: what the person decides on is every word of it. */
+@Immutable
+internal data class BotApproval(
+    val key: String,
+    // the request as it is shown, which a decision names
+    val version: Long,
+    val runId: String = "",
+    val atMillis: Long = 0,
+    val text: String,
+    // its run read content from outside
+    val tainted: Boolean = false,
+    // a result that did not pass its review is read and decided on its own page
+    val reviewRunId: String = "",
+    val canApprove: Boolean = false,
+    val canDeny: Boolean = false,
+    val deciding: Boolean = false,
+    // a SidecarApprovalsOutcome* value, and the core's own line for one it refused
+    val outcome: String = "",
+    val outcomeText: String = "",
 )
 
-/** Told what changed, on any thread; the model posts each to the main thread. */
-internal interface BotAgentsListener {
-    // a new message of the member's threads
-    fun onThreadMessage(message: BotAgentsMessage)
+/** The sdk's controller of the agents' requests (SidecarAgentApprovalsViewController). */
+internal class SdkBotApprovalsController(
+    override val viewController: SidecarAgentApprovalsViewController,
+) : KitController<SidecarAgentApprovalsSnapshot, BotApprovalsUi> {
 
-    // the cards, statuses or summaries changed: List and Graph answer anew
-    fun onAgentsChanged()
+    override fun listen(changed: () -> Unit): Sub? = viewController.addListener { changed() }
 
-    // the pending approvals may have changed
-    fun onApprovalsChanged()
+    // few, and each whole
+    override fun snapshotSince(version: Long): SidecarAgentApprovalsSnapshot? = viewController.snapshot
 
-    // the live updates could not be started: nothing is heard until listen(true) succeeds
-    fun onLiveFailed()
-}
+    override fun version(snapshot: SidecarAgentApprovalsSnapshot): Long = snapshot.version
 
-/** Agents() and what T5 and T8 read beside it. Each call answers once, on a worker thread. */
-internal interface BotAgentsController {
-    fun roster(answer: (BotRead<BotAgentsRoster>) -> Unit)
+    override fun read(snapshot: SidecarAgentApprovalsSnapshot, previous: BotApprovalsUi?): BotApprovalsUi {
+        val approvals = snapshot.approvals
+        return BotApprovalsUi(
+            shown = kitShown(snapshot.read.state, snapshot.read.stale, snapshot.read.canRetry),
+            agentId = snapshot.agentId,
+            approvals = sdkValues(approvals.len(), approvals::get, ::approvalOf),
+            waitingCount = snapshot.waitingCount.toInt(),
+        )
+    }
 
-    /** The member's retired agents, from Graph with retired. */
-    fun retired(answer: (BotRead<List<BotAgent>>) -> Unit)
+    private fun approvalOf(approval: SidecarAgentApproval): BotApproval {
+        val detail = approval.detail
+        return BotApproval(
+            key = approval.key,
+            version = approval.version,
+            runId = approval.runId,
+            atMillis = detail.atMillis,
+            text = detail.text,
+            tainted = approval.tainted,
+            reviewRunId = approval.reviewRunId,
+            canApprove = detail.canApprove,
+            canDeny = detail.canDeny,
+            deciding = approval.decidingId.isNotEmpty(),
+            outcome = approval.outcomeId,
+            outcomeText = approval.outcomeText,
+        )
+    }
 
-    /** The person's threads, newest first. */
-    fun inbox(answer: (BotRead<List<BotAgentsThread>>) -> Unit)
-
-    /** The agents' requests waiting for the person. */
-    fun approvals(answer: (BotRead<List<BotAgentsApproval>>) -> Unit)
-
-    /** Graph with agent; null where the member has no such agent now. */
-    fun graph(name: String, answer: (BotRead<BotAgentGraph?>) -> Unit)
-
-    /** The agent's runs, newest first; null where this device's Harness is not open to read them. */
-    fun runs(name: String, answer: (BotRead<List<BotAgentRun>?>) -> Unit)
-
-    /** The person's message to one agent, a thread of its own. */
-    fun send(to: String, body: String, answer: (BotRead<Unit>) -> Unit)
-
-    /** The person's message to every agent of the member, one thread. */
-    fun broadcast(body: String, answer: (BotRead<Unit>) -> Unit)
-
-    fun decide(approvalId: String, decision: String, answer: (BotRead<Unit>) -> Unit)
-
-    /** Hears the live updates while a page shows them, or stops; on again after onLiveFailed, tries once more. */
-    fun listen(on: Boolean)
-
-    fun close()
+    override fun close() = viewController.close()
 }

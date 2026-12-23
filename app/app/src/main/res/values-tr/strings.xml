@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Engellenen konumlarınız yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="blocks">Bloklar</string>
     <string name="bonus_referral_code_label">Bonus davet kodu</string>
-    <string name="bot_agent_addresses">Adresler</string>
     <string name="bot_agent_gone">Bu ajan artık kullanılamıyor</string>
     <string name="bot_agent_harness">Çalıştırma ortamı</string>
     <string name="bot_agent_host">Ana makine</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Emekli</string>
     <string name="bot_agent_run_open">Sürüyor</string>
     <string name="bot_agent_runs_on">Çalıştığı yer</string>
-    <string name="bot_agent_started_at">%1$s başlatıldı</string>
     <string name="bot_agent_started_by_at">%2$s %1$s tarafından başlatıldı</string>
     <string name="bot_agent_started_by_you_at">%1$s sizin tarafınızdan başlatıldı</string>
     <string name="bot_agent_status">Durum</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Canlı güncellemeler durdu</string>
     <string name="bot_agents_message_withheld">Gizlendi: gönderen doğrulanmadı</string>
     <string name="bot_agents_needs_approval">Onayınız gerekiyor</string>
+    <string name="bot_agents_no_match">Burada eşleşen yok.</string>
     <string name="bot_agents_none_active">Etkin ajan yok</string>
     <string name="bot_agents_not_sent">Mesajınız gönderilmedi</string>
     <string name="bot_agents_not_sent_to">Gönderilemedi: %1$s</string>
+    <string name="bot_agents_search">Ajan ve mesaj ara</string>
+    <string name="bot_agents_send_unsure">Mesajınız ulaşmış olabilir. Yeniden göndermeden önce burada arayın.</string>
     <string name="bot_agents_show_all">Tümünü göster</string>
     <string name="bot_agents_started_by">%1$s tarafından başlatıldı</string>
     <string name="bot_agents_summary_tag">Özet</string>

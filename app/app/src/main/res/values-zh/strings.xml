@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">无法加载您已屏蔽的位置。下拉即可重试。</string>
     <string name="blocks">区块</string>
     <string name="bonus_referral_code_label">奖励推荐码</string>
-    <string name="bot_agent_addresses">地址</string>
     <string name="bot_agent_gone">此智能体已不可用</string>
     <string name="bot_agent_harness">运行环境</string>
     <string name="bot_agent_host">主机</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">已退役</string>
     <string name="bot_agent_run_open">进行中</string>
     <string name="bot_agent_runs_on">运行于</string>
-    <string name="bot_agent_started_at">%1$s启动</string>
     <string name="bot_agent_started_by_at">由 %1$s 在%2$s启动</string>
     <string name="bot_agent_started_by_you_at">由你在%1$s启动</string>
     <string name="bot_agent_status">状态</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">实时更新已停止</string>
     <string name="bot_agents_message_withheld">已隐藏：发送者未经验证</string>
     <string name="bot_agents_needs_approval">需要你的批准</string>
+    <string name="bot_agents_no_match">这里没有匹配的内容。</string>
     <string name="bot_agents_none_active">没有活跃的智能体</string>
     <string name="bot_agents_not_sent">你的消息未发送</string>
     <string name="bot_agents_not_sent_to">未发送给 %1$s</string>
+    <string name="bot_agents_search">搜索智能体和消息</string>
+    <string name="bot_agents_send_unsure">你的消息可能已送达。重新发送前，请先在这里查找。</string>
     <string name="bot_agents_show_all">显示全部</string>
     <string name="bot_agents_started_by">由 %1$s 启动</string>
     <string name="bot_agents_summary_tag">摘要</string>

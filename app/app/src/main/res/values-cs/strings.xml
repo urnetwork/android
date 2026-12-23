@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">Vaše blokovaná místa se nepodařilo načíst. Stáhněte dolů a zkuste to znovu.</string>
     <string name="blocks">Bloky</string>
     <string name="bonus_referral_code_label">Bonusový doporučovací kód</string>
-    <string name="bot_agent_addresses">Adresy</string>
     <string name="bot_agent_gone">Tento agent už není k dispozici</string>
     <string name="bot_agent_harness">Běhové prostředí</string>
     <string name="bot_agent_host">Hostitel</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">Vyřazen</string>
     <string name="bot_agent_run_open">Probíhá</string>
     <string name="bot_agent_runs_on">Běží na</string>
-    <string name="bot_agent_started_at">Spuštěn %1$s</string>
     <string name="bot_agent_started_by_at">Spustil %1$s %2$s</string>
     <string name="bot_agent_started_by_you_at">Spustili jste ho %1$s</string>
     <string name="bot_agent_status">Stav</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">Živé aktualizace se zastavily</string>
     <string name="bot_agents_message_withheld">Skryto: odesílatel není ověřen</string>
     <string name="bot_agents_needs_approval">Čeká na vaše schválení</string>
+    <string name="bot_agents_no_match">Nic tu neodpovídá.</string>
     <string name="bot_agents_none_active">Žádní agenti nejsou aktivní</string>
     <string name="bot_agents_not_sent">Zpráva nebyla odeslána</string>
     <string name="bot_agents_not_sent_to">Neodesláno: %1$s</string>
+    <string name="bot_agents_search">Hledat agenty a zprávy</string>
+    <string name="bot_agents_send_unsure">Vaše zpráva možná dorazila. Než ji odešlete znovu, podívejte se po ní tady.</string>
     <string name="bot_agents_show_all">Zobrazit všechny</string>
     <string name="bot_agents_started_by">Spustil %1$s</string>
     <string name="bot_agents_summary_tag">Souhrn</string>

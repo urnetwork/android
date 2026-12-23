@@ -353,7 +353,6 @@
     <string name="blocked_locations_load_failed">आपकी ब्लॉक की गई लोकेशन लोड नहीं हो सकीं। दोबारा कोशिश करने के लिए नीचे खींचें।</string>
     <string name="blocks">ब्लॉक</string>
     <string name="bonus_referral_code_label">बोनस रेफ़रल कोड</string>
-    <string name="bot_agent_addresses">पते</string>
     <string name="bot_agent_gone">यह एजेंट अब उपलब्ध नहीं है</string>
     <string name="bot_agent_harness">रनटाइम परिवेश</string>
     <string name="bot_agent_host">होस्ट</string>
@@ -366,7 +365,6 @@
     <string name="bot_agent_retired">रिटायर्ड</string>
     <string name="bot_agent_run_open">जारी है</string>
     <string name="bot_agent_runs_on">यहाँ चलता है</string>
-    <string name="bot_agent_started_at">%1$s शुरू हुआ</string>
     <string name="bot_agent_started_by_at">%1$s ने %2$s शुरू किया</string>
     <string name="bot_agent_started_by_you_at">आपने %1$s शुरू किया</string>
     <string name="bot_agent_status">स्थिति</string>
@@ -389,9 +387,12 @@
     <string name="bot_agents_live_unavailable">लाइव अपडेट रुक गए</string>
     <string name="bot_agents_message_withheld">रोका गया: भेजने वाला सत्यापित नहीं है</string>
     <string name="bot_agents_needs_approval">आपकी मंज़ूरी चाहिए</string>
+    <string name="bot_agents_no_match">यहाँ कुछ मेल नहीं खाता।</string>
     <string name="bot_agents_none_active">कोई एजेंट सक्रिय नहीं है</string>
     <string name="bot_agents_not_sent">आपका संदेश नहीं भेजा गया</string>
     <string name="bot_agents_not_sent_to">%1$s को नहीं भेजा गया</string>
+    <string name="bot_agents_search">एजेंट और संदेश खोजें</string>
+    <string name="bot_agents_send_unsure">हो सकता है आपका संदेश पहुँच चुका हो। दोबारा भेजने से पहले उसे यहाँ देखें।</string>
     <string name="bot_agents_show_all">सभी दिखाएँ</string>
     <string name="bot_agents_started_by">%1$s ने शुरू किया</string>
     <string name="bot_agents_summary_tag">सारांश</string>
