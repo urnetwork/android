@@ -283,7 +283,12 @@ private fun timeLeft(move: Move): String? {
 
 /** What the person is to know at this step, each in its own words. */
 @Composable
-private fun moveNotes(move: Move): List<String> = listOfNotNull(
+private fun moveNotes(move: Move): List<String> =
+    // nothing moves from a phone, so nothing else about a move holds there
+    if (move.notHereId == Sdk.SidecarStorageMoveNotHerePhone) listOf(stringResource(R.string.storage_move_not_on_phone)) else stepNotes(move)
+
+@Composable
+private fun stepNotes(move: Move): List<String> = listOfNotNull(
     when {
         move.stepId == Sdk.SidecarStorageMoveStepNew && move.canStart -> stringResource(R.string.storage_move_listed_first)
         move.stepId == Sdk.SidecarStorageMoveStepReview -> stringResource(R.string.storage_move_kept_until)
@@ -294,7 +299,7 @@ private fun moveNotes(move: Move): List<String> = listOfNotNull(
     when {
         move.doneByName.isNotEmpty() && move.waits -> stringResource(R.string.storage_export_waits, pageName(move.doneByName))
         move.doneByName.isNotEmpty() -> stringResource(R.string.storage_move_done_by, pageName(move.doneByName))
-        move.notHere -> stringResource(R.string.storage_move_not_here)
+        move.notHereId.isNotEmpty() -> stringResource(R.string.storage_move_not_here)
         move.canPause -> stringResource(R.string.storage_export_open_app)
         else -> null
     },

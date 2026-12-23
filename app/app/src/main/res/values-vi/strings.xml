@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">Nơi đến không đủ chỗ</string>
     <string name="storage_move_none">Không có gì để chuyển</string>
     <string name="storage_move_not_here">Không thể thực hiện việc chuyển này từ thiết bị này</string>
+    <string name="storage_move_not_on_phone">Điện thoại này chưa thể chuyển bộ nhớ của nó. Bộ nhớ vẫn ở trên điện thoại này.</string>
     <string name="storage_move_now">Đang chuyển %1$s</string>
     <string name="storage_move_pause">Tạm dừng</string>
     <string name="storage_move_readmit">Các tác nhân và máy chủ chỉ được bộ nhớ cũ cho phép cần được cho phép lại.</string>

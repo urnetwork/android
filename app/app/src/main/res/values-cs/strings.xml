@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">V cíli není dost místa</string>
     <string name="storage_move_none">Není co přesouvat</string>
     <string name="storage_move_not_here">Tento přesun nejde řídit z tohoto zařízení</string>
+    <string name="storage_move_not_on_phone">Tento telefon zatím nemůže své úložiště přesunout. Zůstává v tomto telefonu.</string>
     <string name="storage_move_now">Přesouvá se %1$s</string>
     <string name="storage_move_pause">Pozastavit</string>
     <string name="storage_move_readmit">Agenty a servery, které pouštělo jen staré úložiště, je třeba znovu povolit.</string>

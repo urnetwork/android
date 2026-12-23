@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">ปลายทางมีพื้นที่ไม่พอ</string>
     <string name="storage_move_none">ไม่มีอะไรให้ย้าย</string>
     <string name="storage_move_not_here">ย้ายจากอุปกรณ์นี้ไม่ได้</string>
+    <string name="storage_move_not_on_phone">โทรศัพท์เครื่องนี้ยังย้ายที่เก็บข้อมูลไม่ได้ ข้อมูลจะอยู่บนโทรศัพท์เครื่องนี้ต่อไป</string>
     <string name="storage_move_now">กำลังย้าย %1$s</string>
     <string name="storage_move_pause">หยุดชั่วคราว</string>
     <string name="storage_move_readmit">เอเจนต์และเซิร์ฟเวอร์ที่ที่เก็บเดิมเท่านั้นเคยอนุญาตต้องได้รับอนุญาตอีกครั้ง</string>

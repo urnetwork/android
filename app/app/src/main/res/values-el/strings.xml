@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">Δεν υπάρχει αρκετός χώρος στον προορισμό</string>
     <string name="storage_move_none">Δεν υπάρχει κάτι για μετακίνηση</string>
     <string name="storage_move_not_here">Αυτή η μετακίνηση δεν γίνεται από αυτή τη συσκευή</string>
+    <string name="storage_move_not_on_phone">Αυτό το τηλέφωνο δεν μπορεί ακόμη να μετακινήσει τον χώρο του. Μένει σε αυτό το τηλέφωνο.</string>
     <string name="storage_move_now">Μετακίνηση %1$s</string>
     <string name="storage_move_pause">Παύση</string>
     <string name="storage_move_readmit">Οι πράκτορες και οι διακομιστές που δεχόταν μόνο ο παλιός χώρος χρειάζονται νέα αποδοχή.</string>

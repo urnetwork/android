@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">대상에 공간이 충분하지 않습니다</string>
     <string name="storage_move_none">옮길 것이 없습니다</string>
     <string name="storage_move_not_here">이 기기에서는 이 이동을 실행할 수 없습니다</string>
+    <string name="storage_move_not_on_phone">이 휴대폰은 아직 저장소를 옮길 수 없습니다. 저장소는 이 휴대폰에 그대로 있습니다.</string>
     <string name="storage_move_now">%1$s 옮기는 중</string>
     <string name="storage_move_pause">일시중지</string>
     <string name="storage_move_readmit">이전 저장소만 허용했던 에이전트와 서버는 다시 허용해야 합니다.</string>

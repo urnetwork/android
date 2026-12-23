@@ -27,7 +27,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -79,6 +80,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
 import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.android.apps.common.testing.accessibility.framework.checks.TouchTargetSizeCheck
 import org.junit.Assert.assertEquals
@@ -247,16 +249,20 @@ private const val BASELINE_DIRECTORY = "src/testPlayDebug/screenshots"
  * recorded, compared or verified by the run's mode (app/build.gradle,
  * -Pscreenshots). First it checks that the test's qualifiers took, so a
  * recording never keeps a screen drawn in the wrong window; then it checks
- * the screen's touch targets (checkTouchTargets).
+ * the screen's touch targets (checkTouchTargets). A sheet or a dialog is a
+ * window of its own over the screen: the picture has both.
  */
+@OptIn(ExperimentalRoborazziApi::class)
 internal fun ComposeContentTestRule.captureWindow(name: String) {
     waitForIdle()
-    val root = onRoot()
+    val roots = onAllNodes(isRoot())
+    val root = roots[0]
     val configuration = ApplicationProvider.getApplicationContext<Context>().resources.configuration
     val size = root.fetchSemanticsNode().size
     assertEquals("window width in dp", configuration.screenWidthDp, (size.width / density.density).roundToInt())
     assertEquals("window height in dp", configuration.screenHeightDp, (size.height / density.density).roundToInt())
-    root.captureRoboImage(filePath = "$BASELINE_DIRECTORY/$name.png")
+    val path = "$BASELINE_DIRECTORY/$name.png"
+    if (roots.fetchSemanticsNodes().size == 1) root.captureRoboImage(filePath = path) else captureScreenRoboImage(filePath = path)
     checkTouchTargets()
 }
 
@@ -267,12 +273,13 @@ internal fun ComposeContentTestRule.captureWindow(name: String) {
  * guidelines (Touch_Targets). It reads the bounds Compose reports to
  * accessibility services, which grow a small clickable to 48 dp but give up
  * whatever a neighbor already covers. Only this check runs; contrast and
- * labels are not part of it.
+ * labels are not part of it. With a sheet open, its window is checked: what is
+ * under it can't be touched.
  */
 @OptIn(ExperimentalRoborazziApi::class)
 internal fun ComposeContentTestRule.checkTouchTargets() {
     waitForIdle()
-    onRoot().checkRoboAccessibility(
+    onAllNodes(isRoot()).onLast().checkRoboAccessibility(
         roborazziATFAccessibilityCheckOptions = RoborazziATFAccessibilityCheckOptions(
             checker = RoborazziATFAccessibilityChecker(checks = setOf(TouchTargetSizeCheck())),
             failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Error,

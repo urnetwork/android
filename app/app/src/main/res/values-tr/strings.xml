@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">Hedefte yeterli yer yok</string>
     <string name="storage_move_none">Taşınacak bir şey yok</string>
     <string name="storage_move_not_here">Bu taşıma bu cihazdan yapılamaz</string>
+    <string name="storage_move_not_on_phone">Bu telefon depolamasını henüz taşıyamıyor. Depolama bu telefonda kalır.</string>
     <string name="storage_move_now">%1$s taşınıyor</string>
     <string name="storage_move_pause">Duraklat</string>
     <string name="storage_move_readmit">Yalnızca eski depolamanın kabul ettiği ajanlar ve sunucular yeniden kabul edilmelidir.</string>

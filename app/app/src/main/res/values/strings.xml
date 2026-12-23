@@ -3966,6 +3966,7 @@
     <string name="storage_move_no_room">There isn’t enough room where it goes</string>
     <string name="storage_move_none">Nothing to move</string>
     <string name="storage_move_not_here">This move can’t be run from this device</string>
+    <string name="storage_move_not_on_phone">This phone can’t move its storage yet. It stays on this phone.</string>
     <string name="storage_move_now">Moving %1$s</string>
     <string name="storage_move_pause">Pause</string>
     <string name="storage_move_readmit">Agents and servers that only the old storage let in need to be admitted again.</string>

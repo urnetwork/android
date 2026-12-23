@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">Não há espaço suficiente no destino</string>
     <string name="storage_move_none">Nada para mover</string>
     <string name="storage_move_not_here">Esta mudança não pode ser feita deste dispositivo</string>
+    <string name="storage_move_not_on_phone">Este celular ainda não consegue mover o armazenamento dele. Ele fica neste celular.</string>
     <string name="storage_move_now">Movendo %1$s</string>
     <string name="storage_move_pause">Pausar</string>
     <string name="storage_move_readmit">Agentes e servidores que só o armazenamento antigo admitia precisam ser admitidos de novo.</string>

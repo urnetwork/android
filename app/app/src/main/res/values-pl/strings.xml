@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">W miejscu docelowym brakuje miejsca</string>
     <string name="storage_move_none">Nie ma nic do przeniesienia</string>
     <string name="storage_move_not_here">Tego przeniesienia nie można wykonać z tego urządzenia</string>
+    <string name="storage_move_not_on_phone">Ten telefon nie może jeszcze przenieść swojej pamięci. Zostaje ona na tym telefonie.</string>
     <string name="storage_move_now">Przenoszenie %1$s</string>
     <string name="storage_move_pause">Wstrzymaj</string>
     <string name="storage_move_readmit">Agenty i serwery wpuszczane tylko przez stary magazyn trzeba dopuścić ponownie.</string>

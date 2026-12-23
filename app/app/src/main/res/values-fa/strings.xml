@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">در مقصد جای کافی نیست</string>
     <string name="storage_move_none">چیزی برای انتقال نیست</string>
     <string name="storage_move_not_here">این انتقال از این دستگاه انجام نمی‌شود</string>
+    <string name="storage_move_not_on_phone">این گوشی هنوز نمی‌تواند ذخیره‌اش را منتقل کند. روی همین گوشی می‌ماند.</string>
     <string name="storage_move_now">انتقال %1$s</string>
     <string name="storage_move_pause">مکث</string>
     <string name="storage_move_readmit">عامل‌ها و سرورهایی که فقط ذخیرهٔ قبلی می‌پذیرفت باید دوباره پذیرفته شوند.</string>

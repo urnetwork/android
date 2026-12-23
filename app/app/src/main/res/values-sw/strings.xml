@@ -3902,6 +3902,7 @@
     <string name="storage_move_no_room">Hakuna nafasi ya kutosha inakoelekea</string>
     <string name="storage_move_none">Hakuna cha kuhamisha</string>
     <string name="storage_move_not_here">Uhamisho huu hauwezi kufanywa kutoka kifaa hiki</string>
+    <string name="storage_move_not_on_phone">Simu hii bado haiwezi kuhamisha hifadhi yake. Inabaki kwenye simu hii.</string>
     <string name="storage_move_now">Inahamisha %1$s</string>
     <string name="storage_move_pause">Sitisha</string>
     <string name="storage_move_readmit">Mawakala na seva zilizoruhusiwa na hifadhi ya zamani pekee zinahitaji kuruhusiwa tena.</string>

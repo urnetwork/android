@@ -173,4 +173,16 @@ class KitRulesTest {
             assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
         }
     }
+
+    // in no shared vector: only this list asks for the places, the other apps' own layouts give them
+    @Test
+    fun aShortThreadStandsAtItsEndUnderItsHead() {
+        fun places(height: Int, rowCount: Int, vararg sizes: Int) = kitThreadPlaces(height, sizes, rowCount).toList()
+        assertEquals("a head and its rows", listOf(0, 480, 540), places(600, 2, 50, 60, 60))
+        assertEquals("a head of two", listOf(0, 50, 540), places(600, 1, 50, 40, 60))
+        assertEquals("no head", listOf(480, 540), places(600, 2, 60, 60))
+        assertEquals("no rows", listOf(0, 50), places(600, 0, 50, 40))
+        assertEquals("exactly full", listOf(0, 50, 110), places(170, 2, 50, 60, 60))
+        assertEquals("nothing", listOf<Int>(), places(600, 0))
+    }
 }
