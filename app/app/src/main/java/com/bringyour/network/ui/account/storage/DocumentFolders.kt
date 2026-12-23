@@ -123,12 +123,12 @@ internal class DocumentFolders(private val resolver: ContentResolver) : SidecarS
     }
 
     private fun nameOf(document: Uri): String? =
-        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
 
     private fun entries(tree: Uri, path: String, id: String): HashMap<String, Entry> = directories.getOrPut("$tree $path") {
         val found = HashMap<String, Entry>()
         val columns = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_DOCUMENT_ID, Document.COLUMN_MIME_TYPE)
-        val rows = checkNotNull(resolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), columns, null, null, null))
+        val rows = checkNotNull(resolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), columns, null, null))
         rows.use {
             while (it.moveToNext()) found[it.getString(0)] = Entry(it.getString(1), it.getString(2) == Document.MIME_TYPE_DIR)
         }

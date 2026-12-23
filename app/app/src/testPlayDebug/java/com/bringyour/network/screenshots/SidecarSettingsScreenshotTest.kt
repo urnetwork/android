@@ -14,7 +14,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
-import com.bringyour.network.ui.settings.GuestSettingsScreen
+import com.bringyour.network.ui.settings.GuestSettings
 import com.bringyour.network.ui.settings.SidecarSettings
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
@@ -165,7 +165,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun guestSettings() = draw("settings-guest-compact") {
-        GuestSettingsScreen(SidecarSettingsLinks(settingRows) {}, onCreateAccount = {}, onRate = {}, onBack = {})
+        GuestSettings(SidecarSettingsLinks(settingRows) {}, onCreateAccount = {}, onRate = {}, onBack = {})
     }
 
     private fun draw(name: String, page: @Composable () -> Unit) {

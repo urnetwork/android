@@ -20,7 +20,7 @@ class SidecarSettingsWiringTest {
     fun aGuestsSettingsReadNothingOfAnAccount() {
         val settings = nav.substringAfter("composable<Route.Settings>(").substringBefore("composable<")
         val guest = settings.substringAfter("sidecarSettings != null && accountViewModel.loginMode == LoginMode.Guest) {")
-        assertTrue(guest.substringBefore("return@composable").contains("GuestSettingsScreen("))
+        assertTrue(guest.substringBefore("return@composable").contains("GuestSettings("))
         assertTrue("the plan is read before the guest leaves", settings.indexOf("return@composable") < settings.indexOf("refreshSubscriptionState"))
     }
 

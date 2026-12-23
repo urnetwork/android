@@ -1,251 +1,244 @@
 package com.bringyour.network.ui.bot.providers
 
-import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFolds
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSection
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStatus
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.rememberKitFolds
+import com.bringyour.sdk.Sdk
 import java.util.Locale
 
+/** T60, Model providers: who the network's calls go to, who charged past a budget, and what the network does about it. */
 @Composable
-internal fun ProviderScreen(
-    pages: ProviderPages,
-    focus: String?,
-    onBack: () -> Unit,
-) {
-    Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.safeDrawingPadding().padding(horizontal = 16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
-                Text(stringResource(R.string.overrun_title), style = MaterialTheme.typography.titleLarge)
-            }
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                when (val page = pages.page) {
-                    ProviderPage.Loading -> Text(stringResource(R.string.loading))
-                    ProviderPage.Unavailable -> RetryRead(pages)
-                    is ProviderPage.Current -> {
-                        val data = page.review
-                        ResultLine(page)
-                        for (row in data.ordered().sortedByDescending { it.id == focus }) {
-                            ProviderCard(pages, page, row, null)
-                        }
-                        if (data.access == ProviderAccess.MEMBER) Text(stringResource(R.string.overrun_admins))
-                        if (data.verifiedHardware.isNotEmpty()) {
-                            Text(stringResource(R.string.overrun_hardware), style = MaterialTheme.typography.titleMedium)
-                            Text(stringResource(R.string.overrun_never))
-                            for (verified in data.verifiedHardware) Text(verified)
-                        }
-                    }
-                }
+internal fun ProviderScreen(ui: ProvidersUi, actions: ProviderActions, onBack: () -> Unit) {
+    val open = ui.open
+    val beside = LocalWindowLayout.current.isMediumWidthOrWider
+    KitScreen(
+        title = if (open == null || beside) stringResource(R.string.overrun_title) else open.name,
+        onBack = if (open == null || beside) onBack else actions::closeProvider,
+    ) {
+        KitPanes(
+            detail = open?.let { row -> { ProviderDetail(ui, row, actions, named = beside) } },
+            onCloseDetail = actions::closeProvider,
+        ) {
+            ProviderList(ui, actions)
+        }
+    }
+    ui.review?.let { ProviderAsk(it, actions) }
+}
+
+@Composable
+private fun ProviderList(ui: ProvidersUi, actions: ProviderActions) {
+    val words = KitReadWords(empty = stringResource(R.string.overrun_none), failed = stringResource(R.string.overrun_unread))
+    val folds = rememberKitFolds(ui.rows.size)
+    val states = listOf(
+        Sdk.SidecarModelProviderPaused to stringResource(R.string.burner_paused),
+        Sdk.SidecarModelProviderStopped to stringResource(R.string.bot_run_stopped),
+        Sdk.SidecarModelProviderKept to stringResource(R.string.overrun_kept),
+        Sdk.SidecarModelProviderInUse to stringResource(R.string.overrun_active),
+    )
+    val none = stringResource(R.string.overrun_none)
+    val hardware = stringResource(R.string.overrun_hardware)
+    val never = stringResource(R.string.overrun_never)
+    val admins = stringResource(R.string.overrun_admins)
+    KitColumn {
+        read(ui.read, words, actions::refresh, skeletonRows = 6) {
+            if (ui.open == null) error(ui, actions)
+            if (ui.rows.isNotEmpty() && ui.stoppedCount == 0) note(none, "none")
+            providers(ui, folds, states, actions)
+            if (!ui.canAnswer) note(admins, "admins")
+            if (ui.verifiedHardware.isNotEmpty()) {
+                title(hardware)
+                rows(ui.verifiedHardware, { "verified:$it" }) { KitRow(it) }
+                note(never, "never")
             }
         }
     }
 }
 
-/** Reused at the top of T7 and in Needs you. A member's call line never becomes a decision. */
-@Composable
-internal fun BalanceOverruns(
-    pages: ProviderPages,
-    openProviders: (String?) -> Unit,
-    needsYouOnly: Boolean = false,
-) {
-    when (val page = pages.page) {
-        ProviderPage.Loading -> Unit
-        ProviderPage.Unavailable -> RetryRead(pages)
-        is ProviderPage.Current -> {
-            ResultLine(page)
-            for (row in page.review.pending()) ProviderCard(pages, page, row, openProviders)
-            if (!needsYouOnly) {
-                for (row in page.review.ordered()) {
-                    if (row in page.review.pending()) continue
-                    if (row.state == ProviderState.KEPT && row.sinceAnswer > 0) {
-                        TextButton(onClick = { openProviders(row.id) }) {
-                            Text(stringResource(R.string.overrun_since, row.name, row.sinceAnswer))
-                        }
-                    }
-                    for (charge in row.charges) {
-                        ChargeLine(row.name, charge, page.review.access, Modifier.clickable { openProviders(row.id) })
-                    }
-                }
-                TextButton(onClick = { openProviders(null) }) { Text(stringResource(R.string.overrun_title)) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RetryRead(pages: ProviderPages) {
-    Text(stringResource(R.string.sidecar_state_unavailable))
-    TextButton(onClick = pages::refresh) { Text(stringResource(R.string.try_again)) }
-}
-
-@Composable
-private fun ResultLine(page: ProviderPage.Current) {
-    when (page.result) {
-        ProviderOutcome.REFUSED -> Text(stringResource(R.string.overrun_changed))
-        ProviderOutcome.ALREADY_ANSWERED -> Text(stringResource(R.string.overrun_answered))
-        else -> Unit
-    }
-}
-
-@Composable
-private fun ProviderCard(
-    pages: ProviderPages,
-    page: ProviderPage.Current,
-    row: DirectProvider,
-    open: ((String?) -> Unit)?,
-) {
-    val access = page.review.access
-    val canDecide = access != ProviderAccess.MEMBER
-    val money = providerMoney(row.totalOverNanoUsd, Locale.getDefault())
-    var preview by remember(page, row) { mutableStateOf<ProviderDecision?>(null) }
-    val modifier = if (open == null) Modifier else Modifier.clickable { open(row.id) }
-    Card(Modifier.fillMaxWidth()) {
-        Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                when {
-                    row.state == ProviderState.PAUSED -> stringResource(R.string.overrun_pause_title, row.name)
-                    row.question -> stringResource(R.string.overrun_title_admin, row.name)
-                    else -> row.name
+private fun KitColumnScope.providers(ui: ProvidersUi, folds: KitFolds, states: List<Pair<String, String>>, actions: ProviderActions) {
+    sections(
+        // a state this build doesn't know goes with those in use
+        states.map { (state, title) ->
+            KitSection(
+                key = state,
+                title = title,
+                items = ui.rows.filter { row ->
+                    row.state == state || (state == Sdk.SidecarModelProviderInUse && states.none { it.first == row.state })
                 },
-                style = MaterialTheme.typography.titleMedium,
+                urgent = state == Sdk.SidecarModelProviderPaused,
             )
-            val state = when (row.state) {
-                ProviderState.PAUSED -> R.string.overrun_paused
-                ProviderState.KEPT -> R.string.overrun_kept
-                ProviderState.STOPPED -> R.string.bot_run_stopped
-                ProviderState.IN_USE -> R.string.overrun_active
-            }
-            Text(stringResource(state))
-            row.answered?.let { answer ->
-                val date = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-                    .withZone(ZoneId.systemDefault()).format(answer.at)
-                Text(listOfNotNull(answer.by, date).joinToString(" · "))
-            }
-            if (canDecide) {
-                Text(stringResource(R.string.overrun_total, row.count, money))
-                for (charge in row.charges) ChargeLine(row.name, charge, access)
-                if (row.question) {
-                    Text(stringResource(R.string.overrun_question, row.name))
-                    Text(stringResource(R.string.overrun_effects, row.name))
-                }
-                for (option in row.choices(access)) {
-                    TextButton(onClick = { preview = ProviderDecision(page.review, row, option) }) {
-                        Text(stringResource(choiceLabel(option)))
-                    }
-                }
-            }
-        }
-    }
-    val requested = page.stop?.takeIf { open == null && it.row == row }
-    (requested ?: preview)?.let { decision ->
-        val dismiss: () -> Unit = {
-            if (requested != null) page.dismissStop()
-            preview = null
-        }
-        AlertDialog(
-            onDismissRequest = dismiss,
-            title = { Text(row.name) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (decision.choice == ProviderChoice.STOP) {
-                        Text(stringResource(R.string.overrun_effects, row.name))
-                        for (move in checkNotNull(row.impact).moves) {
-                            val target = move.destination
-                            Text(
-                                if (target == null) stringResource(R.string.overrun_stops, move.model)
-                                else stringResource(R.string.overrun_moves, move.model, target),
-                            )
-                        }
-                    } else {
-                        Text(stringResource(choiceLabel(decision.choice)) + " · " + row.name)
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    dismiss()
-                    pages.answer(page, decision)
-                }) { Text(stringResource(choiceLabel(decision.choice))) }
-            },
-            dismissButton = {
-                TextButton(onClick = dismiss) { Text(stringResource(R.string.cancel)) }
-            },
+        },
+        folds,
+        key = { it.key },
+        selected = { it.key == ui.open?.key },
+        plainWhenSmall = true,
+    ) { row ->
+        KitRow(
+            title = row.name,
+            supporting = kitFacts(
+                stringResource(providerStateWords(row.state)),
+                if (row.overrunCount == 0L) null else stringResource(
+                    R.string.overrun_total, row.overrunCount, kitMoney(row.overrunNanoUsd, KitMoney.Exact, Locale.getDefault()),
+                ),
+            ),
+            selected = row.key == ui.open?.key,
+            end = KitEnd.Go(),
+            onClick = { actions.openProvider(row.key) },
         )
     }
 }
 
-@StringRes
-private fun choiceLabel(choice: ProviderChoice): Int = when (choice) {
-    ProviderChoice.STOP -> R.string.overrun_stop
-    ProviderChoice.KEEP -> R.string.overrun_keep
-    ProviderChoice.RESUME -> R.string.overrun_resume
+/** One provider: its state, who decided it, what can be decided now, and its calls that went past a budget. */
+@Composable
+private fun ProviderDetail(ui: ProvidersUi, row: ProviderUi, actions: ProviderActions, named: Boolean) {
+    val failed = stringResource(R.string.overrun_calls_unread)
+    val words = KitReadWords(empty = stringResource(R.string.overrun_calls_none), failed = failed)
+    val total = stringResource(R.string.overrun_total, row.overrunCount, kitMoney(row.overrunNanoUsd, KitMoney.Exact, Locale.getDefault()))
+    KitWindowList(
+        ui.overruns,
+        failed = failed,
+        onOlder = actions::loadOlder,
+        onNewer = actions::loadNewer,
+        onFollowing = actions::setAtNewest,
+        head = {
+            if (named) title(row.name, "name")
+            error(ui, actions)
+            if (row.question && ui.canAnswer) {
+                block("question") { ProviderQuestion(row, actions::ask) }
+            } else {
+                block("state") { ProviderState(row) }
+                block("answers") { ProviderAnswers(ui, row, actions) }
+            }
+            if (row.overrunCount != 0L) title(total, "total")
+            read(ui.overrunsRead, words, actions::refresh, key = "overruns", skeletonRows = 4) {}
+        },
+    ) { call -> OverrunRow(row.name, call) }
 }
 
 @Composable
-private fun ChargeLine(
-    provider: String,
-    call: ChargeOverrun,
-    access: ProviderAccess,
-    modifier: Modifier = Modifier,
-) {
+private fun ProviderState(row: ProviderUi) {
+    val dot = when (row.state) {
+        Sdk.SidecarModelProviderPaused -> KitDot.Caution
+        Sdk.SidecarModelProviderStopped -> KitDot.Idle
+        else -> KitDot.Good
+    }
+    KitStatus(
+        dot,
+        kitFacts(
+            stringResource(providerStateWords(row.state)),
+            row.answeredBy.ifEmpty { null },
+            if (row.answerMillis == 0L) null else pageTime(row.answerMillis),
+        ).orEmpty(),
+    )
+}
+
+/** The answers there are when nothing is asked: each opens its question first. */
+@Composable
+private fun ProviderAnswers(ui: ProvidersUi, row: ProviderUi, actions: ProviderActions) {
+    if (!ui.canAnswer) {
+        KitNote(stringResource(R.string.overrun_admins))
+        return
+    }
+    if (row.stopUnknown) KitNote(stringResource(R.string.overrun_stop_unknown))
+    val answers = listOfNotNull(
+        if (row.canStop) Sdk.SidecarModelProviderStop else null,
+        if (row.canKeep) Sdk.SidecarModelProviderKeep else null,
+        if (row.canResume) Sdk.SidecarModelProviderResume else null,
+    )
+    if (answers.isEmpty()) return
+    val button: @Composable (String, KitWeight) -> Unit = { answer, weight ->
+        KitButton(KitAction(stringResource(providerAnswerWords(answer))) { actions.ask(row.key, answer) }, weight, fill = true)
+    }
+    if (answers.size == 1) {
+        button(answers.single(), KitWeight.Secondary)
+    } else {
+        KitButtonPair(secondary = { button(answers[0], KitWeight.Secondary) }, primary = { button(answers[1], KitWeight.Primary) })
+    }
+}
+
+/** The model, when, and what it cost past which budget, whole. */
+@Composable
+private fun OverrunRow(provider: String, call: OverrunUi) {
     val locale = Locale.getDefault()
-    val budget = when {
-        access == ProviderAccess.PERSONAL -> stringResource(R.string.overrun_yours)
-        else -> bindingBudget(call)
-    }
-    Column(modifier.fillMaxWidth()) {
-        Text(stringResource(
-            R.string.overrun_charged, provider, providerMoney(call.chargedNanoUsd, locale),
-            providerMoney(call.overNanoUsd, locale), budget,
-        ))
-        if (call.declared.isNotEmpty() && call.served != call.declared) {
-            Text(stringResource(R.string.overrun_served, call.served, call.declared))
-        } else {
-            Text(call.served)
-        }
-        if (access == ProviderAccess.MEMBER) Text(stringResource(R.string.overrun_asked, provider))
-    }
+    val (budget, period) = overrunBudgetWords(call.budget)
+    KitRow(
+        title = call.model,
+        supporting = kitFacts(
+            stringResource(
+                R.string.overrun_charged,
+                provider,
+                kitMoney(call.nanoUsd, KitMoney.Exact, locale),
+                kitMoney(call.overrunNanoUsd, KitMoney.Exact, locale),
+                kitFacts(overrunBudgetName(call) ?: stringResource(budget), period?.let { stringResource(it) }).orEmpty(),
+            ),
+            if (call.askedModel.isEmpty()) null else stringResource(R.string.overrun_served, call.model, call.askedModel),
+        ),
+        end = KitEnd.Value(pageTime(call.settleMillis)),
+    )
 }
 
+/** The question before an answer, by the revision that is shown: a stop first names which models move, and which stop. */
 @Composable
-private fun bindingBudget(call: ChargeOverrun): String {
-    if (call.budget.isEmpty()) return stringResource(R.string.overrun_reservation)
-    val period = if (call.budget.endsWith("_day")) R.string.overrun_daily else R.string.overrun_monthly
-    val label = when (call.budget.substringBefore('_')) {
-        "agent" -> call.agent ?: stringResource(R.string.overrun_agent)
-        "device" -> stringResource(R.string.device)
-        "tagged" -> stringResource(R.string.overrun_tagged)
-        "ceiling" -> stringResource(R.string.overrun_ceiling)
-        else -> stringResource(R.string.overrun_policy)
+private fun ProviderAsk(review: ProviderReviewUi, actions: ProviderActions) {
+    val stop = review.answer == Sdk.SidecarModelProviderStop
+    KitConfirm(
+        title = stringResource(providerAskWords(review.answer), review.name),
+        body = stringResource(if (stop) R.string.overrun_effects else R.string.overrun_keep_effect, review.name),
+        confirm = KitAction(stringResource(providerAnswerWords(review.answer))) { actions.answer(review.revision) },
+        onDismiss = actions::cancelAnswer,
+        busy = review.sending,
+        extra = {
+            review.moves.forEach { move ->
+                KitNote(
+                    if (move.destination.isEmpty()) {
+                        stringResource(R.string.overrun_stops, move.model)
+                    } else {
+                        stringResource(R.string.overrun_moves, move.model, move.destination)
+                    },
+                    Modifier.fillMaxWidth().padding(vertical = KitSpace.xs),
+                )
+            }
+            if (review.changed) KitMessage(stringResource(R.string.overrun_changed))
+        },
+    )
+}
+
+/** Why the last answer wasn't taken, until the person has read it. */
+private fun KitColumnScope.error(ui: ProvidersUi, actions: ProviderActions) {
+    if (ui.errorId.isEmpty() || ui.review != null) return
+    block("error") {
+        KitMessage(
+            stringResource(providerErrorWords(ui.errorId)),
+            action = KitAction(stringResource(R.string.got_it), onClick = actions::clearError),
+            inCard = true,
+        )
     }
-    return label + " · " + stringResource(period)
 }

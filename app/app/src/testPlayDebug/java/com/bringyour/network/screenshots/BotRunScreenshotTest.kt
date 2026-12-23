@@ -1,281 +1,288 @@
 package com.bringyour.network.screenshots
 
-import android.graphics.Typeface
-import android.view.ViewGroup
-import android.widget.TextView
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFontFamilyResolver
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.core.view.descendants
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.bot.BotAgentCount
-import com.bringyour.network.ui.bot.BotAssurance
-import com.bringyour.network.ui.bot.BotDiffKind
-import com.bringyour.network.ui.bot.BotDiffLine
-import com.bringyour.network.ui.bot.BotModelPill
-import com.bringyour.network.ui.bot.BotPendingApproval
-import com.bringyour.network.ui.bot.BotRunActions
-import com.bringyour.network.ui.bot.BotRunBody
-import com.bringyour.network.ui.bot.BotRunContent
-import com.bringyour.network.ui.bot.BotRunSettings
-import com.bringyour.network.ui.bot.BotRunUi
-import com.bringyour.network.ui.bot.BotSessionPill
-import com.bringyour.network.ui.bot.BotSlash
-import com.bringyour.network.ui.bot.BotTerminal
-import com.bringyour.network.ui.bot.BotTerminalEntry
-import com.bringyour.network.ui.bot.BotTerminalEntryRow
-import com.bringyour.network.ui.bot.BotToolState
-import com.bringyour.network.ui.bot.BotUiAnswer
-import com.bringyour.network.ui.bot.BotOutput
-import com.bringyour.network.ui.bot.BotDiff
-import com.bringyour.network.ui.bot.BotWorkActivity
-import com.bringyour.network.ui.bot.BotWorkBusy
-import com.bringyour.network.ui.bot.BotWorkChangeCardModel
-import com.bringyour.network.ui.bot.BotWorkChangeCounts
-import com.bringyour.network.ui.bot.BotWorkKind
-import com.bringyour.network.ui.bot.BotWorkPair
-import com.bringyour.network.ui.bot.BotWorkPlanRef
-import com.bringyour.network.ui.bot.BotWorkProgress
-import com.bringyour.network.ui.bot.BotWorkReport
-import com.bringyour.network.ui.bot.BotWorkSnapshot
-import com.bringyour.network.ui.bot.BotWorkStep
-import com.bringyour.network.ui.bot.BotWorkStepState
-import com.bringyour.network.ui.bot.BotWorkUi
-import com.bringyour.network.ui.bot.rememberBotWorkLabels
-import com.bringyour.network.ui.settings.privacy.RunSelection
+import com.bringyour.network.ui.bot.BotQuestionOption
+import com.bringyour.network.ui.bot.BotQuestionPart
+import com.bringyour.network.ui.bot.agents.BotApproval
+import com.bringyour.network.ui.bot.agents.BotApprovalCard
+import com.bringyour.network.ui.bot.run.BotApprovalElsewhere
+import com.bringyour.network.ui.bot.run.BotRunActions
+import com.bringyour.network.ui.bot.run.BotRunCard
+import com.bringyour.network.ui.bot.run.BotRunDeadlineActions
+import com.bringyour.network.ui.bot.run.BotRunDeadlineCard
+import com.bringyour.network.ui.bot.run.BotRunDeadlineUi
+import com.bringyour.network.ui.bot.run.BotRunFrame
+import com.bringyour.network.ui.bot.run.BotRunIndicator
+import com.bringyour.network.ui.bot.run.BotRunModel
+import com.bringyour.network.ui.bot.run.BotRunNotice
+import com.bringyour.network.ui.bot.run.BotRunQuestion
+import com.bringyour.network.ui.bot.run.BotRunQuestionActions
+import com.bringyour.network.ui.bot.run.BotRunQuestionCard
+import com.bringyour.network.ui.bot.run.BotRunRequest
+import com.bringyour.network.ui.bot.run.BotRunRequestActions
+import com.bringyour.network.ui.bot.run.BotRunRequestCard
+import com.bringyour.network.ui.bot.run.BotRunRequestOption
+import com.bringyour.network.ui.bot.run.BotRunRoutes
+import com.bringyour.network.ui.bot.run.BotRunSession
+import com.bringyour.network.ui.bot.run.BotRunUi
+import com.bringyour.network.ui.bot.run.BotThreadApproval
+import com.bringyour.network.ui.bot.run.BotThreadDiff
+import com.bringyour.network.ui.bot.run.BotThreadDiffLine
+import com.bringyour.network.ui.bot.run.BotThreadLine
+import com.bringyour.network.ui.bot.run.BotThreadLinks
+import com.bringyour.network.ui.bot.run.BotThreadOpen
+import com.bringyour.network.ui.bot.run.BotThreadPart
+import com.bringyour.network.ui.bot.run.BotThreadPlan
+import com.bringyour.network.ui.bot.run.BotThreadPlanStep
+import com.bringyour.network.ui.bot.run.BotThreadResult
+import com.bringyour.network.ui.bot.run.BotThreadRow
+import com.bringyour.network.ui.bot.run.BotThreadStatus
+import com.bringyour.network.ui.bot.run.BotThreadTool
+import com.bringyour.network.ui.bot.run.BotThreadUi
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitText
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
 /**
- * The Bot tab's run (T1) at each window size, over a sample run as the
- * design draws it: the pills and the session's Work under them, a prompt,
- * the agent's text, a failed bash card folded to its last lines, an edit's
- * diff, the plan's change as a card, the answer's status line and an
- * approval this device may decide. The content is drawn from a fixed state,
- * not the sdk: the view model's Harness is the ScreenModel tests' to cover.
+ * The bot (T1) at each window size over a fixed run: what the person asked,
+ * what the model said, a command, an edit, a job in the background, the plan
+ * and the result. At the compact width alone: no session yet, the device
+ * offline, and each thing that waits on the person, over the composer.
+ * A decision names what was drawn. The content is a
+ * fixed snapshot of the sdk's controllers, whose tests cover how it comes to
+ * be.
  */
 class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactWidth() = capture("bot-run-compact")
+    fun compactWidth() = page("bot-run-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.MEDIUM)
-    fun mediumWidth() = capture("bot-run-medium")
+    fun mediumWidth() = page("bot-run-medium")
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun expandedWidth() = capture("bot-run-expanded")
+    fun expandedWidth() = page("bot-run-expanded")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun compactHeight() = capture("bot-run-compact-height")
+    fun compactHeight() = page("bot-run-compact-height")
 
-    /** A selectable terminal must keep the same tool columns and prompt emphasis. */
     @Test
-    @Config(qualifiers = WindowSizes.MEDIUM)
-    fun terminalTypographySurvivesSelection() {
-        val selectable = mutableStateOf(false)
-        val select: (ByteArray) -> Unit = { error("No selection was made") }
-        lateinit var root: ViewGroup
-        lateinit var toolFace: Typeface
-        lateinit var promptFace: Typeface
-        var toolSize = 0f
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noSessionYet() = page("bot-run-empty-compact", run.copy(session = null, canStop = false, canQueue = false), thread = null)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun offlineKeepsTheRun() = page(
+        "bot-run-offline-compact",
+        run.copy(notice = BotRunNotice(Sdk.SidecarBotNoticeSendOffline)),
+        thread.copy(read = PageRead(KitShown(KitBody.Content, KitStale.Offline)), follow = Sdk.SidecarThreadReconnecting),
+        draft = TextFieldValue("Keep the old format too"),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatCannotOpen() = page("bot-run-failed-compact", BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true))), thread = null)
+
+    // every part of the request is there to read, over the composer
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anApprovalWaits() = page("bot-run-approval-compact") { BotApprovalCard(approval, onDecide = {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
+        BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aQuestionWaits() = page("bot-run-question-compact") { BotRunQuestionCard(question, object : BotRunQuestionActions {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPlansLimit() = page("bot-run-limit-compact") { BotRunRequestCard(limit, object : BotRunRequestActions {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatADecisionNames() {
+        val said = mutableListOf<String>()
+        val due = object : BotRunDeadlineActions {
+            override fun extend(card: BotRunCard, minutes: Long) { said += "extend ${card.runId} ${card.revision} $minutes" }
+            override fun stop(card: BotRunCard) { said += "stop ${card.runId} ${card.revision}" }
+        }
+        val asked = object : BotRunRequestActions {
+            override fun choose(key: String, option: String) { said += "choose $key $option" }
+        }
+        val drawn = mutableStateOf(card)
         compose.setContent {
-            val labels = rememberBotWorkLabels()
-            val body = MaterialTheme.typography.bodyMedium
-            val fonts = LocalFontFamilyResolver.current
-            toolFace = fonts.resolve(FontFamily.Monospace, FontWeight.Normal).value as Typeface
-            promptFace = fonts.resolve(body.fontFamily, FontWeight.Medium).value as Typeface
-            toolSize = with(LocalDensity.current) { MaterialTheme.typography.bodySmall.fontSize.toPx() }
-            root = LocalView.current.rootView as ViewGroup
-            RunSelection(if (selectable.value) select else null) {
-                Column {
-                    for (index in listOf(0, 2)) {
-                        BotTerminalEntryRow(
-                            sample.terminal.entries[index], sample, BotRunSettings.default(), noActions, {}, labels,
-                        )
-                    }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+                Frame(run, thread) {
+                    BotRunDeadlineCard(BotRunDeadlineUi("a1", drawn.value), due, onOpen = {})
+                    BotRunRequestCard(limit, asked)
                 }
             }
         }
-        fun layout(text: String): TextLayoutResult {
-            val result = mutableListOf<TextLayoutResult>()
-            compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
-                assertTrue(it(result))
-            }
-            return result.single()
-        }
-        val prompt = "Fix the flaky limiter test"
-        val output = "exit status 1"
-        assertEquals(FontWeight.Medium, layout(prompt).layoutInput.style.fontWeight)
-        val line = layout(output).layoutInput.style
-        assertEquals(FontFamily.Monospace, line.fontFamily)
-        assertEquals(toolSize, with(compose.density) { line.fontSize.toPx() }, 0.01f)
-        compose.runOnIdle { selectable.value = true }
-        compose.runOnIdle {
-            val rows = root.descendants.filterIsInstance<TextView>()
-            val tool = rows.single { it.text.toString() == output }
-            val question = rows.single { it.text.toString() == prompt }
-            assertEquals(toolFace, tool.typeface)
-            assertEquals(toolSize, tool.textSize, 0.01f)
-            assertEquals(promptFace, question.typeface)
-            for (row in listOf(tool, question)) {
-                assertTrue(row.isTextSelectable)
-                assertNotNull(row.customSelectionActionModeCallback)
-            }
-        }
+        compose.onNode(hasText("+15 min") and hasClickAction()).performClick()
+        compose.runOnIdle { drawn.value = card.copy(revision = 9) }
+        compose.onNode(hasText("Stop now") and hasClickAction()).performClick()
+        compose.onNodeWithText("Wait until it resets").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("extend r1 7 15", "stop r1 9", "choose p1 Wait for the reset"), said) }
     }
 
-    private val noActions = object : BotRunActions {
-        override fun retry() = Unit
-        override fun editDraft(text: String) = Unit
-        override fun send() = Unit
-        override fun queue() = Unit
-        override fun abort() = Unit
-        override fun command(slash: BotSlash) = Unit
-        override fun dismissNotice() = Unit
-        override fun editCompactFocus(text: String) = Unit
-        override fun compact() = Unit
-        override fun chooseModel(name: String) = Unit
-        override fun dismissSheet() = Unit
-        override fun decide(approvalId: String, approve: Boolean) = Unit
-        override fun answer(requestId: String, answer: BotUiAnswer) = Unit
-        override fun openDisclosure(requestId: String) = Unit
-        override fun acknowledge() = Unit
-        override fun openPlan(target: BotWorkPlanRef?) = Unit
-        override fun closePlan() = Unit
-    }
-
-    private val pair = BotWorkPair("6f1d3c2a-8b4e-4f7a-9c1d-2e3f4a5b6c7d", "0a9b8c7d-6e5f-4a3b-8c2d-1e0f9a8b7c6d")
-
-    private val steps = listOf(
-        BotWorkStep("repro", "Reproduce the failure", BotWorkStepState.Done),
-        BotWorkStep("fix", "Use the fake clock in the test", BotWorkStepState.Done),
-        BotWorkStep("run", "Run the test 20 times", BotWorkStepState.Doing),
-        BotWorkStep("push", "Push the fix", BotWorkStepState.Todo),
-    )
-
-    private val report = BotWorkReport(goal = "Fix the flaky limiter test", goalRevision = 1uL, revision = 3uL, steps = steps)
-
-    private val work = BotWorkUi.Current(
-        BotWorkSnapshot(
-            agent = pair.agent,
-            run = pair.run,
-            revision = 3uL,
-            progressRevision = 1uL,
-            work = report,
-            progress = BotWorkProgress(BotWorkKind.Steps, done = 2, failed = 0, skipped = 0, open = 2, total = 4, fraction = 0.5),
-            activity = BotWorkActivity(BotWorkBusy.Working, activity = "running go test"),
-        ),
-    )
-
-    private val sample = BotRunUi(
-        body = BotRunBody.Open,
-        ready = true,
-        model = BotModelPill("qwen3.8-27b", BotAssurance.TEE),
-        agents = BotAgentCount(active = 5, waiting = true),
-        balanceNanoUsd = 12_400_000_000,
-        session = BotSessionPill("limiter-fix", 62, warn = false),
-        terminal = BotTerminal(
-            running = true,
-            runNanoUsd = 40_000_000,
-            made = 7,
-            entries = listOf(
-                BotTerminalEntry.Prompt(0, "Fix the flaky limiter test"),
-                BotTerminalEntry.Assistant(1, "I'll run the test to see how it fails.", "", writing = false),
-                BotTerminalEntry.Tool(
-                    key = 2,
-                    callId = "c1",
-                    toolName = "bash",
-                    summary = "go test ./limiter -run TestBurst -count 20",
-                    state = BotToolState.FAILED,
-                    durationMs = 2_100,
-                    output = BotOutput(
-                        listOf("--- FAIL: TestBurst (0.01s)", "    limiter_test.go:41: got 11 tokens, want 10", "FAIL", "exit status 1"),
-                        14,
-                    ),
-                    diff = BotDiff(listOf(), 0, 0, 0),
-                    search = null,
-                ),
-                BotTerminalEntry.Tool(
-                    key = 3,
-                    callId = "c2",
-                    toolName = "edit",
-                    summary = "limiter/limiter_test.go",
-                    state = BotToolState.DONE,
-                    durationMs = 12,
-                    output = BotOutput(listOf(), 0),
-                    diff = BotDiff(
-                        listOf(
-                            BotDiffLine(BotDiffKind.REMOVED, "-41 time.Sleep(10 * time.Millisecond)"),
-                            BotDiffLine(BotDiffKind.ADDED, "+41 clock.Advance(10 * time.Millisecond)"),
-                        ),
-                        added = 1,
-                        removed = 1,
-                        omitted = 0,
-                    ),
-                    search = null,
-                ),
-                BotTerminalEntry.Plan(
-                    key = 6,
-                    card = BotWorkChangeCardModel(
-                        target = BotWorkPlanRef(pair, 1uL, 3uL),
-                        counts = BotWorkChangeCounts(done = 1),
-                        steps = steps,
-                        goal = report.goal,
-                    ),
-                ),
-                BotTerminalEntry.Status(4, "chutes-qwen3.8-27b-medium", "AP", 1_200_000, 40_000_000),
-                BotTerminalEntry.Approval(
-                    key = 5,
-                    approvalId = "p1",
-                    kind = "git_push",
-                    text = PUSH,
-                    tainted = false,
-                    state = "",
-                    automatic = false,
-                ),
-            ),
-        ),
-        decidable = mapOf("p1" to BotPendingApproval("p1", "git_push", PUSH, setOf("approve", "deny"))),
-        planOpens = pair,
-    )
-
-    private fun capture(name: String) {
+    // the composer keeps its place while a message steers, and Queue and Stop are one tap away
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aMessageSteersTheWorkUnderWay() {
+        val said = mutableListOf<String>()
+        val actions = object : BotRunActions {
+            override fun send() { said += "send" }
+            override fun queue() { said += "queue" }
+            override fun stopTurn() { said += "stop" }
+        }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
-                BotRunContent(
-                    ui = sample,
-                    work = work,
-                    draft = "",
-                    settings = BotRunSettings.default(),
-                    actions = noActions,
-                    openLink = {},
-                    // the app's model and balance pills open T4 and T7, so the touch check sees them as targets
-                    openModels = {},
-                    openBalance = {},
-                )
-            }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(run.copy(canSend = true), thread, TextFieldValue("Also the docs"), actions) }
         }
+        compose.onNode(hasContentDescription("Send now to steer")).performClick()
+        compose.onNode(hasContentDescription("Stop") and hasClickAction()).performClick()
+        compose.onNodeWithText("Queue").performClick()
+        compose.runOnIdle { assertEquals(listOf("send", "queue"), said) }
+    }
+
+    @Composable
+    private fun Frame(
+        ui: BotRunUi?,
+        thread: BotThreadUi?,
+        draft: TextFieldValue = TextFieldValue(),
+        actions: BotRunActions = object : BotRunActions {},
+        deadline: (@Composable () -> Unit)? = null,
+        waiting: (@Composable () -> Unit)? = null,
+    ) = BotRunFrame(
+        ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
+        routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, leftOpen = {}, details = {}),
+        actions = actions, links = object : BotThreadLinks {}, disclosures = { null },
+        indicator = BotRunIndicator("5 open", amber = false), deadline = deadline, waiting = waiting,
+    )
+
+    private fun page(
+        name: String,
+        ui: BotRunUi? = run,
+        thread: BotThreadUi? = this.thread,
+        draft: TextFieldValue = TextFieldValue(),
+        deadline: (@Composable () -> Unit)? = null,
+        waiting: (@Composable () -> Unit)? = null,
+    ) {
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
     }
 
-    private companion object {
-        // the action an approval asks for, as the daemon built it: the run's, not the app's words
-        const val PUSH = "git push origin limiter-fix"
-    }
+    private val now = System.currentTimeMillis()
+
+    private val run = BotRunUi(
+        read = PageRead(KitShown(KitBody.Content)),
+        session = BotRunSession("a1", "r1", "fix-login", state = "open", running = true, contextTokens = 12_400, contextWindow = 32_000, contextPercent = 38),
+        model = BotRunModel("engy/qwen3.8-27b", "Qwen3.8 27B", seen = Sdk.SidecarBotModelSeenTee),
+        agentCount = 3, agentsWait = true, balanceNanoUsd = 12_400_000_000, canStop = true, canQueue = true,
+    )
+
+    private fun row(key: String, kind: String, part: BotThreadPart? = null, person: Boolean = false) = BotThreadRow(key, 1, kind, now, person = person, part = part)
+
+    private val rows = listOf(
+        row("1", Sdk.SidecarThreadUser, person = true),
+        row("2", Sdk.SidecarThreadThinking),
+        row("3", Sdk.SidecarThreadAnswer),
+        row("4", Sdk.SidecarThreadTool, BotThreadTool("bash", "go test ./auth/...", Sdk.SidecarThreadToolDone, 8_200)),
+        row(
+            "5", Sdk.SidecarThreadTool,
+            BotThreadTool(
+                "edit", "auth/session.go", Sdk.SidecarThreadToolDone, 90,
+                diff = BotThreadDiff(
+                    listOf(BotThreadDiffLine("-if token.Expired() {", removed = true), BotThreadDiffLine("+if token.ExpiredAt(now) {", added = true)), 1, 1,
+                ),
+            ),
+        ),
+        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground, jobReason = "It takes longer than a minute")),
+        row(
+            "7", Sdk.SidecarThreadPlan,
+            BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),
+        ),
+        row(
+            "8", Sdk.SidecarThreadResult,
+            BotThreadResult("passed", "42 tests ran", leftOpen = listOf(BotThreadOpen("w1", "Add rate limits", "Not merged yet", canPreview = true))),
+        ),
+        row("9", Sdk.SidecarThreadStatus, BotThreadStatus("Qwen3.8 27B", "A1", 12_000_000, 180_000_000)),
+        row("10", Sdk.SidecarThreadLine, BotThreadLine(Sdk.SidecarThreadLinePlanCut, "OAuth login", "40 min behind")),
+    )
+
+    private val thread = BotThreadUi(
+        read = PageRead(KitShown(KitBody.Content)),
+        follow = Sdk.SidecarThreadLive,
+        window = KitWindow(rows, KitNewest.Last),
+        texts = mapOf(
+            "1" to "The login form signs people out after an hour. Find out why and fix it.",
+            "2" to "The session is compared with the time it was read.\nThat time is kept.\nSo every session ends an hour after the first one.\nThe clock has to be read again.",
+            "3" to "The check used the time the page opened. I changed it to read the clock each time.",
+            "4" to "ok  auth/session  2.1s\nok  auth/token  0.4s\nok  auth/form  1.2s\nPASS",
+        ).mapValues { KitText(it.value) },
+        running = true, runNanoUsd = 180_000_000,
+    )
+
+    private val approval = BotApproval(
+        "a1", 3, "r1", now, "git push origin fix-login\n\nto github.com/acme/web\n1 commit, 2 files\n\nauth/session.go\nauth/session_test.go",
+        tainted = true, canApprove = true, canDeny = true,
+    )
+
+    private val card = BotRunCard(
+        "r1", 7, Sdk.SidecarRunFirstPass, dueMillis = now + 34 * 60_000, dueFrom = Sdk.SidecarRunDueProposal, remainingMinutes = 4, firstCount = 3, firstCheckedCount = 1,
+        canChangeDue = true, canExtend = true, canStop = true,
+    )
+
+    private val question = BotRunQuestion(
+        "q1", 1, Sdk.SidecarRunQuestionWaiting, working = true,
+        parts = listOf(
+            BotQuestionPart(
+                "Session length", "How long should a session last?",
+                options = listOf(
+                    BotQuestionOption(0, "One hour, renewed by use", "What most sites do", recommended = true),
+                    BotQuestionOption(1, "A day", "Fewer sign-ins"),
+                ),
+            ),
+        ),
+        oneTap = true, canSendRecommended = true,
+    )
+
+    private val limit = BotRunRequest(
+        "p1", 1, Sdk.SidecarRunRequestSelect, Sdk.SidecarRunPurposePlanLimit, plan = "Claude Max", resetMillis = now + 3 * 3_600_000L,
+        options = listOf(
+            BotRunRequestOption("Wait for the reset", Sdk.SidecarRunChoiceWaitForReset),
+            BotRunRequestOption("Qwen3 8B on this device", Sdk.SidecarRunChoiceLocalModel),
+            BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
+        ),
+        canAlwaysWait = true, canAnswer = true,
+    )
 }

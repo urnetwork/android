@@ -93,6 +93,6 @@ private fun SidecarShellBar.toUi(): ShellBar? {
     )
 }
 
-private fun SidecarShellLanding.toUi() = ShellLanding(tabId, tap, screenIds.toUi(), once)
+private fun SidecarShellLanding.toUi() = ShellLanding(tabId, tap, screenIds.toUi(), once, itemId)
 
 private fun StringList?.toUi(): List<String> = if (this == null) emptyList() else sdkValues(len(), ::get) { it }

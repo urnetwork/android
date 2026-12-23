@@ -1,0 +1,416 @@
+package com.bringyour.network.ui.bot.run
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.BotComposer
+import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitFrame
+import com.bringyour.network.ui.kit.KitMenuButton
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStaleLine
+import com.bringyour.network.ui.kit.KitSurface
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.KitWindowState
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitWindowState
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+
+/** Where T1's head leads, each null where there is no such page. */
+@Immutable
+internal class BotRunRoutes(
+    val sessions: (() -> Unit)? = null,
+    val harnesses: (() -> Unit)? = null,
+    val models: (() -> Unit)? = null,
+    val agents: (() -> Unit)? = null,
+    val balance: (() -> Unit)? = null,
+    val programs: (() -> Unit)? = null,
+    val leftOpen: (() -> Unit)? = null,
+    // what a session's agent has beside its model (T31), of "" the default's
+    val amplifiers: ((agentId: String) -> Unit)? = null,
+    // another model for where the next session's own fails
+    val fallback: (() -> Unit)? = null,
+    // the run's details: its strength, what was cut and its hosts, and before there is a run what the next one starts with
+    val details: (() -> Unit)? = null,
+) {
+    fun withDetails(details: () -> Unit) =
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, amplifiers, fallback, details)
+}
+
+/** What the person does with the run itself. */
+internal interface BotRunActions {
+    fun retry() = Unit
+    fun send() = Unit
+    fun queue() = Unit
+    fun stopTurn() = Unit
+    fun dismissNotice() = Unit
+    // an Sdk.SidecarBotCommand* value
+    fun command(id: String) = Unit
+    fun chooseLocalModel(name: String) = Unit
+    fun loadOlder() = Unit
+    fun loadNewer() = Unit
+    fun goToNewest() = Unit
+    fun setAtNewest(atNewest: Boolean) = Unit
+}
+
+/** The words of what's left open, on T1's indicator (T35): amber once something waited on the person for over a week. */
+@Immutable
+internal data class BotRunIndicator(val text: String, val amber: Boolean)
+
+/**
+ * T1 drawn from state alone: the session and the pills, the run's transcript,
+ * what waits on the person, and the composer. [waiting] has the cards over
+ * the composer, which scroll among themselves and take at most half of the
+ * window, so what is typed and what it answers stay in view. [work] is the
+ * bar of the session's program (T26). [deadline] heads the run, and stands
+ * among the cards where the window is too low for both.
+ */
+@Composable
+internal fun BotRunFrame(
+    ui: BotRunUi?,
+    host: SidecarHostState,
+    // null for no session
+    thread: BotThreadUi?,
+    draft: TextFieldValue,
+    onDraft: (TextFieldValue) -> Unit,
+    routes: BotRunRoutes,
+    actions: BotRunActions,
+    links: BotThreadLinks,
+    disclosures: BotDisclosureWords,
+    indicator: BotRunIndicator? = null,
+    work: (@Composable () -> Unit)? = null,
+    deadline: (@Composable () -> Unit)? = null,
+    waiting: (@Composable () -> Unit)? = null,
+) {
+    BotConversation(
+        head = { height ->
+            BotRunHead(ui, routes, actions, indicator)
+            work?.invoke()
+            if (deadline != null && LOW_HEIGHT <= height) Box(Modifier.padding(top = KitSpace.s)) { deadline() }
+        },
+        foot = { height ->
+            val low = height < LOW_HEIGHT
+            if (waiting != null || deadline != null && low) {
+                Column(
+                    Modifier.heightIn(max = height / 2).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(KitSpace.m),
+                ) {
+                    if (low) deadline?.invoke()
+                    waiting?.invoke()
+                }
+            }
+            BotRunFoot(ui, thread, draft, onDraft, actions)
+        },
+    ) { BotRunTranscript(ui, host, thread, actions, links, disclosures) }
+}
+
+/**
+ * The shape of T1, which a session joined from another device takes too (T9):
+ * what names it, its transcript, and under that what is typed. [head] and
+ * [foot] are given the window's height over the keyboard.
+ */
+@Composable
+internal fun BotConversation(
+    head: @Composable ColumnScope.(height: Dp) -> Unit,
+    foot: @Composable ColumnScope.(height: Dp) -> Unit,
+    transcript: @Composable () -> Unit,
+) {
+    KitFrame(KitSurface.Page) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(PageBackground).imePadding()) {
+            val height = maxHeight
+            Column(Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge)) { head(height) }
+                Box(Modifier.weight(1f).fillMaxWidth()) { transcript() }
+                Column(
+                    Modifier.fillMaxWidth().tabletReadableColumn().padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m),
+                    verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+                ) { foot(height) }
+            }
+        }
+    }
+}
+
+// under this the head, the deadline and the composer leave no room to read: a phone on its side, or with its keyboard open
+private val LOW_HEIGHT = 480.dp
+
+/** The session, which opens the others (T9), and under it the four pills and what's left open. */
+@Composable
+private fun BotRunHead(ui: BotRunUi?, routes: BotRunRoutes, actions: BotRunActions, indicator: BotRunIndicator?) {
+    val session = ui?.session
+    val numbers = LocalConfiguration.current.locales[0]
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val open = routes.sessions
+        val opens = if (open == null) Modifier else {
+            Modifier.clickable(role = Role.Button, onClickLabel = stringResource(R.string.bot_sessions_title), onClick = open)
+        }
+        Row(
+            Modifier.weight(1f).clip(KitShape.small).then(opens).heightIn(min = KitSpace.target),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        ) {
+            Text(
+                session?.name?.ifEmpty { null } ?: stringResource(R.string.bot_run_new_session),
+                modifier = Modifier.weight(1f, fill = false).semantics { heading() },
+                style = KitType.body, color = TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            if (session != null && 0 < session.contextWindow) {
+                Text(
+                    stringResource(R.string.bot_run_context_percent, session.contextPercent),
+                    style = KitType.detail, color = if (session.contextNearFull) Amber else TextMuted,
+                )
+            }
+            if (open != null) Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null, tint = TextFaint)
+        }
+        val menu = buildList {
+            if (session != null) {
+                add(KitAction(stringResource(R.string.bot_run_new_session)) { actions.command(Sdk.SidecarBotCommandNew) })
+                add(KitAction(stringResource(R.string.bot_run_compact)) { actions.command(Sdk.SidecarBotCommandCompact) })
+            }
+            routes.programs?.let { add(KitAction(stringResource(R.string.bot_programs_title), onClick = it)) }
+            if (session == null) {
+                routes.details?.let { add(KitAction(stringResource(R.string.amp_title), onClick = it)) }
+            } else {
+                routes.details?.let { add(KitAction(stringResource(R.string.burner_details), onClick = it)) }
+                routes.amplifiers?.let { open -> add(KitAction(stringResource(R.string.amp_title)) { open(session.agentId) }) }
+            }
+        }
+        if (menu.isNotEmpty()) KitMenuButton(menu, stringResource(R.string.burner_more))
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
+        Pill(stringResource(R.string.bot_run_this_device), routes.harnesses, shortens = true)
+        val model = ui?.model
+        val seen = model?.let { modelSeenWords(if (it.seen == Sdk.SidecarBotModelSeenTee) "A1" else if (it.seen == Sdk.SidecarBotModelSeenDevice) "local" else "") }
+        Pill(
+            model?.shortName ?: stringResource(R.string.models_title), routes.models,
+            spoken = model?.let { kitFacts(it.name, seen) }, shortens = true,
+        )
+        val agents = ui?.agentCount
+        if (agents == null) {
+            Pill(stringResource(R.string.support_agents), routes.agents, shortens = true)
+        } else {
+            Pill(
+                agents.toString(), routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary,
+                spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
+            )
+        }
+        ui?.balanceNanoUsd?.let { Pill(kitMoney(it, KitMoney.Balance, numbers), routes.balance) }
+        if (indicator != null) Pill(indicator.text, routes.leftOpen, tone = if (indicator.amber) Amber else TextPrimary)
+    }
+}
+
+/** A short fact with its page behind it. The harness and the model shorten; a count and the balance never do (Q-UI-11). */
+@Composable
+private fun RowScope.Pill(text: String, onOpen: (() -> Unit)?, tone: Color = TextPrimary, spoken: String? = null, shortens: Boolean = false) {
+    Box(
+        Modifier
+            .then(if (shortens) Modifier.weight(1f, fill = false) else Modifier)
+            .then(if (onOpen == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen))
+            .heightIn(min = KitSpace.target),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text,
+            Modifier
+                .border(KitSpace.hairline, MainBorderBase, KitShape.full)
+                .padding(horizontal = KitSpace.m, vertical = KitSpace.xs)
+                .then(if (spoken == null) Modifier else Modifier.semantics { contentDescription = spoken }),
+            style = KitType.detail, color = tone, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun BotRunTranscript(
+    ui: BotRunUi?,
+    host: SidecarHostState,
+    thread: BotThreadUi?,
+    actions: BotRunActions,
+    links: BotThreadLinks,
+    disclosures: BotDisclosureWords,
+) {
+    val ready = ui != null && ui.read.shown.body == KitBody.Content
+    val read = ui?.read ?: pageReadOf(host)
+    val empty = stringResource(R.string.bot_run_ask)
+    val hostWords = pageWords(read, host, empty = empty, failed = stringResource(R.string.bot_run_open_failed))
+    val failed = stringResource(R.string.something_went_wrong)
+    val threadWords = KitReadWords(empty = empty, failed = failed, unavailable = stringResource(R.string.bot_run_gone_away))
+    val trimmed = stringResource(R.string.bot_run_trimmed)
+    val state = rememberKitWindowState()
+    KitWindowList(
+        window = thread?.window ?: KitWindow(emptyList(), KitNewest.Last),
+        failed = failed,
+        onOlder = actions::loadOlder,
+        onNewer = actions::loadNewer,
+        state = state,
+        onFollowing = actions::setAtNewest,
+        onCard = false,
+        head = {
+            when {
+                // what the device can't do is said over a transcript that is still here to read
+                !ready -> read(read.shown, hostWords, onRetry = actions::retry) {}
+                thread == null -> note(empty)
+                else -> read(thread.read.shown, threadWords, onRetry = actions::goToNewest) {}
+            }
+            if (thread != null && thread.olderUnavailable) note(trimmed)
+        },
+    ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), links, disclosures) }
+    if (thread != null) BotToNewest(state, actions::goToNewest)
+}
+
+/** The way back to the newest row of a transcript, while the person reads above it. */
+@Composable
+internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
+    if (state.following) return
+    Box(Modifier.fillMaxSize().padding(KitSpace.m), contentAlignment = Alignment.BottomCenter) {
+        IconButton(
+            onClick = {
+                onNewest()
+                state.follow()
+            },
+            modifier = Modifier.clip(KitShape.full).background(PageBackground).border(KitSpace.hairline, MainBorderBase, KitShape.full),
+        ) { Icon(Icons.Filled.ArrowDownward, contentDescription = stringResource(R.string.bot_run_newest), tint = TextPrimary) }
+    }
+}
+
+/** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
+@Composable
+private fun BotRunFoot(ui: BotRunUi?, thread: BotThreadUi?, draft: TextFieldValue, onDraft: (TextFieldValue) -> Unit, actions: BotRunActions) {
+    if (thread?.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
+    ui?.notice?.let { notice ->
+        val failed = notice.id in FAILED_NOTICES
+        Text(
+            noticeWords(notice),
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button, onClickLabel = stringResource(R.string.dismiss), onClick = actions::dismissNotice)
+                .padding(vertical = KitSpace.s)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+            style = KitType.detail, color = if (failed) Red else TextMuted,
+        )
+    }
+    ui?.model?.let { BotRunHold(it, actions) }
+    (thread?.steering.orEmpty() + thread?.followUp.orEmpty()).forEach { text ->
+        Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+    ui?.commands?.forEach { command ->
+        KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })
+    }
+    val name = ui?.session?.name.orEmpty()
+    val placeholder = if (name.isEmpty()) stringResource(R.string.bot_run_placeholder) else stringResource(R.string.bot_run_reply_to, name)
+    if (0 < (ui?.draftOverByteCount ?: 0)) KitNote(stringResource(R.string.bot_run_too_long))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f)) {
+            BotComposer(
+                value = draft, onChange = onDraft, placeholder = placeholder, canSend = ui?.canSend == true, sending = ui?.sending == true, onSend = actions::send,
+                sendLabel = stringResource(if (ui?.canQueue == true) R.string.bot_run_steer else R.string.send),
+            )
+        }
+        // a message steers the work under way; the menu has it wait for all of it, and stops the turn
+        val more = buildList {
+            if (ui?.canQueue == true) add(KitAction(stringResource(R.string.bot_run_queue), enabled = ui.canSend, onClick = actions::queue))
+            if (ui?.canStop == true) add(KitAction(stringResource(R.string.bot_run_stop), danger = true, onClick = actions::stopTurn))
+        }
+        if (more.isNotEmpty()) KitMenuButton(more, stringResource(R.string.bot_run_stop))
+    }
+}
+
+/** Why the chosen model can't be sent to, with this device's own beside it where there is one. */
+@Composable
+private fun BotRunHold(model: BotRunModel, actions: BotRunActions) {
+    val words = when (model.holdReason) {
+        Sdk.SidecarBotHoldReview -> R.string.attached_title
+        Sdk.SidecarBotHoldTeam -> R.string.models_team_tee_floor
+        Sdk.SidecarBotHoldTeeOnly -> R.string.models_tee_only_active
+        Sdk.SidecarBotHoldRefused -> R.string.models_not_allowed
+        else -> return
+    }
+    KitNote(stringResource(words))
+    if (model.localModel.isNotEmpty()) {
+        KitRow(title = stringResource(R.string.bot_run_this_device), supporting = model.localModel, onClick = { actions.chooseLocalModel(model.localModel) })
+    }
+}
+
+@Composable
+private fun commandWords(command: String): String? = when (command) {
+    Sdk.SidecarBotCommandNew -> stringResource(R.string.bot_run_new_session)
+    Sdk.SidecarBotCommandCompact -> stringResource(R.string.bot_run_compact_title)
+    Sdk.SidecarBotCommandModel -> stringResource(R.string.bot_run_models_title)
+    Sdk.SidecarBotCommandTemplates -> stringResource(R.string.templates)
+    else -> null
+}
+
+@Composable
+private fun noticeWords(notice: BotRunNotice): String = when (notice.id) {
+    Sdk.SidecarBotNoticeUnknownCommand -> stringResource(R.string.bot_run_unknown_command, notice.text)
+    Sdk.SidecarBotNoticeUnknownModel -> stringResource(R.string.bot_run_unknown_model, notice.text)
+    Sdk.SidecarBotNoticeNextModel -> stringResource(R.string.bot_run_next_model, notice.text)
+    Sdk.SidecarBotNoticeNoSession -> stringResource(R.string.bot_run_no_session)
+    Sdk.SidecarBotNoticeSendOffline -> kitFacts(stringResource(R.string.bot_run_send_failed), stringResource(R.string.bot_agent_status_offline)).orEmpty()
+    Sdk.SidecarBotNoticeSendUnsure -> stringResource(R.string.bot_agents_send_unsure)
+    Sdk.SidecarBotNoticeStopFailed -> stringResource(R.string.something_went_wrong)
+    else -> kitFacts(stringResource(R.string.bot_run_send_failed), notice.text).orEmpty()
+}
+
+private val FAILED_NOTICES = setOf(
+    Sdk.SidecarBotNoticeSendFailed, Sdk.SidecarBotNoticeSendOffline, Sdk.SidecarBotNoticeSendUnsure, Sdk.SidecarBotNoticeStopFailed,
+)

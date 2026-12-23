@@ -1,47 +1,5 @@
 package com.bringyour.network.ui
 
-import com.bringyour.network.ui.components.FoldSafeAlertDialog
-import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
-import com.bringyour.network.ui.introduction.LocalIntroConnector
-import com.bringyour.network.ui.introduction.IntroConnectorState
-import com.bringyour.network.ui.introduction.FloatingIntroConnector
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.navigation.NavDestination.Companion.hierarchy
-import com.bringyour.network.ui.account.AccountDetailPlaceholder
-import com.bringyour.network.ui.components.ConnectArrangement
-import com.bringyour.network.ui.components.DialogAnchor
-import com.bringyour.network.ui.components.LocalDialogAnchor
-import com.bringyour.network.ui.components.LocalWindowLayout
-import com.bringyour.network.ui.components.NavigationLayout
-import com.bringyour.network.ui.components.connectArrangementFor
-import com.bringyour.network.ui.components.navigationLayoutFor
-import com.bringyour.network.ui.components.recordDialogAnchor
-import com.bringyour.network.ui.components.rememberWindowLayout
-import com.bringyour.network.ui.components.sideBySideSplit
-import com.bringyour.network.ui.components.sidePaneWidth
-import com.bringyour.network.ui.connect.rememberLocationListPosition
-import androidx.navigation.compose.currentBackStackEntryAsState
-import com.bringyour.network.ui.introduction.IntroductionQuickConnect
-import com.bringyour.network.ui.introduction.IntroductionOffer
-import com.bringyour.network.ui.introduction.IntroStepTimer
-import com.bringyour.network.ui.shared.enums.PlanType
-import com.bringyour.network.ui.upgrade.rememberPlanPresentation
-import com.bringyour.network.ui.upgrade.CheckoutRefusal
-import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
-import com.bringyour.network.ui.upgrade.PaymentMethodsScope
-import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
-import com.bringyour.network.ui.upgrade.TrialStatusLine
-import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
-import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
@@ -60,6 +18,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StackedLineChart
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -75,15 +35,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
-import com.bringyour.network.ui.connect.InsufficientBalanceNoticeEffect
-import com.bringyour.network.ui.connect.LowDataWarningAlert
-import com.bringyour.network.ui.connect.ReengagePrompts
-import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
-import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
-import com.bringyour.network.ui.components.LoginMode
-import com.bringyour.network.ui.connect.ConnectDrawerState
-import com.bringyour.network.ui.connect.rememberConnectDrawerState
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -99,15 +53,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -115,162 +75,208 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.bringyour.network.R
+import com.bringyour.network.TAG
+import com.bringyour.network.ui.account.AccountDetailPlaceholder
 import com.bringyour.network.ui.account.AccountPagesScreen
 import com.bringyour.network.ui.account.AccountRowsViewModel
 import com.bringyour.network.ui.account.AccountScreen
 import com.bringyour.network.ui.account.AccountSidecarRowsState
-import com.bringyour.network.ui.account.page
-import com.bringyour.network.ui.account.shown
+import com.bringyour.network.ui.account.AccountViewModel
+import com.bringyour.network.ui.account.ApiKeysScreen
+import com.bringyour.network.ui.account.ExtendersScreen
+import com.bringyour.network.ui.account.GuestAccount
+import com.bringyour.network.ui.account.GuestConversionSheet
+import com.bringyour.network.ui.account.ImportExtendersScreen
+import com.bringyour.network.ui.account.IntroFunnel
+import com.bringyour.network.ui.account.ManageDevicesScreen
+import com.bringyour.network.ui.account.ProviderIdentitiesScreen
+import com.bringyour.network.ui.account.SessionsScreen
+import com.bringyour.network.ui.account.ShareExtendersScreen
+import com.bringyour.network.ui.account.UpgradeEntry
 import com.bringyour.network.ui.account.beta.BetaArea
 import com.bringyour.network.ui.account.beta.BetaCardUi
 import com.bringyour.network.ui.account.beta.BetaExplainerScreen
 import com.bringyour.network.ui.account.beta.BetaScreen
 import com.bringyour.network.ui.account.beta.BetaViewModel
-import com.bringyour.network.ui.account.team.TeamScreen
-import com.bringyour.network.ui.settings.DeveloperScreen
-import com.bringyour.network.ui.settings.LicenseDetailScreen
-import com.bringyour.network.ui.settings.LicensesScreen
-import com.bringyour.network.ui.settings.LogViewerScreen
-import com.bringyour.network.ui.account.ExtendersScreen
-import com.bringyour.network.ui.account.ImportExtendersScreen
-import com.bringyour.network.ui.account.ProviderIdentitiesScreen
-import com.bringyour.network.ui.account.SessionsScreen
-import com.bringyour.network.ui.account.ManageDevicesScreen
-import com.bringyour.network.ui.account.ApiKeysScreen
-import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
-import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
-import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.account.cloud.CloudLinks
 import com.bringyour.network.ui.account.cloud.CloudMachineLinks
 import com.bringyour.network.ui.account.cloud.CloudMachinesScreen
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
+import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
+import com.bringyour.network.ui.account.page
+import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.TeamScreen
+import com.bringyour.network.ui.api_error.ApiErrorScreen
+import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
+import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
+import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
+import com.bringyour.network.ui.bot.agents.botAgentsScreens
+import com.bringyour.network.ui.bot.attached.AttachedTask
+import com.bringyour.network.ui.bot.balance.BalanceScreen
+import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
+import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
+import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
+import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
+import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
+import com.bringyour.network.ui.bot.intent.BotAgentInstructionsScreen
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenScreens
+import com.bringyour.network.ui.bot.models.ModelSettingsScreen
+import com.bringyour.network.ui.bot.models.PickerRoutes
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
+import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
+import com.bringyour.network.ui.bot.run.botRunScreens
+import com.bringyour.network.ui.bot.sessions.botPage
+import com.bringyour.network.ui.bot.sessions.botSessionsScreens
+import com.bringyour.network.ui.burner.BurnerStartPanes
+import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
+import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.burner.tools.burnerStoreAction
+import com.bringyour.network.ui.components.ConnectArrangement
+import com.bringyour.network.ui.components.DialogAnchor
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.LocalDialogAnchor
+import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.LoginMode
+import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
-import com.bringyour.network.ui.components.proFlightPixelation
-import com.bringyour.network.ui.components.rememberProFlightClock
+import com.bringyour.network.ui.components.connectArrangementFor
+import com.bringyour.network.ui.components.navigationLayoutFor
+import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
+import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
+import com.bringyour.network.ui.components.proFlightPixelation
+import com.bringyour.network.ui.components.recordDialogAnchor
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
 import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.LocalReferralTerms
 import com.bringyour.network.ui.components.referral.ReferralRoyalToast
+import com.bringyour.network.ui.components.rememberProFlightClock
+import com.bringyour.network.ui.components.rememberWindowLayout
+import com.bringyour.network.ui.components.sideBySideSplit
+import com.bringyour.network.ui.components.sidePaneWidth
+import com.bringyour.network.ui.connect.BrowseLocationsScreen
+import com.bringyour.network.ui.connect.ConnectDrawerState
 import com.bringyour.network.ui.connect.ConnectScreen
 import com.bringyour.network.ui.connect.ConnectViewModel
+import com.bringyour.network.ui.connect.InsufficientBalanceNoticeEffect
+import com.bringyour.network.ui.connect.LocationsListViewModel
+import com.bringyour.network.ui.connect.LowDataWarningAlert
+import com.bringyour.network.ui.connect.ReengagePrompts
+import com.bringyour.network.ui.connect.providerlocations.MockLocationGuideScreen
+import com.bringyour.network.ui.connect.providerlocations.MockLocationSection
+import com.bringyour.network.ui.connect.providerlocations.ProviderLocationsScreen
+import com.bringyour.network.ui.connect.rememberConnectDrawerState
+import com.bringyour.network.ui.connect.rememberLocationListPosition
+import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
+import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
+import com.bringyour.network.ui.excluded_exit_locations.ExcludedExitLocationsScreen
 import com.bringyour.network.ui.feedback.FeedbackScreen
 import com.bringyour.network.ui.feedback.RateUrnetworkScreen
-import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
-import com.bringyour.network.ui.bot.agents.BotAgentsPane
-import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
-import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
-import com.bringyour.network.ui.bot.agents.botAgentsScreens
-import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
-import com.bringyour.network.ui.bot.sessions.BotProgramsRoute
-import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
-import com.bringyour.network.ui.bot.sessions.botSessionsScreens
-import com.bringyour.network.ui.bot.BotHomeScreen
-import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
-import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
-import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
-import com.bringyour.network.ui.bot.models.ModelsScreen
-import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
-import com.bringyour.network.ui.burner.BurnerStartPanes
-import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.introduction.FloatingIntroConnector
+import com.bringyour.network.ui.introduction.IntroConnectorState
+import com.bringyour.network.ui.introduction.IntroStepTimer
+import com.bringyour.network.ui.introduction.IntroductionInitial
+import com.bringyour.network.ui.introduction.IntroductionOffer
+import com.bringyour.network.ui.introduction.IntroductionQuickConnect
+import com.bringyour.network.ui.introduction.IntroductionReferral
+import com.bringyour.network.ui.introduction.IntroductionSettings
+import com.bringyour.network.ui.introduction.IntroductionUsageBar
+import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
+import com.bringyour.network.ui.leaderboard.LeaderboardScreen
+import com.bringyour.network.ui.profile.ProfileScreen
+import com.bringyour.network.ui.profile.ProfileViewModel
+import com.bringyour.network.ui.referrals.ReferralsScreen
+import com.bringyour.network.ui.settings.DeveloperScreen
+import com.bringyour.network.ui.settings.GuestSettings
+import com.bringyour.network.ui.settings.HotspotProxyScreen
+import com.bringyour.network.ui.settings.LicenseDetailScreen
+import com.bringyour.network.ui.settings.LicensesScreen
+import com.bringyour.network.ui.settings.LogViewerScreen
+import com.bringyour.network.ui.settings.SettingsScreen
+import com.bringyour.network.ui.settings.SettingsViewModel
+import com.bringyour.network.ui.settings.SidecarSetting
+import com.bringyour.network.ui.settings.SidecarSettingsLinks
+import com.bringyour.network.ui.settings.VlessSettingsScreen
 import com.bringyour.network.ui.settings.approvals.ApprovalsScreen
 import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsScreen
+import com.bringyour.network.ui.settings.connections.ConnectionsScreen
+import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
-import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
-import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
-import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
-import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
+import com.bringyour.network.ui.shared.enums.PlanType
+import com.bringyour.network.ui.shared.models.BundleStore
+import com.bringyour.network.ui.shared.models.ProvideControlMode
+import com.bringyour.network.ui.shared.models.SectionLoad
+import com.bringyour.network.ui.shared.viewmodels.AccountPointsViewModel
+import com.bringyour.network.ui.shared.viewmodels.NetworkReliabilityViewModel
+import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
+import com.bringyour.network.ui.shared.viewmodels.Plan
+import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
+import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
+import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
+import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
+import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
-import com.bringyour.network.ui.support.SupportScreen
-import com.bringyour.network.ui.support.SupportNoticesViewModel
-import androidx.compose.foundation.layout.Column
-import com.bringyour.network.ui.settings.SettingsViewModel
-import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
-import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
-import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
-import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
-import com.bringyour.network.ui.theme.MainBorderBase
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.navigation
-import androidx.navigation.toRoute
-import com.bringyour.network.ui.account.AccountViewModel
-import com.bringyour.network.ui.account.GuestAccount
-import com.bringyour.network.ui.account.GuestConversionSheet
-import com.bringyour.network.ui.account.IntroFunnel
-import com.bringyour.network.ui.account.UpgradeEntry
-import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
-import com.bringyour.network.ui.connect.BrowseLocationsScreen
-import com.bringyour.network.ui.connect.LocationsListViewModel
-import com.bringyour.network.ui.leaderboard.LeaderboardScreen
-import com.bringyour.network.ui.referrals.ReferralsScreen
-import com.bringyour.network.ui.widgets.WidgetsScreen
-import com.bringyour.network.ui.profile.ProfileScreen
-import com.bringyour.network.ui.profile.ProfileViewModel
-import com.bringyour.network.ui.settings.GuestSettingsScreen
-import com.bringyour.network.ui.settings.SettingsScreen
-import com.bringyour.network.ui.settings.SidecarSetting
-import com.bringyour.network.ui.settings.SidecarSettingsLinks
-import com.bringyour.network.ui.settings.connections.ConnectionsScreen
-import com.bringyour.network.ui.settings.VlessSettingsScreen
-import com.bringyour.network.ui.settings.HotspotProxyScreen
-import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
-import com.bringyour.network.ui.wallet.EarningsViewModel
-import com.bringyour.network.ui.wallet.EarningsScreen
-import com.bringyour.network.ui.wallet.Top200SignLinks
-import com.bringyour.network.ui.wallet.Top200SignScreen
-import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
-import com.bringyour.network.R
-import com.bringyour.network.TAG
-import com.bringyour.network.ui.api_error.ApiErrorScreen
-import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
-import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
-import com.bringyour.network.ui.excluded_exit_locations.ExcludedExitLocationsScreen
-import com.bringyour.network.ui.components.overlays.OverlayMode
-import com.bringyour.network.ui.introduction.IntroductionInitial
-import com.bringyour.network.ui.introduction.IntroductionReferral
-import com.bringyour.network.ui.introduction.IntroductionSettings
-import com.bringyour.network.ui.introduction.IntroductionUsageBar
-import com.bringyour.network.ui.shared.models.BundleStore
-import com.bringyour.network.ui.shared.models.ProvideControlMode
-import com.bringyour.network.ui.shared.viewmodels.AccountPointsViewModel
-import com.bringyour.network.ui.shared.models.SectionLoad
-import com.bringyour.network.ui.shared.viewmodels.NetworkReliabilityViewModel
-import com.bringyour.network.ui.shared.viewmodels.Plan
-import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
-import com.bringyour.network.ui.connect.providerlocations.MockLocationGuideScreen
-import com.bringyour.network.ui.connect.providerlocations.MockLocationSection
-import com.bringyour.network.ui.connect.providerlocations.ProviderLocationsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
+import com.bringyour.network.ui.stats.SplitRulesScreen
 import com.bringyour.network.ui.stats.TransportSettingsKind
 import com.bringyour.network.ui.stats.TransportSettingsScreen
-import com.bringyour.network.ui.stats.SplitRulesScreen
-import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.support.SupportNoticesViewModel
+import com.bringyour.network.ui.support.SupportScreen
 import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.NavSelected
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.upgrade.CheckoutRefusal
+import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
+import com.bringyour.network.ui.upgrade.PaymentMethodsScope
+import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
+import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
+import com.bringyour.network.ui.upgrade.rememberPlanPresentation
+import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
+import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
+import com.bringyour.network.ui.wallet.EarningsScreen
+import com.bringyour.network.ui.wallet.EarningsViewModel
+import com.bringyour.network.ui.wallet.Top200SignLinks
+import com.bringyour.network.ui.wallet.Top200SignScreen
+import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.bringyour.sdk.ReliabilityWindow
+import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -537,14 +543,14 @@ private fun MainNavHostContent(
             }
         }
         landing.screenIds.forEach { screenId ->
-            navController.openShellScreen(screenId, sidecarShell, landing.once)
+            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
         }
     }
 
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
-        if (route.startsWith(com.bringyour.network.ui.bot.providers.ProviderRoutes.PREFIX)) {
+        if (route.startsWith(com.bringyour.network.ui.bot.providers.PROVIDER_ROUTE_PREFIX)) {
             if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
             return@LaunchedEffect
         }
@@ -1197,12 +1203,24 @@ private fun MainNavHostContent(
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            com.bringyour.network.ui.bot.balance.ComputePlanHost(
+                            com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
                                 openCloud = { indexer ->
                                     val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
                                     navController.navigate(Route.CloudSetup(entry.name))
+                                },
+                                signIn = { added, left ->
+                                    GuestConversionSheet(
+                                        settingsViewModel = settingsViewModel,
+                                        activityResultSender = activityResultSender,
+                                        refreshJwt = subscriptionBalanceViewModel.refreshJwt,
+                                        onAdded = {
+                                            subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                                            added()
+                                        },
+                                        onDismiss = left,
+                                    )
                                 },
                                 switchTab = { burner ->
                                     selectTopLevelRoute(
@@ -1912,45 +1930,48 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                composable<Route.BotHome> { home ->
-                    val history = rememberModelTaskHistory()
-                    val initialTask = remember(home) { history.read().id }
-                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
-                    BotHomeScreen(
-                        openThreadPrivacy = if (sidecarShell) {
-                            { navController.navigate(Route.Privacy) }
-                        } else null,
-                        pickerTask = pickerTask,
-                        onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
-                        openModels = { navController.navigate(Route.BotModels) },
-                        openBalance = { navController.navigate(Route.BotBalance) },
-                        openAgents = { navController.navigate(BotAgentsFeedRoute) },
-                        agentsPane = { modifier -> BotAgentsPane(navController, modifier) },
-                        openSessions = { navController.navigate(BotSessionListRoute) },
-                        openHarnesses = { navController.navigate(BotHarnessesRoute) },
-                        openPrograms = { navController.navigate(BotProgramsRoute) },
-                    )
-                }
+                botRunScreens(navController, openPrivacy = if (sidecarShell) ({ navController.navigate(Route.Privacy) }) else null)
                 composable<Route.BotModels>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
                     val history = rememberModelTaskHistory()
+                    // the task of the page that opened it: the composer's, or the row of Settings > Models
                     val from = rememberSaveable {
-                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read().id
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read()
                     }
-                    ModelsScreen(
-                        initialTask = from,
-                        taskChanged = { id ->
-                            if (!requested) navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", id)
-                        },
+                    // an open harness' offer is held here alone: never a route, and never a pick
+                    var offer by remember { mutableStateOf<String?>(null) }
+                    val widgetApp = LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
+                    PickerScreen(
+                        target = remember(from) { PickerTarget(task = from) },
                         onBack = { navController.popBackStack() },
+                        routes = PickerRoutes(
+                            settings = { navController.navigate(Route.BotModelSettings) },
+                            plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                            google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
+                            providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
+                            session = { offer = it },
+                        ),
+                        onTask = { navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", it) },
+                    )
+                    offer?.let { AttachedTask(it) { offer = null } }
+                }
+                composable<Route.BotModelSettings>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    ModelSettingsScreen(
+                        onBack = { navController.popBackStack() },
+                        openPicker = { task ->
+                            entry.savedStateHandle["picker_task"] = task
+                            navController.navigate(Route.BotModels)
+                        },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
-                        openGoogle = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
-                        settingsRequested = requested,
                     )
                 }
                 composable<Route.BotBalance>(
@@ -1959,10 +1980,11 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                    BalanceScreen(onBack = { navController.popBackStack() })
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
+                botLeftOpenScreens(navController, openPrivacy = if (sidecarShell) ({ navController.navigate(Route.Privacy) }) else null)
             }
 
             composable<Route.SupportConversation>(
@@ -2187,7 +2209,7 @@ fun MainNavContent(
                         null
                     }
                     if (sidecarSettings != null && accountViewModel.loginMode == LoginMode.Guest) {
-                        GuestSettingsScreen(
+                        GuestSettings(
                             links = sidecarSettings,
                             onCreateAccount = { navController.navigate(Route.GuestConversion) },
                             onRate = { navController.navigate(Route.RateUrnetwork) },
@@ -2245,7 +2267,17 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        AgentSettingsScreen(onBack = { navController.popBackStack() })
+                        AgentSettingsScreen(
+                            onBack = { navController.popBackStack() },
+                            openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<BotAgentInstructionsRoute> {
+                    if (sidecarShell) {
+                        BotAgentInstructionsScreen(hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2442,7 +2474,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                        BalanceScreen(onBack = { navController.popBackStack() })
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -2589,10 +2621,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2605,11 +2634,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                            googleOnly = true,
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() }, googleOnly = true)
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2823,13 +2848,18 @@ fun MainNavContent(
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
-/** Opens a screen the sdk's shell names (its SidecarShellScreen ids); [once] keeps the one that already shows. */
-private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean) {
+/**
+ * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
+ * [itemId] where there are many; [once] keeps the one that already shows.
+ */
+private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
     val route = when (screenId) {
         "settings" -> Route.Settings
         "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
         "widgets" -> Route.Widgets
         "needs_you" -> BotAgentsFeedRoute
+        // a program that finished (T14)
+        "program" -> BotProgramsPage.Program(itemId)
         "provider_locations" -> Route.ProviderLocations
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
@@ -2855,10 +2885,9 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.ConnectedServices -> navigate(Route.ConnectedServices)
         SidecarSetting.Calendars -> navigate(Route.CalendarLinks)
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)
-        SidecarSetting.Models -> {
-            navigate(Route.BotModels)
-            currentBackStackEntry?.savedStateHandle?.set("show_model_settings", true)
-        }
+        SidecarSetting.Models -> navigate(Route.BotModelSettings)
+        SidecarSetting.Memory -> navigate(SettingsMemoryRoute)
+        SidecarSetting.DefaultMentor -> navigate(BotProgramsPage.Amplifiers())
         SidecarSetting.Widgets -> navigate(Route.Widgets)
         SidecarSetting.Extenders -> navigate(if (signedIn) Route.Extenders else Route.GuestConversion)
     }

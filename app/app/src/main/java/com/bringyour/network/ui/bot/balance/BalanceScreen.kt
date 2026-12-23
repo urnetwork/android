@@ -1,0 +1,607 @@
+package com.bringyour.network.ui.bot.balance
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.bot.providers.ProviderCards
+import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitOption
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.TextDanger
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+import java.math.BigDecimal
+import java.text.DateFormat
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Date
+import java.util.Locale
+
+/** T7. */
+@Composable
+internal fun BalanceScreen(
+    onBack: () -> Unit,
+    viewModel: BalanceViewModel = hiltViewModel(),
+    providerRows: @Composable () -> Unit = { ProviderCards() },
+) {
+    val host by viewModel.host.collectAsState()
+    val ui = viewModel.page.shown() ?: BalanceUi(read = pageReadOf(host).shown)
+    val plans = LocalPlanSheets.current
+    BalanceFrame(
+        ui, viewModel, onBack, openPlans = { plans?.open(it, "enclave") }, providerRows, host,
+        renewals = {
+            plans?.let {
+                OtherRenewals(it.ui, it::manageRenewal)
+                PlanManageFailed(it.ui)
+            }
+        },
+        manage = { plans?.manageRenewal(it) },
+    )
+}
+
+/** T7 over its values and callbacks. */
+@Composable
+internal fun BalanceFrame(
+    ui: BalanceUi,
+    actions: BalanceActions,
+    onBack: () -> Unit,
+    // a sheet of the plans, "" for the one that fits the plan in force
+    openPlans: (String) -> Unit,
+    providerRows: @Composable () -> Unit = {},
+    host: SidecarHostState = SidecarHostState.Online,
+    // what still renews beside the plan
+    renewals: @Composable () -> Unit = {},
+    // opens where a plan is changed or ended, by its market
+    manage: (String) -> Unit = {},
+) {
+    var activity by rememberSaveable { mutableStateOf(false) }
+    var redeeming by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(activity) { actions.setActivityShown(activity) }
+    if (activity) {
+        BackHandler { activity = false }
+        BalanceActivity(ui, actions) { activity = false }
+        return
+    }
+    val locale = planLocale()
+    val words = KitReadWords(
+        empty = "",
+        failed = stringResource(R.string.compute_balance_unread),
+        // the app's line says what to do where the sidecar can't run
+        unavailable = stringResource(if (host == SidecarHostState.Online) R.string.compute_balance_unread else sidecarStateWords(host).lineId),
+        stale = if (ui.updateMillis == 0L) null else stringResource(R.string.compute_balance_as_of, balanceTime(ui.updateMillis, locale)),
+    )
+    val titles = BalanceTitles(
+        reserved = stringResource(R.string.compute_reserved),
+        agents = stringResource(R.string.compute_by_agent),
+        models = stringResource(R.string.compute_by_model),
+        terms = stringResource(R.string.compute_search_title),
+    )
+    KitScreen(title = stringResource(R.string.account_compute_balance), onBack = onBack) {
+        KitColumn {
+            block("providers") { providerRows() }
+            read(ui.read, words, actions::refresh, skeletonRows = 3) {
+                warnings(ui)
+                group("balance") {
+                    KitRow(
+                        title = kitMoney(ui.balanceNanoUsd, KitMoney.Balance, locale),
+                        titleStyle = KitType.heading,
+                        supporting = if (ui.creditExpireMillis == 0L) null else {
+                            kitFacts(stringResource(R.string.expires), planDate(ui.creditExpireMillis, locale))
+                        },
+                    )
+                    BalanceFigures(ui, locale)
+                }
+            }
+            // paying never waits for the balance's read, nor hides with it
+            block("pay") {
+                BalanceButtons(ui.payAct, openPlans) {
+                    actions.clearNotices()
+                    redeeming = true
+                }
+            }
+            plan(ui, openPlans, manage)
+            block("renewals") { renewals() }
+            reserves(ui, actions, openPlans, titles)
+            spend(ui, actions, titles)
+            group("activity") {
+                KitRow(stringResource(R.string.activity), end = KitEnd.Go(), onClick = { activity = true })
+            }
+            ui.terms?.let { searchTerms(it, actions, titles) }
+        }
+    }
+    if (redeeming) RedeemSheet(ui.redeem, actions) { redeeming = false }
+}
+
+/** The names over the page's cards. */
+private class BalanceTitles(val reserved: String, val agents: String, val models: String, val terms: String)
+
+/** What waits on the person: credit that ran low, and hosted files that will go. */
+private fun KitColumnScope.warnings(ui: BalanceUi) {
+    val state = balanceStateWords(ui.state)
+    if (state != 0) {
+        block("state") {
+            KitAttention(
+                title = stringResource(state),
+                actions = emptyList(),
+                body = if (ui.atRiskEnclaveCount == 0) null else {
+                    pluralStringResource(R.plurals.compute_at_risk_enclaves, ui.atRiskEnclaveCount, ui.atRiskEnclaveCount)
+                },
+            )
+        }
+    }
+    if (0 < ui.storageDaysLeft) {
+        block("storage-warning") {
+            val days = ui.storageDaysLeft.toInt()
+            KitAttention(
+                title = pluralStringResource(R.plurals.compute_storage_delete_days, days, days),
+                actions = emptyList(),
+                body = kitFacts(
+                    balanceTime(ui.storageDeleteMillis, planLocale()),
+                    stringResource(R.string.compute_storage_move_files, MIGRATE_COMMAND),
+                ),
+                command = MIGRATE_COMMAND,
+            )
+        }
+    }
+}
+
+/** T35's lines for the files the network keeps: the credits set aside for them, and what stops when they ran out. */
+@Composable
+internal fun StorageKept(viewModel: BalanceViewModel = hiltViewModel()) {
+    val ui = viewModel.page.shown() ?: return
+    val plans = LocalPlanSheets.current
+    if (ui.storageKeptNanoUsd == 0L && ui.storageFunded) return
+    KitGroup { StorageRows(ui) { plans?.open(it, "storage") } }
+}
+
+@Composable
+private fun StorageRows(ui: BalanceUi, openPlans: (String) -> Unit) {
+    val locale = planLocale()
+    if (0 < ui.storageKeptNanoUsd) {
+        KitRow(
+            title = stringResource(R.string.account_storage),
+            supporting = stringResource(R.string.compute_tier_retention),
+            end = KitEnd.Value(stringResource(R.string.compute_tier_credits, planCredits(ui.storageKeptNanoUsd, locale))),
+        )
+    }
+    if (!ui.storageFunded) {
+        KitRow(
+            title = stringResource(R.string.compute_tier_paused),
+            end = KitEnd.Go(),
+            onClick = { openPlans(Sdk.SidecarComputeSheetNone) },
+        )
+    }
+}
+
+@Composable
+private fun BalanceFigures(ui: BalanceUi, locale: Locale) {
+    KitFacts(
+        listOfNotNull(
+            KitFact(stringResource(R.string.available), kitMoney(ui.availableNanoUsd, KitMoney.Balance, locale)),
+            // held apart, and credit that pays no search
+            figure(R.string.compute_held, ui.heldNanoUsd, locale),
+            figure(R.string.compute_promo, ui.promoNanoUsd, locale),
+        ),
+    )
+}
+
+@Composable
+private fun figure(label: Int, nanoUsd: Long, locale: Locale): KitFact? =
+    if (nanoUsd == 0L) null else KitFact(stringResource(label), kitMoney(nanoUsd, KitMoney.Balance, locale))
+
+@Composable
+private fun BalanceButtons(payAct: String, openPlans: (String) -> Unit, redeem: () -> Unit) {
+    val (words, sheet) = when (payAct) {
+        Sdk.SidecarComputePayCredits -> R.string.compute_add_credit to Sdk.SidecarComputeSheetCredits
+        Sdk.SidecarComputePayChange -> R.string.compute_tier_plans to Sdk.SidecarComputeSheetNone
+        Sdk.SidecarComputePayRequest -> R.string.compute_tier_ask to Sdk.SidecarComputeSheetNone
+        else -> R.string.compute_tier_plans to Sdk.SidecarComputeSheetPlans
+    }
+    KitButtonPair(
+        secondary = { KitButton(KitAction(stringResource(R.string.compute_redeem_code), onClick = redeem), KitWeight.Secondary, fill = true) },
+        primary = { KitButton(KitAction(stringResource(words)) { openPlans(sheet) }, KitWeight.Primary, fill = true) },
+    )
+}
+
+private fun KitColumnScope.plan(ui: BalanceUi, openPlans: (String) -> Unit, manage: (String) -> Unit) {
+    if (ui.planName.isEmpty()) return
+    group("plan") {
+        val locale = planLocale()
+        KitRow(
+            title = ui.planName,
+            supporting = kitFacts(
+                if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, ui.planCredits.toString()),
+                if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
+            ),
+            end = KitEnd.Go(),
+            onClick = { openPlans(if (ui.planCredits == 0L) Sdk.SidecarComputeSheetPlans else Sdk.SidecarComputeSheetNone) },
+        )
+        val market = planMarketWords(ui.planMarket)
+        if (market != 0) KitRow(stringResource(market), end = KitEnd.Go(), onClick = { manage(ui.planMarket) })
+        ui.paygo?.takeIf { it.state == PAYGO_ON }?.let { paygo ->
+            KitFacts(
+                listOf(
+                    KitFact(
+                        stringResource(R.string.compute_tier_paygo),
+                        kitFacts(
+                            kitMoney(paygo.blockNanoUsd, KitMoney.Balance, locale),
+                            kitMoney(paygo.addedNanoUsd, KitMoney.Balance, locale) + " / " + kitMoney(paygo.capNanoUsd, KitMoney.Balance, locale),
+                        ).orEmpty(),
+                    ),
+                ),
+            )
+        }
+    }
+}
+
+/** What is set aside, apart from what can be spent. */
+private fun KitColumnScope.reserves(ui: BalanceUi, actions: BalanceActions, openPlans: (String) -> Unit, titles: BalanceTitles) {
+    if (ui.reserves.isEmpty() && ui.storageKeptNanoUsd == 0L && ui.storageFunded) return
+    title(titles.reserved)
+    group("reserves") {
+        val locale = planLocale()
+        ui.reserves.forEach { reserve ->
+            KitRow(
+                title = reserve.name.ifEmpty { stringResource(R.string.compute_service_enclaves) },
+                supporting = when {
+                    0 < reserve.needNanoUsd ->
+                        stringResource(R.string.compute_reserve_needs, kitMoney(reserve.needNanoUsd, KitMoney.Exact, locale))
+                    reserve.state == Sdk.SidecarComputeActionFailed -> stringResource(R.string.compute_reserve_failed)
+                    else -> stringResource(
+                        R.string.compute_tier_reserved,
+                        planDate(reserve.endMillis, locale),
+                        kitMoney(reserve.leftNanoUsd, KitMoney.Exact, locale),
+                    )
+                },
+                end = KitEnd.Switch(reserve.renew) { actions.setReserve(reserve, it) },
+            )
+        }
+        StorageRows(ui, openPlans)
+    }
+}
+
+private fun KitColumnScope.spend(ui: BalanceUi, actions: BalanceActions, titles: BalanceTitles) {
+    val spend = ui.spend
+    block("window") {
+        // the sdk asks for 30 days, and an older server can still answer with seven
+        val recent = if (spend.dayCount == WEEK) R.string.compute_window_week else R.string.compute_window_month
+        KitChoice(
+            listOf(
+                KitOption(Sdk.SidecarComputeWindowRecent, stringResource(recent)),
+                KitOption(Sdk.SidecarComputeWindowAll, stringResource(R.string.compute_window_all)),
+            ),
+            spend.window,
+            actions::setWindow,
+        )
+    }
+    when (spend.read.body) {
+        KitBody.Content -> group("spend") { SpendRows(spend) }
+        KitBody.Skeleton -> block("spend-loading") { KitSkeleton(3) }
+        else -> block("spend-unread") {
+            KitMessage(
+                stringResource(R.string.compute_spend_unread),
+                action = KitAction(stringResource(R.string.retry), onClick = actions::refresh).takeIf { spend.read.retry },
+                inCard = true,
+            )
+        }
+    }
+    if (spend.read.body != KitBody.Content) return
+    if (spend.agents.isNotEmpty()) {
+        title(titles.agents)
+        rows(spend.agents, { "agent:" + it.key }) { SpendLine(it) }
+        if (spend.agentsRecentOnly) {
+            block("agents-note") {
+                KitNote(stringResource(if (spend.dayCount == WEEK) R.string.compute_by_agent_week else R.string.compute_by_agent_month))
+            }
+        }
+    }
+    if (spend.models.isNotEmpty()) {
+        title(titles.models)
+        rows(spend.models, { "model:" + it.key }) { SpendLine(it) }
+    }
+}
+
+@Composable
+private fun SpendRows(spend: SpendUi) {
+    val locale = planLocale()
+    val recent = spend.window != Sdk.SidecarComputeWindowAll
+    KitRow(
+        title = stringResource(R.string.compute_spent, kitMoney(spend.nanoUsd, KitMoney.Balance, locale)),
+        supporting = kitFacts(
+            if (spend.refundedNanoUsd == 0L) null else {
+                stringResource(R.string.compute_refunded, kitMoney(spend.refundedNanoUsd, KitMoney.Balance, locale))
+            },
+            when {
+                recent && spend.days.isNotEmpty() ->
+                    stringResource(R.string.compute_window_days, balanceDay(spend.days.first().day, locale), balanceDay(spend.days.last().day, locale))
+                recent -> null
+                spend.firstChargeDay.isEmpty() -> stringResource(R.string.compute_no_charges)
+                else -> stringResource(R.string.compute_since, balanceDay(spend.firstChargeDay, locale))
+            },
+        ),
+    )
+    if (recent && spend.days.isNotEmpty()) SpendChart(spend.days, locale)
+    if (recent && spend.savedNanoUsd != 0L) {
+        KitFacts(listOf(KitFact(stringResource(R.string.compute_local_wait_saving), kitMoney(spend.savedNanoUsd, KitMoney.Balance, locale))))
+    }
+    spend.services.forEach { service ->
+        KitRow(
+            title = stringResource(balanceServiceWords(service.service)),
+            supporting = kitFacts(
+                when (service.service) {
+                    Sdk.SidecarComputeServiceInference ->
+                        pluralStringResource(R.plurals.compute_inference_models, service.modelCount, service.modelCount)
+                    Sdk.SidecarComputeServiceSearch -> pluralStringResource(
+                        R.plurals.compute_searches, service.searchCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), service.searchCount,
+                    )
+                    else -> null
+                },
+                if (service.refundedNanoUsd == 0L) null else {
+                    stringResource(R.string.compute_refunded, kitMoney(service.refundedNanoUsd, KitMoney.Balance, locale))
+                },
+            ),
+            end = KitEnd.Value(kitMoney(service.nanoUsd, KitMoney.Balance, locale)),
+        )
+    }
+}
+
+@Composable
+private fun SpendLine(row: SpendRowUi) {
+    val locale = planLocale()
+    KitRow(
+        title = row.name.ifEmpty { stringResource(R.string.unknown) },
+        supporting = if (row.cachedBasisPoints < 0) null else {
+            stringResource(
+                R.string.compute_tier_cache,
+                NumberFormat.getPercentInstance(locale).apply { maximumFractionDigits = 2 }
+                    .format(BigDecimal.valueOf(row.cachedBasisPoints, 4)),
+                NumberFormat.getIntegerInstance(locale).format(row.cacheWriteTokens),
+            )
+        },
+        end = KitEnd.Value(kitMoney(row.nanoUsd, KitMoney.Balance, locale)),
+    )
+}
+
+/** The recent days' bars, every service together. A screen reader reads each with its day and amount. */
+@Composable
+private fun SpendChart(days: List<SpendDayUi>, locale: Locale) {
+    val largest = days.maxOf { it.nanoUsd }.coerceAtLeast(1)
+    Row(
+        Modifier.fillMaxWidth().height(96.dp).padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+        horizontalArrangement = Arrangement.spacedBy(if (days.size == WEEK) 6.dp else 2.dp),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        days.forEach { day ->
+            val spoken = stringResource(R.string.compute_chart_day, balanceDay(day.day, locale), kitMoney(day.nanoUsd, KitMoney.Balance, locale))
+            Box(Modifier.weight(1f).fillMaxHeight().semantics { contentDescription = spoken }, contentAlignment = Alignment.BottomCenter) {
+                val share = (day.nanoUsd.coerceAtLeast(0).toDouble() / largest).toFloat()
+                Box(
+                    Modifier.fillMaxWidth()
+                        .fillMaxHeight(share.coerceIn(0.02f, 1f))
+                        .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
+                        .background(if (0 < day.nanoUsd) BlueMedium else MainBorderBase),
+                )
+            }
+        }
+    }
+}
+
+/** The web search clause (COMPUTE §21.9), whole, and Accept while it isn't accepted. */
+private fun KitColumnScope.searchTerms(terms: SearchTermsUi, actions: BalanceActions, titles: BalanceTitles) {
+    title(titles.terms)
+    block("terms") {
+        val locale = planLocale()
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            KitNote(terms.text)
+            KitNote(
+                when {
+                    !terms.current && terms.accepted -> stringResource(R.string.compute_search_changed)
+                    !terms.current -> stringResource(R.string.compute_search_not_accepted)
+                    terms.acceptedMillis == 0L -> ""
+                    else -> stringResource(R.string.compute_search_accepted, planDate(terms.acceptedMillis, locale))
+                },
+            )
+            if (terms.state == Sdk.SidecarComputeActionFailed) {
+                Text(
+                    stringResource(
+                        if (terms.errorId == Sdk.SidecarComputeErrorTermsChanged) R.string.compute_search_terms_changed else R.string.compute_search_accept_failed,
+                    ),
+                    style = KitType.detail,
+                    color = TextDanger,
+                )
+            }
+            if (!terms.current) {
+                KitButton(
+                    KitAction(stringResource(R.string.compute_search_accept)) { actions.acceptTerms(terms.version) },
+                    KitWeight.Secondary,
+                    busy = terms.state == Sdk.SidecarComputeActionSending,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RedeemSheet(redeem: RedeemUi, actions: BalanceActions, onDismiss: () -> Unit) {
+    var code by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    val done = redeem.state == Sdk.SidecarComputeActionDone
+    KitSheet(
+        title = stringResource(R.string.compute_redeem_code),
+        onDismiss = onDismiss,
+        foot = {
+            if (done) {
+                KitButton(KitAction(stringResource(R.string.done), onClick = onDismiss), KitWeight.Primary, fill = true)
+            } else {
+                KitButton(
+                    KitAction(stringResource(R.string.redeem), enabled = code.text.isNotBlank()) { actions.redeem(code.text) },
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = redeem.state == Sdk.SidecarComputeActionSending,
+                )
+            }
+        },
+    ) {
+        val locale = planLocale()
+        if (done) {
+            Text(
+                stringResource(
+                    R.string.compute_redeemed,
+                    kitMoney(redeem.nanoUsd, KitMoney.Balance, locale),
+                    if (redeem.expireMillis == 0L) "—" else planDate(redeem.expireMillis, locale),
+                ),
+                style = KitType.body,
+                color = TextPrimary,
+            )
+        } else {
+            URTextInput(
+                value = code,
+                onValueChange = { code = it },
+                onDone = { actions.redeem(code.text) },
+                label = stringResource(R.string.compute_redeem_field),
+                enabled = redeem.state != Sdk.SidecarComputeActionSending,
+                isValid = redeem.state != Sdk.SidecarComputeActionFailed,
+                supportingText = if (redeem.state == Sdk.SidecarComputeActionFailed) stringResource(redeemWords(redeem.errorId)) else null,
+            )
+        }
+    }
+}
+
+/** Every charge, the newest first, by its day. */
+@Composable
+private fun BalanceActivity(ui: BalanceUi, actions: BalanceActions, onBack: () -> Unit) {
+    val locale = planLocale()
+    val failed = stringResource(R.string.compute_activity_unread)
+    val words = KitReadWords(empty = stringResource(R.string.compute_no_charges), failed = failed)
+    KitScreen(title = stringResource(R.string.activity), onBack = onBack) {
+        KitWindowList(
+            ui.charges,
+            failed = failed,
+            onOlder = actions::loadOlder,
+            onNewer = actions::loadNewer,
+            onFollowing = actions::setAtNewest,
+            groupTitle = { balanceDay(it, locale) },
+            head = { read(ui.activityRead, words, actions::refresh, skeletonRows = 8) {} },
+        ) { charge -> ChargeLine(charge, locale) }
+    }
+}
+
+@Composable
+private fun ChargeLine(charge: ChargeUi, locale: Locale) {
+    val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale).format(Date(charge.startMillis))
+    KitRow(
+        title = charge.modelName.ifEmpty { charge.enclaveName }.ifEmpty { stringResource(balanceServiceWords(charge.service)) },
+        supporting = kitFacts(
+            time,
+            charge.agentName.ifEmpty { null },
+            charge.memberName.ifEmpty { null },
+            charge.providerName.ifEmpty { null },
+            if (charge.overrunNanoUsd == 0L) null else {
+                stringResource(R.string.compute_charge_overrun, kitMoney(charge.overrunNanoUsd, KitMoney.Exact, locale))
+            },
+            if (charge.askedModel.isEmpty()) null else stringResource(R.string.compute_charge_asked, charge.askedModel),
+        ),
+        end = KitEnd.Value(kitMoney(charge.nanoUsd, KitMoney.Price, locale)),
+    )
+}
+
+/** The words for the account's state, 0 for one that needs none. */
+internal fun balanceStateWords(state: String): Int = when (state) {
+    "low" -> R.string.compute_state_low
+    "grace" -> R.string.compute_state_grace
+    "suspended" -> R.string.compute_state_suspended
+    "closed" -> R.string.compute_state_closed
+    else -> 0
+}
+
+internal fun balanceServiceWords(service: String): Int = when (service) {
+    Sdk.SidecarComputeServiceInference -> R.string.compute_service_inference
+    Sdk.SidecarComputeServiceEnclaves -> R.string.compute_service_enclaves
+    Sdk.SidecarComputeServiceSearch -> R.string.compute_service_web_search
+    Sdk.SidecarComputeServiceAdjustments -> R.string.compute_service_adjustments
+    else -> R.string.compute_service_other
+}
+
+/** Why a code wasn't redeemed. */
+internal fun redeemWords(errorId: String): Int = when (errorId) {
+    Sdk.SidecarComputeRedeemUnknown, Sdk.SidecarComputeRedeemEmpty -> R.string.compute_redeem_code_unknown
+    Sdk.SidecarComputeRedeemEnded -> R.string.compute_redeem_code_ended
+    Sdk.SidecarComputeRedeemUsed -> R.string.compute_redeem_code_redeemed
+    Sdk.SidecarComputeRedeemRecently -> R.string.compute_redeem_redeemed_recently
+    Sdk.SidecarComputeRedeemPaidNeeded -> R.string.compute_redeem_paid_lot_required
+    Sdk.SidecarComputeErrorDailyLimit -> R.string.compute_redeem_daily_limit
+    Sdk.SidecarComputeErrorBalanceCap -> R.string.compute_redeem_balance_cap
+    Sdk.SidecarComputeErrorBusy -> R.string.compute_redeem_rate_limited
+    else -> R.string.compute_redeem_failed
+}
+
+private fun balanceTime(millis: Long, locale: Locale): String =
+    DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).format(Date(millis))
+
+/** One of the controller's UTC days as the locale writes a date. */
+internal fun balanceDay(day: String, locale: Locale): String = runCatching {
+    LocalDate.parse(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+}.getOrDefault(day)
+
+private const val MIGRATE_COMMAND = "ur storage migrate"
+private const val PAYGO_ON = "on"
+private const val WEEK = 7

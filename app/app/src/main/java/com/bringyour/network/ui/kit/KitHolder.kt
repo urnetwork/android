@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.kit
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -152,15 +153,51 @@ internal fun <R : Any> kitSpliced(previous: List<R>, reset: Boolean, edits: List
 /** One change of a row's streamed text. */
 internal data class KitTextEdit(val key: String, val text: String, val append: Boolean, val drop: Boolean)
 
+/**
+ * A row's streamed text as one snapshot left it: the first [length]
+ * characters of a builder that only grows. A word that comes is written after
+ * the ones there, so none copies the whole answer, and what an earlier
+ * snapshot holds stays as it was. The string is made once, when it is drawn.
+ *
+ * Any thread: the next snapshot is read while this one is drawn.
+ */
+@Immutable
+internal class KitText private constructor(private val written: CharSequence, private val length: Int) {
+    constructor(text: String) : this(text, text.length)
+
+    val string: String by lazy {
+        when (written) {
+            is String -> written
+            else -> synchronized(written) { written.substring(0, length) }
+        }
+    }
+
+    operator fun plus(text: String): KitText {
+        val builder = written as? StringBuilder ?: return KitText(StringBuilder(string).append(text), length + text.length)
+        return synchronized(builder) {
+            // where another text went on from here, this one goes on apart from it
+            val own = if (builder.length == length) builder else StringBuilder(builder.substring(0, length))
+            KitText(own.append(text), length + text.length)
+        }
+    }
+
+    override fun equals(other: Any?) =
+        other is KitText && length == other.length && (written === other.written || string == other.string)
+
+    override fun hashCode() = length
+
+    override fun toString() = string
+}
+
 /** The streamed texts by their rows' keys, after a snapshot's [edits]; a [reset] list starts them anew. */
-internal fun kitTexts(previous: Map<String, String>, reset: Boolean, edits: List<KitTextEdit>): Map<String, String> {
+internal fun kitTexts(previous: Map<String, KitText>, reset: Boolean, edits: List<KitTextEdit>): Map<String, KitText> {
     if (!reset && edits.isEmpty()) return previous
     val texts = if (reset) mutableMapOf() else previous.toMutableMap()
     for (edit in edits) {
         when {
             edit.drop -> texts.remove(edit.key)
-            edit.append -> texts[edit.key] = texts[edit.key].orEmpty() + edit.text
-            else -> texts[edit.key] = edit.text
+            edit.append -> texts[edit.key] = texts[edit.key]?.plus(edit.text) ?: KitText(edit.text)
+            else -> texts[edit.key] = KitText(edit.text)
         }
     }
     return texts

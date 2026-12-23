@@ -1,0 +1,272 @@
+package com.bringyour.network.ui.burner.records
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.burner.MailReceiver
+import com.bringyour.network.ui.burner.MailTask
+import com.bringyour.network.ui.burner.toUi
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitMore
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.SidecarMailCopy
+import com.bringyour.sdk.SidecarMailDnsEvent
+import com.bringyour.sdk.SidecarMailDnsRecord
+import com.bringyour.sdk.SidecarMailDnsRecordList
+import com.bringyour.sdk.SidecarMailDomainPage
+import com.bringyour.sdk.SidecarMailDomainRow
+import com.bringyour.sdk.SidecarMailFix
+import com.bringyour.sdk.SidecarMailHost
+import com.bringyour.sdk.SidecarMailPolicy
+import com.bringyour.sdk.SidecarMailPolicyStep
+import com.bringyour.sdk.SidecarMailRecordsSnapshot
+import com.bringyour.sdk.SidecarMailRecordsViewController
+
+/** What of the mail records the home shows. */
+@Immutable
+internal data class RecordsNeed(val needCount: Int, val canTurnOn: Boolean)
+
+/** The mail records (B21, B22, TM10, TM11; sdk, sidecar_mail_records_view_controller.go). */
+@Immutable
+internal data class RecordsUi(
+    val read: PageRead,
+    // an Sdk.SidecarNetworkMail*
+    val mailState: String = "",
+    val canTurnOn: Boolean = false,
+    // an Sdk.SidecarMailIndexer*
+    val indexer: String = "",
+    val receiver: MailReceiver? = null,
+    val checking: Boolean = false,
+    val canCheck: Boolean = false,
+    val domains: List<DomainRow> = emptyList(),
+    val moreDomains: KitMore = KitMore.End,
+    val needCount: Int = 0,
+    val grouped: Boolean = false,
+    val canSearch: Boolean = false,
+    val page: DomainPage? = null,
+    val fix: RecordsFix? = null,
+    val copy: RecordsCopy? = null,
+    // an Sdk.SidecarMailRecordsAct*, and the domain or record it is of
+    val act: String = "",
+    val actKey: String = "",
+    val task: MailTask = MailTask(),
+)
+
+@Immutable
+internal data class DomainRow(
+    override val key: String,
+    // an Sdk.SidecarMailDomain*
+    val promptId: String,
+    val fixCount: Int = 0,
+    val device: String = "",
+    val checkedMillis: Long = 0,
+) : KitRowValue
+
+@Immutable
+internal data class DomainPage(
+    val domain: DomainRow,
+    val canFix: Boolean = false,
+    val canChange: Boolean = false,
+    val records: List<DnsRecord> = emptyList(),
+    val moreRecords: KitMore = KitMore.End,
+    val canSearch: Boolean = false,
+    val events: List<DnsEvent> = emptyList(),
+    val needsSetUp: Boolean = false,
+    val canAddDelivery: Boolean = false,
+    val host: DnsHost? = null,
+    val policy: DnsPolicy? = null,
+    val step: DnsPolicyStep? = null,
+    val canStopManaging: Boolean = false,
+)
+
+@Immutable
+internal data class DnsRecord(
+    override val key: String,
+    // an Sdk.SidecarMailRecord* purpose, and an Sdk.SidecarMailRecord* state
+    val purposeId: String,
+    val stateId: String,
+    val owner: String,
+    val type: String,
+    val want: String,
+    val have: String = "",
+    val canCopy: Boolean = false,
+) : KitRowValue
+
+@Immutable
+internal data class DnsEvent(
+    val purposeId: String,
+    // an Sdk.SidecarMailRecordEvent*, or the state a check found
+    val actionId: String,
+    val stage: String = "",
+    val timeMillis: Long,
+)
+
+@Immutable
+internal data class DnsHost(
+    // an Sdk.SidecarMailHost*
+    val state: String,
+    val reviewId: String = "",
+    val host: String = "",
+    val owner: String = "",
+    val disclosureId: String = "",
+)
+
+@Immutable
+internal data class DnsPolicy(
+    val managed: Boolean = false,
+    val leaving: Boolean = false,
+    val stage: String = "",
+    val sinceMillis: Long = 0,
+    // an Sdk.SidecarMailPolicyHold*
+    val holdId: String = "",
+    val holdCount: Int = 0,
+    val holdNetwork: String = "",
+)
+
+@Immutable
+internal data class DnsPolicyStep(
+    val loading: Boolean = false,
+    val none: Boolean = false,
+    val id: String = "",
+    val owner: String = "",
+    val current: String = "",
+    val next: String = "",
+    val record: String = "",
+)
+
+@Immutable
+internal data class RecordsFix(
+    val read: PageRead,
+    val id: String = "",
+    val replacements: List<DnsRecord> = emptyList(),
+    val changes: List<DnsRecord> = emptyList(),
+    val canApply: Boolean = false,
+)
+
+@Immutable
+internal data class RecordsCopy(
+    // the Sdk.SidecarMailRecordsAct* the records are of
+    val act: String,
+    val loading: Boolean = false,
+    val provider: String = "",
+    val applyUrl: String = "",
+    val applyHost: String = "",
+    val rows: List<DnsRecord> = emptyList(),
+)
+
+internal fun recordsNeedController(controller: SidecarMailRecordsViewController) =
+    object : KitController<SidecarMailRecordsSnapshot, RecordsNeed> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarMailRecordsSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarMailRecordsSnapshot) = snapshot.version
+        override fun close() = controller.close()
+        override fun read(snapshot: SidecarMailRecordsSnapshot, previous: RecordsNeed?) =
+            RecordsNeed(snapshot.needCount.toInt(), snapshot.canTurnOn)
+    }
+
+internal fun recordsController(controller: SidecarMailRecordsViewController) =
+    object : KitController<SidecarMailRecordsSnapshot, RecordsUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarMailRecordsSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarMailRecordsSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarMailRecordsSnapshot, previous: RecordsUi?) = RecordsUi(
+            read = snapshot.read.toPage(),
+            mailState = snapshot.mailState,
+            canTurnOn = snapshot.canTurnOn,
+            indexer = snapshot.indexer,
+            receiver = snapshot.receiver?.toUi(),
+            checking = snapshot.checking,
+            canCheck = snapshot.canCheck,
+            domains = snapshot.domainList.rows(previous?.domains, snapshot.domains::get, ::domainRow),
+            moreDomains = kitMore(snapshot.domainList.hasOlder, snapshot.domainList.older),
+            needCount = snapshot.needCount.toInt(),
+            grouped = snapshot.grouped,
+            canSearch = snapshot.canSearch,
+            page = snapshot.page?.let { domainPage(it, previous?.page) },
+            fix = snapshot.fix?.let(::recordsFix),
+            copy = snapshot.copy?.let(::recordsCopy),
+            act = snapshot.act,
+            actKey = snapshot.actKey,
+            task = snapshot.task.toUi(),
+        )
+    }
+
+private fun domainRow(row: SidecarMailDomainRow) =
+    DomainRow(row.key, row.promptId, row.fixCount.toInt(), row.device, row.checkedMillis)
+
+private fun domainPage(page: SidecarMailDomainPage, previous: DomainPage?) = DomainPage(
+    domain = domainRow(page.domain),
+    canFix = page.canFix,
+    canChange = page.canChange,
+    records = page.recordList.rows(previous?.records, page.records::get, ::dnsRecord),
+    moreRecords = kitMore(page.recordList.hasOlder, page.recordList.older),
+    canSearch = page.canSearch,
+    events = sdkValues(page.events.len(), page.events::get, ::dnsEvent),
+    needsSetUp = page.needsSetUp,
+    canAddDelivery = page.canAddDelivery,
+    host = page.host?.let(::dnsHost),
+    policy = page.policy?.let(::dnsPolicy),
+    step = page.step?.let(::dnsStep),
+    canStopManaging = page.canStopManaging,
+)
+
+private fun dnsRecord(row: SidecarMailDnsRecord) = DnsRecord(
+    key = row.key,
+    purposeId = row.purposeId,
+    stateId = row.stateId,
+    owner = row.owner,
+    type = row.type,
+    want = row.want,
+    have = row.have,
+    canCopy = row.canCopy,
+)
+
+private fun SidecarMailDnsRecordList.toUi() = sdkValues(len(), this::get, ::dnsRecord)
+
+private fun dnsEvent(event: SidecarMailDnsEvent) = DnsEvent(event.purposeId, event.actionId, event.stage, event.timeMillis)
+
+private fun dnsHost(host: SidecarMailHost) = DnsHost(host.state, host.reviewId, host.host, host.owner, host.disclosureId)
+
+private fun dnsPolicy(policy: SidecarMailPolicy) = DnsPolicy(
+    managed = policy.managed,
+    leaving = policy.leaving,
+    stage = policy.stage,
+    sinceMillis = policy.sinceMillis,
+    holdId = policy.holdId,
+    holdCount = policy.holdCount.toInt(),
+    holdNetwork = policy.holdNetwork,
+)
+
+private fun dnsStep(step: SidecarMailPolicyStep) = DnsPolicyStep(
+    loading = step.loading,
+    none = step.none,
+    id = step.id,
+    owner = step.owner,
+    current = step.current,
+    next = step.next,
+    record = step.record,
+)
+
+private fun recordsFix(fix: SidecarMailFix) = RecordsFix(
+    read = fix.read.toPage(),
+    id = fix.id,
+    replacements = fix.replacements.toUi(),
+    changes = fix.changes.toUi(),
+    canApply = fix.canApply,
+)
+
+private fun recordsCopy(copy: SidecarMailCopy) = RecordsCopy(
+    act = copy.act,
+    loading = copy.loading,
+    provider = copy.provider,
+    applyUrl = copy.applyUrl,
+    applyHost = copy.applyHost,
+    rows = copy.rows.toUi(),
+)

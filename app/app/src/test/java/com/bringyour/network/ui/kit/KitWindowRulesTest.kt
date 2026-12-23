@@ -115,16 +115,60 @@ class KitWindowRulesTest {
 
     @Test
     fun aStreamedTextGrowsByWhatCame() {
-        val held = mapOf("a" to "Hel", "b" to "old")
+        val held = mapOf("a" to KitText("Hel"), "b" to KitText("old"))
         val edits = listOf(
             KitTextEdit("a", "lo", append = true, drop = false),
             KitTextEdit("b", "new", append = false, drop = false),
             KitTextEdit("c", "first", append = true, drop = false),
         )
-        assertEquals(mapOf("a" to "Hello", "b" to "new", "c" to "first"), kitTexts(held, false, edits))
-        assertEquals(mapOf("a" to "Hel"), kitTexts(held, false, listOf(KitTextEdit("b", "", append = false, drop = true))))
-        assertEquals(mapOf("c" to "first"), kitTexts(held, true, listOf(edits.last())))
+        fun read(texts: Map<String, KitText>) = texts.mapValues { it.value.string }
+        assertEquals(mapOf("a" to "Hello", "b" to "new", "c" to "first"), read(kitTexts(held, false, edits)))
+        assertEquals(mapOf("a" to "Hel"), read(kitTexts(held, false, listOf(KitTextEdit("b", "", append = false, drop = true)))))
+        assertEquals(mapOf("c" to "first"), read(kitTexts(held, true, listOf(edits.last()))))
         assertEquals(true, kitTexts(held, false, listOf()) === held)
+        // what an earlier snapshot holds is what it was
+        assertEquals(mapOf("a" to "Hel", "b" to "old"), read(held))
+    }
+
+    @Test
+    fun aTextKeepsWhatItWasWhileItGoesOn() {
+        val first = KitText("one")
+        val second = first + " two"
+        val third = second + " three"
+        // two that go on from the same text don't write into each other
+        val other = second + " four"
+        assertEquals(listOf("one", "one two", "one two three", "one two four"), listOf(first, second, third, other).map { it.string })
+        assertEquals("one two four five", (other + " five").string)
+        assertEquals("one two three", third.string)
+        assertEquals(third, KitText("one two three"))
+        assertEquals(false, third == other)
+        assertEquals(false, second == third)
+    }
+
+    // a copy of all of it for each word is 100 GB here
+    @Test(timeout = 20_000)
+    fun aWordDoesNotCopyALongAnswer() {
+        var text = KitText("a".repeat(1_000_000))
+        repeat(100_000) { text += "b" }
+        assertEquals(1_100_000, text.string.length)
+    }
+
+    @Test
+    fun aTextIsReadWhileItGoesOn() {
+        val drawn = mutableListOf<KitText>()
+        var text = KitText("") + "é"
+        val writing = Thread {
+            repeat(20_000) {
+                text += if (it % 1_000 == 999) "字" else "b"
+                if (it % 100 == 0) synchronized(drawn) { drawn += text }
+            }
+        }
+        writing.start()
+        while (writing.isAlive) synchronized(drawn) { drawn.lastOrNull() }?.string
+        writing.join()
+        val whole = text.string
+        assertEquals(20_001, whole.length)
+        assertEquals(true, drawn.all { whole.startsWith(it.string) })
     }
 
     @Test

@@ -1,0 +1,535 @@
+package com.bringyour.network.ui.bot.run
+
+import android.icu.text.MeasureFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import com.bringyour.network.R
+import com.bringyour.network.ui.bot.files.BotFileCard
+import com.bringyour.network.ui.bot.files.BotFileDetails
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitChip
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitSectionTitle
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
+import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.settings.privacy.RunSelectableText
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.Green
+import com.bringyour.network.ui.theme.Red
+import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+import java.text.NumberFormat
+
+/** What a row of the transcript opens. A row without one shows no way there. */
+internal interface BotThreadLinks {
+    // a search result's https page, in the person's browser
+    fun link(url: String) = Unit
+    // the whole output of a tool, from its row's key
+    fun output(rowKey: String) = Unit
+    // something the run left open (T35)
+    fun leftOpen(itemKey: String) = Unit
+    // the plan (T25)
+    fun plan() = Unit
+    // the model's sheet, for another try with a stronger one
+    fun model() = Unit
+    // the files that an answer names, null where no file can be read here
+    val files: BotThreadFiles? get() = null
+}
+
+/** The files that an answer names (T43), and the editor they open in. */
+internal interface BotThreadFiles {
+    // what was found for this text before, which shows until it is read again
+    fun known(text: String): List<BotNamedFile>
+    suspend fun named(text: String): List<BotNamedFile>
+    fun open(path: String)
+}
+
+/** A file named in an answer. Its [card] shows where the path stands on a line of its own. */
+@Immutable
+internal data class BotNamedFile(val path: String, val card: BotFileCard? = null)
+
+/** The words of the disclosure a web search names, from the signed policy. Null where they aren't read, and then no result shows. */
+internal fun interface BotDisclosureWords {
+    fun line(id: String): String?
+
+    // a row shows that names it
+    fun read(id: String) = Unit
+}
+
+/**
+ * One row of a run's transcript (T1), its [text] beside it. All of it is
+ * someone else's words, so it is never read as markup; what the app says is
+ * from the row's kind and states.
+ */
+@Composable
+internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
+    if (row.gone.isNotEmpty()) {
+        KitNote(goneWords(row.gone))
+        return
+    }
+    when (val part = row.part) {
+        is BotThreadTool -> ToolRow(row.key, part, text, links, disclosures)
+        is BotThreadStatus -> StatusRow(part)
+        is BotThreadApproval -> ApprovalRow(part)
+        is BotThreadRequest -> RequestRow(part)
+        is BotThreadPlan -> PlanRow(part, links::plan)
+        is BotThreadReview -> ReviewRow(part)
+        is BotThreadResult -> ResultRow(part, links)
+        is BotThreadLine -> LineRow(part, row.untrusted)
+        null -> when (row.kind) {
+            Sdk.SidecarThreadUser -> PromptRow(row, text)
+            Sdk.SidecarThreadThinking -> ThinkingRow(row, text)
+            else -> AnswerRow(row, text, links.files)
+        }
+    }
+}
+
+// the person's own words stand out by their mark and weight; a program's or another agent's say what they are
+@Composable
+private fun PromptRow(row: BotThreadRow, text: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        Text(if (row.continues) " " else "›", style = KitType.body, color = BlueMedium, fontWeight = FontWeight.Bold)
+        val style = if (row.person) KitType.body.copy(fontWeight = FontWeight.Medium) else KitType.body
+        RunSelectableText(text, if (row.person) TextPrimary else TextMuted, style, Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun AnswerRow(row: BotThreadRow, text: String, files: BotThreadFiles?) {
+    if (text.isEmpty() && row.writing) {
+        KitSpinner(stringResource(R.string.bot_work_working))
+        return
+    }
+    // what still grows is plain text: a selection in it would not hold
+    if (row.writing) {
+        Text(text, style = KitType.body, color = TextPrimary)
+        return
+    }
+    if (files == null) {
+        RunSelectableText(text, TextPrimary, KitType.body)
+        return
+    }
+    val named by produceState(files.known(text), files, text) { value = files.named(text) }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        RunSelectableText(text, TextPrimary, KitType.body)
+        if (named.isNotEmpty()) {
+            KitGroup {
+                named.forEach { file ->
+                    val open = { files.open(file.path) }
+                    if (file.card == null) KitRow(title = file.path, end = KitEnd.Go(), onClick = open) else BotFileDetails(file.card, onOpen = open)
+                }
+            }
+        }
+    }
+}
+
+/** What the model thought: its last lines while it writes, its first ones after, the rest with a tap. */
+@Composable
+private fun ThinkingRow(row: BotThreadRow, text: String) {
+    val folded = remember(text, row.writing) { foldLines(text, THINKING_LINES, fromEnd = row.writing) }
+    var open by rememberSaveable(row.key) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().expands(folded != null, open) { open = !open }) {
+        if (!row.continues) Text(stringResource(R.string.bot_run_thinking), style = KitType.detail, color = TextMuted)
+        Text(if (open || folded == null) text.trimEnd() else folded, style = KitType.detail, color = TextFaint)
+    }
+}
+
+/** A call: its name, what it was called with, how it stands; under that the end of its output, or what an edit changed. */
+@Composable
+private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
+    var open by rememberSaveable(key) { mutableStateOf(false) }
+    val lines = tool.diff?.lines.orEmpty()
+    val folded = remember(output) { foldLines(output, OUTPUT_LINES, fromEnd = true) }
+    val disclosureId = tool.search?.disclosureId.orEmpty()
+    val disclosure = if (disclosureId.isEmpty()) null else disclosures.line(disclosureId)
+    if (disclosureId.isNotEmpty()) LaunchedEffect(disclosureId, disclosures) { disclosures.read(disclosureId) }
+    val expands = if (lines.isEmpty()) folded != null else OUTPUT_LINES < lines.size
+    KitGroup {
+        Column(
+            Modifier.fillMaxWidth().expands(expands && tool.search == null, open) { open = !open }.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                Text(callWords(tool), Modifier.weight(1f), style = KitType.code, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
+                ToolState(tool)
+            }
+            toolLine(tool)?.let { Text(it, style = KitType.detail, color = TextMuted) }
+            tool.diff?.let { diff ->
+                Text(diffWords(lines, open), style = KitType.code, color = TextMuted)
+                if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
+            }
+            if (tool.diff == null && tool.search == null && output.isNotBlank()) {
+                RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.code)
+            }
+        }
+        // a search shows what it found only under the words the person accepted it with
+        if (tool.search != null && disclosure != null) SearchResults(tool.search, disclosure, links)
+        if (open && tool.canReadOutput && 0 < tool.omittedLineCount) {
+            KitRow(title = stringResource(R.string.bot_agents_show_all), end = KitEnd.Go(), onClick = { links.output(key) })
+        }
+    }
+}
+
+@Composable
+private fun callWords(tool: BotThreadTool): AnnotatedString = remember(tool.name, tool.summary) {
+    buildAnnotatedString {
+        withStyle(SpanStyle(color = BlueMedium)) { append(tool.name) }
+        if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+    }
+}
+
+@Composable
+private fun ToolState(tool: BotThreadTool) {
+    when (tool.state) {
+        Sdk.SidecarThreadToolRunning -> KitSpinner(stringResource(R.string.bot_run_tool_running))
+        Sdk.SidecarThreadToolFailed -> Text(stringResource(R.string.bot_run_tool_failed), style = KitType.detail, color = Red)
+        Sdk.SidecarThreadToolDone -> if (SHOWN_MILLIS <= tool.durationMillis) {
+            val seconds = NumberFormat.getInstance(LocalConfiguration.current.locales[0]).apply { maximumFractionDigits = 1 }
+            Text(stringResource(R.string.bot_run_duration, seconds.format(tool.durationMillis / 1000.0)), style = KitType.detail, color = TextMuted)
+        }
+        else -> KitChip(
+            stringResource(
+                when (tool.state) {
+                    Sdk.SidecarThreadToolBackground -> R.string.bot_run_tool_background
+                    Sdk.SidecarThreadToolQueued -> R.string.attached_queued
+                    Sdk.SidecarThreadToolParked -> R.string.bot_wait_parked
+                    else -> R.string.bot_run_stopped
+                },
+            ),
+        )
+    }
+}
+
+/** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
+@Composable
+private fun toolLine(tool: BotThreadTool): String? = kitFacts(
+    tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
+    tool.jobReason,
+    tool.jobError,
+    if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
+    tool.parkedOutcome.takeIf { it.isNotEmpty() }?.let { outcomeWords(it) },
+)
+
+@Composable
+private fun outcomeWords(outcome: String): String = stringResource(
+    when (outcome) {
+        "ran" -> R.string.bot_run_approved
+        "changed" -> R.string.bot_run_approval_changed
+        "refused", "denied" -> R.string.bot_run_denied
+        else -> R.string.bot_run_approval_closed
+    },
+)
+
+private fun diffWords(lines: List<BotThreadDiffLine>, open: Boolean): AnnotatedString = buildAnnotatedString {
+    (if (open) lines else lines.take(OUTPUT_LINES)).forEachIndexed { index, line ->
+        if (0 < index) append('\n')
+        val color = if (line.added) Green else if (line.removed) Red else null
+        if (color == null) append(line.text) else withStyle(SpanStyle(color = color)) { append(line.text) }
+    }
+}
+
+@Composable
+private fun SearchResults(search: BotThreadSearch, disclosure: String, links: BotThreadLinks) {
+    search.results.forEach { result ->
+        KitRow(
+            title = result.title.ifEmpty { result.url },
+            supporting = listOf(result.site, result.excerpt).filter { it.isNotBlank() }.joinToString("\n"),
+            supportingLines = 3,
+            end = if (result.url.isEmpty()) KitEnd.None else KitEnd.Go(),
+            onClick = if (result.url.isEmpty()) null else ({ links.link(result.url) }),
+        )
+    }
+    val cost = if (0 < search.nanoUsd) price(search.nanoUsd) else null
+    KitNote(kitFacts(disclosure, cost).orEmpty(), Modifier.padding(vertical = KitSpace.s))
+}
+
+/** After each answer: how its model was seen, what the answer cost and what the run did. */
+@Composable
+private fun StatusRow(status: BotThreadStatus) {
+    val words = kitFacts(
+        status.model,
+        modelSeenWords(status.label),
+        if (0 < status.nanoUsd) stringResource(R.string.bot_run_cost_answer, price(status.nanoUsd)) else null,
+        if (0 < status.runNanoUsd) stringResource(R.string.bot_run_cost_run, price(status.runNanoUsd)) else null,
+        if (0 < status.mentorCount) stringResource(R.string.amp_mentor_count, status.mentorCount) else null,
+        if (0 < status.mentorNanoUsd) price(status.mentorNanoUsd) else null,
+        if (1 < status.attempt) stringResource(R.string.amp_attempt, status.attempt) else null,
+    )
+    if (words != null) Text(words, style = KitType.detail, color = TextFaint)
+}
+
+/** An approval that was decided, at the place it was asked. The ones that wait stand over the composer. */
+@Composable
+private fun ApprovalRow(approval: BotThreadApproval) {
+    val outcome = stringResource(
+        when {
+            approval.changed -> R.string.bot_run_approval_changed
+            approval.automatic -> R.string.bot_run_approved_auto
+            approval.state == "approved" -> R.string.bot_run_approved
+            approval.state == "denied" -> R.string.bot_run_denied
+            approval.state.isEmpty() -> R.string.bot_run_approval_title
+            else -> R.string.bot_run_approval_closed
+        },
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+        Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
+        if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
+        SelectionContainer { Text(approval.text, style = KitType.code, color = TextMuted) }
+        if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
+    }
+}
+
+@Composable
+private fun RequestRow(request: BotThreadRequest) {
+    val answered = if (request.closed) stringResource(R.string.bot_run_request_answered) else null
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+        Text(kitFacts(request.title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
+        if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail, color = TextFaint)
+    }
+}
+
+/** What changed in the plan, which opens it. */
+@Composable
+private fun PlanRow(plan: BotThreadPlan, onOpen: () -> Unit) {
+    val counts = kitFacts(
+        if (0 < plan.totalStepCount) stringResource(R.string.bot_work_of, plan.doneCount, plan.totalStepCount) else null,
+        countWords(R.plurals.bot_work_added, plan.addedCount),
+        countWords(R.plurals.bot_work_failed, plan.failedCount),
+        countWords(R.plurals.bot_work_blocked, plan.blockedCount),
+        countWords(R.plurals.bot_work_skipped, plan.skippedCount),
+        if (1 < plan.togetherCount) stringResource(R.string.plan_simultaneous, plan.togetherCount) else null,
+    )
+    KitGroup {
+        KitRow(
+            title = plan.goal.takeIf { plan.newGoal && it.isNotEmpty() } ?: stringResource(R.string.bot_work_plan_updated),
+            supporting = kitFacts(if (plan.newGoal) stringResource(R.string.bot_work_new_goal) else null, counts),
+            end = KitEnd.Go(),
+            onClickLabel = stringResource(R.string.bot_work_open_plan),
+            onClick = onOpen,
+        )
+        plan.steps.forEach { step ->
+            KitRow(title = step.title, supporting = step.note, supportingLines = 2, end = KitEnd.Value(stepWords(step.state)))
+        }
+    }
+}
+
+@Composable
+private fun countWords(id: Int, count: Long): String? = if (count <= 0) null else pluralStringResource(id, count.toInt(), count)
+
+@Composable
+private fun stepWords(state: String): String = stringResource(
+    when (state) {
+        "doing" -> R.string.bot_work_step_doing
+        "done" -> R.string.bot_work_step_done
+        "failed" -> R.string.bot_work_step_failed
+        "skipped" -> R.string.bot_work_step_skipped
+        "blocked" -> R.string.bot_work_step_blocked
+        else -> R.string.bot_work_step_todo
+    },
+)
+
+/** The independent review of a delivery (T69), whole: only the request that waits can answer it. */
+@Composable
+private fun ReviewRow(review: BotThreadReview) {
+    val severity = when (review.severity) {
+        "minor" -> stringResource(R.string.delivery_review_minor)
+        "major" -> stringResource(R.string.delivery_review_major)
+        "blocker" -> stringResource(R.string.delivery_review_blocker)
+        else -> null
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitGroup {
+            KitRow(
+                title = stringResource(if (review.passed) R.string.delivery_review_passed else R.string.delivery_review_failed),
+                supporting = kitFacts(review.model, stringResource(R.string.delivery_review_check), price(review.nanoUsd)),
+                end = if (severity == null) KitEnd.None else KitEnd.Chip(severity, if (review.passed) KitTone.Neutral else KitTone.Danger),
+            )
+            review.reasons.forEach { KitRow(title = it.criterion, supporting = listOf(it.finding, it.evidence).filter(String::isNotBlank).joinToString("\n")) }
+        }
+        if (review.reasons.isNotEmpty()) KitNote(stringResource(R.string.delivery_review_reading))
+    }
+}
+
+/** What a run came to: whether it was checked, its tries, what it left open and what it keeps for later runs. */
+@Composable
+private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val more = result.checkDetail.isNotEmpty() || result.attempts.isNotEmpty() || result.leftOpen.isNotEmpty() || result.remembered.isNotEmpty()
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        KitGroup {
+            KitRow(
+                title = stringResource(
+                    when (result.check) {
+                        "passed" -> R.string.amp_checked
+                        "failed" -> R.string.amp_failed
+                        else -> R.string.amp_unchecked
+                    },
+                ),
+                supporting = result.checkDetail,
+                supportingLines = if (open) Int.MAX_VALUE else 1,
+                onClick = if (more) ({ open = !open }) else null,
+            )
+            if (open) {
+                result.attempts.forEach {
+                    KitRow(title = stringResource(R.string.amp_attempt, it.index), supporting = it.status, end = KitEnd.Value(price(it.nanoUsd)))
+                }
+                result.remembered.forEach { KitRow(title = it.text, supporting = stringResource(R.string.amp_memory)) }
+            }
+        }
+        if (result.leftOpen.isNotEmpty()) {
+            KitSectionTitle(stringResource(R.string.amp_left_open))
+            KitGroup {
+                result.leftOpen.forEach { item ->
+                    KitRow(
+                        title = item.title,
+                        supporting = kitFacts(if (item.untrusted) stringResource(R.string.bot_run_untrusted_text) else null, item.why),
+                        end = if (item.canPreview) KitEnd.Go() else KitEnd.None,
+                        onClick = if (item.canPreview) ({ links.leftOpen(item.id) }) else null,
+                    )
+                }
+            }
+        }
+        if (result.canRetry) KitButton(KitAction(stringResource(R.string.amp_retry_model), onClick = links::model), KitWeight.Secondary)
+    }
+}
+
+@Composable
+private fun LineRow(line: BotThreadLine, untrusted: Boolean) {
+    val failed = line.what == Sdk.SidecarThreadLineFailed || line.what == Sdk.SidecarThreadLineCompactFailed
+    val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit
+    val words = lineWords(line) ?: return
+    Column {
+        Text(
+            kitFacts(words, if (untrusted) stringResource(R.string.bot_run_untrusted_text) else null).orEmpty(),
+            style = KitType.detail,
+            color = if (failed) Red else if (warns) Amber else TextMuted,
+        )
+        val text = when (line.what) {
+            Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
+            Sdk.SidecarThreadLinePlanCut -> line.detail
+            else -> ""
+        }
+        if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
+    }
+}
+
+/** How a model's answer was protected, from its attestation's label. Null for not known. */
+@Composable
+internal fun modelSeenWords(label: String): String? = when (label) {
+    "local" -> stringResource(R.string.bot_run_badge_local)
+    "A1", "A2" -> stringResource(R.string.bot_run_badge_tee)
+    "AP" -> stringResource(R.string.bot_run_badge_provider)
+    "none" -> stringResource(R.string.bot_run_badge_none)
+    else -> null
+}
+
+@Composable
+internal fun price(nanoUsd: Long): String = kitMoney(nanoUsd, KitMoney.Price, LocalConfiguration.current.locales[0])
+
+/** "20 sec", "4 min". */
+@Composable
+internal fun waitWords(millis: Long): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(millis / 1000, locale) {
+        val measure = if (millis < 60_000) Measure(millis / 1000, MeasureUnit.SECOND) else Measure(millis / 60_000, MeasureUnit.MINUTE)
+        MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(measure)
+    }
+}
+
+// a line this build has no words for shows nothing: a newer core's, whose meaning isn't known here
+@Composable
+private fun lineWords(line: BotThreadLine): String? = when (line.what) {
+    Sdk.SidecarThreadLinePickWarning -> line.text
+    Sdk.SidecarThreadLinePlanCut -> stringResource(R.string.bot_deadline_cut, line.text)
+    Sdk.SidecarThreadLineCompacting -> stringResource(R.string.bot_run_compacting)
+    Sdk.SidecarThreadLineCompacted -> stringResource(R.string.bot_run_compacted, line.first, line.second)
+    Sdk.SidecarThreadLineCompactFailed -> stringResource(R.string.bot_run_compact_failed)
+    Sdk.SidecarThreadLineAborted -> stringResource(R.string.bot_run_stopped)
+    Sdk.SidecarThreadLineProblem -> stringResource(R.string.bot_run_problem_reported)
+    Sdk.SidecarThreadLineWaited -> stringResource(R.string.bot_wait_waited, waitWords(line.first), line.text)
+    Sdk.SidecarThreadLineFailed -> stringResource(R.string.bot_run_run_failed)
+    Sdk.SidecarThreadLineRetrying -> stringResource(R.string.bot_run_retrying, line.first, line.second)
+    Sdk.SidecarThreadLineSpawned -> stringResource(R.string.bot_run_spawned, line.text)
+    Sdk.SidecarThreadLineExited -> stringResource(R.string.bot_run_exited, line.text)
+    Sdk.SidecarThreadLinePlanLimit -> stringResource(R.string.plan_limit_title, line.text)
+    Sdk.SidecarThreadLineEnded -> stringResource(R.string.bot_run_ended)
+    else -> null
+}
+
+@Composable
+private fun goneWords(gone: String): String = stringResource(
+    when (gone) {
+        Sdk.SidecarThreadGoneErased -> R.string.bot_run_gone_erased
+        Sdk.SidecarThreadGoneExpired -> R.string.bot_run_gone_expired
+        Sdk.SidecarThreadGoneAway -> R.string.bot_run_gone_away
+        else -> R.string.bot_run_gone_invalid
+    },
+)
+
+// the whole row is the button, and says which way it goes
+@Composable
+private fun Modifier.expands(can: Boolean, open: Boolean, toggle: () -> Unit): Modifier {
+    if (!can) return this
+    val label = stringResource(if (open) R.string.bot_run_show_less else R.string.bot_run_show_more)
+    return clickable(role = Role.Button, onClickLabel = label, onClick = toggle).heightIn(min = KitSpace.target)
+}
+
+/** The first or the last [count] lines of [text], or null where that is all of it. It copies no more than it shows. */
+internal fun foldLines(text: String, count: Int, fromEnd: Boolean): String? {
+    val whole = text.trimEnd()
+    var at = if (fromEnd) whole.length else -1
+    repeat(count) {
+        at = if (fromEnd) whole.lastIndexOf('\n', at - 1) else whole.indexOf('\n', at + 1)
+        if (at < 0) return null
+    }
+    return if (fromEnd) whole.substring(at + 1) else whole.substring(0, at)
+}
+
+private const val THINKING_LINES = 3
+private const val OUTPUT_LINES = 3
+
+// a quicker call shows no time
+private const val SHOWN_MILLIS = 1000L

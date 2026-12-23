@@ -13,13 +13,11 @@ import androidx.core.content.edit
 internal class ModelTaskHistory(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("picker", Context.MODE_PRIVATE)
 
-    fun read(): ModelTask {
-        val id = preferences.getString("task", null)
-        return ModelTask.entries.firstOrNull { it.id == id } ?: ModelTask.CHAT
-    }
+    /** A task of this version of the app, a chat before one was chosen. */
+    fun read(): String = preferences.getString("task", null)?.takeIf { it in modelTasks } ?: modelTasks.first()
 
-    fun save(task: ModelTask) {
-        preferences.edit { putString("task", task.id) }
+    fun save(task: String) {
+        preferences.edit { putString("task", task) }
     }
 }
 

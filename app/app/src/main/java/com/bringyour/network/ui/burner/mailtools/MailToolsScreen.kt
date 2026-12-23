@@ -1,0 +1,240 @@
+package com.bringyour.network.ui.burner.mailtools
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.ViewModel
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.burner.BurnerRoute
+import com.bringyour.network.ui.burner.count
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sdk
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
+@HiltViewModel
+internal class MailToolsViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val hostState = host.state
+    val tools = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openMailToolsViewController(api) }, ::mailToolsController,
+        isLoading = { it.read.isLoading },
+    )
+}
+
+/** What the mail tools ask for. */
+internal interface MailToolsActions {
+    fun refresh() = Unit
+    fun search(query: String) = Unit
+    fun moreInboxes() = Unit
+    fun show(inbox: ToolsInbox) = Unit
+    fun countCleanup() = Unit
+}
+
+/** The tools of one inbox (B18), or the inboxes to choose one from with no [address]. */
+@Composable
+internal fun MailToolsScreen(
+    address: String,
+    groupRepoId: String,
+    viewModel: MailToolsViewModel,
+    onBack: () -> Unit,
+    open: (BurnerRoute) -> Unit,
+    // Settings, Automatic approvals, where calendar writes are asked for or not
+    openApprovals: () -> Unit,
+) {
+    val page = viewModel.tools
+    val host by viewModel.hostState.collectAsState()
+    LaunchedEffect(page.holder, address, groupRepoId) { page.controller?.show(address, groupRepoId) }
+    val actions = remember(viewModel, open) {
+        object : MailToolsActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun search(query: String) {
+                page.controller?.search(query)
+            }
+
+            override fun moreInboxes() {
+                page.controller?.loadMore()
+            }
+
+            override fun show(inbox: ToolsInbox) = open(BurnerRoute.MailTools(inbox.address, inbox.groupRepoId))
+
+            override fun countCleanup() {
+                page.controller?.countCleanup()
+            }
+        }
+    }
+    MailToolsFrame(page.shown(), chosen = address.isNotEmpty(), host, actions, onBack, open, openApprovals)
+}
+
+/** The mail tools, drawn from state alone. */
+@Composable
+internal fun MailToolsFrame(
+    ui: MailToolsUi?,
+    // one inbox's tools, and not the choice of one
+    chosen: Boolean,
+    host: SidecarHostState,
+    actions: MailToolsActions,
+    onBack: () -> Unit,
+    open: (BurnerRoute) -> Unit = {},
+    openApprovals: () -> Unit = {},
+) {
+    val title = stringResource(R.string.burner_mail_tools)
+    val name = ui?.name.orEmpty().ifEmpty { ui?.address.orEmpty() }
+    KitScreen(title = if (chosen && name.isNotEmpty()) pageAddress(name) else title, onBack = onBack) {
+        if (chosen) Tools(ui, host, actions, open, openApprovals) else Inboxes(ui, host, actions)
+    }
+}
+
+@Composable
+private fun Inboxes(ui: MailToolsUi?, host: SidecarHostState, actions: MailToolsActions) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = pageWords(
+        read, host, empty = stringResource(R.string.burner_unavailable), failed = stringResource(R.string.load_failed),
+    )
+    KitColumn {
+        read(read.shown, words, onRetry = actions::refresh) {
+            if (ui?.canSearch == true) {
+                block("search") {
+                    var query by remember { mutableStateOf(TextFieldValue()) }
+                    KitSearch(
+                        value = query,
+                        onChange = { next ->
+                            query = next
+                            actions.search(next.text)
+                        },
+                        label = stringResource(R.string.burner_search_title),
+                    )
+                }
+            }
+            rows(ui?.inboxes.orEmpty(), key = { it.key }) { inbox ->
+                KitRow(
+                    title = inbox.name.ifEmpty { pageAddress(inbox.address) },
+                    supporting = if (inbox.name.isEmpty()) null else pageAddress(inbox.address),
+                    end = KitEnd.Go(),
+                    onClick = { actions.show(inbox) },
+                )
+            }
+            more(ui?.moreInboxes ?: KitMore.End, "", onMore = actions::moreInboxes)
+        }
+    }
+}
+
+@Composable
+private fun Tools(
+    ui: MailToolsUi?,
+    host: SidecarHostState,
+    actions: MailToolsActions,
+    open: (BurnerRoute) -> Unit,
+    openApprovals: () -> Unit,
+) {
+    val calendarTitle = stringResource(R.string.calendar_links_title)
+    val calendarRead = ui?.calendarRead ?: pageReadOf(host)
+    val calendarWords = pageWords(
+        calendarRead,
+        host,
+        empty = stringResource(R.string.calendar_links_empty),
+        failed = stringResource(R.string.calendar_links_failed),
+        notAllowed = stringResource(R.string.calendar_links_refused),
+    )
+    val checking = stringResource(R.string.burner_mail_tools_checking_access)
+    val unavailable = stringResource(if (ui?.groupRepoId.isNullOrEmpty()) R.string.burner_unavailable else R.string.burner_group_unavailable)
+    val hostRead = pageReadOf(host)
+    KitColumn {
+        when (ui?.target) {
+            Sdk.SidecarMailToolsAvailable -> {
+                if (ui.canClean) senders(ui, actions, open)
+                title(calendarTitle, key = "calendars-title")
+                read(calendarRead.shown, calendarWords, onRetry = actions::refresh, key = "calendars", skeletonRows = 1, inCard = true) {
+                    rows(ui.calendars, key = { "calendar:" + it.repoId }) { CalendarLine(it) }
+                }
+                group("events") {
+                    KitRow(title = stringResource(R.string.burner_mail_tools_events), end = KitEnd.Go(), onClick = openApprovals)
+                }
+            }
+            Sdk.SidecarMailToolsUnavailable -> block("unavailable") {
+                KitMessage(
+                    unavailable,
+                    action = KitAction(stringResource(R.string.retry), onClick = actions::refresh),
+                )
+            }
+            else -> {
+                if (ui != null || hostRead.shown.body == KitBody.Skeleton) {
+                    note(checking, key = "checking")
+                    block("skeleton") { KitSkeleton(3) }
+                } else {
+                    read(hostRead.shown, calendarWords, onRetry = actions::refresh, key = "host") {}
+                }
+            }
+        }
+    }
+}
+
+/** The Block Wizard, with how many senders it would show, and those already decided on. */
+private fun KitColumnScope.senders(ui: MailToolsUi, actions: MailToolsActions, open: (BurnerRoute) -> Unit) {
+    group("senders") {
+        val body = ui.cleanupRead.shown.body
+        val label = stringResource(R.string.burner_cleanup_title)
+        KitRow(
+            title = if (body == KitBody.Content) stringResource(R.string.burner_cleanup_count, count(ui.cleanupCount)) else label,
+            supporting = when (body) {
+                KitBody.Empty -> stringResource(R.string.burner_cleanup_empty)
+                KitBody.Content, KitBody.Skeleton -> null
+                else -> stringResource(R.string.load_failed)
+            },
+            end = when (body) {
+                KitBody.Skeleton -> KitEnd.Busy(label)
+                KitBody.Content -> KitEnd.Go()
+                KitBody.Empty -> KitEnd.None
+                else -> KitEnd.Act(
+                    KitAction(stringResource(R.string.retry), onClick = actions::countCleanup),
+                )
+            },
+            onClick = if (body == KitBody.Content) ({ open(BurnerRoute.Cleanup()) }) else null,
+        )
+        KitRow(title = stringResource(R.string.burner_cleanup_history), end = KitEnd.Go(), onClick = { open(BurnerRoute.Blocked) })
+        KitRow(
+            title = stringResource(R.string.burner_mail_tools_unsubscribe),
+            supporting = stringResource(R.string.burner_cleanup_from_list),
+        )
+    }
+}
+
+@Composable
+private fun CalendarLine(calendar: LinkedCalendar) {
+    KitRow(
+        title = calendar.label.ifEmpty { calendar.calendar },
+        supporting = kitFacts(
+            calendar.calendar.takeIf { it.isNotEmpty() && calendar.label.isNotEmpty() },
+            if (calendar.host.isEmpty()) null else pageAddress(calendar.host),
+            stringResource(if (calendar.writable) R.string.calendar_links_writable else R.string.calendar_links_read_only),
+            if (calendar.isDefault) stringResource(R.string.calendar_links_default) else null,
+        ),
+    )
+}

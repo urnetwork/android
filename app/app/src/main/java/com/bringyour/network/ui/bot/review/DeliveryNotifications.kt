@@ -9,85 +9,46 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.MemberFollow
 import com.bringyour.network.sidecar.SdkSidecarHost
-import com.bringyour.network.sidecar.executeOrDrop
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.sdk.Sidecar
-import com.bringyour.sdk.SidecarApprovalListener
+import com.bringyour.sdk.SidecarDeliveriesViewController
 import java.util.concurrent.ExecutorService
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.launch
 
-/** Only the live app enrollment can read the personal approval list.
- * Never start a session or reuse a search, fill or cold wake window.
- * The tap returns to the authenticated list for a fresh read. */
+/**
+ * The system's notification of deliveries that wait for the member (T71). The
+ * sdk's controller says when one is due; it is private, and says nothing of
+ * the delivery. A tap opens Needs you, where the deliveries are read anew.
+ *
+ * Only the app's own open Sidecar is followed: none is opened for this.
+ */
 internal class DeliveryNotifications(
     private val context: Context,
-    private val host: SdkSidecarHost,
-    private val worker: ExecutorService,
+    host: SdkSidecarHost,
+    // the sdk is read here, and [post] draws on the main thread
+    worker: ExecutorService,
     private val post: (() -> Unit) -> Unit,
 ) {
-    private val alerts = DeliveryAlerts(::show, ::clear)
-    private var unsubscribe: (() -> Unit)? = null
-
-    @Volatile
-    private var session: Any? = null
+    private val follow: MemberFollow<SidecarDeliveriesViewController> = MemberFollow(
+        host,
+        worker,
+        open = { sidecar, api -> sidecar.openDeliveriesViewController(api) },
+        listen = { controller, changed -> controller.addListener { changed() } },
+        changed = ::tell,
+        ended = { post(::clear) },
+    )
 
     fun start(scope: CoroutineScope) {
         clear()
-        scope.launch {
-            combine(host.state, host.sidecar, host.memberEnrollmentChanges) { state, sidecar, _ ->
-                sidecar?.takeIf { sidecarSurfaceRuns(state) }
-            }.collect(::bind)
-        }
+        follow.start(scope)
     }
 
-    private fun bind(sidecar: Sidecar?) {
-        val token = if (sidecar != null) Any() else null
-        session = token
-        alerts.bind(token)
-        worker.executeOrDrop {
-            runCatching { unsubscribe?.invoke() }
-            unsubscribe = null
-            if (token == null || sidecar == null || session !== token) return@executeOrDrop
-            runCatching { listen(sidecar, token) }
-        }
-    }
-
-    private fun listen(sidecar: Sidecar, token: Any) {
-        val enrollment = host.memberEnrollment(sidecar) ?: return
-        fun current() = session === token && host.sidecar.value === sidecar &&
-            sidecarSurfaceRuns(host.state.value) && enrollment.observationCurrent
-        fun verified() = current() && enrollment.verifiedForRead() && current()
-        if (!verified()) return
-        val approvals = sidecar.approvals
-        val reads = DeliveryAlertReads(
-            worker = { action -> worker.executeOrDrop { action() } },
-            post = post,
-            current = ::current,
-            read = {
-                require(verified())
-                val items = requireNotNull(approvals.pending)
-                val notices = (0L until items.len()).mapNotNull { index ->
-                    val item = items.get(index) ?: return@mapNotNull null
-                    if (item.action != DELIVERY_REVIEW) return@mapNotNull null
-                    DeliveryRequest.read(item, approvals, worker, ::verified) ?: return@mapNotNull null
-                    val choices = item.decisions ?: return@mapNotNull null
-                    if (!choices.contains("approve") && !choices.contains("deny")) return@mapNotNull null
-                    val id = item.approvalId?.idStr ?: return@mapNotNull null
-                    DeliveryNotice(id, item.raisedMillis)
-                }
-                require(verified())
-                notices
-            },
-            deliver = { valid, rows -> alerts.update(token, valid, rows, System.currentTimeMillis()) },
-        )
-        val subscription = approvals.addPendingListener(SidecarApprovalListener { reads.changed() })
-        unsubscribe = { subscription.close() }
-        if (!verified()) {
-            unsubscribe = null
-            subscription.close()
+    private fun tell(controller: SidecarDeliveriesViewController) {
+        val snapshot = runCatching { controller.snapshot }.getOrNull() ?: return
+        val timeoutMillis = if (snapshot.hasNotice) snapshot.noticeUntilMillis - System.currentTimeMillis() else 0
+        post {
+            // one of an enrollment that ended is not shown, though its controller is still open
+            if (0 < timeoutMillis && follow.isCurrent(controller)) show(timeoutMillis) else clear()
         }
     }
 
