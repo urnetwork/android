@@ -18,6 +18,7 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.sidecar.sidecarSurfaceForgets
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
@@ -183,7 +184,8 @@ internal class SidecarPage<T, C : Any, S : Any>(
             return
         }
         val stays = if (next == null) !signedInAgain else (owner ?: keptOf)?.samePerson(next) == true
-        leave(keep = stays && sidecarSurfaceShows(host.value))
+        // the host can say that the person left before the sign-in is heard to have changed
+        leave(keep = stays && sidecarSurfaceShows(host.value) && !sidecarSurfaceForgets(host.value))
         if (next != null) take(next)
     }
 

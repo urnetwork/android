@@ -1,7 +1,6 @@
 package com.bringyour.network.sidecar
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -16,6 +15,7 @@ class SidecarSurfaceTest {
         SidecarHostState.NotSignedIn,
         SidecarHostState.Paused,
         SidecarHostState.Starting,
+        SidecarHostState.StartingForAnother,
         SidecarHostState.Locked,
         SidecarHostState.Unenrolled(""),
         SidecarHostState.Unenrolled("expired"),
@@ -27,6 +27,7 @@ class SidecarSurfaceTest {
         SidecarHostState.Revoked,
         SidecarHostState.Unavailable("not_preview"),
         SidecarHostState.Unavailable("unknown_state"),
+        SidecarHostState.Unavailable("person_unknown"),
     )
 
     @Test
@@ -47,6 +48,7 @@ class SidecarSurfaceTest {
             listOf(
                 SidecarHostState.Paused,
                 SidecarHostState.Starting,
+                SidecarHostState.StartingForAnother,
                 SidecarHostState.Offline(""),
                 SidecarHostState.Offline("subprotocol_store_failed"),
                 SidecarHostState.Online,
@@ -64,13 +66,15 @@ class SidecarSurfaceTest {
             listOf(
                 SidecarHostState.Off,
                 SidecarHostState.NotSignedIn,
+                SidecarHostState.StartingForAnother,
                 SidecarHostState.Unenrolled("session_ended"),
                 SidecarHostState.Revoked,
+                SidecarHostState.Unavailable("person_unknown"),
             ),
             states.filter { sidecarSurfaceForgets(it) },
         )
-        for (state in states.filter { sidecarSurfaceForgets(it) }) {
-            assertFalse("$state", sidecarSurfaceShows(state))
-        }
+        // the next person's own screen, which starts empty
+        val shown = states.filter { sidecarSurfaceForgets(it) && sidecarSurfaceShows(it) }
+        assertEquals(listOf(SidecarHostState.StartingForAnother), shown)
     }
 }

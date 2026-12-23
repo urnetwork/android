@@ -24,7 +24,8 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
     SidecarHostState.Off -> SidecarStateWords(R.string.sidecar_state_off)
     SidecarHostState.NotSignedIn -> SidecarStateWords(R.string.sidecar_state_not_signed_in)
     SidecarHostState.Paused -> SidecarStateWords(R.string.sidecar_state_paused)
-    SidecarHostState.Starting -> SidecarStateWords(R.string.sidecar_state_starting)
+    SidecarHostState.Starting,
+    SidecarHostState.StartingForAnother -> SidecarStateWords(R.string.sidecar_state_starting)
     SidecarHostState.Locked -> SidecarStateWords(R.string.sidecar_state_locked)
     is SidecarHostState.Unenrolled -> SidecarStateWords(
         when (state.reason) {
@@ -55,6 +56,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             SidecarHostState.UNAVAILABLE_ENROLL_REFUSED -> R.string.sidecar_state_enroll_refused
             SidecarHostState.UNAVAILABLE_KEYSTORE_FAILED -> R.string.sidecar_state_keystore_failed
             SidecarHostState.UNAVAILABLE_OPEN_FAILED -> R.string.sidecar_state_open_failed
+            SidecarHostState.UNAVAILABLE_PERSON_UNKNOWN -> R.string.sidecar_state_not_signed_in
             else -> R.string.sidecar_state_unavailable
         },
         message = state.message,

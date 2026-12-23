@@ -208,6 +208,16 @@ class SidecarPageTest {
     }
 
     @Test
+    fun theNextPersonsStartKeepsNothing() {
+        signIn("a")
+        shows()
+        opened[0].show("ana's")
+        // the host knows of the next person before the page hears of the sign-in
+        leave(SidecarHostState.StartingForAnother)
+        assertNull(page.snapshot)
+    }
+
+    @Test
     fun anEnrollmentThatBeginsKeepsTheControllerAndOneThatEndsDoesNot() {
         val session = Any()
         signIn("a", session = session, member = "", enrollment = 0)
