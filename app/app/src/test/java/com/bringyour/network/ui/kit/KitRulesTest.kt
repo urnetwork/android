@@ -159,6 +159,17 @@ class KitRulesTest {
     }
 
     @Test
+    fun aListStandsAloneUntilSomethingIsOpened() {
+        for (folded in listOf(false, true)) {
+            assertEquals(KitPanesShown.List, kitPanesShown(wide = false, opened = false, folded = folded))
+            assertEquals(KitPanesShown.Detail, kitPanesShown(wide = false, opened = true, folded = folded))
+            assertEquals(KitPanesShown.Both, kitPanesShown(wide = true, opened = true, folded = folded))
+        }
+        assertEquals(KitPanesShown.List, kitPanesShown(wide = true, opened = false, folded = false))
+        assertEquals(KitPanesShown.Both, kitPanesShown(wide = true, opened = false, folded = true))
+    }
+
+    @Test
     fun aSupportingLineJoinsItsFacts() {
         for (case in cases("facts")) {
             val facts = case.getValue("facts").jsonArray.map { if (it is JsonNull) null else it.jsonPrimitive.content }

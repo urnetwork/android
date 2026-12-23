@@ -283,6 +283,21 @@ internal fun kitSplit(
 ): KitSplit =
     if (start + gap + end <= width || end <= width * settings.endShare) KitSplit.Beside else KitSplit.Under
 
+/** What shows of a list and of what it opens. */
+internal enum class KitPanesShown { List, Detail, Both }
+
+/**
+ * A page that is a list shows it alone until something is [opened]: then the
+ * two stand side by side where the page is [wide], and the detail covers the
+ * list where it isn't. Where a half-open fold divides a wide page ([folded])
+ * the list keeps to its side from the start.
+ */
+internal fun kitPanesShown(wide: Boolean, opened: Boolean, folded: Boolean): KitPanesShown = when {
+    wide && (opened || folded) -> KitPanesShown.Both
+    opened -> KitPanesShown.Detail
+    else -> KitPanesShown.List
+}
+
 /** The lines a row's title may take: one, and a second where the person reads large text. */
 internal fun kitTitleLines(fontScale: Float, settings: KitRuleSettings = KitRuleSettings.default()): Int =
     if (settings.largeFontScale <= fontScale) 2 else 1
