@@ -887,6 +887,9 @@
     <string name="burner_label_member">Membro</string>
     <string name="burner_label_opportunistic">Oportunista</string>
     <string name="burner_label_validated">Validado</string>
+    <string name="burner_limit_bytes">Sua rede atingiu o limite diário de volume de e-mail do plano: %1$s.</string>
+    <string name="burner_limit_recipients">Sua rede atingiu o limite diário de destinatários do plano: %1$s.</string>
+    <string name="burner_limit_sends">Sua rede atingiu o limite diário de envios do plano: %1$s.</string>
     <string name="burner_link_line">Abre no seu navegador. Confira se você sabe de quem é.</string>
     <string name="burner_link_open">Abrir link</string>
     <string name="burner_link_title">Abrir este link?</string>

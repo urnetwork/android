@@ -932,6 +932,9 @@
     <string name="burner_label_member">Member</string>
     <string name="burner_label_opportunistic">Opportunistic</string>
     <string name="burner_label_validated">Validated</string>
+    <string name="burner_limit_bytes">Your network has reached its plan\'s limit of %1$s of mail a day.</string>
+    <string name="burner_limit_recipients">Your network has reached its plan\'s limit of %1$s recipients a day.</string>
+    <string name="burner_limit_sends">Your network has reached its plan\'s limit of %1$s sends a day.</string>
     <string name="burner_link_line">It opens in your browser. Check that you know who it belongs to.</string>
     <string name="burner_link_open">Open link</string>
     <string name="burner_link_title">Open this link?</string>

@@ -887,6 +887,9 @@
     <string name="burner_label_member">عضو</string>
     <string name="burner_label_opportunistic">انتهازي</string>
     <string name="burner_label_validated">تم التحقق</string>
+    <string name="burner_limit_bytes">بلغت شبكتك الحد اليومي لحجم البريد في خطتها: %1$s.</string>
+    <string name="burner_limit_recipients">بلغت شبكتك الحد اليومي للمستلمين في خطتها: %1$s.</string>
+    <string name="burner_limit_sends">بلغت شبكتك الحد اليومي لعمليات الإرسال في خطتها: %1$s.</string>
     <string name="burner_link_line">يُفتح في متصفحك. تأكد أنك تعرف صاحبه.</string>
     <string name="burner_link_open">فتح الرابط</string>
     <string name="burner_link_title">هل تريد فتح هذا الرابط؟</string>

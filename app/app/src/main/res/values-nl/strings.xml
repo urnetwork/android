@@ -887,6 +887,9 @@
     <string name="burner_label_member">Lid</string>
     <string name="burner_label_opportunistic">Opportunistisch</string>
     <string name="burner_label_validated">Gevalideerd</string>
+    <string name="burner_limit_bytes">Je netwerk heeft de daglimiet voor de hoeveelheid e-mail van het abonnement bereikt: %1$s.</string>
+    <string name="burner_limit_recipients">Je netwerk heeft de daglimiet voor ontvangers van het abonnement bereikt: %1$s.</string>
+    <string name="burner_limit_sends">Je netwerk heeft de daglimiet voor verzendingen van het abonnement bereikt: %1$s.</string>
     <string name="burner_link_line">De link opent in je browser. Controleer of je weet van wie die is.</string>
     <string name="burner_link_open">Link openen</string>
     <string name="burner_link_title">Deze link openen?</string>

@@ -887,6 +887,9 @@
     <string name="burner_label_member">Участник</string>
     <string name="burner_label_opportunistic">Оппортунистическое</string>
     <string name="burner_label_validated">Проверено</string>
+    <string name="burner_limit_bytes">Ваша сеть достигла дневного лимита объёма почты по своему тарифу: %1$s.</string>
+    <string name="burner_limit_recipients">Ваша сеть достигла дневного лимита получателей по своему тарифу: %1$s.</string>
+    <string name="burner_limit_sends">Ваша сеть достигла дневного лимита отправок по своему тарифу: %1$s.</string>
     <string name="burner_link_line">Откроется в браузере. Убедитесь, что знаете, чья она.</string>
     <string name="burner_link_open">Открыть ссылку</string>
     <string name="burner_link_title">Открыть эту ссылку?</string>

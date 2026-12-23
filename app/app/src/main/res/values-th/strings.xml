@@ -887,6 +887,9 @@
     <string name="burner_label_member">สมาชิก</string>
     <string name="burner_label_opportunistic">ฉวยโอกาส</string>
     <string name="burner_label_validated">ตรวจสอบแล้ว</string>
+    <string name="burner_limit_bytes">เครือข่ายของคุณใช้ครบปริมาณอีเมลต่อวันของแพ็กเกจแล้ว: %1$s</string>
+    <string name="burner_limit_recipients">เครือข่ายของคุณใช้ครบจำนวนผู้รับต่อวันของแพ็กเกจแล้ว: %1$s</string>
+    <string name="burner_limit_sends">เครือข่ายของคุณใช้ครบจำนวนการส่งต่อวันของแพ็กเกจแล้ว: %1$s</string>
     <string name="burner_link_line">ลิงก์จะเปิดในเบราว์เซอร์ของคุณ ตรวจสอบว่าคุณรู้ว่าเป็นของใคร</string>
     <string name="burner_link_open">เปิดลิงก์</string>
     <string name="burner_link_title">เปิดลิงก์นี้หรือไม่</string>

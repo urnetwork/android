@@ -199,7 +199,8 @@ internal sealed interface BurnerOutcomeLine {
 
     data object Queued : BurnerOutcomeLine
 
-    data class Deferred(val retryAtMillis: Long) : BurnerOutcomeLine
+    // the plan's daily limit that holds it, where one does
+    data class Deferred(val retryAtMillis: Long, val limit: BurnerSendLimit? = null) : BurnerOutcomeLine
 
     data class TooLarge(val domain: String, val size: BurnerSize, val cap: BurnerSize) : BurnerOutcomeLine
 
@@ -393,7 +394,7 @@ internal fun burnerOutcomeRow(outcome: BurnerDomainOutcome, recipients: List<Str
     line = when (outcome.kind) {
         BurnerOutcomeKind.SENT -> BurnerOutcomeLine.Sent
         BurnerOutcomeKind.QUEUED -> BurnerOutcomeLine.Queued
-        BurnerOutcomeKind.DEFERRED -> BurnerOutcomeLine.Deferred(outcome.retryAtMillis)
+        BurnerOutcomeKind.DEFERRED -> BurnerOutcomeLine.Deferred(outcome.retryAtMillis, outcome.limit)
         BurnerOutcomeKind.TOO_LARGE ->
             if (0 < outcome.capByteCount && outcome.capByteCount < outcome.byteCount) {
                 BurnerOutcomeLine.TooLarge(

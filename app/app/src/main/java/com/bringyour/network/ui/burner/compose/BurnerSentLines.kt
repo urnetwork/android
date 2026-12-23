@@ -210,8 +210,10 @@ private fun burnerOutcomeColor(line: BurnerOutcomeLine): Color = when (line) {
 internal fun burnerOutcomeText(line: BurnerOutcomeLine): String = when (line) {
     BurnerOutcomeLine.Sent -> stringResource(id = R.string.burner_state_sent)
     BurnerOutcomeLine.Queued -> stringResource(id = R.string.burner_outcome_queued)
-    is BurnerOutcomeLine.Deferred ->
-        stringResource(id = R.string.burner_outcome_deferred, burnerRetryText(LocalContext.current, line.retryAtMillis))
+    is BurnerOutcomeLine.Deferred -> {
+        val again = stringResource(id = R.string.burner_outcome_deferred, burnerRetryText(LocalContext.current, line.retryAtMillis))
+        if (line.limit == null) again else burnerSendLimitText(line.limit) + " " + again
+    }
     is BurnerOutcomeLine.TooLarge -> burnerTooLargeText(line.domain, line.size, line.cap)
     is BurnerOutcomeLine.TooLargePlain ->
         stringResource(id = R.string.burner_outcome_too_large, leftToRight(line.domain))
@@ -224,6 +226,18 @@ internal fun burnerOutcomeText(line: BurnerOutcomeLine): String = when (line) {
     is BurnerOutcomeLine.Failed -> stringResource(id = R.string.burner_outcome_failed, leftToRight(line.domain))
     BurnerOutcomeLine.Unknown -> stringResource(id = R.string.burner_outcome_unknown)
 }
+
+/** The limit the network has reached (DESIGN.md §20.7's sentences), in the person's language. */
+@Composable
+private fun burnerSendLimitText(limit: BurnerSendLimit): String = when (limit.kind) {
+    BurnerSendLimitKind.SENDS -> stringResource(id = R.string.burner_limit_sends, burnerCountText(limit.count))
+    BurnerSendLimitKind.RECIPIENTS -> stringResource(id = R.string.burner_limit_recipients, burnerCountText(limit.count))
+    BurnerSendLimitKind.BYTES -> stringResource(id = R.string.burner_limit_bytes, burnerSizeText(burnerSize(limit.count, roundUp = false)))
+}
+
+@Composable
+private fun burnerCountText(count: Long): String =
+    NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0]).format(count)
 
 /** §18.5's line while the person writes, in the person's language. */
 @Composable

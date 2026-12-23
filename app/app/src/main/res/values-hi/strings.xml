@@ -887,6 +887,9 @@
     <string name="burner_label_member">सदस्य</string>
     <string name="burner_label_opportunistic">अवसरवादी</string>
     <string name="burner_label_validated">सत्यापित</string>
+    <string name="burner_limit_bytes">आपका नेटवर्क अपने प्लान की रोज़ाना मेल आकार सीमा तक पहुँच गया है: %1$s।</string>
+    <string name="burner_limit_recipients">आपका नेटवर्क अपने प्लान की रोज़ाना प्राप्तकर्ता सीमा तक पहुँच गया है: %1$s।</string>
+    <string name="burner_limit_sends">आपका नेटवर्क अपने प्लान की रोज़ाना भेजने की सीमा तक पहुँच गया है: %1$s।</string>
     <string name="burner_link_line">यह आपके ब्राउज़र में खुलता है। जाँच लें कि आप जानते हैं यह किसका है।</string>
     <string name="burner_link_open">लिंक खोलें</string>
     <string name="burner_link_title">यह लिंक खोलें?</string>

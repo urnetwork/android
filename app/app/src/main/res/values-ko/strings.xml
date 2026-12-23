@@ -887,6 +887,9 @@
     <string name="burner_label_member">구성원</string>
     <string name="burner_label_opportunistic">기회적</string>
     <string name="burner_label_validated">검증됨</string>
+    <string name="burner_limit_bytes">네트워크가 요금제의 일일 메일 용량 한도에 도달했습니다: %1$s</string>
+    <string name="burner_limit_recipients">네트워크가 요금제의 일일 수신자 한도에 도달했습니다: %1$s</string>
+    <string name="burner_limit_sends">네트워크가 요금제의 일일 발송 한도에 도달했습니다: %1$s</string>
     <string name="burner_link_line">브라우저에서 열립니다. 누구의 링크인지 확인하세요.</string>
     <string name="burner_link_open">링크 열기</string>
     <string name="burner_link_title">이 링크를 여시겠습니까?</string>

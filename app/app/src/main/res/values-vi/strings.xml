@@ -887,6 +887,9 @@
     <string name="burner_label_member">Thành viên</string>
     <string name="burner_label_opportunistic">Cơ hội</string>
     <string name="burner_label_validated">Đã xác thực</string>
+    <string name="burner_limit_bytes">Mạng của bạn đã đạt giới hạn dung lượng thư mỗi ngày của gói: %1$s.</string>
+    <string name="burner_limit_recipients">Mạng của bạn đã đạt giới hạn số người nhận mỗi ngày của gói: %1$s.</string>
+    <string name="burner_limit_sends">Mạng của bạn đã đạt giới hạn số lần gửi mỗi ngày của gói: %1$s.</string>
     <string name="burner_link_line">Liên kết mở trong trình duyệt. Hãy chắc rằng bạn biết nó của ai.</string>
     <string name="burner_link_open">Mở liên kết</string>
     <string name="burner_link_title">Mở liên kết này?</string>
