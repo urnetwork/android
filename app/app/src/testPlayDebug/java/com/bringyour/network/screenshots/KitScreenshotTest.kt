@@ -152,6 +152,9 @@ class KitScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun listBesideItsDetailLight() = page("kit-panes-expanded-light", light = true) { Panes() }
 
+    @Test @Config(qualifiers = WindowSizes.EXPANDED)
+    fun listWithNothingOpen() = page("kit-panes-closed-expanded") { Panes(open = false) }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun sheetAndConfirm() = page("kit-sheet-compact") { Sheets() }
 
@@ -382,24 +385,26 @@ class KitScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Panes() = KitPanes(
+    private fun Panes(open: Boolean = true) = KitPanes(
         onCloseDetail = {},
-        detail = {
-            KitScreen(title = "docs-sync", onBack = null, foot = { KitButton(act("Open"), KitWeight.Primary, fill = true) }) {
-                KitColumn {
-                    group("facts") { KitFacts(listOf(KitFact("Last used", "1 hr. ago"), KitFact("Model", "qwen3.8-27b"))) }
-                }
-            }
-        },
+        detail = if (open) ({ PanesDetail() }) else null,
     ) {
         KitScreen(title = "Sessions", onBack = {}) {
             KitColumn {
                 rows(things(6, 0, "Done"), key = { it.key }) {
-                    KitRow(it.name, supporting = it.state, end = KitEnd.Go(), selected = it.id == 1, onClick = {})
+                    KitRow(it.name, supporting = it.state, end = KitEnd.Go(), selected = open && it.id == 1, onClick = {})
                 }
             }
         }
     }
+
+    @Composable
+    private fun PanesDetail() =
+        KitScreen(title = "docs-sync", onBack = null, foot = { KitButton(act("Open"), KitWeight.Primary, fill = true) }) {
+            KitColumn {
+                group("facts") { KitFacts(listOf(KitFact("Last used", "1 hr. ago"), KitFact("Model", "qwen3.8-27b"))) }
+            }
+        }
 
     // a menu's inside in place, left to right and right to left, as the sheet's below
     @Composable
