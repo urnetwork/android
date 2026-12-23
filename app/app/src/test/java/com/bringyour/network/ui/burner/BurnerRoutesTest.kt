@@ -1,11 +1,6 @@
 package com.bringyour.network.ui.burner
 
-import com.bringyour.network.R
 import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.shell.TabSelection
-import com.bringyour.network.ui.shell.tabForDestination
-import com.bringyour.network.ui.shell.tabSelection
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.serializer
 import org.junit.Assert.assertEquals
@@ -14,76 +9,43 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Burner's screens as routes: what each is until its track builds it, and
+ * Burner's screens as routes: what each opens with unless it is told, and
  * that the app's tab bar takes each for a screen pushed on the Burner tab.
  */
 class BurnerRoutesTest {
 
+    private val message = "202611/4d010000-0000-0000-0000-000000000000"
+
     private val routes = listOf(
         BurnerRoute.AllInboxes,
         BurnerRoute.Inbox("sam@net.example"),
-        BurnerRoute.Message("202611/4d010000-0000-0000-0000-000000000000"),
+        BurnerRoute.Message(message),
         BurnerRoute.Search("sam@net.example"),
         BurnerRoute.Category("otter-4821"),
         BurnerRoute.CategoryInbox("otter-4821"),
-        BurnerRoute.CategoryLogin("otter-4821"),
         BurnerRoute.NewCategory,
         BurnerRoute.NewGroup,
         BurnerRoute.Group("family@net.example"),
-        BurnerRoute.GroupPeople("family@net.example"),
+        BurnerRoute.MailTools("sam@net.example"),
+        BurnerRoute.Cleanup(spam = true),
+        BurnerRoute.BlockSender(message),
+        BurnerRoute.Blocked,
+        BurnerRoute.ChangeSender("sender", "block"),
+        BurnerRoute.Records,
         BurnerRoute.Indexer,
         BurnerRoute.Compose("sam@net.example"),
-        BurnerRoute.Reply("202611/4d010000-0000-0000-0000-000000000000"),
-        BurnerRoute.Forward("202611/4d010000-0000-0000-0000-000000000000"),
+        BurnerRoute.Reply(message),
+        BurnerRoute.Forward(message),
         BurnerRoute.Outbox,
         BurnerRoute.Kept("4d010000-0000-0000-0000-000000000000"),
-        // B18's Mail tools, opened from the inbox entry that holds its launch, and their Calendars
-        BurnerRoute.MailTools("inbox-entry", null),
-        BurnerRoute.MailToolsCalendars,
     )
-
-    @Test
-    fun everyScreenHasItsNameAndItsLineUntilItIsBuilt() {
-        assertEquals(
-            listOf(
-                // the lists of mail, a message and search are built
-                null,
-                null,
-                null,
-                null,
-                // the category, its inbox and the two login flows are built
-                null,
-                null,
-                null,
-                null,
-                // group creation, group details and adding people are built
-                null,
-                null,
-                null,
-                R.string.burner_indexer,
-                // and so are writing a message, in its three ways, and the Outbox
-                null,
-                null,
-                null,
-                null,
-                null,
-                // and the Mail tools with their Calendars
-                null,
-                null,
-            ),
-            routes.map { burnerComing(it)?.titleId },
-        )
-        // every line is its own
-        val lines = routes.mapNotNull { burnerComing(it)?.lineId }
-        assertEquals(1, lines.size)
-        assertEquals(lines.size, lines.toSet().size)
-    }
 
     @Test
     fun aSearchIsOfEverythingAndAMessageFromNoAddressUnlessTheyNameAnInbox() {
         assertEquals("", BurnerRoute.Search().address)
         assertEquals("", BurnerRoute.Search().category)
         assertEquals("", BurnerRoute.Compose().from)
+        assertEquals("", BurnerRoute.MailTools().address)
     }
 
     @Test
@@ -109,16 +71,13 @@ class BurnerRoutesTest {
 
     @Test
     fun theTabBarTakesThemForScreensPushedOnBurner() {
-        val burner = TopLevelScaffoldRoutes.BURNER_CONTAINER
         for (route in routes) {
             // a destination's route string begins with its serial name
             val name = serializer(route::class.java).descriptor.serialName
             assertTrue(name, name.startsWith("com.bringyour.network.ui.burner.BurnerRoute."))
-            val known = Route.fromString(name)
-            assertNull(name, known)
-            // it selects no other tab, and a tap on Burner returns to its home
-            assertNull(name, tabForDestination(known))
-            assertEquals(name, TabSelection.PopToRoot(Route.BurnerHome), tabSelection(burner, burner, known))
+            // no tab's first screen, so it selects no other tab, and a tap on
+            // Burner returns to its home
+            assertNull(name, Route.fromString(name))
         }
     }
 }

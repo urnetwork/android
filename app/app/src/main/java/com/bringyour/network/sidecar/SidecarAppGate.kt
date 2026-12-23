@@ -1,14 +1,19 @@
 package com.bringyour.network.sidecar
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.edit
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.account.beta.BetaChannel
+import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
 
 internal const val SIDECAR_GATE_PREFERENCES = "sidecar_gate"
 internal const val SIDECAR_GATE_DEVELOPER_SHELL_KEY = "developer_shell"
@@ -18,111 +23,138 @@ internal const val SIDECAR_GATE_DEVELOPER_SHELL_KEY = "developer_shell"
  * live in credential storage, so a read before the user first unlocks fails:
  * the store answers false then, and the gate stays closed.
  */
-interface SidecarGateStore {
+internal interface SidecarGateStore {
     fun readDeveloperShell(): Boolean
 
     fun writeDeveloperShell(open: Boolean)
 }
 
+/** The sdk's shell controller, as the gate drives it. Every rule is behind it (sdk, sidecar_shell_rules.go). */
+internal interface SidecarShell {
+    /** Exact as a sign-in ends or is replaced, before [read] follows. */
+    val isOpen: Boolean
+
+    /** The sign-in held now, for [setBeta]; 0 while signed out. */
+    val signInId: Long
+
+    /** False once the app's network space has another Api, whose shell another one is. */
+    val isCurrent: Boolean
+
+    fun read(): ShellUi
+
+    fun setDeveloperShell(on: Boolean)
+
+    fun setBeta(stateId: String, signInId: Long)
+
+    fun refreshAvailability()
+
+    fun tap(selectedTabId: String, tappedTabId: String, atRoot: Boolean): String
+
+    fun tabAfterChange(selectedTabId: String): String
+
+    fun land(link: String): ShellLanding
+
+    fun landSurvey(): ShellLanding
+
+    fun close()
+}
+
 /**
- * QD-2136. Play testing requires admission and positive availability through
- * BetaAccess. Ordinary builds use the signed-in network's availability from
- * the host (AN-2). Only ordinary debug builds permit a manual preview.
+ * The app's shell: whether the sidecar's tabs show and the host may run a
+ * Sidecar, and what the tabs, the migration bar and the rows show (QD-1707,
+ * QD-2136, UI-86). The sdk's shell controller decides; this opens it for the
+ * Api in use, keeps the developer switch's position, and hands its snapshots
+ * to the app. Before there is an Api, and signed out, the shell is closed.
  *
- * The switch is read once, at the first read of [open] or [developerShell],
- * never at construction: the application is injected before credential
- * storage unlocks (Direct Boot). Main-thread confined. One for the process,
- * so the tab bar follows the switch at once.
+ * Main thread. One for the process, so the tabs follow the host at once.
  */
 @Singleton
-class SidecarAppGate(
+class SidecarAppGate internal constructor(
     private val developerSwitchAllowed: Boolean,
+    internal val testChannel: Boolean,
     private val store: SidecarGateStore,
-    internal val testChannel: Boolean = false,
+    // the shell over the Api in use, null before there is one; changed is called on any thread
+    private val openShell: (changed: () -> Unit) -> SidecarShell?,
+    private val post: (() -> Unit) -> Unit,
 ) {
     @Inject
     constructor(
         @ApplicationContext context: Context,
+        deviceManager: DeviceManager,
     ) : this(
         developerSwitchAllowed = BetaChannel.developerShellAllowed,
-        store = PreferencesSidecarGateStore(context),
         testChannel = BetaChannel.testChannel,
+        store = PreferencesSidecarGateStore(context),
+        openShell = { changed ->
+            SdkSidecarShell.open({ deviceManager.networkSpace?.api }, BetaChannel.developerShellAllowed, BetaChannel.testChannel, changed)
+        },
+        post = mainPoster(),
     )
 
-    // a store that cannot be read keeps the gate closed
+    // the store is read at the first use, never as the application is injected: credential storage may be locked then
     private val developerShellState by lazy {
-        MutableStateFlow(
-            !testChannel && developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false)
-        )
+        MutableStateFlow(developerSwitchAllowed && runCatching { store.readDeveloperShell() }.getOrDefault(false))
     }
 
     /** The developer switch's position, false wherever the switch is not allowed. */
-    val developerShell: StateFlow<Boolean> by lazy {
-        developerShellState.asStateFlow()
-    }
+    val developerShell: StateFlow<Boolean> by lazy { developerShellState.asStateFlow() }
 
-    private var available = false
-    private var owner: SidecarSignInBinding<*>? = null
-    private var pendingRead: Any? = null
-    private var betaOwner: (() -> Boolean)? = null
-    private val openState by lazy { MutableStateFlow(developerShellState.value) }
+    private var shell: SidecarShell? = null
+    private var onShell: (SidecarShell?) -> Unit = {}
 
-    /** Whether the five-tab shell shows and the sidecar host may run. */
-    val open: StateFlow<Boolean> by lazy { openState.asStateFlow() }
+    private val uiState = MutableStateFlow(ShellUi.CLOSED)
 
-    // QD-2136. Only BetaAccess can approve a Play testing sign-in. Its
-    // admission and availability must belong to the same live credential.
-    internal fun setBetaMember(member: Boolean, current: () -> Boolean) {
-        if (!testChannel) return
-        betaOwner = if (member) current else null
-        refreshBetaMember()
-    }
+    /** What the tabs, the migration bar and the rows show. */
+    val ui: StateFlow<ShellUi> = uiState.asStateFlow()
 
-    internal fun refreshBetaMember() {
-        if (!testChannel) return
-        if (betaOwner?.invoke() != true) betaOwner = null
-        openState.value = betaOwner != null
+    private val openState = MutableStateFlow(false)
+
+    /** Whether the sidecar's tabs show and the host may run a Sidecar. */
+    val open: StateFlow<Boolean> = openState.asStateFlow()
+
+    /**
+     * Whether it is open now for the sign-in held now, which [open] follows
+     * a moment later when a sign-in ends elsewhere.
+     */
+    internal val opensNow: Boolean get() = shell?.isOpen == true
+
+    /**
+     * Asks whether the server has the sidecar open for the sign-in held now:
+     * at each change of the device or the sign-in, and as the app comes to the
+     * front. The first call opens the shell, once the app has its Api.
+     */
+    internal fun follow() {
+        val held = shell
+        if (held?.isCurrent == true) {
+            held.refreshAvailability()
+        } else {
+            var opened: SidecarShell? = null
+            opened = openShell { post { if (opened != null && shell === opened) publish() } }
+            shell = opened
+            opened?.setDeveloperShell(developerShellState.value)
+            onShell(opened)
+            held?.close()
+        }
+        publish()
     }
 
     private fun publish() {
-        openState.value = available || developerShellState.value
+        uiState.value = shell?.read() ?: ShellUi.CLOSED
+        openState.value = opensNow
     }
 
-    /**
-     * The host calls this and delivers the sdk answer on the main thread.
-     * A refresh can keep the same sign-in's tabs in place while it runs.
-     * Drop the previous sign-in's answer before switching accounts, even
-     * when the new sign-in is for the same network.
-     */
-    internal fun <A : Any> refreshAvailability(
-        signIn: SidecarSignInBinding<A>?,
-        read: (A, (Boolean) -> Unit) -> Unit,
-    ) {
-        if (testChannel) {
-            refreshBetaMember()
-            return
-        }
-        val request = Any()
-        pendingRead = request
-        if (available && owner?.current != true) {
-            available = false
-            publish()
-        }
-        owner = signIn
+    /** Gives [take] the shell in use now and each one after it: the host's, which opens a Sidecar behind it. */
+    internal fun handShells(take: (SidecarShell?) -> Unit) {
+        onShell = take
+        take(shell)
+    }
 
-        fun answer(allowed: Boolean) {
-            if (pendingRead !== request) return
-            pendingRead = null
-            available = allowed && signIn?.current == true
-            publish()
-        }
+    /** The sign-in held now, to name in [setBeta]. */
+    internal val signInId: Long get() = shell?.signInId ?: 0
 
-        val api = runCatching { signIn?.api() }.getOrNull()
-        if (api == null) {
-            answer(false)
-            return
-        }
-        runCatching { read(api, ::answer) }.onFailure { answer(false) }
+    /** The account's place in early access, as it was read for the sign-in [signInId] named when that read began. */
+    internal fun setBeta(stateId: String, signInId: Long) {
+        shell?.setBeta(stateId, signInId)
     }
 
     /**
@@ -130,15 +162,28 @@ class SidecarAppGate(
      * does not allow the switch, so a release build never writes or opens it.
      */
     fun setDeveloperShell(on: Boolean) {
-        if (testChannel || !developerSwitchAllowed) {
-            return
-        }
-        if (developerShellState.value == on) {
-            return
-        }
+        if (!developerSwitchAllowed || developerShellState.value == on) return
         store.writeDeveloperShell(on)
         developerShellState.value = on
-        publish()
+        shell?.setDeveloperShell(on)
+    }
+
+    // The next four are the sdk's rules on what the tabs do. A closed shell has the tabs it always had.
+
+    internal fun tap(selectedTabId: String, tappedTabId: String, atRoot: Boolean): String =
+        shell?.tap(selectedTabId, tappedTabId, atRoot).orEmpty()
+
+    internal fun tabAfterChange(selectedTabId: String): String = shell?.tabAfterChange(selectedTabId) ?: selectedTabId
+
+    internal fun land(link: String): ShellLanding? = shell?.land(link)
+
+    internal fun landSurvey(): ShellLanding? = shell?.landSurvey()
+
+    private companion object {
+        fun mainPoster(): (() -> Unit) -> Unit {
+            val handler = Handler(Looper.getMainLooper())
+            return { block -> handler.post(block) }
+        }
     }
 }
 

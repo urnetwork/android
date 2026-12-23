@@ -8,7 +8,7 @@ internal class SupportImageEncoding(val bytes: ByteArray, val extension: String)
 
 /** Try PNG first, then each JPEG quality, reusing one bounded buffer for this screenshot. */
 internal fun encodeSupportImage(
-    settings: SupportScreenSettings,
+    settings: SupportImageSettings,
     png: (OutputStream) -> Boolean,
     jpeg: (Int, OutputStream) -> Boolean,
 ): SupportImageEncoding? {

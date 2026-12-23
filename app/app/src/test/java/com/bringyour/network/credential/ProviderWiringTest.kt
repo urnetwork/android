@@ -44,11 +44,11 @@ class ProviderWiringTest {
     @Test
     fun aColdSessionIsMailOnlyBoundedByTheGrantAndSeparateFromSetup() {
         val host = source("sidecar/SdkSidecarHost")
-        assertTrue(host.contains("SidecarSessionKind.FILL_WINDOW -> listOf(Sdk.SidecarComponentMail)"))
-        assertTrue(host.contains("this.initiallyPaused = kind == SidecarSessionKind.FILL_WINDOW"))
+        // the sdk's host opens it with mail alone, and paused until its grant (sidecar_app_host_test.go)
+        assertTrue(host.contains("tell { setWindow(Sdk.SidecarAppWindowFill, budgetMillis) }"))
+        assertTrue(host.contains("tell { setWindow(Sdk.SidecarAppWindowFill, 0) }"))
         val window = source("sidecar/SidecarFillWindow")
         assertTrue(window.contains("if (activity !is SidecarFillActivity) foreground()"))
-        assertTrue(window.contains("sidecar.runWindow(\"fill\", remaining)"))
         assertTrue(window.contains("SystemClock.elapsedRealtime() < until"))
         val provider = source("credential/ProviderWindow")
         assertTrue(provider.contains("onDispose { active?.close() }"))

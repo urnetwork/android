@@ -8,7 +8,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class SupportImageEncodingTest {
-    private val settings = SupportScreenSettings.default().copy(imageMaxByteCount = 4)
+    private val settings = SupportImageSettings.default().copy(imageMaxByteCount = 4)
 
     @Test
     fun pngAtTheLimitKeepsExactlyTheBytesWritten() {

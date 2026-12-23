@@ -13,162 +13,210 @@ import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.SubscriptionProductReplacementParams
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.PendingPurchasesParams
+import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
-import com.bringyour.network.BuildConfig
+import com.android.billingclient.api.queryPurchasesAsync
 import com.bringyour.network.PendingPurchaseReconcileWorker
 import com.bringyour.network.PurchaseReporter
-import com.bringyour.network.ui.account.GuestAccount
-import com.bringyour.network.ui.account.UpgradeEntry
-import com.bringyour.network.ui.account.beta.BetaChannel
-import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.Sdk
+import java.security.MessageDigest
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONObject
 
+/** Google Play, for the build it installed. [api] is the signed-in network's, which a purchase is reported with. */
 @Composable
-internal fun rememberComputePlanStore(balance: SubscriptionBalanceViewModel): ComputePlanStore? {
+internal fun rememberPlanStore(api: () -> Api?): PlanStore? {
     val context = LocalContext.current
-    return remember(context, balance) {
-        val activity = generateSequence<Context>(context) { (it as? ContextWrapper)?.baseContext }
+    return remember(context) {
+        generateSequence<Context>(context) { (it as? ContextWrapper)?.baseContext }
             .filterIsInstance<Activity>().firstOrNull()
-        activity?.let { ComputePlayStore(it, balance) }
+            ?.let { PlanPlayStore(it, api) }
     }
 }
 
-/** Play sells only the three monthly tiers. A checkout never charges for individual credits. */
-private class ComputePlayStore(
-    private val activity: Activity,
-    private val balance: SubscriptionBalanceViewModel,
-) : ComputePlanStore {
-    override val beta get() = BetaChannel.testChannel
+private val PRODUCTS = listOf("compute.mini.monthly", "compute.pro.monthly", "compute.ultra.monthly")
 
-    override suspend fun purchase(
-        plans: ComputePlans,
-        tier: String,
-        network: String,
-        api: Api,
-        verify: () -> Unit,
-        current: () -> Boolean,
-    ): ComputeStoreResult {
-        val target = checkNotNull(plans.playOffer(tier, BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, beta))
-        val product = target.playProductId
-        val app = activity.applicationContext
-        val connected = CompletableDeferred<Boolean>()
-        val result = CompletableDeferred<Pair<Int, Purchase?>>()
-        val client = BillingClient.newBuilder(app).setListener { response, purchases ->
-            val item = purchases.orEmpty().singleOrNull { it.products == listOf(product) }
-            if (item?.purchaseState == Purchase.PurchaseState.PURCHASED) {
-                PurchaseReporter.persist(app, item)
-                PendingPurchaseReconcileWorker.markPendingSeen(app)
-            } else if (item?.purchaseState == Purchase.PurchaseState.PENDING) {
-                PendingPurchaseReconcileWorker.markPendingSeen(app)
-            }
-            result.complete(response.responseCode to item)
-        }.enablePendingPurchases(
-            PendingPurchasesParams.newBuilder().enableOneTimeProducts().enablePrepaidPlans().build(),
-        ).build()
-        try {
-            verify()
-            client.startConnection(object : BillingClientStateListener {
-                override fun onBillingSetupFinished(answer: BillingResult) {
-                    connected.complete(answer.responseCode == BillingResponseCode.OK)
-                }
+/** How long Play may take to connect before a press says that it didn't answer. */
+private val CONNECT_TIMEOUT = 20.seconds
 
-                override fun onBillingServiceDisconnected() {
-                    connected.complete(false)
-                    result.complete(BillingResponseCode.SERVICE_DISCONNECTED to null)
+private class PlanPlayStore(private val activity: Activity, private val api: () -> Api?) : PlanStore {
+    private val app = activity.applicationContext
+
+    override suspend fun read(): PlanStoreRead? = connected { client ->
+        val details = details(client, PRODUCTS) ?: return@connected null
+        val owned = owned(client) ?: return@connected null
+        PlanStoreRead(
+            products = details.mapNotNull { product ->
+                monthly(product)?.let { PlanStoreRead.Product(product.productId, it.price) }
+            },
+            subscriptions = owned.flatMap { purchase ->
+                purchase.products.map { productId ->
+                    PlanStoreRead.Subscription(
+                        productId = productId,
+                        accountId = purchase.accountIdentifiers?.obfuscatedAccountId.orEmpty(),
+                        pending = purchase.purchaseState != Purchase.PurchaseState.PURCHASED,
+                    )
                 }
-            })
-            check(connected.await())
-            val request = QueryProductDetailsParams.Product.newBuilder()
-                .setProductId(product)
-                .setProductType(BillingClient.ProductType.SUBS)
-                .build()
-            val answer = client.queryProductDetails(QueryProductDetailsParams.newBuilder().setProductList(listOf(request)).build())
-            check(answer.billingResult.responseCode == BillingResponseCode.OK)
-            val details = checkNotNull(answer.productDetailsList?.singleOrNull { it.productId == product })
-            val offer = details.subscriptionOfferDetails.orEmpty().single { option ->
-                val price = option.pricingPhases.pricingPhaseList.singleOrNull()
-                option.offerId == null && price?.billingPeriod == "P1M" && price.priceCurrencyCode == "USD" &&
-                    price.priceAmountMicros == target.monthNanoUsd / 1_000 && target.monthNanoUsd % 1_000 == 0L
-            }
-            val item = BillingFlowParams.ProductDetailsParams.newBuilder()
-                .setProductDetails(details)
-                .setOfferToken(offer.offerToken)
-            val flow = BillingFlowParams.newBuilder().setObfuscatedAccountId(network)
-            val owned = ownedSubscriptions(client)
-            val old = plans.replacement(network, owned, balance.currentStore.value == "google")
-            if (old != null) {
-                val mode = if (old.product == "supporter") {
-                    SubscriptionProductReplacementParams.ReplacementMode.CHARGE_FULL_PRICE
-                } else {
-                    SubscriptionProductReplacementParams.ReplacementMode.CHARGE_PRORATED_PRICE
+            },
+        )
+    }
+
+    override suspend fun buy(handoff: PlanHandoff): PlanStoreAnswer {
+        val answer = CompletableDeferred<PlanStoreAnswer>()
+        // nothing opened when this is null
+        val sheet = connected(
+            listener = { response, purchases -> answer.complete(answered(handoff, response, purchases)) },
+            // Play went away with its sheet, so no one knows
+            lost = { answer.complete(PlanStoreAnswer(Sdk.SidecarComputeOutcomeUnknown)) },
+        ) { client ->
+            val details = details(client, listOf(handoff.productId))?.singleOrNull() ?: return@connected null
+            val offer = monthly(details) ?: return@connected null
+            val item = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).setOfferToken(offer.token)
+            val flow = BillingFlowParams.newBuilder().setObfuscatedAccountId(handoff.accountId)
+            if (handoff.replaceProductId.isNotEmpty()) {
+                // the one the controller chose, and no other: never a plan of another network
+                val old = owned(client)?.singleOrNull {
+                    it.products == listOf(handoff.replaceProductId) && it.accountIdentifiers?.obfuscatedAccountId == handoff.accountId
+                } ?: return@connected null
+                val mode = when (handoff.replaceMode) {
+                    Sdk.SidecarComputeReplaceFullPrice -> SubscriptionProductReplacementParams.ReplacementMode.CHARGE_FULL_PRICE
+                    Sdk.SidecarComputeReplaceProrated -> SubscriptionProductReplacementParams.ReplacementMode.CHARGE_PRORATED_PRICE
+                    else -> return@connected null
                 }
                 item.setSubscriptionProductReplacementParams(
-                    SubscriptionProductReplacementParams.newBuilder().setOldProductId(old.product).setReplacementMode(mode).build(),
+                    SubscriptionProductReplacementParams.newBuilder()
+                        .setOldProductId(handoff.replaceProductId).setReplacementMode(mode).build(),
                 )
                 flow.setSubscriptionUpdateParams(
-                    BillingFlowParams.SubscriptionUpdateParams.newBuilder().setOldPurchaseToken(old.token).build(),
+                    BillingFlowParams.SubscriptionUpdateParams.newBuilder().setOldPurchaseToken(old.purchaseToken).build(),
                 )
             }
-            val params = flow.setProductDetailsParamsList(listOf(item.build())).build()
-            verify()
-            withContext(Dispatchers.Main.immediate) {
-                check(current() && !beta && client.isReady && !activity.isFinishing && !activity.isDestroyed)
-                when (GuestAccount.upgradeEntry(balance.isGuestNetwork.value, balance.guestStatusKnown.value)) {
-                    UpgradeEntry.Checkout -> Unit
-                    UpgradeEntry.AddSignInMethod -> {
-                        balance.guestSignInRequired()
-                        result.complete(BillingResponseCode.USER_CANCELED to null)
-                        return@withContext
-                    }
-                    UpgradeEntry.WaitForGuestStatus -> {
-                        balance.refreshSubscriptionBalance()
-                        result.complete(BillingResponseCode.USER_CANCELED to null)
-                        return@withContext
-                    }
-                }
-                val status = client.launchBillingFlow(activity, params)
-                if (status.responseCode != BillingResponseCode.OK) result.complete(status.responseCode to null)
+            val opened = withContext(Dispatchers.Main.immediate) {
+                if (activity.isFinishing || activity.isDestroyed) return@withContext false
+                val params = flow.setProductDetailsParamsList(listOf(item.build())).build()
+                client.launchBillingFlow(activity, params).responseCode == BillingResponseCode.OK
             }
-            val (status, purchased) = result.await()
-            if (status == BillingResponseCode.USER_CANCELED) return ComputeStoreResult.CANCELLED
-            check(status == BillingResponseCode.OK && purchased != null)
-            if (purchased.purchaseState == Purchase.PurchaseState.PENDING) return ComputeStoreResult.PENDING
-            check(purchased.purchaseState == Purchase.PurchaseState.PURCHASED)
-            check(purchased.accountIdentifiers?.obfuscatedAccountId == network)
-            verify()
-            val report = PurchaseReporter.reportAndAcknowledge(app, api, client, purchased)
-            if (report.status == null) return ComputeStoreResult.PENDING
-            check(report.credited)
-            withContext(Dispatchers.Main.immediate) { balance.refreshSubscriptionBalance() }
-            return ComputeStoreResult.CREDITED
-        } finally {
-            client.endConnection()
+            if (opened) answer.await() else null
+        }
+        return sheet ?: PlanStoreAnswer(Sdk.SidecarComputeOutcomeFailed)
+    }
+
+    /** What Play's answer to the sheet says, on Play's own thread. */
+    private fun answered(handoff: PlanHandoff, response: BillingResult, purchases: List<Purchase>?): PlanStoreAnswer {
+        val purchase = purchases.orEmpty().firstOrNull { it.products == listOf(handoff.productId) }
+        return when (response.responseCode) {
+            BillingResponseCode.USER_CANCELED -> PlanStoreAnswer(Sdk.SidecarComputeOutcomeCancelled)
+            BillingResponseCode.OK -> when (purchase?.purchaseState) {
+                Purchase.PurchaseState.PURCHASED -> {
+                    PurchaseReporter.persist(app, purchase)
+                    PendingPurchaseReconcileWorker.markPendingSeen(app)
+                    PlanStoreAnswer(Sdk.SidecarComputeOutcomeDone, proof(handoff.productId, purchase.purchaseToken))
+                }
+                Purchase.PurchaseState.PENDING -> {
+                    PendingPurchaseReconcileWorker.markPendingSeen(app)
+                    PlanStoreAnswer(Sdk.SidecarComputeOutcomePending)
+                }
+                else -> PlanStoreAnswer(Sdk.SidecarComputeOutcomeUnknown)
+            }
+            // refused before anything was charged
+            BillingResponseCode.BILLING_UNAVAILABLE, BillingResponseCode.DEVELOPER_ERROR, BillingResponseCode.ITEM_UNAVAILABLE,
+            BillingResponseCode.FEATURE_NOT_SUPPORTED, BillingResponseCode.ITEM_ALREADY_OWNED, BillingResponseCode.ITEM_NOT_OWNED,
+            -> PlanStoreAnswer(Sdk.SidecarComputeOutcomeFailed)
+            // the network or Play itself failed with the sheet open
+            else -> PlanStoreAnswer(Sdk.SidecarComputeOutcomeUnknown)
         }
     }
 
-    private suspend fun ownedSubscriptions(client: BillingClient): List<ComputeStoreSubscription> {
-        val result = CompletableDeferred<List<ComputeStoreSubscription>?>()
-        val query = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
-        client.queryPurchasesAsync(query) { response, purchases ->
-            if (response.responseCode != BillingResponseCode.OK) {
-                result.complete(null)
-            } else {
-                result.complete(purchases.flatMap { purchase ->
-                    purchase.products.map { id ->
-                        ComputeStoreSubscription(
-                            id, purchase.accountIdentifiers?.obfuscatedAccountId, purchase.purchaseToken,
-                            pending = purchase.purchaseState != Purchase.PurchaseState.PURCHASED,
-                        )
-                    }
-                })
+    override fun proofs(): List<PlanProof> = PurchaseReporter.entries(app)
+        .filter { it.productId in PRODUCTS }
+        .map { proof(it.productId, it.purchaseToken) }
+
+    private fun proof(productId: String, purchaseToken: String) = PlanProof(
+        id = proofId(purchaseToken),
+        market = "google_play",
+        productId = productId,
+        purchaseJson = JSONObject()
+            .put("product_id", productId)
+            .put("purchase_token", purchaseToken)
+            .put("package_name", app.packageName)
+            .toString(),
+    )
+
+    // the token opens the purchase, so what names it in a snapshot is its digest
+    private fun proofId(purchaseToken: String): String =
+        MessageDigest.getInstance("SHA-256").digest(purchaseToken.toByteArray()).take(16).joinToString("") { "%02x".format(it) }
+
+    private fun entry(proofId: String): PurchaseReporter.Entry? =
+        PurchaseReporter.entries(app).firstOrNull { proofId(it.purchaseToken) == proofId }
+
+    override suspend fun acknowledge(proofId: String) {
+        val entry = entry(proofId) ?: return
+        connected { client ->
+            owned(client)?.firstOrNull { it.purchaseToken == entry.purchaseToken }?.let { purchase ->
+                // the shipped sequence: it asks the server once more and never acknowledges before its answer
+                PurchaseReporter.reportAndAcknowledge(app, api(), client, purchase, maxAttempts = 1)
             }
         }
-        return checkNotNull(result.await())
+        // one that Play didn't take stays on disk, and the daily worker carries it
+    }
+
+    override fun forget(proofId: String) {
+        entry(proofId)?.let { PurchaseReporter.clear(app, it.purchaseToken) }
+    }
+
+    private class Offer(val token: String, val price: String)
+
+    /** The product's one plan that renews each month at one price, with no trial or discount in it. */
+    private fun monthly(details: ProductDetails): Offer? =
+        details.subscriptionOfferDetails.orEmpty().singleOrNull { offer ->
+            offer.offerId == null && offer.pricingPhases.pricingPhaseList.singleOrNull()?.billingPeriod == "P1M"
+        }?.let { Offer(it.offerToken, it.pricingPhases.pricingPhaseList.single().formattedPrice) }
+
+    private suspend fun details(client: BillingClient, productIds: List<String>): List<ProductDetails>? {
+        val products = productIds.map {
+            QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(BillingClient.ProductType.SUBS).build()
+        }
+        val answer = client.queryProductDetails(QueryProductDetailsParams.newBuilder().setProductList(products).build())
+        return answer.productDetailsList.takeIf { answer.billingResult.responseCode == BillingResponseCode.OK }
+    }
+
+    private suspend fun owned(client: BillingClient): List<Purchase>? {
+        val answer = client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build())
+        return answer.purchasesList.takeIf { answer.billingResult.responseCode == BillingResponseCode.OK }
+    }
+
+    /** Runs [act] with a client of its own, so its listener hears this purchase alone; null when Play doesn't connect. */
+    private suspend fun <T> connected(
+        listener: (BillingResult, List<Purchase>?) -> Unit = { _, _ -> },
+        lost: () -> Unit = {},
+        act: suspend (BillingClient) -> T?,
+    ): T? {
+        val ready = CompletableDeferred<Boolean>()
+        val client = BillingClient.newBuilder(app).setListener(listener).enablePendingPurchases(
+            PendingPurchasesParams.newBuilder().enableOneTimeProducts().enablePrepaidPlans().build(),
+        ).build()
+        try {
+            client.startConnection(object : BillingClientStateListener {
+                override fun onBillingSetupFinished(result: BillingResult) {
+                    ready.complete(result.responseCode == BillingResponseCode.OK)
+                }
+
+                override fun onBillingServiceDisconnected() {
+                    ready.complete(false)
+                    lost()
+                }
+            })
+            return if (withTimeoutOrNull(CONNECT_TIMEOUT) { ready.await() } == true) act(client) else null
+        } finally {
+            client.endConnection()
+        }
     }
 }

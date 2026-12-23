@@ -159,6 +159,17 @@ class KitRulesTest {
     }
 
     @Test
+    fun aListStandsAloneUntilSomethingIsOpened() {
+        for (folded in listOf(false, true)) {
+            assertEquals(KitPanesShown.List, kitPanesShown(wide = false, opened = false, folded = folded))
+            assertEquals(KitPanesShown.Detail, kitPanesShown(wide = false, opened = true, folded = folded))
+            assertEquals(KitPanesShown.Both, kitPanesShown(wide = true, opened = true, folded = folded))
+        }
+        assertEquals(KitPanesShown.List, kitPanesShown(wide = true, opened = false, folded = false))
+        assertEquals(KitPanesShown.Both, kitPanesShown(wide = true, opened = false, folded = true))
+    }
+
+    @Test
     fun aSupportingLineJoinsItsFacts() {
         for (case in cases("facts")) {
             val facts = case.getValue("facts").jsonArray.map { if (it is JsonNull) null else it.jsonPrimitive.content }
@@ -172,5 +183,17 @@ class KitRulesTest {
             val form = checkNotNull(case.enum<KitMoney>("form"))
             assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
         }
+    }
+
+    // in no shared vector: only this list asks for the places, the other apps' own layouts give them
+    @Test
+    fun aShortThreadStandsAtItsEndUnderItsHead() {
+        fun places(height: Int, rowCount: Int, vararg sizes: Int) = kitThreadPlaces(height, sizes, rowCount).toList()
+        assertEquals("a head and its rows", listOf(0, 480, 540), places(600, 2, 50, 60, 60))
+        assertEquals("a head of two", listOf(0, 50, 540), places(600, 1, 50, 40, 60))
+        assertEquals("no head", listOf(480, 540), places(600, 2, 60, 60))
+        assertEquals("no rows", listOf(0, 50), places(600, 0, 50, 40))
+        assertEquals("exactly full", listOf(0, 50, 110), places(170, 2, 50, 60, 60))
+        assertEquals("nothing", listOf<Int>(), places(600, 0))
     }
 }

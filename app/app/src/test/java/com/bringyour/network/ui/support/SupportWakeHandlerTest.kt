@@ -36,7 +36,7 @@ class SupportWakeHandlerTest {
         }
 
         // the sdk's notification JSON, as SdkSupportWakeSurface reads it
-        fun deliver(json: String) = listener!!(SupportJson.notification(json)!!)
+        fun deliver(json: String) = listener!!(supportNotificationOf(json)!!)
     }
 
     private class Notices : SupportNotifier {

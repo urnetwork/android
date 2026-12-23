@@ -48,11 +48,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.ui.burner.BurnerSdkMessage
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.skeletonShimmer
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -62,15 +62,14 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 internal fun CalendarLinksScreen(
     viewModel: CalendarLinksViewModel,
     onBack: () -> Unit,
-    launch: BurnerMailToolsLaunch? = null,
 ) {
     val model = viewModel.model
     val ui = model.ui
     val listScroll = key(viewModel, ui.scrollVersion) { rememberLazyListState() }
     val statusScroll = rememberLazyListState()
     val loading = stringResource(id = R.string.calendar_links_loading)
-    LifecycleResumeEffect(viewModel, launch) {
-        viewModel.show(launch)
+    LifecycleResumeEffect(viewModel) {
+        model.show()
         onPauseOrDispose { model.hide() }
     }
     Scaffold(
@@ -223,7 +222,7 @@ private fun CalendarLinksMessage(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
-        BurnerSdkMessage(detail)
+        if (detail.isNotEmpty()) KitNote(detail)
         if (retry != null) {
             val modifier = Modifier.fillMaxWidth().focusRing(shape = MaterialTheme.shapes.medium)
             Button(onClick = retry, modifier = modifier) { Text(stringResource(id = R.string.retry)) }

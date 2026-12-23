@@ -7,31 +7,19 @@ import android.provider.Settings
 import android.view.autofill.AutofillManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitRow
 
 /** Whether Android fills with Burner, as Android's AutofillManager says now. */
 internal enum class BurnerFillState {
@@ -63,19 +51,18 @@ internal fun burnerFillStateOf(context: Context): BurnerFillState {
         .getOrDefault(BurnerFillState.UNSUPPORTED)
 }
 
+/** Whether Burner fills passwords now, and the way to Android's own choice of who does. */
+@Immutable
+internal class FillRow(val state: BurnerFillState, val turnOn: () -> Unit)
+
 /**
- * B1's line on whether Burner fills passwords (the 2026-12-07 Autofill
- * design review). While Android has not selected Burner the row offers Turn
- * on, which hands the choice to Android's own autofill selection for this
+ * Turning it on hands the choice to Android's own autofill selection for this
  * package (Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, started for a
- * result, as Android requires to know who asked); coming back from it, and
- * each time the app comes back to the front, reads Android's selection
- * again. It says On only while Android says Burner is the one, with nothing
- * to press, and on a phone without autofill it says so and offers nothing.
- * Turning it off is Android's settings', as for any autofill service.
+ * result, as Android requires to know who asked). Android's answer is read
+ * again on the way back from it and each time the app comes to the front.
  */
 @Composable
-internal fun BurnerFillPasswordsRow() {
+internal fun rememberFillRow(): FillRow {
     val context = LocalContext.current
     var state by remember(context) { mutableStateOf(burnerFillStateOf(context)) }
     LifecycleResumeEffect(context) {
@@ -85,41 +72,25 @@ internal fun BurnerFillPasswordsRow() {
     val request = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         state = burnerFillStateOf(context)
     }
-    val turnOn: () -> Unit = {
-        val intent = Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:${context.packageName}"))
-        // a phone with no such screen leaves the row as it was
-        runCatching { request.launch(intent) }
+    return remember(context, request, state) {
+        FillRow(state) {
+            val intent = Intent(Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:${context.packageName}"))
+            // a phone with no such screen leaves the row as it was
+            runCatching { request.launch(intent) }
+        }
     }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 52.dp)
-            .then(if (state == BurnerFillState.OFF) Modifier.clickable(role = Role.Button, onClick = turnOn) else Modifier)
-            .semantics(mergeDescendants = true) {}
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(id = R.string.burner_fill_passwords),
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (state == BurnerFillState.UNSUPPORTED) TextMuted else Color.Unspecified,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            stringResource(
-                id = when (state) {
-                    BurnerFillState.ON -> R.string.on
-                    BurnerFillState.OFF -> R.string.burner_fill_passwords_turn_on
-                    BurnerFillState.UNSUPPORTED -> R.string.burner_fill_passwords_unsupported
-                },
-            ),
-            style = MaterialTheme.typography.labelMedium,
-            color = when (state) {
-                BurnerFillState.ON -> Color.Unspecified
-                BurnerFillState.OFF -> BlueMedium
-                BurnerFillState.UNSUPPORTED -> TextMuted
-            },
-        )
-    }
+}
+
+/** On says so only while Android says Burner is the one, and offers nothing: turning it off is Android's settings'. */
+@Composable
+internal fun FillPasswordsRow(fill: FillRow) {
+    KitRow(
+        title = stringResource(R.string.burner_fill_passwords),
+        end = when (fill.state) {
+            BurnerFillState.ON -> KitEnd.Value(stringResource(R.string.on))
+            BurnerFillState.OFF -> KitEnd.Act(KitAction(stringResource(R.string.burner_fill_passwords_turn_on), onClick = fill.turnOn))
+            BurnerFillState.UNSUPPORTED -> KitEnd.Value(stringResource(R.string.burner_fill_passwords_unsupported))
+        },
+        enabled = fill.state != BurnerFillState.UNSUPPORTED,
+    )
 }

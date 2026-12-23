@@ -1,47 +1,5 @@
 package com.bringyour.network.ui
 
-import com.bringyour.network.ui.components.FoldSafeAlertDialog
-import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
-import com.bringyour.network.ui.introduction.LocalIntroConnector
-import com.bringyour.network.ui.introduction.IntroConnectorState
-import com.bringyour.network.ui.introduction.FloatingIntroConnector
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.navigation.NavDestination.Companion.hierarchy
-import com.bringyour.network.ui.account.AccountDetailPlaceholder
-import com.bringyour.network.ui.components.ConnectArrangement
-import com.bringyour.network.ui.components.DialogAnchor
-import com.bringyour.network.ui.components.LocalDialogAnchor
-import com.bringyour.network.ui.components.LocalWindowLayout
-import com.bringyour.network.ui.components.NavigationLayout
-import com.bringyour.network.ui.components.connectArrangementFor
-import com.bringyour.network.ui.components.navigationLayoutFor
-import com.bringyour.network.ui.components.recordDialogAnchor
-import com.bringyour.network.ui.components.rememberWindowLayout
-import com.bringyour.network.ui.components.sideBySideSplit
-import com.bringyour.network.ui.components.sidePaneWidth
-import com.bringyour.network.ui.connect.rememberLocationListPosition
-import androidx.navigation.compose.currentBackStackEntryAsState
-import com.bringyour.network.ui.introduction.IntroductionQuickConnect
-import com.bringyour.network.ui.introduction.IntroductionOffer
-import com.bringyour.network.ui.introduction.IntroStepTimer
-import com.bringyour.network.ui.shared.enums.PlanType
-import com.bringyour.network.ui.upgrade.rememberPlanPresentation
-import com.bringyour.network.ui.upgrade.CheckoutRefusal
-import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
-import com.bringyour.network.ui.upgrade.PaymentMethodsScope
-import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
-import com.bringyour.network.ui.upgrade.TrialStatusLine
-import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
-import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
@@ -60,6 +18,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StackedLineChart
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -75,14 +35,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
-import com.bringyour.network.ui.connect.InsufficientBalanceNoticeEffect
-import com.bringyour.network.ui.connect.LowDataWarningAlert
-import com.bringyour.network.ui.connect.ReengagePrompts
-import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
-import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
-import com.bringyour.network.ui.connect.ConnectDrawerState
-import com.bringyour.network.ui.connect.rememberConnectDrawerState
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -98,15 +53,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -114,159 +75,211 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
-import com.bringyour.network.ui.account.AccountLeaderboardRankViewModel
+import androidx.navigation.toRoute
+import com.bringyour.network.R
+import com.bringyour.network.TAG
+import com.bringyour.network.ui.account.AccountDetailPlaceholder
+import com.bringyour.network.ui.account.AccountPagesScreen
+import com.bringyour.network.ui.account.AccountRowsViewModel
 import com.bringyour.network.ui.account.AccountScreen
-import com.bringyour.network.ui.account.AccountSidecarRow
 import com.bringyour.network.ui.account.AccountSidecarRowsState
+import com.bringyour.network.ui.account.AccountViewModel
+import com.bringyour.network.ui.account.ApiKeysScreen
+import com.bringyour.network.ui.account.ExtendersScreen
+import com.bringyour.network.ui.account.GuestAccount
+import com.bringyour.network.ui.account.GuestConversionSheet
+import com.bringyour.network.ui.account.ImportExtendersScreen
+import com.bringyour.network.ui.account.IntroFunnel
+import com.bringyour.network.ui.account.ManageDevicesScreen
+import com.bringyour.network.ui.account.ProviderIdentitiesScreen
+import com.bringyour.network.ui.account.SessionsScreen
+import com.bringyour.network.ui.account.ShareExtendersScreen
+import com.bringyour.network.ui.account.UpgradeEntry
 import com.bringyour.network.ui.account.beta.BetaArea
 import com.bringyour.network.ui.account.beta.BetaCardUi
 import com.bringyour.network.ui.account.beta.BetaExplainerScreen
 import com.bringyour.network.ui.account.beta.BetaScreen
 import com.bringyour.network.ui.account.beta.BetaViewModel
-import com.bringyour.network.ui.account.team.TeamScreen
-import com.bringyour.network.ui.settings.DeveloperScreen
-import com.bringyour.network.ui.settings.LicenseDetailScreen
-import com.bringyour.network.ui.settings.LicensesScreen
-import com.bringyour.network.ui.settings.LogViewerScreen
-import com.bringyour.network.ui.account.ExtendersScreen
-import com.bringyour.network.ui.account.ImportExtendersScreen
-import com.bringyour.network.ui.account.ProviderIdentitiesScreen
-import com.bringyour.network.ui.account.SessionsScreen
-import com.bringyour.network.ui.account.ManageDevicesScreen
-import com.bringyour.network.ui.account.ApiKeysScreen
-import com.bringyour.network.ui.account.ShareExtendersScreen
 import com.bringyour.network.ui.account.bridge.BridgeScreen
-import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
-import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.cloud.CloudEntry
+import com.bringyour.network.ui.account.cloud.CloudLinks
+import com.bringyour.network.ui.account.cloud.CloudMachineLinks
+import com.bringyour.network.ui.account.cloud.CloudMachinesScreen
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
+import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
+import com.bringyour.network.ui.account.page
+import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.shown
+import com.bringyour.network.ui.account.storage.StorageLinks
+import com.bringyour.network.ui.account.storage.StorageMoveScreen
+import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.TeamInviteLinks
+import com.bringyour.network.ui.account.team.TeamJoinScreen
+import com.bringyour.network.ui.account.team.TeamScreen
+import com.bringyour.network.ui.api_error.ApiErrorScreen
+import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
+import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
+import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
+import com.bringyour.network.ui.bot.agents.botAgentsScreens
+import com.bringyour.network.ui.bot.attached.AttachedTask
+import com.bringyour.network.ui.bot.balance.BalanceScreen
+import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
+import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
+import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
+import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
+import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
+import com.bringyour.network.ui.bot.intent.BotAgentInstructionsScreen
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenScreens
+import com.bringyour.network.ui.bot.models.ModelSettingsScreen
+import com.bringyour.network.ui.bot.models.PickerRoutes
+import com.bringyour.network.ui.bot.models.PickerScreen
+import com.bringyour.network.ui.bot.models.PickerTarget
+import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
+import com.bringyour.network.ui.bot.programs.BotProgramsPage
+import com.bringyour.network.ui.bot.run.botRunScreens
+import com.bringyour.network.ui.bot.sessions.botPage
+import com.bringyour.network.ui.bot.sessions.botSessionsScreens
+import com.bringyour.network.ui.burner.BurnerStartPanes
+import com.bringyour.network.ui.burner.burnerScreens
+import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
+import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
 import com.bringyour.network.ui.burner.tools.burnerStoreAction
+import com.bringyour.network.ui.components.ConnectArrangement
+import com.bringyour.network.ui.components.DialogAnchor
+import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.LocalDialogAnchor
+import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.LoginMode
+import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
-import com.bringyour.network.ui.components.proFlightPixelation
-import com.bringyour.network.ui.components.rememberProFlightClock
+import com.bringyour.network.ui.components.connectArrangementFor
+import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
+import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
+import com.bringyour.network.ui.components.proFlightPixelation
+import com.bringyour.network.ui.components.recordDialogAnchor
 import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
 import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.LocalReferralTerms
 import com.bringyour.network.ui.components.referral.ReferralRoyalToast
+import com.bringyour.network.ui.components.rememberProFlightClock
+import com.bringyour.network.ui.components.rememberWindowLayout
+import com.bringyour.network.ui.components.sideBySideSplit
+import com.bringyour.network.ui.components.sidePaneWidth
+import com.bringyour.network.ui.connect.BrowseLocationsScreen
+import com.bringyour.network.ui.connect.ConnectDrawerState
 import com.bringyour.network.ui.connect.ConnectScreen
 import com.bringyour.network.ui.connect.ConnectViewModel
-import com.bringyour.network.ui.feedback.FeedbackScreen
-import com.bringyour.network.ui.feedback.RateUrnetworkScreen
-import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
-import com.bringyour.network.ui.bot.programs.BotProgramsPage
-import com.bringyour.network.ui.bot.agents.BotAgentsPane
-import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
-import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
-import com.bringyour.network.ui.bot.agents.botAgentsScreens
-import com.bringyour.network.ui.bot.sessions.BotHarnessesRoute
-import com.bringyour.network.ui.bot.programs.BotProgramsRoute
-import com.bringyour.network.ui.bot.sessions.BotSessionListRoute
-import com.bringyour.network.ui.bot.sessions.botSessionsScreens
-import com.bringyour.network.ui.bot.BotHomeScreen
-import com.bringyour.network.ui.bot.balance.ComputeBalanceScreen
-import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
-import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
-import com.bringyour.network.ui.bot.models.ModelsScreen
-import com.bringyour.network.ui.bot.models.rememberModelTaskHistory
-import com.bringyour.network.ui.burner.BurnerStartPanes
-import com.bringyour.network.ui.burner.burnerScreens
-import com.bringyour.network.ui.settings.approvals.PendingApprovalsScreen
-import com.bringyour.network.ui.settings.automaticapprovals.AutomaticApprovalsScreen
-import com.bringyour.network.ui.settings.disclosures.PersonalDisclosuresScreen
-import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
-import com.bringyour.network.ui.settings.privacy.PrivacyScreen
-import com.bringyour.network.ui.settings.networkdisclosures.NetworkDisclosuresScreen
-import com.bringyour.network.ui.settings.devices.OtherDeviceReviewRoute
-import com.bringyour.network.ui.settings.networkdisclosures.rememberNetworkDisclosureNavigation
-import com.bringyour.network.ui.settings.networkdisclosures.networkDisclosureSettingsAction
-import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
-import com.bringyour.network.ui.burner.tools.CalendarLinksViewModel
-import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
-import com.bringyour.network.ui.shell.LinkLanding
-import com.bringyour.network.ui.shell.MigrationBarSlot
-import com.bringyour.network.ui.shell.TabSelection
-import com.bringyour.network.ui.shell.TopLevelTabs
-import com.bringyour.network.ui.shell.feedbackSurvey
-import com.bringyour.network.ui.shell.linkLanding
-import com.bringyour.network.ui.shell.tabForDestination
-import com.bringyour.network.ui.shell.tabSelection
-import com.bringyour.network.ui.support.SupportConversationScreen
-import com.bringyour.network.ui.support.SupportNoticesViewModel
-import com.bringyour.network.ui.support.SupportTabBadge
-import androidx.compose.foundation.layout.Column
-import com.bringyour.network.ui.settings.SettingsViewModel
-import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
-import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
-import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
-import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
-import com.bringyour.network.ui.theme.MainBorderBase
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.navigation
-import androidx.navigation.toRoute
-import com.bringyour.network.ui.account.AccountViewModel
-import com.bringyour.network.ui.account.GuestAccount
-import com.bringyour.network.ui.account.GuestConversionSheet
-import com.bringyour.network.ui.account.IntroFunnel
-import com.bringyour.network.ui.account.UpgradeEntry
-import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
-import com.bringyour.network.ui.connect.BrowseLocationsScreen
+import com.bringyour.network.ui.connect.InsufficientBalanceNoticeEffect
 import com.bringyour.network.ui.connect.LocationsListViewModel
-import com.bringyour.network.ui.leaderboard.LeaderboardScreen
-import com.bringyour.network.ui.referrals.ReferralsScreen
-import com.bringyour.network.ui.widgets.WidgetsScreen
-import com.bringyour.network.ui.profile.ProfileScreen
-import com.bringyour.network.ui.profile.ProfileViewModel
-import com.bringyour.network.ui.settings.SettingsScreen
-import com.bringyour.network.ui.settings.connections.ConnectedServicesScreen
-import com.bringyour.network.ui.settings.VlessSettingsScreen
-import com.bringyour.network.ui.settings.HotspotProxyScreen
-import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
-import com.bringyour.network.ui.wallet.EarningsViewModel
-import com.bringyour.network.ui.wallet.EarningsScreen
-import com.bringyour.network.ui.wallet.Top200SignLinks
-import com.bringyour.network.ui.wallet.Top200SignScreen
-import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
-import com.bringyour.network.R
-import com.bringyour.network.TAG
-import com.bringyour.network.ui.api_error.ApiErrorScreen
-import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
-import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
-import com.bringyour.network.ui.excluded_exit_locations.ExcludedExitLocationsScreen
-import com.bringyour.network.ui.components.overlays.OverlayMode
-import com.bringyour.network.ui.introduction.IntroductionInitial
-import com.bringyour.network.ui.introduction.IntroductionReferral
-import com.bringyour.network.ui.introduction.IntroductionSettings
-import com.bringyour.network.ui.introduction.IntroductionUsageBar
-import com.bringyour.network.ui.shared.models.BundleStore
-import com.bringyour.network.ui.shared.models.ProvideControlMode
-import com.bringyour.network.ui.shared.viewmodels.AccountPointsViewModel
-import com.bringyour.network.ui.shared.models.SectionLoad
-import com.bringyour.network.ui.shared.viewmodels.NetworkReliabilityViewModel
-import com.bringyour.network.ui.shared.viewmodels.Plan
-import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
-import com.bringyour.network.ui.stats.AppSplitRulesScreen
-import com.bringyour.network.ui.stats.ContractStatsScreen
+import com.bringyour.network.ui.connect.LowDataWarningAlert
+import com.bringyour.network.ui.connect.ReengagePrompts
 import com.bringyour.network.ui.connect.providerlocations.MockLocationGuideScreen
 import com.bringyour.network.ui.connect.providerlocations.MockLocationSection
 import com.bringyour.network.ui.connect.providerlocations.ProviderLocationsScreen
+import com.bringyour.network.ui.connect.rememberConnectDrawerState
+import com.bringyour.network.ui.connect.rememberLocationListPosition
+import com.bringyour.network.ui.connect.upgradeShowsFreeRefresh
+import com.bringyour.network.ui.connection_region.CantReachRegionPrompt
+import com.bringyour.network.ui.excluded_exit_locations.ExcludedExitLocationsScreen
+import com.bringyour.network.ui.feedback.FeedbackScreen
+import com.bringyour.network.ui.feedback.RateUrnetworkScreen
+import com.bringyour.network.ui.introduction.FloatingIntroConnector
+import com.bringyour.network.ui.introduction.IntroConnectorState
+import com.bringyour.network.ui.introduction.IntroStepTimer
+import com.bringyour.network.ui.introduction.IntroductionInitial
+import com.bringyour.network.ui.introduction.IntroductionOffer
+import com.bringyour.network.ui.introduction.IntroductionQuickConnect
+import com.bringyour.network.ui.introduction.IntroductionReferral
+import com.bringyour.network.ui.introduction.IntroductionSettings
+import com.bringyour.network.ui.introduction.IntroductionUsageBar
+import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
+import com.bringyour.network.ui.leaderboard.LeaderboardScreen
+import com.bringyour.network.ui.profile.ProfileScreen
+import com.bringyour.network.ui.profile.ProfileViewModel
+import com.bringyour.network.ui.referrals.ReferralsScreen
+import com.bringyour.network.ui.settings.DeveloperScreen
+import com.bringyour.network.ui.settings.GuestSettings
+import com.bringyour.network.ui.settings.HotspotProxyScreen
+import com.bringyour.network.ui.settings.LicenseDetailScreen
+import com.bringyour.network.ui.settings.LicensesScreen
+import com.bringyour.network.ui.settings.LogViewerScreen
+import com.bringyour.network.ui.settings.SettingsScreen
+import com.bringyour.network.ui.settings.SettingsViewModel
+import com.bringyour.network.ui.settings.SidecarSetting
+import com.bringyour.network.ui.settings.SidecarSettingsLinks
+import com.bringyour.network.ui.settings.VlessSettingsScreen
+import com.bringyour.network.ui.settings.approvals.ApprovalsScreen
+import com.bringyour.network.ui.settings.automaticapprovals.AutoApprovalsScreen
+import com.bringyour.network.ui.settings.connections.ConnectionsScreen
+import com.bringyour.network.ui.settings.devices.OtherDevicesScreen
+import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
+import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
+import com.bringyour.network.ui.settings.privacy.PrivacyScreen
+import com.bringyour.network.ui.shared.enums.PlanType
+import com.bringyour.network.ui.shared.models.BundleStore
+import com.bringyour.network.ui.shared.models.ProvideControlMode
+import com.bringyour.network.ui.shared.models.SectionLoad
+import com.bringyour.network.ui.shared.viewmodels.AccountPointsViewModel
+import com.bringyour.network.ui.shared.viewmodels.NetworkReliabilityViewModel
+import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
+import com.bringyour.network.ui.shared.viewmodels.Plan
+import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
+import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
+import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
+import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
+import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.ShellTabBadge
+import com.bringyour.network.ui.shell.ShellTabName
+import com.bringyour.network.ui.shell.ShellTap
+import com.bringyour.network.ui.shell.ShellUi
+import com.bringyour.network.ui.shell.shellNavigationLayout
+import com.bringyour.network.ui.stats.AppSplitRulesScreen
+import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
+import com.bringyour.network.ui.stats.SplitRulesScreen
 import com.bringyour.network.ui.stats.TransportSettingsKind
 import com.bringyour.network.ui.stats.TransportSettingsScreen
-import com.bringyour.network.ui.stats.SplitRulesScreen
-import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.support.SupportNoticesViewModel
+import com.bringyour.network.ui.support.SupportScreen
 import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.NavSelected
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.upgrade.CheckoutRefusal
+import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
+import com.bringyour.network.ui.upgrade.PaymentMethodsScope
+import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
+import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
+import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
+import com.bringyour.network.ui.upgrade.rememberPlanPresentation
+import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
+import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
+import com.bringyour.network.ui.wallet.EarningsScreen
+import com.bringyour.network.ui.wallet.EarningsViewModel
+import com.bringyour.network.ui.wallet.Top200SignLinks
+import com.bringyour.network.ui.wallet.Top200SignScreen
+import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.bringyour.sdk.ReliabilityWindow
+import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -366,6 +379,8 @@ private fun MainNavHostContent(
     locationsListViewModel: LocationsListViewModel = hiltViewModel<LocationsListViewModel>(),
     networkReliabilityViewModel: NetworkReliabilityViewModel = hiltViewModel<NetworkReliabilityViewModel>(),
     solanaPaymentViewModel: SolanaPaymentViewModel = hiltViewModel<SolanaPaymentViewModel>(),
+    // posts the notifications of support's replies while the conversation is off screen
+    @Suppress("UNUSED_PARAMETER")
     supportNoticesViewModel: SupportNoticesViewModel = hiltViewModel<SupportNoticesViewModel>(),
 ) {
 
@@ -382,18 +397,14 @@ private fun MainNavHostContent(
     val hasActiveSubscription by subscriptionBalanceViewModel.hasActiveSubscription.collectAsState()
     // the account the purchase overlay names (support inbox 6546)
     val planAccountName by subscriptionBalanceViewModel.planAccountName.collectAsState()
-    // the five-tab shell while the sidecar gate is open, today's four tabs
-    // while it is closed (TopLevelTabs), and the migration bar's slot above
-    // the shell's content (ST1)
-    val sidecarShell by mainNavViewModel.sidecarShell.collectAsState()
-    // the Play testing build's beta preview while the gate is closed: Burner
-    // and Bot in the bar with the explainer (ui/account/beta); never in a
-    // production build
-    val betaPreview by mainNavViewModel.betaPreview.collectAsState()
-    val migrationBar by mainNavViewModel.migrationBar.collectAsState()
-    // support's unread replies, the Support tab's badge in the shell; it also
-    // posts their notifications while the conversation is off screen
-    val supportUnread by supportNoticesViewModel.unread.collectAsState()
+    // the tabs that show, with their badges, and the migration bar above them
+    // (ST1), as the sdk's shell says them: the five while the sidecar gate is
+    // open, else the four the app always had
+    val shell by mainNavViewModel.shell.collectAsState()
+    val sidecarShell = shell.open
+    // the Play testing build's early access while the gate is closed: Burner
+    // and Bot in the bar with the explainer (ui/account/beta)
+    val betaPreview = shell.titled && !shell.open
 
     val navItemColors = NavigationSuiteDefaults.itemColors(
         navigationBarItemColors = NavigationBarItemDefaults.colors(
@@ -427,8 +438,9 @@ private fun MainNavHostContent(
 
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
-    // the bar otherwise and in tabletop (navigationLayoutFor)
-    val navigationLayout = navigationLayoutFor(windowLayout.widthDp, windowLayout.heightDp, windowLayout.tabletop)
+    // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
+    // named tabs take the rail in a lower window too, where it holds them
+    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -449,7 +461,7 @@ private fun MainNavHostContent(
 
             val route = Route.fromString(destination.route ?: "")
             // a screen reached by back, a link or a cross-link selects its tab
-            tabForDestination(route)?.let { tab ->
+            TopLevelScaffoldRoutes.entries.firstOrNull { it.root == route }?.let { tab ->
                 if (currentTopLevelRoute != tab) {
                     mainNavViewModel.setCurrentTopLevelRoute(tab)
                 }
@@ -465,52 +477,50 @@ private fun MainNavHostContent(
         }
     }
 
+    // shows a tab as it was left
+    val showTopLevelRoute: (TopLevelScaffoldRoutes) -> Unit = { screen ->
+        navController.navigate(screen.route) {
+            // from https://developer.android.com/develop/ui/compose/navigation#bottom-nav
+            // Pop up to the start destination of the graph to
+            // avoid building up a large stack of destinations
+            // on the back stack as users select items
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            // Avoid multiple copies of the same destination when
+            // reselecting the same item
+            launchSingleTop = true
+            // Restore state when reselecting a previously selected item
+            restoreState = true
+        }
+    }
+
     /**
      * Select a bottom-bar tab. The bar's own onClick and the dashboard widget both
      * go through here, so a re-tap pops the tab to its root (and collapses the
-     * connect drawer) the same way from either entry. What a tap does is
-     * tabSelection's (ui/shell/TopLevelTabs.kt), for both tab sets.
+     * connect drawer) the same way from either entry. What a tap does is the
+     * sdk's shell's to say.
      */
     val selectTopLevelRoute: (TopLevelScaffoldRoutes) -> Unit = { screen ->
 
-        when (val selection = tabSelection(currentTopLevelRoute, screen, currentRoute)) {
-            is TabSelection.PopToRoot -> {
-                navController.popBackStack(selection.root, inclusive = false)
-            }
-            TabSelection.CollapseConnectDrawer -> {
-                // already on the connect screen: collapse the drawer
-                scope.launch {
-                    connectActionsSheetState.partialExpand()
-                }
-            }
-            is TabSelection.Navigate -> {
-                navController.navigate(selection.route) {
-                    // from https://developer.android.com/develop/ui/compose/navigation#bottom-nav
-                    // Pop up to the start destination of the graph to
-                    // avoid building up a large stack of destinations
-                    // on the back stack as users select items
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
-                    }
-                    // Avoid multiple copies of the same destination when
-                    // reselecting the same item
-                    launchSingleTop = true
-                    // Restore state when reselecting a previously selected item
-                    restoreState = true
-                }
-            }
+        when (mainNavViewModel.tabTap(currentTopLevelRoute, screen, currentRoute == screen.root)) {
+            ShellTap.POP_TO_ROOT -> navController.popBackStack(screen.root, inclusive = false)
+            ShellTap.FOLD_DRAWER -> scope.launch { connectActionsSheetState.partialExpand() }
+            ShellTap.OPEN -> showTopLevelRoute(screen)
         }
         mainNavViewModel.setCurrentTopLevelRoute(screen)
     }
 
-    // the gate opened or closed: a tab the new set lacks gives way to Connect
-    LaunchedEffect(sidecarShell, betaPreview) {
-        val tab = TopLevelTabs.afterGateChange(currentTopLevelRoute, sidecarShell, betaPreview)
+    // the bar's tabs changed: the selected one stays where the bar still has
+    // it, which may draw another screen, else Connect
+    LaunchedEffect(shell.tabs.map { it.screenId }) {
+        val tabId = mainNavViewModel.tabAfterChange(currentTopLevelRoute)
+        val tab = shell.tabs.firstOrNull { it.id == tabId }?.route ?: TopLevelScaffoldRoutes.CONNECT_CONTAINER
         if (tab != currentTopLevelRoute) {
-            selectTopLevelRoute(tab)
+            showTopLevelRoute(tab)
+            mainNavViewModel.setCurrentTopLevelRoute(tab)
         }
     }
-
 
     /**
      * A Home Screen widget tap asked for a screen (MainApplication.widgetRoute,
@@ -525,57 +535,26 @@ private fun MainNavHostContent(
         com.bringyour.network.ui.bot.providers.ProviderDialog(widgetApp.providerInbox)
     }
 
-    // carries out where a link lands (linkLanding, ui/shell/TopLevelTabs.kt)
-    val openLinkLanding: (LinkLanding) -> Unit = { landing ->
-        when (landing) {
-            // the dashboard widget (and the "connect" email link) do exactly what a tap on the Connect tab does
-            LinkLanding.ConnectTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-            LinkLanding.UpgradeForBalanceBlock -> {
-                // a connect blocked by insufficient balance: the upgrade the connect
-                // screen offers in place of Connect
-                selectTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-                navController.navigateToUpgradeForBalanceBlock()
+    // carries out where a link lands: the tab, then the screens on it
+    val openLanding: (ShellLanding) -> Unit = { landing ->
+        shell.tabs.firstOrNull { it.id == landing.tabId }?.route?.let { tab ->
+            if (landing.tap) {
+                // the dashboard widget and the "connect" email link do what a tap on the Connect tab does
+                selectTopLevelRoute(tab)
+            } else {
+                showTopLevelRoute(tab)
+                mainNavViewModel.setCurrentTopLevelRoute(tab)
             }
-            // the payout key's reminder, tapped: Earnings with its Key screen
-            LinkLanding.EarningsKey -> BittensorKeyScreenRequests.openReminder()
-            // the trial reminder (Settings, where the plan row shows the trial)
-            // and the campaign email links to the widgets page and the feedback
-            // survey, with the email's rating or reason pre-filled
-            is LinkLanding.Account -> {
-                selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-                landing.push.forEach { route -> navController.navigate(route) }
-            }
-            LinkLanding.NeedsYou -> {
-                selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
-                navController.navigate(BotAgentsFeedRoute) { launchSingleTop = true }
-            }
-            is LinkLanding.Program -> {
-                selectTopLevelRoute(TopLevelScaffoldRoutes.BOT_CONTAINER)
-                navController.navigate(BotProgramsPage.Program(landing.programId)) { launchSingleTop = true }
-            }
-            // a support reply's notification: the conversation's tab
-            LinkLanding.SupportTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)
-            // the Get Pro screen, which shows the welcome offer while it is active
-            LinkLanding.EmailOffer -> {
-                selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-                navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-            }
-            is LinkLanding.Connect -> {
-                navController.navigate(TopLevelScaffoldRoutes.CONNECT_CONTAINER.route) {
-                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                    launchSingleTop = true
-                    restoreState = true
-                }
-                mainNavViewModel.setCurrentTopLevelRoute(TopLevelScaffoldRoutes.CONNECT_CONTAINER)
-                landing.push?.let { route -> navController.navigate(route) }
-            }
+        }
+        landing.screenIds.forEach { screenId ->
+            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
         }
     }
 
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
-        if (route.startsWith(com.bringyour.network.ui.bot.providers.ProviderRoutes.PREFIX)) {
+        if (route.startsWith(com.bringyour.network.ui.bot.providers.PROVIDER_ROUTE_PREFIX)) {
             if (sidecarShell) widgetApp?.providerInbox?.openNotification(route)
             return@LaunchedEffect
         }
@@ -589,14 +568,14 @@ private fun MainNavHostContent(
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect
         }
-        openLinkLanding(linkLanding(route, gateOpen = sidecarShell))
+        mainNavViewModel.landing(route)?.let(openLanding)
     }
 
-    // the feedback survey: today's Support tab, or Account › Settings › Rate
-    // URnetwork in the five-tab shell (Q-UI-16)
+    // the feedback survey: its own tab, or a page of Settings once the
+    // conversation took the tab (Q-UI-16)
     val openFeedbackSurvey: () -> Unit = {
         if (sidecarShell) {
-            openLinkLanding(feedbackSurvey(gateOpen = true))
+            mainNavViewModel.surveyLanding()?.let(openLanding)
         } else {
             selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)
         }
@@ -625,6 +604,18 @@ private fun MainNavHostContent(
         // the account stack it restores may already end on Earnings: that one
         // opens the Key screen, rather than a second Earnings on top of it
         navController.navigate(Route.Earnings) {
+            launchSingleTop = true
+        }
+    }
+
+    // an invitation to a Team, opened from its link: the page that joins takes it, once (TM2)
+    val teamInvite by TeamInviteLinks.waiting.collectAsState()
+    LaunchedEffect(teamInvite) {
+        if (teamInvite == null || navController.currentDestination?.hasRoute<Route.TeamJoin>() == true) {
+            return@LaunchedEffect
+        }
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
         }
     }
@@ -1161,12 +1152,12 @@ private fun MainNavHostContent(
                         layoutType = navSuiteLayoutType,
 
                         navigationSuiteItems = {
-                            // today's four tabs, icons alone, with the gate
-                            // closed; the shell's five with their titles
-                            // (Q-UI-18), which name them, so the icon says
-                            // nothing more
-                            val titled = TopLevelTabs.titled(sidecarShell, betaPreview)
-                            TopLevelTabs.forGate(sidecarShell, betaPreview).forEach { screen ->
+                            // the tabs the app always had are icons alone;
+                            // the shell's have their titles (Q-UI-18), which
+                            // name them, so the icon says nothing more
+                            val titled = shell.titled
+                            shell.tabs.forEach { tab ->
+                                val screen = tab.route ?: return@forEach
                                 item(
                                     icon = {
 
@@ -1188,15 +1179,13 @@ private fun MainNavHostContent(
 
                                     },
                                     label = if (titled) {
-                                        @Composable { Text(stringResource(id = screen.descriptionId)) }
+                                        @Composable { ShellTabName(stringResource(id = screen.descriptionId)) }
                                     } else {
                                         null
                                     },
                                     alwaysShowLabel = true,
-                                    // support's unread replies, in the shell alone:
-                                    // today's Support tab is the survey
-                                    badge = if (screen == TopLevelScaffoldRoutes.SUPPORT_CONVERSATION && 0 < supportUnread) {
-                                        @Composable { SupportTabBadge(unread = supportUnread) }
+                                    badge = if (0 < tab.badgeCount) {
+                                        @Composable { ShellTabBadge(tab) }
                                     } else {
                                         null
                                     },
@@ -1226,21 +1215,28 @@ private fun MainNavHostContent(
                             }
 
                             Column {
-                            // the migration bar's line above every tab's
-                            // content in the shell (ST1); it takes no room
-                            // while there is no bar
-                            if (sidecarShell) {
-                                MigrationBarSlot(
-                                    bar = migrationBar,
-                                    onOpen = { navController.navigate(Route.Storage) },
-                                )
+                            // the migration bar above every tab's content (ST1)
+                            ShellBarLine(shell.bar) { screenId ->
+                                navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            com.bringyour.network.ui.bot.balance.ComputePlanHost(
+                            com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
                                 openCloud = { indexer ->
                                     val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
                                     navController.navigate(Route.CloudSetup(entry.name))
+                                },
+                                signIn = { added, left ->
+                                    GuestConversionSheet(
+                                        settingsViewModel = settingsViewModel,
+                                        activityResultSender = activityResultSender,
+                                        refreshJwt = subscriptionBalanceViewModel.refreshJwt,
+                                        onAdded = {
+                                            subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                                            added()
+                                        },
+                                        onDismiss = left,
+                                    )
                                 },
                                 switchTab = { burner ->
                                     selectTopLevelRoute(
@@ -1289,9 +1285,8 @@ private fun MainNavHostContent(
                                 },
                                 protocolTabRequested = mainNavViewModel.protocolTabRequested.collectAsState().value,
                                 consumeProtocolTabRequest = mainNavViewModel.consumeProtocolTabRequest,
-                                sidecarShell = sidecarShell,
+                                shell = shell,
                                 openFeedbackSurvey = openFeedbackSurvey,
-                                betaPreview = betaPreview,
                                 // Account › Beta's Send feedback: the existing
                                 // support channel, the conversation in the shell
                                 openSupport = {
@@ -1607,23 +1602,15 @@ fun MainNavContent(
     openProtocolLeaderboard: () -> Unit = {},
     protocolTabRequested: Boolean = false,
     consumeProtocolTabRequest: () -> Unit = {},
-    // the five-tab shell (TopLevelTabs): Account's new rows and Settings'
-    // Rate URnetwork show only in it
-    sidecarShell: Boolean = false,
+    // which of the sidecar's rows Account and Settings show, and whether its screens open
+    shell: ShellUi = ShellUi.CLOSED,
     // the feedback survey, which reaches support while its conversation is not open
     openFeedbackSurvey: () -> Unit = {},
-    // the Play testing build's beta preview (TopLevelTabs.betaPreviewTabs):
-    // Account gets the Leaderboard row its tab left, and Burner and Bot draw
-    // the explainer
-    betaPreview: Boolean = false,
     // the support channel, for Account › Beta's Send feedback
     openSupport: () -> Unit = {},
     accountViewModel: AccountViewModel = hiltViewModel<AccountViewModel>(),
     profileViewModel: ProfileViewModel = hiltViewModel<ProfileViewModel>(),
     accountPointsViewModel: AccountPointsViewModel = hiltViewModel<AccountPointsViewModel>(),
-    // the shell's Leaderboard row's projected rank (A1); it reads nothing
-    // until the row shows, which it does only in the shell
-    accountLeaderboardRankViewModel: AccountLeaderboardRankViewModel = hiltViewModel<AccountLeaderboardRankViewModel>(),
     // the shell's Compute balance row's amount (T7); it reads nothing until
     // the row shows, which it does only in the shell
     computeBalanceViewModel: ComputeBalanceViewModel = hiltViewModel<ComputeBalanceViewModel>(),
@@ -1631,8 +1618,9 @@ fun MainNavContent(
     // shows while it is not hidden, in the Play testing build alone
     betaViewModel: BetaViewModel = hiltViewModel<BetaViewModel>(),
 ) {
+    val sidecarShell = shell.open
+    val betaPreview = shell.titled && !shell.open
     val betaCardUi by betaViewModel.card.collectAsState()
-    val networkDisclosureNavigation = rememberNetworkDisclosureNavigation(navController, sidecarShell)
     val isGuestNetwork by subscriptionBalanceViewModel.isGuestNetwork.collectAsState()
     LaunchedEffect(isGuestNetwork) {
         accountViewModel.setGuestNetwork(isGuestNetwork)
@@ -1678,9 +1666,8 @@ fun MainNavContent(
     // a resize keeps its scroll and an open redeem sheet
     val accountScrollState = rememberScrollState()
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
-    val accountLeaderboardRank by accountLeaderboardRankViewModel.rank.collectAsState()
-    // the profile's name, which Burner fills in as the person's address (B2)
-    val networkUser by accountViewModel.networkUser.collectAsState()
+    // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
+    val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1700,19 +1687,12 @@ fun MainNavContent(
             scrollState = accountScrollState,
             isPresentingRedeemTransferBalanceSheet = accountRedeemSheetOpen,
             setPresentingRedeemTransferBalanceSheet = { accountRedeemSheetOpen = it },
-            sidecarRows = if (sidecarShell) {
+            sidecarRows = if (accountRowsViewModel != null) {
                 AccountSidecarRowsState(
-                    leaderboardRank = accountLeaderboardRank,
-                    setShown = accountLeaderboardRankViewModel::setShown,
-                    computeBalance = computeBalanceRowValue(computeBalanceViewModel.model.state),
-                    setComputeBalanceShown = computeBalanceViewModel::setVisible,
-                )
-            } else if (betaPreview) {
-                // the beta preview's bar has no Leaderboard tab: its row alone
-                AccountSidecarRowsState(
-                    leaderboardRank = accountLeaderboardRank,
-                    setShown = accountLeaderboardRankViewModel::setShown,
-                    rows = listOf(AccountSidecarRow.LEADERBOARD),
+                    rows = { accountRowsViewModel.shown(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden) },
+                    preview = !sidecarShell,
+                    computeBalance = if (sidecarShell) computeBalanceRowValue(computeBalanceViewModel.model.state) else null,
+                    setComputeBalanceShown = if (sidecarShell) computeBalanceViewModel::setVisible else ({}),
                 )
             } else {
                 null
@@ -1765,7 +1745,6 @@ fun MainNavContent(
         // Burner's home, and its open list of mail, beside the screen they open
         BurnerStartPanes(
             navController = navController,
-            profileName = networkUser?.userName.orEmpty(),
             rowWidthDp = paneRowWidth,
             sideWidth = accountListWidth,
         )
@@ -1943,7 +1922,7 @@ fun MainNavContent(
                 )
             }
 
-            // the five-tab shell's Burner, Bot and Support tabs (TopLevelTabs).
+            // the five-tab shell's Burner, Bot and Support tabs.
             // Always in the graph, so a gate that closes under them never
             // leaves the back stack on a screen the graph lacks; reached only
             // from the shell's tab bar
@@ -1953,10 +1932,7 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 // the home and every screen it opens (ui/burner/BurnerNavGraph.kt)
-                burnerScreens(
-                    navController = navController,
-                    profileName = networkUser?.userName.orEmpty(),
-                )
+                burnerScreens(navController)
             }
 
             navigation<Route.BotContainer>(
@@ -1964,46 +1940,48 @@ fun MainNavContent(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                composable<Route.BotHome> { home ->
-                    val history = rememberModelTaskHistory()
-                    val initialTask = remember(home) { history.read().id }
-                    val pickerTask by home.savedStateHandle.getStateFlow("picker_task", initialTask).collectAsState()
-                    BotHomeScreen(
-                        openThreadPrivacy = if (sidecarShell) {
-                            { navController.navigate(Route.Privacy) }
-                        } else null,
-                        pickerTask = pickerTask,
-                        onPickerTask = { task -> home.savedStateHandle.set("picker_task", task) },
-                        openModels = { navController.navigate(Route.BotModels) },
-                        openBalance = { navController.navigate(Route.BotBalance) },
-                        openAgents = { navController.navigate(BotAgentsFeedRoute) },
-                        agentsPane = { modifier -> BotAgentsPane(navController, modifier) },
-                        openSessions = { navController.navigate(BotSessionListRoute) },
-                        openHarnesses = { navController.navigate(BotHarnessesRoute) },
-                        openPrograms = { navController.navigate(BotProgramsRoute()) },
-                        openProgramsPage = { page -> navController.navigate(page) },
-                    )
-                }
+                botRunScreens(navController, openPrivacy = if (sidecarShell) ({ navController.navigate(Route.Privacy) }) else null)
                 composable<Route.BotModels>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    val requested = rememberSaveable { it.savedStateHandle.remove<Boolean>("show_model_settings") == true }
                     val history = rememberModelTaskHistory()
+                    // the task of the page that opened it: the composer's, or the row of Settings > Models
                     val from = rememberSaveable {
-                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read().id
+                        navController.previousBackStackEntry?.savedStateHandle?.get<String>("picker_task") ?: history.read()
                     }
-                    ModelsScreen(
-                        initialTask = from,
-                        taskChanged = { id ->
-                            if (!requested) navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", id)
-                        },
+                    // an open harness' offer is held here alone: never a route, and never a pick
+                    var offer by remember { mutableStateOf<String?>(null) }
+                    val widgetApp = LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
+                    PickerScreen(
+                        target = remember(from) { PickerTarget(task = from) },
                         onBack = { navController.popBackStack() },
+                        routes = PickerRoutes(
+                            settings = { navController.navigate(Route.BotModelSettings) },
+                            plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                            google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
+                            providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
+                            session = { offer = it },
+                        ),
+                        onTask = { navController.previousBackStackEntry?.savedStateHandle?.set("picker_task", it) },
+                    )
+                    offer?.let { AttachedTask(it) { offer = null } }
+                }
+                composable<Route.BotModelSettings>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    ModelSettingsScreen(
+                        onBack = { navController.popBackStack() },
+                        openPicker = { task ->
+                            entry.savedStateHandle["picker_task"] = task
+                            navController.navigate(Route.BotModels)
+                        },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
-                        openGoogle = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
-                        settingsRequested = requested,
                     )
                 }
                 composable<Route.BotBalance>(
@@ -2012,20 +1990,21 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                    BalanceScreen(onBack = { navController.popBackStack() })
                 }
                 botAgentsScreens(navController)
                 botSessionsScreens(navController)
+                botLeftOpenScreens(navController, openPrivacy = if (sidecarShell) ({ navController.navigate(Route.Privacy) }) else null)
             }
 
             composable<Route.SupportConversation>(
                 enterTransition = { EnterTransition.None },
                 exitTransition = { ExitTransition.None }
             ) {
-                SupportConversationScreen(openFeedback = openFeedbackSurvey)
+                SupportScreen(openRate = openFeedbackSurvey)
             }
 
-            // the beta preview's Burner and Bot tabs (TopLevelTabs.betaPreviewTabs):
+            // the beta preview's Burner and Bot tabs (ui/account/beta):
             // the explainer, with nothing of Burner or Bot behind it (Q1).
             // Always in the graph, as the shell's tabs are
             composable<Route.BetaBurner>(
@@ -2232,6 +2211,22 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { backStackEntry ->
+                    val sidecarSettings = if (sidecarShell) {
+                        SidecarSettingsLinks(shell.settingsRows) { setting ->
+                            navController.openSidecarSetting(setting, signedIn = accountViewModel.loginMode == LoginMode.Authenticated)
+                        }
+                    } else {
+                        null
+                    }
+                    if (sidecarSettings != null && accountViewModel.loginMode == LoginMode.Guest) {
+                        GuestSettings(
+                            links = sidecarSettings,
+                            onCreateAccount = { navController.navigate(Route.GuestConversion) },
+                            onRate = { navController.navigate(Route.RateUrnetwork) },
+                            onBack = { navController.popBackStack() },
+                        )
+                        return@composable
+                    }
                     // opened by the product-updates prompt's Open Settings,
                     // which may reuse a Settings already on top: a flow, so
                     // that one sees it too
@@ -2271,43 +2266,7 @@ fun MainNavContent(
                         } else {
                             null
                         },
-                        openAutomaticApprovals = if (sidecarShell) {
-                            { navController.navigate(Route.AutomaticApprovals) }
-                        } else null,
-                        openPendingApprovals = if (sidecarShell) {
-                            { navController.navigate(Route.PendingApprovals) }
-                        } else null,
-                        openPrivacy = if (sidecarShell) {
-                            { navController.navigate(Route.Privacy) }
-                        } else null,
-                        openPersonalDisclosures = if (sidecarShell) {
-                            { navController.navigate(Route.PersonalDisclosures) }
-                        } else null,
-                        openNetworkDisclosures = if (sidecarShell) {
-                            networkDisclosureSettingsAction(navController, backStackEntry, networkDisclosureNavigation)
-                        } else null,
-                        openOtherDevices = if (sidecarShell) {
-                            { navController.navigate(Route.OtherDevices) }
-                        } else null,
-                        openCalendarLinks = if (sidecarShell) {
-                            { navController.navigate(Route.CalendarLinks) }
-                        } else {
-                            null
-                        },
-                        openModelsSettings = if (sidecarShell) {
-                            {
-                                navController.navigate(Route.BotModels)
-                                navController.currentBackStackEntry?.savedStateHandle?.set("show_model_settings", true)
-                            }
-                        } else null,
-                        openConnectedServices = if (sidecarShell) {
-                            { navController.navigate(Route.ConnectedServices) }
-                        } else {
-                            null
-                        },
-                        openAgentSettings = if (sidecarShell) {
-                            { navController.navigate(AgentSettingsRoute) }
-                        } else null,
+                        sidecarSettings = sidecarSettings,
                         productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,
                     )
                 }
@@ -2318,7 +2277,17 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        AgentSettingsScreen(onBack = { navController.popBackStack() })
+                        AgentSettingsScreen(
+                            onBack = { navController.popBackStack() },
+                            openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<BotAgentInstructionsRoute> {
+                    if (sidecarShell) {
+                        BotAgentInstructionsScreen(hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2330,10 +2299,10 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        AutomaticApprovalsScreen(
+                        AutoApprovalsScreen(
                             viewModel = hiltViewModel(),
                             onBack = { navController.popBackStack() },
-                            openDisclosures = { navController.navigate(Route.PersonalDisclosures) },
+                            openDisclosures = { navController.navigate(Route.Disclosures) },
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -2346,7 +2315,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PendingApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        ApprovalsScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2363,14 +2332,14 @@ fun MainNavContent(
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
                 }
-                composable<Route.PersonalDisclosures>(
+                composable<Route.Disclosures>(
                     enterTransition = NavigationAnimations.enterTransition(),
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PersonalDisclosuresScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        DisclosuresScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2382,26 +2351,9 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        OtherDeviceReviewRoute(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        OtherDevicesScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
-                    }
-                }
-                composable<Route.NetworkDisclosures>(
-                    enterTransition = NavigationAnimations.enterTransition(),
-                    exitTransition = NavigationAnimations.exitTransition(),
-                    popEnterTransition = NavigationAnimations.popEnterTransition(),
-                    popExitTransition = NavigationAnimations.popExitTransition()
-                ) { entry ->
-                    if (sidecarShell) {
-                        NetworkDisclosuresScreen(networkDisclosureNavigation.routeFor(entry), onBack = {
-                            if (navController.currentBackStackEntry === entry) navController.popBackStack()
-                        })
-                    } else {
-                        val currentEntry by navController.currentBackStackEntryAsState()
-                        LaunchedEffect(currentEntry, entry) {
-                            if (currentEntry === entry) navController.popBackStack()
-                        }
                     }
                 }
                 composable<Route.CalendarLinks>(
@@ -2427,7 +2379,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) { entry ->
                     if (sidecarShell) {
-                        ConnectedServicesScreen(onBack = { navController.popBackStack() })
+                        ConnectionsScreen(
+                            viewModel = hiltViewModel(),
+                            onBack = { navController.popBackStack() },
+                            openDisclosures = { navController.navigate(Route.Disclosures) },
+                        )
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -2470,6 +2426,39 @@ fun MainNavContent(
                     )
                 }
 
+                // Account -> Network (A1): the location and provider chooser
+                composable<Route.AccountNetwork>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    BrowseLocationsScreen(
+                        navController = navController,
+                        connectViewModel = connectViewModel,
+                        locationsListViewModel = locationsListViewModel,
+                        connectActionsSheetState = connectActionsSheetState,
+                        listPosition = locationListPosition,
+                    )
+                }
+
+                // Account -> Account (A1): the person's own pages
+                composable<Route.AccountPages>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    // a tap while this page leaves opens nothing over the next one
+                    val shows = { navController.currentBackStackEntry === entry }
+                    AccountPagesScreen(
+                        rows = accountRowsViewModel?.page(preview = !sidecarShell, beta = betaCardUi != BetaCardUi.Hidden).orEmpty(),
+                        guest = accountViewModel.loginMode != LoginMode.Authenticated,
+                        navigate = { if (shows()) navController.navigate(it) },
+                        onBack = { if (shows()) navController.popBackStack() },
+                    )
+                }
+
                 // Account -> Leaderboard (A2) in the shell, beside the list
                 // from medium width (Q-UI-17)
                 composable<Route.AccountLeaderboard>(
@@ -2495,7 +2484,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
                     if (sidecarShell) {
-                        ComputeBalanceScreen(onBack = { navController.popBackStack() })
+                        BalanceScreen(onBack = { navController.popBackStack() })
                     } else {
                         val currentEntry by navController.currentBackStackEntryAsState()
                         LaunchedEffect(currentEntry, entry) {
@@ -2509,7 +2498,23 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
-                    TeamScreen(navController = navController, entry = entry)
+                    // a tap while this page leaves opens nothing over the next one
+                    val shows = { navController.currentBackStackEntry === entry }
+                    TeamScreen(
+                        viewModel = hiltViewModel(entry),
+                        onBack = { if (shows()) navController.popBackStack() },
+                        onOpenDevices = { if (shows()) navController.navigate(Route.ManageDevices) },
+                        onJoin = { if (shows()) navController.navigate(Route.TeamJoin) },
+                    )
+                }
+                // whoever was sent an invitation, whatever their own network has
+                composable<Route.TeamJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2547,7 +2552,43 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
-                    StorageScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())
+                    if (sidecarShell) {
+                        StorageScreen(
+                            viewModel = hiltViewModel(),
+                            links = StorageLinks(
+                                pair = { navController.navigate(Route.StoragePairing) },
+                                chooseIndexer = burnerStoreAction(),
+                                cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                            ),
+                            onBack = { navController.popBackStack() },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StoragePairing>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StoragePairScreen(onBack = { navController.popBackStack() }, onChooseStore = burnerStoreAction())
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.StorageMove>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    if (sidecarShell) {
+                        StorageMoveScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
                 }
                 composable<Route.CloudSetup>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2555,11 +2596,38 @@ fun MainNavContent(
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) { entry ->
-                    val opened = CloudEntry.entries.firstOrNull { it.name == entry.toRoute<Route.CloudSetup>().entry }
+                    val route = entry.toRoute<Route.CloudSetup>()
+                    val opened = CloudEntry.entries.firstOrNull { it.name == route.entry }
                     if (sidecarShell && opened != null) {
                         CloudSetupScreen(
                             viewModel = hiltViewModel(),
                             entry = opened,
+                            onBack = { navController.popBackStack() },
+                            resumeKey = route.key,
+                            links = CloudLinks(
+                                approvals = { navController.navigate(Route.PendingApprovals) },
+                                machines = { key -> navController.navigate(Route.CloudMachines(key)) },
+                                moveStorage = { navController.navigate(Route.StorageMove) },
+                            ),
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                composable<Route.CloudMachines>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    if (sidecarShell) {
+                        CloudMachinesScreen(
+                            viewModel = hiltViewModel(),
+                            openKey = entry.toRoute<Route.CloudMachines>().key,
+                            links = CloudMachineLinks(
+                                setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
+                                moveStorage = { navController.navigate(Route.StorageMove) },
+                            ),
                             onBack = { navController.popBackStack() },
                         )
                     } else {
@@ -2573,10 +2641,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() })
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2589,11 +2654,7 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     if (sidecarShell) {
-                        PlansScreen(
-                            viewModel = hiltViewModel(),
-                            onBack = { navController.popBackStack() },
-                            googleOnly = true,
-                        )
+                        PlansScreen(onBack = { navController.popBackStack() }, googleOnly = true)
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2806,6 +2867,51 @@ fun MainNavContent(
 
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
+
+/**
+ * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
+ * [itemId] where there are many; [once] keeps the one that already shows.
+ */
+private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
+    val route = when (screenId) {
+        "settings" -> Route.Settings
+        "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
+        "widgets" -> Route.Widgets
+        "needs_you" -> BotAgentsFeedRoute
+        // a program that finished (T14)
+        "program" -> BotProgramsPage.Program(itemId)
+        "provider_locations" -> Route.ProviderLocations
+        "contract_stats" -> Route.ContractStats(provider = false)
+        "storage" -> Route.Storage
+        "storage_move" -> Route.StorageMove
+        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
+        "upgrade_for_balance" -> return navigateToUpgradeForBalanceBlock()
+        // the welcome offer, while it is active
+        "upgrade_for_email" -> return navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
+        // the payout key's reminder: Earnings with its Key screen
+        "earnings_key" -> return BittensorKeyScreenRequests.openReminder()
+        else -> return
+    }
+    navigate(route) { launchSingleTop = once }
+}
+
+private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
+    when (setting) {
+        SidecarSetting.PendingApprovals -> navigate(Route.PendingApprovals)
+        SidecarSetting.AutomaticApprovals -> navigate(Route.AutomaticApprovals)
+        SidecarSetting.Privacy -> navigate(Route.Privacy)
+        SidecarSetting.Disclosures -> navigate(Route.Disclosures)
+        SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
+        SidecarSetting.ConnectedServices -> navigate(Route.ConnectedServices)
+        SidecarSetting.Calendars -> navigate(Route.CalendarLinks)
+        SidecarSetting.Agents -> navigate(AgentSettingsRoute)
+        SidecarSetting.Models -> navigate(Route.BotModelSettings)
+        SidecarSetting.Memory -> navigate(SettingsMemoryRoute)
+        SidecarSetting.DefaultMentor -> navigate(BotProgramsPage.Amplifiers())
+        SidecarSetting.Widgets -> navigate(Route.Widgets)
+        SidecarSetting.Extenders -> navigate(if (signedIn) Route.Extenders else Route.GuestConversion)
+    }
+}
 
 object NavigationAnimations {
     // Forward navigation (entering a new screen) - fade in with subtle slide from right

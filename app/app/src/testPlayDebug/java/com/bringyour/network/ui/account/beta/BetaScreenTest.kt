@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.FakeSidecarShell
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarGateStore
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -90,7 +91,7 @@ class BetaScreenTest {
         compose.onAllNodesWithText(text, substring = substring).assertCountEquals(0)
     }
 
-    private val honesty = "Burner and Bot are new and haven't been audited yet."
+    private val honesty = "Burner and Bot are new and haven’t been audited yet."
 
     @Test
     fun anAccountNotInGetsTheRequestCard() {
@@ -141,7 +142,7 @@ class BetaScreenTest {
     @Test
     fun anUnrecognizedPauseDoesNotPromiseDailyAdmissions() {
         frame(BetaCardUi.Waiting(place = null, requestTimeMillis = 0L, paused = null, addingPaused = true))
-        shows("You're on the waitlist")
+        shows("You’re on the waitlist")
         absent("We add people every day", substring = true)
         shows("Leave the waitlist")
     }
@@ -150,8 +151,8 @@ class BetaScreenTest {
     fun aRequestedAccountGetsItsPlaceTheCountWaitingTheBarAndTheNote() {
         val card = BetaCardUi.Waiting(place = BetaPlace(412L, 2_318L), requestTimeMillis = 1_765_000_000_000L, paused = null)
         val calls = frame(card)
-        shows("You're on the waitlist")
-        shows("We add people every day. When you're in, this card shows your beta links, and the apps and ur.io/app turn on Burner and Bot.")
+        shows("You’re on the waitlist")
+        shows("We add people every day. When you’re in, this card shows your beta links, and the apps and ur.io/app turn on Burner and Bot.")
         shows("Account Harbor")
         compose.onNodeWithText("Asked on ", substring = true).performScrollTo().assertIsDisplayed()
         // the server's two counts, as they come, grouped for the language
@@ -162,7 +163,7 @@ class BetaScreenTest {
         shows("Front of the line")
         shows("Newest request")
         shows("Your place moves up as people ahead of you get in. Each day a few people are picked at random, so you could get in sooner.")
-        absent("We've paused adding people", substring = true)
+        absent("We’ve paused adding people", substring = true)
         absent("Request beta")
 
         compose.onNodeWithTag(BETA_LEAVE_TAG).performScrollTo().performClick()
@@ -172,7 +173,7 @@ class BetaScreenTest {
     @Test
     fun aPlaceThatDoesNotFitShowsNoFigures() {
         frame(BetaCardUi.Waiting(place = null, requestTimeMillis = 0L, paused = null))
-        shows("You're on the waitlist")
+        shows("You’re on the waitlist")
         compose.onAllNodesWithTag(BETA_PLACE_TAG).assertCountEquals(0)
         absent("Your place in line")
         absent("Asked on ", substring = true)
@@ -181,8 +182,8 @@ class BetaScreenTest {
     @Test
     fun aPausedWaitlistGetsTheReasonLine() {
         frame(BetaCardUi.Waiting(place = BetaPlace(3L, 9L), requestTimeMillis = 0L, paused = BetaPauseReason.FIXING))
-        shows("We've paused adding people to the beta while we fix a problem in the beta. You stay on the waitlist, and adding starts again once that's done.")
-        absent("We add people every day. When you're in", substring = true)
+        shows("We’ve paused adding people to the beta while we fix a problem in the beta. You stay on the waitlist, and adding starts again once that’s done.")
+        absent("We add people every day. When you’re in", substring = true)
         // the place still shows while paused
         shows("Your place in line")
     }
@@ -207,7 +208,7 @@ class BetaScreenTest {
             BetaLink(BetaLinkPlatform.WEB, BETA_WEB_APP_URL),
         )
         val calls = frame(BetaCardUi.Member(links))
-        shows("You're in the beta")
+        shows("You’re in the beta")
         shows("Burner and Bot are on for Harbor. Install the beta build on each device where you want them.")
         shows("iPhone, iPad and Mac")
         shows("Open in TestFlight")
@@ -219,7 +220,7 @@ class BetaScreenTest {
         shows("Send feedback")
         shows("Leave the beta")
         absent("Request beta")
-        absent("You're on the waitlist")
+        absent("You’re on the waitlist")
 
         compose.onNodeWithText("Open in TestFlight").performScrollTo().performClick()
         compose.onNodeWithText("Open ur.io/app").performScrollTo().performClick()
@@ -247,7 +248,7 @@ class BetaScreenTest {
     @Test
     fun aGuestGetsTheGuestLineAndCreateAccount() {
         val calls = frame(BetaCardUi.Guest)
-        shows("You're signed in as a guest. Guest accounts can't join the beta, because the beta stays with your account across devices. Create an account with an email, a phone, Apple, Google or a wallet, then request the beta.")
+        shows("You’re signed in as a guest. Guest accounts can’t join the beta, because the beta stays with your account across devices. Create an account with an email, a phone, Apple, Google or a wallet, then request the beta.")
         absent("Request beta")
         compose.onNodeWithTag(BETA_CREATE_ACCOUNT_TAG).performScrollTo().performClick()
         assertEquals(1, calls.createAccount)
@@ -280,7 +281,7 @@ class BetaScreenTest {
     fun burnersExplainerAsksForTheBeta() {
         val calls = explainer(BetaArea.BURNER, BetaExplainerUi.Request)
         shows("Burner is in beta")
-        shows("You need to be in the beta to turn on Burner. Request the beta and we'll add you from the waitlist; we add people every day.")
+        shows("You need to be in the beta to turn on Burner. Request the beta and we’ll add you from the waitlist; we add people every day.")
         compose.onNodeWithTag(BETA_REQUEST_TAG).performClick()
         assertEquals(1, calls.request)
     }
@@ -289,7 +290,7 @@ class BetaScreenTest {
     fun botsExplainerTellsAGuestToCreateAnAccount() {
         val calls = explainer(BetaArea.BOT, BetaExplainerUi.Guest)
         shows("Bot is in beta")
-        shows("You need to be in the beta to turn on Bot, and guest accounts can't join. Create an account, then request the beta.")
+        shows("You need to be in the beta to turn on Bot, and guest accounts can’t join. Create an account, then request the beta.")
         compose.onNodeWithTag(BETA_CREATE_ACCOUNT_TAG).performClick()
         assertEquals(1, calls.createAccount)
     }
@@ -297,8 +298,8 @@ class BetaScreenTest {
     @Test
     fun theExplainerShowsThePlaceAndThePause() {
         explainer(BetaArea.BOT, BetaExplainerUi.Waiting(place = BetaPlace(412L, 2_318L), paused = BetaPauseReason.CAPACITY))
-        shows("You're on the waitlist. Your place: 412 of 2,318. We add people every day, and Bot turns on here when you're in.")
-        shows("We've paused adding people to the beta while we add capacity. You stay on the waitlist, and adding starts again once that's done.")
+        shows("You’re on the waitlist. Your place: 412 of 2,318. We add people every day, and Bot turns on here when you’re in.")
+        shows("We’ve paused adding people to the beta while we add capacity. You stay on the waitlist, and adding starts again once that’s done.")
         absent("Request beta")
     }
 
@@ -312,15 +313,11 @@ class BetaScreenTest {
     // the chain: the view model over BetaAccess over a fake sdk and the gate
 
     private class FakeSdk : BetaSdk {
-        val availability = mutableListOf<(Boolean?) -> Unit>()
         val leaves = mutableListOf<(BetaCallResult) -> Unit>()
         val events = mutableListOf<BetaEvent>()
         var otherCalls = 0
 
         override fun followNetwork(onChange: (String?, () -> Boolean) -> Unit) = onChange("n1") { true }
-        override fun readAvailability(answer: (Boolean?) -> Unit) {
-            availability += answer
-        }
         override fun request(answer: (BetaCallResult) -> Unit) {
             otherCalls += 1
         }
@@ -343,10 +340,18 @@ class BetaScreenTest {
         }
     }
 
+    private fun gate(shell: FakeSidecarShell, store: SidecarGateStore = Store(), testChannel: Boolean = true) = SidecarAppGate(
+        developerSwitchAllowed = false,
+        testChannel = testChannel,
+        store = store,
+        openShell = { shell },
+        post = { it() },
+    ).apply { follow() }
+
     @Test
     fun aVisibleCardCountsOnceForEachVisitAcrossAllStates() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val gate = gate(FakeSidecarShell())
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         val visiting = androidx.compose.runtime.mutableStateOf(false)
@@ -382,7 +387,7 @@ class BetaScreenTest {
     @Test
     fun theExplainerCountsEachAreaOnceWhileItsStateChanges() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store(), testChannel = true)
+        val gate = gate(FakeSidecarShell())
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         val area = androidx.compose.runtime.mutableStateOf(BetaArea.BURNER)
@@ -408,13 +413,13 @@ class BetaScreenTest {
     fun aMembersLeaveTurnsBurnerAndBotOffAndDeletesNothing() {
         val sdk = FakeSdk()
         val store = Store()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = store, testChannel = true)
+        val shell = FakeSidecarShell()
+        val gate = gate(shell, store)
         val access = BetaAccess(testChannel = true, sdk = sdk, gate = gate, post = { it() })
         val viewModel = BetaViewModel(access)
         var planReads = 0
         access.beginPlanRead()?.invoke(EarlyAccessState(EarlyAccessView.ADMITTED))
-        sdk.availability.removeAt(0)(true)
-        assertTrue("on for a member", gate.open.value)
+        assertEquals("beta member 1", shell.calls.last())
 
         compose.setContent {
             URNetworkTheme {
@@ -433,7 +438,7 @@ class BetaScreenTest {
         compose.runOnIdle { sdk.leaves.removeAt(0)(BetaCallResult.TAKEN) }
         compose.waitForIdle()
 
-        assertFalse("off once the server took the leave", gate.open.value)
+        assertEquals("off once the server took the leave", "beta offered 1", shell.calls.last())
         assertEquals(1, planReads)
         // The request card replaces the member card during the same visit.
         compose.onNodeWithTag(BETA_REQUEST_TAG).assertExists()
@@ -446,7 +451,7 @@ class BetaScreenTest {
     @Test
     fun aBuildWithoutTheSwitchDrawsNoBetaString() {
         val sdk = FakeSdk()
-        val gate = SidecarAppGate(developerSwitchAllowed = false, store = Store())
+        val gate = gate(FakeSidecarShell(), testChannel = false)
         val access = BetaAccess(testChannel = false, sdk = sdk, gate = gate, post = { it() })
         // whatever the plan says, the production build reads none of it
         for (view in EarlyAccessView.entries) {
@@ -489,6 +494,5 @@ class BetaScreenTest {
         }
         assertFalse(gate.open.value)
         assertTrue(sdk.events.isEmpty())
-        assertTrue(sdk.availability.isEmpty())
     }
 }

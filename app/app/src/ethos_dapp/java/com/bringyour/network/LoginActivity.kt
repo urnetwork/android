@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import com.bringyour.network.sidecar.SidecarConnectPages
 import com.bringyour.network.ui.LoginNavHost
 import com.bringyour.network.ui.login.BITTENSOR_SIGN_PURPOSE_CONNECT
 import com.bringyour.network.ui.login.BITTENSOR_SIGN_PURPOSE_CREATE
@@ -159,6 +160,11 @@ class LoginActivity : AppCompatActivity() {
             // a recreated activity already handled its link: running it again
             // would repeat the sign-in (an ur://…?auth_code= hand-off twice)
             intent?.data?.takeIf { firstCreation }?.let { u ->
+                // the end of a sign-in to a cloud, which a page of the sidecar's waits for
+                if (SidecarConnectPages.cameBack(this, u)) {
+                    finish()
+                    return
+                }
                 // a Microsoft or X sign-in return, else null
                 val browserSignIn = browserSignInReturnProvider(u)
                 if (isAppleOAuthReturn(u)) {
@@ -237,7 +243,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
-                    Log.i(TAG, "createWithUri $u")
+                    Log.i(TAG, "createWithUri ${u.host}${u.path}")
                     createWithUri(u)
                 }
             }
@@ -309,6 +315,9 @@ class LoginActivity : AppCompatActivity() {
         targetUrl = queryParameters.remove("target")
 
         defaultLocation = extractDefaultLocation(uri)
+
+        // an invitation to a Team: its page opens in the app, once someone is signed in
+        com.bringyour.network.ui.account.team.TeamInviteLinks.deliver(uri)
 
         // a campaign email landing link: park the in-app destination (and the
         // feedback pre-fill) for MainNavHost, then continue the normal entry

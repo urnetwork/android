@@ -1,0 +1,154 @@
+package com.bringyour.network.ui.burner.mail
+
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitMore
+import com.bringyour.network.ui.kit.rows
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.SidecarMailContent
+import com.bringyour.sdk.SidecarMailFile
+import com.bringyour.sdk.SidecarMailMessage
+import com.bringyour.sdk.SidecarMailMessageSnapshot
+import com.bringyour.sdk.SidecarMailMessageViewController
+
+/** One message (B12, B19; sdk, sidecar_mail_message_view_controller.go). */
+@Immutable
+internal data class MessageUi(
+    val id: String,
+    val read: PageRead,
+    val message: Message? = null,
+    val content: MessageContent? = null,
+    val files: List<MailFile> = emptyList(),
+    val moreFiles: KitMore = KitMore.End,
+    val fileCount: Int = 0,
+    val fileByteCount: Long = 0,
+    val filesByKind: Boolean = false,
+    val canSearchFiles: Boolean = false,
+    val bar: List<MessageAct> = emptyList(),
+    val menu: List<MessageAct> = emptyList(),
+    // an Sdk.SidecarMailUnsubscribe*, and the refusal's id
+    val unsubscribe: String = "",
+    val canUnsubscribe: Boolean = false,
+    val unsubscribeErrorId: String = "",
+    val notice: MailNotice? = null,
+)
+
+/** What a person can do: an Sdk.SidecarMailAct* or Sdk.SidecarMailChange*, and whether the screen closes on it. */
+@Immutable
+internal data class MessageAct(val act: String, val leaves: Boolean = false)
+
+/** A message but for its words. It is someone's mail, so it is never printed. */
+@Immutable
+internal data class Message(
+    // the sender's own claim, and the address that it is beside
+    val senderName: String = "",
+    val senderAddress: String = "",
+    val senderInitial: String = "",
+    val senderColor: Int = 0,
+    val subject: String = "",
+    val timeMillis: Long = 0,
+    val address: String = "",
+    // the category it landed in, by its label and as it is called
+    val category: String = "",
+    val categoryName: String = "",
+    val inTrash: Boolean = false,
+    val inSpam: Boolean = false,
+    val spamReason: String = "",
+    val spamPercent: Int = -1,
+    // an Sdk.SidecarMailLabel*, and the receiver's words on what it rests on
+    val label: String = "",
+    val labelStatement: String = "",
+    val code: String = "",
+    val codeText: String = "",
+    val replyFrom: String = "",
+    // an Sdk.SidecarMailReply*
+    val replyBlocked: String = "",
+    val canBlockSender: Boolean = false,
+) {
+    override fun toString() = "Message"
+}
+
+/** The sender's words: blocks of pieces, a block to a line of the page, so a long text is drawn as it is scrolled to. */
+@Immutable
+internal class MessageContent(val blocks: List<List<TextPart>>, val headers: List<Pair<String, String>>)
+
+/** Text, or an address on the web with whose it is. */
+@Immutable
+internal class TextPart(val text: String, val url: String = "", val host: String = "")
+
+@Immutable
+internal data class MailFile(
+    override val key: String,
+    val name: String,
+    // an Sdk.SidecarMailFile*
+    val kind: String,
+    val byteCount: Long,
+) : KitRowValue {
+    override fun toString() = "MailFile"
+}
+
+internal fun messageController(controller: SidecarMailMessageViewController) =
+    object : KitController<SidecarMailMessageSnapshot, MessageUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long): SidecarMailMessageSnapshot? = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarMailMessageSnapshot) = snapshot.version
+        override fun close() = controller.close()
+
+        override fun read(snapshot: SidecarMailMessageSnapshot, previous: MessageUi?) = MessageUi(
+            id = snapshot.id,
+            read = snapshot.read.toPage(),
+            message = snapshot.message?.let(::message),
+            content = if (snapshot.keepContent) previous?.content else snapshot.content?.let(::content),
+            files = snapshot.fileList.rows(previous?.files, snapshot.files::get, ::file),
+            moreFiles = kitMore(snapshot.fileList.hasOlder, snapshot.fileList.older),
+            fileCount = snapshot.fileCount.toInt(),
+            fileByteCount = snapshot.fileByteCount,
+            filesByKind = snapshot.filesByKind,
+            canSearchFiles = snapshot.canSearchFiles,
+            bar = sdkValues(snapshot.bar.len(), snapshot.bar::get) { MessageAct(it.act, it.leaves) },
+            menu = sdkValues(snapshot.menu.len(), snapshot.menu::get) { MessageAct(it.act, it.leaves) },
+            unsubscribe = snapshot.unsubscribe.state,
+            canUnsubscribe = snapshot.unsubscribe.canSend,
+            unsubscribeErrorId = snapshot.unsubscribe.errorId,
+            notice = snapshot.notice?.toUi(),
+        )
+    }
+
+private fun message(message: SidecarMailMessage) = Message(
+    senderName = message.senderName,
+    senderAddress = message.senderAddress,
+    senderInitial = message.senderInitial,
+    senderColor = message.senderColor.toInt(),
+    subject = message.subject,
+    timeMillis = message.timeMillis,
+    address = message.address,
+    category = message.category,
+    categoryName = message.categoryName,
+    inTrash = message.inTrash,
+    inSpam = message.inSpam,
+    spamReason = message.spamReason,
+    spamPercent = message.spamPercent.toInt(),
+    label = message.label,
+    labelStatement = message.labelStatement,
+    code = message.code,
+    codeText = message.codeText,
+    replyFrom = message.replyFrom,
+    replyBlocked = message.replyBlocked,
+    canBlockSender = message.canBlockSender,
+)
+
+private fun content(content: SidecarMailContent): MessageContent {
+    val parts = sdkValues(content.parts.len(), content.parts::get) { it.block to TextPart(it.text, it.url, it.host) }
+    return MessageContent(
+        // the blocks come in their order
+        blocks = parts.groupBy({ it.first }, { it.second }).values.toList(),
+        headers = sdkValues(content.headers.len(), content.headers::get) { it.name to it.value },
+    )
+}
+
+private fun file(file: SidecarMailFile) = MailFile(file.key, file.name, file.kind, file.byteCount)

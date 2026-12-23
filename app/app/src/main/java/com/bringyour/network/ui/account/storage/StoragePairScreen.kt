@@ -1,279 +1,259 @@
 package com.bringyour.network.ui.account.storage
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import java.text.DateFormat
-import java.util.Date
-import kotlinx.coroutines.delay
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitCode
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitConfirm
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
-/** ST18. The parent supplies a store setup action only for a current verified Owner. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** What Paired devices asks for. */
+internal interface StoragePairActions {
+    fun refresh() = Unit
+    fun older() = Unit
+    fun newer() = Unit
+    fun open() = Unit
+    fun offer(device: PairedDevice) = Unit
+    fun compare(device: PairedDevice) = Unit
+    fun closeNumber() = Unit
+    fun confirm(number: PairNumber, matches: Boolean) = Unit
+    fun unpair(device: PairedDevice) = Unit
+    fun dismissNotice() = Unit
+}
+
+/** ST18: the devices this one pairs with while each keeps its own storage. */
 @Composable
-internal fun StoragePairScreen(onBack: () -> Unit, onChooseStore: (() -> Unit)? = null) {
-    val viewModel = hiltViewModel<StorageViewModel>()
+internal fun StoragePairScreen(onBack: () -> Unit, onChooseStore: (() -> Unit)? = null, viewModel: StoragePairViewModel = hiltViewModel()) {
+    val page = viewModel.pairings
     val host by viewModel.hostState.collectAsState()
-    val model = viewModel.model
-    val ui = model.ui
-    val state = (ui.view as? StorageView.Ready)?.state
-    var resumed by remember { mutableStateOf(false) }
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var removing by remember { mutableStateOf<StoragePairing?>(null) }
-    val active = resumed && sidecarSurfaceRuns(host)
-    val island = active && state?.offersPairing() == true
-    val ready = island && state?.unavailable(StoragePart.PAIRINGS) == null
-    val enabled = ready && ui.step == null
-    val open = ready && state?.windowOpen(now) == true
-    val hosted = active && state?.status?.mode == StorageMode.HOSTED && state.unavailable(StoragePart.STATUS) == null
-    BackHandler(onBack = onBack)
-    LaunchedEffect(hosted) {
-        if (hosted) onBack()
-    }
-    LifecycleResumeEffect(viewModel) {
-        now = System.currentTimeMillis()
-        resumed = true
-        viewModel.setVisible(true)
-        onPauseOrDispose {
-            removing = null
-            resumed = false
-            viewModel.setVisible(false)
+    val actions = remember(viewModel) {
+        object : StoragePairActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun older() {
+                page.controller?.loadOlder()
+            }
+
+            override fun newer() {
+                page.controller?.loadNewer()
+            }
+
+            override fun open() {
+                page.controller?.openPairing()
+            }
+
+            override fun offer(device: PairedDevice) {
+                page.controller?.offer(device.key)
+            }
+
+            override fun compare(device: PairedDevice) {
+                page.controller?.compare(device.key)
+            }
+
+            override fun closeNumber() {
+                page.controller?.closeNumber()
+            }
+
+            override fun confirm(number: PairNumber, matches: Boolean) {
+                page.controller?.confirm(number.version, matches)
+            }
+
+            override fun unpair(device: PairedDevice) {
+                page.controller?.unpair(device.key)
+            }
+
+            override fun dismissNotice() {
+                page.controller?.dismissNotice()
+            }
         }
     }
-    // The listener drives the peer list. Keep a comparison on screen only inside its own window.
-    LaunchedEffect(open, state?.pairingOpenUntilMillis) {
-        if (open && state != null) {
-            delay((state.pairingOpenUntilMillis - System.currentTimeMillis()).coerceAtLeast(1))
-            now = System.currentTimeMillis()
-            model.refreshPairings()
-        }
+    StoragePairFrame(page.shown(), host, actions, onBack, onChooseStore)
+}
+
+/** The page in its frame, drawn from state alone. */
+@Composable
+internal fun StoragePairFrame(
+    ui: StoragePairUi?,
+    host: SidecarHostState,
+    actions: StoragePairActions,
+    onBack: () -> Unit,
+    onChooseStore: (() -> Unit)? = null,
+) {
+    var unpairing by remember { mutableStateOf<PairedDevice?>(null) }
+    val number = ui?.number
+    KitPanes(
+        detail = if (number == null) null else ({ NumberPane(number, ui.actingKey == number.key, actions) }),
+        onCloseDetail = actions::closeNumber,
+        list = { PairList(ui, host, actions, onBack, onChooseStore) { unpairing = it } },
+    )
+    // a pairing that ended by itself meanwhile takes its question with it
+    val held = unpairing?.let { asked -> ui?.rows?.rows?.firstOrNull { it.key == asked.key && it.actionId == Sdk.SidecarPairingActionUnpair } }
+    if (held != null) {
+        KitConfirm(
+            title = stringResource(R.string.storage_pair_unpair_title, pageName(pairName(held.name))),
+            body = stringResource(R.string.storage_pair_unpair_body),
+            confirm = KitAction(stringResource(R.string.storage_pair_unpair), danger = true) {
+                unpairing = null
+                actions.unpair(held)
+            },
+            onDismiss = { unpairing = null },
+        )
     }
-    if (hosted) return
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.storage_pair_title), style = TopBarTitleTextStyle) },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.focusRing(shape = CircleShape)) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
+}
+
+@Composable
+private fun PairList(
+    ui: StoragePairUi?,
+    host: SidecarHostState,
+    actions: StoragePairActions,
+    onBack: () -> Unit,
+    onChooseStore: (() -> Unit)?,
+    onUnpair: (PairedDevice) -> Unit,
+) {
+    val read = ui?.read ?: pageReadOf(host)
+    val pairs = ui?.canPair != false
+    val unread = stringResource(R.string.storage_unread)
+    val words = pageWords(read, host, empty = stringResource(R.string.storage_pair_none), failed = unread)
+    val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
+    val intro = stringResource(if (pairs) R.string.storage_pair_intro else pairReason(ui?.reasonId.orEmpty()))
+    val open = if (ui?.open == true) stringResource(R.string.storage_pair_open) else null
+    val groups = listOf(
+        Sdk.SidecarPairingGroupWaiting to stringResource(R.string.bot_work_waiting),
+        Sdk.SidecarPairingGroupPaired to stringResource(R.string.storage_pair_paired),
+        Sdk.SidecarPairingGroupCandidate to stringResource(R.string.storage_pair_nearby),
+        Sdk.SidecarPairingGroupEnded to stringResource(R.string.storage_pair_ended),
+    ).toMap()
+    val choose = onChooseStore?.let { KitAction(stringResource(R.string.storage_pair_choose), onClick = it) }
+    KitScreen(
+        title = stringResource(R.string.storage_pair_title),
+        onBack = onBack,
+        overflow = listOfNotNull(choose),
+        foot = if (ui == null || !ui.canPair || ui.open) null else {
+            { KitButton(KitAction(stringResource(R.string.storage_pair_start), onClick = actions::open), KitWeight.Primary, fill = true, busy = ui.opening) }
+        },
+    ) {
+        KitWindowList(
+            window = ui?.rows?.takeIf { pairs } ?: noPairs,
+            failed = words.failed,
+            onOlder = actions::older,
+            onNewer = actions::newer,
+            groupTitle = { groups[it] ?: it },
+            head = {
+                if (notice != null) {
+                    block("notice") {
+                        KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                     }
+                }
+                note(intro, key = "intro")
+                open?.let { note(it, key = "open") }
+                if (pairs) read(read.shown, words, onRetry = actions::refresh) {}
+            },
+        ) { device -> PairRow(device, acting = device.key == ui?.actingKey, comparing = device.key == ui?.number?.key, actions, onUnpair) }
+    }
+}
+
+private val noPairs = KitWindow<PairedDevice>(emptyList(), KitNewest.First)
+
+private fun pairReason(reasonId: String): Int = when (reasonId) {
+    Sdk.SidecarPairingReasonIndexer -> R.string.storage_pair_replaced
+    Sdk.SidecarPairingReasonHosted -> R.string.storage_hosted_line
+    else -> R.string.storage_unread
+}
+
+@Composable
+private fun pairName(name: String): String = name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) }
+
+@Composable
+private fun PairRow(
+    device: PairedDevice,
+    acting: Boolean,
+    comparing: Boolean,
+    actions: StoragePairActions,
+    onUnpair: (PairedDevice) -> Unit,
+) {
+    val name = pairName(device.name)
+    val state = when {
+        device.endingWaits -> stringResource(R.string.storage_pair_wait)
+        device.stateId == "incoming" -> stringResource(R.string.storage_pair_asks)
+        device.groupId == Sdk.SidecarPairingGroupWaiting && device.actionId.isEmpty() -> stringResource(R.string.storage_pair_wait)
+        device.receivesMail -> stringResource(R.string.storage_pair_mail)
+        else -> null
+    }
+    KitRow(
+        title = name,
+        supporting = kitFacts(state, device.sinceMillis.takeIf { it != 0L }?.let { pageTime(it) }),
+        end = when {
+            acting -> KitEnd.Busy(name)
+            device.actionId == Sdk.SidecarPairingActionOffer ->
+                KitEnd.Act(KitAction(stringResource(R.string.storage_pair_act)) { actions.offer(device) })
+            device.actionId == Sdk.SidecarPairingActionCompare ->
+                KitEnd.Act(KitAction(stringResource(R.string.storage_pair_compare)) { actions.compare(device) })
+            device.actionId == Sdk.SidecarPairingActionUnpair ->
+                KitEnd.Act(KitAction(stringResource(R.string.storage_pair_unpair), danger = true) { onUnpair(device) })
+            else -> KitEnd.None
+        },
+        selected = comparing,
+    )
+}
+
+/** The number both devices show. Only the person can say that they are the same. */
+@Composable
+private fun NumberPane(number: PairNumber, confirming: Boolean, actions: StoragePairActions) {
+    val check = stringResource(R.string.storage_pair_check, pageName(pairName(number.deviceName)))
+    KitScreen(
+        title = stringResource(R.string.storage_pair_compare),
+        onBack = actions::closeNumber,
+        foot = {
+            KitButtonPair(
+                secondary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.storage_pair_mismatch), enabled = !confirming) { actions.confirm(number, matches = false) },
+                        KitWeight.Secondary,
+                        fill = true,
+                    )
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
+                primary = {
+                    KitButton(
+                        KitAction(stringResource(R.string.storage_pair_match)) { actions.confirm(number, matches = true) },
+                        KitWeight.Primary,
+                        fill = true,
+                        busy = confirming,
+                    )
+                },
             )
         },
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            when {
-                !active -> item { Text(stringResource(sidecarStateWords(host).lineId)) }
-                ui.view == StorageView.Loading -> item { CircularProgressIndicator() }
-                state?.status?.mode == StorageMode.NETWORK && state.unavailable(StoragePart.STATUS) == null ->
-                    item { StorageCard { Text(stringResource(R.string.storage_pair_replaced)) } }
-                !ready || state == null -> item {
-                    StorageCard {
-                        Text(stringResource(R.string.storage_unread))
-                        TextButton(onClick = model::refreshPairings) { Text(stringResource(R.string.retry)) }
-                    }
-                }
-                else -> {
-                    item {
-                        StorageCard {
-                            Text(stringResource(R.string.storage_pair_intro))
-                            if (open) {
-                                Text(stringResource(R.string.storage_pair_open))
-                                TextButton(onClick = model::refreshPairings, enabled = enabled) {
-                                    Text(stringResource(R.string.dev_refresh))
-                                }
-                            } else {
-                                PairButton(stringResource(R.string.storage_pair_start), enabled) {
-                                    model.pair(StoragePairAction.Open)
-                                }
-                            }
-                        }
-                    }
-                    when (val step = ui.step) {
-                        is StorageStep.Sending -> item { CircularProgressIndicator() }
-                        is StorageStep.Refused -> item { StorageRefusedCard(step, model::dismissRefusal) }
-                        null -> Unit
-                    }
-                    for (row in state.pairings.filter { it.showAt(now) }) {
-                        item {
-                            val canUnpair = state.permits(StoragePairAction.Unpair(row), now)
-                            PairingCard(
-                                row = row,
-                                open = open,
-                                enabled = enabled,
-                                action = { model.pair(it) },
-                                askUnpair = if (canUnpair) ({ removing = row }) else null,
-                            )
-                        }
-                    }
-                    if (open) {
-                        for (candidate in state.pairCandidates()) {
-                            item {
-                                PairButton(pairingName(candidate.name, candidate.peerId), enabled) {
-                                    model.pair(StoragePairAction.Offer(candidate))
-                                }
-                            }
-                        }
-                    }
-                    item {
-                        StorageCard {
-                            Text(stringResource(R.string.storage_pair_replaced))
-                            if (onChooseStore != null) {
-                                TextButton(onClick = onChooseStore, enabled = enabled) {
-                                    Text(stringResource(R.string.storage_pair_choose))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    removing?.let { row ->
-        val action = StoragePairAction.Unpair(row)
-        if (enabled && state?.permits(action, now) == true) {
-            AlertDialog(
-                onDismissRequest = { removing = null },
-                title = { Text(stringResource(R.string.storage_pair_unpair)) },
-                text = { Text(pairingName(row.peer, row.peerId)) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        removing = null
-                        model.pair(action)
-                    }) {
-                        Text(stringResource(R.string.storage_pair_unpair))
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { removing = null }) { Text(stringResource(R.string.cancel)) }
-                },
-            )
-        }
-    }
-}
-
-@Composable
-private fun pairingName(name: String, id: String): String {
-    val label = storagePlainName(name).ifBlank {
-        stringResource(R.string.device) + " " + storagePlainName(id).takeLast(6)
-    }
-    return storageWrap()(label)
-}
-
-@Composable
-private fun PairButton(label: String, enabled: Boolean, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().focusRing(shape = CircleShape),
-        enabled = enabled,
-    ) { Text(label) }
-}
-
-@Composable
-private fun PairingCard(
-    row: StoragePairing,
-    open: Boolean,
-    enabled: Boolean,
-    action: (StoragePairAction) -> Unit,
-    askUnpair: (() -> Unit)?,
-) {
-    val label = pairingName(row.peer, row.peerId)
-    StorageCard {
-        Text(label, style = MaterialTheme.typography.titleMedium)
-        when {
-            row.handOffPending -> Text(stringResource(R.string.storage_pair_wait))
-            row.state == "paired" -> {
-                Text(stringResource(R.string.storage_pair_paired))
-                if (askUnpair != null) {
-                    TextButton(onClick = askUnpair, enabled = enabled) {
-                        Text(stringResource(R.string.storage_pair_unpair))
-                    }
-                }
-            }
-            row.state == "ended" || row.needsUnpair() || !open -> {
-                Text(stringResource(R.string.storage_pair_ended))
-                if (askUnpair != null) {
-                    PairButton(stringResource(R.string.storage_pair_unpair), enabled, askUnpair)
-                }
-            }
-            row.state == "incoming" -> {
-                Text(stringResource(R.string.storage_pair_wants, label))
-                PairButton(stringResource(R.string.storage_pair_start), enabled) {
-                    action(StoragePairAction.Accept(row))
-                }
-            }
-            row.comparable() -> {
-                Text(stringResource(R.string.storage_pair_check, label))
-                Text(
-                    row.number,
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontFamily = FontFamily.Monospace,
-                        textDirection = TextDirection.Ltr,
-                    ),
-                )
-                PairButton(stringResource(R.string.storage_pair_match), enabled) {
-                    action(StoragePairAction.Compare(row, matches = true))
-                }
-                OutlinedButton(
-                    onClick = { action(StoragePairAction.Compare(row, matches = false)) },
-                    modifier = Modifier.fillMaxWidth().focusRing(shape = CircleShape),
-                    enabled = enabled,
-                ) { Text(stringResource(R.string.storage_pair_mismatch)) }
-            }
-            else -> Text(stringResource(R.string.storage_pair_wait))
-        }
-        if (row.sinceMillis > 0) {
-            Text(
-                DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(row.sinceMillis)),
-                style = MaterialTheme.typography.bodySmall,
-            )
+    ) {
+        KitColumn {
+            note(check, key = "check")
+            block("number") { KitCode(number.text) }
         }
     }
 }

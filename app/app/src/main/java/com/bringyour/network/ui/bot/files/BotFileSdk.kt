@@ -1,11 +1,9 @@
 package com.bringyour.network.ui.bot.files
 
-import com.bringyour.network.ui.bot.programs.strings
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.FileEditorGuard
 import com.bringyour.sdk.FileEditorListener
 import com.bringyour.sdk.FileEditorViewController
-import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.Sub
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +80,3 @@ internal class BotFileSdk(
         device.closeFileEditorViewController(controller)
     }
 }
-
-/** The paths a message names, at most [maxCount], in its order. */
-internal fun botFileMentions(text: String, maxCount: Int): List<String> = Sdk.fileMentions(text, maxCount.toLong())?.strings().orEmpty()

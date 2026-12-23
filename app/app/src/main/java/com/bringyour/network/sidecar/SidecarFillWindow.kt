@@ -28,9 +28,11 @@ internal class SidecarActivityStarts(
 }
 
 /**
- * One fill generation. The caller waits for the existing app or the dedicated
- * paused handle. Losing that handle ends the request, even if a replacement
- * opens before the collector runs. All state changes run on the main thread.
+ * One fill generation. The caller waits for the Sidecar the host gives it: the
+ * app's while the app is in front, else one that runs under this fill's own
+ * grant, which the host has already opened. Losing that handle ends the
+ * request, even if a replacement opens before the collector runs. All state
+ * changes run on the main thread.
  */
 internal class SidecarFillWindow(
     private val main: Handler,
@@ -41,6 +43,7 @@ internal class SidecarFillWindow(
     sealed interface State {
         data object Waiting : State
         data object Ended : State
+        /** [cold]: it runs under this grant, whatever the state on the screens says. */
         class Ready(val sidecar: Sidecar, val cold: Boolean) : State
     }
 
@@ -62,9 +65,9 @@ internal class SidecarFillWindow(
         when (val current = state.value) {
             State.Ended -> return
             is State.Ready -> {
-                if (cold == current.cold && sidecar !== current.sidecar) {
-                    // This callback is inside lifecycle reconciliation. Retire
-                    // the grant now and let reconciliation finish before release.
+                if (sidecar !== current.sidecar) {
+                    // This callback is inside the host's own. Retire the grant
+                    // now and let the host finish before release.
                     ended = true
                     main.removeCallbacks(timeout)
                     main.post { release(this) }
@@ -74,21 +77,11 @@ internal class SidecarFillWindow(
             }
             State.Waiting -> if (sidecar == null) return
         }
-        val remaining = until - SystemClock.elapsedRealtime()
-        if (remaining <= 0) {
+        if (until <= SystemClock.elapsedRealtime()) {
             main.post(timeout)
             return
         }
-        if (cold) {
-            // RunWindow publishes its admission synchronously. Mail may
-            // still need to attach, which the book controller watches.
-            runCatching {
-                sidecar.runWindow("fill", remaining) { _, _ -> main.post(timeout) }
-            }.onFailure {
-                main.post(timeout)
-                return
-            }
-        }
+        // Mail may still need to attach, which the book controller watches.
         mutableState.value = State.Ready(sidecar, cold)
     }
 

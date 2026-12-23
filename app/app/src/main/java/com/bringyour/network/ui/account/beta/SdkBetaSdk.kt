@@ -5,7 +5,6 @@ import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.sdk.EarlyAccessArgs
 import com.bringyour.sdk.EarlyAccessCallback
 import com.bringyour.sdk.EarlyAccessResult
-import com.bringyour.sdk.GetSidecarAvailabilityCallback
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SubscriptionBalanceResult
 import dagger.Binds
@@ -21,10 +20,9 @@ import kotlinx.coroutines.launch
 
 /**
  * The beta's calls over the sdk (beta-sdk-early-access): the signed-in
- * network from the jwt, the sidecar availability read, the request and leave
- * calls on the program `sidecar`, and the four events from the sdk's
+ * network from the jwt, the request and leave calls on the program `sidecar`, and the four events from the sdk's
  * constructors, surface build. No JVM test loads this file: the rules are
- * BetaAccess's and BetaMembership's, over a fake.
+ * BetaAccess's, over a fake.
  */
 @Singleton
 class SdkBetaSdk @Inject constructor(
@@ -42,18 +40,6 @@ class SdkBetaSdk @Inject constructor(
                 onChange(owner?.networkId) { owner?.binding?.current == true }
             }
         }
-    }
-
-    override fun readAvailability(answer: (Boolean?) -> Unit) {
-        val api = signIn?.binding?.api()
-        if (api == null) {
-            answer(null)
-            return
-        }
-        api.getSidecarAvailability(GetSidecarAvailabilityCallback { result, err ->
-            // a failed read is no answer: Burner and Bot stay off
-            answer(if (err != null || result == null) null else result.available)
-        })
     }
 
     override fun request(answer: (BetaCallResult) -> Unit) {

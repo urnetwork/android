@@ -318,7 +318,7 @@ class SidecarPresenceTest {
         assertTrue(host.contains("if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null"))
         assertTrue(host.contains("enrollment.observationCurrent && enrollment.verifiedForRead()"))
         assertTrue(source.contains("Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)"))
-        assertTrue(host.contains("presenceSigner = { instance -> presenceSigners.signingFor(instance)?.let(::PlayPresenceSigner) },"))
+        assertTrue(host.contains("{ instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },"))
         // Registration is separate from the standing signer.
         val signer = moduleFile("src/main/java/com/bringyour/network/sidecar/PlayPresenceSigner.kt").readText()
         assertTrue(signer.contains("override fun getAttestation(): String = \"\""))

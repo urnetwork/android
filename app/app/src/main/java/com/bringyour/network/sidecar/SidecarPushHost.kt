@@ -14,7 +14,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -75,7 +74,7 @@ class SidecarPushHost @Inject constructor(
                 settings = settings,
             ),
         ),
-        setWindow = { open -> host.setWakeWindow(open) },
+        setWindow = { open -> host.setWakeWindow(if (open) settings.wakeBudgetMillis else 0) },
         schedule = schedule,
         post = post,
         settings = settings,
@@ -101,12 +100,9 @@ class SidecarPushHost @Inject constructor(
                 wakes.setHostRuns(sidecarWakeMayRun(state))
             }
         }
-        scope.launch { host.sidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
-        // a search window's Sidecar runs the core too, so a wake uses it where one is open
-        scope.launch {
-            combine(host.windowSidecar, host.wakeWindowSidecar) { search, wake -> search ?: wake }
-                .collect { sidecar -> wakes.setWindowSidecar(sidecar) }
-        }
+        // a paused one runs a wake under the window's own grant alone
+        scope.launch { host.frontSidecar.collect { sidecar -> wakes.setAppSidecar(sidecar) } }
+        scope.launch { host.wakeSidecar.collect { sidecar -> wakes.setWindowSidecar(sidecar) } }
     }
 
     /**

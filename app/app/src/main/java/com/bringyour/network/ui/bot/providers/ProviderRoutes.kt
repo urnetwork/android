@@ -1,39 +1,22 @@
 package com.bringyour.network.ui.bot.providers
 
-import java.util.UUID
+internal const val PROVIDER_ROUTE_PREFIX = "overrun/"
+private const val STOP = "/stop"
 
-/** Short-lived links inside this app process. The notification holds no account, model, bill or decision. */
-internal class ProviderRoutes(private val token: () -> String = { UUID.randomUUID().toString() }) {
-    class Target(val alert: ProviderAlert, val stop: Boolean)
+/**
+ * What a notification of a provider opens, as the text its tap carries.
+ * [notice] is the controller's own random key: the text holds no account,
+ * model, bill or decision, and [stop] only opens the question.
+ */
+internal data class ProviderRoute(val notice: String, val stop: Boolean) {
+    override fun toString(): String = PROVIDER_ROUTE_PREFIX + notice + if (stop) STOP else ""
+}
 
-    private val routes = mutableMapOf<String, Target>()
-
-    fun keep(alert: ProviderAlert): List<String> {
-        forget(alert.notice.row.id)
-        val options = if (alert.offerStop) listOf(false, true) else listOf(false)
-        return options.map { stop ->
-            val id = PREFIX + token()
-            check(id !in routes)
-            routes[id] = Target(alert, stop)
-            id
-        }
-    }
-
-    fun take(id: String): Target? {
-        val target = routes[id] ?: return null
-        forget(target.alert.notice.row.id)
-        return target
-    }
-
-    fun forget(provider: String) {
-        routes.entries.removeAll { it.value.alert.notice.row.id == provider }
-    }
-
-    fun clear() {
-        routes.clear()
-    }
-
-    companion object {
-        const val PREFIX = "overrun/"
-    }
+/** The route in [text], null for another screen's. */
+internal fun providerRoute(text: String): ProviderRoute? {
+    if (!text.startsWith(PROVIDER_ROUTE_PREFIX)) return null
+    val target = text.removePrefix(PROVIDER_ROUTE_PREFIX)
+    val notice = target.removeSuffix(STOP)
+    if (notice.isEmpty() || '/' in notice) return null
+    return ProviderRoute(notice, stop = notice != target)
 }

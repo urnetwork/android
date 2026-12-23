@@ -1,133 +1,129 @@
 package com.bringyour.network.ui.bot.providers
 
 import android.content.Context
-import com.bringyour.network.sidecar.SidecarHost
-import com.bringyour.network.sidecar.SidecarHostEvent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarModelProvidersSnapshot
+import com.bringyour.sdk.SidecarModelProvidersViewController
+import com.bringyour.sdk.SidecarModelProvidersViewListener
+import com.bringyour.sdk.Sub
+import com.bringyour.sdk.ViewController
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.UUID
-import java.util.concurrent.Executors
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
-/** A new signed-in device or enrollment retires every old question, click and observation. */
-internal class ProviderBinding(
-    val current: () -> Boolean,
-    val source: ProviderSource,
-    val alerts: ProviderAlerts,
-) {
-    val changed = MutableStateFlow(0L)
+/** What a person does about a provider: each is the controller's own action. */
+internal interface ProviderActions {
+    fun refresh()
+    fun openProvider(provider: String)
+    fun closeProvider()
+    fun loadOlder()
+    fun loadNewer()
+    fun setAtNewest(atNewest: Boolean)
+
+    /** Shows what [answer] does before it is given. */
+    fun ask(provider: String, answer: String)
+
+    /** Gives the answer under review, by the revision that was shown. */
+    fun answer(revision: String)
+    fun cancelAnswer()
+    fun clearError()
 }
 
-internal class ProviderWindow(
-    val owner: ProviderBinding,
-    val focus: String?,
-    val link: ProviderRoutes.Target? = null,
-)
-
 /**
- * One listener on the open app Sidecar. Only its verified identity generation
- * can wake a new read. Reading a page or acting never crosses a sign-in change.
+ * The model providers' one controller, which runs while the app holds an open
+ * Sidecar: T60, its cards on other screens and the notifications all read it.
+ * It is the app's own, since a provider can charge past a budget while any
+ * screen shows. Main thread.
  */
 @Singleton
 class ProviderInbox @Inject constructor(
     @ApplicationContext context: Context,
-    private val host: SidecarHost,
-    private val access: SidecarSdkAccess,
+    host: SidecarHost,
+    access: SidecarSdkAccess,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val worker = Executors.newSingleThreadExecutor { Thread(it, "provider-questions") }.asCoroutineDispatcher()
     private val notifications = ProviderNotifications(context)
+    private val page by lazy { sidecarPage(scope, host, access, Sidecar::openModelProvidersViewController, ::ProvidersController) }
     private var started = false
-    internal val owner = MutableStateFlow<ProviderBinding?>(null)
-    internal val window = MutableStateFlow<ProviderWindow?>(null)
+
+    /** Whether T60 is open over the app. */
+    internal var pageShown by mutableStateOf(false)
+        private set
+
+    /** Null while the app holds no open Sidecar. */
+    internal val ui: ProvidersUi? get() = page.holder?.snapshot
 
     internal fun start() {
         if (started) return
         started = true
-        notifications.clear()
         scope.launch {
-            combine(host.state, access.sidecar, access.teamSignInChanges, access.memberEnrollmentChanges) { _, _, _, _ -> Unit }
-                .collectLatest { bind() }
-        }
-        scope.launch { host.events.collect { event -> receive(event) } }
-    }
-
-    private suspend fun bind() {
-        if (owner.value?.current?.invoke() == true) return
-        owner.value?.alerts?.close()
-        owner.value = null
-        window.value = null
-        notifications.clear()
-        if (!sidecarSurfaceRuns(host.state.value)) return
-        val sidecar = access.sidecar.value ?: return
-        val enrollment = withContext(worker) {
-            runCatching { access.memberEnrollment(sidecar)?.takeIf { it.verifiedForRead() } }.getOrNull()
-        } ?: return
-        val current = {
-            sidecarSurfaceRuns(host.state.value) && access.sidecar.value === sidecar && enrollment.observationCurrent
-        }
-        if (!current()) return
-        val verified = { current() && enrollment.verifiedForRead() && current() }
-        val observation = UUID.randomUUID().toString()
-        val handle by lazy { sidecar.compute() }
-        // can_answer is the only grant. A missing member in an old network
-        // credential cannot prove that the network is personal.
-        val source = ProviderController(
-            observation = observation,
-            personal = false,
-            current = verified,
-            providers = { handle.providers() },
-            overruns = { cursor -> handle.overruns(cursor) },
-            answerOverrun = { id, choice -> handle.answerOverrun(id, choice) },
-        )
-        owner.value = ProviderBinding(
-            current, source, ProviderAlerts(enrollment.generation, observation, verified, source),
-        )
-    }
-
-    private suspend fun receive(event: SidecarHostEvent) {
-        if (event.kind != "compute_overrun") return
-        val held = owner.value?.takeIf { it.current() } ?: return
-        val alert = withContext(worker) { held.alerts.receive(event) } ?: return
-        if (owner.value !== held || !held.current()) return
-        notifications.post(alert)
-        held.changed.value++
-    }
-
-    internal fun pages(held: ProviderBinding) = ProviderPages { read, show ->
-        scope.launch {
-            val next = withContext(worker) {
-                if (held.current()) read() else ProviderPage.Unavailable
+            snapshotFlow { page.holder }.collectLatest { holder ->
+                notifications.clear()
+                pageShown = false
+                if (holder == null) return@collectLatest
+                holder.start()
+                snapshotFlow { holder.snapshot?.notices.orEmpty() }.collect(notifications::show)
             }
-            if (owner.value === held && held.current()) show(next)
         }
     }
 
     internal fun show(provider: String?) {
-        val held = owner.value?.takeIf { it.current() } ?: return
-        window.value = ProviderWindow(held, provider)
+        if (page.holder == null) return
+        if (provider == null) actions.closeProvider() else actions.openProvider(provider)
+        pageShown = true
     }
 
-    internal fun openNotification(id: String) {
-        val held = owner.value?.takeIf { it.current() } ?: return
-        val target = notifications.take(id) ?: return
-        window.value = ProviderWindow(held, target.alert.notice.row.id, target)
+    /** A notification's tap: it opens the provider, or the question whether to stop it, and answers nothing. */
+    internal fun openNotification(route: String) {
+        val controller = page.controller ?: return
+        val target = providerRoute(route) ?: return
+        controller.openNotice(target.notice, target.stop)
+        pageShown = true
     }
 
-    internal fun dismiss(shown: ProviderWindow) {
-        if (shown !== window.value) return
-        window.value = null
-        shown.owner.changed.value++
+    internal fun dismiss() {
+        actions.cancelAnswer()
+        actions.closeProvider()
+        pageShown = false
     }
+
+    internal val actions: ProviderActions = object : ProviderActions {
+        override fun refresh() = act { refresh() }
+        override fun openProvider(provider: String) = act { openProvider(provider) }
+        override fun closeProvider() = act { closeProvider() }
+        override fun loadOlder() = act { loadOlder() }
+        override fun loadNewer() = act { loadNewer() }
+        override fun setAtNewest(atNewest: Boolean) = act { setAtNewest(atNewest) }
+        override fun ask(provider: String, answer: String) = act { ask(provider, answer) }
+        override fun answer(revision: String) = act { answer(revision) }
+        override fun cancelAnswer() = act { cancelAnswer() }
+        override fun clearError() = act { clearError() }
+    }
+
+    private fun act(action: SidecarModelProvidersViewController.() -> Unit) {
+        page.controller?.action()
+    }
+}
+
+private class ProvidersController(private val controller: SidecarModelProvidersViewController) :
+    KitController<SidecarModelProvidersSnapshot, ProvidersUi> {
+    override val viewController: ViewController get() = controller
+    override fun listen(changed: () -> Unit): Sub? = controller.addListener(SidecarModelProvidersViewListener { changed() })
+    override fun snapshotSince(version: Long): SidecarModelProvidersSnapshot? = controller.getSnapshotSince(version)
+    override fun version(snapshot: SidecarModelProvidersSnapshot): Long = snapshot.version
+    override fun read(snapshot: SidecarModelProvidersSnapshot, previous: ProvidersUi?): ProvidersUi = providersUi(snapshot, previous)
+    override fun close() = controller.close()
 }
