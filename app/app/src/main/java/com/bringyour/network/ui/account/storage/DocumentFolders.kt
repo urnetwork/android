@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.storage
 
 import android.content.ContentResolver
+import android.database.Cursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
@@ -128,17 +129,23 @@ internal class DocumentFolders(
     }
 
     private fun nameOf(document: Uri): String? =
-        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)?.use { if (it.moveToFirst()) it.text(Document.COLUMN_DISPLAY_NAME) else null }
 
     private fun entries(tree: Uri, path: String, id: String): HashMap<String, Entry> = directories.getOrPut("$tree $path") {
         val found = HashMap<String, Entry>()
         val columns = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_DOCUMENT_ID, Document.COLUMN_MIME_TYPE)
         val rows = checkNotNull(resolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), columns, null, null))
         rows.use {
-            while (it.moveToNext()) found[it.getString(0)] = Entry(it.getString(1), it.getString(2) == Document.MIME_TYPE_DIR)
+            while (it.moveToNext()) {
+                found[it.text(Document.COLUMN_DISPLAY_NAME)] =
+                    Entry(it.text(Document.COLUMN_DOCUMENT_ID), it.text(Document.COLUMN_MIME_TYPE) == Document.MIME_TYPE_DIR)
+            }
         }
         found
     }
+
+    // a provider may answer with its own columns in its own order, whatever was asked
+    private fun Cursor.text(column: String): String = getString(getColumnIndexOrThrow(column))
 }
 
 private const val BYTES = "application/octet-stream"

@@ -99,7 +99,7 @@ class DocumentFoldersTest {
     }
 }
 
-/** Documents whose ids are their paths under "root". */
+/** Documents whose ids are their paths under "root". Its rows have its own columns, not those asked for. */
 class FilesProvider : DocumentsProvider() {
     private fun file(id: String) = File(root, id.removePrefix("root").trimStart('/'))
         .also { if (!it.exists()) throw FileNotFoundException(id) }
