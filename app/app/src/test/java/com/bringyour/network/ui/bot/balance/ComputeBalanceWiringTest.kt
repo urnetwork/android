@@ -32,8 +32,8 @@ class ComputeBalanceWiringTest {
     @Test
     fun accountOpensTheBalanceScreenThroughTheSidecarGate() {
         val account = source("account/AccountSidecarRows.kt")
-        assertTrue(account.contains("COMPUTE_BALANCE(Route.ComputeBalance, R.string.account_compute_balance,"))
-        assertTrue(account.contains("onClick = { navigate(row.route) }"))
+        assertTrue(account.contains("Sdk.SidecarAccountRowComputeBalance to page(R.string.account_compute_balance, Icons.Outlined.Toll, Route.ComputeBalance)"))
+        assertTrue(account.contains("val open = { navigate(page.routeFor(guest)) }"))
 
         val nav = source("MainNavHost.kt")
         val balance = nav.substringAfter("composable<Route.ComputeBalance>(", "")

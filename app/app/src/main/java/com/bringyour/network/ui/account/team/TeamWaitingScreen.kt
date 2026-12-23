@@ -230,7 +230,7 @@ internal fun TeamSafetyNumber(groups: List<String>) {
         color = TextPrimary,
         modifier = Modifier
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
-            .semantics { contentDescription = "$name $number" },
+            .semantics { contentDescription = listOf(name, number).joinToString(" ") },
     )
 }
 
