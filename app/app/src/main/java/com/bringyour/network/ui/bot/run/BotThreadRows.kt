@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMoney
@@ -373,7 +374,7 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { Text(approval.text, style = KitType.code, color = TextMuted) }
+        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }

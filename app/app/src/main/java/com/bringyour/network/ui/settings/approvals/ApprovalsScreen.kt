@@ -17,6 +17,7 @@ import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
@@ -350,10 +351,5 @@ private fun ApprovalOldDeviceRow(device: ApprovalOldDevice) {
 /** Text whole on a card: the act as the core renders it, or a number to compare, which reads left to right in every language. */
 @Composable
 private fun ApprovalText(text: String, code: Boolean = false) {
-    Text(
-        text,
-        style = if (code) KitType.code.copy(textDirection = TextDirection.Ltr) else KitType.detail,
-        color = TextPrimary,
-        modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
-    )
+    KitCodeText(text, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m), if (code) KitType.command else KitType.detail)
 }

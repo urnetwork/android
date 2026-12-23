@@ -245,6 +245,6 @@ internal fun KitCode(text: String, modifier: Modifier = Modifier, words: Boolean
             .background(MediumOverlay)
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
-        Text(text, style = if (words) KitType.code else KitType.command, color = TextPrimary)
+        KitCodeText(text, style = if (words) KitType.code else KitType.command)
     }
 }
