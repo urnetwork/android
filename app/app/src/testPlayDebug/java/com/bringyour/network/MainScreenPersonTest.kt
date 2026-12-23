@@ -165,12 +165,12 @@ class MainScreenPersonTest {
         val controller = Robolectric.buildActivity(PersonsScreen::class.java).setup()
         PersonsScreen.signIn.value = null
         assertFalse("it was in use", controller.get().isFinishing)
-        controller.pause().stop().restart().start()
+        controller.pause().stop().restart()
         requireHandedOver(controller.get())
 
         // the new screen is nobody's, and stays
         val next = Robolectric.buildActivity(PersonsScreen::class.java).setup()
-        next.pause().stop().restart().start().resume()
+        next.pause().stop().restart().resume()
         assertTrue(next.get().built)
         assertFalse(next.get().isFinishing)
         assertNull(nextStart())
@@ -188,7 +188,7 @@ class MainScreenPersonTest {
         val controller = Robolectric.buildActivity(PersonsScreen::class.java).setup().pause().stop()
         assertTrue(letsItsWindowShow(controller.get()))
         PersonsScreen.signIn.value = signIn("b")
-        controller.restart().start()
+        controller.restart()
         requireHandedOver(controller.get())
     }
 
@@ -197,11 +197,12 @@ class MainScreenPersonTest {
     fun aScreenMadeAgainInANewProcessKnowsWhoseItIs() {
         val saved = Bundle()
         Robolectric.buildActivity(PersonsScreen::class.java).setup().pause().stop().saveInstanceState(saved)
-        val theirs = Robolectric.buildActivity(PersonsScreen::class.java).create(saved).get()
+        // a screen takes its state out of the bundle it is given
+        val theirs = Robolectric.buildActivity(PersonsScreen::class.java).create(saved.deepCopy()).get()
         assertTrue(theirs.built)
         assertFalse(theirs.isFinishing)
         PersonsScreen.signIn.value = signIn("b")
-        val anothers = Robolectric.buildActivity(PersonsScreen::class.java).create(saved).get()
+        val anothers = Robolectric.buildActivity(PersonsScreen::class.java).create(saved.deepCopy()).get()
         assertFalse(anothers.built)
         requireHandedOver(anothers)
     }
@@ -222,7 +223,7 @@ class MainScreenPersonTest {
             PersonsScreen.signIn.value = from
             PersonsScreen.signIn.value = null
             PersonsScreen.signIn.value = to
-            controller.restart().start().resume().visible()
+            controller.restart().resume().visible()
             assertFalse(controller.get().isFinishing)
             assertTrue(letsItsWindowShow(controller.get()))
             assertNull(nextStart())
