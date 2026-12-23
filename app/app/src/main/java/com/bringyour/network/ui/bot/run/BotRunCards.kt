@@ -3,19 +3,26 @@ package com.bringyour.network.ui.bot.run
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
 import com.bringyour.network.ui.bot.review.VerdictText
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitAttention
@@ -29,6 +36,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.sdk.Sdk
 import java.util.Date
 
@@ -66,14 +74,20 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
         else -> null
     }
     val idle = ui.act.isEmpty()
+    // on its side a phone has the width for the actions beside the time, and no height for them under it
+    val layout = LocalWindowLayout.current
+    val beside = layout.heightDp < WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND && WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND <= layout.widthDp
     Column {
         KitGroup {
-            KitRow(
-                title = title,
-                supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
-                end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
-                onClick = onOpen,
-            )
+            val time = @Composable { modifier: Modifier ->
+                KitRow(
+                    title = title,
+                    modifier = modifier,
+                    supporting = kitFacts(due.takeUnless { ready && card.dueMillis <= 0 }, delivered, parts),
+                    end = if (idle) KitEnd.Go() else KitEnd.Busy(stringResource(R.string.loading)),
+                    onClick = onOpen,
+                )
+            }
             val buttons = buildList {
                 if (card.canReview) add(KitAction(stringResource(R.string.bot_deadline_reviewed), enabled = idle) { actions.review(card) })
                 if (card.canExtend) add(KitAction("+" + waitWords(SHORT_EXTENSION * MINUTE), enabled = idle) { actions.extend(card, SHORT_EXTENSION) })
@@ -82,7 +96,18 @@ internal fun BotRunDeadlineCard(ui: BotRunDeadlineUi, actions: BotRunDeadlineAct
                 if (card.canChangeDue) add(KitAction(stringResource(R.string.change), enabled = idle) { actions.change(card) })
                 if (card.canChangeDue && 0 < card.dueMillis) add(KitAction(stringResource(R.string.bot_deadline_none), enabled = idle) { actions.removeDue(card) })
             }
-            if (buttons.isNotEmpty()) KitActions(buttons, stringResource(R.string.bot_deadline_extend), Modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+            val decide = @Composable { modifier: Modifier ->
+                KitActions(buttons, stringResource(R.string.bot_deadline_extend), modifier.padding(horizontal = KitSpace.s), lead = KitWeight.Text)
+            }
+            if (beside && buttons.isNotEmpty()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    time(Modifier.weight(1f))
+                    decide(Modifier.width(IntrinsicSize.Max))
+                }
+            } else {
+                time(Modifier)
+                if (buttons.isNotEmpty()) decide(Modifier)
+            }
         }
         if (ui.failedAct.isNotEmpty()) FailedLine(ui.failedReason)
     }
@@ -129,8 +154,16 @@ internal fun BotRunIntentParts(intent: BotRunIntent) {
 private fun IntentPart(title: Int, parts: List<Pair<String, String>>) {
     val shown = parts.filter { it.first.isNotBlank() }
     if (shown.isEmpty()) return
-    KitSectionTitle(stringResource(title))
-    KitGroup { shown.forEach { (text, detail) -> KitRow(title = text, supporting = detail) } }
+    KitSectionTitle(stringResource(title), Modifier.padding(top = KitSpace.s))
+    KitGroup {
+        // what the run goes by is shown whole, where a row's title is cut
+        shown.forEach { (text, detail) ->
+            Column(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
+                Text(text, style = KitType.body)
+                if (detail.isNotBlank()) KitNote(detail)
+            }
+        }
+    }
 }
 
 /** One question of the run (T32): it waits with its answers, or says what it came to. */
@@ -151,7 +184,7 @@ internal fun BotRunQuestionCard(question: BotRunQuestion, actions: BotRunQuestio
             onOther = { part, chosen, text -> actions.setOther(question.key, part, chosen, text) },
         )
         val working = if (question.working) stringResource(R.string.plan_work_continues) else null
-        val until = if (0 < question.deadlineMillis) clockTime(question.deadlineMillis) else null
+        val until = if (0 < question.deadlineMillis) stringResource(R.string.bot_question_answer_by, clockTime(question.deadlineMillis)) else null
         kitFacts(working, until)?.let { KitNote(it) }
         if (question.failedReason.isNotEmpty()) FailedLine(question.failedReason)
         val buttons = buildList {
@@ -228,7 +261,9 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 KitGroup {
                     request.options.forEach { option ->
                         KitRow(
+                            // an answer is chosen by its words, and a paid model by its price
                             title = choiceWords(option),
+                            titleLines = KIT_WHOLE,
                             enabled = enabled,
                             end = KitEnd.Go(),
                             onClick = { actions.choose(request.key, option.option) },
@@ -245,10 +280,8 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
             }
             Sdk.SidecarRunRequestConfirm -> KitAttention(
                 title,
-                actions = listOf(
-                    KitAction(stringResource(R.string.yes), enabled = enabled) { actions.confirm(request.key, true) },
-                    KitAction(stringResource(R.string.no), enabled = enabled) { actions.confirm(request.key, false) },
-                ),
+                actions = listOf(KitAction(stringResource(R.string.yes), enabled = enabled) { actions.confirm(request.key, true) }),
+                refuse = KitAction(stringResource(R.string.no), enabled = enabled) { actions.confirm(request.key, false) },
                 body = body,
             )
             Sdk.SidecarRunRequestInput -> {
@@ -281,10 +314,10 @@ private val reviewOrder = listOf(Sdk.SidecarRunChoiceSendAnyway, Sdk.SidecarRunC
 private fun BotRunReview(request: BotRunRequest, enabled: Boolean, actions: BotRunRequestActions) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         KitAttention(stringResource(R.string.delivery_review_failed), actions = emptyList(), body = stringResource(R.string.delivery_review_reading))
-        if (request.review == null) KitCode(request.message) else KitGroup { VerdictText(request.review) }
+        if (request.review == null) KitCode(request.message, words = true) else KitGroup { VerdictText(request.review) }
         KitGroup {
             request.options.sortedBy { reviewOrder.indexOf(it.choice) }.forEach { option ->
-                KitRow(title = choiceWords(option), enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
+                KitRow(title = choiceWords(option), titleLines = KIT_WHOLE, enabled = enabled, end = KitEnd.Go(), onClick = { actions.choose(request.key, option.option) })
             }
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
@@ -300,13 +333,13 @@ private fun limitWords(request: BotRunRequest): String {
 /** An answer the app has words for; else the program's own. */
 @Composable
 private fun choiceWords(option: BotRunRequestOption): String = when (option.choice) {
-    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.option
+    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.label
     Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
     Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
-    else -> option.option
+    else -> option.label
 }
 
 @Composable
@@ -338,6 +371,19 @@ internal const val MINUTE = 60_000L
 private const val SHORT_EXTENSION = 15L
 private const val LONG_EXTENSION = 60L
 
+/** Which of the person's other devices can answer, by name, and never that one of them is on: nobody knows that. */
+@Composable
+internal fun answerElsewhereWords(devices: List<String>, more: Boolean): String {
+    val names = devices.map(::pageName)
+    return when {
+        names.isEmpty() -> stringResource(R.string.bot_run_request_elsewhere)
+        names.size == 1 -> stringResource(R.string.bot_run_answer_on_one, names[0])
+        more -> stringResource(R.string.bot_run_answer_on_more, names[0], names[1])
+        names.size == 2 -> stringResource(R.string.bot_run_answer_on_two, names[0], names[1])
+        else -> stringResource(R.string.bot_run_answer_on_three, names[0], names[1], names[2])
+    }
+}
+
 /** An approval that this device may not decide: what is asked, whole, and where to decide. One that is cut says so. */
 @Composable
 internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
@@ -347,7 +393,7 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
         body = listOfNotNull(
             if (approval.tainted) stringResource(R.string.private_outside) else null,
             if (approval.parked) stringResource(R.string.bot_run_carries_on) else null,
-            stringResource(R.string.bot_run_approval_elsewhere),
+            answerElsewhereWords(approval.devices, approval.moreDevices),
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
         ).joinToString("\n\n"),
         command = approval.text,

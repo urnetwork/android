@@ -173,8 +173,6 @@ internal inline fun <reified T : ViewModel> rememberEntryViewModel(entry: NavBac
 @Composable
 internal fun RowScope.BurnerStartPanes(
     navController: NavController,
-    // the profile's name, "" while it is not known
-    profileName: String,
     rowWidthDp: Float,
     // the side pane's width where two panes split the row
     sideWidth: Dp,
@@ -194,7 +192,6 @@ internal fun RowScope.BurnerStartPanes(
             ) {
                 when (pane) {
                     BurnerPane.HOME -> BurnerHomeScreen(
-                        profileName = profileName,
                         open = { route -> navController.openFromBurnerHome(route) },
                         viewModel = rememberEntryViewModel(entry),
                         chosen = panes.chosen,

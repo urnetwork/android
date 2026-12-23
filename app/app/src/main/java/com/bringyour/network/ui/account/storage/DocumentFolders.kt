@@ -1,7 +1,9 @@
 package com.bringyour.network.ui.account.storage
 
 import android.content.ContentResolver
+import android.database.Cursor
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import com.bringyour.sdk.Sdk
@@ -19,7 +21,11 @@ private const val DONE = 0
  *
  * Called on the sdk's threads, one call at a time, and never throws across.
  */
-internal class DocumentFolders(private val resolver: ContentResolver) : SidecarStorageFolders {
+internal class DocumentFolders(
+    private val resolver: ContentResolver,
+    // the open file goes to the sdk, which closes it
+    private val handOver: (ParcelFileDescriptor) -> Int = ParcelFileDescriptor::detachFd,
+) : SidecarStorageFolders {
     // the entries by name, for each directory of each tree by path
     private val directories = HashMap<String, HashMap<String, Entry>>()
 
@@ -31,13 +37,13 @@ internal class DocumentFolders(private val resolver: ContentResolver) : SidecarS
         val parent = directory(tree, path, make = true) ?: return@answer REFUSED
         if (file in entries(tree, path, parent)) return@answer REFUSED
         val made = create(tree, path, parent, BYTES, file) ?: return@answer REFUSED
-        resolver.openFileDescriptor(DocumentsContract.buildDocumentUriUsingTree(tree, made.id), "w")?.detachFd() ?: REFUSED
+        resolver.openFileDescriptor(DocumentsContract.buildDocumentUriUsingTree(tree, made.id), "w")?.let(handOver) ?: REFUSED
     }
 
     @Synchronized
     override fun openFile(dir: String, name: String): Int = answer(dir, REFUSED) { tree ->
         val document = file(tree, name) ?: return@answer REFUSED
-        resolver.openFileDescriptor(document, "r")?.detachFd() ?: REFUSED
+        resolver.openFileDescriptor(document, "r")?.let(handOver) ?: REFUSED
     }
 
     @Synchronized
@@ -123,17 +129,23 @@ internal class DocumentFolders(private val resolver: ContentResolver) : SidecarS
     }
 
     private fun nameOf(document: Uri): String? =
-        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        resolver.query(document, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)?.use { if (it.moveToFirst()) it.text(Document.COLUMN_DISPLAY_NAME) else null }
 
     private fun entries(tree: Uri, path: String, id: String): HashMap<String, Entry> = directories.getOrPut("$tree $path") {
         val found = HashMap<String, Entry>()
         val columns = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_DOCUMENT_ID, Document.COLUMN_MIME_TYPE)
         val rows = checkNotNull(resolver.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id), columns, null, null))
         rows.use {
-            while (it.moveToNext()) found[it.getString(0)] = Entry(it.getString(1), it.getString(2) == Document.MIME_TYPE_DIR)
+            while (it.moveToNext()) {
+                found[it.text(Document.COLUMN_DISPLAY_NAME)] =
+                    Entry(it.text(Document.COLUMN_DOCUMENT_ID), it.text(Document.COLUMN_MIME_TYPE) == Document.MIME_TYPE_DIR)
+            }
         }
         found
     }
+
+    // a provider may answer with its own columns in its own order, whatever was asked
+    private fun Cursor.text(column: String): String = getString(getColumnIndexOrThrow(column))
 }
 
 private const val BYTES = "application/octet-stream"

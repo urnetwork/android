@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.bot.run.BotRunIndicator
 import com.bringyour.network.ui.bot.run.BotRunIntent
 import com.bringyour.network.ui.bot.run.BotRunIntentRow
 import com.bringyour.network.ui.bot.run.BotRunModel
+import com.bringyour.network.ui.bot.run.BotRunModelPrice
 import com.bringyour.network.ui.bot.run.BotRunNotice
 import com.bringyour.network.ui.bot.run.BotRunQuestion
 import com.bringyour.network.ui.bot.run.BotRunQuestionActions
@@ -71,6 +73,7 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -90,7 +93,11 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun compactWidth() = page("bot-run-compact")
+    fun compactWidth() {
+        page("bot-run-compact")
+        compose.onNodeWithText("5 to check").assertExists()
+        compose.onNodeWithContentDescription("1 question · 3 unmerged · 1 problem").assertExists()
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.MEDIUM)
@@ -98,7 +105,15 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun expandedWidth() = page("bot-run-expanded")
+    fun expandedWidth() {
+        page("bot-run-expanded")
+        compose.onNodeWithText("1 question · 3 unmerged · 1 problem").assertExists()
+    }
+
+    // the head scrolls sideways where even one count doesn't fit
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun largestText() = page("bot-run-large-font-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
@@ -129,7 +144,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
-        BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true))
+        BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true, devices = listOf("dana-phone", "dana-laptop"), moreDevices = true))
     }
 
     @Test
@@ -145,7 +160,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun theRunsDetails() {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Column(Modifier.fillMaxSize().background(SheetBackground).padding(top = 20.dp)) {
                     KitSheetContent("fix-login", foot = null) {
                         BotRunDetails(run.session, BotRunDeadlineUi("a1", card.copy(intent = understood, movable = later, cuts = cut)), object : BotRunDeadlineActions {})
@@ -161,6 +176,10 @@ class BotRunScreenshotTest : ScreenshotTest() {
     fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
 
     @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+
+    @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aQuestionWaits() = page("bot-run-question-compact") { BotRunQuestionCard(question, object : BotRunQuestionActions {}) }
 
@@ -168,6 +187,24 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aFailedReviewWaits() = page("bot-run-review-compact") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
+
+    // each thing a call can wait for, and the one it was refused for want of
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatCallsWaitFor() {
+        fun row(key: String, needs: String, of: String = "", state: String = Sdk.SidecarThreadToolParked) =
+            BotThreadRow(key, 1, Sdk.SidecarThreadTool, part = BotThreadTool("bash", "make release", state, needs = needs, needsOf = of))
+        val rows = listOf(
+            row("1", "approval"), row("2", "private_input"), row("3", "file", "docs/release notes.md"), row("4", "connection"),
+            row("5", "private_input_not_here", state = Sdk.SidecarThreadToolFailed), row("6", ""),
+        )
+        page("bot-run-needs-compact", thread = thread.copy(window = KitWindow(rows, KitNewest.Last), texts = mapOf("5" to KitText("human input: use a device with a secure dialog"))))
+        compose.onNodeWithText("human input", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun aFailedReviewExpanded() = page("bot-run-review-expanded") { BotRunRequestCard(review, object : BotRunRequestActions {}) }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -186,7 +223,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         }
         val drawn = mutableStateOf(card)
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 Frame(run, thread) {
                     BotRunDeadlineCard(BotRunDeadlineUi("a1", drawn.value), due, onOpen = {})
                     BotRunRequestCard(limit, asked)
@@ -211,7 +248,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             override fun stopTurn() { said += "stop" }
         }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(run.copy(canSend = true), thread, TextFieldValue("Also the docs"), actions) }
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(run.copy(canSend = true), thread, TextFieldValue("Also the docs"), actions) }
         }
         compose.onNode(hasContentDescription("Send now to steer")).performClick()
         compose.onNode(hasContentDescription("Stop") and hasClickAction()).performClick()
@@ -231,7 +268,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
         routes = BotRunRoutes(sessions = {}, harnesses = {}, models = {}, agents = {}, balance = {}, programs = {}, leftOpen = {}, details = {}),
         actions = actions, links = object : BotThreadLinks {}, disclosures = { null },
-        indicator = BotRunIndicator("5 open", amber = false), deadline = deadline, waiting = waiting,
+        indicator = BotRunIndicator("1 question · 3 unmerged · 1 problem", amber = false, short = "5 to check"), deadline = deadline, waiting = waiting,
     )
 
     private fun page(
@@ -242,11 +279,12 @@ class BotRunScreenshotTest : ScreenshotTest() {
         deadline: (@Composable () -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
     }
 
-    private val now = System.currentTimeMillis()
+    // a day that has passed or is to come reads the same on every other day
+    private val now = 1_796_736_000_000L
 
     private val run = BotRunUi(
         read = PageRead(KitShown(KitBody.Content)),
@@ -281,7 +319,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotThreadResult("passed", "42 tests ran", leftOpen = listOf(BotThreadOpen("w1", "Add rate limits", "Not merged yet", canPreview = true))),
         ),
         row("9", Sdk.SidecarThreadStatus, BotThreadStatus("Qwen3.8 27B", "A1", 12_000_000, 180_000_000)),
-        row("10", Sdk.SidecarThreadLine, BotThreadLine(Sdk.SidecarThreadLinePlanCut, "OAuth login", "40 min behind")),
+        row("10", Sdk.SidecarThreadLine, BotThreadLine(Sdk.SidecarThreadLinePlanCut, "OAuth login", "It would end 40 min after the deadline")),
     )
 
     private val thread = BotThreadUi(
@@ -352,6 +390,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         options = listOf(
             BotRunRequestOption("Wait for the reset", Sdk.SidecarRunChoiceWaitForReset),
             BotRunRequestOption("Qwen3 8B on this device", Sdk.SidecarRunChoiceLocalModel),
+            BotRunRequestOption("paid", Sdk.SidecarRunChoicePaidModel, BotRunModelPrice("Qwen3.8 27B", 300_000_000, 60_000_000, 1_200_000_000)),
             BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
         ),
         canAlwaysWait = true, canAnswer = true,

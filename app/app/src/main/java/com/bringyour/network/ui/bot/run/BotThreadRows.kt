@@ -5,6 +5,7 @@ import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,9 +34,12 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileCard
 import com.bringyour.network.ui.bot.files.BotFileDetails
+import com.bringyour.network.ui.bot.programs.waitedWords
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
@@ -52,6 +56,8 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -75,6 +81,8 @@ internal interface BotThreadLinks {
     fun plan() = Unit
     // the model's sheet, for another try with a stronger one
     fun model() = Unit
+    // the other device that a joined session runs on, "" for one that runs here
+    val device: String get() = ""
     // the files that an answer names, null where no file can be read here
     val files: BotThreadFiles? get() = null
 }
@@ -106,6 +114,18 @@ internal fun interface BotDisclosureWords {
  */
 @Composable
 internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
+    Box(Modifier.padding(top = gapOver(row))) { RowContent(row, text, links, disclosures) }
+}
+
+// text that goes on stands at the row it goes on from, and a line about what is over it nearer than the next thing
+private fun gapOver(row: BotThreadRow): Dp = when {
+    row.continues -> KitSpace.none
+    row.part is BotThreadStatus || row.part is BotThreadLine -> KitSpace.s
+    else -> KitSpace.m
+}
+
+@Composable
+private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
     if (row.gone.isNotEmpty()) {
         KitNote(goneWords(row.gone))
         return
@@ -118,7 +138,7 @@ internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThre
         is BotThreadPlan -> PlanRow(part, links::plan)
         is BotThreadReview -> ReviewRow(part)
         is BotThreadResult -> ResultRow(part, links)
-        is BotThreadLine -> LineRow(part, row.untrusted)
+        is BotThreadLine -> if (part.what == Sdk.SidecarThreadLinePlanCut) CutRow(part, row.untrusted, links::plan) else LineRow(part, row.untrusted)
         null -> when (row.kind) {
             Sdk.SidecarThreadUser -> PromptRow(row, text)
             Sdk.SidecarThreadThinking -> ThinkingRow(row, text)
@@ -193,16 +213,17 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
             verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                Text(callWords(tool), Modifier.weight(1f), style = KitType.code, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
+                Text(callWords(tool), Modifier.weight(1f), style = KitType.command, color = TextPrimary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                 ToolState(tool)
             }
-            toolLine(tool)?.let { Text(it, style = KitType.detail, color = TextMuted) }
+            toolLine(tool, links.device)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
-                Text(diffWords(lines, open), style = KitType.code, color = TextMuted)
+                Text(diffWords(lines, open), style = KitType.command, color = TextMuted)
                 if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
             }
-            if (tool.diff == null && tool.search == null && output.isNotBlank()) {
-                RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.code)
+            // the reason above takes the place of what the tool said, which is meant for the agent
+            if (tool.diff == null && tool.search == null && output.isNotBlank() && tool.needs != "private_input_not_here") {
+                RunSelectableText(if (open || folded == null) output.trimEnd() else folded, TextMuted, KitType.command)
             }
         }
         // a search shows what it found only under the words the person accepted it with
@@ -245,13 +266,29 @@ private fun ToolState(tool: BotThreadTool) {
 
 /** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
 @Composable
-private fun toolLine(tool: BotThreadTool): String? = kitFacts(
+private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
     tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
     tool.jobReason,
     tool.jobError,
-    if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
+    listOfNotNull(
+        needsWords(tool, device),
+        if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
+    ).joinToString(" "),
     tool.parkedOutcome.takeIf { it.isNotEmpty() }?.let { outcomeWords(it) },
 )
+
+// null where the agent's device didn't say, or says something this build has no words for
+@Composable
+private fun needsWords(tool: BotThreadTool, device: String): String? = when (tool.needs) {
+    "approval" -> stringResource(R.string.bot_run_needs_approval)
+    "private_input" -> if (device.isEmpty()) stringResource(R.string.bot_run_needs_private_input) else stringResource(R.string.bot_run_needs_private_input_on, pageName(device))
+    "private_input_not_here" -> stringResource(R.string.bot_run_needs_private_input_not_here)
+    "file" -> if (tool.needsOf.isEmpty()) null else stringResource(R.string.bot_run_needs_file, pageAddress(tool.needsOf))
+    "disclosure" -> stringResource(R.string.bot_run_needs_disclosure)
+    "connection" -> stringResource(R.string.bot_run_needs_connection)
+    "confirmation" -> stringResource(R.string.bot_run_needs_confirmation)
+    else -> null
+}
 
 @Composable
 private fun outcomeWords(outcome: String): String = stringResource(
@@ -351,8 +388,23 @@ private fun PlanRow(plan: BotThreadPlan, onOpen: () -> Unit) {
             onClick = onOpen,
         )
         plan.steps.forEach { step ->
-            KitRow(title = step.title, supporting = step.note, supportingLines = 2, end = KitEnd.Value(stepWords(step.state)))
+            KitRow(title = step.title, supporting = step.note.ifEmpty { null }, supportingLines = 2, end = KitEnd.Value(stepWords(step.state)))
         }
+    }
+}
+
+/** A step that left the first pass, and why, whole: a change of the plan, which it opens. */
+@Composable
+private fun CutRow(cut: BotThreadLine, untrusted: Boolean, onOpen: () -> Unit) {
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.bot_deadline_cut, cut.text),
+            titleLines = KIT_WHOLE,
+            supporting = kitFacts(if (untrusted) stringResource(R.string.bot_run_untrusted_text) else null, cut.detail),
+            end = KitEnd.Go(),
+            onClickLabel = stringResource(R.string.bot_work_open_plan),
+            onClick = onOpen,
+        )
     }
 }
 
@@ -387,7 +439,7 @@ private fun ReviewRow(review: BotThreadReview) {
                 supporting = kitFacts(review.model, stringResource(R.string.delivery_review_check), price(review.nanoUsd)),
                 end = if (severity == null) KitEnd.None else KitEnd.Chip(severity, if (review.passed) KitTone.Neutral else KitTone.Danger),
             )
-            review.reasons.forEach { KitRow(title = it.criterion, supporting = listOf(it.finding, it.evidence).filter(String::isNotBlank).joinToString("\n")) }
+            review.reasons.forEach { KitRow(title = it.criterion, titleLines = KIT_WHOLE, supporting = listOf(it.finding, it.evidence).filter(String::isNotBlank).joinToString("\n")) }
         }
         if (review.reasons.isNotEmpty()) KitNote(stringResource(R.string.delivery_review_reading))
     }
@@ -416,7 +468,7 @@ private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
                 result.attempts.forEach {
                     KitRow(title = stringResource(R.string.amp_attempt, it.index), supporting = it.status, end = KitEnd.Value(price(it.nanoUsd)))
                 }
-                result.remembered.forEach { KitRow(title = it.text, supporting = stringResource(R.string.amp_memory)) }
+                result.remembered.forEach { KitRow(title = it.text, titleLines = KIT_WHOLE, supporting = stringResource(R.string.amp_memory)) }
             }
         }
         if (result.leftOpen.isNotEmpty()) {
@@ -449,7 +501,6 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean) {
         )
         val text = when (line.what) {
             Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
-            Sdk.SidecarThreadLinePlanCut -> line.detail
             else -> ""
         }
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
@@ -483,13 +534,12 @@ internal fun waitWords(millis: Long): String {
 @Composable
 private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLinePickWarning -> line.text
-    Sdk.SidecarThreadLinePlanCut -> stringResource(R.string.bot_deadline_cut, line.text)
     Sdk.SidecarThreadLineCompacting -> stringResource(R.string.bot_run_compacting)
     Sdk.SidecarThreadLineCompacted -> stringResource(R.string.bot_run_compacted, line.first, line.second)
     Sdk.SidecarThreadLineCompactFailed -> stringResource(R.string.bot_run_compact_failed)
     Sdk.SidecarThreadLineAborted -> stringResource(R.string.bot_run_stopped)
     Sdk.SidecarThreadLineProblem -> stringResource(R.string.bot_run_problem_reported)
-    Sdk.SidecarThreadLineWaited -> stringResource(R.string.bot_wait_waited, waitWords(line.first), line.text)
+    Sdk.SidecarThreadLineWaited -> waitedWords(line.waitCause, waitWords(line.first))
     Sdk.SidecarThreadLineFailed -> stringResource(R.string.bot_run_run_failed)
     Sdk.SidecarThreadLineRetrying -> stringResource(R.string.bot_run_retrying, line.first, line.second)
     Sdk.SidecarThreadLineSpawned -> stringResource(R.string.bot_run_spawned, line.text)

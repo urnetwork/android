@@ -223,7 +223,10 @@ internal fun BotAgentsFrame(
                     if (approvals?.shown?.body == KitBody.Failed) {
                         block("approvals:failed") { BotApprovalsFailed(actions::retryApprovals) }
                     }
-                    block("agents") { BotAgentsStrip(content, actions, onAgent) }
+                    // where nothing could be read, the feed's one message and its Retry stand for both
+                    if (shown.body != KitBody.Failed || content.agentsShown.body != KitBody.Failed) {
+                        block("agents") { BotAgentsStrip(content, actions, onAgent) }
+                    }
                     if (content.liveEnded) {
                         block("live") { KitStaleLine(stringResource(R.string.bot_agents_live_unavailable)) }
                     }

@@ -145,11 +145,35 @@ internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
         Modifier.semantics { heading() },
         style = KitType.heading, color = TextPrimary,
     )
-    if (prompt.task.isNotBlank()) KitNote(prompt.task)
+    // the agent wrote it: under its name, so it never reads as a sentence of ours
+    if (prompt.task.isNotBlank()) {
+        Column {
+            Text(stringResource(R.string.bot_agent_task), style = KitType.detail, color = TextMuted)
+            Text(prompt.task, style = KitType.body, color = TextPrimary)
+        }
+    }
     KitCode(prompt.call)
-    Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
-    if (prompt.warning.isNotBlank()) Text(prompt.warning, style = KitType.body, color = Amber)
+    // a call whose end is out of sight says how much of it there is
+    if (LONG_CALL_CHARS < prompt.call.length) {
+        KitNote(stringResource(R.string.private_call_length, prompt.call.codePointCount(0, prompt.call.length)))
+    }
+    if (prompt.destination.isNotEmpty()) Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
+    addressWords(prompt)?.let { Text(it, style = KitType.body, color = Amber) }
     kitFacts(prompt.provider, prompt.label, prompt.egress)?.let { KitNote(it) }
+}
+
+// about what a phone shows of it at once
+private const val LONG_CALL_CHARS = 600
+
+/** Why to read the address twice, or null. */
+@Composable
+private fun addressWords(prompt: PrivatePrompt): String? = when (prompt.flag) {
+    "" -> prompt.warning.ifBlank { null }
+    "plain_http" -> stringResource(R.string.private_address_http)
+    "punycode" -> stringResource(R.string.private_address_letters)
+    "lookalike" -> stringResource(R.string.private_address_lookalike)
+    "ip_address" -> stringResource(R.string.private_address_number)
+    else -> stringResource(R.string.private_address_unreadable)
 }
 
 /** T42. Closing the app leaves unanswered requests parked. */
@@ -162,7 +186,7 @@ internal fun HumanInputPrompt(model: PrivateScreens = hiltViewModel(key = "priva
     val reading by model.reading.collectAsStateWithLifecycle()
     val displayed = reading ?: return
     val prompt = displayed.prompt ?: return
-    if (!prompt.canSubmit) {
+    if (prompt.answer.isEmpty()) {
         if (prompt.ended.isNotEmpty()) PrivateEnded(prompt.ended) { model.dismissEnded(displayed) }
         return
     }
@@ -190,6 +214,13 @@ private fun PrivateDialog(content: @Composable ColumnScope.() -> Unit) = Dialog(
 /** The dialog's inside: the request, a field for each value it asks for, and Submit, after which the device checks the person. */
 @Composable
 internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (SidecarPrivateInputs) -> Unit, onCancel: () -> Unit) {
+    if (prompt.answer != "here") {
+        // no field that would look as if it could be answered here
+        PrivateInputHeader(prompt)
+        KitNote(stringResource(R.string.private_cannot_answer))
+        KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Secondary, fill = true)
+        return
+    }
     val slots = remember { List(prompt.fields.size) { PrivateSlot() } }
     DisposableEffect(slots) {
         onDispose {
@@ -221,6 +252,7 @@ internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (Side
             KitButton(KitAction(stringResource(R.string.private_submit)) { privateInputs(prompt, slots)?.let(onSubmit) }, KitWeight.Primary, fill = true)
         },
     )
+    if (1 < prompt.pending) KitNote(stringResource(R.string.private_more_waiting, prompt.pending - 1))
 }
 
 /** The fields' bytes, which leave the fields empty; null where one couldn't be taken, and then nothing is kept. */

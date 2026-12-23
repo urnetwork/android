@@ -243,7 +243,7 @@ class LoginActivity : AppCompatActivity() {
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
-                    Log.i(TAG, "createWithUri $u")
+                    Log.i(TAG, "createWithUri ${u.host}${u.path}")
                     createWithUri(u)
                 }
             }
@@ -315,6 +315,9 @@ class LoginActivity : AppCompatActivity() {
         targetUrl = queryParameters.remove("target")
 
         defaultLocation = extractDefaultLocation(uri)
+
+        // an invitation to a Team: its page opens in the app, once someone is signed in
+        com.bringyour.network.ui.account.team.TeamInviteLinks.deliver(uri)
 
         // a campaign email landing link: park the in-app destination (and the
         // feedback pre-fill) for MainNavHost, then continue the normal entry

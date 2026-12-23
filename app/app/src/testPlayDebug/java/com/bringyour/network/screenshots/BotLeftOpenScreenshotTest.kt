@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -122,7 +123,7 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
             }
         }
         val drawn = mutableStateOf(sample.copy(item = branch))
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Panes(drawn.value, actions) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Panes(drawn.value, actions) } }
         compose.onNode(hasText("Drop") and hasClickAction()).performClick()
         compose.runOnIdle { drawn.value = sample.copy(review = drop) }
         compose.onNode(hasText("Drop") and hasClickAction()).performClick()
@@ -135,7 +136,7 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
     )
 
     private fun page(name: String, ui: BotLeftOpenUi = sample) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Panes(ui, object : BotLeftOpenActions {}) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Panes(ui, object : BotLeftOpenActions {}) } }
         compose.captureWindow(name)
     }
 

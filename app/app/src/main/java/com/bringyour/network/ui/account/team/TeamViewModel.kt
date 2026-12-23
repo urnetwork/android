@@ -24,7 +24,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /** Where a person is in Team. Each but the first opens over the one it was opened from. */
-internal enum class TeamPlace { Overview, People, Person, Waiting, Add, AuthKeys, OauthClients, SignIn, Domains, Audit, Webhooks }
+internal enum class TeamPlace { Overview, Networks, People, Person, Waiting, Add, AuthKeys, OauthClients, SignIn, Domains, Domain, DomainMail, Audit, Webhooks }
 
 /**
  * Team (TM1 to TM11): the pages' sdk controllers, each opened with its page,
@@ -71,6 +71,20 @@ internal class TeamViewModel @Inject constructor(
         open(TeamPlace.Person)
     }
 
+    /** The domain whose page is open. */
+    var domain by mutableStateOf("")
+        private set
+
+    fun openDomain(name: String) {
+        domain = name
+        open(TeamPlace.Domain)
+    }
+
+    /** Leaves the page of a domain that is the network's no more, and its mail's once this person may no longer change it. */
+    fun domainLeft(place: TeamPlace) {
+        if (place in places) places = places.takeWhile { it != place }
+    }
+
     /** Leaves the page of a person whom the controller that opened after a background doesn't hold. */
     fun peopleOpened() {
         if (places.last() == TeamPlace.Person && people.holder != null && people.holder !== personHolder) places = places.dropLast(1)
@@ -94,6 +108,9 @@ internal class TeamViewModel @Inject constructor(
         places = places.dropLast(1)
         return true
     }
+
+    /** Signs this device in to the network that the person chose, with the sign-in the sdk gave for it. */
+    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt)
 
     private fun leave(place: TeamPlace) {
         if (place == TeamPlace.Person) people.controller?.closePerson()
@@ -122,4 +139,14 @@ internal class TeamViewModel @Inject constructor(
             },
         )
     }
+}
+
+/**
+ * Leaves the network this device is signed in to for the one of [byJwt], as a
+ * switch of accounts does. Never one that was asked for under another sign-in:
+ * the controller that gave it ends with that one.
+ */
+internal fun enterNetwork(context: Context, deviceManager: DeviceManager, byJwt: String) {
+    val application = context.applicationContext as? MainApplication ?: return
+    application.switchNetwork(deviceManager.device ?: return, byJwt)
 }

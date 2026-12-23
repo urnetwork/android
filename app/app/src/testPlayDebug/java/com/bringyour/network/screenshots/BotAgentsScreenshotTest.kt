@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.shell.TopLevelTabs
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -162,7 +163,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
     private val picking = BotFeedComposer(draft = "@", mentions = listOf(docs, limiter, reviewer, tests), mentionCount = 4, mentionAll = true)
 
     private fun feed(name: String, ui: BotAgentsUi = sample, draft: String = "", waiting: BotApprovalsUi = this.waiting) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) { Feed(ui, draft, waiting, onBack = {}) } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Feed(ui, draft, waiting, onBack = {}) } }
         compose.captureWindow(name)
     }
 
@@ -174,7 +175,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     private fun home(name: String) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotHomeSideBySide(pane = { modifier -> Box(modifier) { Feed(sample, "", waiting, onBack = null) } }) {
                     BotRunSample()
                 }
@@ -211,7 +212,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
 
     private fun agent(name: String, part: BotAgentPart? = null) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotAgentFrame(
                     name = "limiter-fix", ui = page, host = null, nowMillis = now, actions = object : BotAgentActions {},
                     onBack = {}, onAgent = {}, onMessage = {}, onRun = {}, onReviewer = {}, onAmplifiers = {}, part = part,

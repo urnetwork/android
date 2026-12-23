@@ -12,10 +12,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
@@ -25,6 +27,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.burner.BurnerRoute
 import com.bringyour.network.ui.burner.SecretSearch
 import com.bringyour.network.ui.burner.mail.SenderCircle
+import com.bringyour.network.ui.burner.mail.mailTimeText
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -43,7 +46,6 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
@@ -155,6 +157,12 @@ internal fun SearchFrame(
     )
     KitScreen(title = stringResource(R.string.burner_search_title), onBack = onBack, modifier = Modifier.imePadding()) {
         val status = ui?.let { searchStatus(it) }
+        // said once when a search is done, not again with each page of what it found (B5)
+        val said by rememberUpdatedState(status)
+        val view = LocalView.current
+        LaunchedEffect(ui?.done, ui?.text, ui?.scopeName, ui?.time, ui?.older) {
+            if (ui?.done == true) said?.let(view::announceForAccessibility)
+        }
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh) {
                 if (ui == null) return@read
@@ -324,7 +332,7 @@ private fun MatchRow(match: Match, grouped: Boolean, onOpen: () -> Unit) {
             facts,
         ).joinToString("\n"),
         supportingLines = 4,
-        end = if (match.timeMillis == 0L) KitEnd.None else KitEnd.Value(pageTime(match.timeMillis)),
+        end = if (match.timeMillis == 0L) KitEnd.None else KitEnd.Value(mailTimeText(LocalContext.current, match.timeMillis)),
         leading = { SenderCircle(match.senderInitial, match.senderColor) },
         onClick = onOpen,
     )

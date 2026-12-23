@@ -10,6 +10,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -28,12 +29,14 @@ import com.bringyour.network.ui.bot.run.BotToNewest
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitReadWords
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -48,12 +51,22 @@ import com.bringyour.network.ui.theme.TextPrimary
 internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessionsActions) {
     BackHandler(onBack = actions::leaveJoined)
     val live = joined.state == "live"
-    val scope = stringResource(R.string.bot_sessions_join_scope)
     val ended = stringResource(R.string.bot_agents_live_unavailable)
     val state = rememberKitWindowState()
+    // the joined session tells its messages alone, which open nothing here
+    val links = remember(joined.deviceName) { object : BotThreadLinks { override val device = joined.deviceName } }
+    // how watching works is said until a prompt has gone or the person reads back
+    var known by rememberSaveable(joined.key) { mutableStateOf(false) }
     BotConversation(
-        head = { BotSessionJoinedBar(joined, actions::leaveJoined) },
-        foot = { if (live) BotSessionPrompt(joined, actions) },
+        head = {
+            BotSessionJoinedBar(joined, actions::leaveJoined)
+            // where a run of this device has its plan's progress (T26)
+            if (live) KitNote(if (joined.deviceName.isEmpty()) stringResource(R.string.bot_work_on_other_device) else stringResource(R.string.bot_work_on_device, pageName(joined.deviceName)))
+        },
+        foot = {
+            if (live && !known && joined.sentCount <= 0) KitNote(stringResource(R.string.bot_sessions_join_scope))
+            if (live) BotSessionPrompt(joined, actions)
+        },
     ) {
         KitWindowList(
             window = joined.window,
@@ -61,12 +74,13 @@ internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessio
             onOlder = actions::loadOlderJoined,
             onNewer = actions::loadNewerJoined,
             state = state,
-            onFollowing = actions::setAtNewestJoined,
+            onFollowing = { atNewest ->
+                if (!atNewest) known = true
+                actions.setAtNewestJoined(atNewest)
+            },
             onCard = false,
             head = {
-                if (live) {
-                    note(scope)
-                } else {
+                if (!live) {
                     read(
                         KitShown(if (joined.state == "ended") KitBody.Unavailable else KitBody.Skeleton),
                         KitReadWords(empty = "", failed = ended),
@@ -74,13 +88,10 @@ internal fun BotSessionJoinedScreen(joined: BotSessionJoined, actions: BotSessio
                     ) {}
                 }
             },
-        ) { row -> BotThreadRowContent(row, joined.texts[row.key]?.string.orEmpty(), noLinks) { null } }
+        ) { row -> BotThreadRowContent(row, joined.texts[row.key]?.string.orEmpty(), links) { null } }
         BotToNewest(state) { actions.setAtNewestJoined(true) }
     }
 }
-
-// the joined session tells its messages alone, which open nothing here
-private val noLinks = object : BotThreadLinks {}
 
 @Composable
 private fun BotSessionJoinedBar(joined: BotSessionJoined, onLeave: () -> Unit) {

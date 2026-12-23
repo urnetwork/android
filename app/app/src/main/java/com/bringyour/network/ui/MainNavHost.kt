@@ -123,6 +123,8 @@ import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.TeamInviteLinks
+import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
 import com.bringyour.network.ui.api_error.ApiErrorScreen
 import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
@@ -162,7 +164,6 @@ import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
-import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.OverlayMode
@@ -245,8 +246,10 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
+import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
+import com.bringyour.network.ui.shell.shellNavigationLayout
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -435,8 +438,9 @@ private fun MainNavHostContent(
 
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
-    // the bar otherwise and in tabletop (navigationLayoutFor)
-    val navigationLayout = navigationLayoutFor(windowLayout.widthDp, windowLayout.heightDp, windowLayout.tabletop)
+    // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
+    // named tabs take the rail in a lower window too, where it holds them
+    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -600,6 +604,18 @@ private fun MainNavHostContent(
         // the account stack it restores may already end on Earnings: that one
         // opens the Key screen, rather than a second Earnings on top of it
         navController.navigate(Route.Earnings) {
+            launchSingleTop = true
+        }
+    }
+
+    // an invitation to a Team, opened from its link: the page that joins takes it, once (TM2)
+    val teamInvite by TeamInviteLinks.waiting.collectAsState()
+    LaunchedEffect(teamInvite) {
+        if (teamInvite == null || navController.currentDestination?.hasRoute<Route.TeamJoin>() == true) {
+            return@LaunchedEffect
+        }
+        selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+        navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
         }
     }
@@ -1163,7 +1179,7 @@ private fun MainNavHostContent(
 
                                     },
                                     label = if (titled) {
-                                        @Composable { Text(stringResource(id = screen.descriptionId)) }
+                                        @Composable { ShellTabName(stringResource(id = screen.descriptionId)) }
                                     } else {
                                         null
                                     },
@@ -1652,8 +1668,6 @@ fun MainNavContent(
     var accountRedeemSheetOpen by rememberSaveable { mutableStateOf(false) }
     // Account's list and the page behind its first row, which the sdk decides (UI-87): in the shell and the preview alone
     val accountRowsViewModel: AccountRowsViewModel? = if (sidecarShell || betaPreview) hiltViewModel() else null
-    // the profile's name, which Burner fills in as the person's address (B2)
-    val networkUser by accountViewModel.networkUser.collectAsState()
     val accountScreen: @Composable (navigate: (Route) -> Unit) -> Unit = { navigate ->
         AccountScreen(
             navController,
@@ -1731,7 +1745,6 @@ fun MainNavContent(
         // Burner's home, and its open list of mail, beside the screen they open
         BurnerStartPanes(
             navController = navController,
-            profileName = networkUser?.userName.orEmpty(),
             rowWidthDp = paneRowWidth,
             sideWidth = accountListWidth,
         )
@@ -1919,10 +1932,7 @@ fun MainNavContent(
                 exitTransition = { ExitTransition.None }
             ) {
                 // the home and every screen it opens (ui/burner/BurnerNavGraph.kt)
-                burnerScreens(
-                    navController = navController,
-                    profileName = networkUser?.userName.orEmpty(),
-                )
+                burnerScreens(navController)
             }
 
             navigation<Route.BotContainer>(
@@ -2494,7 +2504,17 @@ fun MainNavContent(
                         viewModel = hiltViewModel(entry),
                         onBack = { if (shows()) navController.popBackStack() },
                         onOpenDevices = { if (shows()) navController.navigate(Route.ManageDevices) },
+                        onJoin = { if (shows()) navController.navigate(Route.TeamJoin) },
                     )
+                }
+                // whoever was sent an invitation, whatever their own network has
+                composable<Route.TeamJoin>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),

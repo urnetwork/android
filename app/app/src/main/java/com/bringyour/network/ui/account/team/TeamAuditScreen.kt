@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.account.team
 
+import android.content.Context
+import android.text.format.DateUtils
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -9,13 +11,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.mail.rememberDays
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -49,6 +54,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamAuditRow
 import com.bringyour.sdk.SidecarTeamAuditSnapshot
 import com.bringyour.sdk.SidecarTeamAuditViewController
+import java.time.ZonedDateTime
 
 /** The Team's audit log, newest first, and an Owner's webhooks (sidecar_team_audit_view_controller.go). */
 @Immutable
@@ -74,6 +80,8 @@ internal data class TeamAuditEvent(
     val target: String,
     // "ok", or why it was refused
     val resultId: String,
+    // the day it was on, by its id
+    override val group: String = "",
 ) : KitRowValue
 
 @Immutable
@@ -104,9 +112,10 @@ internal fun teamAuditController(controller: SidecarTeamAuditViewController) =
 
         override fun read(snapshot: SidecarTeamAuditSnapshot, previous: TeamAuditUi?): TeamAuditUi {
             val rows = snapshot.list.rows(previous?.events?.rows, snapshot.rows::get, ::teamAuditEvent)
+            val days = sdkValues(snapshot.days.len(), snapshot.days::get) { it.day to it.count.toInt() }
             return TeamAuditUi(
                 read = snapshot.read.toPage(),
-                events = snapshot.list.toWindow(rows, KitNewest.First, snapshot.version),
+                events = snapshot.list.toWindow(teamAuditDays(rows, days), KitNewest.First, snapshot.version),
                 webhooksRead = if (snapshot.showWebhooks) snapshot.webhooksRead.toPage() else null,
                 webhooks = sdkValues(snapshot.webhooks.len(), snapshot.webhooks::get) { TeamWebhook(it.id, it.url, it.failMillis) },
                 webhooksReasonId = snapshot.webhooksReasonId,
@@ -127,6 +136,15 @@ internal fun teamAuditController(controller: SidecarTeamAuditViewController) =
             )
         }
     }
+
+/** [events] under their days, which count them from the first. One that stays under its day stays itself. */
+internal fun teamAuditDays(events: List<TeamAuditEvent>, days: List<Pair<String, Int>>): List<TeamAuditEvent> {
+    val named = days.flatMap { (day, count) -> List(count) { day } }
+    return events.mapIndexed { index, event ->
+        val day = named.getOrElse(index) { "" }
+        if (event.group == day) event else event.copy(group = day)
+    }
+}
 
 private fun teamAuditEvent(row: SidecarTeamAuditRow) = TeamAuditEvent(
     key = row.key,
@@ -201,6 +219,13 @@ internal fun TeamAuditPage(viewModel: TeamViewModel, place: TeamPlace, onBack: (
             }
         }
     }
+    // the events' days are this device's
+    val controller = page.controller
+    LifecycleStartEffect(controller) {
+        val zone = ZonedDateTime.now()
+        controller?.setTimeZone(zone.zone.id, zone.offset.totalSeconds.toLong())
+        onStopOrDispose {}
+    }
     val host = viewModel.hostState.now()
     if (place == TeamPlace.Webhooks) {
         TeamWebhooksFrame(ui, host, actions, onBack)
@@ -215,6 +240,7 @@ internal fun TeamAuditPage(viewModel: TeamViewModel, place: TeamPlace, onBack: (
 internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: TeamAuditActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
+    val days = rememberDays()
     KitScreen(
         title = stringResource(R.string.team_audit_log),
         onBack = onBack,
@@ -228,6 +254,7 @@ internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: T
             onOlder = actions::older,
             onNewer = actions::newer,
             onFollowing = actions::atNewest,
+            groupTitle = days,
             head = { read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {} },
         ) { event ->
             KitRow(
@@ -238,11 +265,22 @@ internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: T
                     event.target.takeIf { it.isNotEmpty() && it != event.actor }?.let(::pageAddress),
                     event.resultId.takeIf { it.isNotEmpty() && it != RESULT_OK },
                 ),
-                end = KitEnd.Value(pageTime(event.eventMillis)),
+                end = KitEnd.Value(teamAuditTime(LocalContext.current, event)),
             )
         }
     }
 }
+
+// when it was, as much of it as its day over the group doesn't say
+private fun teamAuditTime(context: Context, event: TeamAuditEvent): String = DateUtils.formatDateTime(
+    context,
+    event.eventMillis,
+    DateUtils.FORMAT_SHOW_TIME or when (event.group) {
+        Sdk.SidecarDayToday, Sdk.SidecarDayYesterday -> 0
+        Sdk.SidecarDayWeek -> DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY
+        else -> DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR
+    },
+)
 
 private val noEvents = KitWindow<TeamAuditEvent>(emptyList(), KitNewest.First)
 private const val RESULT_OK = "ok"

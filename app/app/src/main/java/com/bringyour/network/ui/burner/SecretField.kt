@@ -4,6 +4,7 @@ import android.graphics.Typeface
 import android.os.Build
 import android.text.InputType
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
@@ -117,7 +118,7 @@ internal fun SecretSearch(label: String, begins: String, onEdit: (String) -> Uni
                     enabled = true,
                     SecretKind.Search,
                     inset = KitSpace.m,
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().heightIn(min = KitSpace.target),
                 )
             }
         }
@@ -165,7 +166,10 @@ private fun SecretEdit(
                     importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
                 }
                 isSaveEnabled = false
-                if (kind != SecretKind.Lines) maxLines = 1
+                if (kind != SecretKind.Lines) {
+                    maxLines = 1
+                    gravity = Gravity.CENTER_VERTICAL or Gravity.START
+                }
                 setPadding(padding, padding, padding, padding)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, KitType.body.fontSize.value)
                 background = null
@@ -190,7 +194,10 @@ private fun SecretEdit(
 internal fun SecretText(text: String, label: String, code: Boolean = true, canCopy: Boolean = true) {
     val copy = rememberKitCopy()
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.xs),
+        // Copy's own padding is part of the edge, so its word ends where a row's does
+        Modifier.fillMaxWidth()
+            .padding(start = KitSpace.edge, end = if (canCopy) KitSpace.edge - KitSpace.s else KitSpace.edge)
+            .padding(vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

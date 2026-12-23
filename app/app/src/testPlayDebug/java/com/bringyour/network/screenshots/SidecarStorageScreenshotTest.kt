@@ -66,7 +66,11 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun storage() = draw("storage-compact") { Storage(storage) }
+    fun storage() = draw("storage-compact") { Storage(island) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
@@ -96,7 +100,22 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun moveReview() = draw("storage-move-review-compact") { Moving(move.copy(move = review)) }
+    fun moveReview() = draw("storage-move-review-compact") { Moving(move.copy(move = review, repos = waiting)) }
+
+    // this phone's own store, which no device moves yet
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aMoveAPhoneCannotRun() = draw("storage-move-phone-compact") {
+        Moving(
+            move.copy(
+                move = review.copy(
+                    from = MovePlace("p", Sdk.SidecarStorageStoreIsland, ""), places = emptyList(), canStart = false,
+                    notHereId = Sdk.SidecarStorageMoveNotHerePhone,
+                ),
+                repos = waiting,
+            ),
+        )
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -108,7 +127,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Moving(
             move.copy(
                 move = review.copy(stepId = Sdk.SidecarStorageMoveStepClash, openClashCount = 2),
-                clash = MoveClash(1, 1, 2, "notes", byteCount = 4 * GIB, choiceIds = listOf("keep_both", "skip"), keepBothName = "notes-2"),
+                repos = waiting,
+                clash = MoveClash(1, 1, 2, "notes", byteCount = 4 * GIB, choiceIds = listOf(Sdk.SidecarMigrationKeepBoth, Sdk.SidecarMigrationSkip), keepBothName = "notes-2"),
             ),
         )
     }
@@ -226,6 +246,14 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
         part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB),
         sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
+        canChooseIndexer = true, canExport = true,
+    )
+
+    // this phone's own store, which pairs and has no indexer
+    private val island = StorageUi(
+        read = content,
+        where = StoragePlace(Sdk.SidecarStorageWhereIsland),
+        part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB),
         canPair = true, pairedCount = 2, canChooseIndexer = true, canExport = true,
     )
 
@@ -263,6 +291,9 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
             ),
         ),
     )
+
+    // nothing moves before the person says yes
+    private val waiting = window(move.repos.rows.map { it.copy(stateId = Sdk.SidecarStorageMoveRepoWaiting) })
 
     private val kinds = listOf(Sdk.SidecarCloudKindIndexer, Sdk.SidecarCloudKindIndexerEnclave, Sdk.SidecarCloudKindAgentsEnclave)
 

@@ -50,7 +50,7 @@ internal data class WorkStatus(
 
 /** Something the work has waited on for a minute or more. */
 @Immutable
-internal data class WorkWait(val key: String, val causeId: String, val on: String, val startedAtMillis: Long)
+internal data class WorkWait(val key: String, val causeId: String, val startedAtMillis: Long)
 
 internal fun SidecarWorkStatus.toWork() = WorkStatus(
     stateId = state,
@@ -81,7 +81,7 @@ internal fun SidecarWorkStatus.toWork() = WorkStatus(
     activityText = activityText,
     lastActiveAtMillis = lastActiveAtMillis,
     runningCount = runningCount,
-    waits = sdkValues(waits.len(), waits::get) { WorkWait(it.key, it.cause, it.on, it.startedAtMillis) },
+    waits = sdkValues(waits.len(), waits::get) { WorkWait(it.key, it.cause, it.startedAtMillis) },
     needsYou = needsYou,
     devicesOffline = devicesOffline,
     extraRuns = extraRuns,

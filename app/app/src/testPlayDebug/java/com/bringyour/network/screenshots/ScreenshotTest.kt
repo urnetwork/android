@@ -3,6 +3,9 @@ package com.bringyour.network.screenshots
 import android.app.Application
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.URTheme
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -38,6 +41,13 @@ abstract class ScreenshotTest {
     val compose = createComposeRule()
 
     internal lateinit var viewModels: ScreenshotViewModels
+
+    // Each test starts dark, whatever the one before it drew. SCREENSHOTS_LIGHT in the environment draws the same pages light, to look at
+    // and never as baselines.
+    @Before
+    fun theme() {
+        URTheme.colors = if (System.getenv("SCREENSHOTS_LIGHT") == null) DarkURColors else LightURColors
+    }
 
     @Before
     fun createViewModels() {
