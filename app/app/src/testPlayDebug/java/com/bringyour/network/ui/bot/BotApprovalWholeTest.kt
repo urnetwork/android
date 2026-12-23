@@ -1,20 +1,27 @@
 package com.bringyour.network.ui.bot
 
 import android.app.Application
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.bot.agents.BotAgentsActions
 import com.bringyour.network.ui.bot.agents.BotAgentsFrame
 import com.bringyour.network.ui.bot.agents.BotAgentsUi
@@ -115,6 +122,32 @@ class BotApprovalWholeTest {
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()
         compose.runOnIdle { approval.value = approval.value.copy(tainted = false) }
         compose.onNodeWithText(mark).assertDoesNotExist()
+    }
+
+    // as on the approval page: a habit from there must not approve here
+    @Test
+    fun denyStandsBeforeApprove() {
+        val direction = mutableStateOf(LayoutDirection.Ltr)
+        val width = mutableStateOf(360.dp)
+        val approval = BotApproval("p1", version = 1, text = "git push", canApprove = true, canDeny = true)
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalLayoutDirection provides direction.value) {
+                    Box(Modifier.width(width.value)) { BotApprovalCard(approval, onDecide = {}) }
+                }
+            }
+        }
+        val deny = compose.onNodeWithText("Deny")
+        val approve = compose.onNodeWithText("Approve")
+        assertTrue(deny.getUnclippedBoundsInRoot().right <= approve.getUnclippedBoundsInRoot().left)
+        compose.runOnIdle { direction.value = LayoutDirection.Rtl }
+        assertTrue(approve.getUnclippedBoundsInRoot().right <= deny.getUnclippedBoundsInRoot().left)
+        // no room for both: one below the other, each as wide as the card
+        compose.runOnIdle { width.value = 150.dp }
+        val (above, below) = deny.getUnclippedBoundsInRoot() to approve.getUnclippedBoundsInRoot()
+        assertTrue(above.bottom <= below.top)
+        assertEquals(above.left, below.left)
+        assertEquals(above.right, below.right)
     }
 
     // where another device decides, the action is as whole

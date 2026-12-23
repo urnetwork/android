@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
@@ -78,6 +79,34 @@ class BotDecisionTextScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = "de-$NARROW_TALL", fontScale = LARGEST)
     fun textsInGermanInLargestText() = whole("bot-long-texts-de-large-font-narrow") { Texts() }
+
+    /** Neither a long line nor a long run of spaces takes the end of a preview out of sight (T32). */
+    @Test @Config(qualifiers = NARROW)
+    fun previewWraps() {
+        val preview = "go test ./..." + " ".repeat(400) + "rm -rf build " + "x".repeat(300) + "\nend"
+        val asked = question(german = false)
+        val part = asked.parts[0]
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
+                Column(Modifier.fillMaxSize().background(PageBackground).padding(KitSpace.edge)) {
+                    val options = part.options.mapIndexed { i, option -> if (i == 0) option.copy(preview = preview) else option }
+                    BotRunQuestionCard(asked.copy(parts = listOf(part.copy(options = options))), object : BotRunQuestionActions {})
+                }
+            }
+        }
+        compose.waitForIdle()
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(preview, useUnmergedTree = true).fetchSemanticsNode()
+            .config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        val layout = layouts.single()
+        for (at in listOf(preview.indexOf("rm"), preview.lastIndexOf("x"), preview.lastIndex)) {
+            val box = layout.getBoundingBox(at)
+            assertTrue(
+                "character $at stands at $box in ${layout.size}",
+                0f <= box.left && box.left < box.right && box.right <= layout.size.width && box.bottom <= layout.size.height,
+            )
+        }
+    }
 
     private fun whole(name: String, content: @Composable () -> Unit) {
         compose.setContent {

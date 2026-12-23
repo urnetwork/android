@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.attached
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -121,7 +123,7 @@ private fun ColumnScope.BotAttachedTerms(send: BotAttachedSend, actions: BotAtta
             Text(disclosure.summary, style = KitType.body, color = TextPrimary)
             BotAttachedLines(stringResource(R.string.bot_run_exposed), disclosure.exposed)
             BotAttachedLines(stringResource(R.string.bot_run_private), disclosure.private)
-            if (disclosure.asks.isNotEmpty()) KitNote(disclosure.asks)
+            if (disclosure.asks.isNotEmpty()) KitNote(disclosure.asks, Modifier.padding(top = KitSpace.m))
         }
         send.disclosureShown.body == KitBody.Skeleton -> KitSkeleton(4)
         else -> KitMessage(
@@ -134,7 +136,7 @@ private fun ColumnScope.BotAttachedTerms(send: BotAttachedSend, actions: BotAtta
 @Composable
 private fun BotAttachedLines(title: String, lines: List<String>) {
     if (lines.isEmpty()) return
-    KitSectionTitle(title)
+    KitSectionTitle(title, Modifier.padding(top = KitSpace.m))
     lines.forEach { Text(it, style = KitType.body, color = TextPrimary) }
 }
 

@@ -13,6 +13,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.shell.TopLevelTabs
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -61,7 +62,7 @@ class BotAgentInstructionsScreenshotTest : ScreenshotTest() {
             override fun discardDraft() { said += "cancel" }
         }
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotAgentInstructionsFrame(sample.copy(instructions = draft), SidecarHostState.Online, actions, {})
             }
         }
@@ -72,7 +73,7 @@ class BotAgentInstructionsScreenshotTest : ScreenshotTest() {
 
     private fun page(name: String, ui: BotAgentInstructionsUi = sample) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER) {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotAgentInstructionsFrame(ui, SidecarHostState.Online, object : BotAgentInstructionsActions {}, {})
             }
         }

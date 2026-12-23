@@ -266,11 +266,14 @@ private fun CardPage(ui: CleanupUi, card: SenderCard, actions: CleanupActions) {
                 supporting = card.reasonIds.map { stringResource(reasonWord(it)) }.distinct().joinToString(" · ").ifEmpty { null },
             )
             KitRow(title = stringResource(whyWord(card.whyId)))
-        }
-        if (card.subjects.isNotEmpty()) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-                for (subject in card.subjects) {
-                    Text(subject, style = KitType.detail.merge(writtenText), color = TextPrimary, maxLines = 2)
+            if (card.subjects.isNotEmpty()) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+                    verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
+                ) {
+                    for (subject in card.subjects) {
+                        Text(subject, style = KitType.detail.merge(writtenText), color = TextPrimary, maxLines = 2)
+                    }
                 }
             }
         }

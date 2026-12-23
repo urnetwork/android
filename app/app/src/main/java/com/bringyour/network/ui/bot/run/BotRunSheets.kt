@@ -198,7 +198,7 @@ internal fun BotRunDetails(session: BotRunSession?, ui: BotRunDeadlineUi?, actio
         if (strength != null) KitGroup { KitRow(title = strength, supporting = stringResource(R.string.bot_harness_strength_explanation)) }
         if (session?.tainted == true) KitNote(stringResource(R.string.private_outside))
         if (card == null) return@Column
-        KitGroup { KitRow(title = dueWords(card)) }
+        KitGroup { KitRow(title = dueWords(card), titleLines = KIT_WHOLE) }
         card.intent?.let {
             KitSectionTitle(stringResource(R.string.plan_understood), Modifier.padding(top = KitSpace.s))
             BotRunIntentParts(it)

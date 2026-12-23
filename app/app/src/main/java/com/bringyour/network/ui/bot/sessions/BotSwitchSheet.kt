@@ -67,7 +67,11 @@ internal fun ColumnScope.BotSwitchContent(switching: BotSessionSwitch, onModel: 
         when (switching.state) {
             "finding", "planning" -> KitSkeleton(3)
             "refused" -> KitMessage(
-                stringResource(botSessionErrorWords(switching.errorId, R.string.bot_sessions_switch_failed)),
+                if (switching.errorId == "session_live" && !switching.here && switching.deviceName.isNotEmpty()) {
+                    stringResource(R.string.bot_sessions_switch_live_on, switching.deviceName)
+                } else {
+                    stringResource(botSessionErrorWords(switching.errorId, R.string.bot_sessions_switch_failed))
+                },
                 inCard = true,
             )
             else -> BotSwitchPlan(switching, onModel, actions)

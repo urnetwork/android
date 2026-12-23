@@ -173,12 +173,10 @@ internal fun ColumnScope.PasswordRotationContent(rotation: PasswordRotation, hos
         if (!gone) {
             ReadPart(rotation.drawn, host, "", actions::redraw) {
                 KitGroup {
-                    KitRow(title = label)
+                    val another = KitAction(stringResource(R.string.burner_rotate_another), onClick = actions::redraw)
+                    KitRow(title = label, end = if (rotation.canDraw) KitEnd.Act(another) else KitEnd.None)
                     val password = remember(rotation.drawNumber, rotation.drawn) { actions.newPassword() }
                     SecretText(password, label)
-                    if (rotation.canDraw) {
-                        KitRow(title = stringResource(R.string.burner_rotate_another), onClick = actions::redraw)
-                    }
                 }
             }
         }

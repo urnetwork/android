@@ -36,6 +36,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.sdk.Sdk
 import java.util.Date
 
@@ -183,7 +184,7 @@ internal fun BotRunQuestionCard(question: BotRunQuestion, actions: BotRunQuestio
             onOther = { part, chosen, text -> actions.setOther(question.key, part, chosen, text) },
         )
         val working = if (question.working) stringResource(R.string.plan_work_continues) else null
-        val until = if (0 < question.deadlineMillis) clockTime(question.deadlineMillis) else null
+        val until = if (0 < question.deadlineMillis) stringResource(R.string.bot_question_answer_by, clockTime(question.deadlineMillis)) else null
         kitFacts(working, until)?.let { KitNote(it) }
         if (question.failedReason.isNotEmpty()) FailedLine(question.failedReason)
         val buttons = buildList {
@@ -279,10 +280,8 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
             }
             Sdk.SidecarRunRequestConfirm -> KitAttention(
                 title,
-                actions = listOf(
-                    KitAction(stringResource(R.string.yes), enabled = enabled) { actions.confirm(request.key, true) },
-                    KitAction(stringResource(R.string.no), enabled = enabled) { actions.confirm(request.key, false) },
-                ),
+                actions = listOf(KitAction(stringResource(R.string.yes), enabled = enabled) { actions.confirm(request.key, true) }),
+                refuse = KitAction(stringResource(R.string.no), enabled = enabled) { actions.confirm(request.key, false) },
                 body = body,
             )
             Sdk.SidecarRunRequestInput -> {
@@ -334,13 +333,13 @@ private fun limitWords(request: BotRunRequest): String {
 /** An answer the app has words for; else the program's own. */
 @Composable
 private fun choiceWords(option: BotRunRequestOption): String = when (option.choice) {
-    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.option
+    Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: option.label
     Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
     Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
-    else -> option.option
+    else -> option.label
 }
 
 @Composable
@@ -372,6 +371,19 @@ internal const val MINUTE = 60_000L
 private const val SHORT_EXTENSION = 15L
 private const val LONG_EXTENSION = 60L
 
+/** Which of the person's other devices can answer, by name, and never that one of them is on: nobody knows that. */
+@Composable
+internal fun answerElsewhereWords(devices: List<String>, more: Boolean): String {
+    val names = devices.map(::pageName)
+    return when {
+        names.isEmpty() -> stringResource(R.string.bot_run_request_elsewhere)
+        names.size == 1 -> stringResource(R.string.bot_run_answer_on_one, names[0])
+        more -> stringResource(R.string.bot_run_answer_on_more, names[0], names[1])
+        names.size == 2 -> stringResource(R.string.bot_run_answer_on_two, names[0], names[1])
+        else -> stringResource(R.string.bot_run_answer_on_three, names[0], names[1], names[2])
+    }
+}
+
 /** An approval that this device may not decide: what is asked, whole, and where to decide. One that is cut says so. */
 @Composable
 internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
@@ -381,7 +393,7 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
         body = listOfNotNull(
             if (approval.tainted) stringResource(R.string.private_outside) else null,
             if (approval.parked) stringResource(R.string.bot_run_carries_on) else null,
-            stringResource(R.string.bot_run_approval_elsewhere),
+            answerElsewhereWords(approval.devices, approval.moreDevices),
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
         ).joinToString("\n\n"),
         command = approval.text,

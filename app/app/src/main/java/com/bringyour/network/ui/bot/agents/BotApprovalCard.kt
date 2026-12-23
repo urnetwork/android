@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.run.answerElsewhereWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitNote
@@ -21,21 +22,17 @@ internal fun BotApprovalCard(
     onDecide: (approve: Boolean) -> Unit,
 ) {
     val enabled = !approval.deciding
-    val actions = buildList {
-        if (approval.canApprove) {
-            add(KitAction(stringResource(R.string.bot_run_approve), enabled = enabled) { onDecide(true) })
-        }
-        if (approval.canDeny) {
-            add(KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) })
-        }
-    }
+    val approve = if (approval.canApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled) { onDecide(true) } else null
+    val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) } else null
     val outside = stringResource(R.string.private_outside).takeIf { approval.tainted }
     Column {
         KitAttention(
             title = stringResource(R.string.bot_agents_needs_approval),
-            actions = actions,
+            actions = listOfNotNull(approve ?: deny),
             body = outside,
             command = approval.text,
+            // in the approval page's order, so that a habit from there is right here
+            refuse = deny.takeIf { approve != null },
         )
         approvalLine(approval)?.let { KitNote(it) }
     }
@@ -44,10 +41,10 @@ internal fun BotApprovalCard(
 /** What stands under the request: who may decide it where this device may not, or what came of the last decision. */
 @Composable
 private fun approvalLine(approval: BotApproval): String? = when (approval.outcome) {
-    "" -> if (approval.canApprove || approval.canDeny) null else stringResource(R.string.bot_run_approval_elsewhere)
+    "" -> if (approval.canApprove || approval.canDeny) null else answerElsewhereWords(approval.devices, approval.moreDevices)
     "changed", "unknown" -> stringResource(R.string.settings_approvals_changed)
     "presence" -> stringResource(R.string.settings_approvals_presence)
-    "not_here" -> stringResource(R.string.bot_run_approval_elsewhere)
+    "not_here" -> answerElsewhereWords(approval.devices, approval.moreDevices)
     "refused" -> kitFacts(approval.outcomeText) ?: stringResource(R.string.something_went_wrong)
     else -> stringResource(R.string.settings_approvals_recorded)
 }
