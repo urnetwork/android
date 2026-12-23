@@ -13,7 +13,7 @@ import com.bringyour.network.ui.kit.KitScreen
  * pages that work without one. It reads nothing of an account.
  */
 @Composable
-internal fun GuestSettingsScreen(
+internal fun GuestSettings(
     links: SidecarSettingsLinks,
     onCreateAccount: () -> Unit,
     onRate: () -> Unit,

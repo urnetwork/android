@@ -224,7 +224,7 @@ import com.bringyour.network.ui.referrals.ReferralsScreen
 import com.bringyour.network.ui.widgets.WidgetsScreen
 import com.bringyour.network.ui.profile.ProfileScreen
 import com.bringyour.network.ui.profile.ProfileViewModel
-import com.bringyour.network.ui.settings.GuestSettingsScreen
+import com.bringyour.network.ui.settings.GuestSettings
 import com.bringyour.network.ui.settings.SettingsScreen
 import com.bringyour.network.ui.settings.SidecarSetting
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
@@ -2187,7 +2187,7 @@ fun MainNavContent(
                         null
                     }
                     if (sidecarSettings != null && accountViewModel.loginMode == LoginMode.Guest) {
-                        GuestSettingsScreen(
+                        GuestSettings(
                             links = sidecarSettings,
                             onCreateAccount = { navController.navigate(Route.GuestConversion) },
                             onRate = { navController.navigate(Route.RateUrnetwork) },
