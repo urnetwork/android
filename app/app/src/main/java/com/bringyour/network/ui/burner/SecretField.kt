@@ -194,7 +194,10 @@ private fun SecretEdit(
 internal fun SecretText(text: String, label: String, code: Boolean = true, canCopy: Boolean = true) {
     val copy = rememberKitCopy()
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.xs),
+        // Copy's own padding is part of the edge, so its word ends where a row's does
+        Modifier.fillMaxWidth()
+            .padding(start = KitSpace.edge, end = if (canCopy) KitSpace.edge - KitSpace.s else KitSpace.edge)
+            .padding(vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
