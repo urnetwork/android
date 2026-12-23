@@ -425,6 +425,7 @@
     <string name="copy_extender_address">کپی آدرس گسترش‌دهنده</string>
     <string name="copy_share_text">کپی متن اشتراک‌گذاری</string>
     <string name="could_not_get_google_id_token">دریافت توکن شناسهٔ Google ممکن نشد</string>
+    <string name="couldn_t_restore_purchases">بازیابی خریدها ممکن نشد. لطفاً دوباره امتحان کنید.</string>
     <string name="couldnt_open_wallet">برنامهٔ کیف پول باز نشد. لطفاً آن را نصب کنید و دوباره امتحان کنید.</string>
     <string name="countries">کشورها</string>
     <string name="country">کشور</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">هیچ فایل لاگی یافت نشد</string>
     <string name="no_open_contracts">هیچ قراردادی باز نیست</string>
     <string name="no_points_yet">هنوز دوره‌ای وجود ندارد. امتیازها پس از نخستین دورهٔ نهایی‌شدهٔ شما نمایش داده می‌شوند.</string>
+    <string name="no_previous_purchases_were_found">هیچ خرید قبلی‌ای یافت نشد.</string>
     <string name="no_providers_found">هیچ ارائه‌دهنده‌ای پیدا نکردیم.</string>
     <string name="no_redeemed_balance_codes_found">هیچ کد موجودی فعال‌شده‌ای یافت نشد</string>
     <string name="no_solana_wallet_found">هیچ برنامهٔ کیف پولی برای انجام پرداخت Solana یافت نشد.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">ارائه</string>
     <string name="providing_disabled">ارائه غیرفعال است</string>
     <string name="purchase_could_not_be_verified">این خرید در Google Play تأیید نشد، بنابراین نمی‌توان آن را روی حساب شما اعمال کرد. اگر مبلغی از شما کسر شده و طرحتان به‌روزرسانی نمی‌شود، لطفاً با پشتیبانی تماس بگیرید.</string>
+    <string name="purchase_found_confirming_your_plan">خرید پیدا شد. در حال تأیید طرح شما؛ طرح به‌طور خودکار به‌روزرسانی می‌شود.</string>
     <string name="purchase_pending_body">خرید شما در انتظار تأیید است. UR Pro پس از نهایی شدن خرید، خودبه‌خود فعال می‌شود؛ نیازی به خرید دوباره نیست.</string>
     <string name="purchase_pending_title">تقریباً تمام شد.</string>
     <string name="qr_code_not_found">هیچ کد QR در تصویر پیدا نشد.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">ایمیل بازنشانی رمز عبور به %1$s ارسال شد</string>
     <string name="resolvers">حل‌کننده‌های DNS</string>
     <string name="restore_default_transports">بازگردانی پروتکل‌های انتقال پیش‌فرض</string>
+    <string name="restore_purchases">بازیابی خریدها</string>
     <string name="retry">تلاش دوباره</string>
     <string name="review_our_app">مایلید برنامهٔ ما را ارزیابی کنید؟</string>
     <string name="route_internet">اینترنت</string>

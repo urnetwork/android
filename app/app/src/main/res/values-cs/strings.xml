@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Kopírovat adresu extenderu</string>
     <string name="copy_share_text">Kopírovat text ke sdílení</string>
     <string name="could_not_get_google_id_token">Nepodařilo se získat token Google ID</string>
+    <string name="couldn_t_restore_purchases">Nákupy se nepodařilo obnovit. Zkuste to znovu.</string>
     <string name="couldnt_open_wallet">Peněženku se nepodařilo otevřít. Nainstalujte ji prosím a zkuste to znovu.</string>
     <string name="countries">Země</string>
     <string name="country">Země</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Soubor protokolu nebyl nalezen</string>
     <string name="no_open_contracts">Žádné otevřené kontrakty</string>
     <string name="no_points_yet">Zatím žádné epochy. Body se objeví po vaší první dokončené epoše.</string>
+    <string name="no_previous_purchases_were_found">Nebyly nalezeny žádné předchozí nákupy.</string>
     <string name="no_providers_found">Nenalezen žádní poskytovatelé.</string>
     <string name="no_redeemed_balance_codes_found">Nenalezeny žádné uplatněné kódy zůstatku</string>
     <string name="no_solana_wallet_found">Nebyla nalezena žádná aplikace peněženky pro platbu Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Poskytování</string>
     <string name="providing_disabled">Poskytování je vypnuté</string>
     <string name="purchase_could_not_be_verified">Tento nákup se nepodařilo ověřit přes Google Play, takže ho nelze použít na váš účet. Pokud vám byla stržena platba a váš tarif se neaktualizuje, kontaktujte podporu.</string>
+    <string name="purchase_found_confirming_your_plan">Nákup nalezen. Potvrzujeme váš tarif — aktualizuje se automaticky.</string>
     <string name="purchase_pending_body">Váš nákup čeká na schválení. Jakmile projde, UR Pro se zapne samo — není třeba kupovat znovu.</string>
     <string name="purchase_pending_title">Už to skoro je.</string>
     <string name="qr_code_not_found">V obrázku nebyl nalezen žádný QR kód.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">E-mail pro reset hesla byl odeslán na %1$s</string>
     <string name="resolvers">Resolvery</string>
     <string name="restore_default_transports">Obnovit výchozí transporty</string>
+    <string name="restore_purchases">Obnovit nákupy</string>
     <string name="retry">Zkusit znovu</string>
     <string name="review_our_app">Chcete naši aplikaci zrecenzovat?</string>
     <string name="route_internet">Internet</string>

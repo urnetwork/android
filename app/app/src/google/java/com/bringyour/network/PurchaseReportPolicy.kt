@@ -83,6 +83,40 @@ internal object PurchaseReportPolicy {
         else -> Outcome.Deferred
     }
 
+    /** What "Restore purchases" (PurchaseRestorer) found, for the line it shows. */
+    enum class RestoreOutcome {
+        /** This network has a purchase: the plan follows. */
+        Restored,
+
+        /** The purchase belongs to a different network. */
+        WrongNetwork,
+
+        /** The server will never credit the purchase. */
+        Unverified,
+
+        /** Play has not completed the purchase yet. */
+        AwaitingApproval,
+
+        /** Play could not be read, or the server gave no terminal answer yet. */
+        Failed,
+
+        /** Nothing to restore. */
+        NoneFound,
+    }
+
+    /**
+     * The one line for all the purchases a restore reported: the best news first,
+     * in the order of the apple app's restore.
+     */
+    fun restoreOutcomeOf(outcomes: List<Outcome>, hasPending: Boolean): RestoreOutcome = when {
+        Outcome.Credited in outcomes -> RestoreOutcome.Restored
+        Outcome.WrongNetwork in outcomes -> RestoreOutcome.WrongNetwork
+        Outcome.Deferred in outcomes -> RestoreOutcome.Failed
+        Outcome.Invalid in outcomes -> RestoreOutcome.Unverified
+        hasPending -> RestoreOutcome.AwaitingApproval
+        else -> RestoreOutcome.NoneFound
+    }
+
     /** Durable per-token report state. */
     interface Store {
         fun persist(productId: String, purchaseToken: String)

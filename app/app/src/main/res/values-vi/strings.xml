@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Sao chép địa chỉ bộ mở rộng</string>
     <string name="copy_share_text">Sao chép văn bản chia sẻ</string>
     <string name="could_not_get_google_id_token">Không thể lấy mã thông báo ID Google</string>
+    <string name="couldn_t_restore_purchases">Không thể khôi phục giao dịch mua. Hãy thử lại.</string>
     <string name="couldnt_open_wallet">Không thể mở ví. Vui lòng cài đặt và thử lại.</string>
     <string name="countries">Quốc gia</string>
     <string name="country">Quốc gia</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Không tìm thấy tệp nhật ký</string>
     <string name="no_open_contracts">Không có hợp đồng đang mở</string>
     <string name="no_points_yet">Chưa có epoch nào. Điểm sẽ xuất hiện sau epoch hoàn tất đầu tiên của bạn.</string>
+    <string name="no_previous_purchases_were_found">Không tìm thấy giao dịch mua trước đây.</string>
     <string name="no_providers_found">Chúng tôi không tìm thấy nhà cung cấp nào.</string>
     <string name="no_redeemed_balance_codes_found">Không tìm thấy mã số dư nào đã đổi</string>
     <string name="no_solana_wallet_found">Không tìm thấy ứng dụng ví để xử lý thanh toán Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Đang cung cấp</string>
     <string name="providing_disabled">Cung cấp đang tắt</string>
     <string name="purchase_could_not_be_verified">Không thể xác minh giao dịch mua này với Google Play nên không thể áp dụng cho tài khoản của bạn. Nếu bạn đã bị tính phí và gói không cập nhật, vui lòng liên hệ hỗ trợ.</string>
+    <string name="purchase_found_confirming_your_plan">Đã tìm thấy giao dịch mua. Đang xác nhận gói của bạn — gói sẽ tự động cập nhật.</string>
     <string name="purchase_pending_body">Giao dịch mua của bạn đang chờ phê duyệt. UR Pro sẽ tự bật khi giao dịch hoàn tất — bạn không cần mua lại.</string>
     <string name="purchase_pending_title">Sắp xong rồi.</string>
     <string name="qr_code_not_found">Không tìm thấy mã QR nào trong hình ảnh.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">Đã gửi email đặt lại mật khẩu đến %1$s</string>
     <string name="resolvers">Bộ phân giải</string>
     <string name="restore_default_transports">Khôi phục phương thức truyền tải mặc định</string>
+    <string name="restore_purchases">Khôi phục giao dịch mua</string>
     <string name="retry">Thử lại</string>
     <string name="review_our_app">Bạn có muốn đánh giá ứng dụng của chúng tôi?</string>
     <string name="route_internet">Internet</string>

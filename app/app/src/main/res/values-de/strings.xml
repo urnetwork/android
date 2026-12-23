@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Extender-Adresse kopieren</string>
     <string name="copy_share_text">Freigabetext kopieren</string>
     <string name="could_not_get_google_id_token">Google-ID-Token konnte nicht abgerufen werden</string>
+    <string name="couldn_t_restore_purchases">Käufe konnten nicht wiederhergestellt werden. Bitte versuche es erneut.</string>
     <string name="couldnt_open_wallet">Wallet konnte nicht geöffnet werden. Bitte installiere sie und versuche es erneut.</string>
     <string name="countries">Länder</string>
     <string name="country">Land</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Keine Protokolldatei gefunden</string>
     <string name="no_open_contracts">Keine offenen Verträge</string>
     <string name="no_points_yet">Noch keine Epochen. Punkte erscheinen nach deiner ersten abgeschlossenen Epoche.</string>
+    <string name="no_previous_purchases_were_found">Es wurden keine früheren Käufe gefunden.</string>
     <string name="no_providers_found">Wir haben keine Anbieter gefunden.</string>
     <string name="no_redeemed_balance_codes_found">Keine eingelösten Guthabencodes gefunden</string>
     <string name="no_solana_wallet_found">Keine Wallet-App gefunden, die die Solana-Zahlung verarbeiten kann.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Bereitstellung</string>
     <string name="providing_disabled">Bereitstellung ist deaktiviert</string>
     <string name="purchase_could_not_be_verified">Dieser Kauf konnte bei Google Play nicht verifiziert werden und kann deshalb nicht auf dein Konto angewendet werden. Falls dir etwas berechnet wurde und dein Plan nicht aktualisiert wird, wende dich bitte an den Support.</string>
+    <string name="purchase_found_confirming_your_plan">Kauf gefunden. Dein Plan wird bestätigt — er wird automatisch aktualisiert.</string>
     <string name="purchase_pending_body">Dein Kauf wartet auf Genehmigung. UR Pro schaltet sich von selbst ein, sobald er durchgeht – du musst nicht noch einmal kaufen.</string>
     <string name="purchase_pending_title">Fast geschafft.</string>
     <string name="qr_code_not_found">Im Bild wurde kein QR-Code gefunden.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">E-Mail zum Zurücksetzen des Passworts wurde an %1$s gesendet</string>
     <string name="resolvers">Resolver</string>
     <string name="restore_default_transports">Standard-Transporte wiederherstellen</string>
+    <string name="restore_purchases">Käufe wiederherstellen</string>
     <string name="retry">Erneut versuchen</string>
     <string name="review_our_app">Möchtest du unsere App bewerten?</string>
     <string name="route_internet">Internet</string>

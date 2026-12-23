@@ -2057,6 +2057,7 @@ fun MainNavContent(
                         },
                         shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        pollSubscriptionBalance = { subscriptionBalanceViewModel.pollSubscriptionBalance() },
                         trialReminderEnabled = subscriptionBalanceViewModel.trialReminderEnabled.collectAsState().value,
                         setTrialReminderEnabled = subscriptionBalanceViewModel::setTrialReminderEnabled,
                         productUpdatesOpenedByPrompt = productUpdatesOpenedByPrompt,

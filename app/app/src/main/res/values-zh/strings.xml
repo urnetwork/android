@@ -425,6 +425,7 @@
     <string name="copy_extender_address">复制扩展器地址</string>
     <string name="copy_share_text">复制分享文本</string>
     <string name="could_not_get_google_id_token">无法获取 Google ID 令牌</string>
+    <string name="couldn_t_restore_purchases">无法恢复购买。请重试。</string>
     <string name="couldnt_open_wallet">无法打开钱包。请安装后再试。</string>
     <string name="countries">国家</string>
     <string name="country">国家</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">未找到日志文件</string>
     <string name="no_open_contracts">没有进行中的合约</string>
     <string name="no_points_yet">暂无周期。积分将在您的第一个周期确认后显示。</string>
+    <string name="no_previous_purchases_were_found">未找到以前的购买记录。</string>
     <string name="no_providers_found">我们找不到任何提供商。</string>
     <string name="no_redeemed_balance_codes_found">未找到已兑换的余额码</string>
     <string name="no_solana_wallet_found">未找到可处理 Solana 付款的钱包应用。</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">提供中</string>
     <string name="providing_disabled">提供功能已关闭</string>
     <string name="purchase_could_not_be_verified">无法通过 Google Play 验证此次购买，因此无法将其应用到您的账户。如果您已被扣款但方案未更新，请联系支持团队。</string>
+    <string name="purchase_found_confirming_your_plan">已找到购买记录。正在确认您的方案，方案将自动更新。</string>
     <string name="purchase_pending_body">你的购买正在等待批准。购买完成后，UR Pro 会自动开启，无需再次购买。</string>
     <string name="purchase_pending_title">快好了。</string>
     <string name="qr_code_not_found">图片中未找到二维码。</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">重置密码邮件已发送至 %1$s</string>
     <string name="resolvers">解析器</string>
     <string name="restore_default_transports">恢复默认传输方式</string>
+    <string name="restore_purchases">恢复购买</string>
     <string name="retry">重试</string>
     <string name="review_our_app">您愿意评价我们的应用吗？</string>
     <string name="route_internet">互联网</string>

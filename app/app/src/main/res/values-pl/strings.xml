@@ -425,6 +425,7 @@
     <string name="copy_extender_address">Kopiuj adres extendera</string>
     <string name="copy_share_text">Kopiuj tekst do udostępnienia</string>
     <string name="could_not_get_google_id_token">Nie udało się uzyskać tokena identyfikatora Google</string>
+    <string name="couldn_t_restore_purchases">Nie udało się przywrócić zakupów. Spróbuj ponownie.</string>
     <string name="couldnt_open_wallet">Nie udało się otworzyć portfela. Zainstaluj go i spróbuj ponownie.</string>
     <string name="countries">Kraje</string>
     <string name="country">Kraj</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">Nie znaleziono pliku dziennika</string>
     <string name="no_open_contracts">Brak otwartych kontraktów</string>
     <string name="no_points_yet">Jeszcze nie ma epok. Punkty pojawią się po twojej pierwszej sfinalizowanej epoce.</string>
+    <string name="no_previous_purchases_were_found">Nie znaleziono wcześniejszych zakupów.</string>
     <string name="no_providers_found">Nie znaleziono żadnych dostawców.</string>
     <string name="no_redeemed_balance_codes_found">Nie znaleziono zrealizowanych kodów salda</string>
     <string name="no_solana_wallet_found">Nie znaleziono aplikacji portfela do obsługi płatności Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">Udostępnianie</string>
     <string name="providing_disabled">Udostępnianie jest wyłączone</string>
     <string name="purchase_could_not_be_verified">Nie udało się zweryfikować tego zakupu w Google Play, więc nie można go zastosować do twojego konta. Jeśli pobrano opłatę, a twój plan się nie aktualizuje, skontaktuj się z pomocą techniczną.</string>
+    <string name="purchase_found_confirming_your_plan">Znaleziono zakup. Potwierdzamy twój plan — zaktualizuje się automatycznie.</string>
     <string name="purchase_pending_body">Twój zakup czeka na zatwierdzenie. UR Pro włączy się samo, gdy zakup zostanie zatwierdzony — nie musisz kupować ponownie.</string>
     <string name="purchase_pending_title">Prawie gotowe.</string>
     <string name="qr_code_not_found">Na obrazie nie znaleziono kodu QR.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">E-mail do resetowania hasła wysłano na %1$s</string>
     <string name="resolvers">Resolvery</string>
     <string name="restore_default_transports">Przywróć domyślne transporty</string>
+    <string name="restore_purchases">Przywróć zakupy</string>
     <string name="retry">Spróbuj ponownie</string>
     <string name="review_our_app">Czy chciałbyś ocenić naszą aplikację?</string>
     <string name="route_internet">Internet</string>

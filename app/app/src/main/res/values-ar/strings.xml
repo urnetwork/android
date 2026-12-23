@@ -425,6 +425,7 @@
     <string name="copy_extender_address">نسخ عنوان الموسّع</string>
     <string name="copy_share_text">نسخ نص المشاركة</string>
     <string name="could_not_get_google_id_token">تعذّر الحصول على رمز معرّف Google</string>
+    <string name="couldn_t_restore_purchases">تعذّرت استعادة المشتريات. يرجى المحاولة مرة أخرى.</string>
     <string name="couldnt_open_wallet">تعذّر فتح المحفظة. يرجى تثبيتها والمحاولة مرة أخرى.</string>
     <string name="countries">الدول</string>
     <string name="country">الدولة</string>
@@ -1211,6 +1212,7 @@
     <string name="no_log_files_found">لم يتم العثور على ملف السجل</string>
     <string name="no_open_contracts">لا توجد عقود مفتوحة</string>
     <string name="no_points_yet">لا توجد فترات بعد. تظهر النقاط بعد أول فترة مكتملة لك.</string>
+    <string name="no_previous_purchases_were_found">لم يتم العثور على مشتريات سابقة.</string>
     <string name="no_providers_found">لم نعثر على أي مزود.</string>
     <string name="no_redeemed_balance_codes_found">لم يتم العثور على رموز رصيد مستردة</string>
     <string name="no_solana_wallet_found">لم يتم العثور على تطبيق محفظة لمعالجة الدفع عبر Solana.</string>
@@ -1443,6 +1445,7 @@
     <string name="providing">جاري التوفير</string>
     <string name="providing_disabled">التوفير معطّل</string>
     <string name="purchase_could_not_be_verified">تعذّر التحقق من عملية الشراء هذه عبر Google Play، لذا لا يمكن تطبيقها على حسابك. إذا تم تحصيل رسوم منك ولم تُحدَّث خطتك، يرجى التواصل مع الدعم.</string>
+    <string name="purchase_found_confirming_your_plan">تم العثور على عملية الشراء. جارٍ تأكيد خطتك — سيتم تحديثها تلقائيًا.</string>
     <string name="purchase_pending_body">عملية الشراء بانتظار الموافقة. سيتم تفعيل UR Pro تلقائيًا بمجرد إتمامها — لا حاجة للشراء مرة أخرى.</string>
     <string name="purchase_pending_title">اقتربت من الانتهاء.</string>
     <string name="qr_code_not_found">لم يتم العثور على رمز QR في الصورة.</string>
@@ -1526,6 +1529,7 @@
     <string name="reset_password_email_sent">تم إرسال بريد إعادة تعيين كلمة المرور إلى %1$s</string>
     <string name="resolvers">محلّلات DNS</string>
     <string name="restore_default_transports">استعادة بروتوكولات النقل الافتراضية</string>
+    <string name="restore_purchases">استعادة المشتريات</string>
     <string name="retry">إعادة المحاولة</string>
     <string name="review_our_app">هل ترغب في مراجعة تطبيقنا؟</string>
     <string name="route_internet">الإنترنت</string>
