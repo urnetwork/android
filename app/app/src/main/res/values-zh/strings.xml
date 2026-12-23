@@ -3526,6 +3526,9 @@
     <string name="show_icon_when_connected">连接时显示 UR 图标</string>
     <string name="show_kill_switch_exception">显示断网保护例外</string>
     <string name="show_on_points_leaderboard">显示我的网络名称</string>
+    <string name="sidecar_add_sign_in_first">请先为此账户添加登录方式，以便以后找回它。</string>
+    <string name="sidecar_sign_in_again_body">这会在此设备上退出登录并断开 VPN 连接。之后你可以重新登录。</string>
+    <string name="sidecar_sign_in_again_title">要重新登录吗？</string>
     <string name="sidecar_state_enroll_refused">无法在此设备上完成设置</string>
     <string name="sidecar_state_keystore_failed">无法打开此设备用于该网络的密钥</string>
     <string name="sidecar_state_keystore_lost">此设备已丢失该网络的密钥</string>

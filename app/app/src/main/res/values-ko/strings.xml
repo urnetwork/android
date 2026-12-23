@@ -3526,6 +3526,9 @@
     <string name="show_icon_when_connected">연결 시 UR 아이콘 표시</string>
     <string name="show_kill_switch_exception">킬 스위치 예외 보기</string>
     <string name="show_on_points_leaderboard">내 네트워크 이름 표시</string>
+    <string name="sidecar_add_sign_in_first">이 계정에 다시 접근할 수 있도록 먼저 로그인 방법을 추가하세요.</string>
+    <string name="sidecar_sign_in_again_body">이 기기에서 로그아웃되고 VPN 연결이 종료됩니다. 그런 다음 다시 로그인할 수 있습니다.</string>
+    <string name="sidecar_sign_in_again_title">다시 로그인할까요?</string>
     <string name="sidecar_state_enroll_refused">이 기기에서 설정할 수 없었습니다</string>
     <string name="sidecar_state_keystore_failed">이 네트워크에 대한 이 기기의 키를 열 수 없습니다</string>
     <string name="sidecar_state_keystore_lost">이 기기에서 이 네트워크의 키가 사라졌습니다</string>

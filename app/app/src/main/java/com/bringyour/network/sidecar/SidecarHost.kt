@@ -57,8 +57,9 @@ sealed interface SidecarHostState {
 
     // the core's unenrolled, with its reason as the core names it: expired,
     // refused, parent_lost, session_ended or keystore_lost, or none before the
-    // first enrollment
-    data class Unenrolled(val reason: String) : SidecarHostState
+    // first enrollment; with what a person can do where only a new sign-in
+    // mends it
+    data class Unenrolled(val reason: String, val signIn: SidecarSignInAct? = null) : SidecarHostState
 
     // the core's offline, with its reason (subprotocol_store_failed, or none)
     data class Offline(val reason: String) : SidecarHostState
@@ -70,12 +71,13 @@ sealed interface SidecarHostState {
 
     // the host cannot run the sidecar for this network: a refusal's code, such
     // as an enrollment refused not_preview (AN-2), or a state it cannot read;
-    // with the sdk's own message for a person where it wrote one, and what
-    // tries again where that can mend it
+    // with the sdk's own message for a person where it wrote one, what tries
+    // again where that can mend it, and the sign-in as for Unenrolled
     data class Unavailable(
         val code: String,
         val message: String = "",
         val retry: (() -> Unit)? = null,
+        val signIn: SidecarSignInAct? = null,
     ) : SidecarHostState
 
     companion object {
@@ -127,18 +129,34 @@ internal fun sidecarHostStateOf(
     reasonId: String,
     message: String,
     retry: (() -> Unit)? = null,
+    signIn: SidecarSignInAct? = null,
 ): SidecarHostState = when (stateId) {
     "off" -> SidecarHostState.Off
     "not_signed_in" -> SidecarHostState.NotSignedIn
     "paused" -> SidecarHostState.Paused
     "starting" -> SidecarHostState.Starting
     SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
-    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId)
+    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
     SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked
-    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry)
+    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry, signIn)
     else -> SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
+}
+
+/** What a person can do where only a new sign-in brings the sidecar back. The sdk says which (SidecarAppHostAct*). */
+enum class SidecarSignInAct {
+    // a guest, who could not come back after a sign-out: add a way to sign in to this account
+    ADD_SIGN_IN,
+
+    // sign out on this device and in again
+    SIGN_IN_AGAIN,
+}
+
+internal fun sidecarSignInActOf(actId: String): SidecarSignInAct? = when (actId) {
+    "add_sign_in" -> SidecarSignInAct.ADD_SIGN_IN
+    "sign_in_again" -> SidecarSignInAct.SIGN_IN_AGAIN
+    else -> null
 }
 
 /**

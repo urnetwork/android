@@ -7,8 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
@@ -18,8 +20,10 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
+import com.bringyour.network.ui.components.rememberSignOut
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarListWindow
@@ -324,13 +328,62 @@ internal fun pageWords(
 ) = KitReadWords(
     empty = empty,
     failed = failed,
-    unavailable = unavailable ?: stringResource(
-        if (host == SidecarHostState.Online) R.string.sidecar_state_unavailable else sidecarStateWords(host).lineId,
-    ),
+    unavailable = unavailable
+        ?: if (host == SidecarHostState.Online) stringResource(R.string.sidecar_state_unavailable) else pageHostLine(host),
     notAllowed = notAllowed,
     stale = pageStale(read.shown, read.updatedAtMillis),
-    unavailableAction = (host as? SidecarHostState.Unavailable)?.retry?.let { KitAction(stringResource(R.string.retry), onClick = it) },
+    unavailableAction = pageHostAction(host),
 )
+
+/** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
+internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
+
+private fun SidecarHostState.signInAct(): SidecarSignInAct? = when (this) {
+    is SidecarHostState.Unenrolled -> signIn
+    is SidecarHostState.Unavailable -> signIn
+    else -> null
+}
+
+/** Why the host has nothing to show and, to a guest who needs a new sign-in, what comes before it. */
+@Composable
+internal fun pageHostLine(host: SidecarHostState): String {
+    val line = stringResource(sidecarStateWords(host).lineId)
+    if (host.signInAct() != SidecarSignInAct.ADD_SIGN_IN || LocalAddSignIn.current == null) return line
+    return line + "\n" + stringResource(R.string.sidecar_add_sign_in_first)
+}
+
+/** What a person can do under [pageHostLine]. A new sign-in asks first, since the app signs them out for it. */
+@Composable
+internal fun pageHostAction(host: SidecarHostState): KitAction? {
+    (host as? SidecarHostState.Unavailable)?.retry?.let {
+        return KitAction(stringResource(R.string.retry), onClick = it)
+    }
+    return when (host.signInAct()) {
+        SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {
+            KitAction(stringResource(R.string.add_sign_in_method), onClick = it)
+        }
+        SidecarSignInAct.SIGN_IN_AGAIN -> signInAgain()
+        null -> null
+    }
+}
+
+@Composable
+private fun signInAgain(): KitAction {
+    var asks by rememberSaveable { mutableStateOf(false) }
+    val signOut = rememberSignOut()
+    if (asks) {
+        KitConfirm(
+            title = stringResource(R.string.sidecar_sign_in_again_title),
+            body = stringResource(R.string.sidecar_sign_in_again_body),
+            confirm = KitAction(stringResource(R.string.sign_out), danger = true) {
+                asks = false
+                signOut()
+            },
+            onDismiss = { asks = false },
+        )
+    }
+    return KitAction(stringResource(R.string.sign_in)) { asks = true }
+}
 
 /** "Offline · Updated 3 hr. ago": why what is shown is old, and when it is from. Null while it isn't old. */
 @Composable

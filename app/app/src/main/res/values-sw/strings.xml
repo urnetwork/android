@@ -3526,6 +3526,9 @@
     <string name="show_icon_when_connected">Onyesha ikoni ya UR wakati umeunganishwa</string>
     <string name="show_kill_switch_exception">Onyesha kighairi cha Kill switch</string>
     <string name="show_on_points_leaderboard">Onyesha jina la mtandao wangu</string>
+    <string name="sidecar_add_sign_in_first">Kwanza ongeza njia ya kuingia kwenye akaunti hii ili uweze kuirudia.</string>
+    <string name="sidecar_sign_in_again_body">Hatua hii itakuondoa kwenye akaunti katika kifaa hiki na kukatisha muunganisho wa VPN. Kisha unaweza kuingia tena.</string>
+    <string name="sidecar_sign_in_again_title">Ungependa kuingia tena?</string>
     <string name="sidecar_state_enroll_refused">Imeshindwa kuweka hiki kwenye kifaa hiki</string>
     <string name="sidecar_state_keystore_failed">Funguo za kifaa hiki za mtandao huu haziwezi kufunguliwa</string>
     <string name="sidecar_state_keystore_lost">Kifaa hiki kimepoteza funguo zake za mtandao huu</string>

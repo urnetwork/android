@@ -166,7 +166,8 @@ class SdkSidecarHost @Inject constructor(
 
         forgetsFlow.value = snapshot.forgets
         stateFlow.value = sidecarHostStateOf(
-            snapshot.stateId, snapshot.reasonId, snapshot.message, retry = retryRefused.takeIf { snapshot.canRetry },
+            snapshot.stateId, snapshot.reasonId, snapshot.message,
+            retry = retryRefused.takeIf { snapshot.canRetry }, signIn = sidecarSignInActOf(snapshot.signInActId),
         )
         detailFlow.value = SidecarHostDetail(
             coreState = snapshot.coreStateId, coreReason = snapshot.coreReasonId,

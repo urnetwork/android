@@ -1,6 +1,7 @@
 package com.bringyour.network.sidecar
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -15,6 +16,13 @@ class SidecarHostTest {
         assertEquals(SidecarHostState.Locked, sidecarHostStateOf("locked", "", ""))
         assertEquals(SidecarHostState.Unenrolled("expired"), sidecarHostStateOf("unenrolled", "expired", ""))
         assertEquals(SidecarHostState.Unenrolled("keystore_lost"), sidecarHostStateOf("unenrolled", "keystore_lost", ""))
+        assertEquals(
+            SidecarHostState.Unenrolled("session_ended", SidecarSignInAct.SIGN_IN_AGAIN),
+            sidecarHostStateOf("unenrolled", "session_ended", "", signIn = sidecarSignInActOf("sign_in_again")),
+        )
+        assertEquals(SidecarSignInAct.ADD_SIGN_IN, sidecarSignInActOf("add_sign_in"))
+        assertNull(sidecarSignInActOf(""))
+        assertNull(sidecarSignInActOf("an act of a later sdk"))
         assertEquals(
             SidecarHostState.Offline("subprotocol_store_failed"),
             sidecarHostStateOf("offline", "subprotocol_store_failed", ""),

@@ -206,6 +206,7 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -569,6 +570,11 @@ private fun MainNavHostContent(
             return@LaunchedEffect
         }
         mainNavViewModel.landing(route)?.let(openLanding)
+    }
+
+    // a sidecar page that needs a new sign-in leads a guest to this first
+    val addSignIn: () -> Unit = remember(navController) {
+        { navController.navigate(Route.GuestConversion) { launchSingleTop = true } }
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -1244,6 +1250,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1297,6 +1304,7 @@ private fun MainNavHostContent(
                                     }
                                 },
                             )
+                            }
                             }
                             }
                         }

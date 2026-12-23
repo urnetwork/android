@@ -3526,6 +3526,9 @@
     <string name="show_icon_when_connected">แสดงไอคอน UR เมื่อเชื่อมต่อ</string>
     <string name="show_kill_switch_exception">แสดงข้อยกเว้นของสวิตช์หยุดการเชื่อมต่อ</string>
     <string name="show_on_points_leaderboard">แสดงชื่อเครือข่ายของฉัน</string>
+    <string name="sidecar_add_sign_in_first">เพิ่มวิธีลงชื่อเข้าใช้ให้บัญชีนี้ก่อน เพื่อให้คุณกลับมาใช้บัญชีนี้ได้</string>
+    <string name="sidecar_sign_in_again_body">คุณจะออกจากระบบบนอุปกรณ์นี้และการเชื่อมต่อ VPN จะสิ้นสุดลง จากนั้นคุณลงชื่อเข้าใช้อีกครั้งได้</string>
+    <string name="sidecar_sign_in_again_title">ลงชื่อเข้าใช้อีกครั้งไหม</string>
     <string name="sidecar_state_enroll_refused">ตั้งค่าส่วนนี้ในอุปกรณ์นี้ไม่ได้</string>
     <string name="sidecar_state_keystore_failed">เปิดคีย์ของอุปกรณ์นี้สำหรับเครือข่ายนี้ไม่ได้</string>
     <string name="sidecar_state_keystore_lost">อุปกรณ์นี้ทำคีย์สำหรับเครือข่ายนี้หาย</string>
