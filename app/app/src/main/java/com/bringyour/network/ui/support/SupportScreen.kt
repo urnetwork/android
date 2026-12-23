@@ -91,7 +91,7 @@ internal interface SupportActions {
     fun delete(entry: String) = Unit
     fun resend(clientRef: String) = Unit
     fun discard(clientRef: String) = Unit
-    fun eraseRecord() = Unit
+    fun eraseRecord(entry: String) = Unit
     fun closeErasure() = Unit
     fun openedNotice(text: DisclosureUi) = Unit
     fun acknowledge(text: DisclosureUi) = Unit
@@ -133,7 +133,7 @@ private class SupportCalls(private val viewModel: SupportViewModel, private val 
     override fun delete(entry: String) = call { delete(entry) }
     override fun resend(clientRef: String) = call { resend(clientRef) }
     override fun discard(clientRef: String) = call { discard(clientRef) }
-    override fun eraseRecord() = call { eraseRecord() }
+    override fun eraseRecord(entry: String) = call { eraseRecord(entry) }
     override fun closeErasure() = call { closeErasure() }
     override fun openedNotice(text: DisclosureUi) = call { openedNotice(text.textVersion, text.textRevision, text.locale) }
     override fun acknowledge(text: DisclosureUi) = call { acknowledgeNotice(text.textVersion, text.textRevision, text.locale) }

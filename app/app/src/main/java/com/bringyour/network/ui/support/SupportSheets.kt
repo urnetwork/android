@@ -338,7 +338,7 @@ internal fun SupportErasureSheet(erasure: SupportErasure, actions: SupportAction
                         KitButton(
                             KitAction(
                                 stringResource(if (failed) R.string.retry else R.string.support_erase),
-                                danger = true, onClick = actions::eraseRecord,
+                                danger = true, onClick = { actions.eraseRecord(erasure.entry) },
                             ),
                             KitWeight.Primary, fill = true,
                         )
