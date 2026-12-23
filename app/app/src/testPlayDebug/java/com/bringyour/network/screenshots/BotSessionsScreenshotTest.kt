@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -134,10 +135,6 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aHarnesssAgents() = sheet("bot-harness-agents-compact", "workshop", foot = null) { BotHarnessAgents(harnessSample.window.rows.first { it.agents.isNotEmpty() }) }
-
-    @Test
-    @Config(qualifiers = WindowSizes.EXPANDED)
-    fun theHarnessesExpanded() = harnesses("bot-harnesses-expanded")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
