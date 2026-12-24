@@ -16,6 +16,7 @@ import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
 import com.bringyour.network.ui.bot.agents.BotAgentsPane
 import com.bringyour.network.ui.bot.attached.botAttachedScreens
+import com.bringyour.network.ui.bot.kept.KeptRoute
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
@@ -80,6 +81,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         balance = { navigate(Route.BotBalance) },
         programs = { navigate(BotProgramsRoute()) },
         leftOpen = { navigate(BotLeftOpenRoute()) },
+        unsavedWork = { navigate(KeptRoute) },
         amplifiers = { agentId -> navigate(BotProgramsPage.Amplifiers(agentId)) },
         fallback = { navigate(BotRunFallbackRoute) },
         key = { openProviderKey(it) },

@@ -117,6 +117,8 @@ internal class BotRunRoutes(
     val balance: (() -> Unit)? = null,
     val programs: (() -> Unit)? = null,
     val leftOpen: (() -> Unit)? = null,
+    // the folders of sessions whose work isn't saved (T85)
+    val unsavedWork: (() -> Unit)? = null,
     // what a session's agent has beside its model (T31), of "" the default's
     val amplifiers: ((agentId: String) -> Unit)? = null,
     // another model for where the next session's own fails
@@ -127,7 +129,7 @@ internal class BotRunRoutes(
     val key: ((key: String) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, amplifiers, fallback, details, key)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, unsavedWork, amplifiers, fallback, details, key)
 }
 
 /** What the person does with the run itself. */
@@ -151,10 +153,11 @@ internal interface BotRunActions {
 /**
  * The words of what's left open, on T1's indicator (T35), and [short] where
  * they don't fit beside the other pills: amber once something waited on the
- * person for over a week.
+ * person for over a week. [onlyKept] is one that speaks of unsaved work alone,
+ * and leads there.
  */
 @Immutable
-internal data class BotRunIndicator(val text: String, val amber: Boolean, val short: String = text)
+internal data class BotRunIndicator(val text: String, val amber: Boolean, val short: String = text, val onlyKept: Boolean = false)
 
 /**
  * T1 drawn from state alone: the session and the pills, the run's transcript,
@@ -393,7 +396,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
             val whole = with(density) { size(pill).width.toDp() } + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
             return if (pill.isName) whole.coerceAtMost(widest) else whole
         }
-        val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else null) }
+        val open = indicator?.let { BotRunPill(it.text, if (it.onlyKept) routes.unsavedWork else routes.leftOpen, tone = if (it.amber) Amber else null) }
         // the same facts are spoken where one count stands for them
         val counted = indicator?.let { open?.copy(text = it.short, spoken = it.text) }
         fun row(agentsPill: BotRunPill, last: BotRunPill?) = before + listOfNotNull(agentsPill, balance, last)

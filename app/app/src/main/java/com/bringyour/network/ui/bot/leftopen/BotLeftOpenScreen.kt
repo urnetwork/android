@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.bot.run.BotRunIndicator
 import com.bringyour.network.ui.bot.run.withReason
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -49,6 +50,7 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -61,6 +63,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 
 /** Where an item that is decided on its own page opens. Null where this device can't. */
 internal class BotLeftOpenPages(
@@ -152,7 +155,7 @@ private fun BotLeftOpenFrame(
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
         unavailableAction = host?.let { pageHostAction(it) },
     )
-    val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
+    val shown = if (host != null) pageReadOf(host).shown else ui?.let(::botLeftOpenShown) ?: KitShown(KitBody.Skeleton)
     val titles = ui?.groups.orEmpty().associate { group ->
         group.key to stringResource(R.string.bot_sessions_group_count, botLeftOpenGroupName(group), group.rowCount)
     }
@@ -406,19 +409,33 @@ internal fun botLeftOpenFailureWords(outcomeId: String): Int = when (outcomeId) 
     else -> R.string.bot_thr_refused
 }
 
-/** T1's indicator: "2 questions · 3 unmerged", or "Nothing left behind"; null until it is read. */
+/**
+ * What the page of the list shows. A list with nothing on it isn't nothing left behind: folders with unsaved work have
+ * their row in what else waits, and until it is known whether there are any, the page is still being read.
+ */
+internal fun botLeftOpenShown(ui: BotLeftOpenUi): KitShown = when {
+    ui.shown.body != KitBody.Empty || ui.shown.stale != KitStale.None || ui.nothingLeft -> ui.shown
+    ui.keptId == Sdk.SidecarLeftOpenKeptUnknown -> ui.shown.copy(body = KitBody.Skeleton)
+    else -> ui.shown.copy(body = KitBody.Content)
+}
+
+/** T1's indicator: "2 questions · 3 unmerged · Unsaved work", or "Nothing left behind" where the sdk gives leave; null while nothing is known. */
 @Composable
-internal fun botLeftOpenIndicator(ui: BotLeftOpenUi?): String? = when {
-    ui == null || ui.shown.body != KitBody.Content && ui.shown.body != KitBody.Empty -> null
-    ui.openCount == 0 -> stringResource(R.string.bot_thr_zero)
-    else -> kitFacts(
+internal fun botLeftOpenIndicator(ui: BotLeftOpenUi?): BotRunIndicator? {
+    if (ui == null) return null
+    if (ui.nothingLeft) return BotRunIndicator(stringResource(R.string.bot_thr_zero), amber = ui.amber)
+    val isRead = ui.shown.body == KitBody.Content || ui.shown.body == KitBody.Empty
+    val kept = when (ui.keptId) {
+        Sdk.SidecarLeftOpenKeptWork -> stringResource(R.string.kept_title)
+        Sdk.SidecarLeftOpenKeptUnread -> stringResource(R.string.bot_thr_kept_unread)
+        else -> null
+    }
+    if (!isRead || ui.openCount == 0) return kept?.let { BotRunIndicator(it, amber = false, onlyKept = true) }
+    val open = pluralStringResource(R.plurals.bot_thr_open, ui.openCount, ui.openCount)
+    val parts = kitFacts(
         if (0 < ui.questionCount) pluralStringResource(R.plurals.bot_thr_questions, ui.questionCount, ui.questionCount) else null,
         if (0 < ui.workCount) pluralStringResource(R.plurals.bot_thr_unmerged, ui.workCount, ui.workCount) else null,
         if (0 < ui.problemCount) pluralStringResource(R.plurals.bot_thr_problems, ui.problemCount, ui.problemCount) else null,
-    ) ?: botLeftOpenCount(ui)
+    ) ?: open
+    return BotRunIndicator(kitFacts(parts, kept) ?: parts, amber = ui.amber, short = kitFacts(open, kept) ?: open)
 }
-
-/** "5 to check", for where the parts by name don't fit; null while there is nothing to check. */
-@Composable
-internal fun botLeftOpenCount(ui: BotLeftOpenUi?): String? =
-    if (ui == null || ui.openCount == 0) null else pluralStringResource(R.plurals.bot_thr_open, ui.openCount, ui.openCount)
