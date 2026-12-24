@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,6 +25,7 @@ import androidx.compose.ui.semantics.stateDescription
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitChoice
@@ -41,6 +43,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.kit.tint
@@ -82,12 +85,14 @@ internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActio
     var discarding by rememberSaveable { mutableStateOf(false) }
     val proposal = ui.proposal
     val contents = ui.contents
+    // a proposal is accepted for all that it says, and what the person sets on it changes none of that
+    val asked = proposal?.takeIf { ui.step == ArchiveStep.Proposal }?.let { rememberKitAskedPage(remember(it) { it.asked }) }
     KitScreen(
         title = title,
         onBack = if (ui.leaves) onBack else actions::back,
-        foot = { ArchiveFoot(ui, title, sharing, actions, onDiscard = { discarding = true }, onDone = onBack) },
+        foot = { ArchiveFoot(ui, title, sharing, actions, read = asked?.read == true, onDiscard = { discarding = true }, onDone = onBack) },
     ) {
-        KitColumn {
+        val blocks: KitColumnScope.() -> Unit = {
             when (ui.step) {
                 ArchiveStep.Choices -> {
                     choices(ui, text, actions)
@@ -99,6 +104,7 @@ internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActio
             }
             if (sharing) linkNotice(ui.linkFor, text)
         }
+        if (asked == null) KitColumn(content = blocks) else KitAskedPage(asked, asks = proposal?.accepted == false, content = blocks)
     }
     val agent = proposal?.agents?.firstOrNull { it.name == edited && !it.leftOut }
     if (proposal != null && agent != null && !proposal.accepted) {
@@ -116,6 +122,9 @@ internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActio
         )
     }
 }
+
+private val Proposal.asked: String
+    get() = copy(version = 0, canAccept = false, accepted = false, citations = emptyList(), agents = agents.map { it.copy(planAccepted = false) }).toString()
 
 // who sees what of a link, from its review to the link itself
 private fun KitColumnScope.linkNotice(linkFor: LinkFor, text: ArchiveText) {
@@ -166,6 +175,7 @@ private fun ArchiveFoot(
     act: String,
     sharing: Boolean,
     actions: ArchiveActions,
+    read: Boolean,
     onDiscard: () -> Unit,
     onDone: () -> Unit,
 ) {
@@ -183,7 +193,7 @@ private fun ArchiveFoot(
                 },
                 primary = {
                     KitButton(
-                        KitAction(stringResource(R.string.programs_accept), enabled = proposal.canAccept) { actions.acceptProposal(proposal.version) },
+                        KitAction(stringResource(R.string.programs_accept), enabled = proposal.canAccept && read) { actions.acceptProposal(proposal.version) },
                         KitWeight.Primary,
                         fill = true,
                         busy = ui.deciding,

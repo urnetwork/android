@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.DialogColor
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -306,7 +307,9 @@ internal fun ColumnScope.KitSheetContent(
 /**
  * Asks once before what can't be undone. [body] says what happens and what
  * stays, in full; [confirm] names the act ("Delete", "Sign out"), never
- * "OK". Cancel comes first and has the keyboard's focus.
+ * "OK". Cancel comes first and has the keyboard's focus, and never waits:
+ * the act waits until the end of [request] was on screen ([KitAsked]). That is
+ * the title and the body, and where [extra] is agreed to as well, its words too.
  */
 @Composable
 internal fun KitConfirm(
@@ -316,10 +319,11 @@ internal fun KitConfirm(
     onDismiss: () -> Unit,
     busy: Boolean = false,
     // more to read before the choice: a command, or the things it touches
+    request: String = title + "\n" + body,
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        KitConfirmContent(title, body, confirm, onDismiss, busy, extra)
+        KitConfirmContent(title, body, confirm, onDismiss, busy, request, extra)
     }
 }
 
@@ -331,15 +335,17 @@ internal fun KitConfirmContent(
     confirm: KitAction,
     onDismiss: () -> Unit,
     busy: Boolean = false,
+    request: String = title + "\n" + body,
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
+    val asked = rememberKitAsked(request)
     val cancelFocus = remember { FocusRequester() }
     LaunchedEffect(cancelFocus) { runCatching { cancelFocus.requestFocus() } }
     KitFrame(KitSurface.Sheet) {
         Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text(title, style = KitType.heading, color = TextPrimary, modifier = Modifier.semantics { heading() })
-                Text(body, style = KitType.body, color = TextPrimary, modifier = Modifier.padding(vertical = KitSpace.s))
+            KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
+                KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
+                KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))
                 extra?.invoke(this)
             }
             KitButtonPair(
@@ -352,7 +358,7 @@ internal fun KitConfirmContent(
                         fill = true,
                     )
                 },
-                primary = { KitButton(confirm, KitWeight.Primary, fill = true, busy = busy) },
+                primary = { KitButton(confirm.copy(enabled = confirm.enabled && asked.read), KitWeight.Primary, fill = true, busy = busy) },
             )
         }
     }

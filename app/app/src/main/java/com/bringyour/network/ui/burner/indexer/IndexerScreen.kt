@@ -39,6 +39,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.sdk.Sdk
@@ -355,14 +356,17 @@ private fun SearchRow(device: SearchDevice, ui: IndexerUi, actions: IndexerActio
 private fun StoreSheet(store: StoreOffer, host: SidecarHostState, actions: IndexerActions, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val done = store.task.state == Sdk.SidecarMailTaskDone
+    // which computer it is, over the warning that ends the sheet
+    val asked = if (done) null else rememberKitAsked(store.sidecarId + "\n" + store.name)
     KitSheet(
         title = stringResource(R.string.burner_provider_store_title),
         onDismiss = onDismiss,
+        asked = asked,
         foot = {
             if (store.sidecarId.isNotEmpty() && !done) {
                 // the id it was drawn with, so another computer is never confirmed in its place
                 KitButton(
-                    KitAction(stringResource(R.string.burner_provider_store_confirm)) { actions.setUpStore(store.sidecarId) },
+                    KitAction(stringResource(R.string.burner_provider_store_confirm), enabled = asked?.read == true) { actions.setUpStore(store.sidecarId) },
                     KitWeight.Primary,
                     fill = true,
                     busy = store.task.running,
@@ -445,6 +449,7 @@ private fun ReviewSheet(review: IndexerReview, ui: IndexerUi, actions: IndexerAc
         confirm = KitAction(stringResource(confirm), danger = danger, enabled = review.canConfirm) { actions.confirm(review.number) },
         onDismiss = actions::closeReview,
         busy = review.task.running || review.number == 0L && review.errorId.isEmpty(),
+        request = listOf(stringResource(title), body, review.name, disclosure.orEmpty()).joinToString("\n"),
     ) {
         kitFacts(review.name, review.shape, review.provider, review.label)?.let { KitNote(it) }
         if (review.kind == Sdk.SidecarMailIndexerMailbox && review.on && !disclosure.isNullOrEmpty()) KitNote(disclosure)

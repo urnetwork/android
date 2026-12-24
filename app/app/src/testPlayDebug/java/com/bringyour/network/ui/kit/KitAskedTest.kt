@@ -25,7 +25,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -47,6 +50,18 @@ import com.bringyour.network.ui.bot.attached.BotAttachedDisclosure
 import com.bringyour.network.ui.bot.attached.BotAttachedSend
 import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
 import com.bringyour.network.ui.bot.attached.BotAttachedSession
+import com.bringyour.network.ui.bot.balance.EnclaveDisclosure
+import com.bringyour.network.ui.bot.balance.EnclaveLaunch
+import com.bringyour.network.ui.bot.balance.EnclaveTerms
+import com.bringyour.network.ui.bot.balance.PlanButton
+import com.bringyour.network.ui.bot.balance.PlanSheet
+import com.bringyour.network.ui.bot.balance.PlanSheetActions
+import com.bringyour.network.ui.bot.balance.PlansUi
+import com.bringyour.network.ui.bot.programs.ArchiveActions
+import com.bringyour.network.ui.bot.programs.ArchiveFrame
+import com.bringyour.network.ui.bot.programs.ArchiveUi
+import com.bringyour.network.ui.bot.programs.Proposal
+import com.bringyour.network.ui.bot.programs.ProposalAgent
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
@@ -58,6 +73,7 @@ import com.bringyour.network.ui.settings.approvals.ApprovalsUi
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
+import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -394,5 +410,97 @@ class KitAskedTest : ScreenshotTest() {
         height = 900.dp
         more.assertIsDisplayed().performClick()
         more.assertDoesNotExist()
+    }
+
+    // every confirmation is the kit's: it waits as a notice does, and its Cancel never
+    @Test
+    fun aConfirmationWaitsForTheEndOfItsWords() {
+        var body by mutableStateOf(long)
+        compose.setContent {
+            URNetworkTheme {
+                Box(Modifier.height(320.dp)) {
+                    KitConfirmContent("Send it anyway?", body, KitAction("Send anyway") { decided += "send" }, onDismiss = { decided += "cancel" })
+                }
+            }
+        }
+        val send = compose.onNodeWithText("Send anyway")
+        send.assertIsNotEnabled().performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(listOf("cancel"), decided)
+        more.assertIsDisplayed().performClick()
+        more.assertDoesNotExist()
+        send.assertIsEnabled().performClick()
+        assertEquals(listOf("cancel", "send"), decided)
+        // a short one asks nothing more
+        compose.runOnIdle { body = "The one who asked is told." }
+        more.assertDoesNotExist()
+        send.assertIsEnabled()
+    }
+
+    // T16's smaller program, which a model wrote: the page scrolls, and Accept stands under it
+    @Test
+    fun aProposalIsAcceptedOnlyOnceItsEndWasShown() {
+        val writer = ProposalAgent(
+            name = "writer", role = "", model = "claude", profile = "", instructions = long, hiddenCount = 0, diff = null, leftOut = false,
+            needsPlan = true, planAccepted = false,
+        )
+        val proposal = Proposal(
+            version = 4, name = "Report", description = "", goal = "Report", model = "claude", untrusted = true, agents = listOf(writer),
+            edges = emptyList(), citations = emptyList(), canAccept = true, accepted = false,
+        )
+        var ui by mutableStateOf(ArchiveUi(forGoal = true, goal = "Report", proposal = proposal))
+        compose.setContent {
+            URNetworkTheme {
+                ArchiveFrame(ui, sharing = false, object : ArchiveActions {
+                    override fun acceptProposal(proposalVersion: Long) { decided += "accept $proposalVersion" }
+                }, onBack = {})
+            }
+        }
+        // the switch of the plan's model has the same word, and comes with the end
+        val accept = compose.onNode(hasText("Accept") and hasClickAction() and !isToggleable())
+        accept.assertIsNotEnabled()
+        more.assertIsDisplayed().performClick()
+        more.assertDoesNotExist()
+        accept.assertIsEnabled()
+        // what the person sets on it, with the version that this makes, doesn't start it again
+        compose.runOnIdle { ui = ui.copy(proposal = proposal.copy(version = 5, agents = listOf(writer.copy(planAccepted = true)))) }
+        accept.assertIsEnabled().performClick()
+        assertEquals(listOf("accept 5"), decided)
+        compose.runOnIdle { ui = ui.copy(proposal = proposal.copy(version = 6, agents = listOf(writer.copy(instructions = "$long.")))) }
+        accept.assertIsNotEnabled()
+    }
+
+    // T3: the terms and the notice of someone else's machine, up to the press that starts it
+    @Test
+    fun anEnclavesTermsAreAcceptedOnlyOnceTheirEndWasShown() {
+        val notice = EnclaveDisclosure(
+            "enclave:hippius", 3, "S1", "Run your mail's index on this machine?", "Someone else holds this machine.",
+            (1..60).map { "What the enclave holds: $it" }, listOf("Your devices' keys"), shown = false,
+        )
+        val launch = EnclaveLaunch(
+            read = kitShown("content", "", false), indexer = true, name = "mail-indexer", shape = "cpu-1",
+            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
+            disclosure = notice,
+        )
+        var ui by mutableStateOf(
+            PlansUi(
+                sheet = Sdk.SidecarComputeSheetTask, launch = launch,
+                button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady, offerId = "offer-1"),
+            ),
+        )
+        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { _, method, given ->
+            if (method.name == "next") decided += "next ${given[0]}"
+            null
+        } as PlanSheetActions
+        compose.setContent { URNetworkTheme { PlanSheet(ui, actions, webLinks = false) } }
+        understand.assertIsNotEnabled()
+        // the core notes that it was shown, which changes none of its words
+        compose.runOnIdle { ui = ui.copy(launch = launch.copy(disclosure = notice.copy(shown = true))) }
+        more.assertIsDisplayed().performClick()
+        more.assertDoesNotExist()
+        understand.assertIsEnabled().performClick()
+        assertEquals(listOf("next offer-1"), decided)
+        compose.runOnIdle { ui = ui.copy(launch = launch.copy(disclosure = notice)) }
+        understand.assertIsEnabled()
     }
 }
