@@ -182,6 +182,7 @@ private fun ProviderKeyPage(
     val unsettled = if (key.unsettledNanoUsd == 0L) null else {
         stringResource(R.string.provider_key_unsettled, kitMoney(key.unsettledNanoUsd, KitMoney.Balance, locale))
     }
+    val limit = if (key.noLimit) stringResource(R.string.provide_share_no_limit) else kitMoney(key.limitNanoUsd, KitMoney.Balance, locale)
     val models = stringResource(R.string.models_title)
     val choose = stringResource(R.string.provider_key_choose)
     val used = stringResource(R.string.provider_key_usage)
@@ -212,7 +213,7 @@ private fun ProviderKeyPage(
                 KitRow(
                     stringResource(R.string.skills_limit),
                     enabled = free,
-                    end = KitEnd.Go(if (key.noLimit) stringResource(R.string.provide_share_no_limit) else kitMoney(key.limitNanoUsd, KitMoney.Balance, locale)),
+                    end = if (key.canChoose) KitEnd.Go(limit) else KitEnd.Value(limit),
                     onClick = if (key.canChoose) ({ actions.choose(key.key) }) else null,
                 )
             }
@@ -258,7 +259,7 @@ private fun KeyNotice(notice: String, key: ProviderKeyUi, actions: ProviderKeysA
             listOf(KitAction(stringResource(R.string.provider_key_choices_keep), enabled = free) { actions.answerChoices(key.key, key.revision, true) }),
             body = kitFacts(
                 keyLimitWords(key.unconfirmedNoLimit, key.unconfirmedLimitNanoUsd, locale),
-                pluralStringResource(R.plurals.models_allow_some, key.unconfirmedModelCount.toInt(), kitCount(key.unconfirmedModelCount)),
+                pluralStringResource(R.plurals.models_allow_some, key.unconfirmedModelCount.toInt(), key.unconfirmedModelCount.toInt()),
             ),
             refuse = KitAction(stringResource(R.string.provider_key_choices_strict), enabled = free) { actions.answerChoices(key.key, key.revision, false) },
         )
