@@ -754,6 +754,9 @@ dependencies {
     // custom tabs, used for the wallet-connect sign message flow
     implementation 'androidx.browser:browser:1.8.0'
 
+    // the messages of the hidden web view that builds and runs Go apps (goapp/)
+    implementation 'androidx.webkit:webkit:1.15.0'
+
     // serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 

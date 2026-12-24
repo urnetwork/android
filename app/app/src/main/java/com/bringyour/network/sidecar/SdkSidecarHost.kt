@@ -15,6 +15,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.goapp.SdkGoAppEngineHost
 import com.bringyour.network.isCredentialStorageUnlocked
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
@@ -381,6 +382,7 @@ class SdkSidecarHost @Inject constructor(
             it.addListener { mainHandler.post { follow() } }
             it.setConnectHost(AndroidConnectHost(context, sidecarAccountAuthorizer(context)))
             it.setCloudKeyHost(AndroidCloudKeyHost(context))
+            it.setGoAppEngineHost(SdkGoAppEngineHost(context))
             it.setLocale(languageTagOf(context.resources.configuration))
         }
         gate.handShells { shell -> tell { setShell((shell as? SdkSidecarShell)?.controller) } }

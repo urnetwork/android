@@ -40,6 +40,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
 import androidx.work.WorkManager
+import com.bringyour.network.goapp.GoAppEngineService
 import com.bringyour.network.location.MockLocationController
 import com.bringyour.network.location.MockLocationFeeder
 import com.bringyour.network.ui.login.SignInNotices
@@ -1404,6 +1405,10 @@ class MainApplication : Application(), Configuration.Provider {
         }
         super.onCreate()
 
+        // the process that Go apps run in has none of the app: no sdk, no VPN, no sign-in
+        if (GoAppEngineService.isItsProcess(this)) {
+            return
+        }
         if (!isCredentialStorageUnlocked()) {
             enterDirectBootMode("application-create")
             return
