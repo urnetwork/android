@@ -17,6 +17,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -28,9 +29,9 @@ import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSkeleton
-import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -49,6 +50,8 @@ internal fun ModelSettingsScreen(
     openPicker: (String) -> Unit,
     openPlans: (() -> Unit)? = null,
     openTuning: (() -> Unit)? = null,
+    // T69, for the person's unattended runs
+    openReviewer: (() -> Unit)? = null,
     viewModel: ModelSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
@@ -66,7 +69,7 @@ internal fun ModelSettingsScreen(
         )
         return
     }
-    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, openTuning, host)
+    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, openTuning, openReviewer, host)
 }
 
 /** T49 over its values. */
@@ -79,6 +82,7 @@ internal fun ModelSettingsFrame(
     openDefault: () -> Unit,
     openPlans: (() -> Unit)? = null,
     openTuning: (() -> Unit)? = null,
+    openReviewer: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
 ) {
     var places by rememberSaveable { mutableStateOf(false) }
@@ -114,7 +118,7 @@ internal fun ModelSettingsFrame(
         onBack = if (covered) closeDetail else onBack,
     ) {
         KitPanes(detail = detail, onCloseDetail = closeDetail) {
-            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans, openTuning) { places = true }
+            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans, openTuning, openReviewer) { places = true }
         }
     }
     ui.reset?.let { ModelReset(it, actions, host) }
@@ -129,6 +133,7 @@ private fun ModelSettingsList(
     openDefault: () -> Unit,
     openPlans: (() -> Unit)?,
     openTuning: (() -> Unit)?,
+    openReviewer: (() -> Unit)?,
     openPlaces: () -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -148,7 +153,7 @@ private fun ModelSettingsList(
                 )
             }
             group("default") { DefaultModel(ui, actions, openDefault) }
-            group("rules") { ModelRules(ui, actions, locale, openPlaces) }
+            group("rules") { ModelRules(ui, actions, locale, openReviewer, openPlaces) }
             ui.cache?.let { cache ->
                 block("cache") { ModelCache(cache, ui.canChange, actions, locale) }
             }
@@ -195,7 +200,13 @@ private fun DefaultModel(ui: ModelSettingsUi, actions: ModelSettingsActions, ope
 
 /** What the person lets their models do: who may read the work, which run, where, and how their calls leave. */
 @Composable
-private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, locale: Locale, openPlaces: () -> Unit) {
+private fun ModelRules(
+    ui: ModelSettingsUi,
+    actions: ModelSettingsActions,
+    locale: Locale,
+    openReviewer: (() -> Unit)?,
+    openPlaces: () -> Unit,
+) {
     KitRow(
         stringResource(R.string.models_tee_only),
         supporting = stringResource(if (ui.teamTeeOnly) R.string.models_team_tee_floor else R.string.models_tee_only_scope),
@@ -219,6 +230,7 @@ private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, local
             onClick = openPlaces,
         )
     }
+    if (openReviewer != null) KitRow(stringResource(R.string.programs_reviewer), end = KitEnd.Go(), onClick = openReviewer)
     KitRow(
         stringResource(R.string.models_allow),
         supporting = when {
@@ -236,12 +248,7 @@ private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, local
 private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSettingsActions, locale: Locale) {
     val percent = NumberFormat.getPercentInstance(locale)
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        KitGroup {
-            KitRow(stringResource(R.string.models_cache_longer), supporting = cache.line)
-            cache.shares.forEach { (name, basisPoints) ->
-                KitRow(name, supporting = stringResource(R.string.models_cache_share), end = KitEnd.Value(percent.format(basisPoints / 10_000.0)))
-            }
-        }
+        KitSectionTitle(stringResource(R.string.models_cache_longer))
         KitChoice(
             listOf(
                 KitOption(Sdk.SidecarModelCacheAuto, stringResource(R.string.auto), enabled = enabled),
@@ -250,6 +257,18 @@ private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSett
             cache.mode,
             actions::setCacheLonger,
         )
+        if (cache.line.isNotEmpty()) KitNote(cache.line)
+        if (cache.shares.isNotEmpty()) {
+            KitGroup {
+                cache.shares.forEach { share ->
+                    KitRow(
+                        share.name,
+                        supporting = modelLines(share.fullNames, stringResource(R.string.models_cache_share)),
+                        end = KitEnd.Value(percent.format(share.basisPoints / 10_000.0)),
+                    )
+                }
+            }
+        }
     }
 }
 

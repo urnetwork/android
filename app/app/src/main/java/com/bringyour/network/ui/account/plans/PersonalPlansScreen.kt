@@ -58,7 +58,7 @@ import java.util.Locale
 @Composable
 internal fun PlansScreen(onBack: () -> Unit, googleOnly: Boolean = false, viewModel: PersonalPlansViewModel = hiltViewModel()) {
     val host by viewModel.host.collectAsState()
-    val ui = viewModel.page.shown() ?: PersonalPlansUi(read = pageReadOf(host), machinesRead = pageReadOf(host))
+    val ui = viewModel.page.shown() ?: PersonalPlansUi(read = pageReadOf(host))
     if (googleOnly) {
         // Google's Connect opens the machines once the plans are read
         var asked by rememberSaveable { mutableStateOf(false) }

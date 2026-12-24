@@ -35,8 +35,9 @@ internal data class BalanceUi(
     val reserves: List<ReserveUi> = emptyList(),
     val storageKeptNanoUsd: Long = 0,
     val storageByteCount: Long = 0,
-    val storageFunded: Boolean = true,
-    val planRead: KitShown = kitShown("loading", "", false),
+    // what is kept isn't paid for. Never said of a balance that wasn't read, which has no files either
+    val storagePaused: Boolean = false,
+    val planRead: KitShown = read,
     val planName: String = "",
     val planCredits: Long = 0,
     val planMarket: String = "",
@@ -44,10 +45,10 @@ internal data class BalanceUi(
     val paygo: PaygoUi? = null,
     // a Sdk.SidecarComputePay* value
     val payAct: String = "",
-    val spend: SpendUi = SpendUi(),
+    val spend: SpendUi = SpendUi(read),
     val terms: SearchTermsUi? = null,
     val redeem: RedeemUi = RedeemUi(),
-    val activityRead: KitShown = kitShown("loading", "", false),
+    val activityRead: KitShown = read,
     val charges: KitWindow<ChargeUi> = KitWindow(emptyList(), KitNewest.First),
 )
 
@@ -84,7 +85,7 @@ internal data class SpendUi(
     val days: List<SpendDayUi> = emptyList(),
     val services: List<ServiceUi> = emptyList(),
     val models: List<SpendRowUi> = emptyList(),
-    val agentRead: KitShown = kitShown("loading", "", false),
+    val agentRead: KitShown = read,
     val agents: List<SpendRowUi> = emptyList(),
     // the agents' amounts are of the last days alone, whatever the window
     val agentsRecentOnly: Boolean = false,
@@ -168,7 +169,7 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
     },
     storageKeptNanoUsd = snapshot.storageKeptNanoUsd,
     storageByteCount = snapshot.storageByteCount,
-    storageFunded = snapshot.storageFunded,
+    storagePaused = 0 < snapshot.storageByteCount && !snapshot.storageFunded,
     planRead = shown(snapshot.planRead),
     planName = snapshot.planName,
     planCredits = snapshot.planCredits,

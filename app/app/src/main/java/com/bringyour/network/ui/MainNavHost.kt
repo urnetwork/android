@@ -1256,6 +1256,7 @@ private fun MainNavHostContent(
                                     val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
                                     navController.navigate(Route.CloudSetup(entry.name))
                                 },
+                                openSupport = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) },
                                 signIn = { added, left ->
                                     GuestConversionSheet(
                                         settingsViewModel = settingsViewModel,
@@ -2015,6 +2016,7 @@ fun MainNavContent(
                         },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
                         openTuning = { navController.navigate(Route.BotTuning) },
+                        openReviewer = { navController.navigate(BotProgramsPage.Reviewer()) },
                     )
                 }
                 composable<Route.BotTuning>(

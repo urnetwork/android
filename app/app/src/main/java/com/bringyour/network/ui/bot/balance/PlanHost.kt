@@ -23,7 +23,6 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSectionTitle
-import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
@@ -42,6 +41,7 @@ internal fun PlanSheetHost(
     balance: SubscriptionBalanceViewModel,
     switchTab: (Boolean) -> Unit,
     openCloud: (Boolean) -> Unit,
+    openSupport: () -> Unit,
     signIn: @Composable (added: () -> Unit, left: () -> Unit) -> Unit,
     content: @Composable () -> Unit,
 ) {
@@ -53,6 +53,7 @@ internal fun PlanSheetHost(
     val context = LocalContext.current
     val store = rememberPlanStore(plans::api)
     val cloud by rememberUpdatedState(openCloud)
+    val support by rememberUpdatedState(openSupport)
     DisposableEffect(plans, store, balance) {
         plans.attach(
             store,
@@ -62,6 +63,7 @@ internal fun PlanSheetHost(
                 override fun checkGuest() = balance.refreshSubscriptionBalance()
             },
             openCloud = { cloud(it) },
+            openSupport = { support() },
         )
         onDispose { plans.detach() }
     }
@@ -100,11 +102,7 @@ internal fun openPayment(context: Context, url: String): Boolean {
 internal fun EnclaveOffer(indexer: Boolean) {
     val plans = LocalPlanSheets.current ?: return
     KitGroup {
-        KitRow(
-            title = stringResource(enclaveOfferWords(plans.ui.currentPlan, indexer)),
-            end = KitEnd.Go(),
-            onClick = { plans.openEnclave(indexer) },
-        )
+        WordsRow(stringResource(enclaveOfferWords(plans.ui.currentPlan, indexer)), onClick = { plans.openEnclave(indexer) })
     }
 }
 
@@ -141,11 +139,7 @@ internal fun SuggestionCard(suggestion: String, activate: () -> Unit, dismiss: (
         else -> return
     }
     KitGroup {
-        KitRow(
-            title = stringResource(words),
-            end = KitEnd.Act(KitAction(stringResource(R.string.dismiss), onClick = dismiss)),
-            onClick = activate,
-        )
+        WordsRow(stringResource(words), onClick = activate, action = KitAction(stringResource(R.string.dismiss), onClick = dismiss))
     }
 }
 
@@ -173,7 +167,7 @@ internal fun PlanRequestList(ui: PlansUi, open: (String) -> Unit) {
                 } else {
                     stringResource(R.string.compute_request_from, request.memberName, plan)
                 },
-                supporting = kitFacts(stringResource(planActionWords(request.action))),
+                supporting = stringResource(planForWords(request.action)),
                 end = KitEnd.Go(),
                 onClick = { open(request.key) },
             )

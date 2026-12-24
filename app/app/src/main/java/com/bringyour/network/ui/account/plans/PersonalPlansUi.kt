@@ -22,7 +22,7 @@ internal data class PersonalPlansUi(
     val read: PageRead = PageRead(kitShown("loading", "", false)),
     val plans: List<PersonalPlanUi> = emptyList(),
     val machinesOpen: Boolean = false,
-    val machinesRead: PageRead = PageRead(kitShown("loading", "", false)),
+    val machinesRead: PageRead = read,
     val machines: List<PlanMachineUi> = emptyList(),
     val machineCount: Int = 0,
     val moreMachines: Boolean = false,

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.balance.EnclaveDisclosure
@@ -19,7 +20,6 @@ import com.bringyour.network.ui.bot.balance.OtherPlan
 import com.bringyour.network.ui.bot.balance.PlanButton
 import com.bringyour.network.ui.bot.balance.PlanCredits
 import com.bringyour.network.ui.bot.balance.PlanFoot
-import com.bringyour.network.ui.bot.balance.PlanInvoice
 import com.bringyour.network.ui.bot.balance.PlanPurchase
 import com.bringyour.network.ui.bot.balance.PlanRequest
 import com.bringyour.network.ui.bot.balance.PlanRequestList
@@ -39,13 +39,16 @@ import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
 
+private const val GERMAN = "de-w360dp-h780dp-port-mdpi"
+private const val LARGEST_FONT_SCALE = 2.0f
+
 /** T63 to T68 from fixed values: a made-up catalog, and renewals at UTC noon. */
 @Config(qualifiers = WindowSizes.COMPACT)
 class PlanSheetScreenshotTest : ScreenshotTest() {
     private val content = kitShown("content", "", false)
     private val month = 1_799_928_000_000
     private val plans = listOf(
-        PlanRow("community", "Community", compute = false, monthNanoUsd = 0, credits = 0, current = true),
+        PlanRow("community", "Community", compute = false, monthNanoUsd = 0, credits = 0, current = true, priceState = Sdk.SidecarComputePriceFree),
         PlanRow("network_pro", "Pro", compute = false, monthNanoUsd = 5_000_000_000, credits = 0),
         PlanRow("mini", "Compute Mini", compute = true, monthNanoUsd = 14_990_000_000, credits = 5, chosen = true),
         PlanRow("pro", "Compute Pro", compute = true, monthNanoUsd = 29_990_000_000, credits = 15),
@@ -54,7 +57,8 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     )
     private val ready = PlanButton(Sdk.SidecarComputeActPlan, Sdk.SidecarComputeButtonReady, offerId = "offer", nanoUsd = 14_990_000_000)
     private val choosing = PlansUi(
-        read = content, sheet = Sdk.SidecarComputeSheetPlans, action = "enclave", currentPlan = "community", mayBuy = true, plans = plans,
+        read = content, sheet = Sdk.SidecarComputeSheetPlans, action = "enclave", currentPlan = "community", mayBuy = true,
+        plans = plans, choices = plans.filter { it.compute },
         chosenPlan = "mini", enclaveMonthNanoUsd = 4_380_000_000, storageGbMonthNanoUsd = 20_000_000, searchNanoUsd = 5_000_000, button = ready,
         credits = PlanCredits(25, 5, 500, 5, method = "card", methods = listOf("card")),
     )
@@ -62,6 +66,8 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
 
     private object Actions : PlanSheetActions {
         override fun next(offerId: String) = Unit
+        override fun payAgain(purchaseId: Long) = Unit
+        override fun openSupport() = Unit
         override fun dismiss() = Unit
         override fun refresh() = Unit
         override fun open(sheet: String, action: String) = Unit
@@ -96,6 +102,31 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     @Test
     fun plans() = sheet("plans", choosing)
 
+    /** The service said no price for one of them: it isn't free, and has no button. */
+    private val noPrice = choosing.copy(
+        plans = plans.map { if (it.plan == "pro") it.missing().copy(chosen = true) else it.copy(chosen = false) },
+        choices = plans.filter { it.compute }.map { if (it.plan == "pro") it.missing().copy(chosen = true) else it.copy(chosen = false) },
+        chosenPlan = "pro", button = PlanButton(reason = Sdk.SidecarComputeReasonNoPrice),
+    )
+
+    private fun PlanRow.missing() = copy(monthNanoUsd = 0, priceState = Sdk.SidecarComputePriceMissing)
+
+    @Test
+    fun noPrice() = sheet("no-price", noPrice)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun noPriceInLargeGerman() = sheet("no-price-german", noPrice)
+
+    @Test
+    fun planWithoutAPrice() = sheet(
+        "no-price-now",
+        choosing.copy(
+            sheet = Sdk.SidecarComputeSheetUpgrade, currentPlan = "team",
+            plans = plans.map { if (it.plan == "team") it.missing().copy(current = true) else it.copy(current = false) },
+        ),
+    )
+
     @Test
     fun loading() = sheet(
         "loading",
@@ -112,8 +143,92 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         PlansUi(
             read = kitShown("failed", "", true), sheet = Sdk.SidecarComputeSheetPlans,
             purchase = PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, plan = "mini"),
-            button = PlanButton(Sdk.SidecarComputeActRetry, Sdk.SidecarComputeButtonReady),
+            button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
         ),
+    )
+
+    /** Paid and being added: the plan that was paid for alone, so nobody chooses and pays a second time meanwhile. */
+    private val adding = choosing.copy(
+        chosenPlan = "pro", purchase = PlanPurchase(Sdk.SidecarComputePurchaseCrediting, Sdk.SidecarComputeMoneyYes, plan = "pro"),
+        button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
+    )
+
+    @Test
+    fun paidAndBeingAdded() {
+        sheet("adding", adding)
+        compose.onNodeWithText("Compute Pro").assertExists()
+        for (other in listOf("Compute Mini", "Compute Ultra", "Add credit", "Compare plans and see what credits buy")) {
+            compose.onNodeWithText(other).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun paidAndBeingAddedInLargeGerman() = sheet("adding-german", adding)
+
+    /** The answer was lost, and so was the check's: nothing is sold for ten minutes. */
+    private val notKnown = unsettled(Sdk.SidecarComputeMoneyUnknown, Sdk.SidecarComputeErrorUnanswered) {
+        copy(checkErrorId = Sdk.SidecarComputeErrorOffline, againMillis = 1_798_157_400_000)
+    }
+
+    /** The ten minutes are over and a check still can't tell: the person may pay again. */
+    private val notKnownStill = unsettled(Sdk.SidecarComputeMoneyUnknown, Sdk.SidecarComputeErrorUnanswered) { copy(canPayAgain = true) }
+
+    /** The store took the money and its receipt was refused: support helps, and nothing is sold by itself. */
+    private val notAccepted = unsettled(Sdk.SidecarComputeMoneyYes, Sdk.SidecarComputeErrorPaidNotAccepted) { copy(canPayAgain = true) }
+
+    @Test
+    fun notKnownYet() = sheet("not-known", notKnown)
+
+    @Test
+    fun notKnownAfterTenMinutes() = sheet("not-known-still", notKnownStill)
+
+    @Test
+    fun paidNotAccepted() = sheet("paid-not-accepted", notAccepted)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun notKnownYetInLargeGerman() = sheet("not-known-german", notKnown)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun notKnownAfterTenMinutesInLargeGerman() = sheet("not-known-still-german", notKnownStill)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun paidNotAcceptedInLargeGerman() = sheet("paid-not-accepted-german", notAccepted)
+
+    /** The balance from before these credits is not known, so the one now stands beside Pay again. */
+    @Test
+    fun creditsNotKnown() = sheet(
+        "not-known-credits",
+        choosing.copy(
+            sheet = Sdk.SidecarComputeSheetCredits,
+            purchase = PlanPurchase(
+                Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyUnknown, Sdk.SidecarComputeErrorUnanswered, credits = 25,
+                canPayAgain = true, balanceNanoUsd = 12_340_000_000,
+            ),
+            button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
+        ),
+    )
+
+    /** An earlier payment showed up while a second page is open: that page still takes money, so the sheet says to close it. */
+    private val secondPage = choosing.copy(
+        currentPlan = "mini", chosenPlan = "mini", plans = plans.map { it.copy(current = it.plan == "mini", chosen = it.plan == "mini") },
+        purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "mini", pageOpen = true),
+        button = PlanButton(),
+    )
+
+    @Test
+    fun secondPageOpen() = sheet("second-page", secondPage)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun secondPageOpenInLargeGerman() = sheet("second-page-german", secondPage)
+
+    private fun unsettled(money: String, errorId: String, change: PlanPurchase.() -> PlanPurchase) = choosing.copy(
+        purchase = PlanPurchase(Sdk.SidecarComputePurchaseFailed, money, errorId, plan = "mini").change(),
+        button = PlanButton(Sdk.SidecarComputeActCheck, Sdk.SidecarComputeButtonReady),
     )
 
     /** A guest is told why a sign-in comes first, beside the plan and its price. */
@@ -140,23 +255,40 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         ),
     )
 
-    /** The plan is paid for, and the App Store's still renews. */
+    /** The plan is paid for, so it is the network's own, and the App Store's still renews. */
     @Test
     fun otherStorePaid() = sheet(
         "other-store-paid",
         choosing.copy(
-            sheet = Sdk.SidecarComputeSheetUpgrade, currentPlan = "mini", chosenPlan = "pro", plans = mini,
+            sheet = Sdk.SidecarComputeSheetUpgrade, currentPlan = "pro", chosenPlan = "pro",
+            plans = plans.map { it.copy(current = it.plan == "pro", chosen = it.plan == "pro") },
             otherPlan = OtherPlan("Compute Mini", "app_store", Sdk.SidecarComputeRenewalOn, 1_799_000_000_000),
-            purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyYes, plan = "pro"),
+            purchase = PlanPurchase(Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, plan = "pro"),
             button = PlanButton(),
         ),
     )
+
+    /** Credit came: another member may have bought it, so the sheet says that and the balance, and nothing of this person's payment. */
+    private val creditCame = choosing.copy(
+        sheet = Sdk.SidecarComputeSheetCredits,
+        purchase = PlanPurchase(
+            Sdk.SidecarComputePurchaseDone, Sdk.SidecarComputeMoneyUnknown, credits = 25, balanceNanoUsd = 43_160_000_000, pageOpen = true,
+        ),
+        button = PlanButton(),
+    )
+
+    @Test
+    fun creditAdded() = sheet("credits-added", creditCame)
+
+    @Test
+    @Config(qualifiers = GERMAN, fontScale = LARGEST_FONT_SCALE)
+    fun creditAddedInLargeGerman() = sheet("credits-added-german", creditCame)
 
     @Test
     fun creditsPastALimit() = sheet(
         "credits-limit",
         choosing.copy(
-            sheet = Sdk.SidecarComputeSheetCredits,
+            sheet = Sdk.SidecarComputeSheetCredits, credits = choosing.credits.copy(max = 25),
             purchase = PlanPurchase(
                 Sdk.SidecarComputePurchaseFailed, Sdk.SidecarComputeMoneyNo, Sdk.SidecarComputeErrorBalanceCap, credits = 100, limitCredits = 25,
             ),
@@ -198,7 +330,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     fun ask() = sheet(
         "ask",
         choosing.copy(
-            sheet = Sdk.SidecarComputeSheetRequest, mayBuy = false,
+            sheet = Sdk.SidecarComputeSheetRequest, mayBuy = false, requestName = "mail-indexer",
             button = PlanButton(Sdk.SidecarComputeActRequest, Sdk.SidecarComputeButtonReady),
         ),
     )
@@ -208,17 +340,21 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
         "storage",
         choosing.copy(
             sheet = Sdk.SidecarComputeSheetStorage, button = PlanButton(),
-            storage = PlanStorage(2_500_000_000, 4_930_000_000, 50_000_000),
+            // 100 GB at $0.05 a GB-month: a month, and the 720 of its 730 hours that are set aside
+            storage = PlanStorage(100_000_000_000, 4_931_506_849, 5_000_000_000),
         ),
     )
 
     private val launch = EnclaveLaunch(
         read = content, indexer = true, name = "mail-indexer", shape = "cpu-1", layout = Sdk.SidecarComputeLayoutSmall, sellerCount = 2,
-        enclaves = listOf(EnclaveRow("enclave-a", "agents-1", running = true, chosen = false, month, 3_000_000_000)),
+        enclaves = listOf(
+            EnclaveRow("enclave-a", "agents-1", running = true, chosen = false, month, 3_000_000_000),
+            EnclaveRow("enclave-b", "old-indexer", running = false, chosen = false, 0, 0),
+        ),
         shapes = listOf("cpu-1"),
         sellers = listOf(
-            SellerRow("cathedral", "cathedral", "", "us-east", 6_000_000, 0),
-            SellerRow("hippius", "hippius", "S1", "eu-west", 8_000_000, 1_440_000_000),
+            SellerRow("cathedral", "cathedral", "Cathedral", "", "us-east", 6_000_000, 0),
+            SellerRow("hippius", "hippius", "Hippius", "S1", "eu-west", 8_000_000, 1_440_000_000),
         ),
     )
 
@@ -226,6 +362,31 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
     @Test
     fun enclave() = sheet(
         "enclave",
+        choosing.copy(
+            sheet = Sdk.SidecarComputeSheetIndexer, launch = launch,
+            button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonChooseSeller),
+        ),
+    )
+
+    /** The text was read and accepted: the last press starts it and sets the month aside. */
+    @Test
+    fun enclaveStart() = sheet(
+        "enclave-start",
+        choosing.copy(
+            sheet = Sdk.SidecarComputeSheetIndexer,
+            button = PlanButton(Sdk.SidecarComputeActStart, Sdk.SidecarComputeButtonReady, offerId = "terms", nanoUsd = 5_760_000_000),
+            launch = launch.copy(
+                state = Sdk.SidecarComputeLaunchReview, provider = "hippius",
+                terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
+            ),
+        ),
+    )
+
+    /** The sellers' lines wrap where the words are long and the window is narrow. */
+    @Test
+    @Config(qualifiers = GERMAN)
+    fun enclaveInGerman() = sheet(
+        "enclave-de",
         choosing.copy(
             sheet = Sdk.SidecarComputeSheetIndexer, launch = launch,
             button = PlanButton(Sdk.SidecarComputeActReview, Sdk.SidecarComputeButtonOff, Sdk.SidecarComputeReasonChooseSeller),
@@ -240,7 +401,7 @@ class PlanSheetScreenshotTest : ScreenshotTest() {
             button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady),
             launch = launch.copy(
                 state = Sdk.SidecarComputeLaunchReview, provider = "hippius",
-                terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
+                terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
                 disclosure = EnclaveDisclosure(
                     "enclave:hippius", 3, "S1", "Run your mail's index on this machine?", "Someone else holds this machine.",
                     listOf("What the enclave holds in memory"), listOf("Your devices' keys"), shown = true,
