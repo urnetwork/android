@@ -145,7 +145,7 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
     private val rows = listOf(
         BotLeftOpenRow(
             "q1", "waiting", "r-q1", "question", title = "Keep the old API for one more release?", waitsOnPerson = true, amber = true,
-            sinceMillis = now - 9 * DAY, repository = "acme/api", deviceName = "studio", fromName = "fix-login", canFinish = true, canRecommend = true,
+            sinceMillis = SINCE, repository = "acme/api", deviceName = "studio", fromName = "fix-login", canFinish = true, canRecommend = true,
         ),
         BotLeftOpenRow(
             "q2", "waiting", "r-q2", "question", title = "A value was hidden from the model. Show it once?", waitsOnPerson = true,
@@ -171,7 +171,7 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
         ),
         BotLeftOpenRow(
             "w5", "dropped", "r-w5", "work", state = "dropped", title = "An older plan", closedMillis = now - 4 * DAY, repository = "acme/web",
-            branch = "plan", canRestore = true, restoreUntilMillis = now + 26 * DAY,
+            branch = "plan", canRestore = true, restoreUntilMillis = UNTIL,
         ),
     )
 
@@ -227,7 +227,7 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
         notes = listOf(BotLeftOpenNote("archived", "studio", 30), BotLeftOpenNote("archive_bytes", count = 48_000)),
         window = window(
             listOf(
-                BotLeftOpenEffect("1", "loss", loss = BotLeftOpenLoss("Add rate limits", "acme/api", "rate-limits", "/work/api-rate-limits", "studio", 48_000, now + 30 * DAY)),
+                BotLeftOpenEffect("1", "loss", loss = BotLeftOpenLoss("Add rate limits", "acme/api", "rate-limits", "/work/api-rate-limits", "studio", 48_000, UNTIL)),
                 BotLeftOpenEffect("2", "file", "api/limits.go", change = "unstaged", preview = "+func limit(n int) bool {\n+\treturn n < maxCount\n+}"),
                 BotLeftOpenEffect("3", "ignored_file", ".env.local", byteCount = 43),
                 BotLeftOpenEffect("4", "commit", "Count requests by key"),
@@ -241,5 +241,9 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
     private companion object {
         const val HOUR = 3_600_000L
         const val DAY = 24 * HOUR
+
+        // Dec 1, 2025 and Jan 22, 2030: a date that is written out must not move with the day a picture is drawn
+        const val SINCE = 1_764_590_400_000L
+        const val UNTIL = 1_895_313_600_000L
     }
 }
