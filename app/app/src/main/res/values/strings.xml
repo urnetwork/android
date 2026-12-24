@@ -5452,7 +5452,7 @@
     <string name="tuning_about_most">About %1$s, at most %2$s</string>
     <string name="tuning_again">Tune again</string>
     <string name="tuning_all_devices">On all your devices</string>
-    <string name="tuning_away_twice">If you leave, the last calls may be paid twice, and the amount used counts both.</string>
+    <string name="tuning_away_paid">If leaving cuts off a paid run, the tuning waits for you to go on.</string>
     <string name="tuning_better">Found better settings</string>
     <string name="tuning_busy">%1$s is being tuned. Only one runs at a time.</string>
     <string name="tuning_cant_tell">Can’t tell if any settings are better</string>

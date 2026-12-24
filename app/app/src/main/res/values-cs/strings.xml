@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Přibližně %1$s, nejvýš %2$s</string>
     <string name="tuning_again">Ladit znovu</string>
     <string name="tuning_all_devices">Na všech vašich zařízeních</string>
-    <string name="tuning_away_twice">Když odejdete, poslední volání se mohou zaplatit dvakrát a využitá částka počítá obojí.</string>
+    <string name="tuning_away_paid">Když váš odchod přeruší placený běh, ladění počká, až budete pokračovat.</string>
     <string name="tuning_better">Nalezeno lepší nastavení</string>
     <string name="tuning_busy">Právě se ladí %1$s. Najednou běží jen jedno ladění.</string>
     <string name="tuning_cant_tell">Nedá se říct, zda je jiné nastavení lepší</string>

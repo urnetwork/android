@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Environ %1$s, au plus %2$s</string>
     <string name="tuning_again">Optimiser à nouveau</string>
     <string name="tuning_all_devices">Sur tous vos appareils</string>
-    <string name="tuning_away_twice">Si vous partez, les derniers appels peuvent être payés deux fois, et le montant utilisé compte les deux.</string>
+    <string name="tuning_away_paid">Si votre départ interrompt une exécution payante, l’optimisation attend que vous la repreniez.</string>
     <string name="tuning_better">De meilleurs réglages ont été trouvés</string>
     <string name="tuning_busy">%1$s est en cours d’optimisation. Une seule s’exécute à la fois.</string>
     <string name="tuning_cant_tell">Impossible de dire si d’autres réglages sont meilleurs</string>

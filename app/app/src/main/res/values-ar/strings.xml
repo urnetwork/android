@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">نحو %1$s، وبحد أقصى %2$s</string>
     <string name="tuning_again">إعادة الضبط</string>
     <string name="tuning_all_devices">على كل أجهزتك</string>
-    <string name="tuning_away_twice">إذا غادرت، فقد تُدفع آخر الطلبات مرتين، والمبلغ المستخدم يشمل المرتين.</string>
+    <string name="tuning_away_paid">إذا قطعت مغادرتك تشغيلًا مدفوعًا، ينتظر الضبط حتى تتابع أنت.</string>
     <string name="tuning_better">عُثر على إعدادات أفضل</string>
     <string name="tuning_busy">يجري ضبط %1$s. لا يعمل سوى ضبط واحد في كل مرة.</string>
     <string name="tuning_cant_tell">لا يمكن الجزم بوجود إعدادات أفضل</string>

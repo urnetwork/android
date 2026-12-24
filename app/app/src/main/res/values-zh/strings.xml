@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">约 %1$s，最多 %2$s</string>
     <string name="tuning_again">重新调优</string>
     <string name="tuning_all_devices">用于你的所有设备</string>
-    <string name="tuning_away_twice">如果你离开，最后的调用可能会付费两次，已用金额会把两次都算上。</string>
+    <string name="tuning_away_paid">如果你的离开中断了付费运行，调优会等你来继续。</string>
     <string name="tuning_better">找到了更好的设置</string>
     <string name="tuning_busy">正在调优 %1$s。一次只能运行一个。</string>
     <string name="tuning_cant_tell">无法判断是否有更好的设置</string>

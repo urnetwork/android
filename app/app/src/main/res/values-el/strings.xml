@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Περίπου %1$s, το πολύ %2$s</string>
     <string name="tuning_again">Νέα βελτιστοποίηση</string>
     <string name="tuning_all_devices">Σε όλες τις συσκευές σας</string>
-    <string name="tuning_away_twice">Αν φύγετε, οι τελευταίες κλήσεις μπορεί να πληρωθούν δύο φορές και το ποσό που χρησιμοποιήθηκε μετράει και τις δύο.</string>
+    <string name="tuning_away_paid">Αν η έξοδός σας διακόψει μια πληρωμένη εκτέλεση, η βελτιστοποίηση περιμένει να συνεχίσετε εσείς.</string>
     <string name="tuning_better">Βρέθηκαν καλύτερες ρυθμίσεις</string>
     <string name="tuning_busy">Το %1$s βελτιστοποιείται τώρα. Εκτελείται μόνο μία κάθε φορά.</string>
     <string name="tuning_cant_tell">Δεν είναι σαφές αν άλλες ρυθμίσεις είναι καλύτερες</string>

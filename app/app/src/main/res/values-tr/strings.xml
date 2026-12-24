@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Yaklaşık %1$s, en çok %2$s</string>
     <string name="tuning_again">Yeniden ince ayar yap</string>
     <string name="tuning_all_devices">Tüm cihazlarınızda</string>
-    <string name="tuning_away_twice">Çıkarsanız son çağrılar iki kez ödenebilir ve kullanılan tutar ikisini de sayar.</string>
+    <string name="tuning_away_paid">Çıkışınız ücretli bir çalıştırmayı keserse ince ayar, siz devam edene kadar bekler.</string>
     <string name="tuning_better">Daha iyi ayarlar bulundu</string>
     <string name="tuning_busy">%1$s için ince ayar yapılıyor. Aynı anda yalnızca biri çalışır.</string>
     <string name="tuning_cant_tell">Başka ayarların daha iyi olup olmadığı belli değil</string>

@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Ongeveer %1$s, hooguit %2$s</string>
     <string name="tuning_again">Opnieuw afstemmen</string>
     <string name="tuning_all_devices">Op al je apparaten</string>
-    <string name="tuning_away_twice">Als je weggaat, worden de laatste aanroepen misschien twee keer betaald, en het gebruikte bedrag telt beide.</string>
+    <string name="tuning_away_paid">Als je vertrek een betaalde uitvoering afbreekt, wacht het afstemmen tot jij verdergaat.</string>
     <string name="tuning_better">Betere instellingen gevonden</string>
     <string name="tuning_busy">%1$s wordt afgestemd. Er loopt er maar één tegelijk.</string>
     <string name="tuning_cant_tell">Niet duidelijk of andere instellingen beter zijn</string>

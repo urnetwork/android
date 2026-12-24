@@ -5386,7 +5386,7 @@
     <string name="tuning_about_most">Cerca de %1$s, no máximo %2$s</string>
     <string name="tuning_again">Ajustar novamente</string>
     <string name="tuning_all_devices">Em todos os seus dispositivos</string>
-    <string name="tuning_away_twice">Se você sair, as últimas chamadas podem ser pagas duas vezes, e o valor usado conta as duas.</string>
+    <string name="tuning_away_paid">Se a sua saída interromper uma execução paga, o ajuste espera você continuar.</string>
     <string name="tuning_better">Configurações melhores encontradas</string>
     <string name="tuning_busy">%1$s está sendo ajustado. Só é possível um por vez.</string>
     <string name="tuning_cant_tell">Não está claro se há configurações melhores</string>
