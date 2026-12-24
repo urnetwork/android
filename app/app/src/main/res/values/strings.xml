@@ -3164,6 +3164,7 @@
     <string name="skills_retry">Retry the failed step with a fresh check of permissions and costs.</string>
     <string name="skills_runtime">Sites used while running</string>
     <string name="skills_setup">Setup download sites</string>
+    <string name="skills_setup_minutes">Setup time limit in minutes</string>
     <string name="skills_size">Machine size</string>
     <string name="skills_snapshot">Stopping keeps the setup snapshot.</string>
     <string name="skills_spent">Spent this month</string>

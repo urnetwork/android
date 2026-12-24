@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Repetir a etapa que falhou após verificar de novo as permissões e os custos.</string>
     <string name="skills_runtime">Sites usados durante a execução</string>
     <string name="skills_setup">Sites de download da instalação</string>
+    <string name="skills_setup_minutes">Limite de tempo da instalação em minutos</string>
     <string name="skills_size">Tamanho da máquina</string>
     <string name="skills_snapshot">A interrupção mantém o instantâneo da configuração.</string>
     <string name="skills_spent">Gastos deste mês</string>

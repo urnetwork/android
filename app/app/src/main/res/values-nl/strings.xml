@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Probeer de mislukte stap opnieuw met een nieuwe controle van rechten en kosten.</string>
     <string name="skills_runtime">Sites die tijdens uitvoering worden gebruikt</string>
     <string name="skills_setup">Downloadsites voor de installatie</string>
+    <string name="skills_setup_minutes">Tijdslimiet voor de installatie in minuten</string>
     <string name="skills_size">Machinegrootte</string>
     <string name="skills_snapshot">Bij stoppen blijft de momentopname van de installatie bewaard.</string>
     <string name="skills_spent">Deze maand uitgegeven</string>

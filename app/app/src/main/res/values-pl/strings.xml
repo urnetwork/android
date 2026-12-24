@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Powtórz nieudany krok po ponownym sprawdzeniu uprawnień i kosztów.</string>
     <string name="skills_runtime">Witryny używane podczas działania</string>
     <string name="skills_setup">Witryny pobierania przy instalacji</string>
+    <string name="skills_setup_minutes">Limit czasu instalacji w minutach</string>
     <string name="skills_size">Rozmiar maszyny</string>
     <string name="skills_snapshot">Po zatrzymaniu pozostanie migawka konfiguracji.</string>
     <string name="skills_spent">Wydatki w tym miesiącu</string>

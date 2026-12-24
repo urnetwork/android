@@ -3103,6 +3103,7 @@
     <string name="skills_retry">重新检查权限和费用后重试失败的步骤。</string>
     <string name="skills_runtime">运行时使用的网站</string>
     <string name="skills_setup">安装时的下载网站</string>
+    <string name="skills_setup_minutes">安装时限(分钟)</string>
     <string name="skills_size">机器规格</string>
     <string name="skills_snapshot">停止后会保留安装快照。</string>
     <string name="skills_spent">本月支出</string>

@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Повторить неудачный шаг с новой проверкой разрешений и расходов.</string>
     <string name="skills_runtime">Сайты, используемые при работе</string>
     <string name="skills_setup">Сайты загрузки при установке</string>
+    <string name="skills_setup_minutes">Лимит времени установки в минутах</string>
     <string name="skills_size">Размер машины</string>
     <string name="skills_snapshot">При остановке снимок установки сохраняется.</string>
     <string name="skills_spent">Расходы за месяц</string>

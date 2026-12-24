@@ -39,6 +39,7 @@ private enum class ImportField(val title: Int, val lines: Boolean = false) {
     Env(R.string.settings, true),
     Repo(R.string.programs_repository),
     Idle(R.string.skills_idle),
+    SetupMinutes(R.string.skills_setup_minutes),
     Limit(R.string.skills_limit),
 }
 
@@ -57,6 +58,7 @@ private class ImportForm(private val page: SkillPage.Edit) {
         ImportField.Env to if (firstCopy) "" else previous.env.joinToString("\n") { it.name + "=" + it.value },
         ImportField.Repo to if (firstCopy) "ask" else previous.repo,
         ImportField.Idle to previous.idleMinutes.toString(),
+        ImportField.SetupMinutes to previous.setupMinutes.toString(),
         ImportField.Limit to BigDecimal.valueOf(previous.budget, 9).stripTrailingZeros().toPlainString(),
     )
 
@@ -85,9 +87,11 @@ private class ImportForm(private val page: SkillPage.Edit) {
             }
         })
         val idle = fields.getValue(ImportField.Idle).toInt()
+        val setup = fields.getValue(ImportField.SetupMinutes).toInt()
         val budget = requireNotNull(skillUsd(fields.getValue(ImportField.Limit)))
-        require(idle > 0)
+        require(idle > 0 && setup > 0)
         put("idle_stop", idle)
+        put("setup_minutes", setup)
         put("budget_month", budget)
         // Changing fields never turns on an executable. Only a new switch gesture can do that.
         if (!firstCopy) put("items", buildJsonObject {

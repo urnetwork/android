@@ -3103,6 +3103,7 @@
     <string name="skills_retry">İzinleri ve maliyetleri yeniden denetleyip başarısız adımı tekrar dene.</string>
     <string name="skills_runtime">Çalışırken kullanılan siteler</string>
     <string name="skills_setup">Kurulum indirme siteleri</string>
+    <string name="skills_setup_minutes">Dakika olarak kurulum süresi sınırı</string>
     <string name="skills_size">Makine boyutu</string>
     <string name="skills_snapshot">Durdurulduğunda kurulumun anlık görüntüsü korunur.</string>
     <string name="skills_spent">Bu ay harcanan</string>

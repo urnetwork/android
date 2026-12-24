@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Fehlgeschlagenen Schritt mit erneuter Prüfung der Rechte und Kosten wiederholen.</string>
     <string name="skills_runtime">Zur Laufzeit genutzte Websites</string>
     <string name="skills_setup">Downloadquellen für die Einrichtung</string>
+    <string name="skills_setup_minutes">Zeitlimit für die Einrichtung in Minuten</string>
     <string name="skills_size">Maschinengröße</string>
     <string name="skills_snapshot">Beim Stoppen bleibt der Stand der Einrichtung erhalten.</string>
     <string name="skills_spent">Ausgaben diesen Monat</string>

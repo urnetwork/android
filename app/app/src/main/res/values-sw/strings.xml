@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Jaribu tena hatua iliyoshindikana baada ya kukagua ruhusa na gharama upya.</string>
     <string name="skills_runtime">Tovuti zinazotumiwa wakati wa utendaji</string>
     <string name="skills_setup">Tovuti za kupakua wakati wa usanidi</string>
+    <string name="skills_setup_minutes">Kikomo cha muda wa usanidi kwa dakika</string>
     <string name="skills_size">Ukubwa wa mashine</string>
     <string name="skills_snapshot">Kusimamisha huhifadhi picha ya usanidi.</string>
     <string name="skills_spent">Matumizi ya mwezi huu</string>

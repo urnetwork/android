@@ -3103,6 +3103,7 @@
     <string name="skills_retry">अनुमतियाँ और खर्च फिर जाँचकर विफल चरण दोहराएँ।</string>
     <string name="skills_runtime">चलते समय इस्तेमाल की गई साइटें</string>
     <string name="skills_setup">सेटअप की डाउनलोड साइटें</string>
+    <string name="skills_setup_minutes">सेटअप की समय सीमा (मिनट में)</string>
     <string name="skills_size">मशीन का आकार</string>
     <string name="skills_snapshot">रोकने पर सेटअप का स्नैपशॉट बना रहता है।</string>
     <string name="skills_spent">इस महीने का खर्च</string>

@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Reintentar el paso fallido tras comprobar de nuevo los permisos y costos.</string>
     <string name="skills_runtime">Sitios usados durante la ejecución</string>
     <string name="skills_setup">Sitios de descarga para la instalación</string>
+    <string name="skills_setup_minutes">Límite de tiempo de la instalación en minutos</string>
     <string name="skills_size">Tamaño de la máquina</string>
     <string name="skills_snapshot">Al detener se conserva la instantánea de la configuración.</string>
     <string name="skills_spent">Gasto de este mes</string>

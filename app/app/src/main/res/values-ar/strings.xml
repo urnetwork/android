@@ -3103,6 +3103,7 @@
     <string name="skills_retry">أعد محاولة الخطوة الفاشلة بعد فحص الأذونات والتكاليف مجددًا.</string>
     <string name="skills_runtime">المواقع المستخدمة أثناء التشغيل</string>
     <string name="skills_setup">مواقع تنزيل الإعداد</string>
+    <string name="skills_setup_minutes">الحد الأقصى لمدة الإعداد بالدقائق</string>
     <string name="skills_size">حجم الجهاز</string>
     <string name="skills_snapshot">يحتفظ الإيقاف بلقطة الإعداد.</string>
     <string name="skills_spent">إنفاق هذا الشهر</string>

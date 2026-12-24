@@ -106,6 +106,8 @@ internal class SkillValues(
     val featured: SkillFeatured? = null,
     val licences: List<SkillLicence> = emptyList(),
     @SerialName("update_of") val previous: String = "",
+    // an import signed before its values named the setup's minutes has none, and its device gives it 20
+    @SerialName("setup_minutes") val setupMinutes: Int = 20,
 ) {
     override fun toString() = "SkillValues"
 }
@@ -244,7 +246,7 @@ internal object SkillReplies {
         require(if (installed) ref.enclave.isNotBlank() && ref.snapshot.isNotBlank() else ref.enclave.isEmpty() && ref.snapshot.isEmpty())
         val v = ref.values
         listOf(ref.name, v.source, v.commit, v.harness, v.model, v.size, v.repo, v.egress).forEach(::identity)
-        require(v.source.startsWith("https://") && v.budget > 0 && v.idleMinutes > 0 && v.formats.isNotEmpty())
+        require(v.source.startsWith("https://") && v.budget > 0 && v.idleMinutes > 0 && v.setupMinutes > 0 && v.formats.isNotEmpty())
         require(v.on.intersect(v.off.toSet()).isEmpty())
         require(java.util.Base64.getDecoder().decode(v.tree).size == 32)
         v.featured?.let { require(it.name == ref.name && it.release.isNotBlank() && it.sha256.isNotBlank()) }
