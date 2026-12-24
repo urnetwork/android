@@ -3072,6 +3072,8 @@
     <string name="go_app_run_on_start">اجرا روی %1$s</string>
     <string name="go_app_run_title">%1$s اجرا شود؟</string>
     <string name="go_app_runs_there">همین حالا آنجا اجرا می‌شود</string>
+    <string name="go_app_slow">روی %1$s کند اجرا می‌شود، چون ur در آنجا برنامه‌های Go را تفسیر می‌کند و کامپایل نمی‌کند.</string>
+    <string name="go_app_slow_here">روی این دستگاه کند اجرا می‌شود، چون ur در اینجا برنامه‌های Go را تفسیر می‌کند و کامپایل نمی‌کند.</string>
     <string name="go_app_source">کد منبع</string>
     <string name="go_app_source_moved">کد منبع پس از این ساخت تغییر کرده است.</string>
     <string name="go_app_spent_today">هزینهٔ امروز</string>

@@ -3072,6 +3072,8 @@
     <string name="go_app_run_on_start">%1$s üzerinde çalıştır</string>
     <string name="go_app_run_title">%1$s çalıştırılsın mı?</string>
     <string name="go_app_runs_there">Zaten orada çalışıyor</string>
+    <string name="go_app_slow">%1$s cihazında yavaş çalışıyor; orada ur, Go uygulamalarını derlemez, yorumlar.</string>
+    <string name="go_app_slow_here">Bu cihazda yavaş çalışıyor; burada ur, Go uygulamalarını derlemez, yorumlar.</string>
     <string name="go_app_source">Kaynak kod</string>
     <string name="go_app_source_moved">Kaynak kod bu derlemeden sonra değişti.</string>
     <string name="go_app_spent_today">Bugün harcanan</string>

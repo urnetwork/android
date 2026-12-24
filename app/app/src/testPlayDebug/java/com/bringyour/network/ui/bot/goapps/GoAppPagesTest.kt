@@ -236,6 +236,17 @@ class GoAppPagesTest : ScreenshotTest() {
         compose.onNodeWithText("This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.").assertIsDisplayed()
     }
 
+    // under the devices, once for each that is slow
+    @Test
+    fun aRunThatIsInterpretedSaysWhyItIsSlow() {
+        page(sample.elsewhere.copy(runs = listOf(
+            GoAppRun("nas", "nas", stateId = Sdk.SidecarGoAppStateRunning),
+            GoAppRun("mac", "studio", stateId = Sdk.SidecarGoAppStateRunning, slow = true),
+        )))
+        scrollTo("It runs slowly on studio, where ur interprets Go apps and doesn’t compile them.")
+        compose.onAllNodesWithText("It runs slowly", substring = true).assertCountEquals(1)
+    }
+
     @Test
     fun aPhoneThatIsTooOldHasNoButtonAtAll() {
         build(sample.faulty.copy(canBuild = false, canRun = false, buildPrimaryId = "", build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildEngine)))

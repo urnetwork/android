@@ -3123,6 +3123,8 @@
     <string name="go_app_run_on_start">Run on %1$s</string>
     <string name="go_app_run_title">Run %1$s?</string>
     <string name="go_app_runs_there">It runs there already</string>
+    <string name="go_app_slow">It runs slowly on %1$s, where ur interprets Go apps and doesn’t compile them.</string>
+    <string name="go_app_slow_here">It runs slowly on this device, where ur interprets Go apps and doesn’t compile them.</string>
     <string name="go_app_source">Source</string>
     <string name="go_app_source_moved">The source has changed since this was built.</string>
     <string name="go_app_spent_today">Spent today</string>

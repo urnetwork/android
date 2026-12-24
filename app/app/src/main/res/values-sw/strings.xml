@@ -3072,6 +3072,8 @@
     <string name="go_app_run_on_start">Endesha kwenye %1$s</string>
     <string name="go_app_run_title">Uendeshe %1$s?</string>
     <string name="go_app_runs_there">Tayari inaendeshwa huko</string>
+    <string name="go_app_slow">Inaendeshwa polepole kwenye %1$s, ambako ur hutafsiri programu za Go bila kuzikusanya.</string>
+    <string name="go_app_slow_here">Inaendeshwa polepole kwenye kifaa hiki, ambako ur hutafsiri programu za Go bila kuzikusanya.</string>
     <string name="go_app_source">Msimbo wa chanzo</string>
     <string name="go_app_source_moved">Msimbo wa chanzo umebadilika tangu ujenzi huu.</string>
     <string name="go_app_spent_today">Imetumika leo</string>

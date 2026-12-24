@@ -3072,6 +3072,8 @@
     <string name="go_app_run_on_start">在 %1$s 上运行</string>
     <string name="go_app_run_title">运行 %1$s？</string>
     <string name="go_app_runs_there">已在那里运行</string>
+    <string name="go_app_slow">它在 %1$s 上运行缓慢，因为那里的 ur 解释执行 Go 应用，而不编译它们。</string>
+    <string name="go_app_slow_here">它在此设备上运行缓慢，因为这里的 ur 解释执行 Go 应用，而不编译它们。</string>
     <string name="go_app_source">源代码</string>
     <string name="go_app_source_moved">自这次构建后，源代码已更改。</string>
     <string name="go_app_spent_today">今日花费</string>

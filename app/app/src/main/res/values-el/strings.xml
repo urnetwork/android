@@ -3072,6 +3072,8 @@
     <string name="go_app_run_on_start">Εκτέλεση σε %1$s</string>
     <string name="go_app_run_title">Εκτέλεση %1$s;</string>
     <string name="go_app_runs_there">Εκτελείται ήδη εκεί</string>
+    <string name="go_app_slow">Εκτελείται αργά στη συσκευή %1$s, όπου το ur διερμηνεύει τις εφαρμογές Go και δεν τις μεταγλωττίζει.</string>
+    <string name="go_app_slow_here">Εκτελείται αργά σε αυτήν τη συσκευή, όπου το ur διερμηνεύει τις εφαρμογές Go και δεν τις μεταγλωττίζει.</string>
     <string name="go_app_source">Πηγαίος κώδικας</string>
     <string name="go_app_source_moved">Ο πηγαίος κώδικας άλλαξε από αυτή τη δημιουργία.</string>
     <string name="go_app_spent_today">Έξοδα σήμερα</string>
