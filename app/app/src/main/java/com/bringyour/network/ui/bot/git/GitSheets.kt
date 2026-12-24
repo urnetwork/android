@@ -81,9 +81,10 @@ internal fun GitSheets(ui: GitUi, actions: GitActions, sheet: GitSheet, about: S
             GitKeyChoice(ui, chosen = repository.keyKey, body = null, onDismiss = close) { actions.setRepositoryKey(repository.name, it) }
         }
         GitSheet.RemoveRepository -> if (repository != null) {
-            GitRemove(R.string.git_repository_remove_ask, R.string.git_repository_remove_note, listOf(repository.name), ui, close, named = true) {
-                actions.removeRepository(repository.name)
-            }
+            GitRemove(
+                R.string.git_repository_remove_ask, R.string.git_repository_remove_note, listOf(repository.name), ui, close, named = true,
+                after = R.string.git_repository_remove_copies,
+            ) { actions.removeRepository(repository.name) }
         }
         GitSheet.AddHost -> GitAddSheet(ui, actions, close, repository = false)
         GitSheet.Host -> if (host != null) {
@@ -345,9 +346,9 @@ internal fun GitHostDetail(host: GitHost) {
 private fun GitRemoveButton(onClick: () -> Unit) =
     KitButton(KitAction(stringResource(R.string.remove), danger = true, onClick = onClick), KitWeight.Secondary, fill = true)
 
-/** Asks before a thing goes, with what stops opening without it; [named] says that the names are of the thing itself. */
+/** Asks before a thing goes, with what stops opening without it; [named] says that the names are of the thing itself. [after] says what stays. */
 @Composable
-private fun GitRemove(ask: Int, note: Int, names: List<String>, ui: GitUi, onDismiss: () -> Unit, named: Boolean = false, onRemove: () -> Unit) {
+private fun GitRemove(ask: Int, note: Int, names: List<String>, ui: GitUi, onDismiss: () -> Unit, named: Boolean = false, after: Int? = null, onRemove: () -> Unit) {
     KitConfirm(
         title = stringResource(ask),
         body = stringResource(note),
@@ -359,6 +360,7 @@ private fun GitRemove(ask: Int, note: Int, names: List<String>, ui: GitUi, onDis
                 if (!named) KitNote(stringResource(R.string.git_stops_opening))
                 KitCode(names.joinToString("\n"))
             }
+            if (after != null) KitNote(stringResource(after))
             GitFormNotice(ui)
         },
     )
