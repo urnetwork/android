@@ -78,7 +78,11 @@ internal data class ModelDefaultUi(
 
 /** [mode] is a Sdk.SidecarModelCache* value; [line] is the core's own. */
 @Immutable
-internal data class ModelCacheUi(val mode: String, val line: String, val shares: List<Pair<String, Long>>)
+internal data class ModelCacheUi(val mode: String, val line: String, val shares: List<ModelCacheShareUi>)
+
+/** How much of a model's input came from a cache, of 10,000. */
+@Immutable
+internal data class ModelCacheShareUi(val name: String, val fullNames: List<String>, val basisPoints: Long)
 
 @Immutable
 internal data class ModelResidencyUi(val rule: String, val places: List<String>)
@@ -99,6 +103,7 @@ internal data class ModelAllowUi(
 internal data class ModelAllowRowUi(
     val key: String,
     val name: String,
+    val fullNames: List<String>,
     val providerName: String,
     val label: String,
     val local: Boolean,
@@ -167,7 +172,12 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         teeOnly = snapshot.teeOnly,
         teamTeeOnly = snapshot.teamTeeOnly,
         cache = if (snapshot.canSetCache) {
-            ModelCacheUi(snapshot.cacheLonger, snapshot.cacheLine, sdkValues(snapshot.cacheRows.len(), snapshot.cacheRows::get) { it.name to it.cachedBasisPoints })
+            ModelCacheUi(
+                snapshot.cacheLonger, snapshot.cacheLine,
+                sdkValues(snapshot.cacheRows.len(), snapshot.cacheRows::get) {
+                    ModelCacheShareUi(it.name, modelStrings(it.fullNames), it.cachedBasisPoints)
+                },
+            )
         } else {
             null
         },
@@ -205,7 +215,7 @@ private fun residencyUi(residency: SidecarModelResidency) = ModelResidencyUi(res
 private fun allowUi(page: SidecarModelAllowPage, previous: ModelAllowUi?) = ModelAllowUi(
     query = page.query,
     rows = page.list.rows(previous?.rows, page.rows::get) {
-        ModelAllowRowUi(it.key, it.name, it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt())
+        ModelAllowRowUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt())
     },
     more = kitMore(page.list.hasOlder, page.list.older),
     totalCount = page.list.totalCount.toInt(),

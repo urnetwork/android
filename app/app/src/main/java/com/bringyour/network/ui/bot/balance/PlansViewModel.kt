@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.balance
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -53,6 +54,10 @@ internal interface PlanSheets {
 internal interface PlanSheetActions {
     /** The sheet's one button, with the offer it was drawn with. */
     fun next(offerId: String)
+
+    /** The person says to pay a second time: the sheet then sells again, and nothing is bought by this. */
+    fun payAgain(purchaseId: Long)
+    fun openSupport()
     fun dismiss()
     fun refresh()
     fun open(sheet: String, action: String)
@@ -106,6 +111,7 @@ internal class PlansViewModel @Inject constructor(
     private var store: PlanStore? = null
     private var handoffApp: PlanHandoffApp? = null
     private var cloud: (Boolean) -> Unit = {}
+    private var support: () -> Unit = {}
     private var guest = Sdk.SidecarComputeGuestUnknown
     private var proStore = ""
     private var proRenewals = emptyMap<String, Long>()
@@ -113,6 +119,8 @@ internal class PlansViewModel @Inject constructor(
     /** Whose sign-in step ended while no controller was open, and how: a mail app with the code closes the Sidecar. */
     private var signInOutcome: String? = null
     private var signInMember = ""
+
+    private val asked = PlanAsked<SidecarComputePlansViewController>(SystemClock::elapsedRealtime)
 
     init {
         viewModelScope.launch {
@@ -154,6 +162,7 @@ internal class PlansViewModel @Inject constructor(
         signInOutcome = null
         if (!signingIn) signInMember = ""
         attachHandoffs()
+        asked.take()?.invoke(controller)
     }
 
     // both are written in the background, and on disk before the process may end
@@ -170,10 +179,11 @@ internal class PlansViewModel @Inject constructor(
     }
 
     /** The shell is on the screen: a handoff has a window to open in from now until [detach]. */
-    internal fun attach(store: PlanStore?, handoffApp: PlanHandoffApp, openCloud: (Boolean) -> Unit) {
+    internal fun attach(store: PlanStore?, handoffApp: PlanHandoffApp, openCloud: (Boolean) -> Unit, openSupport: () -> Unit) {
         this.store = store
         this.handoffApp = handoffApp
         cloud = openCloud
+        support = openSupport
         attachHandoffs()
         runHandoffs()
     }
@@ -183,6 +193,7 @@ internal class PlansViewModel @Inject constructor(
         handoffApp = null
         handoffs = null
         cloud = {}
+        support = {}
     }
 
     private fun attachHandoffs() {
@@ -246,16 +257,27 @@ internal class PlansViewModel @Inject constructor(
         page.controller?.controller?.action()
     }
 
-    override fun open(sheet: String, action: String) = act { open(sheet, action) }
+    // a press that asks for a sheet while the sidecar is still opening is not lost
+    private fun ask(open: SidecarComputePlansViewController.() -> Unit) {
+        val controller = page.controller?.controller
+        if (controller == null) asked.ask(open) else controller.open()
+    }
+
+    override fun open(sheet: String, action: String) = ask { open(sheet, action) }
     override fun openEnclave(indexer: Boolean) =
-        act { openEnclave(if (indexer) Sdk.SidecarComputeSheetIndexer else Sdk.SidecarComputeSheetTask) }
-    override fun openRequest(key: String) = act { openRequest(key) }
+        ask { openEnclave(if (indexer) Sdk.SidecarComputeSheetIndexer else Sdk.SidecarComputeSheetTask) }
+    override fun openRequest(key: String) = ask { openRequest(key) }
     override fun refresh() = act { refresh() }
     override fun advanceSuggestion(suggestion: String, used: Boolean) = act { advanceSuggestion(suggestion, used) }
 
     override fun manageRenewal(market: String) = act { manageRenewal(market) }
 
     override fun next(offerId: String) = act { proceed(offerId) }
+    override fun payAgain(purchaseId: Long) = act { payAgain(purchaseId) }
+    override fun openSupport() {
+        dismiss()
+        support()
+    }
     override fun dismiss() = act { dismiss() }
     override fun choose(plan: String) = act { choose(plan) }
     override fun setCredits(credits: Long) = act { setCredits(credits) }
@@ -289,6 +311,28 @@ internal class PlansViewModel @Inject constructor(
             Sdk.SidecarComputeSuggestionBurner, Sdk.SidecarComputeSuggestionBot,
             Sdk.SidecarComputeSuggestionCompute, Sdk.SidecarComputeSuggestionDone,
         )
+    }
+}
+
+/** The sheet a person asked for before there was a controller to open it: the last one, and for a moment only, since later they are elsewhere. */
+internal class PlanAsked<C>(private val nowMillis: () -> Long) {
+    private var open: (C.() -> Unit)? = null
+    private var askedMillis = 0L
+
+    fun ask(open: C.() -> Unit) {
+        this.open = open
+        askedMillis = nowMillis()
+    }
+
+    /** Gives it once. */
+    fun take(): (C.() -> Unit)? {
+        val asked = open.takeIf { nowMillis() - askedMillis <= KEPT_MILLIS }
+        open = null
+        return asked
+    }
+
+    companion object {
+        const val KEPT_MILLIS = 5_000L
     }
 }
 

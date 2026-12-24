@@ -22,7 +22,11 @@ import com.bringyour.network.ui.settings.GuestSettings
 import com.bringyour.network.ui.settings.SidecarSettings
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
+import com.bringyour.network.ui.settings.approvals.ApprovalEvent
 import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.settings.approvals.ApprovalRow
 import com.bringyour.network.ui.settings.approvals.ApprovalsActions
 import com.bringyour.network.ui.settings.approvals.ApprovalsFrame
@@ -45,12 +49,16 @@ import com.bringyour.network.ui.settings.devices.OtherDevicesFrame
 import com.bringyour.network.ui.settings.devices.OtherDevicesUi
 import com.bringyour.network.ui.settings.devices.RevocationUi
 import com.bringyour.network.ui.settings.devices.RevokeLine
+import com.bringyour.network.ui.settings.devices.WaitingDevice
+import com.bringyour.network.ui.settings.devices.WaitingDevicesUi
 import com.bringyour.network.ui.settings.disclosures.DisclosureDetail
 import com.bringyour.network.ui.settings.disclosures.DisclosureRow
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.DisclosuresActions
 import com.bringyour.network.ui.settings.disclosures.DisclosuresFrame
 import com.bringyour.network.ui.settings.disclosures.DisclosuresUi
+import com.bringyour.network.ui.settings.privacy.ApprovalKeyUi
+import com.bringyour.network.ui.settings.privacy.OtherApprovalKey
 import com.bringyour.network.ui.settings.privacy.PriorCopy
 import com.bringyour.network.ui.settings.privacy.PrivacyActions
 import com.bringyour.network.ui.settings.privacy.PrivacyEntry
@@ -88,6 +96,39 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun approvalOfAnAct() = draw("settings-approval-act-expanded") { Approvals(approvals.copy(detail = publish)) }
 
+    // it goes on below, so Approve waits, and what it warns of stands over the buttons too
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalLongerThanItsPage() = draw("settings-approval-long-compact") { Approvals(approvals.copy(detail = longMail)) }
+
+    // in the lowest window with the largest text it still says so, over at least a line of it
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun approvalLongerThanALowPage() = draw("settings-approval-long-large-font-compact-height") { Approvals(approvals.copy(detail = longMail)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun approvalOfEvents() = draw("settings-approval-events-expanded") { Approvals(approvals.copy(detail = meetings)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfAMail() = draw("settings-approval-mail-compact") { Approvals(approvals.copy(detail = mail)) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun approvalOfAMailRightToLeft() = draw("settings-approval-mail-rtl") { Approvals(approvals.copy(detail = mail)) }
+
+    // a newer version made it, and holds something that this one can't show
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfANewerVersion() = draw("settings-approval-newer-compact") {
+        val page = ApprovalPage(
+            fields = listOf(ApprovalField("postage", "2 stamps", name = "Postage")),
+            reasons = listOf(ApprovalNote("", id = "request_newer")),
+        )
+        Approvals(approvals.copy(detail = mail.copy(actionId = "letter_send", text = "letter_send with 2 stamps", page = page, offersApprove = false, canApprove = false)))
+    }
+
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
     fun approvalOfADeviceRightToLeft() = draw("settings-approval-device-rtl") { Approvals(approvals.copy(detail = newDevice)) }
@@ -116,7 +157,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun disclosureToRead() = draw("settings-disclosures-expanded") {
         Disclosures(disclosures.copy(detail = DisclosureDetail(
-            1, "person:harness:one", Sdk.SidecarDisclosureGroupPerson, Sdk.SidecarDisclosureNeeded, disclosure, canAcknowledge = true)))
+            1, "person:inference:one", Sdk.SidecarDisclosureGroupPerson, Sdk.SidecarDisclosureNeeded, disclosure, canAcknowledge = true)))
     }
 
     @Test
@@ -125,8 +166,33 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun whyADeviceGoes() = draw("settings-device-reason-compact") {
-        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason)))
+    fun devicesThatWait() = draw("settings-devices-waiting-compact") { Devices(devices, waiting) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whetherThePersonStillHasIt() = draw("settings-device-question-compact") {
+        Devices(devices.copy(revocation = RevocationUi(1, "2", "Studio desktop", Sdk.SidecarRevokeStepReason)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun sinceWhenADeviceIsGone() = draw("settings-device-reason-compact") {
+        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason, canPreview = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun reportingARemovedDevice() = draw("settings-device-removed-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "3", "Old phone", Sdk.SidecarRevokeStepReason, removed = true, reasonId = Sdk.SidecarRevokeCompromise)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPlanThatWouldPauseThisDevice() = draw("settings-device-parks-self-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "2", "Studio desktop", Sdk.SidecarRevokeStepRefused, reasonId = Sdk.SidecarRevokeCompromise, heldAtMillis = AT,
+            refusalId = Sdk.SidecarCodeRevokeParksSelf, anotherCanRevoke = true)))
     }
 
     @Test
@@ -172,6 +238,26 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         compose.captureWindow("settings-privacy-redacted-compact")
     }
 
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noApprovalKeyYet() = draw("settings-privacy-key-none-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNone)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalKeys() = draw("settings-privacy-key-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyOk, AT, others = listOf(OtherApprovalKey("a", "Example laptop", AT))))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun lostApprovalKey() = draw("settings-privacy-key-lost-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyLost, canChange = false, others = listOf(OtherApprovalKey("a", "Example laptop", AT))))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noScreenLockForAKey() = draw("settings-privacy-key-no-lock-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNoPasscode, canChange = false)) }
+
     /** The sidecar's part of Settings, without the app's own rows around it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -201,13 +287,22 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun Disclosures(ui: DisclosuresUi) = DisclosuresFrame(ui, SidecarHostState.Online, object : DisclosuresActions {}, onBack = {})
 
     @Composable
-    private fun Devices(ui: OtherDevicesUi) = OtherDevicesFrame(ui, SidecarHostState.Online, object : OtherDevicesActions {}, onBack = {})
+    private fun Devices(ui: OtherDevicesUi, waiting: WaitingDevicesUi = WaitingDevicesUi()) =
+        OtherDevicesFrame(ui, SidecarHostState.Online, object : OtherDevicesActions {}, onBack = {}, waiting = waiting)
 
     @Composable
     private fun Connections(ui: ConnectionsUi) = ConnectionsFrame(ui, SidecarHostState.Online, object : ConnectionsActions {}, onBack = {})
 
     @Composable
     private fun Privacy(ui: PrivacyUi) = PrivacyFrame(ui, canAddKey = true, token = ui, actions = object : PrivacyActions {}, onBack = {})
+
+    /** The page on a phone that keeps its approval key itself, which Play's app doesn't. */
+    @Composable
+    private fun OwnKey(key: ApprovalKeyUi) =
+        PrivacyFrame(PrivacyUi(), canAddKey = false, token = key, actions = object : PrivacyActions {}, onBack = {}, approvalKey = key)
+
+    private fun key(stateId: String, expiresAtMillis: Long = 0, canChange: Boolean = true, others: List<OtherApprovalKey> = emptyList()) =
+        ApprovalKeyUi(PageRead(KitShown(KitBody.Content)), stateId, expiresAtMillis, canAdd = canChange, canRemove = canChange, others = others)
 
     private fun <R : KitRowValue> window(rows: List<R>) = KitWindow(rows, KitNewest.First)
 
@@ -285,11 +380,52 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         version = 1, key = "b", kindId = Sdk.SidecarApprovalKindRequest, actionId = "publish", approvalId = "0190-bb",
         deviceName = "Studio desktop", deviceId = "0190-cc", atMillis = AT, useCount = 1,
         text = "Publish notes.example at port 443",
-        fields = listOf(
-            ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
-            ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+        page = ApprovalPage(
+            fields = listOf(
+                ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
+                ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+            ),
         ),
         asksPresence = true, offersApprove = true, canApprove = true, canDeny = true,
+    )
+
+    // a mail that an agent wants to send, all of it in this app's words
+    private val mail = ApprovalDetail(
+        version = 1, key = "e", kindId = Sdk.SidecarApprovalKindRequest, actionId = "mail_send", approvalId = "0190-ee",
+        deviceName = "Studio desktop", atMillis = AT, useCount = 1, text = "mail_send to sam@example.com",
+        page = ApprovalPage(
+            worded = true,
+            meanings = listOf(ApprovalNote("", id = "does_send_mail")),
+            fields = listOf(
+                ApprovalField("from", "", values = listOf(ApprovalValue("from", Sdk.SidecarApprovalValueContent, "build@example.com"))),
+                ApprovalField("to", "", values = listOf("sam@example.com", "noor@example.org").map { ApprovalValue("to", Sdk.SidecarApprovalValueContent, it) }),
+                ApprovalField("agent_reason", "", values = listOf(ApprovalValue("agent_reason", Sdk.SidecarApprovalValueContent, "Sam asked for the build’s result by noon.\nIt is red since this morning.")), outside = true),
+                ApprovalField("answer_by", "", values = listOf(ApprovalValue("answer_by", Sdk.SidecarApprovalValueTime, number = AT + 3_600_000))),
+            ),
+            warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
+            support = listOf(ApprovalField("content_hash", "", values = listOf(ApprovalValue("content_hash", Sdk.SidecarApprovalValueCode, "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")))),
+        ),
+        offersApprove = true, canApprove = true, canDeny = true,
+    )
+
+    private val longMail = publish.copy(
+        actionId = "tainted_send",
+        text = "Send mail\nTo: billing@example.com\nSubject: Invoice 4417\n\n" + (1..40).joinToString("\n") { "Line $it of a long message" },
+        page = publish.page.copy(warnings = listOf(ApprovalNote("The address isn’t one that this network has written to."))),
+    )
+
+    private val meetings = publish.copy(
+        actionId = "calendar_write", text = "", useCount = 0, page = ApprovalPage(), onCount = 3,
+        events = (1L..3L).map {
+            ApprovalEvent(
+                it, on = true, operationId = if (it == 2L) "change" else "add", title = "Planning $it",
+                fields = listOf(
+                    ApprovalField(Sdk.SidecarApprovalFieldStart, "2027-01-04 10:00", before = if (it == 2L) "2027-01-04 09:00" else "", changes = it == 2L),
+                    ApprovalField(Sdk.SidecarApprovalFieldLocation, "Room $it"),
+                ),
+                warnings = if (it == 2L) listOf(ApprovalNote("The title holds characters that are shown escaped.")) else emptyList(),
+            )
+        },
     )
 
     private val automatic = AutoApprovalsUi(
@@ -304,7 +440,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     )
 
     private val disclosure = DisclosureUi(
-        version = 1, id = "harness:one", textVersion = 3, textRevision = 1, locale = "en", labelText = "Example model service",
+        version = 1, id = "inference:one", textVersion = 3, textRevision = 1, locale = "en", labelText = "No TEE",
         summary = "What you ask an agent goes to this service.", exposed = listOf("Your messages", "Files the agent opens"),
         privateLines = listOf("Your other files", "Your sign-in"), asksText = "Read this before the first use.", acknowledged = false,
     )
@@ -313,11 +449,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         read = content, networkRead = content,
         rows = window(
             listOf(
-                DisclosureRow("person:harness:one", Sdk.SidecarDisclosureGroupPerson, "harness:one", "Example model service",
+                DisclosureRow("person:inference:one", Sdk.SidecarDisclosureGroupPerson, "inference:one", "No TEE",
                     "What you ask an agent goes to this service.", Sdk.SidecarDisclosureNeeded, changed = true),
-                DisclosureRow("person:mail:one", Sdk.SidecarDisclosureGroupPerson, "mail:one", "Mail addresses",
-                    "Mail to your addresses passes through this service.", Sdk.SidecarDisclosureAcknowledged),
-                DisclosureRow("network:compute:one", Sdk.SidecarDisclosureGroupNetwork, "compute:one", "Hosted compute",
+                DisclosureRow("person:search:one", Sdk.SidecarDisclosureGroupPerson, "search:one", "",
+                    "What an agent looks up on the web goes to this service.", Sdk.SidecarDisclosureAcknowledged),
+                DisclosureRow("network:enclave:one", Sdk.SidecarDisclosureGroupNetwork, "enclave:one", "",
                     "Work you send to an enclave runs in this region.", Sdk.SidecarDisclosureEarlier),
             ),
         ),
@@ -348,6 +484,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 OtherDevice("3", "", Sdk.SidecarDeviceRevoked, AT, canRevoke = false),
             ),
         ),
+    )
+
+    private val waiting = WaitingDevicesUi(
+        rows = listOf(WaitingDevice("4", "Pixel 8", AT), WaitingDevice("5", "", AT)),
+        errorId = Sdk.SidecarWaitingDeviceUnproven, errorName = "Mara’s laptop",
     )
 
     private val plan = RevocationUi(

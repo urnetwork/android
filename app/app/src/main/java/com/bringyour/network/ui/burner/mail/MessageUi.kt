@@ -22,6 +22,12 @@ internal data class MessageUi(
     val read: PageRead,
     val message: Message? = null,
     val content: MessageContent? = null,
+    // its text can stand for the message as it was sent, and does
+    val canShowAsText: Boolean = false,
+    val asText: Boolean = false,
+    // an Sdk.SidecarMailWebPictures*, and how often the person asked for them
+    val webPictures: String = "",
+    val webPictureLoad: Int = 0,
     val files: List<MailFile> = emptyList(),
     val moreFiles: KitMore = KitMore.End,
     val fileCount: Int = 0,
@@ -72,9 +78,19 @@ internal data class Message(
     override fun toString() = "Message"
 }
 
-/** The sender's words: blocks of pieces, a block to a line of the page, so a long text is drawn as it is scrolled to. */
+/**
+ * The sender's words: the message as it was sent, or its text in blocks of
+ * pieces, a block to a line of the page, so a long one is drawn as it is
+ * scrolled to.
+ */
 @Immutable
-internal class MessageContent(val blocks: List<List<TextPart>>, val headers: List<Pair<String, String>>)
+internal class MessageContent(
+    val blocks: List<List<TextPart>> = emptyList(),
+    val headers: List<Pair<String, String>> = emptyList(),
+    val sent: List<MessageBlock> = emptyList(),
+    // an Sdk.SidecarMailLeftOut*
+    val leftOut: String = "",
+)
 
 /** Text, or an address on the web with whose it is. */
 @Immutable
@@ -87,6 +103,16 @@ internal data class MailFile(
     // an Sdk.SidecarMailFile*
     val kind: String,
     val byteCount: Long,
+    // what the sdk reads it by, 0 where this device can only list it
+    val number: Int = 0,
+    // what it is in a few letters, "" for none, and what its name says where that is another kind
+    val format: String = "",
+    val nameFormat: String = "",
+    val disagrees: Boolean = false,
+    // opening it can run code
+    val runs: Boolean = false,
+    val canSave: Boolean = false,
+    val canOpen: Boolean = false,
 ) : KitRowValue {
     override fun toString() = "MailFile"
 }
@@ -104,6 +130,10 @@ internal fun messageController(controller: SidecarMailMessageViewController) =
             read = snapshot.read.toPage(),
             message = snapshot.message?.let(::message),
             content = if (snapshot.keepContent) previous?.content else snapshot.content?.let(::content),
+            canShowAsText = snapshot.canShowAsText,
+            asText = snapshot.asText,
+            webPictures = snapshot.webPictures,
+            webPictureLoad = snapshot.webPictureLoad.toInt(),
             files = snapshot.fileList.rows(previous?.files, snapshot.files::get, ::file),
             moreFiles = kitMore(snapshot.fileList.hasOlder, snapshot.fileList.older),
             fileCount = snapshot.fileCount.toInt(),
@@ -148,7 +178,21 @@ private fun content(content: SidecarMailContent): MessageContent {
         // the blocks come in their order
         blocks = parts.groupBy({ it.first }, { it.second }).values.toList(),
         headers = sdkValues(content.headers.len(), content.headers::get) { it.name to it.value },
+        sent = sdkValues(content.blocks.len(), content.blocks::get, ::messageBlock),
+        leftOut = content.leftOut,
     )
 }
 
-private fun file(file: SidecarMailFile) = MailFile(file.key, file.name, file.kind, file.byteCount)
+private fun file(file: SidecarMailFile) = MailFile(
+    key = file.key,
+    name = file.name,
+    kind = file.kind,
+    byteCount = file.byteCount,
+    number = file.number.toInt(),
+    format = file.format,
+    nameFormat = file.nameFormat,
+    disagrees = file.disagrees,
+    runs = file.runs,
+    canSave = file.canSave,
+    canOpen = file.canOpen,
+)

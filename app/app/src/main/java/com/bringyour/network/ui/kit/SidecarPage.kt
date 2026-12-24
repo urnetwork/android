@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -26,6 +27,7 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.components.rememberSignOut
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarListWindow
 import com.bringyour.sdk.SidecarReadState
@@ -73,12 +75,12 @@ internal class PageSignIn<T>(
  * none: with [enrolled], also while this device has no enrollment it can run.
  * It reads the sdk, so not on the main thread.
  */
-private fun SidecarSdkAccess.signedIn(enrolled: Boolean): PageSignIn<Pair<Sidecar, Api>>? {
+private fun SidecarSdkAccess.signedIn(enrolled: Boolean, followsEnrollment: Boolean): PageSignIn<Pair<Sidecar, Api>>? {
     val now = sidecar.value ?: return null
     val signIn = teamSignIn(now) ?: return null
     val api = signIn.api() ?: return null
     val network = teamNetworkId(now) ?: return null
-    val enrollment = memberEnrollment(now)
+    val enrollment = if (followsEnrollment) memberEnrollment(now) else null
     if (enrollment == null && enrolled) return null
     return PageSignIn(
         session = now,
@@ -93,7 +95,9 @@ private fun SidecarSdkAccess.signedIn(enrolled: Boolean): PageSignIn<Pair<Sideca
 /**
  * The page over the sdk controller that [open] opens on the app's Sidecar and
  * [adapt] adapts to the kit, closed with this view model. A page that works
- * before this device is enrolled, as Team does, passes false for [enrolled].
+ * before this device is enrolled, as Team does, passes false for [enrolled],
+ * and one that enrolls it, as the first set-up does, false for
+ * [followsEnrollment] too: it stays open over each new enrollment.
  * Where [isLoading] tells a snapshot that has nothing yet, what the same person
  * saw before a background stays until there is something. A page whose snapshot
  * can hold a secret, as a made auth key (TM4), leaves [isLoading] out and keeps
@@ -106,7 +110,8 @@ internal fun <C : Any, S : Any> ViewModel.sidecarPage(
     adapt: (C) -> KitController<*, S>,
     enrolled: Boolean = true,
     isLoading: ((S) -> Boolean)? = null,
-): SidecarPage<*, C, S> = sidecarPage(viewModelScope, host, access, open, adapt, enrolled, isLoading).also(::addCloseable)
+    followsEnrollment: Boolean = true,
+): SidecarPage<*, C, S> = sidecarPage(viewModelScope, host, access, open, adapt, enrolled, isLoading, followsEnrollment).also(::addCloseable)
 
 /** The same for a page that another takes the place of: whoever opens it closes it. */
 internal fun <C : Any, S : Any> sidecarPage(
@@ -117,13 +122,14 @@ internal fun <C : Any, S : Any> sidecarPage(
     adapt: (C) -> KitController<*, S>,
     enrolled: Boolean = true,
     isLoading: ((S) -> Boolean)? = null,
+    followsEnrollment: Boolean = true,
 ): SidecarPage<*, C, S> = SidecarPage(
     scope = scope,
     host = host.state,
     forgets = host.forgets,
     signIns = access.teamSignInChanges,
     changes = combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges) { _, _, _, _ -> },
-    signedIn = { access.signedIn(enrolled) },
+    signedIn = { access.signedIn(enrolled, followsEnrollment) },
     open = { (sidecar, api) -> open(sidecar, api) },
     adapt = adapt,
     isLoading = isLoading,
@@ -304,25 +310,46 @@ internal fun <S : Any> SidecarPage<*, *, S>.shown(): S? {
     return snapshot
 }
 
-/** What a read shows, with when it is from and the id of its refusal. */
+/** What a read shows, with when it is from, the id of its refusal and the device that one names. */
 @Immutable
 internal data class PageRead(
     val shown: KitShown,
     val updatedAtMillis: Long = 0,
     val errorId: String = "",
     val refreshing: Boolean = false,
+    val errorDeviceName: String = "",
 ) {
     val isLoading: Boolean get() = shown.body == KitBody.Skeleton
 }
 
-internal fun SidecarReadState.toPage() = PageRead(kitShown(state, stale, canRetry), updatedAtMillis, errorId, refreshing)
+internal fun SidecarReadState.toPage() =
+    PageRead(kitShown(state, stale, canRetry), updatedAtMillis, errorId, refreshing, errorDeviceName)
 
 /** What stands on a page that has no controller: the host is on its way, or its line says why not. */
 internal fun pageReadOf(host: SidecarHostState) =
     PageRead(KitShown(if (sidecarSurfaceShows(host)) KitBody.Skeleton else KitBody.Unavailable))
 
 /**
- * The words of a page's [read]. [unavailable] answers for the page's own
+ * Why the person's storage can't be used now, for a read's or a review's reason
+ * (Sdk.SidecarVault* and Sdk.SidecarStorage*). Null for any other id.
+ * [deviceName] is the device that the move of the storage waits for.
+ */
+@Composable
+internal fun storageWords(errorId: String, deviceName: String = ""): String? = when (errorId) {
+    Sdk.SidecarVaultNotReady -> stringResource(R.string.storage_being_set_up)
+    Sdk.SidecarVaultOtherDevice -> stringResource(R.string.storage_finish_first_device)
+    Sdk.SidecarVaultKeyWaiting -> stringResource(R.string.storage_key_other_device)
+    Sdk.SidecarVaultKeyNoDevice -> stringResource(R.string.storage_key_no_device)
+    Sdk.SidecarStorageSwitching -> stringResource(R.string.storage_moving)
+    Sdk.SidecarStorageSwitchingWaits ->
+        if (deviceName.isEmpty()) stringResource(R.string.storage_moving_waits_unnamed)
+        else stringResource(R.string.storage_moving_waits, pageShortName(deviceName))
+    else -> null
+}
+
+/**
+ * The words of a page's [read]. Where the person's storage is the reason, they
+ * say that in place of the page's own. [unavailable] answers for the page's own
  * refusal ids. For the others the host's line says it, which names what to do.
  */
 @Composable
@@ -333,6 +360,19 @@ internal fun pageWords(
     failed: String,
     notAllowed: String = failed,
     unavailable: String? = null,
+): KitReadWords {
+    val storage = storageWords(read.errorId, read.errorDeviceName)
+    return readWords(read, host, empty, storage ?: failed, notAllowed, storage ?: unavailable)
+}
+
+@Composable
+private fun readWords(
+    read: PageRead,
+    host: SidecarHostState,
+    empty: String,
+    failed: String,
+    notAllowed: String,
+    unavailable: String?,
 ) = KitReadWords(
     empty = empty,
     failed = failed,
@@ -346,6 +386,12 @@ internal fun pageWords(
 /** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
 internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens the page that sets up Burner, Bot and Storage on the account's first device. Null outside the main screen. */
+internal val LocalSetUp = compositionLocalOf<(() -> Unit)?> { null }
+
+/** Opens the page of a device that waits to be let into its network. Null outside the main screen. */
+internal val LocalWaiting = compositionLocalOf<(() -> Unit)?> { null }
+
 private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
     is SidecarHostState.Locked -> retry
     is SidecarHostState.Unavailable -> retry
@@ -355,6 +401,7 @@ private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
 private fun SidecarHostState.signInAct(): SidecarSignInAct? = when (this) {
     is SidecarHostState.Unenrolled -> signIn
     is SidecarHostState.Unavailable -> signIn
+    is SidecarHostState.Waiting -> signIn
     else -> null
 }
 
@@ -370,6 +417,12 @@ internal fun pageHostLine(host: SidecarHostState): String {
 @Composable
 internal fun pageHostAction(host: SidecarHostState): KitAction? {
     host.retry()?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
+    if (host is SidecarHostState.SetUp && !host.asked) {
+        return LocalSetUp.current?.let { KitAction(stringResource(R.string.set_up_action), onClick = it) }
+    }
+    if (host is SidecarHostState.Waiting && !host.removed) {
+        return LocalWaiting.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
+    }
     return when (host.signInAct()) {
         SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {
             KitAction(stringResource(R.string.add_sign_in_method), onClick = it)
@@ -379,8 +432,9 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
     }
 }
 
+/** Signs in again, once the person said yes: the app signs them out for it. */
 @Composable
-private fun signInAgain(): KitAction {
+internal fun signInAgain(): KitAction {
     // not saved: a question kept over a restart could come up again for a later end of the session
     var asks by remember { mutableStateOf(false) }
     val signOut = rememberSignOut()
@@ -411,6 +465,18 @@ internal fun pageStale(shown: KitShown, updatedAtMillis: Long): String? {
 internal fun pageTime(atMillis: Long, nowMillis: Long = System.currentTimeMillis()): String =
     DateUtils.getRelativeTimeSpanString(atMillis, nowMillis, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
 
+/**
+ * The day a thing was, "Dec 23", with the year where that is another, and with
+ * [time] its time too: for words made for a date ("Signed in {date}"), which
+ * most languages don't put before "3 hr. ago".
+ */
+@Composable
+internal fun pageDate(atMillis: Long, time: Boolean = false): String = DateUtils.formatDateTime(
+    LocalContext.current,
+    atMillis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or if (time) DateUtils.FORMAT_SHOW_TIME else 0,
+)
+
 /** A share of a hundred, in the digits that [pageTime] has too: both are the system's. */
 internal fun pagePercent(percent: Long, locale: Locale): String = NumberFormat.getPercentInstance(locale).format(percent / 100.0)
 
@@ -419,6 +485,14 @@ internal fun pageAddress(text: String): String = BidiFormatter.getInstance().uni
 
 /** A name inside a sentence of another script: it keeps its own direction and moves nothing around it. */
 internal fun pageName(text: String): String = BidiFormatter.getInstance().unicodeWrap(text)
+
+private const val SHORT_NAME_LENGTH = 40
+
+/** As [pageName], for a name inside a sentence: a long one is cut, so that the rest of the sentence shows. */
+internal fun pageShortName(text: String): String = pageName(
+    if (text.codePointCount(0, text.length) <= SHORT_NAME_LENGTH) text
+    else text.substring(0, text.offsetByCodePoints(0, SHORT_NAME_LENGTH - 1)).trimEnd() + "…",
+)
 
 /** The values of one of the sdk's lists, which have no common type: [at] is its get. */
 internal inline fun <T : Any, V> sdkValues(count: Long, at: (Long) -> T?, value: (T) -> V): List<V> =

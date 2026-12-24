@@ -72,7 +72,7 @@ class ProviderScreenshotTest : ScreenshotTest() {
 
         val call = OverrunUi(
             key = "c1", settleMillis = hoursAgo(3), nanoUsd = 42 * CENT, overrunNanoUsd = 12 * CENT, leftNanoUsd = 30 * CENT,
-            budget = "agent_day", agentName = "Scout", model = "deepseek-r2", askedModel = "",
+            budget = "agent_day", agentName = "Scout", model = "DeepSeek R2", askedModel = "",
         )
         val sample = ProvidersUi(
             read = kitShown("content", "", false),
@@ -86,7 +86,7 @@ class ProviderScreenshotTest : ScreenshotTest() {
                 ProviderUi("p2", "Contoso", Sdk.SidecarModelProviderStopped, canResume = true, answeredBy = "Dana", answerMillis = hoursAgo(50)),
                 ProviderUi(
                     "p3", "Fabrikam", Sdk.SidecarModelProviderKept, canStop = true, answeredBy = "Dana", answerMillis = hoursAgo(200),
-                    overrunCount = 4, overrunNanoUsd = 1_234_567, sinceAnswerCount = 3, latest = call.copy(model = "qwen4"),
+                    overrunCount = 4, overrunNanoUsd = 1_234_567, sinceAnswerCount = 3, latest = call.copy(model = "Qwen4 Coder"),
                 ),
                 ProviderUi("p4", "Tailspin", Sdk.SidecarModelProviderInUse, canStop = true),
             ),
@@ -96,7 +96,7 @@ class ProviderScreenshotTest : ScreenshotTest() {
             open = sample.rows.first(),
             overrunsRead = kitShown("content", "", false),
             overruns = KitWindow(
-                listOf(call, call.copy(key = "c2", settleMillis = hoursAgo(30), budget = "device_month", model = "qwen4", askedModel = "deepseek-r2")),
+                listOf(call, call.copy(key = "c2", settleMillis = hoursAgo(30), budget = "device_month", model = "Qwen4 Coder", askedModel = "DeepSeek R2")),
                 KitNewest.First, KitMore.End, KitMore.End, 1,
             ),
         )

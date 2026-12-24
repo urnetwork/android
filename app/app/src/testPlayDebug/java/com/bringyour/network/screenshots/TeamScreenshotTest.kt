@@ -1,25 +1,34 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.team.AccountTeam
 import com.bringyour.network.ui.account.team.AccountTeamIdentity
+import com.bringyour.network.ui.account.team.DeviceApprovalFrame
 import com.bringyour.network.ui.account.team.TeamAddActions
 import com.bringyour.network.ui.account.team.TeamAddFrame
 import com.bringyour.network.ui.account.team.TeamAddUi
 import com.bringyour.network.ui.account.team.TeamAuditActions
+import com.bringyour.network.ui.account.team.TeamAuditDetails
 import com.bringyour.network.ui.account.team.TeamAuditEvent
 import com.bringyour.network.ui.account.team.TeamAuditFrame
+import com.bringyour.network.ui.account.team.TeamAuditParty
 import com.bringyour.network.ui.account.team.TeamAuditUi
 import com.bringyour.network.ui.account.team.TeamAuthKey
 import com.bringyour.network.ui.account.team.TeamAuthKeysFrame
+import com.bringyour.network.ui.account.team.TeamChargesChange
+import com.bringyour.network.ui.account.team.TeamChargesUi
+import com.bringyour.network.ui.account.team.TeamDeletionQuestion
+import com.bringyour.network.ui.account.team.TeamDeletionUi
 import com.bringyour.network.ui.account.team.TeamDomain
 import com.bringyour.network.ui.account.team.TeamDomainFrame
 import com.bringyour.network.ui.account.team.TeamDomainRecord
@@ -55,20 +64,23 @@ import com.bringyour.network.ui.account.team.TeamWaitingUi
 import com.bringyour.network.ui.account.team.TeamWaits
 import com.bringyour.network.ui.account.team.TeamWay
 import com.bringyour.network.ui.components.LoginMode
+import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
+import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
-import java.time.ZoneId
-import java.time.ZonedDateTime
 
 /** Team's pages under the Account tab, each drawn from the state a controller gives, with made-up people. */
 class TeamScreenshotTest : ScreenshotTest() {
@@ -88,7 +100,10 @@ class TeamScreenshotTest : ScreenshotTest() {
                 sections = listOf(
                     TeamSection(Sdk.SidecarTeamSectionPeople, listOf(entry(Sdk.SidecarTeamRowDevices, 2), entry(Sdk.SidecarTeamRowWaiting))),
                     TeamSection(Sdk.SidecarTeamSectionAccess, listOf(entry(Sdk.SidecarTeamRowAuthKeys))),
+                    TeamSection(Sdk.SidecarTeamSectionSettings, listOf(entry(Sdk.SidecarTeamRowCharges))),
                 ),
+                // the Team pays, and they can't change it
+                charges = TeamChargesUi(allowed = true, reasonId = Sdk.SidecarTeamNotRole, change = null),
                 showAdd = false,
                 showServices = false,
                 showDelete = false,
@@ -99,6 +114,46 @@ class TeamScreenshotTest : ScreenshotTest() {
             onBack = {},
         )
     }
+
+    // what turning it off does is said before it is done, and that it takes a while after (decision 1145)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactTeamStopsPaying() = capture("team-charges-off-compact") {
+        DialogOver(page = { TeamOverviewFrame(settings(TeamChargesUi(allowed = true, reasonId = "", change = null)), host, selected = null, overview, onBack = {}) }) {
+            KitConfirmContent(
+                title = stringResource(R.string.team_charges_off_title),
+                body = stringResource(R.string.team_charges_off_effect),
+                confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = {}),
+                onDismiss = {},
+            )
+        }
+    }
+
+    // what is lost for good stands under the question, before the name is typed (decision 1167)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactDeleteTeam() = capture("team-delete-compact") {
+        TeamOverviewFrame(settings(TeamChargesUi(allowed = true, reasonId = "", change = null)), host, selected = null, overview, onBack = {})
+        TeamDeletionQuestion(
+            TeamDeletionUi(1, Sdk.SidecarTeamStepConfirm, "00000000-0000-4000-8000-000000000001", "Example Team", canConfirm = false, error = null),
+            needsBackup = false, onBackUp = {}, onName = {}, onCancel = {}, onConfirm = {},
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
+    fun compactTeamPaysNoMoreRtl() = capture("team-charges-stopped-large-rtl") {
+        val done = TeamChargesChange(id = 1, stateId = Sdk.SidecarTeamStepDone, error = null)
+        TeamOverviewFrame(settings(TeamChargesUi(allowed = false, reasonId = "", change = done)), host, selected = null, overview, onBack = {})
+    }
+
+    // a Team whose page is short enough to show its last section
+    private fun settings(charges: TeamChargesUi) = owners().copy(
+        attention = emptyList(),
+        sections = listOf(TeamSection(Sdk.SidecarTeamSectionSettings, listOf(entry(Sdk.SidecarTeamRowAuditLog), entry(Sdk.SidecarTeamRowCharges)))),
+        showServices = false,
+        charges = charges,
+    )
 
     // A4: what the Team plan adds. No store sells it yet, so no price and no button
     @Test
@@ -145,7 +200,34 @@ class TeamScreenshotTest : ScreenshotTest() {
     )
 
     private fun request(groups: List<String>) = TeamWaitingRequest(
-        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, compared = true, canApprove = true, canRefuse = false, sending = false, error = null,
+        id = 1, device = waiting(KIM, "sam@example.test"), safetyNumber = groups, canApprove = true, readsId = "", mismatch = false, canRefuse = false,
+        sending = false, error = null,
+    )
+
+    private val number = (1..12).map { it.toString().padStart(5, '0') }
+
+    // the person's own new device, as Other devices opens it
+    private fun own(readsId: String) = request(number).copy(device = waiting(KIM, "", mine = true), readsId = readsId)
+
+    private fun ownDevice(name: String, ui: TeamWaitingUi) = capture(name) { DeviceApprovalFrame(ui, host, object : TeamWaitingActions {}, onBack = {}) }
+
+    private fun open(request: TeamWaitingRequest) = TeamWaitingUi(content, window(emptyList()), request)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOwnDevice() = ownDevice("team-waiting-own-compact", open(own(Sdk.SidecarTeamDeviceReadsAll)))
+
+    // "It doesn't match" warns, and says that nothing was refused
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactOwnDeviceMismatch() =
+        ownDevice("team-waiting-mismatch-compact", open(own(Sdk.SidecarTeamDeviceReadsAll).copy(canApprove = false, mismatch = true)))
+
+    @Test
+    @Config(qualifiers = WindowSizes.MEDIUM)
+    fun mediumOwnDeviceAdmitted() = ownDevice(
+        "team-waiting-admitted-medium",
+        open(own("").copy(device = waiting(KIM, "", Sdk.SidecarTeamWaitingAdmitted, mine = true), safetyNumber = emptyList(), canApprove = false)),
     )
 
     @Test
@@ -172,14 +254,14 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactWaitingRequest() = capture("team-waiting-request-compact") {
-        TeamWaitingRequestFrame(request((1..12).map { it.toString().padStart(5, '0') }), object : TeamWaitingActions {}, onBack = {})
+        TeamWaitingRequestFrame(request(number), object : TeamWaitingActions {}, onBack = {})
     }
 
     // the number is compared by eye with the other device's: whole, on three lines, left to right in every language
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 1.5f)
     fun compactWaitingLargeTextRtl() {
-        val groups = (1..12).map { it.toString().padStart(5, '0') }
+        val groups = number
         capture("team-waiting-large-rtl") {
             TeamWaitingRequestFrame(request(groups), object : TeamWaitingActions {}, onBack = {})
         }
@@ -302,9 +384,16 @@ class TeamScreenshotTest : ScreenshotTest() {
                 content,
                 window(
                     listOf(
-                        TeamAuditEvent("3", noon, "alex@example.test", "member.role_set", "sam@example.test", "ok", Sdk.SidecarDayToday),
-                        TeamAuditEvent("2", noon, "sam@example.test", "auth_key.create", "", "refused", Sdk.SidecarDayToday),
-                        TeamAuditEvent("1", noon, "alex@example.test", "member.remove", "kim@example.test", "ok", Sdk.SidecarDayYesterday),
+                        audit("6", Sdk.SidecarTeamAuditRolesChanged, "config.admin_set", TeamAuditParty("sidecar", ALEX, "")),
+                        audit("5", Sdk.SidecarTeamAuditAuthKeyCreated, "auth_key.create", sam, TeamAuditParty("auth_key", KIM, "")),
+                        // one this app doesn't know has the server's word
+                        audit("4", "", "member.role_set", alex, sam),
+                        removed,
+                        audit("2", Sdk.SidecarTeamAuditDomainDropped, "domain.drop", TeamAuditParty("system", "", ""), day = Sdk.SidecarDayYesterday),
+                        audit(
+                            "1", Sdk.SidecarTeamAuditCertificateChanged, "tls.custom", TeamAuditParty("system", "", ""),
+                            day = Sdk.SidecarDayYesterday, result = "tls_custom_queue_stalled",
+                        ),
                     ),
                 ),
                 webhooksRead = content, webhooks = emptyList(), webhooksReasonId = "", webhooksFull = false, change = null,
@@ -312,6 +401,26 @@ class TeamScreenshotTest : ScreenshotTest() {
             host,
             object : TeamAuditActions {},
             onBack = {},
+        )
+    }
+
+    // an event opened: whole ids, and the server's own words
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactAuditEvent() = capture("team-audit-event-compact") {
+        SheetOver(
+            page = {
+                TeamAuditFrame(
+                    TeamAuditUi(
+                        content, window(listOf(removed)),
+                        webhooksRead = null, webhooks = emptyList(), webhooksReasonId = "", webhooksFull = false, change = null,
+                    ),
+                    host,
+                    object : TeamAuditActions {},
+                    onBack = {},
+                )
+            },
+            sheet = { KitSheetContent("Person removed") { TeamAuditDetails(removed) } },
         )
     }
 
@@ -330,6 +439,22 @@ class TeamScreenshotTest : ScreenshotTest() {
     private val hour = System.currentTimeMillis() - 90 * 60 * 1000
     // its time is told, and its day is the group's
     private val noon = ZonedDateTime.of(2026, 1, 1, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    private val alex = TeamAuditParty("user", ALEX, "alex@example.test")
+    private val sam = TeamAuditParty("user", SAM, "sam@example.test")
+    private val removed = audit("3", Sdk.SidecarTeamAuditPersonRemoved, "member.remove", alex, TeamAuditParty("member", KIM, ""))
+
+    private fun audit(
+        key: String,
+        wordId: String,
+        actionId: String,
+        actor: TeamAuditParty,
+        target: TeamAuditParty = TeamAuditParty("network", "", ""),
+        day: String = Sdk.SidecarDayToday,
+        result: String = "ok",
+    ) = TeamAuditEvent(
+        key, noon, wordId, actor, actionId, target, targetShown = target.id.isNotEmpty(), resultId = result, resultTold = result == "ok", group = day,
+    )
 
     private fun join() = TeamJoinUi(
         content, addresses = listOf("alex@example.test"), networkName = "alex", signInReasonId = "", inviteErrorId = "", canJoin = true,
@@ -363,7 +488,8 @@ class TeamScreenshotTest : ScreenshotTest() {
         sections = listOf(
             TeamSection(
                 Sdk.SidecarTeamSectionPeople,
-                listOf(entry(Sdk.SidecarTeamRowPeople, 3), entry(Sdk.SidecarTeamRowDevices, 7), entry(Sdk.SidecarTeamRowWaiting, 1)),
+                // who waits is in the card alone
+                listOf(entry(Sdk.SidecarTeamRowPeople, 3), entry(Sdk.SidecarTeamRowDevices, 7)),
             ),
             TeamSection(
                 Sdk.SidecarTeamSectionAccess,
@@ -378,9 +504,11 @@ class TeamScreenshotTest : ScreenshotTest() {
                     entry(Sdk.SidecarTeamRowIdentityProvider),
                     entry(Sdk.SidecarTeamRowCustomDomain),
                     entry(Sdk.SidecarTeamRowAuditLog),
+                    entry(Sdk.SidecarTeamRowCharges),
                 ),
             ),
         ),
+        charges = TeamChargesUi(allowed = true, reasonId = "", change = null),
         showAdd = true,
         addReasonId = "",
         showJoin = false,

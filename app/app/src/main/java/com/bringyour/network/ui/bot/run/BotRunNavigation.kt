@@ -89,6 +89,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     leftOpenItem = { runId, agentId, itemKey -> navigate(BotLeftOpenRoute(runId = runId, agentId = agentId, itemKey = itemKey)) },
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
+    build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
 )
 
 // where BotModels reads the task it opens on, and leaves the one it was left on

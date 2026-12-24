@@ -56,8 +56,8 @@ internal fun BurnerOutboxFrame(
         empty = stringResource(R.string.burner_outbox_empty),
         failed = stringResource(R.string.burner_unavailable),
     )
-    // the app alone holds it, while it is open
-    val kept = stringResource(R.string.burner_outbox_line)
+    // on this device, or in the app alone while it is open
+    val kept = stringResource(if (ui?.kept == true) R.string.burner_outbox_kept else R.string.burner_outbox_line)
     KitScreen(title = stringResource(R.string.burner_outbox), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = {}) {

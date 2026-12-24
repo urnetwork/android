@@ -77,7 +77,12 @@ internal data class Login(
     val hasCode: Boolean = false,
     val hasPasskey: Boolean = false,
     val canRotate: Boolean = false,
-) : KitRowValue
+    // what BurnerRoute.Category opens it alone by, "" in a category's own list
+    val pageKey: String = "",
+) : KitRowValue {
+    /** What it is called: by its site, else by who signs in with it, else by its address. */
+    val title: String get() = name.ifEmpty { username.ifEmpty { address } }
+}
 
 /** An Sdk.SidecarDay*, a month as "2026-11", Sdk.SidecarMailLoginArchived, or "" where it is not known when they changed. */
 @Immutable
@@ -181,7 +186,7 @@ internal fun categoryController(controller: SidecarMailCategoryViewController) =
         )
     }
 
-private fun login(login: SidecarMailLogin) = Login(
+internal fun login(login: SidecarMailLogin) = Login(
     key = login.key,
     name = login.name,
     username = login.username,
@@ -192,6 +197,7 @@ private fun login(login: SidecarMailLogin) = Login(
     hasCode = login.hasCode,
     hasPasskey = login.hasPasskey,
     canRotate = login.canRotate,
+    pageKey = login.pageKey,
 )
 
 /** New category (B8; sdk, sidecar_mail_new_category_view_controller.go). */

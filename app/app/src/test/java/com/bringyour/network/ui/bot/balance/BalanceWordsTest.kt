@@ -35,14 +35,6 @@ class BalanceWordsTest {
     }
 
     @Test
-    fun creditsAreBareWhenWhole() {
-        assertEquals("5", planCredits(5_000_000_000, Locale.US))
-        assertEquals("5.50", planCredits(5_500_000_000, Locale.US))
-        assertEquals("5,50", planCredits(5_500_000_000, Locale.GERMANY))
-        assertEquals("0.01", planCredits(5_000_000, Locale.US))
-    }
-
-    @Test
     fun aDayIsTheLocalesAndOneThatIsNoneStays() {
         assertEquals("Dec 8, 2026", balanceDay("2026-12-08", Locale.US))
         assertEquals("soon", balanceDay("soon", Locale.US))

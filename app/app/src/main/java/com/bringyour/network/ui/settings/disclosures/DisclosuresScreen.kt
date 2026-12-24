@@ -10,10 +10,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
@@ -26,10 +27,10 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
-import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
@@ -132,9 +133,13 @@ private val noDisclosures = KitWindow<DisclosureRow>(emptyList(), KitNewest.Firs
 private fun DisclosureItem(row: DisclosureRow, selected: Boolean, onOpen: () -> Unit) {
     val updated = if (row.changed) stringResource(R.string.settings_disclosure_changed) else null
     val needed = row.standingId == Sdk.SidecarDisclosureNeeded
+    val subject = disclosureSubject(row.disclosureId)
+    // one without a name goes by its own sentence, whole and once
+    val named = subject != null || row.labelText.isNotEmpty()
     KitRow(
-        title = row.labelText.ifEmpty { row.disclosureId },
-        supporting = kitFacts(row.summary, updated.takeIf { needed }),
+        title = if (subject != null) stringResource(subject) else row.labelText.ifEmpty { row.summary },
+        titleLines = if (named) 0 else KIT_WHOLE,
+        supporting = kitFacts(row.labelText.takeIf { subject != null }, row.summary.takeIf { named }, updated.takeIf { needed }),
         end = when {
             needed -> KitEnd.Chip(stringResource(R.string.disclosures_to_read), KitTone.Caution)
             updated != null -> KitEnd.Chip(updated)
@@ -155,13 +160,15 @@ private fun DisclosurePane(detail: DisclosureDetail, noticeId: String, actions: 
     val words = disclosureWords(detail.text)
     val notice = disclosureNotice(noticeId)
     val standing = disclosureStanding(detail)
+    val asked = rememberKitAskedPage(remember(detail.text) { detail.text.asked })
     KitScreen(
-        title = detail.text.labelText.ifEmpty { detail.text.id },
+        // the bar has one line, and a sentence stands whole under it
+        title = disclosureSubject(detail.text.id)?.let { stringResource(it) } ?: detail.text.labelText.ifEmpty { stringResource(R.string.disclosures_title) },
         onBack = actions::closeDetail,
         foot = if (!offered) null else {
             {
                 KitButton(
-                    KitAction(acknowledge, enabled = detail.canAcknowledge) {
+                    KitAction(acknowledge, enabled = detail.canAcknowledge && asked.read) {
                         if (network) confirming = true else actions.acknowledge(detail)
                     },
                     KitWeight.Primary,
@@ -171,7 +178,7 @@ private fun DisclosurePane(detail: DisclosureDetail, noticeId: String, actions: 
             }
         },
     ) {
-        KitColumn {
+        KitAskedPage(asked, asks = offered) {
             notice?.let { note(it, key = "notice") }
             if (standing.isNotEmpty()) group("standing") { KitFacts(standing) }
             disclosure(detail.text, words)

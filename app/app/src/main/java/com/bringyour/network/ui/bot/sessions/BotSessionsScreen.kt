@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -21,6 +20,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.bot.harnesses.harnessDeniedWords
+import com.bringyour.network.ui.bot.run.withReason
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitDot
@@ -78,6 +79,7 @@ internal fun BotSessionsPage(
     currentAgent: String?,
     onModel: SwitchModel,
     run: BotSessionsRunActions,
+    onJoin: (BotRemoteSessionRoute) -> Unit,
     onBack: () -> Unit,
 ) {
     val ui = viewModel.sidecar.shown()
@@ -97,39 +99,40 @@ internal fun BotSessionsPage(
         open()
         onBack()
     }
-    val joined = ui?.joined
-    val kept = rememberSaveableStateHolder()
-    if (joined != null) {
-        BotSessionJoinedScreen(joined, actions)
-    } else {
-        // the list stands where the person left it when they leave the joined session
-        kept.SaveableStateProvider("sessions") {
-            BotSessionsFrame(
-                ui = ui,
-                host = host.takeIf { ui == null },
-                query = query,
-                nowMillis = now,
-                actions = actions,
-                onQuery = {
-                    query = it
-                    actions.setQuery(it.text)
-                },
-                onBack = onBack,
-                onCompact = { leaveTo(run::compact) },
-                onNewSession = { leaveTo(run::newSession) },
-                onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
-            )
-        }
-    }
-    BotSessionSheets(ui, onModel, actions, onOpen = { agentId -> leaveTo { run.select(agentId) } })
+    BotSessionsFrame(
+        ui = ui,
+        host = host.takeIf { ui == null },
+        query = query,
+        nowMillis = now,
+        actions = actions,
+        onQuery = {
+            query = it
+            actions.setQuery(it.text)
+        },
+        onBack = onBack,
+        onCompact = { leaveTo(run::compact) },
+        onNewSession = { leaveTo(run::newSession) },
+        onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
+        onJoin = { row -> onJoin(BotRemoteSessionRoute(row.harnessId, row.harnessAgentId, row.key, row.holderName, row.label)) },
+    )
+    BotSessionSheets(ui, onModel, actions, onJoin) { agentId -> leaveTo { run.select(agentId) } }
 }
 
 /** The choice of a switch's model, which is made on a page of its own (T4): [chosen] is "" until it is, and [onTaken] says it was heard. */
 internal class SwitchModel(val chosen: State<String>, val onTaken: () -> Unit, val onOpen: () -> Unit)
 
-/** What going on with a session opens over a page: Switch (T10), and at the end the agent T1 takes. */
+/**
+ * What going on with a session opens over a page: Switch (T10), and at the
+ * end the agent T1 takes, or [onJoin] for a run that another harness has open.
+ */
 @Composable
-internal fun BotSessionSheets(ui: BotSessionsUi?, model: SwitchModel, actions: BotSessionsActions, onOpen: (String) -> Unit) {
+internal fun BotSessionSheets(
+    ui: BotSessionsUi?,
+    model: SwitchModel,
+    actions: BotSessionsActions,
+    onJoin: (BotRemoteSessionRoute) -> Unit,
+    onOpen: (String) -> Unit,
+) {
     val chosen = model.chosen.value
     LaunchedEffect(chosen, ui?.switching != null) {
         if (chosen.isNotEmpty()) {
@@ -143,6 +146,14 @@ internal fun BotSessionSheets(ui: BotSessionsUi?, model: SwitchModel, actions: B
         if (openAgent.isNotEmpty()) {
             actions.openTaken()
             onOpen(openAgent)
+        }
+    }
+    val joined = ui?.joined
+    LaunchedEffect(joined?.key) {
+        if (joined != null) {
+            // the page of the session has a link of its own
+            actions.leaveJoined()
+            onJoin(BotRemoteSessionRoute(joined.harnessId, runId = joined.key, holder = joined.holderName, label = joined.label))
         }
     }
     ui?.switching?.let { BotSwitchSheet(it, model.onOpen, actions) }
@@ -175,6 +186,7 @@ internal fun BotSessionsFrame(
     onCompact: () -> Unit,
     onNewSession: () -> Unit,
     onFile: (BotSessionFile) -> Unit,
+    onJoin: (BotSessionItem) -> Unit = {},
 ) {
     val words = KitReadWords(
         empty = stringResource(R.string.bot_sessions_empty),
@@ -198,6 +210,7 @@ internal fun BotSessionsFrame(
     )
     val thisDevice = stringResource(R.string.bot_run_this_device)
     val anotherDevice = stringResource(R.string.bot_sessions_another_device)
+    val denied = harnessDeniedWords(ui?.joinDeniedBy.orEmpty())
     val searchLabel = stringResource(R.string.bot_sessions_search_field)
     val groups = (ui?.groupCounts.orEmpty()).mapValues { (period, count) ->
         stringResource(R.string.bot_sessions_group_count, periods[period].orEmpty(), count)
@@ -234,7 +247,7 @@ internal fun BotSessionsFrame(
                 }
                 read(shown, words, onRetry = actions::retry, skeletonRows = 5) {}
             },
-        ) { row -> BotSessionRow(row, nowMillis, actions, onCompact, onFile) }
+        ) { row -> BotSessionRow(row, denied, nowMillis, actions, onCompact, onFile, onJoin) }
     }
 }
 
@@ -286,10 +299,13 @@ private const val RUN_ID_SHOWN_CHAR_COUNT = 8
 @Composable
 private fun BotSessionRow(
     row: BotSessionItem,
+    // why a session of another device can't be joined from here, null where it can
+    denied: String?,
     nowMillis: Long,
     actions: BotSessionsActions,
     onCompact: () -> Unit,
     onFile: (BotSessionFile) -> Unit,
+    onJoin: (BotSessionItem) -> Unit,
 ) {
     val another = stringResource(R.string.bot_sessions_another_device)
     val locale = LocalConfiguration.current.locales[0]
@@ -303,26 +319,28 @@ private fun BotSessionRow(
     // under Yesterday the hour alone: the heading says the day
     val time = row.lastMillis.takeIf { 0 < it }?.let { if (row.group == "yesterday") DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_TIME) else pageTime(it, nowMillis) }
     val choose = { actions.choose(row) }
+    // where the network's setting is the reason, trying again changes nothing
+    val refused = denied.takeIf { row.held && row.action == "unavailable" }
     Column {
         KitRow(
             title = botSessionName(row.label, row.key),
-            supporting = kitFacts(
+            supporting = withReason(kitFacts(
                 stringResource(R.string.bot_sessions_current).takeIf { row.current },
-                stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" },
+                stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" && refused == null },
                 // "Current" says that it is in use
                 if (row.current && row.here) stringResource(R.string.bot_run_this_device) else where,
                 // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
                 if (row.contextNearFull) stringResource(R.string.bot_sessions_context_used, pagePercent(row.contextPercent, locale)) else null,
                 time.takeUnless { row.current },
-            ),
+            ).orEmpty(), refused),
             // a long line loses its time first, never the device
             supportingExtra = time.takeIf { row.current },
             end = when (row.action) {
                 "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
                 "compact" -> KitEnd.Act(KitAction(stringResource(R.string.bot_run_compact), onClick = onCompact))
-                "join" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_join), onClick = choose))
+                "join" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_join)) { onJoin(row) })
                 "open", "switch" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_switch), onClick = choose))
-                "unavailable" -> KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = actions::retry))
+                "unavailable" -> if (refused != null) KitEnd.None else KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = actions::retry))
                 else -> KitEnd.None
             },
         )

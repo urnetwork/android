@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.balance.balanceDay
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
@@ -95,6 +96,10 @@ internal fun modelTagWords(tag: ModelTagUi): String = when (tag.state) {
     else -> tag.text
 }
 
+/** Under a model's title: each model's full name on a line of its own, whole, then a line for each of [facts]. */
+internal fun modelLines(fullNames: List<String>, vararg facts: String?): String? =
+    (fullNames + facts.filterNotNull()).joinToString("\n").ifEmpty { null }
+
 /** What a model costs: "Local · free", its prices for a million tokens, or the catalog's own words for a plan or a pair. */
 @Composable
 internal fun modelPriceWords(row: ModelRowUi, locale: Locale): String = when {
@@ -104,6 +109,16 @@ internal fun modelPriceWords(row: ModelRowUi, locale: Locale): String = when {
     )
     else -> row.price
 }
+
+/** The day a price or a test is of, as the locale writes a date, null for none. */
+internal fun modelDay(day: String, locale: Locale): String? = if (day.isEmpty()) null else balanceDay(day, locale)
+
+/** The lowest offer among the sellers that a run may start at with Any verified seller. */
+@Composable
+internal fun modelSellersWords(sellers: ModelSellersUi, locale: Locale): String = pluralStringResource(
+    R.plurals.models_seller_prices, sellers.count, kitMoney(sellers.inputNanoUsd, KitMoney.Price, locale),
+    kitMoney(sellers.outputNanoUsd, KitMoney.Price, locale), sellers.count,
+)
 
 /** A file's size, the memory it needs and its speed on the device the release measured. */
 @Composable

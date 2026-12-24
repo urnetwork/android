@@ -88,6 +88,7 @@ private fun ColumnScope.DeletionName(
 ) {
     // typed again after each opening, and kept in no saved state
     var typed by remember(deletion.id) { mutableStateOf(TextFieldValue()) }
+    if (deletion.stateId != Sdk.SidecarTeamStepFailed) KitNote(stringResource(R.string.team_delete_storage))
     if (needsBackup) {
         KitNote(stringResource(R.string.team_delete_key_warning))
         KitButton(

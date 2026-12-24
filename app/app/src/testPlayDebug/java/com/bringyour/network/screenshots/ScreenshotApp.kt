@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StackedLineChart
@@ -58,6 +59,7 @@ import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.connect.AdvancedSettingsViewModel
 import com.bringyour.network.ui.connect.ConnectViewModel
 import com.bringyour.network.ui.connect.LocationsListViewModel
+import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.leaderboard.LeaderboardViewModel
 import com.bringyour.network.ui.leaderboard.PointsLeaderboardViewModel
 import com.bringyour.network.ui.leaderboard.ProtocolLeaderboardViewModel
@@ -208,10 +210,10 @@ internal fun AppWindow(
                                     } else {
                                         Icon(
                                             painter = painterResource(
-                                                id = if (route == selected) route.selectedIcon else route.unselectedIcon
+                                                id = kitMark(if (route == selected) route.selectedIcon else route.unselectedIcon, navigation.icon)
                                             ),
                                             contentDescription = if (titled) null else stringResource(id = route.descriptionId),
-                                            modifier = navigation.icon,
+                                            modifier = Modifier.size(navigation.icon),
                                         )
                                     }
                                 },

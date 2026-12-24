@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.kit
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -56,6 +57,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.DialogColor
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -240,7 +242,10 @@ internal fun KitPanes(
 /**
  * A step over a page: a choice, a review or a short form. Its [title] and its
  * [foot] stay in view while the content between them scrolls, so a price or
- * a warning is never under the button that agrees to it.
+ * a warning is never under the button that agrees to it. Where the foot
+ * accepts what the sheet says, the sheet is [asked]: "More below" says that it
+ * goes on, the accept waits for [KitAsked.read], and the title scrolls with
+ * the words, which leaves them room at the largest text.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -248,6 +253,7 @@ internal fun KitSheet(
     title: String,
     onDismiss: () -> Unit,
     foot: (@Composable ColumnScope.() -> Unit)? = null,
+    asked: KitAsked<ScrollState>? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     FoldSafeModalBottomSheet(
@@ -255,7 +261,7 @@ internal fun KitSheet(
         containerColor = SheetBackground,
         dragHandle = { KitSheetHandle() },
     ) {
-        KitSheetContent(title, foot, content)
+        KitSheetContent(title, foot, asked, content)
     }
 }
 
@@ -273,24 +279,21 @@ private fun KitSheetHandle() {
 internal fun ColumnScope.KitSheetContent(
     title: String,
     foot: (@Composable ColumnScope.() -> Unit)? = null,
+    asked: KitAsked<ScrollState>? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val inset = Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m)
+    val name = Modifier.padding(bottom = KitSpace.m).semantics { heading() }
     KitFrame(KitSurface.Sheet) {
-        Text(
-            title,
-            style = KitType.heading,
-            color = TextPrimary,
-            modifier = Modifier.padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m).semantics { heading() },
-        )
-        Column(
-            Modifier
-                .weight(1f, fill = false)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = KitSpace.edge)
-                .padding(bottom = KitSpace.m),
-            content = content,
-        )
+        if (asked == null) {
+            Text(title, style = KitType.heading, color = TextPrimary, modifier = Modifier.padding(horizontal = KitSpace.edge).then(name))
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).then(inset), content = content)
+        } else {
+            KitAskedWords(asked, SheetBackground, Modifier.weight(1f, fill = false), inset, gap = 0.dp) {
+                KitText(title, KitType.heading, TextPrimary, name)
+                content()
+            }
+        }
         if (foot != null) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
@@ -304,7 +307,9 @@ internal fun ColumnScope.KitSheetContent(
 /**
  * Asks once before what can't be undone. [body] says what happens and what
  * stays, in full; [confirm] names the act ("Delete", "Sign out"), never
- * "OK". Cancel comes first and has the keyboard's focus.
+ * "OK". Cancel comes first and has the keyboard's focus, and never waits:
+ * the act waits until the end of [request] was on screen ([KitAsked]). That is
+ * the title and the body, and where [extra] is agreed to as well, its words too.
  */
 @Composable
 internal fun KitConfirm(
@@ -314,10 +319,11 @@ internal fun KitConfirm(
     onDismiss: () -> Unit,
     busy: Boolean = false,
     // more to read before the choice: a command, or the things it touches
+    request: String = title + "\n" + body,
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        KitConfirmContent(title, body, confirm, onDismiss, busy, extra)
+        KitConfirmContent(title, body, confirm, onDismiss, busy, request, extra)
     }
 }
 
@@ -329,15 +335,17 @@ internal fun KitConfirmContent(
     confirm: KitAction,
     onDismiss: () -> Unit,
     busy: Boolean = false,
+    request: String = title + "\n" + body,
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
+    val asked = rememberKitAsked(request)
     val cancelFocus = remember { FocusRequester() }
     LaunchedEffect(cancelFocus) { runCatching { cancelFocus.requestFocus() } }
     KitFrame(KitSurface.Sheet) {
         Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text(title, style = KitType.heading, color = TextPrimary, modifier = Modifier.semantics { heading() })
-                Text(body, style = KitType.body, color = TextPrimary, modifier = Modifier.padding(vertical = KitSpace.s))
+            KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
+                KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
+                KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))
                 extra?.invoke(this)
             }
             KitButtonPair(
@@ -350,7 +358,7 @@ internal fun KitConfirmContent(
                         fill = true,
                     )
                 },
-                primary = { KitButton(confirm, KitWeight.Primary, fill = true, busy = busy) },
+                primary = { KitButton(confirm.copy(enabled = confirm.enabled && asked.read), KitWeight.Primary, fill = true, busy = busy) },
             )
         }
     }

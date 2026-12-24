@@ -115,14 +115,14 @@ internal class KitColumnScope(private val list: LazyListScope) {
     }
 
     /** Quiet words that keep to the card above them. */
-    fun note(text: String, key: Any = "note:$text") {
+    fun note(text: String, key: Any = "note:$text", tone: KitTone = KitTone.Neutral) {
         val gap = gapBefore(KitBlock.Note)
-        list.item(key, contentType = KitBlock.Note) { KitNote(text, Modifier.padding(top = gap)) }
+        list.item(key, contentType = KitBlock.Note) { KitNote(text, Modifier.padding(top = gap), tone) }
     }
 
-    /** Anything else: a search field, a choice, an attention card, a chart. */
-    fun block(key: Any, content: @Composable () -> Unit) {
-        val gap = gapBefore(KitBlock.Other)
+    /** Anything else: a search field, a choice, an attention card, a chart. One that is a [KitBlock.Note] keeps to what is above it. */
+    fun block(key: Any, kind: KitBlock = KitBlock.Other, content: @Composable () -> Unit) {
+        val gap = gapBefore(kind)
         list.item(key) { Column(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
     }
 
@@ -144,6 +144,11 @@ internal class KitColumnScope(private val list: LazyListScope) {
     ) {
         if (shown.stale != KitStale.None && shown.body != KitBody.Failed && words.stale != null) {
             block("$key:stale") { KitStaleLine(words.stale, onRetry = onRetry.takeIf { shown.retry }) }
+            if (shown.body == KitBody.Empty) {
+                // nothing was there then. Whether something is now isn't known, so the page doesn't say that there is nothing
+                words.emptyAction?.let { action -> block("$key:message") { KitButton(action, KitWeight.Text) } }
+                return
+            }
         }
         when (shown.body) {
             KitBody.Content -> content()

@@ -2310,6 +2310,8 @@ private fun SettingsScreen(
                         )
                     }
 
+                    DeleteAccountStorage(deleteAccountWarning)
+
                     if (keyNeedsBackup) {
                         Spacer(modifier = Modifier.height(8.dp))
 
@@ -2762,9 +2764,12 @@ private fun SettingsScreenNotificationsAllowedPreview() {
     }
 }
 
+/** The delete dialog over Settings, drawn from state alone. */
 @Preview
 @Composable
-private fun SettingsScreenDeleteAccountDialogPreview() {
+internal fun SettingsScreenDeleteAccountDialogPreview(
+    warning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+) {
     val navController = rememberNavController()
     URNetworkTheme {
         SettingsScreen(
@@ -2781,6 +2786,7 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             setShowDeleteAccountDialog = {},
             deleteAccount = { onSuccess, onFailure -> },
             isDeletingAccount = false,
+            deleteAccountWarning = warning,
             routeLocal = false,
             toggleRouteLocal = {},
             snackbarHostState = remember { SnackbarHostState() },

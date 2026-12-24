@@ -10,6 +10,10 @@ import com.bringyour.network.ui.NavigationAnimations
 import com.bringyour.network.ui.bot.BotPageViewModel
 import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
+import com.bringyour.network.ui.bot.goapps.GoAppBuildPage
+import com.bringyour.network.ui.bot.goapps.GoAppLogPage
+import com.bringyour.network.ui.bot.goapps.GoAppPage
+import com.bringyour.network.ui.bot.goapps.GoAppsPage
 import com.bringyour.network.ui.bot.host
 import com.bringyour.network.ui.bot.models.PickerScreen
 import com.bringyour.network.ui.bot.models.PickerTarget
@@ -65,10 +69,23 @@ sealed interface BotProgramsPage {
 
     @Serializable
     data class SkillImport(val name: String) : BotProgramsPage
+
+    @Serializable
+    data object GoApps : BotProgramsPage
+
+    // by its key, its folder or a file in it
+    @Serializable
+    data class GoApp(val key: String) : BotProgramsPage
+
+    @Serializable
+    data class GoAppBuild(val key: String) : BotProgramsPage
+
+    @Serializable
+    data class GoAppLog(val key: String, val deviceId: String = "", val deviceName: String = "") : BotProgramsPage
 }
 
 /**
- * The routes of T13 to T18, T25, T27, T28, T30, T31, T50 to T59 and T69. [host]
+ * The routes of T13 to T18, T25, T27, T28, T30, T31, T50 to T59, T69 and T73 to T77. [host]
  * draws a page with where it leads beyond these pages: a run, an agent.
  */
 internal fun NavGraphBuilder.botProgramsScreens(
@@ -90,6 +107,10 @@ internal fun NavGraphBuilder.botProgramsScreens(
     programsPage<BotProgramsPage.Skills> { host { SkillsPage(it) } }
     programsPage<BotProgramsPage.SkillGet> { page -> host { SkillGetPage(page.link, page.copyOf, page.featured, it) } }
     programsPage<BotProgramsPage.SkillImport> { page -> host { SkillImportPage(page.name, it) } }
+    programsPage<BotProgramsPage.GoApps> { host { GoAppsPage(it) } }
+    programsPage<BotProgramsPage.GoApp> { page -> host { GoAppPage(page.key, it, onBack = it::back) } }
+    programsPage<BotProgramsPage.GoAppBuild> { page -> host { GoAppBuildPage(page.key, it) } }
+    programsPage<BotProgramsPage.GoAppLog> { page -> host { GoAppLogPage(page.key, page.deviceId, page.deviceName, it) } }
 }
 
 private inline fun <reified R : Any> NavGraphBuilder.programsPage(crossinline content: @Composable (R) -> Unit) {

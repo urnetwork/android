@@ -49,12 +49,14 @@ class ShellWiringTest {
         assertTrue(items.contains("val titled = navigation.named"))
         // a low rail's smaller icons and lower tabs (ShellNavigationTest)
         assertTrue(host.contains("shellNavigation(windowLayout, shell.titled, shell.tabs.size)"))
-        assertTrue(items.contains("modifier = navigation.icon.testTag(screen.testTag)"))
+        assertTrue(items.contains("modifier = Modifier.testTag(screen.testTag),\n" + " ".repeat(48) + "size = navigation.icon,"))
         assertTrue(items.contains("modifier = navigation.tab,"))
         // a titled tab's icon says nothing more; an icon alone keeps its name
-        assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
+        assertTrue(items.contains("contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),"))
         assertTrue(items.contains("label = if (titled) {"))
         assertTrue(items.contains("ShellTabBadge(tab)"))
+        assertTrue(items.contains("working = tab.working,"))
+        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("it.badgeOver, it.working)"))
         assertTrue(host.contains("val shell by mainNavViewModel.shell.collectAsState()"))
         assertTrue(source("ui/MainNavViewModel.kt").contains("val shell: StateFlow<ShellUi> = gate.ui"))
     }
@@ -173,6 +175,35 @@ class ShellWiringTest {
         assertTrue(boardLink.contains("navController.navigate(Route.AccountLeaderboard) {"))
     }
 
+    // the first run (START-1), from every page that waits for the account's first device
+    @Test
+    fun theFirstSetUpOpensInTheShellAndStaysOpenOverItsNewEnrollments() {
+        val host = source("ui/MainNavHost.kt")
+        val setUp = between(host, "composable<Route.SetUp>(", "composable<Route.Waiting>(")
+        assertTrue(between(setUp, "if (sidecarShell) {", "} else {").contains("SetUpScreen("))
+        assertTrue(setUp.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        assertTrue(host.contains("LocalSetUp provides setUp"))
+        assertTrue(source("ui/account/setup/SetUpUi.kt").contains("followsEnrollment = false"))
+        val page = source("ui/account/setup/SetUpScreen.kt")
+        assertTrue(page.contains("ConfirmedSetUp(viewModel, scope"))
+        assertTrue(page.contains("BittensorDeviceAuthenticator.authenticate("))
+    }
+
+    // a device that waits to be let in, from every page that waits for that
+    @Test
+    fun theWaitingPageOpensInTheShellAndStaysOpenAsItIsLetIn() {
+        val host = source("ui/MainNavHost.kt")
+        val waiting = between(host, "composable<Route.Waiting>(", "composable<Route.Upgrade>(")
+        assertTrue(between(waiting, "if (sidecarShell) {", "} else {").contains("WaitingScreen("))
+        assertTrue(waiting.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        assertTrue(host.contains("LocalWaiting provides waiting"))
+        val page = source("ui/account/setup/WaitingUi.kt")
+        assertTrue(page.contains("followsEnrollment = false"))
+        // the recovery code: in no saved state, and wiped after the call
+        assertFalse(page.contains("SavedStateHandle"))
+        assertTrue(page.contains("words.fill(0)"))
+    }
+
     @Test
     fun whatOnlyTheShellShowsWaitsOnTheGate() {
         val host = source("ui/MainNavHost.kt")
@@ -188,6 +219,10 @@ class ShellWiringTest {
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
+        // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
+        assertTrue(between(host, "Column {", "MainNavContent(").contains("WarningOnTop(navController, shell.warningId, onCreateCode = setUp)"))
+        assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
+        assertTrue(host.contains("if (shows) ShellWarningLine(warningId, onCreateCode)"))
     }
 
     @Test

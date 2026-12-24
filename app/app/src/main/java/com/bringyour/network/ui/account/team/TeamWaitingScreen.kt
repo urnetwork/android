@@ -8,6 +8,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
@@ -16,11 +19,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
@@ -28,19 +35,22 @@ import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.kitFacts
-import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarTeamWaitingViewController
 
 /** What the waiting list and an open request ask for. */
 internal interface TeamWaitingActions {
@@ -50,8 +60,8 @@ internal interface TeamWaitingActions {
     fun atNewest(atNewest: Boolean) = Unit
     fun open(key: String) = Unit
     fun close(id: Long) = Unit
-    fun compare(id: Long, compared: Boolean) = Unit
     fun approve(id: Long) = Unit
+    fun noMatch(id: Long) = Unit
 }
 
 /** The waiting devices (TM3), and the request of the one that is open in their place. */
@@ -59,41 +69,7 @@ internal interface TeamWaitingActions {
 internal fun TeamWaitingPage(viewModel: TeamViewModel, onBack: () -> Unit) {
     val page = viewModel.waiting
     val ui = page.shown()
-    val actions = remember(viewModel) {
-        object : TeamWaitingActions {
-            override fun refresh() {
-                page.controller?.refresh()
-            }
-
-            override fun older() {
-                page.controller?.loadOlder()
-            }
-
-            override fun newer() {
-                page.controller?.loadNewer()
-            }
-
-            override fun atNewest(atNewest: Boolean) {
-                page.controller?.setAtNewest(atNewest)
-            }
-
-            override fun open(key: String) {
-                page.controller?.openRequest(key)
-            }
-
-            override fun close(id: Long) {
-                page.controller?.closeRequest(id)
-            }
-
-            override fun compare(id: Long, compared: Boolean) {
-                page.controller?.setCompared(id, compared)
-            }
-
-            override fun approve(id: Long) {
-                page.controller?.approve(id)
-            }
-        }
-    }
+    val actions = remember(page) { teamWaitingActions(page) }
     val host = viewModel.hostState.now()
     val request = ui?.request
     // the list keeps its place while a request stands over it
@@ -107,6 +83,85 @@ internal fun TeamWaitingPage(viewModel: TeamViewModel, onBack: () -> Unit) {
 }
 
 private const val LIST = "list"
+
+private fun teamWaitingActions(page: SidecarPage<*, SidecarTeamWaitingViewController, TeamWaitingUi>) = object : TeamWaitingActions {
+    override fun refresh() {
+        page.controller?.refresh()
+    }
+
+    override fun older() {
+        page.controller?.loadOlder()
+    }
+
+    override fun newer() {
+        page.controller?.loadNewer()
+    }
+
+    override fun atNewest(atNewest: Boolean) {
+        page.controller?.setAtNewest(atNewest)
+    }
+
+    override fun open(key: String) {
+        page.controller?.openRequest(key)
+    }
+
+    override fun close(id: Long) {
+        page.controller?.closeRequest(id)
+    }
+
+    override fun approve(id: Long) {
+        page.controller?.approve(id)
+    }
+
+    override fun noMatch(id: Long) {
+        page.controller?.sayMismatch(id)
+    }
+}
+
+/**
+ * The same request for the person's own new device, opened from Other devices
+ * as [approvalId], what the sdk's approvals answered for [sidecarId]. It
+ * leaves once the device is approved.
+ */
+@Composable
+internal fun DeviceApprovalScreen(viewModel: DeviceApprovalViewModel, approvalId: String, sidecarId: String, onBack: () -> Unit) {
+    val open by viewModel.shellOpen.collectAsState()
+    val page = viewModel.waiting
+    val ui = page.shown()
+    val approved = ui?.approvedId.orEmpty().isNotEmpty()
+    LaunchedEffect(open, approved) { if (!open || approved) onBack() }
+    if (!open) return
+
+    val controller = page.controller
+    // the controller forgets the device with each stop, so that a number is compared while it shows
+    LifecycleStartEffect(controller, approvalId, sidecarId) {
+        controller?.openDevice(approvalId, sidecarId)
+        onStopOrDispose {}
+    }
+    DeviceApprovalFrame(ui, viewModel.hostState.now(), remember(page) { teamWaitingActions(page) }, onBack)
+}
+
+/** [DeviceApprovalScreen] drawn from state alone. */
+@Composable
+internal fun DeviceApprovalFrame(ui: TeamWaitingUi?, host: SidecarHostState, actions: TeamWaitingActions, onBack: () -> Unit) {
+    val request = ui?.request
+    if (request != null) {
+        TeamWaitingRequestFrame(request, actions, onBack)
+        return
+    }
+    // before the device is asked for there is nothing to say of it yet
+    val read = ui?.opening ?: if (ui == null) pageReadOf(host) else PageRead(KitShown(KitBody.Skeleton))
+    val words = pageWords(
+        read = read,
+        host = host,
+        empty = "",
+        failed = stringResource(R.string.team_failed),
+        unavailable = teamSignInWords(read),
+    )
+    KitScreen(title = stringResource(R.string.waiting_for_approval), onBack = onBack) {
+        KitColumn { read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {} }
+    }
+}
 
 /** TM3's list in its frame, drawn from state alone. */
 @Composable
@@ -143,7 +198,7 @@ internal fun TeamWaitingFrame(ui: TeamWaitingUi?, host: SidecarHostState, action
             },
         ) { device ->
             KitRow(
-                title = device.shownName(),
+                title = device.name(),
                 modifier = Modifier.semantics { isSensitiveData = true },
                 supporting = device.facts(teamWaitingReason(device.reasonId)),
                 end = KitEnd.Go(device.raisedMillis.takeIf { it != 0L }?.let { pageTime(it) }),
@@ -167,62 +222,101 @@ private fun teamApprovedWords(id: String): TeamApproved? = when (id) {
     else -> null
 }
 
-// their address, else the id the Team knows them by
-private fun TeamWaitingDevice.shownName(): String = pageAddress(memberEmail.ifEmpty { memberId })
+/** Whose device it is: a person's own is called that where no address is known, never that the address is missing. */
+@Composable
+private fun TeamWaitingDevice.name(): String =
+    if (mine && memberEmail.isEmpty()) stringResource(R.string.team_wait_own_device) else teamPersonName(memberEmail)
 
 @Composable
 private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
-    if (mine) stringResource(R.string.team_people_you) else null,
+    if (mine && memberEmail.isNotEmpty()) stringResource(R.string.team_people_you) else null,
+    if (mine) null else teamPersonId(memberEmail, memberId),
     if (1 < signaturesNeeded) stringResource(R.string.other_device_signatures) + " " + signatures + "/" + signaturesNeeded else null,
     reason,
 )
 
 /**
- * One device's request (TM3): whose it is, its safety number, who to compare
- * it with, that it was compared, and Approve. There is no Refuse until the
- * sdk has one, and one line says so. One that isn't the person's to approve
- * says who can, and one that no longer waits says so.
+ * One device's request (TM3): whose it is, its safety number, the question
+ * whether the device shows the same, and what it can read once it is
+ * approved. "It matches. Approve" is both the answer and the approval, and
+ * "It doesn't match" only warns: nothing can refuse a device yet, and one line
+ * says so. One that isn't the person's to approve says who can, and one that
+ * no longer waits says so.
  */
 @Composable
 internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamWaitingActions, onBack: () -> Unit) {
     val device = request.device
-    val offered = device.reasonId.isEmpty()
+    val offered = device.reasonId.isEmpty() && !request.mismatch
     KitScreen(
         title = stringResource(R.string.waiting_for_approval),
         onBack = onBack,
-        foot = if (!offered) null else {
-            {
-                KitButton(
-                    KitAction(stringResource(R.string.bot_run_approve), enabled = request.canApprove, onClick = { actions.approve(request.id) }),
-                    KitWeight.Primary,
-                    fill = true,
-                    busy = request.sending,
-                )
+        foot = when {
+            offered -> {
+                {
+                    TeamFootNote(request.error?.let { teamRefusalText(it) })
+                    KitButtonPair(
+                        secondary = {
+                            KitButton(
+                                KitAction(stringResource(R.string.team_wait_no_match), enabled = request.canApprove, onClick = { actions.noMatch(request.id) }),
+                                KitWeight.Secondary,
+                                fill = true,
+                            )
+                        },
+                        primary = {
+                            KitButton(
+                                KitAction(stringResource(R.string.team_wait_matches), enabled = request.canApprove, onClick = { actions.approve(request.id) }),
+                                KitWeight.Primary,
+                                fill = true,
+                                busy = request.sending,
+                            )
+                        },
+                    )
+                }
             }
+            request.mismatch -> {
+                { KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true) }
+            }
+            else -> null
         },
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { isSensitiveData = true }) {
             KitRow(
-                title = device.shownName(),
+                title = device.name(),
                 supporting = device.facts(reason = null),
                 end = if (device.raisedMillis == 0L) KitEnd.None else KitEnd.Value(pageTime(device.raisedMillis)),
             )
-            teamWaitingReason(device.reasonId)?.let { TeamWaitingNote(it) }
-            if (request.safetyNumber.isNotEmpty()) TeamSafetyNumber(request.safetyNumber)
-            if (offered) {
-                TeamWaitingNote(stringResource(if (device.mine) R.string.team_wait_compare_own else R.string.team_wait_compare_person))
+            if (request.mismatch) {
                 KitRow(
-                    title = stringResource(R.string.team_wait_number),
-                    // what the person says by it, which a title would cut
-                    supporting = stringResource(R.string.team_wait_compare),
-                    end = KitEnd.Switch(request.compared) { actions.compare(request.id, it) },
-                    enabled = !request.sending,
+                    title = stringResource(R.string.team_wait_no_match_warning),
+                    titleLines = KIT_WHOLE,
+                    leading = { KitDotMark(KitDot.Caution) },
                 )
-                if (!request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
+            } else {
+                teamWaitingReason(device.reasonId)?.let { TeamWaitingNote(it) }
+                if (request.safetyNumber.isNotEmpty()) TeamSafetyNumber(request.safetyNumber)
             }
-            request.error?.let { TeamWaitingNote(teamRefusalText(it)) }
+            if (offered) {
+                Text(
+                    stringResource(R.string.team_wait_question),
+                    style = KitType.body,
+                    color = TextPrimary,
+                    modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+                )
+                // the number of a colleague's device is on a screen this person can't see
+                if (!device.mine) TeamWaitingNote(stringResource(R.string.team_wait_compare_person))
+                teamDeviceReads(request.readsId)?.let { TeamWaitingNote(it) }
+            }
+            if ((offered || request.mismatch) && !request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
         }
     }
+}
+
+/** What the person's own device can read once it is approved; null for a colleague's. */
+@Composable
+private fun teamDeviceReads(id: String): String? = when (id) {
+    Sdk.SidecarTeamDeviceReadsAll -> stringResource(R.string.team_wait_reads_all)
+    Sdk.SidecarTeamDeviceReadsMailAndPasswords -> stringResource(R.string.team_wait_reads_mail)
+    else -> null
 }
 
 @Composable
@@ -235,6 +329,7 @@ private fun teamWaitingReason(id: String): String? = when (id) {
     Sdk.SidecarTeamWaitingSigned -> stringResource(R.string.other_device_pending)
     Sdk.SidecarTeamWaitingNoNumber -> stringResource(R.string.team_wait_no_number)
     Sdk.SidecarTeamWaitingGone -> stringResource(R.string.team_wait_gone)
+    Sdk.SidecarTeamWaitingAdmitted -> stringResource(R.string.team_wait_admitted)
     else -> teamReason(id)
 }
 

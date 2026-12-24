@@ -155,8 +155,8 @@ class ShellNavigationTest : ScreenshotTest() {
             shellNavigationFor(window, titled = true, tabs = 5, freeDp = freeDp, fontScale = fontScale)
         val usual = ShellNavigation(NavigationLayout.Rail, named = true)
         assertEquals(usual, tabs(344f))
-        assertEquals(usual.copy(icon = Modifier.size(24.dp)), tabs(343f))
-        assertEquals(usual.copy(icon = Modifier.size(24.dp)), tabs(304f))
+        assertEquals(usual.copy(icon = 24.dp), tabs(343f))
+        assertEquals(usual.copy(icon = 24.dp), tabs(304f))
         val lowest = tabs(264f)
         assertEquals(NavigationLayout.Rail to false, lowest.layout to lowest.named)
         // five tabs of 48 dp and Material's spaces need 264 dp: below that the bar has them

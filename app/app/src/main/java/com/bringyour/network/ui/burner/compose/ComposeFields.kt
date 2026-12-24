@@ -73,7 +73,7 @@ import com.bringyour.sdk.Sdk
  * approval of its very words.
  */
 @Composable
-internal fun ComposeFields(ui: ComposeUi, texts: ComposeTexts, actions: ComposeActions) {
+internal fun ComposeFields(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks, actions: ComposeActions) {
     var copiesAsked by rememberSaveable { mutableStateOf(false) }
     val copies = copiesAsked || ui.cc.entered.isNotEmpty() || ui.bcc.entered.isNotEmpty() ||
         texts.cc.value.text.isNotEmpty() || texts.bcc.value.text.isNotEmpty()
@@ -98,9 +98,13 @@ internal fun ComposeFields(ui: ComposeUi, texts: ComposeTexts, actions: ComposeA
             }
             SubjectRow(texts.subject, ui.locked, actions)
         }
-        if (!copies && !ui.locked) {
-            KitButton(KitAction(stringResource(R.string.burner_add_copies)) { copiesAsked = true }, KitWeight.Text)
+        if (!ui.locked) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+                if (!copies) KitButton(KitAction(stringResource(R.string.burner_add_copies)) { copiesAsked = true }, KitWeight.Text)
+                AttachButton(ui, picks, actions)
+            }
         }
+        AttachedFiles(ui, actions)
         TextArea(texts.text, ui.locked, textFocus, actions)
     }
 }
