@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Połącz z silniejszym modelem. Za niewielką opłatą pomoże, gdy agent utknie, i sprawdzi pracę przed oddaniem.</string>
     <string name="amp_no_mentor">Bez mentora</string>
+    <string name="amp_none_found">Nic z zapamiętanych rzeczy nie pasuje do „%1$s”.</string>
     <string name="amp_nothing_remembered">Nic jeszcze nie zapamiętano</string>
     <string name="amp_parallel">Próby równoległe</string>
     <string name="amp_parallel_line">Przy programowaniu sprawdza kilka sposobów naraz i zachowuje ten, który przeszedł testy.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">poza TEE: dostawca może to odczytać</string>
     <string name="bot_run_badge_provider">zaufany dostawca</string>
     <string name="bot_run_badge_tee">w TEE</string>
+    <string name="bot_run_badge_tee_holder">w TEE, posiadacz znany</string>
     <string name="bot_run_carries_on">Agent w tym czasie pracuje dalej.</string>
     <string name="bot_run_compact">Kompaktuj</string>
     <string name="bot_run_compact_context">Używany kontekst: %1$s z %2$s tokenów</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Cała prośba</string>
     <string name="delivery_review_blocker">Problem blokujący</string>
     <string name="delivery_review_check">Recenzent · 1 kontrola</string>
+    <string name="delivery_review_criterion">Co sprawdzono</string>
     <string name="delivery_review_dont_send">Nie wysyłaj</string>
+    <string name="delivery_review_evidence">Na czym się to opiera</string>
     <string name="delivery_review_failed">Nie przeszło kontroli</string>
     <string name="delivery_review_major">Poważny problem</string>
     <string name="delivery_review_minor">Drobna uwaga</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">Ten adres wygląda jak znana nazwa, ale pisze się go inaczej.</string>
     <string name="private_address_number">Ten adres to liczba, a nie nazwa. Upewnij się, że wiesz, dokąd prowadzi.</string>
     <string name="private_address_unreadable">Nie można odczytać tego adresu. Upewnij się, że wiesz, dokąd prowadzi.</string>
+    <string name="private_already_sent">Już wysłano do: %1$s</string>
     <string name="private_call_length">Liczba znaków: %1$d</string>
     <string name="private_cannot_answer">To urządzenie nie może sprawdzić, czy to Ty, więc nie może odpowiedzieć.</string>
     <string name="private_commits">Commity się nie zmieniają. Jeśli ten tekst jest w którymś z nich, zmień hasło lub klucz.</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">Decyzja</string>
     <string name="private_dns_open_settings">Otwórz ustawienia sieci</string>
     <string name="private_dns_strict_notice">Prywatny DNS jest ustawiony na %1$s. Android wysyła zapytania bezpośrednio tam, zamiast przez URnetwork. Jeśli strony przestaną się ładować, ustaw Prywatny DNS na Automatyczny.</string>
+    <string name="private_egress_direct">łączy się z internetem bezpośrednio</string>
+    <string name="private_egress_network">łączy się z internetem przez URnetwork</string>
+    <string name="private_egress_none">bez dostępu do internetu</string>
     <string name="private_ended">Nic nie wysłano</string>
     <string name="private_ended_check">Sprawdzenie na tym urządzeniu nie powiodło się. Agent może zapytać ponownie.</string>
     <string name="private_ended_late">Czas na odpowiedź minął. Agent może zapytać ponownie.</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Używa Twojego modelu domyślnego</string>
     <string name="programs_goal">Cel</string>
+    <string name="programs_graph">Pokaż diagram</string>
     <string name="programs_group_needs_you">Czekają na Ciebie</string>
     <string name="programs_group_not_running">Nieuruchomione</string>
     <string name="programs_hourly">Co godzinę</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">Tego nie można użyć.</string>
     <string name="programs_inputs">Dane wejściowe</string>
     <string name="programs_left_out">Pominięto</string>
-    <string name="programs_link_warning">Każdy z linkiem może przeczytać opis. Zalogowani mogą importować, gdy zweryfikowane urządzenie udostępnia link.</string>
+    <string name="programs_link_warning">Każdy z linkiem widzi nazwę programu, jego opis i nazwę Twojej sieci. Tylko zalogowani członkowie Twojej sieci mogą zobaczyć jego agentów i go zaimportować, gdy zweryfikowane urządzenie udostępnia link.</string>
     <string name="programs_local_month_saving">Oszczędność dzięki czekaniu na tym urządzeniu w tym miesiącu (UTC) wynosi %1$s</string>
     <string name="programs_manifest">Tylko program i instrukcje</string>
     <string name="programs_merge">Scal i wypchnij</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">Zeskanuj kod QR</string>
     <string name="search_apps_placeholder">Szukaj aplikacji</string>
     <string name="search_exit_locations_placeholder">Szukaj krajów, regionów i miast</string>
+    <string name="search_none_found">Nic nie pasuje do „%1$s”.</string>
     <string name="search_placeholder">Szukaj wszystkich lokalizacji</string>
     <string name="secure_your_account">Zabezpiecz swoje konto</string>
     <string name="see_world_content">Zobacz całą\ntreść świata</string>

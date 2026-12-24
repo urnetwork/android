@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -58,6 +59,22 @@ internal class KitWindowState(val list: LazyListState, following: Boolean = true
     fun follow() {
         following = true
     }
+
+    /** Brings the row of this [key] to the top and no longer follows the newest. A row the window doesn't hold moves nothing. */
+    fun show(key: String) {
+        val place = keys.indexOf(key)
+        if (place < 0) return
+        following = false
+        left = list.layoutInfo
+        list.requestScrollToItem(list.layoutInfo.totalItemsCount - keys.size + place)
+    }
+
+    // the entries as they are drawn, after the head's
+    internal var keys: List<String> = emptyList()
+
+    // what the list had measured when a row was last asked for. Until it is measured again, whether it can scroll on is
+    // still said of the place it left, and at the newest row that would follow it again at once
+    internal var left: LazyListLayoutInfo? = null
 }
 
 @Composable
@@ -139,6 +156,7 @@ private fun <R : KitRowValue> KeepPlace(window: KitWindow<R>, entries: List<KitE
     val newest = window.newest
     val drawn = remember(state) { Drawn<R>() }
     SideEffect {
+        if (drawn.entries !== entries) state.keys = entries.map { it.key }
         val old = drawn.entries
         if (old === entries && drawn.version == window.version) return@SideEffect
         drawn.entries = entries
@@ -156,8 +174,10 @@ private fun <R : KitRowValue> KeepPlace(window: KitWindow<R>, entries: List<KitE
         var last: Pair<Int, Int>? = null
         snapshotFlow {
             val away = if (newest == KitNewest.Last) list.canScrollForward else list.canScrollBackward
-            (list.firstVisibleItemIndex to list.firstVisibleItemScrollOffset) to (away || !holdsNewest)
-        }.collect { (place, away) ->
+            val measured = list.layoutInfo !== state.left
+            Triple(list.firstVisibleItemIndex to list.firstVisibleItemScrollOffset, away || !holdsNewest, measured)
+        }.collect { (place, away, measured) ->
+            if (!measured) return@collect
             state.following = kitFollows(state.following, away, moved = last != null && place != last)
             // the keyboard, a fold or a row that grew moved the end, and the person didn't
             last = if (away && state.following) state.toNewest(newest) else place

@@ -35,6 +35,7 @@ import com.bringyour.network.ui.bot.review.ReviewerActions
 import com.bringyour.network.ui.bot.review.ReviewerFrame
 import com.bringyour.network.ui.bot.review.ReviewerUi
 import com.bringyour.network.ui.bot.review.reviewerController
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.SidecarPage
 import com.bringyour.network.ui.kit.shown
@@ -105,6 +106,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
         "program", { sidecar, api -> sidecar.openProgramViewController(api, programId) }, ::programController, target = programId, isLoading = { it.read.isLoading },
     )
     val ui = page.shown()
+    val memory = rememberMemorySwitch(pages, routes)
     val context = LocalContext.current
     var notificationsOff by remember { mutableStateOf(false) }
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -138,6 +140,8 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun reviewRefine(on: Boolean, model: String) { controller?.reviewRefine(on, model) }
             override fun confirm(reviewVersion: Long) { controller?.confirm(reviewVersion) }
             override fun closeSheet() { controller?.closeSheet() }
+            override fun graphColumns(count: Int) { controller?.setGraphColumns(count.toLong()) }
+            override fun openFold(name: String) { controller?.openGraphFold(name) }
         }
     }
     val links = remember(programId, routes) {
@@ -176,7 +180,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
         }
         return
     }
-    ProgramFrame(ui, pages.host(), actions, links, onBack, notificationsOff)
+    ProgramFrame(ui, pages.host(), actions, links, onBack, memory, notificationsOff)
 }
 
 /** The model list over a page, whose pick goes back to the page. */
@@ -198,6 +202,8 @@ internal fun planActions(page: SidecarPage<*, SidecarPlanViewController, PlanUi>
         override fun closeStep() { controller?.closeStep() }
         override fun itemsState(stateId: String) { controller?.setItemsState(stateId) }
         override fun itemsSearch(text: String) { controller?.setItemsSearch(text) }
+        override fun itemsCell(index: Int) { controller?.setItemsCell(index.toLong()) }
+        override fun itemsCellCount(count: Int) { controller?.setItemsCellCount(count.toLong()) }
         override fun nextItems() { controller?.loadNextItems() }
         override fun previousItems() { controller?.loadPreviousItems() }
         override fun refreshItems() { controller?.refreshItems() }
@@ -523,6 +529,20 @@ private fun ReviewerBody(
     ReviewerFrame(ui, pages.host(), actions, onBack)
 }
 
+/** T30's switch for a page of amplifiers, null until it is read. */
+@Composable
+private fun rememberMemorySwitch(pages: BotPageViewModel, routes: ProgramsRoutes): MemorySwitch? {
+    val memory = pages.controller("memory", { sidecar, api -> sidecar.openMemoryViewController(api) }, ::memoryController, isLoading = { it.read.isLoading })
+    val ui = memory.shown()?.takeUnless { it.read.isLoading } ?: return null
+    val body = ui.read.shown.body
+    return MemorySwitch(
+        enabled = ui.enabled.takeIf { body == KitBody.Content || body == KitBody.Empty },
+        canAct = ui.canAct,
+        onEnabled = { on -> memory.controller?.setEnabled(on) },
+        onOpen = routes::memory,
+    )
+}
+
 /** T31 with T28, for one agent or the default. */
 @Composable
 internal fun AmplifiersPage(agentId: String, routes: ProgramsRoutes, pages: BotPageViewModel = botPageViewModel()) {
@@ -531,9 +551,8 @@ internal fun AmplifiersPage(agentId: String, routes: ProgramsRoutes, pages: BotP
         { sidecar, api -> if (agentId.isEmpty()) sidecar.openMentorViewController(api) else sidecar.openAgentMentorViewController(api, agentId) },
         ::mentorController, isLoading = { it.read.isLoading },
     )
-    val memory = pages.controller("memory", { sidecar, api -> sidecar.openMemoryViewController(api) }, ::memoryController, isLoading = { it.read.isLoading })
     val ui = page.shown()
-    val remembered = memory.shown()
+    val memory = rememberMemorySwitch(pages, routes)
     // the page's revision a model is picked for
     var picking by rememberSaveable { mutableStateOf(false) }
     if (picking && ui != null) {
@@ -556,8 +575,7 @@ internal fun AmplifiersPage(agentId: String, routes: ProgramsRoutes, pages: BotP
     AmplifiersFrame(
         ui,
         pages.host(),
-        memory = remembered?.let { MemorySwitch(it.enabled, it.canAct, { on -> memory.controller?.setEnabled(on) }, routes::memory) },
-        program = null,
+        memory = memory,
         actions = actions,
         onBack = routes::back,
     )

@@ -83,6 +83,7 @@ internal data class BotThreadTool(
     // an Sdk.SidecarThreadNeeds* id: what a parked call waits for, or a failed one was refused for want of; and its path
     val needs: String = "",
     val needsOf: String = "",
+    val callId: String = "",
 ) : BotThreadPart
 
 @Immutable
@@ -300,6 +301,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             jobReason = tool.jobReason,
             jobError = tool.jobError,
             parkedOutcome = tool.parkedOutcome,
+            callId = tool.callId,
         )
     }
     row.status?.let {

@@ -44,6 +44,7 @@ import com.bringyour.network.ui.kit.KitSurface
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
@@ -180,6 +181,6 @@ internal fun ShellTabBadge(tab: ShellTab) {
         contentColor = OnHueFill,
         modifier = Modifier.semantics { contentDescription = spoken },
     ) {
-        Text(if (tab.badgeOver) "${tab.badgeCount}+" else tab.badgeCount.toString())
+        Text(if (tab.badgeOver) "${kitCount(tab.badgeCount)}+" else kitCount(tab.badgeCount))
     }
 }

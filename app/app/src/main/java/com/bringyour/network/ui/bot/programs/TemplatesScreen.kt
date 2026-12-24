@@ -25,6 +25,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -149,18 +150,25 @@ private fun templatesText() = TemplatesText(
 private fun TemplateRow(template: Template, onOpen: () -> Unit) {
     KitRow(
         title = template.name,
-        // what it does, then what it needs
-        supporting = listOfNotNull(
-            template.summary.ifEmpty { null },
-            kitFacts(template.languages.joinToString(), template.installs.joinToString(), template.time?.let { scheduleTimeWords(it) }),
-        ).joinToString("\n"),
+        supporting = template.summary.ifEmpty { null },
         end = KitEnd.Go(template.version),
         onClick = onOpen,
     )
 }
 
 private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
-    form.template?.let { template -> note(template.summary, key = "summary") }
+    form.template?.let { template ->
+        note(template.summary, key = "summary")
+        // what it needs; when it runs is the choice below, which begins at the template's own
+        if (form.changeId == Sdk.SidecarTemplateInstall && (template.languages.isNotEmpty() || template.installs.isNotEmpty())) {
+            group("template") {
+                if (template.languages.isNotEmpty()) {
+                    KitRow(title = stringResource(R.string.templates_languages), supporting = template.languages.joinToString())
+                }
+                if (template.installs.isNotEmpty()) KitRow(title = text.checks, supporting = template.installs.joinToString())
+            }
+        }
+    }
     if (form.changeId == Sdk.SidecarTemplateInstall) {
         block("repository") { FormField(stringResource(R.string.programs_repository), form.repository, actions::repository) }
     } else {
@@ -334,7 +342,7 @@ private fun FileSheet(file: TemplateFileText, onDone: () -> Unit) {
         if (file.loading) {
             KitSkeleton(4, lines = 1)
         } else {
-            KitNote("+${file.addedCount} −${file.removedCount}")
+            KitNote("+${kitCount(file.addedCount)} −${kitCount(file.removedCount)}")
             DiffText(file.lines)
         }
     }

@@ -35,6 +35,7 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -288,7 +289,7 @@ internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
             KitGroup {
                 KitFacts(
                     listOfNotNull(
-                        KitFact(stringResource(R.string.team_remove_devices), removal.deviceCount.toString()),
+                        KitFact(stringResource(R.string.team_remove_devices), kitCount(removal.deviceCount)),
                         removal.agentCount.takeIf { 0 < it }?.let {
                             KitFact(stringResource(R.string.team_remove_agents), it.toString())
                         },

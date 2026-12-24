@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.bot.agents.BotAgentsActions
@@ -28,9 +29,12 @@ import com.bringyour.network.ui.bot.agents.BotAgentsUi
 import com.bringyour.network.ui.bot.agents.BotApproval
 import com.bringyour.network.ui.bot.agents.BotApprovalCard
 import com.bringyour.network.ui.bot.agents.BotApprovalsUi
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenEffect
+import com.bringyour.network.ui.bot.leftopen.BotLeftOpenEffectRow
 import com.bringyour.network.ui.bot.run.BotApprovalElsewhere
 import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
@@ -73,6 +77,54 @@ class BotApprovalWholeTest {
         assertTrue(layout.getLineBottom(layout.lineCount - 1) <= layout.size.height + 1)
     }
 
+    private val command = "rm -rf /srv/web/releases/2.9.4 /srv/web/releases/3.0.0"
+
+    private fun lines(width: Dp): List<String> {
+        compose.setContent { KitCode(command, Modifier.width(width)) }
+        return shownLines()
+    }
+
+    private fun shownLines(): List<String> {
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(command).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val layout = layouts.single()
+        assertTrue((0 until layout.lineCount).all { layout.getLineRight(it) <= layout.size.width })
+        return (0 until layout.lineCount).map { command.substring(layout.getLineStart(it), layout.getLineEnd(it)) }
+    }
+
+    // "rm -rf /srv/web/releases/2.9.4 /" above "srv/web/releases/3.0.0" was read as "rm -rf /"
+    @Test
+    fun aCommandNeverBreaksAfterTheSlashThatBeginsAPath() =
+        assertEquals(listOf("rm -rf /srv/web/releases/2.9.4 ", "/srv/web/releases/3.0.0"), lines(328.dp))
+
+    @Test @Config(fontScale = 2f)
+    fun norInLargestText() =
+        assertEquals(listOf("rm -rf ", "/srv/web/releases/", "2.9.4 ", "/srv/web/releases/", "3.0.0"), lines(328.dp))
+
+    // what a review does stands in rows, whose titles are else cut after a line (T35)
+    @Test
+    fun aReviewShowsAWholeCommand() {
+        compose.setContent { URNetworkTheme { Box(Modifier.width(360.dp)) { BotLeftOpenEffectRow(BotLeftOpenEffect("1", "command", command)) } } }
+        assertWhole(command)
+        assertEquals(listOf("rm -rf /srv/web/releases/2.9.4 ", "/srv/web/releases/3.0.0"), shownLines())
+    }
+
+    @Test
+    fun aReviewShowsAWholePathAndSentence() {
+        val path = "services/api/internal/limits/very_long_package_name/token_bucket_test.go"
+        val answer = "Merge it once the tests of the whole service have passed on the machine in the office"
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.width(360.dp)) {
+                    BotLeftOpenEffectRow(BotLeftOpenEffect("1", "commit_file", path, change = "untracked"))
+                    BotLeftOpenEffectRow(BotLeftOpenEffect("2", "other", answer))
+                }
+            }
+        }
+        assertWhole(path)
+        assertWhole(answer)
+    }
+
     @Test
     fun theFeedShowsTheWholeActionBesideApprove() {
         val decided = mutableListOf<Triple<String, Long, Boolean>>()
@@ -105,7 +157,7 @@ class BotApprovalWholeTest {
         compose.onNodeWithText("Deny").assertIsNotEnabled()
         compose.runOnIdle { approval.value = approval.value.copy(deciding = false, canApprove = false, canDeny = false) }
         compose.onNodeWithText("Approve").assertDoesNotExist()
-        compose.onNodeWithText("Decide on another of your devices", substring = true).assertExists()
+        compose.onNodeWithText("This can be answered on another device", substring = true).assertExists()
     }
 
     @Test

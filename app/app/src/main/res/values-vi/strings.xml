@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Cố vấn × %1$d</string>
     <string name="amp_mentor_line">Ghép với mô hình mạnh hơn. Với chi phí nhỏ, mô hình này giúp khi tác nhân gặp khó và kiểm tra công việc trước khi bàn giao.</string>
     <string name="amp_no_mentor">Không có cố vấn</string>
+    <string name="amp_none_found">Không có điều gì đã ghi nhớ khớp với “%1$s”.</string>
     <string name="amp_nothing_remembered">Chưa ghi nhớ điều gì</string>
     <string name="amp_parallel">Các lần thử song song</string>
     <string name="amp_parallel_line">Khi lập trình, mô hình thử nhiều cách cùng lúc và giữ cách vượt qua kiểm tra.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">không trong TEE: nhà cung cấp có thể đọc nội dung này</string>
     <string name="bot_run_badge_provider">nhà cung cấp tin cậy</string>
     <string name="bot_run_badge_tee">trong TEE</string>
+    <string name="bot_run_badge_tee_holder">trong TEE, đã biết bên nắm giữ</string>
     <string name="bot_run_carries_on">Trong lúc đó tác tử vẫn tiếp tục.</string>
     <string name="bot_run_compact">Thu gọn</string>
     <string name="bot_run_compact_context">Ngữ cảnh đang dùng: %1$s/%2$s token</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">Toàn bộ yêu cầu</string>
     <string name="delivery_review_blocker">Vấn đề cản trở việc bàn giao</string>
     <string name="delivery_review_check">Người đánh giá · 1 lần kiểm tra</string>
+    <string name="delivery_review_criterion">Điều đã được kiểm tra</string>
     <string name="delivery_review_dont_send">Không gửi</string>
+    <string name="delivery_review_evidence">Căn cứ</string>
     <string name="delivery_review_failed">Không đạt yêu cầu đánh giá</string>
     <string name="delivery_review_major">Vấn đề nghiêm trọng</string>
     <string name="delivery_review_minor">Lưu ý nhỏ</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">Địa chỉ này trông giống một cái tên quen thuộc nhưng viết khác.</string>
     <string name="private_address_number">Địa chỉ này là một dãy số, không phải tên. Hãy chắc chắn bạn biết nó dẫn đến đâu.</string>
     <string name="private_address_unreadable">Không đọc được địa chỉ này. Hãy chắc chắn rằng bạn biết nó dẫn đến đâu.</string>
+    <string name="private_already_sent">Đã gửi đến %1$s</string>
     <string name="private_call_length">Số ký tự: %1$d</string>
     <string name="private_cannot_answer">Thiết bị này không thể kiểm tra đó có phải là bạn không nên không thể trả lời.</string>
     <string name="private_commits">Commit không thay đổi. Nếu văn bản này nằm trong một commit, hãy đổi mật khẩu hoặc khóa.</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">Quyết định</string>
     <string name="private_dns_open_settings">Mở cài đặt mạng</string>
     <string name="private_dns_strict_notice">DNS riêng tư được đặt thành %1$s. Android gửi truy vấn trực tiếp đến đó thay vì qua URnetwork. Nếu các trang web ngừng tải, hãy đặt DNS riêng tư thành Tự động.</string>
+    <string name="private_egress_direct">kết nối internet trực tiếp</string>
+    <string name="private_egress_network">kết nối internet qua URnetwork</string>
+    <string name="private_egress_none">không truy cập được internet</string>
     <string name="private_ended">Chưa gửi gì cả</string>
     <string name="private_ended_check">Kiểm tra trên thiết bị này không thành công. Tác tử của bạn có thể hỏi lại.</string>
     <string name="private_ended_late">Yêu cầu đã hết hạn. Tác tử của bạn có thể hỏi lại.</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Theo mặc định của bạn</string>
     <string name="programs_goal">Mục tiêu</string>
+    <string name="programs_graph">Hiện sơ đồ</string>
     <string name="programs_group_needs_you">Cần bạn xử lý</string>
     <string name="programs_group_not_running">Không chạy</string>
     <string name="programs_hourly">Hằng giờ</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">Không thể dùng nội dung này.</string>
     <string name="programs_inputs">Đầu vào</string>
     <string name="programs_left_out">Không được đưa vào</string>
-    <string name="programs_link_warning">Ai có liên kết cũng đọc được mô tả. Người đã đăng nhập có thể nhập khi thiết bị đã xác minh cung cấp liên kết.</string>
+    <string name="programs_link_warning">Ai có liên kết cũng thấy tên chương trình, mô tả và tên mạng của bạn. Chỉ thành viên trong mạng của bạn đã đăng nhập mới xem được các tác tử và nhập chương trình, khi thiết bị đã xác minh cung cấp liên kết.</string>
     <string name="programs_local_month_saving">Đã tiết kiệm %1$s nhờ chờ trên thiết bị này trong tháng này (UTC)</string>
     <string name="programs_manifest">Chỉ chương trình và hướng dẫn</string>
     <string name="programs_merge">Hợp nhất và đẩy</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">Quét mã QR</string>
     <string name="search_apps_placeholder">Tìm ứng dụng</string>
     <string name="search_exit_locations_placeholder">Tìm quốc gia, khu vực và thành phố</string>
+    <string name="search_none_found">Không có gì khớp với “%1$s”.</string>
     <string name="search_placeholder">Tìm kiếm tất cả vị trí</string>
     <string name="secure_your_account">Bảo mật tài khoản của bạn</string>
     <string name="see_world_content">Xem tất cả\nnội dung thế giới</string>

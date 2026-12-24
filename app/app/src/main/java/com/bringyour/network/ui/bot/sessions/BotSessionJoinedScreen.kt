@@ -114,10 +114,13 @@ private fun BotSessionJoinedBar(joined: BotSessionJoined, onLeave: () -> Unit) {
 private fun BotSessionPrompt(joined: BotSessionJoined, actions: BotSessionsActions) {
     var draft by rememberSaveable(joined.key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
     var cleared by rememberSaveable(joined.key) { mutableLongStateOf(joined.sentCount) }
+    var sent by rememberSaveable(joined.key) { mutableStateOf("") }
     LaunchedEffect(joined.sentCount) {
         if (cleared < joined.sentCount) {
             cleared = joined.sentCount
-            draft = TextFieldValue()
+            if (draft.text == sent) {
+                draft = TextFieldValue()
+            }
         }
     }
     val canSend = draft.text.isNotBlank() && !joined.sending
@@ -127,6 +130,11 @@ private fun BotSessionPrompt(joined: BotSessionJoined, actions: BotSessionsActio
         placeholder = stringResource(R.string.bot_run_reply_to, botSessionName(joined.label, joined.key)),
         canSend = canSend,
         sending = joined.sending,
-        onSend = { if (canSend) actions.sendToJoined(draft.text) },
+        onSend = {
+            if (canSend) {
+                sent = draft.text
+                actions.sendToJoined(draft.text)
+            }
+        },
     )
 }

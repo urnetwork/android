@@ -1,5 +1,6 @@
 package com.bringyour.network.screenshots
 
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,6 +8,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -14,8 +22,11 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.BotQuestionOption
@@ -77,6 +88,8 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -117,11 +130,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun compactHeight() = page("bot-run-compact-height")
+    fun compactHeight() {
+        page("bot-run-compact-height")
+        // the last pill whole beside the session's name, and clear of the menu
+        val last = compose.onNodeWithText("5 to check").fetchSemanticsNode()
+        assertEquals(last.size.width.toFloat(), last.boundsInRoot.width, 1f)
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun noSessionYet() = page("bot-run-empty-compact", run.copy(session = null, canStop = false, canQueue = false), thread = null)
+    fun noSessionYet() = page("bot-run-empty-compact", noSession, thread = null)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -149,7 +167,43 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
-    fun aDeadlineInALowWindow() = page("bot-run-deadline-compact-height", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadlineInALowWindow() = page("bot-run-deadline-compact-height", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
+
+    // the actions are one tap further away, in the row's menu
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun aDeadlineWithTheLargestText() {
+        page("bot-run-deadline-large-font-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
+        compose.onNodeWithText("Stop now").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Extend").performClick()
+        compose.onNodeWithText("Stop now").assertIsDisplayed()
+    }
+
+    // the lowest window with the largest text: two lines of the thread and both buttons stay, however long the request is
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aLongApprovalInALowWindow() {
+        val long = approval.copy(text = "git push origin fix-login\n\nto github.com/acme/web\n" + (1..40).joinToString("\n") { "auth/session_$it.go" })
+        page("bot-run-approval-large-font-compact-height") { BotApprovalCard(long, onDecide = {}) }
+        val lines = with(compose.density) { (24.sp * 2).toDp() }
+        assertTrue("two lines of the thread", lines <= compose.onNodeWithText("Needs your approval").getUnclippedBoundsInRoot().top)
+        for (button in listOf("Deny", "Approve")) {
+            val node = compose.onNodeWithText(button).fetchSemanticsNode()
+            assertEquals(button, node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+        }
+    }
+
+    // beside the agents there's no room for the session's name and the pills on one line
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun theHeadInALowWindowWithTheLargestText() {
+        page("bot-run-large-font-compact-height", noSession, thread = null)
+        for (words in listOf("New session", "This device")) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(words, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertFalse("$words is cut off", layouts.single().isLineEllipsized(0))
+        }
+    }
 
     // no deadline: what it understood is one row, which opens the rest
     @Test
@@ -173,11 +227,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadline() = page("bot-run-deadline-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
+
+    // a name and a time in one line stay whole beside Arabic
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
+    fun aDeadlineFromRightToLeft() = page("bot-run-deadline-ar-compact", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}) })
+    fun aDeadlineExpanded() = page("bot-run-deadline-expanded", deadline = { BotRunDeadlineCard(BotRunDeadlineUi("a1", card), object : BotRunDeadlineActions {}, onOpen = {}, it) })
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -262,7 +321,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
         thread: BotThreadUi?,
         draft: TextFieldValue = TextFieldValue(),
         actions: BotRunActions = object : BotRunActions {},
-        deadline: (@Composable () -> Unit)? = null,
+        deadline: (@Composable (folded: Boolean) -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) = BotRunFrame(
         ui = ui, host = SidecarHostState.Online, thread = thread, draft = draft, onDraft = {},
@@ -276,11 +335,63 @@ class BotRunScreenshotTest : ScreenshotTest() {
         ui: BotRunUi? = run,
         thread: BotThreadUi? = this.thread,
         draft: TextFieldValue = TextFieldValue(),
-        deadline: (@Composable () -> Unit)? = null,
+        deadline: (@Composable (folded: Boolean) -> Unit)? = null,
         waiting: (@Composable () -> Unit)? = null,
     ) {
         compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, thread, draft, deadline = deadline, waiting = waiting) } }
         compose.captureWindow(name)
+    }
+
+    // nothing to read or to press lies under the clock, the status icons or the camera
+    private fun underTheBars(name: String, top: Int, ui: BotRunUi = run, label: String = "fix-login", cutOutAtTheStart: Int = 0) {
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(ui, if (ui.session == null) null else thread) }
+        }
+        compose.runOnUiThread { setSystemBars(view, top, cutOutAtTheStart) }
+        val head = compose.onNodeWithText(label).getUnclippedBoundsInRoot()
+        assertTrue("under the camera: $head", cutOutAtTheStart.dp <= head.left)
+        val bar = with(compose.density) { top.dp.toPx() }
+        val shown = compose.onAllNodes(hasClickAction() or hasText("", substring = true)).fetchSemanticsNodes()
+        assertTrue("the head, its pills, its menu and the tabs are all looked at: ${shown.size}", 8 < shown.size)
+        for (node in shown) {
+            val words = node.config.getOrNull(SemanticsProperties.Text) ?: node.config.getOrNull(SemanticsProperties.ContentDescription)
+            assertTrue("$words is under the status bar: ${node.boundsInRoot}", bar <= node.boundsInRoot.top || node.boundsInRoot.isEmpty)
+        }
+        compose.captureWindow(name)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theHeadStandsUnderTheStatusBar() = underTheBars("bot-run-bars-compact", top = 48)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
+    fun theHeadStandsBesideTheCamera() = underTheBars("bot-run-bars-compact-height", top = 24, cutOutAtTheStart = 48)
+
+    // as the emulator showed it, "New session" under the clock and the menu under the status icons
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBar() = underTheBars("bot-run-bars-large-font-compact", top = 48, noSession, "New session")
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT, fontScale = 2f)
+    fun theLargestTextStandsUnderTheStatusBarFromRightToLeft() = underTheBars("bot-run-bars-large-font-rtl-compact", top = 48, noSession, "جلسة جديدة")
+
+    // nobody can take a message there: the field is gone, and a text that was typed stays
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatCannotOpenKeepsWhatWasTyped() {
+        val failed = BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true)))
+        val draft = mutableStateOf(TextFieldValue())
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(failed, null, draft.value) } }
+        compose.onNodeWithContentDescription("Message the agent").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Send").assertDoesNotExist()
+        draft.value = TextFieldValue("Keep the old format too")
+        compose.onNodeWithContentDescription("Message the agent").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Send").assertIsNotEnabled()
+        compose.captureWindow("bot-run-failed-typed-compact")
     }
 
     // a day that has passed or is to come reads the same on every other day
@@ -292,6 +403,8 @@ class BotRunScreenshotTest : ScreenshotTest() {
         model = BotRunModel("engy/qwen3.8-27b", "Qwen3.8 27B", seen = Sdk.SidecarBotModelSeenTee),
         agentCount = 3, agentsWait = true, balanceNanoUsd = 12_400_000_000, canStop = true, canQueue = true,
     )
+
+    private val noSession = run.copy(session = null, canStop = false, canQueue = false)
 
     private fun row(key: String, kind: String, part: BotThreadPart? = null, person: Boolean = false) = BotThreadRow(key, 1, kind, now, person = person, part = part)
 

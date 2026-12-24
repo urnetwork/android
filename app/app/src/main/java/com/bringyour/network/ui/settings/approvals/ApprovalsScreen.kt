@@ -17,6 +17,7 @@ import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
@@ -34,6 +35,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -284,7 +286,7 @@ private fun approvalAbout(detail: ApprovalDetail): List<KitFact> = buildList {
     unnamedApprovalAct(detail.kindId, detail.actionId)?.let { add(KitFact(stringResource(R.string.approval_field_act), it)) }
     if (detail.deviceName.isNotEmpty()) add(KitFact(stringResource(R.string.device), detail.deviceName))
     if (detail.atMillis != 0L) add(KitFact(stringResource(R.string.approval_field_raised), pageTime(detail.atMillis)))
-    if (detail.template || 1 < detail.useCount) add(KitFact(stringResource(R.string.settings_approval_uses), detail.useCount.toString()))
+    if (detail.template || 1 < detail.useCount) add(KitFact(stringResource(R.string.settings_approval_uses), kitCount(detail.useCount)))
     if (detail.asksPresence) {
         add(KitFact(stringResource(R.string.approval_field_confirm), stringResource(R.string.other_device_presence_required)))
     }
@@ -352,10 +354,5 @@ private fun ApprovalOldDeviceRow(device: ApprovalOldDevice) {
 /** Text whole on a card: the act as the core renders it, or a number to compare, which reads left to right in every language. */
 @Composable
 private fun ApprovalText(text: String, code: Boolean = false) {
-    Text(
-        text,
-        style = if (code) KitType.code.copy(textDirection = TextDirection.Ltr) else KitType.detail,
-        color = TextPrimary,
-        modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
-    )
+    KitCodeText(text, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m), if (code) KitType.command else KitType.detail)
 }

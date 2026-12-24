@@ -135,6 +135,7 @@
     <string name="amp_mentor_count">Mentor × %1$d</string>
     <string name="amp_mentor_line">Associez un modèle plus puissant. Il aide l’agent bloqué et contrôle le travail avant livraison pour un faible coût.</string>
     <string name="amp_no_mentor">Aucun mentor</string>
+    <string name="amp_none_found">Rien de mémorisé ne correspond à « %1$s ».</string>
     <string name="amp_nothing_remembered">Rien n’est retenu pour l’instant</string>
     <string name="amp_parallel">Essais en parallèle</string>
     <string name="amp_parallel_line">Pour le code, il essaie plusieurs méthodes en parallèle et garde celle qui réussit.</string>
@@ -583,6 +584,7 @@
     <string name="bot_run_badge_none">pas dans un TEE : le fournisseur peut lire ceci</string>
     <string name="bot_run_badge_provider">fournisseur de confiance</string>
     <string name="bot_run_badge_tee">dans un TEE</string>
+    <string name="bot_run_badge_tee_holder">dans un TEE, détenteur connu</string>
     <string name="bot_run_carries_on">L’agent continue en attendant.</string>
     <string name="bot_run_compact">Compacter</string>
     <string name="bot_run_compact_context">Contexte utilisé : %1$s sur %2$s jetons</string>
@@ -1858,7 +1860,9 @@
     <string name="delivery_request">La demande complète</string>
     <string name="delivery_review_blocker">Problème bloquant</string>
     <string name="delivery_review_check">Vérificateur · 1 contrôle</string>
+    <string name="delivery_review_criterion">Ce qui a été contrôlé</string>
     <string name="delivery_review_dont_send">Ne pas envoyer</string>
+    <string name="delivery_review_evidence">Sur quoi cela repose</string>
     <string name="delivery_review_failed">Échec de la vérification</string>
     <string name="delivery_review_major">Problème majeur</string>
     <string name="delivery_review_minor">Remarque mineure</string>
@@ -2946,6 +2950,7 @@
     <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
     <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
     <string name="private_address_unreadable">Cette adresse est illisible. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_already_sent">Déjà envoyé à : %1$s</string>
     <string name="private_call_length">Caractères : %1$d</string>
     <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>
@@ -2955,6 +2960,9 @@
     <string name="private_decision">Décision</string>
     <string name="private_dns_open_settings">Ouvrir les paramètres réseau</string>
     <string name="private_dns_strict_notice">Le DNS privé est réglé sur %1$s. Android y envoie les requêtes directement au lieu de passer par URnetwork. Si les sites ne se chargent plus, réglez le DNS privé sur Automatique.</string>
+    <string name="private_egress_direct">accède directement à Internet</string>
+    <string name="private_egress_network">accède à Internet via URnetwork</string>
+    <string name="private_egress_none">sans accès à Internet</string>
     <string name="private_ended">Rien n’a été envoyé</string>
     <string name="private_ended_check">La vérification sur cet appareil a échoué. Votre agent peut redemander.</string>
     <string name="private_ended_late">La demande a expiré. Votre agent peut redemander.</string>
@@ -3085,7 +3093,7 @@
     <string name="programs_due_passed">Ce moment est déjà passé.</string>
     <string name="programs_due_within">Échéance après le début</string>
     <string name="programs_edit">Modifier</string>
-    <string name="programs_empty">Aucun programme pour l\'instant</string>
+    <string name="programs_empty">Aucun programme pour l’instant</string>
     <string name="programs_export">Exporter</string>
     <string name="programs_external">Agents externes</string>
     <string name="programs_failed">Impossible de charger vos programmes.</string>
@@ -3093,6 +3101,7 @@
     <string name="programs_file_digest">SHA-256</string>
     <string name="programs_follows_default">Suit votre modèle par défaut</string>
     <string name="programs_goal">Objectif</string>
+    <string name="programs_graph">Afficher le schéma</string>
     <string name="programs_group_needs_you">Ont besoin de vous</string>
     <string name="programs_group_not_running">À l’arrêt</string>
     <string name="programs_hourly">Chaque heure</string>
@@ -3107,7 +3116,7 @@
     <string name="programs_input_unfit">Ceci ne peut pas être utilisé.</string>
     <string name="programs_inputs">Données d’entrée</string>
     <string name="programs_left_out">Non inclus</string>
-    <string name="programs_link_warning">Toute personne disposant du lien peut lire la description. Une fois connectée, elle peut importer tant qu’un appareil vérifié sert le lien.</string>
+    <string name="programs_link_warning">Toute personne disposant du lien voit le nom du programme, sa description et le nom de votre réseau. Seuls les membres de votre réseau qui se connectent peuvent voir ses agents et l’importer, tant qu’un appareil vérifié sert le lien.</string>
     <string name="programs_local_month_saving">Économie de %1$s en attendant sur cet appareil ce mois-ci (UTC)</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
     <string name="programs_merge">Fusionner et envoyer</string>
@@ -3129,7 +3138,7 @@
     <string name="programs_once_at">Une fois, le %1$s à %2$s</string>
     <string name="programs_open">Ouvrir le programme</string>
     <string name="programs_open_problems">Problèmes en cours</string>
-    <string name="programs_partial">Certains détails de vos programmes n\'ont pas pu être lus.</string>
+    <string name="programs_partial">Certains détails de vos programmes n’ont pas pu être lus.</string>
     <string name="programs_pause">Attente d’autorisation</string>
     <string name="programs_place_device">Autre appareil</string>
     <string name="programs_place_enclave">Enclave</string>
@@ -3168,7 +3177,7 @@
     <string name="programs_revoke_title">Révoquer ce lien ?</string>
     <string name="programs_row_next_run">Prochaine exécution : %1$s</string>
     <string name="programs_row_schedule_paused">Planification en pause</string>
-    <string name="programs_row_spend_today">%1$s aujourd\'hui</string>
+    <string name="programs_row_spend_today">%1$s aujourd’hui</string>
     <string name="programs_run">Exécuter</string>
     <string name="programs_run_again">Exécuter à nouveau</string>
     <string name="programs_run_budget">USD par exécution</string>
@@ -3413,6 +3422,7 @@
     <string name="scan_qr_code">Scanner un code QR</string>
     <string name="search_apps_placeholder">Rechercher des applications</string>
     <string name="search_exit_locations_placeholder">Rechercher des pays, régions et villes</string>
+    <string name="search_none_found">Rien ne correspond à « %1$s ».</string>
     <string name="search_placeholder">Rechercher tous les emplacements</string>
     <string name="secure_your_account">Sécurisez votre compte</string>
     <string name="see_world_content">Voir tout\nle contenu\ndu monde</string>

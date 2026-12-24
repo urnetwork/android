@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -96,7 +97,7 @@ private class ResultsText(
     val agentsDraft: String,
 )
 
-private fun checkName(check: ResultCheck): String = listOf(check.tool, check.language).filter { it.isNotEmpty() }.joinToString(" · ")
+private fun checkName(check: ResultCheck): String = kitFacts(check.tool, check.language).orEmpty()
 
 private fun KitColumnScope.pulls(checks: ResultChecks) {
     if (checks.open == null && checks.changes == null) return
@@ -109,7 +110,7 @@ private fun KitColumnScope.pulls(checks: ResultChecks) {
 /** A pull request as the host names it: the sdk has no address for it, so nothing here opens. */
 @Composable
 private fun PullRow(pull: ProgramPull, supporting: String?) {
-    KitRow(title = untrusted(pull.name), supporting = kitFacts(supporting, pullCiWord(pull.ci)))
+    KitRow(title = untrusted(pull.name), titleLines = KIT_WHOLE, supporting = kitFacts(supporting, pullCiWord(pull.ci)))
 }
 
 // the host's own word for its checks, but for the one the app has a word for
@@ -132,6 +133,7 @@ private fun CheckResultRow(check: ResultCheck, sending: Boolean, onResume: () ->
     val word = templateCheckWord(check.stateId).orEmpty()
     KitRow(
         title = checkName(check),
+        titleLines = KIT_WHOLE,
         supporting = kitFacts(
             check.counts?.let { counts ->
                 kitFacts(
@@ -169,6 +171,7 @@ private fun FindingRow(finding: ResultFinding, sending: Boolean, onNotUseful: ()
     val place = kitFacts(untrusted(finding.place), untrusted(finding.fix))
     KitRow(
         title = untrusted(finding.rule).ifEmpty { untrusted(finding.message) },
+        titleLines = KIT_WHOLE,
         supporting = if (finding.rule.isEmpty()) place else listOfNotNull(untrusted(finding.message), place).joinToString("\n"),
         end = when {
             sending -> KitEnd.Busy(mark)
@@ -191,7 +194,7 @@ private fun KitColumnScope.fastTests(fast: ResultFastTests, text: ResultsText) {
                 stringResource(if (fast.withinBudget) R.string.templates_within else R.string.templates_over),
             ),
         )
-        fast.slowest.forEach { (test, millis) -> KitRow(title = untrusted(test), end = KitEnd.Value(seconds(millis, locale))) }
+        fast.slowest.forEach { (test, millis) -> KitRow(title = untrusted(test), titleLines = KIT_WHOLE, end = KitEnd.Value(seconds(millis, locale))) }
     }
 }
 

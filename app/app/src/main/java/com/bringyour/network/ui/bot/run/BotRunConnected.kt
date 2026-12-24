@@ -34,7 +34,7 @@ internal fun BotRunHere(
     onOpen: (BotRunOpen) -> Unit,
     onFirstPass: (BotRunFirstPass) -> Unit,
     // the bar of the session's program (T26), and what else stands over the composer
-    work: (@Composable () -> Unit)? = null,
+    work: (@Composable (low: Boolean) -> Unit)? = null,
     aside: (@Composable () -> Unit)? = null,
 ) {
     val ui = pages.run.shown()
@@ -94,8 +94,8 @@ internal fun BotRunHere(
         },
         routes = routes.withDetails { details = true }, actions = calls, links = links, disclosures = disclosures, indicator = indicator(pages.leftOpen.shown()), work = work,
         deadline = when {
-            hasCard && deadline != null -> ({ BotRunDeadlineCard(deadline, calls, onOpen = { details = true }) })
-            thread?.running == true && card?.intent != null -> ({ BotRunIntentRow(card.intent, onOpen = { details = true }) })
+            hasCard && deadline != null -> ({ folded -> BotRunDeadlineCard(deadline, calls, onOpen = { details = true }, folded) })
+            thread?.running == true && card?.intent != null -> ({ folded -> BotRunIntentRow(card.intent, onOpen = { details = true }, folded) })
             else -> null
         },
         waiting = if (aside == null && waits.isEmpty() && asked.isEmpty() && approvals.isEmpty() && deliveries.isEmpty() && elsewhere.isEmpty()) null else {

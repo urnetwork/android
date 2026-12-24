@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSpinner
@@ -34,6 +35,7 @@ import com.bringyour.network.ui.theme.CursorColor
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
+import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 
 /**
@@ -51,14 +53,16 @@ internal fun BotComposer(
     onSend: () -> Unit,
     modifier: Modifier = Modifier,
     sendLabel: String = stringResource(R.string.send),
+    // false where nobody can take a message now: what was typed stays to be read
+    enabled: Boolean = true,
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
         BasicTextField(
             value = value,
             onValueChange = onChange,
-            enabled = !sending,
+            enabled = enabled && !sending,
             maxLines = MAX_LINES,
-            textStyle = KitType.body.copy(color = TextPrimary),
+            textStyle = KitType.body.copy(color = if (enabled) TextPrimary else TextMuted),
             cursorBrush = SolidColor(CursorColor),
             modifier = modifier
                 .weight(1f)
@@ -75,14 +79,21 @@ internal fun BotComposer(
                 }
             },
         )
-        IconButton(enabled = canSend && !sending, onClick = onSend, modifier = Modifier.focusRing(CircleShape)) {
+        IconButton(enabled = enabled && canSend && !sending, onClick = onSend, modifier = Modifier.focusRing(CircleShape)) {
             if (sending) {
                 KitSpinner(sendLabel)
             } else {
-                Icon(Icons.Filled.ArrowUpward, contentDescription = sendLabel, tint = if (canSend) BlueMedium else TextFaint)
+                Icon(Icons.Filled.ArrowUpward, contentDescription = sendLabel, tint = if (enabled && canSend) BlueMedium else TextFaint)
             }
         }
     }
 }
 
 private const val MAX_LINES = 6
+
+/**
+ * Whether a page whose read shows [body] has somebody to write to. Where it
+ * couldn't be read or isn't there, its field is gone, and stands disabled
+ * while it still holds a text.
+ */
+internal fun takesMessage(body: KitBody): Boolean = body == KitBody.Skeleton || body == KitBody.Content || body == KitBody.Empty

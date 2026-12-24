@@ -69,11 +69,8 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.shell.TopLevelTabs
-import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.SheetBackground
-import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
-import org.junit.Before
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -86,13 +83,11 @@ import org.robolectric.annotation.Config
  */
 class BotSkillsScreenshotTest : ScreenshotTest() {
 
-    @Before
-    fun darkTheme() {
-        URTheme.colors = DarkURColors
-    }
-
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templates() = page("bot-templates-compact") { Templates(TemplatesUi(read = read, templates = listOf(template))) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateChoices() = page("bot-template-choices-compact") { Templates(TemplatesUi(read = read, form = form, review = ReviewUi(canReview = true))) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templatePlan() = page("bot-template-plan-compact") {

@@ -2,7 +2,10 @@ package com.bringyour.network.ui.kit
 
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
+import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.util.Currency
 import java.util.Locale
 import kotlin.math.abs
@@ -365,9 +368,42 @@ private fun cleanPart(part: KitPart): KitPart {
 
 // --------------------------------------------------------------- words
 
-/** The facts of a row's one supporting line, the blank ones left out: "This device · 9 min. ago". Null for none. */
-internal fun kitFacts(vararg facts: String?): String? =
-    facts.filter { !it.isNullOrBlank() }.joinToString(" · ").ifEmpty { null }
+/**
+ * The facts of a row's one supporting line, the blank ones left out: "This
+ * device · 9 min. ago". Null for none. In a language written from right to
+ * left each stays whole: a Latin name before it would take a time apart. Facts
+ * joined before are whole already: one more pair around them holds no letter
+ * that gives them a direction, and they would run from left to right. Where
+ * the app writes Arabic-Indic or Persian digits a comma stands between them:
+ * their zero is a dot, and "2 · 2 of 4" would be read as 202.
+ */
+internal fun kitFacts(vararg facts: String?): String? = kitFacts(facts.asList())
+
+internal fun kitFacts(facts: List<String?>): String? {
+    val locale = Locale.getDefault()
+    val rightToLeft = locale.language in RIGHT_TO_LEFT
+    val between = if (DecimalFormatSymbols.getInstance(locale).zeroDigit in DOT_ZEROS) "\u060c " else " · "
+    return facts.filterNot { it.isNullOrBlank() }.joinToString(between) { fact ->
+        if (rightToLeft && fact?.startsWith('\u2068') == false) "\u2068$fact\u2069" else fact.orEmpty()
+    }.ifEmpty { null }
+}
+
+private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")
+
+/** The Arabic-Indic and the Persian zero. */
+private const val DOT_ZEROS = "\u0660\u06f0"
+
+/**
+ * A count in the digits and the groups of the app's language. A number put
+ * into a text by itself has Latin digits, which in Arabic and Persian stand
+ * beside the other kind on the same page.
+ */
+internal fun kitCount(count: Long): String = NumberFormat.getIntegerInstance().format(count)
+
+internal fun kitCount(count: Int): String = kitCount(count.toLong())
+
+/** In [locale]'s words and digits: java.time leaves the digits Latin unless it is told. */
+internal fun DateTimeFormatter.writtenIn(locale: Locale): DateTimeFormatter = withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
 
 /** How exact an amount of money is. */
 internal enum class KitMoney {
@@ -395,9 +431,12 @@ internal fun kitMoney(nanoUsd: Long, form: KitMoney, locale: Locale): String {
             KitMoney.Exact -> NANO_DIGITS
         }
     }
+    // a line written from right to left would turn "US$" into "$US"
+    fun words(amount: BigDecimal) =
+        format.format(amount).let { if (locale.language in RIGHT_TO_LEFT) it.replace("US$", "US$\u200e") else it }
     val roundsToZero = nanoUsd != 0L && amount.setScale(format.maximumFractionDigits, RoundingMode.HALF_UP).signum() == 0
-    if (!roundsToZero) return format.format(amount)
-    val least = format.format(BigDecimal.ONE.movePointLeft(format.maximumFractionDigits).multiply(BigDecimal(amount.signum())))
+    if (!roundsToZero) return words(amount)
+    val least = words(BigDecimal.ONE.movePointLeft(format.maximumFractionDigits).multiply(BigDecimal(amount.signum())))
     return if (0 < nanoUsd) "< $least" else "> $least"
 }
 

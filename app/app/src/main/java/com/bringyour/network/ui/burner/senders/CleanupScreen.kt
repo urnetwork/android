@@ -263,7 +263,7 @@ private fun CardPage(ui: CleanupUi, card: SenderCard, actions: CleanupActions) {
             )
             KitRow(
                 title = stringResource(R.string.burner_cleanup_stats, count(card.messageCount), count(card.openedCount)),
-                supporting = card.reasonIds.map { stringResource(reasonWord(it)) }.distinct().joinToString(" · ").ifEmpty { null },
+                supporting = kitFacts(card.reasonIds.map { stringResource(reasonWord(it)) }.distinct()),
             )
             KitRow(title = stringResource(whyWord(card.whyId)))
             if (card.subjects.isNotEmpty()) {
