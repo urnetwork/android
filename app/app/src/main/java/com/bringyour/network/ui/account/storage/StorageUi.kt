@@ -18,6 +18,8 @@ internal data class StorageUi(
     val where: StoragePlace? = null,
     // the plan isn't known yet, so nothing failed
     val whereNotKnown: Boolean = false,
+    // this phone started over and goes on in the storage of the device that where names
+    val joinedAfterStartOver: Boolean = false,
     val part: StoragePart? = null,
     val sync: StorageSync? = null,
     val fullHolderName: String = "",
@@ -102,6 +104,7 @@ internal fun storageController(controller: SidecarStorageViewController) =
             canPair = snapshot.canPair,
             pairedCount = snapshot.pairedCount,
             whereNotKnown = snapshot.whereNotKnown,
+            joinedAfterStartOver = snapshot.joinedAfterStartOver,
             canChooseIndexer = snapshot.canChooseIndexer,
             canExport = snapshot.canExport,
             exportWaitsForName = snapshot.exportWaitsForName,
