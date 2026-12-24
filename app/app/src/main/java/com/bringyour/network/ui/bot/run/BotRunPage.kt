@@ -581,7 +581,7 @@ private fun commandWords(command: String): String? = when (command) {
 }
 
 // what failed has no full stop, so the reason is a line of its own
-internal fun withReason(failed: String, reason: String?): String = listOfNotNull(failed, reason).joinToString("\n")
+internal fun withReason(failed: String, reason: String?): String = listOf(failed, reason).filterNot { it.isNullOrBlank() }.joinToString("\n")
 
 /** Why the Bot didn't take a message, a model or a compacting, an Sdk.SidecarBotFailed* value. Null for a cause this build doesn't know. */
 @Composable

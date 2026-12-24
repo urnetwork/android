@@ -79,6 +79,10 @@ internal data class BotLeftOpenRow(
     val amber: Boolean = false,
     val sinceMillis: Long = 0,
     val closedMillis: Long = 0,
+    // what closed it: "taken_back" or "started" for an action that the person dropped
+    val closedBy: String = "",
+    // the person dropped the action, and the device it waits on hasn't confirmed that yet
+    val dropUnconfirmed: Boolean = false,
     val restoreUntilMillis: Long = 0,
     val repository: String = "",
     val branch: String = "",
@@ -266,6 +270,8 @@ internal class SdkBotLeftOpenController(
         amber = row.amber,
         sinceMillis = row.sinceMillis,
         closedMillis = row.closedMillis,
+        closedBy = row.closedBy,
+        dropUnconfirmed = row.dropUnconfirmed,
         restoreUntilMillis = row.restoreUntilMillis,
         repository = row.repository,
         branch = row.branch,
