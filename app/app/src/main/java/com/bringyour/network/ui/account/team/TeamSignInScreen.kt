@@ -229,12 +229,12 @@ internal fun TeamSignInFrame(ui: TeamSignInUi?, host: SidecarHostState, actions:
         onBack = onBack,
         foot = if (ui == null || ui.providers.isNotEmpty() || ui.changeReasonId == Sdk.SidecarTeamNotRole) null else {
             {
+                TeamFootNote(teamReason(ui.changeReasonId))
                 KitButton(
                     KitAction(stringResource(R.string.team_provider_connect), enabled = ui.changeReasonId.isEmpty(), onClick = actions::openConnect),
                     KitWeight.Primary,
                     fill = true,
                 )
-                teamReason(ui.changeReasonId)?.let { KitNote(it) }
             }
         },
     ) {
@@ -363,8 +363,8 @@ internal fun TeamProviderFields(form: TeamProviderFormUi, enabled: Boolean, acti
                 modifier = Modifier.semantics { isSensitiveData = true },
             )
         }
-        teamReason(form.sendReasonId)?.let { KitNote(it) }
-        form.error?.let { KitNote(teamRefusalText(it)) }
+        TeamFormNote(teamReason(form.sendReasonId))
+        TeamFormNote(form.error?.let { teamRefusalText(it) })
     }
 }
 

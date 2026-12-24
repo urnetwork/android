@@ -3,6 +3,7 @@ package com.bringyour.network.ui.upgrade
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Message
+import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -57,7 +58,7 @@ internal object PayPageWebView {
         }
         configure(this, multipleWindows = true)
         webViewClient = ReturnClient(returnUrl, returnOnce)
-        webChromeClient = object : WebChromeClient() {
+        webChromeClient = object : QuietChromeClient() {
             override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
                 // only a window the reader's tap opened
                 if (!isUserGesture) {
@@ -67,7 +68,7 @@ internal object PayPageWebView {
                 val popup = WebView(view.context)
                 configure(popup, multipleWindows = false)
                 popup.webViewClient = ReturnClient(returnUrl, returnOnce)
-                popup.webChromeClient = object : WebChromeClient() {
+                popup.webChromeClient = object : QuietChromeClient() {
                     override fun onCloseWindow(window: WebView) {
                         onPopupClosed(window)
                     }
@@ -78,6 +79,16 @@ internal object PayPageWebView {
                 return true
             }
         }
+    }
+
+    /**
+     * Takes the pages' console messages, which a web view otherwise writes to the
+     * device's log, each with the address of the page or script it is from: the pay
+     * page's address has the payment's client secret in its query, and a payment
+     * step's pages have their own.
+     */
+    private open class QuietChromeClient : WebChromeClient() {
+        override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean = true
     }
 
     @SuppressLint("SetJavaScriptEnabled")

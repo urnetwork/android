@@ -1,13 +1,14 @@
 package com.bringyour.network.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
@@ -174,27 +175,23 @@ fun URTextInput(
         }
 
         if (supportingText != null) {
-
             Spacer(modifier = Modifier.height(4.dp))
-
-            Row(
+            // as tall as its words, which first take from the space under the
+            // field and then push down what follows
+            Text(
+                supportingText,
+                style = TextStyle(
+                    fontSize = 12.sp,
+                    color = if (isValid) TextMuted else TextDanger
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(12.dp),
-                horizontalArrangement = Arrangement.Start
-            ) {
-                // Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    supportingText.toString(),
-                    style = TextStyle(
-                        fontSize = 12.sp,
-                        color = if (isValid) TextMuted else TextDanger
-                    )
-                )
-            }
-
+                    .heightIn(min = 36.dp)
+                    .padding(bottom = 8.dp)
+            )
+        } else {
+            Spacer(modifier = Modifier.height(24.dp))
         }
-        Spacer(modifier = Modifier.height(24.dp))
 
     }
 }

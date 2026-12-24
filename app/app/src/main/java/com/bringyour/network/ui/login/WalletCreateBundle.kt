@@ -52,8 +52,9 @@ fun String.toWalletCreateBundle(): WalletCreateBundle? {
     } catch (e: Exception) {
         // do not log `this` - it is a base64-encoded bundle containing the
         // signed wallet challenge and signature, which is sensitive auth
-        // material and must not end up in device logs.
-        Log.e(TAG, "Failed to decode wallet create bundle", e)
+        // material and must not end up in device logs. Nor the exception: a json
+        // error quotes the text it could not read.
+        Log.e(TAG, "Failed to decode wallet create bundle: ${e.javaClass.simpleName}")
         null
     }
 }
