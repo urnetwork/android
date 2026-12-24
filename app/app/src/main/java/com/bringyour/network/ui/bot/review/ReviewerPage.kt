@@ -89,7 +89,7 @@ internal fun ReviewerFrame(ui: ReviewerUi?, host: SidecarHostState, actions: Rev
     val words = pageWords(read = read, host = host, empty = failed, failed = failed)
     val scope = stringResource(R.string.delivery_review_scope)
     val terms = ui?.terms
-    val problem = ui?.review?.problemId?.takeIf { terms == null }?.let { reviewProblemWords(it) }
+    val problem = ui?.review?.takeIf { terms == null }?.let { reviewProblemWords(it.problemId, it.problemDeviceName) }
     KitScreen(
         title = stringResource(R.string.programs_reviewer),
         onBack = if (terms == null) onBack else actions::back,

@@ -61,7 +61,7 @@ internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Uni
                 else -> block("unread") {
                     val refused = ui.review.problemId == Sdk.SidecarReviewProblemRefused
                     KitMessage(
-                        if (refused) stringResource(R.string.programs_import_unreadable) else reviewProblemWords(ui.review.problemId).orEmpty(),
+                        if (refused) stringResource(R.string.programs_import_unreadable) else reviewProblemWords(ui.review.problemId, ui.review.problemDeviceName).orEmpty(),
                         action = if (refused) {
                             KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick)
                         } else {
