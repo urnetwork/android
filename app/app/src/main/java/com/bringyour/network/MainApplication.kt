@@ -3346,12 +3346,20 @@ class MainApplication : Application(), Configuration.Provider {
         com.bringyour.network.ui.account.signout.SidecarSignOut(signOutScope) { sidecarHost.openSignOut() }
     }
 
-    /** The person's Sign out. It asks first where this phone is in their network, and this exact account is signed out after it. Main thread. */
-    internal fun beginSignOut() {
+    /**
+     * The person's Sign out. It asks first where this phone is in their network, once they [confirmed] it elsewhere only
+     * for what would be lost or left here, and this exact account is signed out after it. Main thread.
+     */
+    internal fun beginSignOut(confirmed: Boolean = false) = leaveAccount(confirmed) { openSignInScreen() }
+
+    /** Signs this exact account out for another whose sign-in is at hand, or [stayed] where the person keeps it. Main thread. */
+    internal fun leaveForAnother(stayed: () -> Unit = {}, signedOut: () -> Unit) = leaveAccount(confirmed = true, stayed, signedOut)
+
+    private fun leaveAccount(confirmed: Boolean, stayed: () -> Unit = {}, signedOut: () -> Unit) {
         val signedOutDevice = device
-        sidecarSignOut.begin {
+        sidecarSignOut.begin(confirmed, stayed) {
             if (signedOutDevice == null) logout() else if (!logout(signedOutDevice)) return@begin
-            openSignInScreen()
+            signedOut()
         }
     }
 
@@ -3375,10 +3383,16 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Signs [signedOutDevice]'s network out and the person's other one of
      * [byJwt] in (Team, DESIGN-UI.md A3 and TM2), as a switch of accounts
-     * does. The sign-in screen shows meanwhile. Main thread.
+     * does. The sign-in screen shows meanwhile. Where that would lose or leave
+     * something of the first network here, the person is asked, and [stayed]
+     * hears that they keep it. Main thread.
      */
-    internal fun switchNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, byJwt: String) {
-        if (byJwt.isEmpty() || !logout(signedOutDevice)) return
+    internal fun switchNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, byJwt: String, stayed: () -> Unit) {
+        if (byJwt.isEmpty() || !signOutApplies(signedOutDevice, device)) return
+        leaveForAnother(stayed) { signInToNetwork(byJwt) }
+    }
+
+    private fun signInToNetwork(byJwt: String) {
         beginLoginRequest()?.let { request ->
             val switch = NetworkSwitch(byJwt, request)
             networkSwitch.value = switch

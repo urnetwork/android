@@ -63,7 +63,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import com.bringyour.network.ui.account.signout.SignOutQuestion
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -185,13 +184,11 @@ fun AccountSwitcher(
  * Signs the person out and shows the sign-in screen, warned first while the
  * network's payout key isn't saved (the mocks' 3f). Where this phone is in
  * the person's network, it asks what a sign-out takes, and leaves the network
- * first (ui/account/signout).
+ * first (ui/account/signout, whose SignOutQuestionHost shows the question).
  */
 @Composable
 internal fun rememberSignOut(): () -> Unit {
     val application = LocalContext.current.applicationContext as? MainApplication
-    val leaving = application?.sidecarSignOut
-    leaving?.ui?.let { SignOutQuestion(it, leaving) }
     return rememberAppSignOut(first = application?.let { { it.beginSignOut() } })
 }
 
@@ -345,14 +342,7 @@ fun AuthenticatedPopup(
     networkName: String?,
     focusRequester: FocusRequester,
     // the sign out, through the payout key's warning
-    onSignOut: () -> Unit = {
-        application?.logout()
-
-        val intent = Intent(context, LoginActivity::class.java)
-        context?.startActivity(intent)
-
-        (context as? Activity)?.finish()
-    },
+    onSignOut: () -> Unit,
 ) {
 
     AccountSwitcherPopup(onDismiss = { onDismiss() }) {

@@ -7,8 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.storageSize
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
@@ -27,6 +29,13 @@ internal class SignOutLinks(val recoveryCode: () -> Unit, val devices: () -> Uni
 
 /** Null outside the main screen, which has those pages. */
 internal val LocalSignOutLinks = compositionLocalOf<SignOutLinks?> { null }
+
+/** The question of a sign-out that is under way, wherever in this window it began. */
+@Composable
+internal fun SignOutQuestionHost() {
+    val leaving = (LocalContext.current.applicationContext as? MainApplication)?.sidecarSignOut ?: return
+    leaving.ui?.let { SignOutQuestion(it, leaving) }
+}
 
 /**
  * What a sign-out takes with it, asked before it (D-UI-151): the phone's place in its network and its keys, work that is
