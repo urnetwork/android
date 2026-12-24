@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">サブスクリプションを確認できませんでした。アカウントを削除しても App Store のサブスクリプションは解約されません。お持ちの場合は先に解約してください。</string>
     <string name="delete_account_subscriptions_checking">サブスクリプションを確認しています…</string>
     <string name="delete_account_type_network_name">確認のため %1$s と入力してください。</string>
+    <string name="deleted_network_account">アカウントが削除されました</string>
+    <string name="deleted_network_body">データと鍵はまだこのデバイスに残っています。もう開くことはできません。</string>
+    <string name="deleted_network_checking">未保存の作業を確認しています…</string>
+    <string name="deleted_network_either">アカウントまたはチームが削除されました</string>
+    <string name="deleted_network_erase">このデバイスから消去</string>
+    <string name="deleted_network_erased">このデバイスから消去しました</string>
+    <string name="deleted_network_erasing">消去しています…</string>
+    <string name="deleted_network_failed">一部を消去できませんでした。もう開くことはできません。</string>
+    <string name="deleted_network_team">チームが削除されました</string>
+    <string name="deleted_network_unchecked">ここにあるセッションに未保存の作業があるかどうかを確認できませんでした。ある場合は、それも消去されます。</string>
+    <string name="deleted_network_waits">一部をまだ消去できていません。次に URnetwork が起動したときに消去されます。</string>
     <string name="delivery_changed">回答が届く前に内容が変わりました。もう一度お読みください。</string>
     <string name="delivery_dropped_at">%1$s までに回答しないと破棄されます</string>
     <string name="delivery_request">リクエスト全体</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">コマンドを使わないファイル作業で測定しました。</string>
     <string name="tuning_delete">このチューニングを削除</string>
     <string name="tuning_delete_line">実行と結果がこのデバイスから削除されます。使用中の設定は残ります。</string>
-    <string name="tuning_elsewhere">チューニングは ur を入れたパソコンとスマートフォンのアプリで実行できます。</string>
+    <string name="tuning_elsewhere">チューニングは、パソコンやスマートフォンの URnetwork アプリと ur で実行できます。</string>
     <string name="tuning_ended">測定した内容がその後変わりました。もう一度チューニングしてください。</string>
     <string name="tuning_estimate_failed">必要な費用と時間を計算できませんでした。</string>
     <string name="tuning_fact_careful">慎重さのタスク</string>
@@ -5682,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">%1$d件の契約</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">ここにある %1$d 件のセッションに未保存の作業があるかどうかを確認できませんでした。ある場合は、それも消去されます。</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">ここにある %1$d 件のセッションに、ほかのどこにも保存されていない作業があります。それも消去されます。</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">%1$d 件のログファイルをエクスポートしました（%2$s）</item>

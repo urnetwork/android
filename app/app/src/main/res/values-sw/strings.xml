@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Imeshindwa kukagua usajili wako. Kufuta akaunti yako hakughairi usajili wa App Store, kwa hivyo ikiwa unao, ughairi kwanza.</string>
     <string name="delete_account_subscriptions_checking">Inakagua usajili wako…</string>
     <string name="delete_account_type_network_name">Andika %1$s ili kuthibitisha.</string>
+    <string name="deleted_network_account">Akaunti yako imefutwa</string>
+    <string name="deleted_network_body">Data na funguo zake bado ziko kwenye kifaa hiki. Huwezi kuzifungua tena.</string>
+    <string name="deleted_network_checking">Inatafuta kazi ambayo haijahifadhiwa…</string>
+    <string name="deleted_network_either">Akaunti au timu yako imefutwa</string>
+    <string name="deleted_network_erase">Futa kwenye kifaa hiki</string>
+    <string name="deleted_network_erased">Imefutwa kwenye kifaa hiki</string>
+    <string name="deleted_network_erasing">Inafuta…</string>
+    <string name="deleted_network_failed">Kuna kitu hakikuweza kufutwa. Huwezi kukifungua tena.</string>
+    <string name="deleted_network_team">Timu yako imefutwa</string>
+    <string name="deleted_network_unchecked">Haikuwezekana kukagua kama vipindi vilivyo hapa vina kazi ambayo haijahifadhiwa. Ikiwa ipo, nayo itafutwa.</string>
+    <string name="deleted_network_waits">Kuna kitu hakijaweza kufutwa bado. Kitafutwa URnetwork itakapoanza tena.</string>
     <string name="delivery_changed">Ilibadilika kabla jibu lako halijaifikia. Isome tena.</string>
     <string name="delivery_dropped_at">Itatupwa usipojibu kufikia %1$s</string>
     <string name="delivery_request">Ombi lote</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Imepimwa kwa kazi za faili bila amri.</string>
     <string name="tuning_delete">Futa urekebishaji huu</string>
     <string name="tuning_delete_line">Mizunguko na matokeo yake hufutwa kwenye kifaa hiki. Mipangilio inayotumika hubaki.</string>
-    <string name="tuning_elsewhere">Urekebishaji huendeshwa kwenye kompyuta yenye ur na kwenye programu za simu.</string>
+    <string name="tuning_elsewhere">Urekebishaji huendeshwa kwenye programu ya URnetwork kwenye kompyuta au simu, na kwenye ur.</string>
     <string name="tuning_ended">Kitu kilichopimwa kimebadilika tangu wakati huo. Rekebisha tena.</string>
     <string name="tuning_estimate_failed">Haikuwezekana kukokotoa kinachohitajika.</string>
     <string name="tuning_fact_careful">Kazi za uangalifu</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d mkataba</item>
         <item quantity="other">%1$d mikataba</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Haikuwezekana kukagua kama kipindi %1$d hapa kina kazi ambayo haijahifadhiwa. Ikiwa ipo, nayo itafutwa.</item>
+        <item quantity="other">Haikuwezekana kukagua kama vipindi %1$d hapa vina kazi ambayo haijahifadhiwa. Ikiwa ipo, nayo itafutwa.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">Kipindi %1$d hapa kina kazi ambayo haijahifadhiwa mahali pengine. Nayo itafutwa.</item>
+        <item quantity="other">Vipindi %1$d hapa vina kazi ambayo haijahifadhiwa mahali pengine. Nayo itafutwa.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Faili %1$d ya kumbukumbu imehamishwa (%2$s)</item>

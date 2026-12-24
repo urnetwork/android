@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Nie udało się sprawdzić Twoich subskrypcji. Usunięcie konta nie anuluje subskrypcji w App Store, więc jeśli ją masz, najpierw ją anuluj.</string>
     <string name="delete_account_subscriptions_checking">Sprawdzanie Twoich subskrypcji…</string>
     <string name="delete_account_type_network_name">Wpisz %1$s, aby potwierdzić.</string>
+    <string name="deleted_network_account">Twoje konto zostało usunięte</string>
+    <string name="deleted_network_body">Dane i klucze są nadal na tym urządzeniu. Nie możesz ich już otworzyć.</string>
+    <string name="deleted_network_checking">Szukanie niezapisanej pracy…</string>
+    <string name="deleted_network_either">Twoje konto lub zespół zostało usunięte</string>
+    <string name="deleted_network_erase">Usuń z tego urządzenia</string>
+    <string name="deleted_network_erased">Usunięto z tego urządzenia</string>
+    <string name="deleted_network_erasing">Usuwanie…</string>
+    <string name="deleted_network_failed">Czegoś nie udało się usunąć. Nie możesz już tego otworzyć.</string>
+    <string name="deleted_network_team">Twój zespół został usunięty</string>
+    <string name="deleted_network_unchecked">Nie udało się sprawdzić, czy w sesjach tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</string>
+    <string name="deleted_network_waits">Czegoś nie udało się jeszcze usunąć. Zostanie to usunięte przy następnym uruchomieniu URnetwork.</string>
     <string name="delivery_changed">Treść zmieniła się, zanim dotarła Twoja odpowiedź. Przeczytaj ją ponownie.</string>
     <string name="delivery_dropped_at">Zostanie odrzucone, jeśli nie odpowiesz do %1$s</string>
     <string name="delivery_request">Cała prośba</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Zmierzono na pracy z plikami, bez poleceń.</string>
     <string name="tuning_delete">Usuń to dostrajanie</string>
     <string name="tuning_delete_line">Jego uruchomienia i wynik zostaną usunięte z tego urządzenia. Używane ustawienia zostaną.</string>
-    <string name="tuning_elsewhere">Dostrajanie działa na komputerze z ur i w aplikacjach na telefon.</string>
+    <string name="tuning_elsewhere">Dostrajanie działa w aplikacji URnetwork na komputerze lub telefonie oraz w ur.</string>
     <string name="tuning_ended">Coś z tego, co zmierzono, się zmieniło. Dostrój ponownie.</string>
     <string name="tuning_estimate_failed">Nie udało się obliczyć, ile to wymaga.</string>
     <string name="tuning_fact_careful">Zadania na ostrożność</string>
@@ -5775,6 +5786,18 @@
         <item quantity="few">%1$d kontrakty</item>
         <item quantity="many">%1$d kontraktów</item>
         <item quantity="other">Kontrakty: %1$d</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Nie udało się sprawdzić, czy w %1$d sesji tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
+        <item quantity="few">Nie udało się sprawdzić, czy w %1$d sesjach tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
+        <item quantity="many">Nie udało się sprawdzić, czy w %1$d sesjach tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
+        <item quantity="other">Nie udało się sprawdzić, czy w %1$d sesji tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d sesja tutaj ma pracę, która nie jest zapisana nigdzie indziej. Też zostanie usunięta.</item>
+        <item quantity="few">%1$d sesje tutaj mają pracę, która nie jest zapisana nigdzie indziej. Też zostanie usunięta.</item>
+        <item quantity="many">%1$d sesji tutaj ma pracę, która nie jest zapisana nigdzie indziej. Też zostanie usunięta.</item>
+        <item quantity="other">%1$d sesji tutaj ma pracę, która nie jest zapisana nigdzie indziej. Też zostanie usunięta.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Wyeksportowano %1$d plik logu (%2$s)</item>

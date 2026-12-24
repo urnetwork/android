@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Não foi possível verificar suas assinaturas. Excluir sua conta não cancela uma assinatura da App Store; se você tiver uma, cancele-a primeiro.</string>
     <string name="delete_account_subscriptions_checking">Verificando suas assinaturas…</string>
     <string name="delete_account_type_network_name">Digite %1$s para confirmar.</string>
+    <string name="deleted_network_account">Sua conta foi excluída</string>
+    <string name="deleted_network_body">Os dados e as chaves ainda estão neste dispositivo. Você não pode mais abri-los.</string>
+    <string name="deleted_network_checking">Procurando trabalho não salvo…</string>
+    <string name="deleted_network_either">Sua conta ou equipe foi excluída</string>
+    <string name="deleted_network_erase">Apagar deste dispositivo</string>
+    <string name="deleted_network_erased">Apagado deste dispositivo</string>
+    <string name="deleted_network_erasing">Apagando…</string>
+    <string name="deleted_network_failed">Não foi possível apagar tudo. Você não pode mais abrir o que restou.</string>
+    <string name="deleted_network_team">Sua equipe foi excluída</string>
+    <string name="deleted_network_unchecked">Não foi possível verificar se as sessões daqui têm trabalho não salvo. Se tiverem, ele também será apagado.</string>
+    <string name="deleted_network_waits">Ainda não foi possível apagar tudo. O restante será apagado na próxima vez que o URnetwork iniciar.</string>
     <string name="delivery_changed">O conteúdo mudou antes de a sua resposta chegar. Leia de novo.</string>
     <string name="delivery_dropped_at">Descartado se você não responder até %1$s</string>
     <string name="delivery_request">A solicitação completa</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Medido em trabalho com arquivos, sem comandos.</string>
     <string name="tuning_delete">Excluir este ajuste</string>
     <string name="tuning_delete_line">As execuções e o resultado são excluídos deste dispositivo. As configurações em uso continuam.</string>
-    <string name="tuning_elsewhere">O ajuste fino funciona em um computador com ur e nos apps para celular.</string>
+    <string name="tuning_elsewhere">O ajuste fino funciona no app URnetwork, em um computador ou celular, e no ur.</string>
     <string name="tuning_ended">Algo do que foi medido mudou desde então. Ajuste novamente.</string>
     <string name="tuning_estimate_failed">Não foi possível calcular o que é necessário.</string>
     <string name="tuning_fact_careful">Tarefas de cautela</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d contrato</item>
         <item quantity="other">%1$d contratos</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Não foi possível verificar se %1$d sessão aqui tem trabalho não salvo. Se tiver, ele também será apagado.</item>
+        <item quantity="other">Não foi possível verificar se %1$d sessões aqui têm trabalho não salvo. Se tiverem, ele também será apagado.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d sessão aqui tem trabalho que não está salvo em nenhum outro lugar. Ele também será apagado.</item>
+        <item quantity="other">%1$d sessões aqui têm trabalho que não está salvo em nenhum outro lugar. Ele também será apagado.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d arquivo de log exportado (%2$s)</item>

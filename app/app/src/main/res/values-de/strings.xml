@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Deine Abos konnten nicht geprüft werden. Wenn du dein Konto löschst, wird ein App-Store-Abo nicht gekündigt. Falls du eins hast, kündige es zuerst.</string>
     <string name="delete_account_subscriptions_checking">Deine Abos werden geprüft…</string>
     <string name="delete_account_type_network_name">Gib zur Bestätigung %1$s ein.</string>
+    <string name="deleted_network_account">Dein Konto wurde gelöscht</string>
+    <string name="deleted_network_body">Die Daten und Schlüssel sind noch auf diesem Gerät. Du kannst sie nicht mehr öffnen.</string>
+    <string name="deleted_network_checking">Suche nach ungespeicherter Arbeit…</string>
+    <string name="deleted_network_either">Dein Konto oder Team wurde gelöscht</string>
+    <string name="deleted_network_erase">Von diesem Gerät löschen</string>
+    <string name="deleted_network_erased">Von diesem Gerät gelöscht</string>
+    <string name="deleted_network_erasing">Wird gelöscht…</string>
+    <string name="deleted_network_failed">Etwas konnte nicht gelöscht werden. Du kannst es nicht mehr öffnen.</string>
+    <string name="deleted_network_team">Dein Team wurde gelöscht</string>
+    <string name="deleted_network_unchecked">Die Sitzungen hier konnten nicht auf ungespeicherte Arbeit geprüft werden. Falls es welche gibt, wird sie auch gelöscht.</string>
+    <string name="deleted_network_waits">Etwas konnte noch nicht gelöscht werden. Es wird beim nächsten Start von URnetwork gelöscht.</string>
     <string name="delivery_changed">Es hat sich geändert, bevor deine Antwort ankam. Lies es noch einmal.</string>
     <string name="delivery_dropped_at">Verfällt, wenn du nicht bis %1$s antwortest</string>
     <string name="delivery_request">Die ganze Anfrage</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Gemessen an Arbeit mit Dateien, ohne Befehle.</string>
     <string name="tuning_delete">Dieses Tuning löschen</string>
     <string name="tuning_delete_line">Seine Ausführungen und sein Ergebnis werden von diesem Gerät gelöscht. Verwendete Einstellungen bleiben.</string>
-    <string name="tuning_elsewhere">Tuning läuft auf einem Computer mit ur und in den Apps auf dem Handy.</string>
+    <string name="tuning_elsewhere">Tuning läuft in der URnetwork-App auf einem Computer oder Handy und in ur.</string>
     <string name="tuning_ended">Etwas daran hat sich seitdem geändert. Starte das Tuning neu.</string>
     <string name="tuning_estimate_failed">Der Aufwand konnte nicht ermittelt werden.</string>
     <string name="tuning_fact_careful">Vorsichtsaufgaben</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d Vertrag</item>
         <item quantity="other">%1$d Verträge</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d Sitzung hier konnte nicht auf ungespeicherte Arbeit geprüft werden. Falls es welche gibt, wird sie auch gelöscht.</item>
+        <item quantity="other">%1$d Sitzungen hier konnten nicht auf ungespeicherte Arbeit geprüft werden. Falls es welche gibt, wird sie auch gelöscht.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d Sitzung hier hat Arbeit, die sonst nirgends gespeichert ist. Sie wird auch gelöscht.</item>
+        <item quantity="other">%1$d Sitzungen hier haben Arbeit, die sonst nirgends gespeichert ist. Sie wird auch gelöscht.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d Logdatei exportiert (%2$s)</item>

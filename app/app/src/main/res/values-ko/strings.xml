@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">구독을 확인할 수 없습니다. 계정을 삭제해도 App Store 구독은 취소되지 않으니, 구독 중이라면 먼저 취소하세요.</string>
     <string name="delete_account_subscriptions_checking">구독을 확인하는 중…</string>
     <string name="delete_account_type_network_name">확인하려면 %1$s을(를) 입력하세요.</string>
+    <string name="deleted_network_account">계정이 삭제되었습니다</string>
+    <string name="deleted_network_body">데이터와 키가 아직 이 기기에 있습니다. 더 이상 열 수 없습니다.</string>
+    <string name="deleted_network_checking">저장되지 않은 작업을 확인하는 중…</string>
+    <string name="deleted_network_either">계정 또는 팀이 삭제되었습니다</string>
+    <string name="deleted_network_erase">이 기기에서 지우기</string>
+    <string name="deleted_network_erased">이 기기에서 지웠습니다</string>
+    <string name="deleted_network_erasing">지우는 중…</string>
+    <string name="deleted_network_failed">일부를 지우지 못했습니다. 더 이상 열 수 없습니다.</string>
+    <string name="deleted_network_team">팀이 삭제되었습니다</string>
+    <string name="deleted_network_unchecked">여기에 있는 세션에 저장되지 않은 작업이 있는지 확인하지 못했습니다. 있다면 함께 지워집니다.</string>
+    <string name="deleted_network_waits">일부를 아직 지우지 못했습니다. 다음에 URnetwork가 시작될 때 지워집니다.</string>
     <string name="delivery_changed">답변이 도착하기 전에 내용이 변경되었습니다. 다시 읽어 보세요.</string>
     <string name="delivery_dropped_at">%1$s까지 답하지 않으면 버려집니다</string>
     <string name="delivery_request">전체 요청</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">명령 없이 파일 작업으로 측정했습니다.</string>
     <string name="tuning_delete">이 튜닝 삭제</string>
     <string name="tuning_delete_line">실행과 결과가 이 기기에서 삭제됩니다. 사용 중인 설정은 유지됩니다.</string>
-    <string name="tuning_elsewhere">튜닝은 ur이 있는 컴퓨터와 휴대전화 앱에서 실행됩니다.</string>
+    <string name="tuning_elsewhere">튜닝은 컴퓨터나 휴대전화의 URnetwork 앱과 ur에서 실행됩니다.</string>
     <string name="tuning_ended">측정한 내용이 그 후 바뀌었습니다. 다시 튜닝하세요.</string>
     <string name="tuning_estimate_failed">필요한 비용과 시간을 계산할 수 없습니다.</string>
     <string name="tuning_fact_careful">신중함 작업</string>
@@ -5682,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">계약 %1$d개</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">여기에 있는 세션 %1$d개에 저장되지 않은 작업이 있는지 확인하지 못했습니다. 있다면 함께 지워집니다.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">여기에 있는 세션 %1$d개에 다른 곳에 저장되지 않은 작업이 있습니다. 함께 지워집니다.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">로그 파일 %1$d개를 내보냈습니다(%2$s)</item>

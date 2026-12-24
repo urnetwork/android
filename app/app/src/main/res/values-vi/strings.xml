@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Không thể kiểm tra các gói đăng ký của bạn. Xóa tài khoản không hủy gói đăng ký App Store, vì vậy nếu bạn có, hãy hủy nó trước.</string>
     <string name="delete_account_subscriptions_checking">Đang kiểm tra các gói đăng ký của bạn…</string>
     <string name="delete_account_type_network_name">Nhập %1$s để xác nhận.</string>
+    <string name="deleted_network_account">Tài khoản của bạn đã bị xóa</string>
+    <string name="deleted_network_body">Dữ liệu và khóa vẫn còn trên thiết bị này. Bạn không mở được chúng nữa.</string>
+    <string name="deleted_network_checking">Đang kiểm tra công việc chưa lưu…</string>
+    <string name="deleted_network_either">Tài khoản hoặc nhóm của bạn đã bị xóa</string>
+    <string name="deleted_network_erase">Xóa khỏi thiết bị này</string>
+    <string name="deleted_network_erased">Đã xóa khỏi thiết bị này</string>
+    <string name="deleted_network_erasing">Đang xóa…</string>
+    <string name="deleted_network_failed">Có phần không xóa được. Bạn không mở được phần đó nữa.</string>
+    <string name="deleted_network_team">Nhóm của bạn đã bị xóa</string>
+    <string name="deleted_network_unchecked">Không kiểm tra được các phiên ở đây có công việc chưa lưu hay không. Nếu có, công việc đó cũng bị xóa.</string>
+    <string name="deleted_network_waits">Có phần chưa xóa được. Phần đó sẽ bị xóa vào lần tới URnetwork khởi động.</string>
     <string name="delivery_changed">Nội dung đã thay đổi trước khi câu trả lời của bạn đến nơi. Hãy đọc lại.</string>
     <string name="delivery_dropped_at">Sẽ bị bỏ nếu bạn không trả lời trước %1$s</string>
     <string name="delivery_request">Toàn bộ yêu cầu</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Đo trên công việc với tệp, không có lệnh.</string>
     <string name="tuning_delete">Xóa lần tinh chỉnh này</string>
     <string name="tuning_delete_line">Các lần chạy và kết quả sẽ bị xóa khỏi thiết bị này. Cài đặt đang dùng vẫn giữ nguyên.</string>
-    <string name="tuning_elsewhere">Tinh chỉnh chạy trên máy tính có ur và trong ứng dụng điện thoại.</string>
+    <string name="tuning_elsewhere">Tinh chỉnh chạy trong ứng dụng URnetwork trên máy tính hoặc điện thoại, và trong ur.</string>
     <string name="tuning_ended">Điều đã đo nay đã thay đổi. Hãy tinh chỉnh lại.</string>
     <string name="tuning_estimate_failed">Không thể tính được cần bao nhiêu.</string>
     <string name="tuning_fact_careful">Tác vụ thận trọng</string>
@@ -5682,6 +5693,12 @@
     </plurals>
     <plurals name="contract_count">
         <item quantity="other">%1$d hợp đồng</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="other">Không kiểm tra được %1$d phiên ở đây có công việc chưa lưu hay không. Nếu có, công việc đó cũng bị xóa.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="other">%1$d phiên ở đây có công việc chưa được lưu ở nơi nào khác. Công việc đó cũng bị xóa.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="other">Đã xuất %1$d tệp nhật ký (%2$s)</item>

@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Abonelikleriniz kontrol edilemedi. Hesabınızı silmek App Store aboneliğini iptal etmez; varsa önce onu iptal edin.</string>
     <string name="delete_account_subscriptions_checking">Abonelikleriniz kontrol ediliyor…</string>
     <string name="delete_account_type_network_name">Onaylamak için %1$s yazın.</string>
+    <string name="deleted_network_account">Hesabınız silindi</string>
+    <string name="deleted_network_body">Verileri ve anahtarları hâlâ bu cihazda. Bunları artık açamazsınız.</string>
+    <string name="deleted_network_checking">Kaydedilmemiş çalışma aranıyor…</string>
+    <string name="deleted_network_either">Hesabınız veya ekibiniz silindi</string>
+    <string name="deleted_network_erase">Bu cihazdan sil</string>
+    <string name="deleted_network_erased">Bu cihazdan silindi</string>
+    <string name="deleted_network_erasing">Siliniyor…</string>
+    <string name="deleted_network_failed">Bir kısmı silinemedi. Bunu artık açamazsınız.</string>
+    <string name="deleted_network_team">Ekibiniz silindi</string>
+    <string name="deleted_network_unchecked">Buradaki oturumlarda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</string>
+    <string name="deleted_network_waits">Bir kısmı henüz silinemedi. URnetwork bir sonraki başlatılışında silinir.</string>
     <string name="delivery_changed">Yanıtınız ulaşmadan önce değişti. Yeniden okuyun.</string>
     <string name="delivery_dropped_at">Şu zamana kadar yanıt vermezseniz silinir: %1$s</string>
     <string name="delivery_request">İsteğin tamamı</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Komutsuz dosya işlerinde ölçüldü.</string>
     <string name="tuning_delete">Bu ince ayarı sil</string>
     <string name="tuning_delete_line">Çalıştırmaları ve sonucu bu cihazdan silinir. Kullanılan ayarlar kalır.</string>
-    <string name="tuning_elsewhere">İnce ayar, ur yüklü bir bilgisayarda ve telefon uygulamalarında çalışır.</string>
+    <string name="tuning_elsewhere">İnce ayar, bilgisayardaki veya telefondaki URnetwork uygulamasında ve ur’de çalışır.</string>
     <string name="tuning_ended">Ölçülen bir şey o zamandan beri değişti. Yeniden ince ayar yapın.</string>
     <string name="tuning_estimate_failed">Ne kadar tutacağı hesaplanamadı.</string>
     <string name="tuning_fact_careful">Dikkat görevleri</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d sözleşme</item>
         <item quantity="other">%1$d sözleşme</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
+        <item quantity="other">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">Buradaki %1$d oturumda başka hiçbir yerde kayıtlı olmayan çalışma var. O da silinir.</item>
+        <item quantity="other">Buradaki %1$d oturumda başka hiçbir yerde kayıtlı olmayan çalışma var. O da silinir.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d günlük dosyası dışa aktarıldı (%2$s)</item>

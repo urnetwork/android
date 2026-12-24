@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">تعذّر التحقق من اشتراكاتك. حذف حسابك لا يلغي اشتراك App Store، لذا إن كان لديك اشتراك فألغِه أولًا.</string>
     <string name="delete_account_subscriptions_checking">جارٍ التحقق من اشتراكاتك…</string>
     <string name="delete_account_type_network_name">اكتب %1$s للتأكيد.</string>
+    <string name="deleted_network_account">تم حذف حسابك</string>
+    <string name="deleted_network_body">ما زالت البيانات والمفاتيح على هذا الجهاز. لم يعد بإمكانك فتحها.</string>
+    <string name="deleted_network_checking">جارٍ البحث عن عمل غير محفوظ…</string>
+    <string name="deleted_network_either">تم حذف حسابك أو فريقك</string>
+    <string name="deleted_network_erase">امسح من هذا الجهاز</string>
+    <string name="deleted_network_erased">تم المسح من هذا الجهاز</string>
+    <string name="deleted_network_erasing">جارٍ المسح…</string>
+    <string name="deleted_network_failed">تعذّر مسح جزء من البيانات. لم يعد بإمكانك فتحه.</string>
+    <string name="deleted_network_team">تم حذف فريقك</string>
+    <string name="deleted_network_unchecked">تعذّر التحقق من وجود عمل غير محفوظ في الجلسات هنا. إن وُجد، فسيُمسح أيضًا.</string>
+    <string name="deleted_network_waits">تعذّر مسح جزء من البيانات حتى الآن. سيُمسح عند تشغيل URnetwork في المرة القادمة.</string>
     <string name="delivery_changed">تغيّر المحتوى قبل وصول ردك. اقرأه مجددًا.</string>
     <string name="delivery_dropped_at">يُسقط إذا لم ترد بحلول %1$s</string>
     <string name="delivery_request">الطلب كاملًا</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">تم القياس على العمل بالملفات دون أوامر.</string>
     <string name="tuning_delete">حذف هذا الضبط</string>
     <string name="tuning_delete_line">تُحذف عمليات تشغيله ونتيجته من هذا الجهاز. تبقى الإعدادات المستخدمة.</string>
-    <string name="tuning_elsewhere">يعمل الضبط على كمبيوتر عليه ur وفي تطبيقات الهاتف.</string>
+    <string name="tuning_elsewhere">يعمل الضبط في تطبيق URnetwork على كمبيوتر أو هاتف، وفي ur.</string>
     <string name="tuning_ended">تغيّر شيء مما تم قياسه منذ ذلك الحين. أعد الضبط.</string>
     <string name="tuning_estimate_failed">تعذّر حساب ما يتطلبه ذلك.</string>
     <string name="tuning_fact_careful">مهام الحذر</string>
@@ -5837,6 +5848,22 @@
         <item quantity="few">%1$d عقود</item>
         <item quantity="many">%1$d عقدًا</item>
         <item quantity="other">%1$d عقد</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="zero">تم التحقق من كل الجلسات هنا.</item>
+        <item quantity="one">تعذّر التحقق من وجود عمل غير محفوظ في جلسة واحدة هنا. إن وُجد، فسيُمسح أيضًا.</item>
+        <item quantity="two">تعذّر التحقق من وجود عمل غير محفوظ في جلستين هنا. إن وُجد، فسيُمسح أيضًا.</item>
+        <item quantity="few">تعذّر التحقق من وجود عمل غير محفوظ في %1$d جلسات هنا. إن وُجد، فسيُمسح أيضًا.</item>
+        <item quantity="many">تعذّر التحقق من وجود عمل غير محفوظ في %1$d جلسة هنا. إن وُجد، فسيُمسح أيضًا.</item>
+        <item quantity="other">تعذّر التحقق من وجود عمل غير محفوظ في %1$d جلسة هنا. إن وُجد، فسيُمسح أيضًا.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="zero">لا توجد جلسات هنا فيها عمل غير محفوظ في مكان آخر.</item>
+        <item quantity="one">جلسة واحدة هنا فيها عمل غير محفوظ في أي مكان آخر. سيُمسح أيضًا.</item>
+        <item quantity="two">جلستان هنا فيهما عمل غير محفوظ في أي مكان آخر. سيُمسح أيضًا.</item>
+        <item quantity="few">%1$d جلسات هنا فيها عمل غير محفوظ في أي مكان آخر. سيُمسح أيضًا.</item>
+        <item quantity="many">%1$d جلسة هنا فيها عمل غير محفوظ في أي مكان آخر. سيُمسح أيضًا.</item>
+        <item quantity="other">%1$d جلسة هنا فيها عمل غير محفوظ في أي مكان آخر. سيُمسح أيضًا.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="zero">تم تصدير %1$d ملف سجل (%2$s)</item>

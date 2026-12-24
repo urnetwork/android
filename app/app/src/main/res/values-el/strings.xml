@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Δεν ήταν δυνατός ο έλεγχος των συνδρομών σας. Η διαγραφή του λογαριασμού σας δεν ακυρώνει μια συνδρομή στο App Store, οπότε αν έχετε, ακυρώστε την πρώτα.</string>
     <string name="delete_account_subscriptions_checking">Έλεγχος των συνδρομών σας…</string>
     <string name="delete_account_type_network_name">Πληκτρολογήστε %1$s για επιβεβαίωση.</string>
+    <string name="deleted_network_account">Ο λογαριασμός σας διαγράφηκε</string>
+    <string name="deleted_network_body">Τα δεδομένα και τα κλειδιά υπάρχουν ακόμη σε αυτή τη συσκευή. Δεν μπορείτε πια να τα ανοίξετε.</string>
+    <string name="deleted_network_checking">Έλεγχος για μη αποθηκευμένη εργασία…</string>
+    <string name="deleted_network_either">Ο λογαριασμός ή η ομάδα σας διαγράφηκε</string>
+    <string name="deleted_network_erase">Διαγραφή από αυτή τη συσκευή</string>
+    <string name="deleted_network_erased">Διαγράφηκε από αυτή τη συσκευή</string>
+    <string name="deleted_network_erasing">Διαγραφή…</string>
+    <string name="deleted_network_failed">Κάτι δεν ήταν δυνατό να διαγραφεί. Δεν μπορείτε πια να το ανοίξετε.</string>
+    <string name="deleted_network_team">Η ομάδα σας διαγράφηκε</string>
+    <string name="deleted_network_unchecked">Δεν ήταν δυνατός ο έλεγχος των συνεδριών εδώ για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</string>
+    <string name="deleted_network_waits">Κάτι δεν ήταν δυνατό να διαγραφεί ακόμη. Θα διαγραφεί την επόμενη φορά που θα ξεκινήσει το URnetwork.</string>
     <string name="delivery_changed">Άλλαξε πριν φτάσει η απάντησή σας. Διαβάστε το ξανά.</string>
     <string name="delivery_dropped_at">Απορρίπτεται αν δεν απαντήσετε έως %1$s</string>
     <string name="delivery_request">Ολόκληρο το αίτημα</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Μετρήθηκε σε εργασία με αρχεία, χωρίς εντολές.</string>
     <string name="tuning_delete">Διαγραφή αυτής της βελτιστοποίησης</string>
     <string name="tuning_delete_line">Οι εκτελέσεις και το αποτέλεσμά της διαγράφονται από αυτή τη συσκευή. Οι ρυθμίσεις σε χρήση παραμένουν.</string>
-    <string name="tuning_elsewhere">Η βελτιστοποίηση εκτελείται σε υπολογιστή με ur και στις εφαρμογές για τηλέφωνο.</string>
+    <string name="tuning_elsewhere">Η βελτιστοποίηση εκτελείται στην εφαρμογή URnetwork σε υπολογιστή ή τηλέφωνο, και στο ur.</string>
     <string name="tuning_ended">Κάτι από όσα μετρήθηκαν άλλαξε από τότε. Κάντε ξανά βελτιστοποίηση.</string>
     <string name="tuning_estimate_failed">Δεν ήταν δυνατό να υπολογιστεί τι χρειάζεται.</string>
     <string name="tuning_fact_careful">Εργασίες προσοχής</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d συμβόλαιο</item>
         <item quantity="other">%1$d συμβόλαια</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d συνεδρία εδώ δεν ήταν δυνατό να ελεγχθεί για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</item>
+        <item quantity="other">%1$d συνεδρίες εδώ δεν ήταν δυνατό να ελεγχθούν για μη αποθηκευμένη εργασία. Αν υπάρχει, θα διαγραφεί κι αυτή.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d συνεδρία εδώ έχει εργασία που δεν είναι αποθηκευμένη πουθενά αλλού. Θα διαγραφεί κι αυτή.</item>
+        <item quantity="other">%1$d συνεδρίες εδώ έχουν εργασία που δεν είναι αποθηκευμένη πουθενά αλλού. Θα διαγραφεί κι αυτή.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Εξήχθη %1$d αρχείο καταγραφής (%2$s)</item>

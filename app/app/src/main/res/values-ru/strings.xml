@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Не удалось проверить ваши подписки. Удаление аккаунта не отменяет подписку в App Store, поэтому, если она у вас есть, сначала отмените её.</string>
     <string name="delete_account_subscriptions_checking">Проверяем ваши подписки…</string>
     <string name="delete_account_type_network_name">Введите %1$s для подтверждения.</string>
+    <string name="deleted_network_account">Ваш аккаунт удалён</string>
+    <string name="deleted_network_body">Данные и ключи всё ещё на этом устройстве. Открыть их вы больше не можете.</string>
+    <string name="deleted_network_checking">Проверка несохранённой работы…</string>
+    <string name="deleted_network_either">Ваш аккаунт или команда удалены</string>
+    <string name="deleted_network_erase">Стереть с этого устройства</string>
+    <string name="deleted_network_erased">Стёрто с этого устройства</string>
+    <string name="deleted_network_erasing">Стирается…</string>
+    <string name="deleted_network_failed">Не всё удалось стереть. Открыть то, что осталось, вы больше не можете.</string>
+    <string name="deleted_network_team">Ваша команда удалена</string>
+    <string name="deleted_network_unchecked">Не удалось проверить, есть ли в сеансах здесь несохранённая работа. Если есть, она тоже будет стёрта.</string>
+    <string name="deleted_network_waits">Пока не всё удалось стереть. Остальное будет стёрто при следующем запуске URnetwork.</string>
     <string name="delivery_changed">Содержание изменилось до того, как дошёл ваш ответ. Прочитайте ещё раз.</string>
     <string name="delivery_dropped_at">Будет удалено, если вы не ответите до %1$s</string>
     <string name="delivery_request">Запрос целиком</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Измерено на работе с файлами, без команд.</string>
     <string name="tuning_delete">Удалить эту подстройку</string>
     <string name="tuning_delete_line">Её запуски и результат будут удалены с этого устройства. Используемые настройки останутся.</string>
-    <string name="tuning_elsewhere">Подстройка работает на компьютере с ur и в приложениях для телефона.</string>
+    <string name="tuning_elsewhere">Подстройка работает в приложении URnetwork на компьютере или телефоне и в ur.</string>
     <string name="tuning_ended">Что-то из измеренного с тех пор изменилось. Запустите подстройку заново.</string>
     <string name="tuning_estimate_failed">Не удалось рассчитать, сколько это займёт.</string>
     <string name="tuning_fact_careful">Задачи на осторожность</string>
@@ -5775,6 +5786,18 @@
         <item quantity="few">%1$d контракта</item>
         <item quantity="many">%1$d контрактов</item>
         <item quantity="other">Контрактов: %1$d</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">Не удалось проверить, есть ли в %1$d сеансе здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
+        <item quantity="few">Не удалось проверить, есть ли в %1$d сеансах здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
+        <item quantity="many">Не удалось проверить, есть ли в %1$d сеансах здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
+        <item quantity="other">Не удалось проверить, есть ли в %1$d сеанса здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">В %1$d сеансе здесь есть работа, которая больше нигде не сохранена. Она тоже будет стёрта.</item>
+        <item quantity="few">В %1$d сеансах здесь есть работа, которая больше нигде не сохранена. Она тоже будет стёрта.</item>
+        <item quantity="many">В %1$d сеансах здесь есть работа, которая больше нигде не сохранена. Она тоже будет стёрта.</item>
+        <item quantity="other">В %1$d сеанса здесь есть работа, которая больше нигде не сохранена. Она тоже будет стёрта.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">Экспортирован %1$d файл логов (%2$s)</item>

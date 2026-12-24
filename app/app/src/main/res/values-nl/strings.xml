@@ -2399,6 +2399,17 @@
     <string name="delete_account_subscriptions_check_failed">Je abonnementen konden niet worden gecontroleerd. Als je je account verwijdert, wordt een App Store-abonnement niet opgezegd. Heb je er een, zeg het dan eerst op.</string>
     <string name="delete_account_subscriptions_checking">Je abonnementen worden gecontroleerd…</string>
     <string name="delete_account_type_network_name">Typ %1$s om te bevestigen.</string>
+    <string name="deleted_network_account">Je account is verwijderd</string>
+    <string name="deleted_network_body">De gegevens en sleutels staan nog op dit apparaat. Je kunt ze niet meer openen.</string>
+    <string name="deleted_network_checking">Zoeken naar niet-opgeslagen werk…</string>
+    <string name="deleted_network_either">Je account of team is verwijderd</string>
+    <string name="deleted_network_erase">Wissen van dit apparaat</string>
+    <string name="deleted_network_erased">Gewist van dit apparaat</string>
+    <string name="deleted_network_erasing">Wissen…</string>
+    <string name="deleted_network_failed">Iets kon niet worden gewist. Je kunt het niet meer openen.</string>
+    <string name="deleted_network_team">Je team is verwijderd</string>
+    <string name="deleted_network_unchecked">De sessies hier konden niet op niet-opgeslagen werk worden gecontroleerd. Als dat er is, wordt het ook gewist.</string>
+    <string name="deleted_network_waits">Iets kon nog niet worden gewist. Het wordt gewist zodra URnetwork weer start.</string>
     <string name="delivery_changed">Het is veranderd voordat je antwoord aankwam. Lees het opnieuw.</string>
     <string name="delivery_dropped_at">Vervalt als je niet voor %1$s antwoordt</string>
     <string name="delivery_request">Het hele verzoek</string>
@@ -5357,7 +5368,7 @@
     <string name="tuning_covers">Gemeten op werk met bestanden, zonder opdrachten.</string>
     <string name="tuning_delete">Deze afstemming verwijderen</string>
     <string name="tuning_delete_line">De uitvoeringen en het resultaat worden van dit apparaat verwijderd. Gebruikte instellingen blijven.</string>
-    <string name="tuning_elsewhere">Afstemmen werkt op een computer met ur en in de apps op je telefoon.</string>
+    <string name="tuning_elsewhere">Afstemmen werkt in de URnetwork-app op een computer of telefoon, en in ur.</string>
     <string name="tuning_ended">Iets wat is gemeten, is sindsdien veranderd. Stem opnieuw af.</string>
     <string name="tuning_estimate_failed">Kon niet bepalen wat er nodig is.</string>
     <string name="tuning_fact_careful">Voorzichtigheidstaken</string>
@@ -5713,6 +5724,14 @@
     <plurals name="contract_count">
         <item quantity="one">%1$d contract</item>
         <item quantity="other">%1$d contracten</item>
+    </plurals>
+    <plurals name="deleted_network_unread">
+        <item quantity="one">%1$d sessie hier kon niet op niet-opgeslagen werk worden gecontroleerd. Als dat er is, wordt het ook gewist.</item>
+        <item quantity="other">%1$d sessies hier konden niet op niet-opgeslagen werk worden gecontroleerd. Als dat er is, wordt het ook gewist.</item>
+    </plurals>
+    <plurals name="deleted_network_unsaved">
+        <item quantity="one">%1$d sessie hier heeft werk dat nergens anders is opgeslagen. Dat wordt ook gewist.</item>
+        <item quantity="other">%1$d sessies hier hebben werk dat nergens anders is opgeslagen. Dat wordt ook gewist.</item>
     </plurals>
     <plurals name="dev_export_summary">
         <item quantity="one">%1$d logbestand geëxporteerd (%2$s)</item>
