@@ -1,7 +1,7 @@
 package com.bringyour.network.ui.settings.disclosures
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
@@ -35,6 +36,10 @@ internal data class DisclosureUi(
     val changed: Boolean = false,
 )
 
+/** All that a notice says, which its acknowledgment waits for the end of. */
+internal val DisclosureUi.asked: String
+    get() = (listOf(summary, labelText, asksText) + exposed + privateLines).joinToString("\n")
+
 internal fun SidecarDisclosureText.toUi() = DisclosureUi(
     version = version,
     id = id,
@@ -49,6 +54,26 @@ internal fun SidecarDisclosureText.toUi() = DisclosureUi(
     acknowledged = acknowledged,
     changed = changed,
 )
+
+/**
+ * What a notice is about, which is its title: never its first sentence, nor
+ * its provider's label ("No TEE"). By the family of its id
+ * (DESIGN-COMPUTE.md section 2.8, "search:parallel"); null for one that this
+ * version doesn't know.
+ */
+@StringRes
+internal fun disclosureSubject(id: String): Int? = when (id.substringBefore(':')) {
+    "search" -> R.string.compute_service_web_search
+    "inference" -> R.string.compute_service_inference
+    "enclave", "import" -> R.string.compute_service_enclaves
+    "connect" -> R.string.settings_connected_services
+    "listeners" -> R.string.bridge_live_updates
+    "approvals" -> R.string.settings_auto_approval_title
+    "support" -> R.string.support_urnetwork
+    "harness" -> R.string.attached_title
+    "plan" -> R.string.account_plans
+    else -> null
+}
 
 /** The names of a disclosure's parts, read before its column is laid out. */
 @Immutable
@@ -84,5 +109,5 @@ internal fun KitColumnScope.disclosure(text: DisclosureUi, words: DisclosureWord
 
 @Composable
 private fun DisclosureLine(text: String) {
-    Text(text, style = KitType.body, color = TextPrimary, modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m))
+    KitText(text, KitType.body, TextPrimary, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m))
 }

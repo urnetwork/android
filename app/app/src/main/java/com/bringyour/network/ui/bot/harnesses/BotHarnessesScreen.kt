@@ -49,6 +49,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
@@ -280,9 +281,11 @@ private fun BotHarnessKeyRow(ui: BotHarnessesUi, actions: BotHarnessesActions) {
 private fun BotHarnessKeySheet(key: BotHarnessKey, actions: BotHarnessesActions) {
     val sending = key.state == "sending"
     val decline = { actions.decideKey(key.review, false) }
+    val asked = rememberKitAsked(key.networkId + "\n" + key.deviceId + "\n" + key.fingerprint)
     KitSheet(
         title = stringResource(R.string.bot_harnesses_key_confirm),
         onDismiss = { if (!sending) decline() },
+        asked = asked,
         foot = {
             KitButtonPair(
                 secondary = {
@@ -290,7 +293,7 @@ private fun BotHarnessKeySheet(key: BotHarnessKey, actions: BotHarnessesActions)
                 },
                 primary = {
                     KitButton(
-                        KitAction(stringResource(R.string.bot_harnesses_key_confirm)) { actions.decideKey(key.review, true) },
+                        KitAction(stringResource(R.string.bot_harnesses_key_confirm), enabled = asked.read) { actions.decideKey(key.review, true) },
                         KitWeight.Primary,
                         fill = true,
                         busy = sending,

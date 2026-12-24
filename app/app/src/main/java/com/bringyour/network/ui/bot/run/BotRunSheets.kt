@@ -41,10 +41,13 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTabText
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.rememberKitAsked
+import com.bringyour.network.ui.settings.disclosures.disclosureSubject
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -125,12 +128,15 @@ internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version:
     }
 }
 
-/** T22: the whole of what is accepted, at the version that the acknowledgment names. It isn't offered before it is read. */
+/** T22: the whole of what is accepted, at the version that the acknowledgment names. It is accepted once its end was on screen. */
 @Composable
 internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestActions, onDismiss: () -> Unit) {
     val disclosure = request.disclosure
+    val asked = rememberKitAsked(
+        remember(disclosure) { disclosure?.let { (listOf(it.summary, it.label, it.asks) + it.exposed + it.private).joinToString("\n") }.orEmpty() },
+    )
     KitSheet(
-        title = disclosure?.summary ?: stringResource(R.string.bot_run_request_title),
+        title = stringResource(disclosure?.let { disclosureSubject(it.id) } ?: R.string.bot_run_request_title),
         onDismiss = onDismiss,
         foot = {
             KitButtonPair(
@@ -142,7 +148,7 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
                 },
                 primary = {
                     KitButton(
-                        KitAction(stringResource(R.string.bot_run_understand), enabled = disclosure != null && request.canAnswer) {
+                        KitAction(stringResource(R.string.bot_run_understand), enabled = disclosure != null && request.canAnswer && asked.read) {
                             if (disclosure != null) actions.acknowledge(request.key, disclosure)
                         },
                         KitWeight.Primary, fill = true, busy = request.sending,
@@ -150,6 +156,7 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
                 },
             )
         },
+        asked = asked,
     ) { BotDisclosureText(request, actions::retry) }
 }
 
@@ -166,6 +173,7 @@ internal fun BotDisclosureText(request: BotRunRequest, onRetry: () -> Unit) {
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (disclosure.summary.isNotEmpty()) KitText(disclosure.summary, KitType.body, TextPrimary)
         if (disclosure.label.isNotEmpty()) KitNote(disclosure.label)
         DisclosureLines(R.string.bot_run_exposed, disclosure.exposed)
         DisclosureLines(R.string.bot_run_private, disclosure.private)

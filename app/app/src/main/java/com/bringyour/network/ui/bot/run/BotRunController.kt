@@ -453,6 +453,8 @@ internal data class BotRunDisclosure(
     val exposed: List<String>,
     val private: List<String>,
     val asks: String,
+    // what it is about (disclosureSubject)
+    val id: String = "",
 )
 
 internal class SdkBotRunRequestsController(
@@ -506,7 +508,7 @@ internal class SdkBotRunRequestsController(
                         alwaysWaitFailed = request.alwaysWaitFailed,
                         disclosure = request.disclosure?.let {
                             BotRunDisclosure(
-                                it.textVersion, it.textRevision, it.locale, it.labelText, it.summary, it.exposed.values(), it.private.values(), it.asksText,
+                                it.textVersion, it.textRevision, it.locale, it.labelText, it.summary, it.exposed.values(), it.private.values(), it.asksText, it.id,
                             )
                         },
                         disclosureRead = request.disclosureRead?.toPage(),

@@ -22,6 +22,7 @@ import com.bringyour.network.ui.settings.GuestSettings
 import com.bringyour.network.ui.settings.SidecarSettings
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
+import com.bringyour.network.ui.settings.approvals.ApprovalEvent
 import com.bringyour.network.ui.settings.approvals.ApprovalField
 import com.bringyour.network.ui.settings.approvals.ApprovalNote
 import com.bringyour.network.ui.settings.approvals.ApprovalPage
@@ -91,6 +92,20 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun approvalOfAnAct() = draw("settings-approval-act-expanded") { Approvals(approvals.copy(detail = publish)) }
 
+    // it goes on below, so Approve waits, and what it warns of stands over the buttons too
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalLongerThanItsPage() = draw("settings-approval-long-compact") { Approvals(approvals.copy(detail = longMail)) }
+
+    // in the lowest window with the largest text it still says so, over at least a line of it
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun approvalLongerThanALowPage() = draw("settings-approval-long-large-font-compact-height") { Approvals(approvals.copy(detail = longMail)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun approvalOfEvents() = draw("settings-approval-events-expanded") { Approvals(approvals.copy(detail = meetings)) }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun approvalOfAMail() = draw("settings-approval-mail-compact") { Approvals(approvals.copy(detail = mail)) }
@@ -138,7 +153,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun disclosureToRead() = draw("settings-disclosures-expanded") {
         Disclosures(disclosures.copy(detail = DisclosureDetail(
-            1, "person:harness:one", Sdk.SidecarDisclosureGroupPerson, Sdk.SidecarDisclosureNeeded, disclosure, canAcknowledge = true)))
+            1, "person:inference:one", Sdk.SidecarDisclosureGroupPerson, Sdk.SidecarDisclosureNeeded, disclosure, canAcknowledge = true)))
     }
 
     @Test
@@ -335,6 +350,26 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         offersApprove = true, canApprove = true, canDeny = true,
     )
 
+    private val longMail = publish.copy(
+        actionId = "tainted_send",
+        text = "Send mail\nTo: billing@example.com\nSubject: Invoice 4417\n\n" + (1..40).joinToString("\n") { "Line $it of a long message" },
+        page = publish.page.copy(warnings = listOf(ApprovalNote("The address isn’t one that this network has written to."))),
+    )
+
+    private val meetings = publish.copy(
+        actionId = "calendar_write", text = "", useCount = 0, page = ApprovalPage(), onCount = 3,
+        events = (1L..3L).map {
+            ApprovalEvent(
+                it, on = true, operationId = if (it == 2L) "change" else "add", title = "Planning $it",
+                fields = listOf(
+                    ApprovalField(Sdk.SidecarApprovalFieldStart, "2027-01-04 10:00", before = if (it == 2L) "2027-01-04 09:00" else "", changes = it == 2L),
+                    ApprovalField(Sdk.SidecarApprovalFieldLocation, "Room $it"),
+                ),
+                warnings = if (it == 2L) listOf(ApprovalNote("The title holds characters that are shown escaped.")) else emptyList(),
+            )
+        },
+    )
+
     private val automatic = AutoApprovalsUi(
         read = content, modeId = Sdk.SidecarAutoApprovalAuto, autoOffered = true, todayCount = 2, canChange = true,
         historyRead = content, historyComplete = false,
@@ -347,7 +382,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     )
 
     private val disclosure = DisclosureUi(
-        version = 1, id = "harness:one", textVersion = 3, textRevision = 1, locale = "en", labelText = "Example model service",
+        version = 1, id = "inference:one", textVersion = 3, textRevision = 1, locale = "en", labelText = "No TEE",
         summary = "What you ask an agent goes to this service.", exposed = listOf("Your messages", "Files the agent opens"),
         privateLines = listOf("Your other files", "Your sign-in"), asksText = "Read this before the first use.", acknowledged = false,
     )
@@ -356,11 +391,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         read = content, networkRead = content,
         rows = window(
             listOf(
-                DisclosureRow("person:harness:one", Sdk.SidecarDisclosureGroupPerson, "harness:one", "Example model service",
+                DisclosureRow("person:inference:one", Sdk.SidecarDisclosureGroupPerson, "inference:one", "No TEE",
                     "What you ask an agent goes to this service.", Sdk.SidecarDisclosureNeeded, changed = true),
-                DisclosureRow("person:mail:one", Sdk.SidecarDisclosureGroupPerson, "mail:one", "Mail addresses",
-                    "Mail to your addresses passes through this service.", Sdk.SidecarDisclosureAcknowledged),
-                DisclosureRow("network:compute:one", Sdk.SidecarDisclosureGroupNetwork, "compute:one", "Hosted compute",
+                DisclosureRow("person:search:one", Sdk.SidecarDisclosureGroupPerson, "search:one", "",
+                    "What an agent looks up on the web goes to this service.", Sdk.SidecarDisclosureAcknowledged),
+                DisclosureRow("network:enclave:one", Sdk.SidecarDisclosureGroupNetwork, "enclave:one", "",
                     "Work you send to an enclave runs in this region.", Sdk.SidecarDisclosureEarlier),
             ),
         ),

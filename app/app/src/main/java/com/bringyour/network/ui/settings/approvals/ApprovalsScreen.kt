@@ -3,26 +3,28 @@ package com.bringyour.network.ui.settings.approvals
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitCodeText
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
@@ -43,8 +45,9 @@ import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
-import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.kit.text
 import com.bringyour.sdk.Sdk
 
 /** What Pending approvals asks for. An item's version goes with what is said of it, so a decision is of what the person read. */
@@ -176,12 +179,41 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
     )
 }
 
+/** What the item warns of. What one of its events warns of stands with the event. */
+@Composable
+private fun approvalWarnings(detail: ApprovalDetail): List<ApprovalNote> {
+    val outside = stringResource(R.string.private_outside)
+    return remember(detail, outside) {
+        listOfNotNull(ApprovalNote(outside).takeIf { detail.page.tainted && !detail.page.saysOutside }) + detail.page.warnings
+    }
+}
+
+/** The warnings again where the page scrolls: nobody presses Approve without a sign of them. The rest of a long one is in the page. */
+@Composable
+private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
+    val words = warnings.map { approvalSentence(it) ?: it.text }.filter { it.isNotBlank() }.distinct()
+    if (words.isEmpty()) return
+    Text(
+        words.joinToString("\n"),
+        style = KitType.detail,
+        color = KitTone.Caution.text,
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().padding(bottom = KitSpace.s),
+    )
+}
+
 /** One item whole. What it does stands before its decisions, which stay in view under it. */
 @Composable
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
     val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "")
     val elsewhere = stringResource(R.string.other_device_no_key_here)
+    val ids = approvalIds(detail)
+    // the ids for support stand after the request, in two blocks
+    val asked = rememberKitAskedPage(remember(detail) { detail.asked }, after = if (ids.isEmpty()) 0 else 2)
+    val scrolls by remember(asked.scroll) { derivedStateOf { asked.scroll.canScrollForward || asked.scroll.canScrollBackward } }
+    val warnings = approvalWarnings(detail)
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
@@ -194,21 +226,21 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
                     ) { ApprovalNotes(detail.page.reasons, KitTone.Caution) }
                 }
-                if (detail.decides) ApprovalDecisions(ui, detail, actions) { revoking = true }
+                if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
+                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
             }
         },
     ) {
         val about = approvalAbout(detail)
-        val ids = approvalIds(detail)
         val safety = stringResource(R.string.team_wait_number)
         val devices = stringResource(R.string.approval_old_devices)
         val support = stringResource(R.string.approval_for_support)
-        KitColumn {
+        KitAskedPage(asked, asks = detail.offersApprove) {
             outcome?.let { note(it, key = "outcome") }
             if (detail.elsewhere) note(elsewhere, key = "elsewhere")
             notes("meanings", detail.page.meanings)
             // before the lines, or they stand under all of what they are about
-            notes("warnings", detail.page.warnings, KitTone.Caution)
+            notes("warnings", warnings, KitTone.Caution)
             if (about.isNotEmpty()) group("about") { ApprovalFieldsCard(about) }
             if (detail.safetyNumber.isNotEmpty()) {
                 title(safety, key = "safety-title")
@@ -255,7 +287,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
 }
 
 @Composable
-private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions, onRevoke: () -> Unit) {
+private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, read: Boolean, actions: ApprovalsActions, onRevoke: () -> Unit) {
     val idle = ui.decidingId.isEmpty()
     val deny: @Composable () -> Unit = {
         KitButton(
@@ -269,7 +301,7 @@ private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, actions: 
     }
     val approve: @Composable () -> Unit = {
         KitButton(
-            KitAction(stringResource(R.string.bot_run_approve), enabled = detail.canApprove && idle) {
+            KitAction(stringResource(R.string.bot_run_approve), enabled = detail.canApprove && read && idle) {
                 actions.decide(detail, Sdk.SidecarDecisionApprove)
             },
             KitWeight.Primary,
@@ -303,7 +335,8 @@ private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildLi
     if (detail.atMillis != 0L) add(aboutField(R.string.approval_field_raised, pageTime(detail.atMillis)))
     if (detail.template || 1 < detail.useCount) add(aboutField(R.string.settings_approval_uses, kitCount(detail.useCount)))
     if (detail.asksPresence) add(aboutField(R.string.approval_field_confirm, stringResource(R.string.other_device_presence_required)))
-    addAll(detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal })
+    // that the run read outside content is a warning, and stands over all this
+    addAll(detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints })
 }
 
 // an id tells a person nothing, and says to support which item it was
@@ -352,8 +385,9 @@ private fun KitColumnScope.events(detail: ApprovalDetail, enabled: Boolean, acti
                 end = if (detail.offersApprove && 1 < detail.events.size) KitEnd.Switch(event.on) { actions.setEvent(event, it) } else KitEnd.None,
                 enabled = enabled,
             )
-            ApprovalFieldsCard(event.fields)
+            // before what they are about, as on the page itself
             if (event.warnings.isNotEmpty()) ApprovalNotesOnCard(event.warnings, KitTone.Caution)
+            ApprovalFieldsCard(event.fields)
         }
     }
 }

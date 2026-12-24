@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSplitRow
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitCount
@@ -79,7 +79,9 @@ internal data class ApprovalField(
     val outside: Boolean = false,
     // which of several it belongs to, from 1; 0 for the only one
     val entry: Long = 0,
-)
+) {
+    val taints: Boolean get() = labelId == Sdk.SidecarApprovalFieldTainted && text == "true"
+}
 
 /** A request's page, as the core made it. */
 @Immutable
@@ -95,6 +97,9 @@ internal data class ApprovalPage(
     // what only support asks for
     val support: List<ApprovalField> = emptyList(),
 ) {
+    /** The run read text from outside before it asked: a warning, and no line among the others. */
+    val tainted: Boolean get() = fields.any { it.taints }
+
     /** One of its own sentences says that content from outside was read. */
     val saysOutside: Boolean get() = warnings.any { it.id == Sdk.SidecarApprovalNoteRequestReadOutside }
 }
@@ -122,7 +127,7 @@ internal fun ApprovalPageParts(page: ApprovalPage, text: String) {
         ApprovalNotes(page.warnings, KitTone.Caution)
         ApprovalNotes(page.reasons, KitTone.Caution)
         if (page.support.isNotEmpty()) {
-            Text(
+            KitText(
                 stringResource(R.string.approval_for_support),
                 style = KitType.detail,
                 color = TextMuted,
@@ -142,7 +147,7 @@ internal fun ApprovalNotes(notes: List<ApprovalNote>, tone: KitTone? = null) {
         // the core's own sentence has its values in it
         val about = if (words == null) emptyList() else note.values.filter { it.kindId == Sdk.SidecarApprovalValueContent }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-            Text(words ?: note.text, style = KitType.detail, color = tone?.text ?: TextPrimary)
+            KitText(words ?: note.text, style = KitType.detail, color = tone?.text ?: TextPrimary)
             ApprovalFields(about.map { ApprovalField(it.id, it.text) })
         }
     }
@@ -174,7 +179,7 @@ private class ShownValue(val text: String, val code: Boolean = false)
 private fun ApprovalFieldLine(field: ApprovalField) {
     val values = shownValues(field)
     val color = if (field.labelId == Sdk.SidecarApprovalFieldTainted && field.text == "true") KitTone.Caution.text else TextPrimary
-    val label = @Composable { Text(approvalFieldName(field), style = KitType.detail, color = TextMuted) }
+    val label = @Composable { KitText(approvalFieldName(field), style = KitType.detail, color = TextMuted) }
     if (field.outside || values.any { '\n' in it.text }) {
         // what someone wrote stands whole under its label, as it was written
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
@@ -189,7 +194,7 @@ private fun ApprovalFieldLine(field: ApprovalField) {
             start = { label() },
             end = {
                 Column {
-                    values.forEach { Text(it.text, style = if (it.code) KitType.command else KitType.detail, color = color) }
+                    values.forEach { KitText(it.text, style = if (it.code) KitType.command else KitType.detail, color = color) }
                 }
             },
         )

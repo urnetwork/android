@@ -115,9 +115,9 @@ internal class KitColumnScope(private val list: LazyListScope) {
     }
 
     /** Quiet words that keep to the card above them. */
-    fun note(text: String, key: Any = "note:$text") {
+    fun note(text: String, key: Any = "note:$text", tone: KitTone = KitTone.Neutral) {
         val gap = gapBefore(KitBlock.Note)
-        list.item(key, contentType = KitBlock.Note) { KitNote(text, Modifier.padding(top = gap)) }
+        list.item(key, contentType = KitBlock.Note) { KitNote(text, Modifier.padding(top = gap), tone) }
     }
 
     /** Anything else: a search field, a choice, an attention card, a chart. */

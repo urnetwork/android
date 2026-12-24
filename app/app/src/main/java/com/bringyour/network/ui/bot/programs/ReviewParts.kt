@@ -22,6 +22,7 @@ import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -116,7 +117,7 @@ internal fun SentenceRow(text: String, supporting: String? = null) {
 
 @Composable
 internal fun ReviewText(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = KitType.body, color = TextPrimary)
+    KitText(text, KitType.body, TextPrimary, modifier)
 }
 
 /** An act that waits for an approval on another device, over what was reviewed. */
@@ -133,10 +134,11 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
 
 /**
  * The foot of a page that is reviewed first: why the last step didn't go
- * through, then the one button. It reviews the form, then does the act.
+ * through, then the one button. It reviews the form, then does the act, once
+ * what it accepts was [read].
  */
 @Composable
-internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit) {
+internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit, read: Boolean = true) {
     if (review.problemId == Sdk.SidecarReviewProblemNotYet) return NotYetNote()
     reviewProblemWords(review.problemId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     val reviewed = review.stageId == Sdk.SidecarReviewStageReview
@@ -144,7 +146,7 @@ internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onA
     KitButton(
         KitAction(
             if (reviewed) act else stringResource(R.string.bot_thr_review),
-            enabled = if (reviewed) review.canAct else review.canReview,
+            enabled = if (reviewed) review.canAct && read else review.canReview,
         ) { if (reviewed) onAct(review.version) else onReview() },
         KitWeight.Primary,
         fill = true,

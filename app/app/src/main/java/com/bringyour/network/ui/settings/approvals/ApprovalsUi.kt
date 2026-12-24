@@ -10,6 +10,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalDetail
 import com.bringyour.sdk.SidecarApprovalRow
 import com.bringyour.sdk.SidecarApprovalsSnapshot
@@ -83,6 +84,15 @@ internal data class ApprovalDetail(
 ) {
     /** This device has a decision to offer. */
     val decides: Boolean get() = offersApprove || canDeny || canRevoke
+
+    /**
+     * What the item asks, whole, to tell one that changed from one that the person
+     * only answered on: neither an event they switched nor a number they compared
+     * makes it another request, though both make another version.
+     */
+    val asked: String
+        get() = listOf(key, kindId, actionId, deviceName, memberId, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices)
+            .joinToString("\n")
 }
 
 /** An event of a calendar write. */

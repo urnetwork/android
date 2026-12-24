@@ -40,11 +40,13 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextPrimary
@@ -266,17 +268,23 @@ private fun PlanStep(step: PlanStepUi, actions: PersonalPlansActions) {
                 KitNote(stringResource(R.string.plans_change_to, step.newAccount))
             },
         )
-        Sdk.SidecarPersonalPlanStepDisclosure -> KitSheet(
-            title = step.planName,
-            onDismiss = actions::cancel,
-            foot = {
-                PlanChanged(step)
-                KitButton(
-                    KitAction(stringResource(R.string.plans_continue_to, step.company)) { actions.proceed(step.revision) }, KitWeight.Primary, fill = true,
-                )
-                KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancel), KitWeight.Text)
-            },
-        ) { PlanDisclosureLines(step) }
+        Sdk.SidecarPersonalPlanStepDisclosure -> {
+            val asked = rememberKitAsked(remember(step) { (listOf(step.text) + step.exposed + step.private).joinToString("\n") })
+            KitSheet(
+                title = step.planName,
+                onDismiss = actions::cancel,
+                foot = {
+                    PlanChanged(step)
+                    KitButton(
+                        KitAction(stringResource(R.string.plans_continue_to, step.company), enabled = asked.read) { actions.proceed(step.revision) },
+                        KitWeight.Primary,
+                        fill = true,
+                    )
+                    KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancel), KitWeight.Text)
+                },
+                asked = asked,
+            ) { PlanDisclosureLines(step) }
+        }
         Sdk.SidecarPersonalPlanStepBrowser, Sdk.SidecarPersonalPlanStepCode, Sdk.SidecarPersonalPlanStepRelay -> KitSheet(
             title = step.machineName.ifEmpty { step.planName },
             onDismiss = actions::cancel,
@@ -302,11 +310,11 @@ private fun PlanChanged(step: PlanStepUi) {
 /** The disclosure whole, in the words the core gives. */
 @Composable
 private fun PlanDisclosureLines(step: PlanStepUi) {
-    Text(step.text, style = KitType.body, color = TextPrimary)
+    KitText(step.text, KitType.body, TextPrimary)
     KitSectionTitle(stringResource(R.string.support_exposed))
-    step.exposed.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+    step.exposed.forEach { KitText(it, KitType.body, TextPrimary) }
     KitSectionTitle(stringResource(R.string.support_private))
-    step.private.forEach { Text(it, style = KitType.body, color = TextPrimary) }
+    step.private.forEach { KitText(it, KitType.body, TextPrimary) }
 }
 
 /** A code to type at the company's address, in any browser. */

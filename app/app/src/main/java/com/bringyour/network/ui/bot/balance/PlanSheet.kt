@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -60,10 +62,16 @@ internal const val COMPUTE_WEB_PAGE = "https://ur.io/app/account/compute"
 @Composable
 internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean) {
     if (ui.sheet.isEmpty()) return
+    // an enclave's terms and its notice, up to the press that starts it
+    val launch = ui.launch?.takeIf { it.terms != null && it.state != Sdk.SidecarComputeLaunchStarted }
+    // that it was shown is no part of what it says
+    val disclosure = launch?.disclosure?.copy(shown = false)
+    val asked = if (launch == null) null else rememberKitAsked(remember(launch.terms, disclosure) { "${launch.terms}\n$disclosure" })
     KitSheet(
         title = planSheetTitle(ui),
         onDismiss = actions::dismiss,
-        foot = { PlanFoot(ui, actions) },
+        foot = { PlanFoot(ui, actions, read = asked == null || asked.read) },
+        asked = asked,
         content = { PlanSheetBody(ui, actions, webLinks) },
     )
 }
@@ -120,9 +128,12 @@ internal fun planReadFails(ui: PlansUi): Boolean =
     ui.read.body != KitBody.Skeleton && ui.read.body != KitBody.Content &&
         (ui.purchase.moneyMoved.isEmpty() || ui.purchase.moneyMoved == Sdk.SidecarComputeMoneyNo)
 
-/** What is said of the payment, why the button is off, and the one button. */
+/**
+ * What is said of the payment, why the button is off, and the one button. An
+ * enclave's terms are accepted, and it is started, only once they were [read].
+ */
 @Composable
-internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions) {
+internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions, read: Boolean = true) {
     Column(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
@@ -139,8 +150,9 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions) {
         // why a guest is asked for a sign-in, before the press that asks
         if (button.signInFirst) KitNote(stringResource(R.string.compute_pay_guest))
         if (button.act.isNotEmpty()) {
+            val accepts = button.act == Sdk.SidecarComputeActAcknowledge || button.act == Sdk.SidecarComputeActStart
             KitButton(
-                KitAction(planButtonWords(ui), enabled = button.ready) { actions.next(button.offerId) },
+                KitAction(planButtonWords(ui), enabled = button.ready && (read || !accepts)) { actions.next(button.offerId) },
                 KitWeight.Primary,
                 fill = true,
                 busy = button.busy || button.reason == Sdk.SidecarComputeReasonLoading,
