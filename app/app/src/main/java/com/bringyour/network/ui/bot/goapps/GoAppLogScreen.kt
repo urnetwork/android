@@ -43,9 +43,15 @@ internal interface GoAppLogActions {
 internal fun GoAppLogTail(lines: List<GoAppLogLine>) {
     SelectionContainer {
         Column(Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
-            lines.forEach { KitCodeText(it.text, style = KitType.code) }
+            lines.forEach { LogLine(it) }
         }
     }
+}
+
+/** One line as it was printed. What the app itself said stands in its own type, so nothing a Go app prints looks like it. */
+@Composable
+private fun LogLine(line: GoAppLogLine) {
+    if (line.app) KitNote(line.text) else KitCodeText(line.text, Modifier.fillMaxWidth(), style = KitType.code)
 }
 
 /** What stands in the place of the log: nothing was printed, it is on its way, or why it can't be read. */
@@ -88,7 +94,7 @@ internal fun GoAppLogFrame(ui: GoAppLogUi?, deviceName: String, host: SidecarHos
                 }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 8, skeletonLines = 1) {}
             },
-        ) { line -> SelectionContainer { KitCodeText(line.text, Modifier.fillMaxWidth(), style = KitType.code) } }
+        ) { line -> SelectionContainer { LogLine(line) } }
     }
 }
 

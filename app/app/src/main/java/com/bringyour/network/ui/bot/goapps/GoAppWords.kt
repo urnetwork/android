@@ -168,6 +168,8 @@ internal fun goAppProblem(ui: GoAppUi): String? {
         Sdk.SidecarGoAppErrorNotAllowed -> stringResource(R.string.go_app_error_rules)
         Sdk.SidecarGoAppErrorNewerApp -> stringResource(R.string.go_app_error_newer)
         Sdk.SidecarStaleOffline -> stringResource(R.string.connected_apps_unconfirmed)
+        // this device can't build or run one
+        Sdk.SidecarViewNotBuilt -> stringResource(R.string.not_available_yet)
         else -> kitFacts(stringResource(R.string.go_app_error_failed), untrusted(ui.errorText))
     }
 }
