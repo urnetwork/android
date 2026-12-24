@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -197,16 +198,16 @@ class KitScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun menu() = page("kit-menu-compact") { Menus() }
 
-    @Test
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun marks() = page("kit-marks-compact") { Marks() }
 
-    @Test
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun marksLight() = page("kit-marks-compact-light", light = true) { Marks() }
 
-    @Test
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun marksWorking() = page("kit-marks-working-compact") { MarksWorking() }
 
-    @Test
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun marksWorkingLight() = page("kit-marks-working-compact-light", light = true) { MarksWorking() }
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
@@ -481,7 +482,8 @@ class KitScreenshotTest : ScreenshotTest() {
         for (scale in listOf(1f, 1.5f, 2f, 3f)) {
             CompositionLocalProvider(LocalDensity provides Density(scale)) {
                 for (tint in listOf(NavSelected, MaterialTheme.colorScheme.onSurfaceVariant)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.m), verticalAlignment = Alignment.CenterVertically) {
+                    // the largest ones take two lines
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.m), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
                         val frame = Modifier.border(KitSpace.hairline, MainBorderBase)
                         for (seconds in listOf(0.2f, 0.6f, 2f)) {
                             KitBurnerMark(remember { KitBurnerMotion().after(seconds) }, contentDescription = null, frame, tint = tint)
