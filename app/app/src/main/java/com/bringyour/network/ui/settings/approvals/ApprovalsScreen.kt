@@ -143,7 +143,7 @@ private fun ApprovalsList(
         empty = stringResource(R.string.settings_approvals_empty),
         failed = stringResource(R.string.approvals_failed),
     )
-    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId) }
+    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId, it.outcomePresenceId) }
     KitScreen(title = stringResource(R.string.settings_pending_approvals), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noApprovals,
@@ -207,8 +207,10 @@ private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
 @Composable
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
-    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "")
-    val elsewhere = stringResource(R.string.other_device_no_key_here)
+    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
+    val elsewhere = if (detail.elsewhereId.isEmpty()) null else {
+        stringResource(presenceText(detail.elsewhereId) ?: R.string.other_device_no_key_here)
+    }
     val ids = approvalIds(detail)
     // the ids for support stand after the request, in two blocks
     val asked = rememberKitAskedPage(remember(detail) { detail.asked }, after = if (ids.isEmpty()) 0 else 2)
@@ -237,7 +239,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         val support = stringResource(R.string.approval_for_support)
         KitAskedPage(asked, asks = detail.offersApprove) {
             outcome?.let { note(it, key = "outcome") }
-            if (detail.elsewhere) note(elsewhere, key = "elsewhere")
+            elsewhere?.let { note(it, key = "elsewhere") }
             notes("meanings", detail.page.meanings)
             // before the lines, or they stand under all of what they are about
             notes("warnings", warnings, KitTone.Caution)

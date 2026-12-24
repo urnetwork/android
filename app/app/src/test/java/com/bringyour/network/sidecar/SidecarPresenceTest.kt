@@ -314,7 +314,29 @@ class SidecarPresenceTest {
             val none = moduleFile("src/$flavor/java/com/bringyour/network/sidecar/SidecarPresenceAuthenticators.kt").readText()
             assertTrue(flavor, none.contains("SidecarPresenceAuthenticatorFactory { null }"))
             assertFalse(flavor, none.contains("Fido"))
+            // its phone signs with a key of its own (owner decision 1154), and Play's keeps its passkey
+            assertTrue(flavor, none.contains("SidecarPresenceKeyHost? = phonePresenceKeyHost(context)"))
         }
+        assertTrue(play.contains("SidecarPresenceKeyHost? = null"))
+    }
+
+    @Test
+    fun aKeyOfThePhonesOwnIsNeverAWeakerOne() {
+        // what only a phone can run: that each use asks, with no time in which an earlier yes counts, and that a key
+        // kept in software alone is dropped. A device test runs the rest (PhonePresenceKeysDeviceTest)
+        val chip = moduleFile("src/main/java/com/bringyour/network/sidecar/KeystorePresenceChip.kt").readText()
+        assertTrue(chip.contains(".setUserAuthenticationRequired(true)"))
+        assertTrue(chip.contains("setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL)"))
+        assertFalse(chip.contains("setUserAuthenticationValidityDurationSeconds"))
+        assertTrue(chip.contains("return inside && info.isUserAuthenticationRequirementEnforcedBySecureHardware"))
+        val create = chip.substringAfter("override fun create(").substringBefore("\n    }\n")
+        assertTrue(create.contains("if (!isInHardware(pair.private))"))
+        val prompt = moduleFile("src/main/java/com/bringyour/network/sidecar/PresencePrompt.kt").readText()
+        assertTrue(prompt.contains("prompt.authenticate(info(asked.ask), BiometricPrompt.CryptoObject(asked.signature))"))
+        val activity = moduleFile("src/main/AndroidManifest.xml").readText()
+            .substringAfter("android:name=\".sidecar.PresencePromptActivity\"").substringBefore("/>")
+        assertTrue(activity.contains("android:exported=\"false\""))
+        assertTrue(activity.contains("android:excludeFromRecents=\"true\""))
     }
 
     @Test

@@ -13,6 +13,7 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.bringyour.sdk.SidecarPresenceKeyHost
 import com.google.android.gms.fido.Fido
 import com.google.android.gms.fido.fido2.api.common.Attachment
 import com.google.android.gms.fido.fido2.api.common.AttestationConveyancePreference
@@ -39,6 +40,10 @@ fun sidecarPresenceAuthenticators(context: Context): SidecarPresenceAuthenticato
     val applicationContext = context.applicationContext
     return SidecarPresenceAuthenticatorFactory { Fido2PresenceAuthenticator(applicationContext) }
 }
+
+/** None on the play flavor, whose phone signs with a passkey (owner decision 1154). */
+@Suppress("UNUSED_PARAMETER")
+internal fun sidecarPresenceKeyHost(context: Context): SidecarPresenceKeyHost? = null
 
 /**
  * §16.6's webauthn-es256 assertion through Google Play services' FIDO2 API
