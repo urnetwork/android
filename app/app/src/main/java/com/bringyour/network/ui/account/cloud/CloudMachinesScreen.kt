@@ -193,6 +193,7 @@ private const val DELETE = "delete"
 @Composable
 private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks) {
     val machine = ui.machine
+    val unfinished = machine?.isUnfinished == true
     var asked by rememberSaveable(ui.openKey) { mutableStateOf("") }
     val unread = stringResource(R.string.cloud_machines_unread)
     val words = pageWords(ui.machineRead, host, empty = unread, failed = unread)
@@ -204,10 +205,11 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
             else -> KitShown(KitBody.Content, KitStale.RefreshFailed, read.retry)
         }
     }
-    val notice = ui.notice?.let { machineNotice(it, machine?.cloudId.orEmpty()) }
+    // the card of an unfinished enclave says itself that the sign-in is missing
+    val notice = ui.notice?.takeUnless { unfinished && ui.needsSignIn && it.errorId == Sdk.SidecarCloudErrorSignIn }
+        ?.let { machineNotice(it, machine?.cloudId.orEmpty()) }
     val idle = ui.actId.isEmpty()
     val stopped = machine?.reasonText?.ifEmpty { null }?.let { stringResource(R.string.cloud_stopped_by, cloudName(machine.cloudId), pageName(it)) }
-    val unfinished = machine?.isUnfinished == true
     val label = machine?.let { cloudLabel(it.kindId, it.cloudId, it.confidentialId) }
     val bills = machine?.let { cloudBills(it.cloudId) }
     KitScreen(
