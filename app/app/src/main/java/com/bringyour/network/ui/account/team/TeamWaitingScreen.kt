@@ -2,11 +2,12 @@ package com.bringyour.network.ui.account.team
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -19,11 +20,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedWords
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -37,6 +40,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -47,7 +51,9 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarTeamWaitingViewController
@@ -247,6 +253,10 @@ private fun TeamWaitingDevice.facts(reason: String?): String? = kitFacts(
 internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamWaitingActions, onBack: () -> Unit) {
     val device = request.device
     val offered = device.reasonId.isEmpty() && !request.mismatch
+    // the whole number is compared, and what the device could read is known, before it is let in
+    val asked = if (!offered) null else rememberKitAsked(
+        remember(device, request.safetyNumber, request.readsId) { "$device\n${request.safetyNumber}\n${request.readsId}" },
+    )
     KitScreen(
         title = stringResource(R.string.waiting_for_approval),
         onBack = onBack,
@@ -264,7 +274,7 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                         },
                         primary = {
                             KitButton(
-                                KitAction(stringResource(R.string.team_wait_matches), enabled = request.canApprove, onClick = { actions.approve(request.id) }),
+                                KitAction(stringResource(R.string.team_wait_matches), enabled = request.canApprove && asked?.read == true, onClick = { actions.approve(request.id) }),
                                 KitWeight.Primary,
                                 fill = true,
                                 busy = request.sending,
@@ -279,7 +289,7 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
             else -> null
         },
     ) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).semantics { isSensitiveData = true }) {
+        val words: @Composable ColumnScope.() -> Unit = {
             KitRow(
                 title = device.name(),
                 supporting = device.facts(reason = null),
@@ -296,10 +306,10 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                 if (request.safetyNumber.isNotEmpty()) TeamSafetyNumber(request.safetyNumber)
             }
             if (offered) {
-                Text(
+                KitText(
                     stringResource(R.string.team_wait_question),
-                    style = KitType.body,
-                    color = TextPrimary,
+                    KitType.body,
+                    TextPrimary,
                     modifier = Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
                 )
                 // the number of a colleague's device is on a screen this person can't see
@@ -307,6 +317,12 @@ internal fun TeamWaitingRequestFrame(request: TeamWaitingRequest, actions: TeamW
                 teamDeviceReads(request.readsId)?.let { TeamWaitingNote(it) }
             }
             if ((offered || request.mismatch) && !request.canRefuse) TeamWaitingNote(stringResource(R.string.team_wait_leave))
+        }
+        val whole = Modifier.fillMaxWidth().semantics { isSensitiveData = true }
+        if (asked == null) {
+            Column(whole.verticalScroll(rememberScrollState()), content = words)
+        } else {
+            KitAskedWords(asked, PageBackground, Modifier.fillMaxSize(), whole, gap = 0.dp, words = words)
         }
     }
 }
@@ -338,10 +354,10 @@ private fun teamWaitingReason(id: String): String? = when (id) {
 internal fun TeamSafetyNumber(groups: List<String>) {
     val name = stringResource(R.string.team_wait_number)
     val number = remember(groups) { groups.chunked(GROUPS_PER_LINE).joinToString("\n") { it.joinToString(" ") } }
-    Text(
+    KitText(
         number,
-        style = KitType.code.copy(textDirection = TextDirection.Ltr),
-        color = TextPrimary,
+        KitType.code.copy(textDirection = TextDirection.Ltr),
+        TextPrimary,
         modifier = Modifier
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.s)
             .semantics { contentDescription = listOf(name, number).joinToString(" ") },

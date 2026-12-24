@@ -42,6 +42,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 
@@ -232,17 +233,23 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
 /** What removing the person signs, asked once, and then what became of it. */
 @Composable
 internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions) {
+    val asks = removal.stateId != Sdk.SidecarTeamStepDone && removal.stateId != Sdk.SidecarTeamStepFailed
+    // nothing is said before it was checked
+    val asked = if (!asks) null else rememberKitAsked(
+        remember(removal) { if (removal.stateId == Sdk.SidecarTeamStepChecking) "" else removal.copy(stateId = "", error = null).toString() },
+    )
     KitSheet(
         title = if (removal.email.isEmpty()) stringResource(R.string.team_remove) else stringResource(R.string.models_remove_title, pageAddress(removal.email)),
         onDismiss = { actions.closeRemoval(removal.id) },
-        foot = { TeamRemovalFoot(removal, actions) },
+        foot = { TeamRemovalFoot(removal, actions, read = asked == null || asked.read) },
+        asked = asked,
         content = { TeamRemovalContent(removal) },
     )
 }
 
 /** The buttons under a removal: Cancel and Remove until it is sent, then Done. */
 @Composable
-internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions) {
+internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions, read: Boolean = true) {
     val close = { actions.closeRemoval(removal.id) }
     if (removal.stateId == Sdk.SidecarTeamStepDone || removal.stateId == Sdk.SidecarTeamStepFailed) {
         KitButton(KitAction(stringResource(R.string.done), onClick = close), KitWeight.Primary, fill = true)
@@ -258,7 +265,7 @@ internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions)
                 KitAction(
                     stringResource(R.string.remove),
                     danger = true,
-                    enabled = removal.stateId == Sdk.SidecarTeamStepConfirm,
+                    enabled = removal.stateId == Sdk.SidecarTeamStepConfirm && read,
                     onClick = { actions.confirmRemoval(removal.id) },
                 ),
                 KitWeight.Primary,
