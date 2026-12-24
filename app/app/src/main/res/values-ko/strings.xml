@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">실행 내용 확인</string>
     <string name="cloud_make_invite">일회용 초대</string>
     <string name="cloud_making_goes_on">이 페이지를 나가도 설정은 계속됩니다.</string>
+    <string name="cloud_making_keep_open">엔클레이브가 준비될 때까지 앱을 열어 두세요. 앱이 닫히면 엔클레이브를 완성할 수 없습니다.</string>
     <string name="cloud_notice_deleted">삭제되었습니다.</string>
     <string name="cloud_notice_resized">머신의 크기를 변경했습니다.</string>
     <string name="cloud_notice_signed_in">이제 이 기기에서 관리할 수 있습니다.</string>

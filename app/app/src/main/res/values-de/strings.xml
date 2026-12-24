@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Prüfen, was darauf läuft</string>
     <string name="cloud_make_invite">Einmalige Einladung</string>
     <string name="cloud_making_goes_on">Du kannst diese Seite verlassen. Die Einrichtung läuft weiter.</string>
+    <string name="cloud_making_keep_open">Lass die App geöffnet, bis die Enklave fertig ist. Wird die App geschlossen, lässt sich die Enklave nicht fertigstellen.</string>
     <string name="cloud_notice_deleted">Gelöscht.</string>
     <string name="cloud_notice_resized">Die Größe der Maschine wurde geändert.</string>
     <string name="cloud_notice_signed_in">Dieses Gerät kann sie jetzt verwalten.</string>

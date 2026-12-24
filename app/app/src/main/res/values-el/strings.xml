@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Έλεγχος του τι εκτελεί</string>
     <string name="cloud_make_invite">Πρόσκληση μίας χρήσης</string>
     <string name="cloud_making_goes_on">Μπορείς να φύγεις από αυτή τη σελίδα. Η ρύθμιση συνεχίζεται.</string>
+    <string name="cloud_making_keep_open">Κρατήστε την εφαρμογή ανοιχτή μέχρι να είναι έτοιμος ο θύλακας. Αν κλείσει η εφαρμογή, ο θύλακας δεν μπορεί να ολοκληρωθεί.</string>
     <string name="cloud_notice_deleted">Διαγράφηκε.</string>
     <string name="cloud_notice_resized">Το μέγεθος του μηχανήματος άλλαξε.</string>
     <string name="cloud_notice_signed_in">Αυτή η συσκευή μπορεί πλέον να το διαχειρίζεται.</string>

@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Sprawdzenie, co uruchamia</string>
     <string name="cloud_make_invite">Jednorazowe zaproszenie</string>
     <string name="cloud_making_goes_on">Możesz opuścić tę stronę. Konfiguracja trwa dalej.</string>
+    <string name="cloud_making_keep_open">Nie zamykaj aplikacji, dopóki enklawa nie będzie gotowa. Jeśli aplikacja się zamknie, enklawy nie da się dokończyć.</string>
     <string name="cloud_notice_deleted">Usunięto.</string>
     <string name="cloud_notice_resized">Zmieniono rozmiar maszyny.</string>
     <string name="cloud_notice_signed_in">To urządzenie może teraz nią zarządzać.</string>

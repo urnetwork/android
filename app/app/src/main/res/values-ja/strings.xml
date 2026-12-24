@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">実行内容を検証</string>
     <string name="cloud_make_invite">1 回限りの招待</string>
     <string name="cloud_making_goes_on">このページを離れてもセットアップは続きます。</string>
+    <string name="cloud_making_keep_open">エンクレーブの準備ができるまで、アプリを開いたままにしてください。アプリが閉じると、エンクレーブを完成させることはできません。</string>
     <string name="cloud_notice_deleted">削除しました。</string>
     <string name="cloud_notice_resized">マシンのサイズを変更しました。</string>
     <string name="cloud_notice_signed_in">このデバイスで管理できるようになりました。</string>

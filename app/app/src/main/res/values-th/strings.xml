@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">ตรวจสอบสิ่งที่เครื่องเรียกใช้</string>
     <string name="cloud_make_invite">คำเชิญแบบใช้ครั้งเดียว</string>
     <string name="cloud_making_goes_on">คุณออกจากหน้านี้ได้ การตั้งค่าจะดำเนินต่อไป</string>
+    <string name="cloud_making_keep_open">เปิดแอปค้างไว้จนกว่า enclave จะพร้อม หากแอปปิด จะทำ enclave ต่อให้เสร็จไม่ได้</string>
     <string name="cloud_notice_deleted">ลบแล้ว</string>
     <string name="cloud_notice_resized">ปรับขนาดเครื่องแล้ว</string>
     <string name="cloud_notice_signed_in">อุปกรณ์นี้จัดการเครื่องได้แล้ว</string>

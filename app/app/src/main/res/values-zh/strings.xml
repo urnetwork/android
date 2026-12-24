@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">检查其运行内容</string>
     <string name="cloud_make_invite">一次性邀请</string>
     <string name="cloud_making_goes_on">您可以离开此页面，设置会继续进行。</string>
+    <string name="cloud_making_keep_open">请保持应用打开，直到飞地准备就绪。如果应用关闭，飞地将无法完成。</string>
     <string name="cloud_notice_deleted">已删除。</string>
     <string name="cloud_notice_resized">已调整机器大小。</string>
     <string name="cloud_notice_signed_in">此设备现在可以管理它。</string>

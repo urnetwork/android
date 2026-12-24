@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Verificar o que ela executa</string>
     <string name="cloud_make_invite">Convite de uso único</string>
     <string name="cloud_making_goes_on">Você pode sair desta página. A configuração continua.</string>
+    <string name="cloud_making_keep_open">Mantenha a app aberta até o enclave estar pronto. Se a app fechar, o enclave não pode ser terminado.</string>
     <string name="cloud_notice_deleted">Excluído.</string>
     <string name="cloud_notice_resized">A máquina foi redimensionada.</string>
     <string name="cloud_notice_signed_in">Este dispositivo já pode gerenciá-la.</string>

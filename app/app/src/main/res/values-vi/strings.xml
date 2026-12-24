@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Kiểm tra những gì máy chạy</string>
     <string name="cloud_make_invite">Lời mời dùng một lần</string>
     <string name="cloud_making_goes_on">Bạn có thể rời trang này. Quá trình thiết lập vẫn tiếp tục.</string>
+    <string name="cloud_making_keep_open">Hãy giữ ứng dụng mở cho đến khi enclave sẵn sàng. Nếu ứng dụng đóng, không thể hoàn tất enclave.</string>
     <string name="cloud_notice_deleted">Đã xóa.</string>
     <string name="cloud_notice_resized">Đã đổi kích thước máy.</string>
     <string name="cloud_notice_signed_in">Thiết bị này hiện có thể quản lý máy.</string>

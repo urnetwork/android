@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Ne çalıştırdığını denetleme</string>
     <string name="cloud_make_invite">Tek kullanımlık davet</string>
     <string name="cloud_making_goes_on">Bu sayfadan ayrılabilirsiniz. Kurulum sürer.</string>
+    <string name="cloud_making_keep_open">Enklav hazır olana kadar uygulamayı açık tutun. Uygulama kapanırsa enklav tamamlanamaz.</string>
     <string name="cloud_notice_deleted">Silindi.</string>
     <string name="cloud_notice_resized">Makine yeniden boyutlandırıldı.</string>
     <string name="cloud_notice_signed_in">Bu cihaz artık onu yönetebilir.</string>

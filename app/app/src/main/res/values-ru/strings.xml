@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Проверка того, что на ней работает</string>
     <string name="cloud_make_invite">Одноразовое приглашение</string>
     <string name="cloud_making_goes_on">Эту страницу можно закрыть. Настройка продолжится.</string>
+    <string name="cloud_making_keep_open">Не закрывайте приложение, пока анклав не будет готов. Если приложение закроется, завершить анклав будет нельзя.</string>
     <string name="cloud_notice_deleted">Удалено.</string>
     <string name="cloud_notice_resized">Размер машины изменён.</string>
     <string name="cloud_notice_signed_in">Теперь это устройство может ею управлять.</string>

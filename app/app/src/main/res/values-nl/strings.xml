@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Controleren wat erop draait</string>
     <string name="cloud_make_invite">Eenmalige uitnodiging</string>
     <string name="cloud_making_goes_on">Je kunt deze pagina verlaten. De installatie gaat door.</string>
+    <string name="cloud_making_keep_open">Houd de app open tot de enclave klaar is. Als de app sluit, kan de enclave niet worden voltooid.</string>
     <string name="cloud_notice_deleted">Verwijderd.</string>
     <string name="cloud_notice_resized">Het formaat van de machine is gewijzigd.</string>
     <string name="cloud_notice_signed_in">Dit apparaat kan de machine nu beheren.</string>

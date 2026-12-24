@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Kontrola toho, co na něm běží</string>
     <string name="cloud_make_invite">Jednorázová pozvánka</string>
     <string name="cloud_making_goes_on">Tuto stránku můžete opustit. Nastavení pokračuje.</string>
+    <string name="cloud_making_keep_open">Nechte aplikaci otevřenou, dokud nebude enkláva hotová. Když se aplikace zavře, enklávu nejde dokončit.</string>
     <string name="cloud_notice_deleted">Smazáno.</string>
     <string name="cloud_notice_resized">Velikost stroje byla změněna.</string>
     <string name="cloud_notice_signed_in">Toto zařízení ho teď může spravovat.</string>

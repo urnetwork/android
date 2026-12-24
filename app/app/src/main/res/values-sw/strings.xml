@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">Kagua inachoendesha</string>
     <string name="cloud_make_invite">Mwaliko wa mara moja</string>
     <string name="cloud_making_goes_on">Unaweza kuondoka kwenye ukurasa huu. Usanidi unaendelea.</string>
+    <string name="cloud_making_keep_open">Acha programu ikiwa wazi hadi enclave iwe tayari. Programu ikifungwa, enclave haiwezi kukamilishwa.</string>
     <string name="cloud_notice_deleted">Imefutwa.</string>
     <string name="cloud_notice_resized">Ukubwa wa mashine umebadilishwa.</string>
     <string name="cloud_notice_signed_in">Kifaa hiki sasa kinaweza kuisimamia.</string>

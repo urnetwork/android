@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">التحقق مما يشغّله</string>
     <string name="cloud_make_invite">دعوة لمرة واحدة</string>
     <string name="cloud_making_goes_on">يمكنك مغادرة هذه الصفحة. يستمر الإعداد.</string>
+    <string name="cloud_making_keep_open">أبقِ التطبيق مفتوحًا حتى يصبح الجيب الآمن جاهزًا. إذا أُغلق التطبيق، فلا يمكن إكمال الجيب الآمن.</string>
     <string name="cloud_notice_deleted">تم الحذف.</string>
     <string name="cloud_notice_resized">تم تغيير حجم الجهاز.</string>
     <string name="cloud_notice_signed_in">يمكن لهذا الجهاز الآن إدارته.</string>

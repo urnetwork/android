@@ -2013,6 +2013,7 @@
     <string name="cloud_make_evidence">Check what it runs</string>
     <string name="cloud_make_invite">One-time invite</string>
     <string name="cloud_making_goes_on">You can leave this page. Setup goes on.</string>
+    <string name="cloud_making_keep_open">Keep the app open until the enclave is ready. If the app closes, the enclave can’t be finished.</string>
     <string name="cloud_notice_deleted">Deleted.</string>
     <string name="cloud_notice_resized">The machine was resized.</string>
     <string name="cloud_notice_signed_in">This device can manage it now.</string>

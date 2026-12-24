@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">यह क्या चलाती है, इसकी जाँच</string>
     <string name="cloud_make_invite">एक बार का आमंत्रण</string>
     <string name="cloud_making_goes_on">आप यह पेज छोड़ सकते हैं। सेटअप चलता रहेगा।</string>
+    <string name="cloud_making_keep_open">एन्क्लेव तैयार होने तक ऐप खुला रखें। ऐप बंद हो गया तो एन्क्लेव पूरा नहीं किया जा सकता।</string>
     <string name="cloud_notice_deleted">हटा दिया गया।</string>
     <string name="cloud_notice_resized">मशीन का आकार बदल दिया गया।</string>
     <string name="cloud_notice_signed_in">यह डिवाइस अब इसे प्रबंधित कर सकता है।</string>

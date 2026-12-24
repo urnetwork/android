@@ -187,6 +187,8 @@ private fun setupNotice(notice: CloudNotice, cloudId: String): String = when (no
     else -> cloudError(notice.errorId, notice.text, cloudId)
 }
 
+private val cloudEnclaves = setOf(Sdk.SidecarCloudKindAgentsEnclave, Sdk.SidecarCloudKindIndexerEnclave)
+
 /** What stays said at a step: what the cloud is asked and may see, what is kept, and who bills. */
 @Composable
 private fun setupNotes(ui: CloudSetupUi): List<String> = when (ui.stepId) {
@@ -196,7 +198,11 @@ private fun setupNotes(ui: CloudSetupUi): List<String> = when (ui.stepId) {
         cloudBills(ui.choice.cloudId),
         if (ui.choice.cloudId == Sdk.SidecarCloudAmazon) cloudSignIn(ui.choice.cloudId) else null,
     )
-    Sdk.SidecarCloudSetupMaking -> if (ui.actId.isEmpty()) emptyList() else listOf(stringResource(R.string.cloud_making_goes_on))
+    Sdk.SidecarCloudSetupMaking -> if (ui.actId.isEmpty()) emptyList() else listOfNotNull(
+        stringResource(R.string.cloud_making_goes_on),
+        // only the running app can finish an enclave, and Android may end one that isn't in front (decision 1260)
+        if ((ui.machine?.kindId ?: ui.choice.kindId) in cloudEnclaves) stringResource(R.string.cloud_making_keep_open) else null,
+    )
     Sdk.SidecarCloudSetupDone -> listOf(stringResource(R.string.cloud_key_keeps), cloudBills(ui.machine?.cloudId.orEmpty()))
     else -> emptyList()
 }

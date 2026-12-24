@@ -1967,6 +1967,7 @@
     <string name="cloud_make_evidence">بررسی آنچه اجرا می‌کند</string>
     <string name="cloud_make_invite">دعوت یک‌بارمصرف</string>
     <string name="cloud_making_goes_on">می‌توانید این صفحه را ترک کنید. راه‌اندازی ادامه می‌یابد.</string>
+    <string name="cloud_making_keep_open">برنامه را تا آماده شدن محفظه باز نگه دارید. اگر برنامه بسته شود، نمی‌توان محفظه را تمام کرد.</string>
     <string name="cloud_notice_deleted">حذف شد.</string>
     <string name="cloud_notice_resized">اندازه ماشین تغییر کرد.</string>
     <string name="cloud_notice_signed_in">این دستگاه اکنون می‌تواند آن را مدیریت کند.</string>
