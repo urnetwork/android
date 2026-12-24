@@ -23,6 +23,9 @@ import com.bringyour.network.ui.settings.SidecarSettings
 import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
 import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.settings.approvals.ApprovalRow
 import com.bringyour.network.ui.settings.approvals.ApprovalsActions
 import com.bringyour.network.ui.settings.approvals.ApprovalsFrame
@@ -87,6 +90,25 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun approvalOfAnAct() = draw("settings-approval-act-expanded") { Approvals(approvals.copy(detail = publish)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfAMail() = draw("settings-approval-mail-compact") { Approvals(approvals.copy(detail = mail)) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun approvalOfAMailRightToLeft() = draw("settings-approval-mail-rtl") { Approvals(approvals.copy(detail = mail)) }
+
+    // a newer version made it, and holds something that this one can't show
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfANewerVersion() = draw("settings-approval-newer-compact") {
+        val page = ApprovalPage(
+            fields = listOf(ApprovalField("postage", "2 stamps", name = "Postage")),
+            reasons = listOf(ApprovalNote("", id = "request_newer")),
+        )
+        Approvals(approvals.copy(detail = mail.copy(actionId = "letter_send", text = "letter_send with 2 stamps", page = page, offersApprove = false, canApprove = false)))
+    }
 
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
@@ -285,11 +307,31 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         version = 1, key = "b", kindId = Sdk.SidecarApprovalKindRequest, actionId = "publish", approvalId = "0190-bb",
         deviceName = "Studio desktop", deviceId = "0190-cc", atMillis = AT, useCount = 1,
         text = "Publish notes.example at port 443",
-        fields = listOf(
-            ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
-            ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+        page = ApprovalPage(
+            fields = listOf(
+                ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
+                ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+            ),
         ),
         asksPresence = true, offersApprove = true, canApprove = true, canDeny = true,
+    )
+
+    // a mail that an agent wants to send, all of it in this app's words
+    private val mail = ApprovalDetail(
+        version = 1, key = "e", kindId = Sdk.SidecarApprovalKindRequest, actionId = "mail_send", approvalId = "0190-ee",
+        deviceName = "Studio desktop", atMillis = AT, useCount = 1, text = "mail_send to sam@example.com",
+        page = ApprovalPage(
+            worded = true,
+            fields = listOf(
+                ApprovalField("from", "", values = listOf(ApprovalValue("from", Sdk.SidecarApprovalValueContent, "build@example.com"))),
+                ApprovalField("to", "", values = listOf("sam@example.com", "noor@example.org").map { ApprovalValue("to", Sdk.SidecarApprovalValueContent, it) }),
+                ApprovalField("agent_reason", "", values = listOf(ApprovalValue("agent_reason", Sdk.SidecarApprovalValueContent, "Sam asked for the build’s result by noon.\nIt is red since this morning.")), outside = true),
+                ApprovalField("answer_by", "", values = listOf(ApprovalValue("answer_by", Sdk.SidecarApprovalValueTime, number = AT + 3_600_000))),
+            ),
+            warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
+            support = listOf(ApprovalField("content_hash", "", values = listOf(ApprovalValue("content_hash", Sdk.SidecarApprovalValueCode, "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")))),
+        ),
+        offersApprove = true, canApprove = true, canDeny = true,
     )
 
     private val automatic = AutoApprovalsUi(
