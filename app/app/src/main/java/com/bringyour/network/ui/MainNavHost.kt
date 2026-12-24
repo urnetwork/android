@@ -244,12 +244,13 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
-import com.bringyour.network.ui.shell.shellNavigationLayout
+import com.bringyour.network.ui.shell.shellNavigation
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -292,8 +293,7 @@ fun MainNavHost(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -342,8 +342,7 @@ fun MainNavHost(
         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
         overlayViewModel = overlayViewModel,
         animateIn = animateIn,
-        targetLink = targetLink,
-        defaultLocation = defaultLocation,
+        link = link,
         activityResultSender = activityResultSender,
         bundleStore = bundleStore,
         isPro = isPro,
@@ -368,8 +367,7 @@ private fun MainNavHostContent(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -439,8 +437,10 @@ private fun MainNavHostContent(
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
     // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
-    // named tabs take the rail in a lower window too, where it holds them
-    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
+    // named tabs take the rail in a lower window too, where it holds them,
+    // smaller or without their names where the height is short
+    val navigation = shellNavigation(windowLayout, shell.titled, shell.tabs.size)
+    val navigationLayout = navigation.layout
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -450,7 +450,7 @@ private fun MainNavHostContent(
 
     val nestedLinkScaffoldState = rememberBottomSheetScaffoldState(
         bottomSheetState = rememberStandardBottomSheetState(
-            initialValue = if (defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
+            initialValue = if (link.defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
             skipHiddenState = false
         )
     )
@@ -530,7 +530,7 @@ private fun MainNavHostContent(
      * already running behind the launcher.
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
-    val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+    val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))
     if (sidecarShell && widgetApp != null) {
         com.bringyour.network.ui.bot.providers.ProviderDialog(widgetApp.providerInbox)
     }
@@ -541,14 +541,13 @@ private fun MainNavHostContent(
             if (landing.tap) {
                 // the dashboard widget and the "connect" email link do what a tap on the Connect tab does
                 selectTopLevelRoute(tab)
-            } else {
+            } else if (tab != currentTopLevelRoute) {
+                // the tab that shows stays as it stands, with what is open over its page
                 showTopLevelRoute(tab)
                 mainNavViewModel.setCurrentTopLevelRoute(tab)
             }
         }
-        landing.screenIds.forEach { screenId ->
-            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
-        }
+        navController.openShellScreens(landing, sidecarShell)
     }
 
     LaunchedEffect(widgetRoute) {
@@ -617,6 +616,20 @@ private fun MainNavHostContent(
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
+        }
+    }
+
+    // a link to one of the app's sections (Q-UI-34), once it is known which
+    // tabs show. Someone who went to another tab meanwhile stays there
+    val sectionLink = askedInFront(SectionLinks.waiting)
+    val sectionLinkTab = remember(sectionLink) { currentTopLevelRoute }
+    LaunchedEffect(sectionLink, shell.settled) {
+        if (sectionLink == null || !shell.settled) {
+            return@LaunchedEffect
+        }
+        val section = SectionLinks.take()
+        if (section != null && currentTopLevelRoute == sectionLinkTab) {
+            mainNavViewModel.landing(section)?.let(openLanding)
         }
     }
 
@@ -1118,8 +1131,7 @@ private fun MainNavHostContent(
 
             NestedLinkBottomSheet(
                 scaffoldState = nestedLinkScaffoldState,
-                targetLink = targetLink,
-                defaultLocation = defaultLocation,
+                link = link,
                 connectViewModel = connectViewModel
             ) {
                 Box(
@@ -1155,7 +1167,7 @@ private fun MainNavHostContent(
                             // the tabs the app always had are icons alone;
                             // the shell's have their titles (Q-UI-18), which
                             // name them, so the icon says nothing more
-                            val titled = shell.titled
+                            val titled = navigation.named
                             shell.tabs.forEach { tab ->
                                 val screen = tab.route ?: return@forEach
                                 item(
@@ -1173,7 +1185,7 @@ private fun MainNavHostContent(
                                             Icon(
                                                 painter = painterResource(id = iconRes),
                                                 contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
-                                                modifier = Modifier.testTag(screen.testTag)
+                                                modifier = navigation.icon.testTag(screen.testTag)
                                             )
                                         }
 
@@ -1192,6 +1204,7 @@ private fun MainNavHostContent(
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,
+                                    modifier = navigation.tab,
                                 )
                             }
                         }
@@ -2868,12 +2881,36 @@ fun MainNavContent(
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
+/** Puts a landing's screens on the tab that shows. Where the last one shows already and is to stay, it stays with what is under it. */
+internal fun NavController.openShellScreens(landing: ShellLanding, shellOpen: Boolean) {
+    val last = landing.screenIds.lastOrNull()?.let { shellPage(it, shellOpen, landing.itemId) }
+    if (landing.once && landing.itemId.isEmpty() && last != null && currentDestination?.hasRoute(last::class) == true) {
+        return
+    }
+    landing.screenIds.forEach { screenId ->
+        openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
+    }
+}
+
 /**
  * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
  * [itemId] where there are many; [once] keeps the one that already shows.
  */
 private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
-    val route = when (screenId) {
+    when (screenId) {
+        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
+        "upgrade_for_balance" -> navigateToUpgradeForBalanceBlock()
+        // the welcome offer, while it is active
+        "upgrade_for_email" -> navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
+        // the payout key's reminder: Earnings with its Key screen
+        "earnings_key" -> BittensorKeyScreenRequests.openReminder()
+        else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
+    }
+}
+
+/** The page behind a SidecarShellScreen id; null for one that is no page of its own or not in this app. */
+private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any? =
+    when (screenId) {
         "settings" -> Route.Settings
         "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
         "widgets" -> Route.Widgets
@@ -2884,16 +2921,9 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
         "storage_move" -> Route.StorageMove
-        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
-        "upgrade_for_balance" -> return navigateToUpgradeForBalanceBlock()
-        // the welcome offer, while it is active
-        "upgrade_for_email" -> return navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-        // the payout key's reminder: Earnings with its Key screen
-        "earnings_key" -> return BittensorKeyScreenRequests.openReminder()
-        else -> return
+        "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
+        else -> null
     }
-    navigate(route) { launchSingleTop = once }
-}
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
     when (setting) {

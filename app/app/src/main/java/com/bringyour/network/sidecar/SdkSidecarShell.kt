@@ -36,7 +36,7 @@ internal class SdkSidecarShell private constructor(
 
     override val isCurrent: Boolean get() = controller.readsApi(apiInUse())
 
-    override fun read(): ShellUi = controller.snapshot.toUi()
+    override fun read(): ShellUi = controller.snapshot.toUi(settled = controller.isSettled)
 
     override fun setDeveloperShell(on: Boolean) = controller.setDeveloperShell(on)
 
@@ -64,7 +64,7 @@ internal class SdkSidecarShell private constructor(
     }
 }
 
-private fun SidecarShellSnapshot.toUi() = ShellUi(
+private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     version = version,
     open = open,
     titled = titled,
@@ -73,6 +73,7 @@ private fun SidecarShellSnapshot.toUi() = ShellUi(
     },
     settingsRows = settingsRows.toUi(),
     bar = bar?.toUi(),
+    settled = settled,
 )
 
 private fun SidecarShellRowList.toUi() = sdkValues(len(), ::get) { ShellRow(it.id, it.groupId, it.enabled) }

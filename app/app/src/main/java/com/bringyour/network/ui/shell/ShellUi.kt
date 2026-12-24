@@ -12,6 +12,8 @@ data class ShellUi(
     val tabs: List<ShellTab>,
     val settingsRows: List<ShellRow> = emptyList(),
     val bar: ShellBar? = null,
+    // it is known which tabs show for the sign-in held now: until then a link to a section waits
+    val settled: Boolean = false,
 ) {
     companion object {
         /** The tabs the app always had, until the sdk's shell says which show. */

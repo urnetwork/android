@@ -44,9 +44,13 @@ class ShellWiringTest {
     @Test
     fun theBarDrawsTheShellsTabsWithTheirTitlesAndBadges() {
         val host = source("ui/MainNavHost.kt")
-        val items = between(host, "navigationSuiteItems = {", "colors = navItemColors,")
+        val items = between(host, "navigationSuiteItems = {", "\n                        }\n")
         assertTrue(items.contains("shell.tabs.forEach { tab ->"))
-        assertTrue(items.contains("val titled = shell.titled"))
+        assertTrue(items.contains("val titled = navigation.named"))
+        // a low rail's smaller icons and lower tabs (ShellNavigationTest)
+        assertTrue(host.contains("shellNavigation(windowLayout, shell.titled, shell.tabs.size)"))
+        assertTrue(items.contains("modifier = navigation.icon.testTag(screen.testTag)"))
+        assertTrue(items.contains("modifier = navigation.tab,"))
         // a titled tab's icon says nothing more; an icon alone keeps its name
         assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
         assertTrue(items.contains("label = if (titled) {"))
@@ -60,6 +64,9 @@ class ShellWiringTest {
         val host = source("ui/MainNavHost.kt")
         assertTrue(host.contains("when (mainNavViewModel.tabTap(currentTopLevelRoute, screen, currentRoute == screen.root)) {"))
         assertTrue(host.contains("mainNavViewModel.landing(route)?.let(openLanding)"))
+        // the tab that shows already is not built again, which would close what is open on its page
+        assertTrue(between(host, "val openLanding: (ShellLanding) -> Unit = { landing ->", "\n    }\n")
+            .contains("} else if (tab != currentTopLevelRoute) {"))
         assertTrue(host.contains("val tabId = mainNavViewModel.tabAfterChange(currentTopLevelRoute)"))
         // the welcome-back sheet's Something else opens the survey where the set keeps it
         assertTrue(host.contains("openFeedback = openFeedbackSurvey,"))
@@ -68,10 +75,27 @@ class ShellWiringTest {
         assertTrue(survey.contains("selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT)"))
     }
 
+    // a link to a section (Q-UI-34), whatever store the app is from: signed in the open app shows,
+    // signed out it waits, and it lands once the shell knows which tabs show
+    @Test
+    fun aLinkToASectionWaitsForTheSignInAndTheTabs() {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+            val login = moduleFile("src/$flavor/java/com/bringyour/network/LoginActivity.kt").readText()
+            val branch = between(login, "} else if (SectionLinks.deliver(u.toString())) {", "} else if (")
+            assertTrue(flavor, branch.contains("if (app.device != null) {\n                        navigateToMain()\n                        return\n"))
+        }
+        val host = source("ui/MainNavHost.kt")
+        assertTrue(host.contains("val sectionLink = askedInFront(SectionLinks.waiting)"))
+        val landing = between(host, "LaunchedEffect(sectionLink, shell.settled) {", "\n    }\n")
+        assertTrue(landing.contains("if (sectionLink == null || !shell.settled) {\n            return@LaunchedEffect"))
+        assertTrue(landing.contains("mainNavViewModel.landing(section)?.let(openLanding)"))
+        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("controller.snapshot.toUi(settled = controller.isSettled)"))
+    }
+
     // each screen the sdk's shell can name, but the tabs' own first screens
     @Test
     fun everyScreenALinkOpensIsMapped() {
-        val opener = between(source("ui/MainNavHost.kt"), "private fun NavController.openShellScreen(", "\n}\n")
+        val opener = between(source("ui/MainNavHost.kt"), "private fun NavController.openShellScreen(", "private fun NavController.openSidecarSetting(")
         for (screenId in listOf(
             "settings", "survey", "widgets", "needs_you", "provider_locations", "contract_stats", "storage",
             "storage_move", "upgrade_for_balance", "upgrade_for_email", "earnings_key",
