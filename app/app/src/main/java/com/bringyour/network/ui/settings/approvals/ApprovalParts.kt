@@ -23,6 +23,7 @@ import com.bringyour.network.ui.kit.KitSplitRow
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.kitAskedEnd
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
@@ -116,16 +117,19 @@ private fun SidecarApprovalNoteValueList.values(): List<ApprovalValue> =
 
 /**
  * All that a request says, for a card: what approving does, its lines, its whole [text] where the lines don't say it all,
- * what this device warns of, why it takes no approval, and last what only support asks for.
+ * what this device warns of, why it takes no approval, and last what only support asks for. That is no part of what is
+ * decided, so Approve doesn't wait for it, as on the request's own page.
  */
 @Composable
 internal fun ApprovalPageParts(page: ApprovalPage, text: String) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        ApprovalNotes(page.meanings)
-        ApprovalFields(page.fields)
-        if (!page.worded && text.isNotEmpty()) KitCode(text)
-        ApprovalNotes(page.warnings, KitTone.Caution)
-        ApprovalNotes(page.reasons, KitTone.Caution)
+        Column(if (page.support.isEmpty()) Modifier else Modifier.kitAskedEnd(), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+            ApprovalNotes(page.meanings)
+            ApprovalFields(page.fields)
+            if (!page.worded && text.isNotEmpty()) KitCode(text)
+            ApprovalNotes(page.warnings, KitTone.Caution)
+            ApprovalNotes(page.reasons, KitTone.Caution)
+        }
         if (page.support.isNotEmpty()) {
             KitText(
                 stringResource(R.string.approval_for_support),

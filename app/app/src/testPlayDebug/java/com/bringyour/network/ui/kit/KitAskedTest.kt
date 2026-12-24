@@ -146,6 +146,27 @@ class KitAskedTest : ScreenshotTest() {
         approve.assertIsEnabled()
     }
 
+    // they stand under the request on a card too, and nobody has to scroll to them before approving
+    @Test
+    fun theIdsForSupportAreNoPartOfWhatIsApproved() {
+        val ids = ApprovalPage(support = (1..40).map { ApprovalField("a_later_id", "id-$it", name = "Id $it") })
+        var request by mutableStateOf("git push origin main")
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalKitCardRoom provides 320.dp) {
+                    BotApprovalCard(BotApproval("a1", version = 1, text = request, canApprove = true, canDeny = true, page = ids)) { decided += "approve" }
+                }
+            }
+        }
+        more.assertIsDisplayed()
+        approve.assertIsEnabled()
+        compose.runOnIdle { request = long }
+        approve.assertIsNotEnabled()
+        more.performClick()
+        approve.assertIsEnabled().performClick()
+        assertEquals(listOf("approve"), decided)
+    }
+
     // the arrow keys, for which nothing has to be pressed
     @OptIn(ExperimentalTestApi::class)
     @Test
