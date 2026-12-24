@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.programs
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -383,6 +384,7 @@ private fun KitColumnScope.how(
             )
         }
         if (page.times != null || page.canSchedule) ScheduleRow(page.times, page.canSchedule, locale, links::schedule)
+        page.times?.let { scheduleWordOf(it) }?.let { SentenceRow(it.text(locale)) }
         ui.notifies?.let { on ->
             KitRow(
                 title = stringResource(R.string.programs_notify_finish),
@@ -442,13 +444,49 @@ private fun ScheduleRow(times: ProgramTimes?, canChange: Boolean, locale: Locale
     KitRow(
         title = stringResource(R.string.programs_schedule),
         supporting = kitFacts(
-            times?.let { programNext(it.paused, it.nextRunAtMillis, locale) },
+            // the sentence below says what paused it, where that is known
+            times?.takeIf { it.pausedForId.isEmpty() }?.let { programNext(it.paused, it.nextRunAtMillis, locale) },
             if (saved == 0L) null else stringResource(R.string.programs_local_month_saving, kitMoney(saved, KitMoney.Balance, locale)),
         ),
         end = KitEnd.Go(if (times == null) stringResource(R.string.none) else null),
         enabled = canChange,
         onClick = onOpen,
     )
+}
+
+/** What came of the schedule's last time, in a sentence that may name it. */
+internal data class ScheduleWord(@StringRes val word: Int, val atMillis: Long = 0) {
+    @Composable
+    fun text(locale: Locale): String = if (atMillis == 0L) stringResource(word) else stringResource(word, programTime(atMillis, locale))
+}
+
+/** Null for a run that ended well, for none, and for a pause this version has no word for. */
+internal fun scheduleWordOf(times: ProgramTimes): ScheduleWord? = when {
+    times.paused -> when (times.pausedForId) {
+        Sdk.SidecarSchedulePausedApproval -> ScheduleWord(R.string.programs_schedule_paused_approval)
+        Sdk.SidecarSchedulePausedModel -> ScheduleWord(R.string.programs_schedule_paused_model)
+        Sdk.SidecarSchedulePausedBudget -> ScheduleWord(R.string.programs_schedule_paused_budget)
+        Sdk.SidecarSchedulePausedBalance -> ScheduleWord(R.string.programs_schedule_paused_balance)
+        Sdk.SidecarSchedulePausedProgram -> ScheduleWord(R.string.programs_schedule_paused_program)
+        else -> null
+    }
+    times.failedId.isNotEmpty() -> ScheduleWord(
+        when (times.failedId) {
+            Sdk.SidecarScheduleFailedProvider -> R.string.programs_schedule_failed_provider
+            Sdk.SidecarScheduleFailedPlanLimit -> R.string.programs_schedule_failed_plan_limit
+            Sdk.SidecarScheduleFailedSpendLimit -> R.string.programs_schedule_failed_spend_limit
+            Sdk.SidecarScheduleFailedUnanswered -> R.string.programs_schedule_failed_unanswered
+            else -> R.string.programs_schedule_failed_unfinished
+        },
+        times.failedAtMillis,
+    )
+    times.interrupted -> ScheduleWord(R.string.programs_schedule_interrupted)
+    else -> when (times.skippedId) {
+        Sdk.SidecarScheduleSkippedLate -> ScheduleWord(R.string.programs_schedule_skipped_late, times.skippedAtMillis)
+        Sdk.SidecarScheduleSkippedBusy -> ScheduleWord(R.string.programs_schedule_skipped_busy, times.skippedAtMillis)
+        Sdk.SidecarScheduleSkippedLimit -> ScheduleWord(R.string.programs_schedule_skipped_limit, times.skippedAtMillis)
+        else -> null
+    }
 }
 
 // where it came from, its template, what went wrong with it, and who has its link
