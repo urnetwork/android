@@ -206,7 +206,7 @@ internal fun KitAskedCard(
         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         // the buttons are measured first, and the words take what is left
-        if (asked != null) KitAskedWords(asked, fill, Modifier.weight(1f, fill = false), words) else words()
+        if (asked != null) KitAskedWords(asked, fill, Modifier.weight(1f, fill = false), words = words) else words()
         buttons(asked == null || asked.read)
     }
 }
