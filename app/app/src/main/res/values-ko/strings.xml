@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">첫 번째 시도에 이미 요금이 청구되었을 수 있습니다. 다시 시도하면 요금이 한 번 더 청구될 수 있습니다.</string>
     <string name="bot_run_model_failed">모델이 변경되지 않았습니다</string>
     <string name="bot_run_model_stopped">%1$s이(가) 답하지 못했습니다</string>
+    <string name="bot_run_model_stopped_unnamed">AI 모델이 답하지 못했습니다</string>
     <string name="bot_run_models_empty">지금은 선택할 수 있는 모델이 없습니다</string>
     <string name="bot_run_models_title">모델</string>
     <string name="bot_run_needs_approval">승인을 기다리고 있습니다.</string>

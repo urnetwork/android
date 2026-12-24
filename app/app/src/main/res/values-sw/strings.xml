@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Huenda jaribio la kwanza limeshatozwa. Kujaribu tena kunaweza kukugharimu mara ya pili.</string>
     <string name="bot_run_model_failed">Modeli haikubadilika</string>
     <string name="bot_run_model_stopped">%1$s haikuweza kujibu</string>
+    <string name="bot_run_model_stopped_unnamed">Modeli ya AI haikuweza kujibu</string>
     <string name="bot_run_models_empty">Hakuna modeli inayoweza kuchaguliwa sasa</string>
     <string name="bot_run_models_title">Modeli</string>
     <string name="bot_run_needs_approval">Inasubiri idhini yako.</string>

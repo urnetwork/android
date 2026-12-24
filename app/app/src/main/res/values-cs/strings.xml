@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">První pokus už mohl být účtován. Další pokus vás může stát peníze podruhé.</string>
     <string name="bot_run_model_failed">Model se nezměnil</string>
     <string name="bot_run_model_stopped">%1$s: odpověď se nepodařila</string>
+    <string name="bot_run_model_stopped_unnamed">Model AI nedokázal odpovědět</string>
     <string name="bot_run_models_empty">Teď nelze zvolit žádný model</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Čeká na vaše schválení.</string>

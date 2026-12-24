@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">最初の試行はすでに課金されている可能性があります。もう一度試すと、二重に費用がかかることがあります。</string>
     <string name="bot_run_model_failed">モデルは変更されませんでした</string>
     <string name="bot_run_model_stopped">%1$s は応答できませんでした</string>
+    <string name="bot_run_model_stopped_unnamed">AI モデルは応答できませんでした</string>
     <string name="bot_run_models_empty">現在選択できるモデルはありません</string>
     <string name="bot_run_models_title">モデル</string>
     <string name="bot_run_needs_approval">あなたの承認を待っています。</string>

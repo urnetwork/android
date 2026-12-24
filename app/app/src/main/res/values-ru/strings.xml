@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">За первую попытку, возможно, уже списаны деньги. Повторная попытка может стоить вам ещё раз.</string>
     <string name="bot_run_model_failed">Модель не изменилась</string>
     <string name="bot_run_model_stopped">%1$s: ответ не получен</string>
+    <string name="bot_run_model_stopped_unnamed">Модель ИИ не смогла ответить</string>
     <string name="bot_run_models_empty">Сейчас нельзя выбрать ни одну модель</string>
     <string name="bot_run_models_title">Модель</string>
     <string name="bot_run_needs_approval">Ожидает вашего одобрения.</string>

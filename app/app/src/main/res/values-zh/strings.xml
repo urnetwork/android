@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">第一次尝试可能已经计费。再试一次可能会让您再付一次费用。</string>
     <string name="bot_run_model_failed">模型未更改</string>
     <string name="bot_run_model_stopped">%1$s 未能回答</string>
+    <string name="bot_run_model_stopped_unnamed">AI 模型未能回答</string>
     <string name="bot_run_models_empty">目前无法选择任何模型</string>
     <string name="bot_run_models_title">模型</string>
     <string name="bot_run_needs_approval">正在等待你的批准。</string>

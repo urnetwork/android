@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">A primeira tentativa pode já ter sido cobrada. Tentar novamente pode custar uma segunda vez.</string>
     <string name="bot_run_model_failed">O modelo não mudou</string>
     <string name="bot_run_model_stopped">%1$s não conseguiu responder</string>
+    <string name="bot_run_model_stopped_unnamed">O modelo de IA não conseguiu responder</string>
     <string name="bot_run_models_empty">Nenhum modelo pode ser escolhido agora</string>
     <string name="bot_run_models_title">Modelo</string>
     <string name="bot_run_needs_approval">Aguarda a sua aprovação.</string>

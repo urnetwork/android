@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Pierwsza próba mogła już zostać naliczona. Ponowna próba może kosztować po raz drugi.</string>
     <string name="bot_run_model_failed">Model nie został zmieniony</string>
     <string name="bot_run_model_stopped">%1$s: nie udało się uzyskać odpowiedzi</string>
+    <string name="bot_run_model_stopped_unnamed">Model AI nie mógł odpowiedzieć</string>
     <string name="bot_run_models_empty">Teraz nie można wybrać żadnego modelu</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Czeka na Twoją zgodę.</string>

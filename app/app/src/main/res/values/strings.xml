@@ -1121,6 +1121,7 @@
     <string name="bot_run_maybe_charged">The first try may have been charged. Trying again may cost you a second time.</string>
     <string name="bot_run_model_failed">The model didn’t change</string>
     <string name="bot_run_model_stopped">%1$s couldn’t answer</string>
+    <string name="bot_run_model_stopped_unnamed">The AI model couldn’t answer</string>
     <string name="bot_run_models_empty">No model can be chosen now</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Waits for your approval.</string>

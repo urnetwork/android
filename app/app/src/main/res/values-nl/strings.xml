@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">De eerste poging is misschien al in rekening gebracht. Opnieuw proberen kan je een tweede keer geld kosten.</string>
     <string name="bot_run_model_failed">Het model is niet gewijzigd</string>
     <string name="bot_run_model_stopped">%1$s kon niet antwoorden</string>
+    <string name="bot_run_model_stopped_unnamed">Het AI-model kon niet antwoorden</string>
     <string name="bot_run_models_empty">Er kan nu geen model worden gekozen</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Wacht op je goedkeuring.</string>

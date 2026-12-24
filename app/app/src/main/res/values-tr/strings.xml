@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">İlk deneme ücretlendirilmiş olabilir. Yeniden denemek size ikinci kez ücrete mal olabilir.</string>
     <string name="bot_run_model_failed">Model değişmedi</string>
     <string name="bot_run_model_stopped">%1$s yanıt veremedi</string>
+    <string name="bot_run_model_stopped_unnamed">Yapay zekâ modeli yanıt veremedi</string>
     <string name="bot_run_models_empty">Şu anda hiçbir model seçilemiyor</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Onayınızı bekliyor.</string>
