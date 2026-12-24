@@ -35,7 +35,8 @@ internal data class BalanceUi(
     val reserves: List<ReserveUi> = emptyList(),
     val storageKeptNanoUsd: Long = 0,
     val storageByteCount: Long = 0,
-    val storageFunded: Boolean = true,
+    // what is kept isn't paid for. Never said of a balance that wasn't read, which has no files either
+    val storagePaused: Boolean = false,
     val planRead: KitShown = read,
     val planName: String = "",
     val planCredits: Long = 0,
@@ -168,7 +169,7 @@ internal fun balanceUi(snapshot: SidecarComputeViewSnapshot, previous: BalanceUi
     },
     storageKeptNanoUsd = snapshot.storageKeptNanoUsd,
     storageByteCount = snapshot.storageByteCount,
-    storageFunded = snapshot.storageFunded,
+    storagePaused = 0 < snapshot.storageByteCount && !snapshot.storageFunded,
     planRead = shown(snapshot.planRead),
     planName = snapshot.planName,
     planCredits = snapshot.planCredits,

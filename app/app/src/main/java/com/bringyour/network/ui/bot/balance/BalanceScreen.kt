@@ -232,7 +232,7 @@ private fun KitColumnScope.warnings(ui: BalanceUi) {
 internal fun StorageKept(viewModel: BalanceViewModel = hiltViewModel()) {
     val ui = viewModel.page.shown() ?: return
     val plans = LocalPlanSheets.current
-    if (ui.storageKeptNanoUsd == 0L && ui.storageFunded) return
+    if (ui.storageKeptNanoUsd == 0L && !ui.storagePaused) return
     KitGroup { StorageRows(ui) { plans?.open(it, "storage") } }
 }
 
@@ -255,7 +255,7 @@ private fun StorageRows(ui: BalanceUi, openPlans: (String) -> Unit) {
             KitNote(stringResource(R.string.compute_tier_retention))
         }
     }
-    if (!ui.storageFunded) {
+    if (ui.storagePaused) {
         WordsRow(stringResource(R.string.compute_tier_paused), onClick = { openPlans(Sdk.SidecarComputeSheetNone) })
     }
 }
@@ -317,7 +317,7 @@ private fun KitColumnScope.plan(ui: BalanceUi, openPlans: (String) -> Unit, mana
 
 /** What is set aside, apart from what can be spent. */
 private fun KitColumnScope.reserves(ui: BalanceUi, actions: BalanceActions, openPlans: (String) -> Unit, titles: BalanceTitles) {
-    if (ui.reserves.isEmpty() && ui.storageKeptNanoUsd == 0L && ui.storageFunded) return
+    if (ui.reserves.isEmpty() && ui.storageKeptNanoUsd == 0L && !ui.storagePaused) return
     title(titles.reserved)
     group("reserves") {
         val locale = planLocale()

@@ -72,7 +72,7 @@ class ComputeScreenshotTest : ScreenshotTest() {
         sample.copy(
             state = "low", balanceNanoUsd = 90 * CENT, availableNanoUsd = 40 * CENT, promoNanoUsd = 20 * CENT, atRiskEnclaveCount = 2,
             planMarket = "google_play",
-            storageFunded = false, payAct = Sdk.SidecarComputePayCredits,
+            storagePaused = true, payAct = Sdk.SidecarComputePayCredits,
         ),
     )
 
