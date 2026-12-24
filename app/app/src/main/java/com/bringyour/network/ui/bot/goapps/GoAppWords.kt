@@ -109,7 +109,8 @@ internal fun goAppPermission(permission: GoAppPermission): Pair<String, String?>
         when {
             folder -> goAppAccess(permission.accessId)
             permission.thing.isEmpty() -> null
-            else -> area
+            // a sentence elsewhere, and here one fact of several
+            else -> area.trimEnd('.', '。', '।')
         },
         untrusted(permission.deviceName),
         goAppUntil(permission.expiresAtMillis),

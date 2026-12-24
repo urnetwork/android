@@ -12,6 +12,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.untrusted
@@ -22,6 +25,7 @@ import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.sdk.Sdk
@@ -69,7 +73,9 @@ internal fun GoAppNewFields(make: GoAppMake?, name: TextFieldValue, onName: (Tex
             supportingText = aboutName,
             enabled = make?.making != true,
         )
-        if (failed != null && aboutName == null) goAppMakeProblem(failed)?.let { KitNote(it) }
+        if (failed != null && aboutName == null) goAppMakeProblem(failed)?.let {
+            KitNote(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, KitTone.Danger)
+        }
     }
 }
 
