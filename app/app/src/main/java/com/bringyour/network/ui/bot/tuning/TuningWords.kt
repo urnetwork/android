@@ -86,8 +86,11 @@ internal fun tuningPauseWords(pauseId: String, untilMillis: Long, locale: Locale
         stringResource(R.string.tuning_pause_plan)
     }
     Sdk.SidecarTuningPauseBalance -> stringResource(R.string.tuning_pause_balance)
+    Sdk.SidecarTuningPauseKeyLimit -> stringResource(R.string.tuning_pause_key_limit)
     Sdk.SidecarTuningPauseRefused -> stringResource(R.string.tuning_pause_refused)
     Sdk.SidecarTuningPauseOutage -> stringResource(R.string.tuning_pause_outage)
+    Sdk.SidecarTuningPauseLost -> stringResource(R.string.tuning_pause_lost)
+    Sdk.SidecarTuningPauseTurn -> stringResource(R.string.tuning_pause_turn)
     Sdk.SidecarTuningPauseComputer -> stringResource(R.string.tuning_pause_computer)
     else -> stringResource(R.string.burner_paused)
 }
@@ -105,8 +108,11 @@ internal fun tuningWhyNotWords(whyNotId: String, whyNot: String, pays: String): 
 
 /** Why the person's settings don't count now. */
 @Composable
-internal fun tuningStaleWords(staleId: String, name: String): String =
-    if (staleId == Sdk.SidecarTuningStaleDevice) stringResource(R.string.tuning_stale_device, name) else stringResource(R.string.tuning_stale)
+internal fun tuningStaleWords(staleId: String, name: String): String = when (staleId) {
+    Sdk.SidecarTuningStaleDevice -> stringResource(R.string.tuning_stale_device, name)
+    Sdk.SidecarTuningStaleOther -> stringResource(R.string.tuning_stale_other)
+    else -> stringResource(R.string.tuning_stale)
+}
 
 /** What pays for a tuning, said before it starts and on the model's page. */
 @Composable
