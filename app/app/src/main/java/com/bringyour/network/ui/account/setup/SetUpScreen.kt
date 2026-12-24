@@ -36,6 +36,7 @@ import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.burner.SecureWindow
 import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.account.storage.leftStorage
+import com.bringyour.network.ui.account.storage.leftStorageWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -97,7 +98,7 @@ internal fun SetUpFrame(
     screenLock: Boolean = true,
     left: List<LeftStorage> = emptyList(),
 ) {
-    val onThisDevice = stringResource(R.string.storage_on_this_device)
+    val leftWords = leftStorageWords()
     val read = when {
         ui != null && (ui.stateId != Sdk.SidecarSetUpReading || ui.offline) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
@@ -114,7 +115,7 @@ internal fun SetUpFrame(
             read(read.shown, words, onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, actions, onBack, screenLock, leaving) { leaving = it }
             }
-            if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, onThisDevice, actions::deleteLeft)
+            if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, leftWords, actions::deleteLeft)
         }
     }
 }

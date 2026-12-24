@@ -149,7 +149,7 @@ private fun StorageList(
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
     val thisDevice = stringResource(R.string.manage_devices_this_device)
-    val onThisDevice = stringResource(R.string.storage_on_this_device)
+    val leftWords = leftStorageWords()
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
             if (notice != null) {
@@ -208,7 +208,7 @@ private fun StorageList(
                 }
             }
             // it is there also while the network's own storage can't be read
-            leftStorage(left, onThisDevice, actions::deleteLeft)
+            leftStorage(left, leftWords, actions::deleteLeft)
         }
     }
 }

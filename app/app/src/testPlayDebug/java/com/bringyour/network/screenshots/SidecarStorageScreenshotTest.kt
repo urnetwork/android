@@ -262,6 +262,18 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         )
     }
 
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun oldStorageAndAnotherPersons() = draw("storage-old-compact-large-font") {
+        Storage(
+            storage,
+            left = listOf(
+                LeftStorage("a", AT, Sdk.SidecarKeptStorageReasonStartOver, deviceName = "Kitchen tablet", canUse = true, byteCount = 3_400_000_000),
+                LeftStorage("b", AT, Sdk.SidecarKeptStorageReasonLeftSignedIn, canDelete = false, byteCount = 120_000_000),
+            ),
+        )
+    }
+
     @Composable
     private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList()) =
         StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left)
