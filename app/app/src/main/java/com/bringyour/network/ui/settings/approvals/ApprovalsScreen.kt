@@ -13,8 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.balance.LocalPlanSheets
 import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitCodeText
@@ -30,6 +32,7 @@ import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -102,7 +105,8 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
             }
         }
     }
-    ApprovalsFrame(page.shown(), host, actions, onBack, planRequests = { PlanRequests() })
+    val memberAsks = LocalPlanSheets.current?.ui?.requests.orEmpty().isNotEmpty()
+    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks) { PlanRequests() }
 }
 
 /** The page in its frame, drawn from state alone. */
@@ -113,13 +117,14 @@ internal fun ApprovalsFrame(
     actions: ApprovalsActions,
     onBack: () -> Unit,
     // what members ask to buy, which the network's billing holds and this page's read does not
+    memberAsks: Boolean = false,
     planRequests: @Composable () -> Unit = {},
 ) {
     val detail = ui?.detail
     KitPanes(
         detail = if (detail == null) null else ({ ApprovalDetailPane(ui, detail, actions) }),
         onCloseDetail = actions::closeDetail,
-        list = { ApprovalsList(ui, host, actions, onBack, planRequests) },
+        list = { ApprovalsList(ui, host, actions, onBack, memberAsks, planRequests) },
     )
 }
 
@@ -129,6 +134,7 @@ private fun ApprovalsList(
     host: SidecarHostState,
     actions: ApprovalsActions,
     onBack: () -> Unit,
+    memberAsks: Boolean,
     planRequests: @Composable () -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -149,7 +155,8 @@ private fun ApprovalsList(
             head = {
                 outcome?.let { note(it, key = "outcome") }
                 block("plan-requests") { planRequests() }
-                read(read.shown, words, onRetry = actions::refresh) {}
+                // a member's request waits too, so with one the page doesn't say that nothing does
+                if (!memberAsks || read.shown.body != KitBody.Empty || read.shown.stale != KitStale.None) read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { row -> ApprovalItem(row, selected = row.key == ui?.detail?.key) { actions.open(row) } }
     }
@@ -342,10 +349,7 @@ private fun approvalOperation(operationId: String): String = when (operationId) 
 private fun ApprovalOldDeviceRow(device: ApprovalOldDevice) {
     KitRow(
         title = pageAddress(device.deviceId),
-        supporting = kitFacts(
-            stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
-            if (device.changedAtMillis == 0L) null else stringResource(R.string.bot_sessions_last_active, pageTime(device.changedAtMillis)),
-        ),
+        supporting = stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
     )
 }
 
