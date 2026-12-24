@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -26,7 +27,6 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
-import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
@@ -132,9 +132,12 @@ private val noDisclosures = KitWindow<DisclosureRow>(emptyList(), KitNewest.Firs
 private fun DisclosureItem(row: DisclosureRow, selected: Boolean, onOpen: () -> Unit) {
     val updated = if (row.changed) stringResource(R.string.settings_disclosure_changed) else null
     val needed = row.standingId == Sdk.SidecarDisclosureNeeded
+    // one without a name goes by its own sentence, whole and once
+    val named = row.labelText.isNotEmpty()
     KitRow(
-        title = row.labelText.ifEmpty { row.disclosureId },
-        supporting = kitFacts(row.summary, updated.takeIf { needed }),
+        title = row.labelText.ifEmpty { row.summary },
+        titleLines = if (named) 0 else KIT_WHOLE,
+        supporting = listOfNotNull(row.summary.takeIf { named }, updated.takeIf { needed }).joinToString("\n").ifEmpty { null },
         end = when {
             needed -> KitEnd.Chip(stringResource(R.string.disclosures_to_read), KitTone.Caution)
             updated != null -> KitEnd.Chip(updated)
@@ -156,7 +159,8 @@ private fun DisclosurePane(detail: DisclosureDetail, noticeId: String, actions: 
     val notice = disclosureNotice(noticeId)
     val standing = disclosureStanding(detail)
     KitScreen(
-        title = detail.text.labelText.ifEmpty { detail.text.id },
+        // the bar has one line, and a sentence stands whole under it
+        title = detail.text.labelText.ifEmpty { stringResource(R.string.disclosures_title) },
         onBack = actions::closeDetail,
         foot = if (!offered) null else {
             {
