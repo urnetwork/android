@@ -186,13 +186,15 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
             )
         }
     }
-    group("drafts") {
-        KitRow(
-            title = stringResource(R.string.templates_drafts),
-            supporting = stringResource(R.string.templates_draft_hint),
-            end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { stringResource(R.string.off) }),
-            onClick = { actions.draftModel(0) },
-        )
+    if (form.template?.canDraft == true) {
+        group("drafts") {
+            KitRow(
+                title = stringResource(R.string.templates_drafts),
+                supporting = stringResource(R.string.templates_draft_hint),
+                end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { stringResource(R.string.off) }),
+                onClick = { actions.draftModel(0) },
+            )
+        }
     }
     if (form.changeId == Sdk.SidecarTemplateDrafts) block("draft-only") { KitNote(stringResource(R.string.templates_draft_settings)) }
 }
@@ -246,13 +248,15 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
         )
         plan.time?.let { KitRow(title = scheduleTimeWords(it), supporting = it.zone.ifEmpty { null }) }
         KitRow(title = stringResource(R.string.bot_run_models_title), end = KitEnd.Value(untrusted(plan.model)))
-        KitRow(
-            title = stringResource(R.string.templates_drafts),
-            supporting = if (plan.draftModel.isEmpty()) null else plan.draftLabel,
-            end = KitEnd.Go(untrusted(plan.draftModel).ifEmpty { stringResource(R.string.off) }),
-            enabled = !review.acting,
-            onClick = { actions.draftModel(review.version) },
-        )
+        if (plan.template?.canDraft == true) {
+            KitRow(
+                title = stringResource(R.string.templates_drafts),
+                supporting = if (plan.draftModel.isEmpty()) null else plan.draftLabel,
+                end = KitEnd.Go(untrusted(plan.draftModel).ifEmpty { stringResource(R.string.off) }),
+                enabled = !review.acting,
+                onClick = { actions.draftModel(review.version) },
+            )
+        }
         KitRow(title = stringResource(R.string.templates_branch), supporting = text.each, end = KitEnd.Value(untrusted(plan.prefix)))
     }
     title(text.costs)

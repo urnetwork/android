@@ -125,7 +125,7 @@ internal data class ScheduleLink(val label: String, val link: String, val target
 @Immutable
 internal data class ScheduleTemplate(
     val id: String,
-    val release: String,
+    val version: String,
     val repository: String,
     val prefix: String,
     val files: List<String>,
@@ -164,7 +164,7 @@ internal fun SidecarProgramScheduleForm.toTime() = ScheduleTime(
     dueHour = dueHour.toInt(),
     dueMinute = dueMinute.toInt(),
     dueMinutes = dueMinutes.toInt(),
-    zone = zone,
+    zone = timeZone,
 )
 
 private fun SidecarProgramScheduleForm.toUi() = ScheduleForm(
@@ -194,7 +194,7 @@ private fun SidecarProgramScheduleTerms.toUi() = ScheduleTerms(
     narrows = narrows,
     widens = widens.strings(),
     agents = sdkValues(agents.len(), agents::get) { it.toUi() },
-    time = `when`?.toTime()?.copy(zone = zone),
+    time = `when`?.toTime()?.copy(zone = timeZone),
     runnerName = runnerName,
     catchUpMinutes = catchUpMinutes,
     pauseMinutes = pauseMinutes,
@@ -206,7 +206,7 @@ private fun SidecarProgramScheduleTerms.toUi() = ScheduleTerms(
     monthBudgetNanoUsd = monthBudgetNanoUsd,
     cheapest = if (hasCheapest) ScheduleCheapest(cheapest, cheapestSeconds, cheapestSavesNanoUsd) else null,
     template = template?.let {
-        ScheduleTemplate(it.id, it.release, it.repository, it.prefix, it.files.strings(), it.draftModel, it.draftLabel, it.draftNanoUsd)
+        ScheduleTemplate(it.id, it.version, it.repository, it.prefix, it.files.strings(), it.draftModel, it.draftLabel, it.draftNanoUsd)
     },
 )
 

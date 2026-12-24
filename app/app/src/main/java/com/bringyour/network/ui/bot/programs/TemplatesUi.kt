@@ -34,6 +34,8 @@ internal data class Template(
     val languages: List<String>,
     val installs: List<String>,
     val time: ScheduleTime?,
+    // whether a model may draft beside its agents
+    val canDraft: Boolean,
     val sha256: String,
 )
 
@@ -163,6 +165,7 @@ private fun SidecarTemplate.toUi() = Template(
     languages = languages.strings(),
     installs = installs.strings(),
     time = `when`?.toTime(),
+    canDraft = canDraft,
     sha256 = sha256,
 )
 
