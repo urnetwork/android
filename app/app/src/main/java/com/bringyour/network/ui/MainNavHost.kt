@@ -135,6 +135,9 @@ import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
+import com.bringyour.network.ui.bot.git.GitPages
+import com.bringyour.network.ui.bot.git.GitRoute
+import com.bringyour.network.ui.bot.git.GitScreen
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
@@ -2302,6 +2305,22 @@ fun MainNavContent(
                         AgentSettingsScreen(
                             onBack = { navController.popBackStack() },
                             openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
+                            openGit = { navController.navigate(GitRoute()) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<GitRoute> { entry ->
+                    if (sidecarShell) {
+                        GitScreen(
+                            onBack = { navController.popBackStack() },
+                            pages = GitPages(
+                                connectedServices = { navController.navigate(Route.ConnectedServices) },
+                                providerKeys = { navController.navigate(Route.BotModelSettings) },
+                                plans = { navController.navigate(Route.Plans) },
+                            ),
+                            openPerson = entry.toRoute<GitRoute>().person,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }

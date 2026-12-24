@@ -65,10 +65,11 @@ internal fun AgentSettingsScreen(
     onBack: () -> Unit,
     // T34, null while the app has no page of it
     openInstructions: (() -> Unit)? = null,
+    openGit: (() -> Unit)? = null,
     viewModel: AgentSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
-    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host)
+    AgentSettingsFrame(viewModel.page.shown() ?: AgentSettingsUi(read = pageReadOf(host)), viewModel, onBack, openInstructions, host, openGit)
 }
 
 /** T72 over its values: what a run takes where nothing else says, then what is read for work left open. */
@@ -79,6 +80,7 @@ internal fun AgentSettingsFrame(
     onBack: () -> Unit,
     openInstructions: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
+    openGit: (() -> Unit)? = null,
 ) {
     val unread = stringResource(R.string.agent_prefs_unavailable)
     val titles = AgentTitles(
@@ -101,6 +103,10 @@ internal fun AgentSettingsFrame(
             read(ui.read.shown, words[0], actions::refresh, skeletonRows = 5) {
                 if (openInstructions != null) group("instructions") { InstructionsRow(ui, openInstructions) }
                 defaults(ui, actions, titles) { sheet = it }
+            }
+            // a page of its own, which opens whatever these settings say
+            if (openGit != null) group("git") {
+                KitRow(stringResource(R.string.git_title), supporting = stringResource(R.string.git_row), end = KitEnd.Go(), onClick = openGit)
             }
             if (ui.read.isLoading) return@KitColumn
             read(ui.digestRead.shown, words[1], actions::refresh, key = "digest", skeletonRows = 1, inCard = true) {
