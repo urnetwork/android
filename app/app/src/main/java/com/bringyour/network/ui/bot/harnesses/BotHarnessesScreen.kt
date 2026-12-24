@@ -45,6 +45,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.shown
@@ -109,6 +110,7 @@ internal fun BotHarnessesFrame(
         unavailable = hostWords ?: if (ui?.errorId == "refused") refused else failed,
         notAllowed = refused,
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+        unavailableAction = host?.let { pageHostAction(it) },
     )
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val devices = stringResource(R.string.remote_harnesses_devices)

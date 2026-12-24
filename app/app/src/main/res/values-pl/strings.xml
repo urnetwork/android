@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Zakończono: %1$s</string>
     <string name="bot_thr_done_restore">Przywrócono: %1$s</string>
     <string name="bot_thr_drop">Odrzuć</string>
+    <string name="bot_thr_drop_late">Działanie już się rozpoczęło.</string>
+    <string name="bot_thr_drop_taken">Prośba została wycofana.</string>
+    <string name="bot_thr_drop_unconfirmed">Prośba została wycofana. Drugie urządzenie jeszcze tego nie potwierdziło.</string>
     <string name="bot_thr_dropped">Porzucone</string>
     <string name="bot_thr_editor">Otwórz edytor</string>
     <string name="bot_thr_effect_check">Sprawdzenie</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Ignorowane pliki, bez archiwizacji</string>
     <string name="bot_thr_lost">Gałęzi lub folderu już nie ma</string>
     <string name="bot_thr_merge">Scal i wyślij</string>
+    <string name="bot_thr_note_action_dropped">Późniejsza zgoda nic nie zrobi. Agent musi zapytać ponownie.</string>
     <string name="bot_thr_note_archive_bytes">Archiwum zajmuje %1$s.</string>
     <string name="bot_thr_note_archived">Archiwizowane przez %1$d dni, oprócz ignorowanych plików. Przywrócić to może tylko %2$s.</string>
     <string name="bot_thr_note_continue">Przebieg idzie dalej z: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Commity się nie zmieniają. Jeśli ten tekst jest w którymś z nich, zmień hasło lub klucz.</string>
     <string name="private_context">Kontekst</string>
     <string name="private_copies">Wcześniejsze kopie i eksporty mogą nadal zawierać tę wartość.</string>
-    <string name="private_counts">%1$d trafień · %2$d uruchomień · %3$d eksportów</string>
+    <string name="private_counts">Trafienia %1$d · Uruchomienia %2$d · Eksporty %3$d</string>
     <string name="private_decision">Decyzja</string>
     <string name="private_dns_open_settings">Otwórz ustawienia sieci</string>
     <string name="private_dns_strict_notice">Prywatny DNS jest ustawiony na %1$s. Android wysyła zapytania bezpośrednio tam, zamiast przez URnetwork. Jeśli strony przestaną się ładować, ustaw Prywatny DNS na Automatyczny.</string>
@@ -4461,6 +4465,12 @@
         <item quantity="few">Pytania %1$d</item>
         <item quantity="many">Pytania %1$d</item>
         <item quantity="other">Pytania %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d przebieg zgłasza ten problem</item>
+        <item quantity="few">%1$d przebiegi zgłaszają ten problem</item>
+        <item quantity="many">%1$d przebiegów zgłasza ten problem</item>
+        <item quantity="other">%1$d przebiegu zgłasza ten problem</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">Niescalone %1$d</item>

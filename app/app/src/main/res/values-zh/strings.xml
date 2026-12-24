@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">已完成：%1$s</string>
     <string name="bot_thr_done_restore">已恢复：%1$s</string>
     <string name="bot_thr_drop">丢弃</string>
+    <string name="bot_thr_drop_late">操作已经开始。</string>
+    <string name="bot_thr_drop_taken">其请求已撤回。</string>
+    <string name="bot_thr_drop_unconfirmed">请求已撤回。另一台设备尚未确认。</string>
     <string name="bot_thr_dropped">已放弃</string>
     <string name="bot_thr_editor">打开编辑器</string>
     <string name="bot_thr_effect_check">检查</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">被忽略的文件，不会存档</string>
     <string name="bot_thr_lost">它的分支或文件夹已不存在</string>
     <string name="bot_thr_merge">合并并推送</string>
+    <string name="bot_thr_note_action_dropped">之后再批准不会有任何作用。智能体必须重新请求。</string>
     <string name="bot_thr_note_archive_bytes">存档占用 %1$s。</string>
     <string name="bot_thr_note_archived">存档 %1$d 天，被忽略的文件除外。只有 %2$s 可以恢复。</string>
     <string name="bot_thr_note_continue">运行将继续使用：%1$s</string>
@@ -4428,6 +4432,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">%1$d 个问题</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">%1$d 次运行报告了此问题</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">%1$d 项未合并</item>

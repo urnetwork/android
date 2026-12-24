@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Завершено: %1$s</string>
     <string name="bot_thr_done_restore">Восстановлено: %1$s</string>
     <string name="bot_thr_drop">Отбросить</string>
+    <string name="bot_thr_drop_late">Действие уже началось.</string>
+    <string name="bot_thr_drop_taken">Запрос отозван.</string>
+    <string name="bot_thr_drop_unconfirmed">Запрос отозван. Другое устройство ещё не подтвердило это.</string>
     <string name="bot_thr_dropped">Отброшено</string>
     <string name="bot_thr_editor">Открыть редактор</string>
     <string name="bot_thr_effect_check">Проверка</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Игнорируемые файлы, не архивируются</string>
     <string name="bot_thr_lost">Ветки или папки больше нет</string>
     <string name="bot_thr_merge">Объединить и отправить</string>
+    <string name="bot_thr_note_action_dropped">Одобрение, данное позже, ничего не сделает. Агент должен запросить снова.</string>
     <string name="bot_thr_note_archive_bytes">Архив занимает %1$s.</string>
     <string name="bot_thr_note_archived">Хранится в архиве %1$d дн., кроме игнорируемых файлов. Восстановить может только %2$s.</string>
     <string name="bot_thr_note_continue">Запуск продолжится с: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Коммиты не изменяются. Если этот текст есть в одном из них, смените пароль или ключ.</string>
     <string name="private_context">Контекст</string>
     <string name="private_copies">Значение может остаться в старых копиях и экспортированных данных.</string>
-    <string name="private_counts">Совпадений %1$d · запусков %2$d · экспортов %3$d</string>
+    <string name="private_counts">Совпадения %1$d · Запуски %2$d · Экспорты %3$d</string>
     <string name="private_decision">Решение</string>
     <string name="private_dns_open_settings">Открыть настройки сети</string>
     <string name="private_dns_strict_notice">Частный DNS задан как %1$s. Android отправляет запросы напрямую туда, а не через URnetwork. Если сайты перестают загружаться, установите для частного DNS значение «Автоматически».</string>
@@ -4461,6 +4465,12 @@
         <item quantity="few">Вопросы %1$d</item>
         <item quantity="many">Вопросы %1$d</item>
         <item quantity="other">Вопросы %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d запуск сообщает об этой проблеме</item>
+        <item quantity="few">%1$d запуска сообщают об этой проблеме</item>
+        <item quantity="many">%1$d запусков сообщают об этой проблеме</item>
+        <item quantity="other">%1$d запуска сообщают об этой проблеме</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">Без слияния %1$d</item>

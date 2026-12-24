@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Afgerond: %1$s</string>
     <string name="bot_thr_done_restore">Hersteld: %1$s</string>
     <string name="bot_thr_drop">Verwerpen</string>
+    <string name="bot_thr_drop_late">De actie was al begonnen.</string>
+    <string name="bot_thr_drop_taken">Het verzoek is ingetrokken.</string>
+    <string name="bot_thr_drop_unconfirmed">Het verzoek is ingetrokken. Het andere apparaat heeft het nog niet bevestigd.</string>
     <string name="bot_thr_dropped">Verworpen</string>
     <string name="bot_thr_editor">Editor openen</string>
     <string name="bot_thr_effect_check">Controle</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Genegeerde bestanden, niet gearchiveerd</string>
     <string name="bot_thr_lost">De branch of map is weg</string>
     <string name="bot_thr_merge">Samenvoegen en pushen</string>
+    <string name="bot_thr_note_action_dropped">Een latere goedkeuring doet niets. De agent moet het opnieuw vragen.</string>
     <string name="bot_thr_note_archive_bytes">Het archief is %1$s groot.</string>
     <string name="bot_thr_note_archived">%1$d dagen gearchiveerd, behalve genegeerde bestanden. Alleen %2$s kan het herstellen.</string>
     <string name="bot_thr_note_continue">De run gaat door met: %1$s</string>
@@ -2956,7 +2960,7 @@
     <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Eerdere kopieën en exports kunnen deze waarde nog bevatten.</string>
-    <string name="private_counts">%1$d treffers · %2$d uitvoeringen · %3$d exports</string>
+    <string name="private_counts">Treffers %1$d · Uitvoeringen %2$d · Exports %3$d</string>
     <string name="private_decision">Beslissing</string>
     <string name="private_dns_open_settings">Netwerkinstellingen openen</string>
     <string name="private_dns_strict_notice">Privé-DNS is ingesteld op %1$s. Android stuurt aanvragen rechtstreeks daarheen in plaats van via URnetwork. Als sites niet meer laden, stel Privé-DNS dan in op Automatisch.</string>
@@ -4439,6 +4443,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d vraag</item>
         <item quantity="other">%1$d vragen</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d run meldt dit probleem</item>
+        <item quantity="other">%1$d runs melden dit probleem</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">%1$d niet samengevoegd</item>
