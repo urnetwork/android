@@ -327,8 +327,13 @@ internal fun pageWords(
     ),
     notAllowed = notAllowed,
     stale = pageStale(read.shown, read.updatedAtMillis),
-    unavailableAction = (host as? SidecarHostState.Unavailable)?.retry?.let { KitAction(stringResource(R.string.retry), onClick = it) },
+    unavailableAction = pageHostAction(host),
 )
+
+/** What a page offers where the sidecar can't run: another try, where that can help ([KitReadWords.unavailableAction]). */
+@Composable
+internal fun pageHostAction(host: SidecarHostState): KitAction? =
+    (host as? SidecarHostState.Unavailable)?.retry?.let { KitAction(stringResource(R.string.retry), onClick = it) }
 
 /** "Offline · Updated 3 hr. ago": why what is shown is old, and when it is from. Null while it isn't old. */
 @Composable

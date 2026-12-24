@@ -40,6 +40,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pagePercent
+import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -183,6 +184,7 @@ internal fun BotSessionsFrame(
         ),
         notAllowed = stringResource(R.string.bot_sessions_refused),
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+        unavailableAction = host?.let { pageHostAction(it) },
     )
     val shown = when {
         host != null -> pageReadOf(host).shown

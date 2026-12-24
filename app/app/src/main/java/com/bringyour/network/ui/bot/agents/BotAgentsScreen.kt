@@ -80,6 +80,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -188,6 +189,7 @@ internal fun BotAgentsFrame(
         unavailable = stringResource(if (host != null) sidecarStateWords(host).lineId else R.string.sidecar_state_unavailable),
         notAllowed = stringResource(R.string.sidecar_state_unavailable),
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+        unavailableAction = host?.let { pageHostAction(it) },
     )
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val content = ui?.takeIf { host == null }
