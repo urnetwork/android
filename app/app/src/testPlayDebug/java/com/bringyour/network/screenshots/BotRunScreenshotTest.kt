@@ -436,7 +436,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
                 ),
             ),
         ),
-        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground, jobReason = "It takes longer than a minute")),
+        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground)),
         row(
             "7", Sdk.SidecarThreadPlan,
             BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),

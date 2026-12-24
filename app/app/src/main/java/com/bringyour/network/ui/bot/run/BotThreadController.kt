@@ -76,8 +76,6 @@ internal data class BotThreadTool(
     val canReadOutput: Boolean = false,
     val diff: BotThreadDiff? = null,
     val search: BotThreadSearch? = null,
-    val jobReason: String = "",
-    val jobError: String = "",
     // what became of a parked one once that was decided
     val parkedOutcome: String = "",
     // an Sdk.SidecarThreadNeeds* id: what a parked call waits for, or a failed one was refused for want of; and its path
@@ -298,8 +296,6 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
                     search.nanoUsd, search.disclosureId,
                 )
             },
-            jobReason = tool.jobReason,
-            jobError = tool.jobError,
             parkedOutcome = tool.parkedOutcome,
             callId = tool.callId,
         )
