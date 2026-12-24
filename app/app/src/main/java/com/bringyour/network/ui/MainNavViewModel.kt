@@ -190,6 +190,8 @@ sealed class Route {
     @Serializable object BotModels : Route()
     // T49, from Settings and from the picker
     @Serializable object BotModelSettings : Route()
+    // better settings for a model, found on this device: from Settings > Models
+    @Serializable object BotTuning : Route()
     @Serializable object BotBalance : Route()
     @Serializable object SupportConversation : Route()
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
