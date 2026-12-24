@@ -27,7 +27,8 @@ internal data class ArchiveUi(
     // an Sdk.SidecarReviewProblem* value
     val proposalProblemId: String = "",
     val history: Boolean = false,
-    // of a share: whom its link is asked for, and whom the network lets it be for, as Sdk.SidecarShare* values
+    // of a share: whom its link is asked for, and whom the network lets it be for, as Sdk.SidecarShare* values; "" and none
+    // where the review names someone that this version has no word for
     val audienceId: String = "",
     val audienceIds: List<String> = emptyList(),
     // the review of what leaves, and what does
@@ -172,8 +173,7 @@ internal fun archiveController(controller: SidecarProgramArchiveViewController) 
             proposalProblemId = snapshot.proposalProblem,
             history = snapshot.history,
             audienceId = snapshot.audience,
-            // held while the choice is reviewed again, so that it stays in its place
-            audienceIds = snapshot.contents?.audiences?.strings()?.filter { linkFor(it) != LinkFor.Unsaid } ?: previous?.audienceIds.orEmpty(),
+            audienceIds = snapshot.audiences.strings(),
             review = snapshot.review.toUi(),
             contents = snapshot.contents?.toUi(),
             writtenByteCount = snapshot.writtenByteCount,
