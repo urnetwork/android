@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">Πες μας ποιος είσαι πραγματικά. Εισαγάγετε τον κωδικό που σας\nστείλαμε για να επαληθεύσετε την ταυτότητά σας.</string>
     <string name="login_verify_header">Έχετε ένα email</string>
     <string name="longest_streak">Μεγαλύτερο σερί</string>
+    <string name="lost_keys_admit_admin">Αυτή τη συσκευή πρέπει να την εγκρίνει ένας διαχειριστής.</string>
+    <string name="lost_keys_admit_admin_and_code">Αυτή τη συσκευή πρέπει να την εγκρίνει ένας διαχειριστής και χρειάζεστε και τον κωδικό ανάκτησης.</string>
+    <string name="lost_keys_admit_code">Ο κωδικός ανάκτησης εγκρίνει αυτή τη συσκευή.</string>
+    <string name="lost_keys_admit_code_later">Ο κωδικός ανάκτησης εγκρίνει αυτή τη συσκευή. Αυτό διαρκεί 72 ώρες αφότου τον εισαγάγετε. Τότε θα χρειαστείτε ξανά τον κωδικό.</string>
+    <string name="lost_keys_admit_device">Αυτή τη συσκευή πρέπει να την εγκρίνει άλλη συσκευή σας. Πρέπει να είναι μία στην οποία το Burner ανοίγει ακόμη.</string>
+    <string name="lost_keys_admit_nobody">Κανείς δεν μπορεί να εγκρίνει ξανά αυτή τη συσκευή: δεν υπάρχει άλλη συνδεδεμένη συσκευή ούτε κωδικός ανάκτησης. Η υπόλοιπη εφαρμογή λειτουργεί όπως πριν.</string>
+    <string name="lost_keys_admit_or_code">Ή χρησιμοποιήστε τον κωδικό ανάκτησης.</string>
+    <string name="lost_keys_admit_or_code_later">Ή χρησιμοποιήστε τον κωδικό ανάκτησης. Εγκρίνει αυτή τη συσκευή 72 ώρες αφότου τον εισαγάγετε. Τότε θα χρειαστείτε ξανά τον κωδικό.</string>
+    <string name="lost_keys_admit_unknown">Δεν μπορούμε να καταλάβουμε ποιος μπορεί να εγκρίνει αυτή τη συσκευή. Αν είναι η μοναδική σας συσκευή και δεν έχετε κωδικό ανάκτησης, ίσως να μην μπορέσετε να μπείτε ξανά στο Burner και στο Bot.</string>
+    <string name="lost_keys_code_help">Οι 12 λέξεις σας τα ανοίγουν όλα ξανά.</string>
+    <string name="lost_keys_no_connection">Δεν υπάρχει σύνδεση.</string>
+    <string name="lost_keys_open">Άνοιγμα</string>
+    <string name="lost_keys_open_failed">Αυτό δεν πέτυχε. Δοκιμάστε ξανά.</string>
+    <string name="lost_keys_start">Νέα αρχή</string>
+    <string name="lost_keys_start_back">Μπορείτε να επιστρέψετε στην παλιά συσκευή με τον κωδικό ανάκτησης, μέχρι να εγκρίνει αυτήν εδώ μια άλλη συσκευή. Μετά από αυτό, όσα κρατούσε εδώ χάνονται. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
+    <string name="lost_keys_start_back_pass">Μπορείτε να επιστρέψετε στην παλιά συσκευή με την παλιά φράση πρόσβασης, μέχρι να εγκρίνει αυτήν εδώ μια άλλη συσκευή. Μετά από αυτό, όσα κρατούσε εδώ χάνονται. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
+    <string name="lost_keys_start_body">Όσα κρατούσε για αυτό το δίκτυο χάνονται. Αν αυτή είναι η μοναδική σας συσκευή, χάνονται και όσα μόνο αυτή μπορούσε να ανοίξει. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
+    <string name="lost_keys_start_changed">Άλλαξε το ποιος μπορεί να εγκρίνει αυτή τη συσκευή. Ελέγξτε παραπάνω και δοκιμάστε ξανά.</string>
+    <string name="lost_keys_start_failed">Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="lost_keys_start_title">Νέα αρχή σε αυτή τη συσκευή;</string>
+    <string name="lost_keys_text">Αυτή η συσκευή έχασε τα κλειδιά της για αυτό το δίκτυο. Χωρίς αυτά δεν μπορεί να ανοίξει όσα κρατούσε εδώ.</string>
+    <string name="lost_keys_title">Χαμένα κλειδιά</string>
     <string name="low_data_warning_byte_count">Απομένουν μόνο %1$s δεδομένων.</string>
     <string name="low_data_warning_percent">Απομένει μόνο το %1$d%% των δεδομένων σας (%2$s).</string>
     <string name="low_data_warning_title">Τα δεδομένα σας τελειώνουν</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">Υπενθύμιση πριν τη χρέωση</string>
     <string name="offer_timeline_today">Σήμερα</string>
     <string name="offer_timeline_trial_starts">Ξεκινά η δωρεάν δοκιμή</string>
+    <string name="old_passphrase">Παλιά φράση πρόσβασης</string>
     <string name="on">Ενεργό</string>
     <string name="onboarding_step_of">Βήμα %1$d από %2$d</string>
     <string name="one_gib_per_day">1 GiB/ημέρα</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">Ο παλιός κωδικός σας παραμένει ενεργός.</string>
     <string name="recovery_code_old_until">Ο παλιός κωδικός σας ισχύει μέχρι να ενεργοποιηθεί αυτός.</string>
     <string name="recovery_code_three_days">Με μια δεύτερη συσκευή αποκτάτε ξανά πρόσβαση αμέσως. Μόνο με τις λέξεις χρειάζονται τρεις ημέρες.</string>
+    <string name="recovery_code_too_many">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά στις %1$s.</string>
     <string name="recovery_code_use">Χρήση του κωδικού ανάκτησης</string>
     <string name="recovery_code_word">Η λέξη %1$d δεν υπάρχει στη λίστα. Ελέγξτε την ορθογραφία της.</string>
+    <string name="recovery_code_wrong">Αυτός δεν είναι ο κωδικός ανάκτησης για τα κλειδιά αυτής της συσκευής.</string>
     <string name="redeem">Εξαργύρωση</string>
     <string name="redeem_balance_code">Εξαργύρωση κωδικού υπολοίπου</string>
     <string name="redeem_time">Χρόνος εξαργύρωσης</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">Συνδεθείτε με X για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="sign_in_with_your_apple_id_to">Συνδεθείτε με το Apple ID σας για να το προσθέσετε ως μέθοδο σύνδεσης.</string>
     <string name="sign_out">Αποσύνδεση</string>
+    <string name="sign_out_device_leaves">Αυτή η συσκευή φεύγει από το δίκτυό σας και τα κλειδιά της διαγράφονται. Όταν συνδεθείτε ξανά εδώ, πρέπει να την εγκρίνει άλλη συσκευή σας ή ο κωδικός ανάκτησης.</string>
+    <string name="sign_out_device_stays">Αυτή η συσκευή δεν μπορεί να φύγει από το δίκτυό σας αυτή τη στιγμή. Μπορείτε και πάλι να αποσυνδεθείτε και να αφήσετε τα πάντα εδώ.</string>
+    <string name="sign_out_failed">Δεν αποσυνδεθήκατε. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="sign_out_last_device">Αυτή είναι η μοναδική σας συσκευή και δεν έχετε κωδικό ανάκτησης. Αν αποσυνδεθείτε, δεν θα μπορείτε να χρησιμοποιήσετε ξανά το Burner και το Bot σε αυτόν τον λογαριασμό.</string>
+    <string name="sign_out_leave">Αποσύνδεση και παραμονή εδώ</string>
+    <string name="sign_out_offline">Είστε εκτός σύνδεσης, οπότε αυτή η συσκευή παραμένει μία από τις συσκευές σας. Τα κλειδιά της και όσα αποθηκεύει μένουν εδώ και θα τα βρείτε στην επόμενη σύνδεση εδώ. Για να αφαιρέσετε αυτή τη συσκευή, αποσυνδεθείτε όταν έχετε σύνδεση στο διαδίκτυο.</string>
+    <string name="sign_out_storage_delete">Διαγραφή χώρου αποθήκευσης και αποσύνδεση</string>
+    <string name="sign_out_storage_elsewhere">Ο χώρος αποθήκευσης του δικτύου σας βρίσκεται στη συσκευή %1$s. Μένει εκεί.</string>
+    <string name="sign_out_storage_hosted">Το URnetwork διατηρεί τον χώρο αποθήκευσης του δικτύου σας. Μένει εκεί.</string>
+    <string name="sign_out_storage_moving">Ο χώρος αποθήκευσής σας μετακινείται. Αυτή η συσκευή μπορεί να φύγει από το δίκτυό σας μόλις ολοκληρωθεί. Μπορείτε και πάλι να αποσυνδεθείτε και να αφήσετε τα πάντα εδώ.</string>
+    <string name="sign_out_storage_own">Μόνο αυτή η συσκευή χρησιμοποιεί τον χώρο αποθήκευσης αυτού του δικτύου. Με την αποσύνδεση διαγράφεται οριστικά: αρχεία, αλληλογραφία, αποθηκευμένα στοιχεία σύνδεσης και συνεδρίες. Το URnetwork δεν έχει αντίγραφο.</string>
+    <string name="sign_out_storage_shared">Τον χώρο αποθήκευσης του δικτύου σας σε αυτή τη συσκευή τον χρησιμοποιούν και άλλοι: %1$s. Γι’ αυτό η συσκευή πρέπει να μείνει στο δίκτυό σας. Μπορείτε και πάλι να αποσυνδεθείτε και να αφήσετε τα πάντα εδώ.</string>
+    <string name="sign_out_storage_shared_reach">Δεν θα έχουν πρόσβαση σε αυτόν μέχρι να συνδεθείτε ξανά.</string>
+    <string name="sign_out_storage_title">Διαγραφή του χώρου αποθήκευσης αυτού του δικτύου;</string>
+    <string name="sign_out_storage_unreadable">Δεν είναι δυνατή η ανάγνωση του χώρου αποθήκευσης σε αυτή τη συσκευή. Αν αποσυνδεθείτε, μένει εδώ, και άλλες συσκευές του δικτύου σας μπορεί να τον χρειάζονται ακόμη. Θα τον βρείτε ξανά όταν συνδεθείτε εδώ σε αυτό το δίκτυο. Χωρίς άλλη συσκευή χρειάζεστε κωδικό ανάκτησης για να τον ανοίξετε.</string>
+    <string name="sign_out_title">Αποσύνδεση;</string>
+    <string name="sign_out_unlock_first">Ξεκλειδώστε πρώτα το Burner και το Bot και μετά αποσυνδεθείτε.</string>
+    <string name="sign_out_unsaved_unknown">Δεν ήταν δυνατός ο έλεγχος ορισμένων συνεδριών. Μπορεί να έχουν εργασία που δεν έχει αποθηκευτεί.</string>
     <string name="site_app_contracts">Συμβόλαια</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Τηλέφωνο</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">Αλληλογραφία</string>
     <string name="storage_kind_record">Ιστορικό</string>
     <string name="storage_kind_secret">Αποθηκευμένο μυστικό</string>
+    <string name="storage_left_delete_body">Προέρχεται από προηγούμενη σύνδεση και μπορεί να ανήκει σε κάποιον άλλο που χρησιμοποίησε αυτή τη συσκευή. Άλλες συσκευές μπορεί να τον χρειάζονται ακόμη.</string>
+    <string name="storage_left_delete_title">Οριστική διαγραφή αυτού του χώρου αποθήκευσης;</string>
+    <string name="storage_left_row">Χώρος αποθήκευσης από προηγούμενη σύνδεση</string>
     <string name="storage_merge_addresses">Διευθύνσεις και από τα δύο. Οι κοινές κρατούν τις ρυθμίσεις του προορισμού.</string>
     <string name="storage_merge_entries">Όλες οι εγγραφές και από τα δύο, με χρονική σειρά.</string>
     <string name="storage_merge_files">Όλα και από τα δύο. Όπου άλλαξε το ίδιο πράγμα, μένουν και οι δύο εκδόσεις.</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">Θέλετε να αποσυνδεθείτε από το %1$s και να αλλάξετε λογαριασμούς;</string>
     <string name="sync_device_location_with_oldest_provider">Συγχρονισμός τοποθεσίας συσκευής με τον παλαιότερο συνδεδεμένο πάροχο</string>
     <string name="sync_device_location_with_provider">Συγχρονισμός τοποθεσίας συσκευής με τον πάροχο</string>
+    <string name="take_back_action">Διαγραφή και επιστροφή</string>
+    <string name="take_back_admitted">Μια άλλη συσκευή ενέκρινε αυτήν εδώ, οπότε δεν μπορείτε πια να επιστρέψετε.</string>
+    <string name="take_back_loses">Έτσι διαγράφεται ό,τι έχει αποθηκεύσει αυτή η συσκευή από %1$s.</string>
+    <string name="take_back_loses_all">Έτσι διαγράφονται όλα όσα έχουν αποθηκευτεί σε αυτή τη συσκευή από %1$s, μαζί με την αλληλογραφία που έφτασε από τότε.</string>
+    <string name="take_back_machines">Αυτή η συσκευή έχει υπολογιστές στο cloud ή διακομιστές. Αφαιρέστε τους πρώτα και δοκιμάστε ξανά.</string>
+    <string name="take_back_opens">Η παλιά συσκευή ανοίγει τότε ξανά εδώ, με όσα είχε.</string>
+    <string name="take_back_revoked">Η παλιά συσκευή αφαιρέθηκε από το δίκτυό σας, οπότε δεν μπορεί να επιστρέψει.</string>
+    <string name="take_back_title">Επιστροφή στην παλιά συσκευή</string>
+    <string name="take_back_unchecked">Αυτό πρέπει να ελεγχθεί στο διαδίκτυο. Συνδεθείτε και δοκιμάστε ξανά.</string>
+    <string name="take_back_wrong_pass">Αυτή δεν είναι η φράση πρόσβασης που είχε η παλιά συσκευή.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Πατήστε για σύνδεση</string>
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
@@ -5816,6 +5872,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d επεκτατής</item>
         <item quantity="other">%1$d επεκτατές</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d φάκελος</item>
+        <item quantity="other">%1$d φάκελοι</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d γραμματοκιβώτιο</item>
+        <item quantity="other">%1$d γραμματοκιβώτια</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d ακόμη συσκευή</item>
+        <item quantity="other">%1$d ακόμη συσκευές</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d ακόμη άτομο</item>
+        <item quantity="other">%1$d ακόμη άτομα</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d θησαυροφυλάκιο αποθηκευμένων στοιχείων σύνδεσης</item>
+        <item quantity="other">%1$d θησαυροφυλάκια αποθηκευμένων στοιχείων σύνδεσης</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d συνεδρία έχει εργασία που δεν έχει αποθηκευτεί. Με την αποσύνδεση διαγράφεται.</item>
+        <item quantity="other">%1$d συνεδρίες έχουν εργασία που δεν έχει αποθηκευτεί. Με την αποσύνδεση διαγράφεται.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Το «Διεκδίκηση τώρα» πληρώνεται από το URnetwork, μία φορά την ημέρα.</item>

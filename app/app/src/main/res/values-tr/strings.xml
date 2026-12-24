@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">Bize gerçekten siz olduğunuzu gösterin. Kimliğinizi doğrulamak için\nsize gönderdiğimiz kodu girin.</string>
     <string name="login_verify_header">Yeni bir e-postanız var</string>
     <string name="longest_streak">En uzun seri</string>
+    <string name="lost_keys_admit_admin">Bu cihazı bir yöneticinin onaylaması gerekir.</string>
+    <string name="lost_keys_admit_admin_and_code">Bu cihazı bir yöneticinin onaylaması gerekir ve kurtarma kodunuza da ihtiyacınız var.</string>
+    <string name="lost_keys_admit_code">Kurtarma kodunuz bu cihazı onaylar.</string>
+    <string name="lost_keys_admit_code_later">Kurtarma kodunuz bu cihazı onaylar. Bu, kodu girdikten sonra 72 saat sürer. O zaman koda yeniden ihtiyacınız olacak.</string>
+    <string name="lost_keys_admit_device">Bu cihazı başka bir cihazınızın onaylaması gerekir. Burner’ın hâlâ açıldığı bir cihaz olmalı.</string>
+    <string name="lost_keys_admit_nobody">Bu cihazı yeniden onaylayabilecek kimse yok: oturum açmış başka cihaz ve kurtarma kodu yok. Uygulamanın geri kalanı eskisi gibi çalışır.</string>
+    <string name="lost_keys_admit_or_code">Ya da kurtarma kodunuzu kullanın.</string>
+    <string name="lost_keys_admit_or_code_later">Ya da kurtarma kodunuzu kullanın. Kod, girdikten 72 saat sonra bu cihazı onaylar. O zaman koda yeniden ihtiyacınız olacak.</string>
+    <string name="lost_keys_admit_unknown">Bu cihazı kimin onaylayabileceğini belirleyemiyoruz. Tek cihazınız buysa ve kurtarma kodunuz yoksa Burner ve Bot’a yeniden giremeyebilirsiniz.</string>
+    <string name="lost_keys_code_help">12 kelimeniz hepsini yeniden açar.</string>
+    <string name="lost_keys_no_connection">Bağlantı yok.</string>
+    <string name="lost_keys_open">Aç</string>
+    <string name="lost_keys_open_failed">Olmadı. Tekrar deneyin.</string>
+    <string name="lost_keys_start">Yeniden başla</string>
+    <string name="lost_keys_start_back">Başka bir cihaz bu cihazı onaylayana kadar kurtarma kodunuzla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_back_pass">Başka bir cihaz bu cihazı onaylayana kadar eski parolanızla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_body">Bu ağ için sakladıkları kaybolur. Bu tek cihazınızsa yalnızca onun açabildiği her şey de kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
+    <string name="lost_keys_start_changed">Bu cihazı kimin onaylayabileceği değişti. Yukarıya bakın, sonra tekrar deneyin.</string>
+    <string name="lost_keys_start_failed">Hiçbir şey değişmedi. Tekrar deneyin.</string>
+    <string name="lost_keys_start_title">Bu cihazda yeniden başlansın mı?</string>
+    <string name="lost_keys_text">Bu cihaz bu ağın anahtarlarını kaybetti. Anahtarlar olmadan burada sakladıklarını açamaz.</string>
+    <string name="lost_keys_title">Kayıp anahtarlar</string>
     <string name="low_data_warning_byte_count">Yalnızca %1$s veri kaldı.</string>
     <string name="low_data_warning_percent">Verinizin yalnızca %%%1$d kadarı kaldı (%2$s).</string>
     <string name="low_data_warning_title">Veriniz azalıyor</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">Ücret alınmadan önce hatırlatma</string>
     <string name="offer_timeline_today">Bugün</string>
     <string name="offer_timeline_trial_starts">Ücretsiz deneme başlar</string>
+    <string name="old_passphrase">Eski parola</string>
     <string name="on">Açık</string>
     <string name="onboarding_step_of">Adım %1$d, toplam %2$d</string>
     <string name="one_gib_per_day">1 GiB/gün</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">Eski kodunuz etkin kalır.</string>
     <string name="recovery_code_old_until">Bu kod etkinleşene kadar eski kodunuz geçerlidir.</string>
     <string name="recovery_code_three_days">İkinci bir cihazla hemen yeniden erişirsiniz. Yalnızca kelimelerle bu üç gün sürer.</string>
+    <string name="recovery_code_too_many">Çok fazla deneme yapıldı. Saat %1$s olduğunda tekrar deneyin.</string>
     <string name="recovery_code_use">Kurtarma kodunuzu kullanın</string>
     <string name="recovery_code_word">%1$d. kelime listede yok. Yazımını kontrol edin.</string>
+    <string name="recovery_code_wrong">Bu, bu cihazın anahtarlarının kurtarma kodu değil.</string>
     <string name="redeem">Kullan</string>
     <string name="redeem_balance_code">Bakiye kodunu kullan</string>
     <string name="redeem_time">Kullanım zamanı</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">Giriş yöntemi olarak eklemek için X ile giriş yapın.</string>
     <string name="sign_in_with_your_apple_id_to">Giriş yöntemi olarak eklemek için Apple ID\'nizle giriş yapın.</string>
     <string name="sign_out">Çıkış yap</string>
+    <string name="sign_out_device_leaves">Bu cihaz ağınızdan ayrılır ve anahtarları silinir. Burada yeniden oturum açtığınızda onu başka bir cihazınızın veya kurtarma kodunuzun onaylaması gerekir.</string>
+    <string name="sign_out_device_stays">Bu cihaz şu anda ağınızdan ayrılamıyor. Yine de çıkış yapabilir ve her şeyi burada bırakabilirsiniz.</string>
+    <string name="sign_out_failed">Çıkış yapılmadı. Hiçbir şey değişmedi. Tekrar deneyin.</string>
+    <string name="sign_out_last_device">Bu tek cihazınız ve kurtarma kodunuz yok. Çıkış yaparsanız bu hesapta Burner ve Bot’u bir daha kullanamazsınız.</string>
+    <string name="sign_out_leave">Çıkış yap ve burada bırak</string>
+    <string name="sign_out_offline">Çevrimdışısınız, bu yüzden bu cihaz cihazlarınızdan biri olarak kalır. Anahtarları ve depoladıkları burada kalır; burada bir sonraki oturum açışınızda onları bulursunuz. Bu cihazı kaldırmak için çevrimiçiyken çıkış yapın.</string>
+    <string name="sign_out_storage_delete">Depolama alanını sil ve çıkış yap</string>
+    <string name="sign_out_storage_elsewhere">Ağınızın depolama alanı %1$s üzerinde. Orada kalır.</string>
+    <string name="sign_out_storage_hosted">Ağınızın depolama alanını URnetwork saklıyor. Orada kalır.</string>
+    <string name="sign_out_storage_moving">Depolama alanınız taşınıyor. Bu bittiğinde bu cihaz ağınızdan ayrılabilir. Yine de çıkış yapabilir ve her şeyi burada bırakabilirsiniz.</string>
+    <string name="sign_out_storage_own">Bu ağın depolama alanını yalnızca bu cihaz kullanıyor. Çıkış yapmak onu kalıcı olarak siler: dosyalar, e-postalar, kayıtlı girişler ve oturumlar. URnetwork’te kopyası yok.</string>
+    <string name="sign_out_storage_shared">Ağınızın bu cihazdaki depolama alanını başkaları da kullanıyor: %1$s. Bu yüzden bu cihazın ağınızda kalması gerekir. Yine de çıkış yapabilir ve her şeyi burada bırakabilirsiniz.</string>
+    <string name="sign_out_storage_shared_reach">Siz yeniden oturum açana kadar ona erişemezler.</string>
+    <string name="sign_out_storage_title">Bu ağın depolama alanı silinsin mi?</string>
+    <string name="sign_out_storage_unreadable">Bu cihazdaki depolama alanı okunamıyor. Çıkış yaparsanız burada kalır ve ağınızdaki diğer cihazların ona hâlâ ihtiyacı olabilir. Burada bu ağa yeniden oturum açtığınızda onu tekrar bulursunuz. Başka bir cihaz yoksa onu açmak için kurtarma kodu gerekir.</string>
+    <string name="sign_out_title">Çıkış yapılsın mı?</string>
+    <string name="sign_out_unlock_first">Önce Burner ve Bot’un kilidini açın, sonra çıkış yapın.</string>
+    <string name="sign_out_unsaved_unknown">Bazı oturumlar denetlenemedi. Kaydedilmemiş çalışma içeriyor olabilirler.</string>
     <string name="site_app_contracts">Sözleşmeler</string>
     <string name="site_app_email">E-posta</string>
     <string name="site_app_phone">Telefon</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">Posta</string>
     <string name="storage_kind_record">Geçmiş</string>
     <string name="storage_kind_secret">Kayıtlı sır</string>
+    <string name="storage_left_delete_body">Önceki bir oturumdan kaldı ve bu cihazı kullanan başka birine ait olabilir. Diğer cihazların ona hâlâ ihtiyacı olabilir.</string>
+    <string name="storage_left_delete_title">Bu depolama alanı kalıcı olarak silinsin mi?</string>
+    <string name="storage_left_row">Önceki bir oturumdan kalan depolama alanı</string>
     <string name="storage_merge_addresses">İkisinin adresleri. Her ikisinde olan, hedefin ayarlarını korur.</string>
     <string name="storage_merge_entries">İkisindeki tüm girdiler, zaman sırasıyla.</string>
     <string name="storage_merge_files">İkisindeki her şey. Aynı şeyi ikisi de değiştirdiyse iki sürüm de kalır.</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">%1$s ağıyla bağlantıyı kesip hesap değiştirmek istiyor musunuz?</string>
     <string name="sync_device_location_with_oldest_provider">Cihaz konumunu en uzun süredir bağlı sağlayıcıyla eşitle</string>
     <string name="sync_device_location_with_provider">Cihaz konumunu sağlayıcıyla eşitle</string>
+    <string name="take_back_action">Sil ve geri dön</string>
+    <string name="take_back_admitted">Başka bir cihaz bu cihazı onayladı, bu yüzden artık geri dönemezsiniz.</string>
+    <string name="take_back_loses">Bu işlem, bu cihazın %1$s tarihinden beri depoladıklarını siler.</string>
+    <string name="take_back_loses_all">Bu işlem, %1$s tarihinden beri bu cihazda depolanan her şeyi siler; o zamandan beri gelen e-postalar da silinir.</string>
+    <string name="take_back_machines">Bu cihazın bulut bilgisayarları veya sunucuları var. Önce onları kaldırın, sonra tekrar deneyin.</string>
+    <string name="take_back_opens">Ardından eski cihaz, içindekilerle birlikte burada yeniden açılır.</string>
+    <string name="take_back_revoked">Eski cihaz ağınızdan kaldırıldı, bu yüzden geri gelemez.</string>
+    <string name="take_back_title">Eski cihaza dön</string>
+    <string name="take_back_unchecked">Bunun çevrimiçi olarak denetlenmesi gerekir. İnternete bağlanın, sonra tekrar deneyin.</string>
+    <string name="take_back_wrong_pass">Bu, eski cihazın parolası değil.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Bağlanmak için dokunun</string>
     <string name="tap_to_refetch">Konumu yeniden almayı denemek için dokunun.</string>
@@ -5816,6 +5872,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d genişletici</item>
         <item quantity="other">%1$d genişletici</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d klasör</item>
+        <item quantity="other">%1$d klasör</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d posta kutusu</item>
+        <item quantity="other">%1$d posta kutusu</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d cihaz daha</item>
+        <item quantity="other">%1$d cihaz daha</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d kişi daha</item>
+        <item quantity="other">%1$d kişi daha</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d kayıtlı giriş kasası</item>
+        <item quantity="other">%1$d kayıtlı giriş kasası</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d oturumda kaydedilmemiş çalışma var. Çıkış yapmak onu siler.</item>
+        <item quantity="other">%1$d oturumda kaydedilmemiş çalışma var. Çıkış yapmak onu siler.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Şimdi talep et” işleminin ücretini URnetwork öder; günde bir kez kullanılabilir.</item>

@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">บอกเราหน่อยสิว่านี้คือคุณจริงๆ กรอกโค้ดทางเรา\nส่งให้เพื่อยืนยันตัวตน</string>
     <string name="login_verify_header">คุณได้รับอีเมลใหม่</string>
     <string name="longest_streak">ต่อเนื่องยาวนานที่สุด</string>
+    <string name="lost_keys_admit_admin">ผู้ดูแลระบบต้องอนุมัติอุปกรณ์นี้</string>
+    <string name="lost_keys_admit_admin_and_code">ผู้ดูแลระบบต้องอนุมัติอุปกรณ์นี้ และคุณต้องใช้รหัสกู้คืนด้วย</string>
+    <string name="lost_keys_admit_code">รหัสกู้คืนของคุณอนุมัติอุปกรณ์นี้ได้</string>
+    <string name="lost_keys_admit_code_later">รหัสกู้คืนของคุณอนุมัติอุปกรณ์นี้ได้ ใช้เวลา 72 ชั่วโมงหลังจากที่คุณป้อนรหัส เมื่อถึงตอนนั้นคุณจะต้องใช้รหัสอีกครั้ง</string>
+    <string name="lost_keys_admit_device">อุปกรณ์อื่นของคุณต้องอนุมัติเครื่องนี้ และต้องเป็นเครื่องที่ยังเปิด Burner ได้</string>
+    <string name="lost_keys_admit_nobody">ไม่มีใครอนุมัติอุปกรณ์นี้ได้อีก: ไม่มีอุปกรณ์อื่นที่ลงชื่อเข้าใช้อยู่ และไม่มีรหัสกู้คืน ส่วนอื่นของแอปยังทำงานเหมือนเดิม</string>
+    <string name="lost_keys_admit_or_code">หรือใช้รหัสกู้คืนของคุณ</string>
+    <string name="lost_keys_admit_or_code_later">หรือใช้รหัสกู้คืนของคุณ รหัสจะอนุมัติอุปกรณ์นี้หลังจากป้อน 72 ชั่วโมง เมื่อถึงตอนนั้นคุณจะต้องใช้รหัสอีกครั้ง</string>
+    <string name="lost_keys_admit_unknown">เราบอกไม่ได้ว่าใครอนุมัติอุปกรณ์นี้ได้ หากเป็นอุปกรณ์เดียวของคุณและคุณไม่มีรหัสกู้คืน คุณอาจกลับเข้าใช้ Burner และ Bot ไม่ได้</string>
+    <string name="lost_keys_code_help">คำ 12 คำของคุณเปิดทั้งหมดได้อีกครั้ง</string>
+    <string name="lost_keys_no_connection">ไม่มีการเชื่อมต่อ</string>
+    <string name="lost_keys_open">เปิด</string>
+    <string name="lost_keys_open_failed">ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="lost_keys_start">เริ่มใหม่</string>
+    <string name="lost_keys_start_back">คุณกลับไปใช้อุปกรณ์เดิมได้ด้วยรหัสกู้คืนจนกว่าอุปกรณ์อื่นจะอนุมัติเครื่องนี้ หลังจากนั้นสิ่งที่เก็บไว้ที่นี่จะหายไป อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
+    <string name="lost_keys_start_back_pass">คุณกลับไปใช้อุปกรณ์เดิมได้ด้วยวลีรหัสผ่านเดิมจนกว่าอุปกรณ์อื่นจะอนุมัติเครื่องนี้ หลังจากนั้นสิ่งที่เก็บไว้ที่นี่จะหายไป อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
+    <string name="lost_keys_start_body">สิ่งที่เก็บไว้สำหรับเครือข่ายนี้จะหายไป หากนี่เป็นอุปกรณ์เดียวของคุณ ทุกสิ่งที่อุปกรณ์นี้เท่านั้นเปิดได้จะหายไปด้วย อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
+    <string name="lost_keys_start_changed">ผู้ที่อนุมัติอุปกรณ์นี้ได้เปลี่ยนไปแล้ว ตรวจสอบด้านบน แล้วลองอีกครั้ง</string>
+    <string name="lost_keys_start_failed">ไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง</string>
+    <string name="lost_keys_start_title">เริ่มใหม่บนอุปกรณ์นี้หรือไม่</string>
+    <string name="lost_keys_text">อุปกรณ์นี้ทำคีย์สำหรับเครือข่ายนี้หาย หากไม่มีคีย์ก็เปิดสิ่งที่เก็บไว้ที่นี่ไม่ได้</string>
+    <string name="lost_keys_title">คีย์ที่หายไป</string>
     <string name="low_data_warning_byte_count">เหลือข้อมูลเพียง %1$s</string>
     <string name="low_data_warning_percent">ข้อมูลของคุณเหลือเพียง %1$d%% (%2$s)</string>
     <string name="low_data_warning_title">ข้อมูลของคุณใกล้หมดแล้ว</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">แจ้งเตือนก่อนเรียกเก็บเงิน</string>
     <string name="offer_timeline_today">วันนี้</string>
     <string name="offer_timeline_trial_starts">เริ่มทดลองใช้ฟรี</string>
+    <string name="old_passphrase">วลีรหัสผ่านเดิม</string>
     <string name="on">เปิด</string>
     <string name="onboarding_step_of">ขั้นตอนที่ %1$d จาก %2$d</string>
     <string name="one_gib_per_day">1 GiB/วัน</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">รหัสเดิมของคุณยังใช้งานได้</string>
     <string name="recovery_code_old_until">รหัสเดิมของคุณใช้ได้จนกว่ารหัสนี้จะใช้งานได้</string>
     <string name="recovery_code_three_days">หากมีอุปกรณ์เครื่องที่สอง คุณจะกลับมาใช้งานได้ทันที แต่ถ้ามีแค่คำเหล่านี้จะใช้เวลาสามวัน</string>
+    <string name="recovery_code_too_many">ลองหลายครั้งเกินไป ลองอีกครั้งเวลา %1$s</string>
     <string name="recovery_code_use">ใช้รหัสกู้คืนของคุณ</string>
     <string name="recovery_code_word">คำที่ %1$d ไม่อยู่ในรายการ ตรวจสอบการสะกด</string>
+    <string name="recovery_code_wrong">นี่ไม่ใช่รหัสกู้คืนสำหรับคีย์ของอุปกรณ์นี้</string>
     <string name="redeem">แลก</string>
     <string name="redeem_balance_code">แลกรหัสยอดเงิน</string>
     <string name="redeem_time">เวลาที่แลก</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">ลงชื่อเข้าใช้ด้วย X เพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="sign_in_with_your_apple_id_to">ลงชื่อเข้าใช้ด้วย Apple ID ของคุณเพื่อเพิ่มเป็นวิธีลงชื่อเข้าใช้</string>
     <string name="sign_out">ออกจากระบบ</string>
+    <string name="sign_out_device_leaves">อุปกรณ์นี้จะออกจากเครือข่ายของคุณและคีย์ของอุปกรณ์จะถูกลบ เมื่อคุณเข้าสู่ระบบที่นี่อีกครั้ง อุปกรณ์อื่นของคุณหรือรหัสกู้คืนต้องอนุมัติเครื่องนี้</string>
+    <string name="sign_out_device_stays">ขณะนี้อุปกรณ์นี้ออกจากเครือข่ายของคุณไม่ได้ คุณยังออกจากระบบและเก็บทุกอย่างไว้ที่นี่ได้</string>
+    <string name="sign_out_failed">คุณยังไม่ได้ออกจากระบบ ไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง</string>
+    <string name="sign_out_last_device">นี่เป็นอุปกรณ์เดียวของคุณ และคุณไม่มีรหัสกู้คืน หากออกจากระบบ คุณจะใช้ Burner และ Bot ในบัญชีนี้ไม่ได้อีก</string>
+    <string name="sign_out_leave">ออกจากระบบและเก็บไว้ที่นี่</string>
+    <string name="sign_out_offline">คุณออฟไลน์อยู่ อุปกรณ์นี้จึงยังเป็นหนึ่งในอุปกรณ์ของคุณ คีย์และสิ่งที่จัดเก็บไว้จะยังอยู่ที่นี่ และจะพบเมื่อเข้าสู่ระบบที่นี่ครั้งถัดไป หากต้องการนำอุปกรณ์นี้ออก ให้ออกจากระบบขณะออนไลน์</string>
+    <string name="sign_out_storage_delete">ลบพื้นที่จัดเก็บและออกจากระบบ</string>
+    <string name="sign_out_storage_elsewhere">พื้นที่จัดเก็บของเครือข่ายคุณอยู่บน %1$s และจะยังอยู่ที่นั่น</string>
+    <string name="sign_out_storage_hosted">URnetwork เก็บพื้นที่จัดเก็บของเครือข่ายคุณไว้ และจะยังอยู่ที่นั่น</string>
+    <string name="sign_out_storage_moving">กำลังย้ายพื้นที่จัดเก็บของคุณ เมื่อเสร็จแล้วอุปกรณ์นี้จึงออกจากเครือข่ายของคุณได้ คุณยังออกจากระบบและเก็บทุกอย่างไว้ที่นี่ได้</string>
+    <string name="sign_out_storage_own">มีเพียงอุปกรณ์นี้ที่ใช้พื้นที่จัดเก็บของเครือข่ายนี้ การออกจากระบบจะลบอย่างถาวรทั้งไฟล์ อีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ และเซสชัน URnetwork ไม่มีสำเนา</string>
+    <string name="sign_out_storage_shared">มีผู้อื่นใช้พื้นที่จัดเก็บของเครือข่ายคุณบนอุปกรณ์นี้: %1$s อุปกรณ์นี้จึงต้องอยู่ในเครือข่ายของคุณต่อไป คุณยังออกจากระบบและเก็บทุกอย่างไว้ที่นี่ได้</string>
+    <string name="sign_out_storage_shared_reach">พวกเขาจะเข้าถึงไม่ได้จนกว่าคุณจะเข้าสู่ระบบอีกครั้ง</string>
+    <string name="sign_out_storage_title">ลบพื้นที่จัดเก็บของเครือข่ายนี้ไหม</string>
+    <string name="sign_out_storage_unreadable">อ่านพื้นที่จัดเก็บบนอุปกรณ์นี้ไม่ได้ หากคุณออกจากระบบ พื้นที่จัดเก็บจะยังอยู่ที่นี่ และอุปกรณ์อื่นในเครือข่ายของคุณอาจยังต้องใช้ เมื่อเข้าสู่ระบบเครือข่ายนี้ที่นี่อีกครั้งก็จะพบ หากไม่มีอุปกรณ์อื่น คุณต้องใช้รหัสกู้คืนเพื่อเปิด</string>
+    <string name="sign_out_title">ออกจากระบบไหม</string>
+    <string name="sign_out_unlock_first">ปลดล็อก Burner และ Bot ก่อน แล้วออกจากระบบ</string>
+    <string name="sign_out_unsaved_unknown">ตรวจสอบบางเซสชันไม่ได้ อาจมีงานที่ยังไม่ได้บันทึก</string>
     <string name="site_app_contracts">สัญญา</string>
     <string name="site_app_email">อีเมล</string>
     <string name="site_app_phone">โทรศัพท์</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">อีเมล</string>
     <string name="storage_kind_record">ประวัติ</string>
     <string name="storage_kind_secret">ความลับที่บันทึกไว้</string>
+    <string name="storage_left_delete_body">เป็นของการเข้าสู่ระบบก่อนหน้านี้ และอาจเป็นของคนอื่นที่เคยใช้อุปกรณ์นี้ อุปกรณ์อื่นอาจยังต้องใช้</string>
+    <string name="storage_left_delete_title">ลบพื้นที่จัดเก็บนี้อย่างถาวรไหม</string>
+    <string name="storage_left_row">พื้นที่จัดเก็บจากการเข้าสู่ระบบก่อนหน้านี้</string>
     <string name="storage_merge_addresses">ที่อยู่จากทั้งสอง รายการที่มีทั้งสองที่จะใช้การตั้งค่าของปลายทาง</string>
     <string name="storage_merge_entries">ทุกรายการจากทั้งสอง เรียงตามเวลา</string>
     <string name="storage_merge_files">ทุกอย่างจากทั้งสอง หากทั้งสองแก้ไขสิ่งเดียวกัน จะเก็บไว้ทั้งสองเวอร์ชัน</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">คุณต้องการยกเลิกเชื่อมต่อกับ %1$s และสลับบัญชีหรือไม่?</string>
     <string name="sync_device_location_with_oldest_provider">ซิงค์ตำแหน่งอุปกรณ์กับผู้ให้บริการที่เชื่อมต่อนานที่สุด</string>
     <string name="sync_device_location_with_provider">ซิงค์ตำแหน่งอุปกรณ์กับผู้ให้บริการ</string>
+    <string name="take_back_action">ลบแล้วกลับไป</string>
+    <string name="take_back_admitted">อุปกรณ์อื่นอนุมัติเครื่องนี้แล้ว คุณจึงกลับไปไม่ได้อีก</string>
+    <string name="take_back_loses">การทำเช่นนี้จะลบสิ่งที่อุปกรณ์นี้จัดเก็บไว้ตั้งแต่ %1$s</string>
+    <string name="take_back_loses_all">การทำเช่นนี้จะลบทุกอย่างที่จัดเก็บไว้ในอุปกรณ์นี้ตั้งแต่ %1$s รวมถึงอีเมลที่เข้ามาหลังจากนั้น</string>
+    <string name="take_back_machines">อุปกรณ์นี้มีคอมพิวเตอร์บนคลาวด์หรือเซิร์ฟเวอร์ นำออกก่อน แล้วลองอีกครั้ง</string>
+    <string name="take_back_opens">จากนั้นอุปกรณ์เดิมจะเปิดที่นี่อีกครั้ง พร้อมทุกอย่างที่เคยมี</string>
+    <string name="take_back_revoked">อุปกรณ์เดิมถูกนำออกจากเครือข่ายของคุณแล้ว จึงกลับมาไม่ได้</string>
+    <string name="take_back_title">กลับไปใช้อุปกรณ์เดิม</string>
+    <string name="take_back_unchecked">ต้องตรวจสอบเรื่องนี้ทางออนไลน์ เชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง</string>
+    <string name="take_back_wrong_pass">นี่ไม่ใช่วลีรหัสผ่านของอุปกรณ์เดิม</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">แตะเพื่อเชื่อมต่อ</string>
     <string name="tap_to_refetch">แตะเพื่อลองใหม่อีกครั้ง</string>
@@ -5743,6 +5799,24 @@
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">ตัวขยาย %1$d รายการ</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="other">%1$d โฟลเดอร์</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="other">%1$d กล่องจดหมาย</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="other">อุปกรณ์อื่นอีก %1$d เครื่อง</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="other">คนอื่นอีก %1$d คน</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="other">ตู้นิรภัยข้อมูลเข้าสู่ระบบที่บันทึกไว้ %1$d ตู้</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="other">มี %1$d เซสชันที่มีงานซึ่งยังไม่ได้บันทึก การออกจากระบบจะลบงานนั้น</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“รับตอนนี้” ออกค่าใช้จ่ายโดย URnetwork ใช้ได้ %1$d วันต่อครั้ง</item>

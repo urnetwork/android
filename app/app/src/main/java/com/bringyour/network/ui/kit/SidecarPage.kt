@@ -392,6 +392,12 @@ internal val LocalSetUp = compositionLocalOf<(() -> Unit)?> { null }
 /** Opens the page of a device that waits to be let into its network. Null outside the main screen. */
 internal val LocalWaiting = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens the page with the ways back for a device that lost its keys. Null outside the main screen. */
+internal val LocalLostKeys = compositionLocalOf<(() -> Unit)?> { null }
+
+private fun SidecarHostState.lostItsKeys(): Boolean =
+    this is SidecarHostState.Unenrolled && reason == SidecarHostState.CORE_REASON_KEYSTORE_LOST
+
 private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
     is SidecarHostState.Locked -> retry
     is SidecarHostState.Unavailable -> retry
@@ -422,6 +428,9 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
     }
     if (host is SidecarHostState.Waiting && !host.removed) {
         return LocalWaiting.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
+    }
+    if (host.lostItsKeys()) {
+        return LocalLostKeys.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
     }
     return when (host.signInAct()) {
         SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {

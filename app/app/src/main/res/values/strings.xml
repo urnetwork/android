@@ -3339,6 +3339,28 @@
     <string name="login_verify_details">Tell us who you really are. Enter the code we\nsent you to verify your identity.</string>
     <string name="login_verify_header">You\'ve got mail</string>
     <string name="longest_streak">Longest streak</string>
+    <string name="lost_keys_admit_admin">An admin must let this device in.</string>
+    <string name="lost_keys_admit_admin_and_code">An admin must let this device in, and you need your recovery code too.</string>
+    <string name="lost_keys_admit_code">Your recovery code lets this device in.</string>
+    <string name="lost_keys_admit_code_later">Your recovery code lets this device in. That takes 72 hours after you enter it. You’ll need the code again then.</string>
+    <string name="lost_keys_admit_device">Another of your devices must let this one in. It has to be one where Burner still opens.</string>
+    <string name="lost_keys_admit_nobody">Nobody can let this device back in: no other device is signed in, and there is no recovery code. The rest of the app works as before.</string>
+    <string name="lost_keys_admit_or_code">Or use your recovery code.</string>
+    <string name="lost_keys_admit_or_code_later">Or use your recovery code. It lets this device in 72 hours after you enter it. You’ll need the code again then.</string>
+    <string name="lost_keys_admit_unknown">We can’t tell who can let this device in. If it’s your only device and you have no recovery code, you may not get back into Burner and Bot.</string>
+    <string name="lost_keys_code_help">Your 12 words open all of it again.</string>
+    <string name="lost_keys_no_connection">No connection.</string>
+    <string name="lost_keys_open">Open</string>
+    <string name="lost_keys_open_failed">That didn’t work. Try again.</string>
+    <string name="lost_keys_start">Start new</string>
+    <string name="lost_keys_start_back">You can go back to the old device with your recovery code until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
+    <string name="lost_keys_start_back_pass">You can go back to the old device with your old passphrase until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
+    <string name="lost_keys_start_body">What it kept for this network is lost. If this is your only device, so is everything only it could open. The old device stays in your list until you revoke it.</string>
+    <string name="lost_keys_start_changed">Who can let this device in has changed. Check above, then try again.</string>
+    <string name="lost_keys_start_failed">Nothing was changed. Try again.</string>
+    <string name="lost_keys_start_title">Start new on this device?</string>
+    <string name="lost_keys_text">This device lost its keys for this network. Without them it can’t open what it kept here.</string>
+    <string name="lost_keys_title">Lost keys</string>
     <string name="low_data_warning_byte_count">Only %1$s of data is left.</string>
     <string name="low_data_warning_percent">Only %1$d%% of your data is left (%2$s).</string>
     <string name="low_data_warning_title">Running low on data</string>
@@ -3535,6 +3557,7 @@
     <string name="offer_timeline_reminder">Reminder before the charge</string>
     <string name="offer_timeline_today">Today</string>
     <string name="offer_timeline_trial_starts">Free trial starts</string>
+    <string name="old_passphrase">Old passphrase</string>
     <string name="on">On</string>
     <string name="onboarding_step_of">Step %1$d of %2$d</string>
     <string name="one_gib_per_day">1 GiB/Day</string>
@@ -4290,8 +4313,10 @@
     <string name="recovery_code_old_stays">Your old code stays active.</string>
     <string name="recovery_code_old_until">Your old code works until this one is active.</string>
     <string name="recovery_code_three_days">A second device gets you back in at once. With the words alone it takes three days.</string>
+    <string name="recovery_code_too_many">Too many tries. Try again at %1$s.</string>
     <string name="recovery_code_use">Use your recovery code</string>
     <string name="recovery_code_word">Word %1$d isn’t on the list. Check its spelling.</string>
+    <string name="recovery_code_wrong">This isn’t the recovery code for this device’s keys.</string>
     <string name="redeem">Redeem</string>
     <string name="redeem_balance_code">Redeem Balance Code</string>
     <string name="redeem_time">Redeem Time</string>
@@ -4616,6 +4641,24 @@
     <string name="sign_in_with_x_to_add_it">Sign in with X to add it as a sign-in method.</string>
     <string name="sign_in_with_your_apple_id_to">Sign in with your Apple ID to add it as a sign-in method.</string>
     <string name="sign_out">Sign out</string>
+    <string name="sign_out_device_leaves">This device leaves your network and its keys are deleted. When you sign in here again, another of your devices or your recovery code has to let it in.</string>
+    <string name="sign_out_device_stays">This device can’t leave your network right now. You can still sign out and leave everything here.</string>
+    <string name="sign_out_failed">You weren’t signed out. Nothing changed. Try again.</string>
+    <string name="sign_out_last_device">This is your only device, and you have no recovery code. If you sign out, you can’t use Burner and Bot on this account again.</string>
+    <string name="sign_out_leave">Sign out and leave it here</string>
+    <string name="sign_out_offline">You’re offline, so this device stays one of your devices. Its keys and what it stores stay here, and the next sign-in here finds them. To remove this device, sign out while you’re online.</string>
+    <string name="sign_out_storage_delete">Delete storage and sign out</string>
+    <string name="sign_out_storage_elsewhere">Your network’s storage is on %1$s. It stays there.</string>
+    <string name="sign_out_storage_hosted">URnetwork keeps your network’s storage. It stays there.</string>
+    <string name="sign_out_storage_moving">Your storage is being moved. This device can leave your network once that’s finished. You can still sign out and leave everything here.</string>
+    <string name="sign_out_storage_own">Only this device uses this network’s storage. Signing out deletes it for good: files, mail, saved logins and sessions. URnetwork has no copy.</string>
+    <string name="sign_out_storage_shared">Others use your network’s storage on this device: %1$s. So this device has to stay in your network. You can still sign out and leave everything here.</string>
+    <string name="sign_out_storage_shared_reach">They can’t reach it until you sign in again.</string>
+    <string name="sign_out_storage_title">Delete this network’s storage?</string>
+    <string name="sign_out_storage_unreadable">The storage on this device can’t be read. If you sign out, it stays here, and other devices of your network may still need it. Signing in to this network here finds it again. Without another device, you need a recovery code to open it.</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_unlock_first">Unlock Burner and Bot first, then sign out.</string>
+    <string name="sign_out_unsaved_unknown">Some sessions couldn’t be checked. They may have work that isn’t saved.</string>
     <string name="site_app_contracts">Contracts</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Phone</string>
@@ -4849,6 +4892,9 @@
     <string name="storage_kind_mail">Mail</string>
     <string name="storage_kind_record">History</string>
     <string name="storage_kind_secret">Saved secret</string>
+    <string name="storage_left_delete_body">It’s from an earlier sign-in and may belong to someone else who used this device. Other devices may still need it.</string>
+    <string name="storage_left_delete_title">Delete this storage for good?</string>
+    <string name="storage_left_row">Storage from an earlier sign-in</string>
     <string name="storage_merge_addresses">Addresses from both. One that’s on both keeps the destination’s settings.</string>
     <string name="storage_merge_entries">Every entry from both, in time order.</string>
     <string name="storage_merge_files">Everything from both. Where both changed the same thing, both versions are kept.</string>
@@ -5019,6 +5065,16 @@
     <string name="sync_device_location_with_provider">Sync device location with provider</string>
     <string name="tab_bot" translatable="false">Bot</string>
     <string name="tab_burner" translatable="false">Burner</string>
+    <string name="take_back_action">Delete and go back</string>
+    <string name="take_back_admitted">Another device has let this one in, so you can’t go back any more.</string>
+    <string name="take_back_loses">This deletes what this device has stored since %1$s.</string>
+    <string name="take_back_loses_all">This deletes everything stored on this device since %1$s, including mail that has arrived since.</string>
+    <string name="take_back_machines">This device has cloud computers or servers. Remove them first, then try again.</string>
+    <string name="take_back_opens">The old device then opens here again, with what it had.</string>
+    <string name="take_back_revoked">The old device was removed from your network, so it can’t come back.</string>
+    <string name="take_back_title">Go back to the old device</string>
+    <string name="take_back_unchecked">This has to be checked online. Connect, then try again.</string>
+    <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tap to connect</string>
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
@@ -5894,6 +5950,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extender</item>
         <item quantity="other">%1$d extenders</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d mailbox</item>
+        <item quantity="other">%1$d mailboxes</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d more device</item>
+        <item quantity="other">%1$d more devices</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d more person</item>
+        <item quantity="other">%1$d more people</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d vault of saved logins</item>
+        <item quantity="other">%1$d vaults of saved logins</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d session has work that isn’t saved. Signing out deletes it.</item>
+        <item quantity="other">%1$d sessions have work that isn’t saved. Signing out deletes it.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Claim now is paid by URnetwork, once a day.</item>
