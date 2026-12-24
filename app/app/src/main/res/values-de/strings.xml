@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Etwa %1$s, höchstens %2$s</string>
     <string name="tuning_again">Tuning erneut starten</string>
     <string name="tuning_all_devices">Auf allen deinen Geräten</string>
-    <string name="tuning_away_twice">Wenn du sie verlässt, werden die letzten Aufrufe vielleicht doppelt bezahlt, und der verbrauchte Betrag zählt beide.</string>
+    <string name="tuning_away_paid">Bricht das eine bezahlte Ausführung ab, wartet das Tuning, bis du weitermachst.</string>
     <string name="tuning_better">Bessere Einstellungen gefunden</string>
     <string name="tuning_busy">Das Tuning für %1$s läuft gerade. Es läuft immer nur eines.</string>
     <string name="tuning_cant_tell">Unklar, ob andere Einstellungen besser sind</string>

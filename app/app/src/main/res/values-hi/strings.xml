@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">लगभग %1$s, ज़्यादा से ज़्यादा %2$s</string>
     <string name="tuning_again">फिर से ट्यून करें</string>
     <string name="tuning_all_devices">आपके सभी डिवाइस पर</string>
-    <string name="tuning_away_twice">आपके जाने पर आखिरी कॉल का भुगतान दो बार हो सकता है, और इस्तेमाल हुई रकम में दोनों गिने जाते हैं।</string>
+    <string name="tuning_away_paid">आपके जाने से कोई सशुल्क रन बीच में रुक जाए, तो ट्यूनिंग आपके आगे बढ़ाने का इंतज़ार करती है।</string>
     <string name="tuning_better">बेहतर सेटिंग मिली</string>
     <string name="tuning_busy">%1$s ट्यून हो रहा है। एक बार में सिर्फ़ एक चलता है।</string>
     <string name="tuning_cant_tell">कह नहीं सकते कि कोई सेटिंग बेहतर है या नहीं</string>

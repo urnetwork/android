@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">約 %1$s、最大 %2$s</string>
     <string name="tuning_again">もう一度チューニング</string>
     <string name="tuning_all_devices">すべてのデバイスで使用</string>
-    <string name="tuning_away_twice">離れると直前の呼び出しが二重に課金されることがあり、使用額には両方が含まれます。</string>
+    <string name="tuning_away_paid">離れたために有料の実行が途切れた場合は、あなたが再開するまで待ちます。</string>
     <string name="tuning_better">より良い設定が見つかりました</string>
     <string name="tuning_busy">%1$s をチューニング中です。同時に実行できるのは 1 つだけです。</string>
     <string name="tuning_cant_tell">より良い設定があるか判断できません</string>

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
@@ -63,6 +64,7 @@ import com.bringyour.network.ui.account.team.TeamWaitingRequestFrame
 import com.bringyour.network.ui.account.team.TeamWaitingUi
 import com.bringyour.network.ui.account.team.TeamWaits
 import com.bringyour.network.ui.account.team.TeamWay
+import com.bringyour.network.ui.account.team.teamRowTitle
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
@@ -78,6 +80,7 @@ import com.bringyour.sdk.Sdk
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -87,6 +90,22 @@ class TeamScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactOwnersTeam() = capture("team-overview-compact") { TeamOverviewFrame(owners(), host, selected = null, overview, onBack = {}) }
+
+    // the sdk names every row of the role, and one this app doesn't know is never another's name
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aRowWithoutAPageStaysOut() {
+        assertNull(teamRowTitle(Sdk.SidecarTeamRowAccessRules))
+        assertNull(teamRowTitle("made_up_row"))
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                TeamOverviewFrame(owners(), host, selected = null, overview, onBack = {})
+            }
+        }
+        compose.onNodeWithText("OAuth clients").assertExists()
+        compose.onNodeWithText("Billing").assertDoesNotExist()
+        compose.onNodeWithText("made_up_row").assertDoesNotExist()
+    }
 
     // a person who is no admin has their own rows, and no more
     @Test
@@ -496,6 +515,9 @@ class TeamScreenshotTest : ScreenshotTest() {
                 listOf(
                     entry(Sdk.SidecarTeamRowAuthKeys),
                     entry(Sdk.SidecarTeamRowOauthClients),
+                    // rows that the sdk has and this app has no page for
+                    entry(Sdk.SidecarTeamRowAccessRules),
+                    entry("made_up_row"),
                 ),
             ),
             TeamSection(

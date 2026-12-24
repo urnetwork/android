@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Takriban %1$s, isiyozidi %2$s</string>
     <string name="tuning_again">Rekebisha tena</string>
     <string name="tuning_all_devices">Kwenye vifaa vyako vyote</string>
-    <string name="tuning_away_twice">Ukiondoka, miito ya mwisho inaweza kulipiwa mara mbili, na kiasi kilichotumika huhesabu zote mbili.</string>
+    <string name="tuning_away_paid">Kuondoka kwako kukikatiza mzunguko wa kulipia, urekebishaji husubiri hadi uendelee.</string>
     <string name="tuning_better">Mipangilio bora imepatikana</string>
     <string name="tuning_busy">%1$s inarekebishwa. Moja tu huendeshwa kwa wakati mmoja.</string>
     <string name="tuning_cant_tell">Haijulikani kama kuna mipangilio bora</string>

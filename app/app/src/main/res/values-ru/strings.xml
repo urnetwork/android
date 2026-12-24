@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Примерно %1$s, не больше %2$s</string>
     <string name="tuning_again">Подстроить снова</string>
     <string name="tuning_all_devices">На всех ваших устройствах</string>
-    <string name="tuning_away_twice">Если вы выйдете, последние запросы могут быть оплачены дважды, и потраченная сумма учитывает оба раза.</string>
+    <string name="tuning_away_paid">Если ваш выход прервёт платный запуск, подстройка подождёт, пока вы её не продолжите.</string>
     <string name="tuning_better">Найдены настройки лучше</string>
     <string name="tuning_busy">Сейчас подстраивается %1$s. Одновременно работает только одна подстройка.</string>
     <string name="tuning_cant_tell">Непонятно, лучше ли другие настройки</string>

@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Khoảng %1$s, nhiều nhất %2$s</string>
     <string name="tuning_again">Tinh chỉnh lại</string>
     <string name="tuning_all_devices">Trên mọi thiết bị của bạn</string>
-    <string name="tuning_away_twice">Nếu bạn rời đi, các lệnh gọi cuối có thể bị trả tiền hai lần, và số tiền đã dùng tính cả hai.</string>
+    <string name="tuning_away_paid">Nếu việc bạn rời đi làm ngắt một lần chạy trả phí, quá trình tinh chỉnh sẽ chờ bạn tiếp tục.</string>
     <string name="tuning_better">Đã tìm thấy cài đặt tốt hơn</string>
     <string name="tuning_busy">Đang tinh chỉnh %1$s. Mỗi lần chỉ chạy một.</string>
     <string name="tuning_cant_tell">Chưa rõ có cài đặt nào tốt hơn không</string>

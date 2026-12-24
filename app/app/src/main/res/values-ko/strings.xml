@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">약 %1$s, 최대 %2$s</string>
     <string name="tuning_again">다시 튜닝</string>
     <string name="tuning_all_devices">내 모든 기기에서 사용</string>
-    <string name="tuning_away_twice">나가면 마지막 호출의 요금이 두 번 결제될 수 있으며, 사용한 금액에는 둘 다 포함됩니다.</string>
+    <string name="tuning_away_paid">나가면서 유료 실행이 중단되면 직접 계속할 때까지 기다립니다.</string>
     <string name="tuning_better">더 나은 설정을 찾았습니다</string>
     <string name="tuning_busy">%1$s 모델을 튜닝하고 있습니다. 한 번에 하나만 실행됩니다.</string>
     <string name="tuning_cant_tell">더 나은 설정이 있는지 알 수 없습니다</string>

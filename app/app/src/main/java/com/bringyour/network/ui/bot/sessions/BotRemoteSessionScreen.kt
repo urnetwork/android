@@ -227,6 +227,7 @@ internal fun remoteRequest(row: BotThreadRow, request: BotThreadRequest, ui: Bot
         options = request.options.map { BotRunRequestOption(it) },
         placeholder = request.placeholder,
         text = text,
+        maybeCharged = request.maybeCharged,
         canAnswer = offered && (request.method != Sdk.SidecarRunRequestInput || text.isNotBlank()),
         canCancel = offered,
         sending = ui.told.answeringId == request.requestId,

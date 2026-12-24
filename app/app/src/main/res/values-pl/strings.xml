@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Około %1$s, najwyżej %2$s</string>
     <string name="tuning_again">Dostrój ponownie</string>
     <string name="tuning_all_devices">Na wszystkich Twoich urządzeniach</string>
-    <string name="tuning_away_twice">Gdy wyjdziesz, ostatnie wywołania mogą zostać opłacone dwa razy, a wykorzystana kwota liczy oba.</string>
+    <string name="tuning_away_paid">Jeśli wyjście przerwie płatne uruchomienie, dostrajanie poczeka, aż je wznowisz.</string>
     <string name="tuning_better">Znaleziono lepsze ustawienia</string>
     <string name="tuning_busy">Trwa dostrajanie %1$s. Naraz działa tylko jedno.</string>
     <string name="tuning_cant_tell">Nie wiadomo, czy inne ustawienia są lepsze</string>

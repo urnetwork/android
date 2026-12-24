@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">حدود %1$s، حداکثر %2$s</string>
     <string name="tuning_again">تنظیم دوباره</string>
     <string name="tuning_all_devices">در همهٔ دستگاه‌های شما</string>
-    <string name="tuning_away_twice">اگر خارج شوید، شاید هزینهٔ آخرین فراخوانی‌ها دو بار پرداخت شود و مبلغ مصرف‌شده هر دو را حساب می‌کند.</string>
+    <string name="tuning_away_paid">اگر خروج شما اجرایی پولی را قطع کند، تنظیم منتظر می‌ماند تا خودتان ادامه دهید.</string>
     <string name="tuning_better">تنظیمات بهتری پیدا شد</string>
     <string name="tuning_busy">%1$s در حال تنظیم است. هر بار فقط یکی اجرا می‌شود.</string>
     <string name="tuning_cant_tell">معلوم نیست تنظیمات بهتری هست یا نه</string>

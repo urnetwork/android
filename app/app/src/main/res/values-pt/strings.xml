@@ -5402,7 +5402,7 @@
     <string name="tuning_about_most">Cerca de %1$s, no máximo %2$s</string>
     <string name="tuning_again">Afinar novamente</string>
     <string name="tuning_all_devices">Em todos os seus dispositivos</string>
-    <string name="tuning_away_twice">Se sair, as últimas chamadas podem ser pagas duas vezes, e o valor usado conta ambas.</string>
+    <string name="tuning_away_paid">Se a sua saída interromper uma execução paga, a afinação espera que continue.</string>
     <string name="tuning_better">Foram encontradas definições melhores</string>
     <string name="tuning_busy">%1$s está a ser afinado. Só é possível um de cada vez.</string>
     <string name="tuning_cant_tell">Não é claro se há definições melhores</string>
