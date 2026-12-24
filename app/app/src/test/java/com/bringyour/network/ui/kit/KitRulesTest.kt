@@ -103,6 +103,13 @@ class KitRulesTest {
     }
 
     @Test
+    fun aMarkUnderThirtyRealPixelsHasItsTinyDrawing() {
+        // a side bar's 20 on a screen of 1, 1.25 and 1.5, the 16 in the head of Bot's page on 1.5 and 2, and the phone's tab on 1
+        val drawn = listOf(20f * 1f, 20f * 1.25f, 20f * 1.5f, 16f * 1.5f, 16f * 2f, 32f * 1f).map { kitMarkIsTiny(it) }
+        assertEquals(listOf(true, true, false, true, false, false), drawn)
+    }
+
+    @Test
     fun aChoiceIsSegmentsOnlyWhereEveryLabelFits() {
         for (case in cases("choice")) {
             val fits = kitChoiceFits(case.getValue("widths").floats(), case.getValue("width").jsonPrimitive.float)

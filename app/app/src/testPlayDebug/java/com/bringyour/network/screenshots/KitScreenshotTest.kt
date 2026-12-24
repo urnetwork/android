@@ -9,21 +9,29 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.kit.KIT_TAB_MARK
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
@@ -63,14 +71,18 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.kit.kitProgress
 import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URTheme
 import org.junit.After
 import org.junit.Test
@@ -163,6 +175,12 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun menu() = page("kit-menu-compact") { Menus() }
+
+    @Test
+    fun marks() = page("kit-marks-compact") { Marks() }
+
+    @Test
+    fun marksLight() = page("kit-marks-compact-light", light = true) { Marks() }
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
         URTheme.colors = if (light) LightURColors else DarkURColors
@@ -405,6 +423,27 @@ class KitScreenshotTest : ScreenshotTest() {
                 group("facts") { KitFacts(listOf(KitFact("Last used", "1 hr. ago"), KitFact("Model", "qwen3.8-27b"))) }
             }
         }
+
+    // Bot's and Burner's marks as screens of 1, 1.25, 1.5, 2 and 3 pixels a dp draw them: the selected tab's, another tab's, and the one in
+    // the head of Bot's page
+    @Composable
+    private fun Marks() = Column(
+        Modifier.fillMaxSize().background(BarBackground).padding(KitSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
+    ) {
+        for (scale in listOf(1f, 1.25f, 1.5f, 2f, 3f)) {
+            CompositionLocalProvider(LocalDensity provides Density(scale)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
+                    for (icon in listOf(R.drawable.main_nav_burner, R.drawable.main_nav_bot)) {
+                        for (tint in listOf(NavSelected, MaterialTheme.colorScheme.onSurfaceVariant)) {
+                            Icon(painterResource(kitMark(icon)), contentDescription = null, Modifier.size(KIT_TAB_MARK), tint)
+                        }
+                        Icon(painterResource(kitMark(icon, KitSpace.l)), contentDescription = null, Modifier.size(KitSpace.l), TextPrimary)
+                    }
+                }
+            }
+        }
+    }
 
     // a menu's inside in place, left to right and right to left, as the sheet's below
     @Composable

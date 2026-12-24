@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
@@ -206,6 +207,7 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -1183,9 +1185,9 @@ private fun MainNavHostContent(
                                             Icon(imageVector = Icons.Filled.StackedLineChart, contentDescription = stringResource(id = R.string.leaderboard))
                                         } else {
                                             Icon(
-                                                painter = painterResource(id = iconRes),
+                                                painter = painterResource(id = kitMark(iconRes, navigation.icon)),
                                                 contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
-                                                modifier = navigation.icon.testTag(screen.testTag)
+                                                modifier = Modifier.size(navigation.icon).testTag(screen.testTag)
                                             )
                                         }
 

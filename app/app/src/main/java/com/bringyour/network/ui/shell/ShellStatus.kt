@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -35,6 +34,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,6 +42,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.components.navigationLayoutFor
+import com.bringyour.network.ui.kit.KIT_TAB_MARK
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitFrame
@@ -161,8 +162,8 @@ internal data class ShellNavigation(
     val layout: NavigationLayout,
     /** A name stands under each icon. Without it the icon carries the name for a screen reader. */
     val named: Boolean,
-    /** What a low rail asks of each icon and of each tab. */
-    val icon: Modifier = Modifier,
+    /** The icons' size, and what a low rail asks of each tab. */
+    val icon: Dp = KIT_TAB_MARK,
     val tab: Modifier = Modifier,
 )
 
@@ -197,14 +198,13 @@ internal fun shellNavigationFor(window: WindowLayout, titled: Boolean, tabs: Int
     // a name's line, with 8 dp to its icon and 4 dp above and below them
     val nameDp = 16f + 16f * fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)
     return when {
-        TAB_ICON.value + nameDp <= roomDp -> ShellNavigation(layout, named = true)
+        KIT_TAB_MARK.value + nameDp <= roomDp -> ShellNavigation(layout, named = true)
         maxOf(RAIL_TAB.value, SMALL_TAB_ICON.value + nameDp) <= roomDp ->
-            ShellNavigation(layout, named = true, icon = Modifier.size(SMALL_TAB_ICON))
+            ShellNavigation(layout, named = true, icon = SMALL_TAB_ICON)
         else -> ShellNavigation(layout, named = false, tab = Modifier.height(roomDp.dp.coerceIn(KitSpace.target, RAIL_TAB)))
     }
 }
 
-private val TAB_ICON = 32.dp
 private val SMALL_TAB_ICON = 24.dp
 
 /** The least height that Material gives a rail's tab by itself. */
