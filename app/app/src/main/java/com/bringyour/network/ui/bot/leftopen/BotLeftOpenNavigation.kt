@@ -21,6 +21,9 @@ import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
 import com.bringyour.network.ui.bot.git.GitPersonWaits
 import com.bringyour.network.ui.bot.git.GitRoute
+import com.bringyour.network.ui.bot.kept.KeptRoute
+import com.bringyour.network.ui.bot.kept.KeptScreen
+import com.bringyour.network.ui.bot.kept.KeptWaits
 import com.bringyour.network.ui.bot.providers.ProviderCards
 import com.bringyour.network.ui.bot.review.DeliveriesActions
 import com.bringyour.network.ui.bot.review.DeliveriesUi
@@ -48,7 +51,7 @@ internal data class BotLeftOpenRoute(
     val itemKey: String = "",
 )
 
-/** The route of T35 to T37, in the Bot tab's graph. [openPrivacy] is null where the app has no Privacy page. */
+/** The routes of T35 to T37, and of what this device keeps of sessions (T85), in the Bot tab's graph. [openPrivacy] is null where the app has no Privacy page. */
 internal fun NavGraphBuilder.botLeftOpenScreens(navController: NavHostController, openPrivacy: (() -> Unit)?) {
     botPage<BotLeftOpenRoute> { entry ->
         val route = entry.toRoute<BotLeftOpenRoute>()
@@ -81,19 +84,27 @@ internal fun NavGraphBuilder.botLeftOpenScreens(navController: NavHostController
                     editor = run?.let { { item -> it.openLeftOpenDraft(item) { viewModel.sidecar.snapshot?.item?.row == item.row } } },
                 ),
                 onBack = { navController.popBackStack() },
-                aside = { BotWaitsBeside(deliveries, onOpenRun = { open(it, refused) }, onGitPerson = { navController.navigate(GitRoute(person = true)) }) },
+                aside = {
+                    BotWaitsBeside(
+                        deliveries,
+                        onOpenRun = { open(it, refused) },
+                        onGitPerson = { navController.navigate(GitRoute(person = true)) },
+                        onKept = { navController.navigate(KeptRoute) },
+                    )
+                },
             )
         }
     }
+    botPage<KeptRoute> { KeptScreen(onBack = { navController.popBackStack() }) }
 }
 
 /**
  * What else waits on the person: a member's request for a plan (T66), what a
- * run would send though its review failed (T71), a provider's question, and
- * the name an agent's commit wants.
+ * run would send though its review failed (T71), a provider's question, the
+ * name an agent's commit wants, and the work this device alone has (T85).
  */
 @Composable
-private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewController, DeliveriesUi>, onOpenRun: (runId: String) -> Unit, onGitPerson: () -> Unit) {
+private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewController, DeliveriesUi>, onOpenRun: (runId: String) -> Unit, onGitPerson: () -> Unit, onKept: () -> Unit) {
     val actions = object : DeliveriesActions {
         override fun send(key: String, revision: Long) = deliveries.controller?.send(key, revision) ?: Unit
         override fun refuse(key: String, revision: Long) = deliveries.controller?.refuse(key, revision) ?: Unit
@@ -104,5 +115,6 @@ private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewContr
         deliveries.shown()?.deliveries?.forEach { DeliveryCard(it, actions) }
         ProviderCards(needsYouOnly = true)
         GitPersonWaits(onGitPerson)
+        KeptWaits(onKept)
     }
 }

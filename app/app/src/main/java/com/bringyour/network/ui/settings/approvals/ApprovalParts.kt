@@ -33,6 +33,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalFieldList
+import com.bringyour.sdk.SidecarApprovalNote
 import com.bringyour.sdk.SidecarApprovalNoteList
 import com.bringyour.sdk.SidecarApprovalNoteValueList
 
@@ -96,6 +97,8 @@ internal data class ApprovalPage(
     val warnings: List<ApprovalNote> = emptyList(),
     // why this device takes no approval of it
     val reasons: List<ApprovalNote> = emptyList(),
+    // what helps where this device takes none, null for nothing but another device
+    val instead: ApprovalNote? = null,
     // what only support asks for
     val support: List<ApprovalField> = emptyList(),
 ) {
@@ -111,7 +114,9 @@ internal fun SidecarApprovalFieldList.fields(): List<ApprovalField> = sdkValues(
 }
 
 internal fun SidecarApprovalNoteList.notes(): List<ApprovalNote> =
-    sdkValues(len(), this::get) { ApprovalNote(it.text, it.id, it.fieldId, it.values?.values().orEmpty()) }
+    sdkValues(len(), this::get) { it.note() }
+
+internal fun SidecarApprovalNote.note() = ApprovalNote(text, id, fieldId, values?.values().orEmpty())
 
 private fun SidecarApprovalNoteValueList.values(): List<ApprovalValue> =
     sdkValues(len(), this::get) { ApprovalValue(it.id, it.kindId, it.text, it.number) }
@@ -130,6 +135,7 @@ internal fun ApprovalPageParts(page: ApprovalPage, text: String) {
             if (!page.worded && text.isNotEmpty()) KitCode(text)
             ApprovalNotes(page.warnings, KitTone.Caution)
             ApprovalNotes(page.reasons, KitTone.Caution)
+            ApprovalNotes(listOfNotNull(page.instead))
         }
         if (page.support.isNotEmpty()) {
             KitText(

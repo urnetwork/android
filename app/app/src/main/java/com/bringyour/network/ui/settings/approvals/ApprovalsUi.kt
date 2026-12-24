@@ -195,6 +195,7 @@ internal fun approvalPage(detail: SidecarApprovalDetail) = ApprovalPage(
     fields = detail.fields.fields(),
     warnings = detail.warnings.notes(),
     reasons = detail.reasons.notes(),
+    instead = detail.instead?.note(),
     support = detail.supportFields.fields(),
 )
 
