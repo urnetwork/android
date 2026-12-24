@@ -64,6 +64,7 @@ import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.OnHueFill
@@ -131,7 +132,7 @@ private fun SupportNoticeLine(ui: SupportUi, onNotice: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             if (notice.changed) Text(stringResource(R.string.support_notice_changed), style = KitType.detail, color = Amber)
-            Text(notice.summary, style = KitType.detail, color = TextMuted)
+            Text(notice.summary, style = KitType.detail.merge(writtenText), color = TextMuted)
         }
         KitButton(KitAction(stringResource(R.string.support_read_more), onClick = onNotice), KitWeight.Text)
     }
@@ -271,7 +272,7 @@ private fun SupportText(replyEntry: String, sending: Boolean, field: TextFieldVa
         value = field,
         onValueChange = onType,
         enabled = !sending,
-        textStyle = KitType.body.copy(color = if (sending) TextMuted else TextPrimary),
+        textStyle = KitType.body.copy(color = if (sending) TextMuted else TextPrimary).merge(writtenText),
         cursorBrush = SolidColor(BlueMedium),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         maxLines = 6,

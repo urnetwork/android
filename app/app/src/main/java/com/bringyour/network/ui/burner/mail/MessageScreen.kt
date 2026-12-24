@@ -76,6 +76,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.kit.text
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted

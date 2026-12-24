@@ -7,6 +7,7 @@ import android.text.style.TabStopSpan
 import android.view.ActionMode
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.widget.TextView
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -51,6 +53,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.sdk.SidecarPrivacyPreview
 import java.nio.CharBuffer
 import kotlin.math.roundToInt
@@ -222,7 +225,7 @@ private const val TAB_STOPS = 40
 internal fun RunSelectableText(text: String, color: Color, style: TextStyle, modifier: Modifier = Modifier) {
     val action = LocalPrivacyAction.current
     if (action == null) {
-        SelectionContainer(modifier) { KitTabText(AnnotatedString(text), style, color) }
+        SelectionContainer(modifier) { KitTabText(AnnotatedString(text), writtenText.merge(style), color) }
         return
     }
     val onSelected by rememberUpdatedState(action)
@@ -232,6 +235,7 @@ internal fun RunSelectableText(text: String, color: Color, style: TextStyle, mod
         factory = { context ->
             TextView(context).apply {
                 setTextIsSelectable(true)
+                textAlignment = View.TEXT_ALIGNMENT_TEXT_START
                 customSelectionActionModeCallback = object : ActionMode.Callback {
                     private var redact: MenuItem? = null
 
@@ -258,6 +262,7 @@ internal fun RunSelectableText(text: String, color: Color, style: TextStyle, mod
             view.setTextColor(color.toArgb())
             view.textSize = style.fontSize.value
             view.typeface = face
+            view.textDirection = if (style.textDirection == TextDirection.Ltr) View.TEXT_DIRECTION_LTR else View.TEXT_DIRECTION_FIRST_STRONG
             val stop = TAB_COLUMNS * view.paint.measureText("0")
             if (view.text.toString() != text || '\t' in text && view.tag != stop) {
                 view.tag = stop

@@ -496,6 +496,9 @@ internal fun pageAddress(text: String): String = BidiFormatter.getInstance().uni
 /** A name inside a sentence of another script: it keeps its own direction and moves nothing around it. */
 internal fun pageName(text: String): String = BidiFormatter.getInstance().unicodeWrap(text)
 
+/** What a person or a model wrote, among words of ours: each of its lines keeps its own direction. */
+internal fun pageWritten(text: String): String = text.split("\n").joinToString("\n") { pageName(it) }
+
 private const val SHORT_NAME_LENGTH = 40
 
 /** As [pageName], for a name inside a sentence: a long one is cut, so that the rest of the sentence shows. */

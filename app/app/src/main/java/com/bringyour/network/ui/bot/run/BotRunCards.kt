@@ -38,6 +38,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageWritten
 import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.sdk.Sdk
 import java.util.Date
@@ -261,15 +262,15 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     val title = when {
         limit -> stringResource(R.string.plan_limit_title, request.plan)
         ofKey -> keyStopWords(request)
-        request.title.isNotEmpty() -> request.title
+        request.title.isNotEmpty() -> pageWritten(request.title)
         else -> stringResource(R.string.bot_run_request_title)
     }
     val body = listOfNotNull(
         if (request.untrusted) stringResource(R.string.bot_run_untrusted_text) else null,
         // of a key the title says it, in the person's language
-        request.message.ifEmpty { null }.takeUnless { ofKey },
+        pageWritten(request.message).ifEmpty { null }.takeUnless { ofKey },
         if (limit) limitWords(request) else null,
-        if (ofKey && request.providerText.isNotEmpty()) stringResource(R.string.provider_key_said, request.providerKeyName) + "\n" + request.providerText else null,
+        if (ofKey && request.providerText.isNotEmpty()) stringResource(R.string.provider_key_said, request.providerKeyName) + "\n" + pageWritten(request.providerText) else null,
     ).joinToString("\n\n").ifEmpty { null }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         when (request.kind) {
@@ -381,7 +382,7 @@ private fun choiceWords(option: BotRunRequestOption): String = when (option.choi
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)
     Sdk.SidecarRunChoiceSendAnyway -> stringResource(R.string.delivery_review_send_anyway)
-    else -> option.label
+    else -> pageWritten(option.label)
 }
 
 @Composable
