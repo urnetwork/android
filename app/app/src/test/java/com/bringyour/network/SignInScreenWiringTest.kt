@@ -114,4 +114,13 @@ class SignInScreenWiringTest {
             assertTrue(path, finish.contains("Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK"))
         }
     }
+
+    // a payment sheet waits for no application state, as a main screen does: it is watched from the process's start
+    @Test
+    fun paymentSheetsAreWatchedBeforeAnyScreenIsMade() {
+        val create = between(application(), "    override fun onCreate() {", "\n    }\n")
+        val watched = create.indexOf("registerActivityLifecycleCallbacks(PaymentScreens(deviceManager.jwtFlow.map(::signedInPerson)))")
+        assertTrue(create, create.indexOf("super.onCreate()") in 0 until watched)
+        assertTrue(create, watched < create.indexOf("return\n"))
+    }
 }

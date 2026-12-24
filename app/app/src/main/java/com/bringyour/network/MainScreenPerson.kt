@@ -1,6 +1,9 @@
 package com.bringyour.network
 
+import android.app.Activity
+import android.app.Application
 import android.content.Intent
+import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -86,4 +89,31 @@ internal object MainScreens {
 
     private fun isOf(activity: ComponentActivity, person: String?): Boolean =
         ViewModelProvider(activity)[MainScreenPerson::class.java].isOf(person)
+}
+
+/**
+ * Keeps an open payment sheet to the person who opened it. Stripe's sheet is a
+ * screen of its own in the app's task and can show a card's last digits: once
+ * another person signs in it ends as their main screen does. The payment is
+ * the first person's on the server, whatever became of the sheet.
+ */
+internal class PaymentScreens(
+    private val persons: Flow<String?>,
+    private val isPayment: (Activity) -> Boolean = { it.javaClass.name.startsWith("com.stripe.") },
+) : Application.ActivityLifecycleCallbacks {
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+        if (activity is ComponentActivity && isPayment(activity)) MainScreens.finishWhenAnotherSignsIn(activity, persons)
+    }
+
+    override fun onActivityStarted(activity: Activity) = Unit
+
+    override fun onActivityResumed(activity: Activity) = Unit
+
+    override fun onActivityPaused(activity: Activity) = Unit
+
+    override fun onActivityStopped(activity: Activity) = Unit
+
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+
+    override fun onActivityDestroyed(activity: Activity) = Unit
 }
