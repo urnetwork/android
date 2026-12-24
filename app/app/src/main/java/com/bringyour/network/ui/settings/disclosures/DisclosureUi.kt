@@ -67,7 +67,7 @@ internal fun disclosureSubject(id: String): Int? = when (id.substringBefore(':')
     "inference" -> R.string.compute_service_inference
     "enclave", "import" -> R.string.compute_service_enclaves
     "connect" -> R.string.settings_connected_services
-    "listeners" -> R.string.bridge_live_updates
+    "listeners" -> R.string.account_bridge
     "approvals" -> R.string.settings_auto_approval_title
     "support" -> R.string.support_urnetwork
     "harness" -> R.string.attached_title
