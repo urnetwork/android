@@ -671,13 +671,13 @@ private fun SupportAgentsSheet(sheet: SupportSheet.Agents, actions: SupportActio
                 text = stringResource(id = R.string.support_agents_write),
                 checked = settings.agents,
                 enabled = !sheet.saving,
-                toggle = { actions.setAgents(settings.copy(agents = !settings.agents)) },
+                toggle = { actions.setAgents(SupportAgentSwitch.Agents, !settings.agents) },
             )
             SupportSwitchRow(
                 text = stringResource(id = R.string.support_agents_logs),
                 checked = settings.agentLogs,
                 enabled = !sheet.saving && settings.agents,
-                toggle = { actions.setAgents(settings.copy(agentLogs = !settings.agentLogs)) },
+                toggle = { actions.setAgents(SupportAgentSwitch.AgentLogs, !settings.agentLogs) },
             )
         }
         sheet.automatic?.let { automatic ->

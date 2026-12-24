@@ -48,7 +48,7 @@ class SupportScreenModelTest {
         val deletes = ArrayDeque<Pair<String, (SidecarAnswer) -> Unit>>()
         val logs = ArrayDeque<(SupportRead<SupportBundle>) -> Unit>()
         val agentReads = ArrayDeque<(SupportRead<SupportAgentSettings>) -> Unit>()
-        val agentSets = ArrayDeque<Pair<SupportAgentSettings, (SidecarAnswer) -> Unit>>()
+        val agentSets = ArrayDeque<Pair<Pair<SupportAgentSwitch, Boolean>, (SidecarAnswer) -> Unit>>()
         val automaticReads = ArrayDeque<(SupportRead<SupportAutomatic>) -> Unit>()
         val automaticSets = ArrayDeque<Pair<Boolean, (SidecarAnswer) -> Unit>>()
         var closed = false
@@ -98,9 +98,9 @@ class SupportScreenModelTest {
             agentReads.addLast(answer)
         }
 
-        override fun setAgents(settings: SupportAgentSettings, answer: (SidecarAnswer) -> Unit) {
+        override fun setAgents(moved: SupportAgentSwitch, on: Boolean, answer: (SidecarAnswer) -> Unit) {
             events.add("$name:set-agents")
-            agentSets.addLast(settings to answer)
+            agentSets.addLast((moved to on) to answer)
         }
 
         override fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit) {
@@ -1158,7 +1158,7 @@ class SupportScreenModelTest {
         model.openAgents()
         assertEquals(SupportSheet.Agents(settings = null), model.ui.sheet)
         // not set before they are read
-        model.setAgents(SupportAgentSettings(agents = false, agentLogs = false))
+        model.setAgents(SupportAgentSwitch.Agents, false)
         assertEquals(0, controller.agentSets.size)
         val on = SupportAgentSettings(agents = true, agentLogs = true)
         controller.agentReads.removeFirst()(SupportRead.Ok(on))
@@ -1166,12 +1166,12 @@ class SupportScreenModelTest {
         assertEquals(SupportSheet.Agents(on), model.ui.sheet)
 
         val off = on.copy(agents = false)
-        model.setAgents(off)
+        model.setAgents(SupportAgentSwitch.Agents, false)
         assertTrue((model.ui.sheet as SupportSheet.Agents).saving)
         // the switch moves only on what the sdk holds
         assertEquals(on, (model.ui.sheet as SupportSheet.Agents).settings)
         val (set, answer) = controller.agentSets.removeFirst()
-        assertEquals(off, set)
+        assertEquals(SupportAgentSwitch.Agents to false, set)
         answer(SidecarAnswer.Done(""))
         runPosted()
         controller.agentReads.removeFirst()(SupportRead.Ok(off))
@@ -1186,7 +1186,7 @@ class SupportScreenModelTest {
         val on = SupportAgentSettings(agents = true, agentLogs = true)
         controller.agentReads.removeFirst()(SupportRead.Ok(on))
         runPosted()
-        model.setAgents(on.copy(agents = false))
+        model.setAgents(SupportAgentSwitch.Agents, false)
         controller.agentSets.removeFirst().second(SidecarAnswer.Refused("error", "no store"))
         runPosted()
         assertEquals(SupportSheet.Agents(on, error = "no store"), model.ui.sheet)
@@ -1211,7 +1211,7 @@ class SupportScreenModelTest {
         assertEquals(SupportSheet.Agents(agents, off, saving = true), model.ui.sheet)
         // one act at a time on the sheet
         model.setAutomatic(true)
-        model.setAgents(agents.copy(agents = false))
+        model.setAgents(SupportAgentSwitch.Agents, false)
         assertEquals(1, controller.automaticSets.size)
         assertEquals(0, controller.agentSets.size)
         val (set, answer) = controller.automaticSets.removeFirst()

@@ -670,7 +670,7 @@ internal object PreviewSupportActions : SupportActions {
     override fun sendAnyway() = Unit
     override fun dismissConfirm() = Unit
     override fun openAgents() = Unit
-    override fun setAgents(settings: SupportAgentSettings) = Unit
+    override fun setAgents(moved: SupportAgentSwitch, on: Boolean) = Unit
     override fun setAutomatic(on: Boolean) = Unit
 }
 

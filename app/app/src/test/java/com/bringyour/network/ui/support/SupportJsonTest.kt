@@ -227,10 +227,9 @@ class SupportJsonTest {
         // a key half there is not taken for off, or on
         failed(SupportJson.agents("""{"agents":true}"""))
         failed(SupportJson.agents("{}"))
-        assertEquals(
-            """{"agents":false,"agent_logs":true}""",
-            SupportJson.agentsRequest(SupportAgentSettings(agents = false, agentLogs = true)),
-        )
+        // a switch the person did not touch is not named, so an old view here can't undo what they set elsewhere
+        assertEquals("""{"agents":false}""", SupportJson.agentsRequest(SupportAgentSwitch.Agents, false))
+        assertEquals("""{"agent_logs":true}""", SupportJson.agentsRequest(SupportAgentSwitch.AgentLogs, true))
     }
 
     @Test

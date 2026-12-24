@@ -87,7 +87,7 @@ class SupportViewModel @Inject constructor(
         override fun sendAnyway() = model.sendAnyway()
         override fun dismissConfirm() = model.dismissConfirm()
         override fun openAgents() = model.openAgents()
-        override fun setAgents(settings: SupportAgentSettings) = model.setAgents(settings)
+        override fun setAgents(moved: SupportAgentSwitch, on: Boolean) = model.setAgents(moved, on)
         override fun setAutomatic(on: Boolean) = model.setAutomatic(on)
     }
 
@@ -137,7 +137,7 @@ internal interface SupportActions {
     fun sendAnyway()
     fun dismissConfirm()
     fun openAgents()
-    fun setAgents(settings: SupportAgentSettings)
+    fun setAgents(moved: SupportAgentSwitch, on: Boolean)
     fun setAutomatic(on: Boolean)
 }
 
@@ -218,8 +218,8 @@ private class SdkSupportController(
     override fun agents(answer: (SupportRead<SupportAgentSettings>) -> Unit) =
         read(answer) { SupportJson.agents(sidecar.support().settings()) }
 
-    override fun setAgents(settings: SupportAgentSettings, answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(settings)) }
+    override fun setAgents(moved: SupportAgentSwitch, on: Boolean, answer: (SidecarAnswer) -> Unit) =
+        act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(moved, on)) }
 
     override fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit) =
         read(answer) { SupportJson.automatic(sidecar.support().automaticReports()) }
