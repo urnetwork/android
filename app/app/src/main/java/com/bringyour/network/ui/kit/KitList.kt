@@ -144,6 +144,11 @@ internal class KitColumnScope(private val list: LazyListScope) {
     ) {
         if (shown.stale != KitStale.None && shown.body != KitBody.Failed && words.stale != null) {
             block("$key:stale") { KitStaleLine(words.stale, onRetry = onRetry.takeIf { shown.retry }) }
+            if (shown.body == KitBody.Empty) {
+                // nothing was there then. Whether something is now isn't known, so the page doesn't say that there is nothing
+                words.emptyAction?.let { action -> block("$key:message") { KitButton(action, KitWeight.Text) } }
+                return
+            }
         }
         when (shown.body) {
             KitBody.Content -> content()

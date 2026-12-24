@@ -131,8 +131,29 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun whyADeviceGoes() = draw("settings-device-reason-compact") {
-        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason)))
+    fun whetherThePersonStillHasIt() = draw("settings-device-question-compact") {
+        Devices(devices.copy(revocation = RevocationUi(1, "2", "Studio desktop", Sdk.SidecarRevokeStepReason)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun sinceWhenADeviceIsGone() = draw("settings-device-reason-compact") {
+        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason, canPreview = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun reportingARemovedDevice() = draw("settings-device-removed-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "3", "Old phone", Sdk.SidecarRevokeStepReason, removed = true, reasonId = Sdk.SidecarRevokeCompromise)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPlanThatWouldPauseThisDevice() = draw("settings-device-parks-self-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "2", "Studio desktop", Sdk.SidecarRevokeStepRefused, reasonId = Sdk.SidecarRevokeCompromise, heldAtMillis = AT,
+            refusalId = Sdk.SidecarCodeRevokeParksSelf, anotherCanRevoke = true)))
     }
 
     @Test

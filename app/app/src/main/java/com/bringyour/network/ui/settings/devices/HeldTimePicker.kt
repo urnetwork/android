@@ -14,12 +14,22 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import java.util.Calendar
 
-/** When the person last had the device: the platform's date, then its time, never later than now. */
+/**
+ * When the person last had the device: the platform's date, then its time, never later than now. The time starts at the day's first
+ * minute, so that someone who only knows the day doesn't let what the device did on it count.
+ */
 @Composable
 internal fun HeldTimePicker(heldAtMillis: Long, onDismiss: () -> Unit, onPicked: (Long) -> Unit) {
     val context = LocalContext.current
     val title = stringResource(R.string.other_device_last_held)
-    val calendar = remember { Calendar.getInstance().apply { if (heldAtMillis != 0L) timeInMillis = heldAtMillis } }
+    val calendar = remember {
+        Calendar.getInstance().apply {
+            if (heldAtMillis != 0L) timeInMillis = heldAtMillis else {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+            }
+        }
+    }
     var dated by remember { mutableStateOf(false) }
     DisposableEffect(dated) {
         val dialog = if (!dated) {
