@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Ответьте до %1$s</string>
     <string name="bot_run_agents_active">Активные агенты: %1$d</string>
     <string name="bot_run_agents_waiting">Активные агенты: %1$d. Один ждёт вас.</string>
+    <string name="bot_run_another_model">Другая модель</string>
+    <string name="bot_run_another_provider">Другой поставщик</string>
     <string name="bot_run_answer_failed">Ваш ответ не принят</string>
     <string name="bot_run_answer_on_more">Ответьте на устройстве %1$s, %2$s или на другом своём устройстве</string>
     <string name="bot_run_answer_on_one">Ответьте на устройстве %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">этот ответ %1$s</string>
     <string name="bot_run_cost_run">этот запуск %1$s</string>
+    <string name="bot_run_credit_from">Пополнить баланс может %1$s.</string>
     <string name="bot_run_denied">Отклонено</string>
     <string name="bot_run_deny">Отклонить</string>
     <string name="bot_run_duration">%1$s с</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Эта часть больше не хранится.</string>
     <string name="bot_run_gone_invalid">Эту часть не удаётся прочитать.</string>
     <string name="bot_run_incomplete">Более ранних сообщений здесь пока нет</string>
+    <string name="bot_run_maybe_charged">За первую попытку, возможно, уже списаны деньги. Повторная попытка может стоить вам ещё раз.</string>
     <string name="bot_run_model_failed">Модель не изменилась</string>
+    <string name="bot_run_model_stopped">%1$s: ответ не получен</string>
     <string name="bot_run_models_empty">Сейчас нельзя выбрать ни одну модель</string>
     <string name="bot_run_models_title">Модель</string>
     <string name="bot_run_needs_approval">Ожидает вашего одобрения.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Сообщение агенту</string>
     <string name="bot_run_private">Конфиденциально</string>
     <string name="bot_run_problem_reported">Сообщение о проблеме</string>
+    <string name="bot_run_provider_for">Использовать %1$s для %2$s?</string>
     <string name="bot_run_queue">В очередь</string>
+    <string name="bot_run_raise_budget">Увеличить бюджет</string>
     <string name="bot_run_read_notice">Прочитать</string>
     <string name="bot_run_reply_to">Ответ для %1$s</string>
     <string name="bot_run_request_answered">Отвечено</string>

@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">ตอบภายใน %1$s</string>
     <string name="bot_run_agents_active">เอเจนต์ที่ทำงานอยู่: %1$d</string>
     <string name="bot_run_agents_waiting">เอเจนต์ที่ทำงานอยู่: %1$d มีหนึ่งตัวรอคุณอยู่</string>
+    <string name="bot_run_another_model">โมเดลอื่น</string>
+    <string name="bot_run_another_provider">ผู้ให้บริการรายอื่น</string>
     <string name="bot_run_answer_failed">ไม่ได้รับคำตอบของคุณ</string>
     <string name="bot_run_answer_on_more">ตอบบน %1$s, %2$s หรืออุปกรณ์อื่นของคุณ</string>
     <string name="bot_run_answer_on_one">ตอบบน %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">คำตอบนี้ %1$s</string>
     <string name="bot_run_cost_run">การทำงานนี้ %1$s</string>
+    <string name="bot_run_credit_from">%1$s เพิ่มเครดิตได้</string>
     <string name="bot_run_denied">ปฏิเสธแล้ว</string>
     <string name="bot_run_deny">ปฏิเสธ</string>
     <string name="bot_run_duration">%1$s วิ</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">ส่วนนี้ไม่ได้เก็บไว้แล้ว</string>
     <string name="bot_run_gone_invalid">อ่านส่วนนี้ไม่ได้</string>
     <string name="bot_run_incomplete">ข้อความก่อนหน้ายังไม่มาถึงที่นี่</string>
+    <string name="bot_run_maybe_charged">ความพยายามครั้งแรกอาจถูกเรียกเก็บเงินไปแล้ว การลองอีกครั้งอาจทำให้คุณเสียเงินเป็นครั้งที่สอง</string>
     <string name="bot_run_model_failed">โมเดลไม่ได้เปลี่ยน</string>
+    <string name="bot_run_model_stopped">%1$s ตอบไม่ได้</string>
     <string name="bot_run_models_empty">ยังเลือกโมเดลไม่ได้ในขณะนี้</string>
     <string name="bot_run_models_title">โมเดล</string>
     <string name="bot_run_needs_approval">กำลังรอการอนุมัติจากคุณ</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">ส่งข้อความถึงเอเจนต์</string>
     <string name="bot_run_private">ส่วนตัว</string>
     <string name="bot_run_problem_reported">รายงานปัญหาแล้ว</string>
+    <string name="bot_run_provider_for">ใช้ %1$s สำหรับ %2$s ไหม</string>
     <string name="bot_run_queue">เข้าคิว</string>
+    <string name="bot_run_raise_budget">เพิ่มงบประมาณ</string>
     <string name="bot_run_read_notice">อ่าน</string>
     <string name="bot_run_reply_to">ตอบกลับ %1$s</string>
     <string name="bot_run_request_answered">ตอบแล้ว</string>

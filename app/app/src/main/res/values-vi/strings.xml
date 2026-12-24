@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Trả lời trước %1$s</string>
     <string name="bot_run_agents_active">Tác tử đang hoạt động: %1$d</string>
     <string name="bot_run_agents_waiting">Tác tử đang hoạt động: %1$d. Một tác tử đang chờ bạn.</string>
+    <string name="bot_run_another_model">Mô hình khác</string>
+    <string name="bot_run_another_provider">Nhà cung cấp khác</string>
     <string name="bot_run_answer_failed">Câu trả lời của bạn chưa được ghi nhận</string>
     <string name="bot_run_answer_on_more">Trả lời trên %1$s, %2$s hoặc một thiết bị khác của bạn</string>
     <string name="bot_run_answer_on_one">Trả lời trên %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">câu trả lời này %1$s</string>
     <string name="bot_run_cost_run">lần chạy này %1$s</string>
+    <string name="bot_run_credit_from">%1$s có thể thêm tín dụng.</string>
     <string name="bot_run_denied">Đã từ chối</string>
     <string name="bot_run_deny">Từ chối</string>
     <string name="bot_run_duration">%1$s giây</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Phần này không còn được lưu.</string>
     <string name="bot_run_gone_invalid">Không đọc được phần này.</string>
     <string name="bot_run_incomplete">Các tin nhắn trước đó chưa có ở đây</string>
+    <string name="bot_run_maybe_charged">Lần thử đầu tiên có thể đã bị tính phí. Thử lại có thể khiến bạn tốn tiền lần thứ hai.</string>
     <string name="bot_run_model_failed">Mô hình chưa thay đổi</string>
+    <string name="bot_run_model_stopped">%1$s không thể trả lời</string>
     <string name="bot_run_models_empty">Hiện không thể chọn mô hình nào</string>
     <string name="bot_run_models_title">Mô hình</string>
     <string name="bot_run_needs_approval">Đang chờ bạn phê duyệt.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Nhắn cho tác tử</string>
     <string name="bot_run_private">Riêng tư</string>
     <string name="bot_run_problem_reported">Đã báo cáo sự cố</string>
+    <string name="bot_run_provider_for">Dùng %1$s cho %2$s?</string>
     <string name="bot_run_queue">Xếp hàng</string>
+    <string name="bot_run_raise_budget">Tăng ngân sách</string>
     <string name="bot_run_read_notice">Đọc</string>
     <string name="bot_run_reply_to">Trả lời %1$s</string>
     <string name="bot_run_request_answered">Đã trả lời</string>

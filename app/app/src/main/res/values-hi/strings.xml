@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">%1$s तक जवाब दें</string>
     <string name="bot_run_agents_active">सक्रिय एजेंट: %1$d</string>
     <string name="bot_run_agents_waiting">सक्रिय एजेंट: %1$d. एक आपका इंतज़ार कर रहा है।</string>
+    <string name="bot_run_another_model">कोई और मॉडल</string>
+    <string name="bot_run_another_provider">कोई और प्रदाता</string>
     <string name="bot_run_answer_failed">आपका जवाब दर्ज नहीं हुआ</string>
     <string name="bot_run_answer_on_more">%1$s, %2$s या अपने किसी दूसरे डिवाइस पर जवाब दें</string>
     <string name="bot_run_answer_on_one">%1$s पर जवाब दें</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">यह जवाब %1$s</string>
     <string name="bot_run_cost_run">यह रन %1$s</string>
+    <string name="bot_run_credit_from">%1$s क्रेडिट जोड़ सकते हैं।</string>
     <string name="bot_run_denied">अस्वीकार किया गया</string>
     <string name="bot_run_deny">अस्वीकार करें</string>
     <string name="bot_run_duration">%1$s से॰</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">यह भाग अब नहीं रखा जाता।</string>
     <string name="bot_run_gone_invalid">यह भाग पढ़ा नहीं जा सकता।</string>
     <string name="bot_run_incomplete">पहले के संदेश अभी यहाँ नहीं आए हैं</string>
+    <string name="bot_run_maybe_charged">हो सकता है कि पहली कोशिश का शुल्क लग चुका हो। फिर से कोशिश करने पर दूसरी बार शुल्क लग सकता है।</string>
     <string name="bot_run_model_failed">मॉडल नहीं बदला</string>
+    <string name="bot_run_model_stopped">%1$s जवाब नहीं दे सका</string>
     <string name="bot_run_models_empty">अभी कोई मॉडल नहीं चुना जा सकता</string>
     <string name="bot_run_models_title">मॉडल</string>
     <string name="bot_run_needs_approval">आपकी मंज़ूरी का इंतज़ार है।</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">एजेंट को संदेश भेजें</string>
     <string name="bot_run_private">निजी</string>
     <string name="bot_run_problem_reported">समस्या की रिपोर्ट की गई</string>
+    <string name="bot_run_provider_for">%2$s के लिए %1$s का इस्तेमाल करें?</string>
     <string name="bot_run_queue">कतार में</string>
+    <string name="bot_run_raise_budget">बजट बढ़ाएँ</string>
     <string name="bot_run_read_notice">पढ़ें</string>
     <string name="bot_run_reply_to">%1$s को जवाब दें</string>
     <string name="bot_run_request_answered">जवाब दिया गया</string>

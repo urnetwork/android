@@ -412,9 +412,13 @@ internal data class BotRunRequest(
     val options: List<BotRunRequestOption> = emptyList(),
     val placeholder: String = "",
     val text: String = "",
+    // the name to show of the model that it is about
     val model: String = "",
     val provider: String = "",
+    // why a call failed, an Sdk.SidecarThreadFailed* value, and what is known beside it
+    val code: String = "",
     val reason: String = "",
+    // who can add credit where the person cannot
     val buyer: String = "",
     // the plan at its limit, and when that ends, 0 where the company did not say
     val plan: String = "",
@@ -425,6 +429,8 @@ internal data class BotRunRequest(
     // an Sdk.SidecarRunKeyStop* value
     val providerKeyStop: String = "",
     val providerText: String = "",
+    // the call that failed may have cost something already, and a second try costs again
+    val maybeCharged: Boolean = false,
     // of a delivery review, null where [message] has the whole of it
     val review: DeliveryVerdict? = null,
     val canAlwaysWait: Boolean = false,
@@ -507,8 +513,9 @@ internal class SdkBotRunRequestsController(
                         },
                         placeholder = request.placeholder,
                         text = request.text,
-                        model = request.model,
+                        model = request.modelName.ifEmpty { request.model },
                         provider = request.provider,
+                        code = request.code,
                         reason = request.reason,
                         buyer = request.buyer,
                         plan = request.plan,
@@ -517,6 +524,7 @@ internal class SdkBotRunRequestsController(
                         providerKeyName = request.providerKeyName,
                         providerKeyStop = request.providerKeyStop,
                         providerText = request.providerText,
+                        maybeCharged = request.maybeCharged,
                         review = request.review?.toVerdict(),
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,

@@ -337,6 +337,16 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aPlansLimit() = page("bot-run-limit-compact") { BotRunRequestCard(limit, object : BotRunRequestActions {}) }
 
+    // in the person's language, and what a second try may cost stands in the question itself
+    @Test
+    @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT)
+    fun aCallThatMayHaveBeenCharged() {
+        page("bot-run-maybe-charged-german") { BotRunRequestCard(lost, object : BotRunRequestActions {}) }
+        compose.onNodeWithText("Der erste Versuch wurde vielleicht schon berechnet.", substring = true).assertExists()
+        compose.onNodeWithText("engine", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Another model", substring = true, ignoreCase = true).assertDoesNotExist()
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun whatADecisionNames() {
@@ -595,5 +605,18 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotRunRequestOption("Stop", Sdk.SidecarRunChoiceStop),
         ),
         canAlwaysWait = true, canAnswer = true,
+    )
+
+    private val lost = BotRunRequest(
+        "f1", 1, Sdk.SidecarRunRequestSelect, Sdk.SidecarRunPurposeModelFailure,
+        title = "engy/qwen3.8-27b failed: engine_failed", message = "the engine closed the answer", model = "Qwen3.8 27B", code = Sdk.SidecarThreadFailedEngineFailed,
+        maybeCharged = true,
+        options = listOf(
+            BotRunRequestOption("retry", Sdk.SidecarRunChoiceRetry),
+            BotRunRequestOption("another model", Sdk.SidecarRunChoiceAnotherModel),
+            BotRunRequestOption("local", Sdk.SidecarRunChoiceLocalModel),
+            BotRunRequestOption("another provider", Sdk.SidecarRunChoiceAnotherProvider),
+        ),
+        canAnswer = true, canCancel = true,
     )
 }

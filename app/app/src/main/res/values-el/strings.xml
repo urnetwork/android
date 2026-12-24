@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Απάντηση έως %1$s</string>
     <string name="bot_run_agents_active">Ενεργοί πράκτορες: %1$d</string>
     <string name="bot_run_agents_waiting">Ενεργοί πράκτορες: %1$d. Ένας σας περιμένει.</string>
+    <string name="bot_run_another_model">Άλλο μοντέλο</string>
+    <string name="bot_run_another_provider">Άλλος πάροχος</string>
     <string name="bot_run_answer_failed">Η απάντησή σας δεν καταχωρίστηκε</string>
     <string name="bot_run_answer_on_more">Απαντήστε στη συσκευή %1$s, %2$s ή σε άλλη από τις συσκευές σας</string>
     <string name="bot_run_answer_on_one">Απαντήστε στη συσκευή %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">αυτή η απάντηση %1$s</string>
     <string name="bot_run_cost_run">αυτή η εκτέλεση %1$s</string>
+    <string name="bot_run_credit_from">Πίστωση μπορεί να προσθέσει: %1$s.</string>
     <string name="bot_run_denied">Απορρίφθηκε</string>
     <string name="bot_run_deny">Απόρριψη</string>
     <string name="bot_run_duration">%1$s δ</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Αυτό το μέρος δεν διατηρείται πια.</string>
     <string name="bot_run_gone_invalid">Αυτό το μέρος δεν μπορεί να διαβαστεί.</string>
     <string name="bot_run_incomplete">Τα παλαιότερα μηνύματα δεν είναι ακόμα εδώ</string>
+    <string name="bot_run_maybe_charged">Η πρώτη προσπάθεια ίσως έχει χρεωθεί. Αν προσπαθήσετε ξανά, μπορεί να χρεωθείτε δεύτερη φορά.</string>
     <string name="bot_run_model_failed">Το μοντέλο δεν άλλαξε</string>
+    <string name="bot_run_model_stopped">Το %1$s δεν μπόρεσε να απαντήσει</string>
     <string name="bot_run_models_empty">Δεν μπορεί να επιλεγεί κανένα μοντέλο τώρα</string>
     <string name="bot_run_models_title">Μοντέλο</string>
     <string name="bot_run_needs_approval">Περιμένει την έγκρισή σας.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Μήνυμα στον πράκτορα</string>
     <string name="bot_run_private">Ιδιωτικά</string>
     <string name="bot_run_problem_reported">Αναφέρθηκε πρόβλημα</string>
+    <string name="bot_run_provider_for">Χρήση του %1$s για το %2$s;</string>
     <string name="bot_run_queue">Σε αναμονή</string>
+    <string name="bot_run_raise_budget">Αύξηση του προϋπολογισμού</string>
     <string name="bot_run_read_notice">Ανάγνωση</string>
     <string name="bot_run_reply_to">Απάντηση στο %1$s</string>
     <string name="bot_run_request_answered">Απαντήθηκε</string>

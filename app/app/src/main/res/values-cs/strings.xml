@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Odpovězte do %1$s</string>
     <string name="bot_run_agents_active">Aktivní agenti: %1$d</string>
     <string name="bot_run_agents_waiting">Aktivní agenti: %1$d. Jeden čeká na vás.</string>
+    <string name="bot_run_another_model">Jiný model</string>
+    <string name="bot_run_another_provider">Jiný poskytovatel</string>
     <string name="bot_run_answer_failed">Vaše odpověď nebyla přijata</string>
     <string name="bot_run_answer_on_more">Odpovězte na zařízení %1$s, %2$s nebo na jiném ze svých zařízení</string>
     <string name="bot_run_answer_on_one">Odpovězte na zařízení %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d %%</string>
     <string name="bot_run_cost_answer">tato odpověď %1$s</string>
     <string name="bot_run_cost_run">tento běh %1$s</string>
+    <string name="bot_run_credit_from">Kredit může přidat %1$s.</string>
     <string name="bot_run_denied">Zamítnuto</string>
     <string name="bot_run_deny">Zamítnout</string>
     <string name="bot_run_duration">%1$s s</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Tato část už není uložená.</string>
     <string name="bot_run_gone_invalid">Tuto část nelze přečíst.</string>
     <string name="bot_run_incomplete">Dřívější zprávy tu ještě nejsou</string>
+    <string name="bot_run_maybe_charged">První pokus už mohl být účtován. Další pokus vás může stát peníze podruhé.</string>
     <string name="bot_run_model_failed">Model se nezměnil</string>
+    <string name="bot_run_model_stopped">%1$s: odpověď se nepodařila</string>
     <string name="bot_run_models_empty">Teď nelze zvolit žádný model</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Čeká na vaše schválení.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Napište agentovi</string>
     <string name="bot_run_private">Soukromé</string>
     <string name="bot_run_problem_reported">Nahlášen problém</string>
+    <string name="bot_run_provider_for">Použít pro %2$s poskytovatele %1$s?</string>
     <string name="bot_run_queue">Zařadit</string>
+    <string name="bot_run_raise_budget">Zvýšit rozpočet</string>
     <string name="bot_run_read_notice">Přečíst</string>
     <string name="bot_run_reply_to">Odpovědět: %1$s</string>
     <string name="bot_run_request_answered">Zodpovězeno</string>

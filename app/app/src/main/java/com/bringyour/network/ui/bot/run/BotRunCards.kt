@@ -259,18 +259,28 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
     val cancel = KitAction(stringResource(R.string.cancel), enabled = request.canCancel && !request.sending) { actions.cancel(request.key) }
     val limit = request.purpose == Sdk.SidecarRunPurposePlanLimit
     val ofKey = request.purpose == Sdk.SidecarRunPurposeProviderKey
+    val failed = request.purpose == Sdk.SidecarRunPurposeModelFailure
+    val cause = if (failed) threadFailedWords(request.code) else null
     val title = when {
         limit -> stringResource(R.string.plan_limit_title, request.plan)
         ofKey -> keyStopWords(request)
+        failed && request.model.isNotEmpty() -> stringResource(R.string.bot_run_model_stopped, pageName(request.model))
+        request.purpose == Sdk.SidecarRunPurposeModel -> stringResource(R.string.bot_run_another_model)
+        request.purpose == Sdk.SidecarRunPurposeProvider -> stringResource(R.string.bot_run_another_provider)
+        request.purpose == Sdk.SidecarRunPurposeProviderScope && request.provider.isNotEmpty() ->
+            stringResource(R.string.bot_run_provider_for, pageName(request.provider), pageName(request.model))
+        request.purpose == Sdk.SidecarRunPurposePaidModel -> stringResource(R.string.bot_run_choose_paid)
         request.title.isNotEmpty() -> pageWritten(request.title)
         else -> stringResource(R.string.bot_run_request_title)
     }
     val body = listOfNotNull(
         if (request.untrusted) stringResource(R.string.bot_run_untrusted_text) else null,
-        // of a key the title says it, in the person's language
-        pageWritten(request.message).ifEmpty { null }.takeUnless { ofKey },
+        // of a key the title says it, in the person's language, and of a failed model its cause
+        if (cause != null) stringResource(cause) else pageWritten(request.message).ifEmpty { null }.takeUnless { ofKey },
+        if (failed && request.buyer.isNotEmpty()) stringResource(R.string.bot_run_credit_from, pageName(request.buyer)) else null,
         if (limit) limitWords(request) else null,
-        if (ofKey && request.providerText.isNotEmpty()) stringResource(R.string.provider_key_said, request.providerKeyName) + "\n" + pageWritten(request.providerText) else null,
+        if (request.providerText.isNotEmpty() && (ofKey || failed && request.providerKeyName.isNotEmpty())) stringResource(R.string.provider_key_said, request.providerKeyName) + "\n" + pageWritten(request.providerText) else null,
+        if (request.maybeCharged) stringResource(R.string.bot_run_maybe_charged) else null,
     ).joinToString("\n\n").ifEmpty { null }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         when (request.kind) {
@@ -378,6 +388,12 @@ private fun choiceWords(option: BotRunRequestOption): String = when (option.choi
     Sdk.SidecarRunChoicePaidModel -> option.price?.let { modelPriceWords(it) } ?: stringResource(R.string.bot_run_choose_paid)
     Sdk.SidecarRunChoiceLocalModel -> stringResource(R.string.bot_run_use_local)
     Sdk.SidecarRunChoiceRetry -> stringResource(R.string.retry)
+    Sdk.SidecarRunChoiceAnotherModel -> stringResource(R.string.bot_run_another_model)
+    Sdk.SidecarRunChoiceAnotherProvider -> stringResource(R.string.bot_run_another_provider)
+    Sdk.SidecarRunChoiceAddCredit -> stringResource(R.string.compute_add_credit)
+    Sdk.SidecarRunChoiceRaiseBudget -> stringResource(R.string.bot_run_raise_budget)
+    Sdk.SidecarRunChoiceOnce -> stringResource(R.string.approval_word_once)
+    Sdk.SidecarRunChoiceAlways -> stringResource(R.string.always)
     Sdk.SidecarRunChoiceWaitForReset -> stringResource(R.string.plan_limit_wait)
     Sdk.SidecarRunChoiceStop -> stringResource(R.string.bot_run_stop)
     Sdk.SidecarRunChoiceSteer -> stringResource(R.string.plan_steer)

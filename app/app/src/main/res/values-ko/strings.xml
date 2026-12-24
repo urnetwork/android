@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">%1$s까지 답변</string>
     <string name="bot_run_agents_active">활성 에이전트: %1$d</string>
     <string name="bot_run_agents_waiting">활성 에이전트: %1$d. 하나가 응답을 기다리고 있습니다.</string>
+    <string name="bot_run_another_model">다른 모델</string>
+    <string name="bot_run_another_provider">다른 제공업체</string>
     <string name="bot_run_answer_failed">답변이 반영되지 않았습니다</string>
     <string name="bot_run_answer_on_more">%1$s, %2$s 또는 다른 내 기기에서 답하세요</string>
     <string name="bot_run_answer_on_one">%1$s에서 답하세요</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">이 답변 %1$s</string>
     <string name="bot_run_cost_run">이번 실행 %1$s</string>
+    <string name="bot_run_credit_from">%1$s 님이 크레딧을 추가할 수 있습니다.</string>
     <string name="bot_run_denied">거부됨</string>
     <string name="bot_run_deny">거부</string>
     <string name="bot_run_duration">%1$s초</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">이 부분은 더 이상 보관되지 않습니다.</string>
     <string name="bot_run_gone_invalid">이 부분을 읽을 수 없습니다.</string>
     <string name="bot_run_incomplete">이전 메시지가 아직 여기에 없습니다</string>
+    <string name="bot_run_maybe_charged">첫 번째 시도에 이미 요금이 청구되었을 수 있습니다. 다시 시도하면 요금이 한 번 더 청구될 수 있습니다.</string>
     <string name="bot_run_model_failed">모델이 변경되지 않았습니다</string>
+    <string name="bot_run_model_stopped">%1$s이(가) 답하지 못했습니다</string>
     <string name="bot_run_models_empty">지금은 선택할 수 있는 모델이 없습니다</string>
     <string name="bot_run_models_title">모델</string>
     <string name="bot_run_needs_approval">승인을 기다리고 있습니다.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">에이전트에게 메시지 보내기</string>
     <string name="bot_run_private">비공개</string>
     <string name="bot_run_problem_reported">문제가 보고됨</string>
+    <string name="bot_run_provider_for">%2$s에 %1$s을(를) 사용할까요?</string>
     <string name="bot_run_queue">대기열에 추가</string>
+    <string name="bot_run_raise_budget">예산 늘리기</string>
     <string name="bot_run_read_notice">읽기</string>
     <string name="bot_run_reply_to">%1$s에 답장</string>
     <string name="bot_run_request_answered">답변함</string>

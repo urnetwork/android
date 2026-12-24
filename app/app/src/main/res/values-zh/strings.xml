@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">请在 %1$s 前回答</string>
     <string name="bot_run_agents_active">活跃的智能体：%1$d</string>
     <string name="bot_run_agents_waiting">活跃的智能体：%1$d。有一个在等你。</string>
+    <string name="bot_run_another_model">其他模型</string>
+    <string name="bot_run_another_provider">其他提供商</string>
     <string name="bot_run_answer_failed">你的回答未被采纳</string>
     <string name="bot_run_answer_on_more">请在 %1$s、%2$s 或你的其他设备上回答</string>
     <string name="bot_run_answer_on_one">请在 %1$s 上回答</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">本次回答 %1$s</string>
     <string name="bot_run_cost_run">本次运行 %1$s</string>
+    <string name="bot_run_credit_from">%1$s 可以充值。</string>
     <string name="bot_run_denied">已拒绝</string>
     <string name="bot_run_deny">拒绝</string>
     <string name="bot_run_duration">%1$s 秒</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">此部分已不再保留。</string>
     <string name="bot_run_gone_invalid">无法读取此部分。</string>
     <string name="bot_run_incomplete">较早的消息尚未到达这里</string>
+    <string name="bot_run_maybe_charged">第一次尝试可能已经计费。再试一次可能会让您再付一次费用。</string>
     <string name="bot_run_model_failed">模型未更改</string>
+    <string name="bot_run_model_stopped">%1$s 未能回答</string>
     <string name="bot_run_models_empty">目前无法选择任何模型</string>
     <string name="bot_run_models_title">模型</string>
     <string name="bot_run_needs_approval">正在等待你的批准。</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">给智能体发消息</string>
     <string name="bot_run_private">保密</string>
     <string name="bot_run_problem_reported">已报告问题</string>
+    <string name="bot_run_provider_for">要用 %1$s 运行 %2$s 吗？</string>
     <string name="bot_run_queue">排队</string>
+    <string name="bot_run_raise_budget">提高预算</string>
     <string name="bot_run_read_notice">阅读</string>
     <string name="bot_run_reply_to">回复 %1$s</string>
     <string name="bot_run_request_answered">已回答</string>

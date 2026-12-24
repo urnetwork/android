@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Répondre avant : %1$s</string>
     <string name="bot_run_agents_active">Agents actifs : %1$d</string>
     <string name="bot_run_agents_waiting">Agents actifs : %1$d. L’un d’eux vous attend.</string>
+    <string name="bot_run_another_model">Un autre modèle</string>
+    <string name="bot_run_another_provider">Un autre fournisseur</string>
     <string name="bot_run_answer_failed">Votre réponse n’a pas été prise en compte</string>
     <string name="bot_run_answer_on_more">Répondez sur %1$s, %2$s ou un autre de vos appareils</string>
     <string name="bot_run_answer_on_one">Répondez sur %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d %%</string>
     <string name="bot_run_cost_answer">cette réponse %1$s</string>
     <string name="bot_run_cost_run">cette exécution %1$s</string>
+    <string name="bot_run_credit_from">%1$s peut ajouter du crédit.</string>
     <string name="bot_run_denied">Refusé</string>
     <string name="bot_run_deny">Refuser</string>
     <string name="bot_run_duration">%1$s s</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Cette partie n’est plus conservée.</string>
     <string name="bot_run_gone_invalid">Cette partie ne peut pas être lue.</string>
     <string name="bot_run_incomplete">Les messages précédents ne sont pas encore ici</string>
+    <string name="bot_run_maybe_charged">Le premier essai a peut-être été facturé. Un nouvel essai pourrait vous coûter une seconde fois.</string>
     <string name="bot_run_model_failed">Le modèle n’a pas changé</string>
+    <string name="bot_run_model_stopped">%1$s n’a pas pu répondre</string>
     <string name="bot_run_models_empty">Aucun modèle ne peut être choisi pour le moment</string>
     <string name="bot_run_models_title">Modèle</string>
     <string name="bot_run_needs_approval">En attente de votre approbation.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Écrire à l’agent</string>
     <string name="bot_run_private">Privé</string>
     <string name="bot_run_problem_reported">Problème signalé</string>
+    <string name="bot_run_provider_for">Utiliser %1$s pour %2$s ?</string>
     <string name="bot_run_queue">Mettre en file</string>
+    <string name="bot_run_raise_budget">Augmenter le budget</string>
     <string name="bot_run_read_notice">Le lire</string>
     <string name="bot_run_reply_to">Répondre à %1$s</string>
     <string name="bot_run_request_answered">Répondu</string>

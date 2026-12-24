@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">回答期限: %1$s</string>
     <string name="bot_run_agents_active">稼働中のエージェント: %1$d</string>
     <string name="bot_run_agents_waiting">稼働中のエージェント: %1$d。1 つがあなたを待っています。</string>
+    <string name="bot_run_another_model">別のモデル</string>
+    <string name="bot_run_another_provider">別のプロバイダー</string>
     <string name="bot_run_answer_failed">回答は反映されませんでした</string>
     <string name="bot_run_answer_on_more">%1$s、%2$s、またはお使いの別のデバイスで回答してください</string>
     <string name="bot_run_answer_on_one">%1$s で回答してください</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">この回答 %1$s</string>
     <string name="bot_run_cost_run">この実行 %1$s</string>
+    <string name="bot_run_credit_from">%1$s さんがクレジットを追加できます。</string>
     <string name="bot_run_denied">拒否済み</string>
     <string name="bot_run_deny">拒否</string>
     <string name="bot_run_duration">%1$s 秒</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">この部分はもう保存されていません。</string>
     <string name="bot_run_gone_invalid">この部分は読み取れません。</string>
     <string name="bot_run_incomplete">以前のメッセージはまだここにありません</string>
+    <string name="bot_run_maybe_charged">最初の試行はすでに課金されている可能性があります。もう一度試すと、二重に費用がかかることがあります。</string>
     <string name="bot_run_model_failed">モデルは変更されませんでした</string>
+    <string name="bot_run_model_stopped">%1$s は応答できませんでした</string>
     <string name="bot_run_models_empty">現在選択できるモデルはありません</string>
     <string name="bot_run_models_title">モデル</string>
     <string name="bot_run_needs_approval">あなたの承認を待っています。</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">エージェントにメッセージ</string>
     <string name="bot_run_private">非公開</string>
     <string name="bot_run_problem_reported">問題が報告されました</string>
+    <string name="bot_run_provider_for">%2$s に %1$s を使いますか？</string>
     <string name="bot_run_queue">キューに追加</string>
+    <string name="bot_run_raise_budget">予算を増やす</string>
     <string name="bot_run_read_notice">読む</string>
     <string name="bot_run_reply_to">%1$s に返信</string>
     <string name="bot_run_request_answered">回答済み</string>

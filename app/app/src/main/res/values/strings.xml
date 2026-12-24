@@ -1062,6 +1062,8 @@
     <string name="bot_question_answer_by">Answer by %1$s</string>
     <string name="bot_run_agents_active">Active agents: %1$d</string>
     <string name="bot_run_agents_waiting">Active agents: %1$d. One is waiting for you.</string>
+    <string name="bot_run_another_model">Another model</string>
+    <string name="bot_run_another_provider">Another provider</string>
     <string name="bot_run_answer_failed">Your answer wasn’t taken</string>
     <string name="bot_run_answer_on_more">Answer on %1$s, %2$s or another of your devices</string>
     <string name="bot_run_answer_on_one">Answer on %1$s</string>
@@ -1095,6 +1097,7 @@
     <string name="bot_run_context_percent">%1$d%%</string>
     <string name="bot_run_cost_answer">this answer %1$s</string>
     <string name="bot_run_cost_run">this run %1$s</string>
+    <string name="bot_run_credit_from">%1$s can add credit.</string>
     <string name="bot_run_denied">Denied</string>
     <string name="bot_run_deny">Deny</string>
     <string name="bot_run_duration">%1$s s</string>
@@ -1115,7 +1118,9 @@
     <string name="bot_run_gone_expired">This part isn’t kept any more.</string>
     <string name="bot_run_gone_invalid">This part can’t be read.</string>
     <string name="bot_run_incomplete">Earlier messages aren’t here yet</string>
+    <string name="bot_run_maybe_charged">The first try may have been charged. Trying again may cost you a second time.</string>
     <string name="bot_run_model_failed">The model didn’t change</string>
+    <string name="bot_run_model_stopped">%1$s couldn’t answer</string>
     <string name="bot_run_models_empty">No model can be chosen now</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Waits for your approval.</string>
@@ -1141,7 +1146,9 @@
     <string name="bot_run_placeholder">Message the agent</string>
     <string name="bot_run_private">Private</string>
     <string name="bot_run_problem_reported">Problem reported</string>
+    <string name="bot_run_provider_for">Use %1$s for %2$s?</string>
     <string name="bot_run_queue">Queue</string>
+    <string name="bot_run_raise_budget">Raise the budget</string>
     <string name="bot_run_read_notice">Read it</string>
     <string name="bot_run_reply_to">Reply to %1$s</string>
     <string name="bot_run_request_answered">Answered</string>

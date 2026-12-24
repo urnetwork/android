@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">Son yanıt: %1$s</string>
     <string name="bot_run_agents_active">Etkin ajanlar: %1$d</string>
     <string name="bot_run_agents_waiting">Etkin ajanlar: %1$d. Biri sizi bekliyor.</string>
+    <string name="bot_run_another_model">Başka bir model</string>
+    <string name="bot_run_another_provider">Başka bir sağlayıcı</string>
     <string name="bot_run_answer_failed">Yanıtınız alınmadı</string>
     <string name="bot_run_answer_on_more">%1$s, %2$s veya başka bir cihazınızda yanıtlayın</string>
     <string name="bot_run_answer_on_one">%1$s cihazında yanıtlayın</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%%%1$d</string>
     <string name="bot_run_cost_answer">bu yanıt %1$s</string>
     <string name="bot_run_cost_run">bu çalıştırma %1$s</string>
+    <string name="bot_run_credit_from">%1$s kredi ekleyebilir.</string>
     <string name="bot_run_denied">Reddedildi</string>
     <string name="bot_run_deny">Reddet</string>
     <string name="bot_run_duration">%1$s sn</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">Bu bölüm artık saklanmıyor.</string>
     <string name="bot_run_gone_invalid">Bu bölüm okunamıyor.</string>
     <string name="bot_run_incomplete">Önceki iletiler henüz burada değil</string>
+    <string name="bot_run_maybe_charged">İlk deneme ücretlendirilmiş olabilir. Yeniden denemek size ikinci kez ücrete mal olabilir.</string>
     <string name="bot_run_model_failed">Model değişmedi</string>
+    <string name="bot_run_model_stopped">%1$s yanıt veremedi</string>
     <string name="bot_run_models_empty">Şu anda hiçbir model seçilemiyor</string>
     <string name="bot_run_models_title">Model</string>
     <string name="bot_run_needs_approval">Onayınızı bekliyor.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">Ajana mesaj yazın</string>
     <string name="bot_run_private">Gizli</string>
     <string name="bot_run_problem_reported">Sorun bildirildi</string>
+    <string name="bot_run_provider_for">%2$s için %1$s kullanılsın mı?</string>
     <string name="bot_run_queue">Sıraya al</string>
+    <string name="bot_run_raise_budget">Bütçeyi artır</string>
     <string name="bot_run_read_notice">Oku</string>
     <string name="bot_run_reply_to">%1$s oturumuna yanıt ver</string>
     <string name="bot_run_request_answered">Yanıtlandı</string>

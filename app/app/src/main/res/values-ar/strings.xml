@@ -1019,6 +1019,8 @@
     <string name="bot_question_answer_by">أجب قبل %1$s</string>
     <string name="bot_run_agents_active">الوكلاء النشطون: %1$d</string>
     <string name="bot_run_agents_waiting">الوكلاء النشطون: %1$d. أحدهم ينتظرك.</string>
+    <string name="bot_run_another_model">نموذج آخر</string>
+    <string name="bot_run_another_provider">مزوّد آخر</string>
     <string name="bot_run_answer_failed">لم تُعتمد إجابتك</string>
     <string name="bot_run_answer_on_more">أجب على %1$s أو %2$s أو جهاز آخر من أجهزتك</string>
     <string name="bot_run_answer_on_one">أجب على %1$s</string>
@@ -1052,6 +1054,7 @@
     <string name="bot_run_context_percent">%1$d٪</string>
     <string name="bot_run_cost_answer">هذه الإجابة %1$s</string>
     <string name="bot_run_cost_run">هذا التشغيل %1$s</string>
+    <string name="bot_run_credit_from">يمكن لـ %1$s إضافة رصيد.</string>
     <string name="bot_run_denied">تم الرفض</string>
     <string name="bot_run_deny">رفض</string>
     <string name="bot_run_duration">%1$s ث</string>
@@ -1072,7 +1075,9 @@
     <string name="bot_run_gone_expired">لم يعد هذا الجزء محفوظًا.</string>
     <string name="bot_run_gone_invalid">تتعذر قراءة هذا الجزء.</string>
     <string name="bot_run_incomplete">الرسائل الأقدم لم تصل إلى هنا بعد</string>
+    <string name="bot_run_maybe_charged">ربما تم احتساب تكلفة المحاولة الأولى. قد تدفع مرة ثانية إذا أعدت المحاولة.</string>
     <string name="bot_run_model_failed">لم يتغيّر النموذج</string>
+    <string name="bot_run_model_stopped">لم يتمكّن %1$s من الرد</string>
     <string name="bot_run_models_empty">لا يمكن اختيار أي نموذج الآن</string>
     <string name="bot_run_models_title">النموذج</string>
     <string name="bot_run_needs_approval">في انتظار موافقتك.</string>
@@ -1098,7 +1103,9 @@
     <string name="bot_run_placeholder">راسل الوكيل</string>
     <string name="bot_run_private">خاص</string>
     <string name="bot_run_problem_reported">أُبلغ عن مشكلة</string>
+    <string name="bot_run_provider_for">هل تريد استخدام %1$s لتشغيل %2$s؟</string>
     <string name="bot_run_queue">في الانتظار</string>
+    <string name="bot_run_raise_budget">رفع الميزانية</string>
     <string name="bot_run_read_notice">اقرأه</string>
     <string name="bot_run_reply_to">رد على %1$s</string>
     <string name="bot_run_request_answered">تمت الإجابة</string>
