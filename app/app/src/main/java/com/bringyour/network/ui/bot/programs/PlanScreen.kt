@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.programs
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -112,6 +113,14 @@ internal fun PlanFrame(
     )
 }
 
+/** Why a run has no plan to show here, and for one on another device what brings it. */
+@StringRes
+internal fun planUnavailable(errorId: String): Int = when (errorId) {
+    Sdk.SidecarPlanRunNotHere -> R.string.bot_work_not_here
+    Sdk.SidecarPlanNotKnown -> R.string.bot_work_not_known
+    else -> R.string.bot_work_unavailable
+}
+
 @Composable
 private fun PlanList(
     ui: PlanUi?,
@@ -122,7 +131,7 @@ private fun PlanList(
     onSteer: (() -> Unit)?,
 ) {
     val read = ui?.read ?: pageReadOf(host)
-    val unavailable = stringResource(R.string.bot_work_unavailable)
+    val unavailable = stringResource(planUnavailable(read.errorId))
     val words = pageWords(read = read, host = host, empty = unavailable, failed = unavailable, unavailable = unavailable)
     val folds = rememberKitFolds(ui?.steps?.size ?: 0)
     val text = planText()
