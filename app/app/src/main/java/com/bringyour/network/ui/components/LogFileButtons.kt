@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -26,10 +27,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.settings.logExportFileName
 import com.bringyour.network.ui.settings.shareLogExport
 import com.bringyour.network.ui.settings.writeLogExport
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,28 +45,37 @@ fun LogFileButtons() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     // two exports would write one folder
-    var exporting by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    // the zip that waits for its place: the screen can be made anew while the picker is open
+    var savingPath by rememberSaveable { mutableStateOf<String?>(null) }
 
-    // writes the zip and gives it to `use`, on the main thread
-    val export: (use: suspend (File) -> Unit) -> Unit = { use ->
-        if (!exporting) {
-            exporting = true
+    // runs `work` on the main thread, and says when it fails
+    val oneAtATime: (work: suspend () -> Unit) -> Unit = { work ->
+        if (!busy) {
+            busy = true
             scope.launch {
                 try {
-                    val zip = withContext(Dispatchers.IO) { writeLogExport(context.cacheDir, System.currentTimeMillis()) }
-                    if (zip == null) {
-                        Toast.makeText(context, R.string.no_log_files_found, Toast.LENGTH_SHORT).show()
-                    } else {
-                        use(zip)
-                    }
+                    work()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
                     Log.i("LogFileButtons", "logs not exported: ${e.javaClass.simpleName}")
                     Toast.makeText(context, R.string.something_went_wrong, Toast.LENGTH_SHORT).show()
                 } finally {
-                    exporting = false
+                    busy = false
                 }
+            }
+        }
+    }
+
+    // writes the zip and gives it to `use`
+    val export: (use: (File) -> Unit) -> Unit = { use ->
+        oneAtATime {
+            val zip = withContext(Dispatchers.IO) { writeLogExport(context.cacheDir, System.currentTimeMillis()) }
+            if (zip == null) {
+                Toast.makeText(context, R.string.no_log_files_found, Toast.LENGTH_SHORT).show()
+            } else {
+                use(zip)
             }
         }
     }
@@ -73,24 +83,28 @@ fun LogFileButtons() {
     val saveLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/zip")
     ) { uri: Uri? ->
-        uri?.let {
-            export { zip ->
+        val path = savingPath
+        savingPath = null
+        if (uri != null && path != null) {
+            oneAtATime {
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(it)?.use { output ->
-                        zip.inputStream().use { input -> input.copyTo(output) }
-                    }
-                    zip.delete()
+                    val output = context.contentResolver.openOutputStream(uri) ?: throw IOException("no stream")
+                    output.use { File(path).inputStream().use { input -> input.copyTo(output) } }
                 }
             }
         }
     }
 
     Row {
-        LogFileButton(Icons.Default.Share, R.string.share_logs, !exporting) {
+        LogFileButton(Icons.Default.Share, R.string.share_logs, !busy) {
             export { zip -> shareLogExport(context, zip) }
         }
-        LogFileButton(Icons.Default.Save, R.string.save_logs, !exporting) {
-            saveLauncher.launch(logExportFileName(System.currentTimeMillis()))
+        LogFileButton(Icons.Default.Save, R.string.save_logs, !busy) {
+            // the picker makes the file, so it opens only once there is a zip for it
+            export { zip ->
+                savingPath = zip.path
+                saveLauncher.launch(zip.name)
+            }
         }
     }
 }

@@ -56,6 +56,13 @@ func TestEveryLogLeavesTheAppAsTheMaskedZip(t *testing.T) {
 	if !strings.Contains(nameCodes["ui/components/LogFileButtons.kt"], "writeLogExport(context.cacheDir, ") {
 		t.Error("LogFileButtons.kt: the buttons do not give the masked zip")
 	}
+	// the picker makes the file: it opens with the zip in hand, and a file that
+	// cannot be written is a failure that is said
+	for _, text := range []string{"saveLauncher.launch(zip.name)", "openOutputStream(uri) ?: throw "} {
+		if !strings.Contains(nameCodes["ui/components/LogFileButtons.kt"], text) {
+			t.Errorf("LogFileButtons.kt: no %q", text)
+		}
+	}
 	if !strings.Contains(nameCodes["ui/feedback/FeedbackScreen.kt"], "LogFileButtons()") {
 		t.Error("FeedbackScreen.kt: the log buttons are not LogFileButtons")
 	}
