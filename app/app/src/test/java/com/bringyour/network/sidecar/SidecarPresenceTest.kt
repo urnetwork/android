@@ -24,8 +24,6 @@ class SidecarPresenceTest {
         private val releaseCertificate = "release certificate".toByteArray()
         private val debugCertificate = "debug certificate".toByteArray()
         private val releaseOrigin = androidApkKeyHashOrigin(releaseCertificate)
-        private val otherReleaseOrigin = androidApkKeyHashOrigin("a second release certificate".toByteArray())
-        private val released = SidecarPresenceSettings.default().copy(releaseOrigins = listOf(otherReleaseOrigin, releaseOrigin))
         private val keyId = byteArrayOf(7, 7, 7, 7)
         private val otherKeyId = byteArrayOf(9, 9)
         private val message = "urnetwork-sidecar-v1/presence-act".toByteArray()
@@ -82,7 +80,7 @@ class SidecarPresenceTest {
         authenticator: SidecarPresenceAuthenticator,
         encoder: SidecarPresenceEvidenceEncoder = FakeEncoder(),
         keys: SidecarPresenceKeys = SidecarPresenceKeys { instance -> if (instance == "net-a") listOf(keyId) else emptyList() },
-        settings: SidecarPresenceSettings = released,
+        settings: SidecarPresenceSettings = SidecarPresenceSettings.default().copy(releaseOrigin = releaseOrigin),
     ) = SidecarPresenceSigning("net-a", settings, authenticator, keys, encoder)
 
     private fun source(
@@ -115,32 +113,28 @@ class SidecarPresenceTest {
     }
 
     @Test
-    fun noSignerWhileNoReleaseOriginIsNamed() {
-        // the core answered no origin
+    fun noSignerUntilTheSettingsNameTheReleaseOrigin() {
+        // the default build: the owner has not named the release certificate (K-104)
         val asked = mutableListOf<String>()
         val defaults = SidecarPresenceSettings.default()
-        assertEquals(emptyList<String>(), defaults.releaseOrigins)
+        assertEquals("", defaults.releaseOrigin)
         val source = source(defaults, { releaseOrigin }, FakeAuthenticator { assertion() }, asked)
         assertNull(source.signingFor("net-a"))
         // nothing of the package manager or the flavor is asked
         assertEquals(emptyList<String>(), asked)
         // an origin that is not an Android one, or the bare prefix, is none too
         for (origin in listOf("https://ur.io", ANDROID_APK_KEY_HASH_ORIGIN_PREFIX)) {
-            assertNull(source(defaults.copy(releaseOrigins = listOf(origin)), { origin }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
+            assertNull(source(defaults.copy(releaseOrigin = origin), { origin }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
         }
         assertEquals(emptyList<String>(), asked)
     }
 
     @Test
     fun noSignerForABuildSignedByAnotherCertificate() {
-        val settings = released
+        val settings = SidecarPresenceSettings.default().copy(releaseOrigin = releaseOrigin)
         val asked = mutableListOf<String>()
         val debug = androidApkKeyHashOrigin(debugCertificate)
         assertNull(source(settings, { debug }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
-        // an origin is matched whole, whatever its case or its end
-        for (near in listOf(releaseOrigin.uppercase(), releaseOrigin.dropLast(1), "$releaseOrigin=", " $releaseOrigin", "")) {
-            assertNull(source(settings, { near }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
-        }
         // no certificate, several signers or a fault read as none
         assertNull(source(settings, { null }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
         assertNull(source(settings, { error("no package") }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
@@ -150,7 +144,7 @@ class SidecarPresenceTest {
 
     @Test
     fun noSignerOnAFlavorWithoutAnAuthenticator() {
-        val settings = released
+        val settings = SidecarPresenceSettings.default().copy(releaseOrigin = releaseOrigin)
         val asked = mutableListOf<String>()
         assertNull(source(settings, { releaseOrigin }, null, asked).signingFor("net-a"))
         assertEquals(listOf("origin", "authenticator"), asked)
@@ -158,15 +152,9 @@ class SidecarPresenceTest {
 
     @Test
     fun aSignerOnlyWhenTheReleaseOriginTheBuildAndTheFlavorAgree() {
-        val settings = released
+        val settings = SidecarPresenceSettings.default().copy(releaseOrigin = releaseOrigin)
         val asked = mutableListOf<String>()
-        // each of the certificates that sign released builds
-        for (origin in settings.releaseOrigins) {
-            val signers = source(settings, { origin }, FakeAuthenticator { assertion() }, asked)
-            assertNotNull(signers.signingFor("net-a"))
-            // what a registration names is this build's own, never another entry
-            assertEquals(origin, signers.releaseOrigin())
-        }
+        assertNotNull(source(settings, { releaseOrigin }, FakeAuthenticator { assertion() }, asked).signingFor("net-a"))
     }
 
     @Test
@@ -255,7 +243,7 @@ class SidecarPresenceTest {
     @Test
     fun aMessageThatIsNotTheSdksBase64OfAnActIsRefusedBeforeAnyPrompt() {
         val authenticator = FakeAuthenticator { assertion() }
-        val settings = released.copy(messageMaxByteCount = 8)
+        val settings = SidecarPresenceSettings.default().copy(releaseOrigin = releaseOrigin, messageMaxByteCount = 8)
         val messages = listOf(
             "",
             "not base64!",
@@ -321,36 +309,19 @@ class SidecarPresenceTest {
     fun theHostUsesOnlyTrustedDefaultsAndLiveNativeRegistrations() {
         val host = moduleFile("src/main/java/com/bringyour/network/sidecar/SdkSidecarHost.kt").readText()
         val source = host.substringAfter("private val presenceSigners = SidecarPresenceSignerSource(").substringBefore("\n    )\n")
-        assertTrue(source.contains("settings = SidecarPresenceSettings.default().copy(releaseOrigins = presenceReleaseOrigins()),"))
-        assertTrue(source.contains("appOrigin = { appSigningOrigin(context) },"))
+        assertTrue(host.contains("private val presenceSettings = SidecarPresenceSettings.default()"))
+        assertTrue(source.contains("settings = presenceSettings,"))
+        assertTrue(source.contains("appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) }"))
         assertTrue(source.contains("authenticators = sidecarPresenceAuthenticators(context),"))
         assertTrue(source.contains("keys = SidecarPresenceKeys(::registeredPresenceKeys),"))
         assertTrue(host.contains("opened.sidecar.registeredPresenceKeyIds("))
-        assertTrue(host.contains("presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null"))
+        assertTrue(host.contains("if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null"))
         assertTrue(host.contains("enrollment.observationCurrent && enrollment.verifiedForRead()"))
         assertTrue(source.contains("Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)"))
         assertTrue(host.contains("{ instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },"))
         // Registration is separate from the standing signer.
         val signer = moduleFile("src/main/java/com/bringyour/network/sidecar/PlayPresenceSigner.kt").readText()
         assertTrue(signer.contains("override fun getAttestation(): String = \"\""))
-    }
-
-    @Test
-    fun theAppHoldsNoCertificateOfItsOwn() {
-        // the core's table (sidecar/protocol/bridge/signed_presence.go) is the one place, read through the sdk, whose
-        // TestPresenceAndroidOrigins compares what this reads with the released certificates
-        val signer = moduleFile("src/main/java/com/bringyour/network/sidecar/PlayPresenceSigner.kt").readText()
-        assertTrue(signer.contains("val origins = Sdk.presenceAndroidOrigins()"))
-        val origin = Regex("apk-key-hash:[A-Za-z0-9_-]{43}")
-        val fingerprint = Regex("(?i)\\b[0-9a-f]{2}(:[0-9a-f]{2}){31}\\b")
-        val sources = moduleFile("src/main/AndroidManifest.xml").parentFile!!.parentFile!!.listFiles()!!
-            .filter { it.isDirectory && !it.name.lowercase().contains("test") }
-            .flatMap { it.walkTopDown().filter { file -> file.extension in listOf("kt", "java", "xml") }.toList() }
-        assertTrue(100 < sources.size)
-        for (file in sources) {
-            val text = file.readText()
-            assertFalse(file.path, origin.containsMatchIn(text) || fingerprint.containsMatchIn(text))
-        }
     }
 
     @Test

@@ -64,8 +64,6 @@ internal data class ApprovalDetail(
     val useCount: Long = 0,
     val template: Boolean = false,
     val refusedText: String = "",
-    // this device has no presence key that can sign it, so another of the person's decides
-    val elsewhere: Boolean = false,
     val fields: List<ApprovalField> = emptyList(),
     val flags: List<String> = emptyList(),
     val events: List<ApprovalEvent> = emptyList(),
@@ -150,7 +148,6 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     useCount = detail.useCount,
     template = detail.template,
     refusedText = detail.refusedText,
-    elsewhere = detail.elsewhereId.isNotEmpty(),
     fields = detail.fields.values(),
     flags = detail.flags.values(),
     events = sdkValues(detail.events.len(), detail.events::get) { event ->
