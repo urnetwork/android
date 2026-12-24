@@ -70,6 +70,7 @@ internal fun outboxState(state: String): String = stringResource(
     when (state) {
         Sdk.SidecarMailOutboxNotSent -> R.string.burner_not_sent
         Sdk.SidecarMailOutboxProblem -> R.string.burner_state_problem
+        Sdk.SidecarMailOutboxUnconfirmed -> R.string.burner_state_unconfirmed
         Sdk.SidecarMailOutboxWaiting -> R.string.burner_waiting
         Sdk.SidecarMailOutboxOnApproval -> R.string.waiting_for_approval
         Sdk.SidecarMailOutboxDraft -> R.string.burner_state_draft
