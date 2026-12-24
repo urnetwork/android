@@ -1442,7 +1442,7 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"hoveredAlpha = 0f,",
 		"drawRect(HoverLighten)",
 	)
-	expect("ui/theme/Theme.kt", "LocalIndication provides HoverLightenIndication,")
+	expect("ui/theme/Theme.kt", "if (colors.isDark) LocalIndication.current else HoverLightenIndication,")
 	// every menu takes the floating hairline
 	for _, rel := range lightThemeAppFiles(t) {
 		code := lightThemeCode(lightThemeRead(t, rel), true)
@@ -1840,7 +1840,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"pressedAlpha = 0.06f,",
 		"focusedAlpha = 0.05f,",
 		"hoveredAlpha = 0.05f,",
-		"LocalRippleConfiguration provides URDarkRippleConfiguration,",
+		"if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,",
 	)
 	expect("ui/components/URButton.kt",
 		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",
