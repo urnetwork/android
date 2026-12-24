@@ -62,6 +62,21 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun whatBecameOfADroppedAction() = page(
+        "bot-left-open-drops-compact",
+        sample.copy(
+            window = window(
+                listOf(
+                    rows[5].copy(title = "Send the notes to the list", dropUnconfirmed = true),
+                    rows[5].copy(key = "d1", group = "closed", title = "Push the release branch", closedMillis = now - HOUR, closedBy = "taken_back"),
+                    rows[5].copy(key = "d2", group = "closed", title = "Delete the old index", closedMillis = now - DAY, closedBy = "started"),
+                ),
+            ),
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
     fun nothingLeftBehind() = page("bot-left-open-empty-compact", BotLeftOpenUi(KitShown(KitBody.Empty), window = window(emptyList())))
 
     @Test

@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.bot.run.withReason
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -235,14 +236,14 @@ private fun BotLeftOpenListRow(row: BotLeftOpenRow, selected: Boolean, onClick: 
         // a question or a problem is what the person has to answer
         titleLines = if (row.kind == "work") 0 else 2,
         selected = selected,
-        supporting = kitFacts(
+        supporting = withReason(kitFacts(
             stringResource(R.string.bot_thr_untrusted).takeIf { row.untrusted },
             botLeftOpenState(row),
             if (row.kind == "problem") pluralStringResource(R.plurals.bot_thr_run_reports, row.runCount, row.runCount) else null,
             row.branch,
             row.deviceName,
             row.fromName,
-        ),
+        ).orEmpty(), botLeftOpenDropLine(row)?.let { stringResource(it) }),
         end = when {
             row.amber && 0 < row.sinceMillis -> KitEnd.Go(pageTime(row.sinceMillis), KitDot.Caution)
             0 < row.closedMillis -> KitEnd.Go(pageTime(row.closedMillis))
@@ -258,6 +259,15 @@ private fun BotLeftOpenListRow(row: BotLeftOpenRow, selected: Boolean, onClick: 
 private fun botLeftOpenState(row: BotLeftOpenRow): String? = when (row.state) {
     "finishing" -> stringResource(R.string.bot_thr_finishing)
     "gone" -> stringResource(R.string.bot_thr_lost)
+    else -> null
+}
+
+/** What became of an action that the person dropped: taken back, too late, or not confirmed by its device yet. Null for another item. */
+@StringRes
+internal fun botLeftOpenDropLine(row: BotLeftOpenRow): Int? = when {
+    row.dropUnconfirmed -> R.string.bot_thr_drop_unconfirmed
+    row.closedBy == "taken_back" -> R.string.bot_thr_drop_taken
+    row.closedBy == "started" -> R.string.bot_thr_drop_late
     else -> null
 }
 
@@ -295,6 +305,7 @@ internal fun BotLeftOpenItemFrame(
             }
             if (row.untrusted) block("untrusted") { KitChip(stringResource(R.string.bot_thr_untrusted), KitTone.Caution) }
             block("title") { SelectionContainer { Text(row.title, style = KitType.heading, color = TextPrimary) } }
+            botLeftOpenDropLine(row)?.let { line -> block("drop") { KitMessage(stringResource(line), inCard = true) } }
             group("facts") { KitFacts(botLeftOpenFacts(item)) }
             if (!hasActions(row, pages) && row.closedMillis <= 0) {
                 block("held") { KitMessage(stringResource(R.string.sidecar_state_unavailable), inCard = true) }
