@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * server-issued challenge, take the pasted address and signature, and hand a
  * proof to the flow that asked (sign-in, the create-network second
  * signature, the Earnings coldkey connect, adding the wallet as a sign-in
- * method, or the network's payout consent).
+ * method, the network's payout consent, or the Top 200 spot's approval).
  *
  * The protocol lives in the SDK (`sdk/bittensor_wallet.go`,
  * `BittensorWalletSession`): what is signed, and whether an answer is
@@ -50,6 +50,9 @@ object BittensorWallets {
     // mirror sdk BittensorWalletPurposeConsent: sign the network's payout
     // consent (SetNetworkConsentChallenge), never a sign-in challenge
     const val PURPOSE_CONSENT = "consent"
+    // mirror sdk BittensorWalletPurposeFleet: approve the Top 200 spot's key
+    // (SetFleetAuthorization), never a sign-in challenge
+    const val PURPOSE_FLEET = "fleet"
 
     // the app's registered return link: the bridge page returns here
     const val REDIRECT_LINK = "ur://bittensor-sign-message"
@@ -415,7 +418,7 @@ class BittensorProofFlow(
 }
 
 /** Where a proof goes next. */
-enum class BittensorProofRoute { LOGIN, CREATE_NETWORK, CONNECT_WALLET, ADD_SIGN_IN, CONSENT }
+enum class BittensorProofRoute { LOGIN, CREATE_NETWORK, CONNECT_WALLET, ADD_SIGN_IN, CONSENT, FLEET }
 
 fun bittensorProofRoute(proof: BittensorProof): BittensorProofRoute? = when (proof.purpose) {
     BittensorWallets.PURPOSE_LOGIN -> BittensorProofRoute.LOGIN
@@ -423,6 +426,7 @@ fun bittensorProofRoute(proof: BittensorProof): BittensorProofRoute? = when (pro
     BittensorWallets.PURPOSE_CONNECT -> BittensorProofRoute.CONNECT_WALLET
     BittensorWallets.PURPOSE_ADD -> BittensorProofRoute.ADD_SIGN_IN
     BittensorWallets.PURPOSE_CONSENT -> BittensorProofRoute.CONSENT
+    BittensorWallets.PURPOSE_FLEET -> BittensorProofRoute.FLEET
     else -> null
 }
 

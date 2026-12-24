@@ -39,7 +39,7 @@ class EpochClaimStatusUiTest {
                     claim = EpochClaim(2, 71, amountRao, status, 0, 0, null),
                     showAlpha = true,
                     formatAlpha = { EarningsFormat.alpha(it) },
-                    formatShareBps = { EarningsFormat.shareBps(it) },
+                    formatEpochShare = { shareBps, amountRao -> EarningsFormat.epochShare(shareBps, amountRao) },
                 )
             }
         }

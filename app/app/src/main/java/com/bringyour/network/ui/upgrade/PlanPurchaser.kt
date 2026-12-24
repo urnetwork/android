@@ -1,6 +1,11 @@
 package com.bringyour.network.ui.upgrade
 
 import com.bringyour.network.ui.shared.enums.PlanType
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * How this flavor sells a plan: Play Billing on the play flavor, the inline
@@ -23,9 +28,11 @@ enum class PurchaseStart {
     InProgress,
 
     /**
-     * No api for the active network space (not logged in yet, or the space is
-     * still loading): the purchase could not be prepared or credited, so the user
-     * is told instead of the tap silently doing nothing (UPGRADE.md N5).
+     * No api for the active network space yet (the space is still loading): the
+     * purchase could not be prepared or credited. The same tap goes on once the
+     * api is there, and the user is told when it does not come
+     * ([startPurchaseWhenReady]); never a tap that silently does nothing
+     * (UPGRADE.md N5).
      */
     AccountNotReady,
 }
@@ -38,4 +45,54 @@ fun purchaseStartFor(apiAvailable: Boolean, inProgress: Boolean): PurchaseStart 
         return PurchaseStart.AccountNotReady
     }
     return PurchaseStart.Start
+}
+
+/** How long a purchase tap waits for the account to come up before the user is told. */
+const val ACCOUNT_READY_WAIT_MILLIS = 5_000L
+private const val ACCOUNT_READY_CHECK_MILLIS = 100L
+
+/**
+ * What a purchase cannot start without ([read]: the api, the device, the local
+ * state that names the network), at once when it is there, else as soon as it
+ * is; null when it does not come within [ACCOUNT_READY_WAIT_MILLIS].
+ */
+suspend fun <T : Any> awaitPurchaseAccount(read: () -> T?): T? =
+    read() ?: withTimeoutOrNull(ACCOUNT_READY_WAIT_MILLIS) {
+        var ready = read()
+        while (ready == null) {
+            delay(ACCOUNT_READY_CHECK_MILLIS)
+            ready = read()
+        }
+        ready
+    }
+
+/**
+ * A purchase tap: [start]s with the api at once, or, when the api is not up
+ * yet, by itself as soon as it is, showing as in progress meanwhile. [notReady]
+ * only when it did not come. A tap during a purchase does nothing.
+ */
+fun <T : Any> CoroutineScope.startPurchaseWhenReady(
+    inProgress: Boolean,
+    setInProgress: (Boolean) -> Unit,
+    api: () -> T?,
+    notReady: () -> Unit,
+    start: (T) -> Unit,
+) {
+    val ready = api()
+    when (purchaseStartFor(ready != null, inProgress)) {
+        PurchaseStart.InProgress -> Unit
+        PurchaseStart.Start -> ready?.let(start)
+        PurchaseStart.AccountNotReady -> {
+            setInProgress(true)
+            // undispatched, so a screen that closes at once still clears the progress
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                val late = try {
+                    awaitPurchaseAccount(api)
+                } finally {
+                    setInProgress(false)
+                }
+                if (late == null) notReady() else start(late)
+            }
+        }
+    }
 }

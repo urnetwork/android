@@ -96,7 +96,9 @@ private const val ADD_AUTH_METHODS_PER_ROW = 3
  * is the stack's button of one look (SsoSignInButton). Single sign-on and
  * wallet sign-ins are added once AddAuth succeeds. An email or phone is added
  * unverified, so the sheet then sends a code and asks for it (AddSignInFlow);
- * `onAdded` runs only after authVerify accepts the code.
+ * `onAdded` runs only after authVerify accepts the code. With [codeUserAuth], an
+ * email or phone added before whose code was never entered, the sheet opens on
+ * the code and sends a new one.
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -111,6 +113,7 @@ fun AddAuthMethodSheet(
     isAddingAuth: Boolean,
     addAuth: (AddAuthArgs, onSuccess: () -> Unit, onError: (AddAuthRefusal) -> Unit) -> Unit,
     onAdded: () -> Unit,
+    codeUserAuth: String = "",
 ) {
     if (!visible) {
         return
@@ -155,9 +158,9 @@ fun AddAuthMethodSheet(
                     api.authVerifySend(args) { result, err ->
                         // a send whose outcome is unknown may have sent the code (the sdk's kind)
                         val outcomeUnknown = ApiErrorClassifier.sdk.classify(err)?.outcomeUnknown == true
+                        val transportError = err != null || result == null
+                        val sendError = result?.error?.toVerifySendError()
                         scope.launch {
-                            val transportError = err != null || result == null
-                            val sendError = result?.error?.toVerifySendError()
                             if (resendRequested && !transportError && sendError == null) {
                                 Toast.makeText(context, context.getString(R.string.verification_code_sent_2), Toast.LENGTH_SHORT).show()
                             }
@@ -180,6 +183,11 @@ fun AddAuthMethodSheet(
                     // The server still mints one, so the network's cap of active sessions
                     // can refuse it (sessions_limit_reached: this device is signed in)
                     api.authVerify(args) { result, err ->
+                        val answered = result != null
+                        val refusal = result?.error
+                        val refused = refusal != null
+                        val refusalCode = refusal?.code
+                        val refusalMessage = refusal?.message
                         scope.launch {
                             done(
                                 when {
@@ -190,9 +198,9 @@ fun AddAuthMethodSheet(
                                         verifyErrMsg,
                                         stringOf = { res -> context.getString(res) },
                                     ).text
-                                    result == null -> verifyErrMsg
-                                    result.error != null ->
-                                        signedInErrorMessage(context, result.error.code, result.error.message) ?: verifyErrMsg
+                                    !answered -> verifyErrMsg
+                                    refused ->
+                                        signedInErrorMessage(context, refusalCode, refusalMessage) ?: verifyErrMsg
                                     else -> null
                                 }
                             )
@@ -371,6 +379,15 @@ fun AddAuthMethodSheet(
                 addError = outcome.message ?: context.getString(outcome.messageRes)
             }
             BrowserSignInOutcome.Ignored -> {}
+        }
+    }
+
+    LaunchedEffect(codeUserAuth) {
+        if (codeUserAuth.isNotEmpty()) {
+            flow.resumeCode(codeUserAuth) {
+                Toast.makeText(context, context.getString(R.string.sign_in_method_added_successfully), Toast.LENGTH_SHORT).show()
+                onAdded()
+            }
         }
     }
 
@@ -592,7 +609,10 @@ fun AddAuthMethodSheet(
                                                             return@launch
                                                         }
                                                         isConnectingWallet = true
-                                                        when (val result = requestAndSignSolanaChallenge(sender, api)) {
+                                                        // an add challenge, asked with this signed-in network's
+                                                        // credential: the server issues one only to the network
+                                                        // that asks, and /auth/add-auth takes no other
+                                                        when (val result = requestAndSignSolanaChallenge(sender, api, Sdk.BittensorWalletPurposeAdd)) {
                                                             is SolanaChallengeSignResult.Success -> {
                                                                 val walletAuth = WalletAuthArgs()
                                                                 walletAuth.publicKey = result.signed.publicKey

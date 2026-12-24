@@ -71,7 +71,6 @@ import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
-import com.bringyour.sdk.LeaderboardEarner
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.launch
 
@@ -316,7 +315,7 @@ fun LeaderboardScreen(
                                                     netProvidedFormatted = remember(entry.netMiBCount) {
                                                         leaderboardViewModel.formatDataProvided(entry.netMiBCount)
                                                     },
-                                                    isNetworkRow = leaderboardViewModel.networkId == entry.networkId.toString()
+                                                    isNetworkRow = leaderboardViewModel.networkId == entry.networkId
                                                 )
                                             }
                                         }
@@ -624,7 +623,7 @@ private fun maskNetworkName(name: String): String =
 
 @Composable
 private fun LeaderboardEntry(
-    row: LeaderboardEarner,
+    row: LeaderboardEarnerUi,
     rank: Int,
     netProvidedFormatted: String,
     isNetworkRow: Boolean

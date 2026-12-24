@@ -186,5 +186,17 @@ internal fun <T> runPhysicalPublicEgress(
         sleepMillis(minOf(100L, timeoutMillis - elapsed))
     }
     checkCanceled()
-    return egressProof()
+    // The probe ran once the route was ready: its failure is the app's, with
+    // the observation that let it run. Typed failures and cancellation pass.
+    return try {
+        egressProof()
+    } catch (error: InterruptedException) {
+        throw error
+    } catch (error: PhysicalCommandFailure) {
+        throw error
+    } catch (error: AssertionError) {
+        throw PhysicalEgressProbeFailure(lastObservation, error)
+    } catch (error: Exception) {
+        throw PhysicalEgressProbeFailure(lastObservation, error)
+    }
 }

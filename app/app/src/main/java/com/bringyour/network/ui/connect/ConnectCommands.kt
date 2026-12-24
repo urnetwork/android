@@ -82,6 +82,22 @@ internal class ConnectCommands(
         }
     }
 
+    /**
+     * Whether the newest command not yet finished on `device` is a connect,
+     * and no sign out started for it: the connect the tunnel holds the user's
+     * traffic for until the device has its destination
+     * (MainApplication.connectCaptureRequested). Unlike [pending] it holds
+     * past the stall bound: the command still runs, and the connect it makes
+     * is still the user's. Any thread.
+     */
+    fun connectQueued(device: Any?): Boolean {
+        device ?: return false
+        return synchronized(stateLock) {
+            signedOutDevices.none { it.get() === device } &&
+                pendings.lastOrNull { it.device === device }?.connect == true
+        }
+    }
+
     /** Calls `listener` on the main thread each time a command is made or finishes. */
     fun addListener(listener: () -> Unit): () -> Unit {
         listeners.add(listener)

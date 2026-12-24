@@ -97,7 +97,7 @@ class GiftSubscriptionTest {
         // Play's hooks (src/google) and every other flavor's (src/cryptoPay)
         for (sourceSet in listOf("google", "cryptoPay")) {
             val hooks = code(src("$sourceSet/java/com/bringyour/network/ui/upgrade/PaymentMethodHooks.kt"))
-            val line = block(hooks, "fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {")
+            val line = block(hooks, "fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit) {")
             val gift = block(line, "if (isGiftStore(currentStore)) {")
             assertTrue(sourceSet, gift.contains("GiftDoesNotRenewLine()"))
             assertFalse(sourceSet, gift.contains("ManageSubscriptionButton"))
@@ -128,7 +128,8 @@ class GiftSubscriptionTest {
     @Test
     fun thePlanRowsFollowThePlanStore() {
         val viewModel = code(src("main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt"))
-        assertTrue(viewModel.contains("_currentStore.value = planStore(result.currentSubscription?.store, activeStores)"))
+        assertTrue(viewModel.contains("_currentStore.value = planStore(answer.currentStore, activeStores)"))
+        assertTrue(viewModel.contains("currentStore = currentSubscription?.store"))
     }
 
     private fun strings(dir: File): Map<String, Element> {

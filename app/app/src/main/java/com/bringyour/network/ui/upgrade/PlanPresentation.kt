@@ -26,7 +26,10 @@ data class PlanPresentation(
     val monthlyPrice: String,
     /** "$3.34" -- the per-month equivalent of the yearly plan; null when suppressed (the regional tier) */
     val monthlyEquivalent: String?,
-    /** the saving of yearly against twelve monthly payments, rounded down; 0 when none */
+    /**
+     * the saving of yearly against twelve monthly payments, rounded down; 0
+     * when none. Never printed: no plan card shows a saving (owner 2026-12-19)
+     */
     val savingPercent: Int,
     /** the tier the prices belong to (PriceTier name); "" when unknown */
     val tier: String,

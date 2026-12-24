@@ -167,8 +167,8 @@ func TestReferralStateIsTheSdkControllers(t *testing.T) {
 	referralStateHas(t, where, model,
 		"device.openReferralCodeViewController()",
 		"openDevice.closeReferralCodeViewController(openVc)",
-		"openVc.addSnapshotListener",
-		"showSnapshot(openVc.snapshot)",
+		"openVc.addSnapshotListener { request() }",
+		"read = { readReferral(openVc.snapshot) },",
 		"vc?.start()",
 		"vc?.stop()",
 		"vc?.retry()",
@@ -183,13 +183,20 @@ func TestReferralStateIsTheSdkControllers(t *testing.T) {
 		"SectionLoad.retrying",
 		"ReferralTerms.from",
 	)
-	show := referralStateBody(t, where, model, "private fun showSnapshot(")
-	referralStateHas(t, where+".showSnapshot", show,
-		"when (snapshot?.loadState)",
+	read := referralStateBody(t, where, model, "private fun readReferral(")
+	referralStateHas(t, where+".readReferral", read,
+		"when (snapshot.loadState)",
 		"Sdk.ReferralLoadLoaded -> SectionLoad.Loaded",
 		"Sdk.ReferralLoadFailed -> SectionLoad.Failed",
-		"_referralNetworkState.value = snapshot?.referralNetworkState",
-		"_referralNetworkUpdating.value = snapshot?.referralNetworkUpdating",
+		"referralNetworkState = snapshot.referralNetworkState",
+		"referralNetworkUpdating = snapshot.referralNetworkUpdating",
+	)
+	show := referralStateBody(t, where, model, "private fun show(")
+	referralStateHas(t, where+".show", show,
+		"_codeLoad.value = reading.load",
+		"_terms.value = reading.terms",
+		"_referralNetworkState.value = reading.referralNetworkState",
+		"_referralNetworkUpdating.value = reading.referralNetworkUpdating",
 	)
 }
 
@@ -202,8 +209,8 @@ func TestReferralTermsComeFromTheSnapshot(t *testing.T) {
 		"GetNetworkReferralCodeResult",
 	)
 	model := referralStateKotlin(t, "ui/shared/viewmodels/ReferralCodeViewModel.kt")
-	show := referralStateBody(t, "ReferralCodeViewModel", model, "private fun showSnapshot(")
-	referralStateHas(t, "ReferralCodeViewModel.showSnapshot", show,
+	read := referralStateBody(t, "ReferralCodeViewModel", model, "private fun readReferral(")
+	referralStateHas(t, "ReferralCodeViewModel.readReferral", read,
 		"maxReferrals = snapshot.maxReferrals.toInt()",
 		"bonusGibPerDay = snapshot.bonusGibPerDay.toInt()",
 		"referredBonusGibPerDay = snapshot.referredBonusGibPerDay.toInt()",
@@ -217,12 +224,12 @@ func TestReferralCelebrationsCountOnlyLoadedSnapshots(t *testing.T) {
 	model := referralStateKotlin(t, "ui/shared/viewmodels/ReferralCodeViewModel.kt")
 	celebrate := referralStateBody(t, where, model, "private fun celebrateLoaded(")
 	referralStateHas(t, where+".celebrateLoaded", celebrate,
-		"if (snapshot.loadState != Sdk.ReferralLoadLoaded)",
-		"maybeCelebrate(snapshot.totalReferrals)",
+		"if (reading.load != SectionLoad.Loaded)",
+		"maybeCelebrate(reading.totalReferrals)",
 	)
-	show := referralStateBody(t, where, model, "private fun showSnapshot(")
-	referralStateHas(t, where+".showSnapshot", show, "celebrateLoaded(snapshot)")
-	referralStateNone(t, where+".showSnapshot", show, "maybeCelebrate(")
+	attach := referralStateBody(t, where, model, "private fun attach(")
+	referralStateHas(t, where+".attach", attach, "celebrateLoaded(reading)")
+	referralStateNone(t, where+".attach", attach, "maybeCelebrate(")
 }
 
 // Every Kotlin file of the app (each flavor's too, not the tests).

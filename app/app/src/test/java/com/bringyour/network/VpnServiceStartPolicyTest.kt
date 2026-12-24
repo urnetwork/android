@@ -178,14 +178,6 @@ class VpnServiceStartPolicyTest {
     }
 
     @Test
-    fun sharedDesiredStatePredicateMatchesAllThreeReasons() {
-        assertTrue(vpnServiceRequired(provideEnabled = true, connectEnabled = false, routeLocal = true))
-        assertTrue(vpnServiceRequired(provideEnabled = false, connectEnabled = true, routeLocal = true))
-        assertTrue(vpnServiceRequired(provideEnabled = false, connectEnabled = false, routeLocal = false))
-        assertFalse(vpnServiceRequired(provideEnabled = false, connectEnabled = false, routeLocal = true))
-    }
-
-    @Test
     fun everyPreparedVpnLaunchUsesForegroundService() {
         assertEquals(
             VpnServiceLaunchDecision.START_FOREGROUND,

@@ -1,6 +1,5 @@
 package com.bringyour.network.ui
 
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -22,7 +21,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -85,7 +83,6 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.bringyour.network.R
-import com.bringyour.network.TAG
 import com.bringyour.network.ui.account.AccountDetailPlaceholder
 import com.bringyour.network.ui.account.AccountPagesScreen
 import com.bringyour.network.ui.account.AccountRowsViewModel
@@ -96,8 +93,11 @@ import com.bringyour.network.ui.account.ApiKeysScreen
 import com.bringyour.network.ui.account.ExtendersScreen
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.GuestConversionSheet
+import com.bringyour.network.ui.account.GuestPaidSignInAlert
+import com.bringyour.network.ui.account.GuestPaidSignOut
 import com.bringyour.network.ui.account.ImportExtendersScreen
 import com.bringyour.network.ui.account.IntroFunnel
+import com.bringyour.network.ui.account.LocalGuestPaidSignOut
 import com.bringyour.network.ui.account.ManageDevicesScreen
 import com.bringyour.network.ui.account.ProviderIdentitiesScreen
 import com.bringyour.network.ui.account.SessionsScreen
@@ -122,6 +122,9 @@ import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
+import com.bringyour.network.ui.account.signout.LocalSignOutLinks
+import com.bringyour.network.ui.account.signout.SignOutLinks
+import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
@@ -130,7 +133,6 @@ import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
-import com.bringyour.network.ui.api_error.ApiErrorScreen
 import com.bringyour.network.ui.balance_codes.BalanceCodesScreen
 import com.bringyour.network.ui.blocked_regions.BlockedRegionsScreen
 import com.bringyour.network.ui.bot.agents.BotAgentsFeedRoute
@@ -166,6 +168,7 @@ import com.bringyour.network.ui.burner.tools.burnerStoreAction
 import com.bringyour.network.ui.components.ConnectArrangement
 import com.bringyour.network.ui.components.DialogAnchor
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.LocalBalanceFiguresLoad
 import com.bringyour.network.ui.components.LocalDialogAnchor
 import com.bringyour.network.ui.components.LocalUpgradeWaitForRefresh
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -173,6 +176,7 @@ import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
+import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
 import com.bringyour.network.ui.components.onTouchDown
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
@@ -217,9 +221,6 @@ import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
 import com.bringyour.network.ui.kit.KitTabMark
-import com.bringyour.network.ui.account.signout.LocalSignOutLinks
-import com.bringyour.network.ui.account.signout.SignOutLinks
-import com.bringyour.network.ui.account.signout.SignOutQuestionHost
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalSetUp
@@ -261,14 +262,14 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCelebration
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.SectionLinks
-import com.bringyour.network.ui.shell.ShellWarningLine
+import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
+import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.shellNavigation
 import com.bringyour.network.ui.shell.shellTabSpoken
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
@@ -283,23 +284,27 @@ import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.upgrade.ChangeToYearlyScreen
 import com.bringyour.network.ui.upgrade.CheckoutRefusal
 import com.bringyour.network.ui.upgrade.CryptoInvoiceHost
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentMethodsScope
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.TrialStatusLine
-import com.bringyour.network.ui.upgrade.UpgradeGuestStatusPending
 import com.bringyour.network.ui.upgrade.UpgradeScreen
 import com.bringyour.network.ui.upgrade.rememberPlanMethodSlot
 import com.bringyour.network.ui.upgrade.rememberPlanPresentation
 import com.bringyour.network.ui.upgrade.rememberPlanPurchaser
+import com.bringyour.network.ui.wallet.BittensorConvertScreen
 import com.bringyour.network.ui.wallet.BittensorKeyScreenRequests
 import com.bringyour.network.ui.wallet.EarningsScreen
 import com.bringyour.network.ui.wallet.EarningsViewModel
+import com.bringyour.network.ui.wallet.NetworkReliabilityReading
+import com.bringyour.network.ui.wallet.Top200ClaimScreen
+import com.bringyour.network.ui.wallet.Top200ReminderPermissionEffect
 import com.bringyour.network.ui.wallet.Top200SignLinks
 import com.bringyour.network.ui.wallet.Top200SignScreen
 import com.bringyour.network.ui.widgets.WidgetsScreen
-import com.bringyour.sdk.ReliabilityWindow
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -332,6 +337,9 @@ fun MainNavHost(
     val referralCountLoad by referralCodeViewModel.codeLoad.collectAsState()
     // and the GiB per day the referrals earn, the snapshot's
     val referralEarnedGibPerDay by referralCodeViewModel.earnedGibPerDay.collectAsState()
+    // the usage bar's balance figures: a spinner or the failure before a
+    // balance loaded, never "0 B" (monitor alert 213)
+    val balanceFiguresLoad by subscriptionBalanceViewModel.balanceFiguresLoad.collectAsState()
     // the window's size class and fold, for every layout below, its dialogs
     // and sheets included (ui/components/AdaptiveLayout.kt)
     val windowLayout = rememberWindowLayout()
@@ -342,6 +350,7 @@ fun MainNavHost(
     CompositionLocalProvider(
         LocalReferralTerms provides referralTerms,
         LocalReferralCountLoad provides referralCountLoad,
+        LocalBalanceFiguresLoad provides balanceFiguresLoad,
         LocalReferralEarnedGibPerDay provides referralEarnedGibPerDay,
         LocalWindowLayout provides windowLayout,
         LocalDialogAnchor provides dialogAnchor,
@@ -587,6 +596,15 @@ private fun MainNavHostContent(
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect
         }
+        if (route == com.bringyour.network.QuickConnectActivity.ROUTE_TOP200_CLAIM) {
+            // the Top 200 claim's notification, tapped: its screen over Earnings, one of
+            // each, from the account root as the hotspot proxy's above
+            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
+            navController.popBackStack(Route.Account, inclusive = false)
+            navController.navigate(Route.Earnings)
+            navController.navigate(Route.Top200Claim)
+            return@LaunchedEffect
+        }
         mainNavViewModel.landing(route)?.let(openLanding)
     }
 
@@ -698,6 +716,9 @@ private fun MainNavHostContent(
         navController.navigate(Route.Top200Sign)
     }
 
+    // the notification permission, once the Top 200 claim first has a moment to say
+    Top200ReminderPermissionEffect()
+
     InsufficientBalanceNoticeEffect(
         connectViewModel = connectViewModel,
         isPro = isPro,
@@ -769,6 +790,34 @@ private fun MainNavHostContent(
         },
     )
 
+    // a Play purchase was paid in this session: it cannot be refused, so a network
+    // the balance then reads as a legacy guest adds its sign-in method now
+    // (a server that takes a guest's payment says when to ask: the alert below)
+    var purchasePaid by rememberSaveable { mutableStateOf(false) }
+    val guestCanPayAfterPurchase by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+    LaunchedEffect(purchasePaid, isGuestNetworkForIntro) {
+        if (GuestAccount.asksForSignIn(purchased = purchasePaid, isGuest = isGuestNetworkForIntro, guestCanPay = guestCanPayAfterPurchase)) {
+            purchasePaid = false
+            navController.navigate(Route.GuestConversion)
+        }
+    }
+
+    // a guest that has paid is asked to add a sign-in: the sdk says when, this
+    // start and every later one until there is one. After the celebration of the
+    // payment, and not over the intro funnel
+    val guestSignInAsked by subscriptionBalanceViewModel.guestSignInAsked.collectAsState()
+    val overlayShowing by overlayViewModel.showing.collectAsState()
+    if (guestSignInAsked && !overlayShowing && !displayIntroFunnel) {
+        GuestPaidSignInAlert(
+            addSignIn = {
+                // asked for this start: closing the sheet without one doesn't ask again
+                subscriptionBalanceViewModel.putOffGuestSignIn()
+                navController.navigate(Route.GuestConversion)
+            },
+            putOff = { subscriptionBalanceViewModel.putOffGuestSignIn() },
+        )
+    }
+
     /**
      * On upgrade success, if in the intro funnel, close flow
      */
@@ -777,6 +826,7 @@ private fun MainNavHostContent(
             if (!planViewModel.consumeUpgradeSuccessSequence(sequence)) {
                 return@collect
             }
+            purchasePaid = true
 
             // the celebration flight plays over the "Nicely done" overlay
             overlayViewModel.launchSunglassesFlight()
@@ -902,6 +952,7 @@ private fun MainNavHostContent(
                 return@collect
             }
 
+            purchasePaid = true
             showConfirmationDelayedDialog = true
         }
     }
@@ -981,14 +1032,16 @@ private fun MainNavHostContent(
     }
 
     purchaseRefusal?.let { refusal ->
-        val notCompleted = stringResource(id = R.string.payment_not_completed)
+        // the person has paid: a refusal without a line of its own doesn't say
+        // whether the money comes back
+        val outcomeUnknown = stringResource(id = CheckoutRefusal.outcomeUnknownLine)
         val refusalContext = LocalContext.current
         FoldSafeAlertDialog(
             onDismissRequest = { subscriptionBalanceViewModel.dismissPurchaseRefusal() },
             title = { Text(stringResource(id = R.string.payment_problem)) },
             text = {
                 // the reader's line for the code, else the server's words
-                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, notCompleted) { id -> refusalContext.getString(id) })
+                Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
             },
             confirmButton = {
                 TextButton(
@@ -1314,7 +1367,18 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
-                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
+                            // a sign out that would lose what a guest paid for asks first, and its
+                            // first button opens what the request after the payment opens
+                            val guestPaidSignOut = remember(subscriptionBalanceViewModel, navController) {
+                                GuestPaidSignOut(
+                                    asks = subscriptionBalanceViewModel::asksBeforeSignOut,
+                                    addSignIn = {
+                                        subscriptionBalanceViewModel.putOffGuestSignIn()
+                                        navController.navigate(Route.GuestConversion)
+                                    },
+                                )
+                            }
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -1675,7 +1739,7 @@ fun MainNavContent(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     referralCodeViewModel: ReferralCodeViewModel,
     bundleStore: BundleStore?,
-    reliabilityWindow: ReliabilityWindow?,
+    reliabilityWindow: NetworkReliabilityReading?,
     totalReferralCount: Long,
     isPro: Boolean,
     connectActionsSheetState: ConnectDrawerState,
@@ -2125,7 +2189,15 @@ fun MainNavContent(
             }
 
             composable<Route.GuestConversion> {
+                // an email or phone added before, whose code was never entered: its
+                // code, not the choice of a sign-in again. null while it is read
+                var codeUserAuth by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) {
+                    codeUserAuth = subscriptionBalanceViewModel.guestSignInCodeUserAuth(accountViewModel.sdkNetworkUser())
+                }
+                val readCodeUserAuth = codeUserAuth ?: return@composable
                 GuestConversionSheet(
+                    codeUserAuth = readCodeUserAuth,
                     settingsViewModel = settingsViewModel,
                     activityResultSender = activityResultSender,
                     refreshJwt = subscriptionBalanceViewModel.refreshJwt,
@@ -2200,10 +2272,20 @@ fun MainNavContent(
                 popEnterTransition = NavigationAnimations.popEnterTransition(),
                 popExitTransition = NavigationAnimations.popExitTransition()
             ) { backStackEntry ->
-                // every upgrade entry lands here; a guest network has no login to
-                // come back to, so it adds a sign-in method first and is not sold a
-                // plan, and nothing is sold until the server says whether it is one
-                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestStatusKnown = guestStatusKnown)) {
+                val guestCanPay by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+                // whether the network is a guest is still being read: the plans
+                // show and sell meanwhile, and the answer is asked for now, as is
+                // whether the server takes a guest's payment
+                LaunchedEffect(backStackEntry) {
+                    if (!guestStatusKnown || (isGuestNetwork && !guestCanPay)) {
+                        subscriptionBalanceViewModel.refreshSubscriptionBalance()
+                    }
+                }
+                // every upgrade entry lands here; a guest network pays first and adds
+                // a sign-in after (GuestPaidSignInAlert). Where the server refuses its
+                // payment it adds the sign-in first, unless the answer that says so
+                // arrives while it is paying
+                when (GuestAccount.upgradeEntry(isGuest = isGuestNetwork, guestCanPay = guestCanPay, purchaseInProgress = planViewModel.inProgress)) {
                     UpgradeEntry.AddSignInMethod -> {
                         GuestConversionSheet(
                             settingsViewModel = settingsViewModel,
@@ -2211,15 +2293,6 @@ fun MainNavContent(
                             refreshJwt = subscriptionBalanceViewModel.refreshJwt,
                             onAdded = { subscriptionBalanceViewModel.fetchSubscriptionBalance() },
                             onDismiss = { navController.popBackStack() }
-                        )
-                        return@composable
-                    }
-                    UpgradeEntry.WaitForGuestStatus -> {
-                        val balanceReadFailed by subscriptionBalanceViewModel.errorFetchingSubscriptionBalance.collectAsState()
-                        UpgradeGuestStatusPending(
-                            readFailed = balanceReadFailed && !subscriptionBalanceViewModel.isRefreshingSubscriptionBalance,
-                            readBalance = subscriptionBalanceViewModel.refreshSubscriptionBalance,
-                            onBack = { navController.popBackStack() },
                         )
                         return@composable
                     }
@@ -2302,6 +2375,31 @@ fun MainNavContent(
                         },
                     )
                 }
+            }
+
+            // a monthly card plan changes to yearly (Account's button, BuyProOffer.kt)
+            composable<Route.ChangeToYearly>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                ChangeToYearlyScreen(
+                    close = { changed ->
+                        // the plan, its details and the button beside it are read again
+                        subscriptionBalanceViewModel.fetchSubscriptionBalance()
+                        subscriptionBalanceViewModel.refreshSubscriptionState()
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        if (changed) {
+                            overlayViewModel.launchSunglassesFlight()
+                            overlayViewModel.launch(OverlayMode.Upgrade)
+                        }
+                    },
+                    openPlans = {
+                        navController.popBackStack<Route.ChangeToYearly>(inclusive = true)
+                        navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointGetPro)
+                    },
+                )
             }
 
             // the device list, top level like the upgrade: the client limit
@@ -2398,16 +2496,19 @@ fun MainNavContent(
                         earningsViewModel,
                         isPro = isPro,
                         currentStore = subscriptionBalanceViewModel.currentStore.collectAsState().value,
-                        // a payment that did not go through, then the free trial's status
+                        // a payment that did not go through, another plan beside a
+                        // crypto payment, then the free trial's status
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                 openUpgrade = { navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointPaymentFailed) },
                             )
+                            OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                         },
                         shownPlan = subscriptionBalanceViewModel.shownPlan.collectAsState().value,
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        pollSubscriptionBalance = { subscriptionBalanceViewModel.pollSubscriptionBalance() },
                         trialReminderEnabled = subscriptionBalanceViewModel.trialReminderEnabled.collectAsState().value,
                         setTrialReminderEnabled = subscriptionBalanceViewModel::setTrialReminderEnabled,
                         // the feedback survey's place in the shell (Q-UI-16)
@@ -3013,6 +3114,36 @@ fun MainNavContent(
                 ) {
                     Top200SignScreen(
                         navController = navController,
+                    )
+                }
+
+                composable<Route.Top200Claim>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    Top200ClaimScreen(
+                        onBack = { navController.popBackStack() },
+                        // Earnings at its payout card, the one below this screen if there is one
+                        onSetUpPayouts = {
+                            earningsViewModel.requestPayoutCardFocus()
+                            if (!navController.popBackStack(Route.Earnings, inclusive = false)) {
+                                navController.navigate(Route.Earnings)
+                            }
+                        },
+                        onSeeProtocolBoard = openProtocolLeaderboard,
+                    )
+                }
+
+                composable<Route.BittensorConvert>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    BittensorConvertScreen(
+                        onBack = { navController.popBackStack() },
                     )
                 }
 

@@ -11,16 +11,10 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClient.BillingResponseCode
-import com.android.billingclient.api.BillingClientStateListener
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryPurchasesAsync
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlin.coroutines.resume
 
 /**
  * Durable backstop for PENDING Play purchases and for purchases whose server report
@@ -58,19 +52,10 @@ class PendingPurchaseReconcileWorker(
 ) : CoroutineWorker(context, workerParams) {
 
     override suspend fun doWork(): Result {
-        val client = BillingClient.newBuilder(applicationContext)
-            // required by the builder; purchase updates are handled by the query below
-            .setListener { _, _ -> }
-            .enablePendingPurchases(
-                PendingPurchasesParams.newBuilder()
-                    .enableOneTimeProducts()
-                    .enablePrepaidPlans()
-                    .build()
-            )
-            .build()
+        val client = purchaseReadingBillingClient(applicationContext)
 
         try {
-            if (!connect(client)) {
+            if (!client.connect()) {
                 Log.i(TAG, "PendingPurchaseReconcileWorker: billing connection failed, will retry")
                 return Result.retry()
             }
@@ -159,26 +144,6 @@ class PendingPurchaseReconcileWorker(
             client.endConnection()
         }
     }
-
-    private suspend fun connect(client: BillingClient): Boolean =
-        suspendCancellableCoroutine { continuation ->
-            // onBillingServiceDisconnected can fire after onBillingSetupFinished --
-            // resume exactly once
-            val resumed = AtomicBoolean(false)
-            client.startConnection(object : BillingClientStateListener {
-                override fun onBillingSetupFinished(billingResult: BillingResult) {
-                    if (resumed.compareAndSet(false, true)) {
-                        continuation.resume(billingResult.responseCode == BillingResponseCode.OK)
-                    }
-                }
-
-                override fun onBillingServiceDisconnected() {
-                    if (resumed.compareAndSet(false, true)) {
-                        continuation.resume(false)
-                    }
-                }
-            })
-        }
 
     companion object {
         private const val UNIQUE_WORK_NAME = "pending_purchase_reconcile"

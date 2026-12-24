@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.login
 
 import android.content.Context
+import androidx.annotation.StringRes
+import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.sdk.Sdk
 
@@ -36,42 +38,54 @@ internal fun signInRefusalMessage(context: Context, code: String?, message: Stri
     signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)
 
 /**
- * The server's words for a failed sign-in call, by the sdk's one rule on every
- * app and every path (Sdk.signInErrorText, owner 2026-12-08: "Fix now, through
- * the SDK"), else [fallback], the screen's own line. [callError] is the call's
- * own error (its err), which is never shown: Go's words offline ("Post ...: dial
- * tcp ..."), a refusal by HTTP status's raw body ("400 Bad Request:
- * invalid_request"). [message] is the result error's message; a bare code shows
- * [fallback] too. `errorTextOf` is the sdk's; tests pass their own.
- */
-internal fun signInErrorLine(
-    callError: String?,
-    message: String?,
-    fallback: String,
-    errorTextOf: (callError: String, refusal: String) -> String = { error, refusal -> Sdk.signInErrorText(error, refusal) },
-): String = errorTextOf(callError ?: "", message ?: "").ifEmpty { fallback }
-
-/**
  * What a sign-in screen shows for a failed sign-in call on every path (the
  * email-first discovery, password, code, recovery phrase, wallet, create
- * network, verify): the session limit's line for a result error's code, else
- * the server's words by the sdk's rule, null for none (the screen's own line).
+ * network, verify): the session limit's line for a result error's code, the
+ * server's words by the sdk's rule, else the line for the call's failure by
+ * its kind ([signInCallFailureLine]), null for none (the screen's own line).
  * [err] is the call's own error.
  */
 internal fun signInFailureWords(context: Context, err: Exception?, code: String?, message: String?): String? =
     signInErrorMessage(context, code, null)
         ?: Sdk.signInErrorText(err?.let { it.message ?: it.toString() } ?: "", message ?: "").ifEmpty { null }
+        ?: signInCallFailureLine(context, err)
+
+/**
+ * The line for a failed sign-in call by the sdk's kind of its error
+ * (Sdk.signInFailureKindForError), whose text is never shown: too many tries
+ * for the api's attempt limit or the edge's own (a 429), could not connect for
+ * no answer, busy for a 503; null for any other failure, which keeps the
+ * screen's own line. The api's attempt limit read "Something went wrong", so
+ * a person tried again on every device and each try was refused and counted
+ * again (support inbox 10236). No line tells whether an account exists.
+ */
+internal fun signInCallFailureLine(context: Context, err: Exception?): String? =
+    err?.let { signInFailureKindLineRes(Sdk.signInFailureKindForError(it)) }?.let { context.getString(it) }
+
+/** The string for a kind of Sdk.signInFailureKindForError, null for the screen's own line. */
+@StringRes
+internal fun signInFailureKindLineRes(kind: String): Int? = when (kind) {
+    Sdk.SignInFailureKindTooManyTries -> R.string.account_too_many_tries
+    Sdk.SignInFailureKindUnreachable -> R.string.site_payment_error_network
+    Sdk.SignInFailureKindBusy -> R.string.api_error_busy
+    else -> null
+}
 
 /**
  * The verify step's line for a failed verify, by the sdk's kind
- * (Sdk.verifyRefusalKindFor, owner 2026-12-08): the session limit's line, the
- * refused code's translated line ([codeRefused]), else [failed]. Never the
- * server's English, which every other step shows when it has words.
+ * (Sdk.verifyRefusalKindForError, owner 2026-12-08): the session limit's line,
+ * the refused code's translated line ([codeRefused]), and for a code that was
+ * not checked why (monitor alert 202, the lines ur.io's verify screen uses):
+ * too many tries (a 429), no answer, or a busy server (a 503); else [failed].
+ * Never the server's English, which every other step shows when it has words.
  */
 internal fun verifyFailureMessage(context: Context, kind: String, failed: String, codeRefused: String): String =
     when (kind) {
         Sdk.VerifyRefusalKindSessionLimit -> signInErrorMessage(context, Sdk.SessionErrorCodeLimitReached, null) ?: failed
         Sdk.VerifyRefusalKindCode -> codeRefused
+        Sdk.VerifyRefusalKindTooManyTries -> context.getString(R.string.account_too_many_tries)
+        Sdk.VerifyRefusalKindUnreachable -> context.getString(R.string.site_payment_error_network)
+        Sdk.VerifyRefusalKindBusy -> context.getString(R.string.api_error_busy)
         else -> failed
     }
 

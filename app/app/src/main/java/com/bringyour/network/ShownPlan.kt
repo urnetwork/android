@@ -24,11 +24,21 @@ enum class ShownPlan {
     Unreachable;
 
     /**
-     * A plan card offers Pro (Change, Get Pro, the upgrade tip) only on the
-     * server's Free: never while the plan is unknown.
+     * A plan card on the connect screen and in Settings offers Pro (Get Pro,
+     * the upgrade tip) only on the server's Free: never while the plan is
+     * unknown, and never to someone with Pro. The Account screen's button is
+     * the sdk's decision (BuyProOffer.kt): it never hides over a read.
      */
     val sellsPro: Boolean
         get() = this == Free
+
+    /** The sdk's ShownPlan* value of this plan: "pro", "free", or "unknown" until the server answers. */
+    val sdkPlan: String
+        get() = when (this) {
+            Pro -> "pro"
+            Free -> "free"
+            Loading, Unreachable -> "unknown"
+        }
 
     companion object {
         /**

@@ -74,6 +74,7 @@ import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
 import com.bringyour.network.ui.connect.connectRequested
 import com.bringyour.network.ui.connect.runOnDevice
+import com.bringyour.network.ui.connection_region.platformCountryName
 import com.bringyour.network.ui.theme.AppAppearance
 
 @RequiresApi(Build.VERSION_CODES.S)
@@ -124,8 +125,10 @@ class MainApplication : Application(), Configuration.Provider {
         // v3 mirrors the iOS 24-MiB admission inside the 32-MiB soft limit,
         // v4 is the iOS candidate, 28-MiB admission inside the 32-MiB soft
         // limit with the iOS tunnel's own memory policy on top
-        // (iosMemoryPolicyProfile), and v5 is v4 with goroutines started at
-        // the minimum stack (minimumStackStartProfile).
+        // (iosMemoryPolicyProfile). v5 was v4 with goroutines started at the
+        // minimum stack; every profile starts them there now
+        // (MINIMUM_STACK_START), so v5 runs exactly as v4 and only its name
+        // differs.
         const val IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v2"
         const val LEGACY_IOS_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v1"
         const val IOS24_MEMORY_AUDIT_PROFILE = "ios-memory-audit-v3"
@@ -153,13 +156,13 @@ class MainApplication : Application(), Configuration.Provider {
             profile == IOS_POLICY_MEMORY_AUDIT_PROFILE || profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
         val IOS_MEMORY_POLICY: Boolean
             get() = BuildConfig.DEBUG && iosMemoryPolicyProfile(MEMORY_PROFILE_NAME)
-        // Whether a profile's native sdk links adaptivestackstart=0, so new
-        // goroutines start at the minimum stack (build.gradle passes it to the
-        // sdk build). Only v5. The app reads the effect, not the setting:
-        // MemoryStats.stackStartingByteCount stays at the minimum.
-        internal fun minimumStackStartProfile(profile: String): Boolean = profile == IOS_POLICY_MINSTACK_MEMORY_AUDIT_PROFILE
-        val MINIMUM_STACK_START: Boolean
-            get() = BuildConfig.DEBUG && minimumStackStartProfile(MEMORY_PROFILE_NAME)
+        // Whether new goroutines start at the minimum stack: always. The sdk
+        // links adaptivestackstart=0 into every mobile library (sdk 18434d1d,
+        // owner 2026-12-17), so every profile, and every release build,
+        // starts each goroutine at the minimum stack. The app reads the
+        // effect, not the setting: MemoryStats.stackStartingByteCount stays at
+        // the minimum.
+        const val MINIMUM_STACK_START = true
         internal fun processMemoryLimitMib(profile: String): Long =
             if (profile in IOS_MEMORY_AUDIT_PROFILES) 32L else 64L
         internal fun effectiveProcessMemoryLimitMib(profile: String, memoryClassMib: Int?): Long {
@@ -301,9 +304,19 @@ class MainApplication : Application(), Configuration.Provider {
      * The main screen's notice of the network's Pro features in use
      * (ProFeaturesNotice): the sdk's ProFeaturesSnapshot.mainPrompt, a
      * Sdk.ProFeaturesPrompt constant, empty (ProFeaturesPromptNone) while there
-     * is none or the user closed it. Set on the main thread.
+     * is none or the user closed it, with the date it names. Set on the main
+     * thread.
      */
-    val proFeaturesMainPrompt = kotlinx.coroutines.flow.MutableStateFlow("")
+    val proFeaturesMainPrompt =
+        kotlinx.coroutines.flow.MutableStateFlow(com.bringyour.network.ui.connect.ProFeaturesPromptUi())
+
+    /**
+     * What the server reports of hosted proxies and Pro, for the Settings row
+     * that leads to them and the benefits line: the same snapshot's
+     * status.hostedProxies. As before the server reports it until the first
+     * read, and signed out. Set on the main thread.
+     */
+    val hostedProxies = kotlinx.coroutines.flow.MutableStateFlow(com.bringyour.network.ui.connect.HostedProxiesUi())
     // main-looper confined: the signed-in network's Pro features in use, one
     // controller per sign-in (openProFeatures), and its listener
     private var proFeaturesController: com.bringyour.sdk.ProFeaturesViewController? = null
@@ -410,9 +423,9 @@ class MainApplication : Application(), Configuration.Provider {
                         val failure = resultError?.let { authClientRefusal(it.code, it.clientLimitPrompt) }
                         val failureMessage = when (failure) {
                             LoginStartupFailure.AUTH_CLIENT_UPGRADE_REQUIRED ->
-                                getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
+                                com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = true)
                             LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
-                                getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
+                                com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = false)
                             else -> com.bringyour.network.ui.login.signInFailureWords(
                                 this@MainApplication,
                                 null,
@@ -487,7 +500,18 @@ class MainApplication : Application(), Configuration.Provider {
                                     ),
                                 )
                             }
-                            mappedResult to error?.message
+                            // the words the password screen shows for the failed
+                            // call, by its kind (too many tries for the api's
+                            // attempt limit), never its own text
+                            mappedResult to error?.let {
+                                com.bringyour.network.ui.login.signInFailureMessage(
+                                    this@MainApplication,
+                                    it,
+                                    null,
+                                    null,
+                                    getString(R.string.login_error),
+                                )
+                            }
                         }
                         mappedResponse.fold(
                             onSuccess = { (mappedResult, requestError) ->
@@ -589,6 +613,10 @@ class MainApplication : Application(), Configuration.Provider {
     // a device joining the hotspot proxy, notified while the screen's switch is on
     @Inject
     lateinit var hotspotProxyJoinNotifications: HotspotProxyJoinNotifications
+
+    // the network's Top 200 spot, kept while the app runs and is signed in
+    @Inject
+    lateinit var top200Claims: com.bringyour.network.ui.wallet.Top200Claims
 
     // the trial reminder, withdrawn at a sign-out
     @Inject
@@ -697,6 +725,10 @@ class MainApplication : Application(), Configuration.Provider {
     // the app's own starts do not ask again (vpnPermissionDeclined)
     private val vpnConsentRequests = VpnConsentRequests()
 
+    // Android's VPN connection request while it is up: a main screen shows
+    // one at a time (askVpnConsent), whichever start asked for it
+    internal val vpnConsentLaunch = VpnConsentLaunch()
+
     // whether the system's Always-on VPN is this app's: Android tells the app
     // nothing when it is turned off in Settings, so it is asked again, on the
     // VPN start queue, before the app acts on it (confirmSystemAlwaysOnVpn)
@@ -746,6 +778,14 @@ class MainApplication : Application(), Configuration.Provider {
     private var processLifecycleObserver: DefaultLifecycleObserver? = null
     private var userUnlockReceiver: BroadcastReceiver? = null
     private val directBootState by lazy(LazyThreadSafetyMode.NONE) { DirectBootState(this) }
+
+    /**
+     * A system stop (owner decision 2026-12-17, "System stop always wins"):
+     * set when Android revokes the VPN ([vpnServiceRevoked]), cleared by the
+     * next connect ([reconcileVpnService]). While it holds, the kill switch and
+     * provide hold no VPN service, and nothing starts it again on its own.
+     */
+    internal val vpnSystemStop by lazy { VpnSystemStopState(this) }
     @Volatile
     private var applicationStateInitialized = false
     private var applicationStateInitializing = false
@@ -943,7 +983,66 @@ class MainApplication : Application(), Configuration.Provider {
 
     init {
         // a command made or run shows on the quick connect surfaces at once
-        connectCommands.addListener { renderQuickConnect() }
+        connectCommands.addListener {
+            renderQuickConnect()
+            // and a connect queued takes the user's traffic into the tunnel
+            // while it runs (connectCaptureRequested)
+            connectCaptureChanged()
+        }
+        // a start waiting on the gate's balance read holds the user's
+        // traffic in the tunnel until the gate answers
+        startConnect.addListener { connectCaptureChanged() }
+    }
+
+    /**
+     * The user's connect the tunnel captures their traffic for before the
+     * device has its destination (connect CODESTYLE: capture starts at
+     * Connect, kill switch on or off): a start waiting on the sdk's start
+     * gate while it reads a stale balance ([startConnect]'s wait), or a
+     * connect queued on `device` and not yet run (ConnectCommands.connectQueued).
+     * The VPN service runs for it (vpnServiceWanted), and MainService holds
+     * the traffic in its capture mode with no packet flow until the device
+     * has its destination (connectTunnelIntent). The gate refusing the start
+     * ends it, and the device goes back to what it was before the Connect.
+     * Main thread.
+     */
+    internal fun connectCaptureRequested(device: DeviceLocal): Boolean =
+        startConnect.waiting || connectCommands.connectQueued(device)
+
+    // the capture request the VPN service was last reconciled for, with its
+    // device (weak, so it goes with its device), and whether a reconcile for
+    // a change is posted. Main thread
+    private var connectCaptureReconciled = false
+    private var connectCaptureDevice: WeakReference<DeviceLocal>? = null
+    private var connectCaptureUpdatePosted = false
+
+    /**
+     * A start began or ended waiting on the gate, or a connect was queued or
+     * ran: when the capture request changed, the VPN service and its tunnel
+     * follow at once, without the 20 ms coalesce of the sdk's state bursts
+     * (updateVpnService). The tap is one change, and the time from it to the
+     * tunnel's establish is time the user's traffic is not held. Posted, so
+     * the command queued or the gate's answer finishes first. Main thread.
+     */
+    private fun connectCaptureChanged() {
+        if (connectCaptureUpdatePosted) return
+        connectCaptureUpdatePosted = true
+        val generation = vpnServiceUpdateGeneration
+        mainHandler.post {
+            connectCaptureUpdatePosted = false
+            // a stop since (a sign-out) starts nothing
+            if (generation != vpnServiceUpdateGeneration) return@post
+            val current = device ?: return@post
+            val requested = connectCaptureRequested(current)
+            if (connectCaptureDevice?.get() === current && requested == connectCaptureReconciled) return@post
+            connectCaptureDevice = WeakReference(current)
+            connectCaptureReconciled = requested
+            Log.i(TAG, "[connect]capture before the destination=$requested waiting=${startConnect.waiting}")
+            // this reconcile replaces a coalesced one already posted
+            vpnServiceUpdateGeneration += 1
+            vpnServiceUpdatePosted = false
+            reconcileVpnService()
+        }
     }
 
     /** Re-renders the quick connect surfaces: the Quick Settings tile and the dashboard widget. */
@@ -1773,6 +1872,14 @@ class MainApplication : Application(), Configuration.Provider {
         // URnetwork's DNS with the notice that the preset is gone.
         Sdk.setDnsPresetsHideAdBlocking(BuildConfig.BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING)
 
+        // The location searches find a country by the name the lists show
+        // (locationDisplayName): the sdk matches a search against this lookup,
+        // the one the lists and the connection region screens name a country
+        // with. It reads the app's language on each call, so a change of the
+        // per-app language reaches the next search. Process-wide, before any
+        // list opens.
+        Sdk.setCountryNamer { countryCode -> platformCountryName(countryCode) }
+
         // The mobile network's country, before the network space manager
         // builds its spaces: their extender dials front with that country's
         // spoof list while the extender hint cannot be fetched (P052). The
@@ -1890,6 +1997,9 @@ class MainApplication : Application(), Configuration.Provider {
         // The join notification follows the same device, with no screen
         // shown: the app process is the one that posts it on android.
         hotspotProxyJoinNotifications.start()
+        // The Top 200 spot follows it too: it is renewed, and this device's own
+        // place in it signed, with no screen shown.
+        top200Claims.start()
 
         // The sidecar host follows the gate, the signed-in device and the
         // process's foreground from here: with the gate closed, the default,
@@ -2004,6 +2114,8 @@ class MainApplication : Application(), Configuration.Provider {
                 // the connection reminders: the device is recorded connected
                 // now while it is, else they are planned again
                 reengage.foregrounded()
+                // a claim waiting for a later moment may go on
+                top200Claims.foregrounded()
             }
 
             override fun onStop(owner: LifecycleOwner) {
@@ -3337,6 +3449,8 @@ class MainApplication : Application(), Configuration.Provider {
      */
     internal fun eraseDeletedNetwork(signedOutDevice: com.bringyour.sdk.DeviceLocal, networkId: String) {
         if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
+        // the network is gone whoever is signed in now
+        com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetSpot(this, networkId)
     }
 
     private val signOutScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
@@ -3466,10 +3580,17 @@ class MainApplication : Application(), Configuration.Provider {
             pendingSolanaPayment = pendingSolanaPaymentStore(this),
             bittensorBridgeReturns = BittensorBridgeReturns.shared,
         )
+        // and its Top 200 claim, whose notification goes too; the spot's key stays
+        top200Claims.signedOut()
         // and its trial reminder, scheduled or shown, with the switch back on
         trialReminders.signedOut()
         // and its data and plan alerts, banners and notifications, likewise
         dataPlanAlerts.signedOut()
+        // and a system stop of its session: the next account's kill switch and
+        // provide hold the VPN service as they say
+        if (isCredentialStorageUnlocked()) {
+            vpnSystemStop.signedOut()
+        }
 
         // the pending product events can only be sent while the jwt is still
         // set; give the queue a bounded moment to drain before it is cleared
@@ -3941,10 +4062,22 @@ class MainApplication : Application(), Configuration.Provider {
         val connectEnabled = connectCommands.connectRequested(
             com.bringyour.network.ui.connect.SdkConnectDevice(device),
         )
+        // the user's connect before the device has its destination: the
+        // service runs for it, so the tunnel holds their traffic from the tap
+        val connectCapture = connectCaptureRequested(device)
         val routeLocal = device.routeLocal
 
-        val wanted = systemAlwaysOnVpn || vpnServiceRequired(provideEnabled, connectEnabled, routeLocal)
-        noteTunnelStartWanted(wanted, connectRequested = connectEnabled)
+        // a system stop holds until the user's next connect (or Always-on's):
+        // until then neither the kill switch nor provide starts the service
+        // again (sdk VpnServiceRequired, vpn_system_stop.go)
+        vpnSystemStop.connectChanged(connectEnabled)
+        val wanted = vpnServiceWanted(
+            systemAlwaysOn = systemAlwaysOnVpn,
+            connectCaptureRequested = connectCapture,
+            deviceRequiresVpn = Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped),
+        )
+        // the user's connect starts the restart pace over, from the tap
+        noteTunnelStartWanted(wanted, connectRequested = connectEnabled || connectCapture)
         if (wanted) {
             startVpnService()
         } else {
@@ -4014,6 +4147,21 @@ class MainApplication : Application(), Configuration.Provider {
                     val connectRequested = device?.let {
                         connectCommands.connectRequested(com.bringyour.network.ui.connect.SdkConnectDevice(it))
                     } == true
+                    // a start that only holds a connect waiting on the start
+                    // gate asks nothing: Android's request comes for the
+                    // connect the gate admits, never before a refusal's
+                    // upgrade screen, and with no consent nothing is captured
+                    if (
+                        vpnStartHoldOnly(
+                            startWaiting = startConnect.waiting,
+                            connectRequested = connectRequested,
+                            systemAlwaysOn = systemAlwaysOnVpn,
+                            deviceRequiresVpn = restoredVpnServiceRequired(),
+                        )
+                    ) {
+                        Log.i(TAG, "VPN permission required: asked once the start gate admits the connect")
+                        return
+                    }
                     if (!vpnConsentRequests.ask(connectRequested)) {
                         Log.i(TAG, "VPN permission declined: not asking again until a connect is requested")
                         return
@@ -4416,25 +4564,39 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
-     * Android revoked the VPN (MainService.onRevoke): the user disconnected it
-     * in the system settings, or another VPN took its place. The connection is
-     * disconnected as the user's disconnect, so the service stop does not
-     * restart the tunnel (support inbox 8018). Unlike [disconnectVpnConnection]
+     * Android revoked the VPN (MainService.onRevoke): the user turned it off
+     * in Android's VPN settings, or another VPN took its place. System stop
+     * always wins (owner decision 2026-12-17; monitor alerts 221, 209): the
+     * stop holds ([vpnSystemStop]) until the user connects again, so neither
+     * the kill switch nor provide starts the service again, and a connection
+     * is disconnected as the user's disconnect (support inbox 8018). Before,
+     * only a requested connect was disconnected and nothing else held, so with
+     * the kill switch on or providing the service came straight back: Android's
+     * own off switch was undone, other VPN apps could not take the slot, and
+     * wireless Android Auto could not connect. Unlike [disconnectVpnConnection]
      * this also runs while system Always-on is active: the system stopped the
-     * VPN itself. Provide is not changed.
+     * VPN itself. The kill switch and provide mode keep their values.
      */
     fun vpnServiceRevoked() {
         if (android.os.Looper.myLooper() != mainLooper) {
             mainHandler.post { vpnServiceRevoked() }
             return
         }
+        // first, whatever is connected: the service stop that follows
+        // (vpnServiceDidStop) reads it and schedules no restart. Credential
+        // storage holds it; a guard revoked before the first unlock has none
+        if (isCredentialStorageUnlocked()) {
+            Log.i(TAG, "the system stopped the VPN: it stays stopped until the user connects")
+            vpnSystemStop.stop()
+        }
+        // a start still waiting on its balance never connects after the stop
+        clearBalanceRecovery()
         val current = device ?: return
         val connectDevice = com.bringyour.network.ui.connect.SdkConnectDevice(current)
-        if (!connectCommands.connectRequested(connectDevice)) return
-        clearBalanceRecovery()
-
-        Log.i(TAG, "Disconnecting VPN connection after the system revoked the VPN")
-        connectCommands.runOnDevice(connectDevice, connect = false)
+        if (connectCommands.connectRequested(connectDevice)) {
+            Log.i(TAG, "Disconnecting VPN connection after the system revoked the VPN")
+            connectCommands.runOnDevice(connectDevice, connect = false)
+        }
         updateVpnService()
     }
 
@@ -4816,9 +4978,9 @@ class MainApplication : Application(), Configuration.Provider {
                         if (signInClientLimit.value?.sequence == limit.sequence) {
                             signInClientLimitRetryMessage.value = when (completion.failure) {
                                 LoginStartupFailure.AUTH_CLIENT_UPGRADE_REQUIRED ->
-                                    getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = true))
+                                    com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = true)
                                 LoginStartupFailure.AUTH_CLIENT_LIMIT_EXCEEDED ->
-                                    getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade = false))
+                                    com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade = false)
                                 // a freed client slot does not free a session
                                 else -> com.bringyour.network.ui.login.signInClientFailureMessage(this@MainApplication, completion)
                                     ?: getString(R.string.something_went_wrong)
@@ -4877,7 +5039,7 @@ class MainApplication : Application(), Configuration.Provider {
                     .setAction(NotificationDisconnectReceiver.ACTION_DISCONNECT),
                 android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
             )
-            val message = getString(com.bringyour.network.ui.connect.clientLimitMessageId(offersUpgrade))
+            val message = com.bringyour.network.ui.connect.clientLimitMessage(resources, offersUpgrade)
             val builder = androidx.core.app.NotificationCompat.Builder(
                 this,
                 MainService.NOTIFICATION_CHANNEL_ID,
@@ -4928,7 +5090,16 @@ class MainApplication : Application(), Configuration.Provider {
      */
     private fun updateProFeatures(controller: com.bringyour.sdk.ProFeaturesViewController) {
         if (controller !== proFeaturesController) return
-        proFeaturesMainPrompt.value = controller.snapshot?.mainPrompt.orEmpty()
+        val snapshot = controller.snapshot
+        val status = snapshot?.status?.hostedProxies
+        proFeaturesMainPrompt.value = com.bringyour.network.ui.connect.ProFeaturesPromptUi(
+            prompt = snapshot?.mainPrompt.orEmpty(),
+            endMillis = status?.endTime ?: 0L,
+        )
+        hostedProxies.value = com.bringyour.network.ui.connect.HostedProxiesUi(
+            entry = status?.entry.orEmpty(),
+            partOfPro = status?.partOfPro ?: false,
+        )
     }
 
     /**
@@ -4940,7 +5111,8 @@ class MainApplication : Application(), Configuration.Provider {
         proFeaturesSub = null
         proFeaturesController?.close()
         proFeaturesController = null
-        proFeaturesMainPrompt.value = ""
+        proFeaturesMainPrompt.value = com.bringyour.network.ui.connect.ProFeaturesPromptUi()
+        hostedProxies.value = com.bringyour.network.ui.connect.HostedProxiesUi()
     }
 
     /**
@@ -5039,12 +5211,19 @@ class MainApplication : Application(), Configuration.Provider {
         }
     }
 
+    /**
+     * Whether the restored device wants the VPN service, by the sdk's one
+     * rule: a system stop the app kept holds here too, so a service stop, a
+     * redelivered start or a boot after it starts nothing (owner decision
+     * 2026-12-17, "System stop always wins").
+     */
     fun restoredVpnServiceRequired(): Boolean {
         val current = device ?: return false
-        return vpnServiceRequired(
-            provideEnabled = current.provideEnabled,
-            connectEnabled = current.connectEnabled,
-            routeLocal = current.routeLocal,
+        return Sdk.vpnServiceRequired(
+            current.provideEnabled,
+            current.connectEnabled,
+            current.routeLocal,
+            vpnSystemStop.stopped,
         )
     }
 

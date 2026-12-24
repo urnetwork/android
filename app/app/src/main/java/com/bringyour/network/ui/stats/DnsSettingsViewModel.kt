@@ -495,21 +495,39 @@ class DnsSettingsViewModel @Inject constructor(
             settings = current
             return false
         }
-        sdkSettings.enableRemoteDoh = newSettings.enableRemoteDoh
-        sdkSettings.enableLocalDoh = newSettings.enableLocalDoh
-        sdkSettings.enableRemoteDns = newSettings.enableRemoteDns
-        sdkSettings.enableLocalDns = newSettings.enableLocalDns
-        sdkSettings.remoteDohUrlsIpv4 = listToSdkStringList(newSettings.remoteDohUrlsIpv4)
-        sdkSettings.remoteDohUrlsIpv6 = listToSdkStringList(newSettings.remoteDohUrlsIpv6)
-        sdkSettings.localDohUrlsIpv4 = listToSdkStringList(newSettings.localDohUrlsIpv4)
-        sdkSettings.localDohUrlsIpv6 = listToSdkStringList(newSettings.localDohUrlsIpv6)
-        sdkSettings.remoteDnsIpv4 = listToSdkStringList(newSettings.remoteDnsIpv4)
-        sdkSettings.remoteDnsIpv6 = listToSdkStringList(newSettings.remoteDnsIpv6)
-        sdkSettings.localDnsIpv4 = listToSdkStringList(newSettings.localDnsIpv4)
-        sdkSettings.localDnsIpv6 = listToSdkStringList(newSettings.localDnsIpv6)
         // Fast DNS on connect is its own toggle (setFastDnsOnConnect), so it
         // stays as the settings in force have it
+        setResolvers(sdkSettings, newSettings)
         return applySettings(sdkSettings)
+    }
+
+    /**
+     * Whether Custom's editor can save `draft`: it names a resolver, a toggle
+     * on with a server in its list (Sdk.dnsResolverSettingsHasResolver). A
+     * draft with none answers no lookup, Connected with nothing loading, and
+     * the sdk would apply URnetwork's default in its place, so Update stays
+     * off. Only the draft's toggles and lists count, on custom settings.
+     */
+    fun hasResolver(draft: DnsSettingsUi): Boolean {
+        val sdkSettings = Sdk.dnsResolverSettingsAsCustom(null) ?: return false
+        setResolvers(sdkSettings, draft)
+        return Sdk.dnsResolverSettingsHasResolver(sdkSettings)
+    }
+
+    // the editor's resolver toggles and lists onto sdk settings
+    private fun setResolvers(sdkSettings: DnsResolverSettings, draft: DnsSettingsUi) {
+        sdkSettings.enableRemoteDoh = draft.enableRemoteDoh
+        sdkSettings.enableLocalDoh = draft.enableLocalDoh
+        sdkSettings.enableRemoteDns = draft.enableRemoteDns
+        sdkSettings.enableLocalDns = draft.enableLocalDns
+        sdkSettings.remoteDohUrlsIpv4 = listToSdkStringList(draft.remoteDohUrlsIpv4)
+        sdkSettings.remoteDohUrlsIpv6 = listToSdkStringList(draft.remoteDohUrlsIpv6)
+        sdkSettings.localDohUrlsIpv4 = listToSdkStringList(draft.localDohUrlsIpv4)
+        sdkSettings.localDohUrlsIpv6 = listToSdkStringList(draft.localDohUrlsIpv6)
+        sdkSettings.remoteDnsIpv4 = listToSdkStringList(draft.remoteDnsIpv4)
+        sdkSettings.remoteDnsIpv6 = listToSdkStringList(draft.remoteDnsIpv6)
+        sdkSettings.localDnsIpv4 = listToSdkStringList(draft.localDnsIpv4)
+        sdkSettings.localDnsIpv6 = listToSdkStringList(draft.localDnsIpv6)
     }
 
     // one write, to the device or to the persisted settings; see

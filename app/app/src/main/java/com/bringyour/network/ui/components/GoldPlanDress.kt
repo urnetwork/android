@@ -6,17 +6,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -25,17 +18,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ProGoldLight
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.WhiteFill
 
 /**
@@ -99,41 +88,6 @@ fun Modifier.goldPlanDress(
         breath = dress.breath,
         selected = selected
     )
-}
-
-/** The gold "Best value" pill that sits on the box's top-right corner. */
-@Composable
-fun BestValuePill(
-    modifier: Modifier = Modifier,
-) {
-    val shape = RoundedCornerShape(16.dp)
-    Box(
-        modifier = modifier
-            .shadow(
-                elevation = 10.dp,
-                shape = shape,
-                ambientColor = ProGold,
-                spotColor = ProGold
-            )
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(ProGoldLight, ProGold)
-                ),
-                shape = shape
-            )
-            .border(
-                width = 1.dp,
-                color = WhiteFill.copy(alpha = 0.45f),
-                shape = shape
-            )
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-    ) {
-        Text(
-            stringResource(id = R.string.best_value),
-            color = InkOnBright,
-            style = TopBarTitleTextStyle
-        )
-    }
 }
 
 private fun DrawScope.drawGoldDress(

@@ -156,10 +156,14 @@ class OnboardingLinkLandingTest {
     private fun Page(name: String) {
         var text by rememberSaveable { mutableStateOf("") }
         var sheet by remember { mutableStateOf(false) }
+        // not words of the app's (LocalizedUiTextTest)
+        val named = "page $name"
+        val asked = "write in $name"
+        val overIt = if (sheet) "sheet over $name" else "open a sheet"
         Column {
-            Text("page $name")
-            Text(if (sheet) "sheet over $name" else "open a sheet", Modifier.clickable { sheet = true })
-            TextField(text, { text = it }, placeholder = { Text("write in $name") })
+            Text(named)
+            Text(overIt, Modifier.clickable { sheet = true })
+            TextField(text, { text = it }, placeholder = { Text(asked) })
         }
     }
 

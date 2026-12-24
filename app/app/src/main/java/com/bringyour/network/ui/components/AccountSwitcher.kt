@@ -63,6 +63,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.account.GuestPaidSignOutAlert
+import com.bringyour.network.ui.account.rememberGuestPaidSignOutGate
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -194,7 +196,8 @@ internal fun rememberSignOut(): () -> Unit {
 
 /**
  * Signs the person out of the app alone: what this phone has of their network
- * stays, and the next sign-in finds it. [first] takes the place of that.
+ * stays, and the next sign-in finds it. [first] takes the place of that. A
+ * guest that would lose what they paid for is asked before either.
  */
 @Composable
 internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
@@ -202,6 +205,8 @@ internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
     val application = context.applicationContext as? MainApplication
     // the sign out waiting on the payout key's warning
     var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
+    // ...and, before it, on a guest that would lose what they paid for
+    val guestPaidGate = rememberGuestPaidSignOutGate()
 
     val signOut: () -> Unit = first ?: {
         application?.logout()
@@ -212,6 +217,7 @@ internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
         (context as? Activity)?.finish()
     }
 
+    GuestPaidSignOutAlert(guestPaidGate)
     keySignOutPending?.let { owner ->
         BittensorKeySignOutDialog(
             onBackUpFirst = {
@@ -226,11 +232,13 @@ internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
         )
     }
     return {
-        val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
-        if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
-            keySignOutPending = owner
-        } else {
-            signOut()
+        guestPaidGate.signOut {
+            val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
+            if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
+                keySignOutPending = owner
+            } else {
+                signOut()
+            }
         }
     }
 }

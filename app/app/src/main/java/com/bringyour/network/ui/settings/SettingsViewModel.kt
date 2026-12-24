@@ -208,21 +208,20 @@ class SettingsViewModel @Inject constructor(
 
     /**
      * The page that cancels the store's subscription, the controller's
-     * CancelPage: `onPage` gets its url on the main thread, or null when none
-     * could be made. A Stripe billing portal link expires minutes after it is
-     * made, so the dialog opens it at once.
+     * CancelPage: `onPage` gets it on the main thread, or the line that says
+     * why there is none (PortalPages.cancelPage: sign in again when the
+     * network credential stops the portal). A Stripe billing portal link
+     * expires minutes after it is made, so the dialog opens it at once.
      */
-    val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
+    val openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { store, onPage ->
         val vc = accountDeletionVc
         if (vc == null || !deletionCurrent()) {
             dismissStaleDeletion()
-            onPage(null)
+            PortalPages.unavailable(onPage)
         } else {
             vc.cancelPage(store) { url, errorId ->
                 viewModelScope.launch {
-                    if (accountDeletionVc === vc && deletionCurrent()) {
-                        onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
-                    } else dismissStaleDeletion()
+                    if (accountDeletionVc === vc && deletionCurrent()) onPage(PortalPages.cancelPage(url, errorId)) else dismissStaleDeletion()
                 }
             }
         }
@@ -302,6 +301,7 @@ class SettingsViewModel @Inject constructor(
     var isUpdatingDeviceName by mutableStateOf(false)
         private set
 
+    /** Reads this device's record on the answer's thread, each field a call over JNI, and publishes it on the main one. */
     fun fetchDeviceInfo() {
         val device = deviceManager.device ?: return
         val clientId = device.clientId?.idStr ?: return
@@ -311,10 +311,13 @@ class SettingsViewModel @Inject constructor(
             for (i in 0 until n) {
                 val info = clients.get(i) ?: continue
                 if (info.clientId?.idStr == clientId) {
+                    val id = info.deviceId
+                    val name = info.deviceName.ifEmpty { info.deviceDescription }
+                    val spec = info.deviceSpec
                     viewModelScope.launch {
-                        deviceId = info.deviceId
-                        deviceName = info.deviceName.ifEmpty { info.deviceDescription }
-                        deviceSpec = info.deviceSpec
+                        deviceId = id
+                        deviceName = name
+                        deviceSpec = spec
                     }
                     break
                 }
@@ -334,9 +337,10 @@ class SettingsViewModel @Inject constructor(
         args.deviceId = id
         args.deviceName = trimmed
         device.api?.deviceSetName(args) { result, err ->
+            val renamed = err == null && result?.error == null
             viewModelScope.launch {
                 isUpdatingDeviceName = false
-                if (err == null && result?.error == null) {
+                if (renamed) {
                     deviceName = trimmed
                     onResult(true)
                 } else {
@@ -402,12 +406,6 @@ class SettingsViewModel @Inject constructor(
     // the auth code dialog's line when no code came (a string resource), null for none
     private val _authCodeError = MutableStateFlow<Int?>(null)
     val authCodeError: StateFlow<Int?> = _authCodeError
-
-    private val _isFetchingStripePortal = MutableStateFlow(false)
-    val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
-
-    private val _stripePortalUrl = MutableStateFlow<String?>(null)
-    val stripePortalUrl: StateFlow<String?> = _stripePortalUrl
 
 
     private val _isPresentingAuthCodeDialog = MutableStateFlow(false)
@@ -660,22 +658,26 @@ class SettingsViewModel @Inject constructor(
         _isAddingAuth.value = true
 
         deviceManager.device?.api?.addAuth(args) { result, err ->
+            val refusal = result?.error
+            val added = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
+            val refusalCode = if (err == null) refusal?.code else null
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (added) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_add_failed),
                         stringOf = { res -> context.getString(res) },
                     )
                     if (failure.recheck) {
                         onSignInMethodsUnsure?.invoke()
                     }
-                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
+                    onError(AddAuthRefusal(failure.text, refusalCode))
                 }
             }
         } ?: run {
@@ -699,15 +701,18 @@ class SettingsViewModel @Inject constructor(
         args.authType = authType
 
         deviceManager.device?.api?.removeAuth(args) { result, err ->
+            val refusal = result?.error
+            val removed = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (removed) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_remove_failed),
                         stringOf = { res -> context.getString(res) },
                     )
@@ -836,8 +841,9 @@ class SettingsViewModel @Inject constructor(
                     return@authCodeCreate
                 }
 
+                val authCode = result.authCode
                 viewModelScope.launch {
-                    _authCode.value = result.authCode
+                    _authCode.value = authCode
                     _isCreatingAuthCode.value = false
                 }
 
@@ -847,39 +853,31 @@ class SettingsViewModel @Inject constructor(
 
     }
 
-    val fetchStripeCustomerPortalUrl: () -> Unit = {
-
-        if (!_isFetchingStripePortal.value) {
-
-            _isFetchingStripePortal.value = true
-
-
-            val args = StripeCreateCustomerPortalArgs()
-            deviceManager.device?.api?.stripeCreateCustomerPortal(args) { result, err ->
-
-                viewModelScope.launch {
-
-                    if (err != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl err is: ${err.toString()}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-
-                    if (result.error != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl result err is: ${result.error.message}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-                    
-                    _stripePortalUrl.value = result.url
-                    _isFetchingStripePortal.value = false
-
+    /**
+     * Manage subscription's Stripe billing portal, made on the tap: a portal
+     * link expires minutes after it is made, so the button opens it at once.
+     * `onPage` gets the page on the main thread, or the line that says why
+     * there is none (PortalPages.customerPortal): the call's failure by the
+     * sdk's kind, read from the error this callback was handed (sign in again
+     * for a portal refused before it was sent, busy), never its text. It used
+     * to be fetched once when the device appeared, so a tap opened a link that
+     * may have expired, and did nothing when that fetch had failed.
+     */
+    val openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = { onPage ->
+        val api = deviceManager.device?.api
+        if (api == null) {
+            PortalPages.unavailable(onPage)
+        } else {
+            api.stripeCreateCustomerPortal(StripeCreateCustomerPortalArgs()) { result, err ->
+                // the kind of the very error this callback was handed
+                val failure = ApiErrorClassifier.sdk.classify(err)
+                val page = PortalPages.customerPortal(result?.url, result?.error != null, failure)
+                if (failure != null) {
+                    Log.i(TAG, "stripe customer portal failed (${failure.kind})")
                 }
-
+                viewModelScope.launch { onPage(page) }
             }
-
         }
-
     }
 
     private fun addProvideEnabledListener(
@@ -978,9 +976,6 @@ class SettingsViewModel @Inject constructor(
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)
-                if (device != null) {
-                    fetchStripeCustomerPortalUrl()
-                }
             }
         }
     }

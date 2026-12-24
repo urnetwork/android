@@ -85,7 +85,7 @@ function instrumentationFixture(t) {
       if (pid === process.pid) return psRow(pid, "/node /fixture/retained-supervisor.mjs");
       assert.equal(pid, f.child.pid);
       return psRow(pid, adbCommand.replace("com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner",
-        `${options["connect-storm"] === "1" ? "-e connectStorm 1 " : ""}${options["hosted-transport-policy"] === undefined ? "" : `-e hostedTransportPolicy ${options["hosted-transport-policy"]} `}${options["qualification-scope"] === undefined ? "" : `-e qualificationScope ${options["qualification-scope"]} `}${options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"}`));
+        `${options["connect-storm"] === "1" ? "-e connectStorm 1 " : ""}${options["storm-peak-profile"] === "1" ? "-e stormPeakProfile 1 " : ""}${options["storm-peak-threshold-bytes"] === undefined ? "" : `-e stormPeakThresholdBytes ${options["storm-peak-threshold-bytes"]} `}${options["hosted-transport-policy"] === undefined ? "" : `-e hostedTransportPolicy ${options["hosted-transport-policy"]} `}${options["qualification-scope"] === undefined ? "" : `-e qualificationScope ${options["qualification-scope"]} `}${options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"}`));
     },
     async start(dependencies = {}) {
       f.result = runInstrumentationSession(options, { foreground: () => foreground, signals, hostProcess: f.hostProcess, ...dependencies,
@@ -96,6 +96,8 @@ function instrumentationFixture(t) {
             ...(options["launch-id"] === undefined ? [] : ["-e", "acceptanceLaunchId", options["launch-id"]]),
             ...(options["io-loop-diagnostic"] === "1" ? ["-e", "ioLoopDiagnostic", "1"] : []),
             ...(options["connect-storm"] === "1" ? ["-e", "connectStorm", "1"] : []),
+            ...(options["storm-peak-profile"] === "1" ? ["-e", "stormPeakProfile", "1"] : []),
+            ...(options["storm-peak-threshold-bytes"] === undefined ? [] : ["-e", "stormPeakThresholdBytes", options["storm-peak-threshold-bytes"]]),
             ...(options["hosted-transport-policy"] === undefined ? [] : ["-e", "hostedTransportPolicy", options["hosted-transport-policy"]]),
             ...(options["qualification-scope"] === undefined ? [] : ["-e", "qualificationScope", options["qualification-scope"]]),
             options.component ?? "com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner"]);
@@ -1848,6 +1850,63 @@ test("connect storm cannot spawn under the scoped policy, a default runner, diag
     }), /invalid-connect-storm-launch-no-spawn/);
     assert.equal(existsSync(f.options.owner), false);
   }
+});
+
+test("the profiled storm's peak captures reach the actual AM argv of a storm launch", async (t) => {
+  const f = boundInstrumentationFixture(t);
+  Object.assign(f.options, { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "1",
+    "storm-peak-profile": "1", "storm-peak-threshold-bytes": String(40 * 1024 * 1024) });
+  await f.start();
+  await f.boundBind({ adb: roleAdb([{ ...disconnectedStatus, hostedTransportPolicy: hostedH1Policy, apiAltEnabled: false }]) });
+  f.stop(); assert.equal(await f.result, 0);
+});
+
+test("storm peak captures cannot spawn without the storm launch, at another value or outside 16 to 128 MiB", async (t) => {
+  const base = ["run-instrumentation", "--owner", "/fixture/owner.json", "--stdout", "/fixture/stdout",
+    "--stderr", "/fixture/stderr", "--serial", "fake-device", "--label", "fixture", "--build-id", "fixture",
+    "--native-inputs", "/fixture/native.json", "--launch-id", "abcdef0123456789abcdef0123456789"];
+  const storm = [...base, "--component", hostedH1Runner, "--hosted-transport-policy", hostedH1Policy, "--connect-storm", "1"];
+  const parsed = parseArgs([...storm, "--storm-peak-profile", "1", "--storm-peak-threshold-bytes", "41943040"]);
+  assert.equal(parsed["storm-peak-profile"], "1");
+  assert.equal(parsed["storm-peak-threshold-bytes"], "41943040");
+  assert.equal(parseArgs([...storm, "--storm-peak-profile", "1"])["storm-peak-threshold-bytes"], undefined);
+  for (const args of [
+    [...base, "--component", hostedH1Runner, "--hosted-transport-policy", hostedH1Policy, "--storm-peak-profile", "1"],
+    [...storm, "--storm-peak-profile", "0"],
+    [...storm, "--storm-peak-profile", "1", "--storm-peak-profile", "1"],
+    [...storm, "--storm-peak-threshold-bytes", "41943040"],
+    [...storm, "--storm-peak-profile", "1", "--storm-peak-threshold-bytes", "16777215"],
+    [...storm, "--storm-peak-profile", "1", "--storm-peak-threshold-bytes", "134217729"],
+    [...storm, "--storm-peak-profile", "1", "--storm-peak-threshold-bytes", "40MiB"],
+    [...storm, "--storm-peak-profile", "1", "--storm-peak-threshold-bytes", "041943040"],
+  ]) assert.throws(() => parseArgs(args), /invalid-(storm-peak-profile-launch|session-arguments)/);
+  for (const change of [
+    { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "storm-peak-profile": "1" },
+    { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "1", "storm-peak-profile": "2" },
+    { component: hostedH1Runner, "hosted-transport-policy": hostedH1Policy, "connect-storm": "1", "storm-peak-threshold-bytes": "41943040" },
+  ]) {
+    const f = boundInstrumentationFixture(t);
+    Object.assign(f.options, change);
+    await assert.rejects(runInstrumentationSession(f.options, {
+      foreground: () => assert.fail("invalid peak launch cannot inspect processes"),
+      spawn: () => assert.fail("invalid peak launch cannot spawn"),
+    }), /invalid-storm-peak-profile-launch-no-spawn/);
+    assert.equal(existsSync(f.options.owner), false);
+  }
+});
+
+test("storm peak process identity requires the storm launch and one bounded threshold", () => {
+  const valid = adbCommand.replace("com.bringyour.network.test/androidx.test.runner.AndroidJUnitRunner",
+    `-e connectStorm 1 -e stormPeakProfile 1 -e stormPeakThresholdBytes 41943040 -e hostedTransportPolicy ${hostedH1Policy} ${hostedH1Runner}`);
+  assert.match(instrumentationProcessIdentity(psRow(4321, valid), "fake-device", 4321), /^[a-f0-9]{64}$/);
+  for (const command of [
+    valid.replace("-e connectStorm 1 ", ""),
+    valid.replace("-e stormPeakProfile 1", "-e stormPeakProfile 2"),
+    valid.replace("-e stormPeakProfile 1", "-e stormPeakProfile 1 -e stormPeakProfile 1"),
+    valid.replace("-e stormPeakProfile 1 ", ""),
+    valid.replace("41943040", "8388608"),
+  ]) assert.throws(() => instrumentationProcessIdentity(psRow(4321, command), "fake-device", 4321),
+    /retained-adb-hosted-h1-policy-required/);
 });
 
 test("connect storm process identity requires the unscoped hosted H1 policy", () => {

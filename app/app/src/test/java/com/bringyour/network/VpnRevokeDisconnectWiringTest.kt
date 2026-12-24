@@ -53,4 +53,48 @@ class VpnRevokeDisconnectWiringTest {
         assertTrue(reconcile.contains("connectCommands.connectRequested("))
         assertFalse("the reconcile reads only the device", reconcile.contains("device.connectEnabled"))
     }
+
+    /**
+     * System stop always wins (owner decision 2026-12-17; monitor alerts 221,
+     * 209): the revoke records the stop before it disconnects, so the service
+     * stop that follows reads it; what the stop decides is the sdk's
+     * (vpn_system_stop_test.go). Before, the revoke only cleared the connect,
+     * and the kill switch or provide started the service again at once.
+     */
+    @Test
+    fun theRevokeRecordsTheSystemStopBeforeItDisconnects() {
+        val revoked = function(source("MainApplication.kt"), "    fun vpnServiceRevoked(")
+        val stopped = revoked.indexOf("vpnSystemStop.stop()")
+        assertTrue("the revoke records no system stop", 0 <= stopped)
+        assertTrue(
+            "the revoke records the stop after it disconnects",
+            stopped < revoked.indexOf("connectCommands.runOnDevice(connectDevice, connect = false)"),
+        )
+    }
+
+    /**
+     * Every decision that starts or keeps the VPN service asks the sdk's one
+     * rule with the stop: the reconcile, after feeding the stop the connect
+     * request, and the restored state, which a service stop, a redelivered
+     * start, a retry and a boot read. The app's own copy of the rule, which
+     * knew nothing of a stop, is gone.
+     */
+    @Test
+    fun everyVpnServiceDecisionAsksTheSdkRuleWithTheSystemStop() {
+        val application = source("MainApplication.kt")
+        val reconcile = function(application, "    private fun reconcileVpnService(")
+        val fed = reconcile.indexOf("vpnSystemStop.connectChanged(connectEnabled)")
+        assertTrue("the reconcile does not feed the stop the connect request", 0 <= fed)
+        val asked = reconcile.indexOf("Sdk.vpnServiceRequired(provideEnabled, connectEnabled, routeLocal, vpnSystemStop.stopped)")
+        assertTrue("the reconcile does not ask the sdk rule with the stop", fed < asked)
+
+        val restored = function(application, "    fun restoredVpnServiceRequired(")
+        assertTrue("the restored state ignores the stop", restored.contains("vpnSystemStop.stopped"))
+        assertTrue(restored.contains("Sdk.vpnServiceRequired("))
+
+        assertFalse(
+            "the app still has its own rule",
+            source("VpnServiceStartPolicy.kt").contains("fun vpnServiceRequired("),
+        )
+    }
 }

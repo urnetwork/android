@@ -143,7 +143,7 @@ class QuickConnectConsentWiringTest {
             // MainApplication's start and reconnect
             "private val vpnStartPrepare = VpnPrepareCheck(vpnStartQueue) { VpnService.prepare(this) }",
             // every flavor's MainActivity, the consent intent
-            "app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->",
+            "askVpnConsent( queue = app.vpnStartQueue, prepare = { VpnService.prepare(this) },",
             // the quick connect surfaces
             "askQuickConnectConsent( queue = app.vpnStartQueue, prepare = { VpnService.prepare(app) },",
         )

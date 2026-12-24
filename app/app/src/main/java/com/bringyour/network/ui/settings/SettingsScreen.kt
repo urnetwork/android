@@ -113,6 +113,7 @@ import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.PlanAccountNameLine
+import com.bringyour.network.ui.components.proBenefits
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
@@ -138,6 +139,7 @@ import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SeekerSignOutcome
 import com.bringyour.network.ui.wallet.SeekerVerifyNotice
+import com.bringyour.network.ui.wallet.requestSeekerVerifyChallenge
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import com.solana.mobilewalletadapter.clientlib.ConnectionIdentity
 import com.solana.mobilewalletadapter.clientlib.MobileWalletAdapter
@@ -147,7 +149,6 @@ import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Date
 import java.util.TimeZone
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
@@ -207,6 +208,8 @@ fun SettingsScreen(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (isPro) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // follows a restored purchase until the plan shows it (RestorePurchasesRow)
+    pollSubscriptionBalance: () -> Unit = {},
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
     // opens Rate URnetwork, the feedback survey, in the five-tab shell
@@ -221,6 +224,8 @@ fun SettingsScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
     val mockLocationState by mockLocationViewModel.state.collectAsState()
+    val hostedProxies = (LocalContext.current.applicationContext as? MainApplication)?.hostedProxies
+    val cloudProxyEntry = hostedProxies?.collectAsState()?.value?.entry ?: Sdk.HostedProxiesEntryUnchanged
 
     LaunchedEffect(Unit) {
         mockLocationViewModel.refreshEligibility()
@@ -253,9 +258,9 @@ fun SettingsScreen(
     val planAccountName = remember(planAccountNetworkName, planAccountGuest) {
         Sdk.planAccountName(planAccountNetworkName, planAccountGuest)
     }
-    val authMethods = remember(networkUser) { networkUser?.let { parseAuthMethods(it) } ?: emptyList() }
+    val authMethods = networkUser?.authMethods ?: emptyList()
     // Change email, while the account has an email sign-in (NetworkUser.EmailSignIn)
-    val emailChangeAvailable = remember(networkUser) { networkUser?.emailSignIn()?.isNotEmpty() == true }
+    val emailChangeAvailable = networkUser?.emailSignIn?.isNotEmpty() == true
     val isAddingAuth = settingsViewModel.isAddingAuth.collectAsState().value
     val isRemovingAuth = settingsViewModel.isRemovingAuth.collectAsState().value
 
@@ -344,22 +349,6 @@ fun SettingsScreen(
             // `connect` dispatches an association intent to MWA-compatible wallet apps.
             activityResultSender?.let { activityResultSender ->
 
-                // Instantiate the MWA client object
-                val walletAdapter = MobileWalletAdapter(
-                    connectionIdentity = ConnectionIdentity(
-                        identityUri = solanaUri,
-                        iconUri = iconUri,
-                        identityName = identityName,
-                    ),
-                )
-                walletAdapter.blockchain = Solana.Mainnet
-
-                val timestamp = Date().time.toString()
-                val message = "Verify Seeker Token Holder - $timestamp"
-                val result = walletAdapter.transact(activityResultSender) { authResult ->
-                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
-                }
-
                 val showNotice: (SeekerVerifyNotice) -> Unit = { notice ->
                     val noticeMessage = when (notice) {
                         SeekerVerifyNotice.NoWalletApp ->
@@ -377,6 +366,29 @@ fun SettingsScreen(
                             duration = SnackbarDuration.Indefinite
                         )
                     }
+                }
+
+                // the wallet signs a challenge issued to this network for a
+                // Seeker verify, which the server takes once
+                val api = (context.applicationContext as? MainApplication)?.api
+                val message = api?.let { requestSeekerVerifyChallenge(it) }
+                if (message == null) {
+                    showNotice(SeekerVerifyNotice.Failed)
+                    return@let
+                }
+
+                // Instantiate the MWA client object
+                val walletAdapter = MobileWalletAdapter(
+                    connectionIdentity = ConnectionIdentity(
+                        identityUri = solanaUri,
+                        iconUri = iconUri,
+                        identityName = identityName,
+                    ),
+                )
+                walletAdapter.blockchain = Solana.Mainnet
+
+                val result = walletAdapter.transact(activityResultSender) { authResult ->
+                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
                 }
 
                 // a wallet app that cannot sign is shown, not only logged
@@ -447,6 +459,13 @@ fun SettingsScreen(
                 onLanded = { productUpdatesLanded = true },
             )
         },
+        restorePurchasesRow = {
+            RestorePurchasesRow(
+                planViewModel = planViewModel,
+                snackbarHostState = snackbarHostState,
+                pollSubscriptionBalance = pollSubscriptionBalance,
+            )
+        },
         earningsEmailRow = {
             EarningsEmailRow(
                 state = settingsViewModel.earningsEmail,
@@ -494,7 +513,7 @@ fun SettingsScreen(
         setDisplayAuthCodeDialog = settingsViewModel.setIsPresentingAuthCodeDialog,
         provideIndicatorColor = settingsViewModel.provideIndicatorColor,
         provideIndicatorRingColor = settingsViewModel.provideIndicatorRingColor,
-        stripePortalUrl = settingsViewModel.stripePortalUrl.collectAsState().value,
+        openStripePortal = settingsViewModel.openStripePortal,
         currentStore = currentStore,
         planNotices = planNotices,
         authMethods = authMethods,
@@ -522,12 +541,22 @@ fun SettingsScreen(
             navController.navigate(Route.MockLocationGuide)
         },
         showCloudProxyEntry = CloudProxy.entryVisible(accountViewModel.loginMode),
-        onCloudProxyClick = {
+        cloudProxyEntry = cloudProxyEntry,
+        onCloudProxyClick = click@{
+            // an account that needs Pro for a hosted proxy: the app's own
+            // upgrade screen, never the page, which sells Pro
+            if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol)
+                return@click
+            }
             // Open the existing ur.io cloud proxies page (P150). Opened without a
             // one-time auth code for now; see CloudProxy for the signed-in follow-up.
             val linkHostName = (context.applicationContext as? MainApplication)
                 ?.deviceManager?.networkSpace?.linkHostName
-            val proxiesUrl = CloudProxy.proxiesUrl(linkHostName)
+            val proxiesUrl = CloudProxy.proxiesUrl(
+                linkHostName,
+                storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),
+            )
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, proxiesUrl.toUri()))
             }
@@ -783,6 +812,8 @@ private fun SettingsScreen(
     productUpdatesRow: @Composable () -> Unit = {},
     // the "Send me earnings emails" row under it (EarningsEmailRow)
     earningsEmailRow: @Composable () -> Unit = {},
+    // "Restore purchases" under the balance codes, on the Play build (RestorePurchasesRow)
+    restorePurchasesRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -798,7 +829,7 @@ private fun SettingsScreen(
     // the delete dialog's warning about store subscriptions, the sdk's
     // (DeleteAccountWarning), and each subscription's cancel page
     deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
-    openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { _, onPage -> onPage(null) },
+    openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { _, onPage -> PortalPages.unavailable(onPage) },
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -822,7 +853,8 @@ private fun SettingsScreen(
     setDisplayAuthCodeDialog: (Boolean) -> Unit,
     provideIndicatorColor: Color,
     provideIndicatorRingColor: Color? = null,
-    stripePortalUrl: String?,
+    // Manage subscription's billing portal, made on the tap (PortalPage)
+    openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = PortalPages.unavailable,
     currentStore: String? = null,
     // the lines under the plan row (PaymentPastDueNotice, TrialStatusLine)
     planNotices: @Composable () -> Unit = {},
@@ -845,6 +877,8 @@ private fun SettingsScreen(
     onToggleMockLocation: () -> Unit = {},
     onOpenMockLocationGuide: () -> Unit = {},
     showCloudProxyEntry: Boolean = false,
+    // what the entry says and opens: a Sdk.HostedProxiesEntry constant
+    cloudProxyEntry: String = Sdk.HostedProxiesEntryUnchanged,
     onCloudProxyClick: () -> Unit = {},
     // Export Logs and View Logs, under Developer (LogExport.kt,
     // LogViewerScreen.kt)
@@ -1006,6 +1040,7 @@ private fun SettingsScreen(
                 )
             }
 
+            restorePurchasesRow()
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -1567,7 +1602,8 @@ private fun SettingsScreen(
             // WireGuard, OpenVPN and SOCKS profiles are available on Pro. Hidden
             // for guests (no account). "Use on a TV, console or router" (owner
             // D7, 2026-12-15): the title and note are the other apps' proxies row
-            // strings, so the entry reads the same on every platform.
+            // strings, so the entry reads the same on every platform. The note
+            // follows what the server reports of hosted proxies (cloudProxyEntry).
             if (showCloudProxyEntry) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -1587,16 +1623,25 @@ private fun SettingsScreen(
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
                         )
 
-                        // decorative: the note below says the row opens the browser
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.Outbound,
-                            contentDescription = null,
-                            tint = TextMuted
-                        )
+                        // decorative: the note below says the row opens the
+                        // browser, or that a hosted proxy needs Pro
+                        if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = TextFaint
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.Outbound,
+                                contentDescription = null,
+                                tint = TextMuted
+                            )
+                        }
                     }
 
                     Text(
-                        stringResource(id = R.string.use_on_tv_console_router_note),
+                        stringResource(id = CloudProxy.entryNoteId(cloudProxyEntry)),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1923,7 +1968,7 @@ private fun SettingsScreen(
                             Column() {
 
                                 Text(
-                                    stringResource(id = R.string.pro_benefits_tooltip),
+                                    proBenefits(),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = BlueLight
                                 )
@@ -1959,8 +2004,9 @@ private fun SettingsScreen(
                 }
 
                 if (shownPlan.sellsPro) {
+                    // the free plan's plan row offers Pro in the Get Pro words, not "Change" (owner 2026-12-21)
                     Text(
-                        stringResource(id = R.string.change),
+                        stringResource(id = R.string.get_pro),
                         style = TextStyle(
                             color = BlueMedium
                         ),
@@ -1974,7 +2020,7 @@ private fun SettingsScreen(
 
                     // a one-time crypto payment does not renew and has nothing to manage
                     // (src/cryptoPay); otherwise the flavor's manage button
-                    SubscriptionManageLine(currentStore = currentStore, stripePortalUrl = stripePortalUrl)
+                    SubscriptionManageLine(currentStore = currentStore, openStripePortal = openStripePortal)
 
                 }
             }
@@ -2474,13 +2520,14 @@ private fun SettingsScreen(
 @Composable
 private fun DeleteAccountSubscriptionWarning(
     warning: DeleteAccountWarning,
-    openCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit,
+    openCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
     val locale = LocalConfiguration.current.locales[0]
-    // the store whose page is on its way, and a page that did not open
+    // the store whose page is on its way, and the line of a page that did not
+    // open (sign in again when the network credential stops the portal)
     var openingStore by remember { mutableStateOf<String?>(null) }
-    var openFailed by remember { mutableStateOf(false) }
+    var openFailedLine by remember { mutableStateOf<Int?>(null) }
 
     if (warning.checking) {
         Spacer(modifier = Modifier.height(8.dp))
@@ -2525,13 +2572,14 @@ private fun DeleteAccountSubscriptionWarning(
         TextButton(
             onClick = {
                 openingStore = subscription.store
-                openFailed = false
-                openCancelPage(subscription.store) { url ->
+                openFailedLine = null
+                openCancelPage(subscription.store) { page ->
                     openingStore = null
-                    if (url == null) {
-                        openFailed = true
-                    } else {
-                        runCatching { uriHandler.openUri(url) }.onFailure { openFailed = true }
+                    when (page) {
+                        is PortalPage.Failed -> openFailedLine = page.line
+                        is PortalPage.Opened -> runCatching { uriHandler.openUri(page.url) }.onFailure {
+                            openFailedLine = R.string.subscription_portal_open_failed
+                        }
                     }
                 }
             },
@@ -2541,9 +2589,9 @@ private fun DeleteAccountSubscriptionWarning(
             Text(stringResource(id = R.string.site_sub_cancel))
         }
     }
-    if (openFailed) {
+    openFailedLine?.let { line ->
         Text(
-            stringResource(id = R.string.subscription_portal_open_failed),
+            stringResource(id = line),
             style = MaterialTheme.typography.bodyMedium,
             color = TextDanger
         )
@@ -2591,7 +2639,6 @@ private fun SettingsScreenPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2666,7 +2713,6 @@ private fun SettingsScreenSupporterPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2709,7 +2755,6 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2752,7 +2797,6 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2800,7 +2844,6 @@ internal fun SettingsScreenDeleteAccountDialogPreview(
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},

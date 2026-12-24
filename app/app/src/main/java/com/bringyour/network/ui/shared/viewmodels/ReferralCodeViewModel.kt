@@ -8,8 +8,10 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundWorkOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ReferralCodeViewController
@@ -18,6 +20,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,6 +36,47 @@ data class ReferralCelebration(
     val joined: Long,
     val isFirst: Boolean,
 )
+
+/**
+ * One reading of the controller's snapshot, plain values: each field of the
+ * sdk's is a call over JNI, read off the main thread (factury crash/android
+ * A12). The defaults are signed out's, and a controller's that has read
+ * nothing yet.
+ */
+private class ReferralReading(
+    val load: SectionLoad = SectionLoad.Loading,
+    val referralCode: String = "",
+    val totalReferrals: Long = 0L,
+    val earnedGibPerDay: Long = 0L,
+    val terms: ReferralTerms = ReferralTerms.Default,
+    val referralNetworkState: String = Sdk.ReferralNetworkStateLoading,
+    val referralNetworkName: String = "",
+    val referralNetworkUpdating: Boolean = false,
+)
+
+private fun readReferral(snapshot: ReferralSnapshot?): ReferralReading {
+    if (snapshot == null) {
+        return ReferralReading()
+    }
+    return ReferralReading(
+        load = when (snapshot.loadState) {
+            Sdk.ReferralLoadLoaded -> SectionLoad.Loaded
+            Sdk.ReferralLoadFailed -> SectionLoad.Failed
+            else -> SectionLoad.Loading
+        },
+        referralCode = snapshot.referralCode ?: "",
+        totalReferrals = snapshot.totalReferrals,
+        earnedGibPerDay = snapshot.earnedGibPerDay,
+        terms = ReferralTerms(
+            maxReferrals = snapshot.maxReferrals.toInt(),
+            bonusGibPerDay = snapshot.bonusGibPerDay.toInt(),
+            referredBonusGibPerDay = snapshot.referredBonusGibPerDay.toInt(),
+        ),
+        referralNetworkState = snapshot.referralNetworkState ?: Sdk.ReferralNetworkStateLoading,
+        referralNetworkName = snapshot.referralNetworkName ?: "",
+        referralNetworkUpdating = snapshot.referralNetworkUpdating,
+    )
+}
 
 /**
  * The referral program as the signed-in UI draws it: the network's code, its
@@ -58,6 +102,8 @@ class ReferralCodeViewModel @Inject constructor(
     private var vc: ReferralCodeViewController? = null
     private var vcDevice: DeviceLocal? = null
     private var snapshotSub: Sub? = null
+    // the controller's readings, off the main thread
+    private var readings: ConflatedSnapshot<ReferralReading>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
 
     // the controller polls only while the app is in the foreground
@@ -146,7 +192,7 @@ class ReferralCodeViewModel @Inject constructor(
                                 networkId = id
                                 // a count that landed before the id is this
                                 // network's baseline, or its news
-                                vc?.snapshot?.let { celebrateLoaded(it) }
+                                readings?.request()
                             }
                         }
                     }
@@ -156,8 +202,8 @@ class ReferralCodeViewModel @Inject constructor(
     }
 
     // a count the controller read; a loading or failed snapshot is no news
-    private fun celebrateLoaded(snapshot: ReferralSnapshot) {
-        if (snapshot.loadState != Sdk.ReferralLoadLoaded) {
+    private fun celebrateLoaded(reading: ReferralReading) {
+        if (reading.load != SectionLoad.Loaded) {
             return
         }
         if (networkId == null) {
@@ -165,7 +211,7 @@ class ReferralCodeViewModel @Inject constructor(
             ensureNetworkId()
             return
         }
-        maybeCelebrate(snapshot.totalReferrals)
+        maybeCelebrate(reading.totalReferrals)
     }
 
     private fun maybeCelebrate(count: Long) {
@@ -257,23 +303,28 @@ class ReferralCodeViewModel @Inject constructor(
         }
         detach()
         networkId = null
+        // signed out, or a controller that has read nothing yet: nothing of
+        // another network's shows
+        show(ReferralReading())
         if (device == null) {
-            showSnapshot(null)
             return
         }
         val openVc = device.openReferralCodeViewController()
         vc = openVc
         vcDevice = device
-        snapshotSub = openVc.addSnapshotListener {
-            // the sdk calls from its own thread; the snapshot is read on main
-            viewModelScope.launch {
-                if (vc === openVc) {
-                    showSnapshot(openVc.snapshot)
-                }
-            }
-        }
-        // the listener hears only later changes
-        showSnapshot(openVc.snapshot)
+        // the listener hears only later changes: the opening reading is the
+        // state now
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readReferral(openVc.snapshot) },
+            publish = { reading ->
+                show(reading)
+                celebrateLoaded(reading)
+            },
+            subscribe = { request -> snapshotSub = openVc.addSnapshotListener { request() } },
+            start = {},
+        )
         ensureNetworkId()
         if (foreground) {
             openVc.start()
@@ -281,6 +332,8 @@ class ReferralCodeViewModel @Inject constructor(
     }
 
     private fun detach() {
+        readings?.close()
+        readings = null
         snapshotSub?.close()
         snapshotSub = null
         val openVc = vc
@@ -293,31 +346,16 @@ class ReferralCodeViewModel @Inject constructor(
         }
     }
 
-    /** Mirrors the controller's snapshot into the flows; null is signed out. */
-    private fun showSnapshot(snapshot: ReferralSnapshot?) {
-        _codeLoad.value = when (snapshot?.loadState) {
-            Sdk.ReferralLoadLoaded -> SectionLoad.Loaded
-            Sdk.ReferralLoadFailed -> SectionLoad.Failed
-            else -> SectionLoad.Loading
-        }
-        _referralCode.value = snapshot?.referralCode ?: ""
-        _totalReferralCount.value = snapshot?.totalReferrals ?: 0L
-        _earnedGibPerDay.value = snapshot?.earnedGibPerDay ?: 0L
-        _terms.value = if (snapshot == null) {
-            ReferralTerms.Default
-        } else {
-            ReferralTerms(
-                maxReferrals = snapshot.maxReferrals.toInt(),
-                bonusGibPerDay = snapshot.bonusGibPerDay.toInt(),
-                referredBonusGibPerDay = snapshot.referredBonusGibPerDay.toInt(),
-            )
-        }
-        _referralNetworkState.value = snapshot?.referralNetworkState ?: Sdk.ReferralNetworkStateLoading
-        _referralNetworkName.value = snapshot?.referralNetworkName ?: ""
-        _referralNetworkUpdating.value = snapshot?.referralNetworkUpdating ?: false
-        if (snapshot != null) {
-            celebrateLoaded(snapshot)
-        }
+    /** Mirrors a reading of the controller's snapshot into the flows. */
+    private fun show(reading: ReferralReading) {
+        _codeLoad.value = reading.load
+        _referralCode.value = reading.referralCode
+        _totalReferralCount.value = reading.totalReferrals
+        _earnedGibPerDay.value = reading.earnedGibPerDay
+        _terms.value = reading.terms
+        _referralNetworkState.value = reading.referralNetworkState
+        _referralNetworkName.value = reading.referralNetworkName
+        _referralNetworkUpdating.value = reading.referralNetworkUpdating
     }
 
     override fun onStart(owner: LifecycleOwner) {

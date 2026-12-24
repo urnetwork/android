@@ -5,7 +5,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector2D
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
@@ -18,6 +17,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.MainApplication
@@ -25,7 +25,6 @@ import com.bringyour.network.TAG
 import com.bringyour.network.TransportDelayUi
 import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectStatus
-import com.bringyour.network.ui.stats.IpFamilyPoint
 import com.bringyour.network.ui.theme.StatusRed
 import com.bringyour.network.ui.theme.StatusGreen
 import com.bringyour.network.ui.theme.BrandBlueLight
@@ -35,17 +34,16 @@ import com.bringyour.network.ui.theme.BrandRed
 import com.bringyour.network.ui.theme.BrandYellow
 import com.bringyour.network.ui.theme.ConnectGridEvaluating
 import com.bringyour.network.ui.theme.ConnectGridNotAdded
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.Id
-import com.bringyour.sdk.ProviderGridPoint
+import com.bringyour.sdk.PerformanceProfile
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import androidx.compose.runtime.mutableStateListOf
+import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -60,11 +58,13 @@ import kotlinx.coroutines.launch
  *
  * It reaches the sdk through [ConnectDevice] and [ConnectController], the
  * device changes through `deviceChanges`, the process lifecycle, the start
- * connect gate and the connect command queue through constructor arguments,
- * so tests run it on a fake sdk with a held gate and a held queue
- * (ConnectViewModelTest). The app's are the device manager's device,
- * ProcessLifecycleOwner, the sdk's start gate (MainApplication.startConnect) and
- * MainApplication.connectCommands.
+ * connect gate, the connect command queue and the sdk's fixed IP rule for a
+ * profile through constructor arguments, so tests run it on a fake sdk with a
+ * held gate and a held queue (ConnectViewModelTest), without the native
+ * library, which JVM tests do not have. The app's are the device manager's
+ * device, ProcessLifecycleOwner, the sdk's start gate
+ * (MainApplication.startConnect), MainApplication.connectCommands and
+ * Sdk.isFixedIpPerformanceProfile.
  *
  * Its connects and disconnects run on the connect command queue, off the main
  * thread ([ConnectCommands]), and the screen shows each tap's state from the
@@ -82,6 +82,10 @@ internal constructor(
         deviceChanges: (listener: (ConnectDevice?) -> Unit) -> (() -> Unit),
         private val startConnect: StartConnect,
         private val connectCommands: ConnectCommands,
+        // whether a profile (null: the sdk's default) keeps a fixed IP
+        private val isFixedIpProfile: (PerformanceProfile?) -> Boolean,
+        // where the grid and the pill stack are read, off the main thread
+        private val readContext: CoroutineContext = Dispatchers.Default,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     @Inject
@@ -103,9 +107,14 @@ internal constructor(
         connectCommands = (appContext as? com.bringyour.network.MainApplication)?.connectCommands
             // only a test context has no app: commands run where they are made
             ?: ConnectCommands(execute = { it.run() }, postMain = { it.run() }),
+        isFixedIpProfile = { Sdk.isFixedIpPerformanceProfile(it) },
     )
 
     private var connectVc: ConnectController? = null
+    // the pill stack controller opened on connectVc, closed before it, and
+    // its readings, off the main thread
+    private var pillStackVc: ConnectPillStack? = null
+    private var pillStackReadings: ConflatedSnapshot<ConnectPillStackUi>? = null
     private var viewControllerDevice: ConnectDevice? = null
     // the device last published, also while no controller is presented
     private var currentDevice: ConnectDevice? = null
@@ -131,46 +140,56 @@ internal constructor(
      */
     val outOfBalanceUpgrade: StateFlow<Boolean> = _outOfBalanceUpgrade
 
-    // each location the sdk gives is a new value: by the generated equals a
-    // location whose exclusions alone changed is the one before (its
+    // what the screen draws of the selected location, read where the sdk
+    // reports it. Each location the sdk gives is a new value: by the generated
+    // equals a location whose exclusions alone changed is the one before (its
     // ExcludeLocationIds is a list, which that equals does not compare)
-    var selectedLocation by mutableStateOf<ConnectLocation?>(null, referentialEqualityPolicy())
+    var selected by mutableStateOf<SelectedLocationUi?>(null, referentialEqualityPolicy())
         private set
+
+    /** The selected location as the sdk takes it, for a connect to it. */
+    val selectedLocation: ConnectLocation? get() = selected?.location
 
     // the selected location's name while the sdk says it has no post-quantum
     // exits right now (PostQuantumUnavailableNotice), null otherwise
     var postQuantumUnavailableLocationName by mutableStateOf<String?>(null)
         private set
 
-    // the sdk's kill switch notice (ConnectViewController.getKillSwitchNoticeVisible):
-    // the kill switch on while the connection is disconnected (KillSwitchNotice).
-    // False while no controller is presented
-    private val _killSwitchNoticeVisible = MutableStateFlow(false)
-    val killSwitchNoticeVisible: StateFlow<Boolean> = _killSwitchNoticeVisible
+    private val _pillStack = MutableStateFlow(ConnectPillStackUi.None)
 
-    var windowCurrentSize by mutableIntStateOf(0)
+    /**
+     * The sdk's pill stack (ConnectPillStackViewController, owner 2026-12-21):
+     * the mode pill, the kill switch and system stop notices and the
+     * post-quantum pill the connect screen's top end shows, and the mode
+     * switch's toast (ConnectPillStack). The presented controller's latest
+     * reading; one that closed with the app in the background leaves its own
+     * until the next one's first, so the pills do not blink as the app returns.
+     */
+    internal val pillStack: StateFlow<ConnectPillStackUi> = _pillStack
+
+    // the plan as the screens show it (JwtManager.isPro, the sdk's
+    // SubscriptionProTracker), told to each pill stack controller
+    private var accountPro = false
+
+    // the stop the application keeps (MainApplication.vpnSystemStop), handed to
+    // each controller it presents; none in a test context with no application
+    private val vpnSystemStop = (appContext as? com.bringyour.network.MainApplication)?.vpnSystemStop
+
+    // the connect grid, the window's size and its providers as one reading, so
+    // the views of it always describe one snapshot. A controller that closed
+    // with the app in the background leaves its grid here until the next one's
+    // first reading, so the screen does not come back empty
+    var grid by mutableStateOf(ConnectGridUi.None)
         private set
 
-    var providerGridPoints by mutableStateOf<Map<Id, ProviderGridPoint>>(mapOf())
-        private set
+    val windowCurrentSize: Int get() = grid.windowCurrentSize
 
-    // the same providers as plain data for the connect drawer's IP family
-    // status row (the sdk state and category), derived with the grid so the
-    // two views always describe one snapshot
-    var ipFamilyPoints by mutableStateOf<List<IpFamilyPoint>>(listOf())
-        private set
+    // the presented controller's grid readings, off the main thread
+    private var gridReadings: ConflatedSnapshot<ConnectGridUi>? = null
 
-    // the grid is a handle, the same only as itself: its generated equals has
-    // no field to compare, so any two grids are equal by it
-    var grid by mutableStateOf<ConnectGrid?>(null, referentialEqualityPolicy())
-        private set
+    // the controller whose reading `grid` is; the failure monitor waits for it
+    private var gridController: ConnectController? = null
 
-    // last published grid signature; skip redundant recomposition when the SDK
-    // re-emits a logically-unchanged grid (its Id/ProviderGridPoint values are
-    // compared by reference, so an unconditional assign always recomposes)
-    private var lastGridSignature: String = ""
-
-    // var grid by mutableStateOf<ConnectGrid?>(null)
     // read by the connect screen and the balance notice, for what they say about
     // the traffic while a connection is refused
     var tunnelConnected by mutableStateOf(false)
@@ -252,6 +271,27 @@ internal constructor(
             updatePerformanceProfile()
         }
 
+    }
+
+    /**
+     * A tap on the pill stack's mode pill: the sdk switches between Auto and
+     * Speed and shows its toast (ConnectPillStackViewController.ToggleMode),
+     * and the window type it returns is applied through the drawer's own
+     * setter, as a choice there would be, so the drawer stays the profile's
+     * one writer. The pill follows the device's profile. Main thread.
+     */
+    val toggleConnectMode: () -> Unit = {
+        val windowType = pillStackVc?.toggleMode().orEmpty()
+        WindowType.entries.firstOrNull { it.sdkWindowType == windowType }?.let { setSelectedWindowType(it) }
+    }
+
+    /**
+     * The plan is Pro (JwtManager.isPro), at each change: the pill stack's mode
+     * pill is Pro's. Kept for the controllers opened later. Main thread.
+     */
+    val setAccountPro: (Boolean) -> Unit = { pro ->
+        accountPro = pro
+        pillStackVc?.setAccountPro(pro)
     }
 
     private val _contractStatus = MutableStateFlow<ContractStatus?>(null)
@@ -439,7 +479,7 @@ internal constructor(
     }
 
     private val addGridListener = {
-        addListener { vc -> vc.addGridListener { updateGrid() } }
+        addListener { vc -> vc.addGridListener { gridReadings?.request() } }
     }
 
     val refreshContractStatus = {
@@ -505,65 +545,21 @@ internal constructor(
         transportDelayRefreshTicker.setVisible(visible)
     }
 
-    private fun updateGrid() {
-        val grid = connectVc?.grid
-        val newWindowCurrentSize: Int
-        val newProviderGridPoints: Map<Id, ProviderGridPoint>
-
-        val signature = StringBuilder()
-        if (grid != null) {
-            newWindowCurrentSize = grid.windowCurrentSize
-
-            val updateProviderGridPointsList = grid.providerGridPointList
-            val updateProviderGridPoints = mutableMapOf<Id, ProviderGridPoint>()
-            for (i in 0 until updateProviderGridPointsList.len()) {
-                val point = updateProviderGridPointsList.get(i)
-                updateProviderGridPoints[point.clientId] = point
-            }
-            newProviderGridPoints = updateProviderGridPoints
-            signature.append(newWindowCurrentSize).append(';')
-            // the family is in the signature: a local downgrade changes a
-            // provider's category without changing its state or position, and
-            // the status row must follow it. the extender colors are in it for
-            // the same reason: a transport migration changes the rings on a
-            // dot that has not otherwise moved (K2)
-            newProviderGridPoints.values
-                .map {
-                    "${it.clientId.idStr}:${it.state}:${it.x}:${it.y}:${it.ipFamily}" +
-                            ":${it.extenderColorHexes}"
-                }
-                .sorted()
-                .forEach { signature.append(it).append('|') }
-        } else {
-            newWindowCurrentSize = 0
-            newProviderGridPoints = mapOf()
-        }
-
-        // skip the state assignment (and the GridCanvas recomposition + point
-        // animation relaunch it triggers) when the grid is logically unchanged.
-        // the SDK re-emits fresh Id/ProviderGridPoint proxies each callback, so
-        // an unconditional assign would recompose on every event even when
-        // nothing moved.
-        val newSignature = signature.toString()
-        if (newSignature == lastGridSignature) {
+    /**
+     * Draws a reading of the presented controller's grid; the same grid again
+     * draws nothing (ConnectGridUi). Main thread.
+     */
+    private fun publishGrid(vc: ConnectController, reading: ConnectGridUi) {
+        if (connectVc !== vc) {
             return
         }
-        lastGridSignature = newSignature
-
-        val newIpFamilyPoints = newProviderGridPoints.values.map { point ->
-            IpFamilyPoint(
-                state = point.state,
-                ipFamily = point.ipFamily,
-            )
+        val first = gridController !== vc
+        if (!first && reading == grid) {
+            return
         }
-
-        viewModelScope.launch {
-            this@ConnectViewModel.grid = grid
-            windowCurrentSize = newWindowCurrentSize
-            providerGridPoints = newProviderGridPoints
-            ipFamilyPoints = newIpFamilyPoints
-            checkConnectFailure()
-        }
+        gridController = vc
+        grid = reading
+        checkConnectFailure()
     }
 
     // the connecting grid's dots, in the theme's colors, read when a dot takes
@@ -592,6 +588,11 @@ internal constructor(
      * Main thread.
      */
     private fun checkConnectFailure() {
+        if (gridController !== connectVc) {
+            // the window's size is another controller's: the first reading of
+            // this one's checks
+            return
+        }
         val failed = connectFailureMonitor.observe(
             connectRequested = viewControllerDevice?.connectEnabled == true,
             connectionStatus = connectVc?.connectionStatus,
@@ -675,9 +676,14 @@ internal constructor(
     }
 
     private fun updateSelectedLocation() {
-        connectVc?.let {
-            val location = it.selectedLocation
-            viewModelScope.launch { selectedLocation = location }
+        connectVc?.let { vc ->
+            val location = vc.selectedLocation
+            viewModelScope.launch {
+                // read as the controller was, on the listener's thread
+                if (connectVc === vc) {
+                    selected = location
+                }
+            }
         }
     }
 
@@ -698,17 +704,30 @@ internal constructor(
         addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
     }
 
-    // as the post-quantum notice: the controller's getter takes only its own
-    // state lock, read where the listener reports, applied on the main thread
-    private fun updateKillSwitchNotice() {
-        connectVc?.let {
-            val visible = it.killSwitchNoticeVisible
-            viewModelScope.launch { _killSwitchNoticeVisible.value = visible }
+    /**
+     * Opens the pill stack controller on the presented connect view controller
+     * `vc`: Android's platform and the plan, then its snapshot as it reports.
+     * None on a device with no stack.
+     */
+    private fun openPillStack(device: ConnectDevice, vc: ConnectController) {
+        val stack = device.openConnectPillStackViewController(vc)
+        if (stack == null) {
+            _pillStack.value = ConnectPillStackUi.None
+            return
         }
-    }
-
-    private val addKillSwitchNoticeListener = {
-        addListener { vc -> vc.addKillSwitchNoticeListener { updateKillSwitchNotice() } }
+        pillStackVc = stack
+        // one reading at a time, so a later one is never drawn before an earlier
+        val readings = ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = readContext,
+            read = { stack.snapshot },
+            publish = { if (pillStackVc === stack) _pillStack.value = it },
+        )
+        pillStackReadings = readings
+        subs.add(stack.addListener { readings.request() })
+        stack.setPlatform(Sdk.SplitPlatformAndroid)
+        stack.setAccountPro(accountPro)
+        readings.request()
     }
 
     val disconnect: () -> Unit = {
@@ -837,6 +856,14 @@ internal constructor(
                 setupDevice(device)
             }
         }
+        // the application's system stop, at each change, to the presented
+        // controller, whose notices follow it; read from the stop itself, since
+        // the flow starts false until the persisted stop loads
+        vpnSystemStop?.let { stop ->
+            viewModelScope.launch {
+                stop.stoppedFlow.collect { connectVc?.setVpnSystemStopped(stop.stopped) }
+            }
+        }
     }
 
     override fun onStart(owner: LifecycleOwner) {
@@ -856,16 +883,14 @@ internal constructor(
         allowDirect = performanceProfile?.allowDirect ?: false
         postQuantumEncryption =
             performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
-        fixedIpSize = Sdk.isFixedIpPerformanceProfile(performanceProfile)
+        fixedIpSize = isFixedIpProfile(performanceProfile)
         followAdvancedProviderSettings()
     }
 
     private fun setupDevice(device: ConnectDevice?) {
-        selectedLocation = null
-        grid = null
-        providerGridPoints = mapOf()
-        windowCurrentSize = 0
-        lastGridSignature = ""
+        selected = null
+        grid = ConnectGridUi.None
+        _pillStack.value = ConnectPillStackUi.None
         tunnelConnected = false
         displayReconnectTunnel = false
         _contractStatus.value = null
@@ -892,13 +917,23 @@ internal constructor(
         val vc = device.openConnectViewController()
         viewControllerDevice = device
         connectVc = vc
+        gridReadings = ConflatedSnapshot(
+            scope = viewModelScope,
+            readContext = readContext,
+            read = { vc.grid },
+            publish = { publishGrid(vc, it) },
+        )
         addTunnelListener()
         addSelectedLocationListener()
         addGridListener()
         addConnectionStatusListener()
         addSnapshotListener()
         addPostQuantumUnavailableListener()
-        addKillSwitchNoticeListener()
+        // the application's stop as it is now; later changes follow (the
+        // stoppedFlow collector in init)
+        vpnSystemStop?.let { vc.setVpnSystemStopped(it.stopped) }
+        // the pill stack reads the controller's status and notices
+        openPillStack(device, vc)
         addContractStatusListener()
         addTransportDelayListener()
         vc.start()
@@ -915,21 +950,27 @@ internal constructor(
         // checks its device
         val closingSubs = subs.toList()
         subs.clear()
+        val closingPillStack = if (connectVc === vc) pillStackVc else null
         connectCommands.afterCommands {
             closingSubs.forEach { sub -> sub.close() }
+            // the pill stack follows the controller: it closes first
+            closingPillStack?.let { device.closeConnectPillStackViewController(it) }
             vc.stop()
             device.closeViewController(vc)
         }
         if (connectVc === vc) {
             connectVc = null
             viewControllerDevice = null
-            grid = null
-            providerGridPoints = mapOf()
-            windowCurrentSize = 0
-            lastGridSignature = ""
-            // the notices are the closing controller's
+            // the grid stays as it was until the next controller's reading
+            gridReadings?.close()
+            gridReadings = null
+            gridController = null
+            // the notice is the closing controller's; its pills stay as they
+            // were until the next controller's reading
             postQuantumUnavailableLocationName = null
-            _killSwitchNoticeVisible.value = false
+            pillStackVc = null
+            pillStackReadings?.close()
+            pillStackReadings = null
             // its listener is closing: never show a stale reading, it is read
             // again when a controller opens
             _transportDelay.value = TransportDelayUi.None
@@ -939,10 +980,9 @@ internal constructor(
 
     fun update() {
         updateSelectedLocation()
-        updateGrid()
+        gridReadings?.request()
         updateConnectionStatus()
         updatePostQuantumUnavailable()
-        updateKillSwitchNotice()
     }
 
     override fun onCleared() {

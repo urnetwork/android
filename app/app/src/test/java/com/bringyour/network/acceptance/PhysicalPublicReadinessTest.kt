@@ -159,11 +159,13 @@ class PhysicalPublicReadinessTest {
         val clock = Clock()
         val failure = AssertionError("synthetic probe failure")
         var probes = 0
-        val error = assertThrows(AssertionError::class.java) {
+        // the app's typed connect failure, with the exact probe failure as its cause
+        val error = assertThrows(PhysicalEgressProbeFailure::class.java) {
             runPhysicalPublicEgress(7, 120_000, { clock.now }, clock::sleep,
                 { ready() }, { probes++; clock.now += 45_000; throw failure })
         }
-        assertSame(failure, error)
+        assertSame(failure, error.cause)
+        assertEquals(1L, error.publicReadiness?.observationIndex)
         assertEquals(1, probes)
         assertEquals(45_000L, clock.now)
         assertTrue(clock.sleeps.isEmpty())

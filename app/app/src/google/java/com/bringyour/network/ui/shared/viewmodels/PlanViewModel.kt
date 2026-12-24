@@ -6,6 +6,7 @@ import com.bringyour.network.ui.upgrade.FALLBACK_YEARLY_PRICE
 import com.bringyour.network.ui.upgrade.FREE_TRIAL_DAYS
 import com.bringyour.network.ui.upgrade.PlanOffer
 import com.bringyour.network.ui.upgrade.PlanOffers
+import com.bringyour.network.ui.upgrade.playPurchaseErrorLine
 import android.content.Context
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -29,6 +30,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.PendingPurchaseReconcileWorker
 import com.bringyour.network.PurchaseReportPolicy
 import com.bringyour.network.PurchaseReporter
+import com.bringyour.network.PurchaseRestorer
 import com.bringyour.network.R
 import com.bringyour.network.TAG
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -250,10 +252,21 @@ class PlanViewModel @Inject constructor(
     private val _billingClient = MutableStateFlow<BillingClient?>(null)
     val billingClient: StateFlow<BillingClient?> = _billingClient.asStateFlow()
 
+    // whether Play's purchase sheet has opened for the purchase in progress: a
+    // failure before it certainly charged nothing (playPurchaseErrorLine). True
+    // until a purchase starts, so a result that comes without one is unknown
+    private var playSheetOpen = true
+
+    /** Play opened its purchase sheet (MainActivity, after launchBillingFlow). */
+    fun playSheetOpened() {
+        playSheetOpen = true
+    }
+
     val upgrade: () -> Unit = {
         if (!inProgress) {
             setInProgress(true)
             setChangePlanError(null)
+            playSheetOpen = false
 
             createBillingClientConnection(
                 continueAfterRecoveredPurchase = false,
@@ -321,7 +334,8 @@ class PlanViewModel @Inject constructor(
                     }
                     if (purchaseRequested) {
                         endPurchase { it.fail("play_setup_${billingResult.responseCode}", "") }
-                        setChangePlanError("Billing setup error: ${billingResult.responseCode} ${billingResult.debugMessage}")
+                        Log.i("PlanViewModel", "billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
+                        setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode, sheetOpened = false)))
                         setInProgress(false)
                     } else {
                         Log.i("PlanViewModel", "background billing setup failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
@@ -332,7 +346,7 @@ class PlanViewModel @Inject constructor(
             override fun onBillingServiceDisconnected() {
                 if (purchaseRequested && inProgress) {
                     endPurchase { it.fail("play_disconnected", "") }
-                    setChangePlanError("Billing error: Disconnected")
+                    setChangePlanError(context.getString(playPurchaseErrorLine(BillingResponseCode.SERVICE_DISCONNECTED, playSheetOpen)))
                     setInProgress(false)
                 } else {
                     Log.i("PlanViewModel", "billing service disconnected (no purchase in progress)")
@@ -368,13 +382,10 @@ class PlanViewModel @Inject constructor(
                 setInProgress(false)
                 Log.i("PlanViewModel", "purchases updated listener USER CANCELED")
             } else {
-                // Handle any other error codes.
-                // FIXME  show error message of billing error
-
-                val msg = "Billing error: ${billingResult.responseCode} ${billingResult.debugMessage}"
+                Log.i("PlanViewModel", "purchase failed: ${billingResult.responseCode} ${billingResult.debugMessage}")
                 endPurchase { it.fail("play_${billingResult.responseCode}", "") }
 
-                setChangePlanError(msg)
+                setChangePlanError(context.getString(playPurchaseErrorLine(billingResult.responseCode, playSheetOpen)))
                 setInProgress(false)
 
             }
@@ -633,11 +644,12 @@ class PlanViewModel @Inject constructor(
         val billingClient = _billingClient.value
         if (billingClient == null) {
             // the proof is persisted and the worker is armed; nothing is lost.
-            // Play took the purchase: its attempt completed
+            // Play took the purchase: its attempt completed, and the user is told
+            // that it was paid and the plan follows, not that it failed
             if (emitSuccess) {
                 endPurchase { it.complete(unacknowledgedPurchases.first().purchaseToken) }
+                _purchaseReportDeferredSequence.update { it + 1L }
             }
-            setChangePlanError("Billing error: client unavailable")
             if (updateProgress) {
                 setInProgress(false)
             }
@@ -757,6 +769,29 @@ class PlanViewModel @Inject constructor(
             if (credited) {
                 _restoredSubscriptionSequence.update { it + 1L }
             }
+        }
+    }
+
+    /** "Restore purchases" is running: its row shows a spinner and takes no tap. */
+    var isRestoringPurchases by mutableStateOf(false)
+        private set
+
+    /**
+     * Restores the purchases (PurchaseRestorer) on a billing client of its own, so
+     * a purchase in progress keeps its. It goes on when the user leaves Settings.
+     */
+    internal fun restorePurchases(onOutcome: (PurchaseReportPolicy.RestoreOutcome) -> Unit) {
+        if (isRestoringPurchases) {
+            return
+        }
+        isRestoringPurchases = true
+        viewModelScope.launch {
+            val outcome = try {
+                PurchaseRestorer.restore(context)
+            } finally {
+                isRestoringPurchases = false
+            }
+            onOutcome(outcome)
         }
     }
 

@@ -169,7 +169,7 @@ func TestDeleteAccountWarningIsTheControllers(t *testing.T) {
 	page := deleteWarningBetween(t, "SettingsViewModel.kt", model, "val openSubscriptionCancelPage:", "\n    }\n")
 	for _, want := range []string{
 		"vc.cancelPage(store) { url, errorId ->",
-		"errorId == Sdk.AccountDeletionCancelPageErrorNone",
+		"onPage(PortalPages.cancelPage(url, errorId))",
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("the cancel page is not the controller's: %s", want)
@@ -236,10 +236,12 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 		"stringResource(id = subscription.lineRes, date)",
 		"stringResource(id = subscription.effectRes)",
 		"SubscriptionStateText.date(subscription.periodEndTime, locale, TimeZone.getDefault())",
-		"openCancelPage(subscription.store) { url ->",
-		"uriHandler.openUri(url)",
+		"openCancelPage(subscription.store) { page ->",
+		"is PortalPage.Failed -> openFailedLine = page.line",
+		"uriHandler.openUri(page.url)",
 		"R.string.site_sub_cancel",
 		"R.string.subscription_portal_open_failed",
+		"stringResource(id = line)",
 	} {
 		if !strings.Contains(draw, want) {
 			t.Errorf("the warning is not drawn: %s", want)

@@ -196,10 +196,11 @@ fun LoginVerify(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
-                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindFor)
+                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindForError),
+                        // read from the call's error as the sdk handed it over
                         verifyError = verifyFailureMessage(
                             context,
-                            Sdk.verifyRefusalKindFor(err.message ?: err.toString(), false, "", ""),
+                            Sdk.verifyRefusalKindForError(err, false, "", ""),
                             verifyErrMsg,
                             verifyCodeErrMsg,
                         )
@@ -216,7 +217,7 @@ fun LoginVerify(
                     // the sdk's kind, in this app's words, never the server's English
                     val errorMessage = verifyFailureMessage(
                         context,
-                        Sdk.verifyRefusalKindFor("", true, result.error.code ?: "", result.error.message ?: ""),
+                        Sdk.verifyRefusalKindForError(null, true, result.error.code ?: "", result.error.message ?: ""),
                         verifyErrMsg,
                         verifyCodeErrMsg,
                     )

@@ -1,6 +1,6 @@
 package com.bringyour.network.ui.connect
 
-import androidx.annotation.StringRes
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -52,13 +54,47 @@ data class ClientLimitHold(
 }
 
 /**
- * What to do: upgrade or disconnect another device on a free plan, sign out
- * of an unused device on Pro. The same words answer a sign-in the limit
- * refused.
+ * The free plan's limit of devices connected at once, which the upgrade words
+ * state. The sdk does not carry the number: keep it equal to
+ * config/all/pro.yml free.concurrent_clients.
  */
-@StringRes
-fun clientLimitMessageId(offersUpgrade: Boolean): Int =
-    if (offersUpgrade) R.string.client_limit_upgrade_message else R.string.client_limit_remove_client_message
+const val FREE_PLAN_CONCURRENT_CLIENTS = 2
+
+/**
+ * What to do: upgrade or disconnect another device on a free plan, in words
+ * that say the free plan's limit (client_limit_upgrade_message_count, owner
+ * 2026-12-21); sign out of an unused device when no upgrade lifts the limit
+ * (a Pro network at the Pro limit, or an Embed allowance), whose words keep
+ * no number, since the free plan's is not theirs. The same words answer a
+ * sign-in the limit refused, in the connect notice, the sign-in device list
+ * and the notification. Plain lookups, so a JVM test reads which.
+ */
+fun clientLimitMessage(
+    offersUpgrade: Boolean,
+    string: (id: Int) -> String,
+    plural: (id: Int, count: Int) -> String,
+): String =
+    if (offersUpgrade) {
+        plural(R.plurals.client_limit_upgrade_message_count, FREE_PLAN_CONCURRENT_CLIENTS)
+    } else {
+        string(R.string.client_limit_remove_client_message)
+    }
+
+/** [clientLimitMessage] from the app's resources: the count selects the plural and fills it. */
+fun clientLimitMessage(resources: Resources, offersUpgrade: Boolean): String =
+    clientLimitMessage(
+        offersUpgrade,
+        string = resources::getString,
+        plural = { id, count -> resources.getQuantityString(id, count, count) },
+    )
+
+/** [clientLimitMessage] in a composition, which a language change redraws (as stringResource). */
+@Composable
+@ReadOnlyComposable
+fun clientLimitMessage(offersUpgrade: Boolean): String {
+    LocalConfiguration.current
+    return clientLimitMessage(LocalContext.current.resources, offersUpgrade)
+}
 
 /**
  * The hold's notice, with the connect buttons: the title, what to do for the
@@ -86,7 +122,7 @@ fun ClientLimitNotice(navController: NavController) {
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            stringResource(id = clientLimitMessageId(current.offersUpgrade)),
+            clientLimitMessage(current.offersUpgrade),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier

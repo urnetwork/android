@@ -161,7 +161,9 @@ class PayPageWebViewTest {
     }
 
     private companion object {
-        const val PAGE_URL = "https://pay.test/app/pay-sheet"
+        // the pay pages' origin (Sdk.PayWebViewOrigin): the return counts only
+        // from a document on it (the page is loaded from data, never fetched)
+        const val PAGE_URL = "https://ur.io/app/pay-sheet"
         const val RETURN_URL = "urnetwork://pay/done"
 
         // the bank's challenge: a tap opens its window, which approves through

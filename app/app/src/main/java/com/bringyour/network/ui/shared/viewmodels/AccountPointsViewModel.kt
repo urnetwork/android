@@ -2,7 +2,9 @@ package com.bringyour.network.ui.shared.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.shared.models.accountPointsSectionLoad
 import com.bringyour.sdk.AccountPointsSnapshot
@@ -12,11 +14,34 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import javax.inject.Inject
+
+/**
+ * One reading of the controller's snapshot, plain values: each field of the
+ * sdk's is a call over JNI, read off the main thread (factury crash/android
+ * A12). The defaults are a controller's that has read nothing.
+ */
+private class AccountPointsReading(
+    val net: Double = 0.0,
+    val payout: Double = 0.0,
+    val linkedAccount: Double = 0.0,
+    val multiplier: Double = 0.0,
+    val reliability: Double = 0.0,
+    val loadState: String = Sdk.AccountPointsLoadLoading,
+)
+
+private fun readAccountPoints(snapshot: AccountPointsSnapshot) = AccountPointsReading(
+    net = snapshot.net,
+    payout = snapshot.payout,
+    linkedAccount = snapshot.linkedAccount,
+    multiplier = snapshot.multiplier,
+    reliability = snapshot.reliability,
+    loadState = snapshot.loadState,
+)
 
 /**
  * The account points the Earnings and Refer screens show, the sdk's
@@ -38,6 +63,8 @@ constructor(
     private var controller: AccountPointsViewController? = null
     private var controllerApi: Api? = null
     private var controllerSub: Sub? = null
+    // its readings, off the main thread
+    private var readings: ConflatedSnapshot<AccountPointsReading>? = null
 
     private val _totalAccountPoints = MutableStateFlow<Double>(0.0)
     val totalAccountPoints: StateFlow<Double> = _totalAccountPoints.asStateFlow()
@@ -61,15 +88,15 @@ constructor(
     private val _pointsLoaded = MutableStateFlow(false)
     val pointsLoaded: StateFlow<Boolean> = _pointsLoaded.asStateFlow()
 
-    // draws a snapshot of the controller's
-    private fun draw(snapshot: AccountPointsSnapshot) {
-        _totalAccountPoints.value = snapshot.net
-        _payoutPoints.value = snapshot.payout
-        _referralPoints.value = snapshot.linkedAccount
-        _multiplierPoints.value = snapshot.multiplier
-        _reliabilityPoints.value = snapshot.reliability
-        _pointsLoad.value = accountPointsSectionLoad(snapshot.loadState)
-        _pointsLoaded.value = snapshot.loadState != Sdk.AccountPointsLoadLoading
+    // draws a reading of the controller's snapshot
+    private fun draw(reading: AccountPointsReading) {
+        _totalAccountPoints.value = reading.net
+        _payoutPoints.value = reading.payout
+        _referralPoints.value = reading.linkedAccount
+        _multiplierPoints.value = reading.multiplier
+        _reliabilityPoints.value = reading.reliability
+        _pointsLoad.value = accountPointsSectionLoad(reading.loadState)
+        _pointsLoaded.value = reading.loadState != Sdk.AccountPointsLoadLoading
     }
 
     // the controller on this api, opened on it when it is a new one
@@ -79,18 +106,23 @@ constructor(
         val opened = api.openAccountPointsViewController()
         controller = opened
         controllerApi = api
-        // on an sdk thread: drawn on the main thread, while it is still the controller
-        controllerSub = opened.addSnapshotListener { snapshot ->
-            viewModelScope.launch {
-                if (controller === opened) draw(snapshot)
-            }
-        }
-        // a listener hears only later changes: the state now
-        draw(opened.snapshot)
+        // nothing of another controller's points shows for this one
+        draw(AccountPointsReading())
+        // a listener hears only later changes: the opening reading is the state now
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readAccountPoints(opened.snapshot) },
+            publish = { draw(it) },
+            subscribe = { request -> controllerSub = opened.addSnapshotListener { request() } },
+            start = {},
+        )
         return opened
     }
 
     private fun close() {
+        readings?.close()
+        readings = null
         controllerSub?.close()
         controllerSub = null
         controller?.close()

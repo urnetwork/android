@@ -61,8 +61,9 @@ import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.connect.clientLimitMessageId
-import com.bringyour.network.ui.connect.proFeaturesMessageId
+import com.bringyour.network.ui.connect.clientLimitMessage
+import com.bringyour.network.ui.connect.ProFeaturesPromptUi
+import com.bringyour.network.ui.connect.proFeaturesMessage
 import com.bringyour.network.ui.connect.proFeaturesTitleId
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
@@ -124,8 +125,10 @@ fun ManageDevicesScreen(navController: NavController) {
             ManageDevicesList(
                 store = store,
                 message = null,
-                // the upgrade screen every Get Pro opens; Pro raises the client limit
-                onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureClientLimit) },
+                // the upgrade screen every Get Pro opens. The list's only Get Pro
+                // is its Pro features notice (SOCKS, WireGuard and OpenVPN), so
+                // the gate is proxy_protocol, as the main screen's notice says
+                onUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol) },
                 modifier = modifier,
             )
         }
@@ -192,7 +195,7 @@ fun SignInClientLimitOffer() {
     val retryMessage by application.signInClientLimitRetryMessage.collectAsState()
     val current = limit ?: return
     var listOpen by remember(current.sequence) { mutableStateOf(false) }
-    val message = retryMessage ?: stringResource(id = clientLimitMessageId(current.offersUpgrade))
+    val message = retryMessage ?: clientLimitMessage(current.offersUpgrade)
 
     if (!listOpen) {
         SignInClientLimitDialog(
@@ -357,6 +360,13 @@ private fun ManageDevicesList(
             }
         }
 
+        // a hosted proxy tried to send email: shown while the sdk shows it
+        ui.smtpWarning?.let { warning ->
+            item(key = "smtp-warning") {
+                ManageDevicesSmtpWarningNotice(warning = warning)
+            }
+        }
+
         if (store.connecting) {
             item(key = "connecting") {
                 Row(
@@ -474,20 +484,20 @@ private fun ManageDevicesList(
  * the prompt lasts; only the main screen's notice can be closed.
  */
 @Composable
-private fun ManageDevicesProFeaturesNotice(prompt: String, onUpgrade: (() -> Unit)?) {
+private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrade: (() -> Unit)?) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Text(
-            stringResource(id = proFeaturesTitleId(prompt)),
+            stringResource(id = proFeaturesTitleId(prompt.prompt)),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_title")
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            stringResource(id = proFeaturesMessageId(prompt)),
+            proFeaturesMessage(prompt),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_notice")
@@ -509,6 +519,43 @@ private fun ManageDevicesProFeaturesNotice(prompt: String, onUpgrade: (() -> Uni
                 )
             }
         }
+    }
+}
+
+/**
+ * The SMTP warning's words, with no action: the user stops the app or tool
+ * that sent the email. Dates and times in the device's locale.
+ */
+@Composable
+private fun ManageDevicesSmtpWarningNotice(warning: HostedSmtpWarningUi) {
+    val context = LocalContext.current
+    val format = DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
+    val warn = DateUtils.formatDateTime(context, warning.warnMillis, format)
+    val start = DateUtils.formatDateTime(context, warning.repeatBanStartMillis, format)
+    val end = DateUtils.formatDateTime(context, warning.repeatBanEndMillis, format)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_title),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_title")
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_message, warn, start),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_notice")
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            stringResource(id = R.string.hosted_proxy_smtp_warning_repeat, start, end),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_repeat")
+        )
     }
 }
 

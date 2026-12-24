@@ -950,11 +950,14 @@ class InsufficientBalancePolicyTest {
         assertFalse(web.contains("ACTION_VIEW"))
         assertTrue(web.contains("PLAN_CHECKOUT_RIDES_TUNNEL = false"))
         // the pay page's web view, and a window it opens (a bank's 3D Secure
-        // window), are this app's own
+        // window), are this app's own; only a link the reader follows off the
+        // pay pages goes to the browser (Sdk.payWebViewNavigationFor)
         val webView = flavorSource("webPay/java/com/bringyour/network/ui/upgrade/PayPageWebView.kt")
         assertTrue(webView.contains("WebView(context)"))
         assertTrue(webView.contains("WebView(view.context)"))
-        assertFalse(webView.contains("ACTION_VIEW"))
+        assertEquals(1, webView.split("ACTION_VIEW").size - 1)
+        assertTrue(webView.contains("Sdk.PayWebViewNavigationSystemBrowser -> {\n                    openInBrowser(view, navigation.url)"))
+        assertEquals(2, webView.split("openInBrowser(").size - 1)
         val sheet = flavorSource("stripeSheet/java/com/bringyour/network/ui/upgrade/PlanPurchasers.kt")
         assertTrue(sheet.contains("PaymentSheet.Builder"))
         assertFalse(sheet.contains("ACTION_VIEW"))

@@ -81,5 +81,7 @@ class DeleteAccountSignOutWiringTest {
         // the team's data and keys on this phone go first (owner decision 1181)
         assertTrue(application.contains("eraseDeletedNetwork(signedOutDevice, networkId)\n        if (logout(signedOutDevice)) openSignInScreen()"))
         assertTrue(application.contains("if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)"))
+        // and the key of the network's Top 200 spot, for an account's deletion too
+        assertTrue(application.contains("BittensorKeySignOut.forgetSpot(this, networkId)"))
     }
 }

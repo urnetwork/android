@@ -16,7 +16,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.BestValuePill
 import com.bringyour.network.ui.components.PlanOptionContainer
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.theme.TextMuted
@@ -28,11 +27,12 @@ import java.util.Date
 /**
  * The two plan cards every plan surface renders (mmm/onboarding/PLAN.md "PRICE
  * PRESENTATION" and "Plan screens alignment"): yearly on top in the Pro-gold
- * dress with the Best value pill, monthly below as the quiet alternative.
+ * dress, monthly below as the quiet alternative. Neither card carries a badge
+ * or a saving: no "Best value" pill and no "Save 33%" line (owner 2026-12-19).
  *
- * Yearly prints the headline "$39.99/year", the per-month equivalent as a
- * sub-line only when the SDK says so (never on the regional tier), the saving
- * against monthly, and the trial line. While the welcome offer is active the
+ * Yearly prints the headline "$39.99/year" first, the per-month equivalent as
+ * a smaller sub-line only when the SDK says so (never on the regional tier),
+ * and the trial line. While the welcome offer is active the
  * yearly card becomes the offer card: "$29.99 for your first year", "then
  * $39.99/year", the trial line, and the static deadline. Monthly prints
  * "$4.99/month" and "Billed monthly · cancel anytime"; while a returning
@@ -100,9 +100,6 @@ fun PlanCards(
                 } else {
                     YearlyCardLines(presentation, offer, trialOffered, freeTrialDays, countryName, oneTimeYear = false)
                 }
-            },
-            badge = {
-                BestValuePill()
             },
             glow = true
         )
@@ -239,12 +236,6 @@ private fun YearlyCardLines(
                 stringResource(id = R.string.offer_available_until, formatOfferDeadline(offer.expiresAtMillis)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted
-            )
-        } else if (offer == null && 0 < presentation.savingPercent) {
-            Text(
-                stringResource(id = R.string.plan_save_percent, presentation.savingPercent),
-                style = MaterialTheme.typography.bodyMedium,
-                color = ProGoldText
             )
         }
     }

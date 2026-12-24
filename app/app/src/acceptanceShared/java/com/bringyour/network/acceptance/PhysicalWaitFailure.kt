@@ -16,12 +16,31 @@ internal enum class PhysicalWaitStage(val wireValue: String, val description: St
     PROVIDER_TRAFFIC_COUNTERS("provider-traffic-counters", "bidirectional provider traffic counters"),
 }
 
+/**
+ * A command's own typed failure: the app failed the command but the session
+ * holds, so the owner publishes its error and admits only finish
+ * ([PhysicalCommandOwner]). Fatal errors and every other throwable still
+ * unwind the session.
+ */
+internal abstract class PhysicalCommandFailure(message: String, cause: Throwable?) : AssertionError(message, cause)
+
 internal class PhysicalWaitTimeout(
     val stage: PhysicalWaitStage,
     val timeoutMillis: Long,
     cause: Throwable?,
     val publicReadiness: PhysicalPublicReadinessSnapshot? = null,
-) : AssertionError("Timed out waiting for ${stage.description} after ${timeoutMillis / 1_000}s", cause)
+) : PhysicalCommandFailure("Timed out waiting for ${stage.description} after ${timeoutMillis / 1_000}s", cause)
+
+/**
+ * The second-UID egress probe of a connect or probe command failed: an
+ * app-level connect failure, so the session ends that command as an app
+ * failure and keeps its finish, rather than unwinding the instrumentation.
+ * A connect's probe carries the readiness observation that let it run.
+ */
+internal class PhysicalEgressProbeFailure(
+    val publicReadiness: PhysicalPublicReadinessSnapshot?,
+    cause: Throwable,
+) : PhysicalCommandFailure("egress probe failed", cause)
 
 /** Same polling/deadline behavior as the physical session, with a typed timeout. */
 internal fun waitForPhysicalCondition(

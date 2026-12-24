@@ -411,7 +411,10 @@ func TestBittensorKeySourcesHoldNoWayToLeakTheWords(t *testing.T) {
 			if strings.Count(code, "deletedTeam(") != 1 {
 				t.Error("logout must not invoke the Team deletion callback")
 			}
-			for _, allowed := range []string{forget, clear, notice} {
+			// a deleted network's Top 200 key goes with it, never at a logout
+			const spot = "com.bringyour.network.ui.wallet.BittensorKeySignOut.forgetSpot(this, networkId)"
+			bittensorKeyContainsAll(t, "the deleted network's spot", bittensorKeyBlock(t, code, "internal fun eraseDeletedNetwork("), spot)
+			for _, allowed := range []string{forget, clear, notice, spot} {
 				code = strings.Replace(code, allowed, "", 1)
 			}
 		}
@@ -565,11 +568,11 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	)
 	switcher := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/AccountSwitcher.kt")
 	bittensorKeySequence(t, "Sign out", switcher,
-		"val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }",
-		"if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) { keySignOutPending = owner } else { signOut() }",
+		// the key's warning comes inside the question to a guest that would lose what they paid for
 		"keySignOutPending?.let { owner -> BittensorKeySignOutDialog(",
 		"onBackUpFirst = { keySignOutPending = null BittensorKeyScreenRequests.request(owner) }",
 		"onSignOut = { keySignOutPending = null if (owner.current()) signOut() }",
+		"guestPaidGate.signOut { val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) } if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) { keySignOutPending = owner } else { signOut() } }",
 	)
 	signOut := bittensorKeySources(t)["BittensorKeySignOut.kt"]
 	bittensorKeySequence(t, "the current owner's warning", bittensorKeyBlock(t, signOut, "fun needsBackup("),

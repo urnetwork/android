@@ -54,6 +54,9 @@ fun LazyListScope.networkPeersSection(
         return
     }
 
+    // read once for the section, not for each row: it is the sdk's
+    val selectedClientId = selectedLocation?.connectLocationId?.clientId?.idStr
+
     item(key = "peers-header") {
         Row(
             modifier = Modifier
@@ -71,7 +74,7 @@ fun LazyListScope.networkPeersSection(
             indexedLazyListKey("peer", index, peer.clientId)
         }
     ) { _, peer ->
-        val selected = selectedLocation?.connectLocationId?.clientId?.idStr == peer.clientId
+        val selected = selectedClientId == peer.clientId
         NetworkPeerRow(
             peer = peer,
             isSelected = selected,

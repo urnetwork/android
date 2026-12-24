@@ -71,14 +71,15 @@ fun IntroductionTopBar(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (1 < step) {
-                    // the connector lands here from page 1's route line
+                    // the connector lands here from page 1's route line, and
+                    // the bar draws it from then on, so it moves with the bar
                     val connector = LocalIntroConnector.current
                     Box(
                         modifier = Modifier
                             .size(HEADER_CONNECTOR_SIZE_DP.dp)
                             .introConnectorHeaderSlot(connector)
                     ) {
-                        if (connector == null) {
+                        if (connector == null || connector.flight.holder == IntroConnectorHolder.HEADER) {
                             IntroConnectorMark(modifier = Modifier.size(HEADER_CONNECTOR_SIZE_DP.dp))
                         }
                     }

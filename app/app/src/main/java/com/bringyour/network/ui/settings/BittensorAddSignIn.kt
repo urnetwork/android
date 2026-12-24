@@ -5,6 +5,7 @@ import com.bringyour.network.ui.wallet.BittensorProofFlow
 import com.bringyour.network.ui.wallet.BittensorProofRequest
 import com.bringyour.network.ui.wallet.BittensorWallets
 import com.bringyour.network.ui.wallet.startBittensorProofSession
+import com.bringyour.network.ui.wallet.walletLogText
 import com.bringyour.sdk.Api
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -94,7 +95,7 @@ class BittensorAddSignInController(
                     }
                 }
                 .onFailure {
-                    Log.i(TAG, "challenge: ${it.message}")
+                    Log.i(TAG, "challenge: ${walletLogText(it.message)}")
                     flow.sessionFailed(request)
                 }
         }

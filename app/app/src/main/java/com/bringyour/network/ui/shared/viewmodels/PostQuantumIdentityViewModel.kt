@@ -12,16 +12,19 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.components.decodeIdenticonPng
 import com.bringyour.sdk.DeviceLocal
+import com.bringyour.sdk.PostQuantumIdentityRow
 import com.bringyour.sdk.PostQuantumIdentityViewController
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 /**
@@ -67,6 +70,57 @@ class ProviderIdentityRowUi(
 }
 
 /**
+ * One device's identicons: the rasters the rows and the screens asked for, by
+ * (key hash, dp size), rendered by the controller and decoded by the readings,
+ * each once. Asked for on any thread, decoded in a reading, off the main one.
+ */
+private class IdenticonRasters {
+
+    // an identicon asked for: its key and display dp size
+    private class Ask(val key: ByteArray, val sizeDp: Int)
+
+    private val asks = ConcurrentHashMap<String, Ask>()
+    private val images = ConcurrentHashMap<String, ImageBitmap>()
+
+    // a png that does not decode keeps the placeholder and is not decoded again
+    private val undecodable = ConcurrentHashMap.newKeySet<String>()
+
+    /** Asks for a raster; true the first time. */
+    fun ask(cacheKey: String, key: ByteArray, sizeDp: Int): Boolean =
+        asks.putIfAbsent(cacheKey, Ask(key, sizeDp)) == null
+
+    /**
+     * The rasters ready so far. The controller renders each one asked of it,
+     * and tells its listener once a png is ready, which asks for a reading.
+     */
+    fun decodeReady(vc: PostQuantumIdentityViewController): Map<String, ImageBitmap> {
+        for ((cacheKey, ask) in asks) {
+            if (images.containsKey(cacheKey) || undecodable.contains(cacheKey)) {
+                continue
+            }
+            // rendered at 2x (the raster convention shared with every platform)
+            val png = vc.getIdenticonPng(ask.key, (ask.sizeDp * 2).toLong()) ?: continue
+            val image = decodeIdenticonPng(png)
+            if (image == null) {
+                undecodable.add(cacheKey)
+            } else {
+                images.putIfAbsent(cacheKey, image)
+            }
+        }
+        return HashMap(images)
+    }
+}
+
+private fun identiconCacheKey(hash: String, sizeDp: Int): String = "$hash:$sizeDp"
+
+/** One reading of the controller: the rows with the rasters ready for them, and every raster ready. */
+private class IdentityReading(
+    val ownIdentity: ProviderIdentityRowUi?,
+    val providerIdentities: List<ProviderIdentityRowUi>,
+    val identicons: Map<String, ImageBitmap>,
+)
+
+/**
  * Publishes the device's own public identity key (identicon + canonical
  * hash) and the live providers with an identity-verified e2e session. The
  * state comes from the SDK PostQuantumIdentityViewController, shared by
@@ -74,10 +128,10 @@ class ProviderIdentityRowUi(
  * every `providerIdentitiesChanged`.
  *
  * The identicons render in the controller (GetIdenticonPng), on its own
- * goroutine, and decode here on a background dispatcher: never on the main
- * thread, where the render and decode held the input past its deadline
- * (Play Android vitals; factury crash/android A22). A raster shows the
- * placeholder until it is ready.
+ * goroutine, and decode here in a reading: never on the main thread, where the
+ * render and decode held the input past its deadline (Play Android vitals;
+ * factury crash/android A22). The rows are read there too (A12). A raster
+ * shows the placeholder until it is ready.
  */
 @HiltViewModel
 class PostQuantumIdentityViewModel @Inject constructor(
@@ -109,22 +163,15 @@ class PostQuantumIdentityViewModel @Inject constructor(
             close = { device, vc -> closePostQuantumIdentityViewController(device, vc) },
         )
 
-    // an identicon a screen asked for: its key and display dp size
-    private class IdenticonAsk(val key: ByteArray, val sizeDp: Int)
+    // the open controller's readings, off the main thread
+    private var readings: ConflatedSnapshot<IdentityReading>? = null
 
-    // the identicons the screens asked for, by (key hash, dp size). The
-    // controller renders each and tells the listener once ready (update)
-    private val identiconAsks = mutableMapOf<String, IdenticonAsk>()
+    // the device's rasters: another device starts its own
+    private var identicons = IdenticonRasters()
 
     // the decoded rasters, by (key hash, dp size). Compose state, so a screen
     // that drew the placeholder redraws when its raster lands
     private val identiconImages = mutableStateMapOf<String, ImageBitmap>()
-
-    // (key hash, dp size) taken for a decode, so each raster decodes once
-    private val identiconDecodes = mutableSetOf<String>()
-
-    // a new device drops the decodes made for the one before it
-    private var identiconGeneration = 0
 
     // the device's own identity (key hash + identicon + client id), shaped
     // like a provider identities row so the panel renders it identically
@@ -160,10 +207,8 @@ class PostQuantumIdentityViewModel @Inject constructor(
     private fun setupDevice(device: DeviceLocal?) {
         ownIdentity = null
         providerIdentities = listOf()
-        identiconAsks.clear()
+        identicons = IdenticonRasters()
         identiconImages.clear()
-        identiconDecodes.clear()
-        identiconGeneration += 1
         controllerOwner.setDevice(device)
     }
 
@@ -172,15 +217,17 @@ class PostQuantumIdentityViewModel @Inject constructor(
     ): PostQuantumIdentityViewController {
         val vc = device.openPostQuantumIdentityViewController()
         postQuantumIdentityVc = vc
-        subs.add(vc.addPostQuantumIdentityListener {
-            // sdk thread -> main; re-read on every providerIdentitiesChanged
-            viewModelScope.launch {
-                update()
-            }
-        })
-        // start attaches the device listener and seeds it with the current state
-        vc.start()
-        update()
+        val identicons = identicons
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readIdentities(vc, identicons) },
+            publish = { publish(it) },
+            // re-read on every providerIdentitiesChanged and identicon rendered
+            subscribe = { request -> subs.add(vc.addPostQuantumIdentityListener { request() }) },
+            // start attaches the device listener and seeds it with the current state
+            start = { vc.start() },
+        )
         return vc
     }
 
@@ -188,6 +235,8 @@ class PostQuantumIdentityViewModel @Inject constructor(
         device: DeviceLocal,
         vc: PostQuantumIdentityViewController,
     ) {
+        readings?.close()
+        readings = null
         subs.forEach { it.close() }
         subs.clear()
         vc.stop()
@@ -198,23 +247,17 @@ class PostQuantumIdentityViewModel @Inject constructor(
     }
 
     /**
-     * The canonical identicon raster for `key` at `sizeDp`, rendered at 2x
-     * (the raster convention shared with every platform), or null until it is
-     * ready. Neither renders nor decodes on the calling (main) thread: the
-     * first ask queues the render in the controller, which tells the listener
-     * once it is ready, and the png then decodes on a background dispatcher.
-     * A composable that reads this redraws when the raster lands.
+     * The canonical identicon raster for `key` at `sizeDp`, or null until it
+     * is ready. Neither renders, reads nor decodes on the calling (main)
+     * thread: the first ask requests a reading, which queues the render in the
+     * controller and decodes the png once it is there. A composable that reads
+     * this redraws when the raster lands.
      */
     fun identicon(key: ByteArray, hash: String, sizeDp: Int): ImageBitmap? {
-        val cacheKey = "$hash:$sizeDp"
+        val cacheKey = identiconCacheKey(hash, sizeDp)
         identiconImages[cacheKey]?.let { return it }
-        if (!identiconAsks.containsKey(cacheKey)) {
-            identiconAsks[cacheKey] = IdenticonAsk(key, sizeDp)
-            // queues the render; the png is here at once only when the
-            // controller rendered it for an earlier ask
-            postQuantumIdentityVc?.getIdenticonPng(key, (sizeDp * 2).toLong())?.let { png ->
-                decodeIdenticons(mapOf(cacheKey to png))
-            }
+        if (identicons.ask(cacheKey, key, sizeDp)) {
+            readings?.request()
         }
         return null
     }
@@ -228,94 +271,78 @@ class PostQuantumIdentityViewModel @Inject constructor(
         return postQuantumIdentityVc?.getIdenticonPng(key, (sizeDp * 2).toLong())
     }
 
-    // Decodes the asked rasters the controller has rendered and not yet
-    // decoded here. Run at each update, which the controller's notify starts.
-    private fun decodeRenderedIdenticons() {
-        val vc = postQuantumIdentityVc ?: return
-        val pngs = mutableMapOf<String, ByteArray>()
-        for ((cacheKey, ask) in identiconAsks) {
-            if (identiconDecodes.contains(cacheKey)) {
-                continue
-            }
-            val png = vc.getIdenticonPng(ask.key, (ask.sizeDp * 2).toLong()) ?: continue
-            pngs[cacheKey] = png
-        }
-        decodeIdenticons(pngs)
-    }
-
-    // Decodes `pngs` on a background dispatcher, then publishes the rasters
-    // and re-reads, so the rows carry them. A raster that fails to decode
-    // keeps the placeholder and is not decoded again.
-    private fun decodeIdenticons(pngs: Map<String, ByteArray>) {
-        val decodePngs = mutableMapOf<String, ByteArray>()
-        for ((cacheKey, png) in pngs) {
-            if (identiconDecodes.add(cacheKey)) {
-                decodePngs[cacheKey] = png
-            }
-        }
-        if (decodePngs.isEmpty()) {
-            return
-        }
-        val generation = identiconGeneration
-        viewModelScope.launch {
-            val images = withContext(Dispatchers.Default) {
-                decodePngs.mapNotNull { (cacheKey, png) ->
-                    decodeIdenticonPng(png)?.let { image -> cacheKey to image }
-                }
-            }
-            if (generation != identiconGeneration) {
-                return@launch
-            }
-            identiconImages.putAll(images)
-            update()
-        }
-    }
-
-    private fun update() {
-        val vc = postQuantumIdentityVc ?: return
-
-        // the sdk's rows (PostQuantumIdentityRow): the canonical hash with the
-        // forms the screens show, and this device's own row with its client id
-        ownIdentity = vc.ownIdentity?.let { own ->
-            val key = own.publicKey ?: return@let null
-            val hash = own.publicKeyHash ?: return@let null
-            ProviderIdentityRowUi(
-                clientId = own.clientId?.idStr ?: "",
-                publicKeyHash = hash,
-                displayHash = own.displayHash ?: "",
-                groupedHash = own.groupedHash ?: "",
-                publicKey = key,
-                identicon = identicon(key, hash, PANEL_IDENTICON_SIZE),
-                identiconSmall = null,
-            )
-        }
-
-        val rows = mutableListOf<ProviderIdentityRowUi>()
+    /**
+     * Reads the sdk's rows (PostQuantumIdentityRow), the canonical hash with
+     * the forms the screens show and this device's own row with its client id,
+     * and the rasters ready. Off the main thread.
+     */
+    private fun readIdentities(vc: PostQuantumIdentityViewController, identicons: IdenticonRasters): IdentityReading {
+        val own = vc.ownIdentity?.let { readRow(it, emptyClientId = "") }
+        val rows = mutableListOf<IdentityRowReading>()
         val list = vc.providerIdentityRows
         if (list != null) {
-            val n = list.len()
-            for (i in 0 until n) {
-                val identity = list.get(i) ?: continue
-                val clientId = identity.clientId?.idStr ?: continue
-                val identityKey = identity.publicKey ?: continue
-                val keyHash = identity.publicKeyHash ?: continue
-                rows.add(
-                    ProviderIdentityRowUi(
-                        clientId = clientId,
-                        publicKeyHash = keyHash,
-                        displayHash = identity.displayHash ?: "",
-                        groupedHash = identity.groupedHash ?: "",
-                        publicKey = identityKey,
-                        identicon = identicon(identityKey, keyHash, ROW_IDENTICON_SIZE),
-                        identiconSmall = identicon(identityKey, keyHash, DECK_IDENTICON_SIZE),
-                        identiconBadge = identicon(identityKey, keyHash, BADGE_IDENTICON_SIZE),
-                    )
-                )
+            for (i in 0 until list.len()) {
+                list.get(i)?.let { readRow(it) }?.let { rows.add(it) }
             }
         }
-        providerIdentities = rows
+        // every raster a row draws is asked for before the ready ones are decoded
+        own?.let { identicons.ask(identiconCacheKey(it.publicKeyHash, PANEL_IDENTICON_SIZE), it.publicKey, PANEL_IDENTICON_SIZE) }
+        for (row in rows) {
+            for (sizeDp in listOf(ROW_IDENTICON_SIZE, DECK_IDENTICON_SIZE, BADGE_IDENTICON_SIZE)) {
+                identicons.ask(identiconCacheKey(row.publicKeyHash, sizeDp), row.publicKey, sizeDp)
+            }
+        }
+        val images = identicons.decodeReady(vc)
+        return IdentityReading(
+            ownIdentity = own?.toUi(
+                identicon = images[identiconCacheKey(own.publicKeyHash, PANEL_IDENTICON_SIZE)],
+            ),
+            providerIdentities = rows.map { row ->
+                row.toUi(
+                    identicon = images[identiconCacheKey(row.publicKeyHash, ROW_IDENTICON_SIZE)],
+                    identiconSmall = images[identiconCacheKey(row.publicKeyHash, DECK_IDENTICON_SIZE)],
+                    identiconBadge = images[identiconCacheKey(row.publicKeyHash, BADGE_IDENTICON_SIZE)],
+                )
+            },
+            identicons = images,
+        )
+    }
 
-        decodeRenderedIdenticons()
+    /** A row without a client id is not one, unless it has [emptyClientId] for it (this device's own). */
+    private fun readRow(row: PostQuantumIdentityRow, emptyClientId: String? = null): IdentityRowReading? {
+        return IdentityRowReading(
+            clientId = row.clientId?.idStr ?: emptyClientId ?: return null,
+            publicKey = row.publicKey ?: return null,
+            publicKeyHash = row.publicKeyHash ?: return null,
+            displayHash = row.displayHash ?: "",
+            groupedHash = row.groupedHash ?: "",
+        )
+    }
+
+    private class IdentityRowReading(
+        val clientId: String,
+        val publicKey: ByteArray,
+        val publicKeyHash: String,
+        val displayHash: String,
+        val groupedHash: String,
+    ) {
+        fun toUi(identicon: ImageBitmap?, identiconSmall: ImageBitmap? = null, identiconBadge: ImageBitmap? = null) =
+            ProviderIdentityRowUi(
+                clientId = clientId,
+                publicKeyHash = publicKeyHash,
+                displayHash = displayHash,
+                groupedHash = groupedHash,
+                publicKey = publicKey,
+                identicon = identicon,
+                identiconSmall = identiconSmall,
+                identiconBadge = identiconBadge,
+            )
+    }
+
+    private fun publish(reading: IdentityReading) {
+        identiconImages.putAll(reading.identicons)
+        ownIdentity = reading.ownIdentity
+        providerIdentities = reading.providerIdentities
     }
 
     override fun onCleared() {

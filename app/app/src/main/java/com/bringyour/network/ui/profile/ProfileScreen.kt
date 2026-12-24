@@ -63,9 +63,7 @@ import com.bringyour.network.ui.login.VerifySendNotice
 import com.bringyour.network.ui.login.passwordResetNoticeText
 import com.bringyour.network.ui.login.passwordResetNotice
 import com.bringyour.network.ui.settings.passwordResetUserAuth
-import com.bringyour.network.ui.settings.passwordSignIns
 import com.bringyour.network.ui.shared.viewmodels.ResetPasswordFunction
-import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.network.ui.shared.viewmodels.ResetPasswordViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
@@ -107,10 +105,10 @@ fun ProfileScreen(
         setNetworkName = profileViewModel.setNetworkNameTextFieldValue,
         userAuth = networkUser?.let {
             passwordResetUserAuth(
-                sdkStringListToList(it.authTypes),
+                it.authTypes,
                 it.authType,
                 it.userAuth,
-                passwordSignIns(it),
+                it.passwordSignIns,
             )
         },
         isEditingProfile = profileViewModel.isEditingProfile,

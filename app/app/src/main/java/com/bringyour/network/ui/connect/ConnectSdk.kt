@@ -1,8 +1,9 @@
 package com.bringyour.network.ui.connect
 
 import com.bringyour.network.TransportDelayUi
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
+import com.bringyour.sdk.ConnectPillStackSnapshot
+import com.bringyour.sdk.ConnectPillStackViewController
 import com.bringyour.sdk.ConnectViewController
 import com.bringyour.sdk.ContractStatus
 import com.bringyour.sdk.DeviceLocal
@@ -45,6 +46,125 @@ internal interface ConnectDevice {
 
     /** Closes a controller this device opened. */
     fun closeViewController(controller: ConnectController)
+
+    /**
+     * Opens the connect screen's pill stack controller on [controller], a
+     * connect view controller this device opened, whose status and notices
+     * it follows. None by default, for a fake with no stack.
+     */
+    fun openConnectPillStackViewController(controller: ConnectController): ConnectPillStack? = null
+
+    /** Closes a pill stack controller this device opened, before its connect view controller. */
+    fun closeConnectPillStackViewController(pillStack: ConnectPillStack) {}
+}
+
+/**
+ * The sdk's connect pill stack view controller (ConnectPillStackViewController,
+ * owner 2026-12-21): which pills the connect screen's top end shows, and the
+ * mode pill's switch with its toast. The sdk decides all of it; the app tells
+ * it the platform and the plan, and draws its snapshot (ConnectPillStack).
+ */
+internal interface ConnectPillStack {
+    /** Read off the main thread: a call over JNI for each field of each pill. */
+    val snapshot: ConnectPillStackUi
+
+    /**
+     * Reports each change of the snapshot, on the thread that made it: the
+     * main thread's own for a plan or a platform it sets.
+     */
+    fun addListener(listener: () -> Unit): Sub
+
+    /** A Sdk.SplitPlatform* value, once. */
+    fun setPlatform(platform: String)
+
+    /** The plan is Pro, at each change; false while it is not known. */
+    fun setAccountPro(pro: Boolean)
+
+    /**
+     * A tap on the mode pill: the window type to apply through the connect
+     * drawer (Sdk.WindowTypeSpeed or Sdk.WindowTypeAuto), "" for none. The sdk
+     * shows the toast and never writes the profile itself.
+     */
+    fun toggleMode(): String
+}
+
+/**
+ * One pill of the sdk's stack (ConnectPill) as plain data. The keys are
+ * localization key ids ([connectPillStringId]), the icons Sdk.ConnectPillIcon*
+ * values, the kind and tone Sdk.ConnectPillKind* and Sdk.ConnectPillTone*.
+ */
+internal data class ConnectPillUi(
+    val kind: String,
+    val visible: Boolean,
+    val labelKey: String,
+    // "" for no tag
+    val tagKey: String,
+    val iconId: String,
+    val trailingIconId: String,
+    val accessibilityLabelKey: String,
+    val tappable: Boolean,
+    val tone: String,
+)
+
+/**
+ * The sdk's pill stack snapshot (ConnectPillStackSnapshot) as plain data: the
+ * pills in stack order, the hidden ones too, and the toast to show now ("" for
+ * none), a new [toastId] for each toast. A later [version] for each change of
+ * the controller that made it.
+ */
+internal data class ConnectPillStackUi(
+    val version: Long,
+    val pills: List<ConnectPillUi>,
+    val toastKey: String,
+    val toastId: Long,
+) {
+    companion object {
+        /** No controller: no pill and no toast. */
+        val None = ConnectPillStackUi(version = 0L, pills = listOf(), toastKey = "", toastId = 0L)
+    }
+}
+
+/** The sdk's snapshot as plain data, read whole once; none reads as [ConnectPillStackUi.None]. */
+internal fun connectPillStackUi(snapshot: ConnectPillStackSnapshot?): ConnectPillStackUi {
+    if (snapshot == null) {
+        return ConnectPillStackUi.None
+    }
+    val pills = mutableListOf<ConnectPillUi>()
+    snapshot.pills?.let { list ->
+        for (i in 0 until list.len()) {
+            val pill = list.get(i) ?: continue
+            pills.add(
+                ConnectPillUi(
+                    kind = pill.kind.orEmpty(),
+                    visible = pill.visible,
+                    labelKey = pill.labelKey.orEmpty(),
+                    tagKey = pill.tagKey.orEmpty(),
+                    iconId = pill.iconId.orEmpty(),
+                    trailingIconId = pill.trailingIconId.orEmpty(),
+                    accessibilityLabelKey = pill.accessibilityLabelKey.orEmpty(),
+                    tappable = pill.tappable,
+                    tone = pill.tone.orEmpty(),
+                )
+            )
+        }
+    }
+    return ConnectPillStackUi(
+        version = snapshot.version,
+        pills = pills,
+        toastKey = snapshot.toastKey.orEmpty(),
+        toastId = snapshot.toastId,
+    )
+}
+
+/** A pill stack controller an [SdkConnectDevice] opened. */
+internal class SdkConnectPillStack(val controller: ConnectPillStackViewController) : ConnectPillStack {
+    override val snapshot: ConnectPillStackUi get() = connectPillStackUi(controller.snapshot)
+
+    override fun addListener(listener: () -> Unit): Sub = controller.addListener { listener() }
+
+    override fun setPlatform(platform: String) = controller.setPlatform(platform)
+    override fun setAccountPro(pro: Boolean) = controller.setAccountPro(pro)
+    override fun toggleMode(): String = controller.toggleMode().orEmpty()
 }
 
 /** The sdk's connect view controller, as [ConnectDevice] describes. */
@@ -56,20 +176,18 @@ internal interface ConnectController {
      * on every app (owner, 2026-12-08: "Extras for all apps").
      */
     val displayState: String?
-    val grid: ConnectGrid?
-    val selectedLocation: ConnectLocation?
+    /**
+     * The grid as plain data. Read off the main thread: a call over JNI for
+     * each field of each provider in the window.
+     */
+    val grid: ConnectGridUi
+    val selectedLocation: SelectedLocationUi?
     /**
      * The selected location's name while the sdk's no post-quantum exits
      * notice holds (ConnectViewController.getPostQuantumUnavailable), null
      * otherwise.
      */
     val postQuantumUnavailableLocationName: String?
-    /**
-     * Whether the sdk's kill switch notice shows
-     * (ConnectViewController.getKillSwitchNoticeVisible): the kill switch on
-     * while the connection is disconnected.
-     */
-    val killSwitchNoticeVisible: Boolean
     /**
      * The sdk snapshot's upgrade (owner, 2026-12-08: out of balance, the
      * connect controls are "Insufficient balance", then upgrade, on every
@@ -88,7 +206,14 @@ internal interface ConnectController {
     fun addSnapshotListener(listener: () -> Unit): Sub
     fun addSelectedLocationListener(listener: () -> Unit): Sub
     fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub
-    fun addKillSwitchNoticeListener(listener: () -> Unit): Sub
+
+    /**
+     * The app's system stop (MainApplication.vpnSystemStop), which the sdk's
+     * notices read (the pill stack's kill switch and system stop pills): it
+     * shows the system stop notice and hides the kill switch notice. Nothing
+     * by default, for a fake with no notices.
+     */
+    fun setVpnSystemStopped(stopped: Boolean) {}
 
     fun start()
     fun stop()
@@ -130,6 +255,13 @@ internal class SdkConnectDevice(val device: DeviceLocal) : ConnectDevice {
         // a controller this device opened is always the sdk's
         device.closeViewController((controller as SdkConnectController).controller)
     }
+
+    override fun openConnectPillStackViewController(controller: ConnectController): ConnectPillStack =
+        SdkConnectPillStack(device.openConnectPillStackViewController((controller as SdkConnectController).controller))
+
+    override fun closeConnectPillStackViewController(pillStack: ConnectPillStack) {
+        device.closeConnectPillStackViewController((pillStack as SdkConnectPillStack).controller)
+    }
 }
 
 /**
@@ -157,11 +289,10 @@ internal fun transportDelayUi(delay: TransportDelay?): TransportDelayUi {
 internal class SdkConnectController(val controller: ConnectViewController) : ConnectController {
     override val connectionStatus: String? get() = controller.connectionStatus
     override val displayState: String? get() = controller.snapshot?.displayState
-    override val grid: ConnectGrid? get() = controller.grid
-    override val selectedLocation: ConnectLocation? get() = controller.selectedLocation
+    override val grid: ConnectGridUi get() = connectGridUi(controller.grid)
+    override val selectedLocation: SelectedLocationUi? get() = selectedLocationUi(controller.selectedLocation)
     override val postQuantumUnavailableLocationName: String?
         get() = controller.postQuantumUnavailable?.let { it.location?.name ?: "" }
-    override val killSwitchNoticeVisible: Boolean get() = controller.killSwitchNoticeVisible
     override val outOfBalanceUpgrade: Boolean
         get() = controller.snapshot?.let { snapshot ->
             snapshot.outOfBalance || snapshot.mainControl?.action == Sdk.ConnectMainActionUpgrade
@@ -182,8 +313,7 @@ internal class SdkConnectController(val controller: ConnectViewController) : Con
     override fun addPostQuantumUnavailableListener(listener: () -> Unit): Sub =
         controller.addPostQuantumUnavailableListener { listener() }
 
-    override fun addKillSwitchNoticeListener(listener: () -> Unit): Sub =
-        controller.addKillSwitchNoticeListener { listener() }
+    override fun setVpnSystemStopped(stopped: Boolean) = controller.setVpnSystemStopped(stopped)
 
     override fun start() = controller.start()
     override fun stop() = controller.stop()

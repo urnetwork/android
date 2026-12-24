@@ -137,6 +137,14 @@ fun SnConsentBlock(
             }
         }
 
+        if (key != null && key.offersConvert) {
+            BittensorKeyCardLink(
+                text = stringResource(id = R.string.bittensor_convert_action),
+                onClick = keyActions.convert,
+                testTag = EARNINGS_KEY_CONVERT_TAG,
+            )
+        }
+
         if (tile.waitingOnWallet) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
