@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlin.math.roundToInt
 
 /** What the person changed: [text] in place of what is from [start] to [end], in UTF-16. */
 internal data class BotFileEdit(val start: Int, val end: Int, val text: String)
@@ -95,14 +96,6 @@ internal fun BotFileField(typing: BotFileTyping, ui: BotFileUi, modifier: Modifi
     LaunchedEffect(typing, ui.find, ui.cursor, ui.matchCount) {
         if (ui.find.isNotEmpty() && 0 < ui.matchCount) typing.select(ui.cursor, ui.cursor + ui.find.length)
     }
-    LaunchedEffect(value.selection, layout, scroll.viewportSize) {
-        val result = layout ?: return@LaunchedEffect
-        if (result.layoutInput.text.text != value.text || scroll.viewportSize == 0) return@LaunchedEffect
-        val cursor = result.getCursorRect(value.selection.end)
-        if (cursor.top < scroll.value || scroll.value + scroll.viewportSize < cursor.bottom) {
-            scroll.scrollTo((cursor.top.toInt() - scroll.viewportSize / 2).coerceIn(0, scroll.maxValue))
-        }
-    }
     val density = LocalDensity.current
     val paint = remember(density) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -112,8 +105,21 @@ internal fun BotFileField(typing: BotFileTyping, ui: BotFileUi, modifier: Modifi
             textAlign = Paint.Align.RIGHT
         }
     }
-    val text = value.text
-    val starts = remember(text) { botFileLines(text) }
+    val tabs = remember(paint) {
+        val column = paint.measureText("0")
+        BotFileTabsShown { shown, from, to -> (paint.measureText(shown, from, to) / column).roundToInt() }
+    }
+    LaunchedEffect(value.selection, layout, scroll.viewportSize) {
+        val result = layout ?: return@LaunchedEffect
+        val shown = tabs.filter(value.annotatedString)
+        if (result.layoutInput.text.text != shown.text.text || scroll.viewportSize == 0) return@LaunchedEffect
+        val cursor = result.getCursorRect(shown.offsetMapping.originalToTransformed(value.selection.end))
+        if (cursor.top < scroll.value || scroll.value + scroll.viewportSize < cursor.bottom) {
+            scroll.scrollTo((cursor.top.toInt() - scroll.viewportSize / 2).coerceIn(0, scroll.maxValue))
+        }
+    }
+    val text = value.annotatedString
+    val starts = remember(text.text) { botFileLines(text.text) }
     val gutter = with(density) { paint.measureText(starts.size.toString()).toDp() } + KitSpace.m
     BasicTextField(
         value = value,
@@ -121,13 +127,14 @@ internal fun BotFileField(typing: BotFileTyping, ui: BotFileUi, modifier: Modifi
         modifier = modifier.fillMaxWidth().verticalScroll(scroll).drawWithContent {
             drawContent()
             val result = layout ?: return@drawWithContent
-            if (result.layoutInput.text.text != text) return@drawWithContent
+            val shown = tabs.filter(text)
+            if (result.layoutInput.text.text != shown.text.text) return@drawWithContent
             val top = scroll.value.toFloat()
             val first = result.getLineForVerticalPosition(top)
             val last = result.getLineForVerticalPosition(top + scroll.viewportSize)
             for (line in first..last) {
                 // a line that wraps has its number beside its first part alone
-                val index = starts.binarySearch(result.getLineStart(line))
+                val index = starts.binarySearch(shown.offsetMapping.transformedToOriginal(result.getLineStart(line)))
                 if (index < 0) continue
                 drawContext.canvas.nativeCanvas.drawText(
                     (index + 1).toString(), (gutter - KitSpace.s).toPx(), result.getLineBaseline(line), paint,
@@ -135,6 +142,7 @@ internal fun BotFileField(typing: BotFileTyping, ui: BotFileUi, modifier: Modifi
             }
         }.padding(start = gutter),
         onTextLayout = { layout = it },
+        visualTransformation = tabs,
         readOnly = !ui.editable,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
         textStyle = KitType.code.copy(color = TextPrimary),

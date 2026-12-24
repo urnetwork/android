@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellUi
@@ -19,7 +20,11 @@ import kotlinx.serialization.Serializable
 class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
     private val gate: SidecarAppGate,
+    sidecarHost: SdkSidecarHost,
 ): ViewModel() {
+
+    // a touch anywhere in the app is a use of the sidecar's keychain
+    val touched: () -> Unit = sidecarHost::used
 
     // the tabs that show, the migration bar and the sidecar's rows, as the
     // sdk's shell says them (DESIGN-UI.md Tabs; ui/shell/ShellUi.kt)

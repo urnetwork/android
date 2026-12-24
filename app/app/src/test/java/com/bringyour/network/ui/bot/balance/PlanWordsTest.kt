@@ -100,8 +100,7 @@ class PlanWordsTest {
         said.forEach { assertNotEquals(it, 0, planReasonWords(it)) }
         // the button's own spinner, a payment's words, and a request's
         for (reason in listOf(
-            Sdk.SidecarComputeReasonLoading, Sdk.SidecarComputeReasonCrediting, Sdk.SidecarComputeReasonStorePending,
-            Sdk.SidecarComputeReasonSent,
+            Sdk.SidecarComputeReasonLoading, Sdk.SidecarComputeReasonSent,
         )) assertEquals(reason, 0, planReasonWords(reason))
     }
 }

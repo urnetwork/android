@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.LayoutDirection
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -30,6 +31,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitCount
@@ -58,19 +60,24 @@ import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitProgress
 import com.bringyour.network.ui.kit.rememberKitFolds
+import com.bringyour.network.ui.settings.privacy.RunSelectableText
+import com.bringyour.network.ui.settings.privacy.RunSelection
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URTheme
 import org.junit.After
 import org.junit.Test
@@ -97,6 +104,12 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rows() = page("kit-rows-compact") { Rows() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun tabs() = page("kit-tabs-compact") { Tabs() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun tabsLargeFont() = page("kit-tabs-large-font-compact") { Tabs() }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rowsLight() = page("kit-rows-compact-light", light = true) { Rows() }
@@ -453,4 +466,16 @@ class KitScreenshotTest : ScreenshotTest() {
             }
         }
     }
+}
+
+/** What a program wrote with tabs, wherever the app draws that: each line's indent is four columns a tab, after its sign too. */
+@Composable
+private fun Tabs() = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+    val diff = "-func limit(n int) bool {\n-\treturn n < 10\n+func limit(n int) bool {\n+\tif n < 0 {\n+\t\treturn false\n+\t}\n+\treturn n < maxCount\n }"
+    val table = "name\tsize\tchanged\t\nlimits.go\t2310\ttoday\t\nlimits_test.go\t5120\ttoday\t"
+    KitCodeText(diff)
+    KitTabText(AnnotatedString(diff), KitType.command, TextMuted)
+    KitCodeText("printf 'a\tb\n' | cut -f2 > /srv/web/releases/3.0.0/columns.txt\tthen\tthe\trest")
+    RunSelectableText(table, TextMuted, KitType.command)
+    RunSelection({}) { RunSelectableText(table, TextMuted, KitType.command) }
 }

@@ -166,6 +166,7 @@ import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
+import com.bringyour.network.ui.components.onTouchDown
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
@@ -207,6 +208,7 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -330,7 +332,7 @@ fun MainNavHost(
         // over every screen, to see where each touch goes down; its children
         // measure as they did directly in the window
         Box(
-            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor),
+            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor).onTouchDown(mainNavViewModel.touched),
             propagateMinConstraints = true,
         ) {
         // the flavors that sell outside a store share one crypto invoice in the
@@ -569,6 +571,11 @@ private fun MainNavHostContent(
             return@LaunchedEffect
         }
         mainNavViewModel.landing(route)?.let(openLanding)
+    }
+
+    // a sidecar page that needs a new sign-in leads a guest to this first
+    val addSignIn: () -> Unit = remember(navController) {
+        { navController.navigate(Route.GuestConversion) { launchSingleTop = true } }
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -1258,6 +1265,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1311,6 +1319,7 @@ private fun MainNavHostContent(
                                     }
                                 },
                             )
+                            }
                             }
                             }
                         }

@@ -1,5 +1,6 @@
 package com.bringyour.network.sidecar
 
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -25,6 +26,13 @@ interface SidecarHost {
      * (SidecarAppHostSnapshot.forgets), and it is never behind [state].
      */
     val forgets: StateFlow<Boolean>
+
+    /**
+     * Why Support has no Sidecar to write with, for its form
+     * (ui/support/SupportForm.kt). The sdk decides it, and keeps it while the
+     * Sidecar is on its way back (SidecarAppHostSnapshot.helpReasonId).
+     */
+    val help: StateFlow<SidecarHelp> get() = NoSidecarHelp
 
     val events: SharedFlow<SidecarHostEvent>
 
@@ -52,13 +60,15 @@ sealed interface SidecarHostState {
     // the host is opening the Sidecar and has no state from the core yet
     data object Starting : SidecarHostState
 
-    // the keychain is closed until the user unlocks the device (Direct Boot)
-    data object Locked : SidecarHostState
+    // the keychain is closed until the user unlocks the device (Direct Boot),
+    // or its key store doesn't open it; with what asks again
+    data class Locked(val retry: (() -> Unit)? = null) : SidecarHostState
 
     // the core's unenrolled, with its reason as the core names it: expired,
     // refused, parent_lost, session_ended or keystore_lost, or none before the
-    // first enrollment
-    data class Unenrolled(val reason: String) : SidecarHostState
+    // first enrollment; with what a person can do where only a new sign-in
+    // mends it
+    data class Unenrolled(val reason: String, val signIn: SidecarSignInAct? = null) : SidecarHostState
 
     // the core's offline, with its reason (subprotocol_store_failed, or none)
     data class Offline(val reason: String) : SidecarHostState
@@ -70,12 +80,13 @@ sealed interface SidecarHostState {
 
     // the host cannot run the sidecar for this network: a refusal's code, such
     // as an enrollment refused not_preview (AN-2), or a state it cannot read;
-    // with the sdk's own message for a person where it wrote one, and what
-    // tries again where that can mend it
+    // with the sdk's own message for a person where it wrote one, what tries
+    // again where that can mend it, and the sign-in as for Unenrolled
     data class Unavailable(
         val code: String,
         val message: String = "",
         val retry: (() -> Unit)? = null,
+        val signIn: SidecarSignInAct? = null,
     ) : SidecarHostState
 
     companion object {
@@ -105,6 +116,14 @@ sealed interface SidecarHostState {
         // an enrollment refused without a code the app knows (AN-28)
         const val UNAVAILABLE_ENROLL_REFUSED = "enroll_refused"
 
+        // it isn't set up and the phone has no network: it goes on by itself
+        // once there is one
+        const val UNAVAILABLE_NO_CONNECTION = "no_connection"
+
+        // the phone has a network, and the server didn't answer the set-up:
+        // the sdk asks again by itself
+        const val UNAVAILABLE_NO_ANSWER = "no_answer"
+
         // the keychain stays locked after the user unlocked: the key store
         // answered Failed, or something else stopped Unlock("")
         const val UNAVAILABLE_KEYSTORE_FAILED = "keystore_failed"
@@ -113,10 +132,19 @@ sealed interface SidecarHostState {
         // new sign-in mends it
         const val UNAVAILABLE_PERSON_UNKNOWN = "person_unknown"
 
+        // what is set up here is another member's of the network: nothing of
+        // it is shown, and the app can offer nothing that would mend it
+        const val UNAVAILABLE_OTHER_SIGN_IN = "other_sign_in"
+
         // NewSidecarLocal refused
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
     }
 }
+
+/** Why Support has no Sidecar, "" while it has one or may soon, and whether the phone has no network at all. */
+data class SidecarHelp(val reasonId: String = "", val offline: Boolean = false)
+
+private val NoSidecarHelp: StateFlow<SidecarHelp> = MutableStateFlow(SidecarHelp())
 
 /**
  * The state the sdk's host names (sidecar_app_host.go's SidecarAppHost*). A
@@ -127,18 +155,34 @@ internal fun sidecarHostStateOf(
     reasonId: String,
     message: String,
     retry: (() -> Unit)? = null,
+    signIn: SidecarSignInAct? = null,
 ): SidecarHostState = when (stateId) {
     "off" -> SidecarHostState.Off
     "not_signed_in" -> SidecarHostState.NotSignedIn
     "paused" -> SidecarHostState.Paused
     "starting" -> SidecarHostState.Starting
-    SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked
-    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId)
+    SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked(retry)
+    SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
     SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked
-    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry)
+    "unavailable" -> SidecarHostState.Unavailable(reasonId, message, retry, signIn)
     else -> SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_UNKNOWN_STATE)
+}
+
+/** What a person can do where only a new sign-in brings the sidecar back. The sdk says which (SidecarAppHostAct*). */
+enum class SidecarSignInAct {
+    // a guest, who could not come back after a sign-out: add a way to sign in to this account
+    ADD_SIGN_IN,
+
+    // sign out on this device and in again
+    SIGN_IN_AGAIN,
+}
+
+internal fun sidecarSignInActOf(actId: String): SidecarSignInAct? = when (actId) {
+    "add_sign_in" -> SidecarSignInAct.ADD_SIGN_IN
+    "sign_in_again" -> SidecarSignInAct.SIGN_IN_AGAIN
+    else -> null
 }
 
 /**

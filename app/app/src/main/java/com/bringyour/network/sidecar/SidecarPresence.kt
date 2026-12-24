@@ -8,13 +8,13 @@ import java.util.Base64
  * constant). Its defaults are [default]'s alone.
  */
 data class SidecarPresenceSettings(
-    // §16.6's Android origin: android:apk-key-hash: and the unpadded base64url
-    // SHA-256 of the one certificate that signs released builds
-    // ([androidApkKeyHashOrigin]). Empty until the owner names that
-    // certificate (K-104, QD-073), and while it is empty the app hands the sdk
-    // no presence signer: the core's origin table refuses every Android
-    // assertion until the same certificate's entry lands there.
-    val releaseOrigin: String,
+    // §16.6's Android origins, one for each certificate that a released build
+    // is signed with (QD-073), each android:apk-key-hash: and the unpadded
+    // base64url of its SHA-256 ([androidApkKeyHashOrigin]). The app holds no
+    // list of its own: the host fills this from the core's one table
+    // ([presenceReleaseOrigins]), the one the verifiers read. Empty here, and
+    // while it is empty the app hands the sdk no presence signer.
+    val releaseOrigins: List<String>,
     // How long one presence check may take, in milliseconds, from asking the
     // platform for the ceremony to the person's answer, past which it is
     // refused: 2 minutes, WebAuthn's usual ceiling for a user-verifying
@@ -27,7 +27,7 @@ data class SidecarPresenceSettings(
 ) {
     companion object {
         fun default() = SidecarPresenceSettings(
-            releaseOrigin = "",
+            releaseOrigins = emptyList(),
             ceremonyTimeoutMillis = 120_000,
             messageMaxByteCount = 4 * 1024,
         )
@@ -276,15 +276,14 @@ internal fun androidApkKeyHashOrigin(certificate: ByteArray): String =
  * signer (§18.5: none means another device approves, and an act the log
  * covers is not signed here). It hands one only when all of these hold:
  *
- * - the settings name §16.6's Android release origin, which waits on the
- *   owner's release certificate (K-104);
- * - this build's own signing certificate gives that origin ([appOrigin]), so a
- *   debug build, or one signed by any other certificate, never prompts for an
- *   assertion the core refuses;
+ * - the settings name §16.6's Android release origins;
+ * - this build's own signing certificate gives one of them, exactly
+ *   ([appOrigin]), so a debug build, or one signed by any other certificate,
+ *   never prompts for an assertion the core refuses;
  * - the flavor has a platform authenticator: the play flavor's Google Play
  *   services FIDO2 API; github, solana_dapp and ethos_dapp have none.
  *
- * The checks run in that order, so a build without the release origin asks
+ * The checks run in that order, so a build without release origins asks
  * nothing of the package manager or the flavor. Any fault answers none.
  */
 internal class SidecarPresenceSignerSource(
@@ -300,15 +299,18 @@ internal class SidecarPresenceSignerSource(
         null
     }
 
+    /** This build's origin where a released build has it, which a registration names; null for any other. */
+    fun releaseOrigin(): String? = try {
+        val origins = settings.releaseOrigins.filter {
+            it.startsWith(ANDROID_APK_KEY_HASH_ORIGIN_PREFIX) && ANDROID_APK_KEY_HASH_ORIGIN_PREFIX.length < it.length
+        }
+        if (origins.isEmpty()) null else appOrigin()?.takeIf { it in origins }
+    } catch (e: Throwable) {
+        null
+    }
+
     private fun signingNow(instance: String): SidecarPresenceSigning? {
-        if (!settings.releaseOrigin.startsWith(ANDROID_APK_KEY_HASH_ORIGIN_PREFIX) ||
-            settings.releaseOrigin.length == ANDROID_APK_KEY_HASH_ORIGIN_PREFIX.length
-        ) {
-            return null
-        }
-        if (appOrigin() != settings.releaseOrigin) {
-            return null
-        }
+        releaseOrigin() ?: return null
         val authenticator = authenticators.authenticator() ?: return null
         return SidecarPresenceSigning(instance, settings, authenticator, keys, encoder)
     }

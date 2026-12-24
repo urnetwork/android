@@ -17,7 +17,8 @@ import kotlinx.coroutines.launch
  * then goes by its [owner] instead. No Sidecar is opened for this.
  */
 internal class MemberFollow<T : ViewController>(
-    private val host: SdkSidecarHost,
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
     // the sdk is read here
     private val worker: ExecutorService,
     private val open: (Sidecar, Api) -> T,
@@ -40,7 +41,7 @@ internal class MemberFollow<T : ViewController>(
 
     fun start(scope: CoroutineScope) {
         scope.launch {
-            combine(host.state, host.forgets, host.sidecar, host.memberEnrollmentChanges, host.teamSignInChanges) { state, forgets, sidecar, _, _ ->
+            combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges, access.teamSignInChanges) { state, forgets, sidecar, _, _ ->
                 Triple(state, forgets, sidecar?.takeIf { sidecarSurfaceRuns(state) })
             }.collect { (state, forgets, sidecar) ->
                 worker.executeOrDrop {
@@ -55,8 +56,8 @@ internal class MemberFollow<T : ViewController>(
     fun isCurrent(controller: T): Boolean = followed?.let { it.controller === controller && it.enrollment.observationCurrent } == true
 
     private fun follow(sidecar: Sidecar?) {
-        val enrollment = sidecar?.let { runCatching { host.memberEnrollment(it) }.getOrNull() }
-        val api = sidecar?.let(host::teamSignIn)?.api()
+        val enrollment = sidecar?.let { runCatching { access.memberEnrollment(it) }.getOrNull() }
+        val api = sidecar?.let(access::teamSignIn)?.api()
         val held = followed
         if (sidecar != null && enrollment != null && api != null && held?.isOf(sidecar, enrollment) == true) return
         if (held != null) end(held)

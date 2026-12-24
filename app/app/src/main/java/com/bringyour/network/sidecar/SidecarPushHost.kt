@@ -91,8 +91,8 @@ class SidecarPushHost @Inject constructor(
         started = true
         // A read of what waits for the member must never occupy the timed vendor wake worker.
         val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-notices") }
-        DeliveryNotifications(context, host, deliveryWorker, post).start(scope)
-        ProgramNotifications(context, host, deliveryWorker).start(scope)
+        DeliveryNotifications(context, host, host, deliveryWorker, post).start(scope)
+        ProgramNotifications(context, host, host, deliveryWorker).start(scope)
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {
             host.state.collect { state ->
