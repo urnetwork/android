@@ -826,6 +826,15 @@
     <string name="bot_run_ended">Ta sesja zakończyła się, gdy aplikacja przeszła w tło. Nowa wiadomość rozpocznie nową.</string>
     <string name="bot_run_exited">Zakończono: %1$s</string>
     <string name="bot_run_exposed">Może zostać ujawnione</string>
+    <string name="bot_run_failed_busy">Model nie ma teraz wolnych zasobów. Spróbuj ponownie za kilka minut.</string>
+    <string name="bot_run_failed_credit">Saldo lub budżet tego nie pokrywa.</string>
+    <string name="bot_run_failed_disclosure">Najpierw zaakceptuj, kto widzi to, co jest wysyłane do tego modelu.</string>
+    <string name="bot_run_failed_engine">Model się zatrzymał lub był nieosiągalny. Spróbuj ponownie.</string>
+    <string name="bot_run_failed_long">Sesja jest za długa dla tego modelu. Skompaktuj ją lub wybierz inny model.</string>
+    <string name="bot_run_failed_model">Tego modelu nie można tu użyć. Wybierz inny.</string>
+    <string name="bot_run_failed_paused">Płatne wywołania modeli są teraz wstrzymane dla wszystkich.</string>
+    <string name="bot_run_failed_plan_limit">Twój plan u firmy tego modelu jest wyczerpany do czasu odnowienia limitu.</string>
+    <string name="bot_run_failed_unproved">Maszyna modelu nie potrafiła udowodnić, co uruchamia, więc nic nie zostało wysłane.</string>
     <string name="bot_run_gone_away">Ta część jest na urządzeniu, z którym nie ma teraz połączenia.</string>
     <string name="bot_run_gone_erased">Ta część została usunięta.</string>
     <string name="bot_run_gone_expired">Ta część nie jest już przechowywana.</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">Niezaufany tekst</string>
     <string name="bot_run_waiting_to_go">Czeka: %1$s</string>
     <string name="bot_runs">Uruchomienia</string>
+    <string name="bot_session_stop_unsure">Agent mógł się nie zatrzymać. Jeśli nadal pracuje, zatrzymaj go ponownie.</string>
     <string name="bot_sessions_another_device">Inne urządzenie</string>
     <string name="bot_sessions_context_used">Użyto %1$s kontekstu</string>
     <string name="bot_sessions_current">Bieżąca</string>

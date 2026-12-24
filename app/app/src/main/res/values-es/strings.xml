@@ -826,6 +826,15 @@
     <string name="bot_run_ended">Esta sesión terminó cuando la app pasó a segundo plano. Un mensaje nuevo inicia otra.</string>
     <string name="bot_run_exited">%1$s terminó</string>
     <string name="bot_run_exposed">Podría quedar expuesto</string>
+    <string name="bot_run_failed_busy">El modelo no tiene capacidad ahora mismo. Inténtalo de nuevo en unos minutos.</string>
+    <string name="bot_run_failed_credit">El saldo o un presupuesto no cubre esto.</string>
+    <string name="bot_run_failed_disclosure">Primero acepta quién ve lo que se envía a este modelo.</string>
+    <string name="bot_run_failed_engine">El modelo se detuvo o no se pudo acceder a él. Inténtalo de nuevo.</string>
+    <string name="bot_run_failed_long">La sesión es demasiado larga para este modelo. Compáctala o elige otro modelo.</string>
+    <string name="bot_run_failed_model">Este modelo no se puede usar aquí. Elige otro.</string>
+    <string name="bot_run_failed_paused">Las llamadas de pago a modelos están en pausa para todos ahora mismo.</string>
+    <string name="bot_run_failed_plan_limit">Tu plan con la empresa del modelo está agotado hasta que se restablezca su límite.</string>
+    <string name="bot_run_failed_unproved">La máquina del modelo no pudo demostrar qué ejecuta, así que no se envió nada.</string>
     <string name="bot_run_gone_away">Esta parte está en un dispositivo al que no se puede acceder ahora.</string>
     <string name="bot_run_gone_erased">Esta parte se ha borrado.</string>
     <string name="bot_run_gone_expired">Esta parte ya no se conserva.</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">Texto no confiable</string>
     <string name="bot_run_waiting_to_go">En espera: %1$s</string>
     <string name="bot_runs">Ejecuciones</string>
+    <string name="bot_session_stop_unsure">Puede que el agente no se haya detenido. Si sigue trabajando, deténlo de nuevo.</string>
     <string name="bot_sessions_another_device">Otro dispositivo</string>
     <string name="bot_sessions_context_used">%1$s de su contexto en uso</string>
     <string name="bot_sessions_current">Actual</string>

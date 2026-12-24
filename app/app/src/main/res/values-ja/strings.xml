@@ -826,6 +826,15 @@
     <string name="bot_run_ended">アプリがバックグラウンドに移ったため、このセッションは終了しました。新しいメッセージで新しいセッションが始まります。</string>
     <string name="bot_run_exited">%1$s が終了しました</string>
     <string name="bot_run_exposed">公開される可能性があるもの</string>
+    <string name="bot_run_failed_busy">モデルは現在混み合っています。数分後にもう一度お試しください。</string>
+    <string name="bot_run_failed_credit">残高または予算が足りません。</string>
+    <string name="bot_run_failed_disclosure">まず、このモデルに送信される内容を誰が見るかを承諾してください。</string>
+    <string name="bot_run_failed_engine">モデルが停止したか、接続できませんでした。もう一度お試しください。</string>
+    <string name="bot_run_failed_long">このセッションはこのモデルには長すぎます。圧縮するか、別のモデルを選んでください。</string>
+    <string name="bot_run_failed_model">このモデルはここでは使えません。別のモデルを選んでください。</string>
+    <string name="bot_run_failed_paused">有料のモデル呼び出しは現在、すべての人に対して一時停止しています。</string>
+    <string name="bot_run_failed_plan_limit">このモデルの会社のプランは、上限がリセットされるまで使い切った状態です。</string>
+    <string name="bot_run_failed_unproved">モデルのマシンが実行内容を証明できなかったため、何も送信されませんでした。</string>
     <string name="bot_run_gone_away">この部分は、現在接続できないデバイスにあります。</string>
     <string name="bot_run_gone_erased">この部分は消去されました。</string>
     <string name="bot_run_gone_expired">この部分はもう保存されていません。</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">信頼できないテキスト</string>
     <string name="bot_run_waiting_to_go">送信待ち: %1$s</string>
     <string name="bot_runs">実行</string>
+    <string name="bot_session_stop_unsure">エージェントは停止していない可能性があります。まだ動作している場合は、もう一度停止してください。</string>
     <string name="bot_sessions_another_device">別のデバイス</string>
     <string name="bot_sessions_context_used">コンテキストの %1$s を使用中</string>
     <string name="bot_sessions_current">現在</string>

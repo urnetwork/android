@@ -826,6 +826,15 @@
     <string name="bot_run_ended">Diese Sitzung endete, als die App in den Hintergrund ging. Eine neue Nachricht startet eine neue.</string>
     <string name="bot_run_exited">%1$s ist fertig</string>
     <string name="bot_run_exposed">Könnte offengelegt werden</string>
+    <string name="bot_run_failed_busy">Das Modell hat gerade keinen Platz. Versuche es in ein paar Minuten noch einmal.</string>
+    <string name="bot_run_failed_credit">Das Guthaben oder ein Budget reicht dafür nicht.</string>
+    <string name="bot_run_failed_disclosure">Akzeptiere zuerst, wer sieht, was an dieses Modell gesendet wird.</string>
+    <string name="bot_run_failed_engine">Das Modell hat angehalten oder war nicht erreichbar. Versuche es noch einmal.</string>
+    <string name="bot_run_failed_long">Die Sitzung ist zu lang für dieses Modell. Verdichte sie oder wähle ein anderes Modell.</string>
+    <string name="bot_run_failed_model">Dieses Modell kann hier nicht verwendet werden. Wähle ein anderes.</string>
+    <string name="bot_run_failed_paused">Bezahlte Modellaufrufe sind gerade für alle angehalten.</string>
+    <string name="bot_run_failed_plan_limit">Dein Tarif bei der Firma des Modells ist aufgebraucht, bis sein Limit zurückgesetzt wird.</string>
+    <string name="bot_run_failed_unproved">Der Rechner des Modells konnte nicht nachweisen, was auf ihm läuft. Es wurde nichts gesendet.</string>
     <string name="bot_run_gone_away">Dieser Teil liegt auf einem Gerät, das gerade nicht erreichbar ist.</string>
     <string name="bot_run_gone_erased">Dieser Teil wurde gelöscht.</string>
     <string name="bot_run_gone_expired">Dieser Teil wird nicht mehr aufbewahrt.</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">Nicht vertrauenswürdiger Text</string>
     <string name="bot_run_waiting_to_go">Wartet: %1$s</string>
     <string name="bot_runs">Ausführungen</string>
+    <string name="bot_session_stop_unsure">Der Agent hat vielleicht nicht angehalten. Wenn er noch arbeitet, stoppe ihn erneut.</string>
     <string name="bot_sessions_another_device">Anderes Gerät</string>
     <string name="bot_sessions_context_used">%1$s des Kontexts belegt</string>
     <string name="bot_sessions_current">Aktuell</string>

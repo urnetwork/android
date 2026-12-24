@@ -826,6 +826,15 @@
     <string name="bot_run_ended">این جلسه وقتی برنامه به پس‌زمینه رفت پایان یافت. پیام جدید جلسه جدیدی را شروع می‌کند.</string>
     <string name="bot_run_exited">%1$s تمام شد</string>
     <string name="bot_run_exposed">ممکن است افشا شود</string>
+    <string name="bot_run_failed_busy">مدل اکنون ظرفیت ندارد. چند دقیقه دیگر دوباره امتحان کنید.</string>
+    <string name="bot_run_failed_credit">موجودی یا بودجه برای این کافی نیست.</string>
+    <string name="bot_run_failed_disclosure">ابتدا بپذیرید چه کسی آنچه را به این مدل فرستاده می‌شود می‌بیند.</string>
+    <string name="bot_run_failed_engine">مدل متوقف شد یا در دسترس نبود. دوباره امتحان کنید.</string>
+    <string name="bot_run_failed_long">این نشست برای این مدل بیش از حد طولانی است. آن را فشرده کنید یا مدل دیگری انتخاب کنید.</string>
+    <string name="bot_run_failed_model">از این مدل نمی‌توان اینجا استفاده کرد. مدل دیگری انتخاب کنید.</string>
+    <string name="bot_run_failed_paused">فراخوانی‌های پولی مدل‌ها اکنون برای همه متوقف شده است.</string>
+    <string name="bot_run_failed_plan_limit">طرح شما نزد شرکت این مدل تا بازنشانی سقف آن تمام شده است.</string>
+    <string name="bot_run_failed_unproved">دستگاه مدل نتوانست ثابت کند چه چیزی اجرا می‌کند، بنابراین چیزی فرستاده نشد.</string>
     <string name="bot_run_gone_away">این بخش روی دستگاهی است که اکنون در دسترس نیست.</string>
     <string name="bot_run_gone_erased">این بخش پاک شده است.</string>
     <string name="bot_run_gone_expired">این بخش دیگر نگه‌داری نمی‌شود.</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">متن غیرقابل اعتماد</string>
     <string name="bot_run_waiting_to_go">در انتظار ارسال: %1$s</string>
     <string name="bot_runs">اجراها</string>
+    <string name="bot_session_stop_unsure">شاید عامل متوقف نشده باشد. اگر هنوز کار می‌کند، دوباره آن را متوقف کنید.</string>
     <string name="bot_sessions_another_device">دستگاهی دیگر</string>
     <string name="bot_sessions_context_used">%1$s از زمینه‌اش استفاده شده</string>
     <string name="bot_sessions_current">کنونی</string>

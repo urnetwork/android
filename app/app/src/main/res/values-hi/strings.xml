@@ -826,6 +826,15 @@
     <string name="bot_run_ended">ऐप के बैकग्राउंड में जाने पर यह सत्र समाप्त हो गया। नया संदेश नया सत्र शुरू करता है।</string>
     <string name="bot_run_exited">%1$s पूरा हुआ</string>
     <string name="bot_run_exposed">उजागर हो सकता है</string>
+    <string name="bot_run_failed_busy">मॉडल में अभी जगह नहीं है। कुछ मिनट बाद फिर कोशिश करें।</string>
+    <string name="bot_run_failed_credit">बैलेंस या बजट इसके लिए काफ़ी नहीं है।</string>
+    <string name="bot_run_failed_disclosure">पहले स्वीकार करें कि इस मॉडल को भेजी गई चीज़ें कौन देखता है।</string>
+    <string name="bot_run_failed_engine">मॉडल रुक गया या उस तक पहुँचा नहीं जा सका। फिर कोशिश करें।</string>
+    <string name="bot_run_failed_long">यह सत्र इस मॉडल के लिए बहुत लंबा है। इसे संक्षिप्त करें या दूसरा मॉडल चुनें।</string>
+    <string name="bot_run_failed_model">यह मॉडल यहाँ इस्तेमाल नहीं किया जा सकता। कोई दूसरा चुनें।</string>
+    <string name="bot_run_failed_paused">मॉडल की सशुल्क कॉल अभी सभी के लिए रुकी हुई हैं।</string>
+    <string name="bot_run_failed_plan_limit">मॉडल की कंपनी के साथ आपका प्लान उसकी सीमा रीसेट होने तक खत्म हो चुका है।</string>
+    <string name="bot_run_failed_unproved">मॉडल की मशीन साबित नहीं कर सकी कि वह क्या चलाती है, इसलिए कुछ नहीं भेजा गया।</string>
     <string name="bot_run_gone_away">यह भाग ऐसे डिवाइस पर है जिस तक अभी नहीं पहुँचा जा सकता।</string>
     <string name="bot_run_gone_erased">यह भाग मिटा दिया गया है।</string>
     <string name="bot_run_gone_expired">यह भाग अब नहीं रखा जाता।</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">अविश्वसनीय टेक्स्ट</string>
     <string name="bot_run_waiting_to_go">भेजे जाने की प्रतीक्षा में: %1$s</string>
     <string name="bot_runs">रन</string>
+    <string name="bot_session_stop_unsure">हो सकता है एजेंट रुका न हो। अगर वह अब भी काम कर रहा है, तो उसे फिर से रोकें।</string>
     <string name="bot_sessions_another_device">दूसरा डिवाइस</string>
     <string name="bot_sessions_context_used">इसके संदर्भ का %1$s उपयोग में</string>
     <string name="bot_sessions_current">मौजूदा</string>

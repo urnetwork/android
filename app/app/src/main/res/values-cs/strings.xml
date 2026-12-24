@@ -826,6 +826,15 @@
     <string name="bot_run_ended">Tato relace skončila, když aplikace přešla do pozadí. Nová zpráva zahájí novou.</string>
     <string name="bot_run_exited">%1$s skončil</string>
     <string name="bot_run_exposed">Může být odhaleno</string>
+    <string name="bot_run_failed_busy">Model teď nemá volnou kapacitu. Zkuste to znovu za několik minut.</string>
+    <string name="bot_run_failed_credit">Zůstatek nebo rozpočet na to nestačí.</string>
+    <string name="bot_run_failed_disclosure">Nejprve přijměte, kdo vidí, co se tomuto modelu posílá.</string>
+    <string name="bot_run_failed_engine">Model se zastavil nebo nebyl dostupný. Zkuste to znovu.</string>
+    <string name="bot_run_failed_long">Relace je na tento model příliš dlouhá. Zhustěte ji, nebo vyberte jiný model.</string>
+    <string name="bot_run_failed_model">Tento model tu nelze použít. Vyberte jiný.</string>
+    <string name="bot_run_failed_paused">Placená volání modelů jsou teď pozastavena pro všechny.</string>
+    <string name="bot_run_failed_plan_limit">Váš tarif u společnosti tohoto modelu je vyčerpán, dokud se jeho limit neobnoví.</string>
+    <string name="bot_run_failed_unproved">Stroj modelu nedokázal prokázat, co na něm běží, takže nebylo nic odesláno.</string>
     <string name="bot_run_gone_away">Tato část je na zařízení, které teď není dostupné.</string>
     <string name="bot_run_gone_erased">Tato část byla vymazána.</string>
     <string name="bot_run_gone_expired">Tato část už není uložená.</string>
@@ -884,6 +893,7 @@
     <string name="bot_run_untrusted_text">Nedůvěryhodný text</string>
     <string name="bot_run_waiting_to_go">Čeká na odeslání: %1$s</string>
     <string name="bot_runs">Běhy</string>
+    <string name="bot_session_stop_unsure">Agent se možná nezastavil. Pokud stále pracuje, zastavte ho znovu.</string>
     <string name="bot_sessions_another_device">Jiné zařízení</string>
     <string name="bot_sessions_context_used">Využito %1$s kontextu</string>
     <string name="bot_sessions_current">Aktuální</string>

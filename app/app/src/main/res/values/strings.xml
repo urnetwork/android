@@ -869,6 +869,15 @@
     <string name="bot_run_ended">This session ended when the app went to the background. A new message starts a new one.</string>
     <string name="bot_run_exited">%1$s finished</string>
     <string name="bot_run_exposed">Could be exposed</string>
+    <string name="bot_run_failed_busy">The model has no room right now. Try again in a few minutes.</string>
+    <string name="bot_run_failed_credit">The balance or a budget doesn’t cover this.</string>
+    <string name="bot_run_failed_disclosure">First accept who sees what is sent to this model.</string>
+    <string name="bot_run_failed_engine">The model stopped or couldn’t be reached. Try again.</string>
+    <string name="bot_run_failed_long">The session is too long for this model. Compact it or choose another model.</string>
+    <string name="bot_run_failed_model">This model can’t be used here. Choose another one.</string>
+    <string name="bot_run_failed_paused">Paid model calls are paused for everyone right now.</string>
+    <string name="bot_run_failed_plan_limit">Your plan with the model’s company is used up until its limit resets.</string>
+    <string name="bot_run_failed_unproved">The model’s machine couldn’t prove what it runs, so nothing was sent.</string>
     <string name="bot_run_gone_away">This part is on a device that can’t be reached now.</string>
     <string name="bot_run_gone_erased">This part was erased.</string>
     <string name="bot_run_gone_expired">This part isn’t kept any more.</string>
@@ -927,6 +936,7 @@
     <string name="bot_run_untrusted_text">Untrusted text</string>
     <string name="bot_run_waiting_to_go">Waiting to go: %1$s</string>
     <string name="bot_runs">Runs</string>
+    <string name="bot_session_stop_unsure">The agent may not have stopped. If it’s still working, stop it again.</string>
     <string name="bot_sessions_another_device">Another device</string>
     <string name="bot_sessions_context_used">%1$s of its context used</string>
     <string name="bot_sessions_current">Current</string>
