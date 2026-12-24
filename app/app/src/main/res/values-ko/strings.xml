@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">참여</string>
     <string name="bot_sessions_join_holder">%1$s에서 사용 중</string>
     <string name="bot_sessions_join_scope">메시지를 보고 지시를 보내세요. 에이전트가 작업 중이면 지시가 대기열에 들어갑니다.</string>
-    <string name="bot_sessions_last_active">마지막 활동: %1$s</string>
     <string name="bot_sessions_leave">나가기</string>
     <string name="bot_sessions_list_failed">세션을 읽을 수 없습니다.</string>
     <string name="bot_sessions_no_harness">이 기기가 에이전트를 실행할 준비가 되면 여기에 세션이 표시됩니다.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">수익 배수</string>
     <string name="earnings">수익</string>
     <string name="earnings_address_placeholder">Bittensor 주소 입력</string>
+    <string name="earnings_copy_address">주소 복사</string>
     <string name="earnings_emails_setting">수익 이메일 받기</string>
     <string name="earnings_top200_body">SN25 검증자의 Top 200처럼, 내 기기가 제공에 사용하는 고유 IP 프리픽스를 기준으로 순위를 매깁니다. 상위 채굴자는 tempo마다 SN25α를 받습니다.</string>
     <string name="earnings_top200_claiming_soon">곧 자리 확보가 열립니다</string>

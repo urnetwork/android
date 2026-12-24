@@ -164,14 +164,18 @@ internal fun ApprovalNotes(notes: List<ApprovalNote>, tone: KitTone? = null) {
     }
 }
 
-/** A sentence in the person's language; null for one that this build has no words for. */
+private val SENTENCE_ASKS = Regex("""%\d\$s""")
+
+/** A sentence in the person's language; null for one that this build has no words for, or without what they ask for. */
 @Composable
 internal fun approvalSentence(note: ApprovalNote): String? {
     val id = approvalNoteWords[note.id] ?: return null
     val words = stringResource(id)
     if ('%' !in words) return words
-    // the one thing a sentence asks for is the name of the line that it is about
-    return approvalFieldLabel(note.fieldId)?.let { stringResource(id, stringResource(it)) }
+    // the name of the line that it is about, or a device and the time when it began what may already have been done
+    val asked = approvalFieldLabel(note.fieldId)?.let { listOf(stringResource(it)) }
+        ?: listOf("device", "time").mapNotNull { said -> note.values.firstOrNull { it.id == said }?.let { approvalValueText(it) } }
+    return if (asked.size == SENTENCE_ASKS.findAll(words).distinctBy { it.value }.count()) stringResource(id, *asked.toTypedArray()) else null
 }
 
 /** Lines, each its label and its values. */

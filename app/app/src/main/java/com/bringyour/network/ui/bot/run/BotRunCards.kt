@@ -25,6 +25,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitCode
 import com.bringyour.network.ui.kit.KitEnd
@@ -438,5 +439,16 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
         ).joinToString("\n"),
         details = { ApprovalPageParts(approval.page, approval.text) },
+    )
+}
+
+/** Under the cards that say a device was offline when the person went on here: from now on nothing waits for them because of it. It answers no card. */
+@Composable
+internal fun BotStopAsking(stopAskingId: String, onStop: () -> Unit) {
+    if (stopAskingId.isEmpty() || stopAskingId == Sdk.SidecarThreadStopAskingStopped) return
+    if (stopAskingId == Sdk.SidecarThreadStopAskingFailed) FailedLine("")
+    KitButton(
+        KitAction(stringResource(R.string.bot_run_stop_asking_away), onClick = onStop), KitWeight.Text,
+        busy = stopAskingId == Sdk.SidecarThreadStopAskingAsking,
     )
 }

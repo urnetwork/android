@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">Beitreten</string>
     <string name="bot_sessions_join_holder">Aktiv auf %1$s</string>
     <string name="bot_sessions_join_scope">Du kannst Nachrichten lesen und Anfragen senden. Ist der Agent beschäftigt, wartet deine Anfrage.</string>
-    <string name="bot_sessions_last_active">Zuletzt aktiv: %1$s</string>
     <string name="bot_sessions_leave">Verlassen</string>
     <string name="bot_sessions_list_failed">Sitzungen konnten nicht gelesen werden.</string>
     <string name="bot_sessions_no_harness">Sitzungen erscheinen hier, sobald dieses Gerät bereit ist, Agenten auszuführen.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">Verdienst-Multiplikatoren</string>
     <string name="earnings">Einnahmen</string>
     <string name="earnings_address_placeholder">Bittensor-Adresse eingeben</string>
+    <string name="earnings_copy_address">Adresse kopieren</string>
     <string name="earnings_emails_setting">Sende mir E-Mails zu meinen Einnahmen</string>
     <string name="earnings_top200_body">Gerankt wie die Top 200 des SN25-Validators, nach den verschiedenen IP-Präfixen, von denen deine Geräte bereitstellen. Head-Miner verdienen SN25α in jedem Tempo.</string>
     <string name="earnings_top200_claiming_soon">Bald kannst du Plätze sichern</string>

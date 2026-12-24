@@ -67,7 +67,7 @@ class SupportWiringTest {
         assertEquals(1, buttons)
         val sheet = between(source("ui/support/SupportSheets.kt"), "internal fun SupportNoticeSheet(", "\n}\n")
         // it names the very text the sheet shows, which is there whole
-        assertTrue(sheet.contains("KitAction(stringResource(R.string.support_understand)) { actions.acknowledge(text) }"))
+        assertTrue(sheet.contains("KitAction(stringResource(R.string.support_understand), enabled = reading?.read == true) { actions.acknowledge(text) }"))
         assertTrue(sheet.contains("SupportNoticeText(text)"))
         val whole = between(source("ui/support/SupportSheets.kt"), "internal fun ColumnScope.SupportNoticeText(", "\n}\n")
         for (part in listOf("text.summary", "text.exposed", "text.privateLines", "words.edition")) assertTrue(part, whole.contains(part))
@@ -161,7 +161,11 @@ class SupportWiringTest {
             } else {
                 assertEquals(file.name, listOf<String>(), logs)
             }
-            for (store in listOf("getSharedPreferences", "openFileOutput", "println(")) {
+            // beside an item's number, whose its notification is, and nothing else
+            val kept = if (file.name == "SupportReplyNotification.kt") listOf("putString(notification.entry, owner)") else emptyList()
+            assertEquals(file.name, kept, Regex("""\bput(?!Extra)\w+\([^)]*\)""").findAll(text).map { it.value }.toList())
+            assertEquals(file.name, kept.size, Regex("getSharedPreferences").findAll(text).count())
+            for (store in listOf("openFileOutput", "println(")) {
                 assertFalse("${file.name} $store", text.contains(store))
             }
         }

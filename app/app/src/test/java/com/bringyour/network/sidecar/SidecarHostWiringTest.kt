@@ -142,8 +142,10 @@ class SidecarHostWiringTest {
         // no log line in the push files, the host's or the session's, can name a token (I-7)
         assertFalse(push.contains("Log."))
         val pushHost = source("sidecar/SidecarPushHost.kt")
-        assertTrue(pushHost.contains("Log.i(TAG, \"[push]token: \${status.javaClass.simpleName}\")"))
-        assertFalse(pushHost.contains("value"))
+        assertEquals(
+            listOf("Log.i(TAG, \"[push]token: \${status.javaClass.simpleName}\")", "Log.i(TAG, \"[push]wake ended: \$end\")"),
+            Regex("""Log\.\w+\(.*?"\)""").findAll(pushHost).map { it.value }.toList(),
+        )
         val initialize = between(source("MainApplication.kt"), "private fun initializeApplicationState(initialized: () -> Unit) {", "\n    }\n")
         val search = initialize.indexOf("sidecarSearchHost.start()")
         assertTrue(0 <= search)

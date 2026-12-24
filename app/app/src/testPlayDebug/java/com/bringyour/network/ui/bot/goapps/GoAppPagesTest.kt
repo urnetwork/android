@@ -138,7 +138,14 @@ class GoAppPagesTest : ScreenshotTest() {
     fun aNewOneOpensOnceItIsMadeAndOnlyForWhoWaitsForIt() {
         var make by mutableStateOf<GoAppMake?>(null)
         var open by mutableStateOf(true)
-        show { GoAppNew(make, open, listActions) { open = false } }
+        // the controller forgets an answer that was dismissed
+        val forgets = object : GoAppsActions by listActions {
+            override fun dismissMake() {
+                listActions.dismissMake()
+                make = null
+            }
+        }
+        show { GoAppNew(make, open, forgets) { open = false } }
         make = GoAppMake("board", making = true)
         compose.waitForIdle()
         assertEquals(emptyList<String>(), asked)
@@ -146,6 +153,7 @@ class GoAppPagesTest : ScreenshotTest() {
         compose.waitForIdle()
         assertEquals(listOf("open repo:board", "dismiss"), asked)
         assertEquals(false, open)
+        assertEquals(null, make)
 
         asked.clear()
         // closed while it was being made
@@ -189,7 +197,7 @@ class GoAppPagesTest : ScreenshotTest() {
         assertEquals(listOf("edit home/notes-api/main.go:14"), asked)
         asked.clear()
         tap("Add module")
-        compose.onNodeWithText("mod.example/router", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNode(hasText("mod.example/router", substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertExists()
         assertEquals(emptyList<String>(), asked)
         inDialog("Add module").performClick()
         assertEquals(listOf("add modules"), asked)
@@ -200,7 +208,7 @@ class GoAppPagesTest : ScreenshotTest() {
     fun severalMissingPackagesAreAllNamedBeforeTheyAreAdded() {
         build(sample.faulty.copy(build = GoAppBuild(faulty = true, missingImports = listOf("mod.example/router", "mod.example/markdown"))))
         tap("Add module")
-        compose.onNodeWithText("mod.example/markdown", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNode(hasText("mod.example/markdown", substring = true) and hasAnyAncestor(isDialog()), useUnmergedTree = true).assertExists()
         inDialog("Add module").performClick()
         assertEquals(listOf("add modules"), asked)
     }

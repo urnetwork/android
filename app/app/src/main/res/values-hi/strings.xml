@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">जुड़ें</string>
     <string name="bot_sessions_join_holder">%1$s पर इस्तेमाल में है</string>
     <string name="bot_sessions_join_scope">संदेश देखें और निर्देश भेजें। अगर एजेंट व्यस्त है, तो आपका निर्देश कतार में रहेगा।</string>
-    <string name="bot_sessions_last_active">पिछली गतिविधि: %1$s</string>
     <string name="bot_sessions_leave">छोड़ें</string>
     <string name="bot_sessions_list_failed">सत्र पढ़े नहीं जा सके।</string>
     <string name="bot_sessions_no_harness">जब यह डिवाइस एजेंट चलाने के लिए तैयार होगा, सत्र यहां दिखेंगे।</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">कमाई गुणक</string>
     <string name="earnings">आय</string>
     <string name="earnings_address_placeholder">Bittensor पता डालें</string>
+    <string name="earnings_copy_address">पता कॉपी करें</string>
     <string name="earnings_emails_setting">मुझे आय के ईमेल भेजें</string>
     <string name="earnings_top200_body">SN25 वैलिडेटर के टॉप 200 की तरह रैंक किया गया, उन अलग-अलग IP प्रीफ़िक्स के आधार पर जिनसे आपके डिवाइस प्रदान करते हैं। शीर्ष माइनर हर tempo में SN25α कमाते हैं।</string>
     <string name="earnings_top200_claiming_soon">जगह पक्की करना जल्द शुरू होगा</string>

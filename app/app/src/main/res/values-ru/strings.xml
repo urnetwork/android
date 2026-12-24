@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">Подключиться</string>
     <string name="bot_sessions_join_holder">Используется на %1$s</string>
     <string name="bot_sessions_join_scope">Читайте сообщения и отправляйте запросы. Если агент занят, ваш запрос подождёт.</string>
-    <string name="bot_sessions_last_active">Последняя активность: %1$s</string>
     <string name="bot_sessions_leave">Выйти</string>
     <string name="bot_sessions_list_failed">Не удалось прочитать сеансы.</string>
     <string name="bot_sessions_no_harness">Сеансы появятся здесь, когда это устройство будет готово запускать агентов.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">Множители заработка</string>
     <string name="earnings">Заработок</string>
     <string name="earnings_address_placeholder">Введите адрес Bittensor</string>
+    <string name="earnings_copy_address">Скопировать адрес</string>
     <string name="earnings_emails_setting">Присылать мне письма о заработке</string>
     <string name="earnings_top200_body">Рейтинг как у Топ-200 валидатора SN25: по уникальным IP-префиксам, с которых ваши устройства предоставляют подключение. Ведущие майнеры получают SN25α в каждом tempo.</string>
     <string name="earnings_top200_claiming_soon">Занять место скоро будет можно</string>

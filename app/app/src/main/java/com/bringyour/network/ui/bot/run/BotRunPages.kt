@@ -212,4 +212,5 @@ internal class BotRunCalls(private val pages: BotRunPages) : BotRunActions, BotR
     fun firstPassTold(first: BotRunFirstPass) = run?.firstPassTold(first.agentId, first.runId) ?: Unit
     fun readOutput(rowKey: String, offset: Long) = thread?.readOutput(rowKey, offset) ?: Unit
     fun closeOutput() = thread?.closeOutput() ?: Unit
+    fun stopAskingAway() = thread?.stopAskingAway() ?: Unit
 }

@@ -69,11 +69,39 @@ class ApprovalPartsTest {
 
     // one that asked for more would end the app where it is drawn
     @Test
-    fun aSentenceAsksForNothingButItsLine() {
-        for (id in approvalNoteWords.values) {
+    fun aSentenceAsksForNothingButItsLineOrADeviceAndATime() {
+        for ((note, id) in approvalNoteWords) {
             val words = context.getString(id)
-            assertEquals(words, if ('%' in words) listOf("%1\$s") else emptyList<String>(), Regex("%[0-9$]*[a-z%]").findAll(words).map { it.value }.toList())
+            val asks = when {
+                '%' !in words -> emptyList()
+                note.startsWith("act_") && note != Sdk.SidecarApprovalNoteActOffline -> listOf("%1\$s", "%2\$s")
+                else -> listOf("%1\$s")
+            }
+            assertEquals(words, asks, Regex("%[0-9$]*[a-z%]").findAll(words).map { it.value }.sorted().toList())
         }
+    }
+
+    // what may already have been done stands in the person's language, with the device and when it began
+    @Test
+    fun whatADeviceMayAlreadyHaveDoneNamesItAndTheTime() {
+        val device = ApprovalValue("device", Sdk.SidecarApprovalValueDevice, "sam-laptop")
+        val time = ApprovalValue("time", Sdk.SidecarApprovalValueTime, number = 1_766_000_000_000)
+        var at = ""
+        show {
+            at = approvalTime(time.number)
+            ApprovalNotes(
+                listOf(
+                    ApprovalNote("it was done", id = Sdk.SidecarApprovalNoteActDone, values = listOf(device, time)),
+                    ApprovalNote("it was away", id = Sdk.SidecarApprovalNoteActOffline, values = listOf(device)),
+                    // without the time that its words ask for, the core's own sentence stands
+                    ApprovalNote("it was tried", id = Sdk.SidecarApprovalNoteActUncertain, values = listOf(device)),
+                ),
+            )
+        }
+        assertEquals(1, count("sam-laptop already did exactly this action ($at), before the session went on here. If you approve, it happens again."))
+        assertEquals(1, count("sam-laptop was offline when you went on here. It may have done this already."))
+        assertEquals(1, count("it was tried"))
+        for (own in listOf("it was done", "it was away")) assertEquals(own, 0, count(own))
     }
 
     @Test

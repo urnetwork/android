@@ -306,7 +306,7 @@ internal fun GoAppBuildLine(build: GoAppBuild) {
 private fun KitColumnScope.addresses(ui: GoAppUi, links: GoAppLinks) {
     rows(ui.addresses, key = { "address:" + it.host }) { address ->
         val copy = rememberKitCopy()
-        val copies = stringResource(R.string.crypto_invoice_copy_address)
+        val copies = stringResource(R.string.earnings_copy_address)
         KitRow(
             title = pageAddress(address.host),
             titleLines = 2,

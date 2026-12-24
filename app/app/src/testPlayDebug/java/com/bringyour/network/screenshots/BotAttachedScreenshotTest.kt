@@ -219,7 +219,8 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
         disclosure = terms.disclosure?.copy(
             exposed = listOf(
                 "The task you send", "Files in ~/work/web that it opens", "The output of the commands it runs", "The names of the branches and the last commits",
-                "The names of the tools and services this session has connected",
+                "The names of the tools and services this session has connected", "The times when you opened and closed the session",
+                "The versions of the tools that its folder names",
             ),
         ),
     )

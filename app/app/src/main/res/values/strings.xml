@@ -1186,7 +1186,6 @@
     <string name="bot_sessions_join">Join</string>
     <string name="bot_sessions_join_holder">In use on %1$s</string>
     <string name="bot_sessions_join_scope">Watch messages and send prompts. If the agent is busy, your prompt waits.</string>
-    <string name="bot_sessions_last_active">Last active %1$s</string>
     <string name="bot_sessions_leave">Leave</string>
     <string name="bot_sessions_list_failed">Sessions couldn’t be read.</string>
     <string name="bot_sessions_no_harness">Sessions show here once this device is ready to run agents.</string>
@@ -2791,6 +2790,7 @@
     <string name="earning_multipliers">Earning multipliers</string>
     <string name="earnings">Earnings</string>
     <string name="earnings_address_placeholder">Enter a Bittensor address</string>
+    <string name="earnings_copy_address">Copy address</string>
     <string name="earnings_email_support">Questions about earlier payouts? Email support@ur.io.</string>
     <string name="earnings_emails_setting">Send me earnings emails</string>
     <string name="earnings_top200_body">Ranked like the SN25 validator\'s Top 200, by the distinct IP prefixes your devices provide from. Head miners earn SN25α every tempo.</string>

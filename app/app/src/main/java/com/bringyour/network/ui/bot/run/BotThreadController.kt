@@ -46,6 +46,8 @@ internal data class BotThreadUi(
     val told: BotThreadTold = BotThreadTold(),
     // the session's files open on its own device alone
     val filesElsewhere: Boolean = false,
+    // an Sdk.SidecarThreadStopAsking* value, "" where no card tells of a device that was away
+    val stopAskingId: String = "",
 )
 
 /** What the person can tell the agent of a thread now. */
@@ -303,6 +305,7 @@ internal class SdkBotThreadController(
                 BotThreadTold(it.sending, it.sentCount, it.stopping, it.answeringId, it.failed, it.failedId, it.requestId)
             },
             filesElsewhere = snapshot.filesElsewhere,
+            stopAskingId = snapshot.stopAskingId,
         )
     }
 }

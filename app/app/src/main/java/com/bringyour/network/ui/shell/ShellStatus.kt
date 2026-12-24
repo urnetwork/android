@@ -60,7 +60,6 @@ import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.sdk.Sdk
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -97,8 +96,8 @@ internal fun ShellBarLine(bar: ShellBar?, onOpen: (screenId: String) -> Unit) {
  */
 @Composable
 internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit) {
-    val code = warningId == Sdk.SidecarShellWarningOnlyDevice
-    if (!code && warningId != Sdk.SidecarShellWarningOnlyStore) return
+    val code = warningId == "only_device"
+    if (!code && warningId != "only_store") return
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
             KitRow(

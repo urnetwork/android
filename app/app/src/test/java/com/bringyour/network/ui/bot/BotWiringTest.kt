@@ -73,8 +73,15 @@ class BotWiringTest {
         )
         // a harness is the controller's, and so is each answer the core gives
         for (forbidden in listOf("newHarness(", ".harness(", ".continue_(", ".manage(", ".attach(", ".abort(", ".registerRemoteKey(", "JSONObject", "SidecarJson")) {
-            assertEquals(forbidden, listOf<String>(), sources.filter { it.readText().contains(forbidden) }.map { it.name })
+            // the answer to another device's dialog is written as the core takes it, and nothing is read from one
+            val writes = if (forbidden == "JSONObject") listOf("BotRemoteSession.kt") else emptyList()
+            assertEquals(forbidden, writes, sources.filter { it.readText().contains(forbidden) }.map { it.name })
         }
+        val answers = sources.single { it.name == "BotRemoteSession.kt" }.readText()
+        assertEquals(
+            listOf("JSONObject\n", "JSONObject().put(name, value).toString()"),
+            Regex("""JSONObject(\n|.*toString\(\))""").findAll(answers).map { it.value }.toList(),
+        )
         // what the person writes and what a run shows is never logged
         assertEquals(listOf<String>(), sources.filter { Regex("""\bLog\.[a-z]\(""").containsMatchIn(it.readText()) }.map { it.name })
     }

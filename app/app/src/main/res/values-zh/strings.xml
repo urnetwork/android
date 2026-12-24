@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">加入</string>
     <string name="bot_sessions_join_holder">正在 %1$s 上使用</string>
     <string name="bot_sessions_join_scope">查看消息并发送指令。智能体忙碌时，指令会排队等候。</string>
-    <string name="bot_sessions_last_active">上次活动：%1$s</string>
     <string name="bot_sessions_leave">离开</string>
     <string name="bot_sessions_list_failed">无法读取会话。</string>
     <string name="bot_sessions_no_harness">此设备准备好运行智能体后，会话会显示在这里。</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">收益倍增器</string>
     <string name="earnings">收益</string>
     <string name="earnings_address_placeholder">输入 Bittensor 地址</string>
+    <string name="earnings_copy_address">复制地址</string>
     <string name="earnings_emails_setting">向我发送收益邮件</string>
     <string name="earnings_top200_body">排名方式与 SN25 验证者的前 200 名相同，按您的设备用于提供的不同 IP 前缀计算。头部矿工在每个 tempo 赚取 SN25α。</string>
     <string name="earnings_top200_claiming_soon">席位获取即将开放</string>

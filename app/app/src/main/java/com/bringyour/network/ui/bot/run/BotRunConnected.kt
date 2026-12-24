@@ -103,6 +103,7 @@ internal fun BotRunHere(
                 approvals.forEach { approval -> BotApprovalCard(approval, onDecide = { calls.decide(approval, it) }) }
                 deliveries.forEach { DeliveryCard(it, calls) }
                 elsewhere.forEach { BotApprovalElsewhere(it) }
+                BotStopAsking(thread?.stopAskingId.orEmpty(), onStop = calls::stopAskingAway)
                 aside?.invoke()
                 asked.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
                 waits.forEach { BotRunQuestionCard(it, calls) }

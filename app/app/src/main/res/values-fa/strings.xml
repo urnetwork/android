@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">پیوستن</string>
     <string name="bot_sessions_join_holder">در حال استفاده در %1$s</string>
     <string name="bot_sessions_join_scope">پیام‌ها را ببینید و درخواست بفرستید. اگر عامل مشغول باشد، درخواستتان منتظر می‌ماند.</string>
-    <string name="bot_sessions_last_active">آخرین فعالیت: %1$s</string>
     <string name="bot_sessions_leave">ترک</string>
     <string name="bot_sessions_list_failed">نشست‌ها خوانده نشدند.</string>
     <string name="bot_sessions_no_harness">نشست‌ها وقتی این دستگاه برای اجرای عامل‌ها آماده شود، اینجا نشان داده می‌شوند.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">ضریب‌های درآمد</string>
     <string name="earnings">درآمد</string>
     <string name="earnings_address_placeholder">یک آدرس Bittensor وارد کنید</string>
+    <string name="earnings_copy_address">کپی آدرس</string>
     <string name="earnings_emails_setting">ایمیل‌های درآمد را برایم بفرستید</string>
     <string name="earnings_top200_body">رتبه‌بندی به روش Top 200 اعتبارسنج SN25 و بر اساس پیشوندهای IP متمایزی است که دستگاه‌های شما از آن‌ها ارائه می‌کنند. ماینرهای صدرنشین در هر tempo، SN25α کسب می‌کنند.</string>
     <string name="earnings_top200_claiming_soon">گرفتن جایگاه به‌زودی ممکن می‌شود</string>

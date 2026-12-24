@@ -63,6 +63,7 @@ import com.bringyour.network.ui.bot.run.BotRunRoutes
 import com.bringyour.network.ui.bot.run.BotRunSession
 import com.bringyour.network.ui.bot.run.BotRunStep
 import com.bringyour.network.ui.bot.run.BotRunUi
+import com.bringyour.network.ui.bot.run.BotStopAsking
 import com.bringyour.network.ui.bot.run.BotThreadApproval
 import com.bringyour.network.ui.bot.run.BotThreadDiff
 import com.bringyour.network.ui.bot.run.BotThreadDiffLine
@@ -198,6 +199,29 @@ class BotRunScreenshotTest : ScreenshotTest() {
             warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
         )
         BotApprovalCard(approval.copy(page = push), onDecide = {})
+    }
+
+    // the device that had the session was away as it went on here: what it may have done is said, and can be asked about no more
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aDeviceThatWasAway() {
+        var stops = 0
+        page("bot-run-approval-away-compact") {
+            BotApprovalElsewhere(
+                BotThreadApproval(
+                    "a3", "send the mail", devices = listOf("dana-phone"),
+                    page = ApprovalPage(
+                        warnings = listOf(
+                            ApprovalNote("it was offline", id = Sdk.SidecarApprovalNoteActOffline, values = listOf(ApprovalValue("device", Sdk.SidecarApprovalValueDevice, "dana-laptop"))),
+                        ),
+                    ),
+                ),
+            )
+            BotStopAsking(Sdk.SidecarThreadStopAskingOffered) { stops += 1 }
+        }
+        compose.onNodeWithText("dana-laptop was offline when you went on here. It may have done this already.").assertExists()
+        compose.onNodeWithText("Stop asking in this session").performClick()
+        assertEquals(1, stops)
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)

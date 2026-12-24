@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 /** The invitation a link opened the app with (TM2): taken once, and no other link is taken for one. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = android.app.Application::class)
+@Config(sdk = [36], application = android.app.Application::class, instrumentedPackages = ["go.", "com.bringyour.sdk."])
 class TeamInviteLinksTest {
     @After
     fun drain() {

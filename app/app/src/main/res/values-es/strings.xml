@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">Unirse</string>
     <string name="bot_sessions_join_holder">En uso en %1$s</string>
     <string name="bot_sessions_join_scope">Lee los mensajes y envía instrucciones. Si el agente está ocupado, tu instrucción esperará.</string>
-    <string name="bot_sessions_last_active">Última actividad: %1$s</string>
     <string name="bot_sessions_leave">Salir</string>
     <string name="bot_sessions_list_failed">No se pudieron leer las sesiones.</string>
     <string name="bot_sessions_no_harness">Las sesiones aparecerán aquí cuando este dispositivo esté listo para ejecutar agentes.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">Multiplicadores de ganancias</string>
     <string name="earnings">Ganancias</string>
     <string name="earnings_address_placeholder">Introduce una dirección de Bittensor</string>
+    <string name="earnings_copy_address">Copiar dirección</string>
     <string name="earnings_emails_setting">Enviarme correos sobre mis ganancias</string>
     <string name="earnings_top200_body">Clasificación como la del Top 200 del validador de SN25, según los prefijos de IP distintos desde los que proveen tus dispositivos. Los mineros principales ganan SN25α en cada tempo.</string>
     <string name="earnings_top200_claiming_soon">Pronto podrás reclamar</string>

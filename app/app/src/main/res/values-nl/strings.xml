@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">Deelnemen</string>
     <string name="bot_sessions_join_holder">In gebruik op %1$s</string>
     <string name="bot_sessions_join_scope">Bekijk berichten en stuur opdrachten. Als de agent bezig is, wacht je opdracht.</string>
-    <string name="bot_sessions_last_active">Laatst actief: %1$s</string>
     <string name="bot_sessions_leave">Verlaten</string>
     <string name="bot_sessions_list_failed">Sessies konden niet worden gelezen.</string>
     <string name="bot_sessions_no_harness">Sessies verschijnen hier zodra dit apparaat klaar is om agents uit te voeren.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">Verdienvermenigvuldigers</string>
     <string name="earnings">Opbrengsten</string>
     <string name="earnings_address_placeholder">Voer een Bittensor-adres in</string>
+    <string name="earnings_copy_address">Adres kopiëren</string>
     <string name="earnings_emails_setting">Stuur mij e-mails over mijn opbrengsten</string>
     <string name="earnings_top200_body">Gerangschikt zoals de Top 200 van de SN25-validator, op de verschillende IP-prefixen waarvandaan je apparaten leveren. Topminers verdienen SN25α elke tempo.</string>
     <string name="earnings_top200_claiming_soon">Claimen kan binnenkort</string>

@@ -65,6 +65,8 @@ class LocalizedUiTextTest {
         "$ui/settings/DeveloperScreen.kt: \"Sample starts without a wallet\"" to debugOnly,
         "$ui/settings/LicensesScreen.kt: \"Creative Commons Attribution-ShareAlike 4.0 International\"" to previewData,
         "$ui/settings/LicensesScreen.kt: \"Apache License\\nVersion 2.0, January 2004\\nhttp://www.apache.org/licenses/\"" to previewData,
+        "$ui/bot/git/GitSheets.kt: if (repository) \"git@git.example:owner/name\" else \"git.example\"" to
+            "the form of an address, typed the same in every language",
         "$ui/stats/DnsSettingsScreen.kt: \"https://\"" to "the URL scheme the field expects, typed the same in every language",
     )
 

@@ -1143,7 +1143,6 @@
     <string name="bot_sessions_join">Rejoindre</string>
     <string name="bot_sessions_join_holder">En cours sur %1$s</string>
     <string name="bot_sessions_join_scope">Suivez les messages et envoyez des consignes. Si l’agent est occupé, votre consigne attendra.</string>
-    <string name="bot_sessions_last_active">Dernière activité : %1$s</string>
     <string name="bot_sessions_leave">Quitter</string>
     <string name="bot_sessions_list_failed">Impossible de lire les sessions.</string>
     <string name="bot_sessions_no_harness">Les sessions s’afficheront ici dès que cet appareil sera prêt à exécuter des agents.</string>
@@ -2742,6 +2741,7 @@
     <string name="earning_multipliers">Multiplicateurs de gains</string>
     <string name="earnings">Gains</string>
     <string name="earnings_address_placeholder">Saisissez une adresse Bittensor</string>
+    <string name="earnings_copy_address">Copier l’adresse</string>
     <string name="earnings_emails_setting">M\'envoyer des e-mails sur mes gains</string>
     <string name="earnings_top200_body">Classement établi comme le Top 200 du validateur SN25, selon les préfixes IP distincts depuis lesquels vos appareils fournissent. Les mineurs de tête gagnent des SN25α à chaque tempo.</string>
     <string name="earnings_top200_claiming_soon">Réservations bientôt ouvertes</string>
