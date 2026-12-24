@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">받은편지함 만들기</string>
     <string name="burner_create_line">사람들이 메일을 보낼 이름을 고르세요.</string>
     <string name="burner_create_no_mailbox">이 네트워크에 아직 내 사서함이 없습니다.</string>
+    <string name="burner_create_not_allowed">네트워크 정책에서 이 주소를 허용하지 않습니다.</string>
     <string name="burner_create_refused">주소를 만들지 못했습니다.</string>
     <string name="burner_create_title">내 주소 만들기</string>
     <string name="burner_create_unreadable">주소가 만들어졌는지 알 수 없습니다. 받은편지함을 확인하세요.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · 발신 서버 확인</string>
     <string name="burner_records_setup">메일 설정</string>
     <string name="burner_records_signing">DKIM · 발신자 서명 확인</string>
+    <string name="burner_records_start_again">여기서 다시 시작</string>
+    <string name="burner_records_start_again_note">그 기기에는 저장된 메일이 없으므로 이 기기에서 다시 시작해도 잃는 것이 없습니다.</string>
     <string name="burner_records_stop">관리 중지</string>
     <string name="burner_records_stopped">관리 중지됨</string>
     <string name="burner_records_title">메일 레코드</string>
     <string name="burner_records_tls">TLS 보고서 · 암호화 문제 확인</string>
+    <string name="burner_records_unfinished">%1$s에서 메일 켜기를 시작했지만 끝내지 못했습니다.</string>
+    <string name="burner_records_unfinished_elsewhere">그 기기나 소유자 또는 관리자의 기기에서 메일을 다시 켜세요.</string>
+    <string name="burner_records_unfinished_unnamed">다른 기기에서 메일 켜기를 시작했지만 끝내지 못했습니다.</string>
     <string name="burner_records_unsigned">지난 30일 동안 %2$s에서 보낸 서명 없는 메일 %1$s개</string>
     <string name="burner_records_wait">레코드가 모든 곳에 표시되기까지 한 시간이 걸릴 수 있습니다.</string>
     <string name="burner_records_wrong">예상과 다른 값</string>

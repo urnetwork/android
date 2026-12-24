@@ -74,6 +74,7 @@ internal interface RecordsActions {
     fun refresh() = Unit
     fun checkNow() = Unit
     fun turnOn() = Unit
+    fun startAgain(id: String) = Unit
     fun show(domain: String) = Unit
     fun moreDomains() = Unit
     fun moreRecords() = Unit
@@ -119,6 +120,10 @@ internal fun RecordsScreen(
 
             override fun turnOn() {
                 page.controller?.turnOnMail()
+            }
+
+            override fun startAgain(id: String) {
+                page.controller?.startAgain(id)
             }
 
             override fun show(domain: String) {
@@ -235,6 +240,8 @@ private fun DomainList(
     openTools: () -> Unit,
 ) {
     var turningOn by remember { mutableStateOf(false) }
+    // what the person is asked about, by the id they were shown
+    var startingAgain by remember { mutableStateOf("") }
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read = read,
@@ -248,12 +255,19 @@ private fun DomainList(
         title = stringResource(R.string.burner_settings),
         onBack = onBack,
         foot = {
-            if (ui?.canTurnOn == true) {
+            val unfinished = ui?.unfinished
+            if (ui?.canTurnOn == true || ui?.turningOn == true) {
                 KitButton(
                     KitAction(stringResource(R.string.burner_records_enable)) { turningOn = true },
                     KitWeight.Primary,
                     fill = true,
-                    busy = ui.act == Sdk.SidecarMailRecordsActTurnOn && ui.task.running,
+                    busy = ui.turningOn,
+                )
+            } else if (unfinished?.canStartAgain == true) {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_records_start_again)) { startingAgain = unfinished.id },
+                    KitWeight.Primary,
+                    fill = true,
                 )
             } else if (ui?.canCheck == true) {
                 KitButton(
@@ -277,6 +291,12 @@ private fun DomainList(
                             else -> R.string.burner_records_checking
                         },
                     ),
+                    supporting = ui?.unfinished?.let { left ->
+                        listOfNotNull(
+                            unfinishedWords(left),
+                            if (left.canStartAgain || ui.turningOn) null else stringResource(R.string.burner_records_unfinished_elsewhere),
+                        ).joinToString("\n")
+                    },
                 )
                 if (openIndexer != null) {
                     KitRow(
@@ -315,7 +335,25 @@ private fun DomainList(
             onDismiss = { turningOn = false },
         )
     }
+    // gone by itself where the other device has finished it, or another stands there
+    ui?.unfinished?.takeIf { it.canStartAgain && it.id == startingAgain }?.let { left ->
+        KitConfirm(
+            title = stringResource(R.string.burner_records_start_again),
+            body = unfinishedWords(left) + "\n\n" + stringResource(R.string.burner_records_start_again_note),
+            confirm = KitAction(stringResource(R.string.burner_records_start_again)) {
+                startingAgain = ""
+                actions.startAgain(left.id)
+            },
+            onDismiss = { startingAgain = "" },
+        )
+    }
 }
+
+/** Which device began to turn the mail on. */
+@Composable
+internal fun unfinishedWords(left: MailUnfinished): String =
+    if (left.device.isEmpty()) stringResource(R.string.burner_records_unfinished_unnamed)
+    else stringResource(R.string.burner_records_unfinished, left.device)
 
 /** What the last act came to, null for nothing to say. */
 @Composable
@@ -323,6 +361,7 @@ private fun recordsNotice(ui: RecordsUi): String? = taskWords(ui.task, R.string.
     when (errorId) {
         Sdk.SidecarMailErrorRecordsChanged -> R.string.burner_records_changed
         Sdk.SidecarMailErrorRecordsRole -> R.string.burner_records_admin
+        Sdk.SidecarMailErrorBegunElsewhere -> R.string.burner_records_unfinished_unnamed
         else -> R.string.burner_unavailable
     }
 }

@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Создать ящик</string>
     <string name="burner_create_line">Выберите имя, на которое вам будут писать.</string>
     <string name="burner_create_no_mailbox">У вас пока нет почтового ящика в этой сети.</string>
+    <string name="burner_create_not_allowed">Политика вашей сети не разрешает этот адрес.</string>
     <string name="burner_create_refused">Не удалось создать адрес.</string>
     <string name="burner_create_title">Создайте свой адрес</string>
     <string name="burner_create_unreadable">Не удалось понять, создан ли адрес. Проверьте свои ящики.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · проверяет серверы отправителей</string>
     <string name="burner_records_setup">Настроить почту</string>
     <string name="burner_records_signing">DKIM · проверяет подпись отправителя</string>
+    <string name="burner_records_start_again">Начать заново здесь</string>
+    <string name="burner_records_start_again_note">Писем там не сохранилось, поэтому, если начать заново на этом устройстве, ничего не потеряется.</string>
     <string name="burner_records_stop">Остановить управление</string>
     <string name="burner_records_stopped">Управление остановлено</string>
     <string name="burner_records_title">Почтовые записи</string>
     <string name="burner_records_tls">Отчёты TLS · выявляют проблемы шифрования</string>
+    <string name="burner_records_unfinished">На устройстве %1$s начали включать почту, но не закончили.</string>
+    <string name="burner_records_unfinished_elsewhere">Включите почту ещё раз на том устройстве либо на устройстве владельца или администратора.</string>
+    <string name="burner_records_unfinished_unnamed">На другом устройстве начали включать почту, но не закончили.</string>
     <string name="burner_records_unsigned">За 30 дней из %2$s получено писем без подписи — %1$s</string>
     <string name="burner_records_wait">Распространение записи может занять до часа.</string>
     <string name="burner_records_wrong">Неожиданное значение</string>

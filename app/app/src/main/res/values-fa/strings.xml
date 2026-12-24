@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">ساخت صندوق ورودی</string>
     <string name="burner_create_line">نامی را انتخاب کنید که دیگران به آن می‌نویسند.</string>
     <string name="burner_create_no_mailbox">هنوز صندوق پستی در این شبکه ندارید.</string>
+    <string name="burner_create_not_allowed">سیاست شبکه شما این نشانی را مجاز نمی‌داند.</string>
     <string name="burner_create_refused">ساخت نشانی ممکن نشد.</string>
     <string name="burner_create_title">نشانی خود را بسازید</string>
     <string name="burner_create_unreadable">مشخص نشد نشانی ساخته شده یا نه. صندوق‌های خود را بررسی کنید.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · بررسی سرورهای ارسال</string>
     <string name="burner_records_setup">راه‌اندازی ایمیل</string>
     <string name="burner_records_signing">DKIM · تأیید امضای فرستنده</string>
+    <string name="burner_records_start_again">شروع دوباره در اینجا</string>
+    <string name="burner_records_start_again_note">هیچ ایمیلی آنجا ذخیره نشده است، پس اگر در این دستگاه از نو شروع کنید چیزی از دست نمی‌رود.</string>
     <string name="burner_records_stop">توقف مدیریت</string>
     <string name="burner_records_stopped">مدیریت متوقف شد</string>
     <string name="burner_records_title">رکوردهای ایمیل</string>
     <string name="burner_records_tls">گزارش‌های TLS · تشخیص مشکلات رمزگذاری</string>
+    <string name="burner_records_unfinished">روشن کردن ایمیل در %1$s شروع شد، اما تمام نشد.</string>
+    <string name="burner_records_unfinished_elsewhere">ایمیل را دوباره در همان دستگاه یا در دستگاه مالک یا یک مدیر روشن کنید.</string>
+    <string name="burner_records_unfinished_unnamed">روشن کردن ایمیل در دستگاه دیگری شروع شد، اما تمام نشد.</string>
     <string name="burner_records_unsigned">%1$s ایمیل بدون امضا از %2$s در سی روز گذشته</string>
     <string name="burner_records_wait">نمایش رکورد در همه‌جا ممکن است یک ساعت طول بکشد.</string>
     <string name="burner_records_wrong">مقدار غیرمنتظره</string>

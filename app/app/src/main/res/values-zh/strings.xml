@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">创建收件箱</string>
     <string name="burner_create_line">选择别人给你写信时用的名称。</string>
     <string name="burner_create_no_mailbox">你在此网络中还没有邮箱。</string>
+    <string name="burner_create_not_allowed">您的网络政策不允许使用此地址。</string>
     <string name="burner_create_refused">无法创建地址。</string>
     <string name="burner_create_title">创建你的地址</string>
     <string name="burner_create_unreadable">无法确定地址是否已创建。请查看你的收件箱。</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · 检查发送服务器</string>
     <string name="burner_records_setup">设置邮件</string>
     <string name="burner_records_signing">DKIM · 验证发件人签名</string>
+    <string name="burner_records_start_again">在此重新开始</string>
+    <string name="burner_records_start_again_note">那里没有保存任何邮件，因此在此设备上重新开始不会丢失任何内容。</string>
     <string name="burner_records_stop">停止管理</string>
     <string name="burner_records_stopped">已停止管理</string>
     <string name="burner_records_title">邮件记录</string>
     <string name="burner_records_tls">TLS 报告 · 发现加密问题</string>
+    <string name="burner_records_unfinished">%1$s 上开始启用邮件，但没有完成。</string>
+    <string name="burner_records_unfinished_elsewhere">请在那台设备上，或在所有者或管理员的设备上，再次启用邮件。</string>
+    <string name="burner_records_unfinished_unnamed">另一台设备上开始启用邮件，但没有完成。</string>
     <string name="burner_records_unsigned">过去 30 天内来自 %2$s 的未签名邮件有 %1$s 封</string>
     <string name="burner_records_wait">记录可能需要一小时才会在各地生效。</string>
     <string name="burner_records_wrong">值与预期不符</string>

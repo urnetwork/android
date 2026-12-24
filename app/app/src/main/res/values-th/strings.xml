@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">สร้างกล่องจดหมาย</string>
     <string name="burner_create_line">เลือกชื่อที่คนจะเขียนถึงคุณ</string>
     <string name="burner_create_no_mailbox">คุณยังไม่มีตู้จดหมายในเครือข่ายนี้</string>
+    <string name="burner_create_not_allowed">นโยบายของเครือข่ายไม่อนุญาตที่อยู่นี้</string>
     <string name="burner_create_refused">สร้างที่อยู่ไม่ได้</string>
     <string name="burner_create_title">สร้างที่อยู่ของคุณ</string>
     <string name="burner_create_unreadable">ไม่ทราบว่าสร้างที่อยู่แล้วหรือไม่ โปรดดูกล่องจดหมายของคุณ</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · ตรวจสอบเซิร์ฟเวอร์ผู้ส่ง</string>
     <string name="burner_records_setup">ตั้งค่าอีเมล</string>
     <string name="burner_records_signing">DKIM · ตรวจสอบลายเซ็นผู้ส่ง</string>
+    <string name="burner_records_start_again">เริ่มใหม่ที่นี่</string>
+    <string name="burner_records_start_again_note">ไม่มีอีเมลเก็บไว้ที่นั่น คุณจึงไม่เสียอะไรหากเริ่มใหม่บนอุปกรณ์นี้</string>
     <string name="burner_records_stop">หยุดจัดการ</string>
     <string name="burner_records_stopped">หยุดจัดการแล้ว</string>
     <string name="burner_records_title">ระเบียนอีเมล</string>
     <string name="burner_records_tls">รายงาน TLS · แสดงปัญหาการเข้ารหัส</string>
+    <string name="burner_records_unfinished">เริ่มเปิดอีเมลบน %1$s แล้ว แต่ยังไม่เสร็จ</string>
+    <string name="burner_records_unfinished_elsewhere">เปิดอีเมลอีกครั้งบนอุปกรณ์เครื่องนั้น หรือบนอุปกรณ์ของเจ้าของหรือผู้ดูแลระบบ</string>
+    <string name="burner_records_unfinished_unnamed">เริ่มเปิดอีเมลบนอุปกรณ์อื่นแล้ว แต่ยังไม่เสร็จ</string>
     <string name="burner_records_unsigned">อีเมลไม่ลงนาม %1$s ฉบับจาก %2$s ใน 30 วันที่ผ่านมา</string>
     <string name="burner_records_wait">อาจใช้เวลาหนึ่งชั่วโมงกว่าระเบียนจะแสดงครบทุกที่</string>
     <string name="burner_records_wrong">ค่าที่ไม่คาดคิด</string>

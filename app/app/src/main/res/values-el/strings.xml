@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Δημιουργία εισερχομένων</string>
     <string name="burner_create_line">Επιλέξτε το όνομα στο οποίο θα σας γράφουν.</string>
     <string name="burner_create_no_mailbox">Δεν έχετε ακόμη γραμματοκιβώτιο σε αυτό το δίκτυο.</string>
+    <string name="burner_create_not_allowed">Η πολιτική του δικτύου σας δεν επιτρέπει αυτή τη διεύθυνση.</string>
     <string name="burner_create_refused">Δεν ήταν δυνατή η δημιουργία της διεύθυνσης.</string>
     <string name="burner_create_title">Δημιουργήστε τη διεύθυνσή σας</string>
     <string name="burner_create_unreadable">Δεν είναι σαφές αν δημιουργήθηκε η διεύθυνση. Ελέγξτε τα εισερχόμενά σας.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · ελέγχει τους διακομιστές αποστολής</string>
     <string name="burner_records_setup">Ρύθμιση αλληλογραφίας</string>
     <string name="burner_records_signing">DKIM · επαληθεύει την υπογραφή του αποστολέα</string>
+    <string name="burner_records_start_again">Νέα αρχή εδώ</string>
+    <string name="burner_records_start_again_note">Δεν αποθηκεύτηκε αλληλογραφία εκεί, οπότε δεν θα χαθεί τίποτα αν ξεκινήσετε ξανά σε αυτή τη συσκευή.</string>
     <string name="burner_records_stop">Διακοπή διαχείρισης</string>
     <string name="burner_records_stopped">Η διαχείριση διακόπηκε</string>
     <string name="burner_records_title">Εγγραφές αλληλογραφίας</string>
     <string name="burner_records_tls">Αναφορές TLS · εντοπίζουν προβλήματα κρυπτογράφησης</string>
+    <string name="burner_records_unfinished">Στη συσκευή %1$s ξεκίνησε η ενεργοποίηση της αλληλογραφίας, αλλά δεν ολοκληρώθηκε.</string>
+    <string name="burner_records_unfinished_elsewhere">Ενεργοποιήστε ξανά την αλληλογραφία σε εκείνη τη συσκευή ή στη συσκευή ενός κατόχου ή διαχειριστή.</string>
+    <string name="burner_records_unfinished_unnamed">Σε άλλη συσκευή ξεκίνησε η ενεργοποίηση της αλληλογραφίας, αλλά δεν ολοκληρώθηκε.</string>
     <string name="burner_records_unsigned">%1$s ανυπόγραφα μηνύματα από %2$s τις τελευταίες 30 ημέρες</string>
     <string name="burner_records_wait">Μια εγγραφή μπορεί να χρειαστεί μια ώρα για να εμφανιστεί παντού.</string>
     <string name="burner_records_wrong">Μη αναμενόμενη τιμή</string>

@@ -163,6 +163,7 @@ internal fun addressRefusal(errorId: String): Int = when (errorId) {
     "MAIL_INVALID" -> R.string.burner_check_invalid
     "MAIL_NO_MAILBOX" -> R.string.burner_create_no_mailbox
     "MAIL_UNAVAILABLE" -> R.string.burner_unavailable
+    Sdk.SidecarMailErrorNotAllowed -> R.string.burner_create_not_allowed
     else -> R.string.burner_create_refused
 }
 

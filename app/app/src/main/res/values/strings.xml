@@ -1544,6 +1544,7 @@
     <string name="burner_create_inbox">Create inbox</string>
     <string name="burner_create_line">Choose the name people will write to.</string>
     <string name="burner_create_no_mailbox">You don’t have a mailbox on this network yet.</string>
+    <string name="burner_create_not_allowed">Your network’s policy doesn’t allow this address.</string>
     <string name="burner_create_refused">Couldn’t create the address.</string>
     <string name="burner_create_title">Create your address</string>
     <string name="burner_create_unreadable">Couldn’t tell if the address was created. Check your inboxes.</string>
@@ -1825,10 +1826,15 @@
     <string name="burner_records_sender">SPF · checks sending servers</string>
     <string name="burner_records_setup">Set up mail</string>
     <string name="burner_records_signing">DKIM · verifies the sender’s signature</string>
+    <string name="burner_records_start_again">Start again here</string>
+    <string name="burner_records_start_again_note">No mail was kept there, so nothing is lost if you start again on this device.</string>
     <string name="burner_records_stop">Stop managing</string>
     <string name="burner_records_stopped">Management stopped</string>
     <string name="burner_records_title">Mail records</string>
     <string name="burner_records_tls">TLS reports · reveals encryption problems</string>
+    <string name="burner_records_unfinished">%1$s started to turn on mail but didn’t finish.</string>
+    <string name="burner_records_unfinished_elsewhere">Turn on mail again on that device, or on an Owner’s or Admin’s device.</string>
+    <string name="burner_records_unfinished_unnamed">Another device started to turn on mail but didn’t finish.</string>
     <string name="burner_records_unsigned">%1$s unsigned emails from %2$s in the last 30 days</string>
     <string name="burner_records_wait">A record can take an hour to appear everywhere.</string>
     <string name="burner_records_wrong">Unexpected value</string>

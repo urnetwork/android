@@ -12,6 +12,7 @@ import com.bringyour.network.ui.kit.kitMore
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarMailCopy
 import com.bringyour.sdk.SidecarMailDnsEvent
 import com.bringyour.sdk.SidecarMailDnsRecord
@@ -36,6 +37,7 @@ internal data class RecordsUi(
     // an Sdk.SidecarNetworkMail*
     val mailState: String = "",
     val canTurnOn: Boolean = false,
+    val unfinished: MailUnfinished? = null,
     // an Sdk.SidecarMailIndexer*
     val indexer: String = "",
     val receiver: MailReceiver? = null,
@@ -53,6 +55,19 @@ internal data class RecordsUi(
     val act: String = "",
     val actKey: String = "",
     val task: MailTask = MailTask(),
+) {
+    /** The mail is being turned on, here or in the place of what another device left. */
+    val turningOn: Boolean
+        get() = task.running && (act == Sdk.SidecarMailRecordsActTurnOn || act == Sdk.SidecarMailRecordsActStartAgain)
+}
+
+/** What another device began of turning the mail on and never finished. */
+@Immutable
+internal data class MailUnfinished(
+    val id: String,
+    // the other device's name, "" where it isn't known
+    val device: String = "",
+    val canStartAgain: Boolean = false,
 )
 
 @Immutable
@@ -169,7 +184,8 @@ internal fun recordsNeedController(controller: SidecarMailRecordsViewController)
         override fun version(snapshot: SidecarMailRecordsSnapshot) = snapshot.version
         override fun close() = controller.close()
         override fun read(snapshot: SidecarMailRecordsSnapshot, previous: RecordsNeed?) =
-            RecordsNeed(snapshot.needCount.toInt(), snapshot.canTurnOn)
+            // the records say themselves what another device left
+            RecordsNeed(snapshot.needCount.toInt(), snapshot.canTurnOn || snapshot.unfinished?.canStartAgain == true)
     }
 
 internal fun recordsController(controller: SidecarMailRecordsViewController) =
@@ -184,6 +200,7 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             read = snapshot.read.toPage(),
             mailState = snapshot.mailState,
             canTurnOn = snapshot.canTurnOn,
+            unfinished = snapshot.unfinished?.let { MailUnfinished(it.id, it.device, it.canStartAgain) },
             indexer = snapshot.indexer,
             receiver = snapshot.receiver?.toUi(),
             checking = snapshot.checking,

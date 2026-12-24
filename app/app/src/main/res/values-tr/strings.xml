@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Gelen kutusu oluştur</string>
     <string name="burner_create_line">İnsanların yazacağı adı seçin.</string>
     <string name="burner_create_no_mailbox">Bu ağda henüz bir posta kutunuz yok.</string>
+    <string name="burner_create_not_allowed">Ağınızın ilkesi bu adrese izin vermiyor.</string>
     <string name="burner_create_refused">Adres oluşturulamadı.</string>
     <string name="burner_create_title">Adresinizi oluşturun</string>
     <string name="burner_create_unreadable">Adresin oluşturulup oluşturulmadığı anlaşılamadı. Gelen kutularınızı kontrol edin.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · gönderen sunucuları kontrol eder</string>
     <string name="burner_records_setup">Postayı ayarla</string>
     <string name="burner_records_signing">DKIM · gönderenin imzasını doğrular</string>
+    <string name="burner_records_start_again">Burada yeniden başla</string>
+    <string name="burner_records_start_again_note">Orada hiç posta saklanmadı; bu cihazda yeniden başlarsanız hiçbir şey kaybolmaz.</string>
     <string name="burner_records_stop">Yönetimi durdur</string>
     <string name="burner_records_stopped">Yönetim durduruldu</string>
     <string name="burner_records_title">Posta kayıtları</string>
     <string name="burner_records_tls">TLS raporları · şifreleme sorunlarını gösterir</string>
+    <string name="burner_records_unfinished">%1$s cihazında postayı etkinleştirme başladı ama tamamlanmadı.</string>
+    <string name="burner_records_unfinished_elsewhere">Postayı o cihazda ya da bir sahibin veya yöneticinin cihazında yeniden etkinleştirin.</string>
+    <string name="burner_records_unfinished_unnamed">Başka bir cihazda postayı etkinleştirme başladı ama tamamlanmadı.</string>
     <string name="burner_records_unsigned">Son 30 günde %2$s kaynağından %1$s imzasız e-posta</string>
     <string name="burner_records_wait">Bir kaydın her yerde görünmesi bir saat sürebilir.</string>
     <string name="burner_records_wrong">Beklenmeyen değer</string>

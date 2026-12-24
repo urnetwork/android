@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Unda kikasha</string>
     <string name="burner_create_line">Chagua jina ambalo watu wataliandikia.</string>
     <string name="burner_create_no_mailbox">Bado huna sanduku la barua kwenye mtandao huu.</string>
+    <string name="burner_create_not_allowed">Sera ya mtandao wako hairuhusu anwani hii.</string>
     <string name="burner_create_refused">Imeshindikana kuunda anwani.</string>
     <string name="burner_create_title">Unda anwani yako</string>
     <string name="burner_create_unreadable">Imeshindikana kujua kama anwani imeundwa. Angalia vikasha vyako.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · hukagua seva zinazotuma</string>
     <string name="burner_records_setup">Sanidi barua</string>
     <string name="burner_records_signing">DKIM · huthibitisha saini ya mtumaji</string>
+    <string name="burner_records_start_again">Anza upya hapa</string>
+    <string name="burner_records_start_again_note">Hakuna barua iliyohifadhiwa huko, kwa hiyo hutapoteza chochote ukianza upya kwenye kifaa hiki.</string>
     <string name="burner_records_stop">Acha kusimamia</string>
     <string name="burner_records_stopped">Usimamizi umesimamishwa</string>
     <string name="burner_records_title">Rekodi za barua</string>
     <string name="burner_records_tls">Ripoti za TLS · huonyesha matatizo ya usimbaji</string>
+    <string name="burner_records_unfinished">Kuwasha barua kulianza kwenye %1$s, lakini hakukukamilika.</string>
+    <string name="burner_records_unfinished_elsewhere">Washa barua tena kwenye kifaa hicho, au kwenye kifaa cha mmiliki au msimamizi.</string>
+    <string name="burner_records_unfinished_unnamed">Kuwasha barua kulianza kwenye kifaa kingine, lakini hakukukamilika.</string>
     <string name="burner_records_unsigned">Barua %1$s zisizo na saini kutoka %2$s katika siku 30 zilizopita</string>
     <string name="burner_records_wait">Rekodi inaweza kuchukua saa moja kuonekana kila mahali.</string>
     <string name="burner_records_wrong">Thamani isiyotarajiwa</string>

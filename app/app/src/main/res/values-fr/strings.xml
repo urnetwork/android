@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Créer la boîte</string>
     <string name="burner_create_line">Choisissez le nom auquel on vous écrira.</string>
     <string name="burner_create_no_mailbox">Vous n’avez pas encore de boîte aux lettres sur ce réseau.</string>
+    <string name="burner_create_not_allowed">La politique de votre réseau n’autorise pas cette adresse.</string>
     <string name="burner_create_refused">Impossible de créer l’adresse.</string>
     <string name="burner_create_title">Créez votre adresse</string>
     <string name="burner_create_unreadable">Impossible de savoir si l’adresse a été créée. Vérifiez vos boîtes de réception.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · vérifie les serveurs d’envoi</string>
     <string name="burner_records_setup">Configurer la messagerie</string>
     <string name="burner_records_signing">DKIM · vérifie la signature de l’expéditeur</string>
+    <string name="burner_records_start_again">Recommencer ici</string>
+    <string name="burner_records_start_again_note">Aucun e-mail n’y a été conservé : vous ne perdez donc rien en recommençant sur cet appareil.</string>
     <string name="burner_records_stop">Arrêter la gestion</string>
     <string name="burner_records_stopped">Gestion arrêtée</string>
     <string name="burner_records_title">Enregistrements de messagerie</string>
     <string name="burner_records_tls">Rapports TLS · détectent les problèmes de chiffrement</string>
+    <string name="burner_records_unfinished">L’activation de la messagerie a commencé sur %1$s, mais n’a pas été terminée.</string>
+    <string name="burner_records_unfinished_elsewhere">Activez de nouveau la messagerie sur cet autre appareil, ou sur celui d’un propriétaire ou d’un administrateur.</string>
+    <string name="burner_records_unfinished_unnamed">L’activation de la messagerie a commencé sur un autre appareil, mais n’a pas été terminée.</string>
     <string name="burner_records_unsigned">%1$s courriels non signés de %2$s en 30 jours</string>
     <string name="burner_records_wait">Un enregistrement peut mettre une heure à apparaître partout.</string>
     <string name="burner_records_wrong">Valeur inattendue</string>

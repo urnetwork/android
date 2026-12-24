@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Criar caixa</string>
     <string name="burner_create_line">Escolha o nome para o qual lhe vão escrever.</string>
     <string name="burner_create_no_mailbox">Ainda não tem uma caixa de correio nesta rede.</string>
+    <string name="burner_create_not_allowed">A política da sua rede não permite este endereço.</string>
     <string name="burner_create_refused">Não foi possível criar o endereço.</string>
     <string name="burner_create_title">Crie o seu endereço</string>
     <string name="burner_create_unreadable">Não foi possível saber se o endereço foi criado. Verifique as suas caixas.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · verifica os servidores de envio</string>
     <string name="burner_records_setup">Configurar correio</string>
     <string name="burner_records_signing">DKIM · verifica a assinatura do remetente</string>
+    <string name="burner_records_start_again">Começar de novo aqui</string>
+    <string name="burner_records_start_again_note">Não foi guardado lá nenhum correio, por isso nada se perde se começar de novo neste dispositivo.</string>
     <string name="burner_records_stop">Parar de gerir</string>
     <string name="burner_records_stopped">Gestão interrompida</string>
     <string name="burner_records_title">Registos de correio</string>
     <string name="burner_records_tls">Relatórios TLS · revelam problemas de cifragem</string>
+    <string name="burner_records_unfinished">A ativação do correio começou em %1$s, mas não terminou.</string>
+    <string name="burner_records_unfinished_elsewhere">Ative de novo o correio nesse dispositivo ou no do proprietário ou de um administrador.</string>
+    <string name="burner_records_unfinished_unnamed">A ativação do correio começou noutro dispositivo, mas não terminou.</string>
     <string name="burner_records_unsigned">%1$s mensagens sem assinatura de %2$s nos últimos 30 dias</string>
     <string name="burner_records_wait">Um registo pode demorar uma hora a aparecer em todo o lado.</string>
     <string name="burner_records_wrong">Valor inesperado</string>
