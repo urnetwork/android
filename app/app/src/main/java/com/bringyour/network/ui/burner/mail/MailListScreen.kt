@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
@@ -225,6 +226,8 @@ internal fun MailListFrame(
         ui?.unread?.takeIf { 0 < it.count || it.more }?.let { stringResource(R.string.burner_unread_mark) + " " + unreadText(it) },
     )
     val unreadable = stringResource(R.string.burner_unreadable)
+    val trashKept = ui?.trash?.let { kept -> mailTrashWords(kept)?.let { stringResource(it, kept.deviceName) } }
+    val trashUnerased = ui?.trash?.unerasedCount?.takeIf { 0 < it }?.let { pluralStringResource(R.plurals.burner_trash_unerased, it, it) }
     val inbox = place as? MailPlace.Inbox
     KitScreen(
         title = title,
@@ -268,6 +271,8 @@ internal fun MailListFrame(
                 }
             }
             if (ui?.unreadable == true) note(unreadable, key = "unreadable")
+            if (trashKept != null) note(trashKept, key = "trash")
+            if (trashUnerased != null) note(trashUnerased, key = "trash_unerased")
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {}
         }
         val window = ui?.window
