@@ -28,7 +28,9 @@ internal fun planSays(purchase: PlanPurchase): PlanSays = when (purchase.state) 
             Sdk.SidecarComputeErrorPaidOtherNetwork -> PlanSays(R.string.compute_pay_paid_other_network)
             else -> PlanSays(R.string.compute_pay_paid_not_accepted)
         }
-        Sdk.SidecarComputeMoneyUnknown -> PlanSays(R.string.compute_pay_unknown)
+        // it is long enough ago to pay again, and still no one can tell
+        Sdk.SidecarComputeMoneyUnknown ->
+            PlanSays(if (purchase.canPayAgain) R.string.compute_pay_unknown_still else R.string.compute_pay_unknown)
         else -> PlanSays(R.string.compute_pay_not_charged, planErrorWords(purchase.errorId, R.string.compute_pay_failed))
     }
     else -> PlanSays()
@@ -111,11 +113,11 @@ internal fun enclaveOfferWords(currentPlan: String, indexer: Boolean): Int = whe
     else -> R.string.cloud_kind_indexer_enclave
 }
 
-/** What needed compute. */
+/** What a plan or credits are asked for. */
 @StringRes
-internal fun planActionWords(action: String): Int = when (action) {
-    "model" -> R.string.models_title
-    "storage" -> R.string.account_storage
-    "search" -> R.string.compute_service_web_search
-    else -> R.string.compute_service_enclaves
+internal fun planForWords(action: String): Int = when (action) {
+    "model" -> R.string.compute_for_models
+    "storage" -> R.string.compute_for_storage
+    "search" -> R.string.compute_for_web_search
+    else -> R.string.compute_for_enclaves
 }

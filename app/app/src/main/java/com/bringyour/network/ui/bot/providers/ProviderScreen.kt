@@ -103,12 +103,13 @@ private fun KitColumnScope.providers(ui: ProvidersUi, folds: KitFolds, states: L
     ) { row ->
         KitRow(
             title = row.name,
-            supporting = kitFacts(
+            // the state on its own line, then what it cost
+            supporting = listOfNotNull(
                 stringResource(providerStateWords(row.state)),
                 if (row.overrunCount == 0L) null else stringResource(
                     R.string.overrun_total, row.overrunCount, kitMoney(row.overrunNanoUsd, KitMoney.Exact, Locale.getDefault()),
                 ),
-            ),
+            ).joinToString("\n"),
             selected = row.key == ui.open?.key,
             end = KitEnd.Go(),
             onClick = { actions.openProvider(row.key) },
@@ -160,7 +161,7 @@ private fun ProviderState(row: ProviderUi) {
     )
 }
 
-/** The answers there are when nothing is asked: each opens its question first. */
+/** The answers there are when nothing is asked. Keep using is taken at once, the others open their question first. */
 @Composable
 private fun ProviderAnswers(ui: ProvidersUi, row: ProviderUi, actions: ProviderActions) {
     if (!ui.canAnswer) {
@@ -175,7 +176,12 @@ private fun ProviderAnswers(ui: ProvidersUi, row: ProviderUi, actions: ProviderA
     )
     if (answers.isEmpty()) return
     val button: @Composable (String, KitWeight) -> Unit = { answer, weight ->
-        KitButton(KitAction(stringResource(providerAnswerWords(answer))) { actions.ask(row.key, answer) }, weight, fill = true)
+        KitButton(
+            KitAction(stringResource(providerAnswerWords(answer)), enabled = !row.sending) { actions.ask(row.key, answer) },
+            weight,
+            fill = true,
+            busy = row.sending && weight == KitWeight.Primary,
+        )
     }
     if (answers.size == 1) {
         button(answers.single(), KitWeight.Secondary)
@@ -191,7 +197,7 @@ private fun OverrunRow(provider: String, call: OverrunUi) {
     val (budget, period) = overrunBudgetWords(call.budget)
     KitRow(
         title = call.model,
-        supporting = kitFacts(
+        supporting = listOfNotNull(
             stringResource(
                 R.string.overrun_charged,
                 provider,
@@ -200,7 +206,7 @@ private fun OverrunRow(provider: String, call: OverrunUi) {
                 kitFacts(overrunBudgetName(call) ?: stringResource(budget), period?.let { stringResource(it) }).orEmpty(),
             ),
             if (call.askedModel.isEmpty()) null else stringResource(R.string.overrun_served, call.model, call.askedModel),
-        ),
+        ).joinToString("\n"),
         end = KitEnd.Value(pageTime(call.settleMillis)),
     )
 }

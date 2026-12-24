@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">选择星期</string>
     <string name="agent_prefs_deadline_help">没有单独期限的运行使用此期限。智能体可以根据估算建议更短的期限。</string>
     <string name="agent_prefs_digest">每周未完成工作摘要</string>
+    <string name="agent_prefs_digest_day">日</string>
     <string name="agent_prefs_digest_help">仅包括上次摘要以来的更改。</string>
+    <string name="agent_prefs_digest_time">时间</string>
     <string name="agent_prefs_explanation">每次运行都从你的指令开始。指令和偏好设置会发给该次运行标明的模型。智能体也读取仓库的 AGENTS.md，但只信任来自你自己设备或无污染运行的版本。</string>
     <string name="agent_prefs_folders">文件夹</string>
     <string name="agent_prefs_folders_help">这些文件夹中的文件按名称编入索引以供查找，并会检查仓库中尚未合并的工作。不会读取文件夹外的内容。</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">你的设备会检查它启动的一切。</string>
     <string name="compute_cloud_partly_checked">你的设备会检查其芯片的报告和固件。它启动的其余部分由 Google 担保。</string>
     <string name="compute_credits_lowered">使用该币种每次最多可支付 %1$s。</string>
+    <string name="compute_for_enclaves">用于隔离区</string>
+    <string name="compute_for_models">用于模型</string>
+    <string name="compute_for_named">用于 %1$s</string>
+    <string name="compute_for_storage">用于存储</string>
+    <string name="compute_for_web_search">用于网页搜索</string>
     <string name="compute_held">为进行中的工作预留</string>
     <string name="compute_holder_cathedral">Cathedral：URnetwork 和 Cathedral 可以在内部运行命令</string>
     <string name="compute_holder_claim">卖家称机器位于 %1$s</string>
     <string name="compute_holder_indexer">持有者可能读取这台机器为每位成员接收的邮件。</string>
     <string name="compute_holder_notice">持有这台机器的人可能通过任何检查都无法发现的攻击，读取您设备上的全部内容。</string>
+    <string name="compute_launch_already_running">已在运行</string>
     <string name="compute_launch_changed">卖家的条款已变更。请确认后继续。</string>
     <string name="compute_launch_failed">未能完成。请先查看你的飞地，再重试。</string>
     <string name="compute_launch_machine">机器</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">预留本月</string>
     <string name="compute_launch_seller">请先选择卖家。</string>
     <string name="compute_launch_sellers">卖家</string>
+    <string name="compute_launch_start">启动</string>
+    <string name="compute_launch_start_again">启动已停止的</string>
+    <string name="compute_launch_start_reserve">启动并预留 %1$s</string>
     <string name="compute_launch_started">%1$s 正在启动。</string>
     <string name="compute_launch_unread">无法读取卖家的价格。</string>
     <string name="compute_limit_from">从 %1$s 起可以继续充值。</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s 仍会在 %2$s 续订</string>
     <string name="compute_pay_added">已付款。已充值 %1$s。</string>
     <string name="compute_pay_adding">已付款。到账可能需要几分钟。</string>
+    <string name="compute_pay_again">再次付款</string>
+    <string name="compute_pay_again_from">%1$s 起可以再次付款。</string>
+    <string name="compute_pay_again_note">这是第二次付款，不会撤销第一次。</string>
+    <string name="compute_pay_check">再次检查</string>
+    <string name="compute_pay_check_failed">暂时无法检查，请稍后再试。</string>
+    <string name="compute_pay_close_page">如果浏览器中仍开着付款页面，请将其关闭。在那里付款会另行扣款。</string>
+    <string name="compute_pay_credit_came">余额已充值。</string>
     <string name="compute_pay_daily_limit">该网络今天无法再充值。请明天再试。</string>
     <string name="compute_pay_failed">支付服务没有响应。请重试。</string>
     <string name="compute_pay_guest">请添加登录方式，以便以后找回你购买的内容。</string>
     <string name="compute_pay_guest_unknown">无法确认你的登录方式。请重试。</string>
     <string name="compute_pay_in_browser">请在浏览器中完成付款。你回来后这里会更新。</string>
     <string name="compute_pay_no_browser">没有打开浏览器。请复制链接，在任意设备上付款。</string>
+    <string name="compute_pay_no_second_charge">不会再次扣款。</string>
     <string name="compute_pay_not_charged">未扣款。</string>
     <string name="compute_pay_offer_changed">价格或套餐已变更。请确认后继续。</string>
     <string name="compute_pay_offline">你已离线。请连接网络后重试。</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">此商店账号已在为另一个网络的套餐付款。请切换商店账号，或先终止那个套餐。</string>
     <string name="compute_pay_store_two">此商店账号在为该网络的两个套餐付款。请在商店中终止其中一个，然后继续。</string>
     <string name="compute_pay_unknown">目前还无法确定是否已扣款。如果已扣款，这里会自动显示，请先等待，不要再次付款。</string>
+    <string name="compute_pay_unknown_still">仍然无法确定是否已扣款。再次付款前，请先在应用商店或银行查看。</string>
     <string name="compute_pay_waiting_store">商店仍在处理这笔购买。完成后会显示在这里，请勿重复购买。</string>
     <string name="compute_paygo_state">按使用量每次充值 %1$s · 本月已充值 %2$s，上限 %3$s</string>
     <string name="compute_per_month">每月 %1$s</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">为保存而预留</string>
     <string name="compute_plan_larger_only">现在只能开始更高的套餐。</string>
     <string name="compute_plan_month">每月费用</string>
+    <string name="compute_plan_no_price">目前无法显示价格</string>
     <string name="compute_plan_not_here">此设备上不出售该套餐。</string>
     <string name="compute_plan_test_build">此测试版本不能出售套餐。</string>
     <string name="compute_plan_yours">你的套餐</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">无法读取套餐。</string>
     <string name="compute_plans_include">每种套餐都包含 Pro 和整月邮件安全区。</string>
     <string name="compute_plans_title">计算套餐</string>
-    <string name="compute_promo">促销额度（不可用于网页搜索）</string>
+    <string name="compute_promo_part">其中 %1$s 为促销额度，不可用于网页搜索。</string>
     <string name="compute_redeem_balance_cap">余额已达上限，无法再充值。</string>
     <string name="compute_redeem_code">使用兑换码</string>
     <string name="compute_redeem_code_ended">该兑换码的活动已结束。</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">余额不足。</string>
     <string name="compute_state_suspended">计算已暂停：在充值之前，远程模型会被拒绝，隔离区也会停止。</string>
     <string name="compute_storage_move_files">这些文件是只读的。若要将其移至本地存储孤岛，请在电脑上运行 %1$s。</string>
+    <string name="compute_storage_reserve">为保留存储数据而预留</string>
     <string name="compute_takes_over_app_store">%1$s 截至 %2$s 的剩余天数会加到此方案中。购买后，请在 App Store 中停止其续订。</string>
     <string name="compute_takes_over_ended">%1$s 截至 %2$s 的剩余天数会加到此方案中。</string>
     <string name="compute_takes_over_google_play">Google Play 中的 %1$s 不会续订，截至 %2$s 的剩余天数会加到此方案中。</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">续订日期 %1$s</string>
     <string name="compute_tier_reserve">预留本月费用 · 30 天 %1$s</string>
     <string name="compute_tier_reserved">预留至 %1$s · %2$s</string>
-    <string name="compute_tier_retention">预留费用可让文件在 30 天内保持可用。</string>
+    <string name="compute_tier_retention">已存储的文件在您删除后或余额用完后，最多可能保留 30 天。这笔费用会预先留出，并随存储量减少而退回。</string>
     <string name="compute_tier_return">预留费用仅供此安全区使用。提前停止时会退回余额。</string>
     <string name="compute_tier_shared">所有方案均包含 IP 路由、TLS 边缘、自定义域名、邮件和已连接的运行环境。</string>
     <string name="compute_tier_suggest">全天运行邮件服务并使用更大的模型</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d 个对等节点</string>
     <string name="pending_data_key">待处理</string>
     <string name="periodic_product_updates">定期产品更新</string>
-    <string name="picker_alternates">其他模型</string>
+    <string name="picker_alternates">此模型的其他提供商</string>
     <string name="picker_build">大型开发</string>
     <string name="picker_build_example">构建大型软件项目</string>
     <string name="picker_cant">无法胜任</string>
@@ -3819,13 +3841,14 @@
     <string name="storage_clash_no_admin">此设备无权移动它</string>
     <string name="storage_clash_singleton">你的网络只能有一个</string>
     <string name="storage_clash_skip_means">在你移动或删除之前，仅留在 %1$s 上</string>
+    <string name="storage_clash_skip_means_here">在你移动或删除之前，仅留在这台设备上</string>
     <string name="storage_cloud_vm_memory_aws">与任何租用的服务器一样，AWS 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_cloud_vm_memory_gcp">与任何租用的服务器一样，Google Cloud 可以读取该虚拟机的内存，而它存储的内容仍保持密封。</string>
     <string name="storage_devices_own">你的每台设备各自保存数据。配对后可从一台访问另一台，或设置存储索引器让所有设备共用一份存储。</string>
     <string name="storage_enclave_cloud_aws">你的数据保存在你在 AWS 账户 %1$s 中的机密虚拟机上。它是密封的：Amazon 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_cloud_gcp">你的数据保存在你在 Google Cloud 项目 %1$s 中的机密虚拟机上。它是密封的：Google 只能看到大小和时间，看不到内容。</string>
     <string name="storage_enclave_provider">你的数据保存在你的索引器安全飞地上，位于 %1$s 的磁盘中。它是密封的：%1$s 只能看到大小和时间，看不到内容。</string>
-    <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止</string>
+    <string name="storage_ends_on">除非你移走，否则此存储将于 %1$s 终止。</string>
     <string name="storage_export_about">将你网络的全部存储的密封副本放到你选择的文件夹。它保持加密，只有你网络的密钥能打开。</string>
     <string name="storage_export_choose">选择文件夹</string>
     <string name="storage_export_copying">正在复制</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">设备名称、标签和访问规则会先经过审核。只添加获批的内容。</string>
     <string name="storage_move_done">已将 %1$s 移至 %2$s</string>
     <string name="storage_move_done_by">由 %1$s 执行移动。你可以关闭此页。</string>
+    <string name="storage_move_done_here">已将 %1$s 移至这台设备</string>
     <string name="storage_move_freeing">正在释放 %2$s 上的 %1$s</string>
+    <string name="storage_move_freeing_here">正在释放这台设备上的 %1$s</string>
     <string name="storage_move_from_export">一份导出</string>
+    <string name="storage_move_from_here">从这台设备到 %1$s</string>
     <string name="storage_move_from_to">从 %1$s 到 %2$s</string>
     <string name="storage_move_kept_until">在目标处核对之前，一切保持原位。</string>
     <string name="storage_move_listed_first">先列出要移动的内容。如有需要查看的，移动前会先问你。</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">大小</string>
     <string name="storage_move_stopped">移动已停止。没有任何丢失。</string>
     <string name="storage_move_title">移动存储</string>
+    <string name="storage_move_to_here">从 %1$s 到这台设备</string>
     <string name="storage_move_where">移至何处</string>
     <string name="storage_move_which">哪次移动</string>
     <string name="storage_on_cloud_vm_aws">在 %1$s 上，你在 AWS 账户 %2$s 中的虚拟机</string>
@@ -4440,6 +4467,12 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 个失败</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">大约还剩 %1$d 小时</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">大约还剩 %1$d 分钟</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">跳过 %1$d 项</item>

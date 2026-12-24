@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Выберите день</string>
     <string name="agent_prefs_deadline_help">Действует для запусков без своего срока. Агент может предложить меньший срок по своей оценке.</string>
     <string name="agent_prefs_digest">Еженедельная сводка открытых задач</string>
+    <string name="agent_prefs_digest_day">День</string>
     <string name="agent_prefs_digest_help">Только изменения с предыдущей сводки.</string>
+    <string name="agent_prefs_digest_time">Время</string>
     <string name="agent_prefs_explanation">Каждый запуск начинается с ваших инструкций. Они и настройки передаются указанной модели. Агент читает и AGENTS.md из репозитория, но доверяет лишь версиям с ваших устройств или из чистых запусков.</string>
     <string name="agent_prefs_folders">Папки</string>
     <string name="agent_prefs_folders_help">Имена файлов в этих папках индексируются для поиска. В репозиториях проверяется наличие неслитых изменений. За пределами папок ничего не читается.</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">Ваши устройства проверяют всё, что она загружает.</string>
     <string name="compute_cloud_partly_checked">Ваши устройства проверяют отчёт её чипа и прошивку. За остальное, что она загружает, ручается Google.</string>
     <string name="compute_credits_lowered">Этой монетой можно оплатить не больше %1$s за раз.</string>
+    <string name="compute_for_enclaves">Для анклавов</string>
+    <string name="compute_for_models">Для моделей</string>
+    <string name="compute_for_named">Для %1$s</string>
+    <string name="compute_for_storage">Для хранилища</string>
+    <string name="compute_for_web_search">Для веб-поиска</string>
     <string name="compute_held">Зарезервировано для текущей работы</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork и Cathedral могут выполнять команды внутри</string>
     <string name="compute_holder_claim">По словам продавца, машина находится в регионе %1$s</string>
     <string name="compute_holder_indexer">Владелец машины мог бы прочитать почту, которую она получает для каждого участника.</string>
     <string name="compute_holder_notice">Тот, у кого находится эта машина, мог бы прочитать всё содержимое ваших устройств с помощью атаки, которую не обнаружит ни одна проверка.</string>
+    <string name="compute_launch_already_running">Уже запущены</string>
     <string name="compute_launch_changed">Условия продавца изменились. Проверьте их и продолжайте.</string>
     <string name="compute_launch_failed">Не получилось. Проверьте свои анклавы и попробуйте снова.</string>
     <string name="compute_launch_machine">Машина</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">Зарезервировать этот месяц</string>
     <string name="compute_launch_seller">Сначала выберите продавца.</string>
     <string name="compute_launch_sellers">Продавец</string>
+    <string name="compute_launch_start">Запустить</string>
+    <string name="compute_launch_start_again">Запустить остановленный</string>
+    <string name="compute_launch_start_reserve">Запустить и отложить %1$s</string>
     <string name="compute_launch_started">%1$s запускается.</string>
     <string name="compute_launch_unread">Не удалось прочитать цены продавцов.</string>
     <string name="compute_limit_from">Пополнить ещё можно будет с %1$s.</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s всё ещё продлится %2$s</string>
     <string name="compute_pay_added">Оплачено. Баланс пополнен на %1$s.</string>
     <string name="compute_pay_adding">Оплачено. Зачисление может занять несколько минут.</string>
+    <string name="compute_pay_again">Оплатить ещё раз</string>
+    <string name="compute_pay_again_from">Оплатить ещё раз можно с %1$s.</string>
+    <string name="compute_pay_again_note">Это второй платёж. Первый он не отменяет.</string>
+    <string name="compute_pay_check">Проверить ещё раз</string>
+    <string name="compute_pay_check_failed">Сейчас проверить не удалось. Повторите чуть позже.</string>
+    <string name="compute_pay_close_page">Если в браузере ещё открыта страница оплаты, закройте её. Оплата на ней списывается отдельно.</string>
+    <string name="compute_pay_credit_came">Баланс пополнен.</string>
     <string name="compute_pay_daily_limit">Сегодня эта сеть больше не может пополнить баланс. Попробуйте завтра.</string>
     <string name="compute_pay_failed">Платёжный сервис не ответил. Попробуйте снова.</string>
     <string name="compute_pay_guest">Добавьте способ входа, чтобы можно было вернуться к покупкам.</string>
     <string name="compute_pay_guest_unknown">Не удалось проверить, как вы входите. Попробуйте снова.</string>
     <string name="compute_pay_in_browser">Завершите оплату в браузере. Здесь всё обновится, когда вы вернётесь.</string>
     <string name="compute_pay_no_browser">Браузер не открылся. Скопируйте ссылку и оплатите на любом устройстве.</string>
+    <string name="compute_pay_no_second_charge">Повторного списания не будет.</string>
     <string name="compute_pay_not_charged">Деньги не списаны.</string>
     <string name="compute_pay_offer_changed">Цена или план изменились. Проверьте и продолжайте.</string>
     <string name="compute_pay_offline">Вы не в сети. Подключитесь и попробуйте снова.</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">Этот аккаунт магазина уже оплачивает план другой сети. Смените аккаунт или сначала отмените тот план.</string>
     <string name="compute_pay_store_two">Этот аккаунт магазина оплачивает два плана этой сети. Отмените один в магазине и продолжайте.</string>
     <string name="compute_pay_unknown">Пока неизвестно, списаны ли деньги. Если да, это само появится здесь, поэтому подождите, прежде чем платить снова.</string>
+    <string name="compute_pay_unknown_still">Всё ещё неизвестно, списаны ли деньги. Проверьте в магазине или банке, прежде чем платить снова.</string>
     <string name="compute_pay_waiting_store">Магазин ещё завершает эту покупку. Она появится здесь, когда всё будет готово, поэтому не покупайте снова.</string>
     <string name="compute_paygo_state">По мере использования добавляется %1$s · %2$s из %3$s в этом месяце</string>
     <string name="compute_per_month">%1$s в месяц</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">Отложено на хранение</string>
     <string name="compute_plan_larger_only">Сейчас можно начать только план побольше.</string>
     <string name="compute_plan_month">Стоимость в месяц</string>
+    <string name="compute_plan_no_price">Цена сейчас недоступна</string>
     <string name="compute_plan_not_here">На этом устройстве этот план не продаётся.</string>
     <string name="compute_plan_test_build">Эта тестовая сборка не продаёт планы.</string>
     <string name="compute_plan_yours">Ваш план</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">Не удалось прочитать планы.</string>
     <string name="compute_plans_include">Каждый включает Pro и почтовый анклав на весь месяц.</string>
     <string name="compute_plans_title">Планы вычислений</string>
-    <string name="compute_promo">Промокредит (не для веб-поиска)</string>
+    <string name="compute_promo_part">Из них %1$s — промокредит, который не действует для веб-поиска.</string>
     <string name="compute_redeem_balance_cap">Баланс достиг лимита, пополнить его больше нельзя.</string>
     <string name="compute_redeem_code">Активировать код</string>
     <string name="compute_redeem_code_ended">Срок действия предложения по этому коду истёк.</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">Баланс низкий.</string>
     <string name="compute_state_suspended">Вычисления приостановлены: удалённые модели отклоняются, а анклавы остановлены до пополнения баланса.</string>
     <string name="compute_storage_move_files">Эти файлы доступны только для чтения. Чтобы перенести их на локальные острова хранения, выполните команду %1$s на компьютере.</string>
+    <string name="compute_storage_reserve">Зарезервировано на хранение данных</string>
     <string name="compute_takes_over_app_store">Дни %1$s до %2$s добавятся к этому тарифу. После покупки отключите его продление в App Store.</string>
     <string name="compute_takes_over_ended">Дни %1$s до %2$s добавятся к этому тарифу.</string>
     <string name="compute_takes_over_google_play">%1$s в Google Play не продлится, а его дни до %2$s добавятся к этому тарифу.</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">Продление %1$s</string>
     <string name="compute_tier_reserve">Зарезервировать месяц · %1$s за 30 дней</string>
     <string name="compute_tier_reserved">Резерв до %1$s · %2$s</string>
-    <string name="compute_tier_retention">Резерв обеспечивает доступ к файлам на 30 дней.</string>
+    <string name="compute_tier_retention">Сохранённые файлы могут оставаться до 30 дней после удаления или после того, как закончится баланс. Эта сумма откладывается заранее и возвращается, когда вы храните меньше.</string>
     <string name="compute_tier_return">Резерв доступен только этому анклаву. При ранней остановке остаток вернётся.</string>
     <string name="compute_tier_shared">Все тарифы включают IP-маршрутизацию, TLS на границе сети, свои домены, почту и подключённые среды.</string>
     <string name="compute_tier_suggest">Пользуйтесь почтой круглосуточно и запускайте более крупные модели</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d узлов</string>
     <string name="pending_data_key">В ожидании</string>
     <string name="periodic_product_updates">Периодические новости о продукте</string>
-    <string name="picker_alternates">Другие модели</string>
+    <string name="picker_alternates">Другие провайдеры этой модели</string>
     <string name="picker_build">Большие проекты</string>
     <string name="picker_build_example">Собрать крупный программный проект</string>
     <string name="picker_cant">Не справится</string>
@@ -3819,13 +3841,14 @@
     <string name="storage_clash_no_admin">Этому устройству нельзя его переносить</string>
     <string name="storage_clash_singleton">В вашей сети может быть только одно такое</string>
     <string name="storage_clash_skip_means">Останется только на %1$s, пока вы не перенесёте или не удалите его там</string>
+    <string name="storage_clash_skip_means_here">Останется только на этом устройстве, пока вы не перенесёте или не удалите его здесь</string>
     <string name="storage_cloud_vm_memory_aws">AWS может читать память этой ВМ, как любого арендованного сервера, но то, что она хранит, остаётся запечатанным.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud может читать память этой ВМ, как любого арендованного сервера, но то, что она хранит, остаётся запечатанным.</string>
     <string name="storage_devices_own">Каждое устройство хранит своё. Свяжите их, чтобы открывать одно с другого, или настройте индексатор, чтобы хранилище было одно на всех.</string>
     <string name="storage_enclave_cloud_aws">Ваши данные хранятся на вашей конфиденциальной ВМ в аккаунте AWS %1$s. Они запечатаны: Amazon видит размеры и время, но не содержимое.</string>
     <string name="storage_enclave_cloud_gcp">Ваши данные хранятся на вашей конфиденциальной ВМ в проекте Google Cloud %1$s. Они запечатаны: Google видит размеры и время, но не содержимое.</string>
     <string name="storage_enclave_provider">Ваши данные хранятся в анклаве вашего индексатора, на его диске у %1$s. Они запечатаны: %1$s видит размеры и время, но не содержимое.</string>
-    <string name="storage_ends_on">Это хранилище закроется %1$s, если его не перенести</string>
+    <string name="storage_ends_on">Это хранилище закроется %1$s, если его не перенести.</string>
     <string name="storage_export_about">Запечатанная копия всего хранилища вашей сети в выбранной папке. Она остаётся зашифрованной: открыть её могут только ключи вашей сети.</string>
     <string name="storage_export_choose">Выбрать папку</string>
     <string name="storage_export_copying">Копирование</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">Имена устройств, метки и правила доступа сначала проверяются. Добавляется только одобренное.</string>
     <string name="storage_move_done">Перенесено %1$s на %2$s</string>
     <string name="storage_move_done_by">Перенос выполняет %1$s. Эту страницу можно закрыть.</string>
+    <string name="storage_move_done_here">Перенесено %1$s на это устройство</string>
     <string name="storage_move_freeing">Освобождение %1$s на %2$s</string>
+    <string name="storage_move_freeing_here">Освобождение %1$s на этом устройстве</string>
     <string name="storage_move_from_export">Экспорт</string>
+    <string name="storage_move_from_here">С этого устройства на %1$s</string>
     <string name="storage_move_from_to">С %1$s на %2$s</string>
     <string name="storage_move_kept_until">Всё остаётся на месте, пока не будет проверено в месте назначения.</string>
     <string name="storage_move_listed_first">Сначала составляется список того, что переносится. Если что-то нужно посмотреть, вас спросят до переноса.</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">Размер</string>
     <string name="storage_move_stopped">Перенос остановился. Ничего не потеряно.</string>
     <string name="storage_move_title">Перенос хранилища</string>
+    <string name="storage_move_to_here">С %1$s на это устройство</string>
     <string name="storage_move_where">Куда</string>
     <string name="storage_move_which">Какой перенос</string>
     <string name="storage_on_cloud_vm_aws">На %1$s, вашей ВМ в аккаунте AWS %2$s</string>
@@ -4485,6 +4512,18 @@
         <item quantity="few">%1$d сбоя</item>
         <item quantity="many">%1$d сбоев</item>
         <item quantity="other">%1$d сбоя</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">осталось около %1$d ч</item>
+        <item quantity="few">осталось около %1$d ч</item>
+        <item quantity="many">осталось около %1$d ч</item>
+        <item quantity="other">осталось около %1$d ч</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">осталось около %1$d мин</item>
+        <item quantity="few">осталось около %1$d мин</item>
+        <item quantity="many">осталось около %1$d мин</item>
+        <item quantity="other">осталось около %1$d мин</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">пропущено: %1$d</item>

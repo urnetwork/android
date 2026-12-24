@@ -1,6 +1,11 @@
 package com.bringyour.network.screenshots
 
-import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.Route
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.intent.AgentApprovalUi
 import com.bringyour.network.ui.bot.intent.AgentDigestUi
 import com.bringyour.network.ui.bot.intent.AgentFolderUi
@@ -9,8 +14,9 @@ import com.bringyour.network.ui.bot.intent.AgentSettingsFrame
 import com.bringyour.network.ui.bot.intent.AgentSettingsUi
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
-import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -34,9 +40,41 @@ class AgentSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun loading() = capture("agent-settings-loading", AgentSettingsUi())
 
-    private fun capture(name: String, ui: AgentSettingsUi) {
+    /** Where the sidecar can't run the page says so once, with nothing that loads for good or that no read stands behind. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unavailable() {
+        var retries = 0
+        val host = cannotRun { retries++ }
+        capture("agent-settings-unavailable", AgentSettingsUi(read = pageReadOf(host)), host)
+        compose.onAllNodesWithText("Couldn’t set this up on this device").assertCountEquals(1)
+        for (words in listOf("Folders", "Add folder")) compose.onNodeWithText(words).assertDoesNotExist()
+        compose.onNodeWithText("Retry").performClick()
+        compose.runOnIdle { assertEquals(1, retries) }
+    }
+
+    /** Approvals that couldn't be read don't pass for none. None at all are left out, with their title. */
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-port-xhdpi")
+    fun approvalsUnread() {
+        val failed = PageRead(kitShown("failed", "", true))
+        capture("agent-settings-approvals-failed", sample.copy(folders = emptyList(), approvalsRead = failed, approvals = emptyList()))
+        compose.onNodeWithText("Finish without asking").assertExists()
+        compose.onNodeWithText("Retry").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-port-xhdpi")
+    fun approvalsNone() {
+        capture("agent-settings-approvals-none", sample.copy(folders = emptyList(), approvals = emptyList()))
+        compose.onNodeWithText("Finish without asking").assertDoesNotExist()
+    }
+
+    private fun capture(name: String, ui: AgentSettingsUi, host: SidecarHostState = SidecarHostState.Online) {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) { AgentSettingsFrame(ui, NoAgentActions, onBack = {}, openInstructions = {}) }
+            AccountPageWindow(viewModels, Route.Settings) {
+                AgentSettingsFrame(ui, NoAgentActions, onBack = {}, openInstructions = {}, host = host)
+            }
         }
         compose.captureWindow(name)
     }

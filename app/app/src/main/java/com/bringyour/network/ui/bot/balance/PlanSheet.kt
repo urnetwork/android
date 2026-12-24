@@ -1,9 +1,19 @@
 package com.bringyour.network.ui.bot.balance
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,12 +22,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.expandableRow
+import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -29,6 +45,7 @@ import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
@@ -38,11 +55,11 @@ import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.rememberKitCopy
+import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.math.BigDecimal
-import java.math.RoundingMode
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Date
@@ -69,7 +86,7 @@ internal fun PlanSheet(ui: PlansUi, actions: PlanSheetActions, webLinks: Boolean
 }
 
 @Composable
-internal fun planSheetTitle(ui: PlansUi): String = when (ui.sheet) {
+internal fun planSheetTitle(ui: PlansUi): String = when (if (planPaymentOnly(ui)) planPaymentSheet(ui) else ui.sheet) {
     Sdk.SidecarComputeSheetPlans -> stringResource(R.string.compute_plans_title)
     Sdk.SidecarComputeSheetUpgrade -> ui.plan(ui.chosenPlan)?.name
     Sdk.SidecarComputeSheetCredits -> stringResource(R.string.compute_add_credit)
@@ -89,6 +106,7 @@ internal fun ColumnScope.PlanSheetBody(ui: PlansUi, actions: PlanSheetActions, w
         val launch = ui.launch
         when {
             launch != null -> EnclaveLaunchBody(ui, launch, actions)
+            planPaymentOnly(ui) -> PlanPayment(ui, actions)
             ui.plans.isEmpty() -> when {
                 ui.read.body == KitBody.Skeleton -> KitSkeleton(3)
                 planReadFails(ui) -> KitMessage(
@@ -115,6 +133,54 @@ internal fun ColumnScope.PlanSheetBody(ui: PlansUi, actions: PlanSheetActions, w
     }
 }
 
+/**
+ * Whether the sheet tells of a payment alone, with nothing to choose or buy beside it: while it is looked for, when the button only
+ * checks for it, and once it went through. The sdk's snapshot says so itself from the next pair on (PaymentOnly).
+ */
+internal fun planPaymentOnly(ui: PlansUi): Boolean = ui.launch == null &&
+    (ui.button.act == Sdk.SidecarComputeActCheck || ui.purchase.state == Sdk.SidecarComputePurchaseDone)
+
+private fun planPaymentSheet(ui: PlansUi) =
+    if (0 < ui.purchase.credits) Sdk.SidecarComputeSheetCredits else Sdk.SidecarComputeSheetPlans
+
+/**
+ * That payment: what it is for, who can help with one that didn't go through, and paying a second time, which only the person asks
+ * for. Once credit came it is the balance as it is now, never the amount: another member may have bought it.
+ */
+@Composable
+private fun PlanPayment(ui: PlansUi, actions: PlanSheetActions) {
+    val purchase = ui.purchase
+    val locale = planLocale()
+    val plan = ui.plan(purchase.plan)
+    val helps = purchase.state == Sdk.SidecarComputePurchaseFailed && purchase.moneyMoved == Sdk.SidecarComputeMoneyYes
+    val credits = plan == null && 0 < purchase.credits && purchase.state != Sdk.SidecarComputePurchaseDone
+    if (plan == null && !credits && purchase.balanceNanoUsd == null && !helps && !purchase.canPayAgain) return
+    KitGroup {
+        if (plan != null) {
+            KitRow(
+                plan.name,
+                supporting = stringResource(R.string.compute_tier_monthly, kitCount(plan.credits)),
+                end = if (plan.current) KitEnd.Value(stringResource(R.string.compute_plan_yours)) else KitEnd.None,
+            )
+        }
+        if (credits) KitRow(stringResource(R.string.compute_add_credit), end = KitEnd.Value(planDollars(purchase.credits, locale)))
+        if (purchase.balanceNanoUsd != null) PlanBalance(purchase.balanceNanoUsd)
+        if (helps) KitRow(stringResource(R.string.support), end = KitEnd.Go(), onClick = actions::openSupport)
+        if (purchase.canPayAgain) {
+            WordsRow(
+                stringResource(R.string.compute_pay_again),
+                onClick = { actions.payAgain(purchase.purchaseId) },
+                supporting = stringResource(R.string.compute_pay_again_note),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanBalance(nanoUsd: Long) {
+    KitRow(stringResource(R.string.balance), end = KitEnd.Value(kitMoney(nanoUsd, KitMoney.Balance, planLocale())))
+}
+
 /** Whether the plans' read is told as failed. Once money moved, or may have, the payment is what is told. */
 internal fun planReadFails(ui: PlansUi): Boolean =
     ui.read.body != KitBody.Skeleton && ui.read.body != KitBody.Content &&
@@ -138,6 +204,10 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions) {
         if (button.chargesNow) KitNote(stringResource(R.string.compute_tier_charge_now))
         // why a guest is asked for a sign-in, before the press that asks
         if (button.signInFirst) KitNote(stringResource(R.string.compute_pay_guest))
+        if (button.act == Sdk.SidecarComputeActCheck) {
+            PlanCheck(ui, actions)
+            return@Column
+        }
         if (button.act.isNotEmpty()) {
             KitButton(
                 KitAction(planButtonWords(ui), enabled = button.ready) { actions.next(button.offerId) },
@@ -153,6 +223,21 @@ internal fun PlanFoot(ui: PlansUi, actions: PlanSheetActions) {
         }
         KitButton(KitAction(stringResource(if (planSettled(ui)) R.string.done else R.string.not_now), onClick = actions::dismiss), KitWeight.Text)
     }
+}
+
+/** After a payment that is not confirmed yet: nothing is left to do here, so Done leads, and looking again only reads. */
+@Composable
+private fun PlanCheck(ui: PlansUi, actions: PlanSheetActions) {
+    if (ui.purchase.moneyMoved == Sdk.SidecarComputeMoneyYes) KitNote(stringResource(R.string.compute_pay_no_second_charge))
+    if (ui.purchase.checkErrorId.isNotEmpty()) {
+        KitNote(stringResource(planErrorWords(ui.purchase.checkErrorId, R.string.compute_pay_check_failed)))
+    }
+    KitButton(KitAction(stringResource(R.string.done), onClick = actions::dismiss), KitWeight.Primary, fill = true)
+    KitButton(
+        KitAction(stringResource(R.string.compute_pay_check), enabled = ui.button.ready) { actions.next(ui.button.offerId) },
+        KitWeight.Text,
+        busy = ui.button.busy,
+    )
 }
 
 /** Whether nothing is left to decide on the sheet. */
@@ -185,10 +270,11 @@ private fun PlanStatus(ui: PlansUi) {
             val plan = ui.plan(ui.purchase.plan)
             money = when {
                 plan != null -> stringResource(R.string.compute_pay_on, plan.name)
-                0 < ui.purchase.credits -> stringResource(R.string.compute_pay_added, planDollars(ui.purchase.credits, locale))
+                // only the balance shows that credit came, and another member may have bought it
+                0 < ui.purchase.credits -> stringResource(R.string.compute_pay_credit_came)
                 else -> stringResource(R.string.payment_received_title)
             }
-            why = null
+            why = if (ui.purchase.pageOpen) stringResource(R.string.compute_pay_close_page) else null
         }
         else -> {
             val says = planSays(ui.purchase)
@@ -196,6 +282,7 @@ private fun PlanStatus(ui: PlansUi) {
             why = when {
                 0 < ui.purchase.limitCredits -> stringResource(R.string.compute_limit_up_to, planDollars(ui.purchase.limitCredits, locale))
                 0 < ui.purchase.limitMillis -> stringResource(R.string.compute_limit_from, planTime(ui.purchase.limitMillis, locale))
+                0 < ui.purchase.againMillis -> stringResource(R.string.compute_pay_again_from, planClock(ui.purchase.againMillis, locale))
                 says.why == 0 -> null
                 else -> stringResource(says.why)
             }
@@ -204,7 +291,8 @@ private fun PlanStatus(ui: PlansUi) {
     if (money == null && why == null) return
     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
         money?.let { Text(it, style = KitType.body, color = TextPrimary) }
-        why?.let { Text(it, style = KitType.detail, color = if (money == null) TextPrimary else TextMuted) }
+        // a page that still takes money is told as plainly as what came
+        why?.let { Text(it, style = KitType.detail, color = if (money == null || ui.purchase.pageOpen) TextPrimary else TextMuted) }
     }
 }
 
@@ -223,38 +311,40 @@ private fun planButtonWords(ui: PlansUi): String {
             Sdk.SidecarComputeActRetry -> R.string.retry
             Sdk.SidecarComputeActReview -> R.string.continue_txt
             Sdk.SidecarComputeActAcknowledge -> R.string.bot_run_understand
-            Sdk.SidecarComputeActStart -> R.string.settings_calendar_start
+            Sdk.SidecarComputeActStart -> R.string.compute_launch_start
             else -> R.string.continue_txt
         },
     )
+    if (button.act == Sdk.SidecarComputeActStart && price.isNotEmpty()) return stringResource(R.string.compute_launch_start_reserve, price)
     if (price.isEmpty() || button.act != Sdk.SidecarComputeActPlan && button.act != Sdk.SidecarComputeActCredits) return words
     val monthly = button.act == Sdk.SidecarComputeActPlan
     return kitFacts(words, if (monthly) stringResource(R.string.compute_per_month, price) else price).orEmpty()
 }
 
-/** T63: the six plans in order, the three that renew credits each month to choose from. */
+/** What a plan's row says of its price: only Community is free, and a price that the service did not say is not 0. */
+@Composable
+private fun planPriceWords(row: PlanRow): String = when (row.priceState) {
+    Sdk.SidecarComputePriceFree -> stringResource(R.string.free)
+    Sdk.SidecarComputePriceMissing -> stringResource(R.string.compute_plan_no_price)
+    else -> stringResource(R.string.compute_per_month, row.storePrice.ifEmpty { kitMoney(row.monthNanoUsd, KitMoney.Exact, planLocale()) })
+}
+
+/** T63: the plans that renew credits each month to choose from, and what each of them includes, said once. */
 @Composable
 private fun PlanChoice(ui: PlansUi, actions: PlanSheetActions) {
-    val locale = planLocale()
     KitNote(stringResource(R.string.compute_tier_why))
+    KitNote(stringResource(R.string.compute_plans_include))
     KitGroup {
-        ui.plans.forEach { row ->
-            val price = row.storePrice.ifEmpty { kitMoney(row.monthNanoUsd, KitMoney.Exact, locale) }
-            val chosen: (() -> Unit)? = if (row.compute && !row.current) ({ actions.choose(row.plan) }) else null
+        ui.choices.forEach { row ->
             KitRow(
                 title = row.name,
                 supporting = kitFacts(
-                    if (row.monthNanoUsd == 0L) null else stringResource(R.string.compute_per_month, price),
-                    if (row.compute) stringResource(R.string.compute_tier_monthly, kitCount(row.credits)) else null,
-                    if (row.compute) stringResource(R.string.compute_tier_includes) else null,
+                    planPriceWords(row),
+                    stringResource(R.string.compute_tier_monthly, kitCount(row.credits)),
                 ),
-                end = when {
-                    row.current -> KitEnd.Value(stringResource(R.string.compute_plan_yours))
-                    row.compute -> KitEnd.Choice(row.chosen)
-                    else -> KitEnd.None
-                },
+                end = if (row.current) KitEnd.Value(stringResource(R.string.compute_plan_yours)) else KitEnd.Choice(row.chosen),
                 selected = row.chosen,
-                onClick = chosen,
+                onClick = if (row.current) null else ({ actions.choose(row.plan) }),
             )
         }
     }
@@ -277,6 +367,10 @@ internal fun PlanManageFailed(ui: PlansUi) {
     if (ui.manageState == Sdk.SidecarComputeActionFailed) KitNote(stringResource(R.string.compute_manage_failed))
 }
 
+/** Whether [OtherRenewals] and [PlanManageFailed] have anything to say. */
+internal fun sayRenewals(ui: PlansUi): Boolean =
+    ui.otherPlan != null || ui.proRenewals.isNotEmpty() || ui.manageState == Sdk.SidecarComputeActionFailed
+
 /** What another store has beside the compute plan. The controller names none before a compute plan is paid for. */
 @Composable
 internal fun OtherRenewals(ui: PlansUi, manage: (String) -> Unit) {
@@ -291,19 +385,17 @@ internal fun OtherRenewals(ui: PlansUi, manage: (String) -> Unit) {
     KitGroup {
         if (other != null && other.renewal == Sdk.SidecarComputeRenewalOn) {
             val market = planMarketWords(other.market)
-            KitRow(
-                title = stringResource(R.string.compute_other_renews, other.name, planDate(other.endMillis, locale)),
-                supporting = if (market == 0) null else stringResource(market),
-                end = KitEnd.Go(),
+            WordsRow(
+                stringResource(R.string.compute_other_renews, other.name, planDate(other.endMillis, locale)),
                 onClick = { manage(other.market) },
+                supporting = if (market == 0) null else stringResource(market),
             )
         }
         ui.proRenewals.forEach { renewal ->
-            KitRow(
-                title = stringResource(proRenewalWords(renewal.market), planDate(renewal.renewMillis, locale)),
-                supporting = if (plan == null) null else stringResource(R.string.compute_plan_includes_pro, plan),
-                end = KitEnd.Go(),
+            WordsRow(
+                stringResource(proRenewalWords(renewal.market), planDate(renewal.renewMillis, locale)),
                 onClick = { manage(renewal.market) },
+                supporting = if (plan == null) null else stringResource(R.string.compute_plan_includes_pro, plan),
             )
         }
     }
@@ -323,13 +415,20 @@ private fun PlanComparison(ui: PlansUi) {
     var open by rememberSaveable { mutableStateOf(false) }
     val locale = planLocale()
     KitGroup {
-        val more = stringResource(if (open) R.string.bot_run_show_less else R.string.bot_run_show_more)
-        KitRow(stringResource(R.string.compute_tier_compare), end = KitEnd.Act(KitAction(more) { open = !open }))
+        // the network's own plan, where it is none of those above
+        val own = ui.current?.takeIf { !it.compute }
+        WordsRow(
+            stringResource(R.string.compute_tier_compare),
+            onClick = { open = !open },
+            modifier = Modifier.expandableRow(expanded = open, onToggle = { open = !open }),
+            supporting = own?.let { kitFacts(it.name, stringResource(R.string.compute_plan_yours)) },
+            end = if (open) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+        )
         if (open) {
             KitFacts(
                 listOfNotNull(
                     KitFact(stringResource(R.string.compute_tier_community_pro), stringResource(R.string.compute_tier_local)),
-                    KitFact(kitFacts(ui.plans.filter { it.compute }.map { it.name }).orEmpty(), stringResource(R.string.compute_tier_includes)),
+                    KitFact(kitFacts(ui.choices.map { it.name }).orEmpty(), stringResource(R.string.compute_tier_includes)),
                     ui.plan("team")?.let { KitFact(it.name, stringResource(R.string.compute_tier_team)) },
                     price(R.string.compute_service_enclaves, ui.enclaveMonthNanoUsd) {
                         stringResource(R.string.compute_per_month, kitMoney(it, KitMoney.Exact, locale))
@@ -348,6 +447,43 @@ private fun PlanComparison(ui: PlansUi) {
     if (open) KitNote(stringResource(R.string.compute_tier_shared))
 }
 
+/**
+ * A row that says a sentence. The sentence wraps, where a row's title is cut
+ * at one line, which most languages need more than.
+ */
+@Composable
+internal fun WordsRow(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    supporting: String? = null,
+    end: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+    // a second thing the row does, in place of its icon
+    action: KitAction? = null,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .focusRing(KitShape.group)
+            .pointerHoverIcon(PointerIcon.Hand)
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = KitSpace.row)
+            .padding(start = KitSpace.edge, end = if (action == null) KitSpace.edge else KitSpace.s, top = KitSpace.s, bottom = KitSpace.s),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(text, style = KitType.body, color = TextPrimary)
+            supporting?.let { KitNote(it) }
+        }
+        if (action == null) {
+            Icon(end, contentDescription = null, tint = TextFaint, modifier = Modifier.size(KitSpace.icon))
+        } else {
+            KitButton(action, KitWeight.Text)
+        }
+    }
+}
+
 /** A price that is known, 0 for one that is not. */
 @Composable
 private fun price(label: Int, nanoUsd: Long, words: @Composable (Long) -> String): KitFact? =
@@ -359,18 +495,22 @@ private fun PlanUpgrade(ui: PlansUi, manage: (String) -> Unit) {
     val locale = planLocale()
     val now = ui.current
     val next = ui.plan(ui.chosenPlan) ?: return
-    if (now != null && now.compute) {
+    // once it is paid for, it is the network's own, and why it was offered is over
+    if (now != null && now.compute && now != next) {
         KitNote(stringResource(R.string.compute_next_spent, kitCount(now.credits), next.name, kitCount(next.credits)))
     }
     KitGroup {
-        listOfNotNull(now, next).forEach { row ->
+        listOfNotNull(now, next).distinct().forEach { row ->
+            val priced = row.priceState != Sdk.SidecarComputePriceMissing
             KitRow(
                 title = row.name,
-                supporting = if (row.compute) stringResource(R.string.compute_tier_monthly, kitCount(row.credits)) else null,
-                end = KitEnd.Value(
-                    stringResource(R.string.compute_per_month, row.storePrice.ifEmpty { kitMoney(row.monthNanoUsd, KitMoney.Exact, locale) }),
+                supporting = kitFacts(
+                    if (row.current) stringResource(R.string.compute_plan_yours) else null,
+                    if (row.compute) stringResource(R.string.compute_tier_monthly, kitCount(row.credits)) else null,
+                    if (priced) null else planPriceWords(row),
                 ),
-                selected = row === next,
+                end = if (priced) KitEnd.Value(planPriceWords(row)) else KitEnd.None,
+                selected = row == next && !row.current,
             )
         }
     }
@@ -391,7 +531,7 @@ private fun PlanInForce(ui: PlansUi, manage: (String) -> Unit) {
             supporting = if (ui.paidEndMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.paidEndMillis, locale)),
         )
         val market = planMarketWords(ui.paidMarket)
-        if (market != 0) KitRow(stringResource(market), end = KitEnd.Go(), onClick = { manage(ui.paidMarket) })
+        if (market != 0) WordsRow(stringResource(market), onClick = { manage(ui.paidMarket) })
     }
 }
 
@@ -402,7 +542,9 @@ private fun PlanAsk(ui: PlansUi) {
     KitGroup {
         KitRow(
             title = ui.plan(ui.chosenPlan)?.name ?: stringResource(R.string.compute_add_credit),
-            supporting = stringResource(planActionWords(ui.action)),
+            supporting = if (ui.requestName.isEmpty()) stringResource(planForWords(ui.action)) else {
+                stringResource(R.string.compute_for_named, ui.requestName)
+            },
         )
     }
 }
@@ -415,14 +557,8 @@ private fun PlanStorageCost(storage: PlanStorage) {
         KitFacts(
             listOf(
                 KitFact(stringResource(R.string.account_storage), stringResource(R.string.compute_tier_gigabytes, planGigabytes(storage.byteCount, locale))),
-                KitFact(
-                    stringResource(R.string.compute_plan_kept),
-                    stringResource(R.string.compute_tier_credits, planCredits(storage.retentionNanoUsd, locale)),
-                ),
-                KitFact(
-                    stringResource(R.string.compute_plan_month),
-                    stringResource(R.string.compute_tier_credits, planCredits(storage.monthNanoUsd, locale)),
-                ),
+                KitFact(stringResource(R.string.compute_plan_month), kitMoney(storage.monthNanoUsd, KitMoney.Balance, locale)),
+                KitFact(stringResource(R.string.compute_plan_kept), kitMoney(storage.retentionNanoUsd, KitMoney.Balance, locale)),
             ),
         )
     }
@@ -437,18 +573,11 @@ internal fun planDate(millis: Long, locale: Locale): String = DateFormat.getDate
 internal fun planTime(millis: Long, locale: Locale): String =
     DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).format(Date(millis))
 
+/** A time of today, to wait for. */
+private fun planClock(millis: Long, locale: Locale): String = DateFormat.getTimeInstance(DateFormat.SHORT, locale).format(Date(millis))
+
 private fun planGigabytes(byteCount: Long, locale: Locale): String =
     NumberFormat.getNumberInstance(locale).apply { maximumFractionDigits = 9 }.format(BigDecimal.valueOf(byteCount, 9))
 
 /** Whole dollars as money. A credit is a dollar. */
 internal fun planDollars(credits: Long, locale: Locale): String = kitMoney(credits * 1_000_000_000L, KitMoney.Exact, locale)
-
-/** Credits as an amount alone, whole ones bare: "5", "5.50". */
-internal fun planCredits(nanoUsd: Long, locale: Locale): String {
-    val amount = BigDecimal.valueOf(nanoUsd, 9).setScale(2, RoundingMode.HALF_UP)
-    val digits = if (amount.remainder(BigDecimal.ONE).signum() == 0) 0 else 2
-    return NumberFormat.getNumberInstance(locale).apply {
-        minimumFractionDigits = digits
-        maximumFractionDigits = digits
-    }.format(amount)
-}

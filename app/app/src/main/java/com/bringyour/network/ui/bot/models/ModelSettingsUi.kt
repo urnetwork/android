@@ -41,6 +41,8 @@ internal data class ModelSettingsUi(
     val residencySaved: ModelResidencyUi? = null,
     val residencyChanged: Boolean = false,
     val canSaveResidency: Boolean = false,
+    // every place that a rule can name
+    val places: List<String> = emptyList(),
     val teamResidency: ModelResidencyUi? = null,
     // the companies whose models any rule but anywhere turns off
     val unnamedHolders: List<String> = emptyList(),
@@ -76,7 +78,11 @@ internal data class ModelDefaultUi(
 
 /** [mode] is a Sdk.SidecarModelCache* value; [line] is the core's own. */
 @Immutable
-internal data class ModelCacheUi(val mode: String, val line: String, val shares: List<Pair<String, Long>>)
+internal data class ModelCacheUi(val mode: String, val line: String, val shares: List<ModelCacheShareUi>)
+
+/** How much of a model's input came from a cache, of 10,000. */
+@Immutable
+internal data class ModelCacheShareUi(val name: String, val fullNames: List<String>, val basisPoints: Long)
 
 @Immutable
 internal data class ModelResidencyUi(val rule: String, val places: List<String>)
@@ -97,6 +103,7 @@ internal data class ModelAllowUi(
 internal data class ModelAllowRowUi(
     val key: String,
     val name: String,
+    val fullNames: List<String>,
     val providerName: String,
     val label: String,
     val local: Boolean,
@@ -146,6 +153,9 @@ internal data class ModelResetRowUi(
 
 internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: ModelSettingsUi?): ModelSettingsUi {
     val default = snapshot.defaultModel
+    val residency = snapshot.residency?.let(::residencyUi)
+    val saved = snapshot.residencySaved?.let(::residencyUi)
+    val named = (residency?.places?.size ?: 0) + (saved?.places?.size ?: 0)
     return ModelSettingsUi(
         read = snapshot.read.toPage(),
         canChange = snapshot.canChange,
@@ -162,7 +172,12 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         teeOnly = snapshot.teeOnly,
         teamTeeOnly = snapshot.teamTeeOnly,
         cache = if (snapshot.canSetCache) {
-            ModelCacheUi(snapshot.cacheLonger, snapshot.cacheLine, sdkValues(snapshot.cacheRows.len(), snapshot.cacheRows::get) { it.name to it.cachedBasisPoints })
+            ModelCacheUi(
+                snapshot.cacheLonger, snapshot.cacheLine,
+                sdkValues(snapshot.cacheRows.len(), snapshot.cacheRows::get) {
+                    ModelCacheShareUi(it.name, modelStrings(it.fullNames), it.cachedBasisPoints)
+                },
+            )
         } else {
             null
         },
@@ -170,10 +185,11 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         allowedCount = snapshot.allowedCount.toInt(),
         modelCount = snapshot.modelCount.toInt(),
         allow = snapshot.allow?.let { allowUi(it, previous?.allow) },
-        residency = snapshot.residency?.let(::residencyUi),
-        residencySaved = snapshot.residencySaved?.let(::residencyUi),
+        residency = residency,
+        residencySaved = saved,
         residencyChanged = snapshot.residencyChanged,
         canSaveResidency = snapshot.canSaveResidency,
+        places = heldPlaces(previous?.places, snapshot.places.len().toInt(), snapshot.places::get, named) ?: modelStrings(snapshot.places),
         teamResidency = snapshot.teamResidency?.let(::residencyUi),
         unnamedHolders = modelStrings(snapshot.unnamedHolders),
         noTeeProviders = modelStrings(snapshot.noTeeProviders),
@@ -185,12 +201,21 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
     )
 }
 
+/**
+ * [held] again where the list of places is still the same, else null. It is
+ * the longest list here, and only its end changes: the codes that the saved
+ * rule or the chosen one has and that are no places of today, so at most as
+ * many as the two rules name together.
+ */
+internal fun heldPlaces(held: List<String>?, size: Int, get: (Long) -> String, named: Int): List<String>? =
+    held?.takeIf { it.size == size && (maxOf(0, size - named) until size).all { i -> it[i] == get(i.toLong()) } }
+
 private fun residencyUi(residency: SidecarModelResidency) = ModelResidencyUi(residency.rule, modelStrings(residency.places))
 
 private fun allowUi(page: SidecarModelAllowPage, previous: ModelAllowUi?) = ModelAllowUi(
     query = page.query,
     rows = page.list.rows(previous?.rows, page.rows::get) {
-        ModelAllowRowUi(it.key, it.name, it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt())
+        ModelAllowRowUi(it.key, it.name, modelStrings(it.fullNames), it.providerName, it.label, it.local, it.allowed, it.nameCount.toInt())
     },
     more = kitMore(page.list.hasOlder, page.list.older),
     totalCount = page.list.totalCount.toInt(),

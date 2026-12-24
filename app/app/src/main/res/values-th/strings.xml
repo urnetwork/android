@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">เลือกวัน</string>
     <string name="agent_prefs_deadline_help">ใช้เมื่อไม่มีเส้นตายของงานเอง ตัวแทนอาจเสนอเวลาที่สั้นกว่าจากการประเมิน</string>
     <string name="agent_prefs_digest">สรุปงานที่ยังค้างรายสัปดาห์</string>
+    <string name="agent_prefs_digest_day">วัน</string>
     <string name="agent_prefs_digest_help">รวมเฉพาะการเปลี่ยนแปลงตั้งแต่สรุปครั้งก่อน</string>
+    <string name="agent_prefs_digest_time">เวลา</string>
     <string name="agent_prefs_explanation">ทุกครั้งจะเริ่มด้วยคำสั่งของคุณ คำสั่งและค่ากำหนดจะส่งให้โมเดลที่ระบุไว้ ตัวแทนยังอ่าน AGENTS.md ของคลังโค้ดและเชื่อถือเฉพาะที่มาจากอุปกรณ์ของคุณหรือการทำงานที่ปลอดการปนเปื้อน</string>
     <string name="agent_prefs_folders">โฟลเดอร์</string>
     <string name="agent_prefs_folders_help">ไฟล์ในโฟลเดอร์เหล่านี้จะทำดัชนีตามชื่อเพื่อค้นหา และตรวจคลังโค้ดหางานที่ยังไม่ได้รวม ไม่มีการอ่านนอกโฟลเดอร์</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">อุปกรณ์ของคุณตรวจสอบทุกอย่างที่เครื่องนี้บูต</string>
     <string name="compute_cloud_partly_checked">อุปกรณ์ของคุณตรวจสอบรายงานจากชิปและเฟิร์มแวร์ของเครื่องนี้ Google รับรองส่วนที่เหลือที่เครื่องนี้บูต</string>
     <string name="compute_credits_lowered">เหรียญนี้ชำระได้สูงสุด %1$s ต่อครั้ง</string>
+    <string name="compute_for_enclaves">สำหรับ Enclave</string>
+    <string name="compute_for_models">สำหรับโมเดล</string>
+    <string name="compute_for_named">สำหรับ %1$s</string>
+    <string name="compute_for_storage">สำหรับพื้นที่จัดเก็บ</string>
+    <string name="compute_for_web_search">สำหรับการค้นหาเว็บ</string>
     <string name="compute_held">กันไว้สำหรับงานที่กำลังทำ</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork และ Cathedral เรียกใช้คำสั่งภายในได้</string>
     <string name="compute_holder_claim">ผู้ขายระบุว่าเครื่องอยู่ใน %1$s</string>
     <string name="compute_holder_indexer">ผู้ครอบครองอาจอ่านอีเมลที่เครื่องนี้รับให้สมาชิกแต่ละคนได้</string>
     <string name="compute_holder_notice">ผู้ที่ครอบครองเครื่องนี้อาจอ่านข้อมูลทั้งหมดในอุปกรณ์ของคุณได้ด้วยการโจมตีที่ไม่มีการตรวจสอบใดตรวจพบ</string>
+    <string name="compute_launch_already_running">ทำงานอยู่แล้ว</string>
     <string name="compute_launch_changed">เงื่อนไขของผู้ขายเปลี่ยนไป โปรดตรวจสอบแล้วดำเนินการต่อ</string>
     <string name="compute_launch_failed">ไม่สำเร็จ โปรดตรวจสอบ enclave ของคุณแล้วลองอีกครั้ง</string>
     <string name="compute_launch_machine">เครื่อง</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">สำรองเดือนนี้</string>
     <string name="compute_launch_seller">เลือกผู้ขายก่อน</string>
     <string name="compute_launch_sellers">ผู้ขาย</string>
+    <string name="compute_launch_start">เริ่ม</string>
+    <string name="compute_launch_start_again">เริ่มรายการที่หยุดไว้</string>
+    <string name="compute_launch_start_reserve">เริ่มและกันไว้ %1$s</string>
     <string name="compute_launch_started">กำลังเริ่ม %1$s</string>
     <string name="compute_launch_unread">อ่านราคาของผู้ขายไม่ได้</string>
     <string name="compute_limit_from">คุณเพิ่มเครดิตได้อีกตั้งแต่ %1$s</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s ยังคงต่ออายุในวันที่ %2$s</string>
     <string name="compute_pay_added">ชำระแล้ว เพิ่มเครดิต %1$s แล้ว</string>
     <string name="compute_pay_adding">ชำระแล้ว การเพิ่มอาจใช้เวลาไม่กี่นาที</string>
+    <string name="compute_pay_again">ชำระอีกครั้ง</string>
+    <string name="compute_pay_again_from">คุณชำระอีกครั้งได้ตั้งแต่ %1$s</string>
+    <string name="compute_pay_again_note">นี่เป็นการชำระครั้งที่สอง ไม่ได้ยกเลิกครั้งแรก</string>
+    <string name="compute_pay_check">ตรวจสอบอีกครั้ง</string>
+    <string name="compute_pay_check_failed">ตรวจสอบไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="compute_pay_close_page">หากหน้าชำระเงินยังเปิดอยู่ในเบราว์เซอร์ ให้ปิดหน้านั้น การชำระเงินที่นั่นจะถูกเรียกเก็บแยกต่างหาก</string>
+    <string name="compute_pay_credit_came">เพิ่มเครดิตเข้ายอดคงเหลือแล้ว</string>
     <string name="compute_pay_daily_limit">วันนี้เครือข่ายนี้เพิ่มเครดิตอีกไม่ได้ ลองอีกครั้งพรุ่งนี้</string>
     <string name="compute_pay_failed">บริการชำระเงินไม่ตอบสนอง ลองอีกครั้ง</string>
     <string name="compute_pay_guest">เพิ่มวิธีลงชื่อเข้าใช้ เพื่อให้คุณกลับมาใช้สิ่งที่ซื้อได้</string>
     <string name="compute_pay_guest_unknown">เราตรวจสอบวิธีลงชื่อเข้าใช้ของคุณไม่ได้ ลองอีกครั้ง</string>
     <string name="compute_pay_in_browser">ชำระเงินให้เสร็จในเบราว์เซอร์ ส่วนนี้จะอัปเดตเมื่อคุณกลับมา</string>
     <string name="compute_pay_no_browser">ไม่มีเบราว์เซอร์เปิดขึ้น คัดลอกลิงก์แล้วชำระบนอุปกรณ์ใดก็ได้</string>
+    <string name="compute_pay_no_second_charge">คุณจะไม่ถูกเรียกเก็บเงินอีก</string>
     <string name="compute_pay_not_charged">ไม่มีการเรียกเก็บเงิน</string>
     <string name="compute_pay_offer_changed">ราคาหรือแพ็กเกจเปลี่ยนไป โปรดตรวจสอบแล้วดำเนินการต่อ</string>
     <string name="compute_pay_offline">คุณออฟไลน์อยู่ เชื่อมต่อแล้วลองอีกครั้ง</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">บัญชีสโตร์นี้จ่ายค่าแพ็กเกจของเครือข่ายอื่นอยู่แล้ว สลับบัญชีสโตร์หรือยุติแพ็กเกจนั้นก่อน</string>
     <string name="compute_pay_store_two">บัญชีสโตร์นี้จ่ายค่าแพ็กเกจของเครือข่ายนี้สองรายการ ยุติหนึ่งรายการในสโตร์แล้วดำเนินการต่อ</string>
     <string name="compute_pay_unknown">เรายังไม่ทราบว่ามีการเรียกเก็บเงินจากคุณหรือไม่ หากมี ข้อมูลจะแสดงที่นี่เอง โปรดรอก่อนชำระอีกครั้ง</string>
+    <string name="compute_pay_unknown_still">เรายังไม่ทราบว่ามีการเรียกเก็บเงินจากคุณหรือไม่ โปรดตรวจสอบกับสโตร์หรือธนาคารของคุณก่อนชำระอีกครั้ง</string>
     <string name="compute_pay_waiting_store">สโตร์ยังดำเนินการซื้อนี้ไม่เสร็จ ข้อมูลจะแสดงที่นี่เมื่อเสร็จแล้ว อย่าซื้อซ้ำ</string>
     <string name="compute_paygo_state">เพิ่ม %1$s ตามการใช้งาน · %2$s จาก %3$s ในเดือนนี้</string>
     <string name="compute_per_month">เดือนละ %1$s</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">กันไว้เพื่อเก็บรักษา</string>
     <string name="compute_plan_larger_only">ตอนนี้เริ่มได้เฉพาะแพ็กเกจที่ใหญ่กว่า</string>
     <string name="compute_plan_month">ค่าใช้จ่ายต่อเดือน</string>
+    <string name="compute_plan_no_price">ยังไม่มีราคาในขณะนี้</string>
     <string name="compute_plan_not_here">แพ็กเกจนี้ไม่มีขายบนอุปกรณ์นี้</string>
     <string name="compute_plan_test_build">รุ่นทดสอบนี้ขายแพ็กเกจไม่ได้</string>
     <string name="compute_plan_yours">แพ็กเกจของคุณ</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">อ่านแพ็กเกจไม่ได้</string>
     <string name="compute_plans_include">ทุกแพ็กเกจรวม Pro และเอนเคลฟอีเมลตลอดเดือน</string>
     <string name="compute_plans_title">แพ็กเกจประมวลผล</string>
-    <string name="compute_promo">เครดิตโปรโมชัน (ใช้ค้นหาเว็บไม่ได้)</string>
+    <string name="compute_promo_part">รวมเครดิตโปรโมชัน %1$s ซึ่งใช้ค้นหาเว็บไม่ได้</string>
     <string name="compute_redeem_balance_cap">ยอดคงเหลือถึงขีดจำกัดแล้ว จึงเพิ่มเครดิตไม่ได้อีก</string>
     <string name="compute_redeem_code">แลกรหัส</string>
     <string name="compute_redeem_code_ended">ข้อเสนอของรหัสนี้สิ้นสุดแล้ว</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">ยอดคงเหลือเหลือน้อย</string>
     <string name="compute_state_suspended">การประมวลผลถูกระงับ: ระบบปฏิเสธโมเดลระยะไกลและหยุด enclave จนกว่าจะเพิ่มเครดิต</string>
     <string name="compute_storage_move_files">ไฟล์เหล่านี้อ่านได้อย่างเดียว หากต้องการย้ายไปยังพื้นที่เก็บข้อมูลแยกในเครื่อง ให้เรียกใช้คำสั่ง %1$s บนคอมพิวเตอร์</string>
+    <string name="compute_storage_reserve">กันไว้สำหรับการเก็บรักษาข้อมูล</string>
     <string name="compute_takes_over_app_store">วันที่เหลือของ %1$s ถึง %2$s จะเพิ่มเข้าในแพ็กเกจนี้ หลังซื้อแล้ว โปรดยกเลิกการต่ออายุใน App Store</string>
     <string name="compute_takes_over_ended">วันที่เหลือของ %1$s ถึง %2$s จะเพิ่มเข้าในแพ็กเกจนี้</string>
     <string name="compute_takes_over_google_play">%1$s ใน Google Play จะไม่ต่ออายุ และวันที่เหลือถึง %2$s จะเพิ่มเข้าในแพ็กเกจนี้</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">ต่ออายุ %1$s</string>
     <string name="compute_tier_reserve">สำรองเดือนนี้ · %1$s สำหรับ 30 วัน</string>
     <string name="compute_tier_reserved">สำรองถึง %1$s · %2$s</string>
-    <string name="compute_tier_retention">เงินสำรองช่วยให้ใช้ไฟล์ได้ 30 วัน</string>
+    <string name="compute_tier_retention">ไฟล์ที่จัดเก็บอาจอยู่ต่อได้ถึง 30 วันหลังจากที่คุณลบหรือยอดเงินหมด ค่าใช้จ่ายส่วนนี้จะกันไว้ก่อน และคืนให้เมื่อคุณจัดเก็บน้อยลง</string>
     <string name="compute_tier_return">เอนเคลฟนี้เท่านั้นที่ใช้เงินสำรองได้ หากหยุดก่อนจะคืนส่วนที่เหลือ</string>
     <string name="compute_tier_shared">ทุกแผนรวมการกำหนดเส้นทาง IP, TLS edge, โดเมนกำหนดเอง อีเมล และสภาพแวดล้อมที่เชื่อมต่อ</string>
     <string name="compute_tier_suggest">เปิดอีเมลตลอดเวลาและใช้โมเดลที่ใหญ่ขึ้น</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d เพียร์</string>
     <string name="pending_data_key">รอดำเนินการ</string>
     <string name="periodic_product_updates">ข่าวสารผลิตภัณฑ์เป็นระยะ</string>
-    <string name="picker_alternates">โมเดลอื่น</string>
+    <string name="picker_alternates">ผู้ให้บริการรายอื่นของโมเดลนี้</string>
     <string name="picker_build">โครงการใหญ่</string>
     <string name="picker_build_example">บิลด์โครงการซอฟต์แวร์ขนาดใหญ่</string>
     <string name="picker_cant">ทำไม่ได้</string>
@@ -3819,6 +3841,7 @@
     <string name="storage_clash_no_admin">อุปกรณ์นี้ไม่มีสิทธิ์ย้าย</string>
     <string name="storage_clash_singleton">เครือข่ายของคุณเก็บได้เพียงหนึ่งเดียว</string>
     <string name="storage_clash_skip_means">จะอยู่ที่ %1$s เท่านั้นจนกว่าคุณจะย้ายหรือลบที่นั่น</string>
+    <string name="storage_clash_skip_means_here">จะอยู่ที่อุปกรณ์นี้เท่านั้นจนกว่าคุณจะย้ายหรือลบที่นี่</string>
     <string name="storage_cloud_vm_memory_aws">AWS อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud อ่านหน่วยความจำของ VM นั้นได้ เช่นเดียวกับเซิร์ฟเวอร์เช่าทั่วไป แต่สิ่งที่จัดเก็บไว้ยังคงถูกปิดผนึก</string>
     <string name="storage_devices_own">อุปกรณ์แต่ละเครื่องเก็บข้อมูลของตัวเอง จับคู่เพื่อเข้าถึงเครื่องหนึ่งจากอีกเครื่อง หรือตั้งค่าตัวจัดทำดัชนีเพื่อใช้ที่เก็บเดียวร่วมกัน</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">ชื่ออุปกรณ์ แท็ก และกฎการเข้าถึงจะถูกตรวจสอบก่อน เพิ่มเฉพาะสิ่งที่อนุมัติ</string>
     <string name="storage_move_done">ย้าย %1$s ไปยัง %2$s แล้ว</string>
     <string name="storage_move_done_by">%1$s เป็นผู้ย้าย คุณปิดหน้านี้ได้</string>
+    <string name="storage_move_done_here">ย้าย %1$s ไปยังอุปกรณ์นี้แล้ว</string>
     <string name="storage_move_freeing">กำลังคืนพื้นที่ของ %1$s บน %2$s</string>
+    <string name="storage_move_freeing_here">กำลังคืนพื้นที่ของ %1$s บนอุปกรณ์นี้</string>
     <string name="storage_move_from_export">ไฟล์ที่ส่งออก</string>
+    <string name="storage_move_from_here">จากอุปกรณ์นี้ไปยัง %1$s</string>
     <string name="storage_move_from_to">จาก %1$s ไปยัง %2$s</string>
     <string name="storage_move_kept_until">ทุกอย่างจะอยู่ที่เดิมจนกว่าจะตรวจสอบที่ปลายทางแล้ว</string>
     <string name="storage_move_listed_first">จะแสดงรายการสิ่งที่จะย้ายก่อน หากมีสิ่งที่ต้องดู คุณจะถูกถามก่อนย้าย</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">ขนาด</string>
     <string name="storage_move_stopped">การย้ายหยุดลง ไม่มีอะไรสูญหาย</string>
     <string name="storage_move_title">ย้ายที่เก็บข้อมูล</string>
+    <string name="storage_move_to_here">จาก %1$s ไปยังอุปกรณ์นี้</string>
     <string name="storage_move_where">ไปที่ไหน</string>
     <string name="storage_move_which">การย้ายใด</string>
     <string name="storage_on_cloud_vm_aws">บน %1$s VM ของคุณในบัญชี AWS %2$s</string>
@@ -4440,6 +4467,12 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">ล้มเหลว %1$d</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">เหลืออีกประมาณ %1$d ชั่วโมง</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">เหลืออีกประมาณ %1$d นาที</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">ข้าม %1$d</item>

@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Vyberte den</string>
     <string name="agent_prefs_deadline_help">Běh bez vlastního termínu použije tento. Agent může podle odhadu navrhnout kratší.</string>
     <string name="agent_prefs_digest">Týdenní přehled otevřené práce</string>
+    <string name="agent_prefs_digest_day">Den</string>
     <string name="agent_prefs_digest_help">Pouze změny od posledního přehledu.</string>
+    <string name="agent_prefs_digest_time">Čas</string>
     <string name="agent_prefs_explanation">Vaše pokyny zahajují každý běh. Spolu s předvolbami je dostane model uvedený pro běh. Agent čte i AGENTS.md repozitáře a důvěřuje mu pouze z vašich zařízení nebo čistých běhů.</string>
     <string name="agent_prefs_folders">Složky</string>
     <string name="agent_prefs_folders_help">Soubory ve složkách se pro vyhledávání indexují podle názvu. V repozitářích se hledá nesloučená práce. Mimo složky se nic nečte.</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">Vaše zařízení kontrolují vše, co spouští.</string>
     <string name="compute_cloud_partly_checked">Vaše zařízení kontrolují zprávu jeho čipu a firmware. Za zbytek toho, co spouští, ručí Google.</string>
     <string name="compute_credits_lowered">Touto mincí zaplatíte najednou nejvýše %1$s.</string>
+    <string name="compute_for_enclaves">Pro enklávy</string>
+    <string name="compute_for_models">Pro modely</string>
+    <string name="compute_for_named">Pro %1$s</string>
+    <string name="compute_for_storage">Pro úložiště</string>
+    <string name="compute_for_web_search">Pro vyhledávání na webu</string>
     <string name="compute_held">Blokováno pro probíhající práci</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork a Cathedral mohou uvnitř spouštět příkazy</string>
     <string name="compute_holder_claim">Podle prodejce je stroj v oblasti %1$s</string>
     <string name="compute_holder_indexer">Držitel stroje by mohl číst poštu, kterou stroj přijme pro kteréhokoli člena.</string>
     <string name="compute_holder_notice">Držitel tohoto stroje by mohl pomocí útoku, který žádná kontrola neodhalí, přečíst veškerá data na vašich zařízeních.</string>
+    <string name="compute_launch_already_running">Už běží</string>
     <string name="compute_launch_changed">Podmínky prodejce se změnily. Zkontrolujte je a pokračujte.</string>
     <string name="compute_launch_failed">Nepodařilo se to. Zkontrolujte své enklávy a zkuste to znovu.</string>
     <string name="compute_launch_machine">Stroj</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">Rezervovat tento měsíc</string>
     <string name="compute_launch_seller">Nejdřív vyberte prodejce.</string>
     <string name="compute_launch_sellers">Prodejce</string>
+    <string name="compute_launch_start">Spustit</string>
+    <string name="compute_launch_start_again">Znovu spustit zastavenou</string>
+    <string name="compute_launch_start_reserve">Spustit a odložit %1$s</string>
     <string name="compute_launch_started">%1$s se spouští.</string>
     <string name="compute_launch_unread">Ceny prodejců se nepodařilo načíst.</string>
     <string name="compute_limit_from">Další kredit můžete přidat od %1$s.</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s se stále obnoví %2$s</string>
     <string name="compute_pay_added">Zaplaceno. Přidán kredit %1$s.</string>
     <string name="compute_pay_adding">Zaplaceno. Přidání může trvat několik minut.</string>
+    <string name="compute_pay_again">Zaplatit znovu</string>
+    <string name="compute_pay_again_from">Znovu zaplatit můžete od %1$s.</string>
+    <string name="compute_pay_again_note">Je to druhá platba. První se tím nezruší.</string>
+    <string name="compute_pay_check">Zkontrolovat znovu</string>
+    <string name="compute_pay_check_failed">Teď se to nepodařilo zkontrolovat. Zkuste to za chvíli.</string>
+    <string name="compute_pay_close_page">Pokud máte v prohlížeči stále otevřenou platební stránku, zavřete ji. Platba na ní se účtuje zvlášť.</string>
+    <string name="compute_pay_credit_came">Na zůstatek byl přidán kredit.</string>
     <string name="compute_pay_daily_limit">Tato síť dnes nemůže přidat další kredit. Zkuste to zítra.</string>
     <string name="compute_pay_failed">Platební služba neodpověděla. Zkuste to znovu.</string>
     <string name="compute_pay_guest">Přidejte přihlášení, abyste se ke koupeným věcem mohli vrátit.</string>
     <string name="compute_pay_guest_unknown">Nepodařilo se ověřit, jak se přihlašujete. Zkuste to znovu.</string>
     <string name="compute_pay_in_browser">Dokončete platbu v prohlížeči. Po návratu se to tu aktualizuje.</string>
     <string name="compute_pay_no_browser">Prohlížeč se neotevřel. Zkopírujte odkaz a zaplaťte na libovolném zařízení.</string>
+    <string name="compute_pay_no_second_charge">Znovu vám nic nestrhneme.</string>
     <string name="compute_pay_not_charged">Nic nebylo strženo.</string>
     <string name="compute_pay_offer_changed">Cena nebo plán se změnily. Zkontrolujte je a pokračujte.</string>
     <string name="compute_pay_offline">Jste offline. Připojte se a zkuste to znovu.</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">Tento účet v obchodě už platí plán jiné sítě. Přepněte účet, nebo nejdřív ukončete tamten plán.</string>
     <string name="compute_pay_store_two">Tento účet v obchodě platí dva plány této sítě. Jeden v obchodě ukončete a pokračujte.</string>
     <string name="compute_pay_unknown">Zatím nevíme, zda byla částka stržena. Pokud ano, objeví se to tu samo, proto před další platbou počkejte.</string>
+    <string name="compute_pay_unknown_still">Stále nevíme, zda byla částka stržena. Než zaplatíte znovu, podívejte se do obchodu nebo banky.</string>
     <string name="compute_pay_waiting_store">Obchod tento nákup ještě dokončuje. Objeví se tu, až bude hotový, proto nekupujte znovu.</string>
     <string name="compute_paygo_state">Přidává se %1$s podle využití · %2$s z %3$s tento měsíc</string>
     <string name="compute_per_month">%1$s měsíčně</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">Odloženo na uchování</string>
     <string name="compute_plan_larger_only">Teď může začít jen větší plán.</string>
     <string name="compute_plan_month">Cena za měsíc</string>
+    <string name="compute_plan_no_price">Cena teď není k dispozici</string>
     <string name="compute_plan_not_here">Tento plán se na tomto zařízení neprodává.</string>
     <string name="compute_plan_test_build">Tato testovací verze nemůže plány prodávat.</string>
     <string name="compute_plan_yours">Váš plán</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">Plány se nepodařilo načíst.</string>
     <string name="compute_plans_include">Každý zahrnuje Pro a poštovní enklávu na celý měsíc.</string>
     <string name="compute_plans_title">Výpočetní plány</string>
-    <string name="compute_promo">Propagační kredit (ne pro vyhledávání na webu)</string>
+    <string name="compute_promo_part">Z toho %1$s je propagační kredit, který neplatí pro vyhledávání na webu.</string>
     <string name="compute_redeem_balance_cap">Zůstatek dosáhl limitu, další kredit nelze přidat.</string>
     <string name="compute_redeem_code">Uplatnit kód</string>
     <string name="compute_redeem_code_ended">Nabídka tohoto kódu skončila.</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">Zůstatek je nízký.</string>
     <string name="compute_state_suspended">Výpočty jsou pozastaveny: vzdálené modely se odmítají a enklávy stojí, dokud nepřidáte kredit.</string>
     <string name="compute_storage_move_files">Tyto soubory jsou jen pro čtení. Na místní ostrovy úložiště je přesunete příkazem %1$s v počítači.</string>
+    <string name="compute_storage_reserve">Rezervováno na uchování úložiště</string>
     <string name="compute_takes_over_app_store">Dny tarifu %1$s do %2$s se přičtou k tomuto tarifu. Po nákupu ukončete jeho obnovování v App Storu.</string>
     <string name="compute_takes_over_ended">Dny tarifu %1$s do %2$s se přičtou k tomuto tarifu.</string>
     <string name="compute_takes_over_google_play">%1$s v Google Play se neobnoví a jeho dny do %2$s se přičtou k tomuto tarifu.</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">Obnovení %1$s</string>
     <string name="compute_tier_reserve">Rezervovat tento měsíc · %1$s na 30 dní</string>
     <string name="compute_tier_reserved">Rezervováno do %1$s · %2$s</string>
-    <string name="compute_tier_retention">Rezerva udrží soubory dostupné 30 dní.</string>
+    <string name="compute_tier_retention">Uložené soubory mohou zůstat až 30 dní po smazání nebo po vyčerpání zůstatku. Tyto náklady se odloží předem a vracejí se, když ukládáte méně.</string>
     <string name="compute_tier_return">Rezervu využívá jen tato enkláva. Při dřívějším ukončení se zbytek vrátí.</string>
     <string name="compute_tier_shared">Všechny tarify obsahují směrování IP, TLS edge, vlastní domény, poštu a připojená prostředí.</string>
     <string name="compute_tier_suggest">Provozujte poštu nepřetržitě a používejte větší modely</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d uzlů</string>
     <string name="pending_data_key">Čekající</string>
     <string name="periodic_product_updates">Pravidelné novinky o produktu</string>
-    <string name="picker_alternates">Další modely</string>
+    <string name="picker_alternates">Další poskytovatelé tohoto modelu</string>
     <string name="picker_build">Velké projekty</string>
     <string name="picker_build_example">Sestavení velkého projektu</string>
     <string name="picker_cant">To nezvládne</string>
@@ -3819,13 +3841,14 @@
     <string name="storage_clash_no_admin">Toto zařízení to nesmí přesunout</string>
     <string name="storage_clash_singleton">Vaše síť může mít jen jedno takové</string>
     <string name="storage_clash_skip_means">Zůstane jen na %1$s, dokud ho tam nepřesunete nebo nesmažete</string>
+    <string name="storage_clash_skip_means_here">Zůstane jen na tomto zařízení, dokud ho tu nepřesunete nebo nesmažete</string>
     <string name="storage_cloud_vm_memory_aws">AWS může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud může číst paměť tohoto virtuálního počítače jako u každého pronajatého serveru, ale co ukládá, zůstává zapečetěné.</string>
     <string name="storage_devices_own">Každé vaše zařízení si drží vlastní úložiště. Spárujte je, abyste se z jednoho dostali na druhé, nebo zvolte jedno úložiště pro všechna.</string>
     <string name="storage_enclave_cloud_aws">Vaše data jsou na vašem důvěrném virtuálním počítači v účtu AWS %1$s. Jsou zapečetěná: Amazon vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_cloud_gcp">Vaše data jsou na vašem důvěrném virtuálním počítači v projektu Google Cloud %1$s. Jsou zapečetěná: Google vidí jejich velikost a časování, nikdy obsah.</string>
     <string name="storage_enclave_provider">Vaše data jsou na enklávě vašeho indexeru, na jejím disku u %1$s. Jsou zapečetěná: %1$s vidí jejich velikost a časování, nikdy obsah.</string>
-    <string name="storage_ends_on">Toto úložiště končí %1$s, pokud ho nepřesunete</string>
+    <string name="storage_ends_on">Toto úložiště končí %1$s, pokud ho nepřesunete.</string>
     <string name="storage_export_about">Zapečetěná kopie celého úložiště vaší sítě ve složce, kterou zvolíte. Zůstává šifrovaná, takže ji otevřou jen klíče vaší sítě.</string>
     <string name="storage_export_choose">Vybrat složku</string>
     <string name="storage_export_copying">Kopíruje se</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">Názvy zařízení, štítky a přístupová pravidla nejdřív projdou kontrolou. Přidá se jen to, co se schválí.</string>
     <string name="storage_move_done">Přesunuto %1$s na %2$s</string>
     <string name="storage_move_done_by">Přesun dělá %1$s. Můžete to zavřít.</string>
+    <string name="storage_move_done_here">Přesunuto %1$s na toto zařízení</string>
     <string name="storage_move_freeing">Uvolňuje se %1$s na %2$s</string>
+    <string name="storage_move_freeing_here">Uvolňuje se %1$s na tomto zařízení</string>
     <string name="storage_move_from_export">Export</string>
+    <string name="storage_move_from_here">Z tohoto zařízení na %1$s</string>
     <string name="storage_move_from_to">Z %1$s na %2$s</string>
     <string name="storage_move_kept_until">Vše zůstane na místě, dokud se neověří v cíli.</string>
     <string name="storage_move_listed_first">Nejdřív se vypíše, co se přesune. Pokud bude něco potřeba posoudit, zeptáme se před přesunem.</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">Velikost</string>
     <string name="storage_move_stopped">Přesun se zastavil. Nic se neztratilo.</string>
     <string name="storage_move_title">Přesun úložiště</string>
+    <string name="storage_move_to_here">Z %1$s na toto zařízení</string>
     <string name="storage_move_where">Kam</string>
     <string name="storage_move_which">Který přesun</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, vašem virtuálním počítači v účtu AWS %2$s</string>
@@ -4485,6 +4512,18 @@
         <item quantity="few">%1$d selhaly</item>
         <item quantity="many">%1$d selhalo</item>
         <item quantity="other">%1$d selhalo</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">zbývá asi %1$d h</item>
+        <item quantity="few">zbývají asi %1$d h</item>
+        <item quantity="many">zbývá asi %1$d h</item>
+        <item quantity="other">zbývá asi %1$d h</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">zbývá asi %1$d min</item>
+        <item quantity="few">zbývají asi %1$d min</item>
+        <item quantity="many">zbývá asi %1$d min</item>
+        <item quantity="other">zbývá asi %1$d min</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d přeskočen</item>

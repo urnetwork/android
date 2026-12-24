@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Chọn ngày</string>
     <string name="agent_prefs_deadline_help">Áp dụng khi lần chạy không có hạn riêng. Tác nhân có thể đề xuất hạn ngắn hơn theo ước tính.</string>
     <string name="agent_prefs_digest">Tóm tắt công việc còn mở hằng tuần</string>
+    <string name="agent_prefs_digest_day">Ngày</string>
     <string name="agent_prefs_digest_help">Chỉ gồm thay đổi kể từ bản tóm tắt trước.</string>
+    <string name="agent_prefs_digest_time">Giờ</string>
     <string name="agent_prefs_explanation">Mỗi lần chạy bắt đầu với chỉ dẫn của bạn. Chỉ dẫn và tùy chọn được gửi đến mô hình ghi trên lần chạy đó. Tác nhân cũng đọc AGENTS.md của kho và chỉ tin bản từ thiết bị của bạn hoặc lần chạy sạch.</string>
     <string name="agent_prefs_folders">Thư mục</string>
     <string name="agent_prefs_folders_help">Tệp trong các thư mục này được lập chỉ mục theo tên để tìm kiếm. Kho được kiểm tra để tìm việc chưa hợp nhất. Không đọc bên ngoài thư mục.</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">Thiết bị của bạn kiểm tra mọi thứ mà nó khởi động.</string>
     <string name="compute_cloud_partly_checked">Thiết bị của bạn kiểm tra báo cáo của chip và firmware. Google bảo đảm cho phần còn lại mà nó khởi động.</string>
     <string name="compute_credits_lowered">Mỗi lần đồng tiền này chỉ thanh toán được tối đa %1$s.</string>
+    <string name="compute_for_enclaves">Cho enclave</string>
+    <string name="compute_for_models">Cho mô hình</string>
+    <string name="compute_for_named">Cho %1$s</string>
+    <string name="compute_for_storage">Cho lưu trữ</string>
+    <string name="compute_for_web_search">Cho tìm kiếm web</string>
     <string name="compute_held">Giữ lại cho công việc đang chạy</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork và Cathedral có thể chạy lệnh bên trong</string>
     <string name="compute_holder_claim">Theo người bán, máy đặt tại %1$s</string>
     <string name="compute_holder_indexer">Người nắm giữ có thể đọc thư mà máy nhận cho từng thành viên.</string>
     <string name="compute_holder_notice">Người nắm giữ máy này có thể đọc mọi thứ trên thiết bị của bạn bằng một cuộc tấn công mà không phép kiểm tra nào phát hiện được.</string>
+    <string name="compute_launch_already_running">Đang chạy sẵn</string>
     <string name="compute_launch_changed">Điều khoản của người bán đã thay đổi. Hãy kiểm tra rồi tiếp tục.</string>
     <string name="compute_launch_failed">Chưa hoàn tất. Hãy kiểm tra các enclave của bạn rồi thử lại.</string>
     <string name="compute_launch_machine">Máy</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">Đặt trước tháng này</string>
     <string name="compute_launch_seller">Hãy chọn người bán trước.</string>
     <string name="compute_launch_sellers">Người bán</string>
+    <string name="compute_launch_start">Khởi động</string>
+    <string name="compute_launch_start_again">Khởi động mục đã dừng</string>
+    <string name="compute_launch_start_reserve">Khởi động và để riêng %1$s</string>
     <string name="compute_launch_started">%1$s đang khởi động.</string>
     <string name="compute_launch_unread">Không đọc được giá của người bán.</string>
     <string name="compute_limit_from">Bạn có thể nạp thêm từ %1$s.</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s vẫn gia hạn vào %2$s</string>
     <string name="compute_pay_added">Đã thanh toán. Đã nạp %1$s tín dụng.</string>
     <string name="compute_pay_adding">Đã thanh toán. Có thể mất vài phút để cộng vào.</string>
+    <string name="compute_pay_again">Thanh toán lại</string>
+    <string name="compute_pay_again_from">Bạn có thể thanh toán lại từ %1$s.</string>
+    <string name="compute_pay_again_note">Đây là lần thanh toán thứ hai. Lần đầu không bị hủy.</string>
+    <string name="compute_pay_check">Kiểm tra lại</string>
+    <string name="compute_pay_check_failed">Hiện chưa kiểm tra được. Hãy thử lại sau giây lát.</string>
+    <string name="compute_pay_close_page">Nếu trang thanh toán vẫn mở trong trình duyệt, hãy đóng lại. Thanh toán ở đó sẽ được tính phí riêng.</string>
+    <string name="compute_pay_credit_came">Đã nạp thêm tín dụng vào số dư.</string>
     <string name="compute_pay_daily_limit">Hôm nay mạng này không thể nạp thêm tín dụng. Hãy thử lại vào ngày mai.</string>
     <string name="compute_pay_failed">Dịch vụ thanh toán không phản hồi. Hãy thử lại.</string>
     <string name="compute_pay_guest">Hãy thêm một cách đăng nhập để bạn có thể quay lại những gì mình mua.</string>
     <string name="compute_pay_guest_unknown">Không kiểm tra được cách bạn đăng nhập. Hãy thử lại.</string>
     <string name="compute_pay_in_browser">Hãy hoàn tất thanh toán trong trình duyệt. Nội dung này cập nhật khi bạn quay lại.</string>
     <string name="compute_pay_no_browser">Không mở được trình duyệt. Hãy sao chép liên kết và thanh toán trên bất kỳ thiết bị nào.</string>
+    <string name="compute_pay_no_second_charge">Bạn sẽ không bị tính phí lần nữa.</string>
     <string name="compute_pay_not_charged">Chưa có khoản nào bị tính phí.</string>
     <string name="compute_pay_offer_changed">Giá hoặc gói đã thay đổi. Hãy kiểm tra rồi tiếp tục.</string>
     <string name="compute_pay_offline">Bạn đang ngoại tuyến. Hãy kết nối rồi thử lại.</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">Tài khoản cửa hàng này đang trả tiền cho gói của một mạng khác. Hãy đổi tài khoản hoặc kết thúc gói đó trước.</string>
     <string name="compute_pay_store_two">Tài khoản cửa hàng này đang trả tiền cho hai gói của mạng này. Hãy kết thúc một gói trong cửa hàng rồi tiếp tục.</string>
     <string name="compute_pay_unknown">Chưa thể biết bạn đã bị tính phí hay chưa. Nếu có, thông tin sẽ tự hiện ở đây, nên hãy chờ trước khi thanh toán lại.</string>
+    <string name="compute_pay_unknown_still">Vẫn chưa thể biết bạn đã bị tính phí hay chưa. Hãy kiểm tra với cửa hàng hoặc ngân hàng trước khi thanh toán lại.</string>
     <string name="compute_pay_waiting_store">Cửa hàng vẫn đang hoàn tất giao dịch mua này. Nó sẽ hiện ở đây khi xong, nên đừng mua lại.</string>
     <string name="compute_paygo_state">Thêm %1$s khi bạn sử dụng · %2$s trong số %3$s tháng này</string>
     <string name="compute_per_month">%1$s mỗi tháng</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">Để riêng cho việc lưu giữ</string>
     <string name="compute_plan_larger_only">Hiện chỉ có thể bắt đầu gói lớn hơn.</string>
     <string name="compute_plan_month">Chi phí mỗi tháng</string>
+    <string name="compute_plan_no_price">Hiện chưa có giá</string>
     <string name="compute_plan_not_here">Gói này không được bán trên thiết bị này.</string>
     <string name="compute_plan_test_build">Bản thử nghiệm này không thể bán gói.</string>
     <string name="compute_plan_yours">Gói của bạn</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">Không đọc được các gói.</string>
     <string name="compute_plans_include">Mỗi gói đều bao gồm Pro và vùng bảo mật thư suốt tháng.</string>
     <string name="compute_plans_title">Gói điện toán</string>
-    <string name="compute_promo">Tín dụng khuyến mãi (không dùng cho tìm kiếm web)</string>
+    <string name="compute_promo_part">Gồm %1$s tín dụng khuyến mãi, không dùng cho tìm kiếm web.</string>
     <string name="compute_redeem_balance_cap">Số dư đã đạt giới hạn nên không thể nạp thêm.</string>
     <string name="compute_redeem_code">Đổi mã</string>
     <string name="compute_redeem_code_ended">Ưu đãi của mã này đã kết thúc.</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">Số dư sắp hết.</string>
     <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và enclave bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="compute_storage_move_files">Các tệp này ở chế độ chỉ đọc. Để chuyển chúng sang vùng lưu trữ cục bộ, hãy chạy lệnh %1$s trên máy tính.</string>
+    <string name="compute_storage_reserve">Dành trước cho việc lưu giữ dữ liệu</string>
     <string name="compute_takes_over_app_store">Số ngày của %1$s đến %2$s được cộng vào gói này. Sau khi mua, hãy dừng gia hạn gói đó trong App Store.</string>
     <string name="compute_takes_over_ended">Số ngày của %1$s đến %2$s được cộng vào gói này.</string>
     <string name="compute_takes_over_google_play">%1$s trong Google Play sẽ không gia hạn, và số ngày đến %2$s được cộng vào gói này.</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">Gia hạn vào %1$s</string>
     <string name="compute_tier_reserve">Dành trước tháng này · %1$s cho 30 ngày</string>
     <string name="compute_tier_reserved">Dành trước đến %1$s · %2$s</string>
-    <string name="compute_tier_retention">Khoản dự trữ giúp bạn truy cập tệp trong 30 ngày.</string>
+    <string name="compute_tier_retention">Tệp đã lưu có thể còn lại tới 30 ngày sau khi bạn xóa hoặc số dư hết. Chi phí đó được để riêng từ bây giờ và hoàn lại khi bạn lưu trữ ít hơn.</string>
     <string name="compute_tier_return">Chỉ vùng bảo mật này được dùng khoản dự trữ. Nếu dừng sớm, bạn nhận lại phần còn lại.</string>
     <string name="compute_tier_shared">Mọi gói đều có định tuyến IP, biên TLS, tên miền riêng, thư và môi trường kết nối.</string>
     <string name="compute_tier_suggest">Chạy thư suốt ngày đêm và dùng mô hình lớn hơn</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d nút ngang hàng</string>
     <string name="pending_data_key">Đang chờ</string>
     <string name="periodic_product_updates">Cập nhật sản phẩm định kỳ</string>
-    <string name="picker_alternates">Mô hình khác</string>
+    <string name="picker_alternates">Các nhà cung cấp khác của mô hình này</string>
     <string name="picker_build">Dự án lớn</string>
     <string name="picker_build_example">Biên dịch dự án phần mềm lớn</string>
     <string name="picker_cant">Không làm được</string>
@@ -3819,13 +3841,14 @@
     <string name="storage_clash_no_admin">Thiết bị này không được phép chuyển</string>
     <string name="storage_clash_singleton">Mạng của bạn chỉ giữ một mục loại này</string>
     <string name="storage_clash_skip_means">Chỉ ở lại trên %1$s cho đến khi bạn chuyển hoặc xóa ở đó</string>
+    <string name="storage_clash_skip_means_here">Chỉ ở lại trên thiết bị này cho đến khi bạn chuyển hoặc xóa ở đây</string>
     <string name="storage_cloud_vm_memory_aws">AWS có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud có thể đọc bộ nhớ của VM đó, như mọi máy chủ thuê, còn dữ liệu nó lưu vẫn được niêm phong.</string>
     <string name="storage_devices_own">Mỗi thiết bị giữ bộ nhớ riêng. Ghép đôi để truy cập thiết bị này từ thiết bị kia, hoặc thiết lập bộ lập chỉ mục để dùng chung một bộ nhớ.</string>
     <string name="storage_enclave_cloud_aws">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong tài khoản AWS %1$s. Dữ liệu được niêm phong: Amazon chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_cloud_gcp">Dữ liệu của bạn nằm trên VM bảo mật của bạn trong dự án Google Cloud %1$s. Dữ liệu được niêm phong: Google chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
     <string name="storage_enclave_provider">Dữ liệu của bạn nằm trên enclave lập chỉ mục của bạn, trên đĩa của nó tại %1$s. Dữ liệu được niêm phong: %1$s chỉ thấy kích thước và thời điểm, không bao giờ thấy nội dung.</string>
-    <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi</string>
+    <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
     <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
     <string name="storage_export_copying">Đang sao chép</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">Tên thiết bị, thẻ và quy tắc truy cập được xem xét trước. Chỉ những gì được duyệt mới được thêm.</string>
     <string name="storage_move_done">Đã chuyển %1$s sang %2$s</string>
     <string name="storage_move_done_by">%1$s thực hiện việc chuyển. Bạn có thể đóng trang này.</string>
+    <string name="storage_move_done_here">Đã chuyển %1$s sang thiết bị này</string>
     <string name="storage_move_freeing">Đang giải phóng %1$s trên %2$s</string>
+    <string name="storage_move_freeing_here">Đang giải phóng %1$s trên thiết bị này</string>
     <string name="storage_move_from_export">Bản xuất</string>
+    <string name="storage_move_from_here">Từ thiết bị này đến %1$s</string>
     <string name="storage_move_from_to">Từ %1$s đến %2$s</string>
     <string name="storage_move_kept_until">Mọi thứ vẫn ở nguyên chỗ cho đến khi được kiểm tra ở nơi đến.</string>
     <string name="storage_move_listed_first">Những gì sẽ chuyển được liệt kê trước. Nếu có mục cần xem, bạn sẽ được hỏi trước khi chuyển.</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">Kích thước</string>
     <string name="storage_move_stopped">Việc chuyển đã dừng. Không mất gì cả.</string>
     <string name="storage_move_title">Chuyển bộ nhớ</string>
+    <string name="storage_move_to_here">Từ %1$s đến thiết bị này</string>
     <string name="storage_move_where">Đến đâu</string>
     <string name="storage_move_which">Lần chuyển nào</string>
     <string name="storage_on_cloud_vm_aws">Trên %1$s, VM của bạn trong tài khoản AWS %2$s</string>
@@ -4440,6 +4467,12 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d thất bại</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">còn khoảng %1$d giờ</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">còn khoảng %1$d phút</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">đã bỏ qua %1$d</item>

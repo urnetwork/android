@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Tag auswählen</string>
     <string name="agent_prefs_deadline_help">Läufe ohne eigene Frist nutzen diese. Der Agent kann anhand seiner Schätzung eine kürzere vorschlagen.</string>
     <string name="agent_prefs_digest">Wöchentliche Übersicht offener Arbeit</string>
+    <string name="agent_prefs_digest_day">Tag</string>
     <string name="agent_prefs_digest_help">Nur Änderungen seit der letzten Übersicht.</string>
+    <string name="agent_prefs_digest_time">Uhrzeit</string>
     <string name="agent_prefs_explanation">Jeder Lauf beginnt mit deinen Anweisungen. Sie und deine Einstellungen gehen an das angegebene Modell. Der Agent liest auch AGENTS.md im Repository und vertraut nur Versionen von deinen Geräten oder aus sauberen Läufen.</string>
     <string name="agent_prefs_folders">Ordner</string>
     <string name="agent_prefs_folders_help">Dateien in diesen Ordnern werden für die Suche nach Namen indexiert. Repositorys werden auf nicht zusammengeführte Arbeit geprüft. Außerhalb wird nichts gelesen.</string>
@@ -1513,11 +1515,17 @@
     <string name="compute_cloud_checked">Deine Geräte prüfen alles, was er startet.</string>
     <string name="compute_cloud_partly_checked">Deine Geräte prüfen den Bericht seines Chips und seine Firmware. Für den Rest, den er startet, bürgt Google.</string>
     <string name="compute_credits_lowered">Mit dieser Coin kannst du höchstens %1$s auf einmal bezahlen.</string>
+    <string name="compute_for_enclaves">Für Enklaven</string>
+    <string name="compute_for_models">Für Modelle</string>
+    <string name="compute_for_named">Für %1$s</string>
+    <string name="compute_for_storage">Für Speicher</string>
+    <string name="compute_for_web_search">Für die Websuche</string>
     <string name="compute_held">Reserviert für laufende Arbeit</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork und Cathedral können im Inneren Befehle ausführen</string>
     <string name="compute_holder_claim">Laut Anbieter steht der Rechner in der Region %1$s</string>
     <string name="compute_holder_indexer">Der Besitzer könnte die Post lesen, die der Rechner für alle Mitglieder empfängt.</string>
     <string name="compute_holder_notice">Wer diesen Rechner in seinem Besitz hat, könnte durch einen Angriff, den keine Prüfung erkennt, alle Daten auf deinen Geräten lesen.</string>
+    <string name="compute_launch_already_running">Läuft bereits</string>
     <string name="compute_launch_changed">Die Bedingungen des Anbieters haben sich geändert. Prüfe sie und fahre dann fort.</string>
     <string name="compute_launch_failed">Das hat nicht geklappt. Sieh bei deinen Enklaven nach und versuche es dann erneut.</string>
     <string name="compute_launch_machine">Rechner</string>
@@ -1529,6 +1537,9 @@
     <string name="compute_launch_reserve">Diesen Monat reservieren</string>
     <string name="compute_launch_seller">Wähle zuerst einen Anbieter.</string>
     <string name="compute_launch_sellers">Anbieter</string>
+    <string name="compute_launch_start">Starten</string>
+    <string name="compute_launch_start_again">Gestoppte wieder starten</string>
+    <string name="compute_launch_start_reserve">Starten und %1$s zurücklegen</string>
     <string name="compute_launch_started">%1$s startet.</string>
     <string name="compute_launch_unread">Die Preise der Anbieter konnten nicht gelesen werden.</string>
     <string name="compute_limit_from">Ab %1$s kannst du weiteres Guthaben hinzufügen.</string>
@@ -1545,12 +1556,20 @@
     <string name="compute_other_renews">%1$s verlängert sich weiterhin am %2$s</string>
     <string name="compute_pay_added">Bezahlt. %1$s Guthaben wurden hinzugefügt.</string>
     <string name="compute_pay_adding">Bezahlt. Das Hinzufügen kann ein paar Minuten dauern.</string>
+    <string name="compute_pay_again">Noch einmal bezahlen</string>
+    <string name="compute_pay_again_from">Ab %1$s kannst du noch einmal bezahlen.</string>
+    <string name="compute_pay_again_note">Das ist eine zweite Zahlung. Die erste wird dadurch nicht aufgehoben.</string>
+    <string name="compute_pay_check">Erneut prüfen</string>
+    <string name="compute_pay_check_failed">Das ließ sich gerade nicht prüfen. Versuche es gleich noch einmal.</string>
+    <string name="compute_pay_close_page">Falls in deinem Browser noch eine Zahlungsseite offen ist, schließe sie. Eine Zahlung dort wird extra berechnet.</string>
+    <string name="compute_pay_credit_came">Es wurde Guthaben aufgeladen.</string>
     <string name="compute_pay_daily_limit">Dieses Netzwerk kann heute kein weiteres Guthaben aufladen. Versuche es morgen erneut.</string>
     <string name="compute_pay_failed">Der Zahlungsdienst hat nicht geantwortet. Versuche es erneut.</string>
     <string name="compute_pay_guest">Füge eine Anmeldung hinzu, damit du wieder an das kommst, was du kaufst.</string>
     <string name="compute_pay_guest_unknown">Wir konnten nicht prüfen, wie du dich anmeldest. Versuche es erneut.</string>
     <string name="compute_pay_in_browser">Schließe die Zahlung in deinem Browser ab. Hier wird es aktualisiert, wenn du zurückkommst.</string>
     <string name="compute_pay_no_browser">Es hat sich kein Browser geöffnet. Kopiere den Link und bezahle auf einem beliebigen Gerät.</string>
+    <string name="compute_pay_no_second_charge">Dir wird nichts noch einmal berechnet.</string>
     <string name="compute_pay_not_charged">Es wurde nichts abgebucht.</string>
     <string name="compute_pay_offer_changed">Der Preis oder der Plan hat sich geändert. Prüfe ihn und fahre dann fort.</string>
     <string name="compute_pay_offline">Du bist offline. Stelle eine Verbindung her und versuche es dann erneut.</string>
@@ -1565,6 +1584,7 @@
     <string name="compute_pay_store_other_network">Dieses Store-Konto bezahlt bereits den Plan eines anderen Netzwerks. Wechsle das Store-Konto oder beende zuerst jenen Plan.</string>
     <string name="compute_pay_store_two">Dieses Store-Konto bezahlt zwei Pläne dieses Netzwerks. Beende einen im Store und fahre dann fort.</string>
     <string name="compute_pay_unknown">Wir wissen noch nicht, ob etwas abgebucht wurde. Falls ja, erscheint es hier von selbst. Warte also, bevor du noch einmal bezahlst.</string>
+    <string name="compute_pay_unknown_still">Wir wissen immer noch nicht, ob etwas abgebucht wurde. Sieh bei deinem Store oder deiner Bank nach, bevor du noch einmal bezahlst.</string>
     <string name="compute_pay_waiting_store">Der Store schließt diesen Kauf noch ab. Er erscheint hier, sobald er fertig ist. Kaufe also nicht noch einmal.</string>
     <string name="compute_paygo_state">%1$s werden bei Nutzung aufgeladen · %2$s von %3$s in diesem Monat</string>
     <string name="compute_per_month">%1$s im Monat</string>
@@ -1573,6 +1593,7 @@
     <string name="compute_plan_kept">Zum Aufbewahren zurückgelegt</string>
     <string name="compute_plan_larger_only">Jetzt kann nur ein größerer Plan starten.</string>
     <string name="compute_plan_month">Kosten pro Monat</string>
+    <string name="compute_plan_no_price">Preis derzeit nicht verfügbar</string>
     <string name="compute_plan_not_here">Dieser Plan wird auf diesem Gerät nicht verkauft.</string>
     <string name="compute_plan_test_build">Diese Testversion kann keine Pläne verkaufen.</string>
     <string name="compute_plan_yours">Dein Plan</string>
@@ -1580,7 +1601,7 @@
     <string name="compute_plans_failed">Die Pläne konnten nicht gelesen werden.</string>
     <string name="compute_plans_include">Jeder enthält Pro und deine E-Mail-Enklave für den ganzen Monat.</string>
     <string name="compute_plans_title">Rechenpläne</string>
-    <string name="compute_promo">Aktionsguthaben (nicht für die Websuche)</string>
+    <string name="compute_promo_part">Davon sind %1$s Aktionsguthaben, das nicht für die Websuche gilt.</string>
     <string name="compute_redeem_balance_cap">Das Guthaben hat sein Limit erreicht, es kann nichts mehr hinzugefügt werden.</string>
     <string name="compute_redeem_code">Code einlösen</string>
     <string name="compute_redeem_code_ended">Das Angebot zu diesem Code ist beendet.</string>
@@ -1626,6 +1647,7 @@
     <string name="compute_state_low">Das Guthaben ist niedrig.</string>
     <string name="compute_state_suspended">Compute ist ausgesetzt: Entfernte Modelle werden abgelehnt und Enklaven gestoppt, bis Guthaben aufgeladen wird.</string>
     <string name="compute_storage_move_files">Diese Dateien sind schreibgeschützt. Führe auf deinem Computer %1$s aus, um sie auf lokale Speicherinseln zu verschieben.</string>
+    <string name="compute_storage_reserve">Für die Speicheraufbewahrung reserviert</string>
     <string name="compute_takes_over_app_store">Die Tage von %1$s bis %2$s werden diesem Tarif gutgeschrieben. Beende nach dem Kauf die Verlängerung im App Store.</string>
     <string name="compute_takes_over_ended">Die Tage von %1$s bis %2$s werden diesem Tarif gutgeschrieben.</string>
     <string name="compute_takes_over_google_play">%1$s in Google Play verlängert sich nicht, und seine Tage bis %2$s werden diesem Tarif gutgeschrieben.</string>
@@ -1654,7 +1676,7 @@
     <string name="compute_tier_renews">Verlängerung am %1$s</string>
     <string name="compute_tier_reserve">Diesen Monat reservieren · %1$s für 30 Tage</string>
     <string name="compute_tier_reserved">Reserviert bis %1$s · %2$s</string>
-    <string name="compute_tier_retention">Die Reserve hält gespeicherte Dateien 30 Tage verfügbar.</string>
+    <string name="compute_tier_retention">Gespeicherte Dateien können bis zu 30 Tage bleiben, nachdem du sie löschst oder dein Guthaben aufgebraucht ist. Diese Kosten werden vorab zurückgelegt und kommen zurück, wenn du weniger speicherst.</string>
     <string name="compute_tier_return">Nur diese Enklave nutzt die Reserve. Bei vorzeitigem Stopp erhältst du den Rest zurück.</string>
     <string name="compute_tier_shared">Alle Tarife enthalten IP-Routing, TLS-Edge, eigene Domains, E-Mail und verbundene Laufzeitumgebungen.</string>
     <string name="compute_tier_suggest">E-Mail rund um die Uhr betreiben und größere Modelle nutzen</string>
@@ -2816,7 +2838,7 @@
     <string name="peer_count_other">%d Peers</string>
     <string name="pending_data_key">Ausstehend</string>
     <string name="periodic_product_updates">Regelmäßige Produktneuigkeiten</string>
-    <string name="picker_alternates">Andere Modelle</string>
+    <string name="picker_alternates">Andere Anbieter dieses Modells</string>
     <string name="picker_build">Große Projekte</string>
     <string name="picker_build_example">Ein großes Softwareprojekt bauen</string>
     <string name="picker_cant">Kann das nicht</string>
@@ -3819,13 +3841,14 @@
     <string name="storage_clash_no_admin">Dieses Gerät darf es nicht verschieben</string>
     <string name="storage_clash_singleton">Dein Netzwerk kann nur eins davon haben</string>
     <string name="storage_clash_skip_means">Bleibt nur auf %1$s, bis du es dort verschiebst oder löschst</string>
+    <string name="storage_clash_skip_means_here">Bleibt nur auf diesem Gerät, bis du es hier verschiebst oder löschst</string>
     <string name="storage_cloud_vm_memory_aws">AWS kann den Arbeitsspeicher dieser VM lesen, wie bei jedem gemieteten Server, während das, was sie speichert, versiegelt bleibt.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud kann den Arbeitsspeicher dieser VM lesen, wie bei jedem gemieteten Server, während das, was sie speichert, versiegelt bleibt.</string>
     <string name="storage_devices_own">Jedes deiner Geräte behält seinen eigenen Speicher. Kopple sie, um eins vom anderen zu erreichen, oder richte einen gemeinsamen Speicher für alle ein.</string>
     <string name="storage_enclave_cloud_aws">Deine Daten liegen auf deiner vertraulichen VM im AWS-Konto %1$s. Sie sind versiegelt: Amazon sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_enclave_cloud_gcp">Deine Daten liegen auf deiner vertraulichen VM im Google-Cloud-Projekt %1$s. Sie sind versiegelt: Google sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_enclave_provider">Deine Daten liegen auf deiner Indexer-Enklave, auf ihrer Festplatte bei %1$s. Sie sind versiegelt: %1$s sieht Größen und Zeitpunkte, nie den Inhalt.</string>
-    <string name="storage_ends_on">Dieser Speicher endet am %1$s, wenn du ihn nicht verschiebst</string>
+    <string name="storage_ends_on">Dieser Speicher endet am %1$s, wenn du ihn nicht verschiebst.</string>
     <string name="storage_export_about">Eine versiegelte Kopie des gesamten Speichers deines Netzwerks in einem Ordner deiner Wahl. Sie bleibt verschlüsselt, nur die Schlüssel deines Netzwerks öffnen sie.</string>
     <string name="storage_export_choose">Ordner wählen</string>
     <string name="storage_export_copying">Wird kopiert</string>
@@ -3854,8 +3877,11 @@
     <string name="storage_merge_settings">Gerätenamen, Tags und Zugriffsregeln werden erst geprüft. Hinzu kommt nur, was genehmigt wird.</string>
     <string name="storage_move_done">%1$s nach %2$s verschoben</string>
     <string name="storage_move_done_by">%1$s übernimmt das Verschieben. Du kannst das hier schließen.</string>
+    <string name="storage_move_done_here">%1$s auf dieses Gerät verschoben</string>
     <string name="storage_move_freeing">%1$s wird auf %2$s freigegeben</string>
+    <string name="storage_move_freeing_here">%1$s wird auf diesem Gerät freigegeben</string>
     <string name="storage_move_from_export">Ein Export</string>
+    <string name="storage_move_from_here">Von diesem Gerät nach %1$s</string>
     <string name="storage_move_from_to">Von %1$s nach %2$s</string>
     <string name="storage_move_kept_until">Alles bleibt, wo es ist, bis es am Ziel geprüft ist.</string>
     <string name="storage_move_listed_first">Zuerst wird aufgelistet, was umzieht. Muss etwas angesehen werden, wirst du gefragt, bevor etwas verschoben wird.</string>
@@ -3871,6 +3897,7 @@
     <string name="storage_move_size">Größe</string>
     <string name="storage_move_stopped">Das Verschieben wurde angehalten. Nichts ist verloren.</string>
     <string name="storage_move_title">Speicher verschieben</string>
+    <string name="storage_move_to_here">Von %1$s auf dieses Gerät</string>
     <string name="storage_move_where">Wohin</string>
     <string name="storage_move_which">Welcher Umzug</string>
     <string name="storage_on_cloud_vm_aws">Auf %1$s, deiner VM im AWS-Konto %2$s</string>
@@ -4455,6 +4482,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d fehlgeschlagen</item>
         <item quantity="other">%1$d fehlgeschlagen</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">noch etwa %1$d Std.</item>
+        <item quantity="other">noch etwa %1$d Std.</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">noch etwa %1$d Min.</item>
+        <item quantity="other">noch etwa %1$d Min.</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d übersprungen</item>
