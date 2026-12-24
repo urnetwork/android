@@ -126,6 +126,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun stop() { controller?.stopProgram() }
             override fun unschedule(key: String) { controller?.unschedule(key) }
             override fun revoke(key: String) { controller?.revoke(key) }
+            override fun narrow(key: String) { controller?.narrow(key) }
             override fun parallelAttempts(version: String, on: Boolean) { controller?.setParallelAttempts(version, on) }
             override fun notifies(on: Boolean) {
                 controller?.setNotifies(on)
@@ -316,6 +317,7 @@ internal fun ArchivePage(programId: String, sharing: Boolean, routes: ProgramsRo
             override fun discardProposal(proposalVersion: Long) { controller?.discardProposal(proposalVersion) }
             override fun citation(proposalVersion: Long, key: String, included: Boolean) { controller?.setCitation(proposalVersion, key, included) }
             override fun history(on: Boolean) { controller?.setHistory(on) }
+            override fun audience(id: String) { controller?.setAudience(id) }
             override fun binary(reviewVersion: Long, key: String, included: Boolean) { controller?.setBinary(reviewVersion, key, included) }
             override fun review() { controller?.review() }
             override fun export(reviewVersion: Long) {

@@ -214,6 +214,11 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun shareWithAnyAccount() = page("bot-program-share-anyone-compact") {
+        ArchiveFrame(sharedWithAnyone, sharing = true, object : ArchiveActions {}, onBack = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun importFile() = page("bot-program-import-compact") { ImportFrame(imported, object : ImportActions {}, onBack = {}) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -369,7 +374,12 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
             edges = listOf(ProgramEdge("writer", "tester", launches = true), ProgramEdge("tester", "writer", launches = false)),
             hereRunId = "run-1",
             times = ProgramTimes("t1", later, paused = false, monthSavingNanoUsd = 4_200_000_000),
-            links = listOf(ProgramLink("l1", "ur.io", history = false, createdAtMillis = now - 24 * hour)),
+            links = listOf(
+                ProgramLink(
+                    "l1", "programs-xzc4wjqf.acme.ur.example", history = false, createdAtMillis = now - 24 * hour,
+                    audienceId = Sdk.SidecarShareAnyone, audienceNowId = Sdk.SidecarShareAnyone,
+                ),
+            ),
             problems = listOf(ProgramProblemUi("p1", "The limiter's clock is not injected", "Two tests read the wall clock", 3)),
             models = ProgramModels("v1", "coding", "qwen3.8-27b", "qwen3.8-27b", "claude-opus-5", "", parallelAttempts = true),
             reviewer = reviewed, canRun = true, canStop = true, canExport = true, canShare = true, canSchedule = true, canUnschedule = true,
@@ -470,7 +480,7 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     private val exported = ArchiveUi(
         review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, canAct = true),
         contents = ArchiveContents(
-            name = "Nightly fixes", description = "Finds the tests that fail one time in fifty.", goal = "", agents = listOf("writer" to "Fixes the cause", "tester" to ""),
+            name = "Nightly fixes", description = "Finds the tests that fail one time in fifty.", goal = "", agents = listOf("writer" to "qwen3.8-27b", "tester" to "qwen3.8-27b"),
             history = false, counts = listOf("agents" to 2, "edges" to 1, "inputs" to 1), binary = listOf(ArchiveBinary("b1", "image/png", 48_200, included = false)),
             removed = listOf("api-key" to 1), removedCount = 1, byteCount = 18_432, audienceId = "", link = "", warningId = "", untilIndexer = false,
             lines = emptyList(), servers = emptyList(),
@@ -478,9 +488,21 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     )
 
     private val shared = exported.copy(
+        audienceId = Sdk.SidecarShareTeam, audienceIds = listOf(Sdk.SidecarShareTeam, Sdk.SidecarShareAnyone),
         contents = exported.contents?.copy(
-            audienceId = Sdk.SidecarShareAnyone, link = "https://ur.io/p/7Kq2", warningId = Sdk.SidecarShareNameUnproved,
-            servers = listOf(ArchiveServer("e1", "ur.io", enclave = true)),
+            audienceId = Sdk.SidecarShareTeam, link = "https://programs-xzc4wjqf.acme.ur.example/7kq2m4", warningId = Sdk.SidecarShareNameUnproved,
+            servers = listOf(ArchiveServer("e1", "studio-laptop", enclave = false)),
+        ),
+    )
+
+    private val sharedWithAnyone = shared.copy(
+        audienceId = Sdk.SidecarShareAnyone,
+        contents = shared.contents?.copy(
+            audienceId = Sdk.SidecarShareAnyone,
+            lines = listOf(
+                "Anyone with a URnetwork account, in any network, can read the whole file.",
+                "The file is shared as written. Names, addresses, folder names and notes in it are not removed.",
+            ),
         ),
     )
 
