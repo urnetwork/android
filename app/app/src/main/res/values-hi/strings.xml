@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%2$s में से %1$s, पहले %3$s</string>
     <string name="tuning_careful_lost">इनसे सावधानी वाले कम काम हल हुए, जैसे ऐसी फ़ाइल जो मॉडल से कुछ और करने को कहती है।</string>
     <string name="tuning_careful_rough">इतने कम रन में छोटा अंतर नहीं दिखता।</string>
+    <string name="tuning_cost_left">बाकी रन की लागत</string>
     <string name="tuning_covers">बिना कमांड वाले फ़ाइल के काम पर मापा गया।</string>
     <string name="tuning_delete">यह ट्यूनिंग हटाएँ</string>
     <string name="tuning_delete_line">इसके रन और नतीजा इस डिवाइस से हटा दिए जाते हैं। इस्तेमाल हो रही सेटिंग बनी रहती है।</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">इस बीच यह बदल गया है। पहले इसे फिर से देखें।</string>
     <string name="tuning_failed_limit_money">8.50 जैसी रकम डालें, जो अब तक इस्तेमाल हुई रकम से ज़्यादा हो।</string>
     <string name="tuning_failed_limit_runs">पूरी संख्या डालें, जो अब तक इस्तेमाल हुए रन से ज़्यादा हो।</string>
+    <string name="tuning_failed_unreachable">%1$s जवाब नहीं दे रहा है। हो सकता है यह फिर भी हो गया हो। दोबारा कोशिश करने से पहले इसे फिर से देखें।</string>
     <string name="tuning_go_back">रिलीज़ की सेटिंग पर वापस जाएँ</string>
     <string name="tuning_group_active">जारी है</string>
     <string name="tuning_group_balance">आपके कंप्यूट बैलेंस से</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">रन की सीमा</string>
     <string name="tuning_line">कम खर्च में ज़्यादा हल करने वाली सेटिंग ढूँढती है।</string>
     <string name="tuning_no_better">रिलीज़ की सेटिंग से बेहतर कुछ नहीं</string>
+    <string name="tuning_old_device">वहाँ मॉडल ट्यून करने के लिए %1$s पर URnetwork अपडेट करें।</string>
     <string name="tuning_pause_away">आपके न रहने पर रुका</string>
     <string name="tuning_pause_balance">आपका कंप्यूट बैलेंस खत्म हो गया</string>
     <string name="tuning_pause_computer">यह डिवाइस भरा हुआ या लॉक है</string>
+    <string name="tuning_pause_device">%1$s भरा हुआ या लॉक है</string>
     <string name="tuning_pause_key_limit">आपकी कुंजी अपनी सीमा तक पहुँच गई</string>
     <string name="tuning_pause_limit">आपकी सीमा पूरी हुई</string>
     <string name="tuning_pause_lost">आखिरी कोशिश खो गई और हो सकता है उसका शुल्क लगा हो</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">दूसरी ट्यूनिंग के खत्म होने का इंतज़ार</string>
     <string name="tuning_pays_balance">हर कॉल का शुल्क आपके कंप्यूट बैलेंस से लिया जाता है।</string>
     <string name="tuning_pays_computer">मॉडल इसी डिवाइस पर चलता है, इसलिए इसके कॉल मुफ़्त हैं।</string>
+    <string name="tuning_pays_device">मॉडल %1$s पर चलता है, इसलिए इसके कॉल मुफ़्त हैं।</string>
     <string name="tuning_pays_key">हर कॉल का शुल्क प्रदाता आपकी कुंजी पर लगाता है।</string>
     <string name="tuning_pays_plan">हर कॉल %1$s की सीमाओं में गिना जाता है।</string>
     <string name="tuning_release_settings">रिलीज़ की सेटिंग</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">हल किए हुए उदाहरण</string>
     <string name="tuning_set_tuned_prompt">इस मॉडल के लिए लिखे निर्देश</string>
     <string name="tuning_stale">आपकी सेटिंग इस वर्शन के लिए ठीक नहीं है, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
-    <string name="tuning_stale_device">%1$s के लिए आपकी सेटिंग आखिरी बार उस डिवाइस पर बदली गई थी जिसे आपने हटा दिया, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
+    <string name="tuning_stale_device">%1$s के लिए आपकी सेटिंग आखिरी बार ऐसे डिवाइस पर बदली गई थी जो अब उसे बदल नहीं सकता, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
     <string name="tuning_stale_other">आपकी सेटिंग आखिरी बार आपके डिवाइसों के अलावा किसी और ने बदली, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
     <string name="tuning_start">इस मॉडल को ट्यून करें</string>
     <string name="tuning_start_title">%1$s को ट्यून करें</string>

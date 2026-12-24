@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s z %2$s, wcześniej %3$s</string>
     <string name="tuning_careful_lost">Rozwiązały mniej zadań na ostrożność, na przykład z plikiem, który każe modelowi zrobić coś innego.</string>
     <string name="tuning_careful_rough">Małej różnicy nie widać przy tak niewielu uruchomieniach.</string>
+    <string name="tuning_cost_left">Koszt pozostałych uruchomień</string>
     <string name="tuning_covers">Zmierzono na pracy z plikami, bez poleceń.</string>
     <string name="tuning_delete">Usuń to dostrajanie</string>
     <string name="tuning_delete_line">Jego uruchomienia i wynik zostaną usunięte z tego urządzenia. Używane ustawienia zostaną.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">W międzyczasie coś się zmieniło. Najpierw sprawdź ponownie.</string>
     <string name="tuning_failed_limit_money">Wpisz kwotę, na przykład 8.50, wyższą niż już wykorzystana.</string>
     <string name="tuning_failed_limit_runs">Wpisz liczbę całkowitą, wyższą niż liczba wykorzystanych uruchomień.</string>
+    <string name="tuning_failed_unreachable">%1$s nie odpowiada. Mimo to mogło zostać to wykonane. Sprawdź, zanim spróbujesz ponownie.</string>
     <string name="tuning_go_back">Wróć do ustawień wersji</string>
     <string name="tuning_group_active">W toku</string>
     <string name="tuning_group_balance">Z Twojego salda obliczeniowego</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limit uruchomień</string>
     <string name="tuning_line">Znajduje ustawienia, które rozwiązują więcej za mniej.</string>
     <string name="tuning_no_better">Nic lepszego niż ustawienia wersji</string>
+    <string name="tuning_old_device">Zaktualizuj URnetwork na urządzeniu %1$s, aby dostrajać na nim modele.</string>
     <string name="tuning_pause_away">Wstrzymane podczas Twojej nieobecności</string>
     <string name="tuning_pause_balance">Twoje saldo obliczeniowe się skończyło</string>
     <string name="tuning_pause_computer">To urządzenie jest pełne lub zablokowane</string>
+    <string name="tuning_pause_device">Urządzenie %1$s jest pełne lub zablokowane</string>
     <string name="tuning_pause_key_limit">Twój klucz osiągnął swój limit</string>
     <string name="tuning_pause_limit">Osiągnięto Twój limit</string>
     <string name="tuning_pause_lost">Ostatnia próba przepadła i mogła zostać naliczona</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Oczekiwanie na koniec drugiego dostrajania</string>
     <string name="tuning_pays_balance">Każde wywołanie obciąża Twoje saldo obliczeniowe.</string>
     <string name="tuning_pays_computer">Model działa na tym urządzeniu, więc wywołania nic nie kosztują.</string>
+    <string name="tuning_pays_device">Model działa na urządzeniu %1$s, więc wywołania nic nie kosztują.</string>
     <string name="tuning_pays_key">Dostawca nalicza każde wywołanie na Twój klucz.</string>
     <string name="tuning_pays_plan">Każde wywołanie wlicza się do limitów %1$s.</string>
     <string name="tuning_release_settings">Ustawienia wersji</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Rozwiązane przykłady</string>
     <string name="tuning_set_tuned_prompt">Instrukcje napisane dla tego modelu</string>
     <string name="tuning_stale">Twoje ustawienia nie pasują do tej wersji, więc używane są ustawienia wersji.</string>
-    <string name="tuning_stale_device">Twoje ustawienia dla %1$s zmieniono ostatnio na urządzeniu, które usunięto, więc używane są ustawienia wersji.</string>
+    <string name="tuning_stale_device">Twoje ustawienia dla %1$s zmieniono ostatnio na urządzeniu, które nie może ich już zmieniać, więc używane są ustawienia wersji.</string>
     <string name="tuning_stale_other">Twoje ustawienia ostatnio zmieniło coś innego niż Twoje urządzenia, więc używane są ustawienia wersji.</string>
     <string name="tuning_start">Dostrój ten model</string>
     <string name="tuning_start_title">Dostrój %1$s</string>

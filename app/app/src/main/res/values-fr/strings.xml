@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s sur %2$s, avant %3$s</string>
     <string name="tuning_careful_lost">Ils ont résolu moins de tâches de prudence, comme un fichier qui demande autre chose au modèle.</string>
     <string name="tuning_careful_rough">Une petite différence ne se voit pas sur si peu d’exécutions.</string>
+    <string name="tuning_cost_left">Coût des exécutions restantes</string>
     <string name="tuning_covers">Mesuré sur du travail avec des fichiers, sans commandes.</string>
     <string name="tuning_delete">Supprimer cette optimisation</string>
     <string name="tuning_delete_line">Ses exécutions et son résultat sont supprimés de cet appareil. Les réglages utilisés restent.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Des changements ont eu lieu entre-temps. Vérifiez d’abord.</string>
     <string name="tuning_failed_limit_money">Saisissez un montant comme 8.50, supérieur à ce qui est déjà utilisé.</string>
     <string name="tuning_failed_limit_runs">Saisissez un nombre entier, supérieur aux exécutions déjà utilisées.</string>
+    <string name="tuning_failed_unreachable">%1$s ne répond pas. L’action a peut-être été effectuée malgré tout. Vérifiez avant de réessayer.</string>
     <string name="tuning_go_back">Revenir aux réglages de la version</string>
     <string name="tuning_group_active">En cours</string>
     <string name="tuning_group_balance">Depuis votre solde de calcul</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limite en exécutions</string>
     <string name="tuning_line">Trouve des réglages qui résolvent plus pour moins cher.</string>
     <string name="tuning_no_better">Rien de mieux que les réglages de la version</string>
+    <string name="tuning_old_device">Mettez URnetwork à jour sur %1$s pour y optimiser des modèles.</string>
     <string name="tuning_pause_away">En pause pendant votre absence</string>
     <string name="tuning_pause_balance">Votre solde de calcul est épuisé</string>
     <string name="tuning_pause_computer">Cet appareil est plein ou verrouillé</string>
+    <string name="tuning_pause_device">L’appareil %1$s est plein ou verrouillé</string>
     <string name="tuning_pause_key_limit">Votre clé a atteint sa limite</string>
     <string name="tuning_pause_limit">Votre limite est atteinte</string>
     <string name="tuning_pause_lost">Le dernier essai a été perdu et a peut-être été facturé</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">En attente de la fin de l’autre optimisation</string>
     <string name="tuning_pays_balance">Chaque appel est prélevé sur votre solde de calcul.</string>
     <string name="tuning_pays_computer">Le modèle s’exécute sur cet appareil, ses appels ne coûtent donc rien.</string>
+    <string name="tuning_pays_device">Le modèle s’exécute sur %1$s, ses appels ne coûtent donc rien.</string>
     <string name="tuning_pays_key">Chaque appel est facturé à votre clé par son fournisseur.</string>
     <string name="tuning_pays_plan">Chaque appel compte dans les limites de %1$s.</string>
     <string name="tuning_release_settings">Les réglages de la version</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Exemples résolus</string>
     <string name="tuning_set_tuned_prompt">Instructions écrites pour ce modèle</string>
     <string name="tuning_stale">Vos réglages ne conviennent pas à cette version, ceux de la version sont donc utilisés.</string>
-    <string name="tuning_stale_device">Vos réglages pour %1$s ont été modifiés en dernier sur un appareil que vous avez retiré, ceux de la version sont donc utilisés.</string>
+    <string name="tuning_stale_device">Vos réglages pour %1$s ont été modifiés en dernier sur un appareil qui ne peut plus les modifier, ceux de la version sont donc utilisés.</string>
     <string name="tuning_stale_other">Vos réglages ont été modifiés en dernier par autre chose que vos appareils, ceux de la version sont donc utilisés.</string>
     <string name="tuning_start">Optimiser ce modèle</string>
     <string name="tuning_start_title">Optimiser %1$s</string>

@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s/%2$s, önce %3$s</string>
     <string name="tuning_careful_lost">Modele başka bir şey yapmasını söyleyen bir dosya gibi dikkat görevlerinin daha azını çözdüler.</string>
     <string name="tuning_careful_rough">Küçük bir fark bu kadar az çalıştırmada görünmez.</string>
+    <string name="tuning_cost_left">Kalan çalıştırmaların maliyeti</string>
     <string name="tuning_covers">Komutsuz dosya işlerinde ölçüldü.</string>
     <string name="tuning_delete">Bu ince ayarı sil</string>
     <string name="tuning_delete_line">Çalıştırmaları ve sonucu bu cihazdan silinir. Kullanılan ayarlar kalır.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Bu arada değişti. Önce yeniden bakın.</string>
     <string name="tuning_failed_limit_money">Kullanılandan yüksek, 8.50 gibi bir tutar girin.</string>
     <string name="tuning_failed_limit_runs">Kullanılan çalıştırmalardan yüksek bir tam sayı girin.</string>
+    <string name="tuning_failed_unreachable">%1$s yanıt vermiyor. Yine de yapılmış olabilir. Yeniden denemeden önce bir daha bakın.</string>
     <string name="tuning_go_back">Sürümün ayarlarına dön</string>
     <string name="tuning_group_active">Sürüyor</string>
     <string name="tuning_group_balance">Hesaplama bakiyenizden</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Çalıştırma sınırı</string>
     <string name="tuning_line">Daha azına daha çok çözen ayarları bulur.</string>
     <string name="tuning_no_better">Sürümün ayarlarından daha iyisi yok</string>
+    <string name="tuning_old_device">Orada modellere ince ayar yapmak için %1$s cihazında URnetwork’ü güncelleyin.</string>
     <string name="tuning_pause_away">Siz yokken duraklatıldı</string>
     <string name="tuning_pause_balance">Hesaplama bakiyeniz bitti</string>
     <string name="tuning_pause_computer">Bu cihaz dolu veya kilitli</string>
+    <string name="tuning_pause_device">%1$s cihazı dolu veya kilitli</string>
     <string name="tuning_pause_key_limit">Anahtarınız sınırına ulaştı</string>
     <string name="tuning_pause_limit">Sınırınıza ulaşıldı</string>
     <string name="tuning_pause_lost">Son deneme kayboldu ve ücretlendirilmiş olabilir</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Diğer ince ayarın bitmesi bekleniyor</string>
     <string name="tuning_pays_balance">Her çağrı hesaplama bakiyenizden düşülür.</string>
     <string name="tuning_pays_computer">Model bu cihazda çalışıyor, bu yüzden çağrıları ücretsiz.</string>
+    <string name="tuning_pays_device">Model %1$s cihazında çalışıyor, bu yüzden çağrıları ücretsiz.</string>
     <string name="tuning_pays_key">Her çağrıyı sağlayıcı anahtarınıza faturalandırır.</string>
     <string name="tuning_pays_plan">Her çağrı %1$s sınırlarına sayılır.</string>
     <string name="tuning_release_settings">Sürümün ayarları</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Çözülmüş örnekler</string>
     <string name="tuning_set_tuned_prompt">Bu model için yazılmış talimatlar</string>
     <string name="tuning_stale">Ayarlarınız bu sürüme uymuyor, bu yüzden sürümün ayarları kullanılıyor.</string>
-    <string name="tuning_stale_device">%1$s ayarlarınız en son kaldırdığınız bir cihazda değiştirildi, bu yüzden sürümün ayarları kullanılıyor.</string>
+    <string name="tuning_stale_device">%1$s ayarlarınız en son artık bunları değiştiremeyen bir cihazda değiştirildi, bu yüzden sürümün ayarları kullanılıyor.</string>
     <string name="tuning_stale_other">Ayarlarınızı en son cihazlarınızdan başka bir şey değiştirdi, bu yüzden sürümün ayarları kullanılıyor.</string>
     <string name="tuning_start">Bu modele ince ayar yap</string>
     <string name="tuning_start_title">İnce ayar: %1$s</string>

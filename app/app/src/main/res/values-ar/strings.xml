@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s من %2$s، وسابقًا %3$s</string>
     <string name="tuning_careful_lost">حلّت عددًا أقل من مهام الحذر، مثل ملف يطلب من النموذج فعل شيء آخر.</string>
     <string name="tuning_careful_rough">لا يظهر الفرق الصغير في هذا العدد القليل من عمليات التشغيل.</string>
+    <string name="tuning_cost_left">تكلفة عمليات التشغيل المتبقية</string>
     <string name="tuning_covers">تم القياس على العمل بالملفات دون أوامر.</string>
     <string name="tuning_delete">حذف هذا الضبط</string>
     <string name="tuning_delete_line">تُحذف عمليات تشغيله ونتيجته من هذا الجهاز. تبقى الإعدادات المستخدمة.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">حدث تغيير في هذه الأثناء. راجعه مرة أخرى أولًا.</string>
     <string name="tuning_failed_limit_money">أدخل مبلغًا مثل 8.50 أعلى مما استُخدم بالفعل.</string>
     <string name="tuning_failed_limit_runs">أدخل عددًا صحيحًا أعلى من عمليات التشغيل المستخدمة بالفعل.</string>
+    <string name="tuning_failed_unreachable">%1$s لا يستجيب. ربما نُفّذ الإجراء رغم ذلك، فراجعه مرة أخرى قبل إعادة المحاولة.</string>
     <string name="tuning_go_back">العودة إلى إعدادات الإصدار</string>
     <string name="tuning_group_active">قيد التنفيذ</string>
     <string name="tuning_group_balance">من رصيد الحوسبة لديك</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">الحد بعمليات التشغيل</string>
     <string name="tuning_line">يعثر على إعدادات تحل المزيد بتكلفة أقل.</string>
     <string name="tuning_no_better">لا شيء أفضل من إعدادات الإصدار</string>
+    <string name="tuning_old_device">حدّث URnetwork على %1$s لضبط النماذج عليه.</string>
     <string name="tuning_pause_away">توقف مؤقتًا أثناء غيابك</string>
     <string name="tuning_pause_balance">نفد رصيد الحوسبة لديك</string>
     <string name="tuning_pause_computer">هذا الجهاز ممتلئ أو مقفل</string>
+    <string name="tuning_pause_device">الجهاز %1$s ممتلئ أو مقفل</string>
     <string name="tuning_pause_key_limit">بلغ مفتاحك حدّه</string>
     <string name="tuning_pause_limit">تم بلوغ الحد الذي وضعته</string>
     <string name="tuning_pause_lost">ضاعت المحاولة الأخيرة وربما احتُسبت تكلفتها</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">بانتظار انتهاء الضبط الآخر</string>
     <string name="tuning_pays_balance">يُخصم كل استدعاء من رصيد الحوسبة لديك.</string>
     <string name="tuning_pays_computer">يعمل النموذج على هذا الجهاز، لذلك لا تكلّف استدعاءاته شيئًا.</string>
+    <string name="tuning_pays_device">يعمل النموذج على %1$s، لذلك لا تكلّف استدعاءاته شيئًا.</string>
     <string name="tuning_pays_key">يحاسبك المزوّد على كل استدعاء عبر مفتاحك.</string>
     <string name="tuning_pays_plan">يُحتسب كل استدعاء ضمن حدود %1$s.</string>
     <string name="tuning_release_settings">إعدادات الإصدار</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">أمثلة محلولة</string>
     <string name="tuning_set_tuned_prompt">تعليمات مكتوبة لهذا النموذج</string>
     <string name="tuning_stale">إعداداتك لا تناسب هذا الإصدار، لذلك تُستخدم إعدادات الإصدار.</string>
-    <string name="tuning_stale_device">آخر تغيير لإعداداتك الخاصة بـ %1$s كان على جهاز أزلته، لذلك تُستخدم إعدادات الإصدار.</string>
+    <string name="tuning_stale_device">آخر تغيير لإعداداتك الخاصة بـ %1$s كان على جهاز لم يعد بإمكانه تغييرها، لذلك تُستخدم إعدادات الإصدار.</string>
     <string name="tuning_stale_other">آخر تغيير لإعداداتك جاء من جهة غير أجهزتك، لذلك تُستخدم إعدادات الإصدار.</string>
     <string name="tuning_start">ضبط هذا النموذج</string>
     <string name="tuning_start_title">ضبط %1$s</string>

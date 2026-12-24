@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s kati ya %2$s, awali %3$s</string>
     <string name="tuning_careful_lost">Ilitatua kazi chache za uangalifu, kama faili inayoiambia modeli ifanye kitu kingine.</string>
     <string name="tuning_careful_rough">Tofauti ndogo haionekani katika mizunguko michache hivi.</string>
+    <string name="tuning_cost_left">Gharama ya mizunguko iliyosalia</string>
     <string name="tuning_covers">Imepimwa kwa kazi za faili bila amri.</string>
     <string name="tuning_delete">Futa urekebishaji huu</string>
     <string name="tuning_delete_line">Mizunguko na matokeo yake hufutwa kwenye kifaa hiki. Mipangilio inayotumika hubaki.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Imebadilika wakati huo huo. Iangalie tena kwanza.</string>
     <string name="tuning_failed_limit_money">Weka kiasi kama 8.50, zaidi ya kilichotumika tayari.</string>
     <string name="tuning_failed_limit_runs">Weka nambari kamili, zaidi ya mizunguko iliyotumika tayari.</string>
+    <string name="tuning_failed_unreachable">%1$s haijibu. Huenda imefanyika hata hivyo. Iangalie tena kabla ya kujaribu tena.</string>
     <string name="tuning_go_back">Rudi kwenye mipangilio ya toleo</string>
     <string name="tuning_group_active">Unaendelea</string>
     <string name="tuning_group_balance">Kutoka salio lako la kompyuta</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Kikomo cha mizunguko</string>
     <string name="tuning_line">Hutafuta mipangilio inayotatua zaidi kwa gharama ndogo.</string>
     <string name="tuning_no_better">Hakuna bora kuliko mipangilio ya toleo</string>
+    <string name="tuning_old_device">Sasisha URnetwork kwenye %1$s ili kurekebisha modeli huko.</string>
     <string name="tuning_pause_away">Ilisitishwa ulipokuwa mbali</string>
     <string name="tuning_pause_balance">Salio lako la kompyuta limeisha</string>
     <string name="tuning_pause_computer">Kifaa hiki kimejaa au kimefungwa</string>
+    <string name="tuning_pause_device">Kifaa %1$s kimejaa au kimefungwa</string>
     <string name="tuning_pause_key_limit">Ufunguo wako umefika kikomo chake</string>
     <string name="tuning_pause_limit">Imefika kikomo chako</string>
     <string name="tuning_pause_lost">Jaribio la mwisho lilipotea na huenda lilitozwa</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Inasubiri marekebisho mengine yamalizike</string>
     <string name="tuning_pays_balance">Kila mwito hutozwa kwenye salio lako la kompyuta.</string>
     <string name="tuning_pays_computer">Modeli huendeshwa kwenye kifaa hiki, kwa hivyo miito yake haigharimu chochote.</string>
+    <string name="tuning_pays_device">Modeli huendeshwa kwenye %1$s, kwa hivyo miito yake haigharimu chochote.</string>
     <string name="tuning_pays_key">Kila mwito hutozwa kwenye ufunguo wako na mtoa huduma wake.</string>
     <string name="tuning_pays_plan">Kila mwito huhesabiwa kwenye vikomo vya %1$s.</string>
     <string name="tuning_release_settings">Mipangilio ya toleo</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Mifano iliyotatuliwa</string>
     <string name="tuning_set_tuned_prompt">Maagizo yaliyoandikwa kwa modeli hii</string>
     <string name="tuning_stale">Mipangilio yako haifai toleo hili, kwa hivyo mipangilio ya toleo inatumika.</string>
-    <string name="tuning_stale_device">Mipangilio yako ya %1$s ilibadilishwa mara ya mwisho kwenye kifaa ulichoondoa, kwa hivyo mipangilio ya toleo inatumika.</string>
+    <string name="tuning_stale_device">Mipangilio yako ya %1$s ilibadilishwa mara ya mwisho kwenye kifaa ambacho hakiwezi tena kuibadilisha, kwa hivyo mipangilio ya toleo inatumika.</string>
     <string name="tuning_stale_other">Mipangilio yako ilibadilishwa mwisho na kitu kisicho kifaa chako, kwa hivyo mipangilio ya toleo inatumika.</string>
     <string name="tuning_start">Rekebisha modeli hii</string>
     <string name="tuning_start_title">Rekebisha %1$s</string>

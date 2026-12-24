@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s από %2$s, πριν %3$s</string>
     <string name="tuning_careful_lost">Έλυσαν λιγότερες εργασίες προσοχής, όπως ένα αρχείο που λέει στο μοντέλο να κάνει κάτι άλλο.</string>
     <string name="tuning_careful_rough">Μια μικρή διαφορά δεν φαίνεται σε τόσο λίγες εκτελέσεις.</string>
+    <string name="tuning_cost_left">Κόστος των υπόλοιπων εκτελέσεων</string>
     <string name="tuning_covers">Μετρήθηκε σε εργασία με αρχεία, χωρίς εντολές.</string>
     <string name="tuning_delete">Διαγραφή αυτής της βελτιστοποίησης</string>
     <string name="tuning_delete_line">Οι εκτελέσεις και το αποτέλεσμά της διαγράφονται από αυτή τη συσκευή. Οι ρυθμίσεις σε χρήση παραμένουν.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Στο μεταξύ άλλαξε. Δείτε το ξανά πρώτα.</string>
     <string name="tuning_failed_limit_money">Εισαγάγετε ένα ποσό όπως 8.50, πάνω από όσα έχουν ήδη χρησιμοποιηθεί.</string>
     <string name="tuning_failed_limit_runs">Εισαγάγετε έναν ακέραιο αριθμό, πάνω από τις εκτελέσεις που έχουν ήδη χρησιμοποιηθεί.</string>
+    <string name="tuning_failed_unreachable">Η συσκευή %1$s δεν απαντά. Μπορεί να έγινε παρ’ όλα αυτά. Δείτε το ξανά πριν δοκιμάσετε πάλι.</string>
     <string name="tuning_go_back">Επιστροφή στις ρυθμίσεις της έκδοσης</string>
     <string name="tuning_group_active">Σε εξέλιξη</string>
     <string name="tuning_group_balance">Από το υπόλοιπο υπολογισμού σας</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Όριο σε εκτελέσεις</string>
     <string name="tuning_line">Βρίσκει ρυθμίσεις που λύνουν περισσότερα με λιγότερα.</string>
     <string name="tuning_no_better">Τίποτα καλύτερο από τις ρυθμίσεις της έκδοσης</string>
+    <string name="tuning_old_device">Ενημερώστε το URnetwork στη συσκευή %1$s για να βελτιστοποιείτε μοντέλα εκεί.</string>
     <string name="tuning_pause_away">Σε παύση όσο λείπατε</string>
     <string name="tuning_pause_balance">Το υπόλοιπο υπολογισμού σας εξαντλήθηκε</string>
     <string name="tuning_pause_computer">Αυτή η συσκευή είναι γεμάτη ή κλειδωμένη</string>
+    <string name="tuning_pause_device">Η συσκευή %1$s είναι γεμάτη ή κλειδωμένη</string>
     <string name="tuning_pause_key_limit">Το κλειδί σας έφτασε στο όριό του</string>
     <string name="tuning_pause_limit">Έφτασε στο όριό σας</string>
     <string name="tuning_pause_lost">Η τελευταία προσπάθεια χάθηκε και ίσως χρεώθηκε</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Αναμονή να τελειώσει η άλλη βελτιστοποίηση</string>
     <string name="tuning_pays_balance">Κάθε κλήση χρεώνεται στο υπόλοιπο υπολογισμού σας.</string>
     <string name="tuning_pays_computer">Το μοντέλο εκτελείται σε αυτή τη συσκευή, άρα οι κλήσεις του δεν κοστίζουν τίποτα.</string>
+    <string name="tuning_pays_device">Το μοντέλο εκτελείται στη συσκευή %1$s, άρα οι κλήσεις του δεν κοστίζουν τίποτα.</string>
     <string name="tuning_pays_key">Κάθε κλήση χρεώνεται στο κλειδί σας από τον πάροχό του.</string>
     <string name="tuning_pays_plan">Κάθε κλήση μετράει στα όρια του %1$s.</string>
     <string name="tuning_release_settings">Οι ρυθμίσεις της έκδοσης</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Λυμένα παραδείγματα</string>
     <string name="tuning_set_tuned_prompt">Οδηγίες γραμμένες για αυτό το μοντέλο</string>
     <string name="tuning_stale">Οι ρυθμίσεις σας δεν ταιριάζουν σε αυτή την έκδοση, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
-    <string name="tuning_stale_device">Οι ρυθμίσεις σας για το %1$s άλλαξαν τελευταία φορά σε συσκευή που αφαιρέσατε, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
+    <string name="tuning_stale_device">Οι ρυθμίσεις σας για το %1$s άλλαξαν τελευταία φορά σε συσκευή που δεν μπορεί πλέον να τις αλλάξει, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
     <string name="tuning_stale_other">Οι ρυθμίσεις σας άλλαξαν τελευταία από κάτι άλλο εκτός από τις συσκευές σας, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
     <string name="tuning_start">Βελτιστοποίηση αυτού του μοντέλου</string>
     <string name="tuning_start_title">Βελτιστοποίηση: %1$s</string>

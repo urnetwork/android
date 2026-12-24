@@ -5541,6 +5541,7 @@
     <string name="tuning_careful">%1$s of %2$s, before %3$s</string>
     <string name="tuning_careful_lost">They solved fewer of the careful tasks, such as a file that tells the model to do something else.</string>
     <string name="tuning_careful_rough">A small difference doesn’t show in so few runs.</string>
+    <string name="tuning_cost_left">Cost of the remaining runs</string>
     <string name="tuning_covers">Measured on file work without commands.</string>
     <string name="tuning_delete">Delete this tuning</string>
     <string name="tuning_delete_line">Its runs and its result are deleted from this device. Settings in use stay.</string>
@@ -5556,6 +5557,7 @@
     <string name="tuning_failed_changed">It has changed in the meantime. Look at it again first.</string>
     <string name="tuning_failed_limit_money">Enter an amount like 8.50, above what is already used.</string>
     <string name="tuning_failed_limit_runs">Enter a whole number, above the runs already used.</string>
+    <string name="tuning_failed_unreachable">%1$s isn’t answering. It may have been done anyway. Look at it again before you try once more.</string>
     <string name="tuning_go_back">Go back to the release’s settings</string>
     <string name="tuning_group_active">Under way</string>
     <string name="tuning_group_balance">From your compute balance</string>
@@ -5569,9 +5571,11 @@
     <string name="tuning_limit_runs">Limit in runs</string>
     <string name="tuning_line">Finds settings that solve more for less.</string>
     <string name="tuning_no_better">No better than the release’s settings</string>
+    <string name="tuning_old_device">Update URnetwork on %1$s to tune models there.</string>
     <string name="tuning_pause_away">Paused while you were away</string>
     <string name="tuning_pause_balance">Your compute balance is used up</string>
     <string name="tuning_pause_computer">This device is full or locked</string>
+    <string name="tuning_pause_device">%1$s is full or locked</string>
     <string name="tuning_pause_key_limit">Your key reached its limit</string>
     <string name="tuning_pause_limit">Reached your limit</string>
     <string name="tuning_pause_lost">The last try was lost and may have been charged</string>
@@ -5584,6 +5588,7 @@
     <string name="tuning_pause_turn">Waiting for the other tuning to finish</string>
     <string name="tuning_pays_balance">Each call is billed to your compute balance.</string>
     <string name="tuning_pays_computer">The model runs on this device, so its calls cost nothing.</string>
+    <string name="tuning_pays_device">The model runs on %1$s, so its calls cost nothing.</string>
     <string name="tuning_pays_key">Each call is billed to your key by its provider.</string>
     <string name="tuning_pays_plan">Each call counts toward the limits of %1$s.</string>
     <string name="tuning_release_settings">The release’s settings</string>
@@ -5604,7 +5609,7 @@
     <string name="tuning_set_teacher_pack">Worked examples</string>
     <string name="tuning_set_tuned_prompt">Instructions written for this model</string>
     <string name="tuning_stale">Your settings don’t fit this version, so the release’s are used.</string>
-    <string name="tuning_stale_device">Your settings for %1$s were last changed on a device you removed, so the release’s are used.</string>
+    <string name="tuning_stale_device">Your settings for %1$s were last changed on a device that can no longer change them, so the release’s are used.</string>
     <string name="tuning_stale_other">Your settings were last changed by something other than your devices, so the release’s are used.</string>
     <string name="tuning_start">Tune this model</string>
     <string name="tuning_start_title">Tune %1$s</string>

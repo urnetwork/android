@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%2$s 次中的 %1$s 次，之前为 %3$s 次</string>
     <string name="tuning_careful_lost">它们解决的谨慎任务更少，例如文件要求模型去做别的事。</string>
     <string name="tuning_careful_rough">运行次数这么少，看不出细微差别。</string>
+    <string name="tuning_cost_left">剩余运行的费用</string>
     <string name="tuning_covers">在不使用命令的文件任务上测量。</string>
     <string name="tuning_delete">删除此调优</string>
     <string name="tuning_delete_line">其运行记录和结果会从此设备删除。使用中的设置会保留。</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">期间有变化。请先重新查看。</string>
     <string name="tuning_failed_limit_money">请输入高于已用金额的数值，例如 8.50。</string>
     <string name="tuning_failed_limit_runs">请输入高于已用运行次数的整数。</string>
+    <string name="tuning_failed_unreachable">%1$s 无响应。操作可能仍已执行。请先重新查看，再重试。</string>
     <string name="tuning_go_back">恢复版本自带的设置</string>
     <string name="tuning_group_active">进行中</string>
     <string name="tuning_group_balance">使用你的算力余额</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">上限（运行次数）</string>
     <string name="tuning_line">找到用更少花费解决更多任务的设置。</string>
     <string name="tuning_no_better">没有比版本自带设置更好的</string>
+    <string name="tuning_old_device">请更新 %1$s 上的 URnetwork，以便在其上调优模型。</string>
     <string name="tuning_pause_away">你离开时已暂停</string>
     <string name="tuning_pause_balance">你的算力余额已用完</string>
     <string name="tuning_pause_computer">此设备已满或已锁定</string>
+    <string name="tuning_pause_device">%1$s 已满或已锁定</string>
     <string name="tuning_pause_key_limit">你的密钥已达到上限</string>
     <string name="tuning_pause_limit">已达到你的上限</string>
     <string name="tuning_pause_lost">上一次尝试已丢失，但可能已计费</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">正在等待另一项调优完成</string>
     <string name="tuning_pays_balance">每次调用都从你的算力余额中扣费。</string>
     <string name="tuning_pays_computer">模型在此设备上运行，因此调用不花钱。</string>
+    <string name="tuning_pays_device">模型在 %1$s 上运行，因此调用不花钱。</string>
     <string name="tuning_pays_key">每次调用都由提供商向你的密钥计费。</string>
     <string name="tuning_pays_plan">每次调用都计入 %1$s 的限额。</string>
     <string name="tuning_release_settings">版本自带的设置</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">已解答的示例</string>
     <string name="tuning_set_tuned_prompt">为此模型编写的指令</string>
     <string name="tuning_stale">你的设置不适合此版本，因此使用版本自带的设置。</string>
-    <string name="tuning_stale_device">你对 %1$s 的设置最后是在你已移除的设备上更改的，因此使用版本自带的设置。</string>
+    <string name="tuning_stale_device">你对 %1$s 的设置最后是在一台已无法再更改这些设置的设备上更改的，因此使用版本自带的设置。</string>
     <string name="tuning_stale_other">你的设置最后一次并非由你的设备更改，因此使用版本自带的设置。</string>
     <string name="tuning_start">调优此模型</string>
     <string name="tuning_start_title">调优 %1$s</string>

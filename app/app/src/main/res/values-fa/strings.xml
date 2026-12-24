@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s از %2$s، پیش‌تر %3$s</string>
     <string name="tuning_careful_lost">این تنظیمات کارهای احتیاطی کمتری حل کرد، مانند پرونده‌ای که از مدل کار دیگری می‌خواهد.</string>
     <string name="tuning_careful_rough">تفاوت کوچک در این تعداد کم اجرا دیده نمی‌شود.</string>
+    <string name="tuning_cost_left">هزینهٔ اجراهای باقی‌مانده</string>
     <string name="tuning_covers">روی کار با پرونده‌ها و بدون فرمان اندازه‌گیری شد.</string>
     <string name="tuning_delete">حذف این تنظیم دقیق</string>
     <string name="tuning_delete_line">اجراها و نتیجه‌اش از این دستگاه حذف می‌شود. تنظیمات در حال استفاده می‌ماند.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">در این میان تغییر کرده است. نخست دوباره نگاهش کنید.</string>
     <string name="tuning_failed_limit_money">مبلغی مانند 8.50 وارد کنید که از مقدار مصرف‌شده بیشتر باشد.</string>
     <string name="tuning_failed_limit_runs">عدد صحیحی وارد کنید که از اجراهای مصرف‌شده بیشتر باشد.</string>
+    <string name="tuning_failed_unreachable">%1$s پاسخ نمی‌دهد. شاید با این حال انجام شده باشد. پیش از تلاش دوباره، نگاهش کنید.</string>
     <string name="tuning_go_back">بازگشت به تنظیمات نسخه</string>
     <string name="tuning_group_active">در حال انجام</string>
     <string name="tuning_group_balance">از موجودی پردازش شما</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">سقف اجراها</string>
     <string name="tuning_line">تنظیماتی پیدا می‌کند که با هزینهٔ کمتر کارهای بیشتری حل می‌کنند.</string>
     <string name="tuning_no_better">چیزی بهتر از تنظیمات نسخه نیست</string>
+    <string name="tuning_old_device">برای تنظیم مدل‌ها در %1$s، URnetwork را در آن به‌روزرسانی کنید.</string>
     <string name="tuning_pause_away">در نبود شما مکث شد</string>
     <string name="tuning_pause_balance">موجودی پردازش شما تمام شده است</string>
     <string name="tuning_pause_computer">این دستگاه پر یا قفل است</string>
+    <string name="tuning_pause_device">%1$s پر یا قفل است</string>
     <string name="tuning_pause_key_limit">کلید شما به سقف خود رسید</string>
     <string name="tuning_pause_limit">به سقف شما رسید</string>
     <string name="tuning_pause_lost">آخرین تلاش از دست رفت و شاید هزینهٔ آن حساب شده باشد</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">در انتظار پایان تنظیم دیگر</string>
     <string name="tuning_pays_balance">هر فراخوانی از موجودی پردازش شما کم می‌شود.</string>
     <string name="tuning_pays_computer">مدل روی این دستگاه اجرا می‌شود، پس فراخوانی‌هایش هزینه‌ای ندارد.</string>
+    <string name="tuning_pays_device">مدل روی %1$s اجرا می‌شود، پس فراخوانی‌هایش هزینه‌ای ندارد.</string>
     <string name="tuning_pays_key">هر فراخوانی را ارائه‌دهنده به حساب کلید شما می‌گذارد.</string>
     <string name="tuning_pays_plan">هر فراخوانی در سقف‌های %1$s حساب می‌شود.</string>
     <string name="tuning_release_settings">تنظیمات نسخه</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">نمونه‌های حل‌شده</string>
     <string name="tuning_set_tuned_prompt">دستورهای نوشته‌شده برای این مدل</string>
     <string name="tuning_stale">تنظیمات شما با این نسخه جور نیست، پس تنظیمات نسخه استفاده می‌شود.</string>
-    <string name="tuning_stale_device">تنظیمات شما برای %1$s آخرین بار در دستگاهی تغییر کرده که حذفش کرده‌اید، پس تنظیمات نسخه استفاده می‌شود.</string>
+    <string name="tuning_stale_device">تنظیمات شما برای %1$s آخرین بار در دستگاهی تغییر کرده که دیگر نمی‌تواند آن‌ها را تغییر دهد، پس تنظیمات نسخه استفاده می‌شود.</string>
     <string name="tuning_stale_other">تنظیمات شما آخرین بار از جایی غیر از دستگاه‌های شما تغییر کرد، پس تنظیمات نسخه استفاده می‌شود.</string>
     <string name="tuning_start">تنظیم این مدل</string>
     <string name="tuning_start_title">تنظیم %1$s</string>

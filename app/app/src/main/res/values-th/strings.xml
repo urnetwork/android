@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s จาก %2$s ก่อนหน้านี้ %3$s</string>
     <string name="tuning_careful_lost">การตั้งค่านี้แก้งานด้านความระมัดระวังได้น้อยลง เช่น ไฟล์ที่บอกให้โมเดลทำอย่างอื่น</string>
     <string name="tuning_careful_rough">ความต่างเล็กน้อยไม่ปรากฏในการรันจำนวนน้อยเช่นนี้</string>
+    <string name="tuning_cost_left">ค่าใช้จ่ายของการรันที่เหลือ</string>
     <string name="tuning_covers">วัดจากงานไฟล์ที่ไม่ใช้คำสั่ง</string>
     <string name="tuning_delete">ลบการปรับแต่งนี้</string>
     <string name="tuning_delete_line">การรันและผลลัพธ์จะถูกลบออกจากอุปกรณ์นี้ การตั้งค่าที่ใช้อยู่จะยังคงอยู่</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">มีการเปลี่ยนแปลงระหว่างนั้น โปรดดูอีกครั้งก่อน</string>
     <string name="tuning_failed_limit_money">ป้อนจำนวนเงิน เช่น 8.50 ที่มากกว่าที่ใช้ไปแล้ว</string>
     <string name="tuning_failed_limit_runs">ป้อนจำนวนเต็มที่มากกว่าจำนวนการรันที่ใช้ไปแล้ว</string>
+    <string name="tuning_failed_unreachable">%1$s ไม่ตอบสนอง อาจดำเนินการไปแล้วก็ได้ โปรดดูอีกครั้งก่อนลองใหม่</string>
     <string name="tuning_go_back">กลับไปใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
     <string name="tuning_group_active">กำลังดำเนินการ</string>
     <string name="tuning_group_balance">จากยอดเครดิตประมวลผลของคุณ</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">ขีดจำกัดจำนวนการรัน</string>
     <string name="tuning_line">ค้นหาการตั้งค่าที่แก้ปัญหาได้มากขึ้นด้วยค่าใช้จ่ายน้อยลง</string>
     <string name="tuning_no_better">ไม่ดีกว่าการตั้งค่าของรุ่นที่เผยแพร่</string>
+    <string name="tuning_old_device">อัปเดต URnetwork บน %1$s เพื่อปรับแต่งโมเดลที่นั่น</string>
     <string name="tuning_pause_away">หยุดชั่วคราวขณะที่คุณไม่อยู่</string>
     <string name="tuning_pause_balance">ยอดเครดิตประมวลผลของคุณหมดแล้ว</string>
     <string name="tuning_pause_computer">อุปกรณ์นี้เต็มหรือล็อกอยู่</string>
+    <string name="tuning_pause_device">%1$s เต็มหรือล็อกอยู่</string>
     <string name="tuning_pause_key_limit">คีย์ของคุณถึงขีดจำกัดแล้ว</string>
     <string name="tuning_pause_limit">ถึงขีดจำกัดของคุณแล้ว</string>
     <string name="tuning_pause_lost">ความพยายามครั้งล่าสุดสูญหายและอาจถูกเรียกเก็บเงินแล้ว</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">กำลังรอให้การปรับแต่งอีกรายการเสร็จ</string>
     <string name="tuning_pays_balance">การเรียกใช้แต่ละครั้งหักจากยอดเครดิตประมวลผลของคุณ</string>
     <string name="tuning_pays_computer">โมเดลทำงานบนอุปกรณ์นี้ การเรียกใช้จึงไม่มีค่าใช้จ่าย</string>
+    <string name="tuning_pays_device">โมเดลทำงานบน %1$s การเรียกใช้จึงไม่มีค่าใช้จ่าย</string>
     <string name="tuning_pays_key">ผู้ให้บริการเรียกเก็บเงินแต่ละครั้งผ่านคีย์ของคุณ</string>
     <string name="tuning_pays_plan">การเรียกใช้แต่ละครั้งนับรวมในขีดจำกัดของ %1$s</string>
     <string name="tuning_release_settings">การตั้งค่าของรุ่นที่เผยแพร่</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">ตัวอย่างที่แก้แล้ว</string>
     <string name="tuning_set_tuned_prompt">คำสั่งที่เขียนสำหรับโมเดลนี้</string>
     <string name="tuning_stale">การตั้งค่าของคุณไม่เหมาะกับเวอร์ชันนี้ จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
-    <string name="tuning_stale_device">การตั้งค่าของคุณสำหรับ %1$s ถูกเปลี่ยนล่าสุดบนอุปกรณ์ที่คุณนำออก จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
+    <string name="tuning_stale_device">การตั้งค่าของคุณสำหรับ %1$s ถูกเปลี่ยนล่าสุดบนอุปกรณ์ที่เปลี่ยนการตั้งค่านี้ไม่ได้แล้ว จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
     <string name="tuning_stale_other">การตั้งค่าของคุณถูกเปลี่ยนครั้งล่าสุดโดยสิ่งที่ไม่ใช่อุปกรณ์ของคุณ จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
     <string name="tuning_start">ปรับแต่งโมเดลนี้</string>
     <string name="tuning_start_title">ปรับแต่ง %1$s</string>

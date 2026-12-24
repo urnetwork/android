@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%2$s 中 %1$s、以前は %3$s</string>
     <string name="tuning_careful_lost">ファイルがモデルに別のことを指示する場合など、慎重さのタスクの解決数が減りました。</string>
     <string name="tuning_careful_rough">この実行数では小さな差は表れません。</string>
+    <string name="tuning_cost_left">残りの実行の費用</string>
     <string name="tuning_covers">コマンドを使わないファイル作業で測定しました。</string>
     <string name="tuning_delete">このチューニングを削除</string>
     <string name="tuning_delete_line">実行と結果がこのデバイスから削除されます。使用中の設定は残ります。</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">その間に変更されました。先にもう一度確認してください。</string>
     <string name="tuning_failed_limit_money">使用済みの額より大きい金額を 8.50 のように入力してください。</string>
     <string name="tuning_failed_limit_runs">使用済みの実行数より大きい整数を入力してください。</string>
+    <string name="tuning_failed_unreachable">%1$s が応答していません。それでも実行された可能性があります。もう一度試す前に、確認してください。</string>
     <string name="tuning_go_back">リリースの設定に戻す</string>
     <string name="tuning_group_active">進行中</string>
     <string name="tuning_group_balance">コンピュート残高を使用</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">上限（実行数）</string>
     <string name="tuning_line">より少ない費用でより多く解決できる設定を見つけます。</string>
     <string name="tuning_no_better">リリースの設定より良いものはありません</string>
+    <string name="tuning_old_device">%1$s でモデルをチューニングするには、そのデバイスの URnetwork を更新してください。</string>
     <string name="tuning_pause_away">離れている間は一時停止</string>
     <string name="tuning_pause_balance">コンピュート残高がなくなりました</string>
     <string name="tuning_pause_computer">このデバイスは容量不足かロック中です</string>
+    <string name="tuning_pause_device">%1$s は容量不足かロック中です</string>
     <string name="tuning_pause_key_limit">キーが上限に達しました</string>
     <string name="tuning_pause_limit">上限に達しました</string>
     <string name="tuning_pause_lost">直前の試行は失われましたが、課金された可能性があります</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">もう一方のチューニングの完了待ち</string>
     <string name="tuning_pays_balance">呼び出しごとにコンピュート残高から支払われます。</string>
     <string name="tuning_pays_computer">モデルはこのデバイスで動作するため、呼び出しは無料です。</string>
+    <string name="tuning_pays_device">モデルは %1$s で動作するため、呼び出しは無料です。</string>
     <string name="tuning_pays_key">呼び出しごとにプロバイダーからキーに請求されます。</string>
     <string name="tuning_pays_plan">呼び出しは %1$s の上限に加算されます。</string>
     <string name="tuning_release_settings">リリースの設定</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">解決済みの例</string>
     <string name="tuning_set_tuned_prompt">このモデル向けの指示</string>
     <string name="tuning_stale">自分の設定がこのバージョンに合わないため、リリースの設定を使用しています。</string>
-    <string name="tuning_stale_device">%1$s の設定は削除したデバイスで最後に変更されたため、リリースの設定を使用しています。</string>
+    <string name="tuning_stale_device">%1$s の設定は、設定を変更できなくなったデバイスで最後に変更されたため、リリースの設定を使用しています。</string>
     <string name="tuning_stale_other">自分のデバイス以外から設定が最後に変更されたため、リリースの設定を使用しています。</string>
     <string name="tuning_start">このモデルをチューニング</string>
     <string name="tuning_start_title">%1$s をチューニング</string>

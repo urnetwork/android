@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s z %2$s, předtím %3$s</string>
     <string name="tuning_careful_lost">Vyřešilo méně úkolů na opatrnost, třeba se souborem, který modelu říká, ať udělá něco jiného.</string>
     <string name="tuning_careful_rough">Malý rozdíl se v tak málo bězích neukáže.</string>
+    <string name="tuning_cost_left">Cena zbývajících běhů</string>
     <string name="tuning_covers">Měřeno na práci se soubory, bez příkazů.</string>
     <string name="tuning_delete">Odstranit toto ladění</string>
     <string name="tuning_delete_line">Jeho běhy a výsledek se z tohoto zařízení odstraní. Používané nastavení zůstane.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Mezitím se to změnilo. Nejdřív se na to znovu podívejte.</string>
     <string name="tuning_failed_limit_money">Zadejte částku, například 8.50, vyšší než už využitou.</string>
     <string name="tuning_failed_limit_runs">Zadejte celé číslo, vyšší než počet už využitých běhů.</string>
+    <string name="tuning_failed_unreachable">%1$s neodpovídá. Možná se to přesto provedlo. Než to zkusíte znovu, podívejte se na to.</string>
     <string name="tuning_go_back">Vrátit se k nastavení verze</string>
     <string name="tuning_group_active">Probíhá</string>
     <string name="tuning_group_balance">Z vašeho výpočetního zůstatku</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limit počtu běhů</string>
     <string name="tuning_line">Najde nastavení, která vyřeší víc za méně.</string>
     <string name="tuning_no_better">Nic lepšího než nastavení verze</string>
+    <string name="tuning_old_device">Chcete-li tam ladit modely, aktualizujte URnetwork na zařízení %1$s.</string>
     <string name="tuning_pause_away">Pozastaveno, když jste byli pryč</string>
     <string name="tuning_pause_balance">Váš výpočetní zůstatek je vyčerpaný</string>
     <string name="tuning_pause_computer">Toto zařízení je plné nebo zamčené</string>
+    <string name="tuning_pause_device">Zařízení %1$s je plné nebo zamčené</string>
     <string name="tuning_pause_key_limit">Váš klíč dosáhl svého limitu</string>
     <string name="tuning_pause_limit">Dosažen váš limit</string>
     <string name="tuning_pause_lost">Poslední pokus se ztratil a mohl být naúčtován</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Čeká, až skončí druhé ladění</string>
     <string name="tuning_pays_balance">Každé volání se strhne z vašeho výpočetního zůstatku.</string>
     <string name="tuning_pays_computer">Model běží na tomto zařízení, takže jeho volání nic nestojí.</string>
+    <string name="tuning_pays_device">Model běží na zařízení %1$s, takže jeho volání nic nestojí.</string>
     <string name="tuning_pays_key">Každé volání účtuje poskytovatel vašemu klíči.</string>
     <string name="tuning_pays_plan">Každé volání se počítá do limitů %1$s.</string>
     <string name="tuning_release_settings">Nastavení verze</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Vyřešené příklady</string>
     <string name="tuning_set_tuned_prompt">Pokyny napsané pro tento model</string>
     <string name="tuning_stale">Vaše nastavení se k této verzi nehodí, proto se používá nastavení verze.</string>
-    <string name="tuning_stale_device">Vaše nastavení pro %1$s bylo naposledy změněno na zařízení, které jste odebrali, proto se používá nastavení verze.</string>
+    <string name="tuning_stale_device">Vaše nastavení pro %1$s bylo naposledy změněno na zařízení, které ho už měnit nemůže, proto se používá nastavení verze.</string>
     <string name="tuning_stale_other">Vaše nastavení naposledy změnilo něco jiného než vaše zařízení, proto se používá nastavení verze.</string>
     <string name="tuning_start">Ladit tento model</string>
     <string name="tuning_start_title">Ladit %1$s</string>

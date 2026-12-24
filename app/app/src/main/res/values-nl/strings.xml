@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s van %2$s, eerst %3$s</string>
     <string name="tuning_careful_lost">Ze losten minder voorzichtigheidstaken op, zoals een bestand dat het model iets anders opdraagt.</string>
     <string name="tuning_careful_rough">Een klein verschil is in zo weinig uitvoeringen niet te zien.</string>
+    <string name="tuning_cost_left">Kosten van de resterende uitvoeringen</string>
     <string name="tuning_covers">Gemeten op werk met bestanden, zonder opdrachten.</string>
     <string name="tuning_delete">Deze afstemming verwijderen</string>
     <string name="tuning_delete_line">De uitvoeringen en het resultaat worden van dit apparaat verwijderd. Gebruikte instellingen blijven.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Het is intussen veranderd. Bekijk het eerst opnieuw.</string>
     <string name="tuning_failed_limit_money">Voer een bedrag in zoals 8.50, hoger dan wat al is gebruikt.</string>
     <string name="tuning_failed_limit_runs">Voer een heel getal in, hoger dan de al gebruikte uitvoeringen.</string>
+    <string name="tuning_failed_unreachable">%1$s reageert niet. Misschien is het toch gebeurd. Bekijk het opnieuw voordat je het nog eens probeert.</string>
     <string name="tuning_go_back">Terug naar de instellingen van de versie</string>
     <string name="tuning_group_active">Bezig</string>
     <string name="tuning_group_balance">Van je rekentegoed</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limiet in uitvoeringen</string>
     <string name="tuning_line">Vindt instellingen die meer oplossen voor minder.</string>
     <string name="tuning_no_better">Niets beters dan de instellingen van de versie</string>
+    <string name="tuning_old_device">Werk URnetwork op %1$s bij om daar modellen af te stemmen.</string>
     <string name="tuning_pause_away">Gepauzeerd terwijl je weg was</string>
     <string name="tuning_pause_balance">Je rekentegoed is op</string>
     <string name="tuning_pause_computer">Dit apparaat is vol of vergrendeld</string>
+    <string name="tuning_pause_device">%1$s is vol of vergrendeld</string>
     <string name="tuning_pause_key_limit">Je sleutel heeft zijn limiet bereikt</string>
     <string name="tuning_pause_limit">Je limiet is bereikt</string>
     <string name="tuning_pause_lost">De laatste poging ging verloren en is mogelijk in rekening gebracht</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Wacht tot de andere afstemming klaar is</string>
     <string name="tuning_pays_balance">Elke aanroep gaat van je rekentegoed af.</string>
     <string name="tuning_pays_computer">Het model draait op dit apparaat, dus de aanroepen kosten niets.</string>
+    <string name="tuning_pays_device">Het model draait op %1$s, dus de aanroepen kosten niets.</string>
     <string name="tuning_pays_key">De aanbieder brengt elke aanroep in rekening op je sleutel.</string>
     <string name="tuning_pays_plan">Elke aanroep telt mee voor de limieten van %1$s.</string>
     <string name="tuning_release_settings">De instellingen van de versie</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Uitgewerkte voorbeelden</string>
     <string name="tuning_set_tuned_prompt">Instructies voor dit model</string>
     <string name="tuning_stale">Je instellingen passen niet bij deze versie, dus die van de versie worden gebruikt.</string>
-    <string name="tuning_stale_device">Je instellingen voor %1$s zijn het laatst gewijzigd op een apparaat dat je hebt verwijderd, dus die van de versie worden gebruikt.</string>
+    <string name="tuning_stale_device">Je instellingen voor %1$s zijn het laatst gewijzigd op een apparaat dat ze niet meer kan wijzigen, dus die van de versie worden gebruikt.</string>
     <string name="tuning_stale_other">Je instellingen zijn het laatst gewijzigd door iets anders dan je apparaten, dus die van de versie worden gebruikt.</string>
     <string name="tuning_start">Dit model afstemmen</string>
     <string name="tuning_start_title">%1$s afstemmen</string>

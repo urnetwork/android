@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s из %2$s, раньше %3$s</string>
     <string name="tuning_careful_lost">С ними решено меньше задач на осторожность, например с файлом, который велит модели сделать что-то другое.</string>
     <string name="tuning_careful_rough">При таком малом числе запусков небольшую разницу не видно.</string>
+    <string name="tuning_cost_left">Стоимость оставшихся запусков</string>
     <string name="tuning_covers">Измерено на работе с файлами, без команд.</string>
     <string name="tuning_delete">Удалить эту подстройку</string>
     <string name="tuning_delete_line">Её запуски и результат будут удалены с этого устройства. Используемые настройки останутся.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">За это время всё изменилось. Сначала посмотрите ещё раз.</string>
     <string name="tuning_failed_limit_money">Введите сумму, например 8.50, больше уже использованной.</string>
     <string name="tuning_failed_limit_runs">Введите целое число, больше числа использованных запусков.</string>
+    <string name="tuning_failed_unreachable">%1$s не отвечает. Возможно, действие всё же выполнено. Проверьте, прежде чем пробовать снова.</string>
     <string name="tuning_go_back">Вернуться к настройкам версии</string>
     <string name="tuning_group_active">Выполняется</string>
     <string name="tuning_group_balance">С вашего баланса вычислений</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Лимит запусков</string>
     <string name="tuning_line">Находит настройки, которые решают больше за меньшие деньги.</string>
     <string name="tuning_no_better">Ничего лучше настроек версии</string>
+    <string name="tuning_old_device">Обновите URnetwork на устройстве %1$s, чтобы подстраивать там модели.</string>
     <string name="tuning_pause_away">Приостановлено, пока вас не было</string>
     <string name="tuning_pause_balance">Ваш баланс вычислений исчерпан</string>
     <string name="tuning_pause_computer">Память устройства заполнена, или оно заблокировано</string>
+    <string name="tuning_pause_device">Память устройства %1$s заполнена, или оно заблокировано</string>
     <string name="tuning_pause_key_limit">Ваш ключ достиг своего лимита</string>
     <string name="tuning_pause_limit">Достигнут ваш лимит</string>
     <string name="tuning_pause_lost">Последняя попытка потеряна, но за неё могли списать деньги</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Ожидание завершения другой подстройки</string>
     <string name="tuning_pays_balance">Каждый вызов оплачивается с вашего баланса вычислений.</string>
     <string name="tuning_pays_computer">Модель работает на этом устройстве, поэтому её вызовы бесплатны.</string>
+    <string name="tuning_pays_device">Модель работает на устройстве %1$s, поэтому её вызовы бесплатны.</string>
     <string name="tuning_pays_key">Каждый вызов провайдер списывает по вашему ключу.</string>
     <string name="tuning_pays_plan">Каждый вызов учитывается в лимитах %1$s.</string>
     <string name="tuning_release_settings">Настройки версии</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Решённые примеры</string>
     <string name="tuning_set_tuned_prompt">Инструкции, написанные для этой модели</string>
     <string name="tuning_stale">Ваши настройки не подходят этой версии, поэтому используются настройки версии.</string>
-    <string name="tuning_stale_device">Ваши настройки для %1$s в последний раз меняли на устройстве, которое вы удалили, поэтому используются настройки версии.</string>
+    <string name="tuning_stale_device">Ваши настройки для %1$s в последний раз меняли на устройстве, которое больше не может их менять, поэтому используются настройки версии.</string>
     <string name="tuning_stale_other">Ваши настройки последним изменило не ваше устройство, поэтому используются настройки версии.</string>
     <string name="tuning_start">Подстроить эту модель</string>
     <string name="tuning_start_title">Подстроить %1$s</string>

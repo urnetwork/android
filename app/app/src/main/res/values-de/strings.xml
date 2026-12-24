@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s von %2$s, vorher %3$s</string>
     <string name="tuning_careful_lost">Sie haben weniger der Vorsichtsaufgaben gelöst, etwa eine Datei, die dem Modell etwas anderes aufträgt.</string>
     <string name="tuning_careful_rough">Ein kleiner Unterschied zeigt sich in so wenigen Ausführungen nicht.</string>
+    <string name="tuning_cost_left">Kosten der übrigen Ausführungen</string>
     <string name="tuning_covers">Gemessen an Arbeit mit Dateien, ohne Befehle.</string>
     <string name="tuning_delete">Dieses Tuning löschen</string>
     <string name="tuning_delete_line">Seine Ausführungen und sein Ergebnis werden von diesem Gerät gelöscht. Verwendete Einstellungen bleiben.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Es hat sich inzwischen geändert. Sieh es dir erst noch einmal an.</string>
     <string name="tuning_failed_limit_money">Gib einen Betrag wie 8.50 ein, der über dem bereits Verbrauchten liegt.</string>
     <string name="tuning_failed_limit_runs">Gib eine ganze Zahl ein, die über den bereits verbrauchten Ausführungen liegt.</string>
+    <string name="tuning_failed_unreachable">%1$s antwortet nicht. Vielleicht wurde es trotzdem ausgeführt. Sieh es dir noch einmal an, bevor du es wieder versuchst.</string>
     <string name="tuning_go_back">Zurück zu den Einstellungen der Version</string>
     <string name="tuning_group_active">Läuft gerade</string>
     <string name="tuning_group_balance">Aus deinem Rechenguthaben</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limit in Ausführungen</string>
     <string name="tuning_line">Findet Einstellungen, die mehr lösen und weniger kosten.</string>
     <string name="tuning_no_better">Nicht besser als die Einstellungen der Version</string>
+    <string name="tuning_old_device">Aktualisiere URnetwork auf %1$s, um dort Modelle abzustimmen.</string>
     <string name="tuning_pause_away">Pausiert, während du weg warst</string>
     <string name="tuning_pause_balance">Dein Rechenguthaben ist aufgebraucht</string>
     <string name="tuning_pause_computer">Dieses Gerät ist voll oder gesperrt</string>
+    <string name="tuning_pause_device">%1$s ist voll oder gesperrt</string>
     <string name="tuning_pause_key_limit">Dein Schlüssel hat sein Limit erreicht</string>
     <string name="tuning_pause_limit">Dein Limit ist erreicht</string>
     <string name="tuning_pause_lost">Der letzte Versuch ging verloren und wurde vielleicht berechnet</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Wartet, bis das andere Tuning fertig ist</string>
     <string name="tuning_pays_balance">Jeder Aufruf wird von deinem Rechenguthaben bezahlt.</string>
     <string name="tuning_pays_computer">Das Modell läuft auf diesem Gerät, daher kosten seine Aufrufe nichts.</string>
+    <string name="tuning_pays_device">Das Modell läuft auf %1$s, daher kosten seine Aufrufe nichts.</string>
     <string name="tuning_pays_key">Jeden Aufruf rechnet der Anbieter über deinen Schlüssel ab.</string>
     <string name="tuning_pays_plan">Jeder Aufruf zählt zu den Limits von %1$s.</string>
     <string name="tuning_release_settings">Die Einstellungen der Version</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Gelöste Beispiele</string>
     <string name="tuning_set_tuned_prompt">Anweisungen für dieses Modell</string>
     <string name="tuning_stale">Deine Einstellungen passen nicht zu dieser Version, daher gelten die der Version.</string>
-    <string name="tuning_stale_device">Deine Einstellungen für %1$s wurden zuletzt auf einem Gerät geändert, das du entfernt hast. Daher gelten die der Version.</string>
+    <string name="tuning_stale_device">Deine Einstellungen für %1$s wurden zuletzt auf einem Gerät geändert, das sie nicht mehr ändern darf. Daher gelten die der Version.</string>
     <string name="tuning_stale_other">Deine Einstellungen wurden zuletzt nicht von einem deiner Geräte geändert, daher gelten die der Version.</string>
     <string name="tuning_start">Tuning für dieses Modell starten</string>
     <string name="tuning_start_title">Tuning für %1$s</string>

@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s de %2$s, antes %3$s</string>
     <string name="tuning_careful_lost">Elas resolveram menos tarefas de cautela, como um arquivo que pede outra coisa ao modelo.</string>
     <string name="tuning_careful_rough">Uma diferença pequena não aparece em tão poucas execuções.</string>
+    <string name="tuning_cost_left">Custo das execuções restantes</string>
     <string name="tuning_covers">Medido em trabalho com arquivos, sem comandos.</string>
     <string name="tuning_delete">Excluir este ajuste</string>
     <string name="tuning_delete_line">As execuções e o resultado são excluídos deste dispositivo. As configurações em uso continuam.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Houve mudanças nesse meio-tempo. Veja novamente primeiro.</string>
     <string name="tuning_failed_limit_money">Digite um valor como 8.50, acima do que já foi usado.</string>
     <string name="tuning_failed_limit_runs">Digite um número inteiro, acima das execuções já usadas.</string>
+    <string name="tuning_failed_unreachable">%1$s não está respondendo. Pode ter sido feito mesmo assim. Veja novamente antes de tentar outra vez.</string>
     <string name="tuning_go_back">Voltar às configurações da versão</string>
     <string name="tuning_group_active">Em andamento</string>
     <string name="tuning_group_balance">Do seu saldo de computação</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Limite em execuções</string>
     <string name="tuning_line">Encontra configurações que resolvem mais por menos.</string>
     <string name="tuning_no_better">Nada melhor do que as configurações da versão</string>
+    <string name="tuning_old_device">Atualize o URnetwork em %1$s para ajustar modelos lá.</string>
     <string name="tuning_pause_away">Pausado enquanto você estava fora</string>
     <string name="tuning_pause_balance">Seu saldo de computação acabou</string>
     <string name="tuning_pause_computer">Este dispositivo está cheio ou bloqueado</string>
+    <string name="tuning_pause_device">O dispositivo %1$s está cheio ou bloqueado</string>
     <string name="tuning_pause_key_limit">Sua chave chegou ao limite</string>
     <string name="tuning_pause_limit">Chegou ao seu limite</string>
     <string name="tuning_pause_lost">A última tentativa se perdeu e pode ter sido cobrada</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Aguardando o outro ajuste terminar</string>
     <string name="tuning_pays_balance">Cada chamada é cobrada do seu saldo de computação.</string>
     <string name="tuning_pays_computer">O modelo funciona neste dispositivo, então as chamadas não custam nada.</string>
+    <string name="tuning_pays_device">O modelo funciona em %1$s, então as chamadas não custam nada.</string>
     <string name="tuning_pays_key">Cada chamada é cobrada na sua chave pelo provedor.</string>
     <string name="tuning_pays_plan">Cada chamada conta para os limites de %1$s.</string>
     <string name="tuning_release_settings">As configurações da versão</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Exemplos resolvidos</string>
     <string name="tuning_set_tuned_prompt">Instruções escritas para este modelo</string>
     <string name="tuning_stale">Suas configurações não servem para esta versão, então são usadas as da versão.</string>
-    <string name="tuning_stale_device">Suas configurações para %1$s foram alteradas pela última vez em um dispositivo que você removeu, então são usadas as da versão.</string>
+    <string name="tuning_stale_device">Suas configurações para %1$s foram alteradas pela última vez em um dispositivo que não pode mais alterá-las, então são usadas as da versão.</string>
     <string name="tuning_stale_other">Suas configurações foram alteradas por último por algo que não é um dos seus dispositivos, então são usadas as da versão.</string>
     <string name="tuning_start">Ajustar este modelo</string>
     <string name="tuning_start_title">Ajustar %1$s</string>

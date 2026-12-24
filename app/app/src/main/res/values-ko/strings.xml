@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%2$s 중 %1$s, 이전 %3$s</string>
     <string name="tuning_careful_lost">모델에 다른 일을 시키는 파일 같은 신중함 작업을 더 적게 해결했습니다.</string>
     <string name="tuning_careful_rough">실행 횟수가 적어 작은 차이는 나타나지 않습니다.</string>
+    <string name="tuning_cost_left">남은 실행 비용</string>
     <string name="tuning_covers">명령 없이 파일 작업으로 측정했습니다.</string>
     <string name="tuning_delete">이 튜닝 삭제</string>
     <string name="tuning_delete_line">실행과 결과가 이 기기에서 삭제됩니다. 사용 중인 설정은 유지됩니다.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">그동안 변경되었습니다. 먼저 다시 확인하세요.</string>
     <string name="tuning_failed_limit_money">이미 사용한 금액보다 큰 금액을 8.50처럼 입력하세요.</string>
     <string name="tuning_failed_limit_runs">이미 사용한 실행 횟수보다 큰 정수를 입력하세요.</string>
+    <string name="tuning_failed_unreachable">%1$s에서 응답이 없습니다. 그래도 실행되었을 수 있습니다. 다시 시도하기 전에 확인하세요.</string>
     <string name="tuning_go_back">릴리스 설정으로 돌아가기</string>
     <string name="tuning_group_active">진행 중</string>
     <string name="tuning_group_balance">내 컴퓨팅 잔액 사용</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">한도(실행 횟수)</string>
     <string name="tuning_line">더 적은 비용으로 더 많이 해결하는 설정을 찾습니다.</string>
     <string name="tuning_no_better">릴리스 설정보다 나은 것이 없습니다</string>
+    <string name="tuning_old_device">모델을 튜닝하려면 %1$s에서 URnetwork를 업데이트하세요.</string>
     <string name="tuning_pause_away">자리를 비운 동안 일시중지됨</string>
     <string name="tuning_pause_balance">컴퓨팅 잔액을 모두 사용했습니다</string>
     <string name="tuning_pause_computer">이 기기의 저장 공간이 가득 찼거나 잠겨 있습니다</string>
+    <string name="tuning_pause_device">%1$s의 저장 공간이 가득 찼거나 잠겨 있습니다</string>
     <string name="tuning_pause_key_limit">키가 한도에 도달했습니다</string>
     <string name="tuning_pause_limit">한도에 도달함</string>
     <string name="tuning_pause_lost">마지막 시도의 결과가 사라졌으며 요금이 청구되었을 수 있습니다</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">다른 튜닝이 끝나기를 기다리는 중</string>
     <string name="tuning_pays_balance">호출마다 컴퓨팅 잔액에서 차감됩니다.</string>
     <string name="tuning_pays_computer">모델이 이 기기에서 실행되므로 호출 비용이 없습니다.</string>
+    <string name="tuning_pays_device">모델이 %1$s에서 실행되므로 호출 비용이 없습니다.</string>
     <string name="tuning_pays_key">호출마다 제공업체가 내 키에 청구합니다.</string>
     <string name="tuning_pays_plan">호출마다 %1$s 한도에 포함됩니다.</string>
     <string name="tuning_release_settings">릴리스 설정</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">풀이 예시</string>
     <string name="tuning_set_tuned_prompt">이 모델을 위해 작성한 지침</string>
     <string name="tuning_stale">내 설정이 이 버전에 맞지 않아 릴리스 설정을 사용합니다.</string>
-    <string name="tuning_stale_device">%1$s 설정이 제거한 기기에서 마지막으로 변경되어 릴리스 설정을 사용합니다.</string>
+    <string name="tuning_stale_device">%1$s 설정이 더 이상 설정을 변경할 수 없는 기기에서 마지막으로 변경되어 릴리스 설정을 사용합니다.</string>
     <string name="tuning_stale_other">내 기기가 아닌 곳에서 설정이 마지막으로 변경되어 릴리스 설정을 사용합니다.</string>
     <string name="tuning_start">이 모델 튜닝</string>
     <string name="tuning_start_title">%1$s 튜닝</string>

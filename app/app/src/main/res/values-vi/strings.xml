@@ -5475,6 +5475,7 @@
     <string name="tuning_careful">%1$s trong %2$s, trước đây %3$s</string>
     <string name="tuning_careful_lost">Chúng giải được ít tác vụ thận trọng hơn, chẳng hạn như tệp bảo mô hình làm việc khác.</string>
     <string name="tuning_careful_rough">Khác biệt nhỏ không thể hiện trong số lần chạy ít như vậy.</string>
+    <string name="tuning_cost_left">Chi phí của các lần chạy còn lại</string>
     <string name="tuning_covers">Đo trên công việc với tệp, không có lệnh.</string>
     <string name="tuning_delete">Xóa lần tinh chỉnh này</string>
     <string name="tuning_delete_line">Các lần chạy và kết quả sẽ bị xóa khỏi thiết bị này. Cài đặt đang dùng vẫn giữ nguyên.</string>
@@ -5490,6 +5491,7 @@
     <string name="tuning_failed_changed">Trong lúc đó đã có thay đổi. Hãy xem lại trước.</string>
     <string name="tuning_failed_limit_money">Nhập số tiền như 8.50, cao hơn số đã dùng.</string>
     <string name="tuning_failed_limit_runs">Nhập một số nguyên, cao hơn số lần chạy đã dùng.</string>
+    <string name="tuning_failed_unreachable">%1$s không phản hồi. Có thể việc này vẫn đã được thực hiện. Hãy xem lại trước khi thử lần nữa.</string>
     <string name="tuning_go_back">Quay lại cài đặt của bản phát hành</string>
     <string name="tuning_group_active">Đang diễn ra</string>
     <string name="tuning_group_balance">Từ số dư điện toán của bạn</string>
@@ -5503,9 +5505,11 @@
     <string name="tuning_limit_runs">Giới hạn số lần chạy</string>
     <string name="tuning_line">Tìm cài đặt giải quyết được nhiều hơn với chi phí thấp hơn.</string>
     <string name="tuning_no_better">Không tốt hơn cài đặt của bản phát hành</string>
+    <string name="tuning_old_device">Hãy cập nhật URnetwork trên %1$s để tinh chỉnh mô hình tại đó.</string>
     <string name="tuning_pause_away">Đã tạm dừng khi bạn vắng mặt</string>
     <string name="tuning_pause_balance">Số dư điện toán của bạn đã hết</string>
     <string name="tuning_pause_computer">Thiết bị này đã đầy hoặc bị khóa</string>
+    <string name="tuning_pause_device">%1$s đã đầy hoặc bị khóa</string>
     <string name="tuning_pause_key_limit">Khóa của bạn đã đến giới hạn</string>
     <string name="tuning_pause_limit">Đã đến giới hạn của bạn</string>
     <string name="tuning_pause_lost">Lần thử cuối đã bị mất và có thể đã bị tính phí</string>
@@ -5518,6 +5522,7 @@
     <string name="tuning_pause_turn">Đang chờ lần tinh chỉnh kia hoàn tất</string>
     <string name="tuning_pays_balance">Mỗi lệnh gọi được trừ vào số dư điện toán của bạn.</string>
     <string name="tuning_pays_computer">Mô hình chạy trên thiết bị này nên các lệnh gọi không tốn phí.</string>
+    <string name="tuning_pays_device">Mô hình chạy trên %1$s nên các lệnh gọi không tốn phí.</string>
     <string name="tuning_pays_key">Nhà cung cấp tính phí mỗi lệnh gọi vào khóa của bạn.</string>
     <string name="tuning_pays_plan">Mỗi lệnh gọi được tính vào giới hạn của %1$s.</string>
     <string name="tuning_release_settings">Cài đặt của bản phát hành</string>
@@ -5538,7 +5543,7 @@
     <string name="tuning_set_teacher_pack">Ví dụ đã giải</string>
     <string name="tuning_set_tuned_prompt">Hướng dẫn viết riêng cho mô hình này</string>
     <string name="tuning_stale">Cài đặt của bạn không hợp với phiên bản này nên cài đặt của bản phát hành được dùng.</string>
-    <string name="tuning_stale_device">Cài đặt của bạn cho %1$s được thay đổi lần cuối trên một thiết bị bạn đã xóa nên cài đặt của bản phát hành được dùng.</string>
+    <string name="tuning_stale_device">Cài đặt của bạn cho %1$s được thay đổi lần cuối trên một thiết bị không còn thay đổi được chúng nên cài đặt của bản phát hành được dùng.</string>
     <string name="tuning_stale_other">Cài đặt của bạn được thay đổi lần cuối bởi thứ không phải thiết bị của bạn nên cài đặt của bản phát hành được dùng.</string>
     <string name="tuning_start">Tinh chỉnh mô hình này</string>
     <string name="tuning_start_title">Tinh chỉnh %1$s</string>
