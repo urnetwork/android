@@ -74,12 +74,12 @@ internal class PageSignIn<T>(
  * none: with [enrolled], also while this device has no enrollment it can run.
  * It reads the sdk, so not on the main thread.
  */
-private fun SidecarSdkAccess.signedIn(enrolled: Boolean): PageSignIn<Pair<Sidecar, Api>>? {
+private fun SidecarSdkAccess.signedIn(enrolled: Boolean, followsEnrollment: Boolean): PageSignIn<Pair<Sidecar, Api>>? {
     val now = sidecar.value ?: return null
     val signIn = teamSignIn(now) ?: return null
     val api = signIn.api() ?: return null
     val network = teamNetworkId(now) ?: return null
-    val enrollment = memberEnrollment(now)
+    val enrollment = if (followsEnrollment) memberEnrollment(now) else null
     if (enrollment == null && enrolled) return null
     return PageSignIn(
         session = now,
@@ -94,7 +94,9 @@ private fun SidecarSdkAccess.signedIn(enrolled: Boolean): PageSignIn<Pair<Sideca
 /**
  * The page over the sdk controller that [open] opens on the app's Sidecar and
  * [adapt] adapts to the kit, closed with this view model. A page that works
- * before this device is enrolled, as Team does, passes false for [enrolled].
+ * before this device is enrolled, as Team does, passes false for [enrolled],
+ * and one that enrolls it, as the first set-up does, false for
+ * [followsEnrollment] too: it stays open over each new enrollment.
  * Where [isLoading] tells a snapshot that has nothing yet, what the same person
  * saw before a background stays until there is something. A page whose snapshot
  * can hold a secret, as a made auth key (TM4), leaves [isLoading] out and keeps
@@ -107,7 +109,8 @@ internal fun <C : Any, S : Any> ViewModel.sidecarPage(
     adapt: (C) -> KitController<*, S>,
     enrolled: Boolean = true,
     isLoading: ((S) -> Boolean)? = null,
-): SidecarPage<*, C, S> = sidecarPage(viewModelScope, host, access, open, adapt, enrolled, isLoading).also(::addCloseable)
+    followsEnrollment: Boolean = true,
+): SidecarPage<*, C, S> = sidecarPage(viewModelScope, host, access, open, adapt, enrolled, isLoading, followsEnrollment).also(::addCloseable)
 
 /** The same for a page that another takes the place of: whoever opens it closes it. */
 internal fun <C : Any, S : Any> sidecarPage(
@@ -118,13 +121,14 @@ internal fun <C : Any, S : Any> sidecarPage(
     adapt: (C) -> KitController<*, S>,
     enrolled: Boolean = true,
     isLoading: ((S) -> Boolean)? = null,
+    followsEnrollment: Boolean = true,
 ): SidecarPage<*, C, S> = SidecarPage(
     scope = scope,
     host = host.state,
     forgets = host.forgets,
     signIns = access.teamSignInChanges,
     changes = combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges) { _, _, _, _ -> },
-    signedIn = { access.signedIn(enrolled) },
+    signedIn = { access.signedIn(enrolled, followsEnrollment) },
     open = { (sidecar, api) -> open(sidecar, api) },
     adapt = adapt,
     isLoading = isLoading,
@@ -381,6 +385,18 @@ private fun readWords(
 /** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
 internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens the page that sets up Burner, Bot and Storage on the account's first device. Null outside the main screen. */
+internal val LocalSetUp = compositionLocalOf<(() -> Unit)?> { null }
+
+/** Opens the page of a device that waits to be let into its network. Null outside the main screen. */
+internal val LocalWaiting = compositionLocalOf<(() -> Unit)?> { null }
+
+/** Opens the page with the ways back for a device that lost its keys. Null outside the main screen. */
+internal val LocalLostKeys = compositionLocalOf<(() -> Unit)?> { null }
+
+private fun SidecarHostState.lostItsKeys(): Boolean =
+    this is SidecarHostState.Unenrolled && reason == SidecarHostState.CORE_REASON_KEYSTORE_LOST
+
 private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
     is SidecarHostState.Locked -> retry
     is SidecarHostState.Unavailable -> retry
@@ -390,6 +406,7 @@ private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
 private fun SidecarHostState.signInAct(): SidecarSignInAct? = when (this) {
     is SidecarHostState.Unenrolled -> signIn
     is SidecarHostState.Unavailable -> signIn
+    is SidecarHostState.Waiting -> signIn
     else -> null
 }
 
@@ -405,6 +422,15 @@ internal fun pageHostLine(host: SidecarHostState): String {
 @Composable
 internal fun pageHostAction(host: SidecarHostState): KitAction? {
     host.retry()?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
+    if (host is SidecarHostState.SetUp && !host.asked) {
+        return LocalSetUp.current?.let { KitAction(stringResource(R.string.set_up_action), onClick = it) }
+    }
+    if (host is SidecarHostState.Waiting && !host.removed) {
+        return LocalWaiting.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
+    }
+    if (host.lostItsKeys()) {
+        return LocalLostKeys.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
+    }
     return when (host.signInAct()) {
         SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {
             KitAction(stringResource(R.string.add_sign_in_method), onClick = it)
@@ -414,8 +440,9 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
     }
 }
 
+/** Signs in again, once the person said yes: the app signs them out for it. */
 @Composable
-private fun signInAgain(): KitAction {
+internal fun signInAgain(): KitAction {
     // not saved: a question kept over a restart could come up again for a later end of the session
     var asks by remember { mutableStateOf(false) }
     val signOut = rememberSignOut()

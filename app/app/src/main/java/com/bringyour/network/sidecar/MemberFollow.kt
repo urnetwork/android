@@ -64,7 +64,7 @@ internal class MemberFollow<T : ViewController>(
         if (sidecar == null || enrollment == null || api == null) return
         val next = runCatching { Followed(sidecar, enrollment, open(sidecar, api)) }.getOrNull() ?: return
         followed = next
-        owner?.member(host.teamNetworkId(sidecar).orEmpty(), enrollment.expectedMemberId)
+        owner?.member(access.teamNetworkId(sidecar).orEmpty(), enrollment.expectedMemberId)
         runCatching {
             next.sub = listen(next.controller) {
                 worker.executeOrDrop { if (followed === next) changed(next.controller) }

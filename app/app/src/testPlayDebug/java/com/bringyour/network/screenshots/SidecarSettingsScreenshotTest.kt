@@ -49,6 +49,8 @@ import com.bringyour.network.ui.settings.devices.OtherDevicesFrame
 import com.bringyour.network.ui.settings.devices.OtherDevicesUi
 import com.bringyour.network.ui.settings.devices.RevocationUi
 import com.bringyour.network.ui.settings.devices.RevokeLine
+import com.bringyour.network.ui.settings.devices.WaitingDevice
+import com.bringyour.network.ui.settings.devices.WaitingDevicesUi
 import com.bringyour.network.ui.settings.disclosures.DisclosureDetail
 import com.bringyour.network.ui.settings.disclosures.DisclosureRow
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
@@ -164,8 +166,33 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun whyADeviceGoes() = draw("settings-device-reason-compact") {
-        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason)))
+    fun devicesThatWait() = draw("settings-devices-waiting-compact") { Devices(devices, waiting) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun whetherThePersonStillHasIt() = draw("settings-device-question-compact") {
+        Devices(devices.copy(revocation = RevocationUi(1, "2", "Studio desktop", Sdk.SidecarRevokeStepReason)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun sinceWhenADeviceIsGone() = draw("settings-device-reason-compact") {
+        Devices(devices.copy(revocation = plan.copy(stepId = Sdk.SidecarRevokeStepReason, canPreview = true)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun reportingARemovedDevice() = draw("settings-device-removed-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "3", "Old phone", Sdk.SidecarRevokeStepReason, removed = true, reasonId = Sdk.SidecarRevokeCompromise)))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aPlanThatWouldPauseThisDevice() = draw("settings-device-parks-self-compact") {
+        Devices(devices.copy(revocation = RevocationUi(
+            1, "2", "Studio desktop", Sdk.SidecarRevokeStepRefused, reasonId = Sdk.SidecarRevokeCompromise, heldAtMillis = AT,
+            refusalId = Sdk.SidecarCodeRevokeParksSelf, anotherCanRevoke = true)))
     }
 
     @Test
@@ -260,7 +287,8 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun Disclosures(ui: DisclosuresUi) = DisclosuresFrame(ui, SidecarHostState.Online, object : DisclosuresActions {}, onBack = {})
 
     @Composable
-    private fun Devices(ui: OtherDevicesUi) = OtherDevicesFrame(ui, SidecarHostState.Online, object : OtherDevicesActions {}, onBack = {})
+    private fun Devices(ui: OtherDevicesUi, waiting: WaitingDevicesUi = WaitingDevicesUi()) =
+        OtherDevicesFrame(ui, SidecarHostState.Online, object : OtherDevicesActions {}, onBack = {}, waiting = waiting)
 
     @Composable
     private fun Connections(ui: ConnectionsUi) = ConnectionsFrame(ui, SidecarHostState.Online, object : ConnectionsActions {}, onBack = {})
@@ -456,6 +484,11 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                 OtherDevice("3", "", Sdk.SidecarDeviceRevoked, AT, canRevoke = false),
             ),
         ),
+    )
+
+    private val waiting = WaitingDevicesUi(
+        rows = listOf(WaitingDevice("4", "Pixel 8", AT), WaitingDevice("5", "", AT)),
+        errorId = Sdk.SidecarWaitingDeviceUnproven, errorName = "Mara’s laptop",
     )
 
     private val plan = RevocationUi(
