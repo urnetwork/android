@@ -215,7 +215,7 @@ fun CantReachRegionPrompt(
 
     if (visible && !showPicker) {
         FoldSafeAlertDialog(
-            onDismissRequest = { prompt.dismiss() },
+            onDismissRequest = { prompt.close() },
             text = { Text(stringResource(id = R.string.cant_reach_urnetwork_choose_region)) },
             confirmButton = {
                 TextButton(onClick = {
@@ -227,7 +227,7 @@ fun CantReachRegionPrompt(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { prompt.dismiss() }) {
+                TextButton(onClick = { prompt.close() }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
