@@ -55,6 +55,8 @@ class ShellWiringTest {
         assertTrue(items.contains("contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),"))
         assertTrue(items.contains("label = if (titled) {"))
         assertTrue(items.contains("ShellTabBadge(tab)"))
+        assertTrue(items.contains("working = tab.working,"))
+        assertTrue(source("sidecar/SdkSidecarShell.kt").contains("it.badgeOver, it.working)"))
         assertTrue(host.contains("val shell by mainNavViewModel.shell.collectAsState()"))
         assertTrue(source("ui/MainNavViewModel.kt").contains("val shell: StateFlow<ShellUi> = gate.ui"))
     }

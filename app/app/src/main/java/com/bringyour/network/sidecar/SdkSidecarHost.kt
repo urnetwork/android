@@ -396,6 +396,7 @@ class SdkSidecarHost @Inject constructor(
         // every app component and could even enroll the user during a fill.
         (context.applicationContext as Application).registerActivityLifecycleCallbacks(
             SidecarActivityStarts {
+                gate.setForeground(true)
                 tell { setForeground(true) }
             },
         )
@@ -406,6 +407,7 @@ class SdkSidecarHost @Inject constructor(
             }
 
             override fun onStop(owner: LifecycleOwner) {
+                gate.setForeground(false)
                 tell { setForeground(false) }
             }
         })
