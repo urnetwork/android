@@ -391,6 +391,14 @@
                 android:resource="@xml/burner_credentials" />
         </service>
 
+        <!-- builds and runs the person's Go apps in a hidden web view, in a process of its
+             own: its storage is apart from the app's, and the VPN service's process never
+             loads it (goapp/GoAppEngineService) -->
+        <service
+            android:name=".goapp.GoAppEngineService"
+            android:exported="false"
+            android:process=":goapp" />
+
         <activity
             android:name=".ui.burner.tools.BurnerSetupActivity"
             android:exported="false"
