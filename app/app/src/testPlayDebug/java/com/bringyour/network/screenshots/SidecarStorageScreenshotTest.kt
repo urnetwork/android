@@ -268,8 +268,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Storage(
             storage,
             left = listOf(
-                LeftStorage("a", AT, Sdk.SidecarKeptStorageReasonStartOver, deviceName = "Kitchen tablet", canUse = true, byteCount = 3_400_000_000),
-                LeftStorage("b", AT, Sdk.SidecarKeptStorageReasonLeftSignedIn, canDelete = false, byteCount = 120_000_000),
+                LeftStorage("a", AT, Sdk.SidecarKeptStorageStartOver, canUse = true, byteCount = 3_400_000_000),
+                LeftStorage("b", reasonId = Sdk.SidecarKeptStorageLeftSignedIn, lastUsedAtMillis = AT, canDelete = false, byteCount = 120_000_000),
             ),
         )
     }

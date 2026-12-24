@@ -88,38 +88,49 @@ class SetUpTest : ScreenshotTest() {
         compose.onNodeWithText("Storage from an earlier sign-in").assertDoesNotExist()
     }
 
-    // the old device's own is named, and the question says what goes and that no code brings it back
+    // the old device's own says what it is, and the question what goes and that no code brings it back
     @Test
-    fun theOldDevicesStorageIsNamed() {
+    fun theOldDevicesStorageIsSaidToBeThat() {
         ui = SetUpUi(Sdk.SidecarSetUpIntro)
-        val old = LeftStorage("a", 1_735_819_200_000L, Sdk.SidecarKeptStorageReasonStartOver, deviceName = "Kitchen tablet", canUse = true)
+        val old = LeftStorage("a", 1_735_819_200_000L, Sdk.SidecarKeptStorageStartOver, canUse = true)
         stored = listOf(old)
         show()
-        compose.onNodeWithText("Storage of Kitchen tablet").assertExists()
+        compose.onNodeWithText("Storage of the old device").assertExists()
         compose.onNodeWithText("so it started a new one.", substring = true).assertExists()
         compose.onNodeWithText("Delete").performClick()
-        compose.onNodeWithText("It holds what Kitchen tablet stored before it started over", substring = true).assertExists()
+        compose.onNodeWithText("It holds what this device stored before it started over", substring = true).assertExists()
         compose.onNodeWithText("your recovery code can’t bring it back.", substring = true).assertExists()
         compose.onNodeWithText("Cancel").performClick()
-        // nothing opens it any more, and nobody knows its name
-        compose.runOnIdle { stored = listOf(old.copy(deviceName = "", canUse = false)) }
-        compose.onNodeWithText("Storage of the old device").assertExists()
+        // nothing opens it any more
+        compose.runOnIdle { stored = listOf(old.copy(canUse = false)) }
         compose.onNodeWithText("Delete").performClick()
         compose.onNodeWithText("It holds what this device stored before it started over", substring = true).assertExists()
         compose.onNodeWithText("your recovery code can’t bring it back.", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Cancel").performClick()
+        // where it can't be deleted yet, nothing says that it can
+        compose.runOnIdle { stored = listOf(old.copy(canDelete = false)) }
+        compose.onNodeWithText("Storage of the old device").assertExists()
+        compose.onNodeWithText("Delete").assertDoesNotExist()
+        compose.onNodeWithText("so it started a new one.", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Only the person who left it here", substring = true).assertDoesNotExist()
     }
 
-    // another person's is there to see, and theirs alone to delete
+    // another person's is there to see, with its size and when it was used, and theirs alone to delete
     @Test
     fun anotherPersonsStorageHasNoDelete() {
         ui = SetUpUi(Sdk.SidecarSetUpIntro)
-        stored = listOf(LeftStorage("a", 1_735_819_200_000L, Sdk.SidecarKeptStorageReasonLeftSignedIn, canDelete = false))
+        val theirs = LeftStorage("a", reasonId = Sdk.SidecarKeptStorageLeftSignedIn, lastUsedAtMillis = 1_735_819_200_000L, canDelete = false)
+        stored = listOf(theirs)
         show()
         compose.onNodeWithText("Storage from an earlier sign-in").assertExists()
+        compose.onNodeWithText("Last used", substring = true).assertExists()
         compose.onNodeWithText("Delete").assertDoesNotExist()
         compose.onNodeWithText("Only the person who left it here can open or delete it", substring = true).assertExists()
         compose.onNodeWithText("yours included.", substring = true).assertExists()
-        compose.onNodeWithText("so it started a new one.", substring = true).assertDoesNotExist()
+        // one that couldn't be read: that it is here is all there is to say
+        compose.runOnIdle { stored = listOf(theirs.copy(lastUsedAtMillis = 0)) }
+        compose.onNodeWithText("Storage from an earlier sign-in").assertExists()
+        compose.onNodeWithText("Last used", substring = true).assertDoesNotExist()
     }
 
     // the line of the state that leads here doesn't lead here again
