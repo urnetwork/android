@@ -311,7 +311,7 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 body = listOfNotNull(body, stringResource(R.string.bot_run_notice_asks)).joinToString("\n\n"),
             )
             // a connection is made on its own page, and one this build does not know is answered elsewhere
-            else -> KitAttention(title, actions = listOf(cancel), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
+            else -> KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
     }

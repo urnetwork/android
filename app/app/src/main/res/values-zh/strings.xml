@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">强运行框架</string>
     <string name="bot_harness_weak">弱运行框架</string>
     <string name="bot_harnesses_create">创建远程 harness</string>
+    <string name="bot_harnesses_denied_feature">您的网络已关闭此功能。所有者或管理员可以更改。</string>
+    <string name="bot_harnesses_denied_policy">您的网络中无法使用此功能。</string>
     <string name="bot_harnesses_key_confirm">注册 SSH 密钥</string>
     <string name="bot_harnesses_key_failed">SSH 密钥未注册。请重试。</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 指纹</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">应用转入后台时此会话已结束。发送新消息将开始新会话。</string>
     <string name="bot_run_exited">%1$s 已完成</string>
     <string name="bot_run_exposed">可能会暴露</string>
+    <string name="bot_run_failed_busy">该模型目前没有余量。请过几分钟再试。</string>
+    <string name="bot_run_failed_credit">余额或预算不足以支付此项。</string>
+    <string name="bot_run_failed_disclosure">请先接受谁能看到发送给此模型的内容。</string>
+    <string name="bot_run_failed_engine">模型已停止或无法连接。请重试。</string>
+    <string name="bot_run_failed_long">此会话对该模型来说过长。请压缩会话或选择其他模型。</string>
+    <string name="bot_run_failed_model">此模型无法在这里使用。请选择其他模型。</string>
+    <string name="bot_run_failed_paused">付费模型调用目前对所有人暂停。</string>
+    <string name="bot_run_failed_plan_limit">您在该模型公司的套餐已用完，需等到限额重置。</string>
+    <string name="bot_run_failed_unproved">该模型的机器无法证明自己运行的内容，因此未发送任何内容。</string>
     <string name="bot_run_gone_away">此部分位于目前无法连接的设备上。</string>
     <string name="bot_run_gone_erased">此部分已被删除。</string>
     <string name="bot_run_gone_expired">此部分已不再保留。</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">不可信文本</string>
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
     <string name="bot_runs">运行</string>
+    <string name="bot_session_stop_unsure">智能体可能没有停止。如果它仍在工作，请再次停止。</string>
     <string name="bot_sessions_another_device">其他设备</string>
     <string name="bot_sessions_context_used">已用 %1$s 的上下文</string>
     <string name="bot_sessions_current">当前</string>

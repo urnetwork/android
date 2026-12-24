@@ -38,6 +38,31 @@ internal data class BotThreadUi(
     // the record here has not received all of the run yet
     val incomplete: Boolean = false,
     val output: BotThreadOutput? = null,
+    // why nothing follows an agent on another device or in an enclave, "" for none
+    val linkErrorId: String = "",
+    val can: BotThreadCan = BotThreadCan(),
+    val told: BotThreadTold = BotThreadTold(),
+    // the session's files open on its own device alone
+    val filesElsewhere: Boolean = false,
+)
+
+/** What the person can tell the agent of a thread now. */
+@Immutable
+internal data class BotThreadCan(val prompt: Boolean = false, val steer: Boolean = false, val stop: Boolean = false, val answer: Boolean = false)
+
+/** What became of what the person told it: [failed] is an Sdk.SidecarThreadTold* value, and [failedId] an Sdk.SidecarThreadTell* one. */
+@Immutable
+internal data class BotThreadTold(
+    val sending: Boolean = false,
+    // how many texts arrived
+    val sentCount: Long = 0,
+    val stopping: Boolean = false,
+    // the dialog whose answer is on its way
+    val answeringId: String = "",
+    val failed: String = "",
+    val failedId: String = "",
+    // the dialog of an answer that failed
+    val requestId: String = "",
 )
 
 /** One row, whose [part] its [kind] names. Its text is in BotThreadUi.texts. */
@@ -134,9 +159,23 @@ internal data class BotThreadApproval(
     val moreDevices: Boolean = false,
 ) : BotThreadPart
 
-/** A dialog that was answered. The one that waits is the requests controller's (BotRunRequest). */
+/**
+ * A dialog of the run. One that waits in a session of this device is the
+ * requests controller's (BotRunRequest), and one of a session elsewhere is
+ * answered by its [requestId].
+ */
 @Immutable
-internal data class BotThreadRequest(val requestId: String, val title: String, val message: String = "", val closed: Boolean = false) : BotThreadPart
+internal data class BotThreadRequest(
+    val requestId: String,
+    val title: String,
+    val message: String = "",
+    val closed: Boolean = false,
+    // an Sdk.SidecarRunRequest* kind
+    val method: String = "",
+    val options: List<String> = emptyList(),
+    val placeholder: String = "",
+    val deliveryReview: Boolean = false,
+) : BotThreadPart
 
 @Immutable
 internal data class BotThreadPlan(
@@ -195,7 +234,16 @@ internal data class BotThreadMemory(val id: String, val text: String)
 
 /** [what] is an Sdk.SidecarThreadLine* value, which says what the others hold. */
 @Immutable
-internal data class BotThreadLine(val what: String, val text: String = "", val detail: String = "", val first: Long = 0, val second: Long = 0, val waitCause: String = "") : BotThreadPart
+internal data class BotThreadLine(
+    val what: String,
+    val text: String = "",
+    val detail: String = "",
+    val first: Long = 0,
+    val second: Long = 0,
+    val waitCause: String = "",
+    // why a run or a compacting failed, an Sdk.SidecarThreadFailed* value
+    val failedId: String = "",
+) : BotThreadPart
 
 /** A part of a tool's whole output, [offset] bytes in. */
 @Immutable
@@ -245,6 +293,12 @@ internal class SdkBotThreadController(
                 previous?.output.kept(it.key, it.offset, it.state, it.nextOffset, it.byteCount)
                     ?: BotThreadOutput(it.key, it.offset, it.state, it.text, it.nextOffset, it.byteCount, it.gone)
             },
+            linkErrorId = snapshot.linkErrorId,
+            can = snapshot.can.let { BotThreadCan(it.prompt, it.steer, it.stop, it.answer) },
+            told = snapshot.told.let {
+                BotThreadTold(it.sending, it.sentCount, it.stopping, it.answeringId, it.failed, it.failedId, it.requestId)
+            },
+            filesElsewhere = snapshot.filesElsewhere,
         )
     }
 }
@@ -297,6 +351,8 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
                 )
             },
             parkedOutcome = tool.parkedOutcome,
+            needs = tool.needs,
+            needsOf = tool.needsOf,
             callId = tool.callId,
         )
     }
@@ -304,9 +360,12 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
         return BotThreadStatus(it.model, it.label, it.nanoUsd, it.runNanoUsd, it.mentorCount, it.mentorNanoUsd, it.attempt)
     }
     row.approval?.let {
-        return BotThreadApproval(it.approvalId, it.text, it.shortened, it.tainted, it.state, it.automatic, it.note, it.parked, it.changed)
+        return BotThreadApproval(
+            it.approvalId, it.text, it.shortened, it.tainted, it.state, it.automatic, it.note, it.parked, it.changed,
+            devices = it.answerDevices.values(), moreDevices = it.answerDevicesMore,
+        )
     }
-    row.request?.let { return BotThreadRequest(it.requestId, it.title, it.message, it.closed) }
+    row.request?.let { return BotThreadRequest(it.requestId, it.title, it.message, it.closed, it.method, it.options.values(), it.placeholder, it.isDeliveryReview) }
     row.plan?.let { plan ->
         val steps = plan.steps
         return BotThreadPlan(
@@ -343,5 +402,5 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
             canRetry = result.canRetry,
         )
     }
-    return row.line?.let { BotThreadLine(it.what, it.text, it.detail, it.first, it.second) }
+    return row.line?.let { BotThreadLine(it.what, it.text, it.detail, it.first, it.second, it.waitCause, it.failedId) }
 }

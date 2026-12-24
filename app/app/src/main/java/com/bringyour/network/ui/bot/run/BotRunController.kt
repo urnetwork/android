@@ -92,7 +92,12 @@ internal data class BotRunNext(val fallback: String = "", val singleAttempt: Boo
 
 /** [id] is an Sdk.SidecarBotNotice* value. */
 @Immutable
-internal data class BotRunNotice(val id: String, val text: String = "")
+internal data class BotRunNotice(
+    val id: String,
+    val text: String = "",
+    // an Sdk.SidecarBotFailed* value, "" for a cause this build doesn't know
+    val failedId: String = "",
+)
 
 @Immutable
 internal data class BotRunModelChange(
@@ -107,6 +112,7 @@ internal data class BotRunModelChange(
     val readNanoUsd: Long = 0,
     val cachedPercent: Long = 0,
     val offline: Boolean = false,
+    val failedId: String = "",
 )
 
 @Immutable
@@ -118,6 +124,7 @@ internal data class BotRunCompact(
     val focus: String = "",
     val failed: Boolean = false,
     val offline: Boolean = false,
+    val failedId: String = "",
 )
 
 /** A page that a command opens, [id] an Sdk.SidecarBotCommand* value, with what is looked for. */
@@ -157,13 +164,14 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
         canQueue = snapshot.canQueue,
         canStop = snapshot.canStop,
         sending = snapshot.sendingMode.isNotEmpty(),
-        notice = snapshot.notice?.let { BotRunNotice(it.id, it.text) },
+        notice = snapshot.notice?.let { BotRunNotice(it.id, it.text, it.failedId) },
         modelChange = snapshot.modelChange?.let {
             BotRunModelChange(
-                it.version, it.state, it.fromModel, it.toModel, it.contextTokens, it.writeNanoUsd, it.readNanoUsd, it.cachedPercent, it.offline,
+                it.version, it.state, it.fromModelName.ifEmpty { it.fromModel }, it.toModelName.ifEmpty { it.toModel },
+                it.contextTokens, it.writeNanoUsd, it.readNanoUsd, it.cachedPercent, it.offline, it.failedId,
             )
         },
-        compact = snapshot.compact?.let { BotRunCompact(it.state, it.contextTokens, it.contextWindow, it.focus, it.failed, it.offline) },
+        compact = snapshot.compact?.let { BotRunCompact(it.state, it.contextTokens, it.contextWindow, it.focus, it.failed, it.offline, it.failedId) },
         open = snapshot.open?.let { BotRunOpen(it.id, it.text) },
         firstPass = snapshot.firstPass?.let { BotRunFirstPass(it.agentId, it.runId) },
     )

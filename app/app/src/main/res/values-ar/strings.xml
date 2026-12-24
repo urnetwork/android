@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">بيئة تشغيل قوية</string>
     <string name="bot_harness_weak">بيئة تشغيل خفيفة</string>
     <string name="bot_harnesses_create">إنشاء أداة تشغيل بعيدة</string>
+    <string name="bot_harnesses_denied_feature">أوقفت شبكتك هذه الميزة. يمكن للمالك أو المسؤول تغيير ذلك.</string>
+    <string name="bot_harnesses_denied_policy">هذا غير متاح في شبكتك.</string>
     <string name="bot_harnesses_key_confirm">تسجيل مفتاح SSH</string>
     <string name="bot_harnesses_key_failed">لم يُسجَّل مفتاح SSH. حاول مرة أخرى.</string>
     <string name="bot_harnesses_key_fingerprint">بصمة SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">انتهت هذه الجلسة عندما انتقل التطبيق إلى الخلفية. تبدأ رسالة جديدة جلسة جديدة.</string>
     <string name="bot_run_exited">انتهى %1$s</string>
     <string name="bot_run_exposed">قد يُكشف</string>
+    <string name="bot_run_failed_busy">لا سعة متاحة لدى النموذج الآن. حاول مجددًا بعد بضع دقائق.</string>
+    <string name="bot_run_failed_credit">الرصيد أو الميزانية لا يغطيان هذا.</string>
+    <string name="bot_run_failed_disclosure">اقبل أولًا مَن يرى ما يُرسَل إلى هذا النموذج.</string>
+    <string name="bot_run_failed_engine">توقّف النموذج أو تعذّر الوصول إليه. حاول مجددًا.</string>
+    <string name="bot_run_failed_long">الجلسة أطول مما يستوعبه هذا النموذج. اضغطها أو اختر نموذجًا آخر.</string>
+    <string name="bot_run_failed_model">لا يمكن استخدام هذا النموذج هنا. اختر نموذجًا آخر.</string>
+    <string name="bot_run_failed_paused">استدعاءات النماذج المدفوعة متوقفة مؤقتًا للجميع الآن.</string>
+    <string name="bot_run_failed_plan_limit">استُنفدت خطتك لدى شركة النموذج إلى أن يُعاد ضبط حدّها.</string>
+    <string name="bot_run_failed_unproved">تعذّر على جهاز النموذج إثبات ما يشغّله، لذلك لم يُرسَل شيء.</string>
     <string name="bot_run_gone_away">هذا الجزء على جهاز لا يمكن الوصول إليه الآن.</string>
     <string name="bot_run_gone_erased">مُحي هذا الجزء.</string>
     <string name="bot_run_gone_expired">لم يعد هذا الجزء محفوظًا.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">نص غير موثوق</string>
     <string name="bot_run_waiting_to_go">في انتظار الإرسال: %1$s</string>
     <string name="bot_runs">عمليات التشغيل</string>
+    <string name="bot_session_stop_unsure">ربما لم يتوقف الوكيل. إذا كان لا يزال يعمل، فأوقفه مرة أخرى.</string>
     <string name="bot_sessions_another_device">جهاز آخر</string>
     <string name="bot_sessions_context_used">استُخدم %1$s من سياقها</string>
     <string name="bot_sessions_current">الحالية</string>

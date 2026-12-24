@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Сильная среда выполнения</string>
     <string name="bot_harness_weak">Слабая среда выполнения</string>
     <string name="bot_harnesses_create">Создать удалённую оболочку</string>
+    <string name="bot_harnesses_denied_feature">В вашей сети это отключено. Изменить это может владелец или администратор.</string>
+    <string name="bot_harnesses_denied_policy">В вашей сети это недоступно.</string>
     <string name="bot_harnesses_key_confirm">Зарегистрировать ключ SSH</string>
     <string name="bot_harnesses_key_failed">Ключ SSH не зарегистрирован. Попробуйте ещё раз.</string>
     <string name="bot_harnesses_key_fingerprint">Отпечаток SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Этот сеанс завершился, когда приложение ушло в фон. Новое сообщение начнёт новый.</string>
     <string name="bot_run_exited">%1$s завершил работу</string>
     <string name="bot_run_exposed">Может стать доступным</string>
+    <string name="bot_run_failed_busy">У модели сейчас нет свободных мощностей. Повторите попытку через несколько минут.</string>
+    <string name="bot_run_failed_credit">Баланса или бюджета на это не хватает.</string>
+    <string name="bot_run_failed_disclosure">Сначала примите условия о том, кто видит отправленное этой модели.</string>
+    <string name="bot_run_failed_engine">Модель остановилась или была недоступна. Повторите попытку.</string>
+    <string name="bot_run_failed_long">Сеанс слишком длинный для этой модели. Сожмите его или выберите другую модель.</string>
+    <string name="bot_run_failed_model">Эту модель нельзя использовать здесь. Выберите другую.</string>
+    <string name="bot_run_failed_paused">Платные вызовы моделей сейчас приостановлены для всех.</string>
+    <string name="bot_run_failed_plan_limit">Ваш план у компании этой модели исчерпан, пока его лимит не обновится.</string>
+    <string name="bot_run_failed_unproved">Компьютер модели не смог подтвердить, что на нём работает, поэтому ничего не отправлено.</string>
     <string name="bot_run_gone_away">Эта часть находится на устройстве, которое сейчас недоступно.</string>
     <string name="bot_run_gone_erased">Эта часть удалена.</string>
     <string name="bot_run_gone_expired">Эта часть больше не хранится.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Недоверенный текст</string>
     <string name="bot_run_waiting_to_go">Ожидает отправки: %1$s</string>
     <string name="bot_runs">Запуски</string>
+    <string name="bot_session_stop_unsure">Возможно, агент не остановился. Если он всё ещё работает, остановите его ещё раз.</string>
     <string name="bot_sessions_another_device">Другое устройство</string>
     <string name="bot_sessions_context_used">Использовано %1$s контекста</string>
     <string name="bot_sessions_current">Текущий</string>

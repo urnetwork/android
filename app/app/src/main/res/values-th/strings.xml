@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">สภาพแวดล้อมการทำงานแบบเข้ม</string>
     <string name="bot_harness_weak">สภาพแวดล้อมการทำงานแบบอ่อน</string>
     <string name="bot_harnesses_create">สร้าง harness ระยะไกล</string>
+    <string name="bot_harnesses_denied_feature">เครือข่ายของคุณปิดส่วนนี้ไว้ เจ้าของหรือผู้ดูแลระบบเปลี่ยนได้</string>
+    <string name="bot_harnesses_denied_policy">ใช้งานไม่ได้ในเครือข่ายของคุณ</string>
     <string name="bot_harnesses_key_confirm">ลงทะเบียนคีย์ SSH</string>
     <string name="bot_harnesses_key_failed">ลงทะเบียนคีย์ SSH ไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="bot_harnesses_key_fingerprint">ลายนิ้วมือ SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">เซสชันนี้สิ้นสุดลงเมื่อแอปไปทำงานเบื้องหลัง ข้อความใหม่จะเริ่มเซสชันใหม่</string>
     <string name="bot_run_exited">%1$s ทำงานเสร็จแล้ว</string>
     <string name="bot_run_exposed">อาจถูกเปิดเผย</string>
+    <string name="bot_run_failed_busy">ตอนนี้โมเดลไม่มีที่ว่าง ลองอีกครั้งในอีกไม่กี่นาที</string>
+    <string name="bot_run_failed_credit">ยอดคงเหลือหรืองบประมาณไม่พอสำหรับสิ่งนี้</string>
+    <string name="bot_run_failed_disclosure">ยอมรับก่อนว่าใครเห็นสิ่งที่ส่งไปยังโมเดลนี้</string>
+    <string name="bot_run_failed_engine">โมเดลหยุดทำงานหรือเข้าถึงไม่ได้ ลองอีกครั้ง</string>
+    <string name="bot_run_failed_long">เซสชันนี้ยาวเกินไปสำหรับโมเดลนี้ ย่อเซสชันหรือเลือกโมเดลอื่น</string>
+    <string name="bot_run_failed_model">ใช้โมเดลนี้ที่นี่ไม่ได้ เลือกโมเดลอื่น</string>
+    <string name="bot_run_failed_paused">การเรียกโมเดลแบบเสียเงินหยุดพักชั่วคราวสำหรับทุกคนในขณะนี้</string>
+    <string name="bot_run_failed_plan_limit">แพ็กเกจของคุณกับบริษัทของโมเดลนี้หมดแล้ว จนกว่าขีดจำกัดจะรีเซ็ต</string>
+    <string name="bot_run_failed_unproved">เครื่องของโมเดลพิสูจน์ไม่ได้ว่ากำลังทำงานอะไรอยู่ จึงไม่ได้ส่งอะไรไป</string>
     <string name="bot_run_gone_away">ส่วนนี้อยู่บนอุปกรณ์ที่เข้าถึงไม่ได้ในขณะนี้</string>
     <string name="bot_run_gone_erased">ส่วนนี้ถูกลบแล้ว</string>
     <string name="bot_run_gone_expired">ส่วนนี้ไม่ได้เก็บไว้แล้ว</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">ข้อความที่ไม่น่าเชื่อถือ</string>
     <string name="bot_run_waiting_to_go">รอส่ง: %1$s</string>
     <string name="bot_runs">การรัน</string>
+    <string name="bot_session_stop_unsure">เอเจนต์อาจยังไม่หยุด หากยังทำงานอยู่ ให้หยุดอีกครั้ง</string>
     <string name="bot_sessions_another_device">อุปกรณ์อื่น</string>
     <string name="bot_sessions_context_used">ใช้บริบทไปแล้ว %1$s</string>
     <string name="bot_sessions_current">ปัจจุบัน</string>

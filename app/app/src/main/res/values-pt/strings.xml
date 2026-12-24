@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Ambiente de execução forte</string>
     <string name="bot_harness_weak">Ambiente de execução fraco</string>
     <string name="bot_harnesses_create">Criar harness remoto</string>
+    <string name="bot_harnesses_denied_feature">A sua rede tem isto desativado. Um proprietário ou administrador pode alterá-lo.</string>
+    <string name="bot_harnesses_denied_policy">Isto não está disponível na sua rede.</string>
     <string name="bot_harnesses_key_confirm">Registar chave SSH</string>
     <string name="bot_harnesses_key_failed">A chave SSH não foi registada. Tente novamente.</string>
     <string name="bot_harnesses_key_fingerprint">Impressão digital SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Esta sessão terminou quando a app passou para segundo plano. Uma nova mensagem inicia outra.</string>
     <string name="bot_run_exited">%1$s terminou</string>
     <string name="bot_run_exposed">Pode ficar exposto</string>
+    <string name="bot_run_failed_busy">O modelo não tem capacidade neste momento. Tente novamente dentro de alguns minutos.</string>
+    <string name="bot_run_failed_credit">O saldo ou um orçamento não cobre isto.</string>
+    <string name="bot_run_failed_disclosure">Primeiro, aceite quem vê o que é enviado para este modelo.</string>
+    <string name="bot_run_failed_engine">O modelo parou ou não foi possível contactá-lo. Tente novamente.</string>
+    <string name="bot_run_failed_long">A sessão é demasiado longa para este modelo. Compacte-a ou escolha outro modelo.</string>
+    <string name="bot_run_failed_model">Este modelo não pode ser usado aqui. Escolha outro.</string>
+    <string name="bot_run_failed_paused">As chamadas pagas a modelos estão em pausa para todos neste momento.</string>
+    <string name="bot_run_failed_plan_limit">O seu plano na empresa do modelo está esgotado até o limite ser reposto.</string>
+    <string name="bot_run_failed_unproved">A máquina do modelo não conseguiu provar o que executa, por isso nada foi enviado.</string>
     <string name="bot_run_gone_away">Esta parte está num dispositivo que não está acessível agora.</string>
     <string name="bot_run_gone_erased">Esta parte foi apagada.</string>
     <string name="bot_run_gone_expired">Esta parte já não é guardada.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Texto não confiável</string>
     <string name="bot_run_waiting_to_go">A aguardar: %1$s</string>
     <string name="bot_runs">Execuções</string>
+    <string name="bot_session_stop_unsure">O agente pode não ter parado. Se ainda estiver a trabalhar, pare-o novamente.</string>
     <string name="bot_sessions_another_device">Outro dispositivo</string>
     <string name="bot_sessions_context_used">%1$s do contexto em uso</string>
     <string name="bot_sessions_current">Atual</string>

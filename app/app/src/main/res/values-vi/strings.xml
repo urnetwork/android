@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Môi trường thực thi mạnh</string>
     <string name="bot_harness_weak">Môi trường thực thi yếu</string>
     <string name="bot_harnesses_create">Tạo harness từ xa</string>
+    <string name="bot_harnesses_denied_feature">Mạng của bạn đã tắt tính năng này. Chủ sở hữu hoặc quản trị viên có thể thay đổi.</string>
+    <string name="bot_harnesses_denied_policy">Tính năng này không có trong mạng của bạn.</string>
     <string name="bot_harnesses_key_confirm">Đăng ký khóa SSH</string>
     <string name="bot_harnesses_key_failed">Chưa đăng ký được khóa SSH. Hãy thử lại.</string>
     <string name="bot_harnesses_key_fingerprint">Vân tay SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Phiên này đã kết thúc khi ứng dụng chuyển xuống nền. Tin nhắn mới sẽ bắt đầu phiên mới.</string>
     <string name="bot_run_exited">%1$s đã xong</string>
     <string name="bot_run_exposed">Có thể bị lộ</string>
+    <string name="bot_run_failed_busy">Mô hình hiện không còn chỗ. Hãy thử lại sau vài phút.</string>
+    <string name="bot_run_failed_credit">Số dư hoặc ngân sách không đủ cho việc này.</string>
+    <string name="bot_run_failed_disclosure">Trước tiên hãy chấp nhận ai sẽ thấy những gì được gửi đến mô hình này.</string>
+    <string name="bot_run_failed_engine">Mô hình đã dừng hoặc không thể kết nối. Hãy thử lại.</string>
+    <string name="bot_run_failed_long">Phiên này quá dài đối với mô hình này. Hãy rút gọn hoặc chọn mô hình khác.</string>
+    <string name="bot_run_failed_model">Không thể dùng mô hình này ở đây. Hãy chọn mô hình khác.</string>
+    <string name="bot_run_failed_paused">Các lệnh gọi mô hình trả phí hiện đang tạm dừng với mọi người.</string>
+    <string name="bot_run_failed_plan_limit">Gói của bạn với công ty của mô hình này đã hết cho đến khi giới hạn được đặt lại.</string>
+    <string name="bot_run_failed_unproved">Máy của mô hình không chứng minh được nó đang chạy gì, nên không có gì được gửi.</string>
     <string name="bot_run_gone_away">Phần này nằm trên thiết bị hiện không kết nối được.</string>
     <string name="bot_run_gone_erased">Phần này đã bị xóa.</string>
     <string name="bot_run_gone_expired">Phần này không còn được lưu.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Văn bản không đáng tin cậy</string>
     <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
+    <string name="bot_session_stop_unsure">Tác tử có thể chưa dừng. Nếu nó vẫn đang làm việc, hãy dừng lại lần nữa.</string>
     <string name="bot_sessions_another_device">Thiết bị khác</string>
     <string name="bot_sessions_context_used">Đã dùng %1$s ngữ cảnh</string>
     <string name="bot_sessions_current">Hiện tại</string>

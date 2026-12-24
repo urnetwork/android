@@ -502,6 +502,12 @@ internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
     }
 }
 
+/** What the person sent that the agent has not taken yet. */
+@Composable
+internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.followUp).forEach { text ->
+    Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
 /** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
 @Composable
 private fun BotRunFoot(
@@ -521,9 +527,7 @@ private fun BotRunFoot(
         )
     }
     ui?.model?.let { BotRunHold(it, actions) }
-    (thread?.steering.orEmpty() + thread?.followUp.orEmpty()).forEach { text ->
-        Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
+    if (thread != null) BotWaitingToGo(thread)
     ui?.commands?.forEach { command ->
         KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })
     }
@@ -573,6 +577,18 @@ private fun commandWords(command: String): String? = when (command) {
     else -> null
 }
 
+// what failed has no full stop, so the reason is a line of its own
+internal fun withReason(failed: String, reason: String?): String = listOfNotNull(failed, reason).joinToString("\n")
+
+/** Why the Bot didn't take a message, a model or a compacting, an Sdk.SidecarBotFailed* value. Null for a cause this build doesn't know. */
+@Composable
+internal fun botFailedWords(id: String): String? = when (id) {
+    // the agents' settings are in the person's own storage
+    Sdk.SidecarBotFailedNotReady, Sdk.SidecarBotFailedNoVault -> stringResource(R.string.storage_being_set_up)
+    Sdk.SidecarBotFailedNothingToCompact -> stringResource(R.string.bot_run_compact_nothing)
+    else -> null
+}
+
 @Composable
 private fun noticeWords(notice: BotRunNotice): String = when (notice.id) {
     Sdk.SidecarBotNoticeUnknownCommand -> stringResource(R.string.bot_run_unknown_command, notice.text)
@@ -583,7 +599,7 @@ private fun noticeWords(notice: BotRunNotice): String = when (notice.id) {
     Sdk.SidecarBotNoticeSendUnsure -> stringResource(R.string.bot_agents_send_unsure)
     Sdk.SidecarBotNoticeStopFailed -> stringResource(R.string.something_went_wrong)
     // the core's own error is English and no sentence for a person, so it isn't shown
-    else -> stringResource(R.string.bot_run_send_failed)
+    else -> withReason(stringResource(R.string.bot_run_send_failed), botFailedWords(notice.failedId))
 }
 
 private val FAILED_NOTICES = setOf(

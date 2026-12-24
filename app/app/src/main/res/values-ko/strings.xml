@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">강한 하네스</string>
     <string name="bot_harness_weak">약한 하네스</string>
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
+    <string name="bot_harnesses_denied_feature">네트워크에서 이 기능을 껐습니다. 소유자 또는 관리자가 변경할 수 있습니다.</string>
+    <string name="bot_harnesses_denied_policy">네트워크에서 사용할 수 없습니다.</string>
     <string name="bot_harnesses_key_confirm">SSH 키 등록</string>
     <string name="bot_harnesses_key_failed">SSH 키가 등록되지 않았습니다. 다시 시도하세요.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 지문</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">앱이 백그라운드로 전환되어 이 세션이 종료되었습니다. 새 메시지를 보내면 새 세션이 시작됩니다.</string>
     <string name="bot_run_exited">%1$s 완료됨</string>
     <string name="bot_run_exposed">노출될 수 있음</string>
+    <string name="bot_run_failed_busy">모델에 지금 여유가 없습니다. 몇 분 후 다시 시도하세요.</string>
+    <string name="bot_run_failed_credit">잔액 또는 예산이 이를 감당하기에 부족합니다.</string>
+    <string name="bot_run_failed_disclosure">먼저 이 모델로 보내는 내용을 누가 보는지 확인하고 동의하세요.</string>
+    <string name="bot_run_failed_engine">모델이 멈췄거나 연결할 수 없었습니다. 다시 시도하세요.</string>
+    <string name="bot_run_failed_long">이 세션은 이 모델에 비해 너무 깁니다. 압축하거나 다른 모델을 선택하세요.</string>
+    <string name="bot_run_failed_model">이 모델은 여기에서 사용할 수 없습니다. 다른 모델을 선택하세요.</string>
+    <string name="bot_run_failed_paused">유료 모델 호출이 지금 모든 사용자에게 일시 중지되어 있습니다.</string>
+    <string name="bot_run_failed_plan_limit">이 모델 회사의 요금제는 한도가 재설정될 때까지 모두 사용했습니다.</string>
+    <string name="bot_run_failed_unproved">모델의 컴퓨터가 무엇을 실행하는지 증명하지 못해 아무것도 보내지 않았습니다.</string>
     <string name="bot_run_gone_away">이 부분은 지금 연결할 수 없는 기기에 있습니다.</string>
     <string name="bot_run_gone_erased">이 부분은 삭제되었습니다.</string>
     <string name="bot_run_gone_expired">이 부분은 더 이상 보관되지 않습니다.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">신뢰할 수 없는 텍스트</string>
     <string name="bot_run_waiting_to_go">전송 대기 중: %1$s</string>
     <string name="bot_runs">실행</string>
+    <string name="bot_session_stop_unsure">에이전트가 중지되지 않았을 수 있습니다. 아직 작업 중이면 다시 중지하세요.</string>
     <string name="bot_sessions_another_device">다른 기기</string>
     <string name="bot_sessions_context_used">컨텍스트의 %1$s 사용 중</string>
     <string name="bot_sessions_current">현재</string>

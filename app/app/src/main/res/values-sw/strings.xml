@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Mazingira thabiti ya utekelezaji</string>
     <string name="bot_harness_weak">Mazingira dhaifu ya utekelezaji</string>
     <string name="bot_harnesses_create">Unda harness ya mbali</string>
+    <string name="bot_harnesses_denied_feature">Mtandao wako umezima hii. Mmiliki au msimamizi anaweza kubadilisha.</string>
+    <string name="bot_harnesses_denied_policy">Hii haipatikani katika mtandao wako.</string>
     <string name="bot_harnesses_key_confirm">Sajili ufunguo wa SSH</string>
     <string name="bot_harnesses_key_failed">Ufunguo wa SSH haukusajiliwa. Jaribu tena.</string>
     <string name="bot_harnesses_key_fingerprint">Alama ya SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Kipindi hiki kiliisha programu ilipoenda chinichini. Ujumbe mpya unaanzisha kipya.</string>
     <string name="bot_run_exited">%1$s imemaliza</string>
     <string name="bot_run_exposed">Kinaweza kufichuliwa</string>
+    <string name="bot_run_failed_busy">Modeli haina nafasi sasa hivi. Jaribu tena baada ya dakika chache.</string>
+    <string name="bot_run_failed_credit">Salio au bajeti haitoshi kwa hili.</string>
+    <string name="bot_run_failed_disclosure">Kwanza kubali ni nani anayeona kinachotumwa kwa modeli hii.</string>
+    <string name="bot_run_failed_engine">Modeli ilisimama au haikuweza kufikiwa. Jaribu tena.</string>
+    <string name="bot_run_failed_long">Kipindi ni kirefu mno kwa modeli hii. Kifupishe au chagua modeli nyingine.</string>
+    <string name="bot_run_failed_model">Modeli hii haiwezi kutumika hapa. Chagua nyingine.</string>
+    <string name="bot_run_failed_paused">Miito ya modeli ya kulipia imesitishwa kwa kila mtu sasa hivi.</string>
+    <string name="bot_run_failed_plan_limit">Mpango wako kwa kampuni ya modeli hii umeisha hadi kikomo chake kiwekwe upya.</string>
+    <string name="bot_run_failed_unproved">Mashine ya modeli haikuweza kuthibitisha inachoendesha, kwa hiyo hakuna kilichotumwa.</string>
     <string name="bot_run_gone_away">Sehemu hii iko kwenye kifaa kisichofikika sasa.</string>
     <string name="bot_run_gone_erased">Sehemu hii imefutwa.</string>
     <string name="bot_run_gone_expired">Sehemu hii haihifadhiwi tena.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Maandishi yasiyoaminika</string>
     <string name="bot_run_waiting_to_go">Inasubiri kutumwa: %1$s</string>
     <string name="bot_runs">Mizunguko ya utekelezaji</string>
+    <string name="bot_session_stop_unsure">Huenda wakala hajasimama. Ikiwa bado anafanya kazi, msimamishe tena.</string>
     <string name="bot_sessions_another_device">Kifaa kingine</string>
     <string name="bot_sessions_context_used">%1$s ya muktadha wake inatumika</string>
     <string name="bot_sessions_current">Cha sasa</string>

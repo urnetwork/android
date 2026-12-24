@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
     <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
+    <string name="bot_harnesses_denied_feature">Je netwerk heeft dit uitgeschakeld. Een eigenaar of beheerder kan dit wijzigen.</string>
+    <string name="bot_harnesses_denied_policy">Dit is niet beschikbaar in je netwerk.</string>
     <string name="bot_harnesses_key_confirm">SSH-sleutel registreren</string>
     <string name="bot_harnesses_key_failed">De SSH-sleutel is niet geregistreerd. Probeer het opnieuw.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256-vingerafdruk</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Deze sessie eindigde toen de app naar de achtergrond ging. Een nieuw bericht start een nieuwe.</string>
     <string name="bot_run_exited">%1$s is klaar</string>
     <string name="bot_run_exposed">Kan worden blootgesteld</string>
+    <string name="bot_run_failed_busy">Het model heeft nu geen ruimte. Probeer het over een paar minuten opnieuw.</string>
+    <string name="bot_run_failed_credit">Het saldo of een budget dekt dit niet.</string>
+    <string name="bot_run_failed_disclosure">Accepteer eerst wie ziet wat er naar dit model wordt gestuurd.</string>
+    <string name="bot_run_failed_engine">Het model is gestopt of was niet bereikbaar. Probeer het opnieuw.</string>
+    <string name="bot_run_failed_long">De sessie is te lang voor dit model. Vat hem samen of kies een ander model.</string>
+    <string name="bot_run_failed_model">Dit model kan hier niet worden gebruikt. Kies een ander.</string>
+    <string name="bot_run_failed_paused">Betaalde modelaanroepen zijn nu voor iedereen gepauzeerd.</string>
+    <string name="bot_run_failed_plan_limit">Je abonnement bij het bedrijf van het model is op tot de limiet wordt vernieuwd.</string>
+    <string name="bot_run_failed_unproved">De machine van het model kon niet bewijzen wat erop draait, dus er is niets verzonden.</string>
     <string name="bot_run_gone_away">Dit deel staat op een apparaat dat nu niet bereikbaar is.</string>
     <string name="bot_run_gone_erased">Dit deel is gewist.</string>
     <string name="bot_run_gone_expired">Dit deel wordt niet meer bewaard.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Onbetrouwbare tekst</string>
     <string name="bot_run_waiting_to_go">Wacht: %1$s</string>
     <string name="bot_runs">Uitvoeringen</string>
+    <string name="bot_session_stop_unsure">De agent is misschien niet gestopt. Als hij nog bezig is, stop hem dan opnieuw.</string>
     <string name="bot_sessions_another_device">Ander apparaat</string>
     <string name="bot_sessions_context_used">%1$s van de context in gebruik</string>
     <string name="bot_sessions_current">Huidig</string>

@@ -21,6 +21,7 @@ import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.programs.InstalledSkills
 import com.bringyour.network.ui.bot.programs.SkillsUi
 import com.bringyour.network.ui.bot.programs.skillsUi
+import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -50,6 +51,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.sdk.Sdk
 
 /**
  * T2 (DESIGN-UI T2) over [viewModel]: this device's harness, the member's
@@ -61,6 +63,7 @@ internal fun BotHarnessesPage(
     viewModel: BotHarnessesViewModel,
     onSkills: () -> Unit,
     onImport: (name: String) -> Unit,
+    onSession: (BotRemoteSessionRoute) -> Unit,
     onBack: () -> Unit,
     // null where no machine can be bought (T3)
     onCreate: (() -> Unit)?,
@@ -84,6 +87,7 @@ internal fun BotHarnessesPage(
         onSkills = onSkills,
         imports = skillsUi(),
         onImport = onImport,
+        onSession = onSession,
     )
 }
 
@@ -100,6 +104,7 @@ internal fun BotHarnessesFrame(
     onSkills: (() -> Unit)? = null,
     imports: SkillsUi? = null,
     onImport: (name: String) -> Unit = {},
+    onSession: (BotRemoteSessionRoute) -> Unit = {},
 ) {
     val failed = stringResource(R.string.remote_harnesses_failed)
     val refused = stringResource(R.string.remote_harnesses_refused)
@@ -115,6 +120,7 @@ internal fun BotHarnessesFrame(
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val devices = stringResource(R.string.remote_harnesses_devices)
     val join = stringResource(R.string.remote_harnesses_join_hint)
+    val denied = harnessDeniedWords(ui?.devicesDeniedBy.orEmpty())
     val noMatch = stringResource(R.string.bot_harnesses_no_match)
     val searchLabel = stringResource(R.string.bot_harnesses_search)
     val counts = listOf(
@@ -149,6 +155,8 @@ internal fun BotHarnessesFrame(
                     }
                     if (imports != null && imports.imports.isNotEmpty()) block("skills") { InstalledSkills(imports, onImport) }
                     title(devices)
+                    // in words, never as an empty list
+                    if (denied != null) note(denied)
                 }
                 if (ui != null && shown.body == KitBody.Content) {
                     if (SMALL_COUNT < count) {
@@ -156,14 +164,19 @@ internal fun BotHarnessesFrame(
                         counts(counts, setOf(ui.filter)) { actions.search(if (it == ui.filter) "" else it, query.text) }
                     }
                     if (ui.noMatch) block("no-match") { KitMessage(noMatch) }
-                    if (0 < ui.workingCount) note(join)
+                    if (0 < ui.workingCount && denied == null) note(join)
                 }
-                read(shown, words, onRetry = actions::retry, inCard = host == null) {}
+                if (denied == null || shown.body != KitBody.Empty) read(shown, words, onRetry = actions::retry, inCard = host == null) {}
             },
         ) { row -> BotHarnessRow(row) { openKey = row.key } }
     }
     ui?.window?.rows?.firstOrNull { it.key == openKey }?.let { row ->
-        KitSheet(title = botHarnessName(row), onDismiss = { openKey = "" }) { BotHarnessAgents(row) }
+        KitSheet(title = botHarnessName(row), onDismiss = { openKey = "" }) {
+            BotHarnessAgents(row) { agent ->
+                openKey = ""
+                onSession(BotRemoteSessionRoute(row.key, agent.id, agent.runId, row.name, agent.name))
+            }
+        }
     }
     ui?.key?.takeIf { it.state == "review" || it.state == "sending" }?.let { BotHarnessKeySheet(it, actions) }
 }
@@ -194,7 +207,7 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     val count = row.agents.size
     KitRow(
         title = botHarnessName(row),
-        supporting = if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
+        supporting = harnessDeniedWords(row.deniedBy) ?: if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
         end = when (row.status) {
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
             "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))
@@ -210,12 +223,23 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     )
 }
 
+/**
+ * Why another device can't be opened from here, an Sdk.SidecarHarnessDeniedBy*
+ * value. Null for a reason that says nothing more than its state does.
+ */
+@Composable
+internal fun harnessDeniedWords(id: String): String? = when (id) {
+    Sdk.SidecarHarnessDeniedByFeature -> stringResource(R.string.bot_harnesses_denied_feature)
+    Sdk.SidecarHarnessDeniedByPolicy -> stringResource(R.string.bot_harnesses_denied_policy)
+    else -> null
+}
+
 @Composable
 private fun botHarnessName(row: BotHarnessItem): String = row.name.ifEmpty { stringResource(R.string.remote_harnesses_unnamed) }
 
-/** What runs on one harness. The agents' names and models are other people's and models' text. */
+/** What runs on one harness, each agent the way to its session. The agents' names and models are other people's and models' text. */
 @Composable
-internal fun ColumnScope.BotHarnessAgents(row: BotHarnessItem) {
+internal fun ColumnScope.BotHarnessAgents(row: BotHarnessItem, onOpen: (BotHarnessAgent) -> Unit = {}) {
     KitGroup {
         row.agents.forEach { agent ->
             KitRow(
@@ -228,6 +252,7 @@ internal fun ColumnScope.BotHarnessAgents(row: BotHarnessItem) {
                     "offline" -> KitEnd.Status(KitDot.Offline, stringResource(R.string.bot_agent_status_offline))
                     else -> KitEnd.Status(KitDot.Idle, stringResource(R.string.bot_agent_status_idle))
                 },
+                onClick = { onOpen(agent) },
             )
         }
     }

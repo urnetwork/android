@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Environnement d’exécution fort</string>
     <string name="bot_harness_weak">Environnement d’exécution faible</string>
     <string name="bot_harnesses_create">Créer un harness distant</string>
+    <string name="bot_harnesses_denied_feature">Votre réseau a désactivé cette fonction. Un propriétaire ou un administrateur peut changer cela.</string>
+    <string name="bot_harnesses_denied_policy">Ce n’est pas disponible dans votre réseau.</string>
     <string name="bot_harnesses_key_confirm">Enregistrer la clé SSH</string>
     <string name="bot_harnesses_key_failed">La clé SSH n’a pas été enregistrée. Réessayez.</string>
     <string name="bot_harnesses_key_fingerprint">Empreinte SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Cette session s’est terminée quand l’app est passée en arrière-plan. Un nouveau message en démarre une autre.</string>
     <string name="bot_run_exited">%1$s a terminé</string>
     <string name="bot_run_exposed">Pourrait être exposé</string>
+    <string name="bot_run_failed_busy">Le modèle n’a plus de place pour le moment. Réessayez dans quelques minutes.</string>
+    <string name="bot_run_failed_credit">Le solde ou un budget ne couvre pas cela.</string>
+    <string name="bot_run_failed_disclosure">Acceptez d’abord qui voit ce qui est envoyé à ce modèle.</string>
+    <string name="bot_run_failed_engine">Le modèle s’est arrêté ou n’a pas pu être joint. Réessayez.</string>
+    <string name="bot_run_failed_long">La session est trop longue pour ce modèle. Compactez-la ou choisissez un autre modèle.</string>
+    <string name="bot_run_failed_model">Ce modèle ne peut pas être utilisé ici. Choisissez-en un autre.</string>
+    <string name="bot_run_failed_paused">Les appels payants aux modèles sont suspendus pour tout le monde en ce moment.</string>
+    <string name="bot_run_failed_plan_limit">Votre forfait auprès de la société du modèle est épuisé jusqu’à la réinitialisation de sa limite.</string>
+    <string name="bot_run_failed_unproved">La machine du modèle n’a pas pu prouver ce qu’elle exécute, donc rien n’a été envoyé.</string>
     <string name="bot_run_gone_away">Cette partie se trouve sur un appareil injoignable pour le moment.</string>
     <string name="bot_run_gone_erased">Cette partie a été effacée.</string>
     <string name="bot_run_gone_expired">Cette partie n’est plus conservée.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Texte non fiable</string>
     <string name="bot_run_waiting_to_go">En attente : %1$s</string>
     <string name="bot_runs">Exécutions</string>
+    <string name="bot_session_stop_unsure">L’agent ne s’est peut-être pas arrêté. S’il travaille encore, arrêtez-le à nouveau.</string>
     <string name="bot_sessions_another_device">Un autre appareil</string>
     <string name="bot_sessions_context_used">%1$s de son contexte utilisé</string>
     <string name="bot_sessions_current">Actuelle</string>

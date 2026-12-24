@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Ισχυρό περιβάλλον εκτέλεσης</string>
     <string name="bot_harness_weak">Αδύναμο περιβάλλον εκτέλεσης</string>
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
+    <string name="bot_harnesses_denied_feature">Το δίκτυό σας το έχει απενεργοποιήσει. Μπορεί να το αλλάξει ένας κάτοχος ή διαχειριστής.</string>
+    <string name="bot_harnesses_denied_policy">Δεν είναι διαθέσιμο στο δίκτυό σας.</string>
     <string name="bot_harnesses_key_confirm">Καταχώριση κλειδιού SSH</string>
     <string name="bot_harnesses_key_failed">Το κλειδί SSH δεν καταχωρίστηκε. Δοκιμάστε ξανά.</string>
     <string name="bot_harnesses_key_fingerprint">Αποτύπωμα SHA-256</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Αυτή η συνεδρία τερματίστηκε όταν η εφαρμογή πήγε στο παρασκήνιο. Ένα νέο μήνυμα ξεκινά νέα.</string>
     <string name="bot_run_exited">Ο %1$s ολοκληρώθηκε</string>
     <string name="bot_run_exposed">Μπορεί να εκτεθεί</string>
+    <string name="bot_run_failed_busy">Το μοντέλο δεν έχει διαθέσιμο χώρο τώρα. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="bot_run_failed_credit">Το υπόλοιπο ή ένας προϋπολογισμός δεν επαρκεί για αυτό.</string>
+    <string name="bot_run_failed_disclosure">Αποδεχτείτε πρώτα ποιος βλέπει όσα στέλνονται σε αυτό το μοντέλο.</string>
+    <string name="bot_run_failed_engine">Το μοντέλο σταμάτησε ή δεν ήταν προσβάσιμο. Δοκιμάστε ξανά.</string>
+    <string name="bot_run_failed_long">Η συνεδρία είναι πολύ μεγάλη για αυτό το μοντέλο. Συμπτύξτε την ή επιλέξτε άλλο μοντέλο.</string>
+    <string name="bot_run_failed_model">Αυτό το μοντέλο δεν μπορεί να χρησιμοποιηθεί εδώ. Επιλέξτε άλλο.</string>
+    <string name="bot_run_failed_paused">Οι κλήσεις μοντέλων επί πληρωμή έχουν διακοπεί προσωρινά για όλους.</string>
+    <string name="bot_run_failed_plan_limit">Το πρόγραμμά σας στην εταιρεία του μοντέλου έχει εξαντληθεί μέχρι να ανανεωθεί το όριό του.</string>
+    <string name="bot_run_failed_unproved">Το μηχάνημα του μοντέλου δεν μπόρεσε να αποδείξει τι εκτελεί, οπότε δεν στάλθηκε τίποτα.</string>
     <string name="bot_run_gone_away">Αυτό το μέρος βρίσκεται σε συσκευή που δεν είναι προσβάσιμη τώρα.</string>
     <string name="bot_run_gone_erased">Αυτό το μέρος διαγράφηκε.</string>
     <string name="bot_run_gone_expired">Αυτό το μέρος δεν διατηρείται πια.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Μη αξιόπιστο κείμενο</string>
     <string name="bot_run_waiting_to_go">Σε αναμονή: %1$s</string>
     <string name="bot_runs">Εκτελέσεις</string>
+    <string name="bot_session_stop_unsure">Ο πράκτορας ίσως δεν σταμάτησε. Αν εργάζεται ακόμα, σταματήστε τον ξανά.</string>
     <string name="bot_sessions_another_device">Άλλη συσκευή</string>
     <string name="bot_sessions_context_used">Σε χρήση το %1$s του περιβάλλοντος</string>
     <string name="bot_sessions_current">Τρέχουσα</string>

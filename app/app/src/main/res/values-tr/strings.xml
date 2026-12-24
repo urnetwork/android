@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Güçlü çalıştırma ortamı</string>
     <string name="bot_harness_weak">Zayıf çalıştırma ortamı</string>
     <string name="bot_harnesses_create">Uzak harness oluştur</string>
+    <string name="bot_harnesses_denied_feature">Ağınızda bu kapalı. Bir sahip veya yönetici bunu değiştirebilir.</string>
+    <string name="bot_harnesses_denied_policy">Bu, ağınızda kullanılamıyor.</string>
     <string name="bot_harnesses_key_confirm">SSH anahtarını kaydet</string>
     <string name="bot_harnesses_key_failed">SSH anahtarı kaydedilmedi. Tekrar deneyin.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 parmak izi</string>
@@ -826,6 +828,15 @@
     <string name="bot_run_ended">Uygulama arka plana geçtiğinde bu oturum sona erdi. Yeni bir mesaj yeni bir oturum başlatır.</string>
     <string name="bot_run_exited">%1$s bitti</string>
     <string name="bot_run_exposed">Açığa çıkabilir</string>
+    <string name="bot_run_failed_busy">Modelde şu anda yer yok. Birkaç dakika sonra yeniden deneyin.</string>
+    <string name="bot_run_failed_credit">Bakiye veya bütçe bunu karşılamıyor.</string>
+    <string name="bot_run_failed_disclosure">Önce bu modele gönderilenleri kimin gördüğünü kabul edin.</string>
+    <string name="bot_run_failed_engine">Model durdu veya ona ulaşılamadı. Yeniden deneyin.</string>
+    <string name="bot_run_failed_long">Oturum bu model için çok uzun. Sıkıştırın veya başka bir model seçin.</string>
+    <string name="bot_run_failed_model">Bu model burada kullanılamaz. Başka bir model seçin.</string>
+    <string name="bot_run_failed_paused">Ücretli model çağrıları şu anda herkes için duraklatıldı.</string>
+    <string name="bot_run_failed_plan_limit">Modelin şirketindeki planınız, sınırı sıfırlanana kadar tükendi.</string>
+    <string name="bot_run_failed_unproved">Modelin makinesi ne çalıştırdığını kanıtlayamadı, bu yüzden hiçbir şey gönderilmedi.</string>
     <string name="bot_run_gone_away">Bu bölüm şu anda ulaşılamayan bir cihazda.</string>
     <string name="bot_run_gone_erased">Bu bölüm silindi.</string>
     <string name="bot_run_gone_expired">Bu bölüm artık saklanmıyor.</string>
@@ -884,6 +895,7 @@
     <string name="bot_run_untrusted_text">Güvenilmeyen metin</string>
     <string name="bot_run_waiting_to_go">Gönderilmeyi bekliyor: %1$s</string>
     <string name="bot_runs">Çalıştırmalar</string>
+    <string name="bot_session_stop_unsure">Ajan durmamış olabilir. Hâlâ çalışıyorsa yeniden durdurun.</string>
     <string name="bot_sessions_another_device">Başka bir cihaz</string>
     <string name="bot_sessions_context_used">Bağlamının %1$s kadarı kullanılıyor</string>
     <string name="bot_sessions_current">Geçerli</string>
