@@ -525,7 +525,19 @@ android {
         }
     }
 
+    androidResources {
+        // gzip already, and read as a stream
+        noCompress += '.z'
+    }
+
     sourceSets {
+        main {
+            assets {
+                // the Go compiler and its library for Go apps, which sdk/goapp/pack.mjs
+                // puts there. Without them this app runs Go apps and builds none
+                srcDirs += ['goapp']
+            }
+        }
         androidTest {
             java {
                 srcDirs += ['src/acceptanceShared/java']
