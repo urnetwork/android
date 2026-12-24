@@ -247,10 +247,7 @@ class GoAppPagesTest : ScreenshotTest() {
     // under the devices, once for each that is slow
     @Test
     fun aRunThatIsInterpretedSaysWhyItIsSlow() {
-        page(sample.elsewhere.copy(runs = listOf(
-            GoAppRun("nas", "nas", stateId = Sdk.SidecarGoAppStateRunning),
-            GoAppRun("mac", "studio", stateId = Sdk.SidecarGoAppStateRunning, slow = true),
-        )))
+        page(sample.slow)
         scrollTo("It runs slowly on studio, where ur interprets Go apps and doesn’t compile them.")
         compose.onAllNodesWithText("It runs slowly", substring = true).assertCountEquals(1)
     }
