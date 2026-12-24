@@ -286,12 +286,10 @@ private fun ToolState(tool: BotThreadTool) {
     }
 }
 
-/** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
+/** What stands under a call: the size of an edit, and what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
     tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
-    tool.jobReason,
-    tool.jobError,
     listOfNotNull(
         needsWords(tool, device),
         if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
@@ -532,7 +530,8 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLin
             color = if (failed) Red else if (warns) Amber else TextMuted,
         )
         val text = when (line.what) {
-            Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
+            // why a run or a compacting failed is the core's own text, for a log
+            Sdk.SidecarThreadLineProblem -> line.text
             else -> ""
         }
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
