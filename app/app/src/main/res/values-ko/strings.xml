@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">위치를 가져오려면 탭하세요.</string>
     <string name="team_access">액세스</string>
     <string name="team_add">팀에 추가</string>
+    <string name="team_ask">입장 요청</string>
+    <string name="team_ask_about">팀에 속해 있지만 이 기기는 아직 팀의 네트워크에 없습니다. 초대장을 붙여 넣어 보낸 사람에게 요청하세요.</string>
+    <string name="team_ask_again">다시 요청</string>
+    <string name="team_ask_compare">초대한 사람에게 이 기기의 안전 번호가 표시됩니다. 전화하거나 직접 만나 이 번호가 맞는지 확인하세요. 초대장이 온 채팅이나 메일에서는 비교하지 마세요.</string>
+    <string name="team_ask_in">이 기기는 팀의 네트워크에 있습니다.</string>
+    <string name="team_ask_other_team">다른 팀의 초대장입니다.</string>
+    <string name="team_ask_part">이 초대장의 끝부분이 없습니다. 링크 전체를 붙여 넣으세요.</string>
+    <string name="team_ask_waits">누군가 이 기기를 들여보내기를 기다리는 중</string>
     <string name="team_audit_api_key_created">API 키 생성됨</string>
     <string name="team_audit_api_key_deleted">API 키 삭제됨</string>
     <string name="team_audit_app_disconnected">한 사람의 앱 연결이 해제됨</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">이 기기에서 서명했습니다. 온라인 상태가 되면 적용됩니다.</string>
     <string name="team_remove_projects">새 키를 받는 프로젝트</string>
     <string name="team_removed">삭제했습니다. 액세스가 종료되었습니다.</string>
+    <string name="team_role_directory">ID 공급자가 관리</string>
+    <string name="team_role_empty">이 역할을 가진 사람이 없습니다.</string>
+    <string name="team_role_gone">정책에 더 이상 없습니다.</string>
+    <string name="team_role_group_empty">이 그룹에 아무도 없습니다.</string>
+    <string name="team_role_group_people">이 그룹에 있는 사람</string>
+    <string name="team_role_manages">관리할 수 있는 항목</string>
+    <string name="team_role_no_rules">여기에 접근 권한을 주는 규칙이 없습니다.</string>
+    <string name="team_role_not_in_force">정책이 다시 저장되면 적용됩니다</string>
+    <string name="team_role_not_in_team">팀에 없음</string>
+    <string name="team_role_people">이 역할을 가진 사람</string>
+    <string name="team_role_rule_number">규칙 %1$s</string>
+    <string name="team_role_rule_request">누군가 요청을 승인한 뒤에만</string>
+    <string name="team_role_rules_shown">규칙 %2$s개 중 처음 %1$s개</string>
+    <string name="team_role_tag">태그</string>
+    <string name="team_role_tag_devices">이 태그가 있는 기기</string>
+    <string name="team_role_tag_empty">이 태그가 있는 기기가 없습니다.</string>
+    <string name="team_role_tag_owners">이 태그를 줄 수 있는 사람</string>
+    <string name="team_roles">역할</string>
+    <string name="team_roles_block">팀의 주소</string>
+    <string name="team_roles_block_services">팀 서비스용으로 남겨 둠</string>
+    <string name="team_roles_block_taken">주소 %2$s개 중 %1$s개 사용 중</string>
+    <string name="team_roles_default_policy">이 팀은 모든 팀이 처음에 쓰는 정책을 사용합니다.</string>
+    <string name="team_roles_forked">팀의 로그가 서로 맞지 않아 그 내용을 표시하지 않습니다.</string>
+    <string name="team_roles_not_held">이 기기는 아직 팀의 정책을 확인하지 않았습니다.</string>
+    <string name="team_roles_policy_groups">정책의 그룹 및 태그</string>
+    <string name="team_roles_range">주소 범위</string>
+    <string name="team_roles_range_none">설정되지 않음</string>
     <string name="team_roles_rules">역할 및 액세스 규칙</string>
+    <string name="team_roles_search">역할, 그룹, 태그 검색</string>
+    <string name="team_roles_upgrade">팀의 정책에 이 버전의 앱이 읽을 수 없는 규칙이 있습니다. 앱을 업데이트하세요.</string>
     <string name="team_scope_all">전체</string>
     <string name="team_scope_policy">액세스 규칙</string>
     <string name="team_seats_full">좌석이 모두 찼습니다. 초대를 수락한 사람은 좌석이 비거나 추가될 때까지 기다립니다.</string>
@@ -5928,6 +5965,12 @@
     </plurals>
     <plurals name="support_unread">
         <item quantity="other">고객 지원의 읽지 않은 답장 %1$d개</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="other">기기 %1$d대</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="other">규칙 %1$d개</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">총 추천 수: %1$d</item>

@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">Toque para tentar obter a localização.</string>
     <string name="team_access">Acesso</string>
     <string name="team_add">Adicionar à equipe</string>
+    <string name="team_ask">Pedir entrada</string>
+    <string name="team_ask_about">Está na equipa, mas este dispositivo ainda não está na rede dela. Cole o seu convite para pedir a quem o enviou.</string>
+    <string name="team_ask_again">Pedir de novo</string>
+    <string name="team_ask_compare">Quem o convidou vê um número de segurança deste dispositivo. Ligue a essa pessoa ou encontre-se com ela e confirme que é este. Não o comparem na conversa ou no e-mail em que o convite chegou.</string>
+    <string name="team_ask_in">Este dispositivo está na rede da equipa.</string>
+    <string name="team_ask_other_team">Este convite é para outra equipa.</string>
+    <string name="team_ask_part">Falta o fim deste convite. Cole a ligação completa.</string>
+    <string name="team_ask_waits">À espera de que alguém deixe entrar este dispositivo</string>
     <string name="team_audit_api_key_created">Chave de API criada</string>
     <string name="team_audit_api_key_deleted">Chave de API eliminada</string>
     <string name="team_audit_app_disconnected">A aplicação de uma pessoa foi desligada</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">Assinado neste dispositivo. Tem efeito quando estiver online.</string>
     <string name="team_remove_projects">Projetos que recebem uma nova chave</string>
     <string name="team_removed">Removido. O acesso terminou.</string>
+    <string name="team_role_directory">Gerido pelo fornecedor de identidade</string>
+    <string name="team_role_empty">Ninguém tem esta função.</string>
+    <string name="team_role_gone">A política já não tem isto.</string>
+    <string name="team_role_group_empty">Ninguém está neste grupo.</string>
+    <string name="team_role_group_people">Quem está neste grupo</string>
+    <string name="team_role_manages">Pode gerir</string>
+    <string name="team_role_no_rules">Nenhuma regra dá acesso a nada aqui.</string>
+    <string name="team_role_not_in_force">Conta quando a política voltar a ser guardada</string>
+    <string name="team_role_not_in_team">Não está na equipa</string>
+    <string name="team_role_people">Quem tem esta função</string>
+    <string name="team_role_rule_number">Regra %1$s</string>
+    <string name="team_role_rule_request">Só depois de alguém aprovar um pedido</string>
+    <string name="team_role_rules_shown">As primeiras %1$s de %2$s regras</string>
+    <string name="team_role_tag">Etiqueta</string>
+    <string name="team_role_tag_devices">Dispositivos com esta etiqueta</string>
+    <string name="team_role_tag_empty">Nenhum dispositivo tem esta etiqueta.</string>
+    <string name="team_role_tag_owners">Quem pode dar esta etiqueta</string>
+    <string name="team_roles">Funções</string>
+    <string name="team_roles_block">Os endereços da equipa</string>
+    <string name="team_roles_block_services">Reservados para os serviços da equipa</string>
+    <string name="team_roles_block_taken">%1$s de %2$s endereços ocupados</string>
+    <string name="team_roles_default_policy">Esta equipa usa a política com que todas as equipas começam.</string>
+    <string name="team_roles_forked">O registo da equipa contradiz-se, por isso nada dele é mostrado.</string>
+    <string name="team_roles_not_held">Este dispositivo ainda não verificou a política da equipa.</string>
+    <string name="team_roles_policy_groups">Grupos e etiquetas na política</string>
+    <string name="team_roles_range">Intervalo de endereços</string>
+    <string name="team_roles_range_none">Não configurado</string>
     <string name="team_roles_rules">Funções e regras de acesso</string>
+    <string name="team_roles_search">Procurar funções, grupos e etiquetas</string>
+    <string name="team_roles_upgrade">A política da equipa tem regras que esta versão da aplicação não consegue ler. Atualize a aplicação.</string>
     <string name="team_scope_all">Tudo</string>
     <string name="team_scope_policy">Regras de acesso</string>
     <string name="team_seats_full">Todos os lugares estão ocupados. Quem aceitar o convite espera até um ficar livre ou ser adicionado.</string>
@@ -6021,6 +6058,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d resposta do suporte por ler</item>
         <item quantity="other">%1$d respostas do suporte por ler</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d dispositivo</item>
+        <item quantity="other">%1$d dispositivos</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d regra</item>
+        <item quantity="other">%1$d regras</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Total de referências: %1$d</item>

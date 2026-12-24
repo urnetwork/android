@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">点击重试获取位置信息</string>
     <string name="team_access">访问</string>
     <string name="team_add">添加到团队</string>
+    <string name="team_ask">请求加入网络</string>
+    <string name="team_ask_about">你已在团队中，但此设备还不在团队的网络中。粘贴你的邀请，向发送邀请的人提出请求。</string>
+    <string name="team_ask_again">再次请求</string>
+    <string name="team_ask_compare">邀请你的人会看到此设备的安全号码。请打电话或当面确认就是这个号码。不要在收到邀请的聊天或邮件中核对。</string>
+    <string name="team_ask_in">此设备已在团队的网络中。</string>
+    <string name="team_ask_other_team">此邀请属于另一个团队。</string>
+    <string name="team_ask_part">此邀请缺少末尾部分。请粘贴完整链接。</string>
+    <string name="team_ask_waits">正在等待有人允许此设备加入</string>
     <string name="team_audit_api_key_created">已创建 API 密钥</string>
     <string name="team_audit_api_key_deleted">已删除 API 密钥</string>
     <string name="team_audit_app_disconnected">已断开一个人的应用</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">已在此设备上签名。联网后生效。</string>
     <string name="team_remove_projects">将获得新密钥的项目</string>
     <string name="team_removed">已移除。其访问权限已终止。</string>
+    <string name="team_role_directory">由身份提供商维护</string>
+    <string name="team_role_empty">没有人拥有此角色。</string>
+    <string name="team_role_gone">策略中已没有此项。</string>
+    <string name="team_role_group_empty">此群组中没有人。</string>
+    <string name="team_role_group_people">谁在此群组中</string>
+    <string name="team_role_manages">可以管理</string>
+    <string name="team_role_no_rules">这里没有任何规则授予访问权限。</string>
+    <string name="team_role_not_in_force">策略再次保存后生效</string>
+    <string name="team_role_not_in_team">不在团队中</string>
+    <string name="team_role_people">谁拥有此角色</string>
+    <string name="team_role_rule_number">规则 %1$s</string>
+    <string name="team_role_rule_request">仅在有人批准请求之后</string>
+    <string name="team_role_rules_shown">%2$s 条规则中的前 %1$s 条</string>
+    <string name="team_role_tag">标签</string>
+    <string name="team_role_tag_devices">带有此标签的设备</string>
+    <string name="team_role_tag_empty">没有设备带有此标签。</string>
+    <string name="team_role_tag_owners">谁可以授予此标签</string>
+    <string name="team_roles">角色</string>
+    <string name="team_roles_block">团队的地址</string>
+    <string name="team_roles_block_services">为团队的服务保留</string>
+    <string name="team_roles_block_taken">%2$s 个地址中已占用 %1$s 个</string>
+    <string name="team_roles_default_policy">此团队使用每个团队最初都有的策略。</string>
+    <string name="team_roles_forked">团队的日志自相矛盾，因此不显示其中的任何内容。</string>
+    <string name="team_roles_not_held">此设备尚未核对团队的策略。</string>
+    <string name="team_roles_policy_groups">策略中的群组和标签</string>
+    <string name="team_roles_range">地址范围</string>
+    <string name="team_roles_range_none">未设置</string>
     <string name="team_roles_rules">角色和访问规则</string>
+    <string name="team_roles_search">搜索角色、群组和标签</string>
+    <string name="team_roles_upgrade">团队的策略中有此版本应用无法读取的规则。请更新应用。</string>
     <string name="team_scope_all">全部</string>
     <string name="team_scope_policy">访问规则</string>
     <string name="team_seats_full">席位已满。接受邀请的人需等到有空位或新增席位。</string>
@@ -5928,6 +5965,12 @@
     </plurals>
     <plurals name="support_unread">
         <item quantity="other">客户支持的 %1$d 条未读回复</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="other">%1$d 台设备</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="other">%1$d 条规则</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">总推荐数：%1$d</item>

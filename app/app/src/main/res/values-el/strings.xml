@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">Πατήστε για να προσπαθήσετε να εντοπίσετε την τοποθεσία.</string>
     <string name="team_access">Πρόσβαση</string>
     <string name="team_add">Προσθήκη στην ομάδα</string>
+    <string name="team_ask">Αίτημα εισόδου</string>
+    <string name="team_ask_about">Είστε στην ομάδα, αλλά αυτή η συσκευή δεν είναι ακόμη στο δίκτυό της. Επικολλήστε την πρόσκλησή σας για να ζητήσετε είσοδο από όποιον την έστειλε.</string>
+    <string name="team_ask_again">Νέο αίτημα</string>
+    <string name="team_ask_compare">Όποιος σας προσκάλεσε βλέπει έναν αριθμό ασφαλείας για αυτή τη συσκευή. Τηλεφωνήστε του ή συναντηθείτε και ελέγξτε ότι είναι αυτός. Μην τον συγκρίνετε στη συνομιλία ή στο email όπου ήρθε η πρόσκληση.</string>
+    <string name="team_ask_in">Αυτή η συσκευή είναι στο δίκτυο της ομάδας.</string>
+    <string name="team_ask_other_team">Αυτή η πρόσκληση είναι για άλλη ομάδα.</string>
+    <string name="team_ask_part">Λείπει το τέλος αυτής της πρόσκλησης. Επικολλήστε ολόκληρο τον σύνδεσμο.</string>
+    <string name="team_ask_waits">Αναμονή μέχρι κάποιος να αφήσει αυτή τη συσκευή να μπει</string>
     <string name="team_audit_api_key_created">Δημιουργήθηκε κλειδί API</string>
     <string name="team_audit_api_key_deleted">Διαγράφηκε κλειδί API</string>
     <string name="team_audit_app_disconnected">Αποσυνδέθηκε η εφαρμογή ενός ατόμου</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">Υπογράφηκε σε αυτή τη συσκευή. Ισχύει μόλις συνδεθείτε.</string>
     <string name="team_remove_projects">Έργα που παίρνουν νέο κλειδί</string>
     <string name="team_removed">Αφαιρέθηκε. Η πρόσβαση έληξε.</string>
+    <string name="team_role_directory">Τη διαχειρίζεται ο πάροχος ταυτότητας</string>
+    <string name="team_role_empty">Κανείς δεν έχει αυτόν τον ρόλο.</string>
+    <string name="team_role_gone">Η πολιτική δεν το περιέχει πια.</string>
+    <string name="team_role_group_empty">Κανείς δεν είναι σε αυτή την ομάδα χρηστών.</string>
+    <string name="team_role_group_people">Ποιος είναι σε αυτή την ομάδα χρηστών</string>
+    <string name="team_role_manages">Μπορεί να διαχειριστεί</string>
+    <string name="team_role_no_rules">Κανένας κανόνας δεν δίνει εδώ πρόσβαση σε κάτι.</string>
+    <string name="team_role_not_in_force">Ισχύει μόλις αποθηκευτεί ξανά η πολιτική</string>
+    <string name="team_role_not_in_team">Δεν είναι στην ομάδα</string>
+    <string name="team_role_people">Ποιος έχει αυτόν τον ρόλο</string>
+    <string name="team_role_rule_number">Κανόνας %1$s</string>
+    <string name="team_role_rule_request">Μόνο αφού κάποιος εγκρίνει ένα αίτημα</string>
+    <string name="team_role_rules_shown">Οι πρώτοι %1$s από %2$s κανόνες</string>
+    <string name="team_role_tag">Ετικέτα</string>
+    <string name="team_role_tag_devices">Συσκευές με αυτή την ετικέτα</string>
+    <string name="team_role_tag_empty">Καμία συσκευή δεν έχει αυτή την ετικέτα.</string>
+    <string name="team_role_tag_owners">Ποιος μπορεί να δώσει αυτή την ετικέτα</string>
+    <string name="team_roles">Ρόλοι</string>
+    <string name="team_roles_block">Οι διευθύνσεις της ομάδας</string>
+    <string name="team_roles_block_services">Δεσμευμένες για τις υπηρεσίες της ομάδας</string>
+    <string name="team_roles_block_taken">Διευθύνσεις σε χρήση: %1$s από %2$s</string>
+    <string name="team_roles_default_policy">Αυτή η ομάδα χρησιμοποιεί την πολιτική με την οποία ξεκινά κάθε ομάδα.</string>
+    <string name="team_roles_forked">Το αρχείο καταγραφής της ομάδας αντιφάσκει, γι’ αυτό δεν εμφανίζεται τίποτα από αυτό.</string>
+    <string name="team_roles_not_held">Αυτή η συσκευή δεν έχει ελέγξει ακόμη την πολιτική της ομάδας.</string>
+    <string name="team_roles_policy_groups">Ομάδες χρηστών και ετικέτες στην πολιτική</string>
+    <string name="team_roles_range">Εύρος διευθύνσεων</string>
+    <string name="team_roles_range_none">Δεν έχει ρυθμιστεί</string>
     <string name="team_roles_rules">Ρόλοι και κανόνες πρόσβασης</string>
+    <string name="team_roles_search">Αναζήτηση ρόλων, ομάδων χρηστών και ετικετών</string>
+    <string name="team_roles_upgrade">Η πολιτική της ομάδας έχει κανόνες που αυτή η έκδοση της εφαρμογής δεν μπορεί να διαβάσει. Ενημερώστε την εφαρμογή.</string>
     <string name="team_scope_all">Τα πάντα</string>
     <string name="team_scope_policy">Κανόνες πρόσβασης</string>
     <string name="team_seats_full">Όλες οι θέσεις είναι πιασμένες. Όποιος αποδεχτεί την πρόσκληση περιμένει μέχρι να ελευθερωθεί ή να προστεθεί μία.</string>
@@ -6021,6 +6058,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d μη αναγνωσμένη απάντηση από την υποστήριξη</item>
         <item quantity="other">%1$d μη αναγνωσμένες απαντήσεις από την υποστήριξη</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d συσκευή</item>
+        <item quantity="other">%1$d συσκευές</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d κανόνας</item>
+        <item quantity="other">%1$d κανόνες</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Συνολικές παραπομπές: %1$d</item>

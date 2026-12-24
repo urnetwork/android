@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">Chạm để thử lấy vị trí.</string>
     <string name="team_access">Quyền truy cập</string>
     <string name="team_add">Thêm vào nhóm</string>
+    <string name="team_ask">Xin được vào</string>
+    <string name="team_ask_about">Bạn đã ở trong nhóm, nhưng thiết bị này chưa vào mạng của nhóm. Dán lời mời của bạn để xin người đã gửi nó.</string>
+    <string name="team_ask_again">Xin lại</string>
+    <string name="team_ask_compare">Người mời bạn thấy số an toàn của thiết bị này. Hãy gọi hoặc gặp họ và kiểm tra xem có đúng số này không. Đừng so sánh trong cuộc trò chuyện hay email mà lời mời đã gửi đến.</string>
+    <string name="team_ask_in">Thiết bị này đã ở trong mạng của nhóm.</string>
+    <string name="team_ask_other_team">Lời mời này dành cho nhóm khác.</string>
+    <string name="team_ask_part">Lời mời này thiếu phần cuối. Hãy dán toàn bộ liên kết.</string>
+    <string name="team_ask_waits">Đang chờ ai đó cho thiết bị này vào</string>
     <string name="team_audit_api_key_created">Đã tạo khóa API</string>
     <string name="team_audit_api_key_deleted">Đã xóa khóa API</string>
     <string name="team_audit_app_disconnected">Ứng dụng của một người đã bị ngắt kết nối</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">Đã ký trên thiết bị này. Có hiệu lực khi bạn trực tuyến.</string>
     <string name="team_remove_projects">Dự án nhận khóa mới</string>
     <string name="team_removed">Đã xóa. Quyền truy cập đã chấm dứt.</string>
+    <string name="team_role_directory">Do nhà cung cấp danh tính quản lý</string>
+    <string name="team_role_empty">Không ai có vai trò này.</string>
+    <string name="team_role_gone">Chính sách không còn mục này.</string>
+    <string name="team_role_group_empty">Không có ai trong nhóm người dùng này.</string>
+    <string name="team_role_group_people">Ai ở trong nhóm người dùng này</string>
+    <string name="team_role_manages">Có thể quản lý</string>
+    <string name="team_role_no_rules">Không quy tắc nào cho truy cập gì ở đây.</string>
+    <string name="team_role_not_in_force">Có hiệu lực khi chính sách được lưu lại</string>
+    <string name="team_role_not_in_team">Không ở trong nhóm</string>
+    <string name="team_role_people">Ai có vai trò này</string>
+    <string name="team_role_rule_number">Quy tắc %1$s</string>
+    <string name="team_role_rule_request">Chỉ sau khi có người duyệt yêu cầu</string>
+    <string name="team_role_rules_shown">%1$s quy tắc đầu tiên trong %2$s</string>
+    <string name="team_role_tag">Thẻ</string>
+    <string name="team_role_tag_devices">Thiết bị có thẻ này</string>
+    <string name="team_role_tag_empty">Không thiết bị nào có thẻ này.</string>
+    <string name="team_role_tag_owners">Ai được gắn thẻ này</string>
+    <string name="team_roles">Vai trò</string>
+    <string name="team_roles_block">Địa chỉ của nhóm</string>
+    <string name="team_roles_block_services">Dành riêng cho dịch vụ của nhóm</string>
+    <string name="team_roles_block_taken">Đã dùng %1$s trên %2$s địa chỉ</string>
+    <string name="team_roles_default_policy">Nhóm này dùng chính sách mà mọi nhóm đều bắt đầu với nó.</string>
+    <string name="team_roles_forked">Nhật ký của nhóm tự mâu thuẫn, nên không hiện gì từ đó.</string>
+    <string name="team_roles_not_held">Thiết bị này chưa kiểm tra chính sách của nhóm.</string>
+    <string name="team_roles_policy_groups">Nhóm người dùng và thẻ trong chính sách</string>
+    <string name="team_roles_range">Dải địa chỉ</string>
+    <string name="team_roles_range_none">Chưa thiết lập</string>
     <string name="team_roles_rules">Vai trò và quy tắc truy cập</string>
+    <string name="team_roles_search">Tìm vai trò, nhóm người dùng và thẻ</string>
+    <string name="team_roles_upgrade">Chính sách của nhóm có quy tắc mà phiên bản ứng dụng này không đọc được. Hãy cập nhật ứng dụng.</string>
     <string name="team_scope_all">Mọi thứ</string>
     <string name="team_scope_policy">Quy tắc truy cập</string>
     <string name="team_seats_full">Tất cả chỗ đã đầy. Người nhận lời mời sẽ chờ đến khi có chỗ trống hoặc chỗ mới.</string>
@@ -5928,6 +5965,12 @@
     </plurals>
     <plurals name="support_unread">
         <item quantity="other">%1$d phản hồi chưa đọc từ bộ phận hỗ trợ</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="other">%1$d thiết bị</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="other">%1$d quy tắc</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">Tổng số giới thiệu: %1$d</item>

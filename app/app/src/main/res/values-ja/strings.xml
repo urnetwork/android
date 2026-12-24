@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">タップして位置情報を取得します。</string>
     <string name="team_access">アクセス</string>
     <string name="team_add">チームに追加</string>
+    <string name="team_ask">参加の承認を依頼</string>
+    <string name="team_ask_about">あなたはチームにいますが、このデバイスはまだチームのネットワークに入っていません。招待を貼り付けて、送った人に依頼してください。</string>
+    <string name="team_ask_again">もう一度依頼</string>
+    <string name="team_ask_compare">あなたを招待した人には、このデバイスの安全番号が表示されます。電話をかけるか直接会って、この番号と同じか確かめてください。招待が届いたチャットやメールでは確かめないでください。</string>
+    <string name="team_ask_in">このデバイスはチームのネットワークに入っています。</string>
+    <string name="team_ask_other_team">これは別のチームへの招待です。</string>
+    <string name="team_ask_part">この招待は最後の部分が欠けています。リンク全体を貼り付けてください。</string>
+    <string name="team_ask_waits">誰かがこのデバイスを承認するのを待っています</string>
     <string name="team_audit_api_key_created">APIキーを作成</string>
     <string name="team_audit_api_key_deleted">APIキーを削除</string>
     <string name="team_audit_app_disconnected">ある人のアプリの接続が解除されました</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">このデバイスで署名しました。オンラインになると有効になります。</string>
     <string name="team_remove_projects">新しい鍵に替わるプロジェクト</string>
     <string name="team_removed">削除しました。アクセスは終了しました。</string>
+    <string name="team_role_directory">ID プロバイダーが管理</string>
+    <string name="team_role_empty">このロールを持つ人はいません。</string>
+    <string name="team_role_gone">ポリシーにはもうありません。</string>
+    <string name="team_role_group_empty">このグループには誰もいません。</string>
+    <string name="team_role_group_people">このグループの人</string>
+    <string name="team_role_manages">管理できるもの</string>
+    <string name="team_role_no_rules">ここからのアクセスを許可するルールはありません。</string>
+    <string name="team_role_not_in_force">ポリシーが次に保存されると有効になります</string>
+    <string name="team_role_not_in_team">チームにいません</string>
+    <string name="team_role_people">このロールを持つ人</string>
+    <string name="team_role_rule_number">ルール %1$s</string>
+    <string name="team_role_rule_request">誰かがリクエストを承認した後のみ</string>
+    <string name="team_role_rules_shown">%2$s 件中、最初の %1$s 件のルール</string>
+    <string name="team_role_tag">タグ</string>
+    <string name="team_role_tag_devices">このタグの付いたデバイス</string>
+    <string name="team_role_tag_empty">このタグの付いたデバイスはありません。</string>
+    <string name="team_role_tag_owners">このタグを付けられる人</string>
+    <string name="team_roles">ロール</string>
+    <string name="team_roles_block">チームのアドレス</string>
+    <string name="team_roles_block_services">チームのサービス用に確保</string>
+    <string name="team_roles_block_taken">%2$s 個中 %1$s 個のアドレスを使用中</string>
+    <string name="team_roles_default_policy">このチームは、どのチームも最初に使うポリシーのままです。</string>
+    <string name="team_roles_forked">チームのログに矛盾があるため、その内容は表示されません。</string>
+    <string name="team_roles_not_held">このデバイスはまだチームのポリシーを確認していません。</string>
+    <string name="team_roles_policy_groups">ポリシー内のグループとタグ</string>
+    <string name="team_roles_range">アドレス範囲</string>
+    <string name="team_roles_range_none">未設定</string>
     <string name="team_roles_rules">ロールとアクセスルール</string>
+    <string name="team_roles_search">ロール、グループ、タグを検索</string>
+    <string name="team_roles_upgrade">チームのポリシーに、このバージョンのアプリでは読めないルールがあります。アプリを更新してください。</string>
     <string name="team_scope_all">すべて</string>
     <string name="team_scope_policy">アクセスルール</string>
     <string name="team_seats_full">空席がありません。招待を承諾した人は、席が空くか追加されるまで待ちます。</string>
@@ -5928,6 +5965,12 @@
     </plurals>
     <plurals name="support_unread">
         <item quantity="other">サポートからの未読の返信 %1$d 件</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="other">%1$d 台のデバイス</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="other">%1$d 件のルール</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">紹介合計: %1$d</item>

@@ -5077,6 +5077,14 @@
     <string name="tap_to_refetch">Gusa ili kujaribu kupata eneo.</string>
     <string name="team_access">Ufikiaji</string>
     <string name="team_add">Ongeza kwenye timu</string>
+    <string name="team_ask">Omba kuingia</string>
+    <string name="team_ask_about">Uko katika timu, lakini kifaa hiki bado hakiko katika mtandao wake. Bandika mwaliko wako ili umuombe aliyeutuma.</string>
+    <string name="team_ask_again">Omba tena</string>
+    <string name="team_ask_compare">Aliyekualika anaona namba ya usalama ya kifaa hiki. Mpigie simu au kutana naye, uhakikishe ni namba hii. Msiilinganishe kwenye gumzo au barua pepe ambayo mwaliko ulikuja nayo.</string>
+    <string name="team_ask_in">Kifaa hiki kiko katika mtandao wa timu.</string>
+    <string name="team_ask_other_team">Mwaliko huu ni wa timu nyingine.</string>
+    <string name="team_ask_part">Mwisho wa mwaliko huu haupo. Bandika kiungo kizima.</string>
+    <string name="team_ask_waits">Inasubiri mtu aruhusu kifaa hiki kuingia</string>
     <string name="team_audit_api_key_created">Ufunguo wa API umeundwa</string>
     <string name="team_audit_api_key_deleted">Ufunguo wa API umefutwa</string>
     <string name="team_audit_app_disconnected">Programu ya mtu mmoja imetenganishwa</string>
@@ -5227,7 +5235,36 @@
     <string name="team_remove_pending">Imetiwa saini kwenye kifaa hiki. Itaanza kufanya kazi ukiwa mtandaoni.</string>
     <string name="team_remove_projects">Miradi itakayopata ufunguo mpya</string>
     <string name="team_removed">Ameondolewa. Ufikiaji wake umeisha.</string>
+    <string name="team_role_directory">Kinasimamiwa na mtoa huduma wa utambulisho</string>
+    <string name="team_role_empty">Hakuna mwenye jukumu hili.</string>
+    <string name="team_role_gone">Hii haipo tena katika sera.</string>
+    <string name="team_role_group_empty">Hakuna mtu katika kikundi hiki.</string>
+    <string name="team_role_group_people">Nani yuko katika kikundi hiki</string>
+    <string name="team_role_manages">Anaweza kusimamia</string>
+    <string name="team_role_no_rules">Hakuna kanuni inayotoa ufikiaji wa chochote hapa.</string>
+    <string name="team_role_not_in_force">Itatumika sera ikihifadhiwa tena</string>
+    <string name="team_role_not_in_team">Hayupo katika timu</string>
+    <string name="team_role_people">Nani ana jukumu hili</string>
+    <string name="team_role_rule_number">Kanuni %1$s</string>
+    <string name="team_role_rule_request">Baada tu ya mtu kuidhinisha ombi</string>
+    <string name="team_role_rules_shown">Kanuni %1$s za kwanza kati ya %2$s</string>
+    <string name="team_role_tag">Lebo</string>
+    <string name="team_role_tag_devices">Vifaa vyenye lebo hii</string>
+    <string name="team_role_tag_empty">Hakuna kifaa chenye lebo hii.</string>
+    <string name="team_role_tag_owners">Nani anaweza kutoa lebo hii</string>
+    <string name="team_roles">Majukumu</string>
+    <string name="team_roles_block">Anwani za timu</string>
+    <string name="team_roles_block_services">Zimetengwa kwa huduma za timu</string>
+    <string name="team_roles_block_taken">Anwani %1$s kati ya %2$s zimechukuliwa</string>
+    <string name="team_roles_default_policy">Timu hii inatumia sera ambayo kila timu huanza nayo.</string>
+    <string name="team_roles_forked">Kumbukumbu ya timu inajipinga, kwa hiyo hakuna chochote kutoka humo kinachoonyeshwa.</string>
+    <string name="team_roles_not_held">Kifaa hiki bado hakijakagua sera ya timu.</string>
+    <string name="team_roles_policy_groups">Vikundi na lebo katika sera</string>
+    <string name="team_roles_range">Masafa ya anwani</string>
+    <string name="team_roles_range_none">Haijawekwa</string>
     <string name="team_roles_rules">Majukumu na kanuni za ufikiaji</string>
+    <string name="team_roles_search">Tafuta majukumu, vikundi na lebo</string>
+    <string name="team_roles_upgrade">Sera ya timu ina kanuni ambazo toleo hili la programu haliwezi kuzisoma. Sasisha programu.</string>
     <string name="team_scope_all">Kila kitu</string>
     <string name="team_scope_policy">Kanuni za ufikiaji</string>
     <string name="team_seats_full">Nafasi zote zimejaa. Anayekubali mwaliko anasubiri hadi nafasi ipatikane au iongezwe.</string>
@@ -6021,6 +6058,14 @@
     <plurals name="support_unread">
         <item quantity="one">Jibu %1$d la usaidizi ambalo halijasomwa</item>
         <item quantity="other">Majibu %1$d ya usaidizi ambayo hayajasomwa</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">Kifaa %1$d</item>
+        <item quantity="other">Vifaa %1$d</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">Kanuni %1$d</item>
+        <item quantity="other">Kanuni %1$d</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Jumla ya rufaa: %1$d</item>
