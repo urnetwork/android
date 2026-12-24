@@ -2,7 +2,6 @@ package com.bringyour.network.ui.bot.tuning
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.programTime
@@ -53,20 +52,19 @@ internal fun tuningRowWords(row: TuningRowUi, locale: Locale): String? = kitFact
     row.providerName.ifEmpty { null },
 )
 
-/** "84 of about 300 runs". */
+/** "Runs: 84 of about 300". */
 @Composable
 internal fun tuningRunsWords(runs: Int, likelyAll: Int): String =
-    pluralStringResource(R.plurals.tuning_runs, likelyAll, kitCount(runs), kitCount(likelyAll))
+    stringResource(R.string.tuning_runs, kitCount(runs), kitCount(likelyAll))
 
-/** "84 of about 300 runs · $4.10 of $25 · about 90 min left". */
+/** "Runs: 84 of about 300 · Used $4.10 of $25 · about 90 min left". A run that was cut off counts as used too. */
 @Composable
 internal fun tuningProgressWords(progress: TuningProgressUi, running: Boolean, locale: Locale): String = kitFacts(
     tuningRunsWords(progress.runs, progress.runs + progress.likelyRuns),
     if (progress.charged) {
         stringResource(R.string.tuning_used, kitMoney(progress.used, KitMoney.Balance, locale), kitMoney(progress.limit, KitMoney.Balance, locale))
     } else {
-        // a try that was cut off counts too, so this can be more than the runs done
-        pluralStringResource(R.plurals.tuning_used_runs, progress.limit.toInt(), kitCount(progress.used), kitCount(progress.limit))
+        stringResource(R.string.tuning_used, kitCount(progress.used), kitCount(progress.limit))
     },
     if (running && 0 < progress.likelySeconds) {
         stringResource(R.string.program_status_time_left, workDuration(progress.likelySeconds, locale))

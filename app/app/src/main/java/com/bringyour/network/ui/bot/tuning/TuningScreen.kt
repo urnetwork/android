@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.tuning
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,8 @@ internal fun TuningScreen(onBack: () -> Unit, openSupport: (() -> Unit)? = null,
         remember(viewModel, model) { viewModel.open(model) }.shown()
             ?: ModelTuningUi(read = pageReadOf(host), name = ui.rows.find { it.key == model }?.name.orEmpty())
     }
+    // a closed page follows nothing any more
+    LaunchedEffect(model) { if (model.isEmpty()) viewModel.leave() }
     TuningFrame(ui, viewModel, opened, viewModel.actions, model, onOpen = { model = it }, onBack, openSupport, host)
 }
 
@@ -73,12 +76,12 @@ internal fun TuningFrame(
         title = when {
             !covered -> stringResource(R.string.tuning_title)
             sending -> stringResource(R.string.tuning_send_title)
-            else -> opened.name
+            else -> opened?.name.orEmpty()
         },
         onBack = if (covered) close else onBack,
     ) {
         KitPanes(
-            detail = opened?.let { { ModelTuningPage(it, modelActions, openSupport, host, named = beside) } },
+            detail = if (opened == null) null else ({ ModelTuningPage(opened, modelActions, openSupport, host, named = beside) }),
             onCloseDetail = close,
         ) {
             TuningList(ui, actions, model, onOpen, host)

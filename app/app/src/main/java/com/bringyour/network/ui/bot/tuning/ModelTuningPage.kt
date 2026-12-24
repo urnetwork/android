@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.bringyour.network.R
@@ -65,7 +65,7 @@ internal fun ModelTuningPage(ui: ModelTuningUi, actions: ModelTuningActions, ope
     val locale = LocalConfiguration.current.locales[0]
     val gone = stringResource(R.string.picker_group_gone)
     val words = pageWords(ui.read, host, empty = gone, failed = stringResource(R.string.models_unread))
-    val current = stringResource(R.string.tuning_in_use)
+    val current = stringResource(R.string.overrun_active)
     KitColumn {
         if (named) title(ui.name, "name")
         if (ui.fullName.isNotEmpty()) note(ui.fullName, "full")
@@ -153,10 +153,13 @@ private fun GoOn(ui: ModelTuningUi, actions: ModelTuningActions) {
     if (ui.act != Sdk.SidecarTuningActGoOn && !ui.canGoOn) return
     var limit by rememberSaveable(ui.tuningId, ui.goOnLimitText) { mutableStateOf(ui.goOnLimitText) }
     if (ui.needsLimit) {
-        LimitField(ui.progress?.charged == true, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid) { limit = it }
+        // another suggestion is another field: this one keeps its own text
+        key(ui.tuningId, ui.goOnLimitText) {
+            LimitField(ui.progress?.charged == true, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid) { limit = it }
+        }
     }
     KitButton(
-        KitAction(stringResource(R.string.tuning_go_on), enabled = ui.canGoOn) { actions.goOn(ui.tuningId, if (ui.needsLimit) limit else "") },
+        KitAction(stringResource(R.string.continue_txt), enabled = ui.canGoOn) { actions.goOn(ui.tuningId, if (ui.needsLimit) limit else "") },
         KitWeight.Primary, fill = true, busy = ui.act == Sdk.SidecarTuningActGoOn,
     )
 }
@@ -216,13 +219,13 @@ private fun KitColumnScope.result(result: TuningResultUi, state: String, locale:
                 add(
                     KitFact(
                         stringResource(R.string.tuning_fact_solved),
-                        stringResource(R.string.tuning_of, kitCount(result.solved), kitCount(result.runs)),
+                        stringResource(R.string.program_status_progress_count, kitCount(result.solved), kitCount(result.runs)),
                     ),
                 )
                 add(
                     KitFact(
                         stringResource(R.string.tuning_fact_solved_before),
-                        stringResource(R.string.tuning_of, kitCount(result.solvedBefore), kitCount(result.runs)),
+                        stringResource(R.string.program_status_progress_count, kitCount(result.solvedBefore), kitCount(result.runs)),
                     ),
                 )
                 if (result.hasChange) {
@@ -243,8 +246,8 @@ private fun KitColumnScope.result(result: TuningResultUi, state: String, locale:
         result.settings.forEach { SettingRow(it) }
     }
     if (result.carefulLost) block("careful-lost") { KitNote(stringResource(R.string.tuning_careful_lost)) }
-    result.careful?.takeIf { it.rough }?.let { careful ->
-        block("careful-rough") { KitNote(pluralStringResource(R.plurals.tuning_careful_rough, careful.runs, kitCount(careful.runs))) }
+    if (result.careful?.rough == true) {
+        block("careful-rough") { KitNote(stringResource(R.string.tuning_careful_rough)) }
     }
     block("covers") { KitNote(stringResource(R.string.tuning_covers)) }
 }
@@ -370,7 +373,7 @@ private fun startFacts(start: TuningStartUi, locale: Locale): List<KitFact> = bu
     if (start.charged) {
         add(
             KitFact(
-                stringResource(R.string.tuning_fact_price),
+                stringResource(R.string.cloud_cost),
                 stringResource(
                     R.string.tuning_about_most,
                     kitMoney(start.likelyNanoUsd, KitMoney.Balance, locale), kitMoney(start.mostNanoUsd, KitMoney.Balance, locale),
@@ -379,11 +382,11 @@ private fun startFacts(start: TuningStartUi, locale: Locale): List<KitFact> = bu
         )
     }
     if (0 < start.likelySeconds) {
-        add(KitFact(stringResource(R.string.tuning_fact_takes), stringResource(R.string.tuning_about, workDuration(start.likelySeconds, locale))))
+        add(KitFact(stringResource(R.string.programs_time), stringResource(R.string.tuning_about, workDuration(start.likelySeconds, locale))))
     }
     add(
         KitFact(
-            stringResource(R.string.tuning_fact_runs),
+            stringResource(R.string.bot_runs),
             stringResource(R.string.tuning_about_most, kitCount(start.likelyRuns), kitCount(start.mostRuns)),
         ),
     )

@@ -72,9 +72,13 @@ internal class TuningViewModel @Inject constructor(private val access: SidecarSd
         ).also { page = it }
     }
 
-    override fun onCleared() {
+    fun leave() {
         page?.close()
+        page = null
+        model = ""
     }
+
+    override fun onCleared() = leave()
 
     override fun refresh() = act { refresh() }
     override fun setQuery(query: String) = act { setQuery(query) }
