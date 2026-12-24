@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import android.content.Context
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -110,7 +111,7 @@ internal class TeamViewModel @Inject constructor(
     }
 
     /** Signs this device in to the network that the person chose, with the sign-in the sdk gave for it. */
-    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt)
+    val entry = NetworkEntry(context, deviceManager)
 
     private fun leave(place: TeamPlace) {
         if (place == TeamPlace.Person) people.controller?.closePerson()
@@ -155,12 +156,24 @@ internal class DeviceApprovalViewModel @Inject constructor(
     val waiting = sidecarPage(host, access, { sidecar, api -> sidecar.openTeamWaitingViewController(api) }, ::teamWaitingController, enrolled = false)
 }
 
-/**
- * Leaves the network this device is signed in to for the one of [byJwt], as a
- * switch of accounts does. Never one that was asked for under another sign-in:
- * the controller that gave it ends with that one.
- */
-internal fun enterNetwork(context: Context, deviceManager: DeviceManager, byJwt: String) {
-    val application = context.applicationContext as? MainApplication ?: return
-    application.switchNetwork(deviceManager.device ?: return, byJwt)
+/** The way from the network this device is signed in to into another of the person's. Main thread. */
+@Stable
+internal class NetworkEntry(private val context: Context, private val deviceManager: DeviceManager) {
+    // the sign-in that the person went no further with, once they heard what the switch would lose here
+    private var declined by mutableStateOf("")
+
+    /**
+     * Leaves the network for the one of [byJwt], as a switch of accounts does. Never one that was asked for under
+     * another sign-in: the controller that gave it ends with that one.
+     */
+    fun enter(byJwt: String) {
+        val application = context.applicationContext as? MainApplication ?: return
+        application.switchNetwork(deviceManager.device ?: return, byJwt) { declined = byJwt }
+    }
+
+    /** [switch] as the page shows and follows it: over, once the person stayed. */
+    fun of(switch: TeamSwitchUi?): TeamSwitchUi? = switch?.takeIf { it.byJwt.isEmpty() || it.byJwt != declined }
+
+    /** Takes up the sign-in where the person stayed before. False for none. */
+    fun again(): Boolean = declined.isNotEmpty().also { declined = "" }
 }

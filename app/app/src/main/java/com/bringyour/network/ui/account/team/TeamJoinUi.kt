@@ -65,7 +65,7 @@ internal fun teamJoinController(controller: SidecarTeamJoinViewController) = obj
 @HiltViewModel
 internal class TeamJoinViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
-    @ApplicationContext private val context: Context,
+    @ApplicationContext context: Context,
 ) : ViewModel() {
     val page = apiPage(deviceManager, { api -> api.openSidecarTeamJoinViewController() }, ::teamJoinController)
 
@@ -97,5 +97,5 @@ internal class TeamJoinViewModel @Inject constructor(
         invite = TextFieldValue()
     }
 
-    fun enter(byJwt: String) = enterNetwork(context, deviceManager, byJwt)
+    val entry = NetworkEntry(context, deviceManager)
 }

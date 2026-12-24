@@ -98,17 +98,23 @@ internal class SidecarSignOut(
     private var holder: KitHolder<*, SignOutUi>? by mutableStateOf(null)
     private var controller: SidecarSignOutViewController? = null
     private var following: Job? = null
+    private var stayed: () -> Unit = {}
 
     /** What the question shows, null while nothing is asked. */
     val ui: SignOutUi? get() = holder?.snapshot?.takeIf { it.stepId != Sdk.SidecarSignOutStepNone && it.stepId != Sdk.SidecarSignOutStepDone }
 
-    /** Asks the person, unless a question is up. [signedOut] signs the app itself out: at once where this phone is in no network. */
-    fun begin(signedOut: () -> Unit) {
-        if (controller != null) return
+    /**
+     * Asks the person, unless a question is up. Where they [confirmed] already what they do, as on Sessions or before a
+     * switch of networks, it asks only about what would be lost or left here (owner decision 1250). [signedOut] signs the
+     * app itself out: at once where this phone is in no network. [stayed] hears that the person kept everything as it is.
+     */
+    fun begin(confirmed: Boolean = false, stayed: () -> Unit = {}, signedOut: () -> Unit) {
+        if (controller != null) return stayed()
         val opened = open() ?: return signedOut()
         val held = KitHolder(scope, signOutController(opened))
         controller = opened
         holder = held
+        this.stayed = stayed
         // it goes on behind the app too
         held.start()
         following = scope.launch {
@@ -116,7 +122,7 @@ internal class SidecarSignOut(
             end()
             signedOut()
         }
-        opened.ask()
+        if (confirmed) opened.askIfAnythingIsLost() else opened.ask()
     }
 
     /** Whoever was asked is signed in no more, as after a sign-in that ended by itself. */
@@ -124,6 +130,7 @@ internal class SidecarSignOut(
 
     private fun end() {
         controller = null
+        stayed = {}
         holder?.close()
         holder = null
         // last: the end of a sign-out that is done runs in it
@@ -153,6 +160,9 @@ internal class SidecarSignOut(
 
     /** Everything stays as it is. Nothing once the sign-out is on its way. */
     override fun cancel() {
-        if (ui?.stepId != Sdk.SidecarSignOutStepSigningOut) end()
+        if (controller == null || ui?.stepId == Sdk.SidecarSignOutStepSigningOut) return
+        val kept = stayed
+        end()
+        kept()
     }
 }

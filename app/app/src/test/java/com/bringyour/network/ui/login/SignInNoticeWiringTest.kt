@@ -82,11 +82,12 @@ class SignInNoticeWiringTest {
 
         // the app's own sign-outs go through logout() and leave no notice; the
         // account deletion's through logout(signedOutDevice), which signs out
-        // only the deleted account's device, through logout()
+        // only the deleted account's device, through logout(); a switch of
+        // accounts asks first (ShellWiringTest), and then does the same
         for ((path, call) in listOf(
             "ui/components/AccountSwitcher.kt" to ".logout()",
             "ui/settings/SettingsScreen.kt" to ".logout(signedOutDevice)",
-            "ui/login/SwitchAccountScreen.kt" to ".logout()",
+            "ui/login/SwitchAccountScreen.kt" to ".leaveForAnother {",
         )) {
             val text = source(path)
             assertTrue(path, text.contains(call))
