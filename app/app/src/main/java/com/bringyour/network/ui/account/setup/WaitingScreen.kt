@@ -51,13 +51,20 @@ internal interface WaitingActions {
 }
 
 @Composable
-internal fun WaitingScreen(viewModel: WaitingViewModel, onBack: () -> Unit) {
-    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onBack)
+internal fun WaitingScreen(viewModel: WaitingViewModel, onTakeBack: () -> Unit, onBack: () -> Unit) {
+    WaitingFrame(viewModel.page.shown(), viewModel.hostState.now(), viewModel.code, viewModel, onTakeBack, onBack)
 }
 
 /** The page in its frame: who lets this device in, the number they compare, and the person's own way in by their recovery code. */
 @Composable
-internal fun WaitingFrame(ui: WaitingUi?, host: SidecarHostState, code: TypedCode, actions: WaitingActions, onBack: () -> Unit) {
+internal fun WaitingFrame(
+    ui: WaitingUi?,
+    host: SidecarHostState,
+    code: TypedCode,
+    actions: WaitingActions,
+    onTakeBack: () -> Unit = {},
+    onBack: () -> Unit,
+) {
     // it runs: back to the page that waited for it
     if (host == SidecarHostState.Online) LaunchedEffect(Unit) { onBack() }
     var opened by rememberSaveable { mutableStateOf(false) }
@@ -72,6 +79,9 @@ internal fun WaitingFrame(ui: WaitingUi?, host: SidecarHostState, code: TypedCod
         KitColumn {
             read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, code, actions, opened) { opened = true }
+                if (ui?.hasOldDevice == true) {
+                    block("old") { KitButton(KitAction(stringResource(R.string.take_back_title), onClick = onTakeBack), KitWeight.Text) }
+                }
             }
             if (ui?.offline == true) block("offline") { KitNote(stringResource(R.string.sidecar_state_no_connection), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
         }

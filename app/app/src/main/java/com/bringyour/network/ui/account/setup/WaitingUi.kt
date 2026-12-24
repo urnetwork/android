@@ -40,6 +40,8 @@ internal data class WaitingUi(
     // three lines, "" while there is none to compare
     val safetyNumber: String = "",
     val urCommand: String = "",
+    // this device started new, and the old one can still come back
+    val hasOldDevice: Boolean = false,
     val canEnterCode: Boolean = false,
     // the network can be asked once more, and is being asked
     val canLookAgain: Boolean = false,
@@ -74,6 +76,7 @@ internal fun waitingController(controller: SidecarWaitingViewController) = objec
         offline = snapshot.offline,
         safetyNumber = snapshot.safetyNumber,
         urCommand = snapshot.urCommand,
+        hasOldDevice = snapshot.hasOldDevice,
         canEnterCode = snapshot.canEnterCode,
         canLookAgain = snapshot.canLookAgain,
         looking = snapshot.looking,
