@@ -93,6 +93,7 @@ class SdkSidecarHost @Inject constructor(
     )
 
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
+    private val forgetsFlow = MutableStateFlow(true)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -162,6 +163,7 @@ class SdkSidecarHost @Inject constructor(
         val kept = setOfNotNull(app, searchSession.value, wakeSession.value, fillSession)
         (held + opened).filterNot(kept::contains).forEach { it.close() }
 
+        forgetsFlow.value = snapshot.forgets
         stateFlow.value = sidecarHostStateOf(
             snapshot.stateId, snapshot.reasonId, snapshot.message, retry = retryRefused.takeIf { snapshot.canRetry },
         )
@@ -187,6 +189,8 @@ class SdkSidecarHost @Inject constructor(
     private fun isOpen(session: SdkSidecarSession): Boolean = host?.isOpen(session.id) == true
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
+
+    override val forgets: StateFlow<Boolean> = forgetsFlow.asStateFlow()
 
     override val events: SharedFlow<SidecarHostEvent> = eventsFlow.asSharedFlow()
 
@@ -544,7 +548,7 @@ class SdkSidecarHost @Inject constructor(
 // disclosures are read in the app's own language, which a person can set apart from the phone's
 private fun languageTagOf(configuration: Configuration): String = configuration.locales[0].toLanguageTag()
 
-/** The directory under noBackupFilesDir that holds each network's state. */
+/** The directory under noBackupFilesDir that holds each person's state. */
 internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 
 /**

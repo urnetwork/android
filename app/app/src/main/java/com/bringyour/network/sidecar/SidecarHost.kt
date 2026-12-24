@@ -18,6 +18,14 @@ import kotlinx.coroutines.flow.StateFlow
 interface SidecarHost {
     val state: StateFlow<SidecarHostState>
 
+    /**
+     * Whether what a screen holds is of somebody who has left this device, or
+     * whom the sign-in doesn't name. It can be so in any state: another person
+     * can sign in while the app is away. The sdk decides it
+     * (SidecarAppHostSnapshot.forgets), and it is never behind [state].
+     */
+    val forgets: StateFlow<Boolean>
+
     val events: SharedFlow<SidecarHostEvent>
 
     /** What the Developer screen shows beside the state. */
@@ -101,7 +109,11 @@ sealed interface SidecarHostState {
         // answered Failed, or something else stopped Unlock("")
         const val UNAVAILABLE_KEYSTORE_FAILED = "keystore_failed"
 
-        // NewSidecarLocal refused, or the network id names no instance
+        // the sign-in doesn't say who it is of, so nobody's state opens; a
+        // new sign-in mends it
+        const val UNAVAILABLE_PERSON_UNKNOWN = "person_unknown"
+
+        // NewSidecarLocal refused
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
     }
 }

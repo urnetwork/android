@@ -207,6 +207,37 @@ class CalendarLinksScreenModelTest {
         assertEquals(CalendarLinksStatus.Host(SidecarHostState.Paused), model.ui.status)
     }
 
+    @Test
+    fun anotherPersonWhoSignsInWhileThePageIsPausedSeesNoRowOfTheLast() {
+        // the page hears of it while it is away, or only once the next person's Sidecar runs
+        for (heard in listOf(true, false)) {
+            val fixture = Fixture()
+            val model = fixture.model
+            val ana = Source()
+            model.setSource(SidecarHostState.Online, ana)
+            model.show()
+            fixture.answer(ana, CalendarLinksRead.Loaded(listOf(link)))
+            assertEquals(listOf(link), model.ui.rows)
+            model.setSource(SidecarHostState.Paused, ana)
+            assertTrue(model.ui.rows.isEmpty())
+
+            ana.signInCurrent = false
+            if (heard) {
+                model.setSource(SidecarHostState.Paused, null)
+                model.setSource(SidecarHostState.Starting, null)
+                assertTrue(model.ui.rows.isEmpty())
+            }
+            val ben = Source()
+            model.setSource(SidecarHostState.Online, ben)
+            assertEquals(CalendarLinksStatus.Loading, model.ui.status)
+            assertTrue(model.ui.rows.isEmpty())
+            // a read that fails keeps the rows it had, and there are none
+            fixture.answer(ben, CalendarLinksRead.Failed)
+            assertEquals(CalendarLinksStatus.Failed, model.ui.status)
+            assertTrue(model.ui.rows.isEmpty())
+        }
+    }
+
     private fun stateEvent(generation: Long, state: String): SidecarHostEvent = SidecarHostEvent(
         SidecarHostEvent.KIND_STATE, mapOf(SidecarHostEvent.FIELD_STATE to state), generation,
     )

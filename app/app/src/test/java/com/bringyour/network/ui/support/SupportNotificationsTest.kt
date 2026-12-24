@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.support
 
-import com.bringyour.network.sidecar.SidecarHostState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -20,7 +19,7 @@ class SupportNotificationsTest {
             events.add("withdraw")
         }
     }).apply {
-        setHost(SidecarHostState.Online)
+        setForgets(false)
         setOwner("a")
     }
 
@@ -47,14 +46,14 @@ class SupportNotificationsTest {
     @Test
     fun whatWasShownGoesWithThePersonItWasFor() {
         notifications.setOwner("a")
-        notifications.setHost(SidecarHostState.Paused)
+        notifications.setForgets(false)
         assertEquals(listOf<String>(), events)
         notifications.setOwner("b")
         assertEquals(listOf("withdraw"), events)
-        notifications.setHost(SidecarHostState.NotSignedIn)
+        notifications.setForgets(true)
         assertEquals(listOf("withdraw", "withdraw"), events)
         // nobody is open now, so there is nothing of theirs to take away
-        notifications.setHost(SidecarHostState.Off)
+        notifications.setForgets(true)
         assertEquals(2, events.size)
     }
 

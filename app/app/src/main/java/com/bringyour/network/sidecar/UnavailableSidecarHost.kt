@@ -20,6 +20,8 @@ class UnavailableSidecarHost @Inject constructor() : SidecarHost {
     override val state: StateFlow<SidecarHostState> =
         MutableStateFlow<SidecarHostState>(SidecarHostState.Off).asStateFlow()
 
+    override val forgets: StateFlow<Boolean> = MutableStateFlow(true).asStateFlow()
+
     override val events: SharedFlow<SidecarHostEvent> =
         MutableSharedFlow<SidecarHostEvent>().asSharedFlow()
 

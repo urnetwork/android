@@ -35,6 +35,7 @@ class SidecarStatePresentationTest {
             SidecarHostState.Unavailable("enroll_refused") to R.string.sidecar_state_enroll_refused,
             SidecarHostState.Unavailable("keystore_failed") to R.string.sidecar_state_keystore_failed,
             SidecarHostState.Unavailable("open_failed") to R.string.sidecar_state_open_failed,
+            SidecarHostState.Unavailable("person_unknown") to R.string.sidecar_state_not_signed_in,
             SidecarHostState.Unavailable("unknown_state") to R.string.sidecar_state_unavailable,
         )
         for ((state, lineId) in expected) {
