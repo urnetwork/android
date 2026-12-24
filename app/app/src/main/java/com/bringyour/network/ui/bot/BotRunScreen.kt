@@ -39,6 +39,8 @@ internal class BotRunDestinations(
     val leftOpenItem: (runId: String, agentId: String, itemKey: String) -> Unit = { _, _, _ -> },
     val attachedRuns: (BotAttachedRunsRoute) -> Unit = {},
     val plan: (BotRunPlanRoute) -> Unit = {},
+    // the Go app that a file of the source is of (T73)
+    val build: ((path: String) -> Unit)? = null,
 )
 
 /**
@@ -54,7 +56,7 @@ internal fun BotRunScreen(
 ) {
     val file by viewModel.files.shown.collectAsStateWithLifecycle()
     if (!file.ui.closed) {
-        BotFileScreen(viewModel.files, viewModel.fileHost)
+        BotFileScreen(viewModel.files, viewModel.fileHost, destinations.build)
         return
     }
     val context = LocalContext.current
