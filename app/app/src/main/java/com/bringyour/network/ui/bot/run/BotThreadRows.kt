@@ -394,6 +394,7 @@ private fun RequestRow(request: BotThreadRequest) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(request.title, answered).orEmpty(), style = KitType.detail, color = TextMuted)
         if (request.message.isNotEmpty()) Text(request.message, style = KitType.detail.merge(writtenText), color = TextFaint)
+        if (request.maybeCharged) Text(stringResource(R.string.bot_run_maybe_charged), style = KitType.detail, color = TextFaint)
     }
 }
 

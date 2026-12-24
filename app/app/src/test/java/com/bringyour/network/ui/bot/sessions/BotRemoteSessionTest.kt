@@ -64,6 +64,13 @@ class BotRemoteSessionTest {
         assertTrue(failed(Sdk.SidecarThreadTellUnsure, "r0").canAnswer)
     }
 
+    // a second try costs again, so the card of a session elsewhere says that the first may have been paid (decision 1246)
+    @Test
+    fun aCallThatMayHaveBeenPaidIsSaidToBe() {
+        assertTrue(card(enclave, choice.copy(maybeCharged = true)).maybeCharged)
+        assertFalse(card(enclave).maybeCharged)
+    }
+
     @Test
     fun anAnswerOnItsWayWaits() = assertTrue(card(enclave.copy(told = BotThreadTold(answeringId = "r1"))).sending)
 
