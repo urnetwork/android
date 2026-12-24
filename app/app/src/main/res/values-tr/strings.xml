@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">Hesap: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Aylık faturalandırılır · istediğiniz zaman iptal edin</string>
     <string name="plan_billed_yearly_price_for_country">Yılda bir kez faturalandırılır · %1$s için fiyat</string>
-    <string name="plan_change_bank_confirm">Bankanız bu ödemeyi onaylamak istiyor. İşlemi tarayıcıda tamamlayın, ardından buraya dönün.</string>
+    <string name="plan_change_bank_confirm">Bu ödemeyi tarayıcıda tamamlayın, ardından buraya dönün.</string>
     <string name="plan_change_credit">Ayınızın kullanılmayan günleri için %1$s düştük.</string>
     <string name="plan_change_pay">%1$s öde</string>
     <string name="plan_change_to_pay_today">Bugün ödenecek: %1$s</string>

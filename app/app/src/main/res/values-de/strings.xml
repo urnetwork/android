@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">Konto: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Monatlich abgerechnet · jederzeit kündbar</string>
     <string name="plan_billed_yearly_price_for_country">Einmal jährlich abgerechnet · Preis für %1$s</string>
-    <string name="plan_change_bank_confirm">Deine Bank möchte diese Zahlung bestätigen. Schließe das im Browser ab und komm dann hierher zurück.</string>
+    <string name="plan_change_bank_confirm">Schließe diese Zahlung im Browser ab und komm dann hierher zurück.</string>
     <string name="plan_change_credit">Wir haben %1$s für die ungenutzten Tage deines Monats abgezogen.</string>
     <string name="plan_change_pay">%1$s bezahlen</string>
     <string name="plan_change_to_pay_today">Heute zu zahlen: %1$s</string>

@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">Account: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Maandelijks gefactureerd · altijd opzegbaar</string>
     <string name="plan_billed_yearly_price_for_country">Eenmaal per jaar gefactureerd · prijs voor %1$s</string>
-    <string name="plan_change_bank_confirm">Je bank wil deze betaling bevestigen. Rond het af in de browser en kom daarna hier terug.</string>
+    <string name="plan_change_bank_confirm">Rond deze betaling af in de browser en kom daarna hier terug.</string>
     <string name="plan_change_credit">We hebben %1$s afgetrokken voor de ongebruikte dagen van je maand.</string>
     <string name="plan_change_pay">%1$s betalen</string>
     <string name="plan_change_to_pay_today">Vandaag te betalen: %1$s</string>

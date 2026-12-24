@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">الحساب: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">يُدفع شهريًا · يمكنك الإلغاء في أي وقت</string>
     <string name="plan_billed_yearly_price_for_country">يُدفع مرة واحدة سنويًا · السعر لـ %1$s</string>
-    <string name="plan_change_bank_confirm">يريد البنك الذي تتعامل معه تأكيد هذه الدفعة. أكمل التأكيد في المتصفح، ثم عد إلى هنا.</string>
+    <string name="plan_change_bank_confirm">أكمل هذه الدفعة في المتصفح، ثم عد إلى هنا.</string>
     <string name="plan_change_credit">خصمنا %1$s مقابل الأيام غير المستخدمة من شهرك.</string>
     <string name="plan_change_pay">ادفع %1$s</string>
     <string name="plan_change_to_pay_today">المبلغ المستحق اليوم: %1$s</string>

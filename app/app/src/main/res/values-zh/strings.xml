@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">账户：%1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">按月扣费 · 可随时取消</string>
     <string name="plan_billed_yearly_price_for_country">每年扣费一次 · %1$s 价格</string>
-    <string name="plan_change_bank_confirm">您的银行需要确认这笔付款。请在浏览器中完成确认，然后返回此处。</string>
+    <string name="plan_change_bank_confirm">请在浏览器中完成这笔付款，然后返回此处。</string>
     <string name="plan_change_credit">我们已扣减 %1$s，抵扣您当月未使用的天数。</string>
     <string name="plan_change_pay">支付 %1$s</string>
     <string name="plan_change_to_pay_today">今日应付：%1$s</string>

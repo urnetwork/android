@@ -1301,7 +1301,7 @@
     <string name="plan_account_name">アカウント：%1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">月ごとに請求 · いつでもキャンセル可</string>
     <string name="plan_billed_yearly_price_for_country">年1回請求 · %1$s向け価格</string>
-    <string name="plan_change_bank_confirm">ご利用の銀行がこのお支払いの確認を求めています。ブラウザーで手続きを完了してから、ここに戻ってください。</string>
+    <string name="plan_change_bank_confirm">ブラウザーでこのお支払いを完了してから、ここに戻ってください。</string>
     <string name="plan_change_credit">今月分の未使用日数に対して %1$s を差し引きました。</string>
     <string name="plan_change_pay">%1$s を支払う</string>
     <string name="plan_change_to_pay_today">本日のお支払い額: %1$s</string>
