@@ -7,10 +7,12 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.SESSION_SHORT_ID_LENGTH
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.sdk.Sdk
@@ -29,6 +31,8 @@ internal data class TeamUi(
     val seats: TeamSeats?,
     val attention: List<TeamWaits>,
     val sections: List<TeamSection>,
+    // what the row Sdk.SidecarTeamRowCharges shows
+    val charges: TeamChargesUi?,
     val showAdd: Boolean,
     val addReasonId: String,
     val showJoin: Boolean,
@@ -55,6 +59,13 @@ internal data class TeamSection(val id: String, val rows: List<TeamEntry>)
 /** One place to go on the Team page: Sdk.SidecarTeamRow*. */
 @Immutable
 internal data class TeamEntry(val id: String, val count: Long?, val countOver: Boolean, val enabled: Boolean, val reasonId: String)
+
+/** Whether the Team pays for its members' data on other networks' sites, and why the person can't change that, "" where they can. */
+@Immutable
+internal data class TeamChargesUi(val allowed: Boolean, val reasonId: String, val change: TeamChargesChange?)
+
+@Immutable
+internal data class TeamChargesChange(val id: Long, val stateId: String, val error: TeamRefusal?)
 
 @Immutable
 internal data class TeamNetwork(val id: String, val name: String, val roleId: String, val tierId: String, val current: Boolean)
@@ -102,6 +113,13 @@ internal fun teamController(controller: SidecarTeamViewController) = object : Ki
                 },
             )
         },
+        charges = snapshot.charges?.let { charges ->
+            TeamChargesUi(
+                allowed = charges.allowed,
+                reasonId = charges.reasonId,
+                change = charges.change?.let { TeamChargesChange(it.id, it.stateId, teamRefusal(it.errorId, it.errorMessage)) },
+            )
+        },
         showAdd = snapshot.showAdd,
         addReasonId = snapshot.addReasonId,
         showJoin = snapshot.showJoin,
@@ -132,6 +150,20 @@ internal fun teamRole(id: String): Int = when (id) {
     Sdk.SidecarTeamRoleMember -> R.string.team_people_role_member
     else -> R.string.team_people_role_unavailable
 }
+
+/** A person's name: their address, else that there is none. It is never an id, which stands in the second line ([teamPersonId]). */
+@Composable
+internal fun teamPersonName(email: String): String =
+    if (email.isEmpty()) stringResource(R.string.team_person_no_email) else pageAddress(email)
+
+/** The start of the id of a person without an address, which tells two of them apart; null for one with an address. */
+@Composable
+internal fun teamPersonId(email: String, id: String): String? = if (email.isEmpty()) teamShortId(id) else null
+
+/** An id as a line of facts has room for it; null for none. */
+@Composable
+internal fun teamShortId(id: String): String? =
+    if (id.isEmpty()) null else stringResource(R.string.sessions_id, id.take(SESSION_SHORT_ID_LENGTH))
 
 /** A plan's name; null for one that is not known. */
 @Composable

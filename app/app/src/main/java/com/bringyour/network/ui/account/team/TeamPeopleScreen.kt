@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,6 +32,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
@@ -147,7 +149,7 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
             },
         ) { person ->
             KitRow(
-                title = person.shownName(),
+                title = teamPersonName(person.email),
                 modifier = Modifier.semantics { isSensitiveData = true },
                 supporting = person.facts(),
                 end = KitEnd.Go(),
@@ -159,13 +161,11 @@ internal fun TeamPeopleFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
 
 private val noPeople = KitWindow<TeamPerson>(emptyList(), KitNewest.First)
 
-// their address, else the id the Team knows them by
-private fun TeamPerson.shownName(): String = pageAddress(email.ifEmpty { key })
-
-// the person's own mark, the role, and what is not finished about them
+// the person's own mark, what tells one without an address apart, the role, and what is not finished about them
 @Composable
 private fun TeamPerson.facts(): String? = kitFacts(
     if (me) stringResource(R.string.team_people_you) else null,
+    teamPersonId(email, key),
     stringResource(teamRole(roleId)),
     if (pending) stringResource(R.string.team_people_pending) else null,
 )
@@ -175,8 +175,8 @@ private fun TeamPerson.facts(): String? = kitFacts(
 private fun TeamRemovalOwed(memberId: String, ui: TeamPeopleUi, actions: TeamPeopleActions) {
     val email = ui.people.rows.firstOrNull { it.key == memberId }?.email.orEmpty()
     KitAttention(
-        title = pageAddress(email.ifEmpty { memberId }),
-        body = stringResource(R.string.team_removal_owed),
+        title = teamPersonName(email),
+        body = kitFacts(teamPersonId(email, memberId), stringResource(R.string.team_removal_owed)),
         actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = { actions.remove(memberId) })),
     )
 }
@@ -194,7 +194,7 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
         notAllowed = stringResource(R.string.team_people_role_refused),
         unavailable = teamSignInWords(read),
     )
-    KitScreen(title = open?.person?.shownName() ?: stringResource(R.string.team_people), onBack = onBack) {
+    KitScreen(title = open?.person?.let { teamPersonName(it.email) } ?: stringResource(R.string.team_people), onBack = onBack) {
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh) {
                 if (open == null) {
@@ -233,7 +233,7 @@ internal fun TeamPersonFrame(ui: TeamPeopleUi?, host: SidecarHostState, actions:
 @Composable
 internal fun TeamRemovalSheet(removal: TeamRemovalUi, actions: TeamPeopleActions) {
     KitSheet(
-        title = stringResource(R.string.models_remove_title, pageAddress(removal.email.ifEmpty { removal.memberId })),
+        title = if (removal.email.isEmpty()) stringResource(R.string.team_remove) else stringResource(R.string.models_remove_title, pageAddress(removal.email)),
         onDismiss = { actions.closeRemoval(removal.id) },
         foot = { TeamRemovalFoot(removal, actions) },
         content = { TeamRemovalContent(removal) },
@@ -271,6 +271,7 @@ internal fun TeamRemovalFoot(removal: TeamRemovalUi, actions: TeamPeopleActions)
 
 @Composable
 internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
+    teamPersonId(removal.email, removal.memberId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     when (removal.stateId) {
         Sdk.SidecarTeamStepChecking -> KitSkeleton(1)
         Sdk.SidecarTeamStepFailed -> removal.error?.let { KitNote(teamRefusalText(it)) }

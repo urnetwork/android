@@ -40,8 +40,8 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageReadOf
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.shown
@@ -276,7 +276,7 @@ private fun ConnectedSite(site: ConnectedSiteUi, selected: Boolean, onOpen: () -
 
 @Composable
 private fun ConnectedSiteUi.signedIn(): String? =
-    if (signedInMillis == 0L) null else stringResource(R.string.sessions_signed_in, pageTime(signedInMillis))
+    if (signedInMillis == 0L) null else stringResource(R.string.sessions_signed_in, pageDate(signedInMillis))
 
 /** One site: what it may charge and what it used, and taking back either its payment or its sign-in. */
 @Composable
