@@ -60,6 +60,7 @@ internal fun gitFingerprintText(fingerprint: GitFingerprint): String = pageAddre
 @Composable
 internal fun gitNoticeText(notice: GitNotice): String? = when (notice.id) {
     Sdk.SidecarGitNoticePersonSaved, Sdk.SidecarGitNoticeRepositoryKey -> stringResource(R.string.agent_prefs_saved)
+    Sdk.SidecarGitNoticePersonNoAddress -> stringResource(R.string.git_address_not_made)
     Sdk.SidecarGitNoticeKeyRemoved -> stringResource(R.string.git_key_removed)
     Sdk.SidecarGitNoticeHostAdded, Sdk.SidecarGitNoticeRepositoryAdded -> stringResource(R.string.git_added, pageAddress(notice.name))
     Sdk.SidecarGitNoticeHostIsThere -> stringResource(R.string.git_is_there, pageAddress(notice.name))

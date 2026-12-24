@@ -24,6 +24,8 @@ internal data class GitUi(
     val canChange: Boolean = false,
     val person: GitPerson? = null,
     val suggested: GitPerson? = null,
+    // a SidecarGitAddress* value: whether the suggested address receives mail
+    val addressId: String = "",
     // a SidecarGitAskPerson* value
     val askPersonId: String = "",
     val keys: List<GitKey> = emptyList(),
@@ -121,6 +123,7 @@ internal class SdkGitController(override val viewController: SidecarGitViewContr
             canChange = snapshot.canChange,
             person = snapshot.person?.let(::person),
             suggested = snapshot.suggested?.let(::person),
+            addressId = snapshot.addressId,
             askPersonId = snapshot.askPersonId,
             keys = sdkValues(keys.len(), keys::get, ::key),
             hosts = sdkValues(hosts.len(), hosts::get, ::host),

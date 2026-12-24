@@ -12,7 +12,9 @@ import javax.inject.Inject
 /** What Git and sign-ins lets the person do. Each is the person's own act; none is an agent's. */
 internal interface GitActions {
     fun refresh() = Unit
-    fun setPerson(name: String, email: String) = Unit
+
+    /** Saves the name for commits, and with [makesAddress] makes the suggested address in Burner. */
+    fun setPerson(name: String, email: String, makesAddress: Boolean) = Unit
 
     /** Makes a key here, in the place of [replacesKey] or, for "", as a further one. */
     fun makeKey(replacesKey: String, name: String) = Unit
@@ -55,7 +57,9 @@ class GitViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAcce
         private val controller get() = page.controller
 
         override fun refresh() = controller?.refresh() ?: Unit
-        override fun setPerson(name: String, email: String) = controller?.setPerson(name, email) ?: Unit
+        override fun setPerson(name: String, email: String, makesAddress: Boolean) =
+            controller?.setPerson(name, email, makesAddress) ?: Unit
+
         override fun makeKey(replacesKey: String, name: String) = controller?.makeKey(replacesKey, name) ?: Unit
         override fun bringKey(replacesKey: String, name: String, privateKey: ByteArray, passphrase: ByteArray) {
             try {

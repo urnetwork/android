@@ -16,6 +16,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -174,16 +175,27 @@ private fun GitPersonSheet(ui: GitUi, actions: GitActions, onDismiss: () -> Unit
     val offered = ui.person ?: ui.suggested
     var name by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(offered?.name.orEmpty())) }
     var email by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(offered?.email.orEmpty())) }
+    var makes by rememberSaveable { mutableStateOf(true) }
     KitSheet(stringResource(R.string.git_person), onDismiss, foot = {
         GitFormFoot(
             stringResource(R.string.save), enabled = name.text.isNotBlank() && email.text.isNotBlank() && ui.actId.isEmpty(),
             busy = ui.actId == Sdk.SidecarGitActSetPerson, onDismiss = onDismiss,
-        ) { actions.setPerson(name.text, email.text) }
-    }) { GitPersonFields(ui, name, email, { name = it }, { email = it }) }
+        ) { actions.setPerson(name.text, email.text, makes) }
+    }) { GitPersonFields(ui, name, email, makes, { name = it }, { email = it }, { makes = it }) }
 }
 
 @Composable
-internal fun GitPersonFields(ui: GitUi, name: TextFieldValue, email: TextFieldValue, onName: (TextFieldValue) -> Unit, onEmail: (TextFieldValue) -> Unit) {
+internal fun GitPersonFields(
+    ui: GitUi,
+    name: TextFieldValue,
+    email: TextFieldValue,
+    makes: Boolean,
+    onName: (TextFieldValue) -> Unit,
+    onEmail: (TextFieldValue) -> Unit,
+    onMakes: (Boolean) -> Unit,
+) {
+    // what is known is of the offered address alone
+    val addressId = if (email.text.trim().equals(ui.suggested?.email, ignoreCase = true)) ui.addressId else Sdk.SidecarGitAddressUnknown
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         KitNote(stringResource(R.string.git_person_note))
         URTextInput(value = name, onValueChange = onName, label = stringResource(R.string.name_label))
@@ -192,8 +204,10 @@ internal fun GitPersonFields(ui: GitUi, name: TextFieldValue, email: TextFieldVa
             onValueChange = onEmail,
             label = stringResource(R.string.site_app_email),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false),
-            supportingText = stringResource(R.string.git_person_mail),
+            isValid = addressId != Sdk.SidecarGitAddressNotReady,
+            supportingText = stringResource(if (addressId == Sdk.SidecarGitAddressNotReady) R.string.git_address_not_ready else R.string.git_person_mail),
         )
+        if (addressId == Sdk.SidecarGitAddressFree) KitGroup { KitRow(stringResource(R.string.git_make_address), titleLines = KIT_WHOLE, end = KitEnd.Switch(makes, onMakes)) }
         GitFormNotice(ui)
     }
 }
