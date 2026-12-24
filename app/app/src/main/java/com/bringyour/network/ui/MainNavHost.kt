@@ -216,6 +216,8 @@ import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
 import com.bringyour.network.ui.kit.KitTabMark
+import com.bringyour.network.ui.account.signout.LocalSignOutLinks
+import com.bringyour.network.ui.account.signout.SignOutLinks
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalSetUp
@@ -604,6 +606,15 @@ private fun MainNavHostContent(
     // or here, where this device lost its keys
     val lostKeys: () -> Unit = remember(navController) {
         { navController.navigate(Route.LostKeys) { launchSingleTop = true } }
+    }
+
+    // what the question before a sign-out leads to instead
+    val signOutLinks = remember(navController) {
+        SignOutLinks(
+            // on a device that is set up the set-up page makes a code
+            recoveryCode = setUp,
+            devices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } },
+        )
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -1300,7 +1311,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
-                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys, LocalSignOutLinks provides signOutLinks) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,

@@ -1,0 +1,155 @@
+package com.bringyour.network.ui.account.signout
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import com.bringyour.network.ui.bot.programs.strings
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.KitHolder
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarSignOutSnapshot
+import com.bringyour.sdk.SidecarSignOutViewController
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+/** What signing this phone out of its network takes (sidecar_sign_out_view_controller.go). */
+@Immutable
+internal data class SignOutUi(
+    // each yes names the version it was given to
+    val version: Long,
+    // Sdk.SidecarSignOutStep*
+    val stepId: String,
+    // Sdk.SidecarSignOutUnsaved*
+    val unsavedId: String = "",
+    val unsavedSessionCount: Int = 0,
+    val unreadSessionCount: Int = 0,
+    // where the network's storage stays: a device by its name, or with URnetwork. Neither while that isn't known
+    val storageDevice: String = "",
+    val storageHosted: Boolean = false,
+    // nothing could let the person in again
+    val lastDevice: Boolean = false,
+    val folderCount: Int = 0,
+    val mailboxCount: Int = 0,
+    val vaultCount: Int = 0,
+    val byteCount: Long = 0,
+    val otherNames: List<String> = emptyList(),
+    val moreDeviceCount: Int = 0,
+    val morePersonCount: Int = 0,
+    // Sdk.SidecarSignOut* where it didn't go through
+    val errorId: String = "",
+)
+
+/** The person's answers. A yes counts only for what the page showed as [SignOutUi.version]. */
+internal interface SignOutActions {
+    fun signOut(version: Long) = Unit
+    fun deleteStorageAndSignOut(version: Long) = Unit
+    fun leaveStorageAndSignOut(version: Long) = Unit
+    fun signOutAndLeave(version: Long) = Unit
+    fun tryAgain() = Unit
+    fun cancel() = Unit
+}
+
+private fun signOutController(controller: SidecarSignOutViewController) = object : KitController<SidecarSignOutSnapshot, SignOutUi> {
+    override val viewController = controller
+    override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+    override fun snapshotSince(version: Long): SidecarSignOutSnapshot? = controller.snapshot?.takeIf { it.version != version }
+    override fun version(snapshot: SidecarSignOutSnapshot) = snapshot.version
+    override fun close() = controller.close()
+
+    override fun read(snapshot: SidecarSignOutSnapshot, previous: SignOutUi?): SignOutUi {
+        val where = snapshot.where
+        return SignOutUi(
+            version = snapshot.version,
+            stepId = snapshot.stepId,
+            unsavedId = snapshot.unsavedId,
+            unsavedSessionCount = snapshot.unsavedSessionCount.toInt(),
+            unreadSessionCount = snapshot.unreadSessionCount.toInt(),
+            storageDevice = where?.holderName.orEmpty(),
+            storageHosted = where?.id == Sdk.SidecarStorageWhereHosted,
+            lastDevice = snapshot.lastDevice,
+            folderCount = snapshot.folderCount.toInt(),
+            mailboxCount = snapshot.mailboxCount.toInt(),
+            vaultCount = snapshot.vaultCount.toInt(),
+            byteCount = snapshot.byteCount,
+            otherNames = snapshot.otherNames?.strings().orEmpty(),
+            moreDeviceCount = snapshot.moreDeviceCount.toInt(),
+            morePersonCount = snapshot.morePersonCount.toInt(),
+            errorId = snapshot.errorId,
+        )
+    }
+}
+
+/**
+ * The sign-out of this phone, from its question to its end (owner decision 1187). The application holds it, not a
+ * screen: once the person said yes, the app signs out of itself as soon as the phone is out of its network, also where
+ * no screen shows any more. Main thread.
+ */
+@Stable
+internal class SidecarSignOut(
+    private val scope: CoroutineScope,
+    // null where this app has no sidecar to ask
+    private val open: () -> SidecarSignOutViewController?,
+) : SignOutActions {
+    private var holder: KitHolder<*, SignOutUi>? by mutableStateOf(null)
+    private var controller: SidecarSignOutViewController? = null
+    private var following: Job? = null
+
+    /** What the question shows, null while nothing is asked. */
+    val ui: SignOutUi? get() = holder?.snapshot?.takeIf { it.stepId != Sdk.SidecarSignOutStepNone && it.stepId != Sdk.SidecarSignOutStepDone }
+
+    /** Asks the person, unless a question is up. [signedOut] signs the app itself out: at once where this phone is in no network. */
+    fun begin(signedOut: () -> Unit) {
+        if (controller != null) return
+        val opened = open() ?: return signedOut()
+        val held = KitHolder(scope, signOutController(opened))
+        controller = opened
+        holder = held
+        // it goes on behind the app too
+        held.start()
+        following = scope.launch {
+            snapshotFlow { held.snapshot?.stepId == Sdk.SidecarSignOutStepDone }.first { it }
+            end()
+            signedOut()
+        }
+        opened.ask()
+    }
+
+    private fun end() {
+        controller = null
+        holder?.close()
+        holder = null
+        // last: the end of a sign-out that is done runs in it
+        following?.cancel()
+        following = null
+    }
+
+    override fun signOut(version: Long) {
+        controller?.signOut(version)
+    }
+
+    override fun deleteStorageAndSignOut(version: Long) {
+        controller?.deleteStorageAndSignOut(version)
+    }
+
+    override fun leaveStorageAndSignOut(version: Long) {
+        controller?.leaveStorageAndSignOut(version)
+    }
+
+    override fun signOutAndLeave(version: Long) {
+        controller?.signOutAndLeave(version)
+    }
+
+    override fun tryAgain() {
+        controller?.tryAgain()
+    }
+
+    /** Everything stays as it is. Nothing once the sign-out is on its way. */
+    override fun cancel() {
+        if (ui?.stepId != Sdk.SidecarSignOutStepSigningOut) end()
+    }
+}

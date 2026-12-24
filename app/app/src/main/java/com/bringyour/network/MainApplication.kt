@@ -3329,6 +3329,22 @@ class MainApplication : Application(), Configuration.Provider {
         return true
     }
 
+    private val signOutScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
+
+    /** The question before a sign-out, and the way out of the network (ui/account/signout). Main thread. */
+    internal val sidecarSignOut by lazy {
+        com.bringyour.network.ui.account.signout.SidecarSignOut(signOutScope) { sidecarHost.openSignOut() }
+    }
+
+    /** The person's Sign out. It asks first where this phone is in their network, and this exact account is signed out after it. Main thread. */
+    internal fun beginSignOut() {
+        val signedOutDevice = device
+        sidecarSignOut.begin {
+            if (signedOutDevice == null) logout() else if (!logout(signedOutDevice)) return@begin
+            openSignInScreen()
+        }
+    }
+
     /** The server committed this exact Team deletion. The Owner's account still exists. */
     internal fun deletedTeam(
         signedOutDevice: com.bringyour.sdk.DeviceLocal,
