@@ -3002,6 +3002,9 @@
     <string name="go_app_building">جارٍ البناء</string>
     <string name="go_app_built_at">وقت البناء</string>
     <string name="go_app_built_by">بناه %1$s</string>
+    <string name="go_app_cannot_build_engine">برنامج هذا الجهاز قديم جدًا لتطبيقات Go. حدّثه، أو استخدم جهازًا آخر.</string>
+    <string name="go_app_cannot_build_play">هذا الإصدار من التطبيق لا يمكنه بناء تطبيقات Go. الإصدار من Google Play يمكنه ذلك، وكذلك URnetwork على جهاز كمبيوتر.</string>
+    <string name="go_app_cannot_build_tools">جاء هذا التطبيق بلا مترجم Go. يمكنك بناء هذا في URnetwork على جهاز آخر من أجهزتك.</string>
     <string name="go_app_changed">تغيّر</string>
     <string name="go_app_changes">ما تغيّر في المصدر</string>
     <string name="go_app_compiling">جارٍ الترجمة البرمجية</string>

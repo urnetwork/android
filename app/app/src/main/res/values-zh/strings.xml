@@ -3002,6 +3002,9 @@
     <string name="go_app_building">正在构建</string>
     <string name="go_app_built_at">构建时间</string>
     <string name="go_app_built_by">由 %1$s 构建</string>
+    <string name="go_app_cannot_build_engine">此设备的软件过旧，无法使用 Go 应用。请更新软件，或使用其他设备。</string>
+    <string name="go_app_cannot_build_play">此版本的应用无法构建 Go 应用。Google Play 上的版本可以，电脑上的 URnetwork 也可以。</string>
+    <string name="go_app_cannot_build_tools">此应用不包含 Go 编译器。你可以在自己的其他设备上用 URnetwork 构建。</string>
     <string name="go_app_changed">已更改</string>
     <string name="go_app_changes">源代码中的更改</string>
     <string name="go_app_compiling">正在编译</string>

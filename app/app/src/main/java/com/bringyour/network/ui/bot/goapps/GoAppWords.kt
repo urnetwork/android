@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.bringyour.network.BuildConfig
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.bridge.bridgeAudience
@@ -152,6 +153,18 @@ internal fun goAppPhase(build: GoAppBuild): String? = when (build.phaseId) {
         if (count == 0) stringResource(R.string.go_app_fetching_some) else pluralStringResource(R.plurals.go_app_fetching, count, count)
     }
     else -> stringResource(R.string.go_app_compiling)
+}
+
+/**
+ * Why this phone can't build one, which stands where Build would; null while it can.
+ * The app that F-Droid builds, whose APK is on the release page too, has no compiler,
+ * and the one from Google Play has it.
+ */
+@Composable
+internal fun goAppCannotBuild(build: GoAppBuild, flavor: String = BuildConfig.FLAVOR): String? = when (build.cannotBuildId) {
+    "" -> null
+    Sdk.SidecarGoAppCannotBuildEngine -> stringResource(R.string.go_app_cannot_build_engine)
+    else -> stringResource(if (flavor == "github") R.string.go_app_cannot_build_play else R.string.go_app_cannot_build_tools)
 }
 
 /** Why the last thing asked for was not done, with the core's own words where it has any; null for nothing. */

@@ -3002,6 +3002,9 @@
     <string name="go_app_building">Đang dựng</string>
     <string name="go_app_built_at">Thời điểm dựng</string>
     <string name="go_app_built_by">Được dựng bởi %1$s</string>
+    <string name="go_app_cannot_build_engine">Phần mềm của thiết bị này quá cũ cho ứng dụng Go. Hãy cập nhật hoặc dùng thiết bị khác.</string>
+    <string name="go_app_cannot_build_play">Phiên bản ứng dụng này không thể dựng ứng dụng Go. Phiên bản từ Google Play có thể, và URnetwork trên máy tính cũng vậy.</string>
+    <string name="go_app_cannot_build_tools">Ứng dụng này không kèm trình biên dịch Go. Bạn có thể dựng tệp này trong URnetwork trên một thiết bị khác của mình.</string>
     <string name="go_app_changed">Đã thay đổi</string>
     <string name="go_app_changes">Những gì đã thay đổi trong mã nguồn</string>
     <string name="go_app_compiling">Đang biên dịch</string>

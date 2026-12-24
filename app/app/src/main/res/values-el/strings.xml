@@ -3002,6 +3002,9 @@
     <string name="go_app_building">Δημιουργείται</string>
     <string name="go_app_built_at">Δημιουργήθηκε</string>
     <string name="go_app_built_by">Δημιουργήθηκε από %1$s</string>
+    <string name="go_app_cannot_build_engine">Το λογισμικό αυτής της συσκευής είναι πολύ παλιό για εφαρμογές Go. Ενημερώστε το ή χρησιμοποιήστε άλλη συσκευή.</string>
+    <string name="go_app_cannot_build_play">Αυτή η έκδοση της εφαρμογής δεν μπορεί να δημιουργήσει εφαρμογές Go. Η έκδοση από το Google Play μπορεί, όπως και το URnetwork σε υπολογιστή.</string>
+    <string name="go_app_cannot_build_tools">Αυτή η εφαρμογή δεν περιλαμβάνει τον μεταγλωττιστή Go. Μπορείτε να το δημιουργήσετε στο URnetwork σε άλλη συσκευή σας.</string>
     <string name="go_app_changed">Άλλαξε</string>
     <string name="go_app_changes">Τι άλλαξε στον πηγαίο κώδικα</string>
     <string name="go_app_compiling">Μεταγλώττιση</string>

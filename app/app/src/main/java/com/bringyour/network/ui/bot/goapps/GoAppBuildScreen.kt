@@ -14,7 +14,6 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.programs.bytes
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitAction
-import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -47,6 +46,7 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
     val words = goAppReadWords(read, host, empty = none, failed = stringResource(R.string.go_apps_failed), unavailable = none)
     val text = goAppBuildText(ui)
     val problem = ui?.let { goAppProblem(it) }
+    val cannotBuild = ui?.let { goAppCannotBuild(it.build) }
     val folds = rememberKitFolds((ui?.faults?.count ?: 0).toInt())
     var adding by rememberSaveable { mutableStateOf(false) }
     KitScreen(
@@ -66,6 +66,7 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null) return@read
                 problem(problem)
+                if (cannotBuild != null) note(cannotBuild, key = "cannot-build")
                 building(ui, text)
                 faults(ui, text, folds, actions, links) { adding = true }
                 file(ui, text, actions)
@@ -241,12 +242,7 @@ private fun KitColumnScope.file(ui: GoAppUi, text: GoAppBuildText, actions: GoAp
     }
     if (file.sourceMoved) note(text.sourceMoved, key = "source-moved")
     if (file.hasHole) {
-        block("hole") {
-            KitAttention(
-                stringResource(R.string.go_app_hole),
-                actions = listOf(KitAction(stringResource(R.string.go_app_rebuild), enabled = ui.canBuild, onClick = actions::build)),
-            )
-        }
+        block("hole") { GoAppHoleCard(ui, actions) }
     } else if (file.isOlderGo) {
         note(text.olderGo, key = "older-go")
     }
