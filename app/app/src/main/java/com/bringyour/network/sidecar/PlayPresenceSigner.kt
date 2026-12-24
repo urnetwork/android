@@ -43,11 +43,26 @@ internal class PlayPresenceRegistration(
         enrollment.proveCredential(keyId, messageBase64)
 }
 
+/** §16.6's Android origins as the core holds them; none on any fault. */
+internal fun presenceReleaseOrigins(): List<String> = try {
+    val origins = Sdk.presenceAndroidOrigins()
+    (0L until origins.len()).map { origins.get(it) }
+} catch (e: Throwable) {
+    emptyList()
+}
+
 /**
  * This build's §16.6 origin from its one signing certificate
  * ([androidApkKeyHashOrigin]), the origin Google Play services writes into
  * its assertions' client data; null for no certificate, several signers, or
  * any fault.
+ *
+ * It is the certificate of the app's current signer, as Android's own
+ * credential manager reads it (apkContentsSigners, not the signing history).
+ * Of an app whose key was rotated that depends on the phone: one that reads
+ * the newer signature block (v3.1 from Android 13, v3.2 after it) answers
+ * the new certificate, and an older one the first. So the core's table keeps
+ * the certificates of before a rotation beside those of after it.
  */
 internal fun appSigningOrigin(context: Context): String? = try {
     val packageManager = context.packageManager

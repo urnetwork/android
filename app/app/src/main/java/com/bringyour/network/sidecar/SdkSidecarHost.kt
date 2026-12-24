@@ -106,10 +106,9 @@ class SdkSidecarHost @Inject constructor(
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
-    private val presenceSettings = SidecarPresenceSettings.default()
     private val presenceSigners = SidecarPresenceSignerSource(
-        settings = presenceSettings,
-        appOrigin = { appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } },
+        settings = SidecarPresenceSettings.default().copy(releaseOrigins = presenceReleaseOrigins()),
+        appOrigin = { appSigningOrigin(context) },
         authenticators = sidecarPresenceAuthenticators(context),
         keys = SidecarPresenceKeys(::registeredPresenceKeys),
         encoder = { keyId, authenticatorData, clientDataJson, signature ->
@@ -269,8 +268,7 @@ class SdkSidecarHost @Inject constructor(
     /** Return a single-use action only for a supported, explicitly trusted build. */
     override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
-        val origin = presenceSettings.releaseOrigin
-        if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null
+        val origin = presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null
         val signing = presenceSigners.signingFor(opened.instance) ?: return null
         if (!presenceCurrent(opened, enrollment)) return null
         val used = AtomicBoolean(false)
