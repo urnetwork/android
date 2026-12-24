@@ -143,7 +143,7 @@ private fun TuningList(
                         title = row.name,
                         supporting = tuningRowWords(row, ui.device, locale),
                         selected = row.key == model,
-                        end = KitEnd.Go(dot = tuningDot(row.state)),
+                        end = tuningEnd(row.state),
                         onClick = { onOpen(row.key) },
                     )
                 }
@@ -191,12 +191,12 @@ internal fun TuningDeviceChoice(ui: TuningUi, onDevice: (String) -> Unit) {
     }
 }
 
-/** What needs a look in the list: a tuning that runs, waits, or found something. */
-private fun tuningDot(state: String): KitDot? = when (state) {
-    Sdk.SidecarTuningRunning -> KitDot.Working
-    Sdk.SidecarTuningPaused -> KitDot.Waiting
-    Sdk.SidecarTuningBetter -> KitDot.Good
-    else -> null
+/** What needs a look in the list: a tuning that runs, or that waits. */
+@Composable
+private fun tuningEnd(state: String): KitEnd = when (state) {
+    Sdk.SidecarTuningRunning -> KitEnd.Go(stringResource(R.string.bot_harnesses_working), KitDot.Working)
+    Sdk.SidecarTuningPaused -> KitEnd.Go(stringResource(R.string.burner_paused), KitDot.Waiting)
+    else -> KitEnd.Go()
 }
 
 @Composable
