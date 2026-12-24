@@ -34,6 +34,8 @@ internal interface GoAppsActions {
     fun older() = Unit
     fun search(text: String) = Unit
     fun open(key: String) = Unit
+    fun make(name: String) = Unit
+    fun dismissMake() = Unit
 }
 
 /** The group's words, how it folds and what is looked for in it, read before the page's column is laid out. */

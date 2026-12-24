@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -16,6 +17,9 @@ import com.bringyour.network.ui.bot.goapps.GoAppFrame
 import com.bringyour.network.ui.bot.goapps.GoAppLinks
 import com.bringyour.network.ui.bot.goapps.GoAppLogActions
 import com.bringyour.network.ui.bot.goapps.GoAppLogFrame
+import com.bringyour.network.ui.bot.goapps.GoAppMake
+import com.bringyour.network.ui.bot.goapps.GoAppNewFields
+import com.bringyour.network.ui.bot.goapps.GoAppNewFoot
 import com.bringyour.network.ui.bot.goapps.GoAppUi
 import com.bringyour.network.ui.bot.goapps.GoAppsActions
 import com.bringyour.network.ui.bot.goapps.GoAppsFrame
@@ -32,6 +36,7 @@ import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
 import com.bringyour.network.ui.theme.URTheme
+import com.bringyour.sdk.Sdk
 import java.util.TimeZone
 import org.junit.After
 import org.junit.Before
@@ -54,6 +59,12 @@ class BotGoAppsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun list() = page("bot-go-apps-compact") { GoAppsFrame(sample.list, SidecarHostState.Online, object : GoAppsActions {}, onBack = {}) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun new() = page("bot-go-app-new-compact") { New(GoAppMake("notes-api", errorId = Sdk.SidecarGoAppErrorExists)) }
+
+    @Test @Config(qualifiers = RIGHT_TO_LEFT)
+    fun newRightToLeft() = page("bot-go-app-new-rtl-compact") { New(GoAppMake("notes-api", errorId = Sdk.SidecarGoAppErrorTeamNotReady)) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun running() = page("bot-go-app-compact") { GoApp(sample.running) }
@@ -114,6 +125,12 @@ class BotGoAppsScreenshotTest : ScreenshotTest() {
             PlacesWords(sample.running, sample.places, actions, links)
             Column(Modifier.padding(top = KitSpace.l)) { PlacesFoot(sample.running, sample.places, read = true, actions) }
         }
+    }
+
+    @Composable
+    private fun New(make: GoAppMake) = Sheet(stringResource(R.string.go_app_new)) {
+        GoAppNewFields(make, TextFieldValue(make.name)) {}
+        Column(Modifier.padding(top = KitSpace.l)) { GoAppNewFoot(make, make.name, object : GoAppsActions {}, onClose = {}) }
     }
 
     @Composable
