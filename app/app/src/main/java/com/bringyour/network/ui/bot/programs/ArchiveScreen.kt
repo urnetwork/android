@@ -21,6 +21,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -304,8 +306,8 @@ internal fun DiffText(
             } else {
                 sign + untrusted(line.text)
             }
-            Text(
-                shown,
+            KitTabText(
+                AnnotatedString(shown),
                 style = KitType.code,
                 color = when {
                     tone != null -> tone.text

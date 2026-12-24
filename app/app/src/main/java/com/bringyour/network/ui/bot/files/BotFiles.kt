@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import com.bringyour.network.R
@@ -31,6 +32,7 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -126,7 +128,7 @@ internal fun BotFileDetails(card: BotFileCard, enabled: Boolean = true, onOpen: 
         KitNote(kitFacts(untrusted(card.path), untrusted(card.why)).orEmpty())
         kitFacts(untrusted(card.location), bytes(card.byteCount), changedBy(card.writer, card.changedAtMillis))?.let { KitNote(it) }
         if (card.preview.isNotEmpty()) {
-            Text(untrusted(card.preview), style = KitType.code, color = TextPrimary, softWrap = false, maxLines = 5, overflow = TextOverflow.Ellipsis)
+            KitTabText(AnnotatedString(untrusted(card.preview)), KitType.code, TextPrimary, softWrap = false, maxLines = 5, overflow = TextOverflow.Ellipsis)
         }
         if (card.readOnly.isNotEmpty()) KitNote(kitFacts(stringResource(R.string.bot_file_cant_edit), untrusted(card.readOnly)).orEmpty())
         if (card.draftIds.isNotEmpty()) KitNote(stringResource(R.string.bot_file_draft))

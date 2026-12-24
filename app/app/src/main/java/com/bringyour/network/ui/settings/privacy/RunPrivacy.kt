@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.settings.privacy
 
 import android.graphics.Typeface
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.TabStopSpan
 import android.view.ActionMode
 import android.view.Menu
 import android.view.MenuItem
@@ -24,6 +27,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.viewinterop.AndroidView
@@ -40,13 +44,16 @@ import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.TAB_COLUMNS
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.sdk.SidecarPrivacyPreview
 import java.nio.CharBuffer
+import kotlin.math.roundToInt
 
 /** The menu acts on this run's visible text, never on what was copied. */
 private val LocalPrivacyAction = staticCompositionLocalOf<((ByteArray) -> Unit)?> { null }
@@ -203,6 +210,9 @@ internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArr
     }
 }
 
+// as many as a wide window has room for
+private const val TAB_STOPS = 40
+
 /**
  * A text of the run that can be selected. Where the run can be redacted it is
  * the platform's own view, the only one that gives the selected range to
@@ -212,7 +222,7 @@ internal fun selectedBytes(text: CharSequence, anchor: Int, focus: Int): ByteArr
 internal fun RunSelectableText(text: String, color: Color, style: TextStyle, modifier: Modifier = Modifier) {
     val action = LocalPrivacyAction.current
     if (action == null) {
-        SelectionContainer(modifier) { Text(text, style = style, color = color) }
+        SelectionContainer(modifier) { KitTabText(AnnotatedString(text), style, color) }
         return
     }
     val onSelected by rememberUpdatedState(action)
@@ -245,10 +255,17 @@ internal fun RunSelectableText(text: String, color: Color, style: TextStyle, mod
             }
         },
         update = { view ->
-            if (view.text.toString() != text) view.text = text
             view.setTextColor(color.toArgb())
             view.textSize = style.fontSize.value
             view.typeface = face
+            val stop = TAB_COLUMNS * view.paint.measureText("0")
+            if (view.text.toString() != text || '\t' in text && view.tag != stop) {
+                view.tag = stop
+                // the platform's own stops are 20 pixels apart; past these ones they go on
+                view.text = if ('\t' !in text) text else SpannableString(text).apply {
+                    for (i in 1..TAB_STOPS) setSpan(TabStopSpan.Standard((i * stop).roundToInt()), 0, length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
+                }
+            }
         },
     )
 }
