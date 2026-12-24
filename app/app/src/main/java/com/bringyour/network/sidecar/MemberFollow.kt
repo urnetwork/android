@@ -41,12 +41,12 @@ internal class MemberFollow<T : ViewController>(
 
     fun start(scope: CoroutineScope) {
         scope.launch {
-            combine(host.state, access.sidecar, access.memberEnrollmentChanges, access.teamSignInChanges) { state, sidecar, _, _ ->
-                state to sidecar?.takeIf { sidecarSurfaceRuns(state) }
-            }.collect { (state, sidecar) ->
+            combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges, access.teamSignInChanges) { state, forgets, sidecar, _, _ ->
+                Triple(state, forgets, sidecar?.takeIf { sidecarSurfaceRuns(state) })
+            }.collect { (state, forgets, sidecar) ->
                 worker.executeOrDrop {
                     follow(sidecar)
-                    owner?.host(state)
+                    owner?.host(state, forgets)
                 }
             }
         }

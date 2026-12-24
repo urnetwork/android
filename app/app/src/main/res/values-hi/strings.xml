@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">दिन चुनें</string>
     <string name="agent_prefs_deadline_help">अपनी समय सीमा न होने पर रन इसे अपनाता है। एजेंट अनुमान के आधार पर कम समय सुझा सकता है।</string>
     <string name="agent_prefs_digest">बचे हुए काम का साप्ताहिक सारांश</string>
+    <string name="agent_prefs_digest_day">दिन</string>
     <string name="agent_prefs_digest_help">पिछले सारांश के बाद के बदलाव ही शामिल हैं।</string>
+    <string name="agent_prefs_digest_time">समय</string>
     <string name="agent_prefs_explanation">हर रन आपके निर्देशों से शुरू होता है। निर्देश और पसंद उस रन के लिए बताए गए मॉडल को जाते हैं। एजेंट रिपॉज़िटरी का AGENTS.md भी पढ़ता है और केवल आपके डिवाइस या साफ़ रन से मिली प्रति पर भरोसा करता है।</string>
     <string name="agent_prefs_folders">फ़ोल्डर</string>
     <string name="agent_prefs_folders_help">खोजने के लिए इन फ़ोल्डर की फ़ाइलें नाम से अनुक्रमित होती हैं। रिपॉज़िटरी में बिना मर्ज का काम देखा जाता है। इनके बाहर कुछ नहीं पढ़ा जाता।</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">रिकवरी से डिवाइस जोड़ा गया</string>
     <string name="approval_kind_recovery_window">रिकवरी शुरू हुई</string>
     <string name="approval_kind_revocation_proposal">डिवाइस हटाने के लिए आपका हस्ताक्षर चाहिए</string>
+    <string name="approval_more_below">नीचे और है</string>
     <string name="approval_old_devices">हटाने लायक डिवाइस</string>
     <string name="approval_outcome_cosign">हस्ताक्षर हो गया। दूसरे व्यवस्थापक का हस्ताक्षर भी चाहिए।</string>
     <string name="approval_outcome_not_here">यह डिवाइस फ़ैसला दर्ज नहीं कर सकता। दूसरा डिवाइस इस्तेमाल करें।</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">आपकी ज़रूरत है (%1$d)</string>
     <string name="bot_work_new_goal">नया लक्ष्य</string>
     <string name="bot_work_no_goal_reported">कोई लक्ष्य नहीं बताया गया</string>
+    <string name="bot_work_not_here">यह रन इस डिवाइस पर नहीं है, या समाप्त हो चुका है। इसकी योजना देखते रहने के लिए इसका सत्र यहाँ खोलें।</string>
+    <string name="bot_work_not_known">इस रन ने अभी तक कोई योजना नहीं भेजी है। एजेंट जब अगली बार इसे बदलेगा, यह यहाँ दिखेगी।</string>
     <string name="bot_work_of">%2$d में से %1$d</string>
     <string name="bot_work_on_device">अगर इस सत्र की कोई योजना है, तो वह %1$s पर है।</string>
     <string name="bot_work_on_other_device">अगर इस सत्र की कोई योजना है, तो वह दूसरे डिवाइस पर है।</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">यह जो कुछ बूट करता है, उसे आपके डिवाइस जाँचते हैं।</string>
     <string name="compute_cloud_partly_checked">आपके डिवाइस इसकी चिप की रिपोर्ट और फ़र्मवेयर जाँचते हैं। यह बाकी जो बूट करता है, उसकी गारंटी Google देता है।</string>
     <string name="compute_credits_lowered">इस कॉइन से एक बार में ज़्यादा से ज़्यादा %1$s चुकाए जा सकते हैं।</string>
+    <string name="compute_for_enclaves">एन्क्लेव के लिए</string>
+    <string name="compute_for_models">मॉडल के लिए</string>
+    <string name="compute_for_named">%1$s के लिए</string>
+    <string name="compute_for_storage">स्टोरेज के लिए</string>
+    <string name="compute_for_web_search">वेब खोज के लिए</string>
     <string name="compute_held">चल रहे काम के लिए रोका गया</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork और Cathedral इसके अंदर कमांड चला सकते हैं</string>
     <string name="compute_holder_claim">विक्रेता के अनुसार मशीन %1$s में है</string>
     <string name="compute_holder_indexer">मशीन रखने वाला व्यक्ति हर सदस्य के लिए इस पर आने वाले ईमेल पढ़ सकता है।</string>
     <string name="compute_holder_notice">इस मशीन को रखने वाला व्यक्ति ऐसा हमला करके आपके डिवाइस पर रखा सब कुछ पढ़ सकता है जिसे कोई भी जाँच पकड़ नहीं सकती।</string>
+    <string name="compute_launch_already_running">पहले से चल रहे हैं</string>
     <string name="compute_launch_changed">विक्रेता की शर्तें बदल गईं। उन्हें देखें, फिर जारी रखें।</string>
     <string name="compute_launch_failed">यह पूरा नहीं हुआ। अपने एन्क्लेव देखें, फिर दोबारा कोशिश करें।</string>
     <string name="compute_launch_machine">मशीन</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">इस महीने के लिए रिज़र्व करें</string>
     <string name="compute_launch_seller">पहले विक्रेता चुनें।</string>
     <string name="compute_launch_sellers">विक्रेता</string>
+    <string name="compute_launch_start">शुरू करें</string>
+    <string name="compute_launch_start_again">रुका हुआ एन्क्लेव चलाएँ</string>
+    <string name="compute_launch_start_reserve">शुरू करें और %1$s अलग रखें</string>
     <string name="compute_launch_started">%1$s शुरू हो रहा है।</string>
     <string name="compute_launch_unread">विक्रेताओं की कीमतें पढ़ी नहीं जा सकीं।</string>
     <string name="compute_limit_from">आप %1$s से और क्रेडिट जोड़ सकते हैं।</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s अब भी %2$s को नवीनीकृत होगा</string>
     <string name="compute_pay_added">भुगतान हो गया। %1$s का क्रेडिट जुड़ गया।</string>
     <string name="compute_pay_adding">भुगतान हो गया। इसे जुड़ने में कुछ मिनट लग सकते हैं।</string>
+    <string name="compute_pay_again">फिर से भुगतान करें</string>
+    <string name="compute_pay_again_from">आप %1$s से दोबारा भुगतान कर सकते हैं।</string>
+    <string name="compute_pay_again_note">यह दूसरा भुगतान है। इससे पहला रद्द नहीं होता।</string>
+    <string name="compute_pay_check">फिर से जाँचें</string>
+    <string name="compute_pay_check_failed">अभी जाँच नहीं हो सकी। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="compute_pay_close_page">अगर आपके ब्राउज़र में भुगतान पेज अब भी खुला है, तो उसे बंद कर दें। वहाँ किए गए भुगतान का शुल्क अलग से लिया जाएगा।</string>
+    <string name="compute_pay_credit_came">शेष राशि में क्रेडिट जुड़ गया।</string>
     <string name="compute_pay_daily_limit">यह नेटवर्क आज और क्रेडिट नहीं जोड़ सकता। कल फिर कोशिश करें।</string>
     <string name="compute_pay_failed">भुगतान सेवा ने जवाब नहीं दिया। फिर कोशिश करें।</string>
     <string name="compute_pay_guest">साइन इन जोड़ें, ताकि आप जो खरीदें उस तक फिर पहुंच सकें।</string>
     <string name="compute_pay_guest_unknown">हम यह जाँच नहीं सके कि आप कैसे साइन इन करते हैं। फिर कोशिश करें।</string>
     <string name="compute_pay_in_browser">अपने ब्राउज़र में भुगतान पूरा करें। आपके लौटने पर यह अपडेट हो जाएगा।</string>
     <string name="compute_pay_no_browser">कोई ब्राउज़र नहीं खुला। लिंक कॉपी करें और किसी भी डिवाइस पर भुगतान करें।</string>
+    <string name="compute_pay_no_second_charge">आपसे दोबारा शुल्क नहीं लिया जाएगा।</string>
     <string name="compute_pay_not_charged">कोई शुल्क नहीं लिया गया।</string>
     <string name="compute_pay_offer_changed">कीमत या प्लान बदल गया। इसे देखें, फिर जारी रखें।</string>
     <string name="compute_pay_offline">आप ऑफ़लाइन हैं। कनेक्ट करें, फिर दोबारा कोशिश करें।</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">यह स्टोर खाता पहले से किसी दूसरे नेटवर्क के प्लान का भुगतान कर रहा है। स्टोर खाता बदलें या पहले वह प्लान खत्म करें।</string>
     <string name="compute_pay_store_two">यह स्टोर खाता इस नेटवर्क के दो प्लान का भुगतान कर रहा है। स्टोर में एक खत्म करें, फिर जारी रखें।</string>
     <string name="compute_pay_unknown">अभी पता नहीं कि आपसे शुल्क लिया गया या नहीं। लिया गया होगा तो यह यहाँ अपने आप दिखेगा, इसलिए दोबारा भुगतान करने से पहले इंतज़ार करें।</string>
+    <string name="compute_pay_unknown_still">अब भी पता नहीं कि आपसे शुल्क लिया गया या नहीं। दोबारा भुगतान करने से पहले अपने स्टोर या बैंक में देख लें।</string>
     <string name="compute_pay_waiting_store">स्टोर अभी यह खरीदारी पूरी कर रहा है। पूरी होने पर यह यहाँ दिखेगी, इसलिए दोबारा न खरीदें।</string>
     <string name="compute_paygo_state">इस्तेमाल के साथ %1$s जुड़ते हैं · इस महीने %3$s में से %2$s</string>
     <string name="compute_per_month">%1$s प्रति माह</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">इसे रखने के लिए अलग रखा गया</string>
     <string name="compute_plan_larger_only">अभी सिर्फ़ बड़ा प्लान शुरू हो सकता है।</string>
     <string name="compute_plan_month">हर महीने की लागत</string>
+    <string name="compute_plan_no_price">कीमत अभी उपलब्ध नहीं है</string>
     <string name="compute_plan_not_here">यह प्लान इस डिवाइस पर नहीं बिकता।</string>
     <string name="compute_plan_test_build">यह टेस्ट बिल्ड प्लान नहीं बेच सकता।</string>
     <string name="compute_plan_yours">आपका प्लान</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">प्लान पढ़े नहीं जा सके।</string>
     <string name="compute_plans_include">हर प्लान में पूरे महीने के लिए Pro और आपका मेल एन्क्लेव शामिल है।</string>
     <string name="compute_plans_title">कंप्यूट प्लान</string>
-    <string name="compute_promo">प्रचार क्रेडिट (वेब खोज के लिए नहीं)</string>
+    <string name="compute_promo_part">इसमें %1$s का प्रचार क्रेडिट शामिल है, जो वेब खोज के लिए नहीं है।</string>
     <string name="compute_redeem_balance_cap">बैलेंस अपनी सीमा पर है, इसलिए और क्रेडिट नहीं जोड़ा जा सकता।</string>
     <string name="compute_redeem_code">कोड रिडीम करें</string>
     <string name="compute_redeem_code_ended">इस कोड का ऑफ़र खत्म हो गया है।</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">बैलेंस कम है।</string>
     <string name="compute_state_suspended">कंप्यूट निलंबित है: क्रेडिट जुड़ने तक रिमोट मॉडल अस्वीकार होते हैं और एन्क्लेव रुके रहते हैं।</string>
     <string name="compute_storage_move_files">ये फ़ाइलें सिर्फ़ पढ़ी जा सकती हैं। इन्हें स्थानीय स्टोरेज आइलैंड पर ले जाने के लिए अपने कंप्यूटर पर %1$s चलाएँ।</string>
+    <string name="compute_storage_reserve">स्टोरेज को बनाए रखने के लिए आरक्षित</string>
     <string name="compute_takes_over_app_store">%2$s तक के %1$s के दिन इस प्लान में जुड़ जाएँगे। खरीदने के बाद App Store में उसका नवीनीकरण बंद करें।</string>
     <string name="compute_takes_over_ended">%2$s तक के %1$s के दिन इस प्लान में जुड़ जाएँगे।</string>
     <string name="compute_takes_over_google_play">Google Play में %1$s का नवीनीकरण नहीं होगा और %2$s तक के उसके दिन इस प्लान में जुड़ जाएँगे।</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">नवीनीकरण %1$s</string>
     <string name="compute_tier_reserve">इस महीने के लिए आरक्षित करें · 30 दिन के लिए %1$s</string>
     <string name="compute_tier_reserved">%1$s तक आरक्षित · %2$s</string>
-    <string name="compute_tier_retention">आरक्षित राशि से फ़ाइलें 30 दिन तक उपलब्ध रहती हैं।</string>
+    <string name="compute_tier_retention">सहेजी गई फ़ाइलें, उन्हें हटाने या आपका बैलेंस खत्म होने के बाद 30 दिन तक रह सकती हैं। वह लागत अभी अलग रखी जाती है, और कम सहेजने पर वापस आती है।</string>
     <string name="compute_tier_return">केवल यह एन्क्लेव आरक्षित राशि इस्तेमाल करता है। जल्दी रुकने पर बची राशि वापस मिलेगी।</string>
     <string name="compute_tier_shared">हर प्लान में IP रूटिंग, TLS एज, कस्टम डोमेन, मेल और जुड़े परिवेश शामिल हैं।</string>
     <string name="compute_tier_suggest">मेल चौबीसों घंटे चलाएँ और बड़े मॉडल इस्तेमाल करें</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">कोई Solana वॉलेट नहीं मिला</string>
     <string name="no_wallets_found_alert_content">इस डिवाइस पर कोई Solana वॉलेट इंस्टॉल नहीं मिला. कृपया एक वॉलेट इंस्टॉल करें और फिर से प्रयास करें.</string>
     <string name="none">कोई नहीं</string>
+    <string name="not_available_yet">यह अभी तक उपलब्ध नहीं है।</string>
     <string name="not_now">अभी नहीं</string>
     <string name="notification_channel_data_plan_alerts">डेटा और योजना अलर्ट</string>
     <string name="notification_channel_trial_reminders">ट्रायल रिमाइंडर</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d पीयर</string>
     <string name="pending_data_key">लंबित</string>
     <string name="periodic_product_updates">समय-समय पर उत्पाद अपडेट</string>
-    <string name="picker_alternates">दूसरे मॉडल</string>
+    <string name="picker_alternates">इस मॉडल के दूसरे प्रदाता</string>
     <string name="picker_build">बड़े प्रोजेक्ट</string>
     <string name="picker_build_example">बड़ा सॉफ़्टवेयर प्रोजेक्ट बनाएँ</string>
     <string name="picker_cant">यह नहीं कर सकता</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">समय सीमा तक सबसे सस्ता · शुरू होने से %1$s · हर बार लगभग %2$s कम</string>
     <string name="programs_choose_model">चुनें</string>
     <string name="programs_choose_plan_model">मेरे प्लान से %3$s में %2$s के लिए %1$s का इस्तेमाल करें</string>
+    <string name="programs_count_calendar">कैलेंडर इवेंट</string>
+    <string name="programs_count_mail">ईमेल</string>
+    <string name="programs_count_messages">संदेश</string>
+    <string name="programs_count_omitted">छोड़ी गई फ़ाइलें</string>
+    <string name="programs_count_pages">वेब पेज</string>
+    <string name="programs_count_private">छोड़े गए निजी सत्र</string>
+    <string name="programs_count_reads">फ़ाइल पढ़ी गई</string>
+    <string name="programs_count_searches">वेब खोजें</string>
+    <string name="programs_count_untrusted">बाहरी टेक्स्ट वाले संदेश</string>
     <string name="programs_daily">रोज़</string>
     <string name="programs_daily_at">रोज़ %1$s पर</string>
     <string name="programs_date">तारीख़</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">इनपुट</string>
     <string name="programs_left_out">शामिल नहीं किया गया</string>
     <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति प्रोग्राम का नाम, उसका विवरण और आपके नेटवर्क का नाम देख सकता है। केवल आपके नेटवर्क के साइन इन किए हुए सदस्य उसके एजेंट देख सकते हैं और उसे आयात कर सकते हैं, जब तक कोई सत्यापित डिवाइस लिंक उपलब्ध कराता है।</string>
+    <string name="programs_link_warning_accounts">लिंक वाला कोई भी व्यक्ति प्रोग्राम का नाम, उसका विवरण और आपके नेटवर्क का नाम देख सकता है। किसी भी नेटवर्क का कोई भी व्यक्ति URnetwork खाते से साइन इन करके उसके एजेंट देख सकता है और उसे आयात कर सकता है, जब तक सत्यापित डिवाइस लिंक उपलब्ध कराता है।</string>
     <string name="programs_local_month_saving">इस महीने (UTC) इस डिवाइस पर इंतज़ार करके %1$s बचाए</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
     <string name="programs_merge">मर्ज करें और पुश करें</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">चल रहे</string>
     <string name="programs_section_scheduled">शेड्यूल किए गए</string>
     <string name="programs_served_by">उपलब्ध कराने वाले डिवाइस</string>
-    <string name="programs_share_anyone">जिसके पास भी लिंक हो</string>
+    <string name="programs_share_accounts_history">तब URnetwork खाते वाला कोई भी व्यक्ति उसके पिछले सत्र और उनकी फ़ाइलें पढ़ सकेगा।</string>
+    <string name="programs_share_accounts_notice">वे हर एजेंट के पूरे निर्देश पढ़ते हैं। फ़ाइल जैसी लिखी है वैसी ही शेयर होती है: उसमें मौजूद नाम, पते, फ़ोल्डर के नाम और नोट हटाए नहीं जाते।</string>
+    <string name="programs_share_closed">अभी इसे कोई नहीं खोल सकता: आपके नेटवर्क ने शेयर करना बंद कर दिया है, या इस डिवाइस ने उसकी सेटिंग अभी नहीं पढ़ी है</string>
+    <string name="programs_share_held">आपके नेटवर्क की सेटिंग अभी इसे केवल उसके सदस्यों को खोलने देती है</string>
+    <string name="programs_share_narrow">केवल सदस्य</string>
+    <string name="programs_share_narrow_body">अब से बाकी सभी को मना कर दिया जाएगा। जो कोई पहले ही खोल या सहेज चुका है, उसे वापस नहीं लिया जा सकता। इसे फिर से किसी भी खाते के साथ शेयर करने के लिए नया लिंक बनाएँ।</string>
+    <string name="programs_share_narrow_title">क्या यह लिंक केवल आपके नेटवर्क के सदस्यों के लिए रखें?</string>
     <string name="programs_share_none">अभी कोई डिवाइस लिंक उपलब्ध नहीं करा सकता, इसलिए यह अभी जवाब नहीं देता।</string>
     <string name="programs_share_not_always">लिंक तभी जवाब देता है जब इनमें से कोई डिवाइस ऑनलाइन हो।</string>
     <string name="programs_share_unproved">लिंक उपलब्ध कराने वाले डिवाइस का नाम अभी प्रमाणित नहीं हुआ है।</string>
@@ -4476,6 +4518,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d विफल</item>
         <item quantity="other">%1$d विफल</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">लगभग %1$d घंटा बाकी</item>
+        <item quantity="other">लगभग %1$d घंटे बाकी</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">लगभग %1$d मिनट बाकी</item>
+        <item quantity="other">लगभग %1$d मिनट बाकी</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d छोड़ा गया</item>

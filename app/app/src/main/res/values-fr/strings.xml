@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Choisir un jour</string>
     <string name="agent_prefs_deadline_help">Ce délai vaut pour les exécutions sans délai propre. L’agent peut en proposer un plus court selon son estimation.</string>
     <string name="agent_prefs_digest">Résumé hebdomadaire du travail en cours</string>
+    <string name="agent_prefs_digest_day">Jour</string>
     <string name="agent_prefs_digest_help">Seuls les changements depuis le dernier résumé sont inclus.</string>
+    <string name="agent_prefs_digest_time">Heure</string>
     <string name="agent_prefs_explanation">Chaque exécution commence par vos instructions. Elles et vos préférences sont envoyées au modèle indiqué. L’agent lit aussi le fichier AGENTS.md du dépôt et ne s’y fie que s’il provient de vos appareils ou d’exécutions saines.</string>
     <string name="agent_prefs_folders">Dossiers</string>
     <string name="agent_prefs_folders_help">Les fichiers de ces dossiers sont indexés par nom pour la recherche. Les dépôts sont vérifiés pour repérer le travail non fusionné. Rien n’est lu en dehors de ces dossiers.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Appareil ajouté par récupération</string>
     <string name="approval_kind_recovery_window">Récupération lancée</string>
     <string name="approval_kind_revocation_proposal">Le retrait d’un appareil attend votre signature</string>
+    <string name="approval_more_below">Suite ci-dessous</string>
     <string name="approval_old_devices">Appareils à retirer</string>
     <string name="approval_outcome_cosign">Signé. Un autre administrateur doit aussi signer.</string>
     <string name="approval_outcome_not_here">Cet appareil ne peut pas enregistrer la décision. Utilisez-en un autre.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">A besoin de vous (%1$d)</string>
     <string name="bot_work_new_goal">Nouvel objectif</string>
     <string name="bot_work_no_goal_reported">Aucun objectif indiqué</string>
+    <string name="bot_work_not_here">Cette exécution n’est pas sur cet appareil, ou elle est terminée. Ouvrez sa session ici pour suivre son plan.</string>
+    <string name="bot_work_not_known">Cette exécution n’a pas encore envoyé de plan. Il s’affichera ici la prochaine fois que l’agent le modifiera.</string>
     <string name="bot_work_of">%1$d sur %2$d</string>
     <string name="bot_work_on_device">Si cette session a un plan, il se trouve sur %1$s.</string>
     <string name="bot_work_on_other_device">Si cette session a un plan, il se trouve sur un autre appareil.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Vos appareils vérifient tout ce qu’elle démarre.</string>
     <string name="compute_cloud_partly_checked">Vos appareils vérifient le rapport de sa puce et son micrologiciel. Google se porte garant du reste de ce qu’elle démarre.</string>
     <string name="compute_credits_lowered">Cette cryptomonnaie paie au plus %1$s à la fois.</string>
+    <string name="compute_for_enclaves">Pour les enclaves</string>
+    <string name="compute_for_models">Pour les modèles</string>
+    <string name="compute_for_named">Pour %1$s</string>
+    <string name="compute_for_storage">Pour le stockage</string>
+    <string name="compute_for_web_search">Pour la recherche web</string>
     <string name="compute_held">Réservé pour le travail en cours</string>
     <string name="compute_holder_cathedral">Cathedral : URnetwork et Cathedral peuvent y exécuter des commandes</string>
     <string name="compute_holder_claim">D’après le vendeur, la machine se trouve dans la région %1$s</string>
     <string name="compute_holder_indexer">Cette personne pourrait lire les courriels que la machine reçoit pour chaque membre.</string>
     <string name="compute_holder_notice">La personne qui détient cette machine pourrait lire tout le contenu de vos appareils grâce à une attaque qu’aucun contrôle ne peut détecter.</string>
+    <string name="compute_launch_already_running">Déjà en cours</string>
     <string name="compute_launch_changed">Les conditions du vendeur ont changé. Vérifiez-les, puis continuez.</string>
     <string name="compute_launch_failed">Cela n’a pas abouti. Vérifiez vos enclaves, puis réessayez.</string>
     <string name="compute_launch_machine">Machine</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Réserver ce mois</string>
     <string name="compute_launch_seller">Choisissez d’abord un vendeur.</string>
     <string name="compute_launch_sellers">Vendeur</string>
+    <string name="compute_launch_start">Démarrer</string>
+    <string name="compute_launch_start_again">Redémarrer une enclave arrêtée</string>
+    <string name="compute_launch_start_reserve">Démarrer et réserver %1$s</string>
     <string name="compute_launch_started">%1$s démarre.</string>
     <string name="compute_launch_unread">Impossible de lire les prix des vendeurs.</string>
     <string name="compute_limit_from">Vous pourrez ajouter du crédit à partir de %1$s.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s se renouvelle encore le %2$s</string>
     <string name="compute_pay_added">Payé. %1$s de crédit ont été ajoutés.</string>
     <string name="compute_pay_adding">Payé. L’ajout peut prendre quelques minutes.</string>
+    <string name="compute_pay_again">Payer à nouveau</string>
+    <string name="compute_pay_again_from">Vous pourrez payer à nouveau à partir de %1$s.</string>
+    <string name="compute_pay_again_note">C’est un deuxième paiement. Il n’annule pas le premier.</string>
+    <string name="compute_pay_check">Vérifier à nouveau</string>
+    <string name="compute_pay_check_failed">Impossible de vérifier pour l’instant. Réessayez dans un moment.</string>
+    <string name="compute_pay_close_page">Si une page de paiement est encore ouverte dans votre navigateur, fermez-la. Un paiement sur cette page est débité à part.</string>
+    <string name="compute_pay_credit_came">Du crédit a été ajouté au solde.</string>
     <string name="compute_pay_daily_limit">Ce réseau ne peut plus ajouter de crédit aujourd’hui. Réessayez demain.</string>
     <string name="compute_pay_failed">Le service de paiement n’a pas répondu. Réessayez.</string>
     <string name="compute_pay_guest">Ajoutez un moyen de connexion pour pouvoir retrouver ce que vous achetez.</string>
     <string name="compute_pay_guest_unknown">Impossible de vérifier comment vous vous connectez. Réessayez.</string>
     <string name="compute_pay_in_browser">Terminez le paiement dans votre navigateur. Cette page se met à jour à votre retour.</string>
     <string name="compute_pay_no_browser">Aucun navigateur ne s’est ouvert. Copiez le lien et payez sur n’importe quel appareil.</string>
+    <string name="compute_pay_no_second_charge">Vous ne serez pas débité une seconde fois.</string>
     <string name="compute_pay_not_charged">Rien n’a été débité.</string>
     <string name="compute_pay_offer_changed">Le prix ou le forfait a changé. Vérifiez-le, puis continuez.</string>
     <string name="compute_pay_offline">Vous êtes hors ligne. Connectez-vous, puis réessayez.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Ce compte de la boutique paie déjà le forfait d’un autre réseau. Changez de compte ou résiliez d’abord ce forfait.</string>
     <string name="compute_pay_store_two">Ce compte de la boutique paie deux forfaits de ce réseau. Résiliez-en un dans la boutique, puis continuez.</string>
     <string name="compute_pay_unknown">Nous ne savons pas encore si vous avez été débité. Si c’est le cas, cela s’affichera ici tout seul : attendez avant de payer à nouveau.</string>
+    <string name="compute_pay_unknown_still">Nous ne savons toujours pas si vous avez été débité. Vérifiez auprès de votre boutique ou de votre banque avant de payer à nouveau.</string>
     <string name="compute_pay_waiting_store">La boutique termine encore cet achat. Il s’affichera ici une fois terminé, ne l’achetez pas à nouveau.</string>
     <string name="compute_paygo_state">Ajout de %1$s au fil de l’utilisation · %2$s sur %3$s ce mois-ci</string>
     <string name="compute_per_month">%1$s par mois</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Mis de côté pour le conserver</string>
     <string name="compute_plan_larger_only">Seul un forfait supérieur peut commencer maintenant.</string>
     <string name="compute_plan_month">Coût par mois</string>
+    <string name="compute_plan_no_price">Prix indisponible pour le moment</string>
     <string name="compute_plan_not_here">Ce forfait n’est pas vendu sur cet appareil.</string>
     <string name="compute_plan_test_build">Cette version de test ne peut pas vendre de forfaits.</string>
     <string name="compute_plan_yours">Votre forfait</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">Impossible de lire les forfaits.</string>
     <string name="compute_plans_include">Chacun inclut Pro et votre enclave de messagerie tout le mois.</string>
     <string name="compute_plans_title">Forfaits de calcul</string>
-    <string name="compute_promo">Crédit promotionnel (hors recherche web)</string>
+    <string name="compute_promo_part">Dont %1$s de crédit promotionnel, qui ne sert pas à la recherche web.</string>
     <string name="compute_redeem_balance_cap">Le solde a atteint sa limite : impossible d’ajouter plus de crédit.</string>
     <string name="compute_redeem_code">Utiliser un code</string>
     <string name="compute_redeem_code_ended">L’offre de ce code est terminée.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">Le solde est bas.</string>
     <string name="compute_state_suspended">Le calcul est suspendu : les modèles distants sont refusés et les enclaves arrêtées jusqu’à l’ajout de crédit.</string>
     <string name="compute_storage_move_files">Ces fichiers sont en lecture seule. Pour les déplacer vers des îlots de stockage locaux, exécutez %1$s sur votre ordinateur.</string>
+    <string name="compute_storage_reserve">Réservé à la conservation du stockage</string>
     <string name="compute_takes_over_app_store">Les jours de %1$s jusqu’au %2$s s’ajoutent à ce forfait. Après l’achat, arrêtez son renouvellement dans l’App Store.</string>
     <string name="compute_takes_over_ended">Les jours de %1$s jusqu’au %2$s s’ajoutent à ce forfait.</string>
     <string name="compute_takes_over_google_play">%1$s dans Google Play ne sera pas renouvelé, et ses jours jusqu’au %2$s s’ajoutent à ce forfait.</string>
@@ -1639,7 +1664,7 @@
     <string name="compute_tier_burner">Configurer Burner pour utiliser votre adresse sur vos appareils</string>
     <string name="compute_tier_cache">En cache %1$s · %2$s jetons écrits en cache</string>
     <string name="compute_tier_charge_now">Si vous continuez, un montant au prorata pourra être débité immédiatement.</string>
-    <string name="compute_tier_compare">Comparer les offres et les usages des crédits</string>
+    <string name="compute_tier_compare">Comparer les forfaits et les usages des crédits</string>
     <string name="compute_tier_credits">%1$s crédits</string>
     <string name="compute_tier_expiry">Les crédits sont valables un an après le dernier ajout.</string>
     <string name="compute_tier_gigabytes">%1$s Go</string>
@@ -1652,15 +1677,15 @@
     <string name="compute_tier_paygo">Paiement à l’usage</string>
     <string name="compute_tier_per_gigabyte">%1$s/Go</string>
     <string name="compute_tier_per_hour">%1$s/h</string>
-    <string name="compute_tier_plans">Voir les offres</string>
+    <string name="compute_tier_plans">Voir les forfaits</string>
     <string name="compute_tier_prorated">%1$s de plus par mois, au prorata</string>
     <string name="compute_tier_raise">Augmenter le plafond sur le Web</string>
     <string name="compute_tier_renews">Renouvellement le %1$s</string>
     <string name="compute_tier_reserve">Réserver ce mois · %1$s pour 30 jours</string>
     <string name="compute_tier_reserved">Réservé jusqu’au %1$s · %2$s</string>
-    <string name="compute_tier_retention">La réserve maintient vos fichiers accessibles pendant 30 jours.</string>
+    <string name="compute_tier_retention">Les fichiers stockés peuvent rester jusqu’à 30 jours après leur suppression ou l’épuisement de votre solde. Ce coût est mis de côté dès maintenant et vous revient quand vous stockez moins.</string>
     <string name="compute_tier_return">Seule cette enclave utilise la réserve. En cas d’arrêt anticipé, le solde vous est rendu.</string>
-    <string name="compute_tier_shared">Toutes les offres incluent routage IP, terminaison TLS, domaines personnalisés, messagerie et environnements connectés.</string>
+    <string name="compute_tier_shared">Tous les forfaits incluent routage IP, terminaison TLS, domaines personnalisés, messagerie et environnements connectés.</string>
     <string name="compute_tier_suggest">Garder votre messagerie active en continu et utiliser de plus grands modèles</string>
     <string name="compute_tier_switch">Le changement écrit %1$s jetons pour %2$s. La lecture du cache actuel coûte %3$s. Part en cache · %4$s</string>
     <string name="compute_tier_team">Team partage un solde pour la messagerie, le stockage et la recherche et paie à l’usage.</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Aucun portefeuille Solana trouvé</string>
     <string name="no_wallets_found_alert_content">Aucun portefeuille Solana n\'a été trouvé installé sur cet appareil. Veuillez installer un portefeuille et réessayer.</string>
     <string name="none">Aucun</string>
+    <string name="not_available_yet">Ce n’est pas encore disponible.</string>
     <string name="not_now">Pas maintenant</string>
     <string name="notification_channel_data_plan_alerts">Alertes données et plan</string>
     <string name="notification_channel_trial_reminders">Rappels de fin d’essai</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d pairs</string>
     <string name="pending_data_key">En attente</string>
     <string name="periodic_product_updates">Nouveautés produit périodiques</string>
-    <string name="picker_alternates">Autres modèles</string>
+    <string name="picker_alternates">Autres fournisseurs de ce modèle</string>
     <string name="picker_build">Grands projets</string>
     <string name="picker_build_example">Compiler un grand projet logiciel</string>
     <string name="picker_cant">N’en est pas capable</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Le moins cher avant l’échéance · %1$s après le début · environ %2$s de moins par exécution</string>
     <string name="programs_choose_model">Choisir</string>
     <string name="programs_choose_plan_model">Utiliser %1$s pour %2$s dans %3$s avec mon abonnement</string>
+    <string name="programs_count_calendar">Événements d’agenda</string>
+    <string name="programs_count_mail">E-mails</string>
+    <string name="programs_count_messages">Messages</string>
+    <string name="programs_count_omitted">Fichiers laissés de côté</string>
+    <string name="programs_count_pages">Pages web</string>
+    <string name="programs_count_private">Sessions privées laissées de côté</string>
+    <string name="programs_count_reads">Lectures de fichiers</string>
+    <string name="programs_count_searches">Recherches web</string>
+    <string name="programs_count_untrusted">Messages avec du texte externe</string>
     <string name="programs_daily">Chaque jour</string>
     <string name="programs_daily_at">Chaque jour à %1$s</string>
     <string name="programs_date">Date</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Données d’entrée</string>
     <string name="programs_left_out">Non inclus</string>
     <string name="programs_link_warning">Toute personne disposant du lien voit le nom du programme, sa description et le nom de votre réseau. Seuls les membres de votre réseau qui se connectent peuvent voir ses agents et l’importer, tant qu’un appareil vérifié sert le lien.</string>
+    <string name="programs_link_warning_accounts">Toute personne disposant du lien voit le nom du programme, sa description et le nom de votre réseau. Toute personne qui se connecte avec un compte URnetwork, dans n’importe quel réseau, peut voir ses agents et l’importer, tant qu’un appareil vérifié sert le lien.</string>
     <string name="programs_local_month_saving">Économie de %1$s en attendant sur cet appareil ce mois-ci (UTC)</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
     <string name="programs_merge">Fusionner et envoyer</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">En cours</string>
     <string name="programs_section_scheduled">Planifiés</string>
     <string name="programs_served_by">Servi par</string>
-    <string name="programs_share_anyone">Toute personne disposant du lien</string>
+    <string name="programs_share_accounts_history">Toute personne disposant d’un compte URnetwork pourrait alors lire ses sessions passées et leurs fichiers.</string>
+    <string name="programs_share_accounts_notice">Elles lisent les instructions complètes de chaque agent. Le fichier est partagé tel qu’il est écrit : les noms, adresses, noms de dossiers et notes n’en sont pas retirés.</string>
+    <string name="programs_share_closed">Personne ne peut l’ouvrir pour l’instant : votre réseau a désactivé le partage, ou cet appareil n’a pas encore lu son réglage</string>
+    <string name="programs_share_held">Le réglage de votre réseau ne laisse actuellement que ses membres l’ouvrir</string>
+    <string name="programs_share_narrow">Membres uniquement</string>
+    <string name="programs_share_narrow_body">Toutes les autres personnes sont refusées à partir de maintenant. Ce que quelqu’un a déjà ouvert ou enregistré ne peut pas être repris. Pour le partager de nouveau avec n’importe quel compte, créez un nouveau lien.</string>
+    <string name="programs_share_narrow_title">Réserver ce lien aux membres de votre réseau ?</string>
     <string name="programs_share_none">Aucun appareil ne peut servir le lien pour l’instant. Il ne répond donc pas encore.</string>
     <string name="programs_share_not_always">Le lien ne répond que lorsque l’un de ces appareils est en ligne.</string>
     <string name="programs_share_unproved">Le nom de l’appareil qui sert le lien n’est pas encore vérifié.</string>
@@ -4476,6 +4518,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d en échec</item>
         <item quantity="other">%1$d en échec</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">environ %1$d h restante</item>
+        <item quantity="other">environ %1$d h restantes</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">environ %1$d min restante</item>
+        <item quantity="other">environ %1$d min restantes</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d ignoré</item>

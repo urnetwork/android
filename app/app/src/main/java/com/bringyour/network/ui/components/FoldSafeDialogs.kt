@@ -418,6 +418,9 @@ fun FoldSafeModalBottomSheet(
     containerColor: Color = BottomSheetDefaults.ContainerColor,
     contentColor: Color = contentColorFor(containerColor),
     properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
+    // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
+    // the light one, not Material's
+    dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val placement = rememberFoldPlacement()
@@ -443,9 +446,7 @@ fun FoldSafeModalBottomSheet(
         containerColor = containerColor,
         contentColor = contentColor,
         properties = properties,
-        // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
-        // the light one, not Material's
-        dragHandle = { BottomSheetDefaults.DragHandle(color = DragHandle) },
+        dragHandle = dragHandle,
         content = content,
     )
 }

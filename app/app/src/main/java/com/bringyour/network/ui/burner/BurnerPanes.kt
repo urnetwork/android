@@ -202,6 +202,7 @@ internal fun RowScope.BurnerStartPanes(
                         viewModel = rememberEntryViewModel(entry),
                         chosen = panes.message,
                         onBack = if (BurnerPane.HOME in panes.start && !entry.hasParent) null else ({ navController.closeBurnerList() }),
+                        besideHome = BurnerPane.HOME in panes.start,
                         open = { route -> navController.openFromBurnerList(route) },
                     )
                 }

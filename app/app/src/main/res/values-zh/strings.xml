@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">选择星期</string>
     <string name="agent_prefs_deadline_help">没有单独期限的运行使用此期限。智能体可以根据估算建议更短的期限。</string>
     <string name="agent_prefs_digest">每周未完成工作摘要</string>
+    <string name="agent_prefs_digest_day">日</string>
     <string name="agent_prefs_digest_help">仅包括上次摘要以来的更改。</string>
+    <string name="agent_prefs_digest_time">时间</string>
     <string name="agent_prefs_explanation">每次运行都从你的指令开始。指令和偏好设置会发给该次运行标明的模型。智能体也读取仓库的 AGENTS.md，但只信任来自你自己设备或无污染运行的版本。</string>
     <string name="agent_prefs_folders">文件夹</string>
     <string name="agent_prefs_folders_help">这些文件夹中的文件按名称编入索引以供查找，并会检查仓库中尚未合并的工作。不会读取文件夹外的内容。</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">通过恢复添加了设备</string>
     <string name="approval_kind_recovery_window">恢复已开始</string>
     <string name="approval_kind_revocation_proposal">移除设备需要你的签名</string>
+    <string name="approval_more_below">下方还有内容</string>
     <string name="approval_old_devices">待移除的设备</string>
     <string name="approval_outcome_cosign">已签名，还需要另一位管理员签名。</string>
     <string name="approval_outcome_not_here">此设备无法记录该决定。请使用其他设备。</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">需要你处理（%1$d）</string>
     <string name="bot_work_new_goal">新目标</string>
     <string name="bot_work_no_goal_reported">未报告目标</string>
+    <string name="bot_work_not_here">这次运行不在这台设备上，或已经结束。在这里打开它的会话即可跟进计划。</string>
+    <string name="bot_work_not_known">这次运行还没有发来计划。智能体下次更改计划时，它会显示在这里。</string>
     <string name="bot_work_of">%1$d/%2$d</string>
     <string name="bot_work_on_device">如果此会话有计划，计划在 %1$s 上。</string>
     <string name="bot_work_on_other_device">如果此会话有计划，计划在另一台设备上。</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">你的设备会检查它启动的一切。</string>
     <string name="compute_cloud_partly_checked">你的设备会检查其芯片的报告和固件。它启动的其余部分由 Google 担保。</string>
     <string name="compute_credits_lowered">使用该币种每次最多可支付 %1$s。</string>
+    <string name="compute_for_enclaves">用于隔离区</string>
+    <string name="compute_for_models">用于模型</string>
+    <string name="compute_for_named">用于 %1$s</string>
+    <string name="compute_for_storage">用于存储</string>
+    <string name="compute_for_web_search">用于网页搜索</string>
     <string name="compute_held">为进行中的工作预留</string>
     <string name="compute_holder_cathedral">Cathedral：URnetwork 和 Cathedral 可以在内部运行命令</string>
     <string name="compute_holder_claim">卖家称机器位于 %1$s</string>
     <string name="compute_holder_indexer">持有者可能读取这台机器为每位成员接收的邮件。</string>
     <string name="compute_holder_notice">持有这台机器的人可能通过任何检查都无法发现的攻击，读取您设备上的全部内容。</string>
+    <string name="compute_launch_already_running">已在运行</string>
     <string name="compute_launch_changed">卖家的条款已变更。请确认后继续。</string>
     <string name="compute_launch_failed">未能完成。请先查看你的飞地，再重试。</string>
     <string name="compute_launch_machine">机器</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">预留本月</string>
     <string name="compute_launch_seller">请先选择卖家。</string>
     <string name="compute_launch_sellers">卖家</string>
+    <string name="compute_launch_start">启动</string>
+    <string name="compute_launch_start_again">启动已停止的</string>
+    <string name="compute_launch_start_reserve">启动并预留 %1$s</string>
     <string name="compute_launch_started">%1$s 正在启动。</string>
     <string name="compute_launch_unread">无法读取卖家的价格。</string>
     <string name="compute_limit_from">从 %1$s 起可以继续充值。</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s 仍会在 %2$s 续订</string>
     <string name="compute_pay_added">已付款。已充值 %1$s。</string>
     <string name="compute_pay_adding">已付款。到账可能需要几分钟。</string>
+    <string name="compute_pay_again">再次付款</string>
+    <string name="compute_pay_again_from">%1$s 起可以再次付款。</string>
+    <string name="compute_pay_again_note">这是第二次付款，不会撤销第一次。</string>
+    <string name="compute_pay_check">再次检查</string>
+    <string name="compute_pay_check_failed">暂时无法检查，请稍后再试。</string>
+    <string name="compute_pay_close_page">如果浏览器中仍开着付款页面，请将其关闭。在那里付款会另行扣款。</string>
+    <string name="compute_pay_credit_came">余额已充值。</string>
     <string name="compute_pay_daily_limit">该网络今天无法再充值。请明天再试。</string>
     <string name="compute_pay_failed">支付服务没有响应。请重试。</string>
     <string name="compute_pay_guest">请添加登录方式，以便以后找回你购买的内容。</string>
     <string name="compute_pay_guest_unknown">无法确认你的登录方式。请重试。</string>
     <string name="compute_pay_in_browser">请在浏览器中完成付款。你回来后这里会更新。</string>
     <string name="compute_pay_no_browser">没有打开浏览器。请复制链接，在任意设备上付款。</string>
+    <string name="compute_pay_no_second_charge">不会再次扣款。</string>
     <string name="compute_pay_not_charged">未扣款。</string>
     <string name="compute_pay_offer_changed">价格或套餐已变更。请确认后继续。</string>
     <string name="compute_pay_offline">你已离线。请连接网络后重试。</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">此商店账号已在为另一个网络的套餐付款。请切换商店账号，或先终止那个套餐。</string>
     <string name="compute_pay_store_two">此商店账号在为该网络的两个套餐付款。请在商店中终止其中一个，然后继续。</string>
     <string name="compute_pay_unknown">目前还无法确定是否已扣款。如果已扣款，这里会自动显示，请先等待，不要再次付款。</string>
+    <string name="compute_pay_unknown_still">仍然无法确定是否已扣款。再次付款前，请先在应用商店或银行查看。</string>
     <string name="compute_pay_waiting_store">商店仍在处理这笔购买。完成后会显示在这里，请勿重复购买。</string>
     <string name="compute_paygo_state">按使用量每次充值 %1$s · 本月已充值 %2$s，上限 %3$s</string>
     <string name="compute_per_month">每月 %1$s</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">为保存而预留</string>
     <string name="compute_plan_larger_only">现在只能开始更高的套餐。</string>
     <string name="compute_plan_month">每月费用</string>
+    <string name="compute_plan_no_price">目前无法显示价格</string>
     <string name="compute_plan_not_here">此设备上不出售该套餐。</string>
     <string name="compute_plan_test_build">此测试版本不能出售套餐。</string>
     <string name="compute_plan_yours">你的套餐</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">无法读取套餐。</string>
     <string name="compute_plans_include">每种套餐都包含 Pro 和整月邮件安全区。</string>
     <string name="compute_plans_title">计算套餐</string>
-    <string name="compute_promo">促销额度（不可用于网页搜索）</string>
+    <string name="compute_promo_part">其中 %1$s 为促销额度，不可用于网页搜索。</string>
     <string name="compute_redeem_balance_cap">余额已达上限，无法再充值。</string>
     <string name="compute_redeem_code">使用兑换码</string>
     <string name="compute_redeem_code_ended">该兑换码的活动已结束。</string>
@@ -1630,16 +1654,17 @@
     <string name="compute_state_low">余额不足。</string>
     <string name="compute_state_suspended">计算已暂停：在充值之前，远程模型会被拒绝，隔离区也会停止。</string>
     <string name="compute_storage_move_files">这些文件是只读的。若要将其移至本地存储孤岛，请在电脑上运行 %1$s。</string>
-    <string name="compute_takes_over_app_store">%1$s 截至 %2$s 的剩余天数会加到此方案中。购买后，请在 App Store 中停止其续订。</string>
-    <string name="compute_takes_over_ended">%1$s 截至 %2$s 的剩余天数会加到此方案中。</string>
-    <string name="compute_takes_over_google_play">Google Play 中的 %1$s 不会续订，截至 %2$s 的剩余天数会加到此方案中。</string>
-    <string name="compute_takes_over_stripe">在 ur.io 用银行卡付费的 %1$s 不会续订，截至 %2$s 的剩余天数会加到此方案中。</string>
+    <string name="compute_storage_reserve">为保留存储数据而预留</string>
+    <string name="compute_takes_over_app_store">%1$s 截至 %2$s 的剩余天数会加到此套餐中。购买后，请在 App Store 中停止其续订。</string>
+    <string name="compute_takes_over_ended">%1$s 截至 %2$s 的剩余天数会加到此套餐中。</string>
+    <string name="compute_takes_over_google_play">Google Play 中的 %1$s 不会续订，截至 %2$s 的剩余天数会加到此套餐中。</string>
+    <string name="compute_takes_over_stripe">在 ur.io 用银行卡付费的 %1$s 不会续订，截至 %2$s 的剩余天数会加到此套餐中。</string>
     <string name="compute_tier_ask">询问管理员</string>
     <string name="compute_tier_bot">在此设备上用本地模型免费试用 Bot</string>
     <string name="compute_tier_burner">设置 Burner，在各台设备上使用你的地址</string>
     <string name="compute_tier_cache">已缓存 %1$s · 写入缓存 %2$s 个词元</string>
     <string name="compute_tier_charge_now">继续后，系统可能会立即按比例扣费。</string>
-    <string name="compute_tier_compare">比较方案并查看点数用途</string>
+    <string name="compute_tier_compare">比较套餐并查看点数用途</string>
     <string name="compute_tier_credits">%1$s 点</string>
     <string name="compute_tier_expiry">点数从上次充值起一年内有效。</string>
     <string name="compute_tier_gigabytes">%1$s GB</string>
@@ -1652,15 +1677,15 @@
     <string name="compute_tier_paygo">按量付费</string>
     <string name="compute_tier_per_gigabyte">%1$s/GB</string>
     <string name="compute_tier_per_hour">%1$s/小时</string>
-    <string name="compute_tier_plans">查看方案</string>
+    <string name="compute_tier_plans">查看套餐</string>
     <string name="compute_tier_prorated">每月多 %1$s，按比例计费</string>
     <string name="compute_tier_raise">在网页上提高限额</string>
     <string name="compute_tier_renews">续订日期 %1$s</string>
     <string name="compute_tier_reserve">预留本月费用 · 30 天 %1$s</string>
     <string name="compute_tier_reserved">预留至 %1$s · %2$s</string>
-    <string name="compute_tier_retention">预留费用可让文件在 30 天内保持可用。</string>
+    <string name="compute_tier_retention">已存储的文件在您删除后或余额用完后，最多可能保留 30 天。这笔费用会预先留出，并随存储量减少而退回。</string>
     <string name="compute_tier_return">预留费用仅供此安全区使用。提前停止时会退回余额。</string>
-    <string name="compute_tier_shared">所有方案均包含 IP 路由、TLS 边缘、自定义域名、邮件和已连接的运行环境。</string>
+    <string name="compute_tier_shared">所有套餐均包含 IP 路由、TLS 边缘、自定义域名、邮件和已连接的运行环境。</string>
     <string name="compute_tier_suggest">全天运行邮件服务并使用更大的模型</string>
     <string name="compute_tier_switch">切换后写入 %1$s 个词元需要 %2$s。读取当前缓存需要 %3$s。已缓存 · %4$s</string>
     <string name="compute_tier_team">Team 共享邮件、存储和搜索余额，按用量付费。</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">未找到 Solana 钱包</string>
     <string name="no_wallets_found_alert_content">在此设备上未找到已安装的 Solana 钱包。请安装一个钱包，然后重试。</string>
     <string name="none">无</string>
+    <string name="not_available_yet">此功能尚不可用。</string>
     <string name="not_now">以后再说</string>
     <string name="notification_channel_data_plan_alerts">数据和计划提醒</string>
     <string name="notification_channel_trial_reminders">试用提醒</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d 个对等节点</string>
     <string name="pending_data_key">待处理</string>
     <string name="periodic_product_updates">定期产品更新</string>
-    <string name="picker_alternates">其他模型</string>
+    <string name="picker_alternates">此模型的其他提供商</string>
     <string name="picker_build">大型开发</string>
     <string name="picker_build_example">构建大型软件项目</string>
     <string name="picker_cant">无法胜任</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">截止前最低价 · 从开始计 %1$s · 每次运行约省 %2$s</string>
     <string name="programs_choose_model">选择</string>
     <string name="programs_choose_plan_model">使用我的套餐为 %3$s 中的 %2$s 选用 %1$s</string>
+    <string name="programs_count_calendar">日历活动</string>
+    <string name="programs_count_mail">电子邮件</string>
+    <string name="programs_count_messages">消息</string>
+    <string name="programs_count_omitted">未包含的文件</string>
+    <string name="programs_count_pages">网页</string>
+    <string name="programs_count_private">未包含的私密会话</string>
+    <string name="programs_count_reads">文件读取</string>
+    <string name="programs_count_searches">网页搜索</string>
+    <string name="programs_count_untrusted">含外部文本的消息</string>
     <string name="programs_daily">每天</string>
     <string name="programs_daily_at">每天 %1$s</string>
     <string name="programs_date">日期</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">输入</string>
     <string name="programs_left_out">未包含的内容</string>
     <string name="programs_link_warning">任何拥有链接的人都能看到程序的名称、说明和您的网络名称。只有登录的您的网络成员才能查看其智能体并导入，且需有已验证的设备提供链接服务。</string>
+    <string name="programs_link_warning_accounts">任何拥有链接的人都能看到程序的名称、说明和您的网络名称。任何人只要用 URnetwork 账户登录，无论在哪个网络，都能查看其智能体并导入，且需有已验证的设备提供链接服务。</string>
     <string name="programs_local_month_saving">本月（UTC）在此设备上等待节省了 %1$s</string>
     <string name="programs_manifest">仅程序和指令</string>
     <string name="programs_merge">合并并推送</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">正在运行</string>
     <string name="programs_section_scheduled">已排程</string>
     <string name="programs_served_by">提供设备</string>
-    <string name="programs_share_anyone">任何有链接的人</string>
+    <string name="programs_share_accounts_history">这样，所有拥有 URnetwork 账户的人都能读到它过去的会话及其中的文件。</string>
+    <string name="programs_share_accounts_notice">他们能读到每个智能体的完整指令。文件按原样分享：其中的姓名、地址、文件夹名称和备注不会被移除。</string>
+    <string name="programs_share_closed">目前谁都无法打开：您的网络已关闭分享，或此设备尚未读取其设置</string>
+    <string name="programs_share_held">您的网络设置目前只允许其成员打开</string>
+    <string name="programs_share_narrow">仅限成员</string>
+    <string name="programs_share_narrow_body">从现在起，其他人都会被拒绝。别人已经打开或保存的内容无法收回。要再次与任意账户分享，请创建新链接。</string>
+    <string name="programs_share_narrow_title">要将此链接仅限您的网络成员使用吗？</string>
     <string name="programs_share_none">目前没有设备可以提供此链接，因此它暂时没有响应。</string>
     <string name="programs_share_not_always">只有当其中一台设备在线时，链接才有响应。</string>
     <string name="programs_share_unproved">提供此链接的设备名称尚未得到证实。</string>
@@ -4460,6 +4502,12 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 个失败</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="other">大约还剩 %1$d 小时</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="other">大约还剩 %1$d 分钟</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">跳过 %1$d 项</item>

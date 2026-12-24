@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Gün seçin</string>
     <string name="agent_prefs_deadline_help">Kendi süresi olmayan çalıştırmalarda geçerlidir. Aracı tahminine göre daha kısa bir süre önerebilir.</string>
     <string name="agent_prefs_digest">Açık işlerin haftalık özeti</string>
+    <string name="agent_prefs_digest_day">Gün</string>
     <string name="agent_prefs_digest_help">Yalnızca son özetten beri yapılan değişiklikler.</string>
+    <string name="agent_prefs_digest_time">Saat</string>
     <string name="agent_prefs_explanation">Her çalıştırma talimatlarınızla başlar. Bunlar ve tercihleriniz belirtilen modele gönderilir. Aracı deponun AGENTS.md dosyasını da okur ve yalnızca kendi cihazlarınızdan veya temiz çalıştırmalardan geliyorsa güvenir.</string>
     <string name="agent_prefs_folders">Klasörler</string>
     <string name="agent_prefs_folders_help">Bu klasörlerdeki dosyalar aranabilmeleri için ada göre dizinlenir. Depolar birleştirilmemiş işler için kontrol edilir. Dışarıdan bir şey okunmaz.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Kurtarmayla cihaz eklendi</string>
     <string name="approval_kind_recovery_window">Kurtarma başladı</string>
     <string name="approval_kind_revocation_proposal">Cihaz kaldırma imzanızı gerektiriyor</string>
+    <string name="approval_more_below">Devamı aşağıda</string>
     <string name="approval_old_devices">Kaldırılacak cihazlar</string>
     <string name="approval_outcome_cosign">İmzalandı. Başka bir yöneticinin de imzalaması gerekir.</string>
     <string name="approval_outcome_not_here">Bu cihaz kararı kaydedemiyor. Başka bir cihaz kullanın.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">Sizi bekliyor (%1$d)</string>
     <string name="bot_work_new_goal">Yeni hedef</string>
     <string name="bot_work_no_goal_reported">Bildirilen hedef yok</string>
+    <string name="bot_work_not_here">Bu çalıştırma bu cihazda değil ya da sona erdi. Planını izlemek için oturumunu burada açın.</string>
+    <string name="bot_work_not_known">Bu çalıştırma henüz bir plan göndermedi. Ajan planı bir sonraki kez değiştirdiğinde burada görünür.</string>
     <string name="bot_work_of">%1$d/%2$d</string>
     <string name="bot_work_on_device">Bu oturumun bir planı varsa %1$s cihazındadır.</string>
     <string name="bot_work_on_other_device">Bu oturumun bir planı varsa başka bir cihazdadır.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Başlattığı her şeyi cihazlarınız denetler.</string>
     <string name="compute_cloud_partly_checked">Çipinin raporunu ve donanım yazılımını cihazlarınız denetler. Başlattığı diğer her şeye Google kefil olur.</string>
     <string name="compute_credits_lowered">Bu para birimi tek seferde en fazla %1$s öder.</string>
+    <string name="compute_for_enclaves">Enclave’ler için</string>
+    <string name="compute_for_models">Modeller için</string>
+    <string name="compute_for_named">%1$s için</string>
+    <string name="compute_for_storage">Depolama için</string>
+    <string name="compute_for_web_search">Web araması için</string>
     <string name="compute_held">Süren iş için ayrıldı</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork ve Cathedral içeride komut çalıştırabilir</string>
     <string name="compute_holder_claim">Satıcıya göre makine %1$s bölgesinde</string>
     <string name="compute_holder_indexer">Makineyi elinde tutan kişi, makinenin her üye için aldığı postaları okuyabilir.</string>
     <string name="compute_holder_notice">Bu makineyi elinde tutan kişi, hiçbir denetimin algılayamayacağı bir saldırıyla cihazlarınızdaki her şeyi okuyabilir.</string>
+    <string name="compute_launch_already_running">Zaten çalışıyor</string>
     <string name="compute_launch_changed">Satıcının koşulları değişti. Gözden geçirip devam edin.</string>
     <string name="compute_launch_failed">Tamamlanamadı. Enklavlarınıza bakıp yeniden deneyin.</string>
     <string name="compute_launch_machine">Makine</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Bu ayı ayır</string>
     <string name="compute_launch_seller">Önce bir satıcı seçin.</string>
     <string name="compute_launch_sellers">Satıcı</string>
+    <string name="compute_launch_start">Başlat</string>
+    <string name="compute_launch_start_again">Durdurulmuş olanı başlat</string>
+    <string name="compute_launch_start_reserve">Başlat ve %1$s ayır</string>
     <string name="compute_launch_started">%1$s başlatılıyor.</string>
     <string name="compute_launch_unread">Satıcıların fiyatları okunamadı.</string>
     <string name="compute_limit_from">%1$s itibarıyla daha fazla kredi ekleyebilirsiniz.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s hâlâ %2$s tarihinde yenilenecek</string>
     <string name="compute_pay_added">Ödendi. %1$s kredi eklendi.</string>
     <string name="compute_pay_adding">Ödendi. Eklenmesi birkaç dakika sürebilir.</string>
+    <string name="compute_pay_again">Yeniden öde</string>
+    <string name="compute_pay_again_from">%1$s itibarıyla yeniden ödeyebilirsiniz.</string>
+    <string name="compute_pay_again_note">Bu ikinci bir ödemedir. İlkini iptal etmez.</string>
+    <string name="compute_pay_check">Yeniden kontrol et</string>
+    <string name="compute_pay_check_failed">Şu anda kontrol edilemedi. Birazdan yeniden deneyin.</string>
+    <string name="compute_pay_close_page">Tarayıcınızda hâlâ açık bir ödeme sayfası varsa kapatın. Orada yapılan ödeme ayrıca tahsil edilir.</string>
+    <string name="compute_pay_credit_came">Bakiyeye kredi eklendi.</string>
     <string name="compute_pay_daily_limit">Bu ağ bugün daha fazla kredi ekleyemez. Yarın yeniden deneyin.</string>
     <string name="compute_pay_failed">Ödeme hizmeti yanıt vermedi. Yeniden deneyin.</string>
     <string name="compute_pay_guest">Satın aldıklarınıza geri dönebilmek için bir oturum açma yöntemi ekleyin.</string>
     <string name="compute_pay_guest_unknown">Nasıl oturum açtığınız denetlenemedi. Yeniden deneyin.</string>
     <string name="compute_pay_in_browser">Ödemeyi tarayıcınızda tamamlayın. Geri döndüğünüzde burası güncellenir.</string>
     <string name="compute_pay_no_browser">Tarayıcı açılmadı. Bağlantıyı kopyalayıp herhangi bir cihazda ödeyin.</string>
+    <string name="compute_pay_no_second_charge">Sizden yeniden ücret alınmaz.</string>
     <string name="compute_pay_not_charged">Hiçbir ücret alınmadı.</string>
     <string name="compute_pay_offer_changed">Fiyat veya plan değişti. Gözden geçirip devam edin.</string>
     <string name="compute_pay_offline">Çevrimdışısınız. Bağlanıp yeniden deneyin.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Bu mağaza hesabı zaten başka bir ağın planını ödüyor. Hesap değiştirin veya önce o planı sonlandırın.</string>
     <string name="compute_pay_store_two">Bu mağaza hesabı bu ağın iki planını ödüyor. Birini mağazada sonlandırıp devam edin.</string>
     <string name="compute_pay_unknown">Ücret alınıp alınmadığını henüz bilmiyoruz. Alındıysa burada kendiliğinden görünür, bu yüzden yeniden ödemeden önce bekleyin.</string>
+    <string name="compute_pay_unknown_still">Ücret alınıp alınmadığını hâlâ bilmiyoruz. Yeniden ödemeden önce mağazanızdan veya bankanızdan kontrol edin.</string>
     <string name="compute_pay_waiting_store">Mağaza bu satın almayı hâlâ tamamlıyor. Bitince burada görünür, bu yüzden yeniden satın almayın.</string>
     <string name="compute_paygo_state">Kullandıkça %1$s eklenir · bu ay %3$s tutarının %2$s kadarı</string>
     <string name="compute_per_month">ayda %1$s</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Saklamak için ayrıldı</string>
     <string name="compute_plan_larger_only">Şimdi yalnızca daha büyük bir plan başlayabilir.</string>
     <string name="compute_plan_month">Aylık ücret</string>
+    <string name="compute_plan_no_price">Fiyat şu anda kullanılamıyor</string>
     <string name="compute_plan_not_here">Bu plan bu cihazda satılmıyor.</string>
     <string name="compute_plan_test_build">Bu test sürümü plan satamaz.</string>
     <string name="compute_plan_yours">Planınız</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">Planlar okunamadı.</string>
     <string name="compute_plans_include">Her biri tüm ay boyunca Pro ve posta enklavını içerir.</string>
     <string name="compute_plans_title">İşlem planları</string>
-    <string name="compute_promo">Promosyon kredisi (web araması için değil)</string>
+    <string name="compute_promo_part">Bunun %1$s kadarı promosyon kredisidir ve web aramasında kullanılamaz.</string>
     <string name="compute_redeem_balance_cap">Bakiye sınırında, daha fazla kredi eklenemez.</string>
     <string name="compute_redeem_code">Kodu kullan</string>
     <string name="compute_redeem_code_ended">Bu kodun kampanyası sona erdi.</string>
@@ -1630,10 +1654,11 @@
     <string name="compute_state_low">Bakiye düşük.</string>
     <string name="compute_state_suspended">Hesaplama askıya alındı: kredi eklenene kadar uzak modeller reddedilir ve enclave\'ler durdurulur.</string>
     <string name="compute_storage_move_files">Bu dosyalar salt okunurdur. Dosyaları yerel depolama adalarına taşımak için bilgisayarınızda %1$s komutunu çalıştırın.</string>
-    <string name="compute_takes_over_app_store">%1$s planının %2$s tarihine kadar olan günleri bu plana eklenecek. Satın aldıktan sonra App Store\'da yenilemesini sonlandırın.</string>
+    <string name="compute_storage_reserve">Depolamanın saklanması için ayrıldı</string>
+    <string name="compute_takes_over_app_store">%1$s planının %2$s tarihine kadar olan günleri bu plana eklenecek. Satın aldıktan sonra App Store’da yenilemesini sonlandırın.</string>
     <string name="compute_takes_over_ended">%1$s planının %2$s tarihine kadar olan günleri bu plana eklenecek.</string>
-    <string name="compute_takes_over_google_play">Google Play\'deki %1$s yenilenmeyecek ve %2$s tarihine kadar olan günleri bu plana eklenecek.</string>
-    <string name="compute_takes_over_stripe">ur.io\'da kartla ödenen %1$s yenilenmeyecek ve %2$s tarihine kadar olan günleri bu plana eklenecek.</string>
+    <string name="compute_takes_over_google_play">Google Play’deki %1$s yenilenmeyecek ve %2$s tarihine kadar olan günleri bu plana eklenecek.</string>
+    <string name="compute_takes_over_stripe">ur.io’da kartla ödenen %1$s yenilenmeyecek ve %2$s tarihine kadar olan günleri bu plana eklenecek.</string>
     <string name="compute_tier_ask">Yöneticiye sor</string>
     <string name="compute_tier_bot">Bot’u bu cihazda yerel bir modelle ücretsiz dene</string>
     <string name="compute_tier_burner">Adresini cihazlarında kullanmak için Burner’ı ayarla</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">Yenileme %1$s</string>
     <string name="compute_tier_reserve">Bu ayı ayır · 30 gün için %1$s</string>
     <string name="compute_tier_reserved">%1$s tarihine kadar ayrıldı · %2$s</string>
-    <string name="compute_tier_retention">Ayrılan tutar dosyaları 30 gün erişilebilir tutar.</string>
+    <string name="compute_tier_retention">Saklanan dosyalar, siz sildikten veya bakiyeniz bittikten sonra 30 güne kadar kalabilir. Bu maliyet şimdiden ayrılır ve daha az sakladıkça geri döner.</string>
     <string name="compute_tier_return">Ayrılan tutarı yalnızca bu enklav kullanır. Erken durursa kalanı geri alırsın.</string>
     <string name="compute_tier_shared">Tüm planlara IP yönlendirme, TLS uç noktası, özel alan adları, posta ve bağlı ortamlar dahildir.</string>
     <string name="compute_tier_suggest">Postanı gün boyu çalıştır ve daha büyük modeller kullan</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">Solana cüzdanı bulunamadı</string>
     <string name="no_wallets_found_alert_content">Bu cihazda yüklü Solana cüzdanı bulunamadı. Lütfen bir cüzdan yükleyip tekrar deneyin.</string>
     <string name="none">Yok</string>
+    <string name="not_available_yet">Bu henüz kullanılamıyor.</string>
     <string name="not_now">Şimdi değil</string>
     <string name="notification_channel_data_plan_alerts">Veri ve plan uyarıları</string>
     <string name="notification_channel_trial_reminders">Ücretsiz deneme hatırlatıcıları</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d eş</string>
     <string name="pending_data_key">Beklemede</string>
     <string name="periodic_product_updates">Düzenli ürün güncellemeleri</string>
-    <string name="picker_alternates">Diğer modeller</string>
+    <string name="picker_alternates">Bu modelin diğer sağlayıcıları</string>
     <string name="picker_build">Büyük projeler</string>
     <string name="picker_build_example">Büyük bir yazılım projesi derle</string>
     <string name="picker_cant">Bunu yapamaz</string>
@@ -2908,7 +2934,7 @@
     <string name="plans_disconnect_body">Bu, tüm cihazlarınızda %1$s oturumunu sonlandırır ve kaldırır.</string>
     <string name="plans_disconnect_title">%1$s bağlantısı kesilsin mi?</string>
     <string name="plans_error_closed">%1$s sayfası oturum açma tamamlanmadan kapandı.</string>
-    <string name="plans_error_code">Bu, Google\'ın gösterdiği bir kod değil. Yeniden kopyalayın.</string>
+    <string name="plans_error_code">Bu, Google’ın gösterdiği bir kod değil. Yeniden kopyalayın.</string>
     <string name="plans_error_denied">%1$s oturum açmayı reddetti.</string>
     <string name="plans_error_expired">Oturum açma süresi doldu. Yeniden bağlanın.</string>
     <string name="plans_error_no_copy">Bu oturumu yalnızca ona sahip bir cihaz sonlandırabilir.</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Son tarihe kadar en ucuzu · başlangıçtan itibaren %1$s · çalıştırma başına yaklaşık %2$s daha az</string>
     <string name="programs_choose_model">Seç</string>
     <string name="programs_choose_plan_model">%3$s içinde %2$s için %1$s modelini kendi planımla kullan</string>
+    <string name="programs_count_calendar">Takvim etkinlikleri</string>
+    <string name="programs_count_mail">E-postalar</string>
+    <string name="programs_count_messages">Mesajlar</string>
+    <string name="programs_count_omitted">Dışarıda bırakılan dosyalar</string>
+    <string name="programs_count_pages">Web sayfaları</string>
+    <string name="programs_count_private">Dışarıda bırakılan özel oturumlar</string>
+    <string name="programs_count_reads">Dosya okumaları</string>
+    <string name="programs_count_searches">Web aramaları</string>
+    <string name="programs_count_untrusted">Dışarıdan metin içeren mesajlar</string>
     <string name="programs_daily">Her gün</string>
     <string name="programs_daily_at">Her gün %1$s</string>
     <string name="programs_date">Tarih</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Girdiler</string>
     <string name="programs_left_out">Dahil edilmeyenler</string>
     <string name="programs_link_warning">Bağlantıya sahip herkes programın adını, açıklamasını ve ağınızın adını görür. Ajanlarını yalnızca ağınızın oturum açan üyeleri görebilir ve programı içe aktarabilir; bunun için doğrulanmış bir cihazın bağlantıyı sunması gerekir.</string>
+    <string name="programs_link_warning_accounts">Bağlantıya sahip herkes programın adını, açıklamasını ve ağınızın adını görür. Hangi ağda olursa olsun URnetwork hesabıyla oturum açan herkes ajanlarını görebilir ve programı içe aktarabilir; bunun için doğrulanmış bir cihazın bağlantıyı sunması gerekir.</string>
     <string name="programs_local_month_saving">Bu ay (UTC) bu cihazda bekleyerek %1$s tasarruf ettiniz</string>
     <string name="programs_manifest">Yalnız program ve talimatlar</string>
     <string name="programs_merge">Birleştir ve gönder</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">Çalışanlar</string>
     <string name="programs_section_scheduled">Zamanlanmış</string>
     <string name="programs_served_by">Sunan cihazlar</string>
-    <string name="programs_share_anyone">Bağlantıya sahip herkes</string>
+    <string name="programs_share_accounts_history">O zaman URnetwork hesabı olan herkes geçmiş oturumlarını ve dosyalarını okuyabilir.</string>
+    <string name="programs_share_accounts_notice">Her ajanın talimatlarının tamamını okurlar. Dosya yazıldığı gibi paylaşılır: içindeki adlar, adresler, klasör adları ve notlar kaldırılmaz.</string>
+    <string name="programs_share_closed">Şu anda kimse açamaz: ağınız paylaşımı kapattı veya bu cihaz ayarı henüz okumadı</string>
+    <string name="programs_share_held">Ağınızın ayarı şu anda yalnızca üyelerinin açmasına izin veriyor</string>
+    <string name="programs_share_narrow">Yalnızca üyeler</string>
+    <string name="programs_share_narrow_body">Bundan sonra diğer herkes reddedilir. Birinin zaten açtığı veya kaydettiği şey geri alınamaz. Yeniden her hesapla paylaşmak için yeni bir bağlantı oluşturun.</string>
+    <string name="programs_share_narrow_title">Bu bağlantı yalnızca ağınızın üyelerine mi kalsın?</string>
     <string name="programs_share_none">Şu anda hiçbir cihaz bağlantıyı sunamıyor, bu yüzden bağlantı henüz yanıt vermiyor.</string>
     <string name="programs_share_not_always">Bağlantı yalnızca bu cihazlardan biri çevrimiçiyken yanıt verir.</string>
     <string name="programs_share_unproved">Bağlantıyı sunan cihazın adı henüz doğrulanmadı.</string>
@@ -4476,6 +4518,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d başarısız</item>
         <item quantity="other">%1$d başarısız</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">yaklaşık %1$d sa kaldı</item>
+        <item quantity="other">yaklaşık %1$d sa kaldı</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">yaklaşık %1$d dk kaldı</item>
+        <item quantity="other">yaklaşık %1$d dk kaldı</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d atlandı</item>

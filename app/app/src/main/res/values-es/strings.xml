@@ -82,7 +82,9 @@
     <string name="agent_prefs_day">Elegir día</string>
     <string name="agent_prefs_deadline_help">Se usa en ejecuciones sin plazo propio. El agente puede proponer uno más corto según su estimación.</string>
     <string name="agent_prefs_digest">Resumen semanal del trabajo pendiente</string>
+    <string name="agent_prefs_digest_day">Día</string>
     <string name="agent_prefs_digest_help">Solo incluye cambios desde el último resumen.</string>
+    <string name="agent_prefs_digest_time">Hora</string>
     <string name="agent_prefs_explanation">Tus instrucciones inician cada ejecución. Se envían con tus preferencias al modelo indicado. El agente también lee el AGENTS.md del repositorio y solo confía en él si viene de tus dispositivos o de ejecuciones limpias.</string>
     <string name="agent_prefs_folders">Carpetas</string>
     <string name="agent_prefs_folders_help">Se indexan los archivos de estas carpetas por nombre para encontrarlos y se buscan cambios sin fusionar en sus repositorios. No se lee nada fuera de ellas.</string>
@@ -249,6 +251,7 @@
     <string name="approval_kind_recovery_unseen">Dispositivo añadido por recuperación</string>
     <string name="approval_kind_recovery_window">Se inició la recuperación</string>
     <string name="approval_kind_revocation_proposal">Quitar un dispositivo requiere tu firma</string>
+    <string name="approval_more_below">Hay más abajo</string>
     <string name="approval_old_devices">Dispositivos para quitar</string>
     <string name="approval_outcome_cosign">Firmado. También debe firmar otro administrador.</string>
     <string name="approval_outcome_not_here">Este dispositivo no puede registrar la decisión. Usa otro.</string>
@@ -812,6 +815,8 @@
     <string name="bot_work_needs_you">Te necesita (%1$d)</string>
     <string name="bot_work_new_goal">Nuevo objetivo</string>
     <string name="bot_work_no_goal_reported">No se informó ningún objetivo</string>
+    <string name="bot_work_not_here">Esta ejecución no está en este dispositivo o ya terminó. Abre aquí su sesión para seguir su plan.</string>
+    <string name="bot_work_not_known">Esta ejecución aún no ha enviado un plan. Aparecerá aquí la próxima vez que el agente lo cambie.</string>
     <string name="bot_work_of">%1$d de %2$d</string>
     <string name="bot_work_on_device">Si esta sesión tiene un plan, está en %1$s.</string>
     <string name="bot_work_on_other_device">Si esta sesión tiene un plan, está en otro dispositivo.</string>
@@ -1517,11 +1522,17 @@
     <string name="compute_cloud_checked">Tus dispositivos comprueban todo lo que arranca.</string>
     <string name="compute_cloud_partly_checked">Tus dispositivos comprueban el informe de su chip y su firmware. Google responde del resto de lo que arranca.</string>
     <string name="compute_credits_lowered">Con esta moneda puedes pagar como máximo %1$s cada vez.</string>
+    <string name="compute_for_enclaves">Para enclaves</string>
+    <string name="compute_for_models">Para modelos</string>
+    <string name="compute_for_named">Para %1$s</string>
+    <string name="compute_for_storage">Para almacenamiento</string>
+    <string name="compute_for_web_search">Para la búsqueda web</string>
     <string name="compute_held">Reservado para trabajo en curso</string>
     <string name="compute_holder_cathedral">Cathedral: URnetwork y Cathedral pueden ejecutar comandos dentro</string>
     <string name="compute_holder_claim">Según el vendedor, está en %1$s</string>
     <string name="compute_holder_indexer">Quien tenga la máquina podría leer el correo que esta recibe para cada miembro.</string>
     <string name="compute_holder_notice">Quien tenga esta máquina podría leer todo lo que guardan tus dispositivos mediante un ataque que ninguna comprobación puede detectar.</string>
+    <string name="compute_launch_already_running">Ya en ejecución</string>
     <string name="compute_launch_changed">Las condiciones del vendedor han cambiado. Revísalas y continúa.</string>
     <string name="compute_launch_failed">No se ha completado. Revisa tus enclaves e inténtalo de nuevo.</string>
     <string name="compute_launch_machine">Máquina</string>
@@ -1533,6 +1544,9 @@
     <string name="compute_launch_reserve">Reservar este mes</string>
     <string name="compute_launch_seller">Elige primero un vendedor.</string>
     <string name="compute_launch_sellers">Vendedor</string>
+    <string name="compute_launch_start">Iniciar</string>
+    <string name="compute_launch_start_again">Iniciar uno detenido</string>
+    <string name="compute_launch_start_reserve">Iniciar y apartar %1$s</string>
     <string name="compute_launch_started">%1$s se está iniciando.</string>
     <string name="compute_launch_unread">No se pudieron leer los precios de los vendedores.</string>
     <string name="compute_limit_from">Podrás añadir más crédito a partir de %1$s.</string>
@@ -1549,12 +1563,20 @@
     <string name="compute_other_renews">%1$s todavía se renueva el %2$s</string>
     <string name="compute_pay_added">Pagado. Se han añadido %1$s de crédito.</string>
     <string name="compute_pay_adding">Pagado. Puede tardar unos minutos en añadirse.</string>
+    <string name="compute_pay_again">Volver a pagar</string>
+    <string name="compute_pay_again_from">Podrás volver a pagar a partir de %1$s.</string>
+    <string name="compute_pay_again_note">Es un segundo pago. No anula el primero.</string>
+    <string name="compute_pay_check">Volver a comprobar</string>
+    <string name="compute_pay_check_failed">No se ha podido comprobar ahora. Inténtalo de nuevo en un momento.</string>
+    <string name="compute_pay_close_page">Si aún tienes una página de pago abierta en el navegador, ciérrala. Si pagas ahí, se te cobrará aparte.</string>
+    <string name="compute_pay_credit_came">Se ha añadido crédito al saldo.</string>
     <string name="compute_pay_daily_limit">Esta red no puede añadir más crédito hoy. Inténtalo de nuevo mañana.</string>
     <string name="compute_pay_failed">El servicio de pago no ha respondido. Inténtalo de nuevo.</string>
     <string name="compute_pay_guest">Añade un inicio de sesión para poder volver a lo que compras.</string>
     <string name="compute_pay_guest_unknown">No hemos podido comprobar cómo inicias sesión. Inténtalo de nuevo.</string>
     <string name="compute_pay_in_browser">Termina el pago en tu navegador. Esto se actualiza cuando vuelvas.</string>
     <string name="compute_pay_no_browser">No se abrió ningún navegador. Copia el enlace y paga en cualquier dispositivo.</string>
+    <string name="compute_pay_no_second_charge">No se te volverá a cobrar.</string>
     <string name="compute_pay_not_charged">No se ha cobrado nada.</string>
     <string name="compute_pay_offer_changed">El precio o el plan ha cambiado. Revísalo y continúa.</string>
     <string name="compute_pay_offline">No tienes conexión. Conéctate e inténtalo de nuevo.</string>
@@ -1569,6 +1591,7 @@
     <string name="compute_pay_store_other_network">Esta cuenta de la tienda ya paga el plan de otra red. Cambia de cuenta o cancela antes ese plan.</string>
     <string name="compute_pay_store_two">Esta cuenta de la tienda paga dos planes de esta red. Cancela uno en la tienda y continúa.</string>
     <string name="compute_pay_unknown">Aún no sabemos si se te ha cobrado. Si es así, aparecerá aquí solo, así que espera antes de volver a pagar.</string>
+    <string name="compute_pay_unknown_still">Seguimos sin saber si se te ha cobrado. Compruébalo en tu tienda o banco antes de volver a pagar.</string>
     <string name="compute_pay_waiting_store">La tienda aún está terminando esta compra. Aparecerá aquí cuando acabe, así que no la repitas.</string>
     <string name="compute_paygo_state">Se añaden %1$s a medida que lo usas · %2$s de %3$s este mes</string>
     <string name="compute_per_month">%1$s al mes</string>
@@ -1577,6 +1600,7 @@
     <string name="compute_plan_kept">Reservado para conservarlo</string>
     <string name="compute_plan_larger_only">Ahora solo puede empezar un plan mayor.</string>
     <string name="compute_plan_month">Coste al mes</string>
+    <string name="compute_plan_no_price">Precio no disponible en este momento</string>
     <string name="compute_plan_not_here">Este plan no se vende en este dispositivo.</string>
     <string name="compute_plan_test_build">Esta versión de prueba no puede vender planes.</string>
     <string name="compute_plan_yours">Tu plan</string>
@@ -1584,7 +1608,7 @@
     <string name="compute_plans_failed">No se pudieron leer los planes.</string>
     <string name="compute_plans_include">Cada uno incluye Pro y tu enclave de correo todo el mes.</string>
     <string name="compute_plans_title">Planes de cómputo</string>
-    <string name="compute_promo">Crédito promocional (no para búsqueda web)</string>
+    <string name="compute_promo_part">Incluye %1$s de crédito promocional, que no sirve para la búsqueda web.</string>
     <string name="compute_redeem_balance_cap">El saldo llegó a su límite, así que no se puede añadir más crédito.</string>
     <string name="compute_redeem_code">Canjear código</string>
     <string name="compute_redeem_code_ended">La oferta de ese código terminó.</string>
@@ -1630,6 +1654,7 @@
     <string name="compute_state_low">El saldo es bajo.</string>
     <string name="compute_state_suspended">El cómputo está suspendido: se rechazan los modelos remotos y los enclaves se detienen hasta que se añada crédito.</string>
     <string name="compute_storage_move_files">Estos archivos son de solo lectura. Para moverlos a islas de almacenamiento locales, ejecuta %1$s en tu ordenador.</string>
+    <string name="compute_storage_reserve">Reservado para la retención del almacenamiento</string>
     <string name="compute_takes_over_app_store">Los días de %1$s hasta el %2$s se añaden a este plan. Después de comprar, cancela su renovación en el App Store.</string>
     <string name="compute_takes_over_ended">Los días de %1$s hasta el %2$s se añaden a este plan.</string>
     <string name="compute_takes_over_google_play">%1$s en Google Play no se renovará y sus días hasta el %2$s se añaden a este plan.</string>
@@ -1658,7 +1683,7 @@
     <string name="compute_tier_renews">Se renueva el %1$s</string>
     <string name="compute_tier_reserve">Reservar este mes · %1$s por 30 días</string>
     <string name="compute_tier_reserved">Reservado hasta el %1$s · %2$s</string>
-    <string name="compute_tier_retention">La reserva mantiene tus archivos disponibles durante 30 días.</string>
+    <string name="compute_tier_retention">Los archivos guardados pueden conservarse hasta 30 días después de que los borres o se agote tu saldo. Ese coste se aparta ahora y vuelve a medida que guardas menos.</string>
     <string name="compute_tier_return">Solo este enclave usa la reserva. Si se detiene antes, recuperas el resto.</string>
     <string name="compute_tier_shared">Todos los planes incluyen enrutamiento IP, borde TLS, dominios propios, correo y entornos conectados.</string>
     <string name="compute_tier_suggest">Mantén tu correo activo las 24 horas y usa modelos más grandes</string>
@@ -2681,6 +2706,7 @@
     <string name="no_solana_wallets_found">No se encontraron billeteras de Solana</string>
     <string name="no_wallets_found_alert_content">No se encontraron billeteras de Solana instaladas en este dispositivo. Instale una billetera e intente nuevamente.</string>
     <string name="none">Ninguno</string>
+    <string name="not_available_yet">Esto aún no está disponible.</string>
     <string name="not_now">Ahora no</string>
     <string name="notification_channel_data_plan_alerts">Alertas de datos y plan</string>
     <string name="notification_channel_trial_reminders">Recordatorios de la prueba gratuita</string>
@@ -2820,7 +2846,7 @@
     <string name="peer_count_other">%d pares</string>
     <string name="pending_data_key">Pendiente</string>
     <string name="periodic_product_updates">Novedades periódicas del producto</string>
-    <string name="picker_alternates">Otros modelos</string>
+    <string name="picker_alternates">Otros proveedores de este modelo</string>
     <string name="picker_build">Proyectos grandes</string>
     <string name="picker_build_example">Compilar un proyecto de software grande</string>
     <string name="picker_cant">No puede hacerlo</string>
@@ -3076,6 +3102,15 @@
     <string name="programs_cheapest_by">Más barato antes del plazo · %1$s desde el inicio · unos %2$s menos por ejecución</string>
     <string name="programs_choose_model">Elegir</string>
     <string name="programs_choose_plan_model">Usar %1$s para %2$s en %3$s con mi plan</string>
+    <string name="programs_count_calendar">Eventos del calendario</string>
+    <string name="programs_count_mail">Correos electrónicos</string>
+    <string name="programs_count_messages">Mensajes</string>
+    <string name="programs_count_omitted">Archivos excluidos</string>
+    <string name="programs_count_pages">Páginas web</string>
+    <string name="programs_count_private">Sesiones privadas excluidas</string>
+    <string name="programs_count_reads">Lecturas de archivos</string>
+    <string name="programs_count_searches">Búsquedas web</string>
+    <string name="programs_count_untrusted">Mensajes con texto externo</string>
     <string name="programs_daily">Cada día</string>
     <string name="programs_daily_at">Cada día a las %1$s</string>
     <string name="programs_date">Fecha</string>
@@ -3121,6 +3156,7 @@
     <string name="programs_inputs">Datos de entrada</string>
     <string name="programs_left_out">No incluido</string>
     <string name="programs_link_warning">Quien tenga el enlace verá el nombre del programa, su descripción y el nombre de tu red. Solo los miembros de tu red que inicien sesión podrán ver sus agentes e importarlo, mientras un dispositivo verificado sirva el enlace.</string>
+    <string name="programs_link_warning_accounts">Quien tenga el enlace verá el nombre del programa, su descripción y el nombre de tu red. Quien inicie sesión con una cuenta de URnetwork, en cualquier red, podrá ver sus agentes e importarlo, mientras un dispositivo verificado sirva el enlace.</string>
     <string name="programs_local_month_saving">Ahorraste %1$s por esperar en este dispositivo este mes (UTC)</string>
     <string name="programs_manifest">Solo programa e instrucciones</string>
     <string name="programs_merge">Fusionar y enviar</string>
@@ -3198,7 +3234,13 @@
     <string name="programs_section_running">En ejecución</string>
     <string name="programs_section_scheduled">Programados</string>
     <string name="programs_served_by">Servido por</string>
-    <string name="programs_share_anyone">Cualquier persona con el enlace</string>
+    <string name="programs_share_accounts_history">Cualquier persona con una cuenta de URnetwork podría leer entonces sus sesiones anteriores y sus archivos.</string>
+    <string name="programs_share_accounts_notice">Podrán leer las instrucciones completas de cada agente. El archivo se comparte tal como está escrito: no se quitan nombres, direcciones, nombres de carpetas ni notas.</string>
+    <string name="programs_share_closed">Ahora nadie puede abrirlo: tu red desactivó el uso compartido o este dispositivo aún no ha leído su configuración</string>
+    <string name="programs_share_held">La configuración de tu red solo permite abrirlo a sus miembros por ahora</string>
+    <string name="programs_share_narrow">Solo miembros</string>
+    <string name="programs_share_narrow_body">A partir de ahora se rechazará a todos los demás. Lo que alguien ya abrió o guardó no se puede recuperar. Para volver a compartirlo con cualquier cuenta, crea un enlace nuevo.</string>
+    <string name="programs_share_narrow_title">¿Dejar este enlace solo para los miembros de tu red?</string>
     <string name="programs_share_none">Ningún dispositivo puede servir el enlace ahora, así que aún no responde.</string>
     <string name="programs_share_not_always">El enlace solo responde mientras uno de estos dispositivos está conectado.</string>
     <string name="programs_share_unproved">El nombre del dispositivo que sirve el enlace aún no está verificado.</string>
@@ -4476,6 +4518,14 @@
     <plurals name="bot_work_failed">
         <item quantity="one">%1$d fallido</item>
         <item quantity="other">%1$d fallidos</item>
+    </plurals>
+    <plurals name="bot_work_hours_left">
+        <item quantity="one">queda alrededor de %1$d h</item>
+        <item quantity="other">quedan unas %1$d h</item>
+    </plurals>
+    <plurals name="bot_work_minutes_left">
+        <item quantity="one">queda alrededor de %1$d min</item>
+        <item quantity="other">quedan unos %1$d min</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d omitido</item>

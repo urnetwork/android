@@ -63,6 +63,7 @@ import com.bringyour.network.ui.login.signInUnknownOutcomeLine
 import com.bringyour.network.ui.login.signInRefusalLine
 import com.bringyour.network.ui.login.signInRefusalMessage
 import com.bringyour.network.ui.wallet.SnWalletConnectExtras
+import com.bringyour.network.ui.shell.SectionLinks
 import com.bringyour.network.ui.wallet.Top200Bindings
 import com.bringyour.network.ui.wallet.forwardTop200SignLink
 import com.bringyour.network.ui.theme.AppAppearance
@@ -243,6 +244,12 @@ class LoginActivity : AppCompatActivity() {
                         return
                     }
                     Log.i(TAG, "top200 sign link while signed out: dropped")
+                } else if (SectionLinks.deliver(u.toString())) {
+                    // one of the app's sections (Q-UI-34): signed out, it waits for the sign-in
+                    if (app.device != null) {
+                        navigateToMain()
+                        return
+                    }
                 } else if ((u.scheme == "https" && u.host == "ur.io" && u.path == "/c") || u.scheme == "ur") {
                     Log.i(TAG, "createWithUri ${u.host}${u.path}")
                     createWithUri(u)
@@ -283,7 +290,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     fun navigateToMain() {
-        ActivityStart.handOff(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)
     }
 
     /**
@@ -315,7 +322,7 @@ class LoginActivity : AppCompatActivity() {
         referralCode = queryParameters.remove("bonus")
         targetUrl = queryParameters.remove("target")
 
-        defaultLocation = extractDefaultLocation(uri)
+        defaultLocation = linkLocationName(uri.queryParameterNames)
 
         // an invitation to a Team: its page opens in the app, once someone is signed in
         com.bringyour.network.ui.account.team.TeamInviteLinks.deliver(uri)
@@ -492,7 +499,7 @@ class LoginActivity : AppCompatActivity() {
             Log.i(TAG, "wallet connect: error: code=$errorCode message=$errorMessage")
             intent.putExtra(SnWalletConnectExtras.ERROR, errorMessage ?: getString(R.string.login_error))
         }
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused, browserReturn = true)
     }
 
     // handles the return from Sign in with Apple (LoginUtils.kt: Apple's web
@@ -828,15 +835,6 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun extractDefaultLocation(uri: Uri): String? {
-        val reservedQueryNames = setOf("auth_code", "guest", "target", "subscription", "bonus")
-        return uri.queryParameterNames
-            .firstOrNull { it.lowercase() !in reservedQueryNames }
-            ?.removeSuffix("=")
-            ?.replace('+', ' ')
-            ?.takeIf { it.isNotBlank() }
-    }
-
     private fun hasTruthyQueryParameter(uri: Uri, name: String): Boolean {
         val queryName = uri.queryParameterNames.firstOrNull { it.equals(name, ignoreCase = true) }
             ?: return false
@@ -850,7 +848,7 @@ class LoginActivity : AppCompatActivity() {
 
         intent.putExtra("UPGRADE_SUBSCRIPTION_SUCCESS", true)
 
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused, browserReturn = true)
     }
 
     private fun setLinksAndStartMain(
@@ -859,16 +857,8 @@ class LoginActivity : AppCompatActivity() {
     ) {
         val intent = Intent(this@LoginActivity, MainActivity::class.java)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
-
-        if (targetUrl != null) {
-            intent.putExtra("TARGET_URL", targetUrl)
-        }
-
-        if (defaultLocation != null) {
-            intent.putExtra("DEFAULT_LOCATION", defaultLocation)
-        }
-
-        ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)
+        MainLink(targetUrl, defaultLocation).putInto(intent)
+        OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused)
     }
 
     /**
@@ -929,17 +919,9 @@ class LoginActivity : AppCompatActivity() {
         )
         intent.putExtra("ANIMATE_IN", true)
 
-        if (targetUrl != null) {
-            intent.putExtra("TARGET_URL", targetUrl)
-            // clear targetUrl
-            targetUrl = null
-        }
-
-        if (defaultLocation != null) {
-            intent.putExtra("DEFAULT_LOCATION", defaultLocation)
-            // clear default location
-            defaultLocation = null
-        }
+        MainLink(targetUrl, defaultLocation).putInto(intent)
+        targetUrl = null
+        defaultLocation = null
 
         ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)
 

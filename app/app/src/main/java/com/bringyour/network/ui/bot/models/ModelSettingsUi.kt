@@ -41,6 +41,8 @@ internal data class ModelSettingsUi(
     val residencySaved: ModelResidencyUi? = null,
     val residencyChanged: Boolean = false,
     val canSaveResidency: Boolean = false,
+    // every place a rule can name, by the codes the sdk knows
+    val places: List<String> = emptyList(),
     val teamResidency: ModelResidencyUi? = null,
     // the companies whose models any rule but anywhere turns off
     val unnamedHolders: List<String> = emptyList(),
@@ -146,6 +148,9 @@ internal data class ModelResetRowUi(
 
 internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: ModelSettingsUi?): ModelSettingsUi {
     val default = snapshot.defaultModel
+    val residency = snapshot.residency?.let(::residencyUi)
+    val saved = snapshot.residencySaved?.let(::residencyUi)
+    val named = (residency?.places?.size ?: 0) + (saved?.places?.size ?: 0)
     return ModelSettingsUi(
         read = snapshot.read.toPage(),
         canChange = snapshot.canChange,
@@ -170,10 +175,11 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         allowedCount = snapshot.allowedCount.toInt(),
         modelCount = snapshot.modelCount.toInt(),
         allow = snapshot.allow?.let { allowUi(it, previous?.allow) },
-        residency = snapshot.residency?.let(::residencyUi),
-        residencySaved = snapshot.residencySaved?.let(::residencyUi),
+        residency = residency,
+        residencySaved = saved,
         residencyChanged = snapshot.residencyChanged,
         canSaveResidency = snapshot.canSaveResidency,
+        places = heldPlaces(previous?.places, snapshot.places.len().toInt(), snapshot.places::get, named) ?: modelStrings(snapshot.places),
         teamResidency = snapshot.teamResidency?.let(::residencyUi),
         unnamedHolders = modelStrings(snapshot.unnamedHolders),
         noTeeProviders = modelStrings(snapshot.noTeeProviders),
@@ -184,6 +190,15 @@ internal fun modelSettingsUi(snapshot: SidecarModelSettingsSnapshot, previous: M
         errorId = snapshot.errorId,
     )
 }
+
+/**
+ * [held] again where the list of places is still the same, else null. It is
+ * the longest list here, and only its end changes: the codes that the saved
+ * rule or the chosen one has and that are no places of today, so at most as
+ * many as the two rules name together.
+ */
+internal fun heldPlaces(held: List<String>?, size: Int, get: (Long) -> String, named: Int): List<String>? =
+    held?.takeIf { it.size == size && (maxOf(0, size - named) until size).all { i -> it[i] == get(i.toLong()) } }
 
 private fun residencyUi(residency: SidecarModelResidency) = ModelResidencyUi(residency.rule, modelStrings(residency.places))
 

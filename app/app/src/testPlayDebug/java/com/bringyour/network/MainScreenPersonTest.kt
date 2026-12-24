@@ -122,7 +122,6 @@ class MainScreenPersonTest {
 
     private fun requireHandedOver(screen: PersonsScreen) {
         assertTrue(screen.isFinishing)
-        assertFalse("the system shows its window", letsItsWindowShow(screen))
         val next = nextStart()!!
         assertEquals(PersonsScreen::class.java.name, next.component?.className)
         assertEquals(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK, next.flags)
@@ -166,6 +165,7 @@ class MainScreenPersonTest {
         PersonsScreen.signIn.value = null
         assertFalse("it was in use", controller.get().isFinishing)
         controller.pause().stop().restart()
+        assertFalse("the system shows its window", letsItsWindowShow(controller.get()))
         requireHandedOver(controller.get())
 
         // the new screen is nobody's, and stays
@@ -189,6 +189,7 @@ class MainScreenPersonTest {
         assertTrue(letsItsWindowShow(controller.get()))
         PersonsScreen.signIn.value = signIn("b")
         controller.restart()
+        assertFalse("the system shows its window", letsItsWindowShow(controller.get()))
         requireHandedOver(controller.get())
     }
 
@@ -203,6 +204,7 @@ class MainScreenPersonTest {
         assertFalse(theirs.isFinishing)
         PersonsScreen.signIn.value = signIn("b")
         val anothers = Robolectric.buildActivity(PersonsScreen::class.java).create(saved.deepCopy()).get()
+        // the system starts no screen that was finished as it was created, so there is no window to hide
         assertFalse(anothers.built)
         requireHandedOver(anothers)
     }

@@ -199,7 +199,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
 
     private val template = Template(
         key = "tidy", name = "Tidy code", version = "1.4.0", summary = "Runs your linters each night and opens one pull request with what they can fix.",
-        languages = listOf("Go", "Kotlin", "TypeScript"), installs = listOf("golangci-lint 2.4", "ktlint 1.7"), time = two, sha256 = "9c41".repeat(16),
+        languages = listOf("Go", "Kotlin", "TypeScript"), installs = listOf("golangci-lint 2.4", "ktlint 1.7"), time = two, canDraft = true, sha256 = "9c41".repeat(16),
     )
 
     private val form = TemplateForm(

@@ -77,25 +77,27 @@ internal interface ArchiveActions {
 @Composable
 internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActions, onBack: () -> Unit) {
     val title = stringResource(if (sharing) R.string.share else R.string.programs_export)
-    val text = archiveText(sharing)
+    val text = archiveText()
     var edited by rememberSaveable { mutableStateOf("") }
     var discarding by rememberSaveable { mutableStateOf(false) }
     val proposal = ui.proposal
     val contents = ui.contents
-    val done = ui.review.stageId == Sdk.SidecarReviewStageDone
-    val first = contents == null && proposal == null && ui.editorTerms == null
     KitScreen(
         title = title,
-        onBack = if (first || done) onBack else actions::back,
+        onBack = if (ui.leaves) onBack else actions::back,
         foot = { ArchiveFoot(ui, title, sharing, actions, onDiscard = { discarding = true }, onDone = onBack) },
     ) {
         KitColumn {
-            when {
-                contents != null -> contents(ui, contents, sharing, text, actions)
-                proposal != null -> proposal(ui, proposal, text, actions) { edited = it }
-                ui.editorTerms != null -> editor(ui, ui.editorTerms, text, actions)
-                else -> choices(ui, text, actions)
+            when (ui.step) {
+                ArchiveStep.Choices -> {
+                    choices(ui, text, actions)
+                    if (contents != null) contents(ui, contents, sharing, text, actions)
+                }
+                ArchiveStep.Editor -> ui.editorTerms?.let { editor(ui, it, actions) }
+                ArchiveStep.Proposal -> proposal?.let { proposal(ui, it, text, actions) { agent -> edited = agent } }
+                ArchiveStep.Contents -> contents?.let { contents(ui, it, sharing, text, actions) }
             }
+            if (sharing) linkNotice(ui.linkFor, text)
         }
     }
     val agent = proposal?.agents?.firstOrNull { it.name == edited && !it.leftOut }
@@ -115,9 +117,24 @@ internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActio
     }
 }
 
+// who sees what of a link, from its review to the link itself
+private fun KitColumnScope.linkNotice(linkFor: LinkFor, text: ArchiveText) {
+    when (linkFor) {
+        LinkFor.Unsaid -> Unit
+        LinkFor.Members -> note(text.membersNotice, key = "notice")
+        LinkFor.AnyAccount -> {
+            note(text.accountsNotice, key = "notice")
+            note(text.accountsRead, key = "read")
+        }
+    }
+}
+
 /** The page's words, read before its column is laid out. */
 private class ArchiveText(
-    val notice: String,
+    val membersNotice: String,
+    val accountsNotice: String,
+    val accountsRead: String,
+    val accountsHistory: String,
     val untrusted: String,
     val agents: String,
     val removed: String,
@@ -128,8 +145,11 @@ private class ArchiveText(
 )
 
 @Composable
-private fun archiveText(sharing: Boolean) = ArchiveText(
-    notice = stringResource(if (sharing) R.string.programs_link_warning else R.string.programs_manifest),
+private fun archiveText() = ArchiveText(
+    membersNotice = stringResource(R.string.programs_link_warning),
+    accountsNotice = stringResource(R.string.programs_link_warning_accounts),
+    accountsRead = stringResource(R.string.programs_share_accounts_notice),
+    accountsHistory = stringResource(R.string.programs_share_accounts_history),
     untrusted = stringResource(R.string.bot_run_untrusted_text),
     agents = stringResource(R.string.bot_agents_title),
     removed = stringResource(R.string.programs_removed),
@@ -173,7 +193,12 @@ private fun ArchiveFoot(
         }
         ui.contents == null && proposal == null && ui.forGoal ->
             ReviewFoot(ui.editor, stringResource(R.string.programs_propose), actions::reviewEditor, actions::propose)
-        else -> ReviewFoot(ui.review, act, actions::review) { version -> if (sharing) actions.share(version) else actions.export(version) }
+        sharing -> {
+            // no link before the page has said whom it is for
+            val review = if (ui.linkFor == LinkFor.Unsaid) ui.review.copy(canAct = false) else ui.review
+            ReviewFoot(review, act, actions::review, actions::share)
+        }
+        else -> ReviewFoot(ui.review, act, actions::review, actions::export)
     }
 }
 
@@ -182,7 +207,7 @@ private fun KitColumnScope.choices(ui: ArchiveUi, text: ArchiveText, actions: Ar
     block("which") {
         KitChoice(
             options = listOf(
-                KitOption(false, stringResource(R.string.programs_whole), stringResource(R.string.programs_manifest)),
+                KitOption(false, stringResource(R.string.programs_whole), if (ui.history) null else stringResource(R.string.programs_manifest)),
                 KitOption(true, stringResource(R.string.programs_smaller), stringResource(R.string.programs_smaller_line)),
             ),
             selected = ui.forGoal,
@@ -196,14 +221,17 @@ private fun KitColumnScope.choices(ui: ArchiveUi, text: ArchiveText, actions: Ar
         }
     } else {
         group("history") {
-            KitRow(title = stringResource(R.string.programs_include_history), end = KitEnd.Switch(ui.history, actions::history))
+            KitRow(
+                title = stringResource(R.string.programs_include_history),
+                supporting = if (ui.linkFor == LinkFor.AnyAccount) text.accountsHistory else null,
+                end = KitEnd.Switch(ui.history, actions::history),
+            )
         }
     }
-    note(text.notice, key = "notice")
 }
 
 // what the model that makes the smaller one is sent, and what its provider sees, before it is asked
-private fun KitColumnScope.editor(ui: ArchiveUi, terms: EditorTerms, text: ArchiveText, actions: ArchiveActions) {
+private fun KitColumnScope.editor(ui: ArchiveUi, terms: EditorTerms, actions: ArchiveActions) {
     group("editor") {
         KitRow(title = stringResource(R.string.programs_goal), supporting = untrusted(terms.goal))
         KitRow(title = stringResource(R.string.bot_run_models_title), end = KitEnd.Value(untrusted(terms.model)))
@@ -333,11 +361,12 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
             KitRow(title = stringResource(R.string.share), end = KitEnd.Go(), onClick = { actions.shareLink(contents.link) })
         }
     }
-    shareWarning(contents)
+    audience(contents)
     group("what") {
         KitRow(title = untrusted(contents.name), titleLines = KIT_WHOLE, supporting = kitFacts(untrusted(contents.description), untrusted(contents.goal)))
         contents.counts.forEach { (kind, count) -> KitRow(title = countWord(kind), end = KitEnd.Value(LocalConfiguration.current.locales[0].count(count))) }
-        KitRow(title = text.history, end = KitEnd.Value(stringResource(if (contents.history) R.string.on else R.string.off)))
+        // the switch above says it while it can still change
+        if (ui.step == ArchiveStep.Contents) KitRow(title = text.history, end = KitEnd.Value(stringResource(if (contents.history) R.string.on else R.string.off)))
         if (contents.byteCount != 0L) KitRow(title = stringResource(R.string.programs_size), end = KitEnd.Value(bytes(contents.byteCount)))
     }
     if (contents.agents.isNotEmpty()) {
@@ -375,16 +404,17 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
         title(text.approval)
         rows(contents.lines.distinct(), key = { "line:$it" }) { SentenceRow(untrusted(it)) }
     }
-    if (sharing) note(text.notice, key = "notice")
 }
 
 // who the link is for, and whether anything will answer it
-private fun KitColumnScope.shareWarning(contents: ArchiveContents) {
-    if (contents.audienceId.isEmpty()) return
+private fun KitColumnScope.audience(contents: ArchiveContents) {
+    val linkFor = linkFor(contents.audienceId)
+    if (linkFor == LinkFor.Unsaid) return
     group("audience") {
         KitRow(
             title = stringResource(R.string.programs_audience),
             supporting = kitFacts(
+                stringResource(if (linkFor == LinkFor.Members) R.string.your_network else R.string.bridge_visitor_accounts),
                 when (contents.warningId) {
                     "" -> null
                     Sdk.SidecarShareNoneAlwaysOn -> stringResource(R.string.programs_share_not_always)
@@ -393,7 +423,6 @@ private fun KitColumnScope.shareWarning(contents: ArchiveContents) {
                 },
                 if (contents.untilIndexer) stringResource(R.string.programs_share_until_indexer) else null,
             ),
-            end = KitEnd.Value(stringResource(if (contents.audienceId == Sdk.SidecarShareTeam) R.string.your_network else R.string.programs_share_anyone)),
         )
     }
 }
@@ -404,7 +433,19 @@ private fun countWord(kindId: String): String = when (kindId) {
     "agents" -> stringResource(R.string.bot_agents_title)
     "edges" -> stringResource(R.string.connections)
     "inputs" -> stringResource(R.string.programs_inputs)
-    "sessions" -> stringResource(R.string.sessions_title)
+    "sessions" -> stringResource(R.string.bot_sessions_title)
+    "messages" -> stringResource(R.string.programs_count_messages)
+    "untrusted" -> stringResource(R.string.programs_count_untrusted)
+    "files" -> stringResource(R.string.templates_new_files)
+    "binary files" -> stringResource(R.string.programs_unread_files)
+    "omitted" -> stringResource(R.string.programs_count_omitted)
+    "private runs" -> stringResource(R.string.programs_count_private)
+    "outside mail" -> stringResource(R.string.programs_count_mail)
+    "calendar events" -> stringResource(R.string.programs_count_calendar)
+    "fetched pages" -> stringResource(R.string.programs_count_pages)
+    "file reads" -> stringResource(R.string.programs_count_reads)
+    "web searches" -> stringResource(R.string.programs_count_searches)
+    "connected services" -> stringResource(R.string.settings_connected_services)
     else -> untrusted(kindId)
 }
 

@@ -29,6 +29,7 @@ import com.bringyour.network.ui.components.URSearchInput
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.connect.ConnectOptions
 import com.bringyour.network.ui.connect.WindowType
+import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.stats.BlockActionRow
 import com.bringyour.network.ui.stats.BlockActionUi
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -203,6 +204,13 @@ class TouchTargetTest : ScreenshotTest() {
                 )
             }
         }
+        compose.checkTouchTargets()
+    }
+
+    /** A sidecar sheet as it opens, in its own window: its drag handle can be tapped, not only dragged. */
+    @Test
+    fun aKitSheetsDragHandle() {
+        show { KitSheet(title = "Details", onDismiss = {}) { Text("A line") } }
         compose.checkTouchTargets()
     }
 

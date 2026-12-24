@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -64,6 +66,7 @@ import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.sidePaneWidth
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.DragHandle
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
@@ -247,8 +250,21 @@ internal fun KitSheet(
     foot: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    FoldSafeModalBottomSheet(onDismissRequest = onDismiss, containerColor = SheetBackground) {
+    FoldSafeModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = SheetBackground,
+        dragHandle = { KitSheetHandle() },
+    ) {
         KitSheetContent(title, foot, content)
+    }
+}
+
+/** The app's sheet handle in a full touch target. The bar alone is a target of 32dp by 48dp. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun KitSheetHandle() {
+    Box(Modifier.widthIn(min = KitSpace.target), contentAlignment = Alignment.Center) {
+        BottomSheetDefaults.DragHandle(color = DragHandle)
     }
 }
 

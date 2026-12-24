@@ -129,7 +129,6 @@ internal data class DnsPolicy(
 @Immutable
 internal data class DnsPolicyStep(
     val loading: Boolean = false,
-    val none: Boolean = false,
     val id: String = "",
     val owner: String = "",
     val current: String = "",
@@ -251,7 +250,6 @@ private fun dnsPolicy(policy: SidecarMailPolicy) = DnsPolicy(
 
 private fun dnsStep(step: SidecarMailPolicyStep) = DnsPolicyStep(
     loading = step.loading,
-    none = step.none,
     id = step.id,
     owner = step.owner,
     current = step.current,

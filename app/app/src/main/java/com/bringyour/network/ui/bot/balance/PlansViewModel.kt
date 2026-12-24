@@ -131,13 +131,13 @@ internal class PlansViewModel @Inject constructor(
     // off the main thread
     private fun open(sidecar: Sidecar, api: Api): Opened? {
         val enrollment = access.memberEnrollment(sidecar) ?: return null
-        val networkId = access.teamNetworkId(sidecar) ?: return null
         val memberKey = memberKey(enrollment.expectedMemberId)
         val opened = Opened(sidecar, memberKey, sidecar.openComputePlansViewController(api))
         opened.savedState = states().getString(memberKey, null).orEmpty()
         opened.savedSuggestion = SUGGESTIONS.getOrNull(suggestions().getInt(memberKey, 0)).orEmpty()
         opened.controller.setBuild(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION, gate.testChannel)
-        opened.controller.setMember(api, networkId, enrollment.expectedMemberId, enrollment.generation, Locale.getDefault().toLanguageTag())
+        // the language of a disclosure (T67)
+        sidecar.setDisclosureLocale(Locale.getDefault().toLanguageTag())
         opened.controller.setSuggestion(opened.savedSuggestion)
         if (opened.savedState.isNotEmpty()) opened.controller.restoreState(opened.savedState)
         return opened
