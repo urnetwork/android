@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -212,13 +213,12 @@ private fun KitColumnScope.editor(ui: ArchiveUi, terms: EditorTerms, text: Archi
         )
     }
     reviewAsks(ui.editor, actions::refresh, actions::acceptEditor)
-    note(text.untrusted, key = "untrusted")
 }
 
 private fun KitColumnScope.proposal(ui: ArchiveUi, proposal: Proposal, text: ArchiveText, actions: ArchiveActions, onEdit: (String) -> Unit) {
     if (proposal.untrusted) note(text.untrusted, key = "untrusted")
     group("proposal") {
-        KitRow(title = untrusted(proposal.name), supporting = kitFacts(untrusted(proposal.description), untrusted(proposal.goal), untrusted(proposal.model)))
+        KitRow(title = untrusted(proposal.name), titleLines = KIT_WHOLE, supporting = kitFacts(untrusted(proposal.description), untrusted(proposal.goal), untrusted(proposal.model)))
     }
     title(text.agents)
     for (agent in proposal.agents) {
@@ -226,6 +226,7 @@ private fun KitColumnScope.proposal(ui: ArchiveUi, proposal: Proposal, text: Arc
             val edges = proposal.edges.filter { it.from == agent.name }
             KitRow(
                 title = untrusted(agent.name),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(
                     untrusted(agent.role),
                     untrusted(agent.model),
@@ -261,6 +262,7 @@ private fun KitColumnScope.proposal(ui: ArchiveUi, proposal: Proposal, text: Arc
         rows(proposal.citations, key = { "citation:" + it.key }) { citation ->
             KitRow(
                 title = untrusted(citation.agent),
+                titleLines = KIT_WHOLE,
                 supporting = citation.key.take(12),
                 end = KitEnd.Switch(citation.included) { actions.citation(proposal.version, citation.key, it) },
             )
@@ -333,19 +335,19 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
     }
     shareWarning(contents)
     group("what") {
-        KitRow(title = untrusted(contents.name), supporting = kitFacts(untrusted(contents.description), untrusted(contents.goal)))
+        KitRow(title = untrusted(contents.name), titleLines = KIT_WHOLE, supporting = kitFacts(untrusted(contents.description), untrusted(contents.goal)))
         contents.counts.forEach { (kind, count) -> KitRow(title = countWord(kind), end = KitEnd.Value(LocalConfiguration.current.locales[0].count(count))) }
         KitRow(title = text.history, end = KitEnd.Value(stringResource(if (contents.history) R.string.on else R.string.off)))
         if (contents.byteCount != 0L) KitRow(title = stringResource(R.string.programs_size), end = KitEnd.Value(bytes(contents.byteCount)))
     }
     if (contents.agents.isNotEmpty()) {
         title(text.agents)
-        rows(contents.agents, key = { "agent:" + it.first }) { (name, model) -> KitRow(title = untrusted(name), end = KitEnd.Value(untrusted(model))) }
+        rows(contents.agents, key = { "agent:" + it.first }) { (name, model) -> KitRow(title = untrusted(name), titleLines = KIT_WHOLE, end = KitEnd.Value(untrusted(model))) }
     }
     if (contents.removedCount != 0L) {
         title(text.removed)
         rows(contents.removed, key = { "removed:" + it.first }) { (rule, count) ->
-            KitRow(title = untrusted(rule), end = KitEnd.Value(LocalConfiguration.current.locales[0].count(count)))
+            KitRow(title = untrusted(rule), titleLines = KIT_WHOLE, end = KitEnd.Value(LocalConfiguration.current.locales[0].count(count)))
         }
     }
     if (contents.binary.isNotEmpty()) {
@@ -364,6 +366,7 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
         rows(contents.servers, key = { "server:" + it.key }) { server ->
             KitRow(
                 title = untrusted(server.name).ifEmpty { server.key.take(12) },
+                titleLines = KIT_WHOLE,
                 supporting = if (server.enclave) stringResource(R.string.programs_place_enclave) else null,
             )
         }

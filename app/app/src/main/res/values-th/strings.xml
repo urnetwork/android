@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">เสร็จแล้ว: %1$s</string>
     <string name="bot_thr_done_restore">กู้คืนแล้ว: %1$s</string>
     <string name="bot_thr_drop">ละทิ้ง</string>
+    <string name="bot_thr_drop_late">การดำเนินการเริ่มไปแล้ว</string>
+    <string name="bot_thr_drop_taken">ถอนคำขอแล้ว</string>
+    <string name="bot_thr_drop_unconfirmed">ถอนคำขอแล้ว อุปกรณ์อีกเครื่องยังไม่ได้ยืนยัน</string>
     <string name="bot_thr_dropped">ทิ้งแล้ว</string>
     <string name="bot_thr_editor">เปิดตัวแก้ไข</string>
     <string name="bot_thr_effect_check">การตรวจ</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">ไฟล์ที่ถูกละเว้น ไม่ถูกเก็บถาวร</string>
     <string name="bot_thr_lost">ไม่มีสาขาหรือโฟลเดอร์นั้นแล้ว</string>
     <string name="bot_thr_merge">ผสานและพุช</string>
+    <string name="bot_thr_note_action_dropped">การอนุมัติภายหลังจะไม่มีผลใดๆ เอเจนต์ต้องขอใหม่</string>
     <string name="bot_thr_note_archive_bytes">ไฟล์เก็บถาวรใช้พื้นที่ %1$s</string>
     <string name="bot_thr_note_archived">เก็บถาวรไว้ %1$d วัน ยกเว้นไฟล์ที่ถูกละเว้น มีเพียง %2$s ที่กู้คืนได้</string>
     <string name="bot_thr_note_continue">การทำงานจะทำต่อด้วย: %1$s</string>
@@ -2950,6 +2954,7 @@
     <string name="private_address_lookalike">ที่อยู่นี้ดูเหมือนชื่อที่รู้จักกันดี แต่สะกดต่างกัน</string>
     <string name="private_address_number">ที่อยู่นี้เป็นตัวเลข ไม่ใช่ชื่อ ตรวจให้แน่ใจว่าคุณรู้ว่าไปที่ไหน</string>
     <string name="private_address_unreadable">อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบให้แน่ใจว่าคุณรู้ว่าส่งไปที่ใด</string>
+    <string name="private_already_sent">ส่งไปแล้วที่: %1$s</string>
     <string name="private_call_length">จำนวนอักขระ: %1$d</string>
     <string name="private_cannot_answer">อุปกรณ์นี้ตรวจสอบไม่ได้ว่าเป็นคุณ จึงตอบไม่ได้</string>
     <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">ใช้สิ่งนี้ไม่ได้</string>
     <string name="programs_inputs">อินพุต</string>
     <string name="programs_left_out">สิ่งที่ไม่ได้รวมไว้</string>
-    <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
+    <string name="programs_link_warning">ทุกคนที่มีลิงก์เห็นชื่อโปรแกรม คำอธิบาย และชื่อเครือข่ายของคุณ เฉพาะสมาชิกในเครือข่ายของคุณที่เข้าสู่ระบบเท่านั้นที่ดูเอเจนต์และนำเข้าได้ ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
     <string name="programs_local_month_saving">ประหยัด %1$s จากการรอบนอุปกรณ์นี้ในเดือนนี้ (UTC)</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
     <string name="programs_merge">รวมและส่ง</string>
@@ -4440,6 +4445,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">%1$d คำถาม</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">การทำงาน %1$d ครั้งรายงานปัญหานี้</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">ยังไม่ผสาน %1$d รายการ</item>

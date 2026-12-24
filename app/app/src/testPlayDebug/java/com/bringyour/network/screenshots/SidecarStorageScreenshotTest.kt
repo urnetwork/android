@@ -55,7 +55,7 @@ import org.robolectric.annotation.Config
 // in an earlier year, so that a time is drawn as its whole date
 private const val AT = 1_735_819_200_000L
 
-private const val RIGHT_TO_LEFT = "ar-ldrtl-" + WindowSizes.COMPACT
+private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 
 private const val GIB = 1L shl 30
 

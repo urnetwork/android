@@ -12,6 +12,7 @@ import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSplitRow
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.theme.TextPrimary
 
@@ -25,7 +26,7 @@ internal fun PlanCreditsBody(ui: PlansUi, actions: PlanSheetActions) {
             modifier = Modifier.fillMaxWidth(),
             start = {
                 Text(
-                    kitFacts(planDollars(credits.amount, locale), stringResource(R.string.compute_tier_credits, credits.amount.toString())).orEmpty(),
+                    kitFacts(planDollars(credits.amount, locale), stringResource(R.string.compute_tier_credits, kitCount(credits.amount))).orEmpty(),
                     style = KitType.heading,
                     color = TextPrimary,
                 )

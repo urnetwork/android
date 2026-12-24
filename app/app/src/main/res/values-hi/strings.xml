@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">पूरा हुआ: %1$s</string>
     <string name="bot_thr_done_restore">वापस लाया गया: %1$s</string>
     <string name="bot_thr_drop">छोड़ें</string>
+    <string name="bot_thr_drop_late">कार्रवाई पहले ही शुरू हो चुकी थी।</string>
+    <string name="bot_thr_drop_taken">उसका अनुरोध वापस ले लिया गया।</string>
+    <string name="bot_thr_drop_unconfirmed">अनुरोध वापस ले लिया गया है। दूसरे डिवाइस ने अभी इसकी पुष्टि नहीं की है।</string>
     <string name="bot_thr_dropped">छोड़े गए</string>
     <string name="bot_thr_editor">एडिटर खोलें</string>
     <string name="bot_thr_effect_check">जाँच</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">अनदेखी फ़ाइलें, संग्रहित नहीं होतीं</string>
     <string name="bot_thr_lost">इसकी ब्रांच या फ़ोल्डर अब नहीं है</string>
     <string name="bot_thr_merge">मर्ज और पुश करें</string>
+    <string name="bot_thr_note_action_dropped">बाद में दी गई मंज़ूरी से कुछ नहीं होता। एजेंट को फिर से पूछना होगा।</string>
     <string name="bot_thr_note_archive_bytes">संग्रह %1$s जगह लेता है।</string>
     <string name="bot_thr_note_archived">अनदेखी फ़ाइलों को छोड़कर %1$d दिन तक संग्रहित। इसे सिर्फ़ %2$s वापस ला सकता है।</string>
     <string name="bot_thr_note_continue">रन इसके साथ जारी रहेगा: %1$s</string>
@@ -2950,12 +2954,13 @@
     <string name="private_address_lookalike">यह पता किसी जाने-माने नाम जैसा दिखता है, लेकिन इसकी वर्तनी अलग है।</string>
     <string name="private_address_number">यह पता एक संख्या है, नाम नहीं। पक्का करें कि आप जानते हैं यह कहाँ जाता है।</string>
     <string name="private_address_unreadable">यह पता पढ़ा नहीं जा सकता। पक्का करें कि आपको पता है यह कहाँ जाता है।</string>
+    <string name="private_already_sent">पहले ही भेजा जा चुका है: %1$s</string>
     <string name="private_call_length">वर्ण: %1$d</string>
     <string name="private_cannot_answer">यह डिवाइस जाँच नहीं सकता कि यह आप ही हैं, इसलिए जवाब नहीं दे सकता।</string>
     <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>
     <string name="private_context">संदर्भ</string>
     <string name="private_copies">पुरानी कॉपियों और एक्सपोर्ट में यह मान अब भी हो सकता है।</string>
-    <string name="private_counts">%1$d मिलान · %2$d रन · %3$d एक्सपोर्ट</string>
+    <string name="private_counts">मिलान %1$d · रन %2$d · एक्सपोर्ट %3$d</string>
     <string name="private_decision">फ़ैसला</string>
     <string name="private_dns_open_settings">नेटवर्क सेटिंग खोलें</string>
     <string name="private_dns_strict_notice">निजी DNS %1$s पर सेट है. Android, URnetwork के बजाय सीधे वहीं लुकअप भेजता है. अगर साइटें लोड होना बंद हो जाएं, तो निजी DNS को Automatic पर सेट करें.</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">इसका इस्तेमाल नहीं किया जा सकता।</string>
     <string name="programs_inputs">इनपुट</string>
     <string name="programs_left_out">शामिल नहीं किया गया</string>
-    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति विवरण पढ़ सकता है। सत्यापित डिवाइस से लिंक उपलब्ध होने पर साइन इन करके आयात किया जा सकता है।</string>
+    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति प्रोग्राम का नाम, उसका विवरण और आपके नेटवर्क का नाम देख सकता है। केवल आपके नेटवर्क के साइन इन किए हुए सदस्य उसके एजेंट देख सकते हैं और उसे आयात कर सकते हैं, जब तक कोई सत्यापित डिवाइस लिंक उपलब्ध कराता है।</string>
     <string name="programs_local_month_saving">इस महीने (UTC) इस डिवाइस पर इंतज़ार करके %1$s बचाए</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
     <string name="programs_merge">मर्ज करें और पुश करें</string>
@@ -4451,6 +4456,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d सवाल</item>
         <item quantity="other">%1$d सवाल</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d रन इस समस्या की रिपोर्ट करता है</item>
+        <item quantity="other">%1$d रन इस समस्या की रिपोर्ट करते हैं</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">मर्ज बाकी %1$d</item>

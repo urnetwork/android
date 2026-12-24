@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
@@ -30,6 +31,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
@@ -160,6 +162,7 @@ private fun KitColumnScope.item(ui: SkillImportUi, item: SkillImport, text: Impo
         rows(item.branches, key = { "branch:" + it.first }) { (key, pull) ->
             KitRow(
                 title = untrusted(pull.branch),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(untrusted(pull.repository), untrusted(pull.title)),
                 end = KitEnd.Act(KitAction(stringResource(R.string.skills_pull)) { actions.ask(Sdk.SidecarSkillActPull, key) }),
             )
@@ -184,7 +187,7 @@ private fun KitColumnScope.item(ui: SkillImportUi, item: SkillImport, text: Impo
     if (item.usage.isNotEmpty()) {
         title(text.sent)
         rows(item.usage, key = { "use:" + it.host + ":" + it.denied }) { use ->
-            KitRow(title = untrusted(use.host), end = KitEnd.Value(if (use.denied) stringResource(R.string.skills_held_back) else bytes(use.byteCount)))
+            KitRow(title = untrusted(use.host), titleLines = KIT_WHOLE, end = KitEnd.Value(if (use.denied) stringResource(R.string.skills_held_back) else bytes(use.byteCount)))
         }
     }
     ui.reach?.let { reach -> group("reach") { DisclosureCardText(text.reach, reach) } }
@@ -268,6 +271,7 @@ private fun KitColumnScope.update(ui: SkillImportUi, text: ImportPageText, actio
         rows(files, key = { "file:" + it.key }) { file ->
             KitRow(
                 title = untrusted(file.key.substringAfterLast('/')),
+                titleLines = KIT_WHOLE,
                 supporting = if ('/' in file.key) untrusted(file.key) else null,
                 end = KitEnd.Go(
                     when {
@@ -390,7 +394,7 @@ private fun SkillFileSheet(file: SkillFileText, onDone: () -> Unit) {
             file.failed -> KitNote(stringResource(R.string.load_failed))
             file.binary -> KitNote(stringResource(R.string.skills_binary))
             else -> {
-                KitNote("+${file.addedCount} −${file.removedCount}")
+                KitNote("+${kitCount(file.addedCount)} −${kitCount(file.removedCount)}")
                 DiffText(file.lines)
             }
         }

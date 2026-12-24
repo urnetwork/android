@@ -46,7 +46,7 @@ class SupportScreenshotTest : ScreenshotTest() {
     fun conversationExpanded() = draw("support-expanded", conversation)
 
     @Test
-    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
     fun conversationRightToLeft() = draw("support-rtl", conversation)
 
     /** The oldest unread reply stands above what is shown: the link says how many there are and points up. */

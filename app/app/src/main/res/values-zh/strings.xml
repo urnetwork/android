@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">已完成：%1$s</string>
     <string name="bot_thr_done_restore">已恢复：%1$s</string>
     <string name="bot_thr_drop">丢弃</string>
+    <string name="bot_thr_drop_late">操作已经开始。</string>
+    <string name="bot_thr_drop_taken">其请求已撤回。</string>
+    <string name="bot_thr_drop_unconfirmed">请求已撤回。另一台设备尚未确认。</string>
     <string name="bot_thr_dropped">已放弃</string>
     <string name="bot_thr_editor">打开编辑器</string>
     <string name="bot_thr_effect_check">检查</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">被忽略的文件，不会存档</string>
     <string name="bot_thr_lost">它的分支或文件夹已不存在</string>
     <string name="bot_thr_merge">合并并推送</string>
+    <string name="bot_thr_note_action_dropped">之后再批准不会有任何作用。智能体必须重新请求。</string>
     <string name="bot_thr_note_archive_bytes">存档占用 %1$s。</string>
     <string name="bot_thr_note_archived">存档 %1$d 天，被忽略的文件除外。只有 %2$s 可以恢复。</string>
     <string name="bot_thr_note_continue">运行将继续使用：%1$s</string>
@@ -2950,6 +2954,7 @@
     <string name="private_address_lookalike">此地址看起来像一个知名名称，但拼写不同。</string>
     <string name="private_address_number">此地址是数字，不是名称。请确认你知道它通向哪里。</string>
     <string name="private_address_unreadable">无法读取此地址。请确认你知道它通向哪里。</string>
+    <string name="private_already_sent">已发送至：%1$s</string>
     <string name="private_call_length">字符数：%1$d</string>
     <string name="private_cannot_answer">此设备无法确认是你本人，因此无法回答。</string>
     <string name="private_commits">Git 提交不会更改。如果其中包含此文本，请更改密码或密钥。</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">此内容无法使用。</string>
     <string name="programs_inputs">输入</string>
     <string name="programs_left_out">未包含的内容</string>
-    <string name="programs_link_warning">任何拥有链接的人都可以阅读说明。已验证的设备提供链接服务时，登录用户可以导入。</string>
+    <string name="programs_link_warning">任何拥有链接的人都能看到程序的名称、说明和您的网络名称。只有登录的您的网络成员才能查看其智能体并导入，且需有已验证的设备提供链接服务。</string>
     <string name="programs_local_month_saving">本月（UTC）在此设备上等待节省了 %1$s</string>
     <string name="programs_manifest">仅程序和指令</string>
     <string name="programs_merge">合并并推送</string>
@@ -4440,6 +4445,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">%1$d 个问题</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">%1$d 次运行报告了此问题</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">%1$d 项未合并</item>

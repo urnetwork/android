@@ -32,7 +32,9 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -104,6 +106,7 @@ internal fun BotAgentFrame(
         unavailable = if (host != null) stringResource(sidecarStateWords(host).lineId) else unavailable,
         notAllowed = unavailable,
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+        unavailableAction = host?.let { pageHostAction(it) },
     )
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val facts = ui?.facts
@@ -175,7 +178,7 @@ internal fun BotAgentFrame(
 /** A thing the agent has: how many, and a way to them; or that there are none. */
 @Composable
 private fun PartRow(title: String, count: Int, none: String, onOpen: () -> Unit) {
-    if (count == 0) KitRow(title = title, supporting = none) else KitRow(title = title, end = KitEnd.Go("$count"), onClick = onOpen)
+    if (count == 0) KitRow(title = title, supporting = none) else KitRow(title = title, end = KitEnd.Go(kitCount(count)), onClick = onOpen)
 }
 
 @Composable

@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">完了: %1$s</string>
     <string name="bot_thr_done_restore">復元: %1$s</string>
     <string name="bot_thr_drop">破棄</string>
+    <string name="bot_thr_drop_late">アクションはすでに始まっていました。</string>
+    <string name="bot_thr_drop_taken">リクエストは取り消されました。</string>
+    <string name="bot_thr_drop_unconfirmed">リクエストは取り消されました。もう一方のデバイスはまだ確認していません。</string>
     <string name="bot_thr_dropped">破棄済み</string>
     <string name="bot_thr_editor">エディタを開く</string>
     <string name="bot_thr_effect_check">チェック</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">無視されたファイル（アーカイブされません）</string>
     <string name="bot_thr_lost">ブランチまたはフォルダがなくなりました</string>
     <string name="bot_thr_merge">マージしてプッシュ</string>
+    <string name="bot_thr_note_action_dropped">後から承認しても何も起こりません。エージェントはもう一度求める必要があります。</string>
     <string name="bot_thr_note_archive_bytes">アーカイブのサイズは %1$s です。</string>
     <string name="bot_thr_note_archived">無視されたファイルを除き、%1$d 日間アーカイブします。復元できるのは %2$s だけです。</string>
     <string name="bot_thr_note_continue">次の内容で実行を続けます: %1$s</string>
@@ -2950,6 +2954,7 @@
     <string name="private_address_lookalike">このアドレスは有名な名前に似ていますが、つづりが違います。</string>
     <string name="private_address_number">このアドレスは名前ではなく数字です。送信先を確認してください。</string>
     <string name="private_address_unreadable">このアドレスは読み取れません。送信先に心当たりがあることを確認してください。</string>
+    <string name="private_already_sent">送信済み: %1$s</string>
     <string name="private_call_length">文字数: %1$d</string>
     <string name="private_cannot_answer">このデバイスでは本人確認ができないため、回答できません。</string>
     <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">これは使用できません。</string>
     <string name="programs_inputs">入力</string>
     <string name="programs_left_out">含まれないもの</string>
-    <string name="programs_link_warning">リンクを持つ人は誰でも説明を読めます。確認済み端末がリンクを提供している間、サインインした人がインポートできます。</string>
+    <string name="programs_link_warning">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。エージェントを見たりインポートしたりできるのは、サインインしたあなたのネットワークのメンバーだけです。確認済み端末がリンクを提供している間に限ります。</string>
     <string name="programs_local_month_saving">今月（UTC）このデバイスで待機して %1$s を節約しました</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
     <string name="programs_merge">マージしてプッシュ</string>
@@ -4440,6 +4445,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">質問%1$d件</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">%1$d件の実行がこの問題を報告しています</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">未マージ%1$d件</item>

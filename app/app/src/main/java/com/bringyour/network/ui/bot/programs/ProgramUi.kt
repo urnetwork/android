@@ -23,6 +23,8 @@ internal data class ProgramUi(
     val programId: String,
     val read: PageRead,
     val page: ProgramPageUi? = null,
+    // drawn once the page says how many agents fit side by side
+    val graph: ProgramGraph? = null,
     val checks: ProgramChecks? = null,
     val statusFailed: Boolean = false,
     val runCount: Long = 0,
@@ -196,6 +198,8 @@ internal fun programController(controller: SidecarProgramViewController) =
                 programId = snapshot.programId,
                 read = snapshot.read.toPage(),
                 page = snapshot.page?.toUi(),
+                // laid out again far less often than a status is heard
+                graph = snapshot.graph?.let { graph -> previous?.graph?.takeIf { it.version == graph.version } ?: graph.toUi() },
                 checks = snapshot.checks?.let { checks ->
                     ProgramChecks(
                         // the sdk puts what needs the most first

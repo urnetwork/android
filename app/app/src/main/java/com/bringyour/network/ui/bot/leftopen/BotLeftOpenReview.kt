@@ -21,6 +21,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.bot.BotQuestionParts
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -44,6 +45,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.theme.TextPrimary
@@ -173,7 +175,7 @@ private fun BotLeftOpenReviewFoot(review: BotLeftOpenReview, verb: String, actio
         review.outcomeId.isNotEmpty() -> stringResource(botLeftOpenFailureWords(review.outcomeId))
         else -> blockedWords(review)
     }
-    if (said != null) KitNote(said, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (said != null) KitNote(said, Modifier.padding(bottom = KitSpace.s).semantics { liveRegion = LiveRegionMode.Polite })
     val action = when {
         // what was shown is not so any more: it is read again before anything can be confirmed
         review.outcomeId == "changed" || review.outcomeId == "refused" ->
@@ -202,7 +204,7 @@ private fun blockedWords(review: BotLeftOpenReview): String? = when (review.bloc
 private fun reviewFacts(review: BotLeftOpenReview): List<KitFact> = buildList {
     val counts = review.counts
     fun add(label: String, count: Int, tone: KitTone? = null) {
-        if (0 < count) add(KitFact(label, "$count", tone))
+        if (0 < count) add(KitFact(label, kitCount(count), tone))
     }
     add(stringResource(R.string.bot_thr_conflicts), counts.conflicts, KitTone.Caution)
     if (1 < counts.steps) add(stringResource(R.string.bot_thr_branches), counts.steps)
@@ -245,6 +247,7 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     "pull_open" -> stringResource(R.string.bot_thr_note_pull_open)
     "pull_left" -> stringResource(R.string.bot_thr_note_pull_left, note.text)
     "pull_closes" -> stringResource(R.string.bot_thr_note_pull_closes, note.text)
+    "action_dropped" -> stringResource(R.string.bot_thr_note_action_dropped)
     "drop_waits" -> stringResource(R.string.bot_thr_note_waits, note.text)
     "archived" -> stringResource(R.string.bot_thr_note_archived, note.count, note.text)
     "restores" -> stringResource(R.string.bot_thr_note_restores, note.text)
@@ -253,14 +256,15 @@ private fun noteWords(note: BotLeftOpenNote): String = when (note.id) {
     else -> kitFacts(note.id.replace('_', ' '), note.text).orEmpty()
 }
 
-/** One line of what a review does. */
+/** One line of what a review does, whole: the person confirms it. */
 @Composable
-private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
+internal fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
     val step = effect.step
     val loss = effect.loss
     when {
         step != null -> KitRow(
             title = step.repository,
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(
                 stringResource(R.string.bot_thr_step_conflict).takeIf { step.conflict },
                 if (step.practice == "pull_request") {
@@ -279,6 +283,7 @@ private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
         )
         loss != null -> KitRow(
             title = loss.title,
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(
                 loss.repository,
                 loss.branch,
@@ -289,11 +294,14 @@ private fun BotLeftOpenEffectRow(effect: BotLeftOpenEffect) {
             ),
         )
         else -> Column {
-            KitRow(title = effect.text, supporting = kitFacts(effectWords(effect), effect.about, bytes(effect.byteCount)))
+            KitRow(title = effect.text, titleLines = KIT_WHOLE, titleStyle = if (effect.kind in EXACT_EFFECTS) KitType.command else KitType.body, supporting = kitFacts(effectWords(effect), effect.about, bytes(effect.byteCount)))
             if (effect.preview.isNotEmpty()) KitCode(effect.preview, Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m), words = true)
         }
     }
 }
+
+// the lines whose text is a command or a path
+private val EXACT_EFFECTS = setOf("check", "command", "commit_file", "file", "ignored_file")
 
 /** What a line's text is. */
 @Composable

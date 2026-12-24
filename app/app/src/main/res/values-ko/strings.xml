@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">마무리함: %1$s</string>
     <string name="bot_thr_done_restore">복원함: %1$s</string>
     <string name="bot_thr_drop">버리기</string>
+    <string name="bot_thr_drop_late">작업이 이미 시작되었습니다.</string>
+    <string name="bot_thr_drop_taken">요청이 취소되었습니다.</string>
+    <string name="bot_thr_drop_unconfirmed">요청을 취소했습니다. 다른 기기가 아직 확인하지 않았습니다.</string>
     <string name="bot_thr_dropped">버림</string>
     <string name="bot_thr_editor">편집기 열기</string>
     <string name="bot_thr_effect_check">확인</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">무시된 파일, 보관 안 함</string>
     <string name="bot_thr_lost">브랜치나 폴더가 없어졌습니다</string>
     <string name="bot_thr_merge">병합하고 푸시</string>
+    <string name="bot_thr_note_action_dropped">나중에 승인해도 아무 일도 일어나지 않습니다. 에이전트가 다시 요청해야 합니다.</string>
     <string name="bot_thr_note_archive_bytes">보관 용량은 %1$s입니다.</string>
     <string name="bot_thr_note_archived">무시된 파일을 빼고 %1$d일 동안 보관합니다. %2$s에서만 복원할 수 있습니다.</string>
     <string name="bot_thr_note_continue">실행이 다음으로 계속됩니다: %1$s</string>
@@ -2950,6 +2954,7 @@
     <string name="private_address_lookalike">이 주소는 잘 알려진 이름과 비슷하지만 철자가 다릅니다.</string>
     <string name="private_address_number">이 주소는 이름이 아니라 숫자입니다. 어디로 연결되는지 확인하세요.</string>
     <string name="private_address_unreadable">이 주소를 읽을 수 없습니다. 어디로 연결되는지 알고 있는지 확인하세요.</string>
+    <string name="private_already_sent">이미 보낸 곳: %1$s</string>
     <string name="private_call_length">글자 수: %1$d</string>
     <string name="private_cannot_answer">이 기기에서는 본인 확인을 할 수 없어 답할 수 없습니다.</string>
     <string name="private_commits">커밋은 변경되지 않습니다. 이 텍스트가 커밋에 있으면 비밀번호나 키를 변경하세요.</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">사용할 수 없습니다.</string>
     <string name="programs_inputs">입력값</string>
     <string name="programs_left_out">제외된 항목</string>
-    <string name="programs_link_warning">링크가 있는 사람은 누구나 설명을 읽을 수 있습니다. 확인된 기기가 링크를 제공하는 동안 로그인한 사용자는 가져올 수 있습니다.</string>
+    <string name="programs_link_warning">링크가 있는 사람은 누구나 프로그램의 이름과 설명, 내 네트워크의 이름을 볼 수 있습니다. 로그인한 내 네트워크 구성원만 에이전트를 보고 가져올 수 있으며, 확인된 기기가 링크를 제공하는 동안에만 가능합니다.</string>
     <string name="programs_local_month_saving">이번 달(UTC)에 이 기기에서 기다려 %1$s을 절약했습니다</string>
     <string name="programs_manifest">프로그램 및 지침만</string>
     <string name="programs_merge">병합 및 푸시</string>
@@ -4440,6 +4445,9 @@
     </plurals>
     <plurals name="bot_thr_questions">
         <item quantity="other">질문 %1$d개</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="other">실행 %1$d회에서 이 문제를 보고했습니다</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="other">미병합 %1$d개</item>

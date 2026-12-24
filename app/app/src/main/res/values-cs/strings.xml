@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Dokončeno: %1$s</string>
     <string name="bot_thr_done_restore">Obnoveno: %1$s</string>
     <string name="bot_thr_drop">Zahodit</string>
+    <string name="bot_thr_drop_late">Akce už začala.</string>
+    <string name="bot_thr_drop_taken">Jeho žádost byla vzata zpět.</string>
+    <string name="bot_thr_drop_unconfirmed">Žádost je vzata zpět. Druhé zařízení to zatím nepotvrdilo.</string>
     <string name="bot_thr_dropped">Zahozené</string>
     <string name="bot_thr_editor">Otevřít editor</string>
     <string name="bot_thr_effect_check">Kontrola</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Ignorované soubory, nearchivují se</string>
     <string name="bot_thr_lost">Větev nebo složka už neexistuje</string>
     <string name="bot_thr_merge">Sloučit a odeslat</string>
+    <string name="bot_thr_note_action_dropped">Pozdější schválení nic neudělá. Agent musí požádat znovu.</string>
     <string name="bot_thr_note_archive_bytes">Archiv zabere %1$s.</string>
     <string name="bot_thr_note_archived">Archivuje se na %1$d dní, kromě ignorovaných souborů. Obnovit to může jen %2$s.</string>
     <string name="bot_thr_note_continue">Běh pokračuje s: %1$s</string>
@@ -2950,12 +2954,13 @@
     <string name="private_address_lookalike">Tato adresa vypadá jako známé jméno, ale píše se jinak.</string>
     <string name="private_address_number">Tato adresa je číslo, ne jméno. Ujistěte se, že víte, kam vede.</string>
     <string name="private_address_unreadable">Tuto adresu nelze přečíst. Ujistěte se, že víte, kam vede.</string>
+    <string name="private_already_sent">Už odesláno: %1$s</string>
     <string name="private_call_length">Počet znaků: %1$d</string>
     <string name="private_cannot_answer">Toto zařízení nemůže ověřit, že jste to vy, takže nemůže odpovědět.</string>
     <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>
     <string name="private_context">Kontext</string>
     <string name="private_copies">Dřívější kopie a exporty mohou tuto hodnotu stále obsahovat.</string>
-    <string name="private_counts">%1$d shod · %2$d spuštění · %3$d exportů</string>
+    <string name="private_counts">Shody %1$d · Spuštění %2$d · Exporty %3$d</string>
     <string name="private_decision">Rozhodnutí</string>
     <string name="private_dns_open_settings">Otevřít nastavení sítě</string>
     <string name="private_dns_strict_notice">Soukromé DNS je nastaveno na %1$s. Android posílá dotazy přímo tam místo přes URnetwork. Pokud se weby přestanou načítat, nastavte Soukromé DNS na Automaticky.</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">Toto nelze použít.</string>
     <string name="programs_inputs">Vstupy</string>
     <string name="programs_left_out">Vynecháno</string>
-    <string name="programs_link_warning">Kdokoli s odkazem může číst popis. Přihlášení mohou importovat, dokud odkaz poskytuje ověřené zařízení.</string>
+    <string name="programs_link_warning">Kdokoli s odkazem uvidí název programu, jeho popis a název vaší sítě. Agenty programu uvidí a program mohou importovat jen přihlášení členové vaší sítě, dokud odkaz poskytuje ověřené zařízení.</string>
     <string name="programs_local_month_saving">Úspora čekáním na tomto zařízení tento měsíc (UTC) je %1$s</string>
     <string name="programs_manifest">Pouze program a pokyny</string>
     <string name="programs_merge">Sloučit a odeslat</string>
@@ -4473,6 +4478,12 @@
         <item quantity="few">Otázky %1$d</item>
         <item quantity="many">Otázky %1$d</item>
         <item quantity="other">Otázky %1$d</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d běh hlásí tento problém</item>
+        <item quantity="few">%1$d běhy hlásí tento problém</item>
+        <item quantity="many">%1$d běhu hlásí tento problém</item>
+        <item quantity="other">%1$d běhů hlásí tento problém</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">Nesloučeno %1$d</item>

@@ -1,5 +1,9 @@
 package com.bringyour.network.ui.kit
 
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -178,11 +182,56 @@ class KitRulesTest {
     }
 
     @Test
+    fun factsStayWholeFromRightToLeft() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("ar"))
+            assertEquals("\u2068nas\u2069\u060c \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
+            // joined facts among others: a pair around the pairs would turn them from left to right
+            assertEquals("\u2068٣ من ٥\u2069\u060c \u2068nas\u2069\u060c \u206811:20 ص\u2069", kitFacts(kitFacts("٣ من ٥", "nas"), "11:20 ص"))
+            // in the Emirates Arabic is written with Latin digits, which a dot can stand beside
+            Locale.setDefault(Locale.forLanguageTag("ar-AE"))
+            assertEquals("\u2068nas\u2069 · \u206811:20 ص\u2069", kitFacts("nas", null, "11:20 ص"))
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    @Test
     fun aSmallAmountIsNeverShownAsNothing() {
         for (case in cases("money")) {
             val form = checkNotNull(case.enum<KitMoney>("form"))
             assertEquals("$case", case.text("text"), kitMoney(case.getValue("nano_usd").jsonPrimitive.long, form, Locale.US))
         }
+    }
+
+    // a count, a time and a sentence of one page: Arabic in Egypt and Persian have digits of their own, in the Emirates they are Latin
+    @Test
+    fun onePageWritesOneKindOfDigits() {
+        val before = Locale.getDefault()
+        try {
+            for ((tag, zero) in listOf("ar-EG" to '\u0660', "fa-IR" to '\u06f0', "ar-AE" to '0', "en-US" to '0')) {
+                val locale = Locale.forLanguageTag(tag)
+                Locale.setDefault(locale)
+                val texts = listOf(
+                    kitCount(20_406), kitCount(7L),
+                    LocalTime.of(20, 45).format(DateTimeFormatter.ofPattern("HH:mm").writtenIn(locale)),
+                    LocalDate.of(2026, 12, 23).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).writtenIn(locale)),
+                    String.format(locale, "%d", 60),
+                )
+                for (text in texts) assertTrue("$tag: $text", text.filter { it.isDigit() }.all { it - it.digitToInt() == zero })
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    // the mark after it keeps "US$" from being turned round
+    @Test
+    fun theDollarStaysTheRightWayRoundFromRightToLeft() {
+        val arabic = kitMoney(12_400_000_000, KitMoney.Balance, Locale.forLanguageTag("ar"))
+        assertTrue(arabic, "US$\u200e" in arabic)
+        assertTrue("\u200e" !in kitMoney(12_400_000_000, KitMoney.Balance, Locale.CANADA_FRENCH))
     }
 
     // in no shared vector: only this list asks for the places, the other apps' own layouts give them

@@ -59,10 +59,12 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.writtenIn
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextDanger
@@ -270,7 +272,7 @@ private fun KitColumnScope.plan(ui: BalanceUi, openPlans: (String) -> Unit, mana
         KitRow(
             title = ui.planName,
             supporting = kitFacts(
-                if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, ui.planCredits.toString()),
+                if (ui.planCredits == 0L) null else stringResource(R.string.compute_tier_monthly, kitCount(ui.planCredits)),
                 if (ui.planRenewMillis == 0L) null else stringResource(R.string.compute_tier_renews, planDate(ui.planRenewMillis, locale)),
             ),
             end = KitEnd.Go(),
@@ -599,7 +601,7 @@ private fun balanceTime(millis: Long, locale: Locale): String =
 
 /** One of the controller's UTC days as the locale writes a date. */
 internal fun balanceDay(day: String, locale: Locale): String = runCatching {
-    LocalDate.parse(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    LocalDate.parse(day).format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).writtenIn(locale))
 }.getOrDefault(day)
 
 private const val MIGRATE_COMMAND = "ur storage migrate"

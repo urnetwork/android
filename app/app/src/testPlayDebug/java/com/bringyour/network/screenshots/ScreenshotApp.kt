@@ -1,6 +1,7 @@
 package com.bringyour.network.screenshots
 
 import android.content.Context
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -25,10 +26,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
@@ -41,11 +45,13 @@ import com.bringyour.network.JwtManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.ProvidePauseState
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SdkSidecarHost
+import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.shell.ShellTabName
-import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.account.AccountViewModel
+import com.bringyour.network.ui.account.beta.BetaAccess
+import com.bringyour.network.ui.account.beta.SdkBetaSdk
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.rememberWindowLayout
@@ -58,11 +64,9 @@ import com.bringyour.network.ui.leaderboard.ProtocolLeaderboardViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
-import com.bringyour.network.sidecar.SdkSidecarHost
-import com.bringyour.network.sidecar.SidecarAppGate
-import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.account.beta.SdkBetaSdk
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.shell.ShellTabName
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.shell.shellNavigationLayout
 import com.bringyour.network.ui.stats.BlockActionsViewModel
 import com.bringyour.network.ui.stats.BlockerViewModel
@@ -70,11 +74,11 @@ import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ExtenderStatusViewModel
 import com.bringyour.network.ui.stats.NetworkPeersViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
-import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.BarBackground
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.NavSelected
+import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.upgrade.TrialReminders
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
@@ -83,8 +87,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.android.apps.common.testing.accessibility.framework.checks.TouchTargetSizeCheck
-import org.junit.Assert.assertEquals
 import kotlin.math.roundToInt
+import org.junit.Assert.assertEquals
 
 /**
  * The screens' view models as the app builds them, on a device manager that
@@ -285,4 +289,18 @@ internal fun ComposeContentTestRule.checkTouchTargets() {
             failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Error,
         ),
     )
+}
+
+/**
+ * Gives the window of [view] a status bar and a camera's cut-out, as a phone
+ * has: without them a page that draws under the clock looks right.
+ */
+internal fun setSystemBars(view: View, top: Int, cutOutAtTheStart: Int = 0) {
+    fun px(dp: Int) = (dp * view.resources.displayMetrics.density).toInt()
+    val insets = WindowInsetsCompat.Builder()
+        .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, px(top), 0, 0))
+        .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, px(24)))
+        .setInsets(WindowInsetsCompat.Type.displayCutout(), Insets.of(px(cutOutAtTheStart), if (cutOutAtTheStart == 0) px(top) else 0, 0, 0))
+        .build()
+    ViewCompat.dispatchApplyWindowInsets(view.rootView, insets)
 }

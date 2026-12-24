@@ -771,6 +771,9 @@
     <string name="bot_thr_done_finish">Finished: %1$s</string>
     <string name="bot_thr_done_restore">Restored: %1$s</string>
     <string name="bot_thr_drop">Drop</string>
+    <string name="bot_thr_drop_late">The action had already started.</string>
+    <string name="bot_thr_drop_taken">Its request was taken back.</string>
+    <string name="bot_thr_drop_unconfirmed">The request is taken back. The other device hasn’t confirmed it yet.</string>
     <string name="bot_thr_dropped">Dropped</string>
     <string name="bot_thr_editor">Open editor</string>
     <string name="bot_thr_effect_check">Check</string>
@@ -790,6 +793,7 @@
     <string name="bot_thr_ignored">Ignored files, not archived</string>
     <string name="bot_thr_lost">Its branch or folder is gone</string>
     <string name="bot_thr_merge">Merge and push</string>
+    <string name="bot_thr_note_action_dropped">An approval given later does nothing. The agent has to ask again.</string>
     <string name="bot_thr_note_archive_bytes">The archive takes %1$s.</string>
     <string name="bot_thr_note_archived">Archived for %1$d days, except ignored files. Only %2$s can restore it.</string>
     <string name="bot_thr_note_continue">The run goes on with: %1$s</string>
@@ -3010,12 +3014,13 @@
     <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
     <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
     <string name="private_address_unreadable">This address can’t be read. Make sure you know where it goes.</string>
+    <string name="private_already_sent">Already sent to %1$s</string>
     <string name="private_call_length">Characters: %1$d</string>
     <string name="private_cannot_answer">This device can’t check that it’s you, so it can’t answer.</string>
     <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>
     <string name="private_context">Context</string>
     <string name="private_copies">Earlier copies and exports may still contain this value.</string>
-    <string name="private_counts">%1$d matches · %2$d runs · %3$d exports</string>
+    <string name="private_counts">Matches %1$d · Runs %2$d · Exports %3$d</string>
     <string name="private_decision">Decision</string>
     <string name="private_dns_open_settings">Open network settings</string>
     <string name="private_dns_strict_notice">Private DNS is set to %1$s. Android sends lookups there directly instead of through URnetwork. If sites stop loading, set Private DNS to Automatic.</string>
@@ -3175,7 +3180,7 @@
     <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
     <string name="programs_left_out">Left out</string>
-    <string name="programs_link_warning">Anyone with the link can read the description. Signed-in viewers can import while a verified device serves the link.</string>
+    <string name="programs_link_warning">Anyone with the link sees the program’s name, its description and your network’s name. Only members of your network who sign in can see its agents and import it, while a verified device serves the link.</string>
     <string name="programs_local_month_saving">Saved %1$s by waiting on this device this month (UTC)</string>
     <string name="programs_manifest">Program and instructions only</string>
     <string name="programs_merge">Merge and push</string>
@@ -4529,6 +4534,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d question</item>
         <item quantity="other">%1$d questions</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d run reports this problem</item>
+        <item quantity="other">%1$d runs report this problem</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">%1$d unmerged</item>

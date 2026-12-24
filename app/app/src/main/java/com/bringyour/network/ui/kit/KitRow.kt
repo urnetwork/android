@@ -85,8 +85,8 @@ internal data class KitAction(
 internal sealed interface KitEnd {
     data object None : KitEnd
 
-    /** The row opens a page: a chevron, after what the page holds in short where that helps to decide. */
-    data class Go(val value: String? = null) : KitEnd
+    /** The row opens a page: a chevron, after what the page holds in short where that helps to decide, with a [dot] where that is a state. */
+    data class Go(val value: String? = null, val dot: KitDot? = null) : KitEnd
 
     /** An amount, a count, or when: the last thing on the row. */
     data class Value(val text: String) : KitEnd
@@ -129,7 +129,9 @@ internal const val KIT_WHOLE = Int.MAX_VALUE
  * drawn only where the line then still is one line; pass [supportingLines] for text someone
  * else wrote, such as a message's first line. A title that the person decides
  * by, such as an answer to choose or a line of a disclosure, passes
- * [KIT_WHOLE] as its [titleLines], so that no part of it is cut.
+ * [KIT_WHOLE] as its [titleLines], so that no part of it is cut. A command or
+ * a path passes [KitType.command] as its [titleStyle], in a row with nothing
+ * beside its title: it is then whole, and wrapped as [KitCodeText] does.
  */
 @Composable
 internal fun KitRow(
@@ -208,14 +210,19 @@ private fun KitRowText(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier) {
-        Text(
-            title,
-            style = titleStyle,
-            // the supporting line, which says why, keeps its contrast
-            color = if (enabled) TextPrimary else TextMuted,
-            maxLines = if (0 < titleLines) titleLines else kitTitleLines(LocalDensity.current.fontScale),
-            overflow = TextOverflow.Ellipsis,
-        )
+        // the supporting line, which says why, keeps its contrast
+        val color = if (enabled) TextPrimary else TextMuted
+        if (titleStyle == KitType.command) {
+            KitCodeText(title, color = color)
+        } else {
+            Text(
+                title,
+                style = titleStyle,
+                color = color,
+                maxLines = if (0 < titleLines) titleLines else kitTitleLines(LocalDensity.current.fontScale),
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         // a controller's "" is no second line
         if (!supporting.isNullOrEmpty()) {
             if (supportingExtra.isNullOrEmpty()) {
@@ -229,7 +236,9 @@ private fun KitRowText(
 
 // an end made of words, which stands beside the title or goes under it
 private fun kitEndText(end: KitEnd): (@Composable () -> Unit)? = when (end) {
-    is KitEnd.Go -> end.value?.let { value -> { Text(value, style = KitType.detail, color = TextMuted) } }
+    is KitEnd.Go -> end.value?.let { value ->
+        { if (end.dot == null) Text(value, style = KitType.detail, color = TextMuted) else KitStatus(end.dot, value) }
+    }
     is KitEnd.Value -> ({ Text(end.text, style = KitType.detail, color = TextMuted) })
     is KitEnd.Status -> ({ KitStatus(end.dot, end.words) })
     is KitEnd.Chip -> ({ KitChip(end.text, end.tone) })

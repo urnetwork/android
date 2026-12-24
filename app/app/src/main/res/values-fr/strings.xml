@@ -728,6 +728,9 @@
     <string name="bot_thr_done_finish">Terminé : %1$s</string>
     <string name="bot_thr_done_restore">Restauré : %1$s</string>
     <string name="bot_thr_drop">Abandonner</string>
+    <string name="bot_thr_drop_late">L’action avait déjà commencé.</string>
+    <string name="bot_thr_drop_taken">Sa demande a été retirée.</string>
+    <string name="bot_thr_drop_unconfirmed">La demande est retirée. L’autre appareil ne l’a pas encore confirmé.</string>
     <string name="bot_thr_dropped">Abandonnés</string>
     <string name="bot_thr_editor">Ouvrir l’éditeur</string>
     <string name="bot_thr_effect_check">Vérification</string>
@@ -747,6 +750,7 @@
     <string name="bot_thr_ignored">Fichiers ignorés, non archivés</string>
     <string name="bot_thr_lost">Sa branche ou son dossier a disparu</string>
     <string name="bot_thr_merge">Fusionner et pousser</string>
+    <string name="bot_thr_note_action_dropped">Une approbation donnée plus tard ne fait rien. L’agent doit redemander.</string>
     <string name="bot_thr_note_archive_bytes">L’archive occupe %1$s.</string>
     <string name="bot_thr_note_archived">Archivé pendant %1$d jours, sauf les fichiers ignorés. Seul %2$s peut le restaurer.</string>
     <string name="bot_thr_note_continue">L’exécution continue avec : %1$s</string>
@@ -2950,12 +2954,13 @@
     <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
     <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
     <string name="private_address_unreadable">Cette adresse est illisible. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_already_sent">Déjà envoyé à : %1$s</string>
     <string name="private_call_length">Caractères : %1$d</string>
     <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>
     <string name="private_context">Contexte</string>
     <string name="private_copies">Les copies et exports antérieurs peuvent encore contenir cette valeur.</string>
-    <string name="private_counts">%1$d occurrences · %2$d exécutions · %3$d exports</string>
+    <string name="private_counts">Occurrences %1$d · Exécutions %2$d · Exports %3$d</string>
     <string name="private_decision">Décision</string>
     <string name="private_dns_open_settings">Ouvrir les paramètres réseau</string>
     <string name="private_dns_strict_notice">Le DNS privé est réglé sur %1$s. Android y envoie les requêtes directement au lieu de passer par URnetwork. Si les sites ne se chargent plus, réglez le DNS privé sur Automatique.</string>
@@ -3115,7 +3120,7 @@
     <string name="programs_input_unfit">Ceci ne peut pas être utilisé.</string>
     <string name="programs_inputs">Données d’entrée</string>
     <string name="programs_left_out">Non inclus</string>
-    <string name="programs_link_warning">Toute personne disposant du lien peut lire la description. Une fois connectée, elle peut importer tant qu’un appareil vérifié sert le lien.</string>
+    <string name="programs_link_warning">Toute personne disposant du lien voit le nom du programme, sa description et le nom de votre réseau. Seuls les membres de votre réseau qui se connectent peuvent voir ses agents et l’importer, tant qu’un appareil vérifié sert le lien.</string>
     <string name="programs_local_month_saving">Économie de %1$s en attendant sur cet appareil ce mois-ci (UTC)</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
     <string name="programs_merge">Fusionner et envoyer</string>
@@ -4451,6 +4456,10 @@
     <plurals name="bot_thr_questions">
         <item quantity="one">%1$d question</item>
         <item quantity="other">%1$d questions</item>
+    </plurals>
+    <plurals name="bot_thr_run_reports">
+        <item quantity="one">%1$d exécution signale ce problème</item>
+        <item quantity="other">%1$d exécutions signalent ce problème</item>
     </plurals>
     <plurals name="bot_thr_unmerged">
         <item quantity="one">%1$d sans fusion</item>

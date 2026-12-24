@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,6 +45,7 @@ import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitMoney
@@ -54,6 +57,8 @@ import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitWindowState
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
@@ -79,12 +84,28 @@ internal interface BotThreadLinks {
     fun leftOpen(itemKey: String) = Unit
     // the plan (T25)
     fun plan() = Unit
+    // to the card of a call of this thread, null where that isn't there any more
+    fun call(callId: String): (() -> Unit)? = null
     // the model's sheet, for another try with a stronger one
     fun model() = Unit
     // the other device that a joined session runs on, "" for one that runs here
     val device: String get() = ""
     // the files that an answer names, null where no file can be read here
     val files: BotThreadFiles? get() = null
+}
+
+/** These links, and the way to a call's card for as long as [rows] have it. */
+@Composable
+internal fun rememberCallLinks(links: BotThreadLinks, state: KitWindowState, rows: List<BotThreadRow>): BotThreadLinks {
+    val shown by rememberUpdatedState(rows)
+    return remember(links, state) {
+        object : BotThreadLinks by links {
+            override fun call(callId: String): (() -> Unit)? {
+                val card = shown.lastOrNull { (it.part as? BotThreadTool)?.callId == callId && callId.isNotEmpty() } ?: return null
+                return { state.show(card.key) }
+            }
+        }
+    }
 }
 
 /** The files that an answer names (T43), and the editor they open in. */
@@ -138,7 +159,7 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
         is BotThreadPlan -> PlanRow(part, links::plan)
         is BotThreadReview -> ReviewRow(part)
         is BotThreadResult -> ResultRow(part, links)
-        is BotThreadLine -> if (part.what == Sdk.SidecarThreadLinePlanCut) CutRow(part, row.untrusted, links::plan) else LineRow(part, row.untrusted)
+        is BotThreadLine -> if (part.what == Sdk.SidecarThreadLinePlanCut) CutRow(part, row.untrusted, links::plan) else LineRow(part, row.untrusted, links)
         null -> when (row.kind) {
             Sdk.SidecarThreadUser -> PromptRow(row, text)
             Sdk.SidecarThreadThinking -> ThinkingRow(row, text)
@@ -267,7 +288,7 @@ private fun ToolState(tool: BotThreadTool) {
 /** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
-    tool.diff?.let { "+${it.addedCount} −${it.removedCount}" },
+    tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
     tool.jobReason,
     tool.jobError,
     listOfNotNull(
@@ -354,7 +375,7 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { Text(approval.text, style = KitType.code, color = TextMuted) }
+        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }
@@ -489,10 +510,20 @@ private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
 }
 
 @Composable
-private fun LineRow(line: BotThreadLine, untrusted: Boolean) {
+private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLinks) {
     val failed = line.what == Sdk.SidecarThreadLineFailed || line.what == Sdk.SidecarThreadLineCompactFailed
     val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit
     val words = lineWords(line) ?: return
+    if (line.what == Sdk.SidecarThreadLineWaited) {
+        // a sentence of ours alone: nothing of what the core says of it shows
+        val go = links.call(line.detail)
+        Text(
+            words,
+            if (go == null) Modifier else Modifier.clickable(role = Role.Button, onClick = go).heightIn(min = KitSpace.target).wrapContentHeight(),
+            style = KitType.detail, color = if (go == null) TextMuted else BlueMedium,
+        )
+        return
+    }
     Column {
         Text(
             kitFacts(words, if (untrusted) stringResource(R.string.bot_run_untrusted_text) else null).orEmpty(),
@@ -505,6 +536,15 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean) {
         }
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
     }
+}
+
+/** Who sees what is sent to a model, a Sdk.SidecarBotModelSeen* value, as the label of its evidence. */
+internal fun seenLabel(seen: String): String = when (seen) {
+    Sdk.SidecarBotModelSeenDevice -> "local"
+    Sdk.SidecarBotModelSeenTee -> "A1"
+    Sdk.SidecarBotModelSeenTrusted -> "AP"
+    Sdk.SidecarBotModelSeenProvider -> "none"
+    else -> ""
 }
 
 /** How a model's answer was protected, from its attestation's label. Null for not known. */

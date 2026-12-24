@@ -37,8 +37,10 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pagePercent
+import com.bringyour.network.ui.kit.pageHostAction
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
@@ -182,6 +184,7 @@ internal fun BotSessionsFrame(
         ),
         notAllowed = stringResource(R.string.bot_sessions_refused),
         stale = ui?.let { pageStale(it.shown, it.updatedAtMillis) },
+        unavailableAction = host?.let { pageHostAction(it) },
     )
     val shown = when {
         host != null -> pageReadOf(host).shown
@@ -219,7 +222,7 @@ internal fun BotSessionsFrame(
                     if (ui.canFilter) {
                         block("devices") {
                             KitFilters(
-                                ui.devices.map { KitOption(it.id, kitFacts(it.name.ifEmpty { if (it.here) thisDevice else anotherDevice }, "${it.count}").orEmpty()) },
+                                ui.devices.map { KitOption(it.id, kitFacts(it.name.ifEmpty { if (it.here) thisDevice else anotherDevice }, kitCount(it.count)).orEmpty()) },
                                 setOf(ui.deviceId),
                                 onToggle = { actions.setDevice(if (it == ui.deviceId) "" else it) },
                             )
