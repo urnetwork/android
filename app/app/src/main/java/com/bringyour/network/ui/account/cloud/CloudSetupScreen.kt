@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.cloud
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -32,6 +33,7 @@ import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
@@ -446,6 +448,7 @@ private fun PlaceFoot(ui: CloudSetupUi, actions: CloudSetupActions) {
             ui.choice.regionId.isEmpty() -> stringResource(R.string.cloud_price_needs_region)
             else -> stringResource(R.string.cloud_price_reading)
         },
+        Modifier.padding(bottom = KitSpace.s),
     )
     if (price == null && ui.priceRead.shown.retry) {
         KitButton(KitAction(stringResource(R.string.retry), onClick = actions::refreshPrice), KitWeight.Secondary, fill = true)

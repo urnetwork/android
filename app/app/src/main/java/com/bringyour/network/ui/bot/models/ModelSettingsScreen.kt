@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.models
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -10,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -284,7 +286,7 @@ internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, hos
         onDismiss = actions::cancelReset,
         asked = asked,
         foot = {
-            if (review.changed) KitNote(stringResource(R.string.models_changed))
+            if (review.changed) KitNote(stringResource(R.string.models_changed), Modifier.padding(bottom = KitSpace.s))
             KitButton(
                 KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty() && asked.read) { actions.confirmReset(review.revision) },
                 KitWeight.Primary,
