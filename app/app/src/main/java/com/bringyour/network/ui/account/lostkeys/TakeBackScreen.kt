@@ -51,7 +51,8 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
     val read = ui?.read ?: pageReadOf(host)
     // the way is gone: why stands in place of the page
     val gone = ui?.errorId?.takeIf { it.isNotEmpty() }?.let { stringResource(takeBackError(it)) }.orEmpty()
-    KitScreen(title = stringResource(R.string.take_back_title), onBack = onBack) {
+    // a device that was set aside is the newer of the two, and no "old device" to its person
+    KitScreen(title = stringResource(if (ui?.needsNothing == true) R.string.storage_use else R.string.take_back_title), onBack = onBack) {
         val words = pageWords(read, host, empty = gone, failed = stringResource(R.string.load_failed))
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
@@ -68,7 +69,7 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
                     }
                     return@read
                 }
-                block("opens") { Line(stringResource(R.string.take_back_opens)) }
+                if (!ui.needsNothing) block("opens") { Line(stringResource(R.string.take_back_opens)) }
                 // nothing is deleted to go back, and nothing is put together (owner decision 1245)
                 if (ui.staysSince) block("stays") { Line(stringResource(R.string.take_back_stays, takeBackDay(ui.startedAtMillis))) }
                 val busy = ui.stateId == Sdk.SidecarTakeBackReturning
