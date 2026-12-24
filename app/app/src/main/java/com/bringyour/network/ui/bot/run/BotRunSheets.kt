@@ -78,7 +78,7 @@ internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) 
         BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
         KitNote(stringResource(R.string.bot_run_compact_kept))
         if (compact.offline) KitNote(stringResource(R.string.sidecar_state_offline))
-        if (compact.failed) KitNote(kitFacts(stringResource(R.string.bot_run_compact_failed), compact.failedText).orEmpty())
+        if (compact.failed) KitNote(stringResource(R.string.bot_run_compact_failed))
     }
 }
 
@@ -114,7 +114,7 @@ internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version:
             else -> KitNote(
                 kitFacts(
                     stringResource(R.string.bot_run_model_failed),
-                    if (change.offline) stringResource(R.string.bot_agent_status_offline) else change.failedText,
+                    stringResource(R.string.bot_agent_status_offline).takeIf { change.offline },
                 ).orEmpty(),
             )
         }

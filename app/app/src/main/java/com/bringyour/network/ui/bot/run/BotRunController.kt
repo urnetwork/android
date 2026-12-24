@@ -107,7 +107,6 @@ internal data class BotRunModelChange(
     val readNanoUsd: Long = 0,
     val cachedPercent: Long = 0,
     val offline: Boolean = false,
-    val failedText: String = "",
 )
 
 @Immutable
@@ -119,7 +118,6 @@ internal data class BotRunCompact(
     val focus: String = "",
     val failed: Boolean = false,
     val offline: Boolean = false,
-    val failedText: String = "",
 )
 
 /** A page that a command opens, [id] an Sdk.SidecarBotCommand* value, with what is looked for. */
@@ -162,10 +160,10 @@ internal class SdkBotRunController(override val viewController: SidecarBotRunVie
         notice = snapshot.notice?.let { BotRunNotice(it.id, it.text) },
         modelChange = snapshot.modelChange?.let {
             BotRunModelChange(
-                it.version, it.state, it.fromModel, it.toModel, it.contextTokens, it.writeNanoUsd, it.readNanoUsd, it.cachedPercent, it.offline, it.failedText,
+                it.version, it.state, it.fromModel, it.toModel, it.contextTokens, it.writeNanoUsd, it.readNanoUsd, it.cachedPercent, it.offline,
             )
         },
-        compact = snapshot.compact?.let { BotRunCompact(it.state, it.contextTokens, it.contextWindow, it.focus, it.failed, it.offline, it.failedText) },
+        compact = snapshot.compact?.let { BotRunCompact(it.state, it.contextTokens, it.contextWindow, it.focus, it.failed, it.offline) },
         open = snapshot.open?.let { BotRunOpen(it.id, it.text) },
         firstPass = snapshot.firstPass?.let { BotRunFirstPass(it.agentId, it.runId) },
     )

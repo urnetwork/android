@@ -150,6 +150,20 @@ class BotRunScreenshotTest : ScreenshotTest() {
         draft = TextFieldValue("Keep the old format too"),
     )
 
+    // the core's own error is no sentence for a person; what was typed stays to be sent again
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aMessageThatWasNotSent() {
+        page(
+            "bot-run-send-failed-compact",
+            run.copy(notice = BotRunNotice(Sdk.SidecarBotNoticeSendFailed, "the harness config cannot be read now")),
+            draft = TextFieldValue("Keep the old format too"),
+        )
+        compose.onNodeWithText("Your message wasn\u2019t sent").assertExists()
+        compose.onNodeWithText("harness config", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Keep the old format too").assertExists()
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aDeviceThatCannotOpen() = page("bot-run-failed-compact", BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true))), thread = null)

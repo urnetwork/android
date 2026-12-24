@@ -582,7 +582,8 @@ private fun noticeWords(notice: BotRunNotice): String = when (notice.id) {
     Sdk.SidecarBotNoticeSendOffline -> kitFacts(stringResource(R.string.bot_run_send_failed), stringResource(R.string.bot_agent_status_offline)).orEmpty()
     Sdk.SidecarBotNoticeSendUnsure -> stringResource(R.string.bot_agents_send_unsure)
     Sdk.SidecarBotNoticeStopFailed -> stringResource(R.string.something_went_wrong)
-    else -> kitFacts(stringResource(R.string.bot_run_send_failed), notice.text).orEmpty()
+    // the core's own error is English and no sentence for a person, so it isn't shown
+    else -> stringResource(R.string.bot_run_send_failed)
 }
 
 private val FAILED_NOTICES = setOf(
