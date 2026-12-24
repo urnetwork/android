@@ -37,6 +37,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
+ * Where the sessions work: their files, with commits that nobody pushed yet.
+ * Never under the cache, which Android empties when storage is low and the
+ * person clears without a word about work.
+ */
+internal fun botWorkspaceDirectory(context: Context): File = File(context.noBackupFilesDir, "harness")
+
+/**
  * The Bot's run (T1): the sdk's controllers of it for the person signed in,
  * and the file editor that a file of the run opens in. What the person writes
  * and what the run shows live in memory alone, and are never logged.
@@ -52,8 +59,7 @@ class BotRunViewModel @Inject constructor(
     // why the page has no controller, where it has none
     internal val hostState: StateFlow<SidecarHostState> = host.state
 
-    // the harness's workspaces, under the app's cache
-    internal val pages = BotRunPages(viewModelScope, host, access) { File(context.cacheDir, WORKSPACE_DIRECTORY).apply { mkdirs() }.absolutePath }
+    internal val pages = BotRunPages(viewModelScope, host, access) { botWorkspaceDirectory(context).apply { mkdirs() }.absolutePath }
     internal val calls = BotRunCalls(pages)
 
     /** The agent whose session shows, "" for none. */
@@ -177,8 +183,6 @@ class BotRunViewModel @Inject constructor(
     }
 
     private companion object {
-        const val WORKSPACE_DIRECTORY = "harness"
-
         // SidecarLeftOpenRow's page of an editor's draft
         const val EDITOR_PAGE = "editor"
 
