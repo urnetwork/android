@@ -261,7 +261,7 @@ private fun KitColumnScope.now(ui: GoAppUi, actions: GoAppActions) {
     }
     ui.runs.filter { it.slow }.forEach { run ->
         block("slow:" + run.deviceId) {
-            KitNote(if (run.thisDevice) stringResource(R.string.go_app_slow_here) else stringResource(R.string.go_app_slow, untrusted(run.deviceName)))
+            KitNote(if (run.thisDevice || run.deviceName.isEmpty()) stringResource(R.string.go_app_slow_here) else stringResource(R.string.go_app_slow, untrusted(run.deviceName)))
         }
     }
     if (ui.agentName.isNotEmpty()) block("agent") { KitNote(stringResource(R.string.go_app_built_by, untrusted(ui.agentName))) }
