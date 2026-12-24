@@ -111,6 +111,7 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+        OpenMainScreens.opened(this)
 
         // the appearance setting's theme for the window, from the start
         AppAppearance.apply(this)

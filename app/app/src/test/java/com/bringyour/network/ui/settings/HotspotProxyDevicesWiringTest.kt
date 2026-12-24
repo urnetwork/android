@@ -339,7 +339,7 @@ class HotspotProxyDevicesWiringTest {
 
         val navHost = normalized(NAV_HOST)
         assertInOrder("MainNavHost", navHost,
-            "val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()",
+            "val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))",
             "LaunchedEffect(widgetRoute) { val route = widgetRoute ?: return@LaunchedEffect widgetApp?.widgetRoute?.value = null",
             "if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) { " +
                 "selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) " +

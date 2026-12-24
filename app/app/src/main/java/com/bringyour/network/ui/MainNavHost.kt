@@ -461,7 +461,7 @@ private fun MainNavHostContent(
      * already running behind the launcher.
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
-    val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+    val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))
     LaunchedEffect(widgetRoute) {
         val route = widgetRoute ?: return@LaunchedEffect
         widgetApp?.widgetRoute?.value = null
@@ -509,16 +509,13 @@ private fun MainNavHostContent(
             navController.navigate(Route.HotspotProxy)
             return@LaunchedEffect
         }
-        // the campaign email links land on Account screens: the widgets page, the
-        // Get Pro screen (which shows the welcome offer while it is active), or
-        // the feedback screen with the email's rating or reason pre-filled
+        // the campaign email links' pages: widgets, the welcome offer, feedback
         com.bringyour.network.analytics.OnboardingLink.stepForRoute(route)?.let { step ->
-            selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
-            when (step) {
-                com.bringyour.network.analytics.OnboardingLink.STEP_WIDGETS -> navController.navigate(Route.Widgets)
-                com.bringyour.network.analytics.OnboardingLink.STEP_OFFER -> navController.navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-                com.bringyour.network.analytics.OnboardingLink.STEP_FEEDBACK -> navController.navigate(Route.Support)
-            }
+            navController.openOnboardingStep(
+                step,
+                onAccount = currentTopLevelRoute.route == Route.AccountContainer,
+                select = selectTopLevelRoute,
+            )
             return@LaunchedEffect
         }
         navController.navigate(TopLevelScaffoldRoutes.CONNECT_CONTAINER.route) {
