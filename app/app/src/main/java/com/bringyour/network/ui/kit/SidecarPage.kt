@@ -353,6 +353,9 @@ internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 /** Opens the page that sets up Burner, Bot and Storage on the account's first device. Null outside the main screen. */
 internal val LocalSetUp = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens the page of a device that waits to be let into its network. Null outside the main screen. */
+internal val LocalWaiting = compositionLocalOf<(() -> Unit)?> { null }
+
 private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
     is SidecarHostState.Locked -> retry
     is SidecarHostState.Unavailable -> retry
@@ -362,6 +365,7 @@ private fun SidecarHostState.retry(): (() -> Unit)? = when (this) {
 private fun SidecarHostState.signInAct(): SidecarSignInAct? = when (this) {
     is SidecarHostState.Unenrolled -> signIn
     is SidecarHostState.Unavailable -> signIn
+    is SidecarHostState.Waiting -> signIn
     else -> null
 }
 
@@ -379,6 +383,9 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
     host.retry()?.let { return KitAction(stringResource(R.string.retry), onClick = it) }
     if (host is SidecarHostState.SetUp && !host.asked) {
         return LocalSetUp.current?.let { KitAction(stringResource(R.string.set_up_action), onClick = it) }
+    }
+    if (host is SidecarHostState.Waiting && !host.removed) {
+        return LocalWaiting.current?.let { KitAction(stringResource(R.string.continue_txt), onClick = it) }
     }
     return when (host.signInAct()) {
         SidecarSignInAct.ADD_SIGN_IN -> LocalAddSignIn.current?.let {

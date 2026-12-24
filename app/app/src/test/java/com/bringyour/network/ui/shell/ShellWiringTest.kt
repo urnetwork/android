@@ -177,7 +177,7 @@ class ShellWiringTest {
     @Test
     fun theFirstSetUpOpensInTheShellAndStaysOpenOverItsNewEnrollments() {
         val host = source("ui/MainNavHost.kt")
-        val setUp = between(host, "composable<Route.SetUp>(", "composable<Route.Upgrade>(")
+        val setUp = between(host, "composable<Route.SetUp>(", "composable<Route.Waiting>(")
         assertTrue(between(setUp, "if (sidecarShell) {", "} else {").contains("SetUpScreen("))
         assertTrue(setUp.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
         assertTrue(host.contains("LocalSetUp provides setUp"))
@@ -185,6 +185,21 @@ class ShellWiringTest {
         val page = source("ui/account/setup/SetUpScreen.kt")
         assertTrue(page.contains("ConfirmedSetUp(viewModel, scope"))
         assertTrue(page.contains("BittensorDeviceAuthenticator.authenticate("))
+    }
+
+    // a device that waits to be let in, from every page that waits for that
+    @Test
+    fun theWaitingPageOpensInTheShellAndStaysOpenAsItIsLetIn() {
+        val host = source("ui/MainNavHost.kt")
+        val waiting = between(host, "composable<Route.Waiting>(", "composable<Route.Upgrade>(")
+        assertTrue(between(waiting, "if (sidecarShell) {", "} else {").contains("WaitingScreen("))
+        assertTrue(waiting.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        assertTrue(host.contains("LocalWaiting provides waiting"))
+        val page = source("ui/account/setup/WaitingUi.kt")
+        assertTrue(page.contains("followsEnrollment = false"))
+        // the recovery code: in no saved state, and wiped after the call
+        assertFalse(page.contains("SavedStateHandle"))
+        assertTrue(page.contains("words.fill(0)"))
     }
 
     @Test

@@ -119,6 +119,7 @@ import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
+import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
@@ -210,6 +211,7 @@ import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -583,6 +585,11 @@ private fun MainNavHostContent(
     // and one that waits for the account's first device leads here
     val setUp: () -> Unit = remember(navController) {
         { navController.navigate(Route.SetUp) { launchSingleTop = true } }
+    }
+
+    // or here, where the network runs and this device isn't in it yet
+    val waiting: () -> Unit = remember(navController) {
+        { navController.navigate(Route.Waiting) { launchSingleTop = true } }
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -1273,7 +1280,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
-                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -2096,6 +2103,19 @@ fun MainNavContent(
                 }
             }
 
+            composable<Route.Waiting>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    WaitingScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
+            }
+
             composable<Route.Upgrade>(
                 enterTransition = NavigationAnimations.enterTransition(),
                 exitTransition = NavigationAnimations.exitTransition(),
@@ -2403,7 +2423,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        OtherDevicesScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        OtherDevicesScreen(
+                            viewModel = hiltViewModel(),
+                            openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
+                            onBack = { navController.popBackStack() },
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

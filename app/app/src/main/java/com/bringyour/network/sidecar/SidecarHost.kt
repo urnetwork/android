@@ -74,6 +74,14 @@ sealed interface SidecarHostState {
     // nothing else runs before it; asked while this device is starting it
     data class SetUp(val asked: Boolean) : SidecarHostState
 
+    // the network runs and this device isn't in it: the waiting page says who
+    // lets it in, and takes the recovery code; by is a SidecarWaitingBy* id of
+    // the sdk, "" while that isn't known, and WAITING_REMOVED for a device its
+    // code let in and another device removed since, which only a new sign-in helps
+    data class Waiting(val by: String, val signIn: SidecarSignInAct? = null) : SidecarHostState {
+        val removed: Boolean get() = by == WAITING_REMOVED
+    }
+
     // the core's offline, with its reason (subprotocol_store_failed, or none)
     data class Offline(val reason: String) : SidecarHostState
 
@@ -142,6 +150,8 @@ sealed interface SidecarHostState {
 
         // NewSidecarLocal refused
         const val UNAVAILABLE_OPEN_FAILED = "open_failed"
+
+        const val WAITING_REMOVED = "removed"
     }
 }
 
@@ -168,6 +178,7 @@ internal fun sidecarHostStateOf(
     SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked(retry)
     SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
     "set_up" -> SidecarHostState.SetUp(asked = reasonId == "asked")
+    "waiting" -> SidecarHostState.Waiting(by = reasonId, signIn)
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
     SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked

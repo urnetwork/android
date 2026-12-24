@@ -41,6 +41,16 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
         },
     )
     is SidecarHostState.SetUp -> SidecarStateWords(if (state.asked) R.string.sidecar_state_setting_up else R.string.set_up_title)
+    is SidecarHostState.Waiting -> SidecarStateWords(
+        when (state.by) {
+            "device" -> R.string.waiting_line_device
+            "admin" -> R.string.waiting_line_admin
+            "code" -> R.string.waiting_code_now
+            "nobody" -> R.string.waiting_nobody
+            SidecarHostState.WAITING_REMOVED -> R.string.waiting_code_removed
+            else -> R.string.waiting_for_approval
+        },
+    )
     is SidecarHostState.Offline -> SidecarStateWords(
         if (state.reason == SidecarHostState.CORE_REASON_SUBPROTOCOL_STORE_FAILED) {
             R.string.sidecar_state_store_failed

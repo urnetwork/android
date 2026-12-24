@@ -22,6 +22,8 @@ class SidecarSurfaceTest {
         SidecarHostState.Unenrolled("keystore_lost"),
         SidecarHostState.SetUp(asked = false),
         SidecarHostState.SetUp(asked = true),
+        SidecarHostState.Waiting(""),
+        SidecarHostState.Waiting("device"),
         SidecarHostState.Offline(""),
         SidecarHostState.Offline("subprotocol_store_failed"),
         SidecarHostState.Online,

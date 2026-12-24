@@ -3,6 +3,7 @@ package com.bringyour.network.ui.settings.devices
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -56,17 +57,34 @@ internal interface OtherDevicesActions {
     fun planBefore() = Unit
     fun back() = Unit
     fun revoke(revocation: RevocationUi) = Unit
+    fun openWaiting(device: WaitingDevice) = Unit
 }
 
-/** Settings > Other devices: the person's others, and taking one away. */
+/**
+ * Settings > Other devices: those that wait to be let in, the person's others,
+ * and taking one away. [openApproval] shows a waiting device's request, by the
+ * request's id and the device's.
+ */
 @Composable
-internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, onBack: () -> Unit) {
+internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, openApproval: (String, String) -> Unit, onBack: () -> Unit) {
     val page = viewModel.devices
+    val waiting = viewModel.waiting.shown()
+    LaunchedEffect(waiting?.approvalId) {
+        if (waiting == null || waiting.approvalId.isEmpty()) return@LaunchedEffect
+        // told before the page goes, so that coming back doesn't open it again
+        viewModel.waiting.controller?.shown()
+        openApproval(waiting.approvalId, waiting.approvalKey)
+    }
     val host by viewModel.hostState.collectAsState()
     val actions = remember(viewModel) {
         object : OtherDevicesActions {
             override fun refresh() {
                 page.controller?.refresh()
+                viewModel.waiting.controller?.refresh()
+            }
+
+            override fun openWaiting(device: WaitingDevice) {
+                viewModel.waiting.controller?.open(device.key)
             }
 
             override fun older() {
@@ -110,22 +128,34 @@ internal fun OtherDevicesScreen(viewModel: OtherDevicesViewModel, onBack: () -> 
             }
         }
     }
-    OtherDevicesFrame(page.shown(), host, actions, onBack)
+    OtherDevicesFrame(page.shown(), host, actions, onBack, waiting ?: WaitingDevicesUi())
 }
 
 /** The page in its frame, drawn from state alone. */
 @Composable
-internal fun OtherDevicesFrame(ui: OtherDevicesUi?, host: SidecarHostState, actions: OtherDevicesActions, onBack: () -> Unit) {
+internal fun OtherDevicesFrame(
+    ui: OtherDevicesUi?,
+    host: SidecarHostState,
+    actions: OtherDevicesActions,
+    onBack: () -> Unit,
+    waiting: WaitingDevicesUi = WaitingDevicesUi(),
+) {
     val revocation = ui?.revocation
     KitPanes(
         detail = if (revocation == null) null else ({ RevocationPane(revocation, actions) }),
         onCloseDetail = actions::back,
-        list = { OtherDeviceList(ui, host, actions, onBack) },
+        list = { OtherDeviceList(ui, waiting, host, actions, onBack) },
     )
 }
 
 @Composable
-private fun OtherDeviceList(ui: OtherDevicesUi?, host: SidecarHostState, actions: OtherDevicesActions, onBack: () -> Unit) {
+private fun OtherDeviceList(
+    ui: OtherDevicesUi?,
+    waiting: WaitingDevicesUi,
+    host: SidecarHostState,
+    actions: OtherDevicesActions,
+    onBack: () -> Unit,
+) {
     val read = ui?.read ?: pageReadOf(host)
     val words = pageWords(
         read = read,
@@ -134,6 +164,9 @@ private fun OtherDeviceList(ui: OtherDevicesUi?, host: SidecarHostState, actions
         failed = stringResource(R.string.manage_devices_load_failed),
     )
     val outcome = ui?.let { revokeOutcome(it.outcomeId, it.outcomeName) }
+    val waitingTitle = stringResource(R.string.waiting_for_approval)
+    val waitingError = waitingError(waiting)
+    val devicesTitle = stringResource(R.string.other_device_title)
     KitScreen(title = stringResource(R.string.other_device_title), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noDevices,
@@ -142,6 +175,13 @@ private fun OtherDeviceList(ui: OtherDevicesUi?, host: SidecarHostState, actions
             onNewer = actions::newer,
             head = {
                 outcome?.let { note(it, key = "outcome") }
+                if (waiting.isShown) {
+                    title(waitingTitle, key = "waiting-title")
+                    rows(waiting.rows, key = { "waiting:" + it.key }) { device -> WaitingRow(device, waiting, actions) }
+                    waitingError?.let { note(it, key = "waiting-error") }
+                    // the others have a name of their own only beside these
+                    title(devicesTitle, key = "devices-title")
+                }
                 read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { device ->
@@ -160,6 +200,30 @@ private fun OtherDeviceList(ui: OtherDevicesUi?, host: SidecarHostState, actions
             )
         }
     }
+}
+
+/** Whose it is nobody has signed, so the row doesn't say: the request's page does, with the number. */
+@Composable
+private fun WaitingRow(device: WaitingDevice, waiting: WaitingDevicesUi, actions: OtherDevicesActions) = KitRow(
+    title = deviceTitle(device.name),
+    supporting = if (device.addedMillis == 0L) null else stringResource(R.string.approval_device_added, pageTime(device.addedMillis)),
+    end = KitEnd.Go(if (device.key == waiting.openingKey) stringResource(R.string.loading) else null),
+    onClick = if (waiting.openingKey.isEmpty()) ({ actions.openWaiting(device) }) else null,
+)
+
+/** Why the last press led to no request, with the name of its device. */
+@Composable
+private fun waitingError(waiting: WaitingDevicesUi): String? {
+    val words = when (waiting.errorId) {
+        "" -> return null
+        Sdk.SidecarWaitingDeviceApproved -> R.string.team_wait_admitted
+        Sdk.SidecarWaitingDeviceGone -> R.string.team_wait_gone
+        Sdk.SidecarWaitingDeviceOther -> R.string.team_wait_other
+        Sdk.SidecarWaitingDeviceUnproven -> R.string.waiting_device_not_provable
+        Sdk.SidecarWaitingDeviceOffline -> R.string.load_failed
+        else -> R.string.create_network_error
+    }
+    return stringResource(R.string.waiting_device_says, pageName(deviceTitle(waiting.errorName)), stringResource(words))
 }
 
 private val noDevices = KitWindow<OtherDevice>(emptyList(), KitNewest.First)
