@@ -5,7 +5,8 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
-import com.bringyour.sdk.SidecarApprovalDetail
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.approvalPage
 import com.bringyour.sdk.SidecarKeptFolder
 import com.bringyour.sdk.SidecarKeptRepository
 import com.bringyour.sdk.SidecarKeptSnapshot
@@ -52,7 +53,7 @@ internal data class KeptRepository(
 
 /** What a push would do: drawn as an agent's push is, and sent by its [digest] alone. */
 @Immutable
-internal class KeptPush(val digest: String, val detail: SidecarApprovalDetail)
+internal data class KeptPush(val digest: String, val page: ApprovalPage)
 
 @Immutable
 internal data class KeptNotice(val id: String = "", val name: String = "", val folderGone: Boolean = false, val refusalId: String = "")
@@ -78,7 +79,7 @@ internal class SdkKeptController(override val viewController: SidecarKeptViewCon
             actId = snapshot.actId,
             actKey = snapshot.actKey,
             // the same push is the same value, so its sheet stays as the person has it
-            push = push?.detail?.let { detail -> previous?.push?.takeIf { it.digest == push.digest } ?: KeptPush(push.digest, detail) },
+            push = push?.detail?.let { detail -> previous?.push?.takeIf { it.digest == push.digest } ?: KeptPush(push.digest, approvalPage(detail)) },
             notice = KeptNotice(snapshot.noticeId, snapshot.noticeName, snapshot.noticeFolderGone, snapshot.refusalId),
         )
     }
