@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Únete a la comunidad en</string>
     <string name="join_solana_wallet">Unirse con la billetera Solana</string>
     <string name="join_urnetwork">Únete a URnetwork</string>
+    <string name="kept_busy">En uso ahora</string>
+    <string name="kept_delete_ask">¿Eliminar esta carpeta?</string>
+    <string name="kept_delete_note">Todo lo que contiene se elimina y no se puede recuperar. Esto no está guardado en ningún otro sitio:</string>
+    <string name="kept_deleted">Se eliminó %1$s</string>
+    <string name="kept_disk_low">A este dispositivo le queda poco espacio. Elimina una carpeta que ya no necesites.</string>
+    <string name="kept_empty">Todo está guardado.</string>
+    <string name="kept_former">De una red que este dispositivo ha dejado</string>
+    <string name="kept_gone">La carpeta también se ha eliminado, porque todo lo que contenía está guardado.</string>
+    <string name="kept_is_there">El servidor ya tiene todos los commits de %1$s.</string>
+    <string name="kept_made_here">Creado en esta sesión</string>
+    <string name="kept_note">Este trabajo está solo en este dispositivo. Se queda aquí hasta que se guarde o hasta que lo elimines.</string>
+    <string name="kept_push_review">Revisar el push</string>
+    <string name="kept_push_send">Hacer push</string>
+    <string name="kept_pushed">Push hecho: %1$s</string>
+    <string name="kept_pushes">Listo para hacer push</string>
+    <string name="kept_refused_busy">Esto está en uso ahora mismo. Inténtalo de nuevo en un momento.</string>
+    <string name="kept_refused_changed">Algo ha cambiado en el servidor desde que miraste. Mira el push de nuevo.</string>
+    <string name="kept_refused_not_listed">Este repositorio no está en tu lista. Añádelo antes en «Git e inicios de sesión».</string>
+    <string name="kept_refused_nothing">Aquí no hay ningún commit para hacer push.</string>
+    <string name="kept_refused_refused">El servidor rechazó el push.</string>
+    <string name="kept_refused_uncertain">La conexión terminó antes de que el servidor respondiera. Mira el push de nuevo para ver si llegó.</string>
+    <string name="kept_saves">Se guardará solo en breve</string>
+    <string name="kept_stays">Solo en esta carpeta</string>
+    <string name="kept_title">Trabajo sin guardar</string>
+    <string name="kept_unnamed">Sesión sin nombre</string>
+    <string name="kept_unread">Una parte no se puede leer, así que puede haber más.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Excepción del Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Mientras la VPN está conectada, IPv6 se enruta a través de URnetwork igual que IPv4. El SMTP saliente por el puerto TCP 25 evita la VPN, incluso con el Kill switch activado, lo que puede exponer tu IP pública local a esos servidores de correo. El SMTP por los puertos 465 y 587 permanece en la VPN y debe establecer TLS.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d conectándose</item>
         <item quantity="other">%1$d conectándose</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commits</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d archivo modificado</item>
+        <item quantity="other">%1$d archivos modificados</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repositorio, %2$s en %3$s aún no está en %4$s</item>

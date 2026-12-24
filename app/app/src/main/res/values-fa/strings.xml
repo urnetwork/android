@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">پیوستن به جامعهٔ کاربران در</string>
     <string name="join_solana_wallet">پیوستن با کیف پول Solana</string>
     <string name="join_urnetwork">به URnetwork بپیوندید</string>
+    <string name="kept_busy">اکنون در حال استفاده</string>
+    <string name="kept_delete_ask">این پوشه حذف شود؟</string>
+    <string name="kept_delete_note">همه چیز در آن حذف می‌شود و نمی‌توان آن را برگرداند. این‌ها هیچ جای دیگری ذخیره نشده‌اند:</string>
+    <string name="kept_deleted">%1$s حذف شد</string>
+    <string name="kept_disk_low">فضای کمی در این دستگاه مانده است. پوشه‌ای را که دیگر لازم ندارید حذف کنید.</string>
+    <string name="kept_empty">همه چیز ذخیره شده است.</string>
+    <string name="kept_former">از شبکه‌ای که این دستگاه ترک کرده است</string>
+    <string name="kept_gone">پوشه هم برداشته شد، چون همه چیز در آن ذخیره شده است.</string>
+    <string name="kept_is_there">میزبان از قبل همهٔ کامیت‌های %1$s را دارد.</string>
+    <string name="kept_made_here">ساخته‌شده در این نشست</string>
+    <string name="kept_note">این کار فقط روی این دستگاه است. تا وقتی ذخیره شود یا حذفش کنید، اینجا می‌ماند.</string>
+    <string name="kept_push_review">بررسی push</string>
+    <string name="kept_push_send">انجام push</string>
+    <string name="kept_pushed">push برای %1$s انجام شد</string>
+    <string name="kept_pushes">آمادهٔ push</string>
+    <string name="kept_refused_busy">این مورد اکنون در حال استفاده است. کمی بعد دوباره امتحان کنید.</string>
+    <string name="kept_refused_changed">از وقتی نگاه کردید، محتوای میزبان تغییر کرده است. push را دوباره بررسی کنید.</string>
+    <string name="kept_refused_not_listed">این مخزن در فهرست شما نیست. ابتدا آن را در «Git و ورودها» اضافه کنید.</string>
+    <string name="kept_refused_nothing">اینجا کامیتی برای push نیست.</string>
+    <string name="kept_refused_refused">میزبان push را رد کرد.</string>
+    <string name="kept_refused_uncertain">اتصال پیش از پاسخ میزبان قطع شد. push را دوباره بررسی کنید تا ببینید رسیده است یا نه.</string>
+    <string name="kept_saves">به‌زودی خودکار ذخیره می‌شود</string>
+    <string name="kept_stays">فقط در این پوشه</string>
+    <string name="kept_title">کار ذخیره‌نشده</string>
+    <string name="kept_unnamed">نشست بی‌نام</string>
+    <string name="kept_unread">بخشی از این را نمی‌توان خواند، پس شاید بیشتر از این باشد.</string>
     <string name="kill_switch">کلید قطع اضطراری</string>
     <string name="kill_switch_exception">استثنای کلید قطع اضطراری</string>
     <string name="kill_switch_exception_smtp_detail">وقتی VPN متصل است، IPv6 نیز مانند IPv4 از طریق URnetwork مسیریابی می‌شود. SMTP خروجی روی پورت TCP 25، حتی وقتی کلید قطع اضطراری روشن است، VPN را دور می‌زند و ممکن است IP عمومی محلی شما را برای آن سرورهای ایمیل آشکار کند. SMTP روی پورت‌های 465 و 587 در VPN باقی می‌ماند و باید TLS برقرار کند.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d در حال اتصال</item>
         <item quantity="other">%1$d در حال اتصال</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d کامیت</item>
+        <item quantity="other">%1$d کامیت</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d فایل تغییرکرده</item>
+        <item quantity="other">%1$d فایل تغییرکرده</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d مخزن، %2$s روی %3$s هنوز روی %4$s نیست</item>

@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">加入社区</string>
     <string name="join_solana_wallet">使用 Solana 钱包加入</string>
     <string name="join_urnetwork">加入 URnetwork</string>
+    <string name="kept_busy">正在使用</string>
+    <string name="kept_delete_ask">删除此文件夹？</string>
+    <string name="kept_delete_note">其中的所有内容都会被删除，且无法恢复。以下内容没有保存在其他任何地方：</string>
+    <string name="kept_deleted">已删除 %1$s</string>
+    <string name="kept_disk_low">此设备的剩余空间不多了。请删除你不再需要的文件夹。</string>
+    <string name="kept_empty">全部已保存。</string>
+    <string name="kept_former">来自此设备已离开的网络</string>
+    <string name="kept_gone">文件夹也已移除，因为其中的内容都已保存。</string>
+    <string name="kept_is_there">主机上已有 %1$s 的所有提交。</string>
+    <string name="kept_made_here">在此会话中创建</string>
+    <string name="kept_note">这些工作只在此设备上。在保存之前，或在你删除之前，它们会一直留在这里。</string>
+    <string name="kept_push_review">检查推送</string>
+    <string name="kept_push_send">推送</string>
+    <string name="kept_pushed">已推送 %1$s</string>
+    <string name="kept_pushes">可以推送</string>
+    <string name="kept_refused_busy">此项正在使用中。请稍后再试。</string>
+    <string name="kept_refused_changed">你查看之后，主机上的内容有了变化。请再次查看此推送。</string>
+    <string name="kept_refused_not_listed">此仓库不在你的列表中。请先在“Git 和登录”中添加。</string>
+    <string name="kept_refused_nothing">这里没有可推送的提交。</string>
+    <string name="kept_refused_refused">主机拒绝了此推送。</string>
+    <string name="kept_refused_uncertain">主机答复前连接已中断。请再次查看此推送，确认它是否已送达。</string>
+    <string name="kept_saves">即将自动保存</string>
+    <string name="kept_stays">仅在此文件夹中</string>
+    <string name="kept_title">未保存的工作</string>
+    <string name="kept_unnamed">未命名会话</string>
+    <string name="kept_unread">其中一部分无法读取，因此可能还有更多。</string>
     <string name="kill_switch">断网保护</string>
     <string name="kill_switch_exception">断网保护例外</string>
     <string name="kill_switch_exception_smtp_detail">VPN 连接期间，IPv6 与 IPv4 一样经由 URnetwork 路由。即使开启了断网保护，通过 TCP 端口 25 的出站 SMTP 也会绕过 VPN，这可能会向相应邮件服务器暴露您本地的公网 IP。端口 465 和 587 上的 SMTP 仍在 VPN 内，并且必须建立 TLS。</string>
@@ -5627,6 +5653,12 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">正在连接 %1$d 个</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="other">%1$d 个提交</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="other">%1$d 个已更改的文件</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d 个仓库（%3$s 上的 %2$s）尚未在 %4$s 上</item>

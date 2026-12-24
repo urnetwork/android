@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Topluluğa katılın:</string>
     <string name="join_solana_wallet">Solana cüzdanıyla katıl</string>
     <string name="join_urnetwork">URnetwork\'e katılın</string>
+    <string name="kept_busy">Şu anda kullanımda</string>
+    <string name="kept_delete_ask">Bu klasör silinsin mi?</string>
+    <string name="kept_delete_note">İçindeki her şey silinir ve geri getirilemez. Bunlar başka hiçbir yerde kayıtlı değil:</string>
+    <string name="kept_deleted">%1$s silindi</string>
+    <string name="kept_disk_low">Bu cihazda az yer kaldı. Artık ihtiyacın olmayan bir klasörü sil.</string>
+    <string name="kept_empty">Her şey kaydedildi.</string>
+    <string name="kept_former">Bu cihazın ayrıldığı bir ağdan</string>
+    <string name="kept_gone">İçindeki her şey kayıtlı olduğu için klasör de artık yok.</string>
+    <string name="kept_is_there">Sunucuda %1$s deposunun tüm commit’leri zaten var.</string>
+    <string name="kept_made_here">Bu oturumda oluşturuldu</string>
+    <string name="kept_note">Bu çalışma yalnızca bu cihazda. Kaydedilene ya da sen silene kadar burada kalır.</string>
+    <string name="kept_push_review">Push’u incele</string>
+    <string name="kept_push_send">Push yap</string>
+    <string name="kept_pushed">Push yapıldı: %1$s</string>
+    <string name="kept_pushes">Push için hazır</string>
+    <string name="kept_refused_busy">Bu şu anda kullanımda. Birazdan tekrar dene.</string>
+    <string name="kept_refused_changed">Sen baktıktan sonra sunucuda bir şey değişti. Push’a yeniden bak.</string>
+    <string name="kept_refused_not_listed">Bu depo listende değil. Önce onu “Git ve girişler” sayfasında ekle.</string>
+    <string name="kept_refused_nothing">Burada push yapılacak commit yok.</string>
+    <string name="kept_refused_refused">Sunucu push’u reddetti.</string>
+    <string name="kept_refused_uncertain">Sunucu yanıt vermeden bağlantı kesildi. Ulaşıp ulaşmadığını görmek için push’a yeniden bak.</string>
+    <string name="kept_saves">Yakında kendiliğinden kaydedilir</string>
+    <string name="kept_stays">Yalnızca bu klasörde</string>
+    <string name="kept_title">Kaydedilmemiş çalışma</string>
+    <string name="kept_unnamed">Adsız oturum</string>
+    <string name="kept_unread">Bir kısmı okunamıyor, daha fazlası olabilir.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Kill switch istisnası</string>
     <string name="kill_switch_exception_smtp_detail">VPN bağlıyken IPv6 trafiği de IPv4 gibi URnetwork üzerinden yönlendirilir. TCP 25 portu üzerinden giden SMTP trafiği, Kill switch açık olsa bile VPN\'in dışından geçer; bu da yerel genel IP adresinizin söz konusu e-posta sunucuları tarafından görülmesine yol açabilir. 465 ve 587 portlarındaki SMTP trafiği VPN içinde kalır ve TLS bağlantısı kurmak zorundadır.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d bağlanıyor</item>
         <item quantity="other">%1$d bağlanıyor</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commit</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d değişen dosya</item>
+        <item quantity="other">%1$d değişen dosya</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d depo, %3$s üzerindeki %2$s henüz %4$s üzerinde değil</item>

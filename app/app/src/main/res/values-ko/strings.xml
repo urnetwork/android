@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">커뮤니티에 참여하세요:</string>
     <string name="join_solana_wallet">Solana 지갑으로 가입하기</string>
     <string name="join_urnetwork">가입하기 URnetwork</string>
+    <string name="kept_busy">지금 사용 중</string>
+    <string name="kept_delete_ask">이 폴더를 삭제할까요?</string>
+    <string name="kept_delete_note">폴더 안의 모든 내용이 삭제되며 되돌릴 수 없습니다. 다음 내용은 다른 어디에도 저장되어 있지 않습니다:</string>
+    <string name="kept_deleted">%1$s 삭제됨</string>
+    <string name="kept_disk_low">이 기기의 남은 공간이 적습니다. 더 이상 필요 없는 폴더를 삭제하세요.</string>
+    <string name="kept_empty">모두 저장되었습니다.</string>
+    <string name="kept_former">이 기기가 떠난 네트워크의 작업</string>
+    <string name="kept_gone">안의 내용이 모두 저장되어 폴더도 없어졌습니다.</string>
+    <string name="kept_is_there">%1$s의 모든 커밋이 이미 호스트에 있습니다.</string>
+    <string name="kept_made_here">이 세션에서 만듦</string>
+    <string name="kept_note">이 작업은 이 기기에만 있습니다. 저장되거나 직접 삭제할 때까지 여기에 남아 있습니다.</string>
+    <string name="kept_push_review">푸시 검토</string>
+    <string name="kept_push_send">푸시</string>
+    <string name="kept_pushed">%1$s 푸시됨</string>
+    <string name="kept_pushes">푸시 준비됨</string>
+    <string name="kept_refused_busy">지금 사용 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="kept_refused_changed">확인한 뒤에 호스트의 내용이 바뀌었습니다. 푸시를 다시 검토하세요.</string>
+    <string name="kept_refused_not_listed">이 저장소는 목록에 없습니다. 먼저 ‘Git 및 로그인’에서 추가하세요.</string>
+    <string name="kept_refused_nothing">여기에는 푸시할 커밋이 없습니다.</string>
+    <string name="kept_refused_refused">호스트가 푸시를 거부했습니다.</string>
+    <string name="kept_refused_uncertain">호스트가 응답하기 전에 연결이 끊겼습니다. 푸시를 다시 검토해 도착했는지 확인하세요.</string>
+    <string name="kept_saves">곧 자동으로 저장됨</string>
+    <string name="kept_stays">이 폴더에만 있음</string>
+    <string name="kept_title">저장되지 않은 작업</string>
+    <string name="kept_unnamed">이름 없는 세션</string>
+    <string name="kept_unread">일부를 읽을 수 없어 더 있을 수 있습니다.</string>
     <string name="kill_switch">킬 스위치</string>
     <string name="kill_switch_exception">킬 스위치 예외</string>
     <string name="kill_switch_exception_smtp_detail">VPN이 연결되어 있는 동안 IPv6도 IPv4처럼 URnetwork를 통해 라우팅됩니다. TCP 포트 25의 발신 SMTP는 킬 스위치가 켜져 있어도 VPN을 우회하므로, 해당 메일 서버에 로컬 공인 IP가 노출될 수 있습니다. 포트 465와 587의 SMTP는 VPN 안에 머물며 TLS를 설정해야 합니다.</string>
@@ -5627,6 +5653,12 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">%1$d개 연결 중</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="other">커밋 %1$d개</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="other">변경된 파일 %1$d개</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">리포지토리 %1$d개, %3$s의 %2$s가 아직 %4$s에 없습니다</item>

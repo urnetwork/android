@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">เข้าร่วมชุมชนได้บน</string>
     <string name="join_solana_wallet">เข้าร่วมด้วยกระเป๋าเงิน Solana</string>
     <string name="join_urnetwork">เข้าร่วมกับ URnetwork</string>
+    <string name="kept_busy">กำลังใช้งานอยู่</string>
+    <string name="kept_delete_ask">ลบโฟลเดอร์นี้ไหม</string>
+    <string name="kept_delete_note">ทุกอย่างในโฟลเดอร์จะถูกลบและกู้คืนไม่ได้ สิ่งต่อไปนี้ไม่ได้บันทึกไว้ที่อื่นเลย:</string>
+    <string name="kept_deleted">ลบ %1$s แล้ว</string>
+    <string name="kept_disk_low">อุปกรณ์นี้เหลือพื้นที่น้อย ลบโฟลเดอร์ที่คุณไม่ต้องใช้แล้ว</string>
+    <string name="kept_empty">บันทึกทุกอย่างแล้ว</string>
+    <string name="kept_former">จากเครือข่ายที่อุปกรณ์นี้ออกมาแล้ว</string>
+    <string name="kept_gone">โฟลเดอร์ก็ไม่อยู่แล้วเช่นกัน เพราะทุกอย่างในนั้นบันทึกแล้ว</string>
+    <string name="kept_is_there">โฮสต์มีคอมมิตทั้งหมดของ %1$s อยู่แล้ว</string>
+    <string name="kept_made_here">สร้างในเซสชันนี้</string>
+    <string name="kept_note">งานนี้อยู่บนอุปกรณ์นี้เท่านั้น และจะอยู่ที่นี่จนกว่าจะบันทึก หรือจนกว่าคุณจะลบ</string>
+    <string name="kept_push_review">ตรวจสอบการพุช</string>
+    <string name="kept_push_send">พุช</string>
+    <string name="kept_pushed">พุช %1$s แล้ว</string>
+    <string name="kept_pushes">พร้อมพุช</string>
+    <string name="kept_refused_busy">กำลังใช้งานอยู่ ลองอีกครั้งในอีกสักครู่</string>
+    <string name="kept_refused_changed">ข้อมูลที่โฮสต์เปลี่ยนไปหลังจากที่คุณดู ดูการพุชอีกครั้ง</string>
+    <string name="kept_refused_not_listed">ที่เก็บนี้ไม่อยู่ในรายการของคุณ เพิ่มใน “Git และการลงชื่อเข้าใช้” ก่อน</string>
+    <string name="kept_refused_nothing">ไม่มีคอมมิตให้พุชที่นี่</string>
+    <string name="kept_refused_refused">โฮสต์ปฏิเสธการพุช</string>
+    <string name="kept_refused_uncertain">การเชื่อมต่อหลุดก่อนที่โฮสต์จะตอบ ดูการพุชอีกครั้งว่าไปถึงหรือไม่</string>
+    <string name="kept_saves">จะบันทึกเองในไม่ช้า</string>
+    <string name="kept_stays">อยู่ในโฟลเดอร์นี้เท่านั้น</string>
+    <string name="kept_title">งานที่ยังไม่ได้บันทึก</string>
+    <string name="kept_unnamed">เซสชันที่ไม่มีชื่อ</string>
+    <string name="kept_unread">อ่านบางส่วนไม่ได้ จึงอาจมีมากกว่านี้</string>
     <string name="kill_switch">สวิตช์หยุดการเชื่อมต่อ</string>
     <string name="kill_switch_exception">ข้อยกเว้นของสวิตช์หยุดการเชื่อมต่อ</string>
     <string name="kill_switch_exception_smtp_detail">ขณะที่ VPN เชื่อมต่ออยู่ IPv6 จะถูกส่งผ่าน URnetwork เช่นเดียวกับ IPv4 ส่วน SMTP ขาออกบนพอร์ต TCP 25 จะข้าม VPN แม้เปิดสวิตช์หยุดการเชื่อมต่ออยู่ ซึ่งอาจเปิดเผย IP สาธารณะในพื้นที่ของคุณต่อเซิร์ฟเวอร์อีเมลเหล่านั้น SMTP บนพอร์ต 465 และ 587 จะอยู่ใน VPN และต้องสร้าง TLS</string>
@@ -5627,6 +5653,12 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">กำลังเชื่อมต่อ %1$d</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="other">%1$d คอมมิต</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="other">ไฟล์ที่เปลี่ยน %1$d ไฟล์</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d รีโพ (%2$s บน %3$s) ยังไม่อยู่บน %4$s</item>

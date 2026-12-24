@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">コミュニティに参加する：</string>
     <string name="join_solana_wallet">Solanaウォレットで参加する</string>
     <string name="join_urnetwork">参加する URnetwork</string>
+    <string name="kept_busy">現在使用中</string>
+    <string name="kept_delete_ask">このフォルダを削除しますか？</string>
+    <string name="kept_delete_note">中身はすべて削除され、元に戻せません。次のものは、ほかのどこにも保存されていません:</string>
+    <string name="kept_deleted">%1$s を削除しました</string>
+    <string name="kept_disk_low">このデバイスの空き容量が残りわずかです。不要になったフォルダを削除してください。</string>
+    <string name="kept_empty">すべて保存済みです。</string>
+    <string name="kept_former">このデバイスが離れたネットワークのもの</string>
+    <string name="kept_gone">中身はすべて保存済みなので、フォルダもなくなりました。</string>
+    <string name="kept_is_there">%1$s のコミットは、すべてすでにホストにあります。</string>
+    <string name="kept_made_here">このセッションで作成</string>
+    <string name="kept_note">この作業はこのデバイスにしかありません。保存されるか、あなたが削除するまで、ここに残ります。</string>
+    <string name="kept_push_review">プッシュを確認</string>
+    <string name="kept_push_send">プッシュ</string>
+    <string name="kept_pushed">%1$s をプッシュしました</string>
+    <string name="kept_pushes">プッシュの準備完了</string>
+    <string name="kept_refused_busy">現在使用中です。しばらくしてからもう一度お試しください。</string>
+    <string name="kept_refused_changed">確認した後に、ホストの内容が変わりました。プッシュをもう一度確認してください。</string>
+    <string name="kept_refused_not_listed">このリポジトリはリストにありません。先に「Git とサインイン」で追加してください。</string>
+    <string name="kept_refused_nothing">ここにはプッシュするコミットがありません。</string>
+    <string name="kept_refused_refused">ホストがプッシュを拒否しました。</string>
+    <string name="kept_refused_uncertain">ホストが応答する前に接続が切れました。プッシュをもう一度確認し、届いたかどうかを確かめてください。</string>
+    <string name="kept_saves">まもなく自動で保存</string>
+    <string name="kept_stays">このフォルダの中だけ</string>
+    <string name="kept_title">未保存の作業</string>
+    <string name="kept_unnamed">名前のないセッション</string>
+    <string name="kept_unread">一部を読み取れないため、ほかにもある可能性があります。</string>
     <string name="kill_switch">キルスイッチ</string>
     <string name="kill_switch_exception">キルスイッチの例外</string>
     <string name="kill_switch_exception_smtp_detail">VPN 接続中は、IPv6 も IPv4 と同様に URnetwork 経由でルーティングされます。TCP ポート 25 の送信 SMTP は、キルスイッチがオンでも VPN を経由しないため、あなたのローカルのパブリック IP がそれらのメールサーバーに知られる可能性があります。ポート 465 と 587 の SMTP は VPN 内にとどまり、TLS を確立する必要があります。</string>
@@ -5627,6 +5653,12 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">%1$d 件接続中</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="other">コミット %1$d 件</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="other">変更されたファイル %1$d 件</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d 個のリポジトリ（%3$s 上の %2$s）はまだ %4$s にありません</item>

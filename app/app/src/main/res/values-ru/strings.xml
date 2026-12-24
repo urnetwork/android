@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Присоединяйтесь к сообществу в</string>
     <string name="join_solana_wallet">Присоединиться через кошелек Solana</string>
     <string name="join_urnetwork">Присоединяйтесь к URnetwork</string>
+    <string name="kept_busy">Сейчас используется</string>
+    <string name="kept_delete_ask">Удалить эту папку?</string>
+    <string name="kept_delete_note">Всё в ней будет удалено, и вернуть это нельзя. Это больше нигде не сохранено:</string>
+    <string name="kept_deleted">Удалено: %1$s</string>
+    <string name="kept_disk_low">На этом устройстве осталось мало места. Удалите папку, которая вам больше не нужна.</string>
+    <string name="kept_empty">Всё сохранено.</string>
+    <string name="kept_former">Из сети, которую это устройство покинуло</string>
+    <string name="kept_gone">Папки тоже больше нет, потому что всё из неё сохранено.</string>
+    <string name="kept_is_there">На сервере уже есть все коммиты из %1$s.</string>
+    <string name="kept_made_here">Создано в этом сеансе</string>
+    <string name="kept_note">Эта работа есть только на этом устройстве. Она останется здесь, пока не будет сохранена или пока вы её не удалите.</string>
+    <string name="kept_push_review">Проверить push</string>
+    <string name="kept_push_send">Сделать push</string>
+    <string name="kept_pushed">Push выполнен: %1$s</string>
+    <string name="kept_pushes">Готово к push</string>
+    <string name="kept_refused_busy">Сейчас это используется. Попробуйте ещё раз чуть позже.</string>
+    <string name="kept_refused_changed">На сервере что-то изменилось с тех пор, как вы смотрели. Посмотрите push ещё раз.</string>
+    <string name="kept_refused_not_listed">Этого репозитория нет в вашем списке. Сначала добавьте его в разделе «Git и входы».</string>
+    <string name="kept_refused_nothing">Здесь нет коммитов для push.</string>
+    <string name="kept_refused_refused">Сервер отклонил push.</string>
+    <string name="kept_refused_uncertain">Соединение прервалось до ответа сервера. Посмотрите push ещё раз, чтобы узнать, дошёл ли он.</string>
+    <string name="kept_saves">Скоро сохранится само</string>
+    <string name="kept_stays">Только в этой папке</string>
+    <string name="kept_title">Несохранённая работа</string>
+    <string name="kept_unnamed">Сеанс без названия</string>
+    <string name="kept_unread">Часть прочитать не удаётся, поэтому может быть и больше.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Исключение для Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Пока VPN подключён, IPv6 маршрутизируется через URnetwork так же, как IPv4. Исходящий SMTP через TCP-порт 25 идёт в обход VPN, даже если Kill switch включён, и может раскрыть ваш локальный публичный IP этим почтовым серверам. SMTP на портах 465 и 587 остаётся в VPN и обязан устанавливать TLS.</string>
@@ -5756,6 +5782,18 @@
         <item quantity="few">%1$d подключаются</item>
         <item quantity="many">%1$d подключаются</item>
         <item quantity="other">%1$d подключаются</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d коммит</item>
+        <item quantity="few">%1$d коммита</item>
+        <item quantity="many">%1$d коммитов</item>
+        <item quantity="other">%1$d коммита</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d изменённый файл</item>
+        <item quantity="few">%1$d изменённых файла</item>
+        <item quantity="many">%1$d изменённых файлов</item>
+        <item quantity="other">%1$d изменённого файла</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d репозиторий, %2$s на %3$s ещё не на %4$s</item>

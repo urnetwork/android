@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Sluit je aan bij de community op</string>
     <string name="join_solana_wallet">Lid worden met Solana Wallet</string>
     <string name="join_urnetwork">Sluit je aan bij URnetwork</string>
+    <string name="kept_busy">Nu in gebruik</string>
+    <string name="kept_delete_ask">Deze map verwijderen?</string>
+    <string name="kept_delete_note">Alles erin wordt verwijderd en kan niet worden teruggehaald. Dit is nergens anders opgeslagen:</string>
+    <string name="kept_deleted">%1$s verwijderd</string>
+    <string name="kept_disk_low">Dit apparaat heeft weinig ruimte over. Verwijder een map die je niet meer nodig hebt.</string>
+    <string name="kept_empty">Alles is opgeslagen.</string>
+    <string name="kept_former">Van een netwerk dat dit apparaat heeft verlaten</string>
+    <string name="kept_gone">De map is ook weg, omdat alles erin is opgeslagen.</string>
+    <string name="kept_is_there">De server heeft al elke commit van %1$s.</string>
+    <string name="kept_made_here">Gemaakt in deze sessie</string>
+    <string name="kept_note">Dit werk staat alleen op dit apparaat. Het blijft hier tot het is opgeslagen of tot je het verwijdert.</string>
+    <string name="kept_push_review">Push controleren</string>
+    <string name="kept_push_send">Pushen</string>
+    <string name="kept_pushed">%1$s gepusht</string>
+    <string name="kept_pushes">Klaar om te pushen</string>
+    <string name="kept_refused_busy">Dit is nu in gebruik. Probeer het zo opnieuw.</string>
+    <string name="kept_refused_changed">Er is iets veranderd op de server sinds je keek. Bekijk de push opnieuw.</string>
+    <string name="kept_refused_not_listed">Deze repository staat niet op je lijst. Voeg hem eerst toe bij “Git en aanmeldingen”.</string>
+    <string name="kept_refused_nothing">Er is hier geen commit om te pushen.</string>
+    <string name="kept_refused_refused">De server heeft de push geweigerd.</string>
+    <string name="kept_refused_uncertain">De verbinding werd verbroken voordat de server antwoordde. Bekijk de push opnieuw om te zien of hij is aangekomen.</string>
+    <string name="kept_saves">Wordt binnenkort vanzelf opgeslagen</string>
+    <string name="kept_stays">Alleen in deze map</string>
+    <string name="kept_title">Niet-opgeslagen werk</string>
+    <string name="kept_unnamed">Sessie zonder naam</string>
+    <string name="kept_unread">Een deel hiervan is niet te lezen, dus er kan meer zijn.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Kill switch-uitzondering</string>
     <string name="kill_switch_exception_smtp_detail">Terwijl de VPN verbonden is, wordt IPv6 net als IPv4 via URnetwork gerouteerd. Uitgaande SMTP op TCP-poort 25 gaat buiten de VPN om, zelfs als de Kill switch aan staat, waardoor je lokale openbare IP zichtbaar kan worden voor die mailservers. SMTP op poort 465 en 587 blijft in de VPN en moet TLS opzetten.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d verbinden</item>
         <item quantity="other">%1$d verbinden</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commits</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d gewijzigd bestand</item>
+        <item quantity="other">%1$d gewijzigde bestanden</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s op %3$s staat nog niet op %4$s</item>

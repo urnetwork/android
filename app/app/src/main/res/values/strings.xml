@@ -3226,6 +3226,32 @@
     <string name="join_community_discord">Join the community on</string>
     <string name="join_solana_wallet">Join with Solana Wallet</string>
     <string name="join_urnetwork">Join URnetwork</string>
+    <string name="kept_busy">In use now</string>
+    <string name="kept_delete_ask">Delete this folder?</string>
+    <string name="kept_delete_note">Everything in it is deleted and can’t be brought back. This is saved nowhere else:</string>
+    <string name="kept_deleted">Deleted %1$s</string>
+    <string name="kept_disk_low">This device has little room left. Delete a folder you no longer need.</string>
+    <string name="kept_empty">Everything is saved.</string>
+    <string name="kept_former">From a network this device has left</string>
+    <string name="kept_gone">The folder is gone too, as everything in it is saved.</string>
+    <string name="kept_is_there">The host already has every commit of %1$s.</string>
+    <string name="kept_made_here">Made in this session</string>
+    <string name="kept_note">This work is on this device only. It stays here until it’s saved, or until you delete it.</string>
+    <string name="kept_push_review">Review the push</string>
+    <string name="kept_push_send">Push</string>
+    <string name="kept_pushed">Pushed %1$s</string>
+    <string name="kept_pushes">Ready to push</string>
+    <string name="kept_refused_busy">This is in use right now. Try again in a moment.</string>
+    <string name="kept_refused_changed">The host has changed since you looked. Look at the push again.</string>
+    <string name="kept_refused_not_listed">This repository isn’t on your list. Add it in Git and sign-ins first.</string>
+    <string name="kept_refused_nothing">There is no commit here to push.</string>
+    <string name="kept_refused_refused">The host refused the push.</string>
+    <string name="kept_refused_uncertain">The connection ended before the host answered. Look at the push again to see whether it arrived.</string>
+    <string name="kept_saves">Saves by itself soon</string>
+    <string name="kept_stays">Only in this folder</string>
+    <string name="kept_title">Unsaved work</string>
+    <string name="kept_unnamed">Session without a name</string>
+    <string name="kept_unread">Part of this can’t be read, so there may be more.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Kill switch exception</string>
     <string name="kill_switch_exception_smtp_detail">While the VPN is connected, IPv6 is routed through URnetwork like IPv4. Outbound SMTP on TCP port 25 bypasses the VPN, even when the kill switch is on, which may expose your local public IP to those mail servers. SMTP on ports 465 and 587 stays in the VPN and must establish TLS.</string>
@@ -5748,6 +5774,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d connecting</item>
         <item quantity="other">%1$d connecting</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commits</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d changed file</item>
+        <item quantity="other">%1$d changed files</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repo, %2$s on %3$s isn’t on %4$s yet</item>

@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">انضم إلى المجتمع على</string>
     <string name="join_solana_wallet">انضم باستخدام محفظة Solana</string>
     <string name="join_urnetwork">انضم إلى URnetwork</string>
+    <string name="kept_busy">قيد الاستخدام الآن</string>
+    <string name="kept_delete_ask">حذف هذا المجلد؟</string>
+    <string name="kept_delete_note">سيُحذف كل ما فيه ولا يمكن استرجاعه. ما يلي غير محفوظ في أي مكان آخر:</string>
+    <string name="kept_deleted">تم حذف %1$s</string>
+    <string name="kept_disk_low">لم يبقَ على هذا الجهاز سوى مساحة قليلة. احذف مجلدًا لم تعد تحتاج إليه.</string>
+    <string name="kept_empty">كل شيء محفوظ.</string>
+    <string name="kept_former">من شبكة غادرها هذا الجهاز</string>
+    <string name="kept_gone">أُزيل المجلد أيضًا، لأن كل ما فيه محفوظ.</string>
+    <string name="kept_is_there">كل إيداعات %1$s موجودة على الخادم بالفعل.</string>
+    <string name="kept_made_here">أُنشئ في هذه الجلسة</string>
+    <string name="kept_note">هذا العمل موجود على هذا الجهاز فقط. يبقى هنا حتى يُحفظ أو حتى تحذفه.</string>
+    <string name="kept_push_review">مراجعة الدفع إلى الخادم</string>
+    <string name="kept_push_send">الدفع إلى الخادم</string>
+    <string name="kept_pushed">تم دفع %1$s إلى الخادم</string>
+    <string name="kept_pushes">جاهز للدفع إلى الخادم</string>
+    <string name="kept_refused_busy">هذا قيد الاستخدام الآن. حاول مرة أخرى بعد قليل.</string>
+    <string name="kept_refused_changed">تغيّر ما على الخادم منذ مراجعتك. راجع الدفع مرة أخرى.</string>
+    <string name="kept_refused_not_listed">هذا المستودع ليس في قائمتك. أضفه أولًا في «Git وتسجيلات الدخول».</string>
+    <string name="kept_refused_nothing">لا يوجد هنا إيداع لدفعه إلى الخادم.</string>
+    <string name="kept_refused_refused">رفض الخادم الدفع.</string>
+    <string name="kept_refused_uncertain">انقطع الاتصال قبل أن يرد الخادم. راجع الدفع مرة أخرى لترى إن كان قد وصل.</string>
+    <string name="kept_saves">يُحفظ تلقائيًا قريبًا</string>
+    <string name="kept_stays">في هذا المجلد فقط</string>
+    <string name="kept_title">عمل غير محفوظ</string>
+    <string name="kept_unnamed">جلسة بلا اسم</string>
+    <string name="kept_unread">لا يمكن قراءة جزء من هذا، لذا قد يكون هناك المزيد.</string>
     <string name="kill_switch">مفتاح الإيقاف</string>
     <string name="kill_switch_exception">استثناء مفتاح الإيقاف</string>
     <string name="kill_switch_exception_smtp_detail">أثناء اتصال VPN، يُوجَّه IPv6 عبر URnetwork مثل IPv4. يتجاوز SMTP الصادر عبر منفذ TCP رقم 25 شبكة VPN، حتى عند تشغيل مفتاح الإيقاف، وقد يكشف ذلك عنوان IP العام المحلي لديك لخوادم البريد تلك. يبقى SMTP على المنفذين 465 و587 داخل VPN ويجب أن يُنشئ اتصال TLS.</string>
@@ -5842,6 +5868,22 @@
         <item quantity="few">%1$d قيد الاتصال</item>
         <item quantity="many">%1$d قيد الاتصال</item>
         <item quantity="other">%1$d قيد الاتصال</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="zero">لا إيداعات</item>
+        <item quantity="one">إيداع واحد</item>
+        <item quantity="two">إيداعان</item>
+        <item quantity="few">%1$d إيداعات</item>
+        <item quantity="many">%1$d إيداعًا</item>
+        <item quantity="other">%1$d إيداع</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="zero">لا ملفات متغيرة</item>
+        <item quantity="one">ملف متغير واحد</item>
+        <item quantity="two">ملفان متغيران</item>
+        <item quantity="few">%1$d ملفات متغيرة</item>
+        <item quantity="many">%1$d ملفًا متغيرًا</item>
+        <item quantity="other">%1$d ملف متغير</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="zero">%1$d مستودعات، %2$s على %3$s لم تُنقل إلى %4$s بعد</item>

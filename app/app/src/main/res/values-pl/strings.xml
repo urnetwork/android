@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Dołącz do społeczności na</string>
     <string name="join_solana_wallet">Dołącz za pomocą portfela Solana</string>
     <string name="join_urnetwork">Dołącz do URnetwork</string>
+    <string name="kept_busy">Teraz w użyciu</string>
+    <string name="kept_delete_ask">Usunąć ten folder?</string>
+    <string name="kept_delete_note">Wszystko w nim zostanie usunięte i nie da się tego odzyskać. To nie jest zapisane nigdzie indziej:</string>
+    <string name="kept_deleted">Usunięto: %1$s</string>
+    <string name="kept_disk_low">Na tym urządzeniu zostało mało miejsca. Usuń folder, którego już nie potrzebujesz.</string>
+    <string name="kept_empty">Wszystko jest zapisane.</string>
+    <string name="kept_former">Z sieci, którą to urządzenie opuściło</string>
+    <string name="kept_gone">Folderu też już nie ma, bo wszystko, co w nim było, jest zapisane.</string>
+    <string name="kept_is_there">Serwer ma już wszystkie commity z %1$s.</string>
+    <string name="kept_made_here">Utworzono w tej sesji</string>
+    <string name="kept_note">Ta praca jest tylko na tym urządzeniu. Zostanie tu, dopóki nie zostanie zapisana lub dopóki jej nie usuniesz.</string>
+    <string name="kept_push_review">Sprawdź push</string>
+    <string name="kept_push_send">Wykonaj push</string>
+    <string name="kept_pushed">Wykonano push: %1$s</string>
+    <string name="kept_pushes">Gotowe do pusha</string>
+    <string name="kept_refused_busy">To jest teraz w użyciu. Spróbuj ponownie za chwilę.</string>
+    <string name="kept_refused_changed">Od Twojego ostatniego sprawdzenia na serwerze coś się zmieniło. Obejrzyj push jeszcze raz.</string>
+    <string name="kept_refused_not_listed">Tego repozytorium nie ma na Twojej liście. Najpierw dodaj je w „Git i logowania”.</string>
+    <string name="kept_refused_nothing">Nie ma tu commita do pusha.</string>
+    <string name="kept_refused_refused">Serwer odrzucił push.</string>
+    <string name="kept_refused_uncertain">Połączenie zakończyło się, zanim serwer odpowiedział. Obejrzyj push jeszcze raz, aby sprawdzić, czy dotarł.</string>
+    <string name="kept_saves">Wkrótce zapisze się samo</string>
+    <string name="kept_stays">Tylko w tym folderze</string>
+    <string name="kept_title">Niezapisana praca</string>
+    <string name="kept_unnamed">Sesja bez nazwy</string>
+    <string name="kept_unread">Części nie można odczytać, więc może być tego więcej.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Wyjątek od Kill switcha</string>
     <string name="kill_switch_exception_smtp_detail">Gdy VPN jest połączony, IPv6 jest kierowany przez URnetwork tak samo jak IPv4. Wychodzący SMTP na porcie TCP 25 omija VPN, nawet przy włączonym Kill switchu, co może ujawnić twój lokalny publiczny adres IP tym serwerom pocztowym. SMTP na portach 465 i 587 zostaje w VPN i musi nawiązać TLS.</string>
@@ -5756,6 +5782,18 @@
         <item quantity="few">Łączenie: %1$d</item>
         <item quantity="many">Łączenie: %1$d</item>
         <item quantity="other">Łączenie: %1$d</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="few">%1$d commity</item>
+        <item quantity="many">%1$d commitów</item>
+        <item quantity="other">%1$d commita</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d zmieniony plik</item>
+        <item quantity="few">%1$d zmienione pliki</item>
+        <item quantity="many">%1$d zmienionych plików</item>
+        <item quantity="other">%1$d zmienionego pliku</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repozytorium, %2$s na %3$s nie jest jeszcze na %4$s</item>

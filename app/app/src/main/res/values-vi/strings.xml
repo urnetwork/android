@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Tham gia cộng đồng trên</string>
     <string name="join_solana_wallet">Tham gia bằng ví Solana</string>
     <string name="join_urnetwork">Tham gia URnetwork</string>
+    <string name="kept_busy">Đang được dùng</string>
+    <string name="kept_delete_ask">Xóa thư mục này?</string>
+    <string name="kept_delete_note">Mọi thứ trong đó sẽ bị xóa và không thể khôi phục. Những thứ này không được lưu ở nơi nào khác:</string>
+    <string name="kept_deleted">Đã xóa %1$s</string>
+    <string name="kept_disk_low">Thiết bị này còn ít chỗ trống. Hãy xóa một thư mục bạn không cần nữa.</string>
+    <string name="kept_empty">Mọi thứ đã được lưu.</string>
+    <string name="kept_former">Từ một mạng mà thiết bị này đã rời</string>
+    <string name="kept_gone">Thư mục cũng không còn nữa, vì mọi thứ trong đó đã được lưu.</string>
+    <string name="kept_is_there">Máy chủ đã có mọi commit của %1$s.</string>
+    <string name="kept_made_here">Tạo trong phiên này</string>
+    <string name="kept_note">Công việc này chỉ có trên thiết bị này. Nó ở lại đây cho đến khi được lưu, hoặc cho đến khi bạn xóa nó.</string>
+    <string name="kept_push_review">Xem lại lần push</string>
+    <string name="kept_push_send">Push</string>
+    <string name="kept_pushed">Đã push %1$s</string>
+    <string name="kept_pushes">Sẵn sàng push</string>
+    <string name="kept_refused_busy">Mục này đang được dùng. Hãy thử lại sau giây lát.</string>
+    <string name="kept_refused_changed">Nội dung trên máy chủ đã thay đổi từ khi bạn xem. Hãy xem lại lần push.</string>
+    <string name="kept_refused_not_listed">Kho này không có trong danh sách của bạn. Trước tiên hãy thêm kho trong “Git và đăng nhập”.</string>
+    <string name="kept_refused_nothing">Không có commit nào ở đây để push.</string>
+    <string name="kept_refused_refused">Máy chủ đã từ chối lần push.</string>
+    <string name="kept_refused_uncertain">Kết nối đã ngắt trước khi máy chủ trả lời. Hãy xem lại lần push để biết nó đã đến nơi chưa.</string>
+    <string name="kept_saves">Sắp tự lưu</string>
+    <string name="kept_stays">Chỉ có trong thư mục này</string>
+    <string name="kept_title">Công việc chưa lưu</string>
+    <string name="kept_unnamed">Phiên không có tên</string>
+    <string name="kept_unread">Không đọc được một phần, nên có thể còn nữa.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Ngoại lệ của Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Khi VPN đã kết nối, IPv6 được định tuyến qua URnetwork giống như IPv4. SMTP gửi đi qua cổng TCP 25 sẽ đi vòng qua VPN, ngay cả khi Kill switch đang bật, điều này có thể làm lộ IP công khai cục bộ của bạn với các máy chủ thư đó. SMTP trên cổng 465 và 587 vẫn ở trong VPN và phải thiết lập TLS.</string>
@@ -5627,6 +5653,12 @@
     </plurals>
     <plurals name="ip_family_connecting_count">
         <item quantity="other">%1$d đang kết nối</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="other">%1$d commit</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="other">%1$d tệp đã thay đổi</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="other">%1$d kho, %2$s trên %3$s chưa có trên %4$s</item>

@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Jiunge na jumuiya kwenye</string>
     <string name="join_solana_wallet">Jiunge na pochi ya Solana</string>
     <string name="join_urnetwork">Jiunge na URnetwork</string>
+    <string name="kept_busy">Inatumika sasa</string>
+    <string name="kept_delete_ask">Futa folda hii?</string>
+    <string name="kept_delete_note">Kila kitu kilichomo kitafutwa na hakiwezi kurejeshwa. Hii haijahifadhiwa kwingine popote:</string>
+    <string name="kept_deleted">%1$s imefutwa</string>
+    <string name="kept_disk_low">Kifaa hiki kimebakiwa na nafasi ndogo. Futa folda ambayo huihitaji tena.</string>
+    <string name="kept_empty">Kila kitu kimehifadhiwa.</string>
+    <string name="kept_former">Kutoka mtandao ambao kifaa hiki kimeuacha</string>
+    <string name="kept_gone">Folda pia imeondolewa, kwa kuwa kila kitu kilichomo kimehifadhiwa.</string>
+    <string name="kept_is_there">Seva tayari ina kila commit ya %1$s.</string>
+    <string name="kept_made_here">Imeundwa katika kipindi hiki</string>
+    <string name="kept_note">Kazi hii iko kwenye kifaa hiki pekee. Itabaki hapa hadi ihifadhiwe, au hadi uifute.</string>
+    <string name="kept_push_review">Kagua push</string>
+    <string name="kept_push_send">Fanya push</string>
+    <string name="kept_pushed">Push ya %1$s imefanywa</string>
+    <string name="kept_pushes">Tayari kwa push</string>
+    <string name="kept_refused_busy">Hii inatumika sasa hivi. Jaribu tena baada ya muda mfupi.</string>
+    <string name="kept_refused_changed">Yaliyo kwenye seva yamebadilika tangu ulipoangalia. Angalia push tena.</string>
+    <string name="kept_refused_not_listed">Hazina hii haipo kwenye orodha yako. Kwanza iongeze katika “Git na njia za kuingia”.</string>
+    <string name="kept_refused_nothing">Hakuna commit ya ku-push hapa.</string>
+    <string name="kept_refused_refused">Seva imekataa push hiyo.</string>
+    <string name="kept_refused_uncertain">Muunganisho ulikatika kabla seva haijajibu. Angalia push tena ili kuona kama ilifika.</string>
+    <string name="kept_saves">Itajihifadhi yenyewe hivi karibuni</string>
+    <string name="kept_stays">Kwenye folda hii pekee</string>
+    <string name="kept_title">Kazi ambayo haijahifadhiwa</string>
+    <string name="kept_unnamed">Kipindi kisicho na jina</string>
+    <string name="kept_unread">Sehemu ya hii haiwezi kusomwa, kwa hivyo huenda kuna zaidi.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Kighairi cha Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">VPN ikiwa imeunganishwa, IPv6 hupitishwa kupitia URnetwork kama IPv4. SMTP inayotoka kwenye mlango wa TCP 25 hupita nje ya VPN, hata Kill switch ikiwa imewashwa, jambo ambalo linaweza kufichua IP yako ya umma ya ndani kwa seva hizo za barua. SMTP kwenye milango 465 na 587 hubaki ndani ya VPN na lazima ianzishe TLS.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d inaunganisha</item>
         <item quantity="other">%1$d zinaunganisha</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">commit %1$d</item>
+        <item quantity="other">commit %1$d</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">faili %1$d iliyobadilishwa</item>
+        <item quantity="other">faili %1$d zilizobadilishwa</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">Hifadhi %1$d, %2$s kwenye %3$s bado haipo kwenye %4$s</item>

@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Připojte se ke komunitě na</string>
     <string name="join_solana_wallet">Připojit se pomocí peněženky Solana</string>
     <string name="join_urnetwork">Připojte se k URnetwork</string>
+    <string name="kept_busy">Právě se používá</string>
+    <string name="kept_delete_ask">Smazat tuto složku?</string>
+    <string name="kept_delete_note">Všechno v ní se smaže a nejde to obnovit. Toto není uložené nikde jinde:</string>
+    <string name="kept_deleted">Smazáno: %1$s</string>
+    <string name="kept_disk_low">Na tomto zařízení zbývá málo místa. Smažte složku, kterou už nepotřebujete.</string>
+    <string name="kept_empty">Všechno je uložené.</string>
+    <string name="kept_former">Ze sítě, kterou toto zařízení opustilo</string>
+    <string name="kept_gone">Složka je také pryč, protože všechno v ní je uložené.</string>
+    <string name="kept_is_there">Server už má všechny commity z %1$s.</string>
+    <string name="kept_made_here">Vytvořeno v této relaci</string>
+    <string name="kept_note">Tato práce je jen na tomto zařízení. Zůstane tu, dokud se neuloží nebo dokud ji nesmažete.</string>
+    <string name="kept_push_review">Zkontrolovat push</string>
+    <string name="kept_push_send">Provést push</string>
+    <string name="kept_pushed">Push proveden: %1$s</string>
+    <string name="kept_pushes">Připraveno na push</string>
+    <string name="kept_refused_busy">Právě se to používá. Zkuste to znovu za chvíli.</string>
+    <string name="kept_refused_changed">Od té doby, co jste se dívali, se na serveru něco změnilo. Podívejte se na push znovu.</string>
+    <string name="kept_refused_not_listed">Tento repozitář není na vašem seznamu. Nejdřív ho přidejte na stránce „Git a přihlášení“.</string>
+    <string name="kept_refused_nothing">Není tu žádný commit pro push.</string>
+    <string name="kept_refused_refused">Server push odmítl.</string>
+    <string name="kept_refused_uncertain">Spojení skončilo dřív, než server odpověděl. Podívejte se na push znovu, jestli dorazil.</string>
+    <string name="kept_saves">Brzy se uloží samo</string>
+    <string name="kept_stays">Jen v této složce</string>
+    <string name="kept_title">Neuložená práce</string>
+    <string name="kept_unnamed">Relace bez názvu</string>
+    <string name="kept_unread">Část nelze přečíst, takže toho může být víc.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Výjimka z kill switche</string>
     <string name="kill_switch_exception_smtp_detail">Když je VPN připojená, IPv6 se směruje přes URnetwork stejně jako IPv4. Odchozí SMTP na portu TCP 25 obchází VPN, i když je kill switch zapnutý, což může odhalit vaši místní veřejnou IP těmto poštovním serverům. SMTP na portech 465 a 587 zůstává ve VPN a musí navázat TLS.</string>
@@ -5756,6 +5782,18 @@
         <item quantity="few">Připojuje se: %1$d</item>
         <item quantity="many">Připojuje se: %1$d</item>
         <item quantity="other">Připojuje se: %1$d</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="few">%1$d commity</item>
+        <item quantity="many">%1$d commitu</item>
+        <item quantity="other">%1$d commitů</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d změněný soubor</item>
+        <item quantity="few">%1$d změněné soubory</item>
+        <item quantity="many">%1$d změněného souboru</item>
+        <item quantity="other">%1$d změněných souborů</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d repozitář, %2$s na %3$s ještě není na %4$s</item>

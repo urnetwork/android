@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">समुदाय में शामिल हों</string>
     <string name="join_solana_wallet">Solana वॉलेट से जुड़ें</string>
     <string name="join_urnetwork">शामिल हों URnetwork</string>
+    <string name="kept_busy">अभी उपयोग में</string>
+    <string name="kept_delete_ask">यह फ़ोल्डर मिटाएँ?</string>
+    <string name="kept_delete_note">इसमें मौजूद सब कुछ मिट जाएगा और वापस नहीं लाया जा सकता। यह और कहीं सेव नहीं है:</string>
+    <string name="kept_deleted">मिटाया गया: %1$s</string>
+    <string name="kept_disk_low">इस डिवाइस पर कम जगह बची है। ऐसा फ़ोल्डर मिटाएँ जिसकी आपको अब ज़रूरत नहीं।</string>
+    <string name="kept_empty">सब कुछ सेव है।</string>
+    <string name="kept_former">ऐसे नेटवर्क से, जिसे यह डिवाइस छोड़ चुका है</string>
+    <string name="kept_gone">फ़ोल्डर भी हट गया है, क्योंकि उसमें मौजूद सब कुछ सेव है।</string>
+    <string name="kept_is_there">%1$s के सभी कमिट होस्ट पर पहले से हैं।</string>
+    <string name="kept_made_here">इसी सत्र में बनी</string>
+    <string name="kept_note">यह काम सिर्फ़ इस डिवाइस पर है। जब तक यह सेव न हो जाए, या आप इसे न मिटाएँ, यह यहीं रहेगा।</string>
+    <string name="kept_push_review">push की समीक्षा करें</string>
+    <string name="kept_push_send">push करें</string>
+    <string name="kept_pushed">push किया गया: %1$s</string>
+    <string name="kept_pushes">push के लिए तैयार</string>
+    <string name="kept_refused_busy">यह अभी उपयोग में है। थोड़ी देर में फिर से कोशिश करें।</string>
+    <string name="kept_refused_changed">आपके देखने के बाद होस्ट पर बदलाव हुए हैं। push को फिर से देखें।</string>
+    <string name="kept_refused_not_listed">यह रिपॉज़िटरी आपकी सूची में नहीं है। पहले इसे “Git और साइन-इन” में जोड़ें।</string>
+    <string name="kept_refused_nothing">यहाँ push करने के लिए कोई कमिट नहीं है।</string>
+    <string name="kept_refused_refused">होस्ट ने push को अस्वीकार कर दिया।</string>
+    <string name="kept_refused_uncertain">होस्ट के जवाब देने से पहले कनेक्शन टूट गया। push को फिर से देखें कि वह पहुँचा या नहीं।</string>
+    <string name="kept_saves">जल्द ही अपने-आप सेव होगी</string>
+    <string name="kept_stays">सिर्फ़ इस फ़ोल्डर में</string>
+    <string name="kept_title">बिना सेव किया काम</string>
+    <string name="kept_unnamed">बिना नाम का सत्र</string>
+    <string name="kept_unread">इसका कुछ हिस्सा पढ़ा नहीं जा सकता, इसलिए और भी हो सकता है।</string>
     <string name="kill_switch">किल स्विच</string>
     <string name="kill_switch_exception">किल स्विच अपवाद</string>
     <string name="kill_switch_exception_smtp_detail">VPN कनेक्ट रहने पर IPv6 को भी IPv4 की तरह URnetwork से रूट किया जाता है। TCP पोर्ट 25 पर आउटबाउंड SMTP, किल स्विच चालू होने पर भी, VPN को बायपास करता है, जिससे आपका स्थानीय सार्वजनिक IP उन मेल सर्वरों के सामने आ सकता है। पोर्ट 465 और 587 पर SMTP VPN में रहता है और उसे TLS स्थापित करना होता है।</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d कनेक्ट हो रहा है</item>
         <item quantity="other">%1$d कनेक्ट हो रहे हैं</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d कमिट</item>
+        <item quantity="other">%1$d कमिट</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d बदली हुई फ़ाइल</item>
+        <item quantity="other">%1$d बदली हुई फ़ाइलें</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d रिपो, %3$s पर %2$s अभी %4$s पर नहीं है</item>

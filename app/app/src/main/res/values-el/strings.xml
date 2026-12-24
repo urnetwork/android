@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Γίνετε μέλος της κοινότητας στο</string>
     <string name="join_solana_wallet">Εγγραφείτε με το πορτοφόλι Solana</string>
     <string name="join_urnetwork">Συνδεθείτε στο URnetwork</string>
+    <string name="kept_busy">Σε χρήση τώρα</string>
+    <string name="kept_delete_ask">Διαγραφή αυτού του φακέλου;</string>
+    <string name="kept_delete_note">Όλα όσα περιέχει διαγράφονται και δεν μπορούν να επανέλθουν. Αυτά δεν είναι αποθηκευμένα πουθενά αλλού:</string>
+    <string name="kept_deleted">Διαγράφηκε: %1$s</string>
+    <string name="kept_disk_low">Αυτή η συσκευή έχει λίγο χώρο ακόμη. Διαγράψτε έναν φάκελο που δεν χρειάζεστε πια.</string>
+    <string name="kept_empty">Όλα είναι αποθηκευμένα.</string>
+    <string name="kept_former">Από δίκτυο που έχει αφήσει αυτή η συσκευή</string>
+    <string name="kept_gone">Ούτε ο φάκελος υπάρχει πια, αφού όλα όσα περιείχε είναι αποθηκευμένα.</string>
+    <string name="kept_is_there">Ο διακομιστής έχει ήδη όλα τα commits του %1$s.</string>
+    <string name="kept_made_here">Δημιουργήθηκε σε αυτή τη συνεδρία</string>
+    <string name="kept_note">Αυτή η εργασία υπάρχει μόνο σε αυτή τη συσκευή. Μένει εδώ μέχρι να αποθηκευτεί ή μέχρι να τη διαγράψετε.</string>
+    <string name="kept_push_review">Έλεγχος του push</string>
+    <string name="kept_push_send">Push</string>
+    <string name="kept_pushed">Έγινε push: %1$s</string>
+    <string name="kept_pushes">Έτοιμο για push</string>
+    <string name="kept_refused_busy">Αυτό χρησιμοποιείται αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="kept_refused_changed">Κάτι άλλαξε στον διακομιστή από τότε που κοιτάξατε. Δείτε ξανά το push.</string>
+    <string name="kept_refused_not_listed">Αυτό το αποθετήριο δεν είναι στη λίστα σας. Προσθέστε το πρώτα στο «Git και συνδέσεις».</string>
+    <string name="kept_refused_nothing">Δεν υπάρχει εδώ commit για push.</string>
+    <string name="kept_refused_refused">Ο διακομιστής απέρριψε το push.</string>
+    <string name="kept_refused_uncertain">Η σύνδεση τερματίστηκε πριν απαντήσει ο διακομιστής. Δείτε ξανά το push για να διαπιστώσετε αν έφτασε.</string>
+    <string name="kept_saves">Θα αποθηκευτεί σύντομα από μόνο του</string>
+    <string name="kept_stays">Μόνο σε αυτόν τον φάκελο</string>
+    <string name="kept_title">Μη αποθηκευμένη εργασία</string>
+    <string name="kept_unnamed">Συνεδρία χωρίς όνομα</string>
+    <string name="kept_unread">Ένα μέρος δεν μπορεί να διαβαστεί, οπότε ίσως υπάρχουν κι άλλα.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Εξαίρεση από το Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Όσο το VPN είναι συνδεδεμένο, το IPv6 δρομολογείται μέσω του URnetwork όπως και το IPv4. Το εξερχόμενο SMTP στη θύρα TCP 25 παρακάμπτει το VPN, ακόμη και όταν το Kill switch είναι ενεργό, κάτι που μπορεί να εκθέσει την τοπική δημόσια IP σας σε αυτούς τους διακομιστές αλληλογραφίας. Το SMTP στις θύρες 465 και 587 μένει μέσα στο VPN και πρέπει να δημιουργήσει TLS.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d συνδέεται</item>
         <item quantity="other">%1$d συνδέονται</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commits</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d αλλαγμένο αρχείο</item>
+        <item quantity="other">%1$d αλλαγμένα αρχεία</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d αποθετήριο, %2$s στο %3$s δεν είναι ακόμη στο %4$s</item>

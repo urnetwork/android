@@ -3175,6 +3175,32 @@
     <string name="join_community_discord">Rejoindre la communauté sur</string>
     <string name="join_solana_wallet">Rejoindre avec le portefeuille Solana</string>
     <string name="join_urnetwork">Rejoindre URnetwork</string>
+    <string name="kept_busy">En cours d’utilisation</string>
+    <string name="kept_delete_ask">Supprimer ce dossier ?</string>
+    <string name="kept_delete_note">Tout son contenu est supprimé et ne peut pas être récupéré. Ceci n’est enregistré nulle part ailleurs :</string>
+    <string name="kept_deleted">Supprimé : %1$s</string>
+    <string name="kept_disk_low">Il reste peu de place sur cet appareil. Supprimez un dossier dont vous n’avez plus besoin.</string>
+    <string name="kept_empty">Tout est enregistré.</string>
+    <string name="kept_former">D’un réseau que cet appareil a quitté</string>
+    <string name="kept_gone">Le dossier n’est plus là non plus, car tout son contenu est enregistré.</string>
+    <string name="kept_is_there">Le serveur a déjà tous les commits de %1$s.</string>
+    <string name="kept_made_here">Créé dans cette session</string>
+    <string name="kept_note">Ce travail se trouve uniquement sur cet appareil. Il reste ici jusqu’à ce qu’il soit enregistré ou que vous le supprimiez.</string>
+    <string name="kept_push_review">Vérifier le push</string>
+    <string name="kept_push_send">Faire le push</string>
+    <string name="kept_pushed">Push effectué : %1$s</string>
+    <string name="kept_pushes">Prêt pour le push</string>
+    <string name="kept_refused_busy">Cet élément est en cours d’utilisation. Réessayez dans un instant.</string>
+    <string name="kept_refused_changed">Quelque chose a changé sur le serveur depuis que vous avez regardé. Regardez à nouveau le push.</string>
+    <string name="kept_refused_not_listed">Ce dépôt n’est pas dans votre liste. Ajoutez-le d’abord dans « Git et connexions ».</string>
+    <string name="kept_refused_nothing">Il n’y a ici aucun commit pour un push.</string>
+    <string name="kept_refused_refused">Le serveur a refusé le push.</string>
+    <string name="kept_refused_uncertain">La connexion s’est terminée avant la réponse du serveur. Regardez à nouveau le push pour voir s’il est arrivé.</string>
+    <string name="kept_saves">Bientôt enregistré automatiquement</string>
+    <string name="kept_stays">Seulement dans ce dossier</string>
+    <string name="kept_title">Travail non enregistré</string>
+    <string name="kept_unnamed">Session sans nom</string>
+    <string name="kept_unread">Une partie est illisible : il peut donc y en avoir plus.</string>
     <string name="kill_switch">Kill switch</string>
     <string name="kill_switch_exception">Exception au Kill switch</string>
     <string name="kill_switch_exception_smtp_detail">Tant que le VPN est connecté, l’IPv6 passe par URnetwork comme l’IPv4. Le SMTP sortant sur le port TCP 25 contourne le VPN, même quand le Kill switch est activé, ce qui peut exposer votre IP publique locale à ces serveurs de messagerie. Le SMTP sur les ports 465 et 587 reste dans le VPN et doit établir TLS.</string>
@@ -5670,6 +5696,14 @@
     <plurals name="ip_family_connecting_count">
         <item quantity="one">%1$d en connexion</item>
         <item quantity="other">%1$d en connexion</item>
+    </plurals>
+    <plurals name="kept_commits">
+        <item quantity="one">%1$d commit</item>
+        <item quantity="other">%1$d commits</item>
+    </plurals>
+    <plurals name="kept_files">
+        <item quantity="one">%1$d fichier modifié</item>
+        <item quantity="other">%1$d fichiers modifiés</item>
     </plurals>
     <plurals name="migration_bar_waiting">
         <item quantity="one">%1$d dépôt, %2$s sur %3$s n’est pas encore sur %4$s</item>
