@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Entorno de ejecución fuerte</string>
     <string name="bot_harness_weak">Entorno de ejecución débil</string>
     <string name="bot_harnesses_create">Crear harness remoto</string>
+    <string name="bot_harnesses_denied_feature">Tu red tiene esto desactivado. Un propietario o administrador puede cambiarlo.</string>
+    <string name="bot_harnesses_denied_policy">Esto no está disponible en tu red.</string>
     <string name="bot_harnesses_key_confirm">Registrar clave SSH</string>
     <string name="bot_harnesses_key_failed">La clave SSH no se registró. Inténtalo de nuevo.</string>
     <string name="bot_harnesses_key_fingerprint">Huella SHA-256</string>

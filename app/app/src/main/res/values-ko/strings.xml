@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">강한 하네스</string>
     <string name="bot_harness_weak">약한 하네스</string>
     <string name="bot_harnesses_create">원격 하네스 만들기</string>
+    <string name="bot_harnesses_denied_feature">네트워크에서 이 기능을 껐습니다. 소유자 또는 관리자가 변경할 수 있습니다.</string>
+    <string name="bot_harnesses_denied_policy">네트워크에서 사용할 수 없습니다.</string>
     <string name="bot_harnesses_key_confirm">SSH 키 등록</string>
     <string name="bot_harnesses_key_failed">SSH 키가 등록되지 않았습니다. 다시 시도하세요.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 지문</string>

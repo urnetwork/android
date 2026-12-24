@@ -183,6 +183,26 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     fun theHarnesses() = harnesses("bot-harnesses-compact")
 
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theHarnessesWhereTheNetworkAllowsNone() = harnesses(
+        "bot-harnesses-denied-compact",
+        harnessSample.copy(
+            window = KitWindow(emptyList(), KitNewest.First), shown = KitShown(KitBody.Empty), devicesDeniedBy = Sdk.SidecarHarnessDeniedByFeature,
+            deviceCount = 0, enclaveCount = 0, workingCount = 0, readyCount = 0, awayCount = 0,
+        ),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionThatTheNetworkLetsNobodyJoin() = list(
+        "bot-sessions-denied-compact",
+        sample.copy(
+            joinDeniedBy = Sdk.SidecarHarnessDeniedByPolicy,
+            window = sample.window.copy(rows = sample.window.rows.map { if (it.action == "join") it.copy(action = "unavailable", held = true) else it }),
+        ),
+    )
+
+    @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun theHarnessesExpanded() = harnesses("bot-harnesses-expanded")
 
@@ -433,11 +453,11 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
         deviceCount = 3, enclaveCount = 1, workingCount = 1, readyCount = 2, awayCount = 1,
     )
 
-    private fun harnesses(name: String) {
+    private fun harnesses(name: String, ui: BotHarnessesUi = harnessSample) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) {
                 BotHarnessesFrame(
-                    ui = harnessSample, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
+                    ui = ui, host = null, query = TextFieldValue(), actions = object : BotHarnessesActions {},
                     onQuery = {}, onBack = {}, onCreate = {}, onSkills = {},
                 )
             }

@@ -36,6 +36,8 @@ internal data class BotSessionsUi(
     val canRetrySearch: Boolean = false,
     val switching: BotSessionSwitch? = null,
     val joined: BotSessionJoined? = null,
+    // why no session of another device can be joined from here, an Sdk.SidecarHarnessDeniedBy* value or "" for no such reason
+    val joinDeniedBy: String = "",
     // the agent the bot is to show now, "" for none
     val openAgentId: String = "",
 ) {
@@ -150,6 +152,7 @@ internal class SdkBotSessionsController(
                     cut = it.cut,
                 )
             },
+            joinDeniedBy = snapshot.joinDeniedBy,
             joined = snapshot.join?.let { BotSessionJoined(it.key, it.label, it.deviceName, it.harnessId) },
             openAgentId = snapshot.openAgentId,
         )

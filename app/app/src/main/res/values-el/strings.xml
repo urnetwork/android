@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Ισχυρό περιβάλλον εκτέλεσης</string>
     <string name="bot_harness_weak">Αδύναμο περιβάλλον εκτέλεσης</string>
     <string name="bot_harnesses_create">Δημιουργία απομακρυσμένου harness</string>
+    <string name="bot_harnesses_denied_feature">Το δίκτυό σας το έχει απενεργοποιήσει. Μπορεί να το αλλάξει ένας κάτοχος ή διαχειριστής.</string>
+    <string name="bot_harnesses_denied_policy">Δεν είναι διαθέσιμο στο δίκτυό σας.</string>
     <string name="bot_harnesses_key_confirm">Καταχώριση κλειδιού SSH</string>
     <string name="bot_harnesses_key_failed">Το κλειδί SSH δεν καταχωρίστηκε. Δοκιμάστε ξανά.</string>
     <string name="bot_harnesses_key_fingerprint">Αποτύπωμα SHA-256</string>

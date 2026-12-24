@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Mazingira thabiti ya utekelezaji</string>
     <string name="bot_harness_weak">Mazingira dhaifu ya utekelezaji</string>
     <string name="bot_harnesses_create">Unda harness ya mbali</string>
+    <string name="bot_harnesses_denied_feature">Mtandao wako umezima hii. Mmiliki au msimamizi anaweza kubadilisha.</string>
+    <string name="bot_harnesses_denied_policy">Hii haipatikani katika mtandao wako.</string>
     <string name="bot_harnesses_key_confirm">Sajili ufunguo wa SSH</string>
     <string name="bot_harnesses_key_failed">Ufunguo wa SSH haukusajiliwa. Jaribu tena.</string>
     <string name="bot_harnesses_key_fingerprint">Alama ya SHA-256</string>

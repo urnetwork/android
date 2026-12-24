@@ -33,6 +33,8 @@ internal data class BotHarnessesUi(
     val filter: String = "",
     val noMatch: Boolean = false,
     val key: BotHarnessKey = BotHarnessKey(),
+    // why none of the person's devices can be opened from here, an Sdk.SidecarHarnessDeniedBy* value or "" for no such reason
+    val devicesDeniedBy: String = "",
 )
 
 /** This device's harness: a SidecarHarness* status, and its agents. */
@@ -47,6 +49,8 @@ internal data class BotHarnessItem(
     val name: String = "",
     // a SidecarHarness* status
     val status: String,
+    // why this one is denied, where a setting of the network is the reason
+    val deniedBy: String = "",
     val agents: List<BotHarnessAgent> = emptyList(),
 ) : KitRowValue
 
@@ -99,6 +103,7 @@ internal class SdkBotHarnessesController(
             filter = snapshot.filter,
             noMatch = snapshot.noMatch,
             key = BotHarnessKey(key.state, key.review, key.networkId, key.deviceId, key.fingerprint),
+            devicesDeniedBy = snapshot.devicesDeniedBy,
         )
     }
 
@@ -109,6 +114,7 @@ internal class SdkBotHarnessesController(
             enclave = row.kind == "enclave",
             name = row.name,
             status = row.status,
+            deniedBy = row.deniedBy,
             agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.modelName.ifEmpty { it.model }, it.status, it.runId) },
         )
     }

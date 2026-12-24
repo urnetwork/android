@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">強いハーネス</string>
     <string name="bot_harness_weak">弱いハーネス</string>
     <string name="bot_harnesses_create">リモートハーネスを作成</string>
+    <string name="bot_harnesses_denied_feature">あなたのネットワークではオフになっています。所有者または管理者が変更できます。</string>
+    <string name="bot_harnesses_denied_policy">あなたのネットワークでは利用できません。</string>
     <string name="bot_harnesses_key_confirm">SSH 鍵を登録</string>
     <string name="bot_harnesses_key_failed">SSHキーを登録できませんでした。もう一度お試しください。</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 フィンガープリント</string>

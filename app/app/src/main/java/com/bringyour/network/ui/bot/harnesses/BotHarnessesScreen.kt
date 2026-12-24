@@ -51,6 +51,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.sdk.Sdk
 
 /**
  * T2 (DESIGN-UI T2) over [viewModel]: this device's harness, the member's
@@ -119,6 +120,7 @@ internal fun BotHarnessesFrame(
     val shown = if (host != null) pageReadOf(host).shown else ui?.shown ?: KitShown(KitBody.Skeleton)
     val devices = stringResource(R.string.remote_harnesses_devices)
     val join = stringResource(R.string.remote_harnesses_join_hint)
+    val denied = harnessDeniedWords(ui?.devicesDeniedBy.orEmpty())
     val noMatch = stringResource(R.string.bot_harnesses_no_match)
     val searchLabel = stringResource(R.string.bot_harnesses_search)
     val counts = listOf(
@@ -153,6 +155,8 @@ internal fun BotHarnessesFrame(
                     }
                     if (imports != null && imports.imports.isNotEmpty()) block("skills") { InstalledSkills(imports, onImport) }
                     title(devices)
+                    // in words, never as an empty list
+                    if (denied != null) note(denied)
                 }
                 if (ui != null && shown.body == KitBody.Content) {
                     if (SMALL_COUNT < count) {
@@ -160,9 +164,9 @@ internal fun BotHarnessesFrame(
                         counts(counts, setOf(ui.filter)) { actions.search(if (it == ui.filter) "" else it, query.text) }
                     }
                     if (ui.noMatch) block("no-match") { KitMessage(noMatch) }
-                    if (0 < ui.workingCount) note(join)
+                    if (0 < ui.workingCount && denied == null) note(join)
                 }
-                read(shown, words, onRetry = actions::retry, inCard = host == null) {}
+                if (denied == null || shown.body != KitBody.Empty) read(shown, words, onRetry = actions::retry, inCard = host == null) {}
             },
         ) { row -> BotHarnessRow(row) { openKey = row.key } }
     }
@@ -203,7 +207,7 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
     val count = row.agents.size
     KitRow(
         title = botHarnessName(row),
-        supporting = if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
+        supporting = harnessDeniedWords(row.deniedBy) ?: if (count == 0) null else pluralStringResource(R.plurals.bot_harnesses_agents, count, count),
         end = when (row.status) {
             "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
             "ready" -> KitEnd.Status(KitDot.Good, stringResource(R.string.remote_harnesses_state_reachable))
@@ -217,6 +221,17 @@ private fun BotHarnessRow(row: BotHarnessItem, onOpen: () -> Unit) {
             Icon(if (row.enclave) Icons.Outlined.Memory else Icons.Outlined.Computer, contentDescription = null, tint = TextMuted)
         },
     )
+}
+
+/**
+ * Why another device can't be opened from here, an Sdk.SidecarHarnessDeniedBy*
+ * value. Null for a reason that says nothing more than its state does.
+ */
+@Composable
+internal fun harnessDeniedWords(id: String): String? = when (id) {
+    Sdk.SidecarHarnessDeniedByFeature -> stringResource(R.string.bot_harnesses_denied_feature)
+    Sdk.SidecarHarnessDeniedByPolicy -> stringResource(R.string.bot_harnesses_denied_policy)
+    else -> null
 }
 
 @Composable

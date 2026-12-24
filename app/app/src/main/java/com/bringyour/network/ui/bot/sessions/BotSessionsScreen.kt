@@ -20,6 +20,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
+import com.bringyour.network.ui.bot.harnesses.harnessDeniedWords
+import com.bringyour.network.ui.bot.run.withReason
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitDot
@@ -208,6 +210,7 @@ internal fun BotSessionsFrame(
     )
     val thisDevice = stringResource(R.string.bot_run_this_device)
     val anotherDevice = stringResource(R.string.bot_sessions_another_device)
+    val denied = harnessDeniedWords(ui?.joinDeniedBy.orEmpty())
     val searchLabel = stringResource(R.string.bot_sessions_search_field)
     val groups = (ui?.groupCounts.orEmpty()).mapValues { (period, count) ->
         stringResource(R.string.bot_sessions_group_count, periods[period].orEmpty(), count)
@@ -244,7 +247,7 @@ internal fun BotSessionsFrame(
                 }
                 read(shown, words, onRetry = actions::retry, skeletonRows = 5) {}
             },
-        ) { row -> BotSessionRow(row, nowMillis, actions, onCompact, onFile, onJoin) }
+        ) { row -> BotSessionRow(row, denied, nowMillis, actions, onCompact, onFile, onJoin) }
     }
 }
 
@@ -296,6 +299,8 @@ private const val RUN_ID_SHOWN_CHAR_COUNT = 8
 @Composable
 private fun BotSessionRow(
     row: BotSessionItem,
+    // why a session of another device can't be joined from here, null where it can
+    denied: String?,
     nowMillis: Long,
     actions: BotSessionsActions,
     onCompact: () -> Unit,
@@ -314,18 +319,20 @@ private fun BotSessionRow(
     // under Yesterday the hour alone: the heading says the day
     val time = row.lastMillis.takeIf { 0 < it }?.let { if (row.group == "yesterday") DateUtils.formatDateTime(context, it, DateUtils.FORMAT_SHOW_TIME) else pageTime(it, nowMillis) }
     val choose = { actions.choose(row) }
+    // where the network's setting is the reason, trying again changes nothing
+    val refused = denied.takeIf { row.held && row.action == "unavailable" }
     Column {
         KitRow(
             title = botSessionName(row.label, row.key),
-            supporting = kitFacts(
+            supporting = withReason(kitFacts(
                 stringResource(R.string.bot_sessions_current).takeIf { row.current },
-                stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" },
+                stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" && refused == null },
                 // "Current" says that it is in use
                 if (row.current && row.here) stringResource(R.string.bot_run_this_device) else where,
                 // how full the context is shows here only once it is a reason to compact; Compact's sheet always says it
                 if (row.contextNearFull) stringResource(R.string.bot_sessions_context_used, pagePercent(row.contextPercent, locale)) else null,
                 time.takeUnless { row.current },
-            ),
+            ).orEmpty(), refused),
             // a long line loses its time first, never the device
             supportingExtra = time.takeIf { row.current },
             end = when (row.action) {
@@ -333,7 +340,7 @@ private fun BotSessionRow(
                 "compact" -> KitEnd.Act(KitAction(stringResource(R.string.bot_run_compact), onClick = onCompact))
                 "join" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_join)) { onJoin(row) })
                 "open", "switch" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_switch), onClick = choose))
-                "unavailable" -> KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = actions::retry))
+                "unavailable" -> if (refused != null) KitEnd.None else KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = actions::retry))
                 else -> KitEnd.None
             },
         )

@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">强运行框架</string>
     <string name="bot_harness_weak">弱运行框架</string>
     <string name="bot_harnesses_create">创建远程 harness</string>
+    <string name="bot_harnesses_denied_feature">您的网络已关闭此功能。所有者或管理员可以更改。</string>
+    <string name="bot_harnesses_denied_policy">您的网络中无法使用此功能。</string>
     <string name="bot_harnesses_key_confirm">注册 SSH 密钥</string>
     <string name="bot_harnesses_key_failed">SSH 密钥未注册。请重试。</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 指纹</string>

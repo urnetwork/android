@@ -814,6 +814,8 @@
     <string name="bot_harness_strong">Strong harness</string>
     <string name="bot_harness_weak">Weak harness</string>
     <string name="bot_harnesses_create">Create remote harness</string>
+    <string name="bot_harnesses_denied_feature">Your network has this turned off. An Owner or Admin can change it.</string>
+    <string name="bot_harnesses_denied_policy">This isn’t available in your network.</string>
     <string name="bot_harnesses_key_confirm">Register SSH key</string>
     <string name="bot_harnesses_key_failed">The SSH key wasn’t registered. Try again.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256 fingerprint</string>

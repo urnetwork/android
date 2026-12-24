@@ -771,6 +771,8 @@
     <string name="bot_harness_strong">Sterke uitvoeringsomgeving</string>
     <string name="bot_harness_weak">Zwakke uitvoeringsomgeving</string>
     <string name="bot_harnesses_create">Externe harness maken</string>
+    <string name="bot_harnesses_denied_feature">Je netwerk heeft dit uitgeschakeld. Een eigenaar of beheerder kan dit wijzigen.</string>
+    <string name="bot_harnesses_denied_policy">Dit is niet beschikbaar in je netwerk.</string>
     <string name="bot_harnesses_key_confirm">SSH-sleutel registreren</string>
     <string name="bot_harnesses_key_failed">De SSH-sleutel is niet geregistreerd. Probeer het opnieuw.</string>
     <string name="bot_harnesses_key_fingerprint">SHA-256-vingerafdruk</string>
