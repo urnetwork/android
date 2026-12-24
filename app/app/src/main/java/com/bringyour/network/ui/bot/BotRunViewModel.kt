@@ -18,23 +18,19 @@ import com.bringyour.network.ui.bot.files.BotFileHost
 import com.bringyour.network.ui.bot.files.BotFileScreenModel
 import com.bringyour.network.ui.bot.files.BotFileSdk
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenItem
-import com.bringyour.network.ui.bot.programs.strings
 import com.bringyour.network.ui.bot.run.BotNamedFile
 import com.bringyour.network.ui.bot.run.BotRunCalls
 import com.bringyour.network.ui.bot.run.BotRunPages
 import com.bringyour.network.ui.bot.run.BotThreadFiles
-import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * The Bot's run (T1): the sdk's controllers of it for the person signed in,
@@ -112,14 +108,7 @@ class BotRunViewModel @Inject constructor(
             override fun known(text: String) = read[text].orEmpty()
 
             override suspend fun named(text: String): List<BotNamedFile> {
-                val paths = withContext(Dispatchers.Default) {
-                    val alone = text.lineSequence().map { it.trim().removeSurrounding("`") }.toSet()
-                    Sdk.fileMentions(text, NAMED_FILES_MAX).strings().map { it to (it in alone) }
-                }
-                // a path on a line of its own is a file only where one is found
-                val named = paths.mapNotNull { (path, alone) ->
-                    if (alone) bound.preview(path, agentId)?.let { BotNamedFile(path, it) } else BotNamedFile(path)
-                }
+                val named = bound.named(text, agentId)
                 if (bound !== fileAccess || !bound.current()) return emptyList()
                 read[text] = named
                 return named
@@ -182,7 +171,6 @@ class BotRunViewModel @Inject constructor(
         // SidecarLeftOpenRow's page of an editor's draft
         const val EDITOR_PAGE = "editor"
 
-        const val NAMED_FILES_MAX = 10L
         const val NAMED_FILES_KEPT = 64
     }
 }

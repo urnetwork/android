@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.bot.files
 
+import com.bringyour.network.ui.bot.run.BotNamedFile
+import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.FileEditorGuard
 import com.bringyour.sdk.FileEditorListener
@@ -43,11 +45,10 @@ internal class BotFileSdk(
         return false
     }
 
-    /** The card of a path a message names, for a look: it opens nothing. */
-    suspend fun preview(path: String, agent: String): BotFileCard? = withContext(Dispatchers.IO) {
-        if (!verified()) return@withContext null
-        val card = runCatching { sidecar.files().fileCard(path, agent)?.toUi() }.getOrNull()
-        card?.takeIf { verified() }
+    /** The files that a message of [agent]'s names, with the cards of those on a line of their own. It opens none. */
+    suspend fun named(text: String, agent: String): List<BotNamedFile> = withContext(Dispatchers.IO) {
+        val list = runCatching { controller.namedFiles(text, agent) }.getOrNull() ?: return@withContext emptyList()
+        sdkValues(list.len(), list::get) { BotNamedFile(it.path, it.card?.toUi()) }
     }
 
     /** Whether a thread's row is of this device, which alone has the drafts made on it. */

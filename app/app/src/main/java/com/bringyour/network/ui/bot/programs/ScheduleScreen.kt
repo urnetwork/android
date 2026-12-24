@@ -459,7 +459,7 @@ private fun KitColumnScope.terms(terms: ScheduleTerms, review: ReviewUi, text: S
         group("template") {
             val locale = LocalConfiguration.current.locales[0]
             KitRow(
-                title = untrusted(template.id) + " " + untrusted(template.release),
+                title = untrusted(template.id) + " " + untrusted(template.version),
                 supporting = kitFacts(untrusted(template.repository), untrusted(template.prefix), *template.files.map(::untrusted).toTypedArray()),
             )
             if (template.draftModel.isNotEmpty()) {
