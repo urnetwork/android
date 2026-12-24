@@ -138,6 +138,7 @@ internal fun <C : Any, S : Any> ViewModel.apiPage(
     scope = viewModelScope,
     // it keeps nothing, so no state of a host counts
     host = MutableStateFlow(SidecarHostState.Online),
+    forgets = MutableStateFlow(false),
     signIns = emptyFlow(),
     changes = callbackFlow {
         val remove = devices.addDeviceChangeListener { trySend(Unit) }

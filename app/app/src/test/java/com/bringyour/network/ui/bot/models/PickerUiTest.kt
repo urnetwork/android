@@ -11,4 +11,24 @@ class PickerUiTest {
         assertEquals(true, PickerUi(saved = true).isDone)
         assertEquals(true, PickerUi(chosen = "engy/qwen3.8-27b").isDone)
     }
+
+    // T62: the places are read over again only where a rule's own codes at their end are others
+    @Test
+    fun thePlacesAreHeldUntilARulesOwnCodesChange() {
+        val today = listOf("EU/EEA", "DE", "FR", "GB")
+        val held = today + listOf("SU", "YU")
+        for ((places, named, same) in listOf(
+            Triple(held, 2, true),
+            // both rules name both codes, and more places than there are here
+            Triple(held, 9, true),
+            Triple(today + listOf("AN", "YU"), 2, false),
+            Triple(today + listOf("SU", "AN"), 2, false),
+            Triple(today + "SU", 1, false),
+            Triple(today, 0, false),
+        )) {
+            assertEquals("$places", if (same) held else null, heldPlaces(held, places.size, { places[it.toInt()] }, named))
+        }
+        assertEquals(null, heldPlaces(null, 0, { error("nothing to read") }, 0))
+        assertEquals(today, heldPlaces(today, today.size, { error("only the end is read") }, 0))
+    }
 }

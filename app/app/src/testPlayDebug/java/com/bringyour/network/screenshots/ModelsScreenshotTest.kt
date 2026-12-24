@@ -161,6 +161,7 @@ class ModelsScreenshotTest : ScreenshotTest() {
             cache = ModelCacheUi(Sdk.SidecarModelCacheAuto, "Northwind keeps a prompt for an hour.", listOf("DeepSeek R2" to 6200L)),
             allowedCount = 38,
             modelCount = 41,
+            places = listOf("DE", "FR", "US"),
             residency = ModelResidencyUi(Sdk.SidecarModelResidencyAnywhere, emptyList()),
             residencySaved = ModelResidencyUi(Sdk.SidecarModelResidencyAnywhere, emptyList()),
             exits = listOf(ModelExitUi("", "", tee = false, kind = Sdk.SidecarModelExitAuto, target = "", own = true)),
@@ -198,7 +199,6 @@ private object NoSettingsActions : ModelSettingsActions {
     override fun setResidencyPlace(place: String, on: Boolean) = Unit
     override fun cancelResidency() = Unit
     override fun saveResidency() = Unit
-    override fun places(): List<String> = listOf("DE", "FR", "US")
     override fun editAllowed() = Unit
     override fun cancelAllowed() = Unit
     override fun setAllowed(name: String, allowed: Boolean) = Unit

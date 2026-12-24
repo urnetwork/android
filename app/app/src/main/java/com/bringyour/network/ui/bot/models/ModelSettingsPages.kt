@@ -44,7 +44,7 @@ internal fun ModelPlaces(ui: ModelSettingsUi, residency: ModelResidencyUi, actio
     )
     val placed = residency.rule == Sdk.SidecarModelResidencyAllow || residency.rule == Sdk.SidecarModelResidencyDeny
     var search by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
-    val all = remember(placed) { if (placed) actions.places() else emptyList() }
+    val all = if (placed) ui.places else emptyList()
     val shown = remember(all, search.text, locale) { modelPlaces(all, search.text, locale) }
     // the likely ones first, then every place
     val near = remember(all, locale) { listOf(Sdk.SidecarModelPlaceEurope, "US", locale.country).distinct().filter { it in all } }

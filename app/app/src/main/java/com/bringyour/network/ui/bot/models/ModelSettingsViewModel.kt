@@ -27,9 +27,6 @@ internal interface ModelSettingsActions {
     fun cancelResidency()
     fun saveResidency()
 
-    /** Every place a rule can name, by the codes the sdk knows. */
-    fun places(): List<String>
-
     fun editAllowed()
     fun cancelAllowed()
     fun setAllowed(name: String, allowed: Boolean)
@@ -62,7 +59,6 @@ internal class ModelSettingsViewModel @Inject constructor(access: SidecarSdkAcce
     override fun setResidencyPlace(place: String, on: Boolean) = act { setResidencyPlace(place, on) }
     override fun cancelResidency() = act { cancelResidency() }
     override fun saveResidency() = act { saveResidency() }
-    override fun places(): List<String> = page.controller?.places?.let(::modelStrings).orEmpty()
     override fun editAllowed() = act { editAllowed() }
     override fun cancelAllowed() = act { cancelAllowed() }
     override fun setAllowed(name: String, allowed: Boolean) = act { setAllowed(name, allowed) }
