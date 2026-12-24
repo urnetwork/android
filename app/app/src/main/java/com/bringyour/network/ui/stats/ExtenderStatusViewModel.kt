@@ -19,6 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 
 /**
@@ -98,19 +99,26 @@ class ExtenderStatusViewModel @Inject constructor(
         // the switch's first value is the device's own answer, read with the
         // first status (AlwaysUseExtendersUi)
         val seedPending = AtomicBoolean(true)
+        // the newest status the device reported and no reading has taken: the
+        // sdk builds one for each report and never changes it after
+        val reportedStatus = AtomicReference<ExtenderStatus?>(null)
         val snapshot = ConflatedSnapshot(
             scope = viewModelScope,
             readContext = Dispatchers.Default,
             read = {
                 val seed = if (seedPending.getAndSet(false)) device.alwaysUseExtenders else null
-                // the device's status now: the one a change listener hands
-                // over is a proxy of a value the sdk already replaced
-                ExtenderStatusReading(panel = extenderPanelUi(device.extenderStatus), seed = seed)
+                // the reported status, its rows over JNI; the device builds
+                // another one only for the opening reading, before any report
+                val status = reportedStatus.getAndSet(null) ?: device.extenderStatus
+                ExtenderStatusReading(panel = extenderPanelUi(status), seed = seed)
             },
             publish = { publish(it) },
         )
         liveSnapshot = snapshot
-        subs.add(device.addExtenderStatusChangeListener { snapshot.request() })
+        subs.add(device.addExtenderStatusChangeListener { status ->
+            reportedStatus.set(status)
+            snapshot.request()
+        })
         snapshot.request()
     }
 

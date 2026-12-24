@@ -182,7 +182,11 @@ class ViewModelReadsOffMainWiringTest {
         assertTrue(reading, reading.contains("scope = viewModelScope, readContext = Dispatchers.Default,"))
         assertOnlyIn("device.extenderStatus", viewModel, reading)
         assertTrue(reading, reading.contains("device.alwaysUseExtenders"))
-        assertTrue(open, open.contains("subs.add(device.addExtenderStatusChangeListener { snapshot.request() })"))
+        // a report hands its status to the reading, which asks the device for
+        // another one only when none was reported: the opening one
+        assertTrue(open, open.contains("subs.add(device.addExtenderStatusChangeListener { status -> reportedStatus.set(status) snapshot.request() })"))
+        assertTrue(reading, reading.contains("val status = reportedStatus.getAndSet(null) ?: device.extenderStatus"))
+        assertTrue(reading, reading.contains("extenderPanelUi(status)"))
         assertFalse(viewModel, viewModel.contains("update(device)"))
     }
 
