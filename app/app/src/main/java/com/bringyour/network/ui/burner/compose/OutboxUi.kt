@@ -75,6 +75,7 @@ internal fun outboxState(state: String): String = stringResource(
         Sdk.SidecarMailOutboxDraft -> R.string.burner_state_draft
         Sdk.SidecarMailOutboxSending -> R.string.burner_state_sending
         Sdk.SidecarMailOutboxOnWay -> R.string.burner_state_on_way
+        Sdk.SidecarMailOutboxCancelled -> R.string.burner_state_cancelled
         Sdk.SidecarMailOutboxSent -> R.string.burner_state_sent
         // it may have gone: never read as one that did not
         else -> R.string.burner_state_maybe_sent
@@ -83,7 +84,7 @@ internal fun outboxState(state: String): String = stringResource(
 
 internal fun outboxTone(state: String): KitTone = when (state) {
     Sdk.SidecarMailOutboxNotSent, Sdk.SidecarMailOutboxProblem -> KitTone.Danger
-    Sdk.SidecarMailOutboxDraft, Sdk.SidecarMailOutboxSending, Sdk.SidecarMailOutboxOnWay -> KitTone.Neutral
+    Sdk.SidecarMailOutboxDraft, Sdk.SidecarMailOutboxSending, Sdk.SidecarMailOutboxOnWay, Sdk.SidecarMailOutboxCancelled -> KitTone.Neutral
     Sdk.SidecarMailOutboxSent -> KitTone.Good
     else -> KitTone.Caution
 }
