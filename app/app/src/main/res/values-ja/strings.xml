@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">受信トレイを作成</string>
     <string name="burner_create_line">相手があなた宛てに使う名前を選んでください。</string>
     <string name="burner_create_no_mailbox">このネットワークにはまだあなたのメールボックスがありません。</string>
+    <string name="burner_create_not_allowed">ネットワークのポリシーにより、このアドレスは使用できません。</string>
     <string name="burner_create_refused">アドレスを作成できませんでした。</string>
     <string name="burner_create_title">自分のアドレスを作成</string>
     <string name="burner_create_unreadable">アドレスが作成されたかどうか確認できません。受信トレイを確認してください。</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · 送信サーバーを確認</string>
     <string name="burner_records_setup">メールを設定</string>
     <string name="burner_records_signing">DKIM · 送信者の署名を確認</string>
+    <string name="burner_records_start_again">ここでやり直す</string>
+    <string name="burner_records_start_again_note">そこにはメールは保存されていないため、このデバイスでやり直しても失われるものはありません。</string>
     <string name="burner_records_stop">管理を停止</string>
     <string name="burner_records_stopped">管理を停止しました</string>
     <string name="burner_records_title">メールレコード</string>
     <string name="burner_records_tls">TLS レポート · 暗号化の問題を検出</string>
+    <string name="burner_records_unfinished">%1$s でメールの有効化が始まりましたが、完了していません。</string>
+    <string name="burner_records_unfinished_elsewhere">そのデバイス、または所有者か管理者のデバイスで、もう一度メールを有効にしてください。</string>
+    <string name="burner_records_unfinished_unnamed">別のデバイスでメールの有効化が始まりましたが、完了していません。</string>
     <string name="burner_records_unsigned">過去 30 日間に %2$s から署名のないメールが %1$s 通</string>
     <string name="burner_records_wait">レコードがすべての場所に反映されるまで 1 時間かかることがあります。</string>
     <string name="burner_records_wrong">予期しない値</string>

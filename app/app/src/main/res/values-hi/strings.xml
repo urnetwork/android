@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">इनबॉक्स बनाएँ</string>
     <string name="burner_create_line">वह नाम चुनें जिस पर लोग आपको लिखेंगे।</string>
     <string name="burner_create_no_mailbox">इस नेटवर्क पर अभी आपका मेलबॉक्स नहीं है।</string>
+    <string name="burner_create_not_allowed">आपके नेटवर्क की नीति इस पते की अनुमति नहीं देती।</string>
     <string name="burner_create_refused">पता नहीं बनाया जा सका।</string>
     <string name="burner_create_title">अपना पता बनाएँ</string>
     <string name="burner_create_unreadable">पता बना या नहीं, यह पता नहीं चल सका। अपने इनबॉक्स देखें।</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · भेजने वाले सर्वरों की जाँच करता है</string>
     <string name="burner_records_setup">मेल सेट अप करें</string>
     <string name="burner_records_signing">DKIM · भेजने वाले के हस्ताक्षर की पुष्टि करता है</string>
+    <string name="burner_records_start_again">यहाँ फिर से शुरू करें</string>
+    <string name="burner_records_start_again_note">वहाँ कोई मेल नहीं रखा गया, इसलिए इस डिवाइस पर फिर से शुरू करने से कुछ नहीं खोएगा।</string>
     <string name="burner_records_stop">प्रबंधन रोकें</string>
     <string name="burner_records_stopped">प्रबंधन रुक गया</string>
     <string name="burner_records_title">मेल रिकॉर्ड</string>
     <string name="burner_records_tls">TLS रिपोर्ट · एन्क्रिप्शन की समस्याएँ दिखाती हैं</string>
+    <string name="burner_records_unfinished">%1$s पर मेल चालू करना शुरू हुआ था, लेकिन पूरा नहीं हुआ।</string>
+    <string name="burner_records_unfinished_elsewhere">उसी डिवाइस पर, या मालिक या एडमिन के डिवाइस पर, मेल फिर से चालू करें।</string>
+    <string name="burner_records_unfinished_unnamed">दूसरे डिवाइस पर मेल चालू करना शुरू हुआ था, लेकिन पूरा नहीं हुआ।</string>
     <string name="burner_records_unsigned">पिछले 30 दिनों में %2$s से %1$s बिना हस्ताक्षर वाले ईमेल</string>
     <string name="burner_records_wait">रिकॉर्ड को हर जगह दिखने में एक घंटा लग सकता है।</string>
     <string name="burner_records_wrong">अनपेक्षित मान</string>

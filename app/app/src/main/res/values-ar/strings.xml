@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">إنشاء صندوق وارد</string>
     <string name="burner_create_line">اختر الاسم الذي سيراسلك الناس عليه.</string>
     <string name="burner_create_no_mailbox">ليس لديك صندوق بريد على هذه الشبكة بعد.</string>
+    <string name="burner_create_not_allowed">لا تسمح سياسة شبكتك بهذا العنوان.</string>
     <string name="burner_create_refused">تعذّر إنشاء العنوان.</string>
     <string name="burner_create_title">أنشئ عنوانك</string>
     <string name="burner_create_unreadable">تعذّر معرفة ما إذا تم إنشاء العنوان. تحقق من صناديق الوارد.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · يتحقق من خوادم الإرسال</string>
     <string name="burner_records_setup">إعداد البريد</string>
     <string name="burner_records_signing">DKIM · يتحقق من توقيع المرسل</string>
+    <string name="burner_records_start_again">البدء من جديد هنا</string>
+    <string name="burner_records_start_again_note">لم يُحفظ أي بريد هناك، لذا لن تفقد شيئًا إذا بدأت من جديد على هذا الجهاز.</string>
     <string name="burner_records_stop">إيقاف الإدارة</string>
     <string name="burner_records_stopped">توقفت الإدارة</string>
     <string name="burner_records_title">سجلات البريد</string>
     <string name="burner_records_tls">تقارير TLS · تكشف مشكلات التشفير</string>
+    <string name="burner_records_unfinished">بدأ تشغيل البريد على الجهاز %1$s ولم يكتمل.</string>
+    <string name="burner_records_unfinished_elsewhere">شغّل البريد مرة أخرى على ذلك الجهاز، أو على جهاز المالك أو أحد المسؤولين.</string>
+    <string name="burner_records_unfinished_unnamed">بدأ تشغيل البريد على جهاز آخر ولم يكتمل.</string>
     <string name="burner_records_unsigned">%1$s رسالة غير موقعة من %2$s في آخر ثلاثين يومًا</string>
     <string name="burner_records_wait">قد يستغرق ظهور السجل في كل مكان ساعة.</string>
     <string name="burner_records_wrong">قيمة غير متوقعة</string>

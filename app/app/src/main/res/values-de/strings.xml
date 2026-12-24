@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Posteingang erstellen</string>
     <string name="burner_create_line">Wähle den Namen, an den dir geschrieben wird.</string>
     <string name="burner_create_no_mailbox">Du hast in diesem Netzwerk noch kein Postfach.</string>
+    <string name="burner_create_not_allowed">Die Richtlinie deines Netzwerks lässt diese Adresse nicht zu.</string>
     <string name="burner_create_refused">Die Adresse konnte nicht erstellt werden.</string>
     <string name="burner_create_title">Erstelle deine Adresse</string>
     <string name="burner_create_unreadable">Es ist unklar, ob die Adresse erstellt wurde. Sieh in deinen Posteingängen nach.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · prüft die sendenden Server</string>
     <string name="burner_records_setup">E-Mail einrichten</string>
     <string name="burner_records_signing">DKIM · prüft die Signatur des Absenders</string>
+    <string name="burner_records_start_again">Hier neu beginnen</string>
+    <string name="burner_records_start_again_note">Dort wurden keine E-Mails gespeichert. Es geht also nichts verloren, wenn du auf diesem Gerät neu beginnst.</string>
     <string name="burner_records_stop">Verwaltung beenden</string>
     <string name="burner_records_stopped">Verwaltung beendet</string>
     <string name="burner_records_title">E-Mail-Einträge</string>
     <string name="burner_records_tls">TLS-Berichte · zeigen Verschlüsselungsprobleme</string>
+    <string name="burner_records_unfinished">Auf %1$s wurde begonnen, E-Mail zu aktivieren, aber nicht zu Ende geführt.</string>
+    <string name="burner_records_unfinished_elsewhere">Aktiviere E-Mail erneut auf diesem anderen Gerät oder auf dem Gerät eines Eigentümers oder Admins.</string>
+    <string name="burner_records_unfinished_unnamed">Auf einem anderen Gerät wurde begonnen, E-Mail zu aktivieren, aber nicht zu Ende geführt.</string>
     <string name="burner_records_unsigned">%1$s unsignierte E-Mails von %2$s in den letzten 30 Tagen</string>
     <string name="burner_records_wait">Ein Eintrag kann bis zu einer Stunde brauchen, um überall zu erscheinen.</string>
     <string name="burner_records_wrong">Unerwarteter Wert</string>

@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Vytvořit schránku</string>
     <string name="burner_create_line">Zvolte jméno, na které vám lidé budou psát.</string>
     <string name="burner_create_no_mailbox">V této síti zatím nemáte poštovní schránku.</string>
+    <string name="burner_create_not_allowed">Zásady vaší sítě tuto adresu nepovolují.</string>
     <string name="burner_create_refused">Adresu se nepodařilo vytvořit.</string>
     <string name="burner_create_title">Vytvořte si adresu</string>
     <string name="burner_create_unreadable">Nepodařilo se zjistit, jestli se adresa vytvořila. Podívejte se do schránek.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · kontroluje odesílající servery</string>
     <string name="burner_records_setup">Nastavit poštu</string>
     <string name="burner_records_signing">DKIM · ověřuje podpis odesílatele</string>
+    <string name="burner_records_start_again">Začít znovu zde</string>
+    <string name="burner_records_start_again_note">Žádná pošta se tam neuložila, takže když začnete znovu na tomto zařízení, o nic nepřijdete.</string>
     <string name="burner_records_stop">Ukončit správu</string>
     <string name="burner_records_stopped">Správa ukončena</string>
     <string name="burner_records_title">Poštovní záznamy</string>
     <string name="burner_records_tls">Hlášení TLS · odhalují problémy s šifrováním</string>
+    <string name="burner_records_unfinished">Na zařízení %1$s začalo zapínání pošty, ale nedokončilo se.</string>
+    <string name="burner_records_unfinished_elsewhere">Zapněte poštu znovu na tom zařízení nebo na zařízení vlastníka či správce.</string>
+    <string name="burner_records_unfinished_unnamed">Na jiném zařízení začalo zapínání pošty, ale nedokončilo se.</string>
     <string name="burner_records_unsigned">%1$s nepodepsaných zpráv z %2$s za posledních 30 dní</string>
     <string name="burner_records_wait">Záznam se může všude zobrazit až za hodinu.</string>
     <string name="burner_records_wrong">Neočekávaná hodnota</string>

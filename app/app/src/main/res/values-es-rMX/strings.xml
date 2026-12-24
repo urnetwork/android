@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Crear bandeja</string>
     <string name="burner_create_line">Elige el nombre al que te escribirán.</string>
     <string name="burner_create_no_mailbox">Aún no tienes un buzón en esta red.</string>
+    <string name="burner_create_not_allowed">La política de tu red no permite esta dirección.</string>
     <string name="burner_create_refused">No se pudo crear la dirección.</string>
     <string name="burner_create_title">Crea tu dirección</string>
     <string name="burner_create_unreadable">No se sabe si se creó la dirección. Revisa tus bandejas.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · comprueba los servidores de envío</string>
     <string name="burner_records_setup">Configurar correo</string>
     <string name="burner_records_signing">DKIM · verifica la firma del remitente</string>
+    <string name="burner_records_start_again">Empezar de nuevo aquí</string>
+    <string name="burner_records_start_again_note">Allí no se guardó ningún correo, así que no se pierde nada si empiezas de nuevo en este dispositivo.</string>
     <string name="burner_records_stop">Dejar de gestionar</string>
     <string name="burner_records_stopped">Gestión detenida</string>
     <string name="burner_records_title">Registros de correo</string>
     <string name="burner_records_tls">Informes TLS · detectan problemas de cifrado</string>
+    <string name="burner_records_unfinished">En %1$s se empezó a activar el correo, pero no se terminó.</string>
+    <string name="burner_records_unfinished_elsewhere">Vuelve a activar el correo en ese dispositivo o en el del propietario o un administrador.</string>
+    <string name="burner_records_unfinished_unnamed">En otro dispositivo se empezó a activar el correo, pero no se terminó.</string>
     <string name="burner_records_unsigned">%1$s correos sin firmar de %2$s en los últimos 30 días</string>
     <string name="burner_records_wait">Un registro puede tardar una hora en aparecer en todas partes.</string>
     <string name="burner_records_wrong">Valor inesperado</string>

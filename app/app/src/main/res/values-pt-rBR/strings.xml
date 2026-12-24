@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Criar caixa</string>
     <string name="burner_create_line">Escolha o nome para o qual vão escrever.</string>
     <string name="burner_create_no_mailbox">Você ainda não tem uma caixa de correio nesta rede.</string>
+    <string name="burner_create_not_allowed">A política da sua rede não permite este endereço.</string>
     <string name="burner_create_refused">Não foi possível criar o endereço.</string>
     <string name="burner_create_title">Crie seu endereço</string>
     <string name="burner_create_unreadable">Não foi possível saber se o endereço foi criado. Confira suas caixas de entrada.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · verifica os servidores de envio</string>
     <string name="burner_records_setup">Configurar e-mail</string>
     <string name="burner_records_signing">DKIM · verifica a assinatura do remetente</string>
+    <string name="burner_records_start_again">Começar de novo aqui</string>
+    <string name="burner_records_start_again_note">Nenhum e-mail foi guardado lá, então nada se perde se você começar de novo neste dispositivo.</string>
     <string name="burner_records_stop">Parar de gerenciar</string>
     <string name="burner_records_stopped">Gerenciamento interrompido</string>
     <string name="burner_records_title">Registros de e-mail</string>
     <string name="burner_records_tls">Relatórios TLS · revelam problemas de criptografia</string>
+    <string name="burner_records_unfinished">A ativação do e-mail começou em %1$s, mas não terminou.</string>
+    <string name="burner_records_unfinished_elsewhere">Ative o e-mail de novo nesse dispositivo ou no do proprietário ou de um administrador.</string>
+    <string name="burner_records_unfinished_unnamed">A ativação do e-mail começou em outro dispositivo, mas não terminou.</string>
     <string name="burner_records_unsigned">%1$s e-mails sem assinatura de %2$s nos últimos 30 dias</string>
     <string name="burner_records_wait">Um registro pode levar uma hora para aparecer em todos os lugares.</string>
     <string name="burner_records_wrong">Valor inesperado</string>

@@ -95,6 +95,7 @@ import com.bringyour.network.ui.burner.records.DomainPage
 import com.bringyour.network.ui.burner.records.DomainRow
 import com.bringyour.network.ui.burner.records.FixContent
 import com.bringyour.network.ui.burner.records.FixFoot
+import com.bringyour.network.ui.burner.records.MailUnfinished
 import com.bringyour.network.ui.burner.records.RecordsActions
 import com.bringyour.network.ui.burner.records.RecordsFix
 import com.bringyour.network.ui.burner.records.RecordsFrame
@@ -568,6 +569,26 @@ class BurnerScreenshotTest : ScreenshotTest() {
             SidecarHostState.Online, object : RecordsActions {}, onBack = {},
         )
     }
+
+    /** Another device began to turn mail on and is gone: this one may start again in its place. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsUnfinished() = window("burner-records-unfinished-compact") { Unfinished(canStartAgain = true) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun recordsUnfinishedLargeFont() = window("burner-records-unfinished-large-font-compact") { Unfinished(canStartAgain = true) }
+
+    /** A member's device may not, and says where to go on. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun recordsUnfinishedElsewhere() = window("burner-records-unfinished-elsewhere-compact") { Unfinished(canStartAgain = false) }
+
+    @Composable
+    private fun Unfinished(canStartAgain: Boolean) = RecordsFrame(
+        RecordsUi(
+            read = PageRead(KitShown(KitBody.Empty)), mailState = Sdk.SidecarNetworkMailOff,
+            unfinished = MailUnfinished("1", "Ada’s phone", canStartAgain),
+        ),
+        SidecarHostState.Online, object : RecordsActions {}, onBack = {},
+    )
 
     /** TM10: the host to allow, and one choice of the policy with the step up that is suggested. */
     @Test @Config(qualifiers = WindowSizes.COMPACT)

@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Tạo hộp thư</string>
     <string name="burner_create_line">Chọn tên để mọi người viết thư đến.</string>
     <string name="burner_create_no_mailbox">Bạn chưa có hộp thư trên mạng này.</string>
+    <string name="burner_create_not_allowed">Chính sách của mạng không cho phép địa chỉ này.</string>
     <string name="burner_create_refused">Không tạo được địa chỉ.</string>
     <string name="burner_create_title">Tạo địa chỉ của bạn</string>
     <string name="burner_create_unreadable">Không rõ địa chỉ đã được tạo hay chưa. Hãy kiểm tra hộp thư của bạn.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · kiểm tra máy chủ gửi</string>
     <string name="burner_records_setup">Thiết lập thư</string>
     <string name="burner_records_signing">DKIM · xác minh chữ ký người gửi</string>
+    <string name="burner_records_start_again">Bắt đầu lại tại đây</string>
+    <string name="burner_records_start_again_note">Không có thư nào được lưu ở đó, nên bạn không mất gì nếu bắt đầu lại trên thiết bị này.</string>
     <string name="burner_records_stop">Ngừng quản lý</string>
     <string name="burner_records_stopped">Đã ngừng quản lý</string>
     <string name="burner_records_title">Bản ghi thư</string>
     <string name="burner_records_tls">Báo cáo TLS · phát hiện sự cố mã hóa</string>
+    <string name="burner_records_unfinished">Việc bật thư đã bắt đầu trên %1$s nhưng chưa hoàn tất.</string>
+    <string name="burner_records_unfinished_elsewhere">Hãy bật lại thư trên thiết bị đó, hoặc trên thiết bị của chủ sở hữu hay quản trị viên.</string>
+    <string name="burner_records_unfinished_unnamed">Việc bật thư đã bắt đầu trên một thiết bị khác nhưng chưa hoàn tất.</string>
     <string name="burner_records_unsigned">%1$s thư không ký từ %2$s trong 30 ngày qua</string>
     <string name="burner_records_wait">Có thể mất một giờ để bản ghi xuất hiện ở mọi nơi.</string>
     <string name="burner_records_wrong">Giá trị không mong đợi</string>

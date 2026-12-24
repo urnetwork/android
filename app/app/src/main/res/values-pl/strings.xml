@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Utwórz skrzynkę</string>
     <string name="burner_create_line">Wybierz nazwę, na którą ludzie będą pisać.</string>
     <string name="burner_create_no_mailbox">Nie masz jeszcze skrzynki pocztowej w tej sieci.</string>
+    <string name="burner_create_not_allowed">Zasady Twojej sieci nie pozwalają na ten adres.</string>
     <string name="burner_create_refused">Nie udało się utworzyć adresu.</string>
     <string name="burner_create_title">Utwórz swój adres</string>
     <string name="burner_create_unreadable">Nie wiadomo, czy adres został utworzony. Sprawdź swoje skrzynki.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · sprawdza serwery wysyłające</string>
     <string name="burner_records_setup">Skonfiguruj pocztę</string>
     <string name="burner_records_signing">DKIM · weryfikuje podpis nadawcy</string>
+    <string name="burner_records_start_again">Zacznij od nowa tutaj</string>
+    <string name="burner_records_start_again_note">Nie zapisano tam żadnej poczty, więc nic nie stracisz, jeśli zaczniesz od nowa na tym urządzeniu.</string>
     <string name="burner_records_stop">Zakończ zarządzanie</string>
     <string name="burner_records_stopped">Zarządzanie zakończone</string>
     <string name="burner_records_title">Rekordy poczty</string>
     <string name="burner_records_tls">Raporty TLS · wykrywają problemy z szyfrowaniem</string>
+    <string name="burner_records_unfinished">Na urządzeniu %1$s rozpoczęto włączanie poczty, ale go nie dokończono.</string>
+    <string name="burner_records_unfinished_elsewhere">Włącz pocztę ponownie na tamtym urządzeniu albo na urządzeniu właściciela lub administratora.</string>
+    <string name="burner_records_unfinished_unnamed">Na innym urządzeniu rozpoczęto włączanie poczty, ale go nie dokończono.</string>
     <string name="burner_records_unsigned">%1$s niepodpisanych wiadomości z %2$s w ciągu ostatnich 30 dni</string>
     <string name="burner_records_wait">Rekord może pojawić się wszędzie dopiero po godzinie.</string>
     <string name="burner_records_wrong">Nieoczekiwana wartość</string>

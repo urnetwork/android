@@ -1500,6 +1500,7 @@
     <string name="burner_create_inbox">Inbox maken</string>
     <string name="burner_create_line">Kies de naam waarnaar mensen schrijven.</string>
     <string name="burner_create_no_mailbox">Je hebt nog geen postvak op dit netwerk.</string>
+    <string name="burner_create_not_allowed">Het beleid van je netwerk staat dit adres niet toe.</string>
     <string name="burner_create_refused">Het adres kon niet worden gemaakt.</string>
     <string name="burner_create_title">Maak je adres</string>
     <string name="burner_create_unreadable">Het is niet duidelijk of het adres is gemaakt. Bekijk je inboxen.</string>
@@ -1781,10 +1782,15 @@
     <string name="burner_records_sender">SPF · controleert verzendende servers</string>
     <string name="burner_records_setup">E-mail instellen</string>
     <string name="burner_records_signing">DKIM · controleert de handtekening van de afzender</string>
+    <string name="burner_records_start_again">Hier opnieuw beginnen</string>
+    <string name="burner_records_start_again_note">Daar is geen e-mail bewaard, dus er gaat niets verloren als je op dit apparaat opnieuw begint.</string>
     <string name="burner_records_stop">Beheer stoppen</string>
     <string name="burner_records_stopped">Beheer gestopt</string>
     <string name="burner_records_title">E-mailrecords</string>
     <string name="burner_records_tls">TLS-rapporten · tonen versleutelingsproblemen</string>
+    <string name="burner_records_unfinished">Op %1$s is begonnen met het inschakelen van e-mail, maar dat is niet afgerond.</string>
+    <string name="burner_records_unfinished_elsewhere">Schakel e-mail opnieuw in op dat apparaat, of op het apparaat van een eigenaar of beheerder.</string>
+    <string name="burner_records_unfinished_unnamed">Op een ander apparaat is begonnen met het inschakelen van e-mail, maar dat is niet afgerond.</string>
     <string name="burner_records_unsigned">%1$s niet-ondertekende e-mails van %2$s in de afgelopen 30 dagen</string>
     <string name="burner_records_wait">Het kan een uur duren voordat een record overal zichtbaar is.</string>
     <string name="burner_records_wrong">Onverwachte waarde</string>
