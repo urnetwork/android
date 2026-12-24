@@ -30,7 +30,7 @@ class LostKeysScreenshotTest : ScreenshotTest() {
         PageRead(KitShown(KitBody.Content)),
         Sdk.SidecarTakeBackChoose,
         startedAtMillis = 1_766_780_400_000,
-        losesSince = true,
+        staysSince = true,
         hasCodeField = true,
         canTakeBack = true,
     )
@@ -79,11 +79,13 @@ class LostKeysScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun storedSince() = draw("take-back-stored-compact") { TakeBack(kept.copy(stored = true, canTakeBack = false)) }
+    fun usedByOthers() = draw("take-back-shared-compact") {
+        TakeBack(kept.copy(refusalId = Sdk.SidecarCodeTakeBackShared, canTakeBack = false))
+    }
 
     @Test
     @Config(qualifiers = "de-rDE-" + WindowSizes.COMPACT, fontScale = 2f)
-    fun notReadInGerman() = draw("take-back-unread-german-large-font") { TakeBack(kept.copy(unread = true, canTakeBack = false)) }
+    fun setAsideInGerman() = draw("take-back-aside-german-large-font") { TakeBack(kept.copy(hasCodeField = false, needsNothing = true)) }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)

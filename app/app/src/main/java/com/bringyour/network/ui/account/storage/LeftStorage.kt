@@ -34,14 +34,17 @@ internal data class LeftStorage(
     val reasonId: String = Sdk.SidecarKeptStorageSignOut,
     // when another person's was used last, 0 where that isn't known
     val lastUsedAtMillis: Long = 0,
-    // the recovery code can still open it
+    // this phone can go back to it, as the device oldSidecarId that it was
     val canUse: Boolean = false,
+    val oldSidecarId: String = "",
+    // the person left it to go back to an older one, so it needs no code
+    val setAside: Boolean = false,
     val canDelete: Boolean = true,
     // 0 where that isn't known
     val byteCount: Long = 0,
     val deleting: Boolean = false,
-    // the last try to delete it failed, and it is still here
-    val failed: Boolean = false,
+    // Sdk.SidecarKeptStorageShared, SidecarKeptStorageUnread or SidecarSignOut*: why the last try to delete it changed nothing
+    val errorId: String = "",
 )
 
 internal fun leftStorageController(controller: SidecarKeptStorageViewController) = object : KitController<SidecarKeptStorageSnapshot, List<LeftStorage>> {
@@ -55,7 +58,8 @@ internal fun leftStorageController(controller: SidecarKeptStorageViewController)
         val rows = snapshot.rows ?: return emptyList()
         return sdkValues(rows.len(), rows::get) {
             LeftStorage(
-                it.key, it.keptAtMillis, it.reasonId, it.lastUsedAtMillis, it.canUse, it.canDelete, it.byteCount, it.deleting, failed = it.errorId.isNotEmpty(),
+                it.key, it.keptAtMillis, it.reasonId, it.lastUsedAtMillis, it.canUse, it.oldSidecarId, it.setAside, it.canDelete, it.byteCount, it.deleting,
+                it.errorId,
             )
         }
     }
@@ -72,16 +76,22 @@ internal fun leftStorageWords() = LeftStorageWords(
     person = listOf(R.string.storage_left_person, R.string.storage_left_clear_data).map { stringResource(it) }.joinToString(" "),
 )
 
-/** The last group of Storage and of the first set-up page (D-UI-151); nothing where nothing was left. */
-internal fun KitColumnScope.leftStorage(left: List<LeftStorage>, words: LeftStorageWords, onDelete: (String) -> Unit) {
+/**
+ * The last group of Storage and of the first set-up page (D-UI-151); nothing where nothing was left. [onUse] leads to the page
+ * that goes back to a device that this one was, by its id, and is null where there is none to go back from.
+ */
+internal fun KitColumnScope.leftStorage(left: List<LeftStorage>, words: LeftStorageWords, onDelete: (String) -> Unit, onUse: ((String) -> Unit)? = null) {
     if (left.isEmpty()) return
     // another person's stand on a card of their own, so that what is said of them is of no other row
     val (theirs, own) = left.partition { it.reasonId == Sdk.SidecarKeptStorageLeftSignedIn }
     title(words.title, key = "left-title")
-    rows(own, key = { "left:${it.key}" }) { LeftStorageRow(it) { onDelete(it.key) } }
+    rows(own, key = { "left:${it.key}" }) { row ->
+        val use = onUse.takeIf { row.canUse && !row.deleting && row.oldSidecarId.isNotEmpty() }
+        LeftStorageRow(row, use?.let { { it(row.oldSidecarId) } }) { onDelete(row.key) }
+    }
     // this device started over, and why there are two storages here
-    if (own.any { it.isOldDevices() && it.canDelete }) note(words.startedOwn)
-    rows(theirs, key = { "left:${it.key}" }) { LeftStorageRow(it) {} }
+    if (own.any { it.isOldDevices() && !it.setAside && it.canDelete }) note(words.startedOwn)
+    rows(theirs, key = { "left:${it.key}" }) { LeftStorageRow(it, null) {} }
     if (theirs.isNotEmpty()) note(words.person)
 }
 
@@ -89,11 +99,17 @@ private fun LeftStorage.isOldDevices() = reasonId == Sdk.SidecarKeptStorageStart
 
 // it names nobody: whoever is signed in now may be somebody else
 @Composable
-private fun LeftStorageRow(left: LeftStorage, onDelete: () -> Unit) {
+private fun LeftStorageRow(left: LeftStorage, onUse: (() -> Unit)?, onDelete: () -> Unit) {
     var asks by remember { mutableStateOf(false) }
     val delete = stringResource(R.string.delete)
     KitRow(
-        title = stringResource(if (left.isOldDevices()) R.string.storage_old_row else R.string.storage_left_row),
+        title = stringResource(
+            when {
+                left.setAside -> R.string.storage_aside_row
+                left.isOldDevices() -> R.string.storage_old_row
+                else -> R.string.storage_left_row
+            },
+        ),
         supporting = kitFacts(
             when {
                 left.lastUsedAtMillis != 0L -> stringResource(R.string.sessions_last_used, pageDate(left.lastUsedAtMillis))
@@ -101,20 +117,35 @@ private fun LeftStorageRow(left: LeftStorage, onDelete: () -> Unit) {
                 else -> null
             },
             if (left.byteCount <= 0) null else storageSize(left.byteCount),
-            if (left.failed) stringResource(R.string.storage_act_refused) else null,
+            when (left.errorId) {
+                "" -> null
+                Sdk.SidecarKeptStorageShared -> stringResource(R.string.storage_kept_shared)
+                Sdk.SidecarKeptStorageUnread -> stringResource(R.string.storage_kept_unread)
+                else -> stringResource(R.string.storage_act_refused)
+            },
         ),
         end = when {
             left.deleting -> KitEnd.Busy(delete)
             left.canDelete -> KitEnd.Act(KitAction(delete, danger = true) { asks = true })
             else -> KitEnd.None
         },
+        onClickLabel = stringResource(R.string.storage_use),
+        onClick = onUse,
     )
     if (!asks) return
     KitConfirm(
         title = stringResource(R.string.storage_left_delete_title),
         body = listOfNotNull(
-            stringResource(if (left.isOldDevices()) R.string.storage_old_delete_body else R.string.storage_left_delete_body),
-            if (left.canUse) stringResource(R.string.storage_old_delete_final) else null,
+            when {
+                left.setAside -> stringResource(R.string.storage_aside_delete_body, pageDate(left.leftAtMillis))
+                left.isOldDevices() -> stringResource(R.string.storage_old_delete_body)
+                else -> stringResource(R.string.storage_left_delete_body)
+            },
+            when {
+                !left.canUse -> null
+                left.setAside -> stringResource(R.string.storage_aside_delete_final)
+                else -> stringResource(R.string.storage_old_delete_final)
+            },
         ).joinToString("\n\n"),
         confirm = KitAction(delete, danger = true) {
             asks = false

@@ -72,7 +72,7 @@ class SetUpTest : ScreenshotTest() {
         ui = SetUpUi(Sdk.SidecarSetUpIntro)
         show()
         compose.onNodeWithText("On this device").assertDoesNotExist()
-        compose.runOnIdle { stored = listOf(LeftStorage("a", leftAtMillis = 1_735_819_200_000L, failed = true)) }
+        compose.runOnIdle { stored = listOf(LeftStorage("a", leftAtMillis = 1_735_819_200_000L, errorId = Sdk.SidecarSignOutFailed)) }
         compose.onNodeWithText("Storage from an earlier sign-in").assertExists()
         compose.onNodeWithText("That change didn’t go through.", substring = true).assertExists()
         compose.onNodeWithText("Delete").performClick()

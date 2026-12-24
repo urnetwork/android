@@ -2,6 +2,7 @@ package com.bringyour.network.ui.account.lostkeys
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
@@ -87,15 +88,14 @@ internal data class TakeBackUi(
     val read: PageRead,
     // Sdk.SidecarTakeBack*
     val stateId: String,
-    // when this device started new
+    // since when the storage in place is used, which stays here too where staysSince is set
     val startedAtMillis: Long = 0,
-    // this device's new storage holds something since then, so going back is refused
-    val stored: Boolean = false,
-    // or nobody can tell now whether it does
-    val unread: Boolean = false,
-    // the network's storage is elsewhere, and what this device kept for itself since then goes
-    val losesSince: Boolean = false,
+    val staysSince: Boolean = false,
+    // Sdk.SidecarCodeTakeBack*: what stands in the way, whatever opens the old device, "" for nothing
+    val refusalId: String = "",
     val hasCodeField: Boolean = false,
+    // its keys were never lost: the button alone goes back
+    val needsNothing: Boolean = false,
     val canTakeBack: Boolean = false,
     val retryAtMillis: Long = 0,
     // Sdk.SidecarCodeTakeBack*, SidecarCodeRecovery* or SidecarCodeStartOver*, "" for none
@@ -116,10 +116,10 @@ internal fun takeBackController(controller: SidecarTakeBackViewController, now: 
             read = snapshot.read.toPage(),
             stateId = snapshot.stateId,
             startedAtMillis = snapshot.startedAtMillis,
-            stored = snapshot.stored,
-            unread = snapshot.unread,
-            losesSince = snapshot.losesSince,
+            staysSince = snapshot.staysSince,
+            refusalId = snapshot.refusalId,
             hasCodeField = snapshot.hasCodeField,
+            needsNothing = snapshot.needsNothing,
             canTakeBack = snapshot.canTakeBack,
             retryAtMillis = retryAt(snapshot.retryAfterSeconds, now),
             errorId = snapshot.errorId,
@@ -170,14 +170,21 @@ internal class LostKeysViewModel @Inject constructor(host: SidecarHost, access: 
 }
 
 @HiltViewModel
-internal class TakeBackViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel(), TakeBackActions {
+internal class TakeBackViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    saved: SavedStateHandle,
+) : ViewModel(), TakeBackActions {
     val hostState = host.state
     val code = TypedCode()
+
+    // the kept device whose row led here (Route.TakeBack), "" for whichever the code opens
+    private val sidecarId = saved.get<String>("sidecarId").orEmpty()
 
     val page = sidecarPage(
         host,
         access,
-        { sidecar, api -> sidecar.openTakeBackViewController(api) },
+        { sidecar, api -> sidecar.openTakeBackViewController(api).apply { choose(sidecarId) } },
         { takeBackController(it) },
         enrolled = false,
         followsEnrollment = false,
@@ -190,6 +197,10 @@ internal class TakeBackViewModel @Inject constructor(host: SidecarHost, access: 
     }
 
     override fun takeBack() = code.hand { page.controller?.takeBackWithCode(it) }
+
+    override fun takeBackAsIs() {
+        page.controller?.takeBack()
+    }
 
     override fun refresh() {
         page.controller?.refresh()

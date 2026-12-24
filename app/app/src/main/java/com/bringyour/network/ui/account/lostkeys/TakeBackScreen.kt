@@ -28,7 +28,11 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 internal interface TakeBackActions {
+    /** With the code that was typed. */
     fun takeBack() = Unit
+
+    /** To a device that needs none. */
+    fun takeBackAsIs() = Unit
     fun refresh() = Unit
 }
 
@@ -41,7 +45,7 @@ internal fun TakeBackScreen(viewModel: TakeBackViewModel, onBack: () -> Unit) {
     TakeBackFrame(ui, viewModel.hostState.now(), viewModel.code, viewModel, onBack)
 }
 
-/** The page in its frame: what is deleted first, then the code that brings the old device back, or why it can't come back now. */
+/** The page in its frame: what stays first, then what brings the old device back, or why it can't come back now. */
 @Composable
 internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedCode, actions: TakeBackActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
@@ -52,22 +56,31 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
-                // nothing is deleted to go back (owner decision 1245), and no code is asked for that would do nothing
-                if (ui.stored) {
-                    block("stored") { Line(stringResource(R.string.take_back_stored, takeBackDay(ui.startedAtMillis))) }
-                    return@read
-                }
-                if (ui.unread) {
-                    block("unread") {
+                // no code is asked for that would do nothing
+                if (ui.refusalId.isNotEmpty()) {
+                    block("refused") {
                         Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
-                            Line(stringResource(R.string.take_back_unread))
-                            KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::refresh), KitWeight.Secondary)
+                            Line(stringResource(takeBackError(ui.refusalId)))
+                            if (ui.refusalId != Sdk.SidecarCodeTakeBackAdmitted) {
+                                KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::refresh), KitWeight.Secondary)
+                            }
                         }
                     }
                     return@read
                 }
-                if (ui.losesSince) block("loses") { Line(stringResource(R.string.take_back_loses, takeBackDay(ui.startedAtMillis))) }
                 block("opens") { Line(stringResource(R.string.take_back_opens)) }
+                // nothing is deleted to go back, and nothing is put together (owner decision 1245)
+                if (ui.staysSince) block("stays") { Line(stringResource(R.string.take_back_stays, takeBackDay(ui.startedAtMillis))) }
+                val busy = ui.stateId == Sdk.SidecarTakeBackReturning
+                val label = stringResource(if (ui.staysSince) R.string.storage_use else R.string.take_back_title)
+                if (ui.needsNothing) {
+                    block("use") {
+                        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+                            if (ui.errorId.isNotEmpty()) Line(stringResource(takeBackError(ui.errorId)))
+                            KitButton(KitAction(label, enabled = ui.canTakeBack && !busy, onClick = actions::takeBackAsIs), KitWeight.Primary)
+                        }
+                    }
+                }
                 if (ui.hasCodeField) {
                     block("code") {
                         CodeField(
@@ -75,8 +88,8 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
                             help = null,
                             error = codeError(ui.retryAtMillis, ui.errorId, ui.codeWordPosition, ::takeBackError),
                             enabled = ui.canTakeBack,
-                            busy = ui.stateId == Sdk.SidecarTakeBackReturning,
-                            act = KitAction(stringResource(R.string.take_back_action), danger = true, onClick = actions::takeBack),
+                            busy = busy,
+                            act = KitAction(label, onClick = actions::takeBack),
                         )
                     }
                 }
@@ -88,7 +101,7 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
 @Composable
 private fun Line(text: String) = Text(text, style = KitType.body, color = TextPrimary)
 
-/** The day and the time on this device's clock: what is deleted counts from there. */
+/** The day and the time on this device's clock: what stays beside the old device's storage counts from there. */
 @Composable
 private fun takeBackDay(millis: Long): String = DateUtils.formatDateTime(
     LocalContext.current,
@@ -101,6 +114,7 @@ internal fun takeBackError(id: String): Int = when (id) {
     Sdk.SidecarCodeTakeBackNothingKept, Sdk.SidecarCodeTakeBackAdmitted -> R.string.take_back_admitted
     Sdk.SidecarCodeTakeBackUnchecked -> R.string.take_back_unchecked
     Sdk.SidecarCodeTakeBackMachines -> R.string.take_back_machines
+    Sdk.SidecarCodeTakeBackShared -> R.string.take_back_shared
     Sdk.SidecarCodeTakeBackRevoked -> R.string.take_back_revoked
     else -> lostKeysCodeError(id)
 }

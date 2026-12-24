@@ -63,6 +63,8 @@ internal class StorageLinks(
     val chooseIndexer: (() -> Unit)? = null,
     // CL10, for storage on a machine in the person's own cloud
     val cloudMachines: () -> Unit = {},
+    // to a storage of this device's own that isn't in use, by the id the device had with it
+    val takeBack: (String) -> Unit = {},
 )
 
 /** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
@@ -208,7 +210,7 @@ private fun StorageList(
                 }
             }
             // it is there also while the network's own storage can't be read
-            leftStorage(left, leftWords, actions::deleteLeft)
+            leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
         }
     }
 }
