@@ -513,7 +513,7 @@ class KitAskedTest : ScreenshotTest() {
         )
         val launch = EnclaveLaunch(
             read = kitShown("content", "", false), indexer = true, name = "mail-indexer", shape = "cpu-1",
-            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
+            terms = EnclaveTerms("mail-indexer", true, "cpu-1", "hippius", "Hippius", "S1", "eu-west", "auto", 8_000_000, true, 5_760_000_000, false),
             disclosure = notice,
         )
         var ui by mutableStateOf(

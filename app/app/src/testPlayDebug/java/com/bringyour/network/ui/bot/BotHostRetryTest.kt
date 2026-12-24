@@ -69,7 +69,7 @@ class BotHostRetryTest : ScreenshotTest() {
             }
             compose.onNodeWithText("Retry").performClick()
             compose.runOnIdle { assertEquals(next.first, index + 1, tried) }
-            for (none in listOf(fixed, SidecarHostState.Locked, SidecarHostState.Off)) {
+            for (none in listOf(fixed, SidecarHostState.Locked(), SidecarHostState.Off)) {
                 compose.runOnIdle { host = none }
                 compose.onAllNodesWithText("Retry").assertCountEquals(0)
             }
