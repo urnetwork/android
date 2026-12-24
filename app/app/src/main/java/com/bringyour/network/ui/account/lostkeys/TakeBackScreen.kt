@@ -1,0 +1,89 @@
+package com.bringyour.network.ui.account.lostkeys
+
+import android.text.format.DateUtils
+import androidx.annotation.StringRes
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.setup.TypedCode
+import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
+
+internal interface TakeBackActions {
+    fun takeBack() = Unit
+    fun refresh() = Unit
+}
+
+@Composable
+internal fun TakeBackScreen(viewModel: TakeBackViewModel, onBack: () -> Unit) {
+    val ui = viewModel.page.shown()
+    // the old device is back, or there was never one to go back to
+    val leaves = ui != null && (ui.stateId == Sdk.SidecarTakeBackReturned || ui.read.shown.body == KitBody.Empty && ui.errorId.isEmpty())
+    LaunchedEffect(leaves) { if (leaves) onBack() }
+    TakeBackFrame(ui, viewModel.hostState.now(), viewModel.code, viewModel, onBack)
+}
+
+/** The page in its frame: what is deleted first, then the code that brings the old device back. */
+@Composable
+internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedCode, actions: TakeBackActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    // the way is gone: why stands in place of the page
+    val gone = ui?.errorId?.takeIf { it.isNotEmpty() }?.let { stringResource(takeBackError(it)) }.orEmpty()
+    KitScreen(title = stringResource(R.string.take_back_title), onBack = onBack) {
+        KitColumn {
+            read(read.shown, pageWords(read, host, empty = gone, failed = stringResource(R.string.load_failed)), onRetry = actions::refresh, skeletonRows = 2) {
+                if (ui == null) return@read
+                block("loses") {
+                    Text(
+                        stringResource(if (ui.losesAll) R.string.take_back_loses_all else R.string.take_back_loses, takeBackDay(ui.startedAtMillis)),
+                        style = KitType.body,
+                        color = TextPrimary,
+                    )
+                }
+                block("opens") { Text(stringResource(R.string.take_back_opens), style = KitType.body, color = TextPrimary) }
+                if (ui.hasCodeField) {
+                    block("code") {
+                        CodeField(
+                            code = code,
+                            help = null,
+                            error = codeError(ui.retryAtMillis, ui.errorId, ui.codeWordPosition, ::takeBackError),
+                            enabled = ui.canTakeBack,
+                            busy = ui.stateId == Sdk.SidecarTakeBackReturning,
+                            act = KitAction(stringResource(R.string.take_back_action), danger = true, onClick = actions::takeBack),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The day and the time on this device's clock: what is deleted counts from there. */
+@Composable
+private fun takeBackDay(millis: Long): String = DateUtils.formatDateTime(
+    LocalContext.current,
+    millis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH,
+)
+
+@StringRes
+internal fun takeBackError(id: String): Int = when (id) {
+    Sdk.SidecarCodeTakeBackNothingKept, Sdk.SidecarCodeTakeBackAdmitted -> R.string.take_back_admitted
+    Sdk.SidecarCodeTakeBackUnchecked -> R.string.take_back_unchecked
+    Sdk.SidecarCodeTakeBackMachines -> R.string.take_back_machines
+    Sdk.SidecarCodeTakeBackRevoked -> R.string.take_back_revoked
+    else -> lostKeysCodeError(id)
+}
