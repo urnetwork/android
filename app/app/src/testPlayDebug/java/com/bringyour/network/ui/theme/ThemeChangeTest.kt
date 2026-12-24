@@ -61,9 +61,9 @@ class ThemeChangeTest {
         var made = 0
         compose.setContent {
             URNetworkTheme {
-                val page = remember { ++made }
+                val page = "page ${remember { ++made }}"
                 var typed by remember { mutableStateOf("") }
-                Text("page $page")
+                Text(page)
                 TextField(typed, { typed = it }, Modifier.testTag("field"))
             }
         }
@@ -90,8 +90,8 @@ class ThemeChangeTest {
                 onDispose { next?.let { URTheme.colors = it } }
             }
             URNetworkTheme {
-                val page = rememberSaveable { ++made }
-                Text("page $page")
+                val page = "page ${rememberSaveable { ++made }}"
+                Text(page)
             }
         }
 

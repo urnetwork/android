@@ -147,9 +147,11 @@ class OnboardingLinkLandingTest {
     @Composable
     private fun Page(name: String) {
         var text by rememberSaveable { mutableStateOf("") }
+        val named = "page $name"
+        val asked = "write in $name"
         Column {
-            Text("page $name")
-            TextField(text, { text = it }, placeholder = { Text("write in $name") })
+            Text(named)
+            TextField(text, { text = it }, placeholder = { Text(asked) })
         }
     }
 
