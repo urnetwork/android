@@ -78,32 +78,42 @@ internal class BotFileModelActions(private val model: BotFileScreenModel) : BotF
     override fun back(discard: Boolean) = model.act { back(discard) }
 }
 
-/** The file over the run, until the person goes back. No tool call, event or answer opens one. */
+/**
+ * The file over the run, until the person goes back. No tool call, event or
+ * answer opens one. A file of a Go app's source leads to its build ([onBuild]).
+ */
 @Composable
-internal fun BotFileScreen(model: BotFileScreenModel, host: BotFileHost) {
+internal fun BotFileScreen(model: BotFileScreenModel, host: BotFileHost, onBuild: ((path: String) -> Unit)? = null) {
     val shown by model.shown.collectAsStateWithLifecycle()
     if (shown.ui.closed) return
     val actions = remember(model) { BotFileModelActions(model) }
     host.Pickers()
-    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } })
+    BotFileFrame(shown, actions, onHidden = { model.act { checkpoint() } }, onBuild)
 }
 
 /** T44 to T46 in their frame, drawn from state alone. */
 @Composable
-internal fun BotFileFrame(shown: BotFileShown, actions: BotFileActions, onHidden: () -> Unit = {}) {
+internal fun BotFileFrame(shown: BotFileShown, actions: BotFileActions, onHidden: () -> Unit = {}, onBuild: ((path: String) -> Unit)? = null) {
     val ui = shown.ui
     val file = ui.file
     val conflict = ui.conflict
     when {
         file == null -> FilesFrame(ui, actions)
         conflict != null -> ConflictFrame(ui, file, conflict, actions)
-        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden)
+        shown.text != null -> EditorFrame(ui, file, shown.text, actions, onHidden, onBuild)
     }
 }
 
 /** T44: the text, with one quiet line for where it stands. */
 @Composable
-private fun EditorFrame(ui: BotFileUi, file: BotFile, text: BotFileText, actions: BotFileActions, onHidden: () -> Unit) {
+private fun EditorFrame(
+    ui: BotFileUi,
+    file: BotFile,
+    text: BotFileText,
+    actions: BotFileActions,
+    onHidden: () -> Unit,
+    onBuild: ((path: String) -> Unit)?,
+) {
     val typing = remember(file.path) { BotFileTyping(actions::edit) }
     remember(typing, text) { typing.take(text) }
     var finding by rememberSaveable(file.path) { mutableStateOf(false) }
@@ -137,6 +147,15 @@ private fun EditorFrame(ui: BotFileUi, file: BotFile, text: BotFileText, actions
             }
         },
         overflow = listOfNotNull(
+            // what is saved is what is built
+            if (onBuild != null && goSource(file.path)) {
+                KitAction(stringResource(R.string.go_app_build), enabled = !ui.dirty) {
+                    back()
+                    onBuild(file.path)
+                }
+            } else {
+                null
+            },
             if (ui.canExport) KitAction(stringResource(R.string.share)) { asking = R.string.share } else null,
             if (ui.canExport) KitAction(stringResource(R.string.bot_file_export)) { asking = R.string.bot_file_export } else null,
             if (ui.canDiscard) KitAction(stringResource(R.string.burner_discard), danger = true) { asking = R.string.burner_discard } else null,
@@ -166,6 +185,9 @@ private fun EditorFrame(ui: BotFileUi, file: BotFile, text: BotFileText, actions
         )
     }
 }
+
+/** A file that a Go app is built from (T73). */
+internal fun goSource(path: String): Boolean = path.endsWith(".go") || path.substringAfterLast('/') == "go.mod"
 
 /** What stands between the person and this file, or where it is: the first of them that is true. */
 @Composable

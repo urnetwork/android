@@ -70,6 +70,9 @@ internal class BotFileScreenModel(
 
     fun show(words: String, agent: String, exact: Boolean = false) = act { show(words, agent, exact) }
 
+    /** One of the person's own files at a line, from 1, or 0 for its start. One with drafts shows them to choose from first. */
+    fun showLine(path: String, line: Int) = act { showLine(path, "", line.toLong()) }
+
     /** One of the person's drafts, opened only while [path] still names one file that has it. */
     fun openDraft(path: String, agent: String, id: String) = act { showDraft(path, agent, id) }
 }
