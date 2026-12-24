@@ -65,6 +65,7 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
             done -> ({
                 KitButton(KitAction(stringResource(R.string.skills_open)) { actions.openImport(ui.receiptName) }, KitWeight.Primary, fill = true)
             })
+            ui.notYet -> ({ NotYetNote() })
             else -> ({ ReviewFoot(review, get, actions::review, actions::get) })
         },
     ) {
@@ -80,11 +81,15 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
                     }
                     return@read
                 }
+                if (ui.notYet) {
+                    ui.skill?.let { skill(it, text, priced = false) }
+                    return@read
+                }
                 if (ui.canLink) {
                     block("link") { FormField(stringResource(R.string.skills_paste), ui.link, actions::link, keyboard = KeyboardType.Uri) }
                 }
                 if (ui.copyOf.isNotEmpty()) note(text.copy, key = "copy")
-                ui.skill?.let { skill(it, text) }
+                ui.skill?.let { skill(it, text, priced = true) }
                 reviewAsks(review, actions::refresh, actions::accept)
                 if (preview != null) {
                     values(preview, text, editing || ui.changed, ui.fields, onEdit = { editing = !editing }, actions::field)
@@ -124,11 +129,11 @@ private fun skillText(plain: Boolean) = SkillText(
 )
 
 // the release's own card: what it does, at which commit, and what it costs, drawn before anything is read of the source
-private fun KitColumnScope.skill(skill: Skill, text: SkillText) {
+private fun KitColumnScope.skill(skill: Skill, text: SkillText, priced: Boolean) {
     group("skill") {
         SentenceRow(skill.summary, skill.detail)
         SentenceRow(skill.repository, kitFacts(skill.commit, isoDate(skill.date)))
-        KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
+        if (priced) KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
         if (skill.sites.isNotEmpty()) KitRow(title = stringResource(R.string.skills_runtime), supporting = skill.sites.joinToString())
     }
     facts(text.commands, skill.commands, "command")

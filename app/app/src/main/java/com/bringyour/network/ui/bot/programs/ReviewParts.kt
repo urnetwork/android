@@ -137,6 +137,7 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
  */
 @Composable
 internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit) {
+    if (review.problemId == Sdk.SidecarReviewProblemNotYet) return NotYetNote()
     reviewProblemWords(review.problemId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     val reviewed = review.stageId == Sdk.SidecarReviewStageReview
     if (review.stageId == Sdk.SidecarReviewStagePending || review.stageId == Sdk.SidecarReviewStageDone) return
@@ -151,6 +152,10 @@ internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onA
     )
 }
 
+/** What stands in place of an act that nobody can do yet: no button and no price beside it (D-UI-131). */
+@Composable
+internal fun NotYetNote() = KitNote(stringResource(R.string.not_available_yet))
+
 /** Why a review or its act stopped; null for nothing. */
 @Composable
 internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
@@ -159,6 +164,7 @@ internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
     Sdk.SidecarReviewProblemExpired -> stringResource(R.string.review_expired)
     Sdk.SidecarReviewProblemOffline -> stringResource(R.string.load_failed)
     Sdk.SidecarReviewProblemUnavailable -> stringResource(R.string.sidecar_state_unavailable)
+    Sdk.SidecarReviewProblemNotYet -> stringResource(R.string.not_available_yet)
     Sdk.SidecarReviewProblemNotAllowed -> stringResource(R.string.models_not_allowed)
     else -> stringResource(R.string.connected_apps_unconfirmed)
 }
