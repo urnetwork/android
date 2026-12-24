@@ -1129,7 +1129,9 @@
     <string name="bot_run_use_local">Χρήση τοπικού μοντέλου</string>
     <string name="bot_run_waiting_to_go">Σε αναμονή: %1$s</string>
     <string name="bot_runs">Εκτελέσεις</string>
+    <string name="bot_session_cut_off">Αυτό σταμάτησε όταν έκλεισε η εφαρμογή.</string>
     <string name="bot_session_files_elsewhere">Τα αρχεία αυτής της συνεδρίας βρίσκονται στη συσκευή %1$s. Ανοίξτε τα εκεί.</string>
+    <string name="bot_session_go_on">Συνέχισε</string>
     <string name="bot_session_stop_unsure">Ο πράκτορας ίσως δεν σταμάτησε. Αν εργάζεται ακόμα, σταματήστε τον ξανά.</string>
     <string name="bot_sessions_another_device">Άλλη συσκευή</string>
     <string name="bot_sessions_context_used">Σε χρήση το %1$s του περιβάλλοντος</string>
@@ -1935,6 +1937,7 @@
     <string name="cloud_delete_made">Διαγραφή όσων δημιουργήθηκαν</string>
     <string name="cloud_delete_means">Διαγράφει το μηχάνημα και τον δίσκο του στο cloud σου. Δεν μπορεί να αναιρεθεί.</string>
     <string name="cloud_delete_store_too">Διαγραφή και του αποθηκευτικού χώρου</string>
+    <string name="cloud_deleted_in_console">Τον έχω ήδη διαγράψει στην κονσόλα του cloud</string>
     <string name="cloud_disk">Δίσκος</string>
     <string name="cloud_error_access_removed">Η πρόσβαση αυτής της συσκευής καταργήθηκε στο %1$s. Συνδέσου εδώ για να το διαχειριστείς ξανά.</string>
     <string name="cloud_error_console">Η συσκευή που συνδέθηκε δεν είναι το μηχάνημα που δημιούργησες, γι’ αυτό δεν εγκρίθηκε.</string>
@@ -4048,6 +4051,7 @@
     <string name="programs_runner_this">Δεν λειτουργεί όσο η εφαρμογή της είναι κλειστή</string>
     <string name="programs_saved_file">Αποθηκεύτηκε, %1$s</string>
     <string name="programs_schedule">Προγραμματισμός</string>
+    <string name="programs_schedule_interrupted">Η τελευταία εκτέλεση σταμάτησε όταν έκλεισε η εφαρμογή.</string>
     <string name="programs_schedule_notice">Ενέργειες εκτός έγκρισης ή μετά από μη αξιόπιστη είσοδο διακόπτουν προσωρινά την εκτέλεση και σας ειδοποιούν.</string>
     <string name="programs_search">Αναζήτηση προγραμμάτων</string>
     <string name="programs_section_favorites">Αγαπημένα</string>

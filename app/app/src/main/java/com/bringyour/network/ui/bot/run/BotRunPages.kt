@@ -153,6 +153,7 @@ internal class BotRunCalls(private val pages: BotRunPages) : BotRunActions, BotR
     override fun send() = run?.send() ?: Unit
     override fun queue() = run?.queue() ?: Unit
     override fun stopTurn() = run?.stopTurn() ?: Unit
+    override fun goOn(words: String) = run?.goOn(words) ?: Unit
     override fun dismissNotice() = run?.dismissNotice() ?: Unit
     override fun command(id: String) = run?.runCommand(id) ?: Unit
     override fun chooseLocalModel(name: String) = run?.chooseLocalModel(name) ?: Unit

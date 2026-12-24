@@ -57,5 +57,8 @@ class CloudSetupWiringTest {
         assertTrue(File(ui, "bot/run/BotRunNavigation.kt").readText().contains("cloudMachine = { key -> navigate(Route.CloudMachines(key)) }"))
         // the page comes back after the delete on another page
         assertTrue(between(page, "internal fun unfinishedEnclaves(", "\n}\n").contains("LifecycleResumeEffect(page.controller) {\n        page.controller?.refresh()"))
+        // Bot's first page asks no cloud for it: it reads the network's own record alone
+        assertTrue(home.contains("cloud: CloudUnfinishedViewModel = hiltViewModel(),"))
+        assertTrue(File(ui, "account/cloud/CloudViewModel.kt").readText().contains("sidecar.openCloudUnfinishedViewController(api)"))
     }
 }

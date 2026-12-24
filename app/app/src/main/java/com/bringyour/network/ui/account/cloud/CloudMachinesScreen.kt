@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
@@ -48,6 +49,8 @@ internal interface CloudMachinesActions {
     fun setSize(sizeId: String, diskGib: Long) = Unit
     fun resize(price: CloudPrice) = Unit
     fun delete(machine: CloudMachine, withStore: Boolean) = Unit
+    // the person says that they deleted it in the cloud's own console
+    fun deleteRemoved(machine: CloudMachine, withStore: Boolean) = Unit
     fun dismissNotice() = Unit
 }
 
@@ -77,6 +80,7 @@ internal fun CloudMachinesScreen(viewModel: CloudMachinesViewModel, openKey: Str
             override fun setSize(sizeId: String, diskGib: Long) = ask { setSize(sizeId, diskGib) }
             override fun resize(price: CloudPrice) = ask { resize(price.version) }
             override fun delete(machine: CloudMachine, withStore: Boolean) = ask { delete(machine.key, withStore) }
+            override fun deleteRemoved(machine: CloudMachine, withStore: Boolean) = ask { deleteRemoved(machine.key, withStore) }
             override fun dismissNotice() = ask { dismissNotice() }
         }
     }
@@ -189,6 +193,7 @@ private const val DISK = "disk"
 private const val STOP = "stop"
 private const val RESIZE = "resize"
 private const val DELETE = "delete"
+private const val REMOVED = "removed"
 
 @Composable
 private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: CloudMachinesActions, links: CloudMachineLinks) {
@@ -228,10 +233,19 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
-            if (unfinished && machine != null) {
-                block("unfinished") { UnfinishedEnclave(machine, emptyList(), ui.needsSignIn) }
-                return@KitColumn
+            if (unfinished && machine != null) block("unfinished") { UnfinishedEnclave(machine, emptyList(), ui.needsSignIn) }
+            if (ui.canDeleteRemoved && machine != null) {
+                group("removed") {
+                    KitRow(
+                        title = stringResource(R.string.cloud_deleted_in_console),
+                        titleLines = KIT_WHOLE,
+                        enabled = idle,
+                        // one that held the storage is asked about like any other: the cloud may let this device in again by then
+                        onClick = { if (machine.holdsStore) asked = REMOVED else actions.deleteRemoved(machine, withStore = false) },
+                    )
+                }
             }
+            if (unfinished) return@KitColumn
             if (ui.needsSignIn) block("sign-in") { KitMessage(stringResource(R.string.cloud_error_sign_in), inCard = true) }
             stopped?.let { note(it, key = "reason") }
             if (ui.needsSignIn && machine == null) return@KitColumn
@@ -261,6 +275,7 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
             onDismiss = { asked = "" },
         )
         DELETE -> DeleteMachine(machine, onDelete = { actions.delete(machine, it) }, links) { asked = "" }
+        REMOVED -> DeleteMachine(machine, onDelete = { actions.deleteRemoved(machine, it) }, links) { asked = "" }
     }
 }
 
@@ -377,16 +392,16 @@ private fun MachineSize(ui: CloudMachinesUi, machine: CloudMachine, actions: Clo
 
 /**
  * What is left in the person's cloud, on Bot's first page, until it is deleted: [open] leads to the machine, where Delete is.
- * It is read again each time the page comes back, since the delete is another page's.
+ * It is read again each time the page comes back, since the delete is another page's. No cloud is asked for it.
  */
 @Composable
-internal fun unfinishedEnclaves(viewModel: CloudMachinesViewModel, open: (key: String) -> Unit): (@Composable () -> Unit)? {
-    val page = viewModel.machines
+internal fun unfinishedEnclaves(viewModel: CloudUnfinishedViewModel, open: (key: String) -> Unit): (@Composable () -> Unit)? {
+    val page = viewModel.enclaves
     LifecycleResumeEffect(page.controller) {
         page.controller?.refresh()
         onPauseOrDispose {}
     }
-    val unfinished = page.shown()?.machines.orEmpty().filter { it.isUnfinished }
+    val unfinished = page.shown()?.machines.orEmpty()
     return if (unfinished.isEmpty()) null else ({ UnfinishedEnclaveCards(unfinished, open) })
 }
 

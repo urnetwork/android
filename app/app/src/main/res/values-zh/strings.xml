@@ -1129,7 +1129,9 @@
     <string name="bot_run_use_local">使用本地模型</string>
     <string name="bot_run_waiting_to_go">等待发送：%1$s</string>
     <string name="bot_runs">运行</string>
+    <string name="bot_session_cut_off">应用关闭时，此任务已停止。</string>
     <string name="bot_session_files_elsewhere">此会话的文件在 %1$s 上。请在该设备上打开。</string>
+    <string name="bot_session_go_on">继续</string>
     <string name="bot_session_stop_unsure">智能体可能没有停止。如果它仍在工作，请再次停止。</string>
     <string name="bot_sessions_another_device">其他设备</string>
     <string name="bot_sessions_context_used">已用 %1$s 的上下文</string>
@@ -1935,6 +1937,7 @@
     <string name="cloud_delete_made">删除已创建的内容</string>
     <string name="cloud_delete_means">这会删除您云端的这台机器及其磁盘，且无法撤销。</string>
     <string name="cloud_delete_store_too">同时删除存储</string>
+    <string name="cloud_deleted_in_console">我已在云服务的控制台中删除它</string>
     <string name="cloud_disk">磁盘</string>
     <string name="cloud_error_access_removed">此设备的访问权限已在 %1$s 中移除。请在此登录以重新管理。</string>
     <string name="cloud_error_console">加入的设备不是您创建的机器，因此未获批准。</string>
@@ -4048,6 +4051,7 @@
     <string name="programs_runner_this">应用未打开时不运行</string>
     <string name="programs_saved_file">已保存，%1$s</string>
     <string name="programs_schedule">定时运行</string>
+    <string name="programs_schedule_interrupted">上次运行在应用关闭时停止了。</string>
     <string name="programs_schedule_notice">超出批准范围或读取不受信任的输入后执行操作时，运行会暂停并通知你。</string>
     <string name="programs_search">搜索程序</string>
     <string name="programs_section_favorites">收藏</string>

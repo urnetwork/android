@@ -60,6 +60,8 @@ internal data class BotSessionItem(
     val deviceName: String = "",
     val here: Boolean = false,
     val inUseHere: Boolean = false,
+    // the app closed while its agent was at work, and nothing went on since
+    val cutOff: Boolean = false,
     val current: Boolean = false,
     // of what its model can hold
     val contextPercent: Long = 0,
@@ -169,6 +171,7 @@ internal class SdkBotSessionsController(
             deviceName = row.deviceName,
             here = row.here,
             inUseHere = row.inUseHere,
+            cutOff = row.cutOff,
             current = row.current,
             contextPercent = row.contextPercent,
             contextNearFull = row.contextNearFull,

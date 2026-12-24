@@ -1129,7 +1129,9 @@
     <string name="bot_run_use_local">استخدام نموذج محلي</string>
     <string name="bot_run_waiting_to_go">في انتظار الإرسال: %1$s</string>
     <string name="bot_runs">عمليات التشغيل</string>
+    <string name="bot_session_cut_off">توقّف هذا عند إغلاق التطبيق.</string>
     <string name="bot_session_files_elsewhere">ملفات هذه الجلسة موجودة على %1$s. افتحها من هناك.</string>
+    <string name="bot_session_go_on">تابِع</string>
     <string name="bot_session_stop_unsure">ربما لم يتوقف الوكيل. إذا كان لا يزال يعمل، فأوقفه مرة أخرى.</string>
     <string name="bot_sessions_another_device">جهاز آخر</string>
     <string name="bot_sessions_context_used">استُخدم %1$s من سياقها</string>
@@ -1935,6 +1937,7 @@
     <string name="cloud_delete_made">حذف ما تم إنشاؤه</string>
     <string name="cloud_delete_means">يؤدي هذا إلى حذف الجهاز وقرصه في سحابتك. لا يمكن التراجع عن ذلك.</string>
     <string name="cloud_delete_store_too">حذف التخزين أيضًا</string>
+    <string name="cloud_deleted_in_console">لقد حذفته بالفعل من وحدة تحكم السحابة</string>
     <string name="cloud_disk">القرص</string>
     <string name="cloud_error_access_removed">أُزيل وصول هذا الجهاز في %1$s. سجّل الدخول هنا لإدارته من جديد.</string>
     <string name="cloud_error_console">الجهاز الذي انضم ليس الجهاز الذي أنشأته، لذا لم تتم الموافقة عليه.</string>
@@ -4048,6 +4051,7 @@
     <string name="programs_runner_this">لا يعمل عندما لا يكون تطبيقه مفتوحًا</string>
     <string name="programs_saved_file">تم الحفظ، %1$s</string>
     <string name="programs_schedule">جدولة</string>
+    <string name="programs_schedule_interrupted">توقّف التشغيل الأخير عند إغلاق التطبيق.</string>
     <string name="programs_schedule_notice">يتوقف التشغيل مؤقتًا ويصلك إشعار عند إجراء خارج الموافقة أو بعد إدخال غير موثوق.</string>
     <string name="programs_search">البحث في البرامج</string>
     <string name="programs_section_favorites">المفضلة</string>

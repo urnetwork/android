@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.bringyour.network.ui.account.cloud.CloudMachinesViewModel
+import com.bringyour.network.ui.account.cloud.CloudUnfinishedViewModel
 import com.bringyour.network.ui.account.cloud.unfinishedEnclaves
 import com.bringyour.network.ui.bot.attached.BotAttachedCards
 import com.bringyour.network.ui.bot.attached.BotAttachedRunsRoute
@@ -57,7 +57,7 @@ internal fun BotRunScreen(
     destinations: BotRunDestinations,
     viewModel: BotRunViewModel = hiltViewModel(),
     attached: BotAttachedViewModel = hiltViewModel(),
-    cloud: CloudMachinesViewModel = hiltViewModel(),
+    cloud: CloudUnfinishedViewModel = hiltViewModel(),
 ) {
     val file by viewModel.files.shown.collectAsStateWithLifecycle()
     if (!file.ui.closed) {

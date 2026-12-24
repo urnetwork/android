@@ -1129,7 +1129,9 @@
     <string name="bot_run_use_local">Utiliser un modèle local</string>
     <string name="bot_run_waiting_to_go">En attente : %1$s</string>
     <string name="bot_runs">Exécutions</string>
+    <string name="bot_session_cut_off">Ce travail s’est arrêté à la fermeture de l’app.</string>
     <string name="bot_session_files_elsewhere">Les fichiers de cette session se trouvent sur %1$s. Ouvrez-les là-bas.</string>
+    <string name="bot_session_go_on">Continue</string>
     <string name="bot_session_stop_unsure">L’agent ne s’est peut-être pas arrêté. S’il travaille encore, arrêtez-le à nouveau.</string>
     <string name="bot_sessions_another_device">Un autre appareil</string>
     <string name="bot_sessions_context_used">%1$s de son contexte utilisé</string>
@@ -1935,6 +1937,7 @@
     <string name="cloud_delete_made">Supprimer ce qui a été créé</string>
     <string name="cloud_delete_means">Cela supprime la machine et son disque dans votre cloud. C’est irréversible.</string>
     <string name="cloud_delete_store_too">Supprimer aussi le stockage</string>
+    <string name="cloud_deleted_in_console">Je l’ai déjà supprimé dans la console du cloud</string>
     <string name="cloud_disk">Disque</string>
     <string name="cloud_error_access_removed">L’accès de cet appareil a été retiré dans %1$s. Connectez-vous ici pour la gérer à nouveau.</string>
     <string name="cloud_error_console">L’appareil qui a rejoint n’est pas la machine que vous avez créée, il n’a donc pas été approuvé.</string>
@@ -4048,6 +4051,7 @@
     <string name="programs_runner_this">Ne fonctionne pas quand son application est fermée</string>
     <string name="programs_saved_file">Enregistré, %1$s</string>
     <string name="programs_schedule">Planifier</string>
+    <string name="programs_schedule_interrupted">La dernière exécution s’est arrêtée à la fermeture de l’app.</string>
     <string name="programs_schedule_notice">Une action hors autorisation ou après des données non fiables suspend l’exécution et vous avertit.</string>
     <string name="programs_search">Rechercher des programmes</string>
     <string name="programs_section_favorites">Favoris</string>

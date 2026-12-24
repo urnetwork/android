@@ -240,6 +240,18 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // the cloud lets this device in no more: the person may have deleted it there themselves
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unfinishedEnclaveShutOut() = draw("cloud-unfinished-shut-out-compact") {
+        Machines(
+            machines.copy(
+                machines = listOf(unfinished), openKey = unfinished.key, machine = unfinished, needsSignIn = true, canSignIn = true, canDeleteRemoved = true,
+                notice = CloudNotice(Sdk.SidecarCloudMachineNoticeRefused, Sdk.SidecarCloudErrorAccessRemoved),
+            ),
+        )
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun unfinishedEnclaveGoing() = draw("cloud-unfinished-deleting-expanded") {

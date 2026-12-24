@@ -77,6 +77,7 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitFrame
 import com.bringyour.network.ui.kit.KitMenuButton
+import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -135,6 +136,8 @@ internal interface BotRunActions {
     fun send() = Unit
     fun queue() = Unit
     fun stopTurn() = Unit
+    // a session that was cut off goes on: [words] are sent as the person's message, and what the composer holds stays
+    fun goOn(words: String) = Unit
     fun dismissNotice() = Unit
     // an Sdk.SidecarBotCommand* value
     fun command(id: String) = Unit
@@ -528,6 +531,10 @@ private fun BotRunFoot(
                 .semantics { liveRegion = LiveRegionMode.Polite },
             style = KitType.detail, color = if (failed) Red else TextMuted,
         )
+    }
+    if (ui?.session?.cutOff == true) {
+        val words = stringResource(R.string.bot_session_go_on)
+        KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
     ui?.model?.let { BotRunHold(it, actions) }
     if (thread != null) BotWaitingToGo(thread)

@@ -1172,7 +1172,9 @@
     <string name="bot_run_use_local">Use a local model</string>
     <string name="bot_run_waiting_to_go">Waiting to go: %1$s</string>
     <string name="bot_runs">Runs</string>
+    <string name="bot_session_cut_off">This stopped when the app closed.</string>
     <string name="bot_session_files_elsewhere">The files of this session are on %1$s. Open them there.</string>
+    <string name="bot_session_go_on">Go on</string>
     <string name="bot_session_stop_unsure">The agent may not have stopped. If it’s still working, stop it again.</string>
     <string name="bot_sessions_another_device">Another device</string>
     <string name="bot_sessions_context_used">%1$s of its context used</string>
@@ -1980,6 +1982,7 @@
     <string name="cloud_delete_made">Delete what was made</string>
     <string name="cloud_delete_means">This deletes the machine and its disk in your cloud. It can’t be undone.</string>
     <string name="cloud_delete_store_too">Delete the store too</string>
+    <string name="cloud_deleted_in_console">I’ve already deleted it in the cloud’s console</string>
     <string name="cloud_disk">Disk</string>
     <string name="cloud_error_access_removed">This device’s access was removed in %1$s. Sign in here to manage it again.</string>
     <string name="cloud_error_console">The device that joined isn’t the machine you made, so it wasn’t approved.</string>
@@ -4108,6 +4111,7 @@
     <string name="programs_runner_this">Doesn’t run while its app is away</string>
     <string name="programs_saved_file">Saved, %1$s</string>
     <string name="programs_schedule">Schedule</string>
+    <string name="programs_schedule_interrupted">The last run stopped when the app closed.</string>
     <string name="programs_schedule_notice">Actions beyond this approval or after untrusted input pause the run and notify you.</string>
     <string name="programs_search">Search programs</string>
     <string name="programs_section_favorites">Favorites</string>

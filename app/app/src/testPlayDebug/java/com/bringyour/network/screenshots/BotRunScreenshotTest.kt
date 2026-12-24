@@ -383,6 +383,24 @@ class BotRunScreenshotTest : ScreenshotTest() {
         compose.runOnIdle { assertEquals(listOf("send", "queue"), said) }
     }
 
+    // decision 1260: what the app's close cut off goes on only when the person says so, in their own language, and what they typed stays
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aSessionThatTheAppsCloseCutOff() {
+        val said = mutableListOf<String>()
+        val actions = object : BotRunActions {
+            override fun goOn(words: String) { said += words }
+        }
+        val cut = run.copy(session = run.session?.copy(running = false, cutOff = true), canStop = false, canQueue = false, canGoOn = true)
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(cut, thread, TextFieldValue("Also the docs"), actions) }
+        }
+        compose.captureWindow("bot-run-cut-off-compact")
+        compose.onNodeWithText("Go on").performClick()
+        compose.onNodeWithText("Also the docs").assertExists()
+        compose.runOnIdle { assertEquals(listOf("Go on"), said) }
+    }
+
     @Composable
     private fun Frame(
         ui: BotRunUi?,
