@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Načtením obrázků z webu se odesílatel dozví, že jste tuto zprávu otevřeli a kdy.</string>
     <string name="burner_load_images_off">Toto zařízení nemůže načítat obrázky z webu.</string>
     <string name="burner_login_mail_from">Kdo poslal poštu</string>
+    <string name="burner_logins">Přihlašovací údaje</string>
     <string name="burner_logins_failed">Přihlašovací údaje se nepodařilo načíst.</string>
     <string name="burner_logins_not_consented">Toto zařízení nemůže číst vaše přihlašovací údaje.</string>
     <string name="burner_look_further">Hledat dál do minulosti</string>
     <string name="burner_mail_off">Pošta pro tuto síť zatím není zapnutá</string>
+    <string name="burner_mail_off_gives">S poštou získáte adresu a místo pro své přihlašovací údaje.</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
     <string name="burner_mail_tools_events">Přidávat události z pošty</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Tato adresa vypadá jako známé jméno, ale píše se jinak.</string>
     <string name="private_address_number">Tato adresa je číslo, ne jméno. Ujistěte se, že víte, kam vede.</string>
     <string name="private_address_unreadable">Tuto adresu nelze přečíst. Ujistěte se, že víte, kam vede.</string>
+    <string name="private_already_sent">Už odesláno: %1$s</string>
     <string name="private_call_length">Počet znaků: %1$d</string>
     <string name="private_cannot_answer">Toto zařízení nemůže ověřit, že jste to vy, takže nemůže odpovědět.</string>
     <string name="private_commits">Commity se nemění. Pokud je tento text v některém z nich, změňte heslo nebo klíč.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Toto nelze použít.</string>
     <string name="programs_inputs">Vstupy</string>
     <string name="programs_left_out">Vynecháno</string>
-    <string name="programs_link_warning">Kdokoli s odkazem může číst popis. Přihlášení mohou importovat, dokud odkaz poskytuje ověřené zařízení.</string>
+    <string name="programs_link_warning">Kdokoli s odkazem uvidí název programu, jeho popis a název vaší sítě. Agenty programu uvidí a program mohou importovat jen přihlášení členové vaší sítě, dokud odkaz poskytuje ověřené zařízení.</string>
     <string name="programs_local_month_saving">Úspora čekáním na tomto zařízení tento měsíc (UTC) je %1$s</string>
     <string name="programs_manifest">Pouze program a pokyny</string>
     <string name="programs_merge">Sloučit a odeslat</string>

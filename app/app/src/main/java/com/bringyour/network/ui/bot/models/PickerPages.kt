@@ -60,7 +60,7 @@ internal fun PickerCombination(ui: PickerUi, combination: CombinationUi, actions
         group("what") {
             KitRow(
                 title = modelPriceWords(row, locale),
-                supporting = kitFacts(row.privacy, row.holder, row.reason, row.efforts.joinToString(" · ").ifEmpty { null }),
+                supporting = kitFacts(listOf(row.privacy, row.holder, row.reason) + row.efforts),
             )
             combination.members.forEach { KitRow(it.name, supporting = modelMemberWords(it, named = false)) }
         }

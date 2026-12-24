@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">ウェブ上の画像を読み込むと、このメッセージを開いたことと開いた時刻が送信者に伝わります。</string>
     <string name="burner_load_images_off">このデバイスではウェブ上の画像を読み込めません。</string>
     <string name="burner_login_mail_from">メールの送信元</string>
+    <string name="burner_logins">ログイン情報</string>
     <string name="burner_logins_failed">ログイン情報を読み取れませんでした。</string>
     <string name="burner_logins_not_consented">このデバイスではログイン情報を読み取れません。</string>
     <string name="burner_look_further">さらに前を探す</string>
     <string name="burner_mail_off">このネットワークではまだメールが有効ではありません</string>
+    <string name="burner_mail_off_gives">メールを有効にすると、アドレスとログイン情報の保管場所が使えます。</string>
     <string name="burner_mail_tools">メールツール</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
     <string name="burner_mail_tools_events">メールから予定を追加</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">このアドレスは有名な名前に似ていますが、つづりが違います。</string>
     <string name="private_address_number">このアドレスは名前ではなく数字です。送信先を確認してください。</string>
     <string name="private_address_unreadable">このアドレスは読み取れません。送信先に心当たりがあることを確認してください。</string>
+    <string name="private_already_sent">送信済み: %1$s</string>
     <string name="private_call_length">文字数: %1$d</string>
     <string name="private_cannot_answer">このデバイスでは本人確認ができないため、回答できません。</string>
     <string name="private_commits">コミットは変更されません。この文字列がコミットに含まれている場合は、パスワードまたは鍵を変更してください。</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">これは使用できません。</string>
     <string name="programs_inputs">入力</string>
     <string name="programs_left_out">含まれないもの</string>
-    <string name="programs_link_warning">リンクを持つ人は誰でも説明を読めます。確認済み端末がリンクを提供している間、サインインした人がインポートできます。</string>
+    <string name="programs_link_warning">リンクを持つ人は誰でも、プログラムの名前と説明、あなたのネットワークの名前を見られます。エージェントを見たりインポートしたりできるのは、サインインしたあなたのネットワークのメンバーだけです。確認済み端末がリンクを提供している間に限ります。</string>
     <string name="programs_local_month_saving">今月（UTC）このデバイスで待機して %1$s を節約しました</string>
     <string name="programs_manifest">プログラムと指示のみ</string>
     <string name="programs_merge">マージしてプッシュ</string>

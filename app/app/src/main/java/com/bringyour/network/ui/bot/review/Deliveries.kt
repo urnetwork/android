@@ -2,6 +2,7 @@ package com.bringyour.network.ui.bot.review
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.programTime
 import com.bringyour.network.ui.bot.programs.strings
@@ -27,6 +29,7 @@ import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSplitRow
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.PageRead
@@ -188,7 +191,8 @@ internal fun VerdictText(review: DeliveryVerdict) {
         severityWord(review.severityId)?.let { KitChip(it, if (review.severityId == Sdk.SidecarReviewSeverityMinor) KitTone.Caution else KitTone.Danger) }
         review.reasons.forEach { reason ->
             Text(untrusted(reason.finding), style = KitType.body, color = TextPrimary)
-            KitNote(kitFacts(untrusted(reason.criterion), untrusted(reason.evidence)).orEmpty())
+            Labelled(stringResource(R.string.delivery_review_criterion), reason.criterion)
+            Labelled(stringResource(R.string.delivery_review_evidence), reason.evidence)
         }
         if (review.actionText.isNotEmpty()) {
             KitCode(untrusted(review.actionText), words = true)
@@ -201,16 +205,31 @@ internal fun VerdictText(review: DeliveryVerdict) {
 
 @Composable
 private fun ActionText(act: DeliveryAct) {
-    act.fields.forEach { (name, value) ->
-        Text(untrusted(name), style = KitType.detail, color = TextMuted)
-        Text(untrusted(value), style = KitType.body, color = TextPrimary)
-    }
+    act.fields.forEach { (name, value) -> Labelled(fieldWord(name), value) }
     if (act.subject.isNotEmpty()) Text(untrusted(act.subject), style = KitType.body, color = TextPrimary)
     act.text.forEach { Text(untrusted(it), style = KitType.body, color = TextPrimary) }
     act.sections.forEach { (title, lines) ->
         Text(untrusted(title), style = KitType.detail, color = TextMuted)
         lines.forEach { Text(untrusted(it), style = KitType.body, color = TextPrimary) }
     }
+}
+
+/** A quiet label with its untrusted value whole beside it, or under it where it doesn't fit; nothing where there is no value. */
+@Composable
+private fun Labelled(label: String, value: String) {
+    if (value.isBlank()) return
+    KitSplitRow(
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        start = { Text(label, style = KitType.detail, color = TextMuted) },
+        end = { Text(untrusted(value), style = KitType.detail, color = TextPrimary) },
+    )
+}
+
+/** The app's word for a value the core names; one the app has no word for keeps the core's. */
+@Composable
+private fun fieldWord(name: String): String = when (name) {
+    "recipients" -> stringResource(R.string.programs_recipients)
+    else -> untrusted(name)
 }
 
 @Composable

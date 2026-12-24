@@ -30,6 +30,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
@@ -46,10 +47,12 @@ import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.writtenIn
 import com.bringyour.sdk.Sdk
 import java.time.DayOfWeek
 import java.time.Instant
@@ -177,6 +180,7 @@ private fun KitColumnScope.form(form: ScheduleForm, text: ScheduleText, actions:
         form.runners.forEach { runner ->
             KitRow(
                 title = untrusted(runner.name),
+                titleLines = KIT_WHOLE,
                 supporting = runnerUnfitWords(runner.unfitId),
                 end = KitEnd.Choice(runner.key == form.runner),
                 enabled = runner.unfitId == Sdk.SidecarRunnerFits,
@@ -195,6 +199,7 @@ private fun KitColumnScope.form(form: ScheduleForm, text: ScheduleText, actions:
         form.finishes.forEach { finish ->
             KitRow(
                 title = untrusted(finish.branch),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(untrusted(finish.repository), finishWords(finish)),
                 end = KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true) { actions.removeFinish(finish.key) }),
             )
@@ -321,7 +326,7 @@ private fun ReachRow(title: Int, names: List<String>, onOpen: () -> Unit) {
     KitRow(
         title = stringResource(title),
         supporting = names.take(3).joinToString { untrusted(it) }.ifEmpty { null },
-        end = KitEnd.Go(if (names.isEmpty()) stringResource(R.string.none) else names.size.toString()),
+        end = KitEnd.Go(if (names.isEmpty()) stringResource(R.string.none) else kitCount(names.size)),
         onClick = onOpen,
     )
 }
@@ -388,11 +393,11 @@ internal fun scheduleTimeWords(time: ScheduleTime): String {
 @Composable
 private fun clockWords(hour: Int, minute: Int, locale: Locale): String {
     val pattern = DateFormat.getBestDateTimePattern(locale, if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hm")
-    return LocalTime.of(hour, minute).format(DateTimeFormatter.ofPattern(pattern, locale))
+    return LocalTime.of(hour, minute).format(DateTimeFormatter.ofPattern(pattern).writtenIn(locale))
 }
 
 internal fun scheduleDate(date: String, locale: Locale): String? = runCatching { LocalDate.parse(date) }.getOrNull()
-    ?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    ?.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).writtenIn(locale))
 
 // all of what the approval will allow: what is new first, then what is accepted by itself, then the terms whole
 private fun KitColumnScope.terms(terms: ScheduleTerms, review: ReviewUi, text: ScheduleText, actions: ScheduleActions) {
@@ -438,6 +443,7 @@ private fun KitColumnScope.terms(terms: ScheduleTerms, review: ReviewUi, text: S
         terms.agents.forEach { agent ->
             KitRow(
                 title = untrusted(agent.name),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(
                     untrusted(agent.model),
                     agent.label,
@@ -486,11 +492,12 @@ private fun AllowedRows(terms: ScheduleTerms) {
     (terms.calendars + terms.connections).forEach { link ->
         KitRow(
             title = untrusted(link.label),
+            titleLines = KIT_WHOLE,
             supporting = kitFacts(untrusted(link.link), untrusted(link.target), link.methods.joinToString()),
         )
     }
     terms.finishes.forEach { finish ->
-        SentenceRow(untrusted(finish.repository) + " · " + untrusted(finish.branch), finishWords(finish))
+        SentenceRow(kitFacts(untrusted(finish.repository), untrusted(finish.branch)).orEmpty(), finishWords(finish))
     }
 }
 
@@ -623,6 +630,7 @@ private fun ReachSheet(kindId: String, reach: ScheduleReach, bad: Boolean, actio
                 names.forEach { name ->
                     KitRow(
                         title = untrusted(name),
+                        titleLines = KIT_WHOLE,
                         end = KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true) { actions.removeReach(kindId, name) }),
                     )
                 }

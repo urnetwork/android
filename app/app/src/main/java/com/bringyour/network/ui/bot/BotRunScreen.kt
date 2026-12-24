@@ -79,10 +79,10 @@ internal fun BotRunScreen(
         val runs = elsewhere?.open.orEmpty()
         BotRunHere(
             pages = viewModel.pages, calls = viewModel.calls, host = host, routes = destinations.routes, links = links,
-            work = {
+            work = { low ->
                 // the first use of the app's parts, until this one is used (T68)
                 if (ready) FirstSuggestion(burner = false, used = session != null) { destinations.routes.models?.invoke() }
-                plan?.invoke()
+                plan?.invoke(low)
             },
             onOpen = { destinations.open(it) },
             onFirstPass = { viewModel.tellFirstPass() },

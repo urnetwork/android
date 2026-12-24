@@ -1197,10 +1197,12 @@
     <string name="burner_load_images_note">Loading images from the web tells the sender that you opened this message, and when.</string>
     <string name="burner_load_images_off">This device can’t load images from the web.</string>
     <string name="burner_login_mail_from">Who has sent mail</string>
+    <string name="burner_logins">Logins</string>
     <string name="burner_logins_failed">Couldn’t read your logins.</string>
     <string name="burner_logins_not_consented">This device can’t read your logins.</string>
     <string name="burner_look_further">Look further back</string>
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
+    <string name="burner_mail_off_gives">Mail gives you an address and a place for your logins.</string>
     <string name="burner_mail_tools">Mail tools</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
     <string name="burner_mail_tools_events">Add events from mail</string>
@@ -3037,6 +3039,7 @@
     <string name="private_address_lookalike">This address looks like a well-known name, but it’s spelled differently.</string>
     <string name="private_address_number">This address is a number, not a name. Make sure you know where it goes.</string>
     <string name="private_address_unreadable">This address can’t be read. Make sure you know where it goes.</string>
+    <string name="private_already_sent">Already sent to %1$s</string>
     <string name="private_call_length">Characters: %1$d</string>
     <string name="private_cannot_answer">This device can’t check that it’s you, so it can’t answer.</string>
     <string name="private_commits">Commits aren’t changed. If this text is in one, change the password or key.</string>
@@ -3202,7 +3205,7 @@
     <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
     <string name="programs_left_out">Left out</string>
-    <string name="programs_link_warning">Anyone with the link can read the description. Signed-in viewers can import while a verified device serves the link.</string>
+    <string name="programs_link_warning">Anyone with the link sees the program’s name, its description and your network’s name. Only members of your network who sign in can see its agents and import it, while a verified device serves the link.</string>
     <string name="programs_local_month_saving">Saved %1$s by waiting on this device this month (UTC)</string>
     <string name="programs_manifest">Program and instructions only</string>
     <string name="programs_merge">Merge and push</string>

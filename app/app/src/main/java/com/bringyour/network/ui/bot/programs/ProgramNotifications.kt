@@ -4,12 +4,14 @@ import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.MemberFollow
+import com.bringyour.network.sidecar.NoticeOwner
 import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarProgramNotice
@@ -25,8 +27,14 @@ import kotlinx.coroutines.CoroutineScope
 internal class ProgramNotifications(private val context: Context, host: SdkSidecarHost, worker: ExecutorService) {
     private val manager by lazy { NotificationManagerCompat.from(context) }
 
-    // on the worker
-    private val posted = mutableSetOf<String>()
+    // on the worker. They name the member's programs.
+    private val owner = NoticeOwner { keep ->
+        runCatching {
+            manager.activeNotifications
+                .filter { it.id == ID && !keep(it.notification.extras.getString(OWNER).orEmpty()) }
+                .forEach { manager.cancel(it.tag, ID) }
+        }
+    }
 
     private val follow: MemberFollow<SidecarProgramNoticesViewController> = MemberFollow(
         host,
@@ -34,11 +42,7 @@ internal class ProgramNotifications(private val context: Context, host: SdkSidec
         open = { sidecar, api -> sidecar.openProgramNoticesViewController(api) },
         listen = { controller, changed -> controller.addListener { changed() } },
         changed = ::tell,
-        // they name the programs of the member who left
-        ended = {
-            posted.forEach { key -> runCatching { manager.cancel(key, ID) } }
-            posted.clear()
-        },
+        owner = owner,
     )
 
     fun start(scope: CoroutineScope) = follow.start(scope)
@@ -83,14 +87,15 @@ internal class ProgramNotifications(private val context: Context, host: SdkSidec
             of(untrusted(notice.name).ifEmpty { programs })
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
                 .setPublicVersion(of(programs).build())
+                .addExtras(Bundle().apply { putString(OWNER, owner.id) })
                 .build(),
         )
-        posted += notice.key
     }.isSuccess
 
     private companion object {
         const val CHANNEL = "program_finishes"
         const val ID = 7_503
+        const val OWNER = "com.bringyour.network.notice_owner"
     }
 }
 

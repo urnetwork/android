@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Als je afbeeldingen van het web laadt, ziet de afzender dat je dit bericht hebt geopend, en wanneer.</string>
     <string name="burner_load_images_off">Dit apparaat kan geen afbeeldingen van het web laden.</string>
     <string name="burner_login_mail_from">Wie heeft gemaild</string>
+    <string name="burner_logins">Inloggegevens</string>
     <string name="burner_logins_failed">Je inloggegevens konden niet worden gelezen.</string>
     <string name="burner_logins_not_consented">Dit apparaat kan je inloggegevens niet lezen.</string>
     <string name="burner_look_further">Verder terug zoeken</string>
     <string name="burner_mail_off">Mail staat nog niet aan voor dit netwerk</string>
+    <string name="burner_mail_off_gives">Met mail krijg je een adres en een plek voor je inloggegevens.</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
     <string name="burner_mail_tools_events">Afspraken uit mail toevoegen</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Dit adres lijkt op een bekende naam, maar is anders gespeld.</string>
     <string name="private_address_number">Dit adres is een nummer, geen naam. Zorg dat je weet waar het heen gaat.</string>
     <string name="private_address_unreadable">Dit adres kan niet worden gelezen. Zorg dat je weet waar het naartoe gaat.</string>
+    <string name="private_already_sent">Al verzonden naar %1$s</string>
     <string name="private_call_length">Tekens: %1$d</string>
     <string name="private_cannot_answer">Dit apparaat kan niet controleren of jij het bent en kan dus niet antwoorden.</string>
     <string name="private_commits">Commits veranderen niet. Staat deze tekst in een commit, wijzig dan het wachtwoord of de sleutel.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Dit kan niet worden gebruikt.</string>
     <string name="programs_inputs">Invoer</string>
     <string name="programs_left_out">Weggelaten</string>
-    <string name="programs_link_warning">Iedereen met de link kan de beschrijving lezen. Na aanmelding is importeren mogelijk zolang een geverifieerd apparaat de link aanbiedt.</string>
+    <string name="programs_link_warning">Iedereen met de link ziet de naam van het programma, de beschrijving en de naam van je netwerk. Alleen aangemelde leden van je netwerk kunnen de agents zien en het programma importeren, zolang een geverifieerd apparaat de link aanbiedt.</string>
     <string name="programs_local_month_saving">Deze maand (UTC) %1$s bespaard door te wachten op dit apparaat</string>
     <string name="programs_manifest">Alleen programma en instructies</string>
     <string name="programs_merge">Samenvoegen en pushen</string>

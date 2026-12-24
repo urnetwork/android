@@ -44,6 +44,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
@@ -237,7 +238,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
                         KitRow(
                             title = everyone,
                             supporting = kitFacts(ui.networkName, ui.block.takeIf { it.isNotEmpty() }?.let(::pageAddress)),
-                            end = KitEnd.Go(ui.endpointCount.toString()),
+                            end = KitEnd.Go(kitCount(ui.endpointCount)),
                             onClick = actions::openEveryone,
                         )
                     }
@@ -249,7 +250,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
             KitRow(
                 title = device.shownName(),
                 supporting = device.facts(),
-                end = KitEnd.Go(bridgeStatus(device.statusId)?.let { stringResource(it) } ?: device.offerCount.toString()),
+                end = KitEnd.Go(bridgeStatus(device.statusId)?.let { stringResource(it) } ?: kitCount(device.offerCount)),
                 onClick = { actions.openDevice(device.key) },
             )
         }
@@ -395,7 +396,7 @@ private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: 
     val blocked = stringResource(R.string.blocked)
     KitChoice(
         options = listOf(KitOption("", all)) + ui.filters.map {
-            KitOption(it.id, kitFacts(if (it.id == Sdk.SidecarBridgeFilterBlocked) blocked else sections[it.id], it.count.toString()).orEmpty())
+            KitOption(it.id, kitFacts(if (it.id == Sdk.SidecarBridgeFilterBlocked) blocked else sections[it.id], kitCount(it.count)).orEmpty())
         },
         selected = ui.filterId,
         onSelect = actions::filter,
@@ -533,9 +534,9 @@ private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, headin
             KitRow(title = pageAddress(rule.rule), titleStyle = KitType.code)
             KitFacts(
                 listOf(
-                    KitFact(stringResource(R.string.bridge_own_device), rule.ownCount.toString()),
-                    KitFact(stringResource(R.string.bridge_member_device), rule.memberCount.toString()),
-                    KitFact(stringResource(R.string.bridge_tagged_device), rule.taggedCount.toString()),
+                    KitFact(stringResource(R.string.bridge_own_device), kitCount(rule.ownCount)),
+                    KitFact(stringResource(R.string.bridge_member_device), kitCount(rule.memberCount)),
+                    KitFact(stringResource(R.string.bridge_tagged_device), kitCount(rule.taggedCount)),
                 ),
             )
         }

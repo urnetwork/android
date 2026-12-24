@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Web’deki görselleri yüklerseniz gönderen bu iletiyi açtığınızı ve ne zaman açtığınızı öğrenir.</string>
     <string name="burner_load_images_off">Bu cihaz web’deki görselleri yükleyemiyor.</string>
     <string name="burner_login_mail_from">Kimler e-posta gönderdi</string>
+    <string name="burner_logins">Oturum açma bilgileri</string>
     <string name="burner_logins_failed">Oturum açma bilgileriniz okunamadı.</string>
     <string name="burner_logins_not_consented">Bu cihaz oturum açma bilgilerinizi okuyamaz.</string>
     <string name="burner_look_further">Daha geriye bak</string>
     <string name="burner_mail_off">Bu ağ için e-posta henüz açık değil</string>
+    <string name="burner_mail_off_gives">E-posta size bir adres ve oturum açma bilgileriniz için bir yer verir.</string>
     <string name="burner_mail_tools">E-posta araçları</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
     <string name="burner_mail_tools_events">Postalardan etkinlik ekle</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Bu adres bilinen bir ada benziyor ama farklı yazılıyor.</string>
     <string name="private_address_number">Bu adres bir ad değil, sayı. Nereye gittiğini bildiğinizden emin olun.</string>
     <string name="private_address_unreadable">Bu adres okunamıyor. Nereye gittiğini bildiğinizden emin olun.</string>
+    <string name="private_already_sent">Zaten gönderildi: %1$s</string>
     <string name="private_call_length">Karakter sayısı: %1$d</string>
     <string name="private_cannot_answer">Bu cihaz sizin olduğunuzu doğrulayamıyor, bu yüzden yanıt veremez.</string>
     <string name="private_commits">Commit’ler değişmez. Bu metin bir commit’te varsa parolayı veya anahtarı değiştirin.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Bu kullanılamaz.</string>
     <string name="programs_inputs">Girdiler</string>
     <string name="programs_left_out">Dahil edilmeyenler</string>
-    <string name="programs_link_warning">Bağlantıya sahip herkes açıklamayı okuyabilir. Doğrulanmış bir cihaz bağlantıyı sunarken oturum açanlar içe aktarabilir.</string>
+    <string name="programs_link_warning">Bağlantıya sahip herkes programın adını, açıklamasını ve ağınızın adını görür. Ajanlarını yalnızca ağınızın oturum açan üyeleri görebilir ve programı içe aktarabilir; bunun için doğrulanmış bir cihazın bağlantıyı sunması gerekir.</string>
     <string name="programs_local_month_saving">Bu ay (UTC) bu cihazda bekleyerek %1$s tasarruf ettiniz</string>
     <string name="programs_manifest">Yalnız program ve talimatlar</string>
     <string name="programs_merge">Birleştir ve gönder</string>

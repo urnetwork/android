@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">वेब से इमेज लोड करने पर भेजने वाले को पता चलता है कि आपने यह संदेश खोला, और कब।</string>
     <string name="burner_load_images_off">यह डिवाइस वेब से इमेज लोड नहीं कर सकता।</string>
     <string name="burner_login_mail_from">किसने मेल भेजी</string>
+    <string name="burner_logins">लॉगिन</string>
     <string name="burner_logins_failed">आपके लॉगिन नहीं पढ़े जा सके।</string>
     <string name="burner_logins_not_consented">यह डिवाइस आपके लॉगिन नहीं पढ़ सकता।</string>
     <string name="burner_look_further">और पीछे देखें</string>
     <string name="burner_mail_off">इस नेटवर्क के लिए मेल अभी चालू नहीं है</string>
+    <string name="burner_mail_off_gives">मेल से आपको एक पता और अपने लॉगिन रखने की जगह मिलती है।</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
     <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
     <string name="burner_mail_tools_events">मेल से इवेंट जोड़ें</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">यह पता किसी जाने-माने नाम जैसा दिखता है, लेकिन इसकी वर्तनी अलग है।</string>
     <string name="private_address_number">यह पता एक संख्या है, नाम नहीं। पक्का करें कि आप जानते हैं यह कहाँ जाता है।</string>
     <string name="private_address_unreadable">यह पता पढ़ा नहीं जा सकता। पक्का करें कि आपको पता है यह कहाँ जाता है।</string>
+    <string name="private_already_sent">पहले ही भेजा जा चुका है: %1$s</string>
     <string name="private_call_length">वर्ण: %1$d</string>
     <string name="private_cannot_answer">यह डिवाइस जाँच नहीं सकता कि यह आप ही हैं, इसलिए जवाब नहीं दे सकता।</string>
     <string name="private_commits">कमिट नहीं बदलते। अगर यह टेक्स्ट किसी कमिट में है, तो पासवर्ड या कुंजी बदलें।</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">इसका इस्तेमाल नहीं किया जा सकता।</string>
     <string name="programs_inputs">इनपुट</string>
     <string name="programs_left_out">शामिल नहीं किया गया</string>
-    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति विवरण पढ़ सकता है। सत्यापित डिवाइस से लिंक उपलब्ध होने पर साइन इन करके आयात किया जा सकता है।</string>
+    <string name="programs_link_warning">लिंक वाला कोई भी व्यक्ति प्रोग्राम का नाम, उसका विवरण और आपके नेटवर्क का नाम देख सकता है। केवल आपके नेटवर्क के साइन इन किए हुए सदस्य उसके एजेंट देख सकते हैं और उसे आयात कर सकते हैं, जब तक कोई सत्यापित डिवाइस लिंक उपलब्ध कराता है।</string>
     <string name="programs_local_month_saving">इस महीने (UTC) इस डिवाइस पर इंतज़ार करके %1$s बचाए</string>
     <string name="programs_manifest">सिर्फ़ प्रोग्राम और निर्देश</string>
     <string name="programs_merge">मर्ज करें और पुश करें</string>

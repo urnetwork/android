@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Wenn du Bilder aus dem Web lädst, erfährt der Absender, dass und wann du diese Nachricht geöffnet hast.</string>
     <string name="burner_load_images_off">Dieses Gerät kann keine Bilder aus dem Web laden.</string>
     <string name="burner_login_mail_from">Wer geschrieben hat</string>
+    <string name="burner_logins">Anmeldedaten</string>
     <string name="burner_logins_failed">Deine Anmeldedaten konnten nicht gelesen werden.</string>
     <string name="burner_logins_not_consented">Dieses Gerät kann deine Anmeldedaten nicht lesen.</string>
     <string name="burner_look_further">Weiter zurück suchen</string>
     <string name="burner_mail_off">E-Mail ist für dieses Netzwerk noch nicht aktiviert</string>
+    <string name="burner_mail_off_gives">Mit E-Mail bekommst du eine Adresse und einen Platz für deine Anmeldedaten.</string>
     <string name="burner_mail_tools">E-Mail-Werkzeuge</string>
     <string name="burner_mail_tools_checking_access">Zugriff auf E-Mail-Werkzeuge wird geprüft</string>
     <string name="burner_mail_tools_events">Termine aus E-Mails hinzufügen</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Diese Adresse sieht aus wie ein bekannter Name, wird aber anders geschrieben.</string>
     <string name="private_address_number">Diese Adresse ist eine Zahl, kein Name. Vergewissere dich, dass du weißt, wohin sie führt.</string>
     <string name="private_address_unreadable">Diese Adresse lässt sich nicht lesen. Stelle sicher, dass du weißt, wohin sie führt.</string>
+    <string name="private_already_sent">Bereits gesendet an %1$s</string>
     <string name="private_call_length">Zeichen: %1$d</string>
     <string name="private_cannot_answer">Dieses Gerät kann nicht prüfen, dass du es bist, und kann deshalb nicht antworten.</string>
     <string name="private_commits">Commits werden nicht geändert. Steht dieser Text in einem, ändere das Passwort oder den Schlüssel.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Das kann nicht verwendet werden.</string>
     <string name="programs_inputs">Eingaben</string>
     <string name="programs_left_out">Weggelassen</string>
-    <string name="programs_link_warning">Wer den Link hat, sieht die Beschreibung. Angemeldete Personen können importieren, solange ein verifiziertes Gerät den Link bereitstellt.</string>
+    <string name="programs_link_warning">Wer den Link hat, sieht den Namen des Programms, seine Beschreibung und den Namen deines Netzwerks. Nur angemeldete Mitglieder deines Netzwerks können seine Agenten sehen und es importieren, solange ein verifiziertes Gerät den Link bereitstellt.</string>
     <string name="programs_local_month_saving">Diesen Monat (UTC) durch Warten auf diesem Gerät %1$s gespart</string>
     <string name="programs_manifest">Nur Programm und Anweisungen</string>
     <string name="programs_merge">Zusammenführen und pushen</string>

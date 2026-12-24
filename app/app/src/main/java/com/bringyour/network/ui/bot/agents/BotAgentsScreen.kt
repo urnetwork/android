@@ -78,6 +78,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageStale
@@ -236,7 +237,7 @@ internal fun BotAgentsFrame(
                         if (1 < content.hosts.size) {
                             block("hosts") {
                                 KitFilters(
-                                    content.hosts.map { KitOption(it.name, kitFacts(it.name, "${it.count}").orEmpty()) },
+                                    content.hosts.map { KitOption(it.name, kitFacts(it.name, kitCount(it.count)).orEmpty()) },
                                     setOf(content.hostName),
                                     onToggle = { actions.setHost(if (it == content.hostName) "" else it) },
                                 )
@@ -277,7 +278,7 @@ private fun BotAgentsStrip(ui: BotAgentsUi, actions: BotAgentsActions, onAgent: 
                         ui.activeCount == 0 -> stringResource(R.string.bot_agents_none_active)
                         else -> pluralStringResource(R.plurals.bot_agents_active, ui.activeCount, ui.activeCount)
                     },
-                    "+${ui.unlistedCount}".takeIf { 0 < ui.unlistedCount },
+                    "+${kitCount(ui.unlistedCount)}".takeIf { 0 < ui.unlistedCount },
                 ).orEmpty(),
                 style = KitType.detail,
                 color = TextMuted,
@@ -377,8 +378,13 @@ private fun botFeedText(item: BotFeedItem): String {
     }
     val reply = item.replies.lastOrNull()?.let { "${botSender(it)}: ${botMessage(it.text, it.withheld)}" }
     val more = (item.replyCount - 1).takeIf { 0 < it }?.let { pluralStringResource(R.plurals.bot_agents_more_replies, it, it) }
-    return listOfNotNull(facts, botMessage(item.text, item.withheld).ifEmpty { null }, reply, more).joinToString("\n")
+    return withoutEmptyLines(listOfNotNull(facts, botMessage(item.text, item.withheld).ifEmpty { null }, reply, more).joinToString("\n"))
 }
+
+/** [text] without its empty lines: where one were the last to be shown, the "…" of a cut text would stand alone on it. */
+internal fun withoutEmptyLines(text: String): String = text.replace(EMPTY_LINES, "\n")
+
+private val EMPTY_LINES = Regex("\\n[\\s\\p{Z}]+")
 
 /** Whom a thread is to, and what to know of it. */
 @Composable

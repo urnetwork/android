@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Ao carregar imagens da web, o remetente fica sabendo que você abriu esta mensagem e quando.</string>
     <string name="burner_load_images_off">Este dispositivo não consegue carregar imagens da web.</string>
     <string name="burner_login_mail_from">Quem enviou e-mails</string>
+    <string name="burner_logins">Logins</string>
     <string name="burner_logins_failed">Não foi possível ler seus logins.</string>
     <string name="burner_logins_not_consented">Este dispositivo não pode ler seus logins.</string>
     <string name="burner_look_further">Procurar mais atrás</string>
     <string name="burner_mail_off">O e-mail ainda não está ativado nesta rede</string>
+    <string name="burner_mail_off_gives">O e-mail dá a você um endereço e um lugar para seus logins.</string>
     <string name="burner_mail_tools">Ferramentas de e-mail</string>
     <string name="burner_mail_tools_checking_access">Verificando o acesso às ferramentas de e-mail</string>
     <string name="burner_mail_tools_events">Adicionar eventos dos e-mails</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Este endereço parece um nome conhecido, mas é escrito de outra forma.</string>
     <string name="private_address_number">Este endereço é um número, não um nome. Confirme se você sabe para onde ele leva.</string>
     <string name="private_address_unreadable">Não é possível ler este endereço. Confirme se você sabe para onde ele leva.</string>
+    <string name="private_already_sent">Já enviado para %1$s</string>
     <string name="private_call_length">Caracteres: %1$d</string>
     <string name="private_cannot_answer">Este dispositivo não consegue verificar que é você, então não pode responder.</string>
     <string name="private_commits">Os commits não são alterados. Se este texto estiver em um deles, troque a senha ou a chave.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Isto não pode ser usado.</string>
     <string name="programs_inputs">Dados de entrada</string>
     <string name="programs_left_out">Não incluído</string>
-    <string name="programs_link_warning">Qualquer pessoa com o link pode ler a descrição. Após entrar, pode importar enquanto um dispositivo verificado disponibilizar o link.</string>
+    <string name="programs_link_warning">Qualquer pessoa com o link vê o nome do programa, a descrição dele e o nome da sua rede. Só os membros da sua rede que entrarem na conta podem ver os agentes e importar o programa, enquanto um dispositivo verificado disponibilizar o link.</string>
     <string name="programs_local_month_saving">Você economizou %1$s por esperar neste dispositivo este mês (UTC)</string>
     <string name="programs_manifest">Apenas programa e instruções</string>
     <string name="programs_merge">Integrar e enviar</string>

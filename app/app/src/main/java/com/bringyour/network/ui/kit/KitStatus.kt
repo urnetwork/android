@@ -192,7 +192,8 @@ private fun DrawScope.fill(color: Color, start: Float, width: Float) {
  * A program's two answers together: how far along ([progress], its bar and
  * its [words]) and whether anything works right now ([dot], and [activity],
  * what it does or waits for). One thing to a screen reader. A progress that
- * isn't known shows no bar, never an empty one.
+ * isn't known shows no bar, never an empty one. [short] leaves one line under
+ * the bar, what it does now or else how far it is, and says both.
  */
 @Composable
 internal fun KitProgressLines(
@@ -203,6 +204,7 @@ internal fun KitProgressLines(
     modifier: Modifier = Modifier,
     // "Working · running go test"
     activity: String? = null,
+    short: Boolean = false,
 ) {
     Column(
         modifier.fillMaxWidth().semantics(mergeDescendants = true) { if (activity != null) stateDescription = activity },
@@ -214,8 +216,8 @@ internal fun KitProgressLines(
         if (activity == null) {
             KitStatus(dot, words, said)
         } else {
-            Text(words, style = KitType.detail, color = TextMuted, modifier = said)
-            KitStatus(dot, activity, Modifier.clearAndSetSemantics {})
+            if (!short) Text(words, style = KitType.detail, color = TextMuted, modifier = said)
+            KitStatus(dot, activity, Modifier.clearAndSetSemantics { if (short && progress == null) contentDescription = words })
         }
     }
 }

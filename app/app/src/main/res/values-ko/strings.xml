@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">웹에 있는 이미지를 불러오면 이 메시지를 열었다는 사실과 연 시각을 보낸 사람이 알 수 있습니다.</string>
     <string name="burner_load_images_off">이 기기에서는 웹에 있는 이미지를 불러올 수 없습니다.</string>
     <string name="burner_login_mail_from">메일을 보낸 곳</string>
+    <string name="burner_logins">로그인 정보</string>
     <string name="burner_logins_failed">로그인 정보를 읽지 못했습니다.</string>
     <string name="burner_logins_not_consented">이 기기에서는 로그인 정보를 읽을 수 없습니다.</string>
     <string name="burner_look_further">더 이전 메일 찾기</string>
     <string name="burner_mail_off">이 네트워크에서 아직 메일이 켜져 있지 않습니다</string>
+    <string name="burner_mail_off_gives">메일을 켜면 주소와 로그인 정보를 보관할 곳이 생깁니다.</string>
     <string name="burner_mail_tools">메일 도구</string>
     <string name="burner_mail_tools_checking_access">메일 도구 접근 권한 확인 중</string>
     <string name="burner_mail_tools_events">메일에서 일정 추가</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">이 주소는 잘 알려진 이름과 비슷하지만 철자가 다릅니다.</string>
     <string name="private_address_number">이 주소는 이름이 아니라 숫자입니다. 어디로 연결되는지 확인하세요.</string>
     <string name="private_address_unreadable">이 주소를 읽을 수 없습니다. 어디로 연결되는지 알고 있는지 확인하세요.</string>
+    <string name="private_already_sent">이미 보낸 곳: %1$s</string>
     <string name="private_call_length">글자 수: %1$d</string>
     <string name="private_cannot_answer">이 기기에서는 본인 확인을 할 수 없어 답할 수 없습니다.</string>
     <string name="private_commits">커밋은 변경되지 않습니다. 이 텍스트가 커밋에 있으면 비밀번호나 키를 변경하세요.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">사용할 수 없습니다.</string>
     <string name="programs_inputs">입력값</string>
     <string name="programs_left_out">제외된 항목</string>
-    <string name="programs_link_warning">링크가 있는 사람은 누구나 설명을 읽을 수 있습니다. 확인된 기기가 링크를 제공하는 동안 로그인한 사용자는 가져올 수 있습니다.</string>
+    <string name="programs_link_warning">링크가 있는 사람은 누구나 프로그램의 이름과 설명, 내 네트워크의 이름을 볼 수 있습니다. 로그인한 내 네트워크 구성원만 에이전트를 보고 가져올 수 있으며, 확인된 기기가 링크를 제공하는 동안에만 가능합니다.</string>
     <string name="programs_local_month_saving">이번 달(UTC)에 이 기기에서 기다려 %1$s을 절약했습니다</string>
     <string name="programs_manifest">프로그램 및 지침만</string>
     <string name="programs_merge">병합 및 푸시</string>

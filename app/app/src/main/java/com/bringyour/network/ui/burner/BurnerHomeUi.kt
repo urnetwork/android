@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.burner
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.burner.category.Login
+import com.bringyour.network.ui.burner.category.login
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitRowValue
@@ -51,6 +53,14 @@ internal data class BurnerHomeUi(
     val burned: List<CategoryRow> = emptyList(),
     val moreBurned: KitMore = KitMore.End,
     val codes: List<LiveCode> = emptyList(),
+    // the logins no category holds, and every one of them while mail is off
+    val loginCount: Int = 0,
+    val logins: List<Login> = emptyList(),
+    val moreLogins: KitMore = KitMore.End,
+    // opens the page where a login with no address is added, "" where none can be
+    val addLoginKey: String = "",
+    // mail was never on, so there is no place for a login yet
+    val loginsNeedMail: Boolean = false,
     // MAIL_ codes, "" for a list that was read
     val inboxesErrorId: String = "",
     val groupsErrorId: String = "",
@@ -176,6 +186,11 @@ internal fun burnerHomeController(controller: SidecarBurnerHomeViewController) =
             burned = snapshot.burnedList.rows(previous?.burned, snapshot.burned::get, ::categoryRow),
             moreBurned = kitMore(snapshot.burnedList.hasOlder, snapshot.burnedList.older),
             codes = sdkValues(snapshot.codes.len(), snapshot.codes::get, ::liveCode),
+            loginCount = snapshot.loginCount.toInt(),
+            logins = snapshot.loginList.rows(previous?.logins, snapshot.logins::get, ::login),
+            moreLogins = kitMore(snapshot.loginList.hasOlder, snapshot.loginList.older),
+            addLoginKey = snapshot.addLoginKey,
+            loginsNeedMail = snapshot.loginsNeedMail,
             inboxesErrorId = snapshot.inboxesErrorId,
             groupsErrorId = snapshot.groupsErrorId,
             categoriesErrorId = snapshot.categoriesErrorId,

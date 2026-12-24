@@ -84,12 +84,14 @@ internal interface BurnerHomeActions {
     fun moreCategories() = Unit
     fun setBurnedOpen(open: Boolean) = Unit
     fun moreBurned() = Unit
+    fun moreLogins() = Unit
 }
 
 /**
  * The Burner tab's first page (B1, B2, B9): the person's inboxes, groups and
  * categories with their unread counts and live codes, and what they start
- * with before they have an address.
+ * with before they have an address. While mail is off it is the way to the
+ * person's saved logins.
  */
 @Composable
 internal fun BurnerHomeScreen(
@@ -171,6 +173,10 @@ internal fun BurnerHomeScreen(
             override fun moreBurned() {
                 page.controller?.loadMoreBurned()
             }
+
+            override fun moreLogins() {
+                page.controller?.loadMoreLogins()
+            }
         }
     }
     BurnerHomeFrame(
@@ -228,7 +234,7 @@ internal fun BurnerHomeFrame(
             records(records, open)
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 when (ui?.body) {
-                    Sdk.SidecarBurnerHomeOff -> block("off") { MailOff(records) { open(BurnerRoute.Records) } }
+                    Sdk.SidecarBurnerHomeOff -> mailOff(ui, titles, records, actions, open, chosen)
                     Sdk.SidecarBurnerHomeElsewhere -> block("elsewhere") { MailElsewhere(ui.receiver, onPair) { open(BurnerRoute.Indexer) } }
                     Sdk.SidecarBurnerHomeMail -> mail(ui, titles, outbox, actions, open, chosen) {
                         scroll.launch { list.animateScrollToItem(0) }
@@ -237,7 +243,7 @@ internal fun BurnerHomeFrame(
                     else -> block("unknown") { KitMessage(words.unavailable) }
                 }
             }
-            if (ui?.body == Sdk.SidecarBurnerHomeMail) {
+            if (ui?.body == Sdk.SidecarBurnerHomeMail || ui?.body == Sdk.SidecarBurnerHomeOff && 0 < ui.loginCount) {
                 group("fill") { FillPasswordsRow(fill) }
             }
         }
@@ -263,6 +269,8 @@ private class HomeTitles(
     val newGroup: String,
     val categories: String,
     val newCategory: String,
+    val logins: String,
+    val addSite: String,
 )
 
 @Composable
@@ -273,6 +281,8 @@ private fun homeTitles() = HomeTitles(
     newGroup = stringResource(R.string.burner_new_group),
     categories = stringResource(R.string.burner_categories),
     newCategory = stringResource(R.string.burner_new_category),
+    logins = stringResource(R.string.burner_logins),
+    addSite = stringResource(R.string.burner_category_add_site),
 )
 
 private fun KitColumnScope.mail(
@@ -315,12 +325,76 @@ private fun KitColumnScope.mail(
             FirstSuggestion(burner = true, used = ui.create == null, toCreate)
         }
     }
-    if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount) == KitTier.Large) {
-        block("filter") { HomeFilter(ui.query, actions::search) }
+    if (kitTier(ui.categoryCount + ui.inboxCount + ui.groupCount + ui.loginCount) == KitTier.Large) {
+        block("filter") { HomeFilter(ui.query, R.string.burner_filter_home, actions::search) }
     }
     inboxes(ui, titles, actions, open, chosen)
     groups(ui, titles, actions, open, chosen)
     categories(ui, titles, actions, open, chosen)
+    logins(ui, titles, actions, open, chosen)
+}
+
+/** Mail is off: that line, and under it the logins the person saved, which stay theirs without any mail. */
+private fun KitColumnScope.mailOff(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    records: RecordsNeed?,
+    actions: BurnerHomeActions,
+    open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
+) {
+    val alone = ui.loginCount == 0 && ui.addLoginKey.isEmpty() && ui.loginsErrorId.isEmpty()
+    block("off") { MailOff(records, ui.loginsNeedMail, inCard = !alone) { open(BurnerRoute.Records) } }
+    if (KitTier.Small < kitTier(ui.loginCount)) {
+        block("filter") { HomeFilter(ui.query, R.string.burner_search_title, actions::search) }
+    }
+    if (ui.loginsErrorId.isNotEmpty()) {
+        title(titles.logins)
+        block("logins-failed") { LoginsUnread(ui.loginsErrorId, actions) }
+    }
+    logins(ui, titles, actions, open, chosen)
+    if (ui.logins.isEmpty() && 0 < ui.loginCount) {
+        block("no-match") { KitMessage(stringResource(R.string.bot_agents_no_match)) }
+    }
+}
+
+/** The logins no category holds, and every one while mail is off. Each opens on a page of its own (B6). */
+private fun KitColumnScope.logins(
+    ui: BurnerHomeUi,
+    titles: HomeTitles,
+    actions: BurnerHomeActions,
+    open: (BurnerRoute) -> Unit,
+    chosen: BurnerRoute?,
+) {
+    if (ui.logins.isEmpty() && (0 < ui.loginCount || ui.addLoginKey.isEmpty())) return
+    val add = KitAction(titles.addSite) { open(BurnerRoute.Category(ui.addLoginKey, addSite = true)) }
+    title(titles.logins, action = add.takeIf { ui.addLoginKey.isNotEmpty() })
+    rows(ui.logins, key = { "login:" + it.key }) { login ->
+        val route = BurnerRoute.Category(login.pageKey)
+        KitRow(
+            title = login.title,
+            supporting = kitFacts(
+                login.username.takeIf { it.isNotEmpty() && it != login.title },
+                if (login.state == Sdk.SidecarMailLoginArchived) stringResource(R.string.burner_category_burned) else null,
+                holds(login.hasPassword, login.hasPasskey, login.hasCode, login.hasNotes),
+            ),
+            end = KitEnd.Go(),
+            selected = chosen == route,
+            onClick = { open(route) },
+        )
+    }
+    more(ui.moreLogins, "", key = "more-logins", onMore = actions::moreLogins)
+}
+
+/** Why the saved logins are not here. One this device may not read is not read by trying again. */
+@Composable
+private fun LoginsUnread(errorId: String, actions: BurnerHomeActions) {
+    val notConsented = errorId == Sdk.SidecarMailErrorNotConsented
+    KitMessage(
+        stringResource(if (notConsented) R.string.burner_logins_not_consented else R.string.burner_logins_failed),
+        action = if (notConsented) null else KitAction(stringResource(R.string.retry), onClick = actions::refresh),
+        inCard = true,
+    )
 }
 
 private fun KitColumnScope.inboxes(
@@ -385,14 +459,7 @@ private fun KitColumnScope.categories(
     title(titles.categories, action = KitAction(titles.newCategory) { open(BurnerRoute.NewCategory) })
     unreadable("categories", ui.categoriesErrorId, actions)
     if (ui.loginsErrorId.isNotEmpty()) {
-        block("logins") {
-            KitMessage(
-                stringResource(
-                    if (ui.loginsErrorId == Sdk.SidecarMailErrorNotConsented) R.string.burner_logins_not_consented else R.string.burner_logins_failed,
-                ),
-                inCard = true,
-            )
-        }
+        block("logins") { LoginsUnread(ui.loginsErrorId, actions) }
     }
     if (ui.categoryCount == 0 && ui.categoriesErrorId.isEmpty()) {
         block("categories-none") { KitMessage(stringResource(R.string.burner_categories_empty), inCard = true) }
@@ -456,7 +523,7 @@ private fun CategoryRowItem(row: CategoryRow, open: (BurnerRoute) -> Unit, chose
         supporting = kitFacts(
             if (row.paused) stringResource(R.string.burner_paused) else null,
             pageAddress(row.address).takeIf { row.address != row.key || sites.isNotEmpty() },
-            categoryHolds(row),
+            holds(row.hasPassword, row.hasPasskey, row.hasCode, row.hasNotes),
         ),
         end = KitEnd.Go(row.unread?.takeIf { 0 < it.count || it.more }?.let { unreadText(it) }),
         selected = chosen == route,
@@ -465,13 +532,13 @@ private fun CategoryRowItem(row: CategoryRow, open: (BurnerRoute) -> Unit, chose
     )
 }
 
-/** What a category's logins hold, never a value: "Password, Code, Notes". */
+/** What a login or a category's logins hold, never a value: "Password, Code, Notes". */
 @Composable
-private fun categoryHolds(row: CategoryRow): String? = listOfNotNull(
-    if (row.hasPassword) stringResource(R.string.password_label) else null,
-    if (row.hasPasskey) stringResource(R.string.burner_category_passkey) else null,
-    if (row.hasCode) stringResource(R.string.burner_code) else null,
-    if (row.hasNotes) stringResource(R.string.burner_notes) else null,
+private fun holds(password: Boolean, passkey: Boolean, code: Boolean, notes: Boolean): String? = listOfNotNull(
+    if (password) stringResource(R.string.password_label) else null,
+    if (passkey) stringResource(R.string.burner_category_passkey) else null,
+    if (code) stringResource(R.string.burner_code) else null,
+    if (notes) stringResource(R.string.burner_notes) else null,
 ).joinToString(", ").ifEmpty { null }
 
 /** A code that arrived by mail: whole, and its copy. A login's own asks for an unlock, in the category (UI-90). */
@@ -598,17 +665,19 @@ internal fun ColumnScope.NewInboxContent(inbox: NewInbox, sendWhenApproved: Bool
     ) { NewInboxForm(inbox, sendWhenApproved, actions.inbox, actions) }
 }
 
-/** The mail is off for the network: what that means, and the way to turn it on. */
+/** The mail is off for the network: what mail gives where there never was any, and the way to turn it on. */
 @Composable
-private fun MailOff(records: RecordsNeed?, onRecords: () -> Unit) {
-    KitMessage(
-        stringResource(R.string.burner_mail_off),
-        action = if (records?.canTurnOn == true) {
-            KitAction(stringResource(R.string.burner_records_enable), onClick = onRecords)
-        } else {
-            null
-        },
-    )
+private fun MailOff(records: RecordsNeed?, never: Boolean, inCard: Boolean, onRecords: () -> Unit) {
+    val turnOn = if (records?.canTurnOn == true) KitAction(stringResource(R.string.burner_records_enable), onClick = onRecords) else null
+    if (never) {
+        KitAttention(
+            title = stringResource(R.string.burner_mail_off),
+            body = stringResource(R.string.burner_mail_off_gives),
+            actions = listOfNotNull(turnOn),
+        )
+    } else {
+        KitMessage(stringResource(R.string.burner_mail_off), action = turnOn, inCard = inCard)
+    }
 }
 
 /**
@@ -650,7 +719,7 @@ private fun receiverName(receiver: MailReceiver?): String =
     receiver?.name.orEmpty().ifEmpty { stringResource(R.string.burner_provider_other_device) }
 
 @Composable
-private fun HomeFilter(query: String, onSearch: (String) -> Unit) {
+private fun HomeFilter(query: String, label: Int, onSearch: (String) -> Unit) {
     var field by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query, TextRange(query.length))) }
     KitSearch(
         value = field,
@@ -658,7 +727,7 @@ private fun HomeFilter(query: String, onSearch: (String) -> Unit) {
             field = next
             onSearch(next.text)
         },
-        label = stringResource(R.string.burner_filter_home),
+        label = stringResource(label),
     )
 }
 

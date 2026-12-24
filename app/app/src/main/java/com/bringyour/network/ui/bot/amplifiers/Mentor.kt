@@ -6,6 +6,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.ReviewUi
 import com.bringyour.network.ui.bot.programs.toUi
 import com.bringyour.network.ui.bot.programs.untrusted
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitController
@@ -104,6 +105,7 @@ internal fun KitColumnScope.mentor(ui: MentorUi, actions: MentorActions) {
         ui.suggestion?.let { suggestion ->
             KitRow(
                 title = untrusted(suggestion.model),
+                titleLines = KIT_WHOLE,
                 supporting = kitFacts(
                     if (suggestion.projected && suggestion.tag.isNotEmpty()) stringResource(R.string.amp_projected, suggestion.tag) else suggestion.tag,
                     suggestion.reason,

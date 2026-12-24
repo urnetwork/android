@@ -12,8 +12,9 @@ import kotlinx.coroutines.launch
 /**
  * One controller of the app's own open Sidecar for the member enrolled on it,
  * as the system's notifications follow what waits for them. It is closed, and
- * [ended] called, when the Sidecar, the sign-in or the enrollment changes. No
- * Sidecar is opened for this.
+ * [ended] called, when the Sidecar, the sign-in or the enrollment changes: as
+ * the app goes to the background too, so what is to stay in the system's shade
+ * then goes by its [owner] instead. No Sidecar is opened for this.
  */
 internal class MemberFollow<T : ViewController>(
     private val host: SdkSidecarHost,
@@ -21,9 +22,10 @@ internal class MemberFollow<T : ViewController>(
     private val worker: ExecutorService,
     private val open: (Sidecar, Api) -> T,
     private val listen: (T, () -> Unit) -> Sub?,
-    // both on the worker
+    // all on the worker
     private val changed: (T) -> Unit,
-    private val ended: () -> Unit,
+    private val ended: () -> Unit = {},
+    private val owner: NoticeOwner? = null,
 ) {
     private class Followed<T>(val sidecar: Sidecar, val enrollment: SidecarMemberEnrollment, val controller: T) {
         var sub: Sub? = null
@@ -39,8 +41,13 @@ internal class MemberFollow<T : ViewController>(
     fun start(scope: CoroutineScope) {
         scope.launch {
             combine(host.state, host.sidecar, host.memberEnrollmentChanges, host.teamSignInChanges) { state, sidecar, _, _ ->
-                sidecar?.takeIf { sidecarSurfaceRuns(state) }
-            }.collect { sidecar -> worker.executeOrDrop { follow(sidecar) } }
+                state to sidecar?.takeIf { sidecarSurfaceRuns(state) }
+            }.collect { (state, sidecar) ->
+                worker.executeOrDrop {
+                    follow(sidecar)
+                    owner?.host(state)
+                }
+            }
         }
     }
 
@@ -56,6 +63,7 @@ internal class MemberFollow<T : ViewController>(
         if (sidecar == null || enrollment == null || api == null) return
         val next = runCatching { Followed(sidecar, enrollment, open(sidecar, api)) }.getOrNull() ?: return
         followed = next
+        owner?.member(host.teamNetworkId(sidecar).orEmpty(), enrollment.expectedMemberId)
         runCatching {
             next.sub = listen(next.controller) {
                 worker.executeOrDrop { if (followed === next) changed(next.controller) }

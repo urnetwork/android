@@ -47,6 +47,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.leaderboard.protocolPositionText
 import com.bringyour.network.ui.leaderboard.rememberProtocolText
@@ -207,9 +208,9 @@ private fun accountRowValue(row: AccountRow): (@Composable () -> Unit)? {
     val words = when (row.valueId) {
         Sdk.SidecarAccountValueLoading -> return { AccountRowSkeleton() }
         Sdk.SidecarAccountValueProjected -> return { AccountRowRank(row.count) }
-        Sdk.SidecarAccountValueWaiting -> kitFacts(stringResource(R.string.network_menu_badge_waiting), row.count.toString())
+        Sdk.SidecarAccountValueWaiting -> kitFacts(stringResource(R.string.network_menu_badge_waiting), kitCount(row.count))
         Sdk.SidecarAccountValueTeamName -> row.name
-        Sdk.SidecarAccountValueDevices -> row.count.toString()
+        Sdk.SidecarAccountValueDevices -> kitCount(row.count)
         else -> null
     }
     return if (words.isNullOrBlank()) null else ({ AccountRowWords(words) })

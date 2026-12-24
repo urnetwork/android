@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">En chargeant les images du web, vous indiquez à l’expéditeur que vous avez ouvert ce message, et quand.</string>
     <string name="burner_load_images_off">Cet appareil ne peut pas charger les images du web.</string>
     <string name="burner_login_mail_from">Qui a envoyé des e-mails</string>
+    <string name="burner_logins">Identifiants</string>
     <string name="burner_logins_failed">Impossible de lire vos identifiants.</string>
     <string name="burner_logins_not_consented">Cet appareil ne peut pas lire vos identifiants.</string>
     <string name="burner_look_further">Chercher plus loin</string>
     <string name="burner_mail_off">La messagerie n’est pas encore activée pour ce réseau</string>
+    <string name="burner_mail_off_gives">La messagerie vous donne une adresse et un endroit pour vos identifiants.</string>
     <string name="burner_mail_tools">Outils de messagerie</string>
     <string name="burner_mail_tools_checking_access">Vérification de l’accès aux outils de messagerie</string>
     <string name="burner_mail_tools_events">Ajouter les événements des messages</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Cette adresse ressemble à un nom connu, mais s’écrit autrement.</string>
     <string name="private_address_number">Cette adresse est un numéro, pas un nom. Assurez-vous de savoir où elle mène.</string>
     <string name="private_address_unreadable">Cette adresse est illisible. Assurez-vous de savoir où elle mène.</string>
+    <string name="private_already_sent">Déjà envoyé à : %1$s</string>
     <string name="private_call_length">Caractères : %1$d</string>
     <string name="private_cannot_answer">Cet appareil ne peut pas vérifier que c’est bien vous, il ne peut donc pas répondre.</string>
     <string name="private_commits">Les commits ne sont pas modifiés. Si ce texte figure dans l’un d’eux, changez le mot de passe ou la clé.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Ceci ne peut pas être utilisé.</string>
     <string name="programs_inputs">Données d’entrée</string>
     <string name="programs_left_out">Non inclus</string>
-    <string name="programs_link_warning">Toute personne disposant du lien peut lire la description. Une fois connectée, elle peut importer tant qu’un appareil vérifié sert le lien.</string>
+    <string name="programs_link_warning">Toute personne disposant du lien voit le nom du programme, sa description et le nom de votre réseau. Seuls les membres de votre réseau qui se connectent peuvent voir ses agents et l’importer, tant qu’un appareil vérifié sert le lien.</string>
     <string name="programs_local_month_saving">Économie de %1$s en attendant sur cet appareil ce mois-ci (UTC)</string>
     <string name="programs_manifest">Programme et instructions uniquement</string>
     <string name="programs_merge">Fusionner et envoyer</string>

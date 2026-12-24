@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Если загрузить изображения из интернета, отправитель узнает, что вы открыли это письмо и когда.</string>
     <string name="burner_load_images_off">Это устройство не может загружать изображения из интернета.</string>
     <string name="burner_login_mail_from">Кто присылал письма</string>
+    <string name="burner_logins">Логины</string>
     <string name="burner_logins_failed">Не удалось прочитать ваши логины.</string>
     <string name="burner_logins_not_consented">Это устройство не может читать ваши логины.</string>
     <string name="burner_look_further">Искать дальше</string>
     <string name="burner_mail_off">Почта для этой сети пока не включена</string>
+    <string name="burner_mail_off_gives">Почта даёт вам адрес и место для ваших логинов.</string>
     <string name="burner_mail_tools">Инструменты почты</string>
     <string name="burner_mail_tools_checking_access">Проверка доступа к инструментам почты</string>
     <string name="burner_mail_tools_events">Добавлять события из почты</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Этот адрес похож на известное имя, но пишется иначе.</string>
     <string name="private_address_number">Этот адрес — число, а не имя. Убедитесь, что знаете, куда он ведёт.</string>
     <string name="private_address_unreadable">Этот адрес не удаётся прочитать. Убедитесь, что знаете, куда он ведёт.</string>
+    <string name="private_already_sent">Уже отправлено: %1$s</string>
     <string name="private_call_length">Символов: %1$d</string>
     <string name="private_cannot_answer">Это устройство не может убедиться, что это вы, поэтому не может ответить.</string>
     <string name="private_commits">Коммиты не изменяются. Если этот текст есть в одном из них, смените пароль или ключ.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Это нельзя использовать.</string>
     <string name="programs_inputs">Входные данные</string>
     <string name="programs_left_out">Не включено</string>
-    <string name="programs_link_warning">Описание доступно всем по ссылке. После входа импорт доступен, пока проверенное устройство обслуживает ссылку.</string>
+    <string name="programs_link_warning">Все, у кого есть ссылка, видят название программы, её описание и название вашей сети. Увидеть её агентов и импортировать её могут только участники вашей сети после входа, пока проверенное устройство обслуживает ссылку.</string>
     <string name="programs_local_month_saving">В этом месяце (UTC) ожидание на этом устройстве сэкономило %1$s</string>
     <string name="programs_manifest">Только программа и инструкции</string>
     <string name="programs_merge">Объединить и отправить</string>

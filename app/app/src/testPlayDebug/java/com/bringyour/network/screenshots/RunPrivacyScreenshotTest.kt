@@ -52,7 +52,8 @@ class RunPrivacyScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("2 new secrets in run fix-login: redact them from history?").performClick()
         compose.captureWindow("bot-run-privacy-compact")
         compose.onAllNodesWithText("Keep").onFirst().performClick()
-        compose.onAllNodesWithText("Redact").onFirst().performClick()
+        // only a token of a known kind has it recommended, on the button itself
+        compose.onNodeWithText("Redact · Recommended").performClick()
         compose.runOnIdle { assertEquals(listOf("0 true false", "0 false false"), said) }
     }
 

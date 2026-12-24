@@ -48,7 +48,7 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
     val mine = stringResource(R.string.skills_mine)
     val intro = stringResource(R.string.skills_intro)
     val release = stringResource(R.string.skills_folder)
-    val none = stringResource(R.string.programs_none_found, search)
+    val none = stringResource(R.string.search_none_found, search)
     val categories = ui?.categories.orEmpty().associate { (name, _) -> name to categoryWord(name) }
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
     KitScreen(

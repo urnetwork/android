@@ -61,6 +61,17 @@ internal class BotFileSdk(
         controller.start()
     }
 
+    override fun read(held: BotFileShown): BotFileShown {
+        val ui = controller.view.toUi()
+        // a file alone has a text, and its revision is read after the text it is of
+        val text = when {
+            ui.file == null -> null
+            held.text?.revision == ui.textRevision -> held.text
+            else -> controller.text.toUi()
+        }
+        return BotFileShown(ui, text)
+    }
+
     override fun close() {
         if (closed) return
         closed = true

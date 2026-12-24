@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">เมื่อโหลดรูปภาพจากเว็บ ผู้ส่งจะรู้ว่าคุณเปิดอีเมลนี้และเปิดเมื่อใด</string>
     <string name="burner_load_images_off">อุปกรณ์นี้โหลดรูปภาพจากเว็บไม่ได้</string>
     <string name="burner_login_mail_from">ใครส่งอีเมลมาบ้าง</string>
+    <string name="burner_logins">ข้อมูลเข้าสู่ระบบ</string>
     <string name="burner_logins_failed">อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_logins_not_consented">อุปกรณ์นี้อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_look_further">ค้นย้อนหลังต่อ</string>
     <string name="burner_mail_off">ยังไม่ได้เปิดใช้อีเมลสำหรับเครือข่ายนี้</string>
+    <string name="burner_mail_off_gives">อีเมลให้ที่อยู่และที่เก็บข้อมูลเข้าสู่ระบบแก่คุณ</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
     <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากเมล</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">ที่อยู่นี้ดูเหมือนชื่อที่รู้จักกันดี แต่สะกดต่างกัน</string>
     <string name="private_address_number">ที่อยู่นี้เป็นตัวเลข ไม่ใช่ชื่อ ตรวจให้แน่ใจว่าคุณรู้ว่าไปที่ไหน</string>
     <string name="private_address_unreadable">อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบให้แน่ใจว่าคุณรู้ว่าส่งไปที่ใด</string>
+    <string name="private_already_sent">ส่งไปแล้วที่: %1$s</string>
     <string name="private_call_length">จำนวนอักขระ: %1$d</string>
     <string name="private_cannot_answer">อุปกรณ์นี้ตรวจสอบไม่ได้ว่าเป็นคุณ จึงตอบไม่ได้</string>
     <string name="private_commits">คอมมิตจะไม่เปลี่ยนแปลง หากข้อความนี้อยู่ในคอมมิตใด โปรดเปลี่ยนรหัสผ่านหรือกุญแจ</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">ใช้สิ่งนี้ไม่ได้</string>
     <string name="programs_inputs">อินพุต</string>
     <string name="programs_left_out">สิ่งที่ไม่ได้รวมไว้</string>
-    <string name="programs_link_warning">ทุกคนที่มีลิงก์อ่านคำอธิบายได้ ผู้ที่เข้าสู่ระบบนำเข้าได้ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
+    <string name="programs_link_warning">ทุกคนที่มีลิงก์เห็นชื่อโปรแกรม คำอธิบาย และชื่อเครือข่ายของคุณ เฉพาะสมาชิกในเครือข่ายของคุณที่เข้าสู่ระบบเท่านั้นที่ดูเอเจนต์และนำเข้าได้ ขณะที่อุปกรณ์ที่ยืนยันแล้วให้บริการลิงก์</string>
     <string name="programs_local_month_saving">ประหยัด %1$s จากการรอบนอุปกรณ์นี้ในเดือนนี้ (UTC)</string>
     <string name="programs_manifest">เฉพาะโปรแกรมและคำสั่ง</string>
     <string name="programs_merge">รวมและส่ง</string>

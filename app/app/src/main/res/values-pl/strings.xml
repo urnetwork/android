@@ -1153,10 +1153,12 @@
     <string name="burner_load_images_note">Wczytanie obrazów z sieci zdradza nadawcy, że ta wiadomość została otwarta i kiedy.</string>
     <string name="burner_load_images_off">To urządzenie nie może wczytywać obrazów z sieci.</string>
     <string name="burner_login_mail_from">Kto przysłał pocztę</string>
+    <string name="burner_logins">Loginy</string>
     <string name="burner_logins_failed">Nie udało się odczytać Twoich loginów.</string>
     <string name="burner_logins_not_consented">To urządzenie nie może odczytać Twoich loginów.</string>
     <string name="burner_look_further">Szukaj dalej wstecz</string>
     <string name="burner_mail_off">Poczta nie jest jeszcze włączona w tej sieci</string>
+    <string name="burner_mail_off_gives">Poczta daje Ci adres i miejsce na Twoje loginy.</string>
     <string name="burner_mail_tools">Narzędzia poczty</string>
     <string name="burner_mail_tools_checking_access">Sprawdzanie dostępu do narzędzi poczty</string>
     <string name="burner_mail_tools_events">Dodawaj wydarzenia z poczty</string>
@@ -2977,6 +2979,7 @@
     <string name="private_address_lookalike">Ten adres wygląda jak znana nazwa, ale pisze się go inaczej.</string>
     <string name="private_address_number">Ten adres to liczba, a nie nazwa. Upewnij się, że wiesz, dokąd prowadzi.</string>
     <string name="private_address_unreadable">Nie można odczytać tego adresu. Upewnij się, że wiesz, dokąd prowadzi.</string>
+    <string name="private_already_sent">Już wysłano do: %1$s</string>
     <string name="private_call_length">Liczba znaków: %1$d</string>
     <string name="private_cannot_answer">To urządzenie nie może sprawdzić, czy to Ty, więc nie może odpowiedzieć.</string>
     <string name="private_commits">Commity się nie zmieniają. Jeśli ten tekst jest w którymś z nich, zmień hasło lub klucz.</string>
@@ -3142,7 +3145,7 @@
     <string name="programs_input_unfit">Tego nie można użyć.</string>
     <string name="programs_inputs">Dane wejściowe</string>
     <string name="programs_left_out">Pominięto</string>
-    <string name="programs_link_warning">Każdy z linkiem może przeczytać opis. Zalogowani mogą importować, gdy zweryfikowane urządzenie udostępnia link.</string>
+    <string name="programs_link_warning">Każdy z linkiem widzi nazwę programu, jego opis i nazwę Twojej sieci. Tylko zalogowani członkowie Twojej sieci mogą zobaczyć jego agentów i go zaimportować, gdy zweryfikowane urządzenie udostępnia link.</string>
     <string name="programs_local_month_saving">Oszczędność dzięki czekaniu na tym urządzeniu w tym miesiącu (UTC) wynosi %1$s</string>
     <string name="programs_manifest">Tylko program i instrukcje</string>
     <string name="programs_merge">Scal i wypchnij</string>
