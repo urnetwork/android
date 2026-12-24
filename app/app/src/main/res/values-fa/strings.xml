@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">ممکن است هزینهٔ تلاش اول حساب شده باشد. اگر دوباره تلاش کنید، ممکن است بار دوم هم هزینه بپردازید.</string>
     <string name="bot_run_model_failed">مدل تغییر نکرد</string>
     <string name="bot_run_model_stopped">%1$s نتوانست پاسخ دهد</string>
+    <string name="bot_run_model_stopped_unnamed">مدل هوش مصنوعی نتوانست پاسخ دهد</string>
     <string name="bot_run_models_empty">اکنون هیچ مدلی قابل انتخاب نیست</string>
     <string name="bot_run_models_title">مدل</string>
     <string name="bot_run_needs_approval">منتظر تأیید شماست.</string>

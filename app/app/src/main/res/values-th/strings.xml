@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">ความพยายามครั้งแรกอาจถูกเรียกเก็บเงินไปแล้ว การลองอีกครั้งอาจทำให้คุณเสียเงินเป็นครั้งที่สอง</string>
     <string name="bot_run_model_failed">โมเดลไม่ได้เปลี่ยน</string>
     <string name="bot_run_model_stopped">%1$s ตอบไม่ได้</string>
+    <string name="bot_run_model_stopped_unnamed">โมเดล AI ตอบไม่ได้</string>
     <string name="bot_run_models_empty">ยังเลือกโมเดลไม่ได้ในขณะนี้</string>
     <string name="bot_run_models_title">โมเดล</string>
     <string name="bot_run_needs_approval">กำลังรอการอนุมัติจากคุณ</string>

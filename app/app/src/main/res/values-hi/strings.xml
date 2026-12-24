@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">हो सकता है कि पहली कोशिश का शुल्क लग चुका हो। फिर से कोशिश करने पर दूसरी बार शुल्क लग सकता है।</string>
     <string name="bot_run_model_failed">मॉडल नहीं बदला</string>
     <string name="bot_run_model_stopped">%1$s जवाब नहीं दे सका</string>
+    <string name="bot_run_model_stopped_unnamed">AI मॉडल जवाब नहीं दे सका</string>
     <string name="bot_run_models_empty">अभी कोई मॉडल नहीं चुना जा सकता</string>
     <string name="bot_run_models_title">मॉडल</string>
     <string name="bot_run_needs_approval">आपकी मंज़ूरी का इंतज़ार है।</string>

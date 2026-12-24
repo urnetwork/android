@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">ربما تم احتساب تكلفة المحاولة الأولى. قد تدفع مرة ثانية إذا أعدت المحاولة.</string>
     <string name="bot_run_model_failed">لم يتغيّر النموذج</string>
     <string name="bot_run_model_stopped">لم يتمكّن %1$s من الرد</string>
+    <string name="bot_run_model_stopped_unnamed">لم يتمكّن نموذج الذكاء الاصطناعي من الرد</string>
     <string name="bot_run_models_empty">لا يمكن اختيار أي نموذج الآن</string>
     <string name="bot_run_models_title">النموذج</string>
     <string name="bot_run_needs_approval">في انتظار موافقتك.</string>

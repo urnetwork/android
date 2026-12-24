@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Der erste Versuch wurde vielleicht schon berechnet. Ein neuer Versuch kann ein zweites Mal kosten.</string>
     <string name="bot_run_model_failed">Das Modell wurde nicht geändert</string>
     <string name="bot_run_model_stopped">%1$s konnte nicht antworten</string>
+    <string name="bot_run_model_stopped_unnamed">Das KI-Modell konnte nicht antworten</string>
     <string name="bot_run_models_empty">Gerade kann kein Modell gewählt werden</string>
     <string name="bot_run_models_title">Modell</string>
     <string name="bot_run_needs_approval">Wartet auf deine Genehmigung.</string>

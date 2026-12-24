@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Η πρώτη προσπάθεια ίσως έχει χρεωθεί. Αν προσπαθήσετε ξανά, μπορεί να χρεωθείτε δεύτερη φορά.</string>
     <string name="bot_run_model_failed">Το μοντέλο δεν άλλαξε</string>
     <string name="bot_run_model_stopped">Το %1$s δεν μπόρεσε να απαντήσει</string>
+    <string name="bot_run_model_stopped_unnamed">Το μοντέλο AI δεν μπόρεσε να απαντήσει</string>
     <string name="bot_run_models_empty">Δεν μπορεί να επιλεγεί κανένα μοντέλο τώρα</string>
     <string name="bot_run_models_title">Μοντέλο</string>
     <string name="bot_run_needs_approval">Περιμένει την έγκρισή σας.</string>

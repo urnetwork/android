@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Lần thử đầu tiên có thể đã bị tính phí. Thử lại có thể khiến bạn tốn tiền lần thứ hai.</string>
     <string name="bot_run_model_failed">Mô hình chưa thay đổi</string>
     <string name="bot_run_model_stopped">%1$s không thể trả lời</string>
+    <string name="bot_run_model_stopped_unnamed">Mô hình AI không thể trả lời</string>
     <string name="bot_run_models_empty">Hiện không thể chọn mô hình nào</string>
     <string name="bot_run_models_title">Mô hình</string>
     <string name="bot_run_needs_approval">Đang chờ bạn phê duyệt.</string>

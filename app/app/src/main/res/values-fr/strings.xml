@@ -1078,6 +1078,7 @@
     <string name="bot_run_maybe_charged">Le premier essai a peut-être été facturé. Un nouvel essai pourrait vous coûter une seconde fois.</string>
     <string name="bot_run_model_failed">Le modèle n’a pas changé</string>
     <string name="bot_run_model_stopped">%1$s n’a pas pu répondre</string>
+    <string name="bot_run_model_stopped_unnamed">Le modèle d’IA n’a pas pu répondre</string>
     <string name="bot_run_models_empty">Aucun modèle ne peut être choisi pour le moment</string>
     <string name="bot_run_models_title">Modèle</string>
     <string name="bot_run_needs_approval">En attente de votre approbation.</string>
