@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bringyour.network.ui.account.cloud.CloudMachinesViewModel
+import com.bringyour.network.ui.account.cloud.unfinishedEnclaves
 import com.bringyour.network.ui.bot.attached.BotAttachedCards
 import com.bringyour.network.ui.bot.attached.BotAttachedRunsRoute
 import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
@@ -39,6 +41,8 @@ internal class BotRunDestinations(
     val leftOpenItem: (runId: String, agentId: String, itemKey: String) -> Unit = { _, _, _ -> },
     val attachedRuns: (BotAttachedRunsRoute) -> Unit = {},
     val plan: (BotRunPlanRoute) -> Unit = {},
+    // a machine in the person's own cloud, by its key
+    val cloudMachine: (key: String) -> Unit = {},
     // the Go app that a file of the source is of (T73)
     val build: ((path: String) -> Unit)? = null,
 )
@@ -53,6 +57,7 @@ internal fun BotRunScreen(
     destinations: BotRunDestinations,
     viewModel: BotRunViewModel = hiltViewModel(),
     attached: BotAttachedViewModel = hiltViewModel(),
+    cloud: CloudMachinesViewModel = hiltViewModel(),
 ) {
     val file by viewModel.files.shown.collectAsStateWithLifecycle()
     if (!file.ui.closed) {
@@ -76,6 +81,7 @@ internal fun BotRunScreen(
         }
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content
+    val unfinished = unfinishedEnclaves(cloud, open = destinations.cloudMachine)
     val plan = botRunWork(viewModel.pages.plan?.shown(), onOpen = openPlan)
     RunPrivacy(run = session?.runId.orEmpty(), runName = session?.name.orEmpty(), openPrivacy = destinations.privacy) { secrets ->
         val runs = elsewhere?.open.orEmpty()
@@ -88,9 +94,10 @@ internal fun BotRunScreen(
             },
             onOpen = { destinations.open(it) },
             onFirstPass = { viewModel.tellFirstPass() },
-            aside = if (secrets == null && runs.isEmpty()) null else ({
+            aside = if (secrets == null && unfinished == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
                     secrets?.invoke()
+                    unfinished?.invoke()
                     BotAttachedCards(
                         elsewhere, attached.actions,
                         onOpen = { destinations.attachedRuns(BotAttachedRunsRoute(it.key)) },

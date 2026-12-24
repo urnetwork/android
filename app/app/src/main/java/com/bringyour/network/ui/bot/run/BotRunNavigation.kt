@@ -91,6 +91,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     leftOpenItem = { runId, agentId, itemKey -> navigate(BotLeftOpenRoute(runId = runId, agentId = agentId, itemKey = itemKey)) },
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
+    cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
 )
 

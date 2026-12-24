@@ -12,6 +12,7 @@ import com.bringyour.network.ui.account.cloud.CloudMachineLinks
 import com.bringyour.network.ui.account.cloud.CloudMachinesActions
 import com.bringyour.network.ui.account.cloud.CloudMachinesFrame
 import com.bringyour.network.ui.account.cloud.CloudMachinesUi
+import com.bringyour.network.ui.account.cloud.CloudNotice
 import com.bringyour.network.ui.account.cloud.CloudOffer
 import com.bringyour.network.ui.account.cloud.CloudPrice
 import com.bringyour.network.ui.account.cloud.CloudProject
@@ -223,6 +224,33 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         Setup(setup.copy(stepId = Sdk.SidecarCloudSetupDone, choice = chosen, machine = machine))
     }
 
+    /** Decision 1260: what the system cut off while it was made, first and with Delete; and its page where the cloud wants a sign-in for that. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unfinishedEnclave() = draw("cloud-unfinished-compact") { Machines(machines.copy(machines = listOf(unfinished) + machines.machines)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unfinishedEnclaveSignIn() = draw("cloud-unfinished-sign-in-compact") {
+        Machines(
+            machines.copy(
+                machines = listOf(unfinished), openKey = unfinished.key, machine = unfinished, needsSignIn = true, canSignIn = true,
+                notice = CloudNotice(Sdk.SidecarCloudMachineNoticeRefused, Sdk.SidecarCloudErrorSignIn),
+            ),
+        )
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun unfinishedEnclaveGoing() = draw("cloud-unfinished-deleting-expanded") {
+        Machines(
+            machines.copy(
+                machines = listOf(unfinished) + machines.machines, openKey = unfinished.key, machine = unfinished,
+                actId = Sdk.SidecarCloudMachineActDelete,
+            ),
+        )
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun machines() = draw("cloud-machines-compact") { Machines(machines) }
@@ -360,6 +388,11 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     private val machine = CloudMachine(
         "k", Sdk.SidecarCloudGoogle, "sam-home", "us-central1", Sdk.SidecarCloudKindIndexerEnclave, "cpu-2", 50, "tdx",
         Sdk.SidecarCloudMachineRunning, holdsStore = true, monthlyMicros = 31_000_000,
+    )
+
+    private val unfinished = CloudMachine(
+        "u", Sdk.SidecarCloudAmazon, "123456789012", "us-east-2", Sdk.SidecarCloudKindAgentsEnclave,
+        stateId = Sdk.SidecarCloudMachineFailed, isUnfinished = true,
     )
 
     private val machines = CloudMachinesUi(

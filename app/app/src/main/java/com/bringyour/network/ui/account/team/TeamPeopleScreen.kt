@@ -294,6 +294,7 @@ internal fun ColumnScope.TeamRemovalContent(removal: TeamRemovalUi) {
         }
         else -> {
             KitNote(stringResource(R.string.team_remove_effect))
+            KitNote(stringResource(R.string.team_remove_invites))
             KitGroup {
                 KitFacts(
                     listOfNotNull(

@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">टीम में बने रहने वाले एजेंट</string>
     <string name="team_remove_devices">पहुँच खोने वाले डिवाइस</string>
     <string name="team_remove_effect">उनके सभी डिवाइस पर इस टीम की पहुँच खत्म हो जाएगी। उनका अपना अकाउंट बना रहेगा।</string>
-    <string name="team_remove_invites">उनके भेजे या उन्हें मिले खुले निमंत्रण भी खत्म हो जाएँगे।</string>
+    <string name="team_remove_invites">उनके भेजे या पाए हुए खुले निमंत्रण भी खत्म हो जाएँगे।</string>
     <string name="team_remove_key_admits">ऑथ कुंजी की कॉपी, कुंजी की समय-सीमा खत्म होने तक डिवाइस जोड़ सकती है।</string>
     <string name="team_remove_pending">इस डिवाइस पर हस्ताक्षर हो गए। आपके ऑनलाइन होते ही लागू होगा।</string>
     <string name="team_remove_projects">नई कुंजी पाने वाले प्रोजेक्ट</string>

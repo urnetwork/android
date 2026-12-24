@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Mawakala wanaobaki kwenye timu</string>
     <string name="team_remove_devices">Vifaa vinavyopoteza ufikiaji</string>
     <string name="team_remove_effect">Atapoteza ufikiaji wa timu hii kwenye vifaa vyake vyote. Akaunti yake inabaki.</string>
-    <string name="team_remove_invites">Mialiko iliyo wazi aliyotuma au kupokea pia inaisha.</string>
+    <string name="team_remove_invites">Mialiko iliyo wazi aliyotuma au kupokea inakoma pia.</string>
     <string name="team_remove_key_admits">Nakala ya ufunguo wa uthibitishaji bado inaweza kuongeza kifaa hadi ufunguo uishe muda.</string>
     <string name="team_remove_pending">Imetiwa saini kwenye kifaa hiki. Itaanza kufanya kazi ukiwa mtandaoni.</string>
     <string name="team_remove_projects">Miradi itakayopata ufunguo mpya</string>

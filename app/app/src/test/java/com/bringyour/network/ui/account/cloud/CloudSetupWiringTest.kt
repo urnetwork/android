@@ -43,4 +43,19 @@ class CloudSetupWiringTest {
         assertTrue(setup.contains("resumeKey = route.key,"))
         assertTrue(setup.contains("machines = { key -> navController.navigate(Route.CloudMachines(key)) },"))
     }
+
+    // decision 1260: what a cut-off enclave leaves in the person's cloud is shown until it is deleted, and nothing goes on with it
+    @Test
+    fun anUnfinishedEnclaveIsShownUntilItIsDeleted() {
+        val page = File(ui, "account/cloud/CloudMachinesScreen.kt").readText()
+        val list = between(page, "private fun MachineList(", "\n}\n")
+        assertTrue(list.contains("filterNot { it.isUnfinished }"))
+        assertTrue(list.contains("DeleteMachine(machine, onDelete = { withStore ->\n            actions.open(machine.key)\n            actions.delete(machine, withStore)"))
+        val home = File(ui, "bot/BotRunScreen.kt").readText()
+        assertTrue(home.contains("unfinishedEnclaves(cloud, open = destinations.cloudMachine)"))
+        assertTrue(home.contains("unfinished?.invoke()"))
+        assertTrue(File(ui, "bot/run/BotRunNavigation.kt").readText().contains("cloudMachine = { key -> navigate(Route.CloudMachines(key)) }"))
+        // the page comes back after the delete on another page
+        assertTrue(between(page, "internal fun unfinishedEnclaves(", "\n}\n").contains("LifecycleResumeEffect(page.controller) {\n        page.controller?.refresh()"))
+    }
 }

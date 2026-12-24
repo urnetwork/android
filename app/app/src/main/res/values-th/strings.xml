@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">เอเจนต์ที่ยังอยู่กับทีม</string>
     <string name="team_remove_devices">อุปกรณ์ที่จะเข้าถึงไม่ได้</string>
     <string name="team_remove_effect">จะเข้าถึงทีมนี้ไม่ได้บนทุกอุปกรณ์ แต่ยังมีบัญชีของตัวเอง</string>
-    <string name="team_remove_invites">คำเชิญที่ยังเปิดอยู่ซึ่งส่งหรือได้รับจะสิ้นสุดด้วย</string>
+    <string name="team_remove_invites">คำเชิญที่ยังเปิดอยู่ซึ่งส่งหรือได้รับจะสิ้นสุดลงด้วย</string>
     <string name="team_remove_key_admits">สำเนาของคีย์การตรวจสอบสิทธิ์ยังเพิ่มอุปกรณ์ได้จนกว่าคีย์จะหมดอายุ</string>
     <string name="team_remove_pending">ลงนามบนอุปกรณ์นี้แล้ว จะมีผลเมื่อคุณออนไลน์</string>
     <string name="team_remove_projects">โปรเจกต์ที่จะได้คีย์ใหม่</string>

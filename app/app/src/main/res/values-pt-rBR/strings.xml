@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Agentes que ficam na equipe</string>
     <string name="team_remove_devices">Dispositivos que perdem o acesso</string>
     <string name="team_remove_effect">Perde o acesso a esta equipe em todos os dispositivos. Mantém a própria conta.</string>
-    <string name="team_remove_invites">Os convites abertos que enviou ou recebeu também terminam.</string>
+    <string name="team_remove_invites">Os convites em aberto que enviou ou recebeu também terminam.</string>
     <string name="team_remove_key_admits">Uma cópia de uma chave de autenticação ainda pode adicionar um dispositivo até a chave expirar.</string>
     <string name="team_remove_pending">Assinado neste dispositivo. Vale quando você estiver online.</string>
     <string name="team_remove_projects">Projetos que recebem uma nova chave</string>

@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">팀에 남는 에이전트</string>
     <string name="team_remove_devices">액세스를 잃는 기기</string>
     <string name="team_remove_effect">모든 기기에서 이 팀에 액세스할 수 없게 됩니다. 본인 계정은 유지됩니다.</string>
-    <string name="team_remove_invites">이 사람이 보내거나 받은 열려 있는 초대장도 만료됩니다.</string>
+    <string name="team_remove_invites">보냈거나 받은 미수락 초대도 함께 종료됩니다.</string>
     <string name="team_remove_key_admits">인증 키의 사본은 키가 만료될 때까지 기기를 추가할 수 있습니다.</string>
     <string name="team_remove_pending">이 기기에서 서명했습니다. 온라인 상태가 되면 적용됩니다.</string>
     <string name="team_remove_projects">새 키를 받는 프로젝트</string>

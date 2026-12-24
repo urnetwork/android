@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Agents qui restent dans l’équipe</string>
     <string name="team_remove_devices">Appareils qui perdent l’accès</string>
     <string name="team_remove_effect">Cette personne perd l’accès à cette équipe sur tous ses appareils. Elle garde son propre compte.</string>
-    <string name="team_remove_invites">Les invitations ouvertes que cette personne a envoyées ou reçues prennent aussi fin.</string>
+    <string name="team_remove_invites">Les invitations en attente qu’elle a envoyées ou reçues prennent fin aussi.</string>
     <string name="team_remove_key_admits">Une copie d’une clé d’authentification peut encore ajouter un appareil jusqu’à son expiration.</string>
     <string name="team_remove_pending">Signé sur cet appareil. Prendra effet dès que vous serez en ligne.</string>
     <string name="team_remove_projects">Projets qui reçoivent une nouvelle clé</string>

@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Agenti, kteří zůstanou v týmu</string>
     <string name="team_remove_devices">Zařízení, která ztratí přístup</string>
     <string name="team_remove_effect">Ztratí přístup k tomuto týmu na všech svých zařízeních. Vlastní účet jim zůstane.</string>
-    <string name="team_remove_invites">Skončí i otevřené pozvánky, které tato osoba poslala nebo dostala.</string>
+    <string name="team_remove_invites">Skončí i otevřené pozvánky, které odeslali nebo dostali.</string>
     <string name="team_remove_key_admits">Kopie ověřovacího klíče může přidat zařízení, dokud klíč nevyprší.</string>
     <string name="team_remove_pending">Podepsáno na tomto zařízení. Začne platit, až budete online.</string>
     <string name="team_remove_projects">Projekty, které dostanou nový klíč</string>

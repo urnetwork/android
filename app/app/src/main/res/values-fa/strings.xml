@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">عامل‌هایی که در تیم می‌مانند</string>
     <string name="team_remove_devices">دستگاه‌هایی که دسترسی را از دست می‌دهند</string>
     <string name="team_remove_effect">دسترسی او به این تیم در همهٔ دستگاه‌هایش پایان می‌یابد. حساب خودش می‌ماند.</string>
-    <string name="team_remove_invites">دعوت‌نامه‌های بازی هم که فرستاده یا دریافت کرده است پایان می‌یابند.</string>
+    <string name="team_remove_invites">دعوت‌های بازی که فرستاده یا دریافت کرده هم پایان می‌یابد.</string>
     <string name="team_remove_key_admits">نسخه‌ای از کلید احراز هویت تا پایان اعتبار کلید همچنان می‌تواند دستگاه اضافه کند.</string>
     <string name="team_remove_pending">در این دستگاه امضا شد. با آنلاین شدن شما اعمال می‌شود.</string>
     <string name="team_remove_projects">پروژه‌هایی که کلید تازه می‌گیرند</string>

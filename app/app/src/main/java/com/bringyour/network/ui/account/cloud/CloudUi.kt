@@ -107,6 +107,8 @@ internal data class CloudMachine(
     val monthlyMicros: Long = 0,
     val errorId: String = "",
     val errorText: String = "",
+    // an enclave whose making was cut off where it can't go on: it stays in the person's cloud until they delete it
+    val isUnfinished: Boolean = false,
 )
 
 /** One step of the making. [stateId] is an Sdk.SidecarCloudMake{Done, Current, Waiting, Failed}. */
@@ -229,4 +231,5 @@ private fun cloudMachine(machine: SidecarCloudMachine) = CloudMachine(
     monthlyMicros = machine.monthlyMicros,
     errorId = machine.errorId,
     errorText = machine.errorText,
+    isUnfinished = machine.isUnfinished,
 )

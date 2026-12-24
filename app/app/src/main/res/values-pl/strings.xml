@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Agenci, którzy zostają w zespole</string>
     <string name="team_remove_devices">Urządzenia, które stracą dostęp</string>
     <string name="team_remove_effect">Ta osoba straci dostęp do zespołu na wszystkich urządzeniach. Zachowa własne konto.</string>
-    <string name="team_remove_invites">Wygasną też otwarte zaproszenia, które ta osoba wysłała lub dostała.</string>
+    <string name="team_remove_invites">Otwarte zaproszenia, które ta osoba wysłała lub otrzymała, też wygasną.</string>
     <string name="team_remove_key_admits">Kopia klucza uwierzytelniania może dodać urządzenie, dopóki klucz nie wygaśnie.</string>
     <string name="team_remove_pending">Podpisano na tym urządzeniu. Zadziała, gdy będziesz online.</string>
     <string name="team_remove_projects">Projekty, które dostaną nowy klucz</string>

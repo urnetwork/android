@@ -10,9 +10,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
@@ -111,6 +113,9 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
     val words = pageWords(read, host, empty = stringResource(R.string.cloud_machines_none), failed = stringResource(R.string.cloud_machines_unread))
     val notice = ui?.notice?.takeIf { ui.openKey.isEmpty() }?.let { machineNotice(it, "") }
     val new = stringResource(R.string.cloud_setup_entry)
+    // they stand first, and only a delete can come of them
+    val unfinished = ui?.machines.orEmpty().filter { it.isUnfinished }
+    var deleting by rememberSaveable { mutableStateOf("") }
     KitScreen(title = stringResource(R.string.cloud_machines_title), onBack = onBack) {
         KitColumn {
             if (notice != null) {
@@ -118,8 +123,15 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
             }
+            unfinished.forEach { machine ->
+                block("unfinished:" + machine.key) {
+                    val delete = KitAction(stringResource(R.string.delete), danger = true) { deleting = machine.key }
+                    UnfinishedEnclave(machine, listOf(delete))
+                }
+            }
             read(read.shown, words, onRetry = actions::refresh) {
-                rows(ui?.machines.orEmpty(), key = { it.key }) { machine ->
+                val made = ui?.machines.orEmpty().filterNot { it.isUnfinished }
+                if (made.isNotEmpty()) rows(made, key = { it.key }) { machine ->
                     KitRow(
                         title = cloudKind(machine.kindId),
                         supporting = kitFacts(cloudName(machine.cloudId), machine.regionId, machine.accountName),
@@ -139,6 +151,28 @@ private fun MachineList(ui: CloudMachinesUi?, host: SidecarHostState, actions: C
             }
         }
     }
+    unfinished.firstOrNull { it.key == deleting }?.let { machine ->
+        // its own page shows how the delete goes, and asks for the cloud's sign-in where that is missing
+        DeleteMachine(machine, onDelete = { withStore ->
+            actions.open(machine.key)
+            actions.delete(machine, withStore)
+        }, links) { deleting = "" }
+    }
+}
+
+/**
+ * An enclave whose making was cut off, as when the system ended the app (decision 1260): what is left of it, where it is,
+ * and what it may cost, until it is deleted. Where the cloud wants a sign-in for that, [needsSignIn] says so instead.
+ */
+@Composable
+internal fun UnfinishedEnclave(machine: CloudMachine, actions: List<KitAction>, needsSignIn: Boolean = false) {
+    val cloud = cloudName(machine.cloudId)
+    KitAttention(
+        title = stringResource(R.string.cloud_unfinished_title),
+        actions = actions,
+        body = stringResource(if (needsSignIn) R.string.cloud_unfinished_signin else R.string.cloud_unfinished_line, cloud) + "\n" +
+            kitFacts(cloud, machine.regionId, machine.accountName),
+    )
 }
 
 @Composable
@@ -173,23 +207,28 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
     val notice = ui.notice?.let { machineNotice(it, machine?.cloudId.orEmpty()) }
     val idle = ui.actId.isEmpty()
     val stopped = machine?.reasonText?.ifEmpty { null }?.let { stringResource(R.string.cloud_stopped_by, cloudName(machine.cloudId), pageName(it)) }
+    val unfinished = machine?.isUnfinished == true
     val label = machine?.let { cloudLabel(it.kindId, it.cloudId, it.confidentialId) }
     val bills = machine?.let { cloudBills(it.cloudId) }
     KitScreen(
         title = machine?.let { cloudKind(it.kindId) } ?: stringResource(R.string.cloud_machines_title),
         onBack = actions::close,
         overflow = listOfNotNull(
-            if (machine == null || ui.needsSignIn) null else {
+            if (machine == null || unfinished || ui.needsSignIn) null else {
                 KitAction(stringResource(R.string.delete), danger = true, enabled = idle) { asked = DELETE }
             },
         ),
-        foot = machineFoot(ui, actions) { asked = STOP },
+        foot = machineFoot(ui, actions, onDelete = { asked = DELETE }) { asked = STOP },
     ) {
         KitColumn {
             if (notice != null) {
                 block("notice") {
                     KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
                 }
+            }
+            if (unfinished && machine != null) {
+                block("unfinished") { UnfinishedEnclave(machine, emptyList(), ui.needsSignIn) }
+                return@KitColumn
             }
             if (ui.needsSignIn) block("sign-in") { KitMessage(stringResource(R.string.cloud_error_sign_in), inCard = true) }
             stopped?.let { note(it, key = "reason") }
@@ -219,11 +258,16 @@ private fun MachinePane(ui: CloudMachinesUi, host: SidecarHostState, actions: Cl
             },
             onDismiss = { asked = "" },
         )
-        DELETE -> DeleteMachine(machine, actions, links) { asked = "" }
+        DELETE -> DeleteMachine(machine, onDelete = { actions.delete(machine, it) }, links) { asked = "" }
     }
 }
 
-private fun machineFoot(ui: CloudMachinesUi, actions: CloudMachinesActions, onStop: () -> Unit): (@Composable ColumnScope.() -> Unit)? {
+private fun machineFoot(
+    ui: CloudMachinesUi,
+    actions: CloudMachinesActions,
+    onDelete: () -> Unit,
+    onStop: () -> Unit,
+): (@Composable ColumnScope.() -> Unit)? {
     val machine = ui.machine
     val stateId = machine?.stateId
     return when {
@@ -235,6 +279,14 @@ private fun machineFoot(ui: CloudMachinesUi, actions: CloudMachinesActions, onSt
                 KitWeight.Primary,
                 fill = true,
                 busy = ui.actId == Sdk.SidecarCloudMachineActSignIn,
+            )
+        })
+        machine?.isUnfinished == true -> ({
+            KitButton(
+                KitAction(stringResource(R.string.delete), danger = true, enabled = ui.actId.isEmpty() || ui.actId == Sdk.SidecarCloudMachineActDelete, onClick = onDelete),
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.actId == Sdk.SidecarCloudMachineActDelete,
             )
         })
         stateId == Sdk.SidecarCloudMachineStopped -> ({
@@ -321,16 +373,39 @@ private fun MachineSize(ui: CloudMachinesUi, machine: CloudMachine, actions: Clo
     }
 }
 
+/**
+ * What is left in the person's cloud, on Bot's first page, until it is deleted: [open] leads to the machine, where Delete is.
+ * It is read again each time the page comes back, since the delete is another page's.
+ */
+@Composable
+internal fun unfinishedEnclaves(viewModel: CloudMachinesViewModel, open: (key: String) -> Unit): (@Composable () -> Unit)? {
+    val page = viewModel.machines
+    LifecycleResumeEffect(page.controller) {
+        page.controller?.refresh()
+        onPauseOrDispose {}
+    }
+    val unfinished = page.shown()?.machines.orEmpty().filter { it.isUnfinished }
+    return if (unfinished.isEmpty()) null else ({ UnfinishedEnclaveCards(unfinished, open) })
+}
+
+/** The two that the page has room for; the machines' page lists the rest. */
+@Composable
+internal fun UnfinishedEnclaveCards(unfinished: List<CloudMachine>, open: (key: String) -> Unit) {
+    unfinished.take(2).forEach { machine ->
+        UnfinishedEnclave(machine, listOf(KitAction(stringResource(R.string.cloud_machines_title)) { open(machine.key) }))
+    }
+}
+
 /** Never deletes the network's store silently: one that holds it says so, offers the move, and takes a second yes. */
 @Composable
-private fun DeleteMachine(machine: CloudMachine, actions: CloudMachinesActions, links: CloudMachineLinks, onDismiss: () -> Unit) {
+private fun DeleteMachine(machine: CloudMachine, onDelete: (withStore: Boolean) -> Unit, links: CloudMachineLinks, onDismiss: () -> Unit) {
     // the yes to its store is said anew each time, never brought back with the page
     var withStore by remember(machine.key) { mutableStateOf(false) }
     KitConfirm(
         title = stringResource(R.string.cloud_delete_ask),
         body = stringResource(if (machine.holdsStore) R.string.cloud_error_holds_store else R.string.cloud_delete_means),
         confirm = KitAction(stringResource(R.string.delete), danger = true, enabled = !machine.holdsStore || withStore) {
-            actions.delete(machine, withStore)
+            onDelete(withStore)
             onDismiss()
         },
         onDismiss = onDismiss,

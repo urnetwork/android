@@ -5191,7 +5191,7 @@
     <string name="team_remove_agents">Agenten die bij het team blijven</string>
     <string name="team_remove_devices">Apparaten die toegang verliezen</string>
     <string name="team_remove_effect">Deze persoon verliest op alle apparaten de toegang tot dit team. Het eigen account blijft.</string>
-    <string name="team_remove_invites">Openstaande uitnodigingen die deze persoon heeft verstuurd of gekregen, vervallen ook.</string>
+    <string name="team_remove_invites">Open uitnodigingen die deze persoon heeft verstuurd of ontvangen, eindigen ook.</string>
     <string name="team_remove_key_admits">Met een kopie van een authenticatiesleutel kan nog een apparaat worden toegevoegd tot de sleutel verloopt.</string>
     <string name="team_remove_pending">Op dit apparaat ondertekend. Het geldt zodra je online bent.</string>
     <string name="team_remove_projects">Projecten die een nieuwe sleutel krijgen</string>
