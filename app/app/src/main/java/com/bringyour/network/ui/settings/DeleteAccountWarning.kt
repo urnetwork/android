@@ -16,7 +16,9 @@ import com.bringyour.sdk.Sdk
  * subscriptions to name, with when each renews and whether deleting the
  * account stops it (the App Store's never does). Its cancel page is the
  * controller's too (AccountDeletionViewController.cancelPage). Here a store
- * becomes this app's words.
+ * becomes this app's words, and so does where the network's mail, saved
+ * logins, sessions and files are, which the deletion takes away (owner
+ * decision 1167).
  */
 
 /** One subscription the warning names, the sdk's AccountDeletionSubscription. */
@@ -58,7 +60,19 @@ data class DeleteAccountWarning(
     val showWarning: Boolean = false,
     // the App Store's first, then Google Play's, then Stripe's
     val subscriptions: List<DeleteAccountSubscription> = emptyList(),
+    // Sdk.AccountDeletionStorage*: where the network's own content is, empty for a network with no sidecar
+    val storage: String = "",
 ) {
+    /** What is lost for good, under the question; null while it is read and for a network with none of it. */
+    @get:StringRes
+    val storageRes: Int?
+        get() = when {
+            checking || storage == Sdk.AccountDeletionStorageNone -> null
+            storage == Sdk.AccountDeletionStorageHosted -> R.string.delete_account_storage_hosted
+            storage == Sdk.AccountDeletionStorageOwnDevices -> R.string.delete_account_storage_own_devices
+            else -> R.string.delete_account_storage_either
+        }
+
     companion object {
         /** A snapshot of the controller's; none reads as checking. */
         fun of(snapshot: AccountDeletionSnapshot?): DeleteAccountWarning {
@@ -82,6 +96,7 @@ data class DeleteAccountWarning(
                 checkFailed = snapshot.checkFailed,
                 showWarning = snapshot.showWarning,
                 subscriptions = subscriptions,
+                storage = snapshot.storage,
             )
         }
     }
