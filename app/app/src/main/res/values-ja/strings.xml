@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">この割引ギフトは、すでにウェルカムオファーを受け取ったアカウントでは引き換えられません。ほかの方に贈ってください。</string>
     <string name="go_app_add_module">モジュールを追加</string>
     <string name="go_app_add_module_body">%1$s を含むモジュールを go.mod に追加し、もう一度ビルドします。</string>
+    <string name="go_app_add_modules_body">次のパッケージを含むモジュールを go.mod に追加し、もう一度ビルドします: %1$s</string>
     <string name="go_app_agent_built">%1$s がビルドしました。ここで許可するまで、そのエージェントの実行を超えることはできません。</string>
     <string name="go_app_allowed_before">以前に許可したもの</string>
     <string name="go_app_allowed_before_body">これは新しいファイルなので、以前の許可は適用されません。引き続き許可するものをオンにしてください。</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">知らない人もアクセスできるため、送信や支払いはあなたの確認を待ちます。</string>
     <string name="go_app_tools">ビルドツールをダウンロード中</string>
     <string name="go_app_tools_first">最初のビルドでは、ビルドツールを一度だけダウンロードします: %1$s。</string>
+    <string name="go_app_uncertain">実行された可能性あり</string>
     <string name="go_app_until">%1$s まで</string>
     <string name="go_app_withdraw_body">%1$s は次に必要になると、また確認を求めます。</string>
     <string name="go_app_withdraw_stops">%1$s は今すぐ停止します。次に必要になると、また確認を求めます。</string>

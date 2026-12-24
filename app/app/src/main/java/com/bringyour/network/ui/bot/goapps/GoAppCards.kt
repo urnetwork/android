@@ -117,7 +117,7 @@ private fun GoAppUi.answers(question: GoAppQuestion) = makingId == Sdk.SidecarGo
 @Composable
 internal fun PublishFoot(ui: GoAppUi, question: GoAppQuestion, read: Boolean, actions: GoAppActions, onDismiss: () -> Unit) {
     val busy = ui.answers(question)
-    SheetProblem(goAppProblem(ui))
+    if (ui.failedId == Sdk.SidecarGoAppDoAnswer) SheetProblem(goAppProblem(ui))
     KitButtonPair(
         secondary = {
             KitButton(
@@ -241,7 +241,7 @@ private fun ReviewSheet(ui: GoAppUi, review: GoAppReview, actions: GoAppActions)
 @Composable
 internal fun ReviewFoot(ui: GoAppUi, review: GoAppReview, read: Boolean, actions: GoAppActions) {
     val busy = ui.makingId == Sdk.SidecarGoAppDoRun
-    SheetProblem(goAppProblem(ui))
+    if (ui.failedId == Sdk.SidecarGoAppDoRun) SheetProblem(goAppProblem(ui))
     KitButtonPair(
         secondary = {
             KitButton(KitAction(stringResource(R.string.cancel), enabled = !busy, onClick = actions::cancelRun), KitWeight.Secondary, fill = true)
@@ -318,8 +318,7 @@ private fun ChangeRow(change: GoAppChange, actions: GoAppActions) {
 @Composable
 private fun PlacesSheet(ui: GoAppUi, places: GoAppPlaces, actions: GoAppActions, links: GoAppLinks) {
     val picked = places.places.firstOrNull { it.picked }
-    val asked = rememberKitAsked(remember(places.digest, picked) { places.digest + "
-" + picked?.deviceId.orEmpty() })
+    val asked = rememberKitAsked(remember(places.digest, picked) { places.digest + "\n" + picked?.deviceId.orEmpty() })
     KitSheet(
         title = stringResource(R.string.go_app_run_on),
         onDismiss = { actions.openPlaces(false) },

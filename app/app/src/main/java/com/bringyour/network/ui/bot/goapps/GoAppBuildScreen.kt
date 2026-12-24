@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.pluralStringResource
@@ -49,7 +48,7 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
     val text = goAppBuildText(ui)
     val problem = ui?.let { goAppProblem(it) }
     val folds = rememberKitFolds((ui?.faults?.count ?: 0).toInt())
-    var adding by remember { mutableStateOf<GoAppFault?>(null) }
+    var adding by rememberSaveable { mutableStateOf(false) }
     KitScreen(
         title = ui?.name?.takeIf { it.isNotEmpty() }?.let { untrusted(it) } ?: stringResource(R.string.go_app_build),
         onBack = onBack,
@@ -68,7 +67,7 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
                 if (ui == null) return@read
                 problem(problem)
                 building(ui, text)
-                faults(ui, text, folds, actions, links) { adding = it }
+                faults(ui, text, folds, actions, links) { adding = true }
                 file(ui, text, actions)
                 files(ui, text, links)
             }
@@ -76,16 +75,19 @@ internal fun GoAppBuildFrame(ui: GoAppUi?, host: SidecarHostState, actions: GoAp
     }
     if (ui == null) return
     GoAppSheets(ui, actions, links)
-    adding?.let { fault ->
+    val missing = ui.build.missingImports
+    if (adding && missing.isNotEmpty()) {
         val add = stringResource(R.string.go_app_add_module)
+        val names = missing.map { pageAddress(it) }
         KitConfirm(
             title = add,
-            body = stringResource(R.string.go_app_add_module_body, pageAddress(fault.missingImport)),
+            // the core adds one for each of them, whichever row was pressed
+            body = if (names.size == 1) stringResource(R.string.go_app_add_module_body, names[0]) else stringResource(R.string.go_app_add_modules_body, names.joinToString(", ")),
             confirm = KitAction(add, enabled = ui.canBuild) {
-                adding = null
-                actions.addModule(fault.key)
+                adding = false
+                actions.addModules()
             },
-            onDismiss = { adding = null },
+            onDismiss = { adding = false },
         )
     }
 }
@@ -164,7 +166,7 @@ private fun KitColumnScope.building(ui: GoAppUi, text: GoAppBuildText) {
 }
 
 // the errors of the source, by file where there are many: each opens its line
-private fun KitColumnScope.faults(ui: GoAppUi, text: GoAppBuildText, folds: KitFolds, actions: GoAppActions, links: GoAppLinks, onAdd: (GoAppFault) -> Unit) {
+private fun KitColumnScope.faults(ui: GoAppUi, text: GoAppBuildText, folds: KitFolds, actions: GoAppActions, links: GoAppLinks, onAdd: () -> Unit) {
     val faults = ui.faults
     // while the next build runs, nothing is known to be wrong
     if (faults.count == 0L || ui.build.phaseId.isNotEmpty()) return
@@ -174,7 +176,7 @@ private fun KitColumnScope.faults(ui: GoAppUi, text: GoAppBuildText, folds: KitF
         block("errors-files") { FaultFiles(faults, text.noFile, actions) }
     }
     if (faults.found == 0L) note(text.noneFound, key = "errors-none")
-    val row: @Composable (GoAppFault) -> Unit = { FaultRow(it, ui.canBuild, links) { onAdd(it) } }
+    val row: @Composable (GoAppFault) -> Unit = { FaultRow(it, ui.canBuild, links, onAdd) }
     if (faults.groups.isEmpty()) {
         rows(faults.rows.rows, key = { "error:" + it.key }, row = row)
     } else {
@@ -253,9 +255,11 @@ private fun KitColumnScope.file(ui: GoAppUi, text: GoAppBuildText, actions: GoAp
 // every file of the source opens in the editor
 private fun KitColumnScope.files(ui: GoAppUi, text: GoAppBuildText, links: GoAppLinks) {
     title(text.files, key = "files")
+    if (ui.folder.isNotEmpty()) note(pageAddress(ui.folder), key = "folder")
     if (ui.noSource) block("no-source") { KitMessage(text.noSource) }
-    rows(ui.sources, key = { "file:" + it.address }) { source ->
-        KitRow(title = pageAddress(source.path), titleLines = 2, end = KitEnd.Go(bytes(source.byteCount)), onClick = { links.edit(source.address, 0) })
+    rows(ui.sources, key = { "file:" + it.path }) { source ->
+        val opens: (() -> Unit)? = if (source.address.isEmpty()) null else ({ links.edit(source.address, 0) })
+        KitRow(title = pageAddress(source.path), titleLines = 2, end = if (opens == null) KitEnd.Value(bytes(source.byteCount)) else KitEnd.Go(bytes(source.byteCount)), onClick = opens)
     }
     text.more?.let { note(it, key = "more-files") }
 }

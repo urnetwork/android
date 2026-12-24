@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Bu indirimli hediye, hoş geldiniz teklifini zaten almış bir hesapta kullanılamaz. Başka biriyle paylaşın.</string>
     <string name="go_app_add_module">Modül ekle</string>
     <string name="go_app_add_module_body">%1$s paketini içeren modülü go.mod dosyasına ekler ve tekrar derler.</string>
+    <string name="go_app_add_modules_body">Bu paketleri içeren modülleri go.mod dosyasına ekler ve tekrar derler: %1$s</string>
     <string name="go_app_agent_built">Bunu %1$s derledi. Siz burada izin verene kadar o aracının çalıştırmasından fazlasını yapamaz.</string>
     <string name="go_app_allowed_before">Önceden izin verilenler</string>
     <string name="go_app_allowed_before_body">Bu yeni bir dosya, bu yüzden bunların hiçbiri onun için geçerli değil. Koruyabileceklerini açın.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Yabancılar ona erişebilir, bu yüzden gönderdiği veya harcadığı her şey sizi bekler.</string>
     <string name="go_app_tools">Derleme araçları indiriliyor</string>
     <string name="go_app_tools_first">Buradaki ilk derleme, derleme araçlarını bir kez indirir: %1$s.</string>
+    <string name="go_app_uncertain">Yapılmış olabilir</string>
     <string name="go_app_until">Bitiş: %1$s</string>
     <string name="go_app_withdraw_body">%1$s buna tekrar ihtiyaç duyduğunda yeniden sorar.</string>
     <string name="go_app_withdraw_stops">%1$s şimdi durur. Buna tekrar ihtiyaç duyduğunda yeniden sorar.</string>

@@ -2617,6 +2617,7 @@
     <string name="gift_redeem_error_welcome_offer">This discounted gift can\'t be redeemed by an account that already got the welcome offer. Share it with someone else.</string>
     <string name="go_app_add_module">Add module</string>
     <string name="go_app_add_module_body">This adds the module that has %1$s to go.mod, and builds again.</string>
+    <string name="go_app_add_modules_body">This adds the modules that have these packages to go.mod, and builds again: %1$s</string>
     <string name="go_app_agent_built">%1$s built this. It may do no more than that agent’s run until you allow it here.</string>
     <string name="go_app_allowed_before">Allowed before</string>
     <string name="go_app_allowed_before_body">This is a new file, so none of this counts for it. Turn on what it may keep.</string>
@@ -2722,6 +2723,7 @@
     <string name="go_app_strangers">Strangers can reach it, so whatever it sends or spends waits for you.</string>
     <string name="go_app_tools">Downloading the build tools</string>
     <string name="go_app_tools_first">The first build here downloads the build tools once: %1$s.</string>
+    <string name="go_app_uncertain">May have been done</string>
     <string name="go_app_until">Until %1$s</string>
     <string name="go_app_withdraw_body">%1$s asks again the next time it needs this.</string>
     <string name="go_app_withdraw_stops">%1$s stops now. It asks again the next time it needs this.</string>

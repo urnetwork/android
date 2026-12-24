@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Αυτό το δώρο με έκπτωση δεν μπορεί να εξαργυρωθεί από λογαριασμό που έχει ήδη λάβει την προσφορά καλωσορίσματος. Χαρίστε το σε κάποιον άλλο.</string>
     <string name="go_app_add_module">Προσθήκη λειτουργικής μονάδας</string>
     <string name="go_app_add_module_body">Προσθέτει στο go.mod τη λειτουργική μονάδα που περιέχει το %1$s και δημιουργεί ξανά.</string>
+    <string name="go_app_add_modules_body">Προσθέτει στο go.mod τις λειτουργικές μονάδες που περιέχουν αυτά τα πακέτα και δημιουργεί ξανά: %1$s</string>
     <string name="go_app_agent_built">Αυτό το δημιούργησε ο %1$s. Δεν μπορεί να κάνει περισσότερα από την εκτέλεση αυτού του πράκτορα μέχρι να το επιτρέψετε εδώ.</string>
     <string name="go_app_allowed_before">Επιτρεπόταν πριν</string>
     <string name="go_app_allowed_before_body">Αυτό είναι νέο αρχείο, οπότε τίποτα από αυτά δεν ισχύει για αυτό. Ενεργοποιήστε όσα μπορεί να διατηρήσει.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Άγνωστοι μπορούν να φτάσουν σε αυτήν, οπότε ό,τι στέλνει ή ξοδεύει σας περιμένει.</string>
     <string name="go_app_tools">Λήψη των εργαλείων δημιουργίας</string>
     <string name="go_app_tools_first">Η πρώτη δημιουργία εδώ κατεβάζει τα εργαλεία μία φορά: %1$s.</string>
+    <string name="go_app_uncertain">Ίσως έγινε</string>
     <string name="go_app_until">Έως %1$s</string>
     <string name="go_app_withdraw_body">%1$s: θα ρωτήσει ξανά την επόμενη φορά που θα το χρειαστεί.</string>
     <string name="go_app_withdraw_stops">%1$s: σταματά τώρα και θα ρωτήσει ξανά την επόμενη φορά που θα το χρειαστεί.</string>

@@ -49,7 +49,7 @@ import com.bringyour.sdk.Sdk
 internal interface GoAppActions {
     fun refresh() = Unit
     fun build() = Unit
-    fun addModule(faultKey: String) = Unit
+    fun addModules() = Unit
     fun cancelBuild() = Unit
     fun run() = Unit
     fun keepPermission(key: String, kept: Boolean) = Unit
@@ -111,6 +111,12 @@ internal fun GoAppFrame(
     KitScreen(
         title = ui?.name?.takeIf { it.isNotEmpty() }?.let { untrusted(it) } ?: text.title,
         onBack = onBack,
+        // the first build is the page's button, and what it does and finds shows at Source
+        overflow = if (ui?.canBuild == true && ui.file != null && ui.primaryId != Sdk.SidecarGoAppDoBuild) {
+            listOf(KitAction(stringResource(R.string.go_app_build_again), onClick = actions::build))
+        } else {
+            emptyList()
+        },
         foot = if (ui == null) null else goAppFoot(ui, actions),
     ) {
         KitColumn {
@@ -365,7 +371,14 @@ private fun KitColumnScope.source(ui: GoAppUi, links: GoAppLinks) {
     group("source") {
         KitRow(
             title = stringResource(R.string.go_app_source),
-            supporting = if (ui.file?.sourceMoved == true) stringResource(R.string.go_app_source_moved) else null,
+            supporting = when {
+                // it says what it does now, above
+                ui.build.phaseId.isNotEmpty() -> null
+                ui.faults.count != 0L -> stringResource(R.string.bot_sessions_group_count, stringResource(R.string.go_app_errors), ui.faults.count.toInt())
+                ui.build.missingModules.isNotEmpty() || ui.build.errorText.isNotEmpty() -> stringResource(R.string.go_app_build_failed)
+                ui.file?.sourceMoved == true -> stringResource(R.string.go_app_source_moved)
+                else -> null
+            },
             end = KitEnd.Go(ui.file?.let { bytes(it.byteCount) }),
             onClick = links::source,
         )
@@ -383,6 +396,7 @@ private fun KitColumnScope.did(ui: GoAppUi, text: GoAppText) {
                 Sdk.SidecarGoAppActRefused -> KitEnd.Status(KitDot.Failed, stringResource(R.string.go_app_refused))
                 Sdk.SidecarGoAppActWaiting -> KitEnd.Status(KitDot.Waiting, stringResource(R.string.program_status_waiting))
                 Sdk.SidecarGoAppActFailed -> KitEnd.Status(KitDot.Failed, stringResource(R.string.program_status_failed))
+                Sdk.SidecarGoAppActUncertain -> KitEnd.Status(KitDot.Waiting, stringResource(R.string.go_app_uncertain))
                 else -> KitEnd.None
             },
         )

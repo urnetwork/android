@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">حسابی که قبلاً پیشنهاد خوش‌آمدگویی را دریافت کرده است نمی‌تواند از این هدیهٔ تخفیف‌دار استفاده کند. آن را با شخص دیگری به اشتراک بگذارید.</string>
     <string name="go_app_add_module">افزودن ماژول</string>
     <string name="go_app_add_module_body">این کار ماژولی را که %1$s دارد به go.mod اضافه می‌کند و دوباره می‌سازد.</string>
+    <string name="go_app_add_modules_body">این کار ماژول‌هایی را که این بسته‌ها را دارند به go.mod اضافه می‌کند و دوباره می‌سازد: %1$s</string>
     <string name="go_app_agent_built">این را %1$s ساخته است. تا وقتی اینجا اجازه ندهید، بیش از اجرای آن عامل کاری از آن برنمی‌آید.</string>
     <string name="go_app_allowed_before">آنچه پیش‌تر اجازه داده شده</string>
     <string name="go_app_allowed_before_body">این فایل تازه است، پس هیچ‌یک از این‌ها برای آن اعتبار ندارد. آنچه را می‌تواند نگه دارد روشن کنید.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">افراد ناشناس به آن دسترسی دارند، پس هرچه بفرستد یا خرج کند منتظر شما می‌ماند.</string>
     <string name="go_app_tools">در حال بارگیری ابزارهای ساخت</string>
     <string name="go_app_tools_first">نخستین ساخت در اینجا ابزارهای ساخت را یک بار بارگیری می‌کند: %1$s.</string>
+    <string name="go_app_uncertain">شاید انجام شده باشد</string>
     <string name="go_app_until">تا %1$s</string>
     <string name="go_app_withdraw_body">%1$s دفعهٔ بعد که به این نیاز داشته باشد دوباره می‌پرسد.</string>
     <string name="go_app_withdraw_stops">%1$s اکنون متوقف می‌شود و دفعهٔ بعد که به این نیاز داشته باشد دوباره می‌پرسد.</string>

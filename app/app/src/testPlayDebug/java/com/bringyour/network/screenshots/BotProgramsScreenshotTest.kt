@@ -139,6 +139,15 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = RIGHT_TO_LEFT)
     fun listRightToLeft() = page("bot-programs-rtl-compact") { List() }
 
+    // the person's Go apps under the programs, with their own heading
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun listOverGoApps() = page("bot-programs-go-apps-compact") {
+        ProgramsFrame(
+            programs.copy(count = 1, groups = emptyList(), found = 1, rows = KitWindow(listOf(idle), KitNewest.First), external = emptyList()),
+            SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {}, goApps = BotGoAppsSample.list,
+        )
+    }
+
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun listBesideAProgram() = page("bot-programs-expanded") {
         KitPanes(detail = { ProgramPage() }, onCloseDetail = {}) { List(selected = "limiter") }

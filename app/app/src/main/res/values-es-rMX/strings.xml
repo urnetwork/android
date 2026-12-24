@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Este regalo con descuento no se puede canjear con una cuenta que ya recibió la oferta de bienvenida. Compártelo con otra persona.</string>
     <string name="go_app_add_module">Agregar módulo</string>
     <string name="go_app_add_module_body">Esto agrega a go.mod el módulo que contiene %1$s y vuelve a compilar.</string>
+    <string name="go_app_add_modules_body">Esto agrega a go.mod los módulos que contienen estos paquetes y vuelve a compilar: %1$s</string>
     <string name="go_app_agent_built">%1$s compiló esto. No puede hacer más que la ejecución de ese agente hasta que lo permitas aquí.</string>
     <string name="go_app_allowed_before">Permitido antes</string>
     <string name="go_app_allowed_before_body">Este archivo es nuevo, así que nada de esto vale para él. Activa lo que puede conservar.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Cualquier desconocido puede llegar a ella, así que lo que envíe o gaste te espera a ti.</string>
     <string name="go_app_tools">Descargando las herramientas de compilación</string>
     <string name="go_app_tools_first">La primera compilación aquí descarga las herramientas una sola vez: %1$s.</string>
+    <string name="go_app_uncertain">Quizá hecho</string>
     <string name="go_app_until">Hasta %1$s</string>
     <string name="go_app_withdraw_body">%1$s volverá a preguntar la próxima vez que lo necesite.</string>
     <string name="go_app_withdraw_stops">%1$s se detiene ahora. Volverá a preguntar la próxima vez que lo necesite.</string>

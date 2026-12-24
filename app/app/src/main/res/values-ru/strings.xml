@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Этот подарок со скидкой нельзя активировать в аккаунте, который уже получил приветственное предложение. Подарите его кому-нибудь ещё.</string>
     <string name="go_app_add_module">Добавить модуль</string>
     <string name="go_app_add_module_body">Модуль с %1$s будет добавлен в go.mod, и сборка начнётся снова.</string>
+    <string name="go_app_add_modules_body">Модули с этими пакетами будут добавлены в go.mod, и сборка начнётся снова: %1$s</string>
     <string name="go_app_agent_built">Это собрал %1$s. Ему можно не больше, чем запуску этого агента, пока вы не разрешите это здесь.</string>
     <string name="go_app_allowed_before">Разрешено раньше</string>
     <string name="go_app_allowed_before_body">Это новый файл, и на него ничего из этого не распространяется. Включите то, что можно сохранить.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Адрес доступен посторонним, поэтому всё, что отправляется или тратится, ждёт вас.</string>
     <string name="go_app_tools">Загружаются инструменты сборки</string>
     <string name="go_app_tools_first">Первая сборка здесь один раз загружает инструменты: %1$s.</string>
+    <string name="go_app_uncertain">Возможно, выполнено</string>
     <string name="go_app_until">До %1$s</string>
     <string name="go_app_withdraw_body">%1$s спросит снова, когда это понадобится.</string>
     <string name="go_app_withdraw_stops">%1$s сейчас остановится и спросит снова, когда это понадобится.</string>

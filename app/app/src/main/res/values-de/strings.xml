@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Dieses vergünstigte Geschenk kann nicht mit einem Konto eingelöst werden, das das Willkommensangebot bereits erhalten hat. Gib es an jemand anderen weiter.</string>
     <string name="go_app_add_module">Modul hinzufügen</string>
     <string name="go_app_add_module_body">Das fügt das Modul mit %1$s zu go.mod hinzu und erstellt die App erneut.</string>
+    <string name="go_app_add_modules_body">Das fügt die Module mit diesen Paketen zu go.mod hinzu und erstellt die App erneut: %1$s</string>
     <string name="go_app_agent_built">%1$s hat das erstellt. Es darf nicht mehr als der Lauf dieses Agenten, bis du es hier erlaubst.</string>
     <string name="go_app_allowed_before">Zuvor erlaubt</string>
     <string name="go_app_allowed_before_body">Das ist eine neue Datei, für sie gilt nichts davon. Schalte ein, was sie behalten darf.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Fremde können sie erreichen. Was sie sendet oder ausgibt, wartet deshalb auf dich.</string>
     <string name="go_app_tools">Build-Werkzeuge werden heruntergeladen</string>
     <string name="go_app_tools_first">Der erste Build hier lädt die Build-Werkzeuge einmal herunter: %1$s.</string>
+    <string name="go_app_uncertain">Vielleicht ausgeführt</string>
     <string name="go_app_until">Bis %1$s</string>
     <string name="go_app_withdraw_body">%1$s fragt wieder, wenn das nächste Mal etwas davon gebraucht wird.</string>
     <string name="go_app_withdraw_stops">%1$s wird jetzt gestoppt und fragt wieder, wenn das nächste Mal etwas davon gebraucht wird.</string>

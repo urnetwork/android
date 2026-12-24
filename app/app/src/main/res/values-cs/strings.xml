@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Tento zlevněný dárek nemůže uplatnit účet, který už získal uvítací nabídku. Předejte ho někomu jinému.</string>
     <string name="go_app_add_module">Přidat modul</string>
     <string name="go_app_add_module_body">Přidá do go.mod modul, který obsahuje %1$s, a sestaví aplikaci znovu.</string>
+    <string name="go_app_add_modules_body">Přidá do go.mod moduly, které obsahují tyto balíčky, a sestaví aplikaci znovu: %1$s</string>
     <string name="go_app_agent_built">Toto sestavil(a) %1$s. Nesmí víc než běh tohoto agenta, dokud to tady nepovolíte.</string>
     <string name="go_app_allowed_before">Dříve povoleno</string>
     <string name="go_app_allowed_before_body">Toto je nový soubor, takže pro něj nic z toho neplatí. Zapněte, co si smí ponechat.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Dostanou se k ní i cizí lidé, takže to, co odešle nebo utratí, čeká na vás.</string>
     <string name="go_app_tools">Stahují se nástroje pro sestavení</string>
     <string name="go_app_tools_first">První sestavení tady jednorázově stáhne nástroje: %1$s.</string>
+    <string name="go_app_uncertain">Možná provedeno</string>
     <string name="go_app_until">Do %1$s</string>
     <string name="go_app_withdraw_body">%1$s se zeptá znovu, až to bude potřeba.</string>
     <string name="go_app_withdraw_stops">%1$s se teď zastaví a zeptá se znovu, až to bude potřeba.</string>

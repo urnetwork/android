@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Tego przecenionego podarunku nie można zrealizować na koncie, które otrzymało już ofertę powitalną. Przekaż go komuś innemu.</string>
     <string name="go_app_add_module">Dodaj moduł</string>
     <string name="go_app_add_module_body">To dodaje do go.mod moduł zawierający %1$s i buduje ponownie.</string>
+    <string name="go_app_add_modules_body">To dodaje do go.mod moduły zawierające te pakiety i buduje ponownie: %1$s</string>
     <string name="go_app_agent_built">%1$s to zbudował(a). Wolno temu nie więcej niż uruchomieniu tego agenta, dopóki nie pozwolisz na to tutaj.</string>
     <string name="go_app_allowed_before">Dozwolone wcześniej</string>
     <string name="go_app_allowed_before_body">To nowy plik, więc nic z tego go nie obejmuje. Włącz to, co może zachować.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Obcy mogą się z nią połączyć, więc to, co wysyła lub wydaje, czeka na Ciebie.</string>
     <string name="go_app_tools">Pobieranie narzędzi do budowania</string>
     <string name="go_app_tools_first">Pierwsze budowanie jednorazowo pobiera tu narzędzia: %1$s.</string>
+    <string name="go_app_uncertain">Być może wykonano</string>
     <string name="go_app_until">Do %1$s</string>
     <string name="go_app_withdraw_body">%1$s zapyta ponownie, gdy będzie to potrzebne.</string>
     <string name="go_app_withdraw_stops">%1$s zatrzyma się teraz i zapyta ponownie, gdy będzie to potrzebne.</string>

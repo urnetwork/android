@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">已获得过欢迎优惠的账户无法兑换此折扣礼物。请分享给其他人。</string>
     <string name="go_app_add_module">添加模块</string>
     <string name="go_app_add_module_body">这会将包含 %1$s 的模块添加到 go.mod，然后再次构建。</string>
+    <string name="go_app_add_modules_body">这会将包含以下软件包的模块添加到 go.mod，然后再次构建：%1$s</string>
     <string name="go_app_agent_built">这是 %1$s 构建的。在你于此处允许之前，它能做的不会超过该智能体的运行。</string>
     <string name="go_app_allowed_before">以前允许的</string>
     <string name="go_app_allowed_before_body">这是一个新文件，因此以下内容都不适用于它。请打开它可以保留的项目。</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">陌生人可以访问它，因此它发送或花费的一切都会等待你处理。</string>
     <string name="go_app_tools">正在下载构建工具</string>
     <string name="go_app_tools_first">首次在这里构建时会下载一次构建工具：%1$s。</string>
+    <string name="go_app_uncertain">可能已执行</string>
     <string name="go_app_until">到 %1$s 为止</string>
     <string name="go_app_withdraw_body">%1$s 下次需要时会再次询问。</string>
     <string name="go_app_withdraw_stops">%1$s 会立即停止。下次需要时会再次询问。</string>

@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">ไม่สามารถแลกของขวัญลดราคานี้ด้วยบัญชีที่เคยได้รับข้อเสนอต้อนรับแล้ว แชร์ให้คนอื่นแทน</string>
     <string name="go_app_add_module">เพิ่มโมดูล</string>
     <string name="go_app_add_module_body">การดำเนินการนี้จะเพิ่มโมดูลที่มี %1$s ลงใน go.mod แล้วบิลด์อีกครั้ง</string>
+    <string name="go_app_add_modules_body">การดำเนินการนี้จะเพิ่มโมดูลที่มีแพ็กเกจเหล่านี้ลงใน go.mod แล้วบิลด์อีกครั้ง: %1$s</string>
     <string name="go_app_agent_built">%1$s เป็นผู้บิลด์ ไฟล์นี้ทำได้ไม่เกินการทำงานของเอเจนต์นั้นจนกว่าคุณจะอนุญาตที่นี่</string>
     <string name="go_app_allowed_before">อนุญาตไว้ก่อนหน้านี้</string>
     <string name="go_app_allowed_before_body">นี่เป็นไฟล์ใหม่ สิ่งเหล่านี้จึงไม่มีผลกับไฟล์นี้ เปิดสิ่งที่ให้คงไว้ได้</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">คนแปลกหน้าเข้าถึงได้ ทุกสิ่งที่แอปส่งหรือใช้จ่ายจึงรอคุณอยู่</string>
     <string name="go_app_tools">กำลังดาวน์โหลดเครื่องมือบิลด์</string>
     <string name="go_app_tools_first">การบิลด์ครั้งแรกที่นี่จะดาวน์โหลดเครื่องมือบิลด์หนึ่งครั้ง: %1$s</string>
+    <string name="go_app_uncertain">อาจทำไปแล้ว</string>
     <string name="go_app_until">จนถึง %1$s</string>
     <string name="go_app_withdraw_body">%1$s จะถามอีกครั้งเมื่อต้องใช้ครั้งต่อไป</string>
     <string name="go_app_withdraw_stops">%1$s จะหยุดตอนนี้ และจะถามอีกครั้งเมื่อต้องใช้ครั้งต่อไป</string>

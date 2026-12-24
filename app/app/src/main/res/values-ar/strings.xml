@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">لا يمكن استرداد هذه الهدية المخفّضة بحساب حصل بالفعل على عرض الترحيب. شاركها مع شخص آخر.</string>
     <string name="go_app_add_module">إضافة وحدة</string>
     <string name="go_app_add_module_body">يضيف هذا الوحدة التي تحتوي على %1$s إلى go.mod ويعيد البناء.</string>
+    <string name="go_app_add_modules_body">يضيف هذا إلى go.mod الوحدات التي تحتوي على هذه الحزم، ويعيد البناء: %1$s</string>
     <string name="go_app_agent_built">بنى %1$s هذا. لا يمكنه فعل أكثر مما يفعله تشغيل ذلك الوكيل حتى تسمح به هنا.</string>
     <string name="go_app_allowed_before">ما سُمح به من قبل</string>
     <string name="go_app_allowed_before_body">هذا ملف جديد، فلا ينطبق عليه شيء من هذا. فعّل ما يمكنه الاحتفاظ به.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">يمكن للغرباء الوصول إليه، لذلك ينتظرك كل ما يرسله أو ينفقه.</string>
     <string name="go_app_tools">جارٍ تنزيل أدوات البناء</string>
     <string name="go_app_tools_first">يُنزّل البناء الأول هنا أدوات البناء مرة واحدة: %1$s.</string>
+    <string name="go_app_uncertain">ربما تم ذلك</string>
     <string name="go_app_until">حتى %1$s</string>
     <string name="go_app_withdraw_body">سيسأل %1$s مجددًا في المرة القادمة التي يحتاج فيها إلى هذا.</string>
     <string name="go_app_withdraw_stops">يتوقف %1$s الآن. سيسأل مجددًا في المرة القادمة التي يحتاج فيها إلى هذا.</string>

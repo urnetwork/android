@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">जिस खाते को पहले ही स्वागत ऑफ़र मिल चुका है, उससे यह छूट वाला उपहार रिडीम नहीं किया जा सकता। इसे किसी और के साथ शेयर करें।</string>
     <string name="go_app_add_module">मॉड्यूल जोड़ें</string>
     <string name="go_app_add_module_body">इससे %1$s वाला मॉड्यूल go.mod में जुड़ जाता है और फिर से बिल्ड होता है।</string>
+    <string name="go_app_add_modules_body">इससे इन पैकेज वाले मॉड्यूल go.mod में जुड़ जाते हैं और फिर से बिल्ड होता है: %1$s</string>
     <string name="go_app_agent_built">इसे %1$s ने बनाया है। जब तक आप यहाँ अनुमति नहीं देते, यह उस एजेंट के रन से ज़्यादा कुछ नहीं कर सकता।</string>
     <string name="go_app_allowed_before">पहले अनुमति दी गई</string>
     <string name="go_app_allowed_before_body">यह नई फ़ाइल है, इसलिए इनमें से कुछ भी इस पर लागू नहीं होता। जो यह रख सकता है उसे चालू करें।</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">अजनबी इस तक पहुँच सकते हैं, इसलिए यह जो भेजता या खर्च करता है, वह आपका इंतज़ार करता है।</string>
     <string name="go_app_tools">बिल्ड टूल डाउनलोड हो रहे हैं</string>
     <string name="go_app_tools_first">यहाँ पहला बिल्ड, बिल्ड टूल एक बार डाउनलोड करता है: %1$s।</string>
+    <string name="go_app_uncertain">शायद हो चुका है</string>
     <string name="go_app_until">%1$s तक</string>
     <string name="go_app_withdraw_body">%1$s अगली बार ज़रूरत होने पर फिर पूछता है।</string>
     <string name="go_app_withdraw_stops">%1$s अभी रुक जाता है। अगली बार ज़रूरत होने पर यह फिर पूछता है।</string>

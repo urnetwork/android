@@ -2566,6 +2566,7 @@
     <string name="gift_redeem_error_welcome_offer">Dit afgeprijsde cadeau kan niet worden ingewisseld door een account dat de welkomstaanbieding al heeft gekregen. Geef het aan iemand anders.</string>
     <string name="go_app_add_module">Module toevoegen</string>
     <string name="go_app_add_module_body">Dit voegt de module met %1$s toe aan go.mod en bouwt opnieuw.</string>
+    <string name="go_app_add_modules_body">Dit voegt de modules met deze pakketten toe aan go.mod en bouwt opnieuw: %1$s</string>
     <string name="go_app_agent_built">%1$s heeft dit gebouwd. Het mag niet meer dan de run van die agent, totdat je het hier toestaat.</string>
     <string name="go_app_allowed_before">Eerder toegestaan</string>
     <string name="go_app_allowed_before_body">Dit is een nieuw bestand, dus niets hiervan geldt ervoor. Zet aan wat het mag houden.</string>
@@ -2671,6 +2672,7 @@
     <string name="go_app_strangers">Onbekenden kunnen erbij, dus wat hij verstuurt of uitgeeft, wacht op jou.</string>
     <string name="go_app_tools">De bouwtools downloaden</string>
     <string name="go_app_tools_first">De eerste keer bouwen worden hier eenmalig de bouwtools gedownload: %1$s.</string>
+    <string name="go_app_uncertain">Misschien uitgevoerd</string>
     <string name="go_app_until">Tot %1$s</string>
     <string name="go_app_withdraw_body">%1$s vraagt het opnieuw als het weer nodig is.</string>
     <string name="go_app_withdraw_stops">%1$s stopt nu en vraagt het opnieuw als het weer nodig is.</string>
