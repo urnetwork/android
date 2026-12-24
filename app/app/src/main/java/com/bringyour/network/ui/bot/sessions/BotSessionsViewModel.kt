@@ -33,11 +33,7 @@ internal interface BotSessionsActions {
     fun chooseModel(model: String) = Unit
     fun switch(plan: Long) = Unit
     fun dismissSwitch() = Unit
-    fun sendToJoined(text: String) = Unit
     fun leaveJoined() = Unit
-    fun loadOlderJoined() = Unit
-    fun loadNewerJoined() = Unit
-    fun setAtNewestJoined(atNewest: Boolean) = Unit
 }
 
 /** The Bot's sessions (T9) and going on with one here (T10): the sdk's controller, for the person signed in. */
@@ -79,11 +75,7 @@ class BotSessionsViewModel @Inject constructor(host: SidecarHost, access: Sideca
         override fun chooseModel(model: String) = controller?.chooseModel(model) ?: Unit
         override fun switch(plan: Long) = controller?.confirmSwitch(plan) ?: Unit
         override fun dismissSwitch() = controller?.dismissSwitch() ?: Unit
-        override fun sendToJoined(text: String) = controller?.sendToJoined(text) ?: Unit
         override fun leaveJoined() = controller?.leaveJoined() ?: Unit
-        override fun loadOlderJoined() = controller?.loadOlderJoined() ?: Unit
-        override fun loadNewerJoined() = controller?.loadNewerJoined() ?: Unit
-        override fun setAtNewestJoined(atNewest: Boolean) = controller?.setAtNewestJoined(atNewest) ?: Unit
     }
 
     private companion object {

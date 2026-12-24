@@ -1,20 +1,15 @@
 package com.bringyour.network.ui.bot.sessions
 
 import androidx.compose.runtime.Immutable
-import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
-import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
-import com.bringyour.network.ui.kit.texts
 import com.bringyour.network.ui.kit.toWindow
-import com.bringyour.sdk.Sdk
-import com.bringyour.sdk.SidecarSessionJoinRow
 import com.bringyour.sdk.SidecarSessionRow
 import com.bringyour.sdk.SidecarSessionsSnapshot
 import com.bringyour.sdk.SidecarSessionsViewController
@@ -69,6 +64,9 @@ internal data class BotSessionItem(
     val contextNearFull: Boolean = false,
     val holderName: String = "",
     val held: Boolean = false,
+    // the other harness that has it open, and its agent there, "" for none
+    val harnessId: String = "",
+    val harnessAgentId: String = "",
     // a SidecarSessionAction* value
     val action: String = "",
     val files: List<BotSessionFile> = emptyList(),
@@ -101,19 +99,9 @@ internal data class BotSessionSwitch(
     val cut: Boolean = false,
 )
 
-/** A session another device runs, watched and prompted from here (SidecarSessionJoin). */
+/** A run that was opened by its id and that another harness runs (SidecarSessionJoin): its page is BotRemoteSessionScreen's. */
 @Immutable
-internal data class BotSessionJoined(
-    val key: String,
-    val label: String = "",
-    val deviceName: String = "",
-    // a SidecarSessionJoin* value
-    val state: String,
-    val sending: Boolean = false,
-    val sentCount: Long = 0,
-    val window: KitWindow<BotThreadRow>,
-    val texts: Map<String, KitText> = emptyMap(),
-)
+internal data class BotSessionJoined(val key: String, val label: String = "", val holderName: String = "", val harnessId: String = "")
 
 /** The sdk's sessions controller (SidecarSessionsViewController), which decides everything of T9 and T10. */
 internal class SdkBotSessionsController(
@@ -162,24 +150,8 @@ internal class SdkBotSessionsController(
                     cut = it.cut,
                 )
             },
-            joined = snapshot.join?.let { joined(snapshot, it.key, previous?.joined) },
+            joined = snapshot.join?.let { BotSessionJoined(it.key, it.label, it.deviceName, it.harnessId) },
             openAgentId = snapshot.openAgentId,
-        )
-    }
-
-    private fun joined(snapshot: SidecarSessionsSnapshot, key: String, before: BotSessionJoined?): BotSessionJoined {
-        val join = snapshot.join
-        val list = snapshot.joinList
-        // the edits are over the rows of the last snapshot, whichever session they were of
-        return BotSessionJoined(
-            key = key,
-            label = join.label,
-            deviceName = join.deviceName,
-            state = join.state,
-            sending = join.sending,
-            sentCount = join.sentCount,
-            window = list.toWindow(list.rows(before?.window?.rows, snapshot.joinRows::get, ::message), KitNewest.Last, snapshot.version),
-            texts = snapshot.joinTexts.texts(before?.texts, list.reset),
         )
     }
 
@@ -199,14 +171,12 @@ internal class SdkBotSessionsController(
             contextNearFull = row.contextNearFull,
             holderName = row.holderName,
             held = row.holderDeviceId.isNotEmpty(),
+            harnessId = row.harnessId,
+            harnessAgentId = row.harnessAgentId,
             action = row.action,
             files = sdkValues(files.len(), files::get) { BotSessionFile(it.path, it.agentId) },
         )
     }
-
-    // a message is a row of T1's transcript: the person's, or the agent's answer
-    private fun message(row: SidecarSessionJoinRow) =
-        BotThreadRow(row.key, row.version, if (row.person) Sdk.SidecarThreadUser else Sdk.SidecarThreadAnswer, person = row.person)
 
     override fun close() = viewController.close()
 }

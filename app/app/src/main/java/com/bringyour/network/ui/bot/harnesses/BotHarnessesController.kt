@@ -51,7 +51,14 @@ internal data class BotHarnessItem(
 ) : KitRowValue
 
 @Immutable
-internal data class BotHarnessAgent(val id: String, val name: String, val model: String, val status: String)
+internal data class BotHarnessAgent(
+    val id: String,
+    val name: String,
+    val model: String,
+    val status: String,
+    // the session it has open, "" for none
+    val runId: String = "",
+)
 
 /** The review of this device's SSH key for outgoing connections (SidecarHarnessKey). */
 @Immutable
@@ -102,7 +109,7 @@ internal class SdkBotHarnessesController(
             enclave = row.kind == "enclave",
             name = row.name,
             status = row.status,
-            agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.model, it.status) },
+            agents = sdkValues(agents.len(), agents::get) { BotHarnessAgent(it.agentId, it.name, it.modelName.ifEmpty { it.model }, it.status, it.runId) },
         )
     }
 

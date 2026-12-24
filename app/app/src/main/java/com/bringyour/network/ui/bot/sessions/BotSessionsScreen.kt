@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -78,6 +77,7 @@ internal fun BotSessionsPage(
     currentAgent: String?,
     onModel: SwitchModel,
     run: BotSessionsRunActions,
+    onJoin: (BotRemoteSessionRoute) -> Unit,
     onBack: () -> Unit,
 ) {
     val ui = viewModel.sidecar.shown()
@@ -97,39 +97,40 @@ internal fun BotSessionsPage(
         open()
         onBack()
     }
-    val joined = ui?.joined
-    val kept = rememberSaveableStateHolder()
-    if (joined != null) {
-        BotSessionJoinedScreen(joined, actions)
-    } else {
-        // the list stands where the person left it when they leave the joined session
-        kept.SaveableStateProvider("sessions") {
-            BotSessionsFrame(
-                ui = ui,
-                host = host.takeIf { ui == null },
-                query = query,
-                nowMillis = now,
-                actions = actions,
-                onQuery = {
-                    query = it
-                    actions.setQuery(it.text)
-                },
-                onBack = onBack,
-                onCompact = { leaveTo(run::compact) },
-                onNewSession = { leaveTo(run::newSession) },
-                onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
-            )
-        }
-    }
-    BotSessionSheets(ui, onModel, actions, onOpen = { agentId -> leaveTo { run.select(agentId) } })
+    BotSessionsFrame(
+        ui = ui,
+        host = host.takeIf { ui == null },
+        query = query,
+        nowMillis = now,
+        actions = actions,
+        onQuery = {
+            query = it
+            actions.setQuery(it.text)
+        },
+        onBack = onBack,
+        onCompact = { leaveTo(run::compact) },
+        onNewSession = { leaveTo(run::newSession) },
+        onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
+        onJoin = { row -> onJoin(BotRemoteSessionRoute(row.harnessId, row.harnessAgentId, row.key, row.holderName, row.label)) },
+    )
+    BotSessionSheets(ui, onModel, actions, onJoin) { agentId -> leaveTo { run.select(agentId) } }
 }
 
 /** The choice of a switch's model, which is made on a page of its own (T4): [chosen] is "" until it is, and [onTaken] says it was heard. */
 internal class SwitchModel(val chosen: State<String>, val onTaken: () -> Unit, val onOpen: () -> Unit)
 
-/** What going on with a session opens over a page: Switch (T10), and at the end the agent T1 takes. */
+/**
+ * What going on with a session opens over a page: Switch (T10), and at the
+ * end the agent T1 takes, or [onJoin] for a run that another harness has open.
+ */
 @Composable
-internal fun BotSessionSheets(ui: BotSessionsUi?, model: SwitchModel, actions: BotSessionsActions, onOpen: (String) -> Unit) {
+internal fun BotSessionSheets(
+    ui: BotSessionsUi?,
+    model: SwitchModel,
+    actions: BotSessionsActions,
+    onJoin: (BotRemoteSessionRoute) -> Unit,
+    onOpen: (String) -> Unit,
+) {
     val chosen = model.chosen.value
     LaunchedEffect(chosen, ui?.switching != null) {
         if (chosen.isNotEmpty()) {
@@ -143,6 +144,14 @@ internal fun BotSessionSheets(ui: BotSessionsUi?, model: SwitchModel, actions: B
         if (openAgent.isNotEmpty()) {
             actions.openTaken()
             onOpen(openAgent)
+        }
+    }
+    val joined = ui?.joined
+    LaunchedEffect(joined?.key) {
+        if (joined != null) {
+            // the page of the session has a link of its own
+            actions.leaveJoined()
+            onJoin(BotRemoteSessionRoute(joined.harnessId, runId = joined.key, holder = joined.holderName, label = joined.label))
         }
     }
     ui?.switching?.let { BotSwitchSheet(it, model.onOpen, actions) }
@@ -175,6 +184,7 @@ internal fun BotSessionsFrame(
     onCompact: () -> Unit,
     onNewSession: () -> Unit,
     onFile: (BotSessionFile) -> Unit,
+    onJoin: (BotSessionItem) -> Unit = {},
 ) {
     val words = KitReadWords(
         empty = stringResource(R.string.bot_sessions_empty),
@@ -234,7 +244,7 @@ internal fun BotSessionsFrame(
                 }
                 read(shown, words, onRetry = actions::retry, skeletonRows = 5) {}
             },
-        ) { row -> BotSessionRow(row, nowMillis, actions, onCompact, onFile) }
+        ) { row -> BotSessionRow(row, nowMillis, actions, onCompact, onFile, onJoin) }
     }
 }
 
@@ -290,6 +300,7 @@ private fun BotSessionRow(
     actions: BotSessionsActions,
     onCompact: () -> Unit,
     onFile: (BotSessionFile) -> Unit,
+    onJoin: (BotSessionItem) -> Unit,
 ) {
     val another = stringResource(R.string.bot_sessions_another_device)
     val locale = LocalConfiguration.current.locales[0]
@@ -320,7 +331,7 @@ private fun BotSessionRow(
             end = when (row.action) {
                 "working" -> KitEnd.Status(KitDot.Working, stringResource(R.string.bot_harnesses_working))
                 "compact" -> KitEnd.Act(KitAction(stringResource(R.string.bot_run_compact), onClick = onCompact))
-                "join" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_join), onClick = choose))
+                "join" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_join)) { onJoin(row) })
                 "open", "switch" -> KitEnd.Act(KitAction(stringResource(R.string.bot_sessions_switch), onClick = choose))
                 "unavailable" -> KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = actions::retry))
                 else -> KitEnd.None

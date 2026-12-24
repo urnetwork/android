@@ -502,6 +502,12 @@ internal fun BotToNewest(state: KitWindowState, onNewest: () -> Unit) {
     }
 }
 
+/** What the person sent that the agent has not taken yet. */
+@Composable
+internal fun BotWaitingToGo(thread: BotThreadUi) = (thread.steering + thread.followUp).forEach { text ->
+    Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
 /** What went wrong, what waits to be taken, the commands that what is typed can become, and the composer. */
 @Composable
 private fun BotRunFoot(
@@ -521,9 +527,7 @@ private fun BotRunFoot(
         )
     }
     ui?.model?.let { BotRunHold(it, actions) }
-    (thread?.steering.orEmpty() + thread?.followUp.orEmpty()).forEach { text ->
-        Text(stringResource(R.string.bot_run_waiting_to_go, text), style = KitType.detail, color = TextFaint, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
+    if (thread != null) BotWaitingToGo(thread)
     ui?.commands?.forEach { command ->
         KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })
     }
