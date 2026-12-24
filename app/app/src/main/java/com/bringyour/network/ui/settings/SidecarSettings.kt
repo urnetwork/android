@@ -32,6 +32,7 @@ enum class SidecarSetting(val id: String, @StringRes val nameId: Int) {
     Privacy("privacy", R.string.private_title),
     Disclosures("disclosures", R.string.disclosures_title),
     OtherDevices("other_devices", R.string.other_device_title),
+    RecoveryCode("recovery_code", R.string.recovery_code),
     ConnectedServices("connected_services", R.string.settings_connected_services),
     Calendars("calendars", R.string.calendar_links_title),
     Agents("agents", R.string.bot_agents_title),

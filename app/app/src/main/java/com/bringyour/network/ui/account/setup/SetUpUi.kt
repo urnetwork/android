@@ -31,8 +31,11 @@ internal data class SetUpUi(
     val offline: Boolean = false,
     // while the page shows them
     val words: SetUpWords? = null,
-    // the words are for a device that is set up already
+    // this device is set up already, and the page is its code's
     val codeOnly: Boolean = false,
+    // an older code counts until the one shown here does
+    val replaces: Boolean = false,
+    val canCreateCode: Boolean = false,
     // the free plan: the network's store is this device's own, which nothing brings back
     val ownStore: Boolean = false,
     // the device that was first, "" while the server hasn't said its name
@@ -65,6 +68,8 @@ internal fun setUpController(controller: SidecarSetUpViewController) = object : 
         // none where they went since the snapshot
         words = controller.words().takeIf { snapshot.hasWords && 0 < it.len() }?.let { SetUpWords(sdkValues(it.len(), it::get) { word -> word }) },
         codeOnly = snapshot.codeOnly,
+        replaces = snapshot.replaces,
+        canCreateCode = snapshot.canCreateCode,
         ownStore = snapshot.ownStore,
         starterName = snapshot.starterName,
     )

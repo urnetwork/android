@@ -2940,6 +2940,8 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
+        // on a device that is set up the same page makes a code
+        SidecarSetting.RecoveryCode -> navigate(Route.SetUp)
         SidecarSetting.ConnectedServices -> navigate(Route.ConnectedServices)
         SidecarSetting.Calendars -> navigate(Route.CalendarLinks)
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)

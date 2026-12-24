@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.account.setup
 
 import android.app.KeyguardManager
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,6 +56,7 @@ import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.delay
 
 internal interface SetUpActions {
     fun setUp() = Unit
@@ -90,16 +93,27 @@ internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActi
         ui != null || host is SidecarHostState.SetUp -> PageRead(KitShown(KitBody.Skeleton))
         else -> pageReadOf(host)
     }
-    KitScreen(title = stringResource(if (ui?.codeOnly == true) R.string.recovery_code_create else R.string.set_up_title), onBack = onBack) {
+    // the words go with the page, so leaving asks first. Before the first set-up they count for nothing yet
+    var leaving by remember(ui?.stateId) { mutableStateOf(false) }
+    val asks = ui != null && ui.stateId == Sdk.SidecarSetUpWords && ui.codeOnly && !leaving
+    BackHandler(enabled = asks) { leaving = true }
+    KitScreen(title = stringResource(if (ui?.codeOnly == true) R.string.recovery_code else R.string.set_up_title), onBack = { if (asks) leaving = true else onBack() }) {
         KitColumn {
             read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
-                if (ui != null) content(ui, actions, onBack, screenLock)
+                if (ui != null) content(ui, actions, onBack, screenLock, leaving) { leaving = it }
             }
         }
     }
 }
 
-private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: () -> Unit, screenLock: Boolean) {
+private fun KitColumnScope.content(
+    ui: SetUpUi,
+    actions: SetUpActions,
+    onBack: () -> Unit,
+    screenLock: Boolean,
+    leaving: Boolean,
+    onLeaving: (Boolean) -> Unit,
+) {
     when (ui.stateId) {
         Sdk.SidecarSetUpReading -> Unit
         Sdk.SidecarSetUpIntro -> {
@@ -121,19 +135,12 @@ private fun KitColumnScope.content(ui: SetUpUi, actions: SetUpActions, onBack: (
         Sdk.SidecarSetUpWords -> {
             line(R.string.set_up_words)
             if (ui.ownStore) more(R.string.recovery_code_free_plan)
+            // a member whose code counts at once may be here later than at the first set-up, and that isn't known here
+            if (!ui.ownStore && !ui.codeOnly) more(R.string.recovery_code_three_days)
+            if (ui.replaces) more(R.string.recovery_code_old_until, "old")
             words(ui)
             said(ui)
-            block("act") {
-                Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                    KitButton(KitAction(stringResource(R.string.set_up_wrote_down), enabled = !ui.offline, onClick = actions::wroteDown), KitWeight.Primary, fill = true)
-                    // without a set-up to go on with, it leaves the page
-                    if (ui.codeOnly) {
-                        KitButton(KitAction(stringResource(R.string.set_up_later), onClick = onBack), KitWeight.Text)
-                    } else {
-                        KitButton(KitAction(stringResource(R.string.set_up_later), enabled = !ui.offline, onClick = actions::later), KitWeight.Text)
-                    }
-                }
-            }
+            block("act") { WordsActions(ui, actions, onBack, leaving, onLeaving) }
         }
         Sdk.SidecarSetUpOtherFirst -> {
             line(R.string.set_up_other_first)
@@ -161,20 +168,63 @@ private fun KitColumnScope.done(ui: SetUpUi, actions: SetUpActions) {
             else -> if (ui.ownStore) R.string.only_device_store else R.string.only_device_hosted
         },
     )
+    if (ui.replaces) more(if (ui.codeId == Sdk.SidecarSetUpCodeOff) R.string.recovery_code_old_stays else R.string.recovery_code_old_until, "old")
     words(ui)
     said(ui)
-    // a code brings nothing back on the free plan, so nothing asks for one after the first set-up
-    if (ui.codeId == Sdk.SidecarSetUpCodeOff || ui.codeId == Sdk.SidecarSetUpCodeNone && !ui.ownStore) {
-        block("act") { KitButton(KitAction(stringResource(R.string.recovery_code_create), onClick = actions::createCode), KitWeight.Primary, fill = true) }
+    if (!ui.canCreateCode) return
+    val first = ui.codeId == Sdk.SidecarSetUpCodeNone
+    block("act") {
+        KitButton(
+            KitAction(stringResource(if (first) R.string.recovery_code_create else R.string.recovery_code_create_new), onClick = actions::createCode),
+            // with a code that counts there is nothing to do here
+            if (ui.codeId == Sdk.SidecarSetUpCodeOn) KitWeight.Text else KitWeight.Primary,
+            fill = true,
+        )
     }
 }
+
+/** Under the words: that they are written down, or the way on without them, which says first what that costs. */
+@Composable
+private fun WordsActions(ui: SetUpUi, actions: SetUpActions, onBack: () -> Unit, leaving: Boolean, onLeaving: (Boolean) -> Unit) {
+    // each pair of buttons stands where others stood until now, so the second tap of a double one does nothing
+    var settled by remember(leaving) { mutableStateOf(false) }
+    LaunchedEffect(leaving) {
+        delay(SETTLES_MILLIS)
+        settled = true
+    }
+    fun once(act: () -> Unit): () -> Unit = { if (settled) act() }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (!leaving) {
+            KitButton(KitAction(stringResource(R.string.set_up_wrote_down), enabled = !ui.offline, onClick = once(actions::wroteDown)), KitWeight.Primary, fill = true)
+            KitButton(KitAction(stringResource(R.string.set_up_later), onClick = once { onLeaving(true) }), KitWeight.Text)
+            return@Column
+        }
+        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(KitSpace.xs)) {
+            for (id in leavingLines(ui)) Text(stringResource(id), style = KitType.body, color = TextPrimary)
+        }
+        KitButton(KitAction(stringResource(if (ui.codeOnly) R.string.stay else R.string.back), onClick = once { onLeaving(false) }), KitWeight.Primary, fill = true)
+        if (ui.codeOnly) {
+            KitButton(KitAction(stringResource(R.string.bot_sessions_leave), onClick = once(onBack)), KitWeight.Text)
+        } else {
+            KitButton(KitAction(stringResource(R.string.set_up_without_words), enabled = !ui.offline, onClick = once(actions::later)), KitWeight.Text)
+        }
+    }
+}
+
+private fun leavingLines(ui: SetUpUi): List<Int> = when {
+    !ui.codeOnly -> listOf(R.string.set_up_later_text)
+    ui.replaces -> listOf(R.string.recovery_code_leave, R.string.recovery_code_leave_words, R.string.recovery_code_old_stays)
+    else -> listOf(R.string.recovery_code_leave, R.string.recovery_code_leave_words)
+}
+
+private const val SETTLES_MILLIS = 1_000L
 
 // what the page says now, read out as it changes
 private fun KitColumnScope.line(@StringRes id: Int) = block("line") {
     Text(stringResource(id), style = KitType.body, color = TextPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
 }
 
-private fun KitColumnScope.more(@StringRes id: Int) = block("more") {
+private fun KitColumnScope.more(@StringRes id: Int, key: String = "more") = block(key) {
     Text(stringResource(id), style = KitType.body, color = TextPrimary)
 }
 

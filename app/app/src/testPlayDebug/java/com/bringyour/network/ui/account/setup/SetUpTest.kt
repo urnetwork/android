@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.account.setup
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +36,7 @@ class SetUpTest : ScreenshotTest() {
 
     private val calls = mutableListOf<String>()
     private var left = 0
+    private lateinit var back: OnBackPressedDispatcher
     private var ui: SetUpUi? by mutableStateOf(null)
     private var screenLock by mutableStateOf(true)
     private var host: SidecarHostState by mutableStateOf(SidecarHostState.SetUp(asked = false))
@@ -47,10 +50,14 @@ class SetUpTest : ScreenshotTest() {
     }
 
     private fun show() = compose.setContent {
+        back = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
         URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock) }
     }
 
     private fun set(next: SetUpUi) = compose.runOnIdle { ui = next }
+
+    // a press right after the buttons changed counts for nothing
+    private fun settle() = compose.mainClock.advanceTimeBy(1_100)
 
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
 
@@ -77,15 +84,40 @@ class SetUpTest : ScreenshotTest() {
         for ((index, word) in WORDS.withIndex()) {
             compose.onNode(hasText("${index + 1}") and hasText(word)).assertExists()
         }
-        compose.onNodeWithText("I wrote it down").performClick()
-        compose.onNodeWithText("Later").performClick()
-        assertEquals("wrote down, later", called())
+        compose.onNodeWithText("With the words alone it takes three days.", substring = true).assertExists()
+        compose.onNodeWithText("I wrote them down").performClick()
+        assertEquals("", called())
+        settle()
+        compose.onNodeWithText("I wrote them down").performClick()
+        assertEquals("wrote down", called())
         set(SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), offline = true))
-        compose.onNodeWithText("I wrote it down").assertIsNotEnabled()
+        compose.onNodeWithText("I wrote them down").assertIsNotEnabled()
         set(SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), errorId = Sdk.SidecarSetUpErrorPresence))
         compose.onNodeWithText("We couldn’t confirm it’s you. Try again.").assertExists()
-        compose.onNodeWithText("I wrote it down").assertIsEnabled()
+        compose.onNodeWithText("I wrote them down").assertIsEnabled()
         assertFalse(ui.toString().contains(WORDS.first()))
+    }
+
+    // the words stay on the page while it asks
+    @Test
+    fun laterSaysFirstWhatItCosts() {
+        ui = SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS))
+        show()
+        settle()
+        compose.onNodeWithText("Later").performClick()
+        compose.onNodeWithText("If you lose access on all your devices, nothing can be brought back without these words.").assertExists()
+        compose.onNodeWithText(WORDS.last(), substring = true).assertExists()
+        compose.onNodeWithText("I wrote them down").assertDoesNotExist()
+        // the second tap of a double one
+        compose.onNodeWithText("Continue without them").performClick()
+        assertEquals("", called())
+        settle()
+        compose.onNodeWithText("Back").performClick()
+        settle()
+        compose.onNodeWithText("Later").performClick()
+        settle()
+        compose.onNodeWithText("Continue without them").performClick()
+        assertEquals("later", called())
     }
 
     // nothing brings a store of the device's own back, so the page says so and offers no words
@@ -102,6 +134,7 @@ class SetUpTest : ScreenshotTest() {
         // the page that makes one later says what it is good for
         set(SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), codeOnly = true, ownStore = true))
         compose.onNodeWithText("They can’t bring them back if you lose the device.", substring = true).assertExists()
+        compose.onNodeWithText("With the words alone it takes three days.", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -114,15 +147,46 @@ class SetUpTest : ScreenshotTest() {
         compose.onNodeWithText(line).assertExists()
     }
 
-    // with nothing to go on with, "Later" is the way out
+    // the words go with the page, so both ways out of it ask, and "Leave" acts on nothing
     @Test
-    fun laterLeavesAPageThatOnlyMakesACode() {
+    fun leavingACodesPageAsksFirst() {
         ui = SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), codeOnly = true, offline = true)
         show()
-        compose.onNodeWithText("Create a recovery code").assertExists()
+        compose.onNodeWithText("Recovery code").assertExists()
+        settle()
         compose.onNodeWithText("Later").performClick()
+        compose.onNodeWithText("Leave without turning this code on?").assertExists()
+        compose.onNodeWithText("Your old code stays active.").assertDoesNotExist()
+        settle()
+        compose.onNodeWithText("Stay").performClick()
+        compose.onNodeWithText("Leave without turning this code on?").assertDoesNotExist()
+        compose.runOnIdle { back.onBackPressed() }
+        compose.onNodeWithText("These words won’t work.").assertExists()
+        compose.runOnIdle { assertEquals(0, left) }
+        settle()
+        compose.onNodeWithText("Leave").performClick()
         assertEquals("", called())
         compose.runOnIdle { assertEquals(1, left) }
+    }
+
+    // the code that counts goes on counting, and the page says so at each step
+    @Test
+    fun aNewCodeLeavesTheOldOneUntilItCounts() {
+        ui = SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn, codeOnly = true, canCreateCode = true)
+        show()
+        compose.onNodeWithText("Your recovery code is active.").assertExists()
+        compose.onNodeWithText("Create a new code").performClick()
+        assertEquals("create", called())
+        set(SetUpUi(Sdk.SidecarSetUpWords, words = SetUpWords(WORDS), codeOnly = true, replaces = true))
+        compose.onNodeWithText("Your old code works until this one is active.").assertExists()
+        settle()
+        compose.onNodeWithText("Later").performClick()
+        compose.onNodeWithText("Your old code stays active.").assertExists()
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeApproval, codeOnly = true, replaces = true))
+        compose.onNodeWithText("Your old code works until this one is active.").assertExists()
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOff, codeOnly = true, replaces = true, canCreateCode = true))
+        compose.onNodeWithText("Your old code stays active.").assertExists()
+        compose.onNodeWithText("Create a new code").assertExists()
     }
 
     // the page says that a code is active only where the sdk does
@@ -131,15 +195,17 @@ class SetUpTest : ScreenshotTest() {
         ui = SetUpUi(Sdk.SidecarSetUpWorking)
         show()
         compose.onNodeWithText("Done").assertDoesNotExist()
-        for ((code, line, offers) in listOf(
-            Triple(Sdk.SidecarSetUpCodeOn, "Your recovery code is active.", false),
-            Triple(Sdk.SidecarSetUpCodeOff, "This code isn’t active. Create a new one.", true),
-            Triple(Sdk.SidecarSetUpCodeNone, "If you lose this device, you can’t use Burner and Bot on this account again. Create a recovery code.", true),
-            Triple(Sdk.SidecarSetUpCodeApproval, "Another admin must approve this code. Until then it isn’t active.", false),
+        for ((code, line, offer) in listOf(
+            Triple(Sdk.SidecarSetUpCodeOn, "Your recovery code is active.", ""),
+            Triple(Sdk.SidecarSetUpCodeOff, "This code isn’t active. Create a new one.", "Create a new code"),
+            Triple(Sdk.SidecarSetUpCodeNone, "If you lose this device, you can’t use Burner and Bot on this account again. Create a recovery code.", "Create a recovery code"),
+            Triple(Sdk.SidecarSetUpCodeApproval, "Another admin must approve this code. Until then it isn’t active.", ""),
         )) {
-            set(SetUpUi(Sdk.SidecarSetUpDone, codeId = code))
+            set(SetUpUi(Sdk.SidecarSetUpDone, codeId = code, canCreateCode = offer.isNotEmpty()))
             compose.onNodeWithText(line).assertExists()
-            compose.onAllNodes(hasText("Create a recovery code") and hasClickAction()).assertCountEquals(if (offers) 1 else 0)
+            for (button in listOf("Create a recovery code", "Create a new code")) {
+                compose.onAllNodes(hasText(button) and hasClickAction()).assertCountEquals(if (button == offer) 1 else 0)
+            }
         }
         set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeUnknown, words = SetUpWords(WORDS)))
         compose.onNodeWithText("Keep these words until this page says so.", substring = true).assertExists()
