@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Η επόμενη συνεδρία ξεκινά με %1$s</string>
     <string name="bot_run_no_session">Ξεκινήστε πρώτα μια συνεδρία</string>
     <string name="bot_run_not_now">Όχι τώρα</string>
+    <string name="bot_run_notes_not_read">Κάποιες σημειώσεις αυτής της εκτέλεσης δεν αποθηκεύτηκαν. Η ανάγνωση της μνήμης άργησε πολύ.</string>
+    <string name="bot_run_notes_unavailable">Κάποιες σημειώσεις αυτής της εκτέλεσης δεν αποθηκεύτηκαν. Η μνήμη δεν ήταν διαθέσιμη.</string>
     <string name="bot_run_notice_asks">Η εκτέλεση χρειάζεται να διαβάσετε μια ειδοποίηση πριν συνεχίσει</string>
     <string name="bot_run_notice_unread">Δεν ήταν δυνατή η ανάγνωση αυτής της ειδοποίησης εδώ</string>
     <string name="bot_run_open_failed">Δεν ήταν δυνατή η προετοιμασία της συσκευής για την εκτέλεση πρακτόρων</string>

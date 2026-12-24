@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">La próxima sesión empieza con %1$s</string>
     <string name="bot_run_no_session">Primero inicia una sesión</string>
     <string name="bot_run_not_now">Ahora no</string>
+    <string name="bot_run_notes_not_read">Algunas notas de esta ejecución no se guardaron. La memoria tardó demasiado en leerse.</string>
+    <string name="bot_run_notes_unavailable">Algunas notas de esta ejecución no se guardaron. No se pudo acceder a la memoria.</string>
     <string name="bot_run_notice_asks">La ejecución necesita que leas un aviso antes de continuar</string>
     <string name="bot_run_notice_unread">No se pudo leer este aviso aquí</string>
     <string name="bot_run_open_failed">No se pudo preparar este dispositivo para ejecutar agentes</string>

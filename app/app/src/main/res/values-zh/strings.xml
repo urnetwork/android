@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">下一个会话将使用 %1$s</string>
     <string name="bot_run_no_session">请先开始一个会话</string>
     <string name="bot_run_not_now">暂不</string>
+    <string name="bot_run_notes_not_read">此次运行的部分笔记未保存。读取记忆花费的时间过长。</string>
+    <string name="bot_run_notes_unavailable">此次运行的部分笔记未保存。无法访问记忆。</string>
     <string name="bot_run_notice_asks">继续之前，运行需要你阅读一则通知</string>
     <string name="bot_run_notice_unread">无法在此读取此通知</string>
     <string name="bot_run_open_failed">无法让此设备准备好运行智能体</string>

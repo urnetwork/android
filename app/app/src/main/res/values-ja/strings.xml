@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">次のセッションは %1$s で開始します</string>
     <string name="bot_run_no_session">先にセッションを開始してください</string>
     <string name="bot_run_not_now">今はしない</string>
+    <string name="bot_run_notes_not_read">この実行のメモの一部は保存されませんでした。メモリの読み取りに時間がかかりすぎました。</string>
+    <string name="bot_run_notes_unavailable">この実行のメモの一部は保存されませんでした。メモリにアクセスできませんでした。</string>
     <string name="bot_run_notice_asks">続行する前に、お知らせを読む必要があります</string>
     <string name="bot_run_notice_unread">このお知らせをここで読み込めませんでした</string>
     <string name="bot_run_open_failed">このデバイスでエージェントを実行する準備ができませんでした</string>

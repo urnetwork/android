@@ -1131,6 +1131,8 @@
     <string name="bot_run_next_model">The next session starts on %1$s</string>
     <string name="bot_run_no_session">Start a session first</string>
     <string name="bot_run_not_now">Not now</string>
+    <string name="bot_run_notes_not_read">Some notes from this run weren’t saved. Memory took too long to read.</string>
+    <string name="bot_run_notes_unavailable">Some notes from this run weren’t saved. Memory couldn’t be reached.</string>
     <string name="bot_run_notice_asks">The run needs you to read a notice before it goes on</string>
     <string name="bot_run_notice_unread">This notice couldn’t be read here</string>
     <string name="bot_run_open_failed">This device couldn’t get ready to run agents</string>

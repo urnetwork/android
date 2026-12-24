@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Следующий сеанс начнётся с модели %1$s</string>
     <string name="bot_run_no_session">Сначала начните сеанс</string>
     <string name="bot_run_not_now">Не сейчас</string>
+    <string name="bot_run_notes_not_read">Некоторые заметки этого запуска не сохранены. Чтение памяти заняло слишком много времени.</string>
+    <string name="bot_run_notes_unavailable">Некоторые заметки этого запуска не сохранены. Память была недоступна.</string>
     <string name="bot_run_notice_asks">Чтобы продолжить, вам нужно прочитать уведомление</string>
     <string name="bot_run_notice_unread">Не удалось прочитать это уведомление здесь</string>
     <string name="bot_run_open_failed">Не удалось подготовить устройство к запуску агентов</string>

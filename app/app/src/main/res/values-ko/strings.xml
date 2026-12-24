@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">다음 세션은 %1$s(으)로 시작합니다</string>
     <string name="bot_run_no_session">먼저 세션을 시작하세요</string>
     <string name="bot_run_not_now">나중에</string>
+    <string name="bot_run_notes_not_read">이 실행의 메모 일부가 저장되지 않았습니다. 메모리를 읽는 데 시간이 너무 오래 걸렸습니다.</string>
+    <string name="bot_run_notes_unavailable">이 실행의 메모 일부가 저장되지 않았습니다. 메모리에 연결할 수 없었습니다.</string>
     <string name="bot_run_notice_asks">계속하려면 안내문을 읽어야 합니다</string>
     <string name="bot_run_notice_unread">이 안내문을 여기에서 읽을 수 없습니다</string>
     <string name="bot_run_open_failed">이 기기에서 에이전트를 실행할 준비를 하지 못했습니다</string>

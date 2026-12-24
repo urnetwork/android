@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Phiên tiếp theo sẽ bắt đầu với %1$s</string>
     <string name="bot_run_no_session">Hãy bắt đầu một phiên trước</string>
     <string name="bot_run_not_now">Để sau</string>
+    <string name="bot_run_notes_not_read">Một số ghi chú của lần chạy này không được lưu. Đọc bộ nhớ mất quá nhiều thời gian.</string>
+    <string name="bot_run_notes_unavailable">Một số ghi chú của lần chạy này không được lưu. Không truy cập được bộ nhớ.</string>
     <string name="bot_run_notice_asks">Lần chạy cần bạn đọc một thông báo trước khi tiếp tục</string>
     <string name="bot_run_notice_unread">Không thể đọc thông báo này tại đây</string>
     <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác tử</string>

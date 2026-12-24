@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Die nächste Sitzung startet mit %1$s</string>
     <string name="bot_run_no_session">Starte zuerst eine Sitzung</string>
     <string name="bot_run_not_now">Nicht jetzt</string>
+    <string name="bot_run_notes_not_read">Einige Notizen aus diesem Lauf wurden nicht gespeichert. Das Lesen des Gedächtnisses dauerte zu lange.</string>
+    <string name="bot_run_notes_unavailable">Einige Notizen aus diesem Lauf wurden nicht gespeichert. Das Gedächtnis war nicht erreichbar.</string>
     <string name="bot_run_notice_asks">Bevor der Lauf weitergeht, musst du einen Hinweis lesen</string>
     <string name="bot_run_notice_unread">Dieser Hinweis konnte hier nicht gelesen werden</string>
     <string name="bot_run_open_failed">Dieses Gerät konnte nicht für Agenten vorbereitet werden</string>

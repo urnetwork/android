@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">جلسه بعدی با %1$s شروع می‌شود</string>
     <string name="bot_run_no_session">ابتدا یک جلسه شروع کنید</string>
     <string name="bot_run_not_now">اکنون نه</string>
+    <string name="bot_run_notes_not_read">برخی یادداشت‌های این اجرا ذخیره نشد. خواندن حافظه بیش از حد طول کشید.</string>
+    <string name="bot_run_notes_unavailable">برخی یادداشت‌های این اجرا ذخیره نشد. حافظه در دسترس نبود.</string>
     <string name="bot_run_notice_asks">اجرا پیش از ادامه نیاز دارد که اطلاعیه‌ای را بخوانید</string>
     <string name="bot_run_notice_unread">این اطلاعیه اینجا خوانده نشد</string>
     <string name="bot_run_open_failed">این دستگاه برای اجرای عامل‌ها آماده نشد</string>

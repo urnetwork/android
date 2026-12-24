@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">เซสชันถัดไปจะเริ่มด้วย %1$s</string>
     <string name="bot_run_no_session">เริ่มเซสชันก่อน</string>
     <string name="bot_run_not_now">ไม่ใช่ตอนนี้</string>
+    <string name="bot_run_notes_not_read">บันทึกบางส่วนจากการทำงานนี้ไม่ได้รับการบันทึก อ่านหน่วยความจำนานเกินไป</string>
+    <string name="bot_run_notes_unavailable">บันทึกบางส่วนจากการทำงานนี้ไม่ได้รับการบันทึก เข้าถึงหน่วยความจำไม่ได้</string>
     <string name="bot_run_notice_asks">การทำงานต้องให้คุณอ่านประกาศก่อนดำเนินการต่อ</string>
     <string name="bot_run_notice_unread">ไม่สามารถอ่านประกาศนี้ได้ที่นี่</string>
     <string name="bot_run_open_failed">ไม่สามารถเตรียมอุปกรณ์นี้ให้พร้อมเรียกใช้เอเจนต์ได้</string>

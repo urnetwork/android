@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Další relace začne na modelu %1$s</string>
     <string name="bot_run_no_session">Nejdřív zahajte relaci</string>
     <string name="bot_run_not_now">Teď ne</string>
+    <string name="bot_run_notes_not_read">Některé poznámky z tohoto běhu se neuložily. Čtení paměti trvalo příliš dlouho.</string>
+    <string name="bot_run_notes_unavailable">Některé poznámky z tohoto běhu se neuložily. Paměť nebyla dostupná.</string>
     <string name="bot_run_notice_asks">Než běh bude pokračovat, musíte si přečíst upozornění</string>
     <string name="bot_run_notice_unread">Toto upozornění zde nelze přečíst</string>
     <string name="bot_run_open_failed">Toto zařízení se nepodařilo připravit ke spouštění agentů</string>

@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">अगला सत्र %1$s पर शुरू होगा</string>
     <string name="bot_run_no_session">पहले एक सत्र शुरू करें</string>
     <string name="bot_run_not_now">अभी नहीं</string>
+    <string name="bot_run_notes_not_read">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी पढ़ने में बहुत समय लगा।</string>
+    <string name="bot_run_notes_unavailable">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी तक पहुँचा नहीं जा सका।</string>
     <string name="bot_run_notice_asks">आगे बढ़ने से पहले रन चाहता है कि आप एक सूचना पढ़ें</string>
     <string name="bot_run_notice_unread">यह सूचना यहाँ पढ़ी नहीं जा सकी</string>
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>

@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Kipindi kijacho kitaanza kwa %1$s</string>
     <string name="bot_run_no_session">Anzisha kipindi kwanza</string>
     <string name="bot_run_not_now">Si sasa</string>
+    <string name="bot_run_notes_not_read">Baadhi ya maelezo ya kazi hii hayakuhifadhiwa. Kusoma kumbukumbu kulichukua muda mrefu mno.</string>
+    <string name="bot_run_notes_unavailable">Baadhi ya maelezo ya kazi hii hayakuhifadhiwa. Kumbukumbu haikuweza kufikiwa.</string>
     <string name="bot_run_notice_asks">Uendeshaji unahitaji usome ilani kabla ya kuendelea</string>
     <string name="bot_run_notice_unread">Ilani hii haikuweza kusomwa hapa</string>
     <string name="bot_run_open_failed">Kifaa hiki hakikuweza kuandaliwa kuendesha mawakala</string>

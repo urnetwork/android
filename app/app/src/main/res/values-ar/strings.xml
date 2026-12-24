@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">ستبدأ الجلسة التالية على %1$s</string>
     <string name="bot_run_no_session">ابدأ جلسة أولًا</string>
     <string name="bot_run_not_now">ليس الآن</string>
+    <string name="bot_run_notes_not_read">لم تُحفظ بعض ملاحظات هذا التشغيل. استغرقت قراءة الذاكرة وقتًا طويلًا.</string>
+    <string name="bot_run_notes_unavailable">لم تُحفظ بعض ملاحظات هذا التشغيل. تعذّر الوصول إلى الذاكرة.</string>
     <string name="bot_run_notice_asks">يحتاج التشغيل إلى أن تقرأ إشعارًا قبل المتابعة</string>
     <string name="bot_run_notice_unread">تعذّرت قراءة هذا الإشعار هنا</string>
     <string name="bot_run_open_failed">تعذّر تجهيز هذا الجهاز لتشغيل الوكلاء</string>

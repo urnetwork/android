@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Następna sesja rozpocznie się na modelu %1$s</string>
     <string name="bot_run_no_session">Najpierw rozpocznij sesję</string>
     <string name="bot_run_not_now">Nie teraz</string>
+    <string name="bot_run_notes_not_read">Niektóre notatki z tego przebiegu nie zostały zapisane. Odczyt pamięci trwał zbyt długo.</string>
+    <string name="bot_run_notes_unavailable">Niektóre notatki z tego przebiegu nie zostały zapisane. Pamięć była niedostępna.</string>
     <string name="bot_run_notice_asks">Zanim uruchomienie będzie kontynuowane, musisz przeczytać powiadomienie</string>
     <string name="bot_run_notice_unread">Nie udało się tu odczytać tego powiadomienia</string>
     <string name="bot_run_open_failed">Nie udało się przygotować tego urządzenia do uruchamiania agentów</string>

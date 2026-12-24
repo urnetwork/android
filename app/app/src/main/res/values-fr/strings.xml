@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">La prochaine session démarrera avec %1$s</string>
     <string name="bot_run_no_session">Démarrez d’abord une session</string>
     <string name="bot_run_not_now">Pas maintenant</string>
+    <string name="bot_run_notes_not_read">Certaines notes de cette exécution n’ont pas été enregistrées. La lecture de la mémoire a pris trop de temps.</string>
+    <string name="bot_run_notes_unavailable">Certaines notes de cette exécution n’ont pas été enregistrées. La mémoire n’était pas accessible.</string>
     <string name="bot_run_notice_asks">L’exécution a besoin que vous lisiez un avis avant de continuer</string>
     <string name="bot_run_notice_unread">Impossible de lire cet avis ici</string>
     <string name="bot_run_open_failed">Impossible de préparer cet appareil pour exécuter des agents</string>
