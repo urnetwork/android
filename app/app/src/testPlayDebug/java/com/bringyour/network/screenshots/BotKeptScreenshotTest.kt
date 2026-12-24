@@ -111,7 +111,7 @@ class BotKeptScreenshotTest : ScreenshotTest() {
     private fun page(name: String, ui: KeptUi) = window(name) { KeptFrame(ui, NoKeptActions, onBack = {}) }
 
     private fun window(name: String, content: @Composable () -> Unit) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT, tabs = TopLevelTabs.open) { content() } }
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { content() } }
         compose.captureWindow(name)
     }
 
