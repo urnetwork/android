@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Repetir o passo falhado após nova verificação de permissões e custos.</string>
     <string name="skills_runtime">Sites usados durante a execução</string>
     <string name="skills_setup">Sites de transferência da instalação</string>
+    <string name="skills_setup_minutes">Limite de tempo da instalação em minutos</string>
     <string name="skills_size">Tamanho da máquina</string>
     <string name="skills_snapshot">A paragem preserva o instantâneo da configuração.</string>
     <string name="skills_spent">Gastos deste mês</string>

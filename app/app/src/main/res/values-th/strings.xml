@@ -3103,6 +3103,7 @@
     <string name="skills_retry">ลองขั้นตอนที่ล้มเหลวอีกครั้งโดยตรวจสอบสิทธิ์และค่าใช้จ่ายใหม่</string>
     <string name="skills_runtime">เว็บไซต์ที่ใช้ระหว่างทำงาน</string>
     <string name="skills_setup">เว็บไซต์ดาวน์โหลดสำหรับการติดตั้ง</string>
+    <string name="skills_setup_minutes">ขีดจำกัดเวลาติดตั้งเป็นนาที</string>
     <string name="skills_size">ขนาดเครื่อง</string>
     <string name="skills_snapshot">เมื่อหยุดจะยังเก็บสแนปช็อตการตั้งค่าไว้</string>
     <string name="skills_spent">ค่าใช้จ่ายเดือนนี้</string>

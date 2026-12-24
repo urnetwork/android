@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Réessayer l’étape ayant échoué après vérification des droits et des coûts.</string>
     <string name="skills_runtime">Sites utilisés pendant l’exécution</string>
     <string name="skills_setup">Sites de téléchargement à l’installation</string>
+    <string name="skills_setup_minutes">Durée maximale de l’installation en minutes</string>
     <string name="skills_size">Taille de la machine</string>
     <string name="skills_snapshot">L’arrêt conserve l’instantané de l’installation.</string>
     <string name="skills_spent">Dépenses du mois</string>

@@ -3103,6 +3103,7 @@
     <string name="skills_retry">권한과 비용을 다시 확인하고 실패한 단계를 재시도합니다.</string>
     <string name="skills_runtime">실행 중 사용하는 사이트</string>
     <string name="skills_setup">설치 파일 다운로드 사이트</string>
+    <string name="skills_setup_minutes">설치 제한 시간(분)</string>
     <string name="skills_size">머신 크기</string>
     <string name="skills_snapshot">중지해도 설정 스냅샷은 유지됩니다.</string>
     <string name="skills_spent">이번 달 지출</string>

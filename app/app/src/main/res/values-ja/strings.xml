@@ -3103,6 +3103,7 @@
     <string name="skills_retry">権限と費用を再確認して失敗した手順を再試行します。</string>
     <string name="skills_runtime">実行中に使用するサイト</string>
     <string name="skills_setup">セットアップ時のダウンロード先</string>
+    <string name="skills_setup_minutes">セットアップの制限時間(分)</string>
     <string name="skills_size">マシンサイズ</string>
     <string name="skills_snapshot">停止してもセットアップのスナップショットは保存されます。</string>
     <string name="skills_spent">今月の利用額</string>

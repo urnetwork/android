@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Επανάληψη του βήματος που απέτυχε με νέο έλεγχο αδειών και κόστους.</string>
     <string name="skills_runtime">Ιστότοποι κατά την εκτέλεση</string>
     <string name="skills_setup">Ιστότοποι λήψης κατά την εγκατάσταση</string>
+    <string name="skills_setup_minutes">Όριο χρόνου εγκατάστασης σε λεπτά</string>
     <string name="skills_size">Μέγεθος μηχανήματος</string>
     <string name="skills_snapshot">Με τη διακοπή διατηρείται το στιγμιότυπο εγκατάστασης.</string>
     <string name="skills_spent">Δαπάνη αυτόν τον μήνα</string>

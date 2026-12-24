@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Zopakovat neúspěšný krok s novou kontrolou oprávnění a nákladů.</string>
     <string name="skills_runtime">Weby používané za běhu</string>
     <string name="skills_setup">Weby ke stažení při instalaci</string>
+    <string name="skills_setup_minutes">Časový limit instalace v minutách</string>
     <string name="skills_size">Velikost stroje</string>
     <string name="skills_snapshot">Při zastavení se zachová snímek nastavení.</string>
     <string name="skills_spent">Útrata tento měsíc</string>

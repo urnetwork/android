@@ -427,6 +427,7 @@ private fun SkillValuesView(reference: SkillReference, offer: SkillOffer?, limit
     }
     Text(stringResource(R.string.skills_limit) + " · " + computeBalanceMoney(limit, locale))
     Text(stringResource(R.string.skills_idle) + " · " + v.idleMinutes)
+    Text(stringResource(R.string.skills_setup_minutes) + " · " + v.setupMinutes)
     Text(stringResource(R.string.programs_repository) + " · " + botSanitize(v.repo))
     Text(stringResource(R.string.network) + " · " + botSanitize(v.egress))
     v.runtimeHosts.forEach { Text(stringResource(R.string.skills_runtime) + " · " + botSanitize(it)) }

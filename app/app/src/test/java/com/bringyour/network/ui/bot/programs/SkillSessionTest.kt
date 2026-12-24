@@ -30,15 +30,17 @@ internal class SkillFixtureSource : SkillGateway {
         val local = if (owned) ""","enclave":"one","snapshot":"snapshot"""" else ""
         val official = if (featured) ""","featured":{"name":"sample","release":"r1","sha256":"$tree"}""" else ""
         val previous = if (updating) ""","update_of":"$pin"""" else ""
+        val setup = setupMinutes?.let { ""","setup_minutes":$it""" }.orEmpty()
         return """
             {"name":"sample","task":"build"$local,"values":{"source":"https://github.com/test/sample",
              "commit":"${if (updating) next else pin}","tree_sha256":"$tree","formats":["skill"],
              "harness":"claude","model":"test","size":"cpu-2","repo":"ask","egress":"default",
-             "opaque_new":9007199254740993,"idle_stop":30,"budget_month":20000000000$official$previous}}
+             "opaque_new":9007199254740993,"idle_stop":30,"budget_month":20000000000$official$previous$setup}}
         """.trimIndent()
     }
 
     var active = true
+    var setupMinutes: Int? = null
     var live = ""
     var phase = "ready"
     var spent = 2
@@ -215,6 +217,18 @@ class SkillSessionTest {
         source.session.close()
         assertTrue(runCatching { source.session.get(preview) }.isFailure)
         assertTrue(source.writes.isEmpty())
+    }
+
+    // An import signed before its values named the setup's minutes has none in them, and its device gives it 20.
+    @Test fun reviewHasTheSetupMinutesOfItsValues() {
+        for ((signed, shown) in listOf(null to 20, 45 to 45)) {
+            val source = SkillFixtureSource()
+            source.official = false
+            source.acknowledgments += source.scope
+            source.setupMinutes = signed
+            val preview = source.session.detect(source.session.link(source.session.gallery()), "test/sample", null) as SkillPage.Review
+            assertEquals(shown, preview.preview.data.reference.values.setupMinutes)
+        }
     }
 
     @Test fun removalAndKeepAreBoundToThisInstallationAndReason() {

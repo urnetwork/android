@@ -3103,6 +3103,7 @@
     <string name="skills_retry">گام ناموفق را پس از بررسی دوبارهٔ مجوزها و هزینه‌ها تکرار کنید.</string>
     <string name="skills_runtime">سایت‌های مورداستفاده هنگام اجرا</string>
     <string name="skills_setup">سایت‌های بارگیری هنگام نصب</string>
+    <string name="skills_setup_minutes">حداکثر زمان نصب به دقیقه</string>
     <string name="skills_size">اندازهٔ ماشین</string>
     <string name="skills_snapshot">تصویر راه‌اندازی با توقف حفظ می‌شود.</string>
     <string name="skills_spent">هزینهٔ این ماه</string>

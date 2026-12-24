@@ -3103,6 +3103,7 @@
     <string name="skills_retry">Thử lại bước không thành công sau khi kiểm tra lại quyền và chi phí.</string>
     <string name="skills_runtime">Trang dùng khi chạy</string>
     <string name="skills_setup">Trang tải xuống khi thiết lập</string>
+    <string name="skills_setup_minutes">Giới hạn thời gian thiết lập tính bằng phút</string>
     <string name="skills_size">Kích thước máy</string>
     <string name="skills_snapshot">Khi dừng vẫn giữ ảnh chụp thiết lập.</string>
     <string name="skills_spent">Chi tiêu tháng này</string>
