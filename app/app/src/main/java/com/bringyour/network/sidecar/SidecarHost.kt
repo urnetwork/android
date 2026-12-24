@@ -70,6 +70,10 @@ sealed interface SidecarHostState {
     // mends it
     data class Unenrolled(val reason: String, val signIn: SidecarSignInAct? = null) : SidecarHostState
 
+    // no device started the person's network yet: the set-up page does, and
+    // nothing else runs before it; asked while this device is starting it
+    data class SetUp(val asked: Boolean) : SidecarHostState
+
     // the core's offline, with its reason (subprotocol_store_failed, or none)
     data class Offline(val reason: String) : SidecarHostState
 
@@ -163,6 +167,7 @@ internal fun sidecarHostStateOf(
     "starting" -> SidecarHostState.Starting
     SidecarHostState.CORE_STATE_LOCKED -> SidecarHostState.Locked(retry)
     SidecarHostState.CORE_STATE_UNENROLLED -> SidecarHostState.Unenrolled(reasonId, signIn)
+    "set_up" -> SidecarHostState.SetUp(asked = reasonId == "asked")
     SidecarHostState.CORE_STATE_OFFLINE -> SidecarHostState.Offline(reasonId)
     SidecarHostState.CORE_STATE_ONLINE -> SidecarHostState.Online
     SidecarHostState.CORE_STATE_REVOKED -> SidecarHostState.Revoked

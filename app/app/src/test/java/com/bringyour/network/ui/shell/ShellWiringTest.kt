@@ -173,6 +173,20 @@ class ShellWiringTest {
         assertTrue(boardLink.contains("navController.navigate(Route.AccountLeaderboard) {"))
     }
 
+    // the first run (START-1), from every page that waits for the account's first device
+    @Test
+    fun theFirstSetUpOpensInTheShellAndStaysOpenOverItsNewEnrollments() {
+        val host = source("ui/MainNavHost.kt")
+        val setUp = between(host, "composable<Route.SetUp>(", "composable<Route.Upgrade>(")
+        assertTrue(between(setUp, "if (sidecarShell) {", "} else {").contains("SetUpScreen("))
+        assertTrue(setUp.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        assertTrue(host.contains("LocalSetUp provides setUp"))
+        assertTrue(source("ui/account/setup/SetUpUi.kt").contains("followsEnrollment = false"))
+        val page = source("ui/account/setup/SetUpScreen.kt")
+        assertTrue(page.contains("ConfirmedSetUp(viewModel, scope"))
+        assertTrue(page.contains("BittensorDeviceAuthenticator.authenticate("))
+    }
+
     @Test
     fun whatOnlyTheShellShowsWaitsOnTheGate() {
         val host = source("ui/MainNavHost.kt")
@@ -188,6 +202,10 @@ class ShellWiringTest {
         assertTrue(between(settings, "if (openRateUrnetwork != null) {", "Spacer(").contains("R.string.settings_rate_urnetwork"))
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column {", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
+        // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
+        assertTrue(between(host, "Column {", "MainNavContent(").contains("WarningOnTop(navController, shell.warningId, onCreateCode = setUp)"))
+        assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
+        assertTrue(host.contains("if (shows) ShellWarningLine(warningId, onCreateCode)"))
     }
 
     @Test

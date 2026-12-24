@@ -27,6 +27,8 @@ class SidecarStatePresentationTest {
             SidecarHostState.Unenrolled("parent_lost") to R.string.sidecar_state_signing_in_again,
             SidecarHostState.Unenrolled("session_ended") to R.string.sidecar_state_session_ended,
             SidecarHostState.Unenrolled("keystore_lost") to R.string.sidecar_state_keystore_lost,
+            SidecarHostState.SetUp(asked = false) to R.string.set_up_title,
+            SidecarHostState.SetUp(asked = true) to R.string.sidecar_state_setting_up,
             SidecarHostState.Offline("") to R.string.sidecar_state_offline,
             SidecarHostState.Offline("subprotocol_store_failed") to R.string.sidecar_state_store_failed,
             SidecarHostState.Online to R.string.sidecar_state_online,

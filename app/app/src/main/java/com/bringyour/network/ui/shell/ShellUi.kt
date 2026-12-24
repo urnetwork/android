@@ -14,6 +14,8 @@ data class ShellUi(
     val bar: ShellBar? = null,
     // it is known which tabs show for the sign-in held now: until then a link to a section waits
     val settled: Boolean = false,
+    // Sdk.SidecarShellWarning*, "" for none
+    val warningId: String = "",
 ) {
     companion object {
         /** The tabs the app always had, until the sdk's shell says which show. */

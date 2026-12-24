@@ -95,6 +95,7 @@ class SdkSidecarHost @Inject constructor(
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
     private val forgetsFlow = MutableStateFlow(true)
     private val helpFlow = MutableStateFlow(SidecarHelp())
+    private val phoneOfflineFlow = MutableStateFlow(false)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -218,6 +219,8 @@ class SdkSidecarHost @Inject constructor(
     override val detail: StateFlow<SidecarHostDetail> = detailFlow.asStateFlow()
 
     override val sidecar = appSession.sessionHandles { it.sidecar }
+
+    override val phoneOffline: StateFlow<Boolean> = phoneOfflineFlow.asStateFlow()
 
     /** The app's Sidecar while the app is in front, for what a paused one must not be asked. */
     internal val frontSidecar = frontSession.sessionHandles { it.sidecar }
@@ -413,7 +416,10 @@ class SdkSidecarHost @Inject constructor(
         followResources()
         // slow on a busy phone, so not on the main thread
         scope.launch(Dispatchers.IO) {
-            followPhoneNetwork(context, mainHandler) { offline -> tell { setOffline(offline) } }
+            followPhoneNetwork(context, mainHandler) { offline ->
+                phoneOfflineFlow.value = offline
+                tell { setOffline(offline) }
+            }
         }
 
         // A fill is itself an activity. Process ON_START alone would open

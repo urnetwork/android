@@ -40,6 +40,7 @@ fun sidecarStateWords(state: SidecarHostState): SidecarStateWords = when (state)
             else -> R.string.sidecar_state_unenrolled
         },
     )
+    is SidecarHostState.SetUp -> SidecarStateWords(if (state.asked) R.string.sidecar_state_setting_up else R.string.set_up_title)
     is SidecarHostState.Offline -> SidecarStateWords(
         if (state.reason == SidecarHostState.CORE_REASON_SUBPROTOCOL_STORE_FAILED) {
             R.string.sidecar_state_store_failed

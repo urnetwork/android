@@ -219,6 +219,8 @@ sealed class Route {
     // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
     @Serializable object StoragePairing : Route()
     @Serializable object StorageMove : Route()
+    // The first run of Burner, Bot and Storage on the account's first device, from every page that waits for it
+    @Serializable object SetUp : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
     // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name,
     // key a machine it goes on making. CL10: the machines, with key's open

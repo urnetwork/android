@@ -42,9 +42,12 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.WindowLayout
 import com.bringyour.network.ui.components.navigationLayoutFor
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFrame
+import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSurface
 import com.bringyour.network.ui.kit.KitType
@@ -55,6 +58,7 @@ import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.sdk.Sdk
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -80,6 +84,28 @@ internal fun ShellBarLine(bar: ShellBar?, onOpen: (screenId: String) -> Unit) {
                     KitButton(KitAction(stringResource(act), onClick = { onOpen(bar.screenId) }), KitWeight.Text)
                 }
             }
+        }
+    }
+}
+
+/**
+ * On top of Burner and Storage, what is lost with this device alone. Where a
+ * recovery code would help, the line leads to the page that makes one. It
+ * can't be dismissed, and goes once something else could bring the person back.
+ */
+@Composable
+internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit) {
+    val code = warningId == Sdk.SidecarShellWarningOnlyDevice
+    if (!code && warningId != Sdk.SidecarShellWarningOnlyStore) return
+    KitFrame(KitSurface.Page) {
+        Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
+            KitRow(
+                title = stringResource(if (code) R.string.only_device_hosted else R.string.only_device_store),
+                titleLines = KIT_WHOLE,
+                titleStyle = KitType.detail,
+                end = if (code) KitEnd.Go() else KitEnd.None,
+                onClick = onCreateCode.takeIf { code },
+            )
         }
     }
 }

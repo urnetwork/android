@@ -4,6 +4,7 @@ import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
@@ -34,6 +35,9 @@ import kotlinx.serialization.json.JsonPrimitive
 interface SidecarSdkAccess {
     // the open Sidecar of the signed-in network, or null while none is open
     val sidecar: SessionHandles<Sidecar>
+
+    /** Whether the phone is without any network of its own, for a page that waits for one. */
+    val phoneOffline: StateFlow<Boolean>
 
     /** Changes to the app's network sign-in, independently of when the Sidecar closes. */
     val teamSignInChanges: Flow<Unit>

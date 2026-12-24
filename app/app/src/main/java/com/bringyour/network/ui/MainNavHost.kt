@@ -118,6 +118,7 @@ import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
@@ -208,6 +209,7 @@ import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
 import com.bringyour.network.ui.kit.LocalAddSignIn
+import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -247,6 +249,7 @@ import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
 import com.bringyour.network.ui.shell.SectionLinks
+import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
@@ -575,6 +578,11 @@ private fun MainNavHostContent(
     // a sidecar page that needs a new sign-in leads a guest to this first
     val addSignIn: () -> Unit = remember(navController) {
         { navController.navigate(Route.GuestConversion) { launchSingleTop = true } }
+    }
+
+    // and one that waits for the account's first device leads here
+    val setUp: () -> Unit = remember(navController) {
+        { navController.navigate(Route.SetUp) { launchSingleTop = true } }
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -1239,6 +1247,7 @@ private fun MainNavHostContent(
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
+                            if (shell.warningId.isNotEmpty()) WarningOnTop(navController, shell.warningId, onCreateCode = setUp)
                             com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
@@ -1264,7 +1273,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
-                            CompositionLocalProvider(LocalAddSignIn provides addSignIn) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1600,6 +1609,14 @@ fun IntroNavHost(
     }
     }
 
+}
+
+/** The warning's line over Storage and, where a code helps, over Burner's home; what they open has it no more. */
+@Composable
+private fun WarningOnTop(navController: NavHostController, warningId: String, onCreateCode: () -> Unit) {
+    val shown = navController.currentBackStackEntryAsState().value?.destination ?: return
+    val shows = shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()
+    if (shows) ShellWarningLine(warningId, onCreateCode)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -2064,6 +2081,19 @@ fun MainNavContent(
                     },
                     onDismiss = { navController.popBackStack() }
                 )
+            }
+
+            composable<Route.SetUp>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    SetUpScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
             }
 
             composable<Route.Upgrade>(
@@ -2941,6 +2971,8 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
+        // on a device that is set up the same page makes a code
+        SidecarSetting.RecoveryCode -> navigate(Route.SetUp)
         SidecarSetting.ConnectedServices -> navigate(Route.ConnectedServices)
         SidecarSetting.Calendars -> navigate(Route.CalendarLinks)
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)
