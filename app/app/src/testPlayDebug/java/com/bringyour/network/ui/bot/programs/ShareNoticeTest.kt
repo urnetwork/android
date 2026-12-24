@@ -28,7 +28,8 @@ import org.robolectric.annotation.Config
  * nothing of it, and makes no link.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], application = Application::class)
+// tall enough that the lazy column composes all of the page
+@Config(sdk = [36], application = Application::class, qualifiers = "w400dp-h2400dp")
 class ShareNoticeTest {
     @get:Rule
     val compose = createComposeRule()
@@ -50,10 +51,9 @@ class ShareNoticeTest {
 
     private val shared = mutableListOf<Long>()
 
-    // tall enough that the lazy column composes all of the page
     private fun show(ui: ArchiveUi) = compose.setContent {
         URNetworkTheme {
-            Box(Modifier.size(400.dp, 2400.dp)) {
+            Box(Modifier.fillMaxSize()) {
                 ArchiveFrame(ui, sharing = true, object : ArchiveActions {
                     override fun share(reviewVersion: Long) { shared += reviewVersion }
                 }, onBack = {})
