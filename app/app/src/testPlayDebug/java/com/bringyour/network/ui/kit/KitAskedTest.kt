@@ -67,6 +67,8 @@ import com.bringyour.network.ui.components.rememberWindowLayout
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
 import com.bringyour.network.ui.settings.approvals.ApprovalEvent
 import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
 import com.bringyour.network.ui.settings.approvals.ApprovalsActions
 import com.bringyour.network.ui.settings.approvals.ApprovalsFrame
 import com.bringyour.network.ui.settings.approvals.ApprovalsUi
@@ -275,6 +277,17 @@ class KitAskedTest : ScreenshotTest() {
         compose.onNodeWithText("Other 1").assertIsDisplayed()
     }
 
+    // every part that the page draws belongs to what was read
+    @Test
+    fun aRequestThatChangesInOneSentenceIsReadAnew() {
+        detail = ask.copy(text = long)
+        compose.setContent { Page() }
+        more.performClick()
+        approve.assertIsEnabled()
+        compose.runOnIdle { detail = detail.copy(version = 2, page = ApprovalPage(warnings = listOf(ApprovalNote("It goes to someone new.")))) }
+        approve.assertIsNotEnabled()
+    }
+
     @Test
     fun aShortRequestOnThePageIsApprovedAtOnce() {
         detail = ask.copy(text = "Publish notes.example at port 443")
@@ -288,7 +301,7 @@ class KitAskedTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
     fun theEndIsReachedWithTheLargestTextInALowWindow() {
-        detail = ask.copy(text = long, flags = listOf("The address isn’t one the person has written to."))
+        detail = ask.copy(text = long, page = ApprovalPage(warnings = listOf(ApprovalNote("The address isn’t one the person has written to."))))
         compose.setContent { Page() }
         approve.assertIsNotEnabled()
         more.assertIsDisplayed().performClick()

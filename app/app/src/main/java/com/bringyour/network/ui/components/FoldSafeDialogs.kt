@@ -99,6 +99,15 @@ fun Modifier.recordDialogAnchor(anchor: DialogAnchor): Modifier = this
         }
     }
 
+/** Calls [down] as each touch goes down in this layout, before anything under it sees the touch, and without taking it. */
+fun Modifier.onTouchDown(down: () -> Unit): Modifier = this.pointerInput(down) {
+    awaitPointerEventScope {
+        while (true) {
+            if (awaitPointerEvent(PointerEventPass.Initial).changes.any { it.changedToDownIgnoreConsumed() }) down()
+        }
+    }
+}
+
 /** The window, the fold and the touch a dialog opens beside. */
 @Stable
 private class FoldPlacement(

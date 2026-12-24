@@ -83,7 +83,11 @@ internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) 
         BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
         KitNote(stringResource(R.string.bot_run_compact_kept))
         if (compact.offline) KitNote(stringResource(R.string.sidecar_state_offline))
-        if (compact.failed) KitNote(stringResource(R.string.bot_run_compact_failed))
+        if (compact.failed) {
+            val why = botFailedWords(compact.failedId)
+            // "Nothing to compact" is the whole of it
+            KitNote(if (compact.failedId == Sdk.SidecarBotFailedNothingToCompact) why.orEmpty() else withReason(stringResource(R.string.bot_run_compact_failed), why))
+        }
     }
 }
 
@@ -116,12 +120,10 @@ internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version:
                     ),
                 )
             }
-            else -> KitNote(
-                kitFacts(
-                    stringResource(R.string.bot_run_model_failed),
-                    stringResource(R.string.bot_agent_status_offline).takeIf { change.offline },
-                ).orEmpty(),
-            )
+            else -> {
+                val failed = kitFacts(stringResource(R.string.bot_run_model_failed), stringResource(R.string.bot_agent_status_offline).takeIf { change.offline })
+                KitNote(withReason(failed.orEmpty(), botFailedWords(change.failedId)))
+            }
         }
     }
 }

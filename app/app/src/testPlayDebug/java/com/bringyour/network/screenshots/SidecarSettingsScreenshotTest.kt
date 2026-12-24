@@ -6,6 +6,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -22,6 +24,9 @@ import com.bringyour.network.ui.settings.SidecarSettingsLinks
 import com.bringyour.network.ui.settings.approvals.ApprovalDetail
 import com.bringyour.network.ui.settings.approvals.ApprovalEvent
 import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.settings.approvals.ApprovalRow
 import com.bringyour.network.ui.settings.approvals.ApprovalsActions
 import com.bringyour.network.ui.settings.approvals.ApprovalsFrame
@@ -102,6 +107,25 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     fun approvalOfEvents() = draw("settings-approval-events-expanded") { Approvals(approvals.copy(detail = meetings)) }
 
     @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfAMail() = draw("settings-approval-mail-compact") { Approvals(approvals.copy(detail = mail)) }
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun approvalOfAMailRightToLeft() = draw("settings-approval-mail-rtl") { Approvals(approvals.copy(detail = mail)) }
+
+    // a newer version made it, and holds something that this one can't show
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalOfANewerVersion() = draw("settings-approval-newer-compact") {
+        val page = ApprovalPage(
+            fields = listOf(ApprovalField("postage", "2 stamps", name = "Postage")),
+            reasons = listOf(ApprovalNote("", id = "request_newer")),
+        )
+        Approvals(approvals.copy(detail = mail.copy(actionId = "letter_send", text = "letter_send with 2 stamps", page = page, offersApprove = false, canApprove = false)))
+    }
+
+    @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
     fun approvalOfADeviceRightToLeft() = draw("settings-approval-device-rtl") { Approvals(approvals.copy(detail = newDevice)) }
 
@@ -172,6 +196,19 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun privacyWide() = draw("settings-privacy-expanded") { Privacy(privacy) }
 
+    /** T40 and T41 past twelve rows: a page for each list. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun longPrivacy() = draw("settings-privacy-long-compact") { Privacy(longPrivacy) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun redactedList() {
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) { Privacy(longPrivacy) } }
+        compose.onNodeWithText("Redacted").performClick()
+        compose.captureWindow("settings-privacy-redacted-compact")
+    }
+
     /** The sidecar's part of Settings, without the app's own rows around it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -212,15 +249,35 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     private fun <R : KitRowValue> window(rows: List<R>) = KitWindow(rows, KitNewest.First)
 
     private val privacy = PrivacyUi(
-        rewritePending = true,
+        rewritePending = true, noteId = Sdk.SidecarPrivacyNoteCommits,
         entries = listOf(
-            PrivacyEntry("1", 0, kind = "Example API key", tail = "4f2a", place = "notes.txt", firstSeenMillis = AT,
-                canKeep = true, canRedact = true, canRedactAll = true, recommended = true,
+            PrivacyEntry("1", 0, Sdk.SidecarPrivacySectionQuestions, kind = "Example API key", tail = "4f2a", place = "notes.txt", firstSeenMillis = AT,
+                canKeep = true, canRedact = true, canRedactAll = true, recommended = true, noteId = Sdk.SidecarPrivacyNoteCommits,
                 copies = listOf(PriorCopy(listOf("Example model service"), AT, rotate = true))),
-            PrivacyEntry("2", 1, tail = "91cc", place = "terminal", firstSeenMillis = AT, decidedBy = "Sam", decidedMillis = AT, kept = true),
+            PrivacyEntry("2", 1, Sdk.SidecarPrivacySectionKept, tail = "91cc", place = "terminal", firstSeenMillis = AT, decidedBy = "Sam",
+                decidedMillis = AT, kept = true, canRedact = true),
         ),
         saved = listOf(SavedSecret("3", 0, "Home router", "router.example", AT, lastUsedMillis = AT, canErase = true)),
     )
+
+    private val longPrivacy = List(104) { index ->
+        PrivacyEntry(
+            "long-$index", index.toLong(),
+            sectionId = when {
+                index < 2 -> Sdk.SidecarPrivacySectionQuestions
+                index % 4 == 0 -> Sdk.SidecarPrivacySectionKept
+                else -> Sdk.SidecarPrivacySectionDecided
+            },
+            kind = "Example API key", tail = "%04x".format(index * 4099), place = "notes.txt", firstSeenMillis = AT,
+            canKeep = index < 2, canRedact = index < 2 || index % 4 == 0, kept = 2 <= index && index % 4 == 0,
+        )
+    }.let { entries ->
+        privacy.copy(
+            split = true, entries = entries, savedCount = 1,
+            questionCount = 2, decidedCount = entries.count { it.sectionId == Sdk.SidecarPrivacySectionDecided },
+            keptCount = entries.count { it.sectionId == Sdk.SidecarPrivacySectionKept },
+        )
+    }
 
     // every row, as the sdk's settingsRows gives them. The picture has no Model providers: that row waits for the app's own list of them
     private val settingRows = listOf(
@@ -265,21 +322,42 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         version = 1, key = "b", kindId = Sdk.SidecarApprovalKindRequest, actionId = "publish", approvalId = "0190-bb",
         deviceName = "Studio desktop", deviceId = "0190-cc", atMillis = AT, useCount = 1,
         text = "Publish notes.example at port 443",
-        fields = listOf(
-            ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
-            ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+        page = ApprovalPage(
+            fields = listOf(
+                ApprovalField(Sdk.SidecarApprovalFieldTarget, "notes.example"),
+                ApprovalField(Sdk.SidecarApprovalFieldTainted, "true"),
+            ),
         ),
         asksPresence = true, offersApprove = true, canApprove = true, canDeny = true,
+    )
+
+    // a mail that an agent wants to send, all of it in this app's words
+    private val mail = ApprovalDetail(
+        version = 1, key = "e", kindId = Sdk.SidecarApprovalKindRequest, actionId = "mail_send", approvalId = "0190-ee",
+        deviceName = "Studio desktop", atMillis = AT, useCount = 1, text = "mail_send to sam@example.com",
+        page = ApprovalPage(
+            worded = true,
+            meanings = listOf(ApprovalNote("", id = "does_send_mail")),
+            fields = listOf(
+                ApprovalField("from", "", values = listOf(ApprovalValue("from", Sdk.SidecarApprovalValueContent, "build@example.com"))),
+                ApprovalField("to", "", values = listOf("sam@example.com", "noor@example.org").map { ApprovalValue("to", Sdk.SidecarApprovalValueContent, it) }),
+                ApprovalField("agent_reason", "", values = listOf(ApprovalValue("agent_reason", Sdk.SidecarApprovalValueContent, "Sam asked for the build’s result by noon.\nIt is red since this morning.")), outside = true),
+                ApprovalField("answer_by", "", values = listOf(ApprovalValue("answer_by", Sdk.SidecarApprovalValueTime, number = AT + 3_600_000))),
+            ),
+            warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
+            support = listOf(ApprovalField("content_hash", "", values = listOf(ApprovalValue("content_hash", Sdk.SidecarApprovalValueCode, "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08")))),
+        ),
+        offersApprove = true, canApprove = true, canDeny = true,
     )
 
     private val longMail = publish.copy(
         actionId = "tainted_send",
         text = "Send mail\nTo: billing@example.com\nSubject: Invoice 4417\n\n" + (1..40).joinToString("\n") { "Line $it of a long message" },
-        flags = listOf("The address isn’t one that this network has written to."),
+        page = publish.page.copy(warnings = listOf(ApprovalNote("The address isn’t one that this network has written to."))),
     )
 
     private val meetings = publish.copy(
-        actionId = "calendar_write", text = "", useCount = 0, fields = emptyList(), onCount = 3,
+        actionId = "calendar_write", text = "", useCount = 0, page = ApprovalPage(), onCount = 3,
         events = (1L..3L).map {
             ApprovalEvent(
                 it, on = true, operationId = if (it == 2L) "change" else "add", title = "Planning $it",
@@ -287,7 +365,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
                     ApprovalField(Sdk.SidecarApprovalFieldStart, "2027-01-04 10:00", before = if (it == 2L) "2027-01-04 09:00" else "", changes = it == 2L),
                     ApprovalField(Sdk.SidecarApprovalFieldLocation, "Room $it"),
                 ),
-                flags = if (it == 2L) listOf("The title holds characters that are shown escaped.") else emptyList(),
+                warnings = if (it == 2L) listOf(ApprovalNote("The title holds characters that are shown escaped.")) else emptyList(),
             )
         },
     )

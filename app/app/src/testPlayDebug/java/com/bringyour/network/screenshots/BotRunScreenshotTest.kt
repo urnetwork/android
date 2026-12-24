@@ -85,6 +85,10 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
@@ -181,6 +185,22 @@ class BotRunScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun anApprovalInWords() = page("bot-run-approval-words-compact") {
+        val push = ApprovalPage(
+            worded = true,
+            meanings = listOf(ApprovalNote("", id = "does_push")),
+            fields = listOf(
+                ApprovalField("repository", "", values = listOf(ApprovalValue("repository", Sdk.SidecarApprovalValueContent, "github.com/acme/web"))),
+                ApprovalField("branch", "", values = listOf(ApprovalValue("branch", Sdk.SidecarApprovalValueContent, "fix-login"))),
+                ApprovalField("new_commits", "", values = listOf(ApprovalValue("new_commits", Sdk.SidecarApprovalValueCount, number = 1))),
+                ApprovalField("commits", "", values = listOf(ApprovalValue("commits", Sdk.SidecarApprovalValueContent, "Keep the session after a restart")), outside = true),
+            ),
+            warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
+        )
+        BotApprovalCard(approval.copy(page = push), onDecide = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
         BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true, devices = listOf("dana-phone", "dana-laptop"), moreDevices = true))
     }
@@ -446,7 +466,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
                 ),
             ),
         ),
-        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground, jobReason = "It takes longer than a minute")),
+        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground)),
         row(
             "7", Sdk.SidecarThreadPlan,
             BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),

@@ -64,6 +64,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -286,12 +287,10 @@ private fun ToolState(tool: BotThreadTool) {
     }
 }
 
-/** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
+/** What stands under a call: the size of an edit, and what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
     tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
-    tool.jobReason,
-    tool.jobError,
     listOfNotNull(
         needsWords(tool, device),
         if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
@@ -376,7 +375,11 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        if (approval.page.worded) {
+            ApprovalPageParts(approval.page, approval.text)
+        } else {
+            SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }
@@ -531,10 +534,9 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLin
             style = KitType.detail,
             color = if (failed) Red else if (warns) Amber else TextMuted,
         )
-        val text = when (line.what) {
-            Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
-            else -> ""
-        }
+        // why a run or a compacting failed is the core's own text, for a log: a cause that this build knows has a sentence
+        threadFailedWords(line.failedId)?.let { Text(stringResource(it), style = KitType.detail, color = TextPrimary) }
+        val text = if (line.what == Sdk.SidecarThreadLineProblem) line.text else ""
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
     }
 }
@@ -569,6 +571,20 @@ internal fun waitWords(millis: Long): String {
         val measure = if (millis < 60_000) Measure(millis / 1000, MeasureUnit.SECOND) else Measure(millis / 60_000, MeasureUnit.MINUTE)
         MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(measure)
     }
+}
+
+/** Why a run ended on an error, an Sdk.SidecarThreadFailed* value. Null for a cause this build doesn't know. */
+internal fun threadFailedWords(id: String): Int? = when (id) {
+    Sdk.SidecarThreadFailedPlanNotAllowed, Sdk.SidecarThreadFailedModelRefused -> R.string.bot_run_failed_model
+    Sdk.SidecarThreadFailedPlanLimit -> R.string.bot_run_failed_plan_limit
+    Sdk.SidecarThreadFailedInsufficientQuota -> R.string.bot_run_failed_credit
+    Sdk.SidecarThreadFailedCapacity -> R.string.bot_run_failed_busy
+    Sdk.SidecarThreadFailedPaused -> R.string.bot_run_failed_paused
+    Sdk.SidecarThreadFailedContextLength -> R.string.bot_run_failed_long
+    Sdk.SidecarThreadFailedEngineFailed, Sdk.SidecarThreadFailedEgressUnavailable -> R.string.bot_run_failed_engine
+    Sdk.SidecarThreadFailedDisclosureRequired -> R.string.bot_run_failed_disclosure
+    Sdk.SidecarThreadFailedTeeUnverified -> R.string.bot_run_failed_unproved
+    else -> null
 }
 
 // a line this build has no words for shows nothing: a newer core's, whose meaning isn't known here

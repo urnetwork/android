@@ -215,7 +215,7 @@ class SidecarPageTest {
         for (state in listOf(
             SidecarHostState.Paused,
             SidecarHostState.Starting,
-            SidecarHostState.Locked,
+            SidecarHostState.Locked(),
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_OPEN_FAILED),
         )) {
             forgets.value = false
@@ -296,7 +296,7 @@ class SidecarPageTest {
         for (host in listOf(SidecarHostState.Starting, SidecarHostState.Online, SidecarHostState.Paused, SidecarHostState.Offline(""))) {
             assertEquals(KitBody.Skeleton, pageReadOf(host).shown.body)
         }
-        for (host in listOf(SidecarHostState.Off, SidecarHostState.NotSignedIn, SidecarHostState.Locked, SidecarHostState.Revoked)) {
+        for (host in listOf(SidecarHostState.Off, SidecarHostState.NotSignedIn, SidecarHostState.Locked(), SidecarHostState.Revoked)) {
             assertEquals(KitBody.Unavailable, pageReadOf(host).shown.body)
         }
     }

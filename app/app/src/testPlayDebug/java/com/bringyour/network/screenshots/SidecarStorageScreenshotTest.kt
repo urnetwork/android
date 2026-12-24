@@ -1,7 +1,9 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.account.cloud.CloudChoice
 import com.bringyour.network.ui.account.cloud.CloudLinks
@@ -43,6 +45,7 @@ import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
@@ -55,6 +58,9 @@ private const val AT = 1_735_819_200_000L
 private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 
 private const val GIB = 1L shl 30
+
+// the largest font size Android's settings offer (200%, Android 14 on)
+private const val LARGEST_FONT_SCALE = 2.0f
 
 /**
  * Account's storage and cloud pages, drawn from fixed states: Storage (ST2 to
@@ -72,9 +78,32 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun storageOnAnIndexer() = draw("storage-indexer-compact") { Storage(storage) }
 
+    /** The session was ended elsewhere, and a guest needs a way to sign in before a new one. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun aGuestWhoseSessionEnded() = draw("storage-guest-large-font-compact") {
+        CompositionLocalProvider(LocalAddSignIn provides {}) {
+            Storage(null, SidecarHostState.Unenrolled(SidecarHostState.CORE_REASON_SESSION_ENDED, SidecarSignInAct.ADD_SIGN_IN))
+        }
+    }
+
     @Test
     @Config(qualifiers = RIGHT_TO_LEFT)
     fun storageRightToLeft() = draw("storage-rtl") { Storage(storage) }
+
+    /** The network's plan isn't known yet: nothing failed, and there is nothing to press. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageBeforeThePlanIsKnown() = draw("storage-not-known-compact") {
+        Storage(StorageUi(PageRead(KitShown(KitBody.Content)), whereNotKnown = true))
+    }
+
+    /** Offline, the page says so at its top, and the line stands alone under it. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun storageBeforeThePlanIsKnownOffline() = draw("storage-not-known-offline-compact") {
+        Storage(StorageUi(PageRead(KitShown(KitBody.Content, KitStale.Offline), AT), whereNotKnown = true))
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -220,8 +249,8 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Storage(ui: StorageUi) =
-        StorageFrame(ui, SidecarHostState.Online, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
+    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online) =
+        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
 
     @Composable
     private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})
@@ -241,10 +270,12 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
 
     private val content = PageRead(KitShown(KitBody.Content), AT)
 
+    private val caps = listOf(0, 1, 2, 5, 10, 20, 50, 100).map { it * 1_000_000_000L }
+
     private val storage = StorageUi(
         read = content,
         where = StoragePlace(Sdk.SidecarStorageWhereIndexer, "nas"),
-        part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB),
+        part = StoragePart(Sdk.SidecarStoragePartCache, 3 * GIB, 10_000_000_000, 128 * GIB, 41 * GIB, caps),
         sync = StorageSync(Sdk.SidecarStorageSyncWaiting, "nas", 12),
         canChooseIndexer = true, canExport = true,
     )
@@ -253,7 +284,7 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
     private val island = StorageUi(
         read = content,
         where = StoragePlace(Sdk.SidecarStorageWhereIsland),
-        part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB),
+        part = StoragePart(Sdk.SidecarStoragePartStore, GIB, 0, 128 * GIB, 41 * GIB, caps),
         canPair = true, pairedCount = 2, canChooseIndexer = true, canExport = true,
     )
 

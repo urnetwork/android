@@ -164,7 +164,7 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
 /**
  * Something waits on the person: the only outlined surface, at the top of
  * its page or where the wait is. [command] is shown exactly and whole, in
- * the code face, and never cut. The first of [actions] is its button; no
+ * the code face, and never cut, and [details] stands under it. The first of [actions] is its button; no
  * more than two show. With a [refuse] it is a question, whose yes is the
  * one of [actions] (KitDecision). A thing that only went
  * wrong is a [KitMessage].
@@ -172,6 +172,8 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
  * Where the card has only so much room (LocalKitCardRoom) its words scroll,
  * and "More below" says that they go on. Where it [asks], the [actions] agree
  * to its words, and wait until the end of those was on screen ([KitAsked]).
+ * [request] is what [details] says, as a text: with other words it is another
+ * request, whose end was not seen.
  */
 @Composable
 internal fun KitAttention(
@@ -183,13 +185,16 @@ internal fun KitAttention(
     menuLabel: String = title,
     refuse: KitAction? = null,
     asks: Boolean = refuse != null,
+    details: (@Composable () -> Unit)? = null,
+    request: String = "",
 ) {
     KitAskedCard(
-        request = remember(title, body, command) { listOf(title, body, command).joinToString("\n") },
+        request = remember(title, body, command, request) { listOf(title, body, command, request).joinToString("\n") },
         words = {
             KitText(title, KitType.body, Amber, Modifier.semantics { heading() })
             if (body != null) KitText(body, KitType.detail, TextPrimary)
             if (command != null) KitCode(command)
+            if (details != null) details()
         },
         modifier = modifier
             .clip(KitShape.group)

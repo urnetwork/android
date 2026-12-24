@@ -12,11 +12,10 @@ import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toWindow
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalDetail
-import com.bringyour.sdk.SidecarApprovalFieldList
 import com.bringyour.sdk.SidecarApprovalRow
 import com.bringyour.sdk.SidecarApprovalsSnapshot
 import com.bringyour.sdk.SidecarApprovalsViewController
-import com.bringyour.sdk.StringList
+import com.bringyour.sdk.SidecarThreadApprovalView
 
 /** Settings > Pending approvals (sdk, sidecar_approvals_view_controller.go). */
 @Immutable
@@ -43,6 +42,8 @@ internal data class ApprovalRow(
     val atMillis: Long = 0,
     val eventCount: Long = 0,
     val refused: Boolean = false,
+    // what it is about, in somebody's own words: a record's name, an address
+    val subject: String = "",
 ) : KitRowValue
 
 /** One item whole, as a decision signs it. */
@@ -64,9 +65,10 @@ internal data class ApprovalDetail(
     val text: String = "",
     val useCount: Long = 0,
     val template: Boolean = false,
-    val refusedText: String = "",
-    val fields: List<ApprovalField> = emptyList(),
-    val flags: List<String> = emptyList(),
+    // this device has no presence key that can sign it, so another of the person's decides
+    val elsewhere: Boolean = false,
+    // what it says beside its text
+    val page: ApprovalPage = ApprovalPage(),
     val events: List<ApprovalEvent> = emptyList(),
     val onCount: Long = 0,
     val devices: List<ApprovalOldDevice> = emptyList(),
@@ -79,24 +81,19 @@ internal data class ApprovalDetail(
     val canApprove: Boolean = false,
     val canDeny: Boolean = false,
     val canRevoke: Boolean = false,
-)
+) {
+    /** This device has a decision to offer. */
+    val decides: Boolean get() = offersApprove || canDeny || canRevoke
 
-/** The run read text from outside before it asked: a warning, and no line among the others. */
-internal val ApprovalDetail.tainted: Boolean get() = fields.any { it.taints }
-internal val ApprovalField.taints: Boolean get() = labelId == Sdk.SidecarApprovalFieldTainted && text == "true"
-
-/**
- * What the item asks, whole, to tell one that changed from one that the person
- * only answered on: neither an event they switched nor a number they compared
- * makes it another request, though both make another version.
- */
-internal val ApprovalDetail.asked: String
-    get() = listOf(key, kindId, actionId, deviceName, memberId, safetyNumber, text, useCount, template, fields, flags, events.map { it.copy(on = true) }, devices)
-        .joinToString("\n")
-
-/** A line of an item: [labelId] is an Sdk.SidecarApprovalField*, and [before] what a change replaces. */
-@Immutable
-internal data class ApprovalField(val labelId: String, val text: String, val before: String = "", val changes: Boolean = false)
+    /**
+     * What the item asks, whole, to tell one that changed from one that the person
+     * only answered on: neither an event they switched nor a number they compared
+     * makes it another request, though both make another version.
+     */
+    val asked: String
+        get() = listOf(key, kindId, actionId, deviceName, memberId, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices)
+            .joinToString("\n")
+}
 
 /** An event of a calendar write. */
 @Immutable
@@ -106,7 +103,7 @@ internal data class ApprovalEvent(
     val operationId: String,
     val title: String,
     val fields: List<ApprovalField>,
-    val flags: List<String> = emptyList(),
+    val warnings: List<ApprovalNote> = emptyList(),
 )
 
 /** One of the old browser devices a cleanup removes. */
@@ -145,6 +142,7 @@ private fun approvalRow(row: SidecarApprovalRow) = ApprovalRow(
     atMillis = row.atMillis,
     eventCount = row.eventCount,
     refused = row.refused,
+    subject = row.subject,
 )
 
 private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
@@ -161,17 +159,16 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     text = detail.text,
     useCount = detail.useCount,
     template = detail.template,
-    refusedText = detail.refusedText,
-    fields = detail.fields.values(),
-    flags = detail.flags.values(),
+    elsewhere = detail.elsewhereId.isNotEmpty(),
+    page = approvalPage(detail),
     events = sdkValues(detail.events.len(), detail.events::get) { event ->
         ApprovalEvent(
             index = event.index,
             on = event.on,
             operationId = event.operationId,
             title = event.title,
-            fields = event.fields.values(),
-            flags = event.flags.values(),
+            fields = event.fields.fields(),
+            warnings = event.warnings.notes(),
         )
     },
     onCount = detail.onCount,
@@ -181,13 +178,29 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     asksPresence = detail.asksPresence,
     asksCompare = detail.asksCompare,
     compared = detail.compared,
-    offersApprove = detail.offersApprove,
-    canApprove = detail.canApprove,
+    // a reason keeps Approve away, one that this build has no words for too
+    offersApprove = detail.offersApprove && detail.reasons.len() == 0L,
+    canApprove = detail.canApprove && detail.reasons.len() == 0L,
     canDeny = detail.canDeny,
     canRevoke = detail.canRevoke,
 )
 
-private fun SidecarApprovalFieldList.values() =
-    sdkValues(len(), this::get) { ApprovalField(it.labelId, it.text, it.before, it.changes) }
+/** What an item says beside its text, in the ids that this build has words for (ApprovalParts). */
+internal fun approvalPage(detail: SidecarApprovalDetail) = ApprovalPage(
+    worded = detail.worded,
+    meanings = detail.meanings.notes(),
+    fields = detail.fields.fields(),
+    warnings = detail.warnings.notes(),
+    reasons = detail.reasons.notes(),
+    support = detail.supportFields.fields(),
+)
 
-private fun StringList.values() = sdkValues(len(), this::get) { it }
+/** The same of a request as a run's thread has it. */
+internal fun approvalPage(approval: SidecarThreadApprovalView) = ApprovalPage(
+    worded = approval.worded,
+    meanings = approval.meanings.notes(),
+    fields = approval.fields.fields(),
+    warnings = approval.warnings.notes(),
+    reasons = approval.reasons.notes(),
+    support = approval.supportFields.fields(),
+)

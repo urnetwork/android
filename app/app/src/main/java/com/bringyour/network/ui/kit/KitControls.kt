@@ -90,7 +90,8 @@ internal enum class KitWeight {
 /**
  * The one button, in three weights. Primary and Secondary are the shipped
  * app's button (URButton), as wide as its label or, with [fill], as its
- * column. Text is a label with a 48dp touch target. [busy] keeps the
+ * column. Text is a label with a 48dp touch target, after its icon where the
+ * action has one. [busy] keeps the
  * button's size and place while its change is on its way, and takes no
  * second tap.
  */
@@ -127,6 +128,11 @@ internal fun KitButton(
 @Composable
 private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) {
     val enabled = action.enabled && !busy
+    val color = when {
+        !enabled -> TextMuted
+        action.danger -> TextDanger
+        else -> BlueMedium
+    }
     Row(
         modifier = modifier
             .focusRing(KitShape.group)
@@ -140,15 +146,8 @@ private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (busy) KitSpinner(action.label)
-        Text(
-            action.label,
-            style = KitType.body,
-            color = when {
-                !enabled -> TextMuted
-                action.danger -> TextDanger
-                else -> BlueMedium
-            },
-        )
+        if (action.icon != null && !busy) Icon(action.icon, contentDescription = null, tint = color)
+        Text(action.label, style = KitType.body, color = color)
     }
 }
 

@@ -1,10 +1,8 @@
 package com.bringyour.network.ui.settings.approvals
 
-import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.sdk.Sdk
 
 /** What an item is, in a few words: a request's act, or the kind of another. An act this build has no words for keeps its name. */
@@ -70,42 +68,34 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "threads_finish" to R.string.approval_act_threads_finish,
 )
 
-/** The label of a line, null for one this build doesn't know, which stands without one. */
-@StringRes
-internal fun approvalFieldLabel(labelId: String): Int? = when (labelId) {
-    Sdk.SidecarApprovalFieldName -> R.string.name_label
-    Sdk.SidecarApprovalFieldLink -> R.string.settings_calendar_link
-    Sdk.SidecarApprovalFieldHost -> R.string.bot_agent_host
-    Sdk.SidecarApprovalFieldAccount -> R.string.account
-    Sdk.SidecarApprovalFieldAudience -> R.string.settings_calendar_audience
-    Sdk.SidecarApprovalFieldEventId -> R.string.settings_calendar_event_id
-    Sdk.SidecarApprovalFieldOccurrence -> R.string.settings_calendar_occurrence
-    Sdk.SidecarApprovalFieldRevision -> R.string.settings_calendar_revision
-    Sdk.SidecarApprovalFieldTitle -> R.string.settings_calendar_title
-    Sdk.SidecarApprovalFieldStart -> R.string.settings_calendar_start
-    Sdk.SidecarApprovalFieldEnd -> R.string.settings_calendar_end
-    Sdk.SidecarApprovalFieldZone -> R.string.settings_calendar_zone
-    Sdk.SidecarApprovalFieldAllDay -> R.string.settings_calendar_all_day
-    Sdk.SidecarApprovalFieldRecurrence -> R.string.settings_calendar_recurrence
-    Sdk.SidecarApprovalFieldLocation -> R.string.settings_calendar_location
-    Sdk.SidecarApprovalFieldReminders -> R.string.reengage_reminders_channel_name
-    Sdk.SidecarApprovalFieldAttendees -> R.string.settings_calendar_attendees
-    Sdk.SidecarApprovalFieldDescription -> R.string.settings_calendar_description
-    Sdk.SidecarApprovalFieldMails -> R.string.settings_calendar_mails
-    Sdk.SidecarApprovalFieldSource -> R.string.settings_calendar_claimed_source
-    Sdk.SidecarApprovalFieldSender -> R.string.settings_calendar_sender
-    Sdk.SidecarApprovalFieldSubject -> R.string.burner_subject
-    Sdk.SidecarApprovalFieldSnippet -> R.string.settings_calendar_snippet
-    Sdk.SidecarApprovalFieldTarget -> R.string.approval_field_target
-    Sdk.SidecarApprovalFieldAccess -> R.string.approval_field_access
-    Sdk.SidecarApprovalFieldPorts -> R.string.approval_field_ports
-    Sdk.SidecarApprovalFieldReason -> R.string.approval_field_reason
-    Sdk.SidecarApprovalFieldFor -> R.string.approval_field_for
-    Sdk.SidecarApprovalFieldFiledBy -> R.string.approval_field_filed_by
-    Sdk.SidecarApprovalFieldUntil -> R.string.approval_field_until
-    Sdk.SidecarApprovalFieldProposal -> R.string.settings_approval_proposal
-    Sdk.SidecarApprovalFieldTainted -> R.string.approval_field_tainted
-    else -> null
+/** The labels that other pages have too. The rest are approvalFieldLabels. */
+internal val approvalSharedLabels: Map<String, Int> by lazy {
+    mapOf(
+        Sdk.SidecarApprovalFieldName to R.string.name_label,
+        Sdk.SidecarApprovalFieldLink to R.string.settings_calendar_link,
+        Sdk.SidecarApprovalFieldHost to R.string.bot_agent_host,
+        Sdk.SidecarApprovalFieldAccount to R.string.account,
+        Sdk.SidecarApprovalFieldAudience to R.string.settings_calendar_audience,
+        Sdk.SidecarApprovalFieldEventId to R.string.settings_calendar_event_id,
+        Sdk.SidecarApprovalFieldOccurrence to R.string.settings_calendar_occurrence,
+        Sdk.SidecarApprovalFieldRevision to R.string.settings_calendar_revision,
+        Sdk.SidecarApprovalFieldTitle to R.string.settings_calendar_title,
+        Sdk.SidecarApprovalFieldStart to R.string.settings_calendar_start,
+        Sdk.SidecarApprovalFieldEnd to R.string.settings_calendar_end,
+        Sdk.SidecarApprovalFieldZone to R.string.settings_calendar_zone,
+        Sdk.SidecarApprovalFieldAllDay to R.string.settings_calendar_all_day,
+        Sdk.SidecarApprovalFieldRecurrence to R.string.settings_calendar_recurrence,
+        Sdk.SidecarApprovalFieldLocation to R.string.settings_calendar_location,
+        Sdk.SidecarApprovalFieldReminders to R.string.reengage_reminders_channel_name,
+        Sdk.SidecarApprovalFieldAttendees to R.string.settings_calendar_attendees,
+        Sdk.SidecarApprovalFieldDescription to R.string.settings_calendar_description,
+        Sdk.SidecarApprovalFieldMails to R.string.settings_calendar_mails,
+        Sdk.SidecarApprovalFieldSource to R.string.settings_calendar_claimed_source,
+        Sdk.SidecarApprovalFieldSender to R.string.settings_calendar_sender,
+        Sdk.SidecarApprovalFieldSubject to R.string.burner_subject,
+        Sdk.SidecarApprovalFieldSnippet to R.string.settings_calendar_snippet,
+        Sdk.SidecarApprovalFieldProposal to R.string.settings_approval_proposal,
+    )
 }
 
 /** A line's value as a person reads it: a yes or no, a time, or its own words. */
@@ -113,7 +103,7 @@ internal fun approvalFieldLabel(labelId: String): Int? = when (labelId) {
 internal fun approvalFieldText(labelId: String, text: String): String = when (labelId) {
     Sdk.SidecarApprovalFieldAllDay, Sdk.SidecarApprovalFieldTainted ->
         stringResource(if (text == "true") R.string.yes else R.string.no)
-    Sdk.SidecarApprovalFieldUntil -> text.toLongOrNull()?.let { pageTime(it) } ?: text
+    Sdk.SidecarApprovalFieldUntil -> text.toLongOrNull()?.let { approvalTime(it) } ?: text
     else -> text.ifEmpty { stringResource(R.string.none) }
 }
 

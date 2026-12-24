@@ -244,7 +244,12 @@ private fun KitColumnScope.update(ui: SkillImportUi, text: ImportPageText, actio
     if (update == null) {
         block("reading") {
             val problem = reviewProblemWords(ui.review.problemId)
-            if (problem == null) KitSkeleton(6) else KitMessage(problem, action = KitAction(stringResource(R.string.retry), onClick = actions::review))
+            when {
+                problem == null -> KitSkeleton(6)
+                // the foot says it, and asking again changes nothing
+                ui.review.problemId == Sdk.SidecarReviewProblemNotYet -> Unit
+                else -> KitMessage(problem, action = KitAction(stringResource(R.string.retry), onClick = actions::review))
+            }
         }
         return
     }
