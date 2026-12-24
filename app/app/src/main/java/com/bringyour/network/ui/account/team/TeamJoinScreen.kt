@@ -53,7 +53,7 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
             override fun join() = viewModel.join()
 
             override fun openTeam() {
-                if (!viewModel.entry.again()) viewModel.page.controller?.openTeam()
+                viewModel.page.controller?.openTeam()
             }
         }
     }
@@ -62,10 +62,9 @@ internal fun TeamJoinScreen(viewModel: TeamJoinViewModel, onBack: () -> Unit) {
     LaunchedEffect(viewModel.page.controller) { viewModel.tell() }
     val joined = ui?.joined == true
     LaunchedEffect(joined) { if (joined) viewModel.forget() }
-    val opening = viewModel.entry.of(ui?.opening)
-    val byJwt = opening?.byJwt.orEmpty()
-    LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.entry.enter(byJwt) }
-    TeamJoinFrame(ui?.copy(opening = opening), viewModel.invite, actions, onBack)
+    val byJwt = ui?.opening?.byJwt.orEmpty()
+    LaunchedEffect(byJwt) { if (byJwt.isNotEmpty()) viewModel.enter(byJwt) }
+    TeamJoinFrame(ui, viewModel.invite, actions, onBack)
 }
 
 @Composable
