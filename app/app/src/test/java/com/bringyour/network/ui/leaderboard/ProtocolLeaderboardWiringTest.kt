@@ -73,6 +73,11 @@ class ProtocolLeaderboardWiringTest {
         val points = tabs.indexOf("LEADERBOARD_TAB_POINTS to stringResource(id = R.string.points)")
         val data = tabs.indexOf("LEADERBOARD_TAB_DATA to stringResource(id = R.string.data)")
         assertTrue(tabs, 0 <= protocol && protocol < points && points < data)
+        // plain tabs that scroll: a long label or large text is never cut
+        val row = between(screen, "private fun LeaderboardTabs(", "\n}\n")
+        assertTrue(row.contains("SecondaryScrollableTabRow("))
+        assertTrue(row.contains("onClick = { onTabTap(id) },"))
+        assertFalse(row.contains("SegmentedButton"))
         // a tap on the tab, the selected one included, scrolls its list to the top
         assertTrue(screen.contains("LEADERBOARD_TAB_PROTOCOL -> protocolTabTaps += 1"))
         assertTrue(screen.contains("resetToTop = protocolTabTaps,"))
