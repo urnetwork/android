@@ -2,6 +2,7 @@ package com.bringyour.network.ui.support
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -81,13 +82,10 @@ internal fun SupportFormFrame(
     onType: (TextFieldValue) -> Unit,
     onSend: () -> Unit,
 ) {
-    KitScreen(
-        title = stringResource(R.string.support),
-        onBack = null,
-        foot = if (ui == null) null else {
-            { SupportFormFoot(ui, field, onType, onSend) }
-        },
-    ) {
+    val foot: (@Composable ColumnScope.() -> Unit)? = if (ui == null) null else {
+        { SupportFormFoot(ui, field, onType, onSend) }
+    }
+    KitScreen(title = stringResource(R.string.support), onBack = null, foot = foot) {
         val read = pageReadOf(host)
         KitColumn { read(read.shown, pageWords(read, host, empty = "", failed = stringResource(R.string.load_failed)), onRetry = {}) {} }
     }
