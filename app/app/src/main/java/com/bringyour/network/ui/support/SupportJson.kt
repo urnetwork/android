@@ -127,10 +127,12 @@ internal object SupportJson {
         )
     }
 
-    /** SetSettings' request. */
-    fun agentsRequest(settings: SupportAgentSettings): String = buildJsonObject {
-        put("agents", settings.agents)
-        put("agent_logs", settings.agentLogs)
+    /**
+     * SetSettings' request: the switch the person moved and no other, whose value
+     * here may be older than what they set on another device.
+     */
+    fun agentsRequest(moved: SupportAgentSwitch, on: Boolean): String = buildJsonObject {
+        put(moved.field, on)
     }.toString()
 
     /** AutomaticReports' answer: the network's grant. An agent's own is ur's to show. */

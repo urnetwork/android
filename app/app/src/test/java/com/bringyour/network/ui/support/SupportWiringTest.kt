@@ -90,7 +90,7 @@ class SupportWiringTest {
             "act(answer) { sidecar.support().delete(entry) }",
             "read(answer) { SupportJson.bundle(sidecar.support().logs(\"\")) }",
             "read(answer) { SupportJson.agents(sidecar.support().settings()) }",
-            "act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(settings)) }",
+            "act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(moved, on)) }",
             "read(answer) { SupportJson.automatic(sidecar.support().automaticReports()) }",
             "act(answer) { sidecar.support().setAutomaticReports(SupportJson.automaticRequest(on)) }",
         )) {

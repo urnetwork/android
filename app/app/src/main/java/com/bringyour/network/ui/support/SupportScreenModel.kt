@@ -474,8 +474,8 @@ internal class SupportScreenModel<S : Any>(
         readAgents(opened)
     }
 
-    /** A switch on the agents' sheet. */
-    fun setAgents(next: SupportAgentSettings) {
+    /** A switch on the agents' sheet: only the one the person moved is written. */
+    fun setAgents(moved: SupportAgentSwitch, on: Boolean) {
         val opened = controller ?: return
         val shown = sheet as? SupportSheet.Agents ?: return
         if (shown.saving || shown.settings == null) {
@@ -484,7 +484,7 @@ internal class SupportScreenModel<S : Any>(
         sheet = shown.copy(saving = true, error = null)
         render()
         val asked = generation
-        opened.setAgents(next) { answer ->
+        opened.setAgents(moved, on) { answer ->
             post { if (asked == generation) onAgentsSet(answer) { readAgents(opened) } }
         }
     }

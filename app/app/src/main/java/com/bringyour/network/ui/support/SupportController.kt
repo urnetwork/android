@@ -47,7 +47,8 @@ internal interface SupportController {
     // whether the person's agents may write to support
     fun agents(answer: (SupportRead<SupportAgentSettings>) -> Unit)
 
-    fun setAgents(settings: SupportAgentSettings, answer: (SidecarAnswer) -> Unit)
+    // moves the one switch the person touched; the other stays as they last set it on any device of theirs
+    fun setAgents(moved: SupportAgentSwitch, on: Boolean, answer: (SidecarAnswer) -> Unit)
 
     // whether failures are reported by themselves, on a device that keeps the person's grant
     fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit)
@@ -203,6 +204,14 @@ internal data class SupportAgentSettings(
     // their messages may carry the support bundle
     val agentLogs: Boolean,
 )
+
+/** One switch of the person's support key, by the name SetSettings takes it under. */
+internal enum class SupportAgentSwitch(val field: String) {
+    // the person's agents may write
+    Agents("agents"),
+    // their messages may carry the support bundle
+    AgentLogs("agent_logs"),
+}
 
 /** The person's grant of automatic failure reports for their network (§28.6). */
 internal data class SupportAutomatic(
