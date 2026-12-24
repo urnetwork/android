@@ -399,13 +399,16 @@ var onImageRasters = map[string]string{
 	// Google's logo on its button, the notifications' icon, the referral frog
 	// above its title, and the intro's traveller on its route
 	"account_switcher_avatar": onImageBesideText,
-	"depin_hub":               onImageBesideText,
-	"google_login_icon":       onImageBesideText,
-	"ic_status":               onImageBesideText,
-	"referral_frog":           onImageBesideText,
-	"ur_person_1":             onImageBesideText,
-	"ur_person_2":             onImageBesideText,
-	"ur_person_3":             onImageBesideText,
+	// the Bot tab's mark while it works, over its label
+	"main_nav_bot_busy":      onImageBesideText,
+	"main_nav_bot_tiny_busy": onImageBesideText,
+	"depin_hub":              onImageBesideText,
+	"google_login_icon":      onImageBesideText,
+	"ic_status":              onImageBesideText,
+	"referral_frog":          onImageBesideText,
+	"ur_person_1":            onImageBesideText,
+	"ur_person_2":            onImageBesideText,
+	"ur_person_3":            onImageBesideText,
 	// not drawn by the app's code
 	"ic_confirm_main_icon": onImageBesideText,
 	"ic_intro_item0_icon":  onImageBesideText,

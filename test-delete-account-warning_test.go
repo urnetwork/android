@@ -149,9 +149,9 @@ func TestDeleteAccountWarningIsTheControllers(t *testing.T) {
 	show := deleteWarningBetween(t, "SettingsViewModel.kt", model, "val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->", "\n    }\n")
 	deleteWarningBefore(t, "setShowDeleteAccountDialog", show, "openAccountDeletion()", "closeAccountDeletion()")
 
-	// no api: the general caution, never a dialog that checks for good
+	// no api, or no sign-in that may delete: no dialog, never one that checks for good
 	open := deleteWarningBetween(t, "SettingsViewModel.kt", model, "private fun openAccountDeletion() {", "\n    }\n")
-	if !strings.Contains(open, "DeleteAccountWarning(checking = false, checkFailed = true)") {
+	if !strings.Contains(open, "api == null || !api.hasNetworkCredential()) {\n            _showDeleteAccountDialog.value = false\n            return\n") {
 		t.Error("without an api the dialog would wait for a check that never runs")
 	}
 

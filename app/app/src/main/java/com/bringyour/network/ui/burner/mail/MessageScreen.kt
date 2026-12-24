@@ -33,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -75,6 +76,7 @@ import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.kit.text
+import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -435,9 +437,10 @@ private fun KitColumnScope.text(content: MessageContent, onLink: (MessageLink) -
     }
     content.blocks.forEachIndexed { index, parts ->
         block("text:$index") {
+            val linked = BlueMedium
             SelectionContainer {
                 Text(
-                    remember(parts) { linkedText(parts, onLink) },
+                    remember(parts, linked) { linkedText(parts, linked, onLink) },
                     style = KitType.body.merge(writtenText),
                     color = TextPrimary,
                     // each paragraph starts from the side its own letters say
@@ -448,12 +451,12 @@ private fun KitColumnScope.text(content: MessageContent, onLink: (MessageLink) -
     }
 }
 
-private fun linkedText(parts: List<TextPart>, onLink: (MessageLink) -> Unit): AnnotatedString = buildAnnotatedString {
+private fun linkedText(parts: List<TextPart>, linked: Color, onLink: (MessageLink) -> Unit): AnnotatedString = buildAnnotatedString {
     for (part in parts) {
         if (part.url.isEmpty()) {
             append(part.text)
         } else {
-            withLink(MessageLink(part.url, part.host).annotation(onLink)) { append(part.text) }
+            withLink(MessageLink(part.url, part.host).annotation(linked, onLink)) { append(part.text) }
         }
     }
 }

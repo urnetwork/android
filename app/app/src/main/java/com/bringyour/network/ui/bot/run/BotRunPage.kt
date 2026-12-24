@@ -324,7 +324,7 @@ private fun BotRunHead(ui: BotRunUi?, routes: BotRunRoutes, actions: BotRunActio
     if (!oneLine) BotRunPills(ui, routes, indicator)
 }
 
-// the pills fade into the page at an end where more of them are out of sight
+// the pills fade into the page at an end where more of them are out of sight; of the mask's color only its opacity counts
 private fun Modifier.fadesWhereItGoesOn(state: ScrollState): Modifier = this
     .graphicsLayer {
         compositingStrategy = if (state.canScrollForward || state.canScrollBackward) CompositingStrategy.Offscreen else CompositingStrategy.Auto
@@ -334,12 +334,12 @@ private fun Modifier.fadesWhereItGoesOn(state: ScrollState): Modifier = this
         val reach = KitSpace.xl.toPx().coerceAtMost(size.width / 2)
         val onward = layoutDirection == LayoutDirection.Ltr
         if (if (onward) state.canScrollBackward else state.canScrollForward) {
-            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), 0f, reach), size = Size(reach, size.height), blendMode = BlendMode.DstIn)
+            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, TextPrimary), 0f, reach), size = Size(reach, size.height), blendMode = BlendMode.DstIn)
         }
         if (if (onward) state.canScrollForward else state.canScrollBackward) {
             val from = size.width - reach
             drawRect(
-                Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), from, size.width),
+                Brush.horizontalGradient(listOf(TextPrimary, Color.Transparent), from, size.width),
                 topLeft = Offset(from, 0f), size = Size(reach, size.height), blendMode = BlendMode.DstIn,
             )
         }
@@ -375,7 +375,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
         BotRunPill(stringResource(R.string.support_agents), routes.agents)
     } else {
         BotRunPill(
-            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else TextPrimary,
+            pluralStringResource(R.plurals.bot_harnesses_agents, agents.toInt(), agents.toInt()), routes.agents, tone = if (ui.agentsWait) Amber else null,
             spoken = stringResource(if (ui.agentsWait) R.string.bot_run_agents_waiting else R.string.bot_run_agents_active, agents),
         )
     }
@@ -390,7 +390,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
             val whole = with(density) { size(pill).width.toDp() } + side * 2 + if (pill.icon == null) 0.dp else KitSpace.l + KitSpace.xs
             return if (pill.isName) whole.coerceAtMost(widest) else whole
         }
-        val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else TextPrimary) }
+        val open = indicator?.let { BotRunPill(it.text, routes.leftOpen, tone = if (it.amber) Amber else null) }
         // the same facts are spoken where one count stands for them
         val counted = indicator?.let { open?.copy(text = it.short, spoken = it.text) }
         fun row(agentsPill: BotRunPill, last: BotRunPill?) = before + listOfNotNull(agentsPill, balance, last)
@@ -410,7 +410,7 @@ private fun BotRunPills(ui: BotRunUi?, routes: BotRunRoutes, indicator: BotRunIn
 private data class BotRunPill(
     val text: String,
     val onOpen: (() -> Unit)?,
-    val tone: Color = TextPrimary,
+    val tone: Color? = null,
     val spoken: String? = null,
     val isName: Boolean = false,
     @DrawableRes val icon: Int? = null,
@@ -434,11 +434,11 @@ private fun Pill(pill: BotRunPill, side: Dp, line: Dp, widest: Dp) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
         ) {
-            if (pill.icon != null) Icon(painterResource(kitMark(pill.icon, KitSpace.l)), contentDescription = null, tint = pill.tone, modifier = Modifier.size(KitSpace.l))
+            if (pill.icon != null) Icon(painterResource(kitMark(pill.icon, KitSpace.l)), contentDescription = null, tint = pill.tone ?: TextPrimary, modifier = Modifier.size(KitSpace.l))
             Text(
                 pill.text,
                 if (pill.spoken == null) Modifier else Modifier.semantics { contentDescription = pill.spoken },
-                style = KitType.detail, color = pill.tone, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = KitType.detail, color = pill.tone ?: TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }

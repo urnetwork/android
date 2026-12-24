@@ -1452,7 +1452,9 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	}
 	// every dialog's card (TestDialogsDrawTheAppsCard)
 	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {\n    this.floatingEdge(shape)")
-	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.floatingEdge(BottomSheetDefaults.ExpandedShape)")
+	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.sheetEdge(sheetState, BottomSheetDefaults.ExpandedShape)",
+		// the edge goes down with the sheet, which Material moves inside its modifier
+		".offset { IntOffset(0, sheetState.requireOffset().roundToInt()) }\n    .floatingEdge(shape)\n    .offset { IntOffset(0, -sheetState.requireOffset().roundToInt()) }")
 	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
 	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,")
 	expect("ui/components/URSnackbarHost.kt", "modifier = Modifier.floatingEdge(shape),")
@@ -1852,7 +1854,8 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 	}
 	expect("ui/components/SwipeToRevealRow.kt", "tint = OnHueFill", "color = OnHueFill,")
 	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "trackColor = FaintMark,")
-	expect("ui/components/FoldSafeDialogs.kt", "dragHandle = { BottomSheetDefaults.DragHandle(color = DragHandle) },")
+	expect("ui/components/FoldSafeDialogs.kt", "dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },",
+		"dragHandle = dragHandle,")
 	expect("ui/components/UsageBar.kt", "val usedColor = BlueDeep", "val availableColor = FaintMark")
 	for _, rel := range []string{"ui/stats/ContractStatsScreen.kt", "ui/stats/DnsLookupsSection.kt", "ui/stats/SplitRulesScreen.kt"} {
 		code := read(rel)
@@ -2135,6 +2138,7 @@ func TestRowChevronsAreTheReadableGrey(t *testing.T) {
 	chevron := regexp.MustCompile(`Icons\.(?:AutoMirrored\.)?(?:Filled|Outlined|Rounded|Sharp|TwoTone|Default)\.(?:KeyboardArrowRight|KeyboardArrowUp|KeyboardArrowDown|ChevronRight|ArrowForwardIos|NavigateNext|ExpandMore|ExpandLess)\b`)
 	links := map[string]int{
 		"AccountScreen.kt BlueMedium":                            2,
+		"KitAsked.kt BlueMedium":                                 1, // "More below", a press that scrolls
 		"MockLocationSection.kt MaterialTheme.colorScheme.error": 1,
 	}
 	seen := map[string]int{}

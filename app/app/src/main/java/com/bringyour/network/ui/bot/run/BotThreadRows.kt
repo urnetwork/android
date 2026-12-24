@@ -258,10 +258,13 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
 }
 
 @Composable
-private fun callWords(tool: BotThreadTool): AnnotatedString = remember(tool.name, tool.summary) {
-    buildAnnotatedString {
-        withStyle(SpanStyle(color = BlueMedium)) { append(tool.name) }
-        if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+private fun callWords(tool: BotThreadTool): AnnotatedString {
+    val name = BlueMedium
+    return remember(tool.name, tool.summary, name) {
+        buildAnnotatedString {
+            withStyle(SpanStyle(color = name)) { append(tool.name) }
+            if (tool.summary.isNotEmpty()) append("  " + tool.summary)
+        }
     }
 }
 

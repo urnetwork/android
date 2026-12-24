@@ -31,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -245,9 +246,10 @@ private fun Sent(block: MessageBlock, pictures: MessagePictures, webLoad: Int, o
 
 @Composable
 private fun SentText(block: MessageBlock, style: TextStyle, onLink: (MessageLink) -> Unit, modifier: Modifier = Modifier) {
+    val linked = BlueMedium
     SelectionContainer(modifier) {
         Text(
-            remember(block) { sentText(block.spans, onLink) },
+            remember(block, linked) { sentText(block.spans, linked, onLink) },
             style = style.merge(writtenText),
             color = if (block.quote > 0) TextMuted else TextPrimary,
             modifier = Modifier.fillMaxWidth(),
@@ -255,7 +257,7 @@ private fun SentText(block: MessageBlock, style: TextStyle, onLink: (MessageLink
     }
 }
 
-private fun sentText(spans: List<MessageSpan>, onLink: (MessageLink) -> Unit): AnnotatedString = buildAnnotatedString {
+private fun sentText(spans: List<MessageSpan>, linked: Color, onLink: (MessageLink) -> Unit): AnnotatedString = buildAnnotatedString {
     for (span in spans) {
         withStyle(
             SpanStyle(
@@ -266,15 +268,16 @@ private fun sentText(spans: List<MessageSpan>, onLink: (MessageLink) -> Unit): A
             ),
         ) {
             val link = span.link
-            if (link == null) append(span.text) else withLink(link.annotation(onLink)) { append(span.text) }
+            if (link == null) append(span.text) else withLink(link.annotation(linked, onLink)) { append(span.text) }
         }
     }
 }
 
-private val linkStyles = TextLinkStyles(SpanStyle(color = BlueMedium, textDecoration = TextDecoration.Underline))
-
-internal fun MessageLink.annotation(onLink: (MessageLink) -> Unit) =
-    LinkAnnotation.Clickable(tag = url.ifEmpty { number.toString() }, styles = linkStyles) { onLink(this) }
+/** A link in a message, in [linked], the color of links in the theme that shows. */
+internal fun MessageLink.annotation(linked: Color, onLink: (MessageLink) -> Unit) = LinkAnnotation.Clickable(
+    tag = url.ifEmpty { number.toString() },
+    styles = TextLinkStyles(SpanStyle(color = linked, textDecoration = TextDecoration.Underline)),
+) { onLink(this) }
 
 /**
  * A picture, or the words that stand for one that is not here. [load] rises as

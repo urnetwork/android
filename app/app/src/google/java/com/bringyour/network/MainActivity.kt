@@ -107,13 +107,12 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+        // the appearance setting's theme for the window, from the start
+        AppAppearance.apply(this)
         OpenMainScreens.opened(this) { handedOver ->
             takeLink(handedOver)
             confirmUpgrade(handedOver)
         }
-
-        // the appearance setting's theme for the window, from the start
-        AppAppearance.apply(this)
 
         // immutable shadow
         val app = application as MainApplication
