@@ -54,6 +54,7 @@ internal interface StorageActions {
     fun export(folder: Uri) = Unit
     fun resumeExport() = Unit
     fun dismissNotice() = Unit
+    fun deleteLeft(key: String) = Unit
 }
 
 /** Where Storage leads. [chooseIndexer] is null for a person who may not choose. */
@@ -94,9 +95,13 @@ internal fun StorageScreen(viewModel: StorageViewModel, links: StorageLinks, onB
             override fun dismissNotice() {
                 page.controller?.dismissNotice()
             }
+
+            override fun deleteLeft(key: String) {
+                viewModel.left.controller?.delete(key)
+            }
         }
     }
-    StorageFrame(page.shown(), host, actions, links, onBack)
+    StorageFrame(page.shown(), host, actions, links, onBack, left = viewModel.left.shown().orEmpty())
 }
 
 private const val CAP = "cap"
@@ -111,6 +116,7 @@ internal fun StorageFrame(
     links: StorageLinks,
     onBack: () -> Unit,
     opened: String = "",
+    left: List<LeftStorage> = emptyList(),
 ) {
     var open by rememberSaveable { mutableStateOf(opened) }
     val part = ui?.part
@@ -121,13 +127,14 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, host, actions, links, open, onBack) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack) { open = it } },
     )
 }
 
 @Composable
 private fun StorageList(
     ui: StorageUi?,
+    left: List<LeftStorage>,
     host: SidecarHostState,
     actions: StorageActions,
     links: StorageLinks,
@@ -142,6 +149,7 @@ private fun StorageList(
     val partUnread = stringResource(R.string.storage_part_unread)
     val about = storageAbout(ui)
     val thisDevice = stringResource(R.string.manage_devices_this_device)
+    val onThisDevice = stringResource(R.string.storage_on_this_device)
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
             if (notice != null) {
@@ -199,6 +207,8 @@ private fun StorageList(
                     }
                 }
             }
+            // it is there also while the network's own storage can't be read
+            leftStorage(left, onThisDevice, actions::deleteLeft)
         }
     }
 }

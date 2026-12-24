@@ -25,7 +25,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.SidecarSignInAct
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
-import com.bringyour.network.ui.components.rememberSignOut
+import com.bringyour.network.ui.components.rememberAppSignOut
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
@@ -446,7 +446,8 @@ internal fun pageHostAction(host: SidecarHostState): KitAction? {
 internal fun signInAgain(): KitAction {
     // not saved: a question kept over a restart could come up again for a later end of the session
     var asks by remember { mutableStateOf(false) }
-    val signOut = rememberSignOut()
+    // its sign-in ended by itself: what this phone keeps stays for the next one (D-UI-76)
+    val signOut = rememberAppSignOut()
     if (asks) {
         KitConfirm(
             title = stringResource(R.string.sidecar_sign_in_again_title),

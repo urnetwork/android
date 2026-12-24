@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.bringyour.network.JwtManager
+import com.bringyour.network.signedInPerson
 import com.bringyour.network.ui.bot.programs.ProgramNotifications
 import com.bringyour.network.ui.bot.review.DeliveryNotifications
 import com.bringyour.network.ui.support.SdkSupportWakeSurface
@@ -14,6 +16,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -38,6 +41,7 @@ import javax.inject.Singleton
 class SidecarPushHost @Inject constructor(
     @ApplicationContext private val context: Context,
     private val host: SdkSidecarHost,
+    private val jwtManager: JwtManager,
 ) {
     private val settings = SidecarPushSettings.default()
 
@@ -64,11 +68,14 @@ class SidecarPushHost @Inject constructor(
         onStatus = { status -> Log.i(TAG, "[push]token: ${status.javaClass.simpleName}") },
     )
 
+    private val supportNotice =
+        SupportReplyNotification(context, person = { signedInPerson(jwtManager.jwtFlow.value) })
+
     private val wakes = SidecarWakes<Sidecar>(
         handlers = mapOf(
             WakeClass.SUPPORT to SupportWakeHandler<Sidecar>(
                 surfaceOf = { sidecar -> SdkSupportWakeSurface(sidecar, worker) },
-                notifier = SupportReplyNotification(context),
+                notifier = supportNotice,
                 schedule = schedule,
                 post = post,
                 settings = settings,
@@ -93,6 +100,7 @@ class SidecarPushHost @Inject constructor(
         val deliveryWorker = Executors.newSingleThreadExecutor { Thread(it, "sidecar-notices") }
         DeliveryNotifications(context, host, host, deliveryWorker, post).start(scope)
         ProgramNotifications(context, host, host, deliveryWorker).start(scope)
+        scope.launch { supportNotice.follow(jwtManager.jwtFlow.map(::signedInPerson)) }
         scope.launch { host.pushTarget.collect { target -> registration.setTarget(target) } }
         scope.launch {
             host.state.collect { state ->

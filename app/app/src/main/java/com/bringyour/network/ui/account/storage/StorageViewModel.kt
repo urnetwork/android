@@ -22,6 +22,9 @@ internal class StorageViewModel @Inject constructor(
     val storage = sidecarPage(
         host, access, { sidecar, api -> sidecar.openStorageViewController(api) }, ::storageController, isLoading = { it.read.isLoading },
     )
+
+    // what an earlier sign-out left here
+    val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
     private val resolver: ContentResolver = context.contentResolver
 
     /** Exports into the folder the person picked, which the app may write until they take it back. */

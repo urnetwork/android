@@ -3,8 +3,10 @@ package com.bringyour.network.ui.support
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.JwtManager
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.signedInPerson
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarSupportNotificationListener
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,8 +29,11 @@ class SupportNoticesViewModel @Inject constructor(
     host: SidecarHost,
     access: SidecarSdkAccess,
     presence: SupportPresence,
+    jwtManager: JwtManager,
 ) : ViewModel() {
-    private val notifications = SupportNotifications(SupportReplyNotification(context))
+    private val notifications = SupportNotifications(
+        SupportReplyNotification(context, person = { signedInPerson(jwtManager.jwtFlow.value) }),
+    )
 
     init {
         viewModelScope.launch { host.forgets.collect { notifications.setForgets(it) } }

@@ -68,6 +68,7 @@ import kotlin.coroutines.resume
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
@@ -3338,6 +3339,22 @@ class MainApplication : Application(), Configuration.Provider {
         if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)
     }
 
+    private val signOutScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
+
+    /** The question before a sign-out, and the way out of the network (ui/account/signout). Main thread. */
+    internal val sidecarSignOut by lazy {
+        com.bringyour.network.ui.account.signout.SidecarSignOut(signOutScope) { sidecarHost.openSignOut() }
+    }
+
+    /** The person's Sign out. It asks first where this phone is in their network, and this exact account is signed out after it. Main thread. */
+    internal fun beginSignOut() {
+        val signedOutDevice = device
+        sidecarSignOut.begin {
+            if (signedOutDevice == null) logout() else if (!logout(signedOutDevice)) return@begin
+            openSignInScreen()
+        }
+    }
+
     /** The server committed this exact Team deletion. The Owner's account still exists. */
     internal fun deletedTeam(
         signedOutDevice: com.bringyour.sdk.DeviceLocal,
@@ -3400,6 +3417,8 @@ class MainApplication : Application(), Configuration.Provider {
         // no re-engagement call writes into the state the sign-out clears
         // below, and its prompts end with the sign-in
         reengage.beginSignOut()
+        // nor does a question about the signed-out account's sign-out stand in the next person's way
+        signOutScope.launch { sidecarSignOut.forget() }
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()

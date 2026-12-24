@@ -20,6 +20,7 @@ import com.bringyour.network.ui.account.cloud.CloudSetupActions
 import com.bringyour.network.ui.account.cloud.CloudSetupFrame
 import com.bringyour.network.ui.account.cloud.CloudSetupUi
 import com.bringyour.network.ui.account.cloud.CloudStep
+import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.account.storage.Move
 import com.bringyour.network.ui.account.storage.MoveClash
 import com.bringyour.network.ui.account.storage.MovePlace
@@ -248,9 +249,22 @@ class SidecarStorageScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
+    /** Storage an earlier sign-out left (D-UI-151): one that couldn't be deleted, and one that is being deleted. */
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun leftStorage() = draw("storage-left-expanded") {
+        Storage(
+            storage,
+            left = listOf(
+                LeftStorage("a", leftAtMillis = AT, byteCount = 3_400_000_000, failed = true),
+                LeftStorage("b", leftAtMillis = AT, deleting = true),
+            ),
+        )
+    }
+
     @Composable
-    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online) =
-        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {})
+    private fun Storage(ui: StorageUi?, host: SidecarHostState = SidecarHostState.Online, left: List<LeftStorage> = emptyList()) =
+        StorageFrame(ui, host, object : StorageActions {}, StorageLinks(chooseIndexer = {}), onBack = {}, left = left)
 
     @Composable
     private fun Pairing(ui: StoragePairUi) = StoragePairFrame(ui, SidecarHostState.Online, object : StoragePairActions {}, onBack = {})

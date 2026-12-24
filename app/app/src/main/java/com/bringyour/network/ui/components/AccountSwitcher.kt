@@ -63,6 +63,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.account.signout.SignOutQuestion
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -182,16 +183,30 @@ fun AccountSwitcher(
 
 /**
  * Signs the person out and shows the sign-in screen, warned first while the
- * network's payout key isn't saved (the mocks' 3f).
+ * network's payout key isn't saved (the mocks' 3f). Where this phone is in
+ * the person's network, it asks what a sign-out takes, and leaves the network
+ * first (ui/account/signout).
  */
 @Composable
 internal fun rememberSignOut(): () -> Unit {
+    val application = LocalContext.current.applicationContext as? MainApplication
+    val leaving = application?.sidecarSignOut
+    leaving?.ui?.let { SignOutQuestion(it, leaving) }
+    return rememberAppSignOut(first = application?.let { { it.beginSignOut() } })
+}
+
+/**
+ * Signs the person out of the app alone: what this phone has of their network
+ * stays, and the next sign-in finds it. [first] takes the place of that.
+ */
+@Composable
+internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
     val context = LocalContext.current
     val application = context.applicationContext as? MainApplication
     // the sign out waiting on the payout key's warning
     var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
 
-    val signOut: () -> Unit = {
+    val signOut: () -> Unit = first ?: {
         application?.logout()
 
         val intent = Intent(context, LoginActivity::class.java)

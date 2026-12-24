@@ -25,6 +25,7 @@ import com.bringyour.sdk.SidecarAppHostSnapshot
 import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
+import com.bringyour.sdk.SidecarSignOutViewController
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -167,6 +168,9 @@ class SdkSidecarHost @Inject constructor(
     fun used() {
         host?.used()
     }
+
+    /** The sign-out of the person who is signed in now (owner decision 1187); null before [start]. Main thread. */
+    internal fun openSignOut(): SidecarSignOutViewController? = host?.openSignOutViewController()
 
     private fun follow() {
         val snapshot = host?.snapshot ?: return
