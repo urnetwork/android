@@ -19,6 +19,8 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.balance.PlanRequests
 import com.bringyour.network.ui.bot.botPageViewModel
 import com.bringyour.network.ui.bot.controller
+import com.bringyour.network.ui.bot.git.GitPersonWaits
+import com.bringyour.network.ui.bot.git.GitRoute
 import com.bringyour.network.ui.bot.providers.ProviderCards
 import com.bringyour.network.ui.bot.review.DeliveriesActions
 import com.bringyour.network.ui.bot.review.DeliveriesUi
@@ -79,15 +81,19 @@ internal fun NavGraphBuilder.botLeftOpenScreens(navController: NavHostController
                     editor = run?.let { { item -> it.openLeftOpenDraft(item) { viewModel.sidecar.snapshot?.item?.row == item.row } } },
                 ),
                 onBack = { navController.popBackStack() },
-                aside = { BotWaitsBeside(deliveries, onOpenRun = { open(it, refused) }) },
+                aside = { BotWaitsBeside(deliveries, onOpenRun = { open(it, refused) }, onGitPerson = { navController.navigate(GitRoute(person = true)) }) },
             )
         }
     }
 }
 
-/** What else waits on the person: a member's request for a plan (T66), what a run would send though its review failed (T71), and a provider's question. */
+/**
+ * What else waits on the person: a member's request for a plan (T66), what a
+ * run would send though its review failed (T71), a provider's question, and
+ * the name an agent's commit wants.
+ */
 @Composable
-private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewController, DeliveriesUi>, onOpenRun: (runId: String) -> Unit) {
+private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewController, DeliveriesUi>, onOpenRun: (runId: String) -> Unit, onGitPerson: () -> Unit) {
     val actions = object : DeliveriesActions {
         override fun send(key: String, revision: Long) = deliveries.controller?.send(key, revision) ?: Unit
         override fun refuse(key: String, revision: Long) = deliveries.controller?.refuse(key, revision) ?: Unit
@@ -97,5 +103,6 @@ private fun BotWaitsBeside(deliveries: SidecarPage<*, SidecarDeliveriesViewContr
         PlanRequests()
         deliveries.shown()?.deliveries?.forEach { DeliveryCard(it, actions) }
         ProviderCards(needsYouOnly = true)
+        GitPersonWaits(onGitPerson)
     }
 }
