@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Δεν ζητά τίποτα.</string>
     <string name="go_app_modules_missing">Αυτές οι λειτουργικές μονάδες δεν υπάρχουν σε αυτή τη συσκευή και δεν ήταν δυνατή η λήψη τους.</string>
     <string name="go_app_needs_budget">Μπορεί να χρησιμοποιεί πράγματα που πληρώνετε. Χωρίς ημερήσιο προϋπολογισμό δεν μπορεί να ξοδέψει τίποτα.</string>
+    <string name="go_app_new">Νέα εφαρμογή Go</string>
+    <string name="go_app_new_body">Παίρνετε έναν φάκελο με main.go και go.mod, έτοιμο για δημιουργία.</string>
+    <string name="go_app_new_exists">Υπάρχει ήδη φάκελος με αυτό το όνομα.</string>
+    <string name="go_app_new_full">Ο χώρος αποθήκευσης του δικτύου σας είναι γεμάτος.</string>
+    <string name="go_app_new_name">Χρησιμοποιήστε πιο σύντομο όνομα, χωρίς / \\ : @ και χωρίς τελεία στην αρχή.</string>
+    <string name="go_app_new_offline">Ο χώρος αποθήκευσης του δικτύου σας δεν είναι προσβάσιμος αυτή τη στιγμή.</string>
+    <string name="go_app_new_team">Ένας κάτοχος ή διαχειριστής πρέπει να φτιάξει το πρώτο ιδιωτικό αποθετήριο της ομάδας σας.</string>
     <string name="go_app_no_source">Προσθέστε ένα αρχείο Go και ένα go.mod.</string>
     <string name="go_app_not_found">Δεν υπάρχει εφαρμογή Go εδώ. Μια εφαρμογή Go είναι ένας φάκελος με αρχείο go.mod.</string>
     <string name="go_app_nothing_allowed">Δεν έχετε επιτρέψει τίποτα ακόμα. Ρωτά όταν χρειάζεται κάτι.</string>

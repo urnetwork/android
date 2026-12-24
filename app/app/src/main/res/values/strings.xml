@@ -3073,6 +3073,13 @@
     <string name="go_app_may_nothing">It asks for nothing.</string>
     <string name="go_app_modules_missing">These modules aren’t kept on this device and couldn’t be fetched.</string>
     <string name="go_app_needs_budget">It can use things you pay for. Without a daily budget it can’t spend anything.</string>
+    <string name="go_app_new">New Go app</string>
+    <string name="go_app_new_body">You get a folder with a main.go and a go.mod, ready to build.</string>
+    <string name="go_app_new_exists">There is already a folder with this name.</string>
+    <string name="go_app_new_full">Your network’s storage is full.</string>
+    <string name="go_app_new_name">Use a shorter name, without / \\ : @ and without a dot at the start.</string>
+    <string name="go_app_new_offline">Your network’s storage can’t be reached now.</string>
+    <string name="go_app_new_team">An Owner or Admin has to make your team’s first private repository.</string>
     <string name="go_app_no_source">Add a Go file and a go.mod.</string>
     <string name="go_app_not_found">There is no Go app here. A Go app is a folder with a go.mod file.</string>
     <string name="go_app_nothing_allowed">You haven’t allowed anything yet. It asks when it needs something.</string>

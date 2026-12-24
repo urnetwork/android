@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Haiombi chochote.</string>
     <string name="go_app_modules_missing">Moduli hizi hazijahifadhiwa kwenye kifaa hiki na hazikuweza kupatikana.</string>
     <string name="go_app_needs_budget">Inaweza kutumia vitu unavyolipia. Bila bajeti ya siku haiwezi kutumia pesa yoyote.</string>
+    <string name="go_app_new">Programu mpya ya Go</string>
+    <string name="go_app_new_body">Unapata folda yenye main.go na go.mod, tayari kujengwa.</string>
+    <string name="go_app_new_exists">Tayari kuna folda yenye jina hili.</string>
+    <string name="go_app_new_full">Hifadhi ya mtandao wako imejaa.</string>
+    <string name="go_app_new_name">Tumia jina fupi zaidi, bila / \\ : @ na bila nukta mwanzoni.</string>
+    <string name="go_app_new_offline">Hifadhi ya mtandao wako haifikiki sasa.</string>
+    <string name="go_app_new_team">Mmiliki au msimamizi lazima aunde hazina ya kwanza ya faragha ya timu yako.</string>
     <string name="go_app_no_source">Ongeza faili ya Go na go.mod.</string>
     <string name="go_app_not_found">Hakuna programu ya Go hapa. Programu ya Go ni folda yenye faili ya go.mod.</string>
     <string name="go_app_nothing_allowed">Bado hujaruhusu chochote. Itauliza inapohitaji kitu.</string>

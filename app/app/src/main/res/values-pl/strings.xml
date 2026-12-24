@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">O nic nie prosi.</string>
     <string name="go_app_modules_missing">Tych modułów nie ma na tym urządzeniu i nie udało się ich pobrać.</string>
     <string name="go_app_needs_budget">Może używać rzeczy, za które płacisz. Bez budżetu dziennego nie może nic wydać.</string>
+    <string name="go_app_new">Nowa aplikacja Go</string>
+    <string name="go_app_new_body">Dostajesz folder z plikami main.go i go.mod, gotowy do zbudowania.</string>
+    <string name="go_app_new_exists">Folder o tej nazwie już istnieje.</string>
+    <string name="go_app_new_full">Pamięć Twojej sieci jest pełna.</string>
+    <string name="go_app_new_name">Użyj krótszej nazwy, bez / \\ : @ i bez kropki na początku.</string>
+    <string name="go_app_new_offline">Pamięć Twojej sieci jest teraz nieosiągalna.</string>
+    <string name="go_app_new_team">Pierwsze prywatne repozytorium Twojego zespołu musi utworzyć właściciel lub administrator.</string>
     <string name="go_app_no_source">Dodaj plik Go i go.mod.</string>
     <string name="go_app_not_found">Nie ma tu aplikacji Go. Aplikacja Go to folder z plikiem go.mod.</string>
     <string name="go_app_nothing_allowed">Na nic jeszcze nie pozwolono. Aplikacja zapyta, gdy będzie czegoś potrzebować.</string>

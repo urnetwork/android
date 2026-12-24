@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Ему ничего не нужно.</string>
     <string name="go_app_modules_missing">Этих модулей нет на этом устройстве, и загрузить их не удалось.</string>
     <string name="go_app_needs_budget">Оно может использовать то, за что вы платите. Без дневного бюджета тратить ничего нельзя.</string>
+    <string name="go_app_new">Новое приложение на Go</string>
+    <string name="go_app_new_body">Вы получите папку с main.go и go.mod, готовую к сборке.</string>
+    <string name="go_app_new_exists">Папка с таким именем уже есть.</string>
+    <string name="go_app_new_full">Хранилище вашей сети заполнено.</string>
+    <string name="go_app_new_name">Возьмите имя короче, без / \\ : @ и без точки в начале.</string>
+    <string name="go_app_new_offline">Хранилище вашей сети сейчас недоступно.</string>
+    <string name="go_app_new_team">Первый закрытый репозиторий вашей команды должен создать владелец или администратор.</string>
     <string name="go_app_no_source">Добавьте файл Go и go.mod.</string>
     <string name="go_app_not_found">Здесь нет приложения на Go. Приложение на Go — это папка с файлом go.mod.</string>
     <string name="go_app_nothing_allowed">Вы пока ничего не разрешили. Оно спросит, когда что-то понадобится.</string>

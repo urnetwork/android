@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Ele não pede nada.</string>
     <string name="go_app_modules_missing">Estes módulos não estão guardados neste dispositivo e não puderam ser baixados.</string>
     <string name="go_app_needs_budget">Ele pode usar coisas que você paga. Sem um orçamento diário, não pode gastar nada.</string>
+    <string name="go_app_new">Novo app em Go</string>
+    <string name="go_app_new_body">Você recebe uma pasta com main.go e go.mod, pronta para compilar.</string>
+    <string name="go_app_new_exists">Já existe uma pasta com este nome.</string>
+    <string name="go_app_new_full">O armazenamento da sua rede está cheio.</string>
+    <string name="go_app_new_name">Use um nome mais curto, sem / \\ : @ e sem ponto no início.</string>
+    <string name="go_app_new_offline">O armazenamento da sua rede está inacessível agora.</string>
+    <string name="go_app_new_team">Um proprietário ou administrador precisa criar o primeiro repositório privado da sua equipe.</string>
     <string name="go_app_no_source">Adicione um arquivo Go e um go.mod.</string>
     <string name="go_app_not_found">Não há nenhum app em Go aqui. Um app em Go é uma pasta com um arquivo go.mod.</string>
     <string name="go_app_nothing_allowed">Você ainda não permitiu nada. Ele pergunta quando precisa de algo.</string>

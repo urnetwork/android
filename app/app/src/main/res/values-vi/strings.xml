@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Ứng dụng không yêu cầu gì.</string>
     <string name="go_app_modules_missing">Các mô-đun này không được lưu trên thiết bị này và không thể tải về.</string>
     <string name="go_app_needs_budget">Ứng dụng có thể dùng những thứ bạn phải trả tiền. Không có ngân sách ngày thì không thể chi tiêu gì.</string>
+    <string name="go_app_new">Ứng dụng Go mới</string>
+    <string name="go_app_new_body">Bạn có một thư mục với main.go và go.mod, sẵn sàng để dựng.</string>
+    <string name="go_app_new_exists">Đã có thư mục mang tên này.</string>
+    <string name="go_app_new_full">Bộ nhớ của mạng bạn đã đầy.</string>
+    <string name="go_app_new_name">Hãy dùng tên ngắn hơn, không có / \\ : @ và không bắt đầu bằng dấu chấm.</string>
+    <string name="go_app_new_offline">Hiện không truy cập được bộ nhớ của mạng bạn.</string>
+    <string name="go_app_new_team">Chủ sở hữu hoặc quản trị viên phải tạo kho riêng tư đầu tiên của nhóm bạn.</string>
     <string name="go_app_no_source">Hãy thêm một tệp Go và một go.mod.</string>
     <string name="go_app_not_found">Không có ứng dụng Go ở đây. Ứng dụng Go là một thư mục có tệp go.mod.</string>
     <string name="go_app_nothing_allowed">Bạn chưa cho phép gì. Ứng dụng sẽ hỏi khi cần.</string>

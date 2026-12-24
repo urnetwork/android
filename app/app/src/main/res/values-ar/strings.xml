@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">لا يطلب شيئًا.</string>
     <string name="go_app_modules_missing">هذه الوحدات غير محفوظة على هذا الجهاز وتعذّر جلبها.</string>
     <string name="go_app_needs_budget">يمكنه استخدام أشياء تدفع مقابلها. من دون ميزانية يومية لا يمكنه إنفاق شيء.</string>
+    <string name="go_app_new">تطبيق Go جديد</string>
+    <string name="go_app_new_body">ستحصل على مجلد فيه main.go وgo.mod جاهز للبناء.</string>
+    <string name="go_app_new_exists">يوجد مجلد بهذا الاسم بالفعل.</string>
+    <string name="go_app_new_full">مساحة تخزين شبكتك ممتلئة.</string>
+    <string name="go_app_new_name">استخدم اسمًا أقصر، بدون / \\ : @ وبدون نقطة في البداية.</string>
+    <string name="go_app_new_offline">لا يمكن الوصول إلى مساحة تخزين شبكتك الآن.</string>
+    <string name="go_app_new_team">على المالك أو المسؤول إنشاء أول مستودع خاص لفريقك.</string>
     <string name="go_app_no_source">أضف ملف Go وملف go.mod.</string>
     <string name="go_app_not_found">لا يوجد تطبيق Go هنا. تطبيق Go هو مجلد يحتوي على ملف go.mod.</string>
     <string name="go_app_nothing_allowed">لم تسمح بشيء بعد. سيسأل عندما يحتاج إلى شيء.</string>

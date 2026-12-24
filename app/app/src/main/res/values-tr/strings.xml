@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Hiçbir şey istemiyor.</string>
     <string name="go_app_modules_missing">Bu modüller bu cihazda yok ve alınamadı.</string>
     <string name="go_app_needs_budget">Ücretini sizin ödediğiniz şeyleri kullanabilir. Günlük bütçe olmadan hiçbir şey harcayamaz.</string>
+    <string name="go_app_new">Yeni Go uygulaması</string>
+    <string name="go_app_new_body">İçinde main.go ve go.mod olan, derlemeye hazır bir klasör elde edersiniz.</string>
+    <string name="go_app_new_exists">Bu adda bir klasör zaten var.</string>
+    <string name="go_app_new_full">Ağınızın depolama alanı dolu.</string>
+    <string name="go_app_new_name">/ \\ : @ içermeyen ve noktayla başlamayan daha kısa bir ad kullanın.</string>
+    <string name="go_app_new_offline">Ağınızın depolama alanına şu anda ulaşılamıyor.</string>
+    <string name="go_app_new_team">Ekibinizin ilk özel deposunu bir sahip veya yönetici oluşturmalı.</string>
     <string name="go_app_no_source">Bir Go dosyası ve bir go.mod ekleyin.</string>
     <string name="go_app_not_found">Burada Go uygulaması yok. Go uygulaması, içinde go.mod dosyası olan bir klasördür.</string>
     <string name="go_app_nothing_allowed">Henüz hiçbir şeye izin vermediniz. Bir şeye ihtiyaç duyduğunda sorar.</string>

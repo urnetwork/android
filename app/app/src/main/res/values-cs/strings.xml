@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">O nic nežádá.</string>
     <string name="go_app_modules_missing">Tyto moduly nejsou na tomto zařízení a nepodařilo se je stáhnout.</string>
     <string name="go_app_needs_budget">Může používat věci, za které platíte. Bez denního rozpočtu nemůže nic utratit.</string>
+    <string name="go_app_new">Nová aplikace v Go</string>
+    <string name="go_app_new_body">Dostanete složku se soubory main.go a go.mod, připravenou k sestavení.</string>
+    <string name="go_app_new_exists">Složka s tímto názvem už existuje.</string>
+    <string name="go_app_new_full">Úložiště vaší sítě je plné.</string>
+    <string name="go_app_new_name">Použijte kratší název, bez / \\ : @ a bez tečky na začátku.</string>
+    <string name="go_app_new_offline">Úložiště vaší sítě teď není dostupné.</string>
+    <string name="go_app_new_team">První soukromý repozitář vašeho týmu musí vytvořit vlastník nebo správce.</string>
     <string name="go_app_no_source">Přidejte soubor Go a go.mod.</string>
     <string name="go_app_not_found">Tady není žádná aplikace v Go. Aplikace v Go je složka se souborem go.mod.</string>
     <string name="go_app_nothing_allowed">Zatím jste nic nepovolili. Aplikace se zeptá, až bude něco potřebovat.</string>

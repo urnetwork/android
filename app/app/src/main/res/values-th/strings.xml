@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">แอปไม่ขออะไร</string>
     <string name="go_app_modules_missing">โมดูลเหล่านี้ไม่ได้เก็บไว้ในอุปกรณ์นี้และดึงมาไม่ได้</string>
     <string name="go_app_needs_budget">แอปอาจใช้สิ่งที่คุณต้องจ่ายเงิน หากไม่มีงบรายวัน แอปจะใช้จ่ายอะไรไม่ได้</string>
+    <string name="go_app_new">แอป Go ใหม่</string>
+    <string name="go_app_new_body">คุณจะได้โฟลเดอร์ที่มี main.go และ go.mod พร้อมให้บิลด์</string>
+    <string name="go_app_new_exists">มีโฟลเดอร์ชื่อนี้อยู่แล้ว</string>
+    <string name="go_app_new_full">พื้นที่จัดเก็บของเครือข่ายคุณเต็มแล้ว</string>
+    <string name="go_app_new_name">ใช้ชื่อที่สั้นกว่านี้ โดยไม่มี / \\ : @ และไม่ขึ้นต้นด้วยจุด</string>
+    <string name="go_app_new_offline">ตอนนี้เข้าถึงพื้นที่จัดเก็บของเครือข่ายคุณไม่ได้</string>
+    <string name="go_app_new_team">เจ้าของหรือผู้ดูแลระบบต้องสร้างที่เก็บส่วนตัวแห่งแรกของทีมคุณ</string>
     <string name="go_app_no_source">เพิ่มไฟล์ Go และ go.mod</string>
     <string name="go_app_not_found">ไม่มีแอป Go ที่นี่ แอป Go คือโฟลเดอร์ที่มีไฟล์ go.mod</string>
     <string name="go_app_nothing_allowed">คุณยังไม่ได้อนุญาตอะไร แอปจะถามเมื่อต้องการใช้บางอย่าง</string>
