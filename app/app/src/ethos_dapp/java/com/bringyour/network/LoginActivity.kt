@@ -337,7 +337,7 @@ class LoginActivity : AppCompatActivity() {
         referralCode = queryParameters.remove("bonus")
         targetUrl = queryParameters.remove("target")
 
-        defaultLocation = extractDefaultLocation(uri)
+        defaultLocation = linkLocationName(uri.queryParameterNames)
 
         // a campaign email landing link: park the in-app destination (and the
         // feedback pre-fill) for MainNavHost, then continue the normal entry
@@ -769,15 +769,6 @@ class LoginActivity : AppCompatActivity() {
         } ?: run {
             isLoadingAuthCode = false
         }
-    }
-
-    private fun extractDefaultLocation(uri: Uri): String? {
-        val reservedQueryNames = setOf("auth_code", "guest", "target", "subscription", "bonus")
-        return uri.queryParameterNames
-            .firstOrNull { it.lowercase() !in reservedQueryNames }
-            ?.removeSuffix("=")
-            ?.replace('+', ' ')
-            ?.takeIf { it.isNotBlank() }
     }
 
     private fun hasTruthyQueryParameter(uri: Uri, name: String): Boolean {
