@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">何も求めません。</string>
     <string name="go_app_modules_missing">これらのモジュールはこのデバイスになく、取得もできませんでした。</string>
     <string name="go_app_needs_budget">有料のものを使うことがあります。1 日の予算がなければ、何も支払えません。</string>
+    <string name="go_app_new">新しい Go アプリ</string>
+    <string name="go_app_new_body">main.go と go.mod の入った、すぐにビルドできるフォルダを作ります。</string>
+    <string name="go_app_new_exists">この名前のフォルダはすでにあります。</string>
+    <string name="go_app_new_full">ネットワークのストレージがいっぱいです。</string>
+    <string name="go_app_new_name">/ \\ : @ を含まず、ドットで始まらない、もっと短い名前にしてください。</string>
+    <string name="go_app_new_offline">今はネットワークのストレージに接続できません。</string>
+    <string name="go_app_new_team">チームの最初の非公開リポジトリは、所有者または管理者が作る必要があります。</string>
     <string name="go_app_no_source">Go ファイルと go.mod を追加してください。</string>
     <string name="go_app_not_found">ここに Go アプリはありません。Go アプリは go.mod ファイルのあるフォルダです。</string>
     <string name="go_app_nothing_allowed">まだ何も許可していません。必要になると確認を求めます。</string>

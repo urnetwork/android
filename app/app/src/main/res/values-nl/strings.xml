@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Hij vraagt niets.</string>
     <string name="go_app_modules_missing">Deze modules staan niet op dit apparaat en konden niet worden opgehaald.</string>
     <string name="go_app_needs_budget">Hij kan dingen gebruiken waar je voor betaalt. Zonder dagbudget kan hij niets uitgeven.</string>
+    <string name="go_app_new">Nieuwe Go-app</string>
+    <string name="go_app_new_body">Je krijgt een map met een main.go en een go.mod, klaar om te bouwen.</string>
+    <string name="go_app_new_exists">Er is al een map met deze naam.</string>
+    <string name="go_app_new_full">De opslag van je netwerk is vol.</string>
+    <string name="go_app_new_name">Gebruik een kortere naam, zonder / \\ : @ en zonder punt aan het begin.</string>
+    <string name="go_app_new_offline">De opslag van je netwerk is nu niet bereikbaar.</string>
+    <string name="go_app_new_team">Een eigenaar of beheerder moet de eerste privérepository van je team maken.</string>
     <string name="go_app_no_source">Voeg een Go-bestand en een go.mod toe.</string>
     <string name="go_app_not_found">Hier is geen Go-app. Een Go-app is een map met een go.mod-bestand.</string>
     <string name="go_app_nothing_allowed">Je hebt nog niets toegestaan. Hij vraagt het als hij iets nodig heeft.</string>

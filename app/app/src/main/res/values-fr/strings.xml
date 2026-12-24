@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">Elle ne demande rien.</string>
     <string name="go_app_modules_missing">Ces modules ne sont pas conservés sur cet appareil et n’ont pas pu être récupérés.</string>
     <string name="go_app_needs_budget">Elle peut utiliser des choses que vous payez. Sans budget quotidien, elle ne peut rien dépenser.</string>
+    <string name="go_app_new">Nouvelle appli Go</string>
+    <string name="go_app_new_body">Vous obtenez un dossier avec un main.go et un go.mod, prêt à compiler.</string>
+    <string name="go_app_new_exists">Il y a déjà un dossier de ce nom.</string>
+    <string name="go_app_new_full">Le stockage de votre réseau est plein.</string>
+    <string name="go_app_new_name">Utilisez un nom plus court, sans / \\ : @ et sans point au début.</string>
+    <string name="go_app_new_offline">Le stockage de votre réseau est injoignable pour le moment.</string>
+    <string name="go_app_new_team">Un propriétaire ou un administrateur doit créer le premier dépôt privé de votre équipe.</string>
     <string name="go_app_no_source">Ajoutez un fichier Go et un go.mod.</string>
     <string name="go_app_not_found">Il n’y a pas d’appli Go ici. Une appli Go est un dossier avec un fichier go.mod.</string>
     <string name="go_app_nothing_allowed">Vous n’avez encore rien autorisé. Elle demande quand elle a besoin de quelque chose.</string>

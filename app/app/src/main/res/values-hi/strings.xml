@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">यह कुछ नहीं माँगता।</string>
     <string name="go_app_modules_missing">ये मॉड्यूल इस डिवाइस पर नहीं रखे गए हैं और लाए नहीं जा सके।</string>
     <string name="go_app_needs_budget">यह ऐसी चीज़ें इस्तेमाल कर सकता है जिनका भुगतान आप करते हैं। दैनिक बजट के बिना यह कुछ खर्च नहीं कर सकता।</string>
+    <string name="go_app_new">नया Go ऐप</string>
+    <string name="go_app_new_body">आपको main.go और go.mod वाला फ़ोल्डर मिलता है, जो बिल्ड के लिए तैयार है।</string>
+    <string name="go_app_new_exists">इस नाम का फ़ोल्डर पहले से है।</string>
+    <string name="go_app_new_full">आपके नेटवर्क का स्टोरेज भर गया है।</string>
+    <string name="go_app_new_name">छोटा नाम रखें, जिसमें / \\ : @ न हों और शुरू में डॉट न हो।</string>
+    <string name="go_app_new_offline">अभी आपके नेटवर्क के स्टोरेज तक नहीं पहुँचा जा सकता।</string>
+    <string name="go_app_new_team">आपकी टीम की पहली निजी रिपॉज़िटरी मालिक या एडमिन को बनानी होगी।</string>
     <string name="go_app_no_source">एक Go फ़ाइल और एक go.mod जोड़ें।</string>
     <string name="go_app_not_found">यहाँ कोई Go ऐप नहीं है। Go ऐप वह फ़ोल्डर है जिसमें go.mod फ़ाइल होती है।</string>
     <string name="go_app_nothing_allowed">आपने अभी कुछ भी अनुमति नहीं दी है। ज़रूरत होने पर यह पूछता है।</string>

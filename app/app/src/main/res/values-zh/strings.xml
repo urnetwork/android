@@ -3022,6 +3022,13 @@
     <string name="go_app_may_nothing">它不需要任何权限。</string>
     <string name="go_app_modules_missing">此设备上没有保存这些模块，也无法获取。</string>
     <string name="go_app_needs_budget">它可以使用需要你付费的内容。没有每日预算，它就不能花费任何金额。</string>
+    <string name="go_app_new">新建 Go 应用</string>
+    <string name="go_app_new_body">您会得到一个包含 main.go 和 go.mod 的文件夹，可以直接构建。</string>
+    <string name="go_app_new_exists">已有同名文件夹。</string>
+    <string name="go_app_new_full">您网络的存储空间已满。</string>
+    <string name="go_app_new_name">请使用更短的名称，不含 / \\ : @，开头也不要用点。</string>
+    <string name="go_app_new_offline">现在无法访问您网络的存储空间。</string>
+    <string name="go_app_new_team">您团队的第一个私有仓库必须由所有者或管理员创建。</string>
     <string name="go_app_no_source">请添加一个 Go 文件和一个 go.mod。</string>
     <string name="go_app_not_found">这里没有 Go 应用。Go 应用是带有 go.mod 文件的文件夹。</string>
     <string name="go_app_nothing_allowed">你还没有允许任何内容。它需要时会询问。</string>
