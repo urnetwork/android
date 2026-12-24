@@ -2,8 +2,10 @@ package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.sidecar.SidecarHostState
@@ -24,6 +26,8 @@ import com.bringyour.network.ui.bot.leftopen.BotLeftOpenReview
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRow
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenStep
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenUi
+import com.bringyour.network.ui.bot.leftopen.botLeftOpenIndicator
+import com.bringyour.network.ui.bot.run.BotRunIndicator
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
@@ -31,6 +35,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -77,7 +82,42 @@ class BotLeftOpenScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun nothingLeftBehind() = page("bot-left-open-empty-compact", BotLeftOpenUi(KitShown(KitBody.Empty), window = window(emptyList())))
+    fun nothingLeftBehind() = page(
+        "bot-left-open-empty-compact",
+        BotLeftOpenUi(KitShown(KitBody.Empty), keptId = Sdk.SidecarLeftOpenKeptNone, nothingLeft = true, window = window(emptyList())),
+    )
+
+    // somebody may wipe the device on "Nothing left behind", so only the sdk's word brings it (owner decision 1273)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unsavedWorkIsNotNothing() {
+        val empty = BotLeftOpenUi(KitShown(KitBody.Empty), window = window(emptyList()))
+        val some = sample.copy(problemCount = 0, openCount = 5)
+        val failed = KitShown(KitBody.Failed, retry = true)
+        val shown = mutableStateOf(empty)
+        var said: BotRunIndicator? = null
+        compose.setContent {
+            said = botLeftOpenIndicator(shown.value)
+            AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Panes(shown.value, object : BotLeftOpenActions {}) }
+        }
+        fun says(ui: BotLeftOpenUi, text: String?, short: String? = text, onlyKept: Boolean = false) {
+            shown.value = ui
+            compose.waitForIdle()
+            assertEquals(text, said?.text)
+            assertEquals(short, said?.short)
+            assertEquals(onlyKept, said?.onlyKept == true)
+            compose.onAllNodesWithText("Nothing left behind").assertCountEquals(if (ui.nothingLeft) 1 else 0)
+        }
+        says(empty, null)
+        says(empty.copy(keptId = Sdk.SidecarLeftOpenKeptNone), null)
+        says(empty.copy(keptId = Sdk.SidecarLeftOpenKeptNone, nothingLeft = true), "Nothing left behind")
+        says(empty.copy(keptId = Sdk.SidecarLeftOpenKeptWork), "Unsaved work", onlyKept = true)
+        says(empty.copy(keptId = Sdk.SidecarLeftOpenKeptUnread), "Couldn’t check for unsaved work", onlyKept = true)
+        says(empty.copy(shown = failed, keptId = Sdk.SidecarLeftOpenKeptWork), "Unsaved work", onlyKept = true)
+        says(some, "2 questions · 3 unmerged", "5 to check")
+        says(some.copy(keptId = Sdk.SidecarLeftOpenKeptWork), "2 questions · 3 unmerged · Unsaved work", "5 to check · Unsaved work")
+        says(some.copy(keptId = Sdk.SidecarLeftOpenKeptUnread), "2 questions · 3 unmerged · Couldn’t check for unsaved work", "5 to check · Couldn’t check for unsaved work")
+    }
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)

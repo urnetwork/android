@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Pokračuje s</string>
     <string name="bot_thr_gone">Tohle už není otevřené.</string>
     <string name="bot_thr_ignored">Ignorované soubory, nearchivují se</string>
+    <string name="bot_thr_kept_unread">Nepodařilo se ověřit, zda tu je neuložená práce</string>
     <string name="bot_thr_lost">Větev nebo složka už neexistuje</string>
     <string name="bot_thr_merge">Sloučit a odeslat</string>
     <string name="bot_thr_note_action_dropped">Pozdější schválení nic neudělá. Agent musí požádat znovu.</string>

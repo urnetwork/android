@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">इसके साथ जारी</string>
     <string name="bot_thr_gone">यह अब बाकी नहीं है।</string>
     <string name="bot_thr_ignored">अनदेखी फ़ाइलें, संग्रहित नहीं होतीं</string>
+    <string name="bot_thr_kept_unread">बिना सेव किए काम की जाँच नहीं हो सकी</string>
     <string name="bot_thr_lost">इसकी ब्रांच या फ़ोल्डर अब नहीं है</string>
     <string name="bot_thr_merge">मर्ज और पुश करें</string>
     <string name="bot_thr_note_action_dropped">बाद में दी गई मंज़ूरी से कुछ नहीं होता। एजेंट को फिर से पूछना होगा।</string>

@@ -30,6 +30,10 @@ internal data class BotLeftOpenUi(
     val questionCount: Int = 0,
     val workCount: Int = 0,
     val problemCount: Int = 0,
+    // an Sdk.SidecarLeftOpenKept* value: whether folders with unsaved work are on this device
+    val keptId: String = "",
+    // the only leave to say that nothing is left behind, which somebody may wipe the device on (owner decision 1273)
+    val nothingLeft: Boolean = false,
     // something waits on the person for too long
     val amber: Boolean = false,
     val hasReminder: Boolean = false,
@@ -234,6 +238,8 @@ internal class SdkBotLeftOpenController(
             questionCount = snapshot.questionCount.toInt(),
             workCount = snapshot.workCount.toInt(),
             problemCount = snapshot.problemCount.toInt(),
+            keptId = snapshot.keptId,
+            nothingLeft = snapshot.nothingLeft,
             amber = snapshot.amber,
             hasReminder = snapshot.hasReminder,
             waitingCount = snapshot.waitingCount.toInt(),

@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Gaat door met</string>
     <string name="bot_thr_gone">Dit staat niet meer open.</string>
     <string name="bot_thr_ignored">Genegeerde bestanden, niet gearchiveerd</string>
+    <string name="bot_thr_kept_unread">Kon niet controleren op niet-opgeslagen werk</string>
     <string name="bot_thr_lost">De branch of map is weg</string>
     <string name="bot_thr_merge">Samenvoegen en pushen</string>
     <string name="bot_thr_note_action_dropped">Een latere goedkeuring doet niets. De agent moet het opnieuw vragen.</string>

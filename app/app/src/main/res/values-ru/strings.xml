@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Продолжается с</string>
     <string name="bot_thr_gone">Это больше не открыто.</string>
     <string name="bot_thr_ignored">Игнорируемые файлы, не архивируются</string>
+    <string name="bot_thr_kept_unread">Не удалось проверить, есть ли несохранённая работа</string>
     <string name="bot_thr_lost">Ветки или папки больше нет</string>
     <string name="bot_thr_merge">Объединить и отправить</string>
     <string name="bot_thr_note_action_dropped">Одобрение, данное позже, ничего не сделает. Агент должен запросить снова.</string>

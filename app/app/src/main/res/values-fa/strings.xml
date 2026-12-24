@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">ادامه با</string>
     <string name="bot_thr_gone">این دیگر باز نیست.</string>
     <string name="bot_thr_ignored">پرونده‌های نادیده‌گرفته، بایگانی نمی‌شوند</string>
+    <string name="bot_thr_kept_unread">بررسی کار ذخیره‌نشده ممکن نشد</string>
     <string name="bot_thr_lost">شاخه یا پوشهٔ آن دیگر نیست</string>
     <string name="bot_thr_merge">ادغام و ارسال</string>
     <string name="bot_thr_note_action_dropped">تأییدی که بعداً داده شود کاری نمی‌کند. عامل باید دوباره درخواست کند.</string>

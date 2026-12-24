@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Geht weiter mit</string>
     <string name="bot_thr_gone">Das ist nicht mehr offen.</string>
     <string name="bot_thr_ignored">Ignorierte Dateien, nicht archiviert</string>
+    <string name="bot_thr_kept_unread">Ungespeicherte Arbeit konnte nicht geprüft werden</string>
     <string name="bot_thr_lost">Branch oder Ordner ist weg</string>
     <string name="bot_thr_merge">Zusammenführen und pushen</string>
     <string name="bot_thr_note_action_dropped">Eine spätere Genehmigung bewirkt nichts. Der Agent muss erneut fragen.</string>

@@ -1268,6 +1268,7 @@
     <string name="bot_thr_goes_on">Going on with</string>
     <string name="bot_thr_gone">This isn’t open any more.</string>
     <string name="bot_thr_ignored">Ignored files, not archived</string>
+    <string name="bot_thr_kept_unread">Couldn’t check for unsaved work</string>
     <string name="bot_thr_lost">Its branch or folder is gone</string>
     <string name="bot_thr_merge">Merge and push</string>
     <string name="bot_thr_note_action_dropped">An approval given later does nothing. The agent has to ask again.</string>

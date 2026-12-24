@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Idzie dalej z</string>
     <string name="bot_thr_gone">To już nie jest otwarte.</string>
     <string name="bot_thr_ignored">Ignorowane pliki, bez archiwizacji</string>
+    <string name="bot_thr_kept_unread">Nie udało się sprawdzić, czy jest niezapisana praca</string>
     <string name="bot_thr_lost">Gałęzi lub folderu już nie ma</string>
     <string name="bot_thr_merge">Scal i wyślij</string>
     <string name="bot_thr_note_action_dropped">Późniejsza zgoda nic nie zrobi. Agent musi zapytać ponownie.</string>

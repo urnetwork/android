@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">続行中の内容</string>
     <string name="bot_thr_gone">これはもう残っていません。</string>
     <string name="bot_thr_ignored">無視されたファイル（アーカイブされません）</string>
+    <string name="bot_thr_kept_unread">未保存の作業があるか確認できませんでした</string>
     <string name="bot_thr_lost">ブランチまたはフォルダがなくなりました</string>
     <string name="bot_thr_merge">マージしてプッシュ</string>
     <string name="bot_thr_note_action_dropped">後から承認しても何も起こりません。エージェントはもう一度求める必要があります。</string>

@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Tiếp tục với</string>
     <string name="bot_thr_gone">Mục này không còn mở.</string>
     <string name="bot_thr_ignored">Tệp bị bỏ qua, không lưu trữ</string>
+    <string name="bot_thr_kept_unread">Không kiểm tra được có công việc chưa lưu hay không</string>
     <string name="bot_thr_lost">Nhánh hoặc thư mục không còn nữa</string>
     <string name="bot_thr_merge">Hợp nhất và đẩy</string>
     <string name="bot_thr_note_action_dropped">Phê duyệt sau đó sẽ không có tác dụng. Tác tử phải yêu cầu lại.</string>

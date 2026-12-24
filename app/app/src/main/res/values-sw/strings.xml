@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Inaendelea na</string>
     <string name="bot_thr_gone">Hili haliko wazi tena.</string>
     <string name="bot_thr_ignored">Faili zilizopuuzwa, hazihifadhiwi</string>
+    <string name="bot_thr_kept_unread">Imeshindwa kukagua kama kuna kazi ambayo haijahifadhiwa</string>
     <string name="bot_thr_lost">Tawi au folda yake haipo tena</string>
     <string name="bot_thr_merge">Unganisha na utume</string>
     <string name="bot_thr_note_action_dropped">Idhini itakayotolewa baadaye haifanyi chochote. Wakala lazima aombe tena.</string>

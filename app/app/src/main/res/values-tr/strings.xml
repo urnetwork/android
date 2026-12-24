@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Şununla sürüyor</string>
     <string name="bot_thr_gone">Bu artık açık değil.</string>
     <string name="bot_thr_ignored">Yok sayılan dosyalar, arşivlenmez</string>
+    <string name="bot_thr_kept_unread">Kaydedilmemiş çalışma olup olmadığı denetlenemedi</string>
     <string name="bot_thr_lost">Dalı veya klasörü artık yok</string>
     <string name="bot_thr_merge">Birleştir ve gönder</string>
     <string name="bot_thr_note_action_dropped">Daha sonra verilen onay hiçbir şey yapmaz. Ajanın yeniden istemesi gerekir.</string>

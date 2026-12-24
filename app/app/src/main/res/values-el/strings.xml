@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Συνεχίζει με</string>
     <string name="bot_thr_gone">Αυτό δεν είναι πια ανοιχτό.</string>
     <string name="bot_thr_ignored">Αρχεία που αγνοούνται, δεν αρχειοθετούνται</string>
+    <string name="bot_thr_kept_unread">Δεν ήταν δυνατός ο έλεγχος για μη αποθηκευμένη εργασία</string>
     <string name="bot_thr_lost">Ο κλάδος ή ο φάκελός του δεν υπάρχει πια</string>
     <string name="bot_thr_merge">Συγχώνευση και προώθηση</string>
     <string name="bot_thr_note_action_dropped">Μια μεταγενέστερη έγκριση δεν κάνει τίποτα. Ο πράκτορας πρέπει να ζητήσει ξανά.</string>

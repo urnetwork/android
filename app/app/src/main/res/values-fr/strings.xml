@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Continue avec</string>
     <string name="bot_thr_gone">Ce n’est plus ouvert.</string>
     <string name="bot_thr_ignored">Fichiers ignorés, non archivés</string>
+    <string name="bot_thr_kept_unread">Impossible de vérifier s’il reste du travail non enregistré</string>
     <string name="bot_thr_lost">Sa branche ou son dossier a disparu</string>
     <string name="bot_thr_merge">Fusionner et pousser</string>
     <string name="bot_thr_note_action_dropped">Une approbation donnée plus tard ne fait rien. L’agent doit redemander.</string>

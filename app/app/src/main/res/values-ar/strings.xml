@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">يستمر مع</string>
     <string name="bot_thr_gone">لم يعد هذا مفتوحًا.</string>
     <string name="bot_thr_ignored">الملفات المتجاهَلة، لا تُؤرشَف</string>
+    <string name="bot_thr_kept_unread">تعذّر التحقق من وجود عمل غير محفوظ</string>
     <string name="bot_thr_lost">لم يعد فرعه أو مجلده موجودًا</string>
     <string name="bot_thr_merge">دمج ودفع</string>
     <string name="bot_thr_note_action_dropped">أي موافقة تُمنح لاحقًا لا تفعل شيئًا. على الوكيل أن يطلب من جديد.</string>

@@ -1225,6 +1225,7 @@
     <string name="bot_thr_goes_on">Continua com</string>
     <string name="bot_thr_gone">Isto já não está em aberto.</string>
     <string name="bot_thr_ignored">Ficheiros ignorados, não arquivados</string>
+    <string name="bot_thr_kept_unread">Não foi possível verificar se há trabalho por guardar</string>
     <string name="bot_thr_lost">O ramo ou a pasta já não existe</string>
     <string name="bot_thr_merge">Mesclar e enviar</string>
     <string name="bot_thr_note_action_dropped">Uma aprovação dada depois não faz nada. O agente precisa pedir de novo.</string>
