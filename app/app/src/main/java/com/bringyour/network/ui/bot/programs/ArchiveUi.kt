@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.programs
 import androidx.compose.runtime.Immutable
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarProgramArchiveSnapshot
 import com.bringyour.sdk.SidecarProgramArchiveViewController
 import com.bringyour.sdk.SidecarProgramContents
@@ -31,7 +32,46 @@ internal data class ArchiveUi(
     val contents: ArchiveContents? = null,
     // 0 before the file was written
     val writtenByteCount: Long = 0,
-)
+) {
+    /** The part of the page that shows now. */
+    val step: ArchiveStep
+        get() = when {
+            contents != null && (forGoal || sent) -> ArchiveStep.Contents
+            !forGoal -> ArchiveStep.Choices
+            proposal != null -> ArchiveStep.Proposal
+            editorTerms != null -> ArchiveStep.Editor
+            else -> ArchiveStep.Choices
+        }
+
+    /** The act was sent, so nothing it was asked with can change. */
+    private val sent get() = review.stageId == Sdk.SidecarReviewStagePending || review.stageId == Sdk.SidecarReviewStageDone
+
+    /** Whether Back leaves the page, instead of going to the step before. */
+    val leaves get() = !forGoal || step == ArchiveStep.Choices || review.stageId == Sdk.SidecarReviewStageDone
+
+    /** Whom a share's link is for, as the review that is shown says. */
+    val linkFor get() = linkFor(contents?.audienceId)
+}
+
+/**
+ * The steps of T15 and T16. The whole program is reviewed as the page opens, so
+ * what leaves stands under its choices and changes with them; a smaller program
+ * takes each step in turn.
+ */
+internal enum class ArchiveStep { Choices, Editor, Proposal, Contents }
+
+/**
+ * Whom a program's link is for. Unsaid before a review has said it, and for a
+ * word that a later core may say: the page then claims nothing of who can read
+ * the program, and makes no link.
+ */
+internal enum class LinkFor { Unsaid, Members, AnyAccount }
+
+internal fun linkFor(audienceId: String?): LinkFor = when (audienceId) {
+    Sdk.SidecarShareTeam -> LinkFor.Members
+    Sdk.SidecarShareAnyone -> LinkFor.AnyAccount
+    else -> LinkFor.Unsaid
+}
 
 /** Untrusted: the goal as it will be sent, and the model it goes to. */
 @Immutable
