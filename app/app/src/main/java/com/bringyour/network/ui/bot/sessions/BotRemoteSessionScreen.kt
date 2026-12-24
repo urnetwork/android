@@ -211,6 +211,11 @@ private fun RemoteWaiting(row: BotThreadRow, ui: BotThreadUi, links: BotThreadLi
     )
 }
 
+// the questions that the card asks in the person's words by their purpose alone; a plan's limit and a provider key need facts that don't come with a dialog
+private val remotePurposes = setOf(
+    Sdk.SidecarRunPurposeModelFailure, Sdk.SidecarRunPurposeModel, Sdk.SidecarRunPurposeProvider, Sdk.SidecarRunPurposeProviderScope, Sdk.SidecarRunPurposePaidModel,
+)
+
 /** A dialog of another device's session as T22's card shows it. A notice, a connection and a delivery's review are answered on their own device. */
 internal fun remoteRequest(row: BotThreadRow, request: BotThreadRequest, ui: BotThreadUi, text: String): BotRunRequest {
     val failed = if (ui.told.failed == Sdk.SidecarThreadToldAnswer && ui.told.requestId == request.requestId) ui.told.failedId else ""
@@ -221,10 +226,14 @@ internal fun remoteRequest(row: BotThreadRow, request: BotThreadRequest, ui: Bot
         key = row.key,
         version = row.version,
         kind = if (offered) request.method else "",
+        purpose = request.purpose.takeIf { it in remotePurposes }.orEmpty(),
         untrusted = row.untrusted,
         title = request.title,
         message = request.message,
-        options = request.options.map { BotRunRequestOption(it) },
+        // the price of a paid model stands only in the option's own text
+        options = request.options.mapIndexed { index, option ->
+            BotRunRequestOption(option, request.choices.getOrNull(index).orEmpty().takeUnless { it == Sdk.SidecarRunChoicePaidModel }.orEmpty())
+        },
         placeholder = request.placeholder,
         text = text,
         maybeCharged = request.maybeCharged,

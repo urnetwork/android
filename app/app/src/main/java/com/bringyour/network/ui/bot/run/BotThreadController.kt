@@ -183,6 +183,9 @@ internal data class BotThreadRequest(
     val deliveryReview: Boolean = false,
     // the call that failed may have cost something already, which [message] doesn't say
     val maybeCharged: Boolean = false,
+    // an Sdk.SidecarRunPurpose* value of the harness's own question, and beside each of [options] what it does, an Sdk.SidecarRunChoice* value
+    val purpose: String = "",
+    val choices: List<String> = emptyList(),
 ) : BotThreadPart
 
 @Immutable
@@ -377,7 +380,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
     row.request?.let {
         return BotThreadRequest(
             it.requestId, it.title, it.message, it.closed, it.method, it.options.values(), it.placeholder,
-            deliveryReview = it.isDeliveryReview, maybeCharged = it.maybeCharged,
+            deliveryReview = it.isDeliveryReview, maybeCharged = it.maybeCharged, purpose = it.purpose, choices = it.choices.values(),
         )
     }
     row.plan?.let { plan ->

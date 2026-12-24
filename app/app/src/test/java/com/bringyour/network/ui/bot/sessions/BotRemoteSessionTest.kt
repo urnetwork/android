@@ -71,6 +71,24 @@ class BotRemoteSessionTest {
         assertFalse(card(enclave).maybeCharged)
     }
 
+    // the harness's own question is asked in the person's words, as far as the dialog says enough for them
+    @Test
+    fun aFailedModelsQuestionIsInThePersonsWords() {
+        val failed = choice.copy(
+            purpose = Sdk.SidecarRunPurposeModelFailure, options = listOf("Try again", "Another model"),
+            choices = listOf(Sdk.SidecarRunChoiceRetry, Sdk.SidecarRunChoiceAnotherModel),
+        )
+        assertEquals(Sdk.SidecarRunPurposeModelFailure, card(enclave, failed).purpose)
+        assertEquals(failed.choices, card(enclave, failed).options.map { it.choice })
+        // what goes back is the option as it came
+        assertEquals(failed.options, card(enclave, failed).options.map { it.option })
+        // a plan's name and end, and a paid model's price, stand only in the texts
+        val limit = failed.copy(purpose = Sdk.SidecarRunPurposePlanLimit, choices = listOf(Sdk.SidecarRunChoiceWaitForReset, Sdk.SidecarRunChoicePaidModel))
+        assertEquals("", card(enclave, limit).purpose)
+        assertEquals(listOf(Sdk.SidecarRunChoiceWaitForReset, ""), card(enclave, limit).options.map { it.choice })
+        assertEquals(listOf("", ""), card(enclave, failed.copy(choices = emptyList())).options.map { it.choice })
+    }
+
     @Test
     fun anAnswerOnItsWayWaits() = assertTrue(card(enclave.copy(told = BotThreadTold(answeringId = "r1"))).sending)
 
