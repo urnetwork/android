@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Открыть эту ссылку?</string>
     <string name="burner_live_from">В реальном времени с %1$s</string>
     <string name="burner_login_mail_from">Кто присылал письма</string>
+    <string name="burner_logins">Логины</string>
     <string name="burner_logins_failed">Не удалось прочитать ваши логины.</string>
     <string name="burner_logins_not_consented">Это устройство не может читать ваши логины.</string>
     <string name="burner_look_further">Искать дальше</string>
     <string name="burner_mail_off">Почта для этой сети пока не включена</string>
+    <string name="burner_mail_off_gives">Почта даёт вам адрес и место для ваших логинов.</string>
     <string name="burner_mail_tools">Инструменты почты</string>
     <string name="burner_mail_tools_checking_access">Проверка доступа к инструментам почты</string>
     <string name="burner_mail_tools_events">Добавлять события из почты</string>

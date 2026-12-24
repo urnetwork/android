@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">این پیوند باز شود؟</string>
     <string name="burner_live_from">زنده از %1$s</string>
     <string name="burner_login_mail_from">چه کسی ایمیل فرستاده</string>
+    <string name="burner_logins">اطلاعات ورود</string>
     <string name="burner_logins_failed">خواندن اطلاعات ورود شما ممکن نشد.</string>
     <string name="burner_logins_not_consented">این دستگاه نمی‌تواند اطلاعات ورود شما را بخواند.</string>
     <string name="burner_look_further">جستجو در نامه‌های قدیمی‌تر</string>
     <string name="burner_mail_off">ایمیل هنوز برای این شبکه روشن نشده است</string>
+    <string name="burner_mail_off_gives">ایمیل به شما یک نشانی و جایی برای اطلاعات ورودتان می‌دهد.</string>
     <string name="burner_mail_tools">ابزارهای ایمیل</string>
     <string name="burner_mail_tools_checking_access">در حال بررسی دسترسی به ابزارهای ایمیل</string>
     <string name="burner_mail_tools_events">افزودن رویدادها از نامه‌ها</string>

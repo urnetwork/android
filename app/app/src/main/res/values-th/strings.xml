@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">เปิดลิงก์นี้หรือไม่</string>
     <string name="burner_live_from">แสดงสดจาก %1$s</string>
     <string name="burner_login_mail_from">ใครส่งอีเมลมาบ้าง</string>
+    <string name="burner_logins">ข้อมูลเข้าสู่ระบบ</string>
     <string name="burner_logins_failed">อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_logins_not_consented">อุปกรณ์นี้อ่านข้อมูลเข้าสู่ระบบของคุณไม่ได้</string>
     <string name="burner_look_further">ค้นย้อนหลังต่อ</string>
     <string name="burner_mail_off">ยังไม่ได้เปิดใช้อีเมลสำหรับเครือข่ายนี้</string>
+    <string name="burner_mail_off_gives">อีเมลให้ที่อยู่และที่เก็บข้อมูลเข้าสู่ระบบแก่คุณ</string>
     <string name="burner_mail_tools">เครื่องมืออีเมล</string>
     <string name="burner_mail_tools_checking_access">กำลังตรวจสอบการเข้าถึงเครื่องมืออีเมล</string>
     <string name="burner_mail_tools_events">เพิ่มกิจกรรมจากเมล</string>

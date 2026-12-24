@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">¿Abrir este enlace?</string>
     <string name="burner_live_from">En vivo desde %1$s</string>
     <string name="burner_login_mail_from">Quién envió correo</string>
+    <string name="burner_logins">Inicios de sesión</string>
     <string name="burner_logins_failed">No se pudieron leer tus inicios de sesión.</string>
     <string name="burner_logins_not_consented">Este dispositivo no puede leer tus inicios de sesión.</string>
     <string name="burner_look_further">Buscar más atrás</string>
     <string name="burner_mail_off">El correo aún no está activado en esta red</string>
+    <string name="burner_mail_off_gives">Con el correo tienes una dirección y un lugar para tus inicios de sesión.</string>
     <string name="burner_mail_tools">Herramientas de correo</string>
     <string name="burner_mail_tools_checking_access">Verificando el acceso a las herramientas de correo</string>
     <string name="burner_mail_tools_events">Agregar eventos del correo</string>

@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">打开此链接？</string>
     <string name="burner_live_from">实时来自 %1$s</string>
     <string name="burner_login_mail_from">谁发来过邮件</string>
+    <string name="burner_logins">登录信息</string>
     <string name="burner_logins_failed">无法读取你的登录信息。</string>
     <string name="burner_logins_not_consented">此设备无法读取你的登录信息。</string>
     <string name="burner_look_further">继续往前查找</string>
     <string name="burner_mail_off">此网络尚未开启邮件</string>
+    <string name="burner_mail_off_gives">邮件为你提供一个地址，以及存放登录信息的地方。</string>
     <string name="burner_mail_tools">邮件工具</string>
     <string name="burner_mail_tools_checking_access">正在检查邮件工具的访问权限</string>
     <string name="burner_mail_tools_events">从邮件添加日程</string>

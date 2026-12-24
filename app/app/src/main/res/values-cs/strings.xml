@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Otevřít tento odkaz?</string>
     <string name="burner_live_from">Živě z %1$s</string>
     <string name="burner_login_mail_from">Kdo poslal poštu</string>
+    <string name="burner_logins">Přihlašovací údaje</string>
     <string name="burner_logins_failed">Přihlašovací údaje se nepodařilo načíst.</string>
     <string name="burner_logins_not_consented">Toto zařízení nemůže číst vaše přihlašovací údaje.</string>
     <string name="burner_look_further">Hledat dál do minulosti</string>
     <string name="burner_mail_off">Pošta pro tuto síť zatím není zapnutá</string>
+    <string name="burner_mail_off_gives">S poštou získáte adresu a místo pro své přihlašovací údaje.</string>
     <string name="burner_mail_tools">Nástroje pošty</string>
     <string name="burner_mail_tools_checking_access">Ověřuje se přístup k nástrojům pošty</string>
     <string name="burner_mail_tools_events">Přidávat události z pošty</string>

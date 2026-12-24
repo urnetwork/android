@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">यह लिंक खोलें?</string>
     <string name="burner_live_from">%1$s से लाइव</string>
     <string name="burner_login_mail_from">किसने मेल भेजी</string>
+    <string name="burner_logins">लॉगिन</string>
     <string name="burner_logins_failed">आपके लॉगिन नहीं पढ़े जा सके।</string>
     <string name="burner_logins_not_consented">यह डिवाइस आपके लॉगिन नहीं पढ़ सकता।</string>
     <string name="burner_look_further">और पीछे देखें</string>
     <string name="burner_mail_off">इस नेटवर्क के लिए मेल अभी चालू नहीं है</string>
+    <string name="burner_mail_off_gives">मेल से आपको एक पता और अपने लॉगिन रखने की जगह मिलती है।</string>
     <string name="burner_mail_tools">ईमेल टूल</string>
     <string name="burner_mail_tools_checking_access">ईमेल टूल का ऐक्सेस जाँचा जा रहा है</string>
     <string name="burner_mail_tools_events">मेल से इवेंट जोड़ें</string>

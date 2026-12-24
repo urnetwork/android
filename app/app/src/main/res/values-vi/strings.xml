@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Mở liên kết này?</string>
     <string name="burner_live_from">Trực tiếp từ %1$s</string>
     <string name="burner_login_mail_from">Ai đã gửi thư</string>
+    <string name="burner_logins">Thông tin đăng nhập</string>
     <string name="burner_logins_failed">Không đọc được thông tin đăng nhập của bạn.</string>
     <string name="burner_logins_not_consented">Thiết bị này không đọc được thông tin đăng nhập của bạn.</string>
     <string name="burner_look_further">Tìm xa hơn</string>
     <string name="burner_mail_off">Thư chưa được bật cho mạng này</string>
+    <string name="burner_mail_off_gives">Thư cho bạn một địa chỉ và nơi lưu thông tin đăng nhập.</string>
     <string name="burner_mail_tools">Công cụ email</string>
     <string name="burner_mail_tools_checking_access">Đang kiểm tra quyền truy cập công cụ email</string>
     <string name="burner_mail_tools_events">Thêm sự kiện từ thư</string>

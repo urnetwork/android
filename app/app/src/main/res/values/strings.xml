@@ -1172,10 +1172,12 @@
     <string name="burner_link_title">Open this link?</string>
     <string name="burner_live_from">Live from %1$s</string>
     <string name="burner_login_mail_from">Who has sent mail</string>
+    <string name="burner_logins">Logins</string>
     <string name="burner_logins_failed">Couldn’t read your logins.</string>
     <string name="burner_logins_not_consented">This device can’t read your logins.</string>
     <string name="burner_look_further">Look further back</string>
     <string name="burner_mail_off">Mail isn’t on for this network yet</string>
+    <string name="burner_mail_off_gives">Mail gives you an address and a place for your logins.</string>
     <string name="burner_mail_tools">Mail tools</string>
     <string name="burner_mail_tools_checking_access">Checking access to mail tools</string>
     <string name="burner_mail_tools_events">Add events from mail</string>

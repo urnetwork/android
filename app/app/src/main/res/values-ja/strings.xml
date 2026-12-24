@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">このリンクを開きますか？</string>
     <string name="burner_live_from">%1$s からリアルタイムで表示中</string>
     <string name="burner_login_mail_from">メールの送信元</string>
+    <string name="burner_logins">ログイン情報</string>
     <string name="burner_logins_failed">ログイン情報を読み取れませんでした。</string>
     <string name="burner_logins_not_consented">このデバイスではログイン情報を読み取れません。</string>
     <string name="burner_look_further">さらに前を探す</string>
     <string name="burner_mail_off">このネットワークではまだメールが有効ではありません</string>
+    <string name="burner_mail_off_gives">メールを有効にすると、アドレスとログイン情報の保管場所が使えます。</string>
     <string name="burner_mail_tools">メールツール</string>
     <string name="burner_mail_tools_checking_access">メールツールへのアクセスを確認しています</string>
     <string name="burner_mail_tools_events">メールから予定を追加</string>

@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Diesen Link öffnen?</string>
     <string name="burner_live_from">Live von %1$s</string>
     <string name="burner_login_mail_from">Wer geschrieben hat</string>
+    <string name="burner_logins">Anmeldedaten</string>
     <string name="burner_logins_failed">Deine Anmeldedaten konnten nicht gelesen werden.</string>
     <string name="burner_logins_not_consented">Dieses Gerät kann deine Anmeldedaten nicht lesen.</string>
     <string name="burner_look_further">Weiter zurück suchen</string>
     <string name="burner_mail_off">E-Mail ist für dieses Netzwerk noch nicht aktiviert</string>
+    <string name="burner_mail_off_gives">Mit E-Mail bekommst du eine Adresse und einen Platz für deine Anmeldedaten.</string>
     <string name="burner_mail_tools">E-Mail-Werkzeuge</string>
     <string name="burner_mail_tools_checking_access">Zugriff auf E-Mail-Werkzeuge wird geprüft</string>
     <string name="burner_mail_tools_events">Termine aus E-Mails hinzufügen</string>

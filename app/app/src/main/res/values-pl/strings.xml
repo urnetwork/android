@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Otworzyć ten link?</string>
     <string name="burner_live_from">Na żywo z %1$s</string>
     <string name="burner_login_mail_from">Kto przysłał pocztę</string>
+    <string name="burner_logins">Loginy</string>
     <string name="burner_logins_failed">Nie udało się odczytać Twoich loginów.</string>
     <string name="burner_logins_not_consented">To urządzenie nie może odczytać Twoich loginów.</string>
     <string name="burner_look_further">Szukaj dalej wstecz</string>
     <string name="burner_mail_off">Poczta nie jest jeszcze włączona w tej sieci</string>
+    <string name="burner_mail_off_gives">Poczta daje Ci adres i miejsce na Twoje loginy.</string>
     <string name="burner_mail_tools">Narzędzia poczty</string>
     <string name="burner_mail_tools_checking_access">Sprawdzanie dostępu do narzędzi poczty</string>
     <string name="burner_mail_tools_events">Dodawaj wydarzenia z poczty</string>

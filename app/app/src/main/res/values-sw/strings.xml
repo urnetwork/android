@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Ufungue kiungo hiki?</string>
     <string name="burner_live_from">Moja kwa moja kutoka %1$s</string>
     <string name="burner_login_mail_from">Nani ametuma barua pepe</string>
+    <string name="burner_logins">Maelezo ya kuingia</string>
     <string name="burner_logins_failed">Imeshindikana kusoma maelezo yako ya kuingia.</string>
     <string name="burner_logins_not_consented">Kifaa hiki hakiwezi kusoma maelezo yako ya kuingia.</string>
     <string name="burner_look_further">Tafuta za zamani zaidi</string>
     <string name="burner_mail_off">Barua pepe bado haijawashwa kwa mtandao huu</string>
+    <string name="burner_mail_off_gives">Barua pepe hukupa anwani na mahali pa maelezo yako ya kuingia.</string>
     <string name="burner_mail_tools">Zana za barua pepe</string>
     <string name="burner_mail_tools_checking_access">Inakagua ufikiaji wa zana za barua pepe</string>
     <string name="burner_mail_tools_events">Ongeza matukio kutoka kwa barua</string>

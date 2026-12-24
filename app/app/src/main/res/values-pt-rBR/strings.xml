@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Abrir este link?</string>
     <string name="burner_live_from">Ao vivo de %1$s</string>
     <string name="burner_login_mail_from">Quem enviou e-mails</string>
+    <string name="burner_logins">Logins</string>
     <string name="burner_logins_failed">Não foi possível ler seus logins.</string>
     <string name="burner_logins_not_consented">Este dispositivo não pode ler seus logins.</string>
     <string name="burner_look_further">Procurar mais atrás</string>
     <string name="burner_mail_off">O e-mail ainda não está ativado nesta rede</string>
+    <string name="burner_mail_off_gives">O e-mail dá a você um endereço e um lugar para seus logins.</string>
     <string name="burner_mail_tools">Ferramentas de e-mail</string>
     <string name="burner_mail_tools_checking_access">Verificando o acesso às ferramentas de e-mail</string>
     <string name="burner_mail_tools_events">Adicionar eventos dos e-mails</string>

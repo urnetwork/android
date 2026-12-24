@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Bu bağlantı açılsın mı?</string>
     <string name="burner_live_from">%1$s üzerinden canlı</string>
     <string name="burner_login_mail_from">Kimler e-posta gönderdi</string>
+    <string name="burner_logins">Oturum açma bilgileri</string>
     <string name="burner_logins_failed">Oturum açma bilgileriniz okunamadı.</string>
     <string name="burner_logins_not_consented">Bu cihaz oturum açma bilgilerinizi okuyamaz.</string>
     <string name="burner_look_further">Daha geriye bak</string>
     <string name="burner_mail_off">Bu ağ için e-posta henüz açık değil</string>
+    <string name="burner_mail_off_gives">E-posta size bir adres ve oturum açma bilgileriniz için bir yer verir.</string>
     <string name="burner_mail_tools">E-posta araçları</string>
     <string name="burner_mail_tools_checking_access">E-posta araçlarına erişim denetleniyor</string>
     <string name="burner_mail_tools_events">Postalardan etkinlik ekle</string>

@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">هل تريد فتح هذا الرابط؟</string>
     <string name="burner_live_from">مباشرة من %1$s</string>
     <string name="burner_login_mail_from">من أرسل بريدًا</string>
+    <string name="burner_logins">بيانات تسجيل الدخول</string>
     <string name="burner_logins_failed">تعذّرت قراءة بيانات تسجيل دخولك.</string>
     <string name="burner_logins_not_consented">لا يمكن لهذا الجهاز قراءة بيانات تسجيل دخولك.</string>
     <string name="burner_look_further">البحث في رسائل أقدم</string>
     <string name="burner_mail_off">البريد غير مفعّل لهذه الشبكة بعد</string>
+    <string name="burner_mail_off_gives">يمنحك البريد عنوانًا ومكانًا لحفظ بيانات تسجيل دخولك.</string>
     <string name="burner_mail_tools">أدوات البريد</string>
     <string name="burner_mail_tools_checking_access">جارٍ التحقق من الوصول إلى أدوات البريد</string>
     <string name="burner_mail_tools_events">إضافة أحداث من البريد</string>

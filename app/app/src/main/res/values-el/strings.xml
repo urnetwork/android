@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Άνοιγμα αυτού του συνδέσμου;</string>
     <string name="burner_live_from">Ζωντανά από %1$s</string>
     <string name="burner_login_mail_from">Ποιος έχει στείλει</string>
+    <string name="burner_logins">Στοιχεία σύνδεσης</string>
     <string name="burner_logins_failed">Δεν ήταν δυνατή η ανάγνωση των στοιχείων σύνδεσής σας.</string>
     <string name="burner_logins_not_consented">Αυτή η συσκευή δεν μπορεί να διαβάσει τα στοιχεία σύνδεσής σας.</string>
     <string name="burner_look_further">Αναζήτηση σε παλαιότερα</string>
     <string name="burner_mail_off">Η αλληλογραφία δεν έχει ενεργοποιηθεί ακόμη για αυτό το δίκτυο</string>
+    <string name="burner_mail_off_gives">Με την αλληλογραφία αποκτάτε μια διεύθυνση και έναν χώρο για τα στοιχεία σύνδεσής σας.</string>
     <string name="burner_mail_tools">Εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_checking_access">Έλεγχος πρόσβασης στα εργαλεία αλληλογραφίας</string>
     <string name="burner_mail_tools_events">Προσθήκη συμβάντων από email</string>

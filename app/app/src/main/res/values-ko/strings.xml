@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">이 링크를 여시겠습니까?</string>
     <string name="burner_live_from">%1$s에서 실시간으로 표시 중</string>
     <string name="burner_login_mail_from">메일을 보낸 곳</string>
+    <string name="burner_logins">로그인 정보</string>
     <string name="burner_logins_failed">로그인 정보를 읽지 못했습니다.</string>
     <string name="burner_logins_not_consented">이 기기에서는 로그인 정보를 읽을 수 없습니다.</string>
     <string name="burner_look_further">더 이전 메일 찾기</string>
     <string name="burner_mail_off">이 네트워크에서 아직 메일이 켜져 있지 않습니다</string>
+    <string name="burner_mail_off_gives">메일을 켜면 주소와 로그인 정보를 보관할 곳이 생깁니다.</string>
     <string name="burner_mail_tools">메일 도구</string>
     <string name="burner_mail_tools_checking_access">메일 도구 접근 권한 확인 중</string>
     <string name="burner_mail_tools_events">메일에서 일정 추가</string>

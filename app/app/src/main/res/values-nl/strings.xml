@@ -1128,10 +1128,12 @@
     <string name="burner_link_title">Deze link openen?</string>
     <string name="burner_live_from">Live vanaf %1$s</string>
     <string name="burner_login_mail_from">Wie heeft gemaild</string>
+    <string name="burner_logins">Inloggegevens</string>
     <string name="burner_logins_failed">Je inloggegevens konden niet worden gelezen.</string>
     <string name="burner_logins_not_consented">Dit apparaat kan je inloggegevens niet lezen.</string>
     <string name="burner_look_further">Verder terug zoeken</string>
     <string name="burner_mail_off">Mail staat nog niet aan voor dit netwerk</string>
+    <string name="burner_mail_off_gives">Met mail krijg je een adres en een plek voor je inloggegevens.</string>
     <string name="burner_mail_tools">E-mailhulpmiddelen</string>
     <string name="burner_mail_tools_checking_access">Toegang tot e-mailhulpmiddelen controleren</string>
     <string name="burner_mail_tools_events">Afspraken uit mail toevoegen</string>

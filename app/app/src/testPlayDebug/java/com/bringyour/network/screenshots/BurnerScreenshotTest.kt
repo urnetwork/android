@@ -191,6 +191,65 @@ class BurnerScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // mail is off, and the saved logins are there all the same
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailOffLogins() = window("burner-home-off-logins-compact") { MailOff() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailOffLoginsLight() = window("burner-home-off-logins-compact-light", light = true) { MailOff() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun mailOffLoginsLargeFont() = window("burner-home-off-logins-large-font-compact") { MailOff() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailOffNoLogins() = window("burner-home-off-no-logins-compact") { MailOff(mailOff.copy(loginCount = 0, logins = emptyList())) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailOffLoginsUnread() = window("burner-home-off-logins-unread-compact") {
+        MailOff(mailOff.copy(loginCount = 0, logins = emptyList(), addLoginKey = "", loginsErrorId = "MAIL_UNAVAILABLE"))
+    }
+
+    // the network never had mail, so there is no place for a login yet
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun mailNever() = window("burner-home-off-never-compact") { MailOff(never) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun mailNeverLargeFont() = window("burner-home-off-never-large-font-compact") { MailOff(never) }
+
+    private val mailOff = BurnerHomeUi(
+        read = shown,
+        body = Sdk.SidecarBurnerHomeOff,
+        indexer = Sdk.SidecarMailIndexerUnknown,
+        loginCount = 6,
+        logins = listOf(
+            Login("1", "Book Barn", "sam@net.example", "", Sdk.SidecarMailLoginCurrent, hasPassword = true, hasPasskey = true, pageKey = "login:1"),
+            Login("2", "Corner Shop", "shopper", "shop@otter-4821.net.example", Sdk.SidecarMailLoginCurrent, hasPassword = true, hasNotes = true, hasCode = true, pageKey = "login:2"),
+            Login("3", "Example Bank", "sam.rivera", "bank@heron-0937.net.example", Sdk.SidecarMailLoginCurrent, hasPassword = true, hasCode = true, pageKey = "login:3"),
+            Login("4", "", "router", "", Sdk.SidecarMailLoginCurrent, hasNotes = true, pageKey = "login:4"),
+            Login("5", "Travel Desk", "", "trips@crane-0007.net.example", Sdk.SidecarMailLoginCurrent, hasPassword = true, pageKey = "login:5"),
+            Login("6", "Old Forum", "sam", "forum@wren-0032.net.example", Sdk.SidecarMailLoginArchived, hasPassword = true, pageKey = "login:6"),
+        ),
+        addLoginKey = "logins",
+    )
+
+    private val never = BurnerHomeUi(read = shown, body = Sdk.SidecarBurnerHomeOff, loginsNeedMail = true)
+
+    @Composable
+    private fun MailOff(ui: BurnerHomeUi = mailOff) = Home(ui, outbox = null, records = RecordsNeed(0, canTurnOn = true))
+
+    // a login with no category, on a page of its own
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun loginAlone() = window("burner-login-alone-compact") {
+        CategoryFrame(
+            category.copy(
+                name = "Example Bank", state = Sdk.SidecarMailCategoryLogins, addresses = emptyList(), canManage = false, canAddLogin = false, loginCount = 1,
+                logins = listOf(Login("3", "Example Bank", "sam.rivera", "", Sdk.SidecarMailLoginCurrent, hasPassword = true, hasCode = true)),
+                mail = emptyList(), mailUnread = null,
+            ),
+            SidecarHostState.Online, object : CategoryActions {}, onBack = {},
+        )
+    }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun mailElsewhere() = window("burner-home-elsewhere-compact") {
         Home(
