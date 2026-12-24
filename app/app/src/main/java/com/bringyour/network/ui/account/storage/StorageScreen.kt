@@ -154,7 +154,9 @@ private fun StorageList(
                 if (ui.keysMissing) block("keys") { KitAttention(stringResource(R.string.storage_keys_missing), emptyList()) }
                 if (ui.fullHolderName.isNotEmpty()) block("full") { FullStore(ui) { onOpen(CAP) } }
                 if (ui.partsUnread) block("parts") { KitStaleLine(partUnread, onRetry = actions::refresh) }
-                if (ui.where == null) {
+                if (ui.where == null && ui.whereNotKnown) {
+                    block("where") { KitMessage(stringResource(R.string.storage_where_not_known)) }
+                } else if (ui.where == null) {
                     block("where") { KitMessage(unread, action = KitAction(stringResource(R.string.retry), onClick = actions::refresh)) }
                 } else {
                     group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }

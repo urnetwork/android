@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">Neue Dateien, Mails und Verläufe werden dort erst gespeichert, wenn Platz ist. Lesen und Löschen gehen weiter, eingehende Mail wartet bei ihren Absendern.</string>
     <string name="storage_full_on_holder">Speicher auf %1$s ist voll</string>
     <string name="storage_hosted">Gehosteter Speicher</string>
-    <string name="storage_hosted_line">Pro und Team behalten eine gehostete Kopie deines Speichers, so verschlüsselt, dass nur deine Geräte sie lesen können.</string>
+    <string name="storage_hosted_line">Rechenpläne und Team behalten eine gehostete Kopie deines Speichers, so verschlüsselt, dass nur deine Geräte sie lesen können.</string>
     <string name="storage_indexer">Speicherindexer</string>
     <string name="storage_keys_missing">Der Speicher dieses Telefons kam aus der Sicherung zurück, seine Schlüssel nicht. Deine Wiederherstellung bringt sie zurück. Ohne sie ist dieser Speicher nicht lesbar.</string>
     <string name="storage_kind_directory">Teamverzeichnis</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">%1$s jetzt genutzt</string>
     <string name="storage_where_devices">Deine Daten liegen auf deinen Geräten und, wenn die Sicherung an ist, in der verschlüsselten Sicherung deines Telefons bei Apple oder Google.</string>
     <string name="storage_where_devices_only">Deine Daten liegen auf deinen Geräten.</string>
+    <string name="storage_where_not_known">Es ist noch nicht bekannt, wo deine Daten liegen.</string>
     <string name="store_paywall_pay_crypto">Mit Krypto auf ur.io bezahlen</string>
     <string name="store_paywall_redeem_gift_code">Geschenkcode einlösen</string>
     <string name="store_paywall_russia">Google Play kann in Russland keine Zahlungen annehmen.</string>

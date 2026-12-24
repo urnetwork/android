@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">空きができるまで、新しいファイル、メール、履歴はそこに保存されません。閲覧と削除は引き続きでき、受信メールは送信元で待ちます。</string>
     <string name="storage_full_on_holder">%1$s のストレージがいっぱいです</string>
     <string name="storage_hosted">ホスト型ストレージ</string>
-    <string name="storage_hosted_line">Pro と Team は、あなたのデバイスだけが読めるよう暗号化したストレージのコピーをホストします。</string>
+    <string name="storage_hosted_line">コンピューティングプランと Team は、あなたのデバイスだけが読めるよう暗号化したストレージのコピーをホストします。</string>
     <string name="storage_indexer">ストアインデクサー</string>
     <string name="storage_keys_missing">このスマートフォンのストレージはバックアップから戻りましたが、鍵は戻っていません。復元で鍵が戻ります。復元しないと、このストレージは読めません。</string>
     <string name="storage_kind_directory">チーム名簿</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">現在 %1$s 使用中</string>
     <string name="storage_where_devices">データはあなたのデバイスにあり、バックアップがオンなら Apple または Google にある携帯電話の暗号化されたバックアップにもあります。</string>
     <string name="storage_where_devices_only">データはあなたのデバイスにあります。</string>
+    <string name="storage_where_not_known">データの保存場所はまだわかっていません。</string>
     <string name="store_paywall_pay_crypto">ur.io で暗号資産で支払う</string>
     <string name="store_paywall_redeem_gift_code">ギフトコードを引き換える</string>
     <string name="store_paywall_russia">Google Play はロシアでの支払いを受け付けられません。</string>

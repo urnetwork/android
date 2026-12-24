@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">Новые файлы, письма и история не сохраняются там, пока не появится место. Чтение и удаление работают, а входящая почта ждёт у отправителей.</string>
     <string name="storage_full_on_holder">Хранилище на %1$s заполнено</string>
     <string name="storage_hosted">Размещённое хранилище</string>
-    <string name="storage_hosted_line">Pro и Team хранят размещённую копию вашего хранилища, зашифрованную так, что прочитать её могут только ваши устройства.</string>
+    <string name="storage_hosted_line">Планы вычислений и Team хранят размещённую копию вашего хранилища, зашифрованную так, что прочитать её могут только ваши устройства.</string>
     <string name="storage_indexer">Индексатор хранилища</string>
     <string name="storage_keys_missing">Хранилище телефона вернулось из резервной копии, а его ключи нет. Их вернёт восстановление. Без него это хранилище не прочитать.</string>
     <string name="storage_kind_directory">Каталог команды</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">Сейчас занято %1$s</string>
     <string name="storage_where_devices">Ваши данные хранятся на ваших устройствах, а если резервное копирование включено, — ещё и в зашифрованной резервной копии телефона у Apple или Google.</string>
     <string name="storage_where_devices_only">Ваши данные находятся на ваших устройствах.</string>
+    <string name="storage_where_not_known">Пока неизвестно, где находятся ваши данные.</string>
     <string name="store_paywall_pay_crypto">Оплатить криптовалютой на ur.io</string>
     <string name="store_paywall_redeem_gift_code">Активировать подарочный код</string>
     <string name="store_paywall_russia">Google Play не принимает платежи в России.</string>

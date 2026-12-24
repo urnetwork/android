@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">Novos arquivos, e-mails e histórico não são salvos lá até haver espaço. Ler e apagar continuam funcionando, e os e-mails que chegam esperam nos remetentes.</string>
     <string name="storage_full_on_holder">Armazenamento cheio em %1$s</string>
     <string name="storage_hosted">Armazenamento hospedado</string>
-    <string name="storage_hosted_line">O Pro e o Team guardam uma cópia hospedada do seu armazenamento, criptografada para que só seus dispositivos possam lê-la.</string>
+    <string name="storage_hosted_line">Os planos de computação e o Team guardam uma cópia hospedada do seu armazenamento, criptografada para que só seus dispositivos possam lê-la.</string>
     <string name="storage_indexer">Indexador de armazenamento</string>
     <string name="storage_keys_missing">O armazenamento deste celular voltou do backup, mas as chaves não. Sua recuperação as traz de volta; sem ela, este armazenamento não pode ser lido.</string>
     <string name="storage_kind_directory">Diretório da equipe</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">%1$s em uso agora</string>
     <string name="storage_where_devices">Seus dados ficam nos seus dispositivos e, se o backup estiver ativado, no backup criptografado do seu celular com a Apple ou o Google.</string>
     <string name="storage_where_devices_only">Seus dados ficam nos seus dispositivos.</string>
+    <string name="storage_where_not_known">Ainda não se sabe onde estão seus dados.</string>
     <string name="store_paywall_pay_crypto">Pagar com cripto no ur.io</string>
     <string name="store_paywall_redeem_gift_code">Resgatar um código de presente</string>
     <string name="store_paywall_russia">O Google Play não pode aceitar pagamentos na Rússia.</string>

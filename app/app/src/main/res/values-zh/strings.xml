@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">有空间之前，新的文件、邮件和历史记录不会保存在那里。仍可阅读和删除，收到的邮件会在发件方等待。</string>
     <string name="storage_full_on_holder">%1$s 上的存储空间已满</string>
     <string name="storage_hosted">托管存储</string>
-    <string name="storage_hosted_line">Pro 和 Team 会保留一份托管的存储副本，经过加密，只有你的设备能读取。</string>
+    <string name="storage_hosted_line">计算套餐和 Team 会保留一份托管的存储副本，经过加密，只有你的设备能读取。</string>
     <string name="storage_indexer">存储索引器</string>
     <string name="storage_keys_missing">此手机的存储已从备份恢复，但密钥没有。恢复流程会带回密钥；没有密钥，此存储无法读取。</string>
     <string name="storage_kind_directory">团队目录</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">当前已用 %1$s</string>
     <string name="storage_where_devices">你的数据保存在你的设备上；如果开启了备份，也保存在你手机在 Apple 或 Google 的加密备份中。</string>
     <string name="storage_where_devices_only">你的数据保存在你的设备上。</string>
+    <string name="storage_where_not_known">尚不清楚你的数据存放在哪里。</string>
     <string name="store_paywall_pay_crypto">在 ur.io 上用加密货币支付</string>
     <string name="store_paywall_redeem_gift_code">兑换礼品码</string>
     <string name="store_paywall_russia">Google Play 无法在俄罗斯收款。</string>

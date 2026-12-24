@@ -3901,7 +3901,7 @@
     <string name="storage_full_body">New files, mail and history aren’t saved there until there’s room. Reading and deleting still work, and incoming mail waits with its senders.</string>
     <string name="storage_full_on_holder">Storage full on %1$s</string>
     <string name="storage_hosted">Hosted storage</string>
-    <string name="storage_hosted_line">Pro and Team keep a hosted copy of your storage, encrypted so only your devices can read it.</string>
+    <string name="storage_hosted_line">Compute plans and Team keep a hosted copy of your storage, encrypted so only your devices can read it.</string>
     <string name="storage_indexer">Store indexer</string>
     <string name="storage_keys_missing">This phone’s storage came back from its backup, but its keys didn’t. Your recovery brings them back; without it, this storage can’t be read.</string>
     <string name="storage_kind_directory">Team directory</string>
@@ -3977,6 +3977,7 @@
     <string name="storage_used_now">%1$s used now</string>
     <string name="storage_where_devices">Your data lives on your devices, and in your phone’s encrypted backup with Apple or Google if backup is on.</string>
     <string name="storage_where_devices_only">Your data lives on your devices.</string>
+    <string name="storage_where_not_known">It isn’t known yet where your data lives.</string>
     <string name="store_paywall_pay_crypto">Pay with crypto on ur.io</string>
     <string name="store_paywall_redeem_gift_code">Redeem a gift code</string>
     <string name="store_paywall_russia">Google Play can\'t take payments in Russia.</string>

@@ -3837,7 +3837,7 @@
     <string name="storage_full_body">Nové soubory, pošta a historie se tam neuloží, dokud nebude místo. Číst a mazat jde dál a příchozí pošta čeká u odesílatelů.</string>
     <string name="storage_full_on_holder">Úložiště na %1$s je plné</string>
     <string name="storage_hosted">Hostované úložiště</string>
-    <string name="storage_hosted_line">Pro a Team uchovávají hostovanou kopii vašeho úložiště, šifrovanou tak, aby ji mohla číst jen vaše zařízení.</string>
+    <string name="storage_hosted_line">Výpočetní plány a Team uchovávají hostovanou kopii vašeho úložiště, šifrovanou tak, aby ji mohla číst jen vaše zařízení.</string>
     <string name="storage_indexer">Indexer úložiště</string>
     <string name="storage_keys_missing">Úložiště tohoto telefonu se vrátilo ze zálohy, ale jeho klíče ne. Vrátí je obnovení. Bez něj toto úložiště nepůjde přečíst.</string>
     <string name="storage_kind_directory">Adresář týmu</string>
@@ -3913,6 +3913,7 @@
     <string name="storage_used_now">Teď se používá %1$s</string>
     <string name="storage_where_devices">Vaše data jsou ve vašich zařízeních a v šifrované záloze telefonu u Applu nebo Googlu, pokud je záloha zapnutá.</string>
     <string name="storage_where_devices_only">Vaše data jsou na vašich zařízeních.</string>
+    <string name="storage_where_not_known">Zatím není známo, kde jsou vaše data uložena.</string>
     <string name="store_paywall_pay_crypto">Zaplatit kryptoměnou na ur.io</string>
     <string name="store_paywall_redeem_gift_code">Uplatnit dárkový kód</string>
     <string name="store_paywall_russia">Google Play v Rusku nemůže přijímat platby.</string>
