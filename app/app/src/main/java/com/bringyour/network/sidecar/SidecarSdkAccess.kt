@@ -2,6 +2,7 @@ package com.bringyour.network.sidecar
 
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarDeletedNetworkViewController
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,6 +64,14 @@ interface SidecarSdkAccess {
      * instead. Not on the main thread.
      */
     fun ownPresenceKey(): String? = null
+
+    /**
+     * The sdk's page of an account or a team that was deleted while this
+     * phone keeps its data (owner decisions 1170, 1181), for whoever shows
+     * the sign-in screen, and closes it. It needs no sign-in. Null on a host
+     * that runs no Sidecar.
+     */
+    fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

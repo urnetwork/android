@@ -615,16 +615,22 @@ class SettingsViewModel @Inject constructor(
                 teamNetworkName = error?.teamNetworkName,
             )
             val deletedNetworkId = result?.deletedNetworkId
-            viewModelScope.launch {
-                if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
-                if (!deletionCurrent()) {
-                    dismissStaleDeletion()
-                    return@launch
+            ContextCompat.getMainExecutor(context).execute {
+                // before onSuccess signs out, and where this page is gone by now too
+                if (outcome is DeleteAccountOutcome.Deleted && !deletedNetworkId.isNullOrEmpty()) {
+                    (context as? MainApplication)?.eraseDeletedNetwork(signedOutDevice, deletedNetworkId)
                 }
-                _isDeletingAccount.value = false
-                when (outcome) {
-                    is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
-                    is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                viewModelScope.launch {
+                    if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
+                    if (!deletionCurrent()) {
+                        dismissStaleDeletion()
+                        return@launch
+                    }
+                    _isDeletingAccount.value = false
+                    when (outcome) {
+                        is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
+                        is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                    }
                 }
             }
         }

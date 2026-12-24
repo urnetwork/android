@@ -59,11 +59,14 @@ import com.bringyour.network.ui.login.SeedphraseDisplayScreen
 import com.bringyour.network.ui.login.SignInNotice
 import com.bringyour.network.ui.login.NetworkSwitchScreen
 import com.bringyour.network.ui.login.SignInNoticeAlert
+import com.bringyour.network.ui.login.DeletedNetworkScreen
+import com.bringyour.network.ui.login.DeletedNetworkViewModel
 import com.bringyour.network.ui.login.SwitchAccountScreen
 import com.bringyour.network.ui.login.VerifySendError
 import com.bringyour.network.ui.login.signInClientFailureMessage
 import com.bringyour.network.ui.login.switchesNetwork
 import com.bringyour.network.ui.login.toWalletCreateBundle
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
@@ -115,6 +118,15 @@ fun LoginNavHost(
         }
     }
 
+    // an account or a team that is gone and whose data this phone still has:
+    // its page stands in place of the sign-in screens until the person erased
+    // it or put it off. Over an account that is signed in, a switch comes first
+    val deletedNetworks: DeletedNetworkViewModel = hiltViewModel()
+    val deletedNetwork = deletedNetworks.page?.shown()?.takeIf { it.shows && currentNetworkName.isNullOrEmpty() }
+    LaunchedEffect(deletedNetwork == null, signInNotice) {
+        if (deletedNetwork != null && signInNotice == SignInNotice.NetworkDeleted) signInNotice = null
+    }
+
     // the window's size class and fold, for the sign-in screens, their sheets
     // and dialogs (ui/components/AdaptiveLayout.kt), and the touch each dialog
     // and sheet is opened from, so beside a fold it opens on that touch's side
@@ -131,6 +143,8 @@ fun LoginNavHost(
                 AuthCodeLoadingScreen()
             } else if (switchesNetwork(loginViewModel.setLoginError)) {
                 NetworkSwitchScreen()
+            } else if (deletedNetwork != null) {
+                DeletedNetworkScreen(deletedNetwork, deletedNetworks::erase, deletedNetworks::dismiss)
             } else {
 
                 // a new account's saved token without a device client: Finish

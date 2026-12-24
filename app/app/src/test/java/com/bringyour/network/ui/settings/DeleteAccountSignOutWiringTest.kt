@@ -37,6 +37,10 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(deleteAccount.contains("accountDeletionSession !== session"))
         assertTrue(deleteAccount.contains("onSuccess(signedOutDevice, deletedNetworkId)"))
         assertFalse(deleteAccount.contains("teamDelete("))
+        // what this phone keeps of it goes before the sign-out, and only once the server has deleted it (owner decision 1170)
+        val erase = deleteAccount.indexOf("eraseDeletedNetwork(signedOutDevice, deletedNetworkId)")
+        val deleted = deleteAccount.indexOf("if (outcome is DeleteAccountOutcome.Deleted && !deletedNetworkId.isNullOrEmpty()) {")
+        assertTrue(deleteAccount, ask < deleted && deleted < erase && erase < deleteAccount.indexOf("onSuccess(signedOutDevice, deletedNetworkId)"))
     }
 
     private fun deletionSuccess(screen: String): String? {
@@ -74,6 +78,8 @@ class DeleteAccountSignOutWiringTest {
         assertFalse(controller.contains("teamDelete("))
         assertFalse(controller.contains("networkDelete("))
         val application = source("MainApplication.kt")
-        assertTrue(application.contains("if (logout(signedOutDevice)) openSignInScreen()"))
+        // the team's data and keys on this phone go first (owner decision 1181)
+        assertTrue(application.contains("eraseDeletedNetwork(signedOutDevice, networkId)\n        if (logout(signedOutDevice)) openSignInScreen()"))
+        assertTrue(application.contains("if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)"))
     }
 }
