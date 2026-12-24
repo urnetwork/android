@@ -60,8 +60,9 @@ class SidecarHostWiringTest {
             assertTrue(follow, start.contains(follow))
         }
         assertTrue(start.contains("ProcessLifecycleOwner.get().lifecycle.addObserver("))
-        assertTrue(start.contains("tell { setForeground(true) }"))
-        assertTrue(start.contains("tell { setForeground(false) }"))
+        // the shell hears it beside the host: its moving icons ask for nothing while the app is behind
+        assertTrue(start.contains("gate.setForeground(true)\n                tell { setForeground(true) }"))
+        assertTrue(start.contains("gate.setForeground(false)\n                tell { setForeground(false) }"))
         assertTrue(start.contains("deviceManager.addDeviceChangeListener"))
         assertTrue(start.contains("deviceManager.jwtFlow.collect"))
         assertTrue(start.contains("teamSignIns.changes.collect { updateAccount() }"))

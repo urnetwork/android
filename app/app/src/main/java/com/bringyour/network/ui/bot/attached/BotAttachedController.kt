@@ -169,7 +169,7 @@ internal class SdkBotAttachedController(
         session = run.session,
         project = run.project,
         harness = run.harness,
-        model = run.model,
+        model = run.modelName,
         effort = run.effort,
         task = run.task,
         sentMillis = run.sentMillis,
@@ -201,7 +201,7 @@ internal class SdkBotAttachedController(
             version = send.version,
             step = send.step,
             task = send.task,
-            model = send.model,
+            model = send.modelName,
             sessions = sdkValues(sessions.len(), sessions::get, ::session),
             sessionCount = send.sessionCount.toInt(),
             canSearch = send.canSearch,
@@ -226,6 +226,6 @@ internal class SdkBotAttachedController(
     }
 
     private fun session(session: SidecarAttachedSession) = BotAttachedSession(
-        session.key, session.device, session.project, session.session, session.harness, session.model, session.effort, session.permission, session.busy,
+        session.key, session.device, session.project, session.session, session.harness, session.modelName, session.effort, session.permission, session.busy,
     )
 }

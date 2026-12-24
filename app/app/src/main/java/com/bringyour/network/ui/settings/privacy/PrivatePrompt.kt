@@ -13,9 +13,11 @@ internal data class PrivatePrompt(
     val agent: String = "",
     val task: String = "",
     val call: String = "",
+    // how long the call is, and how many characters of it and of the task draw nothing: the sdk writes those out
+    val callLength: Int = 0,
+    val hidden: Int = 0,
     val tainted: Boolean = false,
     val destination: String = "",
-    val warning: String = "",
     // a SidecarHumanInputAddress* reason to read [destination] twice
     val flag: String = "",
     val provider: String = "",
@@ -34,7 +36,7 @@ internal data class PrivateField(val label: String, val saved: Boolean = false, 
 internal fun SidecarHumanInputSnapshot.toUi(): PrivatePrompt {
     val list = fields
     return PrivatePrompt(
-        version, if (canSubmit) "here" else "", agent, task, call, tainted, destination, warning, provider = provider, label = label, egress = egress,
+        version, answer, agent, task, call, callCharCount.toInt(), hiddenCount.toInt(), tainted, destination, destinationFlag, provider = provider, label = label, egress = egress,
         fields = if (list == null) emptyList() else sdkValues(list.len(), list::get) { PrivateField(it.label, it.saved, it.canUseForRun, it.canSave) },
         ended = endedReason,
         pending = pendingCount.toInt(),

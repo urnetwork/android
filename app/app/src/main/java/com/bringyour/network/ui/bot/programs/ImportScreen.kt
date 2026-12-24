@@ -10,7 +10,6 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
@@ -22,6 +21,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.sdk.Sdk
 import java.util.Locale
 
@@ -46,12 +46,14 @@ internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Uni
         untrusted = stringResource(R.string.bot_run_untrusted_text),
         agents = stringResource(R.string.bot_agents_title),
     )
+    // another wrote the file, and the model picked for an agent changes nothing in it
+    val asked = file?.let { rememberKitAskedPage(it.sha256) }
     KitScreen(
         title = stringResource(R.string.programs_import),
         onBack = onBack,
-        foot = if (file == null) null else ({ ReviewFoot(ui.review, stringResource(R.string.programs_add), actions::review, actions::add) }),
+        foot = if (file == null) null else ({ ReviewFoot(ui.review, stringResource(R.string.programs_add), actions::review, actions::add, read = asked?.read == true) }),
     ) {
-        KitColumn {
+        ReviewColumn(asked, ui.review) {
             when {
                 file != null -> {
                     note(text.notice, key = "notice")
@@ -61,7 +63,7 @@ internal fun ImportFrame(ui: ImportUi, actions: ImportActions, onBack: () -> Uni
                 else -> block("unread") {
                     val refused = ui.review.problemId == Sdk.SidecarReviewProblemRefused
                     KitMessage(
-                        if (refused) stringResource(R.string.programs_import_unreadable) else reviewProblemWords(ui.review.problemId).orEmpty(),
+                        if (refused) stringResource(R.string.programs_import_unreadable) else reviewProblemWords(ui.review.problemId, ui.review.problemDeviceName).orEmpty(),
                         action = if (refused) {
                             KitAction(stringResource(R.string.programs_import_file), onClick = actions::pick)
                         } else {

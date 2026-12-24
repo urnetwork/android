@@ -1,6 +1,13 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTextInput
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
@@ -30,13 +37,18 @@ import com.bringyour.network.ui.account.connected.ConnectedSiteUi
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRowValue
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import java.time.YearMonth
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -57,6 +69,49 @@ class BridgeScreenshotTest : ScreenshotTest() {
             onBack = {},
         )
     }
+
+    // a wide page has both lists, each with its own search
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun expandedDevicesBesideOne() = capture("bridge-devices-beside-expanded", Route.Bridge) {
+        Beside(searched().copy(devicesQuery = "Build", query = "8080"), actions)
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun eachListIsSearchedAlone() {
+        val asked = mutableListOf<String>()
+        var ui by mutableStateOf(searched())
+        val searching = object : BridgeActions {
+            override fun searchDevices(query: String) {
+                asked += "devices $query"
+            }
+
+            override fun searchEndpoints(query: String) {
+                asked += "endpoints $query"
+            }
+        }
+        compose.setContent { URNetworkTheme { Beside(ui, searching) } }
+        val devices = compose.onNodeWithContentDescription("Search devices")
+        val endpoints = compose.onNodeWithContentDescription("Search names, ports and addresses")
+        endpoints.performTextInput("80")
+        devices.performTextInput("Build")
+        assertEquals(listOf("endpoints 80", "devices Build"), asked)
+        // another device's endpoints start with an empty search, and the devices keep theirs
+        ui = ui.copy(device = ui.devices.rows.last())
+        compose.waitForIdle()
+        assertEquals(listOf("Build", ""), listOf(devices.typed(), endpoints.typed()))
+    }
+
+    private fun SemanticsNodeInteraction.typed() = fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+
+    @Composable
+    private fun Beside(ui: BridgeUi, actions: BridgeActions) = KitPanes(
+        detail = { BridgeEndpointsFrame(ui, host, actions, onBack = {}) },
+        onCloseDetail = {},
+    ) { BridgeDevicesFrame(ui, host, actions, onBack = {}) }
+
+    private fun searched() = bridge().copy(showDeviceSearch = true, showEndpointSearch = true, device = thisDevice)
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -94,23 +149,24 @@ class BridgeScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
-    fun expandedVisitorSignIn() = capture("bridge-sign-in-expanded", Route.Bridge) {
-        BridgeSignInFrame(
-            BridgeSignInUi(
-                content, "notes.example.test", canEditRules = true, fixedId = "", signInOn = true,
-                audienceId = Sdk.SidecarBridgeAudienceInvited, visitorsPayId = Sdk.SidecarBridgePayOff,
-                routes = listOf(
-                    BridgeRouteUi("/", Sdk.SidecarBridgeRouteRequired, fixed = true),
-                    BridgeRouteUi("/about", Sdk.SidecarBridgeRoutePublic, fixed = false),
-                ),
-                invites = listOf("sam@example.test"),
-                routeErrorId = "", inviteErrorId = "", edited = true, canSave = true, editDropped = false, save = null,
+    fun expandedVisitorSignIn() = capture("bridge-sign-in-expanded", Route.Bridge) { SignIn() }
+
+    @Composable
+    private fun SignIn() = BridgeSignInFrame(
+        BridgeSignInUi(
+            content, "notes.example.test", canEditRules = true, fixedId = "", signInOn = true,
+            audienceId = Sdk.SidecarBridgeAudienceInvited, visitorsPayId = Sdk.SidecarBridgePayOff,
+            routes = listOf(
+                BridgeRouteUi("/", Sdk.SidecarBridgeRouteRequired, fixed = true),
+                BridgeRouteUi("/about", Sdk.SidecarBridgeRoutePublic, fixed = false),
             ),
-            host,
-            object : BridgeSignInActions {},
-            onBack = {},
-        )
-    }
+            invites = listOf("sam@example.test"),
+            routeErrorId = "", inviteErrorId = "", edited = true, canSave = true, editDropped = false, save = null,
+        ),
+        host,
+        object : BridgeSignInActions {},
+        onBack = {},
+    )
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -143,25 +199,20 @@ class BridgeScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactSaveParts() = capture("bridge-save-parts-compact", Route.Bridge) {
-        BridgeSaveContent(
-            BridgeSaveUi(
-                1, Sdk.SidecarBridgeSaveApproval, endsCharges = false, approvalId = "",
-                parts = listOf(
-                    BridgeSavePart(Sdk.SidecarBridgePartInvites, Sdk.SidecarBridgeStepDone),
-                    BridgeSavePart(Sdk.SidecarBridgePartRoutes, Sdk.SidecarBridgeSaveApproval),
-                    BridgeSavePart(Sdk.SidecarBridgePartSignIn, Sdk.SidecarBridgePartLeft),
-                ),
+        val save = BridgeSaveUi(
+            1, Sdk.SidecarBridgeSaveApproval, endsCharges = false, approvalId = "",
+            parts = listOf(
+                BridgeSavePart(Sdk.SidecarBridgePartInvites, Sdk.SidecarBridgeStepDone),
+                BridgeSavePart(Sdk.SidecarBridgePartRoutes, Sdk.SidecarBridgeSaveApproval),
+                BridgeSavePart(Sdk.SidecarBridgePartSignIn, Sdk.SidecarBridgePartLeft),
             ),
-            object : BridgeSignInActions {},
         )
+        DialogOver(page = { SignIn() }) { BridgeSaveContent(save, object : BridgeSignInActions {}) }
     }
 
     private val host = SidecarHostState.Online
     private val content = PageRead(KitShown(KitBody.Content))
     private val actions = object : BridgeActions {}
-
-    // long enough ago that its words don't change while the test runs
-    private val hour = System.currentTimeMillis() - 90 * 60 * 1000
 
     private val thisDevice = BridgeDeviceUi(
         "this", "Phone", "phone", "100.64.0.1", "this_device", Sdk.SidecarBridgeStatusOk,
@@ -186,6 +237,7 @@ class BridgeScreenshotTest : ScreenshotTest() {
         endpointCount = 3,
         showDeviceSearch = false,
         showEndpointSearch = false,
+        devicesQuery = "",
         query = "",
         devices = window(
             listOf(
@@ -217,8 +269,11 @@ class BridgeScreenshotTest : ScreenshotTest() {
         change = null,
     )
 
+    // another year's, whose date is drawn the same whenever this runs
+    private val signedIn = ZonedDateTime.of(2025, 12, 3, 12, 0, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli()
+
     private fun site(address: String, section: String, paying: Boolean) = ConnectedSiteUi(
-        key = "https://$address", group = section, address = address, signedInMillis = hour, deviceName = "Phone",
+        key = "https://$address", group = section, address = address, signedInMillis = signedIn, deviceName = "Phone",
         paying = paying, refreshing = false, byteCount = 120_000_000, usageMonth = if (paying) YearMonth.of(2026, 12) else null,
         canRevoke = paying, canForget = true,
     )

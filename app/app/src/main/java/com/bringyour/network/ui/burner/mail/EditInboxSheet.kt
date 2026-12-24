@@ -181,7 +181,7 @@ internal fun ColumnScope.EditInboxFoot(ui: InboxEditUi?, actions: InboxEditActio
     if (ui == null) return
     var deleting by remember(ui.address) { mutableStateOf(false) }
     val deletes = ui.act == Sdk.SidecarMailInboxActDelete
-    val said = taskWords(ui.task, R.string.burner_group_write_unknown) { R.string.burner_unavailable }
+    val said = taskWords(ui.task, R.string.burner_group_write_unknown) { R.string.models_change_failed }
     if (said != null) KitNote(said)
     val delete = KitAction(stringResource(R.string.burner_inbox_delete), danger = true, enabled = !ui.task.running) { deleting = true }
     KitButton(

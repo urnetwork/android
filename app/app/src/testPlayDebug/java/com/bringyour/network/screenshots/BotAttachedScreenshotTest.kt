@@ -1,6 +1,5 @@
 package com.bringyour.network.screenshots
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -19,11 +18,9 @@ import com.bringyour.network.ui.bot.attached.BotAttachedPanes
 import com.bringyour.network.ui.bot.attached.BotAttachedPrompt
 import com.bringyour.network.ui.bot.attached.BotAttachedRun
 import com.bringyour.network.ui.bot.attached.BotAttachedSend
-import com.bringyour.network.ui.bot.attached.BotAttachedSendContent
-import com.bringyour.network.ui.bot.attached.BotAttachedSendFoot
+import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
 import com.bringyour.network.ui.bot.attached.BotAttachedSession
 import com.bringyour.network.ui.bot.attached.BotAttachedUi
-import com.bringyour.network.ui.bot.attached.botAttachedSendTitle
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitScreen
@@ -101,6 +98,15 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun whatTheHarnessSends() = sheet("bot-attached-disclosure-compact", terms)
 
+    // longer than its place, it says so, and its acceptance waits for its end (decision 1156)
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = 2f)
+    fun whatTheHarnessSendsInTheLargestText() = sheet("bot-attached-disclosure-large-font-compact", manyTerms)
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun whatTheHarnessSendsInALowWindow() = sheet("bot-attached-disclosure-large-font-compact-height", manyTerms)
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anAnswerIsForThePromptThatWasDrawn() {
@@ -133,16 +139,12 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    // the sheet's inside, on a page: the sheet itself is a window of its own
     private fun sheet(name: String, send: BotAttachedSend) {
         val actions = object : BotAttachedActions {}
         compose.setContent {
             Window {
-                KitScreen(title = botAttachedSendTitle(send), onBack = {}, foot = { BotAttachedSendFoot(send, actions) }) {
-                    Column(Modifier.padding(horizontal = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-                        BotAttachedSendContent(send, actions)
-                    }
-                }
+                Cards(sample, actions)
+                BotAttachedSendSheet(send, actions)
             }
         }
         compose.captureWindow(name)
@@ -210,6 +212,15 @@ class BotAttachedScreenshotTest : ScreenshotTest() {
         disclosure = BotAttachedDisclosure(
             "Claude Code reads the task and the files of its folder, and sends what it reads to Anthropic.",
             exposed = listOf("The task you send", "Files in ~/work/web that it opens"), private = listOf("Your other sessions"), asks = "It asks before it runs a command.",
+        ),
+    )
+
+    private val manyTerms = terms.copy(
+        disclosure = terms.disclosure?.copy(
+            exposed = listOf(
+                "The task you send", "Files in ~/work/web that it opens", "The output of the commands it runs", "The names of the branches and the last commits",
+                "The names of the tools and services this session has connected",
+            ),
         ),
     )
 }

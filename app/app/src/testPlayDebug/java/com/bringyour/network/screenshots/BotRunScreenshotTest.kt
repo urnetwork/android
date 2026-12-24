@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -84,6 +85,10 @@ import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.settings.approvals.ApprovalField
+import com.bringyour.network.ui.settings.approvals.ApprovalNote
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.ApprovalValue
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.sdk.Sdk
@@ -150,6 +155,20 @@ class BotRunScreenshotTest : ScreenshotTest() {
         draft = TextFieldValue("Keep the old format too"),
     )
 
+    // the core's own error is no sentence for a person; what was typed stays to be sent again
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun aMessageThatWasNotSent() {
+        page(
+            "bot-run-send-failed-compact",
+            run.copy(notice = BotRunNotice(Sdk.SidecarBotNoticeSendFailed, "the harness config cannot be read now")),
+            draft = TextFieldValue("Keep the old format too"),
+        )
+        compose.onNodeWithText("Your message wasn\u2019t sent").assertExists()
+        compose.onNodeWithText("harness config", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Keep the old format too").assertExists()
+    }
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aDeviceThatCannotOpen() = page("bot-run-failed-compact", BotRunUi(PageRead(KitShown(KitBody.Failed, retry = true))), thread = null)
@@ -159,8 +178,29 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalWaits() = page("bot-run-approval-compact") { BotApprovalCard(approval, onDecide = {}) }
 
+    // half the window is not enough for all of it: it says that it goes on, and Approve waits for its end
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
+    fun aLongApprovalWaits() = page("bot-run-approval-long-compact") { BotApprovalCard(longApproval, onDecide = {}) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun anApprovalInWords() = page("bot-run-approval-words-compact") {
+        val push = ApprovalPage(
+            worded = true,
+            meanings = listOf(ApprovalNote("", id = "does_push")),
+            fields = listOf(
+                ApprovalField("repository", "", values = listOf(ApprovalValue("repository", Sdk.SidecarApprovalValueContent, "github.com/acme/web"))),
+                ApprovalField("branch", "", values = listOf(ApprovalValue("branch", Sdk.SidecarApprovalValueContent, "fix-login"))),
+                ApprovalField("new_commits", "", values = listOf(ApprovalValue("new_commits", Sdk.SidecarApprovalValueCount, number = 1))),
+                ApprovalField("commits", "", values = listOf(ApprovalValue("commits", Sdk.SidecarApprovalValueContent, "Keep the session after a restart")), outside = true),
+            ),
+            warnings = listOf(ApprovalNote("", id = Sdk.SidecarApprovalNoteRequestReadOutside)),
+        )
+        BotApprovalCard(approval.copy(page = push), onDecide = {})
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun anApprovalForAnotherDevice() = page("bot-run-approval-elsewhere-compact") {
         BotApprovalElsewhere(BotThreadApproval("a2", "git push origin main", tainted = true, parked = true, devices = listOf("dana-phone", "dana-laptop"), moreDevices = true))
     }
@@ -183,14 +223,18 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
     fun aLongApprovalInALowWindow() {
-        val long = approval.copy(text = "git push origin fix-login\n\nto github.com/acme/web\n" + (1..40).joinToString("\n") { "auth/session_$it.go" })
-        page("bot-run-approval-large-font-compact-height") { BotApprovalCard(long, onDecide = {}) }
+        page("bot-run-approval-large-font-compact-height") { BotApprovalCard(longApproval, onDecide = {}) }
         val lines = with(compose.density) { (24.sp * 2).toDp() }
         assertTrue("two lines of the thread", lines <= compose.onNodeWithText("Needs your approval").getUnclippedBoundsInRoot().top)
         for (button in listOf("Deny", "Approve")) {
             val node = compose.onNodeWithText(button).fetchSemanticsNode()
             assertEquals(button, node.size.height.toFloat(), node.boundsInRoot.height, 1f)
         }
+        // and so does the way to its end, which Approve waits for
+        compose.onNodeWithText("Approve").assertIsNotEnabled()
+        compose.onNodeWithText("More below").assertIsDisplayed().performClick()
+        compose.onNodeWithText("More below").assertDoesNotExist()
+        compose.onNodeWithText("Approve").assertIsEnabled()
     }
 
     // beside the agents there's no room for the session's name and the pills on one line
@@ -418,11 +462,11 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotThreadTool(
                 "edit", "auth/session.go", Sdk.SidecarThreadToolDone, 90,
                 diff = BotThreadDiff(
-                    listOf(BotThreadDiffLine("-if token.Expired() {", removed = true), BotThreadDiffLine("+if token.ExpiredAt(now) {", added = true)), 1, 1,
+                    listOf(BotThreadDiffLine("-\tif token.Expired() {", removed = true), BotThreadDiffLine("+\tif token.ExpiredAt(now) {", added = true)), 1, 1,
                 ),
             ),
         ),
-        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground, jobReason = "It takes longer than a minute")),
+        row("6", Sdk.SidecarThreadTool, BotThreadTool("bash", "npm run build", Sdk.SidecarThreadToolBackground)),
         row(
             "7", Sdk.SidecarThreadPlan,
             BotThreadPlan("Fix the login form", steps = listOf(BotThreadPlanStep("s2", "Run the whole test suite", "", "doing")), totalStepCount = 4, doneCount = 2, togetherCount = 2),
@@ -452,6 +496,8 @@ class BotRunScreenshotTest : ScreenshotTest() {
         "a1", 3, "r1", now, "git push origin fix-login\n\nto github.com/acme/web\n1 commit, 2 files\n\nauth/session.go\nauth/session_test.go",
         tainted = true, canApprove = true, canDeny = true,
     )
+
+    private val longApproval = approval.copy(text = "git push origin fix-login\n\nto github.com/acme/web\n" + (1..40).joinToString("\n") { "auth/session_$it.go" })
 
     private val card = BotRunCard(
         "r1", 7, Sdk.SidecarRunFirstPass, dueMillis = now + 34 * 60_000, dueFrom = Sdk.SidecarRunDueProposal, remainingMinutes = 4, firstCount = 3, firstCheckedCount = 1,

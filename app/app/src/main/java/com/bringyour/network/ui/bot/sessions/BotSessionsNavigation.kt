@@ -20,6 +20,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.bot.BotRunViewModel
 import com.bringyour.network.ui.bot.agents.BotAgentCardRoute
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
+import com.bringyour.network.ui.bot.goapps.GoAppEditor
 import com.bringyour.network.ui.bot.harnesses.BotHarnessesPage
 import com.bringyour.network.ui.bot.leftopen.BotLeftOpenRoute
 import com.bringyour.network.ui.bot.models.PickerScreen
@@ -85,8 +86,9 @@ private fun switchModel(navController: NavHostController): SwitchModel {
  * A run's session opened from another Bot page, an agent's card (T8), whose
  * [content] gets the opener: given a run and its agent's name, T1 takes the
  * agent here that holds the run's session and shows, or Switch (T10) opens
- * over the page, after which T1 takes the agent that goes on with it. The
- * sessions are read only once a run is opened.
+ * over the page, after which T1 takes the agent that goes on with it. One that
+ * another harness has open is watched on its own page. The sessions are read
+ * only once a run is opened.
  */
 @Composable
 internal fun BotSessionOpener(
@@ -112,7 +114,7 @@ internal fun BotSessionOpener(
             opening = null
         }
     }
-    BotSessionSheets(ui, switchModel(navController), viewModel.actions) { navController.openInRun(home, it) }
+    BotSessionSheets(ui, switchModel(navController), viewModel.actions, onJoin = { navController.navigate(it) }) { navController.openInRun(home, it) }
 }
 
 /** A page of the Bot tab, which slides in over the one it was opened from. */
@@ -151,9 +153,11 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     run?.selectSession(agentId)
                 }
             },
+            onJoin = { navController.navigate(it) },
             onBack = { navController.popBackStack() },
         )
     }
+    botPage<BotRemoteSessionRoute> { BotRemoteSessionPage(hiltViewModel(), onBack = { navController.popBackStack() }) }
     botPage<BotSwitchModelRoute> {
         PickerScreen(
             target = remember { PickerTarget(choice = true) },
@@ -170,6 +174,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
             viewModel = hiltViewModel(),
             onSkills = { navController.navigate(BotProgramsPage.Skills) },
             onImport = { name -> navController.navigate(BotProgramsPage.SkillImport(name)) },
+            onSession = { navController.navigate(it) },
             onBack = { navController.popBackStack() },
             onCreate = plans?.let { { it.openEnclave(false) } },
         )
@@ -179,6 +184,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
         BotSessionOpener(navController) { openRun ->
             page(
                 object : ProgramsRoutes {
+                    override val editor = run?.let { GoAppEditor(it.files, it.fileHost) }
+
                     override fun back() {
                         navController.popBackStack()
                     }
@@ -191,6 +198,8 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
                     override fun talk(agentId: String) = navController.openInRun(run, agentId)
                     override fun problem(programId: String, key: String) = navController.navigate(BotLeftOpenRoute(programId = programId, itemKey = key))
                     override fun memory() = navController.navigate(SettingsMemoryRoute)
+                    override fun approvals() = navController.navigate(Route.PendingApprovals)
+                    override fun moveStorage() = navController.navigate(Route.StorageMove)
                     override fun open(page: BotProgramsPage) = navController.navigate(page)
                 },
             )

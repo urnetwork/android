@@ -19,6 +19,8 @@ internal data class ReviewUi(
     // an Sdk.SidecarReviewStage* and a SidecarReviewProblem* value
     val stageId: String = "",
     val problemId: String = "",
+    // the device that the move of the storage waits for, where that is the problem
+    val problemDeviceName: String = "",
     val reviewing: Boolean = false,
     val acting: Boolean = false,
     val canReview: Boolean = false,
@@ -45,6 +47,7 @@ internal fun SidecarReview.toUi() = ReviewUi(
     version = version,
     stageId = stage,
     problemId = problem,
+    problemDeviceName = problemDeviceName,
     reviewing = reviewing,
     acting = acting,
     canReview = canReview,

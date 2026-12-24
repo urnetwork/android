@@ -1,8 +1,8 @@
 package com.bringyour.network
 
 import com.bringyour.network.ui.bot.files.BotFileShareCache
+import com.bringyour.network.ui.burner.mail.startMailFiles
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Intent
@@ -32,6 +32,7 @@ import com.bringyour.network.analytics.WHITELIST_PROBE_LOG_TAG
 import com.bringyour.network.analytics.WhitelistProbeStep
 import java.net.HttpURLConnection
 import java.net.URL
+import androidx.activity.ComponentActivity
 import androidx.core.content.ContextCompat
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -66,6 +67,7 @@ import kotlin.concurrent.thread
 import kotlin.coroutines.resume
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
@@ -1688,6 +1690,7 @@ class MainApplication : Application(), Configuration.Provider {
     private fun prepareSdkStartup() {
         // Remove the previous process's private, temporary share handoffs.
         runCatching { BotFileShareCache.start(this) }
+        runCatching { startMailFiles(this) }
         if (0 < BuildConfig.URNETWORK_MEMORY_PROFILE_RATE_BYTES) {
             // Diagnostic profile AARs are linked with this same startup rate;
             // repeat it here before the workload to make the app/build contract
@@ -3486,15 +3489,27 @@ class MainApplication : Application(), Configuration.Provider {
      * For the main screen [activity], where it is created and each time it
      * starts: with no signed-in device it starts the sign-in screen and
      * finishes, and the caller returns at once (true)
-     * (SignInScreen.leaveSignedOutMainScreen). Main thread.
+     * (SignInScreen.leaveSignedOutMainScreen). The same when the person it was
+     * made for signed out and another signed in, whose own main screen starts
+     * instead (MainScreens). Main thread.
      */
-    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {
+    fun leaveMainScreenIfSignedOut(activity: ComponentActivity): Boolean {
         return SignInScreen.leaveSignedOutMainScreen(
             activity,
             signedIn = device != null,
             signInIntent = { Intent(activity, LoginActivity::class.java) },
             refused = ::signInScreenRefused,
+        ) || MainScreens.leaveAnotherPersons(
+            activity,
+            person = signedInPerson(deviceManager.jwtFlow.value),
+            mainScreen = { Intent(activity, MainActivity::class.java) },
+            refused = ActivityStart.logRefusal("the main screen's start for another account"),
         )
+    }
+
+    /** For a main screen just created, which another person's sign-in ends (MainScreens). Main thread. */
+    fun finishMainScreenWhenAnotherSignsIn(activity: ComponentActivity) {
+        MainScreens.finishWhenAnotherSignsIn(activity, deviceManager.jwtFlow.map(::signedInPerson))
     }
 
     /** The system's refusal of a start of the sign-in screen, logged: nothing retries it. */

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
@@ -17,6 +18,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -28,14 +30,15 @@ import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
-import com.bringyour.network.ui.kit.KitSkeleton
-import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
+import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -48,6 +51,9 @@ internal fun ModelSettingsScreen(
     // T4 for a type of task
     openPicker: (String) -> Unit,
     openPlans: (() -> Unit)? = null,
+    openTuning: (() -> Unit)? = null,
+    // T69, for the person's unattended runs
+    openReviewer: (() -> Unit)? = null,
     viewModel: ModelSettingsViewModel = hiltViewModel(),
 ) {
     val host by viewModel.host.collectAsState()
@@ -65,7 +71,7 @@ internal fun ModelSettingsScreen(
         )
         return
     }
-    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, host)
+    ModelSettingsFrame(ui, viewModel, onBack, openPicker, openDefault = { choosingDefault = true }, openPlans, openTuning, openReviewer, host)
 }
 
 /** T49 over its values. */
@@ -77,6 +83,8 @@ internal fun ModelSettingsFrame(
     openPicker: (String) -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)? = null,
+    openTuning: (() -> Unit)? = null,
+    openReviewer: (() -> Unit)? = null,
     host: SidecarHostState = SidecarHostState.Online,
 ) {
     var places by rememberSaveable { mutableStateOf(false) }
@@ -112,7 +120,7 @@ internal fun ModelSettingsFrame(
         onBack = if (covered) closeDetail else onBack,
     ) {
         KitPanes(detail = detail, onCloseDetail = closeDetail) {
-            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans) { places = true }
+            ModelSettingsList(ui, actions, host, openPicker, openDefault, openPlans, openTuning, openReviewer) { places = true }
         }
     }
     ui.reset?.let { ModelReset(it, actions, host) }
@@ -126,6 +134,8 @@ private fun ModelSettingsList(
     openPicker: (String) -> Unit,
     openDefault: () -> Unit,
     openPlans: (() -> Unit)?,
+    openTuning: (() -> Unit)?,
+    openReviewer: (() -> Unit)?,
     openPlaces: () -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -145,11 +155,12 @@ private fun ModelSettingsList(
                 )
             }
             group("default") { DefaultModel(ui, actions, openDefault) }
-            group("rules") { ModelRules(ui, actions, locale, openPlaces) }
+            group("rules") { ModelRules(ui, actions, locale, openReviewer, openPlaces) }
             ui.cache?.let { cache ->
                 block("cache") { ModelCache(cache, ui.canChange, actions, locale) }
             }
             group("more") {
+                if (openTuning != null) KitRow(stringResource(R.string.tuning_title), end = KitEnd.Go(), onClick = openTuning)
                 if (openPlans != null) KitRow(stringResource(R.string.account_plans), end = KitEnd.Go(), onClick = openPlans)
                 KitRow(stringResource(R.string.picker_reset), enabled = ui.canChange, onClick = actions::openReset)
             }
@@ -191,7 +202,13 @@ private fun DefaultModel(ui: ModelSettingsUi, actions: ModelSettingsActions, ope
 
 /** What the person lets their models do: who may read the work, which run, where, and how their calls leave. */
 @Composable
-private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, locale: Locale, openPlaces: () -> Unit) {
+private fun ModelRules(
+    ui: ModelSettingsUi,
+    actions: ModelSettingsActions,
+    locale: Locale,
+    openReviewer: (() -> Unit)?,
+    openPlaces: () -> Unit,
+) {
     KitRow(
         stringResource(R.string.models_tee_only),
         supporting = stringResource(if (ui.teamTeeOnly) R.string.models_team_tee_floor else R.string.models_tee_only_scope),
@@ -215,6 +232,7 @@ private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, local
             onClick = openPlaces,
         )
     }
+    if (openReviewer != null) KitRow(stringResource(R.string.programs_reviewer), end = KitEnd.Go(), onClick = openReviewer)
     KitRow(
         stringResource(R.string.models_allow),
         supporting = when {
@@ -232,12 +250,7 @@ private fun ModelRules(ui: ModelSettingsUi, actions: ModelSettingsActions, local
 private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSettingsActions, locale: Locale) {
     val percent = NumberFormat.getPercentInstance(locale)
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
-        KitGroup {
-            KitRow(stringResource(R.string.models_cache_longer), supporting = cache.line)
-            cache.shares.forEach { (name, basisPoints) ->
-                KitRow(name, supporting = stringResource(R.string.models_cache_share), end = KitEnd.Value(percent.format(basisPoints / 10_000.0)))
-            }
-        }
+        KitSectionTitle(stringResource(R.string.models_cache_longer))
         KitChoice(
             listOf(
                 KitOption(Sdk.SidecarModelCacheAuto, stringResource(R.string.auto), enabled = enabled),
@@ -246,19 +259,34 @@ private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSett
             cache.mode,
             actions::setCacheLonger,
         )
+        if (cache.line.isNotEmpty()) KitNote(cache.line)
+        if (cache.shares.isNotEmpty()) {
+            KitGroup {
+                cache.shares.forEach { share ->
+                    KitRow(
+                        share.name,
+                        supporting = modelLines(share.fullNames, stringResource(R.string.models_cache_share)),
+                        end = KitEnd.Value(percent.format(share.basisPoints / 10_000.0)),
+                    )
+                }
+            }
+        }
     }
 }
 
 /** What Reset picks for each type of task, read before the one press that does it. */
 @Composable
-private fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, host: SidecarHostState) {
+internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, host: SidecarHostState) {
+    // who would see the work next is in it, to the last line
+    val asked = rememberKitAsked(remember(review.rows) { review.rows.joinToString("\n") })
     KitSheet(
         title = stringResource(R.string.picker_reset),
         onDismiss = actions::cancelReset,
+        asked = asked,
         foot = {
             if (review.changed) KitNote(stringResource(R.string.models_changed))
             KitButton(
-                KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty()) { actions.confirmReset(review.revision) },
+                KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty() && asked.read) { actions.confirmReset(review.revision) },
                 KitWeight.Primary,
                 fill = true,
                 busy = review.saving,

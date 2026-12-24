@@ -1,35 +1,42 @@
 package com.bringyour.network.ui.settings.approvals
 
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
-import com.bringyour.network.ui.bot.balance.PlanRequests
+import com.bringyour.network.ui.bot.balance.LocalPlanSheets
+import com.bringyour.network.ui.kit.KIT_WHOLE
+import com.bringyour.network.ui.bot.balance.PlanRequestList
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitCodeText
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
-import com.bringyour.network.ui.kit.KitFact
-import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitNewest
-import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -38,11 +45,13 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
-import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.kit.text
 import com.bringyour.sdk.Sdk
 
 /** What Pending approvals asks for. An item's version goes with what is said of it, so a decision is of what the person read. */
@@ -102,7 +111,15 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
             }
         }
     }
-    ApprovalsFrame(page.shown(), host, actions, onBack, planRequests = { PlanRequests() })
+    val plans = LocalPlanSheets.current
+    // read here too: the list draws what members ask for only once there is some
+    LifecycleResumeEffect(plans) {
+        plans?.refresh()
+        onPauseOrDispose {}
+    }
+    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+        plans?.let { PlanRequestList(it.ui, it::openRequest) }
+    }
 }
 
 /** The page in its frame, drawn from state alone. */
@@ -113,13 +130,14 @@ internal fun ApprovalsFrame(
     actions: ApprovalsActions,
     onBack: () -> Unit,
     // what members ask to buy, which the network's billing holds and this page's read does not
+    memberAsks: Boolean = false,
     planRequests: @Composable () -> Unit = {},
 ) {
     val detail = ui?.detail
     KitPanes(
         detail = if (detail == null) null else ({ ApprovalDetailPane(ui, detail, actions) }),
         onCloseDetail = actions::closeDetail,
-        list = { ApprovalsList(ui, host, actions, onBack, planRequests) },
+        list = { ApprovalsList(ui, host, actions, onBack, memberAsks, planRequests) },
     )
 }
 
@@ -129,6 +147,7 @@ private fun ApprovalsList(
     host: SidecarHostState,
     actions: ApprovalsActions,
     onBack: () -> Unit,
+    memberAsks: Boolean,
     planRequests: @Composable () -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -138,7 +157,7 @@ private fun ApprovalsList(
         empty = stringResource(R.string.settings_approvals_empty),
         failed = stringResource(R.string.approvals_failed),
     )
-    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId) }
+    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId, it.outcomePresenceId) }
     KitScreen(title = stringResource(R.string.settings_pending_approvals), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noApprovals,
@@ -148,8 +167,9 @@ private fun ApprovalsList(
             onFollowing = actions::atNewest,
             head = {
                 outcome?.let { note(it, key = "outcome") }
-                block("plan-requests") { planRequests() }
-                read(read.shown, words, onRetry = actions::refresh) {}
+                if (memberAsks) block("plan-requests") { planRequests() }
+                // a member's request waits too, so with one the page doesn't say that nothing does
+                if (!memberAsks || read.shown.body != KitBody.Empty || read.shown.stale != KitStale.None) read(read.shown, words, onRetry = actions::refresh) {}
             },
         ) { row -> ApprovalItem(row, selected = row.key == ui?.detail?.key) { actions.open(row) } }
     }
@@ -163,6 +183,7 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
         title = approvalTitle(row.kindId, row.actionId),
         supporting = kitFacts(
             unnamedApprovalAct(row.kindId, row.actionId),
+            row.subject.ifEmpty { null }?.let { pageName(it) },
             row.deviceName,
             if (row.atMillis == 0L) null else pageTime(row.atMillis),
             if (row.refused) stringResource(R.string.approval_refused_here) else null,
@@ -173,28 +194,72 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
     )
 }
 
+/** What the item warns of. What one of its events warns of stands with the event. */
+@Composable
+private fun approvalWarnings(detail: ApprovalDetail): List<ApprovalNote> {
+    val outside = stringResource(R.string.private_outside)
+    return remember(detail, outside) {
+        listOfNotNull(ApprovalNote(outside).takeIf { detail.page.tainted && !detail.page.saysOutside }) + detail.page.warnings
+    }
+}
+
+/** The warnings again where the page scrolls: nobody presses Approve without a sign of them. The rest of a long one is in the page. */
+@Composable
+private fun ApprovalWarningsAtFoot(warnings: List<ApprovalNote>) {
+    val words = warnings.map { approvalSentence(it) ?: it.text }.filter { it.isNotBlank() }.distinct()
+    if (words.isEmpty()) return
+    Text(
+        words.joinToString("\n"),
+        style = KitType.detail,
+        color = KitTone.Caution.text,
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().padding(bottom = KitSpace.s),
+    )
+}
+
 /** One item whole. What it does stands before its decisions, which stay in view under it. */
 @Composable
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
-    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "")
+    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
+    // what the person can do here says that another device decides too
+    val elsewhere = detail.page.instead?.let { approvalSentence(it) ?: it.text } ?: if (detail.elsewhereId.isEmpty()) null else {
+        stringResource(presenceText(detail.elsewhereId) ?: R.string.other_device_no_key_here)
+    }
+    val ids = approvalIds(detail)
+    // the ids for support stand after the request, in two blocks
+    val asked = rememberKitAskedPage(remember(detail) { detail.asked }, after = if (ids.isEmpty()) 0 else 2)
+    val scrolls by remember(asked.scroll) { derivedStateOf { asked.scroll.canScrollForward || asked.scroll.canScrollBackward } }
+    val warnings = approvalWarnings(detail)
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
-        foot = if (!detail.offersApprove && !detail.canDeny && !detail.canRevoke) null else {
-            { ApprovalDecisions(ui, detail, actions) { revoking = true } }
+        foot = if (!detail.decides && detail.page.reasons.isEmpty()) null else {
+            {
+                // where Approve would be
+                if (detail.page.reasons.isNotEmpty()) {
+                    Column(
+                        Modifier.padding(bottom = if (detail.decides) KitSpace.s else KitSpace.none),
+                        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+                    ) { ApprovalNotes(detail.page.reasons, KitTone.Caution) }
+                }
+                if (scrolls && detail.offersApprove) ApprovalWarningsAtFoot(warnings + detail.events.flatMap { it.warnings })
+                if (detail.decides) ApprovalDecisions(ui, detail, read = asked.read, actions) { revoking = true }
+            }
         },
     ) {
         val about = approvalAbout(detail)
-        val ids = approvalIds(detail)
         val safety = stringResource(R.string.team_wait_number)
-        val untrusted = stringResource(R.string.bot_run_untrusted_text)
         val devices = stringResource(R.string.approval_old_devices)
         val support = stringResource(R.string.approval_for_support)
-        KitColumn {
+        KitAskedPage(asked, asks = detail.offersApprove) {
             outcome?.let { note(it, key = "outcome") }
-            if (detail.refusedText.isNotEmpty()) note(detail.refusedText, key = "refused")
-            if (about.isNotEmpty()) group("about") { KitFacts(about) }
+            elsewhere?.let { note(it, key = "elsewhere") }
+            notes("meanings", detail.page.meanings)
+            // before the lines, or they stand under all of what they are about
+            notes("warnings", warnings, KitTone.Caution)
+            if (about.isNotEmpty()) group("about") { ApprovalFieldsCard(about) }
             if (detail.safetyNumber.isNotEmpty()) {
                 title(safety, key = "safety-title")
                 group("safety") {
@@ -202,14 +267,15 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
                     if (detail.asksCompare) {
                         KitRow(
                             title = stringResource(R.string.team_wait_compare),
+                            titleLines = KIT_WHOLE,
                             end = KitEnd.Switch(detail.compared) { actions.compare(detail, it) },
                             enabled = ui.decidingId.isEmpty(),
                         )
                     }
                 }
             }
-            if (detail.text.isNotEmpty()) group("text") { ApprovalText(detail.text) }
-            detail.flags.forEachIndexed { index, flag -> note(flag, key = "flag:$index") }
+            // the core's own text, in English, unless the rest of the page says all that it does
+            if (detail.text.isNotEmpty() && !detail.page.worded) group("text") { ApprovalText(detail.text) }
             events(detail, enabled = ui.decidingId.isEmpty(), actions)
             if (detail.devices.isNotEmpty()) {
                 title(devices, key = "devices-title")
@@ -217,7 +283,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
             }
             if (ids.isNotEmpty()) {
                 title(support, key = "ids-title")
-                group("ids") { KitFacts(ids) }
+                group("ids") { ApprovalFieldsCard(ids) }
             }
         }
     }
@@ -239,7 +305,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
 }
 
 @Composable
-private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions, onRevoke: () -> Unit) {
+private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, read: Boolean, actions: ApprovalsActions, onRevoke: () -> Unit) {
     val idle = ui.decidingId.isEmpty()
     val deny: @Composable () -> Unit = {
         KitButton(
@@ -253,7 +319,7 @@ private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, actions: 
     }
     val approve: @Composable () -> Unit = {
         KitButton(
-            KitAction(stringResource(R.string.bot_run_approve), enabled = detail.canApprove && idle) {
+            KitAction(stringResource(R.string.bot_run_approve), enabled = detail.canApprove && read && idle) {
                 actions.decide(detail, Sdk.SidecarDecisionApprove)
             },
             KitWeight.Primary,
@@ -279,39 +345,52 @@ private fun ApprovalDecisions(ui: ApprovalsUi, detail: ApprovalDetail, actions: 
     }
 }
 
+/** What the page itself says of the item, and then the item's lines. */
 @Composable
-private fun approvalAbout(detail: ApprovalDetail): List<KitFact> = buildList {
-    unnamedApprovalAct(detail.kindId, detail.actionId)?.let { add(KitFact(stringResource(R.string.approval_field_act), it)) }
-    if (detail.deviceName.isNotEmpty()) add(KitFact(stringResource(R.string.device), detail.deviceName))
-    if (detail.atMillis != 0L) add(KitFact(stringResource(R.string.approval_field_raised), pageTime(detail.atMillis)))
-    if (detail.template || 1 < detail.useCount) add(KitFact(stringResource(R.string.settings_approval_uses), kitCount(detail.useCount)))
-    if (detail.asksPresence) {
-        add(KitFact(stringResource(R.string.approval_field_confirm), stringResource(R.string.other_device_presence_required)))
-    }
-    addAll(approvalFacts(detail.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal }))
+private fun approvalAbout(detail: ApprovalDetail): List<ApprovalField> = buildList {
+    unnamedApprovalAct(detail.kindId, detail.actionId)?.let { add(aboutField(R.string.approval_field_act, it)) }
+    if (detail.deviceName.isNotEmpty()) add(aboutField(R.string.device, detail.deviceName))
+    if (detail.atMillis != 0L) add(aboutField(R.string.approval_field_raised, pageTime(detail.atMillis)))
+    if (detail.template || 1 < detail.useCount) add(aboutField(R.string.settings_approval_uses, kitCount(detail.useCount)))
+    if (detail.asksPresence) add(aboutField(R.string.approval_field_confirm, stringResource(R.string.other_device_presence_required)))
+    // that the run read outside content is a warning, and stands over all this
+    addAll(detail.page.fields.filter { it.labelId != Sdk.SidecarApprovalFieldProposal && !it.taints })
 }
 
 // an id tells a person nothing, and says to support which item it was
 @Composable
-private fun approvalIds(detail: ApprovalDetail): List<KitFact> = buildList {
-    if (detail.approvalId.isNotEmpty()) add(KitFact(stringResource(R.string.settings_approval_id), pageAddress(detail.approvalId)))
-    if (detail.deviceId.isNotEmpty()) add(KitFact(stringResource(R.string.approval_field_device_id), pageAddress(detail.deviceId)))
-    if (detail.memberId.isNotEmpty()) add(KitFact(stringResource(R.string.team_people_member_id), pageAddress(detail.memberId)))
-    addAll(approvalFacts(detail.fields.filter { it.labelId == Sdk.SidecarApprovalFieldProposal }))
+private fun approvalIds(detail: ApprovalDetail): List<ApprovalField> = buildList {
+    if (detail.approvalId.isNotEmpty()) add(idField(R.string.settings_approval_id, detail.approvalId))
+    if (detail.deviceId.isNotEmpty()) add(idField(R.string.approval_field_device_id, detail.deviceId))
+    if (detail.memberId.isNotEmpty()) add(idField(R.string.team_people_member_id, detail.memberId))
+    addAll(detail.page.fields.filter { it.labelId == Sdk.SidecarApprovalFieldProposal })
+    addAll(detail.page.support)
 }
 
-/** The lines, each that changes something with what it replaces. */
 @Composable
-private fun approvalFacts(fields: List<ApprovalField>): List<KitFact> {
-    val before = stringResource(R.string.settings_calendar_before)
-    return fields.map { field ->
-        val value = approvalFieldText(field.labelId, field.text)
-        KitFact(
-            label = approvalFieldLabel(field.labelId)?.let { stringResource(it) } ?: field.labelId,
-            value = if (field.changes) value + "\n" + before + ": " + approvalFieldText(field.labelId, field.before) else value,
-            tone = if (field.labelId == Sdk.SidecarApprovalFieldTainted) KitTone.Caution else null,
-        )
-    }
+private fun aboutField(@StringRes label: Int, text: String) = ApprovalField(labelId = "", text = text, name = stringResource(label))
+
+@Composable
+private fun idField(@StringRes label: Int, id: String) =
+    aboutField(label, id).copy(values = listOf(ApprovalValue(id = "", kindId = Sdk.SidecarApprovalValueCode, text = id)))
+
+/** Lines as one child of a group. */
+@Composable
+private fun ApprovalFieldsCard(fields: List<ApprovalField>) =
+    ApprovalFields(fields, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m))
+
+@Composable
+private fun ApprovalNotesOnCard(notes: List<ApprovalNote>, tone: KitTone) {
+    Column(
+        Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) { ApprovalNotes(notes, tone) }
+}
+
+/** Sentences as a block of the page. */
+private fun KitColumnScope.notes(key: Any, notes: List<ApprovalNote>, tone: KitTone? = null) {
+    if (notes.isEmpty()) return
+    block(key) { Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { ApprovalNotes(notes, tone) } }
 }
 
 /** A calendar write's events, each a card of its own with the switch that says whether it goes. */
@@ -324,8 +403,9 @@ private fun KitColumnScope.events(detail: ApprovalDetail, enabled: Boolean, acti
                 end = if (detail.offersApprove && 1 < detail.events.size) KitEnd.Switch(event.on) { actions.setEvent(event, it) } else KitEnd.None,
                 enabled = enabled,
             )
-            KitFacts(approvalFacts(event.fields))
-            event.flags.forEach { KitNote(it, Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)) }
+            // before what they are about, as on the page itself
+            if (event.warnings.isNotEmpty()) ApprovalNotesOnCard(event.warnings, KitTone.Caution)
+            ApprovalFieldsCard(event.fields)
         }
     }
 }
@@ -342,10 +422,7 @@ private fun approvalOperation(operationId: String): String = when (operationId) 
 private fun ApprovalOldDeviceRow(device: ApprovalOldDevice) {
     KitRow(
         title = pageAddress(device.deviceId),
-        supporting = kitFacts(
-            stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
-            if (device.changedAtMillis == 0L) null else stringResource(R.string.bot_sessions_last_active, pageTime(device.changedAtMillis)),
-        ),
+        supporting = stringResource(R.string.approval_device_added, pageTime(device.admittedAtMillis)),
     )
 }
 

@@ -64,7 +64,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
@@ -116,15 +115,20 @@ import com.bringyour.network.ui.account.cloud.CloudMachineLinks
 import com.bringyour.network.ui.account.cloud.CloudMachinesScreen
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
+import com.bringyour.network.ui.account.lostkeys.LostKeysScreen
+import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
 import com.bringyour.network.ui.account.page
 import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.account.keys.providerKeyToOpen
 import com.bringyour.network.ui.account.plans.PlansScreen
+import com.bringyour.network.ui.account.setup.SetUpScreen
+import com.bringyour.network.ui.account.setup.WaitingScreen
 import com.bringyour.network.ui.account.shown
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
@@ -137,6 +141,9 @@ import com.bringyour.network.ui.bot.attached.AttachedTask
 import com.bringyour.network.ui.bot.balance.BalanceScreen
 import com.bringyour.network.ui.bot.balance.ComputeBalanceViewModel
 import com.bringyour.network.ui.bot.balance.computeBalanceRowValue
+import com.bringyour.network.ui.bot.git.GitPages
+import com.bringyour.network.ui.bot.git.GitRoute
+import com.bringyour.network.ui.bot.git.GitScreen
 import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
@@ -151,6 +158,7 @@ import com.bringyour.network.ui.bot.programs.BotProgramsPage
 import com.bringyour.network.ui.bot.run.botRunScreens
 import com.bringyour.network.ui.bot.sessions.botPage
 import com.bringyour.network.ui.bot.sessions.botSessionsScreens
+import com.bringyour.network.ui.bot.tuning.TuningScreen
 import com.bringyour.network.ui.burner.BurnerStartPanes
 import com.bringyour.network.ui.burner.burnerScreens
 import com.bringyour.network.ui.burner.tools.CalendarLinksScreen
@@ -167,6 +175,7 @@ import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
+import com.bringyour.network.ui.components.onTouchDown
 import com.bringyour.network.ui.components.overlays.FullScreenOverlay
 import com.bringyour.network.ui.components.overlays.OverlayMode
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedMainOverlay
@@ -208,6 +217,11 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.KitTabMark
+import com.bringyour.network.ui.kit.LocalAddSignIn
+import com.bringyour.network.ui.kit.LocalLostKeys
+import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -246,12 +260,15 @@ import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.viewmodels.SolanaPaymentViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.shell.ShellBarLine
+import com.bringyour.network.ui.shell.SectionLinks
+import com.bringyour.network.ui.shell.ShellWarningLine
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellTabBadge
 import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
-import com.bringyour.network.ui.shell.shellNavigationLayout
+import com.bringyour.network.ui.shell.shellNavigation
+import com.bringyour.network.ui.shell.shellTabSpoken
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -294,8 +311,7 @@ fun MainNavHost(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -331,7 +347,7 @@ fun MainNavHost(
         // over every screen, to see where each touch goes down; its children
         // measure as they did directly in the window
         Box(
-            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor),
+            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor).onTouchDown(mainNavViewModel.touched),
             propagateMinConstraints = true,
         ) {
         // the flavors that sell outside a store share one crypto invoice in the
@@ -344,8 +360,7 @@ fun MainNavHost(
         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
         overlayViewModel = overlayViewModel,
         animateIn = animateIn,
-        targetLink = targetLink,
-        defaultLocation = defaultLocation,
+        link = link,
         activityResultSender = activityResultSender,
         bundleStore = bundleStore,
         isPro = isPro,
@@ -370,8 +385,7 @@ private fun MainNavHostContent(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     overlayViewModel: OverlayViewModel,
     animateIn: Boolean,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: com.bringyour.network.MainLink,
     activityResultSender: ActivityResultSender?,
     bundleStore: BundleStore?,
     isPro: Boolean,
@@ -441,8 +455,10 @@ private fun MainNavHostContent(
     // the bar or the rail from the window size class and posture, never the
     // device: the rail from medium width in a window at least 480 dp tall,
     // the bar otherwise and in tabletop (navigationLayoutFor). The shell's
-    // named tabs take the rail in a lower window too, where it holds them
-    val navigationLayout = shellNavigationLayout(windowLayout, shell.titled, shell.tabs.size)
+    // named tabs take the rail in a lower window too, where it holds them,
+    // smaller or without their names where the height is short
+    val navigation = shellNavigation(windowLayout, shell.titled, shell.tabs.size)
+    val navigationLayout = navigation.layout
     val navSuiteLayoutType = when (navigationLayout) {
         NavigationLayout.Rail -> NavigationSuiteType.NavigationRail
         NavigationLayout.BottomBar -> NavigationSuiteType.NavigationBar
@@ -452,7 +468,7 @@ private fun MainNavHostContent(
 
     val nestedLinkScaffoldState = rememberBottomSheetScaffoldState(
         bottomSheetState = rememberStandardBottomSheetState(
-            initialValue = if (defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
+            initialValue = if (link.defaultLocation != null) SheetValue.Expanded else SheetValue.Hidden,
             skipHiddenState = false
         )
     )
@@ -532,7 +548,7 @@ private fun MainNavHostContent(
      * already running behind the launcher.
      */
     val widgetApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bringyour.network.MainApplication
-    val widgetRoute by (widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)).collectAsState()
+    val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))
     if (sidecarShell && widgetApp != null) {
         com.bringyour.network.ui.bot.providers.ProviderDialog(widgetApp.providerInbox)
     }
@@ -543,14 +559,13 @@ private fun MainNavHostContent(
             if (landing.tap) {
                 // the dashboard widget and the "connect" email link do what a tap on the Connect tab does
                 selectTopLevelRoute(tab)
-            } else {
+            } else if (tab != currentTopLevelRoute) {
+                // the tab that shows stays as it stands, with what is open over its page
                 showTopLevelRoute(tab)
                 mainNavViewModel.setCurrentTopLevelRoute(tab)
             }
         }
-        landing.screenIds.forEach { screenId ->
-            navController.openShellScreen(screenId, sidecarShell, landing.once, landing.itemId)
-        }
+        navController.openShellScreens(landing, sidecarShell)
     }
 
     LaunchedEffect(widgetRoute) {
@@ -571,6 +586,26 @@ private fun MainNavHostContent(
             return@LaunchedEffect
         }
         mainNavViewModel.landing(route)?.let(openLanding)
+    }
+
+    // a sidecar page that needs a new sign-in leads a guest to this first
+    val addSignIn: () -> Unit = remember(navController) {
+        { navController.navigate(Route.GuestConversion) { launchSingleTop = true } }
+    }
+
+    // and one that waits for the account's first device leads here
+    val setUp: () -> Unit = remember(navController) {
+        { navController.navigate(Route.SetUp) { launchSingleTop = true } }
+    }
+
+    // or here, where the network runs and this device isn't in it yet
+    val waiting: () -> Unit = remember(navController) {
+        { navController.navigate(Route.Waiting) { launchSingleTop = true } }
+    }
+
+    // or here, where this device lost its keys
+    val lostKeys: () -> Unit = remember(navController) {
+        { navController.navigate(Route.LostKeys) { launchSingleTop = true } }
     }
 
     // the feedback survey: its own tab, or a page of Settings once the
@@ -619,6 +654,20 @@ private fun MainNavHostContent(
         selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER)
         navController.navigate(Route.TeamJoin) {
             launchSingleTop = true
+        }
+    }
+
+    // a link to one of the app's sections (Q-UI-34), once it is known which
+    // tabs show. Someone who went to another tab meanwhile stays there
+    val sectionLink = askedInFront(SectionLinks.waiting)
+    val sectionLinkTab = remember(sectionLink) { currentTopLevelRoute }
+    LaunchedEffect(sectionLink, shell.settled) {
+        if (sectionLink == null || !shell.settled) {
+            return@LaunchedEffect
+        }
+        val section = SectionLinks.take()
+        if (section != null && currentTopLevelRoute == sectionLinkTab) {
+            mainNavViewModel.landing(section)?.let(openLanding)
         }
     }
 
@@ -1120,8 +1169,7 @@ private fun MainNavHostContent(
 
             NestedLinkBottomSheet(
                 scaffoldState = nestedLinkScaffoldState,
-                targetLink = targetLink,
-                defaultLocation = defaultLocation,
+                link = link,
                 connectViewModel = connectViewModel
             ) {
                 Box(
@@ -1157,7 +1205,7 @@ private fun MainNavHostContent(
                             // the tabs the app always had are icons alone;
                             // the shell's have their titles (Q-UI-18), which
                             // name them, so the icon says nothing more
-                            val titled = shell.titled
+                            val titled = navigation.named
                             shell.tabs.forEach { tab ->
                                 val screen = tab.route ?: return@forEach
                                 item(
@@ -1172,16 +1220,21 @@ private fun MainNavHostContent(
                                         if (screen.route == Route.Leaderboard) {
                                             Icon(imageVector = Icons.Filled.StackedLineChart, contentDescription = stringResource(id = R.string.leaderboard))
                                         } else {
-                                            Icon(
-                                                painter = painterResource(id = iconRes),
-                                                contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
-                                                modifier = Modifier.testTag(screen.testTag)
+                                            KitTabMark(
+                                                iconRes,
+                                                working = tab.working,
+                                                contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),
+                                                modifier = Modifier.testTag(screen.testTag),
+                                                size = navigation.icon,
                                             )
                                         }
 
                                     },
                                     label = if (titled) {
-                                        @Composable { ShellTabName(stringResource(id = screen.descriptionId)) }
+                                        @Composable {
+                                            val name = stringResource(id = screen.descriptionId)
+                                            ShellTabName(name, shellTabSpoken(tab, name))
+                                        }
                                     } else {
                                         null
                                     },
@@ -1194,6 +1247,7 @@ private fun MainNavHostContent(
                                     selected = screen == currentTopLevelRoute,
                                     onClick = { selectTopLevelRoute(screen) },
                                     colors = navItemColors,
+                                    modifier = navigation.tab,
                                 )
                             }
                         }
@@ -1221,6 +1275,7 @@ private fun MainNavHostContent(
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
+                            if (shell.warningId.isNotEmpty()) WarningOnTop(navController, shell.warningId, onCreateCode = setUp)
                             com.bringyour.network.ui.bot.balance.PlanSheetHost(
                                 enabled = sidecarShell,
                                 balance = subscriptionBalanceViewModel,
@@ -1228,6 +1283,7 @@ private fun MainNavHostContent(
                                     val entry = if (indexer) CloudEntry.INDEXER else CloudEntry.AGENTS
                                     navController.navigate(Route.CloudSetup(entry.name))
                                 },
+                                openSupport = { selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION) },
                                 signIn = { added, left ->
                                     GuestConversionSheet(
                                         settingsViewModel = settingsViewModel,
@@ -1246,6 +1302,7 @@ private fun MainNavHostContent(
                                     )
                                 },
                             ) {
+                            CompositionLocalProvider(LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalLostKeys provides lostKeys) {
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
                                 planViewModel = planViewModel,
@@ -1299,6 +1356,7 @@ private fun MainNavHostContent(
                                     }
                                 },
                             )
+                            }
                             }
                             }
                         }
@@ -1580,6 +1638,14 @@ fun IntroNavHost(
     }
     }
 
+}
+
+/** The warning's line over Storage and, where a code helps, over Burner's home; what they open has it no more. */
+@Composable
+private fun WarningOnTop(navController: NavHostController, warningId: String, onCreateCode: () -> Unit) {
+    val shown = navController.currentBackStackEntryAsState().value?.destination ?: return
+    val shows = shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()
+    if (shows) ShellWarningLine(warningId, onCreateCode)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1985,6 +2051,19 @@ fun MainNavContent(
                             navController.navigate(Route.BotModels)
                         },
                         openPlans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
+                        openTuning = { navController.navigate(Route.BotTuning) },
+                        openReviewer = { navController.navigate(BotProgramsPage.Reviewer()) },
+                    )
+                }
+                composable<Route.BotTuning>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) {
+                    TuningScreen(
+                        onBack = { navController.popBackStack() },
+                        openSupport = if (sidecarShell) ({ navController.navigate(Route.SupportConversation) }) else null,
                     )
                 }
                 composable<Route.BotBalance>(
@@ -2045,6 +2124,62 @@ fun MainNavContent(
                     },
                     onDismiss = { navController.popBackStack() }
                 )
+            }
+
+            composable<Route.SetUp>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    SetUpScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
+            }
+
+            composable<Route.Waiting>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    WaitingScreen(
+                        viewModel = hiltViewModel(),
+                        onTakeBack = { navController.navigate(Route.TakeBack) { launchSingleTop = true } },
+                        onBack = { navController.popBackStack() },
+                    )
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
+            }
+
+            composable<Route.LostKeys>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    LostKeysScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
+            }
+
+            composable<Route.TakeBack>(
+                enterTransition = NavigationAnimations.enterTransition(),
+                exitTransition = NavigationAnimations.exitTransition(),
+                popEnterTransition = NavigationAnimations.popEnterTransition(),
+                popExitTransition = NavigationAnimations.popExitTransition()
+            ) {
+                if (sidecarShell) {
+                    TakeBackScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                } else {
+                    LaunchedEffect(navController) { navController.popBackStack() }
+                }
             }
 
             composable<Route.Upgrade>(
@@ -2283,6 +2418,22 @@ fun MainNavContent(
                         AgentSettingsScreen(
                             onBack = { navController.popBackStack() },
                             openInstructions = { navController.navigate(BotAgentInstructionsRoute) },
+                            openGit = { navController.navigate(GitRoute()) },
+                        )
+                    } else {
+                        LaunchedEffect(navController) { navController.popBackStack() }
+                    }
+                }
+                botPage<GitRoute> { entry ->
+                    if (sidecarShell) {
+                        GitScreen(
+                            onBack = { navController.popBackStack() },
+                            pages = GitPages(
+                                connectedServices = { navController.navigate(Route.ConnectedServices) },
+                                providerKeys = { navController.navigate(Route.BotModelSettings) },
+                                plans = { navController.navigate(Route.Plans) },
+                            ),
+                            openPerson = entry.toRoute<GitRoute>().person,
                         )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
@@ -2354,7 +2505,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        OtherDevicesScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                        OtherDevicesScreen(
+                            viewModel = hiltViewModel(),
+                            openApproval = { approvalId, sidecarId -> navController.navigate(Route.DeviceApproval(approvalId, sidecarId)) },
+                            onBack = { navController.popBackStack() },
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -2518,6 +2673,20 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.DeviceApproval>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    val device = entry.toRoute<Route.DeviceApproval>()
+                    DeviceApprovalScreen(
+                        viewModel = hiltViewModel(entry),
+                        approvalId = device.approvalId,
+                        sidecarId = device.sidecarId,
+                        onBack = { if (navController.currentBackStackEntry === entry) navController.popBackStack() },
+                    )
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),
@@ -2871,12 +3040,36 @@ fun MainNavContent(
 private const val ANIMATION_DURATION = 280
 private const val HORIZONTAL_OFFSET_FACTOR = 0.07f // Subtle horizontal movement (7% of screen width)
 
+/** Puts a landing's screens on the tab that shows. Where the last one shows already and is to stay, it stays with what is under it. */
+internal fun NavController.openShellScreens(landing: ShellLanding, shellOpen: Boolean) {
+    val last = landing.screenIds.lastOrNull()?.let { shellPage(it, shellOpen, landing.itemId) }
+    if (landing.once && landing.itemId.isEmpty() && last != null && currentDestination?.hasRoute(last::class) == true) {
+        return
+    }
+    landing.screenIds.forEach { screenId ->
+        openShellScreen(screenId, shellOpen, landing.once, landing.itemId)
+    }
+}
+
 /**
  * Opens a screen the sdk's shell names (its SidecarShellScreen ids), of
  * [itemId] where there are many; [once] keeps the one that already shows.
  */
 private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, once: Boolean, itemId: String = "") {
-    val route = when (screenId) {
+    when (screenId) {
+        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
+        "upgrade_for_balance" -> navigateToUpgradeForBalanceBlock()
+        // the welcome offer, while it is active
+        "upgrade_for_email" -> navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
+        // the payout key's reminder: Earnings with its Key screen
+        "earnings_key" -> BittensorKeyScreenRequests.openReminder()
+        else -> shellPage(screenId, shellOpen, itemId)?.let { page -> navigate(page) { launchSingleTop = once } }
+    }
+}
+
+/** The page behind a SidecarShellScreen id; null for one that is no page of its own or not in this app. */
+private fun shellPage(screenId: String, shellOpen: Boolean, itemId: String): Any? =
+    when (screenId) {
         "settings" -> Route.Settings
         "survey" -> if (shellOpen) Route.RateUrnetwork else Route.Support
         "widgets" -> Route.Widgets
@@ -2887,16 +3080,9 @@ private fun NavController.openShellScreen(screenId: String, shellOpen: Boolean, 
         "contract_stats" -> Route.ContractStats(provider = false)
         "storage" -> Route.Storage
         "storage_move" -> Route.StorageMove
-        // a connect that insufficient balance blocked: the upgrade the connect screen offers in place of Connect
-        "upgrade_for_balance" -> return navigateToUpgradeForBalanceBlock()
-        // the welcome offer, while it is active
-        "upgrade_for_email" -> return navigateToUpgrade(com.bringyour.sdk.Sdk.PaywallEntryPointEmailLink)
-        // the payout key's reminder: Earnings with its Key screen
-        "earnings_key" -> return BittensorKeyScreenRequests.openReminder()
-        else -> return
+        "upgrade_for_balance", "upgrade_for_email" -> Route.Upgrade
+        else -> null
     }
-    navigate(route) { launchSingleTop = once }
-}
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {
     when (setting) {
@@ -2905,6 +3091,8 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.Privacy -> navigate(Route.Privacy)
         SidecarSetting.Disclosures -> navigate(Route.Disclosures)
         SidecarSetting.OtherDevices -> navigate(Route.OtherDevices)
+        // on a device that is set up the same page makes a code
+        SidecarSetting.RecoveryCode -> navigate(Route.SetUp)
         SidecarSetting.ConnectedServices -> navigate(Route.ConnectedServices)
         SidecarSetting.Calendars -> navigate(Route.CalendarLinks)
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)

@@ -39,9 +39,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
 import com.bringyour.network.R
@@ -215,6 +218,8 @@ private fun SecretEdit(
 @Composable
 internal fun SecretText(text: String, label: String, code: Boolean = true, canCopy: Boolean = true) {
     val copy = rememberKitCopy()
+    // a password reads left to right in every language, and stands where the page's other lines start
+    val start = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
     Row(
         // Copy's own padding is part of the edge, so its word ends where a row's does
         Modifier.fillMaxWidth()
@@ -224,8 +229,8 @@ internal fun SecretText(text: String, label: String, code: Boolean = true, canCo
     ) {
         Text(
             text,
-            // a password's own order, whatever is in it; notes as they were written
-            style = if (code) KitType.code.copy(textDirection = TextDirection.Ltr) else KitType.body.copy(textDirection = TextDirection.Content),
+            // notes stand as they were written
+            style = if (code) KitType.code.copy(textDirection = TextDirection.Ltr, textAlign = start) else KitType.body.copy(textDirection = TextDirection.Content),
             color = TextPrimary,
             modifier = Modifier.weight(1f),
         )

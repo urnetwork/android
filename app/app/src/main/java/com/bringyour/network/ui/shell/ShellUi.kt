@@ -12,6 +12,10 @@ data class ShellUi(
     val tabs: List<ShellTab>,
     val settingsRows: List<ShellRow> = emptyList(),
     val bar: ShellBar? = null,
+    // it is known which tabs show for the sign-in held now: until then a link to a section waits
+    val settled: Boolean = false,
+    // Sdk.SidecarShellWarning*, "" for none
+    val warningId: String = "",
 ) {
     companion object {
         /** The tabs the app always had, until the sdk's shell says which show. */
@@ -30,7 +34,14 @@ data class ShellUi(
 }
 
 /** One tab: its place in the bar, the first screen it draws, and its badge; 0 for none. */
-data class ShellTab(val id: String, val screenId: String, val badgeCount: Int = 0, val badgeOver: Boolean = false) {
+data class ShellTab(
+    val id: String,
+    val screenId: String,
+    val badgeCount: Int = 0,
+    val badgeOver: Boolean = false,
+    // an agent works, or mail moves: the tab's icon moves too (DESIGN-ICON.md section 5)
+    val working: Boolean = false,
+) {
     /** Null for a screen this app does not have. */
     val route: TopLevelScaffoldRoutes? get() = TopLevelScaffoldRoutes.entries.firstOrNull { it.screenId == screenId }
 }

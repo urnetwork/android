@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -473,13 +474,13 @@ fun AccountScreenContent(
                             // a failed fetch is an error, not "0 points"
                             SectionLoadError(
                                 onRetry = retryAccountPoints,
-                                modifier = Modifier.height(42.dp),
+                                modifier = Modifier.heightIn(min = 42.dp),
                             )
                         } else if (accountPointsLoaded) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(42.dp),
+                                    .heightIn(min = 42.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.Bottom
                             ) {
@@ -508,7 +509,7 @@ fun AccountScreenContent(
                             }
                         } else {
                             Row(
-                                modifier = Modifier.height(42.dp),
+                                modifier = Modifier.heightIn(min = 42.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 CircularProgressIndicator(

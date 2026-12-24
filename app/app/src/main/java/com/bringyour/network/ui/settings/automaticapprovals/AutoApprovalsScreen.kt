@@ -8,10 +8,10 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChoice
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitOption
 import com.bringyour.network.ui.kit.KitPanes
@@ -24,9 +24,11 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.approvals.approvalTitle
 import com.bringyour.network.ui.settings.approvals.unnamedApprovalAct
+import com.bringyour.network.ui.settings.disclosures.asked
 import com.bringyour.network.ui.settings.disclosures.disclosure
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
 import com.bringyour.sdk.Sdk
@@ -174,13 +176,14 @@ private fun AutoApprovedItem(row: AutoApproved) {
 private fun AutoApprovalReviewPane(review: AutoApprovalReview, saving: Boolean, actions: AutoApprovalsActions) {
     val words = disclosureWords(review.disclosure)
     val first = stringResource(R.string.auto_approvals_read_first)
+    val asked = rememberKitAskedPage(remember(review.disclosure) { review.disclosure.asked })
     KitScreen(
         title = stringResource(R.string.auto_approvals_turn_on),
         onBack = actions::cancelReview,
         foot = {
             KitButton(
                 if (review.canSave) {
-                    KitAction(stringResource(R.string.compute_auto_renew_turn_on)) { actions.save(review) }
+                    KitAction(stringResource(R.string.compute_auto_renew_turn_on), enabled = asked.read) { actions.save(review) }
                 } else {
                     KitAction(stringResource(R.string.settings_auto_approval_review), onClick = actions::disclosures)
                 },
@@ -190,7 +193,7 @@ private fun AutoApprovalReviewPane(review: AutoApprovalReview, saving: Boolean, 
             )
         },
     ) {
-        KitColumn {
+        KitAskedPage(asked, asks = review.canSave) {
             if (!review.canSave) note(first, key = "read-first")
             disclosure(review.disclosure, words)
         }

@@ -76,7 +76,8 @@ class DocumentFoldersTest {
 
     @Test
     fun aProviderThatChoosesAnotherNameLeavesNothing() {
-        folders.createFile(tree, "a.part")
+        assertTrue(0 <= folders.createFile(tree, "a.part"))
+        assertTrue(File(root, "a.part").isFile)
         FilesProvider.renames = { "$it (1)" }
         assertEquals(-1, folders.renameFile(tree, "a.part", "a"))
         assertEquals(emptyList<String>(), root.list().orEmpty().toList())
@@ -93,8 +94,10 @@ class DocumentFoldersTest {
 
     @Test
     fun aFolderThatWentAwayIsRefused() {
+        assertTrue(0 <= folders.createFile(tree, "a"))
+        assertTrue(0 <= folders.openFile(tree, "a"))
         FilesProvider.root = File(root, "gone")
-        assertEquals(-1, folders.createFile(tree, "a"))
+        assertEquals(-1, folders.createFile(tree, "b"))
         assertEquals(-1, folders.openFile(tree, "a"))
     }
 }

@@ -22,6 +22,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
+import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -66,9 +67,10 @@ internal class SidecarAccount(val networkId: String, val deviceClientId: String,
  * [sidecar] still holds it, so a screen is as it was on the way back, and
  * [frontSidecar], for what must run only in front, does not.
  *
- * Its key store is [AndroidSidecarKeyStore]. Its presence signer is the one
+ * Its key store is [AndroidSidecarKeyStore]. Its presence signer is a key of
+ * this phone's own ([PhonePresenceKeys]), and on the play flavor the one
  * [SidecarPresenceSignerSource] makes: none, so another device approves,
- * until the play flavor's build carries §16.6's release origin (K-104).
+ * unless the build carries one of §16.6's release origins.
  *
  * Made when the application is injected, which can be before the user
  * unlocks (Direct Boot): nothing of the sdk, the key store or credential
@@ -93,6 +95,9 @@ class SdkSidecarHost @Inject constructor(
     )
 
     private val stateFlow = MutableStateFlow<SidecarHostState>(SidecarHostState.Off)
+    private val forgetsFlow = MutableStateFlow(true)
+    private val helpFlow = MutableStateFlow(SidecarHelp())
+    private val phoneOfflineFlow = MutableStateFlow(false)
     private val detailFlow = MutableStateFlow(SidecarHostDetail())
     private val appSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val frontSession = MutableStateFlow<SdkSidecarSession?>(null)
@@ -106,16 +111,18 @@ class SdkSidecarHost @Inject constructor(
     private val searchSession = MutableStateFlow<SdkSidecarSession?>(null)
     private val wakeSession = MutableStateFlow<SdkSidecarSession?>(null)
 
-    private val presenceSettings = SidecarPresenceSettings.default()
     private val presenceSigners = SidecarPresenceSignerSource(
-        settings = presenceSettings,
-        appOrigin = { appSigningOrigin(context)?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } },
+        settings = SidecarPresenceSettings.default().copy(releaseOrigins = presenceReleaseOrigins()),
+        appOrigin = { appSigningOrigin(context) },
         authenticators = sidecarPresenceAuthenticators(context),
         keys = SidecarPresenceKeys(::registeredPresenceKeys),
         encoder = { keyId, authenticatorData, clientDataJson, signature ->
             Sdk.presenceEvidenceFromWebAuthnAssertion(keyId, authenticatorData, clientDataJson, signature)
         },
     )
+
+    // null on the play flavor, whose phone signs with a passkey
+    private val presenceKeys by lazy { sidecarPresenceKeyHost(context) }
 
     // null until start
     private var host: SidecarAppHost? = null
@@ -133,6 +140,7 @@ class SdkSidecarHost @Inject constructor(
                 userUnlocked = { context.isCredentialStorageUnlocked() },
             ),
         ),
+        presenceKeys?.let(Sdk::newSidecarPresenceKeySigners) ?: SdkPresenceSignerSource
         { instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },
     )
 
@@ -142,7 +150,22 @@ class SdkSidecarHost @Inject constructor(
         follow()
     }
 
-    private val retryRefused: () -> Unit = { tell { retry() } }
+    private val retryRefused: () -> Unit = {
+        tell {
+            // the phone's first unlock may have come without its broadcast
+            setUserUnlocked(context.isCredentialStorageUnlocked())
+            retry()
+        }
+    }
+
+    /**
+     * The person touched the app. The sdk closes the keychain once nobody
+     * used it for ten minutes, and opens it again at the next touch
+     * (DESIGN.md §5.9's auto-lock; SidecarAppHost.used). Main thread.
+     */
+    fun used() {
+        host?.used()
+    }
 
     private fun follow() {
         val snapshot = host?.snapshot ?: return
@@ -163,8 +186,11 @@ class SdkSidecarHost @Inject constructor(
         val kept = setOfNotNull(app, searchSession.value, wakeSession.value, fillSession)
         (held + opened).filterNot(kept::contains).forEach { it.close() }
 
+        forgetsFlow.value = snapshot.forgets
+        helpFlow.value = SidecarHelp(snapshot.helpReasonId, snapshot.offline)
         stateFlow.value = sidecarHostStateOf(
-            snapshot.stateId, snapshot.reasonId, snapshot.message, retry = retryRefused.takeIf { snapshot.canRetry },
+            snapshot.stateId, snapshot.reasonId, snapshot.message,
+            retry = retryRefused.takeIf { snapshot.canRetry }, signIn = sidecarSignInActOf(snapshot.signInActId),
         )
         detailFlow.value = SidecarHostDetail(
             coreState = snapshot.coreStateId, coreReason = snapshot.coreReasonId,
@@ -189,11 +215,17 @@ class SdkSidecarHost @Inject constructor(
 
     override val state: StateFlow<SidecarHostState> = stateFlow.asStateFlow()
 
+    override val forgets: StateFlow<Boolean> = forgetsFlow.asStateFlow()
+
+    override val help: StateFlow<SidecarHelp> = helpFlow.asStateFlow()
+
     override val events: SharedFlow<SidecarHostEvent> = eventsFlow.asSharedFlow()
 
     override val detail: StateFlow<SidecarHostDetail> = detailFlow.asStateFlow()
 
     override val sidecar = appSession.sessionHandles { it.sidecar }
+
+    override val phoneOffline: StateFlow<Boolean> = phoneOfflineFlow.asStateFlow()
 
     /** The app's Sidecar while the app is in front, for what a paused one must not be asked. */
     internal val frontSidecar = frontSession.sessionHandles { it.sidecar }
@@ -267,10 +299,11 @@ class SdkSidecarHost @Inject constructor(
     }
 
     /** Return a single-use action only for a supported, explicitly trusted build. */
+    override fun ownPresenceKey(): String? = presenceKeys?.presenceKeyReady()
+
     override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
-        val origin = presenceSettings.releaseOrigin
-        if (origin.isEmpty() || !Sdk.presenceRegistrationOriginAllowed(origin)) return null
+        val origin = presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null
         val signing = presenceSigners.signingFor(opened.instance) ?: return null
         if (!presenceCurrent(opened, enrollment)) return null
         val used = AtomicBoolean(false)
@@ -387,11 +420,19 @@ class SdkSidecarHost @Inject constructor(
         followUserUnlock()
         followClock()
         followResources()
+        // slow on a busy phone, so not on the main thread
+        scope.launch(Dispatchers.IO) {
+            followPhoneNetwork(context, mainHandler) { offline ->
+                phoneOfflineFlow.value = offline
+                tell { setOffline(offline) }
+            }
+        }
 
         // A fill is itself an activity. Process ON_START alone would open
         // every app component and could even enroll the user during a fill.
         (context.applicationContext as Application).registerActivityLifecycleCallbacks(
             SidecarActivityStarts {
+                gate.setForeground(true)
                 tell { setForeground(true) }
             },
         )
@@ -402,6 +443,7 @@ class SdkSidecarHost @Inject constructor(
             }
 
             override fun onStop(owner: LifecycleOwner) {
+                gate.setForeground(false)
                 tell { setForeground(false) }
             }
         })
@@ -546,7 +588,7 @@ class SdkSidecarHost @Inject constructor(
 // disclosures are read in the app's own language, which a person can set apart from the phone's
 private fun languageTagOf(configuration: Configuration): String = configuration.locales[0].toLanguageTag()
 
-/** The directory under noBackupFilesDir that holds each network's state. */
+/** The directory under noBackupFilesDir that holds each person's state. */
 internal const val SIDECAR_STATE_DIRECTORY_NAME = "sidecar"
 
 /**

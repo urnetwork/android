@@ -5,6 +5,7 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarDiffLineList
 import com.bringyour.sdk.SidecarTemplate
 import com.bringyour.sdk.SidecarTemplateFile
@@ -23,6 +24,8 @@ internal data class TemplatesUi(
     val plan: TemplatePlan? = null,
     val file: TemplateFileText? = null,
     val receipt: TemplateReceipt? = null,
+    // nothing can be installed yet: they are read, and no more
+    val notYet: Boolean = false,
 )
 
 @Immutable
@@ -34,6 +37,8 @@ internal data class Template(
     val languages: List<String>,
     val installs: List<String>,
     val time: ScheduleTime?,
+    // whether a model may draft beside its agents
+    val canDraft: Boolean,
     val sha256: String,
 )
 
@@ -150,6 +155,7 @@ internal fun templatesController(controller: SidecarTemplatesViewController) = o
             TemplateFileText(it.file.toUi(), it.loading, it.lines?.toUi().orEmpty(), it.addedCount.toInt(), it.removedCount.toInt())
         },
         receipt = snapshot.receipt?.let { TemplateReceipt(it.programId, it.branch, it.draft, it.parked, it.findingCount, it.waits) },
+        notYet = snapshot.installState == Sdk.SidecarInstallNotYet,
     )
 }
 
@@ -163,6 +169,7 @@ private fun SidecarTemplate.toUi() = Template(
     languages = languages.strings(),
     installs = installs.strings(),
     time = `when`?.toTime(),
+    canDraft = canDraft,
     sha256 = sha256,
 )
 

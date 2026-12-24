@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -158,8 +159,9 @@ internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
     }
     KitCode(prompt.call)
     // a call whose end is out of sight says how much of it there is
-    if (LONG_CALL_CHARS < prompt.call.length) {
-        KitNote(stringResource(R.string.private_call_length, prompt.call.codePointCount(0, prompt.call.length)))
+    if (LONG_CALL_CHARS < prompt.callLength) KitNote(stringResource(R.string.private_call_length, prompt.callLength))
+    if (0 < prompt.hidden) {
+        Text(pluralStringResource(R.plurals.programs_hidden_characters, prompt.hidden, prompt.hidden), style = KitType.body, color = Amber)
     }
     if (prompt.destination.isNotEmpty()) Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
     addressWords(prompt)?.let { Text(it, style = KitType.body, color = Amber) }
@@ -172,11 +174,11 @@ private const val LONG_CALL_CHARS = 600
 /** Why to read the address twice, or null. */
 @Composable
 private fun addressWords(prompt: PrivatePrompt): String? = when (prompt.flag) {
-    "" -> prompt.warning.ifBlank { null }
-    "plain_http" -> stringResource(R.string.private_address_http)
-    "punycode" -> stringResource(R.string.private_address_letters)
-    "lookalike" -> stringResource(R.string.private_address_lookalike)
-    "ip_address" -> stringResource(R.string.private_address_number)
+    "" -> null
+    Sdk.SidecarHumanInputAddressPlainHttp -> stringResource(R.string.private_address_http)
+    Sdk.SidecarHumanInputAddressPunycode -> stringResource(R.string.private_address_letters)
+    Sdk.SidecarHumanInputAddressLookalike -> stringResource(R.string.private_address_lookalike)
+    Sdk.SidecarHumanInputAddressIp -> stringResource(R.string.private_address_number)
     else -> stringResource(R.string.private_address_unreadable)
 }
 
@@ -221,7 +223,7 @@ internal fun PrivateSurface(content: @Composable ColumnScope.() -> Unit) = Surfa
 /** The dialog's inside: the request, a field for each value it asks for, and Submit, after which the device checks the person. */
 @Composable
 internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (SidecarPrivateInputs) -> Unit, onCancel: () -> Unit) {
-    if (prompt.answer != "here") {
+    if (prompt.answer != Sdk.SidecarHumanInputAnswerHere) {
         // no field that would look as if it could be answered here
         PrivateInputHeader(prompt)
         KitNote(stringResource(R.string.private_cannot_answer))

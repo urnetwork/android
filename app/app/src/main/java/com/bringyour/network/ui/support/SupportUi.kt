@@ -29,6 +29,11 @@ internal data class SupportUi(
     val rows: KitWindow<SupportRow>,
     val showsFilters: Boolean = false,
     val unreadCount: Int = 0,
+    // the way to the oldest unread reply, an Sdk.SidecarSupportUnread*; "" for no link
+    val unreadWay: String = "",
+    // go to the row scrollKey each time scrollVersion rises
+    val scrollKey: String = "",
+    val scrollVersion: Long = 0,
     // how many items stand at each Sdk.SidecarSupportStatus*, those with any
     val statusCounts: List<SupportStatusCount> = emptyList(),
     val filterStatusId: String = "",
@@ -131,13 +136,17 @@ internal data class SupportAgents(
 @Immutable
 internal data class SupportErasure(val stateId: String = "", val entry: String = "", val teamKeepsRow: Boolean = false)
 
-internal fun supportController(controller: SidecarSupportViewController) =
+/** [closing] has the message being written as the controller ends: what is typed outlives the Sidecar. Main thread. */
+internal fun supportController(controller: SidecarSupportViewController, closing: (String) -> Unit) =
     object : KitController<SidecarSupportSnapshot, SupportUi> {
         override val viewController = controller
         override fun listen(changed: () -> Unit) = controller.addListener { changed() }
         override fun snapshotSince(version: Long): SidecarSupportSnapshot? = controller.getSnapshotSince(version)
         override fun version(snapshot: SidecarSupportSnapshot) = snapshot.version
-        override fun close() = controller.close()
+        override fun close() {
+            closing(controller.save())
+            controller.close()
+        }
 
         override fun read(snapshot: SidecarSupportSnapshot, previous: SupportUi?): SupportUi {
             val rows = snapshot.list.rows(previous?.rows?.rows, snapshot.rows::get, ::supportRow)
@@ -148,6 +157,9 @@ internal fun supportController(controller: SidecarSupportViewController) =
                 ),
                 showsFilters = snapshot.showsFilters,
                 unreadCount = snapshot.counts.unreadCount.toInt(),
+                unreadWay = snapshot.unread?.directionId.orEmpty(),
+                scrollKey = snapshot.scrollKey,
+                scrollVersion = snapshot.scrollVersion,
                 statusCounts = supportStatusCounts(snapshot.counts),
                 filterStatusId = snapshot.filterStatusId,
                 bannerId = snapshot.bannerId,

@@ -1,6 +1,7 @@
 package com.bringyour.network.sidecar
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -12,9 +13,18 @@ class SidecarHostTest {
 
     @Test
     fun theCoresFiveStatesMapWithTheirReasons() {
-        assertEquals(SidecarHostState.Locked, sidecarHostStateOf("locked", "", ""))
+        assertEquals(SidecarHostState.Locked(), sidecarHostStateOf("locked", "", ""))
+        val retry = {}
+        assertEquals(SidecarHostState.Locked(retry), sidecarHostStateOf("locked", "", "", retry = retry))
         assertEquals(SidecarHostState.Unenrolled("expired"), sidecarHostStateOf("unenrolled", "expired", ""))
         assertEquals(SidecarHostState.Unenrolled("keystore_lost"), sidecarHostStateOf("unenrolled", "keystore_lost", ""))
+        assertEquals(
+            SidecarHostState.Unenrolled("session_ended", SidecarSignInAct.SIGN_IN_AGAIN),
+            sidecarHostStateOf("unenrolled", "session_ended", "", signIn = sidecarSignInActOf("sign_in_again")),
+        )
+        assertEquals(SidecarSignInAct.ADD_SIGN_IN, sidecarSignInActOf("add_sign_in"))
+        assertNull(sidecarSignInActOf(""))
+        assertNull(sidecarSignInActOf("an act of a later sdk"))
         assertEquals(
             SidecarHostState.Offline("subprotocol_store_failed"),
             sidecarHostStateOf("offline", "subprotocol_store_failed", ""),
@@ -30,6 +40,10 @@ class SidecarHostTest {
         assertEquals(SidecarHostState.NotSignedIn, sidecarHostStateOf("not_signed_in", "", ""))
         assertEquals(SidecarHostState.Paused, sidecarHostStateOf("paused", "", ""))
         assertEquals(SidecarHostState.Starting, sidecarHostStateOf("starting", "", ""))
+        assertEquals(SidecarHostState.SetUp(asked = false), sidecarHostStateOf("set_up", "", ""))
+        assertEquals(SidecarHostState.SetUp(asked = true), sidecarHostStateOf("set_up", "asked", ""))
+        assertEquals(SidecarHostState.Waiting(by = ""), sidecarHostStateOf("waiting", "", ""))
+        assertEquals(SidecarHostState.Waiting(by = "admin"), sidecarHostStateOf("waiting", "admin", ""))
         assertEquals(
             SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_NOT_PREVIEW, "words"),
             sidecarHostStateOf("unavailable", "not_preview", "words"),

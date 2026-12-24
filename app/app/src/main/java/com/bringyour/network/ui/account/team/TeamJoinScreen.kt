@@ -20,7 +20,6 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitMessage
-import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitWeight
@@ -123,7 +122,7 @@ internal fun TeamJoinFrame(ui: TeamJoinUi?, invite: TextFieldValue, actions: Tea
 private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions) {
     if (ui.joined) {
         val opening = ui.opening
-        KitNote(opening?.error?.let { teamRefusalText(it) } ?: stringResource(R.string.team_switch_effect, pageName(ui.networkName)))
+        TeamFootNote(opening?.error?.let { teamRefusalText(it) } ?: stringResource(R.string.team_switch_effect, pageName(ui.networkName)))
         KitButton(
             KitAction(stringResource(R.string.team_join_open), onClick = actions::openTeam),
             KitWeight.Primary,
@@ -133,7 +132,7 @@ private fun ColumnScope.TeamJoinFoot(ui: TeamJoinUi, actions: TeamJoinActions) {
         return
     }
     val reason = if (ui.signInReasonId == Sdk.SidecarTeamJoinNoAddress) stringResource(R.string.team_join_no_address) else null
-    (reason ?: ui.error?.let { teamRefusalText(it) })?.let { KitNote(it) }
+    TeamFootNote(reason ?: ui.error?.let { teamRefusalText(it) })
     KitButton(
         KitAction(stringResource(R.string.bot_sessions_join), enabled = ui.canJoin, onClick = actions::join),
         KitWeight.Primary,

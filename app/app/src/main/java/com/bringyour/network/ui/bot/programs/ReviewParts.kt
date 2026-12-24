@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,17 +15,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAsked
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.storageWords
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
 import com.bringyour.network.ui.theme.TextMuted
@@ -116,7 +122,7 @@ internal fun SentenceRow(text: String, supporting: String? = null) {
 
 @Composable
 internal fun ReviewText(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier, style = KitType.body, color = TextPrimary)
+    KitText(text, KitType.body, TextPrimary, modifier)
 }
 
 /** An act that waits for an approval on another device, over what was reviewed. */
@@ -132,18 +138,29 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
 }
 
 /**
- * The foot of a page that is reviewed first: why the last step didn't go
- * through, then the one button. It reviews the form, then does the act.
+ * The column of such a page. What [asked] names was written by another: its
+ * act waits for the end of the page, once there is only the act left to do.
  */
 @Composable
-internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit) {
-    reviewProblemWords(review.problemId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
+internal fun ReviewColumn(asked: KitAsked<LazyListState>?, review: ReviewUi, content: KitColumnScope.() -> Unit) {
+    if (asked == null) KitColumn(content = content) else KitAskedPage(asked, asks = review.stageId == Sdk.SidecarReviewStageReview, content = content)
+}
+
+/**
+ * The foot of a page that is reviewed first: why the last step didn't go
+ * through, then the one button. It reviews the form, then does the act, once
+ * what it accepts was [read].
+ */
+@Composable
+internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit, read: Boolean = true) {
+    if (review.problemId == Sdk.SidecarReviewProblemNotYet) return NotYetNote()
+    reviewProblemWords(review.problemId, review.problemDeviceName)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     val reviewed = review.stageId == Sdk.SidecarReviewStageReview
     if (review.stageId == Sdk.SidecarReviewStagePending || review.stageId == Sdk.SidecarReviewStageDone) return
     KitButton(
         KitAction(
             if (reviewed) act else stringResource(R.string.bot_thr_review),
-            enabled = if (reviewed) review.canAct else review.canReview,
+            enabled = if (reviewed) review.canAct && read else review.canReview,
         ) { if (reviewed) onAct(review.version) else onReview() },
         KitWeight.Primary,
         fill = true,
@@ -151,14 +168,19 @@ internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onA
     )
 }
 
-/** Why a review or its act stopped; null for nothing. */
+/** What stands in place of an act that nobody can do yet: no button and no price beside it (D-UI-131). */
 @Composable
-internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
+internal fun NotYetNote() = KitNote(stringResource(R.string.not_available_yet))
+
+/** Why a review or its act stopped; null for nothing. [deviceName] is the device that a move of the storage waits for. */
+@Composable
+internal fun reviewProblemWords(problemId: String, deviceName: String = ""): String? = when (problemId) {
     "" -> null
     Sdk.SidecarReviewProblemRefused -> stringResource(R.string.review_refused)
     Sdk.SidecarReviewProblemExpired -> stringResource(R.string.review_expired)
     Sdk.SidecarReviewProblemOffline -> stringResource(R.string.load_failed)
     Sdk.SidecarReviewProblemUnavailable -> stringResource(R.string.sidecar_state_unavailable)
+    Sdk.SidecarReviewProblemNotYet -> stringResource(R.string.not_available_yet)
     Sdk.SidecarReviewProblemNotAllowed -> stringResource(R.string.models_not_allowed)
-    else -> stringResource(R.string.connected_apps_unconfirmed)
+    else -> storageWords(problemId, deviceName) ?: stringResource(R.string.connected_apps_unconfirmed)
 }

@@ -6,6 +6,7 @@ import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarComputeLaunch
 import com.bringyour.sdk.SidecarComputeOtherPlan
+import com.bringyour.sdk.SidecarComputePlanRowList
 import com.bringyour.sdk.SidecarComputePlansSnapshot
 import com.bringyour.sdk.SidecarReadState
 import com.bringyour.sdk.StringList
@@ -34,6 +35,8 @@ internal data class PlansUi(
     // of the page where one is ended, a Sdk.SidecarComputeAction* value
     val manageState: String = "",
     val plans: List<PlanRow> = emptyList(),
+    // those to choose from: they renew compute credits
+    val choices: List<PlanRow> = emptyList(),
     val chosenPlan: String = "",
     val changeNanoUsd: Long = 0,
     val enclaveMonthNanoUsd: Long = 0,
@@ -45,6 +48,8 @@ internal data class PlansUi(
     val invoice: PlanInvoice? = null,
     val requestState: String = "",
     val requestErrorId: String = "",
+    // the enclave a request is for, as the person named it, "" where the action says it all
+    val requestName: String = "",
     val requests: List<PlanRequest> = emptyList(),
     val launch: EnclaveLaunch? = null,
     val storage: PlanStorage? = null,
@@ -80,6 +85,8 @@ internal data class PlanRow(
     val reason: String = "",
     // the store's own price, "" where no store sells it
     val storePrice: String = "",
+    // a Sdk.SidecarComputePrice* value: there is a price for a month, none since it is free, or none that was said
+    val priceState: String = Sdk.SidecarComputePriceMonth,
 )
 
 @Immutable
@@ -110,6 +117,16 @@ internal data class PlanPurchase(
     // past a limit, the most dollars that work now, or when something works again
     val limitCredits: Long = 0,
     val limitMillis: Long = 0,
+    // why the last check of it did not answer
+    val checkErrorId: String = "",
+    // from when one that no one can tell of may be paid again, and whether the person may say so now
+    val againMillis: Long = 0,
+    val canPayAgain: Boolean = false,
+    val purchaseId: Long = 0,
+    // the balance now, once credits came, and where only the person can tell whether theirs did
+    val balanceNanoUsd: Long? = null,
+    // it is done, and another payment's page may still be open, where paying is a charge of its own
+    val pageOpen: Boolean = false,
 )
 
 @Immutable
@@ -186,6 +203,7 @@ internal data class EnclaveRow(
 internal data class SellerRow(
     val key: String,
     val provider: String,
+    val name: String,
     val label: String,
     val regionClaim: String,
     val hourNanoUsd: Long,
@@ -203,6 +221,7 @@ internal data class EnclaveTerms(
     val indexer: Boolean,
     val shape: String,
     val provider: String,
+    val providerName: String,
     val label: String,
     val regionClaim: String,
     val egress: String,
@@ -254,13 +273,8 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     takesOver = snapshot.takesOver?.let(::otherPlan),
     otherPlan = snapshot.otherPlan?.let(::otherPlan),
     manageState = snapshot.manageState,
-    plans = List(snapshot.plans.len().toInt()) { i ->
-        val row = snapshot.plans.get(i.toLong())
-        PlanRow(
-            plan = row.plan, name = row.name, compute = row.compute, monthNanoUsd = row.monthNanoUsd, credits = row.computeCredits,
-            current = row.current, chosen = row.chosen, reason = row.reason, storePrice = row.storePrice,
-        )
-    },
+    plans = planRows(snapshot.plans),
+    choices = planRows(snapshot.choices),
     chosenPlan = snapshot.chosenPlan,
     changeNanoUsd = snapshot.changeNanoUsd,
     enclaveMonthNanoUsd = snapshot.enclaveMonthNanoUsd,
@@ -270,7 +284,10 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
         PlanButton(it.act, it.state, it.reason, it.offerId, it.nanoUsd, it.storePrice, it.chargesNow, it.signInFirst)
     },
     purchase = snapshot.purchase.let {
-        PlanPurchase(it.state, it.moneyMoved, it.errorId, it.plan, it.credits, it.url, it.limitCredits, it.limitMillis)
+        PlanPurchase(
+            it.state, it.moneyMoved, it.errorId, it.plan, it.credits, it.url, it.limitCredits, it.limitMillis, it.checkErrorId,
+            it.againMillis, it.canPayAgain, it.purchaseId, it.balanceNanoUsd.takeIf { _ -> it.hasBalance }, it.pageOpen,
+        )
     },
     credits = PlanCredits(
         amount = snapshot.credits, min = snapshot.creditsMin, max = snapshot.creditsMax, step = snapshot.creditsStep,
@@ -285,6 +302,7 @@ internal fun plansUi(snapshot: SidecarComputePlansSnapshot, saved: String): Plan
     },
     requestState = snapshot.requestState,
     requestErrorId = snapshot.requestErrorId,
+    requestName = snapshot.requestName,
     requests = List(snapshot.requests.len().toInt()) { i ->
         snapshot.requests.get(i.toLong()).let { PlanRequest(it.key, it.memberName, it.action, it.plan) }
     },
@@ -325,15 +343,15 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
     sellers = List(snapshot.sellers.len().toInt()) { i ->
         snapshot.sellers.get(i.toLong()).let {
             SellerRow(
-                key = it.key, provider = it.provider, label = it.label, regionClaim = it.regionClaim, hourNanoUsd = it.hourNanoUsd,
-                moreNanoUsd = it.moreNanoUsd, chosen = it.chosen, cloud = it.cloud, cloudHolder = it.cloudHolder, cloudLine = it.cloudLine,
+                key = it.key, provider = it.provider, name = it.providerName, label = it.label, regionClaim = it.regionClaim,
+                hourNanoUsd = it.hourNanoUsd, moreNanoUsd = it.moreNanoUsd, chosen = it.chosen, cloud = it.cloud, cloudHolder = it.cloudHolder, cloudLine = it.cloudLine,
             )
         }
     },
     terms = launch.terms?.let {
         EnclaveTerms(
-            name = it.name, indexer = it.role == INDEXER, shape = it.shape, provider = it.provider, label = it.label,
-            regionClaim = it.regionClaim, egress = it.egress, hourNanoUsd = it.hourNanoUsd, reserve = it.reserve,
+            name = it.name, indexer = it.role == INDEXER, shape = it.shape, provider = it.provider, providerName = it.providerName,
+            label = it.label, regionClaim = it.regionClaim, egress = it.egress, hourNanoUsd = it.hourNanoUsd, reserve = it.reserve,
             reserveNanoUsd = it.reserveNanoUsd, restart = it.restart,
         )
     },
@@ -341,6 +359,14 @@ private fun launch(snapshot: SidecarComputePlansSnapshot, launch: SidecarCompute
         EnclaveDisclosure(it.id, it.version, it.label, it.asks, it.summary, strings(it.exposedLines), strings(it.privateLines), it.shown)
     },
 )
+
+private fun planRows(rows: SidecarComputePlanRowList): List<PlanRow> = List(rows.len().toInt()) { i ->
+    val row = rows.get(i.toLong())
+    PlanRow(
+        plan = row.plan, name = row.name, compute = row.compute, monthNanoUsd = row.monthNanoUsd, credits = row.computeCredits,
+        current = row.current, chosen = row.chosen, reason = row.reason, storePrice = row.storePrice, priceState = row.priceState,
+    )
+}
 
 private fun otherPlan(plan: SidecarComputeOtherPlan) = OtherPlan(plan.name, plan.market, plan.renewal, plan.endMillis)
 

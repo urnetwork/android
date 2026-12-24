@@ -21,6 +21,8 @@ import com.bringyour.network.ui.support.SupportAttachments
 import com.bringyour.network.ui.support.SupportBundle
 import com.bringyour.network.ui.support.SupportErasure
 import com.bringyour.network.ui.support.SupportFile
+import com.bringyour.network.ui.support.SupportFormFrame
+import com.bringyour.network.ui.support.SupportFormUi
 import com.bringyour.network.ui.support.SupportFrame
 import com.bringyour.network.ui.support.SupportRow
 import com.bringyour.network.ui.support.SupportStatusCount
@@ -46,6 +48,11 @@ class SupportScreenshotTest : ScreenshotTest() {
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
     fun conversationRightToLeft() = draw("support-rtl", conversation)
+
+    /** The oldest unread reply stands above what is shown: the link says how many there are and points up. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun unreadReplyAbove() = draw("support-unread-compact", conversation.copy(unreadCount = 2, unreadWay = Sdk.SidecarSupportUnreadUp))
 
     /** The shell's own parts (ST1): the migration bar over a tab, and the five tabs. */
     @Test
@@ -116,6 +123,47 @@ class SupportScreenshotTest : ScreenshotTest() {
     fun eraseRecord() = draw("support-erase-compact", conversation.copy(
         erasure = SupportErasure(Sdk.SidecarSupportErasureOffered, "100171", teamKeepsRow = true),
     ))
+
+    /** Support while this phone's Sidecar can't start: why, and a field that needs none. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun formWhileTheServerDoesNotAnswer() = drawForm("support-form-compact", form, "no_answer", "Setting up never ends on this phone.")
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun formExpanded() = drawForm("support-form-expanded", form, "no_answer", "Setting up never ends on this phone.")
+
+    @Test
+    @Config(qualifiers = "ar-ldrtl-" + WindowSizes.COMPACT)
+    fun formRightToLeft() = drawForm("support-form-rtl", form, "no_answer", "Setting up never ends on this phone.")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun formWithoutANetwork() = drawForm(
+        "support-form-offline-compact", form.copy(offline = true, canSend = false, attached = "start: no_connection, app: 2026.12.3"),
+        "no_connection", "Setting up never ends on this phone.",
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun formSent() = drawForm("support-form-sent-compact", form.copy(stateId = Sdk.SidecarSupportFormSent, canSend = false), "no_answer", "")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun formNotConfirmed() = drawForm(
+        "support-form-unknown-compact", form.copy(errorId = Sdk.SidecarSupportFormErrorUnknown), "no_answer", "Setting up never ends on this phone.",
+    )
+
+    private val form = SupportFormUi(canSend = true, attached = "start: no_answer, app: 2026.12.3")
+
+    private fun drawForm(name: String, ui: SupportFormUi, code: String, text: String) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.SUPPORT_CONVERSATION, TopLevelTabs.open) {
+                SupportFormFrame(ui, SidecarHostState.Unavailable(code, retry = {}), TextFieldValue(text), {}, {})
+            }
+        }
+        compose.captureWindow(name)
+    }
 
     private fun draw(name: String, ui: SupportUi, text: String = "") {
         compose.setContent {

@@ -99,6 +99,15 @@ fun Modifier.recordDialogAnchor(anchor: DialogAnchor): Modifier = this
         }
     }
 
+/** Calls [down] as each touch goes down in this layout, before anything under it sees the touch, and without taking it. */
+fun Modifier.onTouchDown(down: () -> Unit): Modifier = this.pointerInput(down) {
+    awaitPointerEventScope {
+        while (true) {
+            if (awaitPointerEvent(PointerEventPass.Initial).changes.any { it.changedToDownIgnoreConsumed() }) down()
+        }
+    }
+}
+
 /** The window, the fold and the touch a dialog opens beside. */
 @Stable
 private class FoldPlacement(
@@ -409,6 +418,9 @@ fun FoldSafeModalBottomSheet(
     containerColor: Color = BottomSheetDefaults.ContainerColor,
     contentColor: Color = contentColorFor(containerColor),
     properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
+    // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
+    // the light one, not Material's
+    dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val placement = rememberFoldPlacement()
@@ -434,9 +446,7 @@ fun FoldSafeModalBottomSheet(
         containerColor = containerColor,
         contentColor = contentColor,
         properties = properties,
-        // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
-        // the light one, not Material's
-        dragHandle = { BottomSheetDefaults.DragHandle(color = DragHandle) },
+        dragHandle = dragHandle,
         content = content,
     )
 }

@@ -36,11 +36,13 @@ internal class SdkSidecarShell private constructor(
 
     override val isCurrent: Boolean get() = controller.readsApi(apiInUse())
 
-    override fun read(): ShellUi = controller.snapshot.toUi()
+    override fun read(): ShellUi = controller.snapshot.toUi(settled = controller.isSettled)
 
     override fun setDeveloperShell(on: Boolean) = controller.setDeveloperShell(on)
 
     override fun setBeta(stateId: String, signInId: Long) = controller.setBeta(stateId, signInId)
+
+    override fun setForeground(foreground: Boolean) = controller.setForeground(foreground)
 
     override fun refreshAvailability() = controller.refreshAvailability()
 
@@ -64,15 +66,17 @@ internal class SdkSidecarShell private constructor(
     }
 }
 
-private fun SidecarShellSnapshot.toUi() = ShellUi(
+private fun SidecarShellSnapshot.toUi(settled: Boolean) = ShellUi(
     version = version,
     open = open,
     titled = titled,
     tabs = tabs.let { list ->
-        sdkValues(list.len(), list::get) { ShellTab(it.id, it.screenId, if (it.hasBadge) it.badgeCount.toInt() else 0, it.badgeOver) }
+        sdkValues(list.len(), list::get) { ShellTab(it.id, it.screenId, if (it.hasBadge) it.badgeCount.toInt() else 0, it.badgeOver, it.working) }
     },
     settingsRows = settingsRows.toUi(),
     bar = bar?.toUi(),
+    settled = settled,
+    warningId = warningId,
 )
 
 private fun SidecarShellRowList.toUi() = sdkValues(len(), ::get) { ShellRow(it.id, it.groupId, it.enabled) }

@@ -13,13 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +37,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.isSpecified
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
@@ -165,10 +164,17 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
 /**
  * Something waits on the person: the only outlined surface, at the top of
  * its page or where the wait is. [command] is shown exactly and whole, in
- * the code face, and never cut. The first of [actions] is its button; no
+ * the code face, and never cut, and [details] stands under it. The first of [actions] is its button; no
  * more than two show. With a [refuse] it is a question, whose yes is the
  * one of [actions] (KitDecision). A thing that only went
  * wrong is a [KitMessage].
+ *
+ * Where the card has only so much room (LocalKitCardRoom) its words scroll,
+ * and "More below" says that they go on. Where it [asks], the [actions] agree
+ * to its words, and wait until the end of those was on screen ([KitAsked]).
+ * Among others, only the one that [KitAction.agrees] waits.
+ * [request] is what [details] says, as a text: with other words it is another
+ * request, whose end was not seen.
  */
 @Composable
 internal fun KitAttention(
@@ -179,31 +185,27 @@ internal fun KitAttention(
     command: String? = null,
     menuLabel: String = title,
     refuse: KitAction? = null,
+    asks: Boolean = refuse != null,
+    details: (@Composable () -> Unit)? = null,
+    request: String = "",
 ) {
-    val room = LocalKitCardRoom.current
-    Column(
-        modifier
-            .fillMaxWidth()
-            .then(if (room.isSpecified) Modifier.heightIn(max = room) else Modifier)
+    KitAskedCard(
+        request = remember(title, body, command, request) { listOf(title, body, command, request).joinToString("\n") },
+        words = {
+            KitText(title, KitType.body, Amber, Modifier.semantics { heading() })
+            if (body != null) KitText(body, KitType.detail, TextPrimary)
+            if (command != null) KitCode(command)
+            if (details != null) details()
+        },
+        modifier = modifier
             .clip(KitShape.group)
             .background(kitCardColor())
             .border(KitSpace.hairline, Amber, KitShape.group)
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
-        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
-    ) {
-        val words = @Composable {
-            Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
-            if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
-            if (command != null) KitCode(command)
-        }
-        if (room.isSpecified) {
-            // the actions are measured first, and the words take what is left
-            Column(Modifier.weight(1f, fill = false).kitKeyScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { words() }
-        } else {
-            words()
-        }
-        val accept = actions.singleOrNull()
-        val offered = listOfNotNull(refuse) + actions
+    ) { read ->
+        val taken = if (read) actions else actions.map { if (asks || it.agrees) it.copy(enabled = false) else it }
+        val accept = taken.singleOrNull()
+        val offered = listOfNotNull(refuse) + taken
         if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)
     }
 }

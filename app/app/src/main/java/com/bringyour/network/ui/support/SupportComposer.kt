@@ -20,6 +20,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -84,17 +86,18 @@ internal fun SupportComposer(
     field: TextFieldValue,
     actions: SupportActions,
     onNotice: () -> Unit,
-    // goes to the newest message, where the person has left it
-    onNewest: () -> Unit,
-    showsNewest: Boolean,
 ) {
     Column(
         Modifier.fillMaxWidth().imePadding().navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
-        if (showsNewest && 0 < ui.unreadCount) {
+        if (ui.unreadWay.isNotEmpty()) {
             KitButton(
-                KitAction(pluralStringResource(R.plurals.support_unread, ui.unreadCount, ui.unreadCount), onClick = onNewest),
+                KitAction(
+                    pluralStringResource(R.plurals.support_unread, ui.unreadCount, ui.unreadCount),
+                    icon = if (ui.unreadWay == Sdk.SidecarSupportUnreadUp) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+                    onClick = actions::unread,
+                ),
                 KitWeight.Text,
                 Modifier.align(Alignment.CenterHorizontally),
             )
@@ -186,27 +189,48 @@ private fun SupportTag(text: String, enabled: Boolean, onRemove: () -> Unit) {
 /** Attach, the field and Send. */
 @Composable
 private fun SupportField(ui: SupportUi, field: TextFieldValue, actions: SupportActions, onNotice: () -> Unit) {
-    val asksFirst = ui.composerId == Sdk.SidecarSupportComposerAsksFirst
+    SupportInput(
+        field = field, sending = ui.sending, canSend = ui.canSend, onType = actions::type, onSend = actions::send,
+        replyEntry = ui.replyEntry, onAttach = actions::openAttach,
+        onNotice = if (ui.composerId == Sdk.SidecarSupportComposerAsksFirst) onNotice else null,
+    )
+}
+
+/** The field and Send, with Attach where there is one. Until [onNotice] is done, a touch of the field runs it. */
+@Composable
+internal fun SupportInput(
+    field: TextFieldValue,
+    sending: Boolean,
+    canSend: Boolean,
+    onType: (TextFieldValue) -> Unit,
+    onSend: () -> Unit,
+    // the item the message goes on with: a new one takes the keyboard
+    replyEntry: String = "",
+    onAttach: (() -> Unit)? = null,
+    onNotice: (() -> Unit)? = null,
+) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.Bottom) {
-        IconButton(
-            onClick = actions::openAttach,
-            enabled = !ui.sending,
-            colors = IconButtonDefaults.iconButtonColors(containerColor = kitCardColor(), contentColor = TextPrimary),
-            modifier = Modifier.focusRing(CircleShape),
-        ) {
-            Icon(Icons.Filled.AttachFile, stringResource(R.string.support_attach_title))
+        if (onAttach != null) {
+            IconButton(
+                onClick = onAttach,
+                enabled = !sending,
+                colors = IconButtonDefaults.iconButtonColors(containerColor = kitCardColor(), contentColor = TextPrimary),
+                modifier = Modifier.focusRing(CircleShape),
+            ) {
+                Icon(Icons.Filled.AttachFile, stringResource(R.string.support_attach_title))
+            }
         }
         Box(Modifier.weight(1f)) {
-            if (asksFirst) SupportFieldButton(field.text, onNotice) else SupportText(ui, field, actions)
+            if (onNotice != null) SupportFieldButton(field.text, onNotice) else SupportText(replyEntry, sending, field, onType)
         }
-        if (ui.sending) {
+        if (sending) {
             Box(Modifier.size(KitSpace.target), contentAlignment = Alignment.Center) {
                 KitSpinner(stringResource(R.string.support_status_sending))
             }
         } else {
             IconButton(
-                onClick = actions::send,
-                enabled = ui.canSend,
+                onClick = onSend,
+                enabled = canSend,
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = Pink, contentColor = OnHueFill,
                     disabledContainerColor = kitCardColor(), disabledContentColor = TextFaint,
@@ -233,21 +257,21 @@ private fun SupportFieldButton(draft: String, onNotice: () -> Unit) {
 }
 
 @Composable
-private fun SupportText(ui: SupportUi, field: TextFieldValue, actions: SupportActions) {
+private fun SupportText(replyEntry: String, sending: Boolean, field: TextFieldValue, onType: (TextFieldValue) -> Unit) {
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     // the keyboard comes when the person said to reply, and never because the screen was made again
-    var focusedFor by remember { mutableStateOf(ui.replyEntry) }
-    LaunchedEffect(ui.replyEntry) {
-        if (ui.replyEntry != focusedFor && ui.replyEntry.isNotEmpty()) runCatching { focus.requestFocus() }
-        focusedFor = ui.replyEntry
+    var focusedFor by remember { mutableStateOf(replyEntry) }
+    LaunchedEffect(replyEntry) {
+        if (replyEntry != focusedFor && replyEntry.isNotEmpty()) runCatching { focus.requestFocus() }
+        focusedFor = replyEntry
     }
     val label = stringResource(R.string.support_write)
     BasicTextField(
         value = field,
-        onValueChange = actions::type,
-        enabled = !ui.sending,
-        textStyle = KitType.body.copy(color = if (ui.sending) TextMuted else TextPrimary),
+        onValueChange = onType,
+        enabled = !sending,
+        textStyle = KitType.body.copy(color = if (sending) TextMuted else TextPrimary),
         cursorBrush = SolidColor(BlueMedium),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         maxLines = 6,

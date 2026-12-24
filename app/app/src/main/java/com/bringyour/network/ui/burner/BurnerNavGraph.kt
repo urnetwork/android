@@ -134,6 +134,10 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     burnerScreen<BurnerRoute.Compose> { entry ->
         ComposeScreen(ComposePlace.New(entry.toRoute<BurnerRoute.Compose>().from), hiltViewModel(), navController.backFrom<BurnerRoute.Compose>())
     }
+    burnerScreen<BurnerRoute.ComposeLink> { entry ->
+        val place = entry.toRoute<BurnerRoute.ComposeLink>()
+        ComposeScreen(ComposePlace.Link(place.id, place.link), hiltViewModel(), navController.backFrom<BurnerRoute.ComposeLink>())
+    }
     burnerScreen<BurnerRoute.Reply> { entry ->
         ComposeScreen(ComposePlace.Reply(entry.toRoute<BurnerRoute.Reply>().id), hiltViewModel(), navController.backFrom<BurnerRoute.Reply>())
     }
@@ -161,7 +165,8 @@ internal fun rememberPair(): () -> Unit {
 /** A list of mail (B3, B4, B14, B20), unless a pane at the start draws it. */
 @Composable
 private fun MailPlaceScreen(navController: NavController, place: MailPlace) {
-    if (BurnerPane.LIST in rememberBurnerPanes(navController).start) {
+    val start = rememberBurnerPanes(navController).start
+    if (BurnerPane.LIST in start) {
         BurnerPanePlaceholder()
     } else {
         MailListScreen(
@@ -169,6 +174,7 @@ private fun MailPlaceScreen(navController: NavController, place: MailPlace) {
             viewModel = hiltViewModel(),
             chosen = "",
             onBack = { navController.closeBurnerList() },
+            besideHome = BurnerPane.HOME in start,
             open = { route -> navController.openFromBurnerList(route) },
         )
     }

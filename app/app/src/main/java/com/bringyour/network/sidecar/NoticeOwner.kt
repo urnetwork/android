@@ -16,10 +16,11 @@ internal class NoticeOwner(
         private set
     private var signedIn = false
 
-    fun host(state: SidecarHostState) {
+    /** The host's state, and its word for whether the person it was for has left (SidecarHost.forgets). */
+    fun host(state: SidecarHostState, forgets: Boolean) {
         // so it is as the app starts too, before the sign-in is read
         val nobody = state == SidecarHostState.Off || state == SidecarHostState.NotSignedIn
-        if (sidecarSurfaceForgets(state) && (signedIn || !nobody)) {
+        if (forgets && (signedIn || !nobody)) {
             id = ""
             withdraw { false }
         }

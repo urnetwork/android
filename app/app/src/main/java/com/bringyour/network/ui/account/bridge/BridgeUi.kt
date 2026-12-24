@@ -33,6 +33,8 @@ internal data class BridgeUi(
     val endpointCount: Long,
     val showDeviceSearch: Boolean,
     val showEndpointSearch: Boolean,
+    // the search of the devices, and that of the endpoints beside or over them
+    val devicesQuery: String,
     val query: String,
     val devices: KitWindow<BridgeDeviceUi>,
     val filterId: String,
@@ -163,6 +165,7 @@ internal fun bridgeController(controller: SidecarBridgeViewController) = object 
             endpointCount = snapshot.endpointCount,
             showDeviceSearch = snapshot.devicesSizeId != Sdk.SidecarSizeSmall,
             showEndpointSearch = snapshot.endpointsSizeId != Sdk.SidecarSizeSmall,
+            devicesQuery = snapshot.devicesQuery,
             query = snapshot.query,
             devices = snapshot.devices.toWindow(devices, KitNewest.First, snapshot.version),
             filterId = snapshot.filterId,

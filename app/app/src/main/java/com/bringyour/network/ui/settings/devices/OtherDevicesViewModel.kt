@@ -13,4 +13,5 @@ internal class OtherDevicesViewModel @Inject constructor(host: SidecarHost, acce
     val devices = sidecarPage(
         host, access, { sidecar, api -> sidecar.openOtherDevicesViewController(api) }, ::otherDevicesController, isLoading = { it.read.isLoading },
     )
+    val waiting = sidecarPage(host, access, { sidecar, api -> sidecar.openWaitingDevicesViewController(api) }, ::waitingDevicesController)
 }

@@ -11,14 +11,15 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
-import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
@@ -86,6 +87,7 @@ internal interface TeamOverviewActions {
     fun networks() = Unit
     fun services() = Unit
     fun deleteTeam() = Unit
+    fun pay(allowed: Boolean) = Unit
 }
 
 @Composable
@@ -113,6 +115,10 @@ private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpe
             override fun deleteTeam() {
                 viewModel.overview.controller?.openDeletion()
             }
+
+            override fun pay(allowed: Boolean) {
+                viewModel.overview.controller?.openCharges(allowed)
+            }
         }
     }
     TeamOverviewFrame(ui, viewModel.hostState.now(), selected = viewModel.places.getOrNull(1), actions, onBack)
@@ -122,6 +128,14 @@ private fun TeamOverviewPage(viewModel: TeamViewModel, onBack: () -> Unit, onOpe
             onName = { viewModel.overview.controller?.setDeletionName(deletion.id, it) },
             onCancel = { viewModel.overview.controller?.cancelDeletion(deletion.id) },
             onConfirm = { viewModel.confirmDeletion(deletion, it) },
+        )
+    }
+    ui?.charges?.change?.takeIf { it.stateId == Sdk.SidecarTeamStepConfirm }?.let { change ->
+        KitConfirm(
+            title = stringResource(R.string.team_charges_off_title),
+            body = stringResource(R.string.team_charges_off_effect),
+            confirm = KitAction(stringResource(R.string.turn_off), danger = true, onClick = { viewModel.overview.controller?.confirmCharges(change.id) }),
+            onDismiss = { viewModel.overview.controller?.closeCharges(change.id) },
         )
     }
 }
@@ -147,12 +161,12 @@ internal fun TeamOverviewFrame(
         onBack = onBack,
         foot = if (ui?.showAdd != true) null else {
             {
+                TeamFootNote(teamReason(ui.addReasonId))
                 KitButton(
                     KitAction(stringResource(R.string.team_add), enabled = ui.addReasonId.isEmpty(), onClick = actions::add),
                     KitWeight.Primary,
                     fill = true,
                 )
-                teamReason(ui.addReasonId)?.let { KitNote(it) }
             }
         },
     ) {
@@ -231,6 +245,10 @@ private fun KitColumnScope.member(
     ui.sections.forEach { section ->
         names[section.id]?.let { title(it, key = "title:" + section.id) }
         rows(section.rows, key = { "row:" + it.id }) { row ->
+            if (row.id == Sdk.SidecarTeamRowCharges) {
+                ui.charges?.let { TeamChargesRow(it, actions::pay) }
+                return@rows
+            }
             KitRow(
                 title = stringResource(teamRowTitle(row.id)),
                 supporting = teamReason(row.reasonId),
@@ -241,6 +259,36 @@ private fun KitColumnScope.member(
             )
         }
     }
+}
+
+/**
+ * Whether the Team pays for its members' data on other people's sites. The
+ * server says who may change it: for anyone else the row only shows it, and who can.
+ */
+@Composable
+private fun TeamChargesRow(charges: TeamChargesUi, onPay: (Boolean) -> Unit) {
+    val change = charges.change
+    val now = when {
+        change?.error != null -> teamRefusalText(change.error)
+        change?.stateId == Sdk.SidecarTeamStepDone -> stringResource(R.string.team_charges_off_done)
+        charges.reasonId == Sdk.SidecarTeamNotRole -> stringResource(R.string.team_charges_who)
+        // the row's end says that a change is on its way
+        charges.reasonId == Sdk.SidecarTeamNotBusy -> null
+        else -> teamReason(charges.reasonId)
+    }
+    val title = stringResource(R.string.team_charges)
+    KitRow(
+        title = title,
+        supporting = listOfNotNull(stringResource(R.string.team_charges_about), now).joinToString("\n"),
+        titleLines = KIT_WHOLE,
+        end = when (charges.reasonId) {
+            "" -> KitEnd.Switch(charges.allowed, onPay)
+            Sdk.SidecarTeamNotBusy -> KitEnd.Busy(title)
+            // it couldn't be read: neither on nor off
+            Sdk.SidecarTeamNotUnread -> KitEnd.None
+            else -> KitEnd.Value(stringResource(if (charges.allowed) R.string.on else R.string.off))
+        },
+    )
 }
 
 @StringRes

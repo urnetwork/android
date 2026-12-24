@@ -97,12 +97,41 @@ class ActivityStartWiringTest {
             val navigate = between(login, "    fun navigateToMain() {", "\n    }\n")
             assertTrue(
                 "$path: $navigate",
-                navigate.contains("ActivityStart.handOff(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)"),
+                navigate.contains("OpenMainScreens.showOrStart(this, Intent(this, MainActivity::class.java), ::mainScreenRefused)"),
             )
             // the wallet connect return, the upgrade's return and the link's
             // start hand off; the welcome's start keeps its transition
-            assertEquals(path, 3, login.split("ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)").size - 1)
+            // hand over to the open main screen, or start the first
+            val browserReturn = "OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused, browserReturn = true)"
+            for (returned in listOf("forwardWalletConnectToMain(uri: Uri) {", "upgradeSubscriptionSuccessStartMain() {")) {
+                val body = between(login, "    private fun $returned", "\n    }\n")
+                assertTrue("$path: $body", body.contains(browserReturn))
+            }
+            val link = between(login, "    private fun setLinksAndStartMain(", "\n    }\n")
+            assertTrue("$path: $link", link.contains("OpenMainScreens.showOrStart(this@LoginActivity, intent, ::mainScreenRefused)"))
+            assertEquals(path, 0, login.split("ActivityStart.handOff(").size - 1)
             assertEquals(path, 1, login.split("ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)").size - 1)
+        }
+    }
+
+    // the open main screen takes from a link what one just created reads
+    // from its start
+    @Test
+    fun everyFlavorsMainScreenTakesALinkWhileItIsOpen() {
+        for (path in LOGIN_ACTIVITIES.map { it.replace("LoginActivity", "MainActivity") }) {
+            val main = source(path)
+            assertTrue(path, between(main, "    override fun onCreate(", "\n    }\n").contains(
+                "OpenMainScreens.opened(this) { handedOver ->\n            takeLink(handedOver)\n            confirmUpgrade(handedOver)\n"))
+            assertTrue(path, between(main, "    private fun createWithApplicationState(", "\n    }\n").contains("        takeLink(intent)\n"))
+            assertTrue(path, between(main, "    private fun startWithApplicationState(", "\n    }\n").contains("        confirmUpgrade(intent)"))
+            val take = between(main, "    private fun takeLink(intent: Intent) {", "\n    }\n")
+            assertTrue(path, take.contains("MainLink.from(intent)?.let { link = it }"))
+            // a screen made again reads its first start again: nothing in it counts twice
+            for (once in listOf("SnWalletConnectExtras.ADDRESS", "SnWalletConnectExtras.ERROR")) {
+                assertTrue("$path $once", take.contains("intent.removeExtra($once)"))
+            }
+            assertTrue(path, between(main, "    private fun confirmUpgrade(intent: Intent) {", "\n    }\n")
+                .contains("intent.removeExtra(\"UPGRADE_SUBSCRIPTION_SUCCESS\")"))
         }
     }
 

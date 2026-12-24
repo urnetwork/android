@@ -13,6 +13,7 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
     override var isOpen = false
     override var isCurrent = true
     override var signInId = 1L
+    var working = false
     val calls = mutableListOf<String>()
     var closed = false
 
@@ -20,7 +21,7 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
         version = 1,
         open = isOpen,
         titled = isOpen,
-        tabs = if (isOpen) listOf(ShellTab("burner", "burner")) else ShellUi.CLOSED.tabs,
+        tabs = if (isOpen) listOf(ShellTab("burner", "burner", working = working)) else ShellUi.CLOSED.tabs,
     )
 
     override fun setDeveloperShell(on: Boolean) {
@@ -29,6 +30,10 @@ internal class FakeSidecarShell(private val changed: () -> Unit = {}) : SidecarS
 
     override fun setBeta(stateId: String, signInId: Long) {
         calls += "beta $stateId $signInId"
+    }
+
+    override fun setForeground(foreground: Boolean) {
+        calls += "foreground $foreground"
     }
 
     override fun refreshAvailability() {
@@ -153,6 +158,39 @@ class SidecarAppGateTest {
         // null before there is an Api, then each, the first still open as the second is handed over
         assertEquals(listOf(null to false, shells[0] to false, shells[1] to false), handed)
         assertTrue(shells[0].closed)
+    }
+
+    @Test
+    fun eachShellHearsWhetherTheAppShows() {
+        val gate = gate()
+        // a push started the process: its shell opens behind, where no icon may move
+        gate.follow()
+        val first = shells.single()
+        assertEquals(listOf("foreground false"), first.calls.filter { it.startsWith("foreground") })
+        gate.setForeground(true)
+        gate.setForeground(false)
+        assertEquals(listOf("foreground false", "foreground true", "foreground false"), first.calls.filter { it.startsWith("foreground") })
+
+        // another Api's shell, opened while the app shows, is not left behind
+        gate.setForeground(true)
+        first.isCurrent = false
+        gate.follow()
+        assertEquals(listOf("foreground true"), shells.last().calls.filter { it.startsWith("foreground") })
+    }
+
+    @Test
+    fun aTabWorksWhileTheSdkSaysSo() {
+        val gate = gate()
+        gate.follow()
+        val shell = shells.single()
+        shell.turn(open = true)
+        assertFalse(gate.ui.value.tabs.single().working)
+        shell.working = true
+        shell.turn(open = true)
+        assertTrue(gate.ui.value.tabs.single().working)
+        shell.working = false
+        shell.turn(open = true)
+        assertFalse(gate.ui.value.tabs.single().working)
     }
 
     @Test

@@ -1,6 +1,6 @@
 package com.bringyour.network.screenshots
 
-import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.account.plans.PersonalPlanUi
 import com.bringyour.network.ui.account.plans.PersonalPlansActions
 import com.bringyour.network.ui.account.plans.PersonalPlansUi
@@ -10,7 +10,6 @@ import com.bringyour.network.ui.account.plans.PlanMachineUi
 import com.bringyour.network.ui.account.plans.PlansFrame
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitShown
-import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
@@ -39,7 +38,7 @@ class PersonalPlansScreenshotTest : ScreenshotTest() {
     fun unread() = capture("plans-failed", PersonalPlansUi(read = PageRead(kitShown("failed", "", true))))
 
     private fun capture(name: String, ui: PersonalPlansUi) {
-        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) { PlansFrame(ui, NoPlanActions, onBack = {}) } }
+        compose.setContent { AccountPageWindow(viewModels, Route.Settings) { PlansFrame(ui, NoPlanActions, onBack = {}) } }
         compose.captureWindow(name)
     }
 

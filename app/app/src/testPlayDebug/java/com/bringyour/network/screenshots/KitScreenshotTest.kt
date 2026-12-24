@@ -1,6 +1,7 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,27 +10,42 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.bringyour.network.R
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
+import com.bringyour.network.ui.kit.KIT_TAB_MARK
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitBotMark
+import com.bringyour.network.ui.kit.KitBotMotion
+import com.bringyour.network.ui.kit.KitBurnerMark
+import com.bringyour.network.ui.kit.KitBurnerMotion
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitChoice
+import com.bringyour.network.ui.kit.KitCodeText
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirmContent
 import com.bringyour.network.ui.kit.KitCount
@@ -38,6 +54,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMarkMotion
 import com.bringyour.network.ui.kit.KitMenuContent
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNewest
@@ -58,19 +75,29 @@ import com.bringyour.network.ui.kit.KitSheetContent
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStale
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitMark
 import com.bringyour.network.ui.kit.kitProgress
 import com.bringyour.network.ui.kit.rememberKitFolds
+import com.bringyour.network.ui.settings.privacy.RunSelectableText
+import com.bringyour.network.ui.settings.privacy.RunSelection
 import com.bringyour.network.ui.shell.TopLevelTabs
+import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SheetBackground
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URTheme
 import org.junit.After
 import org.junit.Test
@@ -97,6 +124,12 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rows() = page("kit-rows-compact") { Rows() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun tabs() = page("kit-tabs-compact") { Tabs() }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun tabsLargeFont() = page("kit-tabs-large-font-compact") { Tabs() }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun rowsLight() = page("kit-rows-compact-light", light = true) { Rows() }
@@ -163,6 +196,18 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun menu() = page("kit-menu-compact") { Menus() }
+
+    @Test
+    fun marks() = page("kit-marks-compact") { Marks() }
+
+    @Test
+    fun marksLight() = page("kit-marks-compact-light", light = true) { Marks() }
+
+    @Test
+    fun marksWorking() = page("kit-marks-working-compact") { MarksWorking() }
+
+    @Test
+    fun marksWorkingLight() = page("kit-marks-working-compact-light", light = true) { MarksWorking() }
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
         URTheme.colors = if (light) LightURColors else DarkURColors
@@ -406,6 +451,51 @@ class KitScreenshotTest : ScreenshotTest() {
             }
         }
 
+    // Bot's and Burner's marks as screens of 1, 1.25, 1.5, 2 and 3 pixels a dp draw them: the selected tab's, another tab's, and the one in
+    // the head of Bot's page
+    @Composable
+    private fun Marks() = Column(
+        Modifier.fillMaxSize().background(BarBackground).padding(KitSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
+    ) {
+        for (scale in listOf(1f, 1.25f, 1.5f, 2f, 3f)) {
+            CompositionLocalProvider(LocalDensity provides Density(scale)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s), verticalAlignment = Alignment.CenterVertically) {
+                    for (icon in listOf(R.drawable.main_nav_burner, R.drawable.main_nav_bot)) {
+                        for (tint in listOf(NavSelected, MaterialTheme.colorScheme.onSurfaceVariant)) {
+                            Icon(painterResource(kitMark(icon)), contentDescription = null, Modifier.size(KIT_TAB_MARK), tint)
+                        }
+                        Icon(painterResource(kitMark(icon, KitSpace.l)), contentDescription = null, Modifier.size(KitSpace.l), TextPrimary)
+                    }
+                }
+            }
+        }
+    }
+
+    // the same marks while they work: as they start, on their way, and after a while, then Bot's with reduced motion; a frame shows their box
+    @Composable
+    private fun MarksWorking() = Column(
+        Modifier.fillMaxSize().background(BarBackground).padding(KitSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
+    ) {
+        for (scale in listOf(1f, 1.5f, 2f, 3f)) {
+            CompositionLocalProvider(LocalDensity provides Density(scale)) {
+                for (tint in listOf(NavSelected, MaterialTheme.colorScheme.onSurfaceVariant)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.m), verticalAlignment = Alignment.CenterVertically) {
+                        val frame = Modifier.border(KitSpace.hairline, MainBorderBase)
+                        for (seconds in listOf(0.2f, 0.6f, 2f)) {
+                            KitBurnerMark(remember { KitBurnerMotion().after(seconds) }, contentDescription = null, frame, tint = tint)
+                            KitBotMark(remember { KitBotMotion().after(seconds) }, contentDescription = null, frame, tint = tint)
+                        }
+                        KitBotMark(remember { KitBotMotion() }, contentDescription = null, frame, tint = tint, level = true)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun <M : KitMarkMotion> M.after(seconds: Float): M = apply { repeat((seconds * 60).toInt()) { step(1 / 60f, working = true) } }
+
     // a menu's inside in place, left to right and right to left, as the sheet's below
     @Composable
     private fun Menus() = Column(
@@ -453,4 +543,16 @@ class KitScreenshotTest : ScreenshotTest() {
             }
         }
     }
+}
+
+/** What a program wrote with tabs, wherever the app draws that: each line's indent is four columns a tab, after its sign too. */
+@Composable
+private fun Tabs() = Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
+    val diff = "-func limit(n int) bool {\n-\treturn n < 10\n+func limit(n int) bool {\n+\tif n < 0 {\n+\t\treturn false\n+\t}\n+\treturn n < maxCount\n }"
+    val table = "name\tsize\tchanged\t\nlimits.go\t2310\ttoday\t\nlimits_test.go\t5120\ttoday\t"
+    KitCodeText(diff)
+    KitTabText(AnnotatedString(diff), KitType.command, TextMuted)
+    KitCodeText("printf 'a\tb\n' | cut -f2 > /srv/web/releases/3.0.0/columns.txt\tthen\tthe\trest")
+    RunSelectableText(table, TextMuted, KitType.command)
+    RunSelection({}) { RunSelectableText(table, TextMuted, KitType.command) }
 }

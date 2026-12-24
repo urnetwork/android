@@ -1,9 +1,11 @@
 package com.bringyour.network.ui.settings.approvals
 
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.PresenceAsk
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.sdk.Sdk
 
@@ -70,42 +72,34 @@ internal val approvalActs: Map<String, Int> = mapOf(
     "threads_finish" to R.string.approval_act_threads_finish,
 )
 
-/** The label of a line, null for one this build doesn't know, which stands without one. */
-@StringRes
-internal fun approvalFieldLabel(labelId: String): Int? = when (labelId) {
-    Sdk.SidecarApprovalFieldName -> R.string.name_label
-    Sdk.SidecarApprovalFieldLink -> R.string.settings_calendar_link
-    Sdk.SidecarApprovalFieldHost -> R.string.bot_agent_host
-    Sdk.SidecarApprovalFieldAccount -> R.string.account
-    Sdk.SidecarApprovalFieldAudience -> R.string.settings_calendar_audience
-    Sdk.SidecarApprovalFieldEventId -> R.string.settings_calendar_event_id
-    Sdk.SidecarApprovalFieldOccurrence -> R.string.settings_calendar_occurrence
-    Sdk.SidecarApprovalFieldRevision -> R.string.settings_calendar_revision
-    Sdk.SidecarApprovalFieldTitle -> R.string.settings_calendar_title
-    Sdk.SidecarApprovalFieldStart -> R.string.settings_calendar_start
-    Sdk.SidecarApprovalFieldEnd -> R.string.settings_calendar_end
-    Sdk.SidecarApprovalFieldZone -> R.string.settings_calendar_zone
-    Sdk.SidecarApprovalFieldAllDay -> R.string.settings_calendar_all_day
-    Sdk.SidecarApprovalFieldRecurrence -> R.string.settings_calendar_recurrence
-    Sdk.SidecarApprovalFieldLocation -> R.string.settings_calendar_location
-    Sdk.SidecarApprovalFieldReminders -> R.string.reengage_reminders_channel_name
-    Sdk.SidecarApprovalFieldAttendees -> R.string.settings_calendar_attendees
-    Sdk.SidecarApprovalFieldDescription -> R.string.settings_calendar_description
-    Sdk.SidecarApprovalFieldMails -> R.string.settings_calendar_mails
-    Sdk.SidecarApprovalFieldSource -> R.string.settings_calendar_claimed_source
-    Sdk.SidecarApprovalFieldSender -> R.string.settings_calendar_sender
-    Sdk.SidecarApprovalFieldSubject -> R.string.burner_subject
-    Sdk.SidecarApprovalFieldSnippet -> R.string.settings_calendar_snippet
-    Sdk.SidecarApprovalFieldTarget -> R.string.approval_field_target
-    Sdk.SidecarApprovalFieldAccess -> R.string.approval_field_access
-    Sdk.SidecarApprovalFieldPorts -> R.string.approval_field_ports
-    Sdk.SidecarApprovalFieldReason -> R.string.approval_field_reason
-    Sdk.SidecarApprovalFieldFor -> R.string.approval_field_for
-    Sdk.SidecarApprovalFieldFiledBy -> R.string.approval_field_filed_by
-    Sdk.SidecarApprovalFieldUntil -> R.string.approval_field_until
-    Sdk.SidecarApprovalFieldProposal -> R.string.settings_approval_proposal
-    Sdk.SidecarApprovalFieldTainted -> R.string.approval_field_tainted
-    else -> null
+/** The labels that other pages have too. The rest are approvalFieldLabels. */
+internal val approvalSharedLabels: Map<String, Int> by lazy {
+    mapOf(
+        Sdk.SidecarApprovalFieldName to R.string.name_label,
+        Sdk.SidecarApprovalFieldLink to R.string.settings_calendar_link,
+        Sdk.SidecarApprovalFieldHost to R.string.bot_agent_host,
+        Sdk.SidecarApprovalFieldAccount to R.string.account,
+        Sdk.SidecarApprovalFieldAudience to R.string.settings_calendar_audience,
+        Sdk.SidecarApprovalFieldEventId to R.string.settings_calendar_event_id,
+        Sdk.SidecarApprovalFieldOccurrence to R.string.settings_calendar_occurrence,
+        Sdk.SidecarApprovalFieldRevision to R.string.settings_calendar_revision,
+        Sdk.SidecarApprovalFieldTitle to R.string.settings_calendar_title,
+        Sdk.SidecarApprovalFieldStart to R.string.settings_calendar_start,
+        Sdk.SidecarApprovalFieldEnd to R.string.settings_calendar_end,
+        Sdk.SidecarApprovalFieldZone to R.string.settings_calendar_zone,
+        Sdk.SidecarApprovalFieldAllDay to R.string.settings_calendar_all_day,
+        Sdk.SidecarApprovalFieldRecurrence to R.string.settings_calendar_recurrence,
+        Sdk.SidecarApprovalFieldLocation to R.string.settings_calendar_location,
+        Sdk.SidecarApprovalFieldReminders to R.string.reengage_reminders_channel_name,
+        Sdk.SidecarApprovalFieldAttendees to R.string.settings_calendar_attendees,
+        Sdk.SidecarApprovalFieldDescription to R.string.settings_calendar_description,
+        Sdk.SidecarApprovalFieldMails to R.string.settings_calendar_mails,
+        Sdk.SidecarApprovalFieldSource to R.string.settings_calendar_claimed_source,
+        Sdk.SidecarApprovalFieldSender to R.string.settings_calendar_sender,
+        Sdk.SidecarApprovalFieldSubject to R.string.burner_subject,
+        Sdk.SidecarApprovalFieldSnippet to R.string.settings_calendar_snippet,
+        Sdk.SidecarApprovalFieldProposal to R.string.settings_approval_proposal,
+    )
 }
 
 /** A line's value as a person reads it: a yes or no, a time, or its own words. */
@@ -113,19 +107,61 @@ internal fun approvalFieldLabel(labelId: String): Int? = when (labelId) {
 internal fun approvalFieldText(labelId: String, text: String): String = when (labelId) {
     Sdk.SidecarApprovalFieldAllDay, Sdk.SidecarApprovalFieldTainted ->
         stringResource(if (text == "true") R.string.yes else R.string.no)
-    Sdk.SidecarApprovalFieldUntil -> text.toLongOrNull()?.let { pageTime(it) } ?: text
+    Sdk.SidecarApprovalFieldUntil -> text.toLongOrNull()?.let { approvalTime(it) } ?: text
     else -> text.ifEmpty { stringResource(R.string.none) }
 }
 
-/** What came of the last decision, or why the item that was open is no longer shown; null for nothing to say. */
+/**
+ * What the phone's own prompt asks for: the act in the words its button and
+ * its page have. [subjectId] is a request's act, or the kind of an item that
+ * is no request. Nothing that someone else wrote is in it: both ids are the
+ * app's own lists.
+ */
+internal fun presenceAsk(text: (Int) -> String, actId: String, subjectId: String): PresenceAsk = when (actId) {
+    Sdk.SidecarPresenceActApprove -> PresenceAsk(text(R.string.bot_run_approve), text(subjectTitle(subjectId)))
+    Sdk.SidecarPresenceActDeny -> PresenceAsk(text(R.string.bot_run_deny), text(subjectTitle(subjectId)))
+    Sdk.SidecarPresenceActPrivateInput -> PresenceAsk(text(R.string.approval_key_reason_input))
+    Sdk.SidecarPresenceActRevokeDevice -> PresenceAsk(text(R.string.approval_key_reason_revoke))
+    Sdk.SidecarPresenceActPairDevice -> PresenceAsk(text(R.string.storage_pair_start))
+    Sdk.SidecarPresenceActUnpairDevice -> PresenceAsk(text(R.string.storage_pair_unpair))
+    Sdk.SidecarPresenceActAddKey -> PresenceAsk(text(R.string.private_add_key))
+    Sdk.SidecarPresenceActRemoveKey -> PresenceAsk(text(R.string.approval_key_remove))
+    else -> PresenceAsk(text(R.string.approval_key_reason_change))
+}
+
+private fun subjectTitle(subjectId: String): Int =
+    approvalActs[subjectId] ?: approvalKinds[subjectId] ?: R.string.bot_run_approval_title
+
+/**
+ * Why a check of the person's did not pass, or this device can give none (an
+ * Sdk.SidecarPresenceKey*), with what they can do about it; null for an id
+ * that has nothing to say. Before Android 11 only a fingerprint answers.
+ */
+@StringRes
+internal fun presenceText(presenceId: String, sdkInt: Int = Build.VERSION.SDK_INT): Int? = when (presenceId) {
+    Sdk.SidecarPresenceKeyRefused -> R.string.approval_key_refused
+    Sdk.SidecarPresenceKeyNoPasscode ->
+        if (Build.VERSION_CODES.R <= sdkInt) R.string.approval_key_no_screen_lock else R.string.approval_key_no_fingerprint
+    Sdk.SidecarPresenceKeyLockedOut -> R.string.approval_key_locked_out_pin
+    Sdk.SidecarPresenceKeyLost -> R.string.approval_key_lost
+    Sdk.SidecarPresenceKeyFailed -> R.string.approval_key_failed
+    Sdk.SidecarPresenceKeyNone, Sdk.SidecarPresenceKeyUnsupported -> R.string.other_device_no_key_here
+    else -> null
+}
+
+/**
+ * What came of the last decision, or why the item that was open is no longer
+ * shown; null for nothing to say. [presenceId] says why the person's check
+ * did not pass, "" where the phone doesn't.
+ */
 @Composable
-internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String): String? = when (outcomeId) {
+internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String, presenceId: String): String? = when (outcomeId) {
     Sdk.SidecarApprovalsOutcomeNone ->
         if (closedId == Sdk.SidecarApprovalsClosedChanged) stringResource(R.string.settings_approvals_changed) else null
     Sdk.SidecarApprovalsOutcomeDone -> stringResource(R.string.settings_approvals_recorded)
     Sdk.SidecarApprovalsOutcomeCosign -> stringResource(R.string.approval_outcome_cosign)
     Sdk.SidecarApprovalsOutcomeChanged -> stringResource(R.string.settings_approvals_changed)
-    Sdk.SidecarApprovalsOutcomePresence -> stringResource(R.string.settings_approvals_presence)
+    Sdk.SidecarApprovalsOutcomePresence -> stringResource(presenceText(presenceId) ?: R.string.settings_approvals_presence)
     Sdk.SidecarApprovalsOutcomeNotHere -> stringResource(R.string.approval_outcome_not_here)
     Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
     else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }

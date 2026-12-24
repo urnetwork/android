@@ -52,6 +52,7 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
@@ -82,7 +83,6 @@ internal interface RecordsActions {
     fun replaceKey(id: String, key: String) = Unit
     fun skipKey(id: String, key: String) = Unit
     fun allowHost(reviewId: String) = Unit
-    fun openStep() = Unit
     fun closeStep() = Unit
     fun copyStep(id: String) = Unit
     fun setUp(domain: String, withDelivery: Boolean) = Unit
@@ -155,10 +155,6 @@ internal fun RecordsScreen(
 
             override fun allowHost(reviewId: String) {
                 page.controller?.allowHost(reviewId)
-            }
-
-            override fun openStep() {
-                page.controller?.openStep()
             }
 
             override fun closeStep() {
@@ -437,7 +433,7 @@ private fun KitColumnScope.hostReview(page: DomainPage, actions: RecordsActions,
                 actions = if (!known) {
                     emptyList()
                 } else {
-                    listOf(KitAction(stringResource(R.string.burner_records_policy_allow), enabled = !busy) { actions.allowHost(host.reviewId) })
+                    listOf(KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = !busy) { actions.allowHost(host.reviewId) })
                 },
             )
         }
@@ -548,24 +544,29 @@ private fun KitColumnScope.policy(page: DomainPage, ui: RecordsUi, actions: Reco
     }
 }
 
-/** One step up of the policy: exactly what changes, approved once, and its record copied. */
+/** The step up of the policy that the sdk suggests, once there is one: exactly what changes, approved once, and its record copied. */
 @Composable
 private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActions, busy: Boolean) {
     val copy = rememberKitCopy()
     val label = stringResource(R.string.burner_records_dmarc)
+    // the button says that it copies: the value goes to the clipboard once, as the approval's answer comes
+    var copies by remember { mutableStateOf(false) }
+    val record = step?.record.orEmpty()
+    // the card says that it was copied only once the clipboard has it
+    var copied by remember(record) { mutableStateOf(false) }
+    LaunchedEffect(record) {
+        if (copies && record.isNotEmpty()) copy(label, record, true) { copied = true }
+        copies = false
+    }
     when {
-        step == null -> KitButton(
-            KitAction(stringResource(R.string.burner_records_approve), enabled = !busy, onClick = actions::openStep),
-            KitWeight.Text,
-        )
+        step == null -> Unit
         step.loading -> KitSkeleton(1)
-        step.none -> KitNote(stringResource(R.string.burner_records_reports))
         step.record.isNotEmpty() -> KitAttention(
-            title = stringResource(R.string.burner_records_guided_done),
+            title = if (copied) stringResource(R.string.burner_records_guided_done) else step.current + " → " + step.next,
             command = step.owner + "\n" + step.record,
-            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) }),
+            actions = listOf(KitAction(stringResource(R.string.copy)) { copy(label, step.record, true) { copied = true } }),
         )
-        else -> KitAttention(
+        step.id.isNotEmpty() -> KitAttention(
             title = step.current + " → " + step.next,
             body = stringResource(
                 if (step.next == "quarantine") R.string.burner_records_guided_quarantine else R.string.burner_records_guided_reject,
@@ -575,8 +576,11 @@ private fun PolicyStep(step: DnsPolicyStep?, ui: RecordsUi, actions: RecordsActi
                 KitAction(
                     stringResource(R.string.burner_records_guided_approve),
                     enabled = !busy && ui.act != Sdk.SidecarMailRecordsActStep,
-                ) { actions.copyStep(step.id) },
-                KitAction(stringResource(R.string.cancel), onClick = actions::closeStep),
+                ) {
+                    copies = true
+                    actions.copyStep(step.id)
+                },
+                KitAction(stringResource(R.string.not_now), onClick = actions::closeStep),
             ),
         )
     }
@@ -667,21 +671,23 @@ private fun RecordDetail(record: DnsRecord) {
 
 /** B22: a key that differs is put back first, each one by itself (UI-90), and then exactly what Fix changes. */
 @Composable
-private fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
+internal fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
+    val asked = rememberKitAsked(remember(fix.key, fix.changes) { fix.key?.toString() ?: fix.changes.joinToString("\n") })
     KitSheet(
         title = stringResource(R.string.burner_records_fix),
         onDismiss = actions::closeFix,
-        foot = { FixFoot(fix, ui, actions) },
+        foot = { FixFoot(fix, ui, actions, asked.read) },
+        asked = asked,
     ) { FixContent(fix, host, actions) }
 }
 
 @Composable
-internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: RecordsActions) {
+internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: RecordsActions, read: Boolean = true) {
     val busy = ui.task.running
     val key = fix.key
     if (key != null) {
         KitButton(
-            KitAction(stringResource(R.string.burner_records_replace_button), enabled = fix.canReplace && !busy) { actions.replaceKey(fix.id, key.key) },
+            KitAction(stringResource(R.string.burner_records_replace_button), enabled = fix.canReplace && !busy && read) { actions.replaceKey(fix.id, key.key) },
             KitWeight.Primary,
             fill = true,
             busy = busy,
@@ -689,7 +695,7 @@ internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: Record
         KitButton(KitAction(stringResource(R.string.not_now), enabled = !busy) { actions.skipKey(fix.id, key.key) }, KitWeight.Text)
     } else if (fix.canApply) {
         KitButton(
-            KitAction(stringResource(R.string.burner_records_fix), enabled = !busy) { actions.applyFix(fix.id) },
+            KitAction(stringResource(R.string.burner_records_fix), enabled = !busy && read) { actions.applyFix(fix.id) },
             KitWeight.Primary,
             fill = true,
             busy = busy && ui.act == Sdk.SidecarMailRecordsActFix,

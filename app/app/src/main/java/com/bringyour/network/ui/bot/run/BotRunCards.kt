@@ -37,6 +37,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.sdk.Sdk
 import java.util.Date
 
@@ -319,7 +320,7 @@ internal fun BotRunRequestCard(request: BotRunRequest, actions: BotRunRequestAct
                 body = listOfNotNull(body, stringResource(R.string.bot_run_notice_asks)).joinToString("\n\n"),
             )
             // a connection is made on its own page, and one this build does not know is answered elsewhere
-            else -> KitAttention(title, actions = listOf(cancel), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
+            else -> KitAttention(title, actions = if (request.canCancel) listOf(cancel) else emptyList(), body = listOfNotNull(body, stringResource(R.string.bot_run_request_elsewhere)).joinToString("\n\n"))
         }
         if (request.failedReason.isNotEmpty()) FailedLine(request.failedReason)
     }
@@ -431,11 +432,11 @@ internal fun BotApprovalElsewhere(approval: BotThreadApproval) {
         title = stringResource(R.string.bot_run_approval_title),
         actions = emptyList(),
         body = listOfNotNull(
-            if (approval.tainted) stringResource(R.string.private_outside) else null,
+            if (approval.tainted && !approval.page.saysOutside) stringResource(R.string.private_outside) else null,
             if (approval.parked) stringResource(R.string.bot_run_carries_on) else null,
             answerElsewhereWords(approval.devices, approval.moreDevices),
             if (approval.shortened) stringResource(R.string.bot_run_approval_cut) else null,
         ).joinToString("\n"),
-        command = approval.text,
+        details = { ApprovalPageParts(approval.page, approval.text) },
     )
 }

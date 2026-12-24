@@ -89,6 +89,13 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templateChoices() = page("bot-template-choices-compact") { Templates(TemplatesUi(read = read, form = form, review = ReviewUi(canReview = true))) }
 
+    // while nobody provides the enclaves they run in
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun templateNotYet() = page("bot-template-not-yet-compact") { Templates(TemplatesUi(read = read, form = form, notYet = true)) }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun galleryNotYet() = page("bot-skills-not-yet-compact") { Skills(imports = emptyList(), notYet = true) }
+
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun templatePlan() = page("bot-template-plan-compact") {
         Templates(TemplatesUi(read = read, form = form, plan = plan, review = ReviewUi(stageId = Sdk.SidecarReviewStageReview, version = 1, asks = listOf(ask()))))
@@ -160,10 +167,10 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
         ResultsFrame(ui, reporting, SidecarHostState.Online, object : ResultsActions {}, onBack = {})
 
     @Composable
-    private fun Skills() = SkillsFrame(
+    private fun Skills(imports: List<SkillImport> = listOf(warned, running), notYet: Boolean = false) = SkillsFrame(
         SkillsUi(
             read = read, categories = listOf("Documents and data" to listOf(skill), "Engineering" to listOf(reviewSkill)), skillCount = 2, matchCount = 2,
-            importsRead = read, imports = listOf(warned, running),
+            importsRead = read, imports = imports, notYet = notYet,
         ),
         SidecarHostState.Online, object : SkillsActions {}, onBack = {},
     )
@@ -199,7 +206,7 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
 
     private val template = Template(
         key = "tidy", name = "Tidy code", version = "1.4.0", summary = "Runs your linters each night and opens one pull request with what they can fix.",
-        languages = listOf("Go", "Kotlin", "TypeScript"), installs = listOf("golangci-lint 2.4", "ktlint 1.7"), time = two, sha256 = "9c41".repeat(16),
+        languages = listOf("Go", "Kotlin", "TypeScript"), installs = listOf("golangci-lint 2.4", "ktlint 1.7"), time = two, canDraft = true, sha256 = "9c41".repeat(16),
     )
 
     private val form = TemplateForm(

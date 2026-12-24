@@ -14,7 +14,6 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMoney
@@ -27,6 +26,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.sdk.Sdk
 
@@ -57,6 +57,7 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
     val text = skillText(ui?.skill?.commands.isNullOrEmpty())
     val folds = rememberKitFolds(preview?.itemCount ?: 0)
     val kinds = preview?.groups.orEmpty().associate { (kind, _) -> kind to itemKindWord(kind) }
+    val asked = if (preview == null || done || ui?.notYet == true) null else rememberKitAskedPage(preview.values.asked)
     KitScreen(
         title = ui?.skill?.name ?: stringResource(if (ui?.copyOf.isNullOrEmpty()) R.string.skills_link else R.string.copy),
         onBack = if (!done && review.stageId == Sdk.SidecarReviewStageReview) actions::back else onBack,
@@ -65,10 +66,11 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
             done -> ({
                 KitButton(KitAction(stringResource(R.string.skills_open)) { actions.openImport(ui.receiptName) }, KitWeight.Primary, fill = true)
             })
-            else -> ({ ReviewFoot(review, get, actions::review, actions::get) })
+            ui.notYet -> ({ NotYetNote() })
+            else -> ({ ReviewFoot(review, get, actions::review, actions::get, read = asked == null || asked.read) })
         },
     ) {
-        KitColumn {
+        ReviewColumn(asked, review) {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null) return@read
                 if (done) {
@@ -80,11 +82,15 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
                     }
                     return@read
                 }
+                if (ui.notYet) {
+                    ui.skill?.let { skill(it, text, priced = false) }
+                    return@read
+                }
                 if (ui.canLink) {
                     block("link") { FormField(stringResource(R.string.skills_paste), ui.link, actions::link, keyboard = KeyboardType.Uri) }
                 }
                 if (ui.copyOf.isNotEmpty()) note(text.copy, key = "copy")
-                ui.skill?.let { skill(it, text) }
+                ui.skill?.let { skill(it, text, priced = true) }
                 reviewAsks(review, actions::refresh, actions::accept)
                 if (preview != null) {
                     values(preview, text, editing || ui.changed, ui.fields, onEdit = { editing = !editing }, actions::field)
@@ -124,11 +130,11 @@ private fun skillText(plain: Boolean) = SkillText(
 )
 
 // the release's own card: what it does, at which commit, and what it costs, drawn before anything is read of the source
-private fun KitColumnScope.skill(skill: Skill, text: SkillText) {
+private fun KitColumnScope.skill(skill: Skill, text: SkillText, priced: Boolean) {
     group("skill") {
         SentenceRow(skill.summary, skill.detail)
         SentenceRow(skill.repository, kitFacts(skill.commit, isoDate(skill.date)))
-        KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
+        if (priced) KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
         if (skill.sites.isNotEmpty()) KitRow(title = stringResource(R.string.skills_runtime), supporting = skill.sites.joinToString())
     }
     facts(text.commands, skill.commands, "command")

@@ -270,10 +270,12 @@ internal fun CategoryFrame(
     open: (BurnerRoute) -> Unit = {},
 ) {
     val read = ui?.read ?: pageReadOf(host)
+    // no category but saved logins without one: one of them, or, with no name of its own, their list
+    val uncategorized = ui?.state == Sdk.SidecarMailCategoryLogins
     val words = pageWords(
         read = read,
         host = host,
-        empty = stringResource(R.string.burner_category_unavailable),
+        empty = stringResource(if (uncategorized) R.string.burner_category_login_unavailable else R.string.burner_category_unavailable),
         failed = stringResource(R.string.load_failed),
     )
     var burning by remember { mutableStateOf(false) }
@@ -282,7 +284,7 @@ internal fun CategoryFrame(
     val paused = ui?.state == Sdk.SidecarMailCategoryPaused
     val said = ui?.let { taskWords(it.task, R.string.burner_category_write_unknown) { R.string.burner_unavailable } }
     KitScreen(
-        title = ui?.name.orEmpty().ifEmpty { stringResource(R.string.burner_category) },
+        title = ui?.name.orEmpty().ifEmpty { stringResource(if (uncategorized) R.string.burner_logins else R.string.burner_category) },
         onBack = onBack,
         overflow = if (!manages) {
             emptyList()
@@ -303,11 +305,13 @@ internal fun CategoryFrame(
             if (said != null) note(said, key = "said")
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
                 if (ui == null) return@read
-                addresses(ui)
-                title(sites, key = "sites", action = add.takeIf { ui.canAddLogin })
+                if (!uncategorized) addresses(ui)
+                if (!uncategorized || ui.name.isEmpty()) title(sites, key = "sites", action = add.takeIf { ui.canAddLogin })
                 logins(ui, actions) { day -> if (day == Sdk.SidecarMailLoginArchived) archived else days(day) }
-                title(inbox, key = "inbox")
-                mail(ui, open)
+                if (!uncategorized) {
+                    title(inbox, key = "inbox")
+                    mail(ui, open)
+                }
             }
         }
     }
@@ -392,7 +396,7 @@ internal fun vaultWords(errorId: String): String = stringResource(
 /** One login: its secrets, one shown at a time, and what can be changed of it. */
 @Composable
 private fun LoginCard(login: Login, ui: CategoryPageUi, actions: CategoryActions) {
-    val name = login.name.ifEmpty { pageAddress(login.address) }
+    val name = if (login.title == login.address) pageAddress(login.address) else login.title
     val archived = login.state == Sdk.SidecarMailLoginArchived
     val shown = ui.reveal?.takeIf { it.entryId == login.key }
     fun secret(secret: String): () -> Unit = {
@@ -405,13 +409,14 @@ private fun LoginCard(login: Login, ui: CategoryPageUi, actions: CategoryActions
         KitAction(stringResource(R.string.burner_category_edit_login)) { actions.openLogin(login.key) }.takeIf { ui.canEditLogins },
         KitAction(stringResource(R.string.burner_category_rotate_password)) { actions.openPasswordRotation(login.key) }
             .takeIf { ui.canEditLogins && login.canRotate },
-        KitAction(stringResource(R.string.burner_login_mail_from)) { actions.showUses(login.key) },
+        // without an address no mail came for it
+        KitAction(stringResource(R.string.burner_login_mail_from)) { actions.showUses(login.key) }.takeIf { login.address.isNotEmpty() },
     )
     Column {
         KitRow(
             title = name,
             supporting = kitFacts(
-                login.username.ifEmpty { null },
+                login.username.takeIf { it.isNotEmpty() && it != login.title },
                 if (login.hasPasskey) stringResource(R.string.burner_category_passkey) else null,
                 if (archived) stringResource(R.string.burner_category_burned) else null,
             ),

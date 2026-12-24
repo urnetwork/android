@@ -95,6 +95,7 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
                     fill = true,
                 )
             })
+            ui.notYet -> ({ NotYetNote() })
             // what is only proposed or can't run has nothing to agree to
             plan != null && plan.blockedId.isNotEmpty() -> null
             else -> ({ ReviewFoot(ui.review, act, actions::review, actions::install) })
@@ -109,7 +110,10 @@ internal fun TemplatesFrame(ui: TemplatesUi?, host: SidecarHostState, actions: T
                         reviewPending(ui.review)
                         plan(plan, change, ui.review, text, actions)
                     }
-                    form != null -> choices(form, text, actions)
+                    form != null -> {
+                        form.template?.let { about(it, form.changeId, text) }
+                        if (!ui.notYet) choices(form, text, actions)
+                    }
                     else -> {
                         note(text.signed, key = "signed")
                         rows(ui.templates, key = { "template:" + it.key }) { TemplateRow(it) { actions.choose(it.key) } }
@@ -156,19 +160,19 @@ private fun TemplateRow(template: Template, onOpen: () -> Unit) {
     )
 }
 
-private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
-    form.template?.let { template ->
-        note(template.summary, key = "summary")
-        // what it needs; when it runs is the choice below, which begins at the template's own
-        if (form.changeId == Sdk.SidecarTemplateInstall && (template.languages.isNotEmpty() || template.installs.isNotEmpty())) {
-            group("template") {
-                if (template.languages.isNotEmpty()) {
-                    KitRow(title = stringResource(R.string.templates_languages), supporting = template.languages.joinToString())
-                }
-                if (template.installs.isNotEmpty()) KitRow(title = text.checks, supporting = template.installs.joinToString())
-            }
+// what it does and needs; when it runs is a choice, which begins at the template's own
+private fun KitColumnScope.about(template: Template, changeId: String, text: TemplatesText) {
+    note(template.summary, key = "summary")
+    if (changeId != Sdk.SidecarTemplateInstall || template.languages.isEmpty() && template.installs.isEmpty()) return
+    group("template") {
+        if (template.languages.isNotEmpty()) {
+            KitRow(title = stringResource(R.string.templates_languages), supporting = template.languages.joinToString())
         }
+        if (template.installs.isNotEmpty()) KitRow(title = text.checks, supporting = template.installs.joinToString())
     }
+}
+
+private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, actions: TemplatesActions) {
     if (form.changeId == Sdk.SidecarTemplateInstall) {
         block("repository") { FormField(stringResource(R.string.programs_repository), form.repository, actions::repository) }
     } else {
@@ -186,13 +190,15 @@ private fun KitColumnScope.choices(form: TemplateForm, text: TemplatesText, acti
             )
         }
     }
-    group("drafts") {
-        KitRow(
-            title = stringResource(R.string.templates_drafts),
-            supporting = stringResource(R.string.templates_draft_hint),
-            end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { stringResource(R.string.off) }),
-            onClick = { actions.draftModel(0) },
-        )
+    if (form.template?.canDraft == true) {
+        group("drafts") {
+            KitRow(
+                title = stringResource(R.string.templates_drafts),
+                supporting = stringResource(R.string.templates_draft_hint),
+                end = KitEnd.Go(untrusted(form.draftModel).ifEmpty { stringResource(R.string.off) }),
+                onClick = { actions.draftModel(0) },
+            )
+        }
     }
     if (form.changeId == Sdk.SidecarTemplateDrafts) block("draft-only") { KitNote(stringResource(R.string.templates_draft_settings)) }
 }
@@ -246,13 +252,15 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
         )
         plan.time?.let { KitRow(title = scheduleTimeWords(it), supporting = it.zone.ifEmpty { null }) }
         KitRow(title = stringResource(R.string.bot_run_models_title), end = KitEnd.Value(untrusted(plan.model)))
-        KitRow(
-            title = stringResource(R.string.templates_drafts),
-            supporting = if (plan.draftModel.isEmpty()) null else plan.draftLabel,
-            end = KitEnd.Go(untrusted(plan.draftModel).ifEmpty { stringResource(R.string.off) }),
-            enabled = !review.acting,
-            onClick = { actions.draftModel(review.version) },
-        )
+        if (plan.template?.canDraft == true) {
+            KitRow(
+                title = stringResource(R.string.templates_drafts),
+                supporting = if (plan.draftModel.isEmpty()) null else plan.draftLabel,
+                end = KitEnd.Go(untrusted(plan.draftModel).ifEmpty { stringResource(R.string.off) }),
+                enabled = !review.acting,
+                onClick = { actions.draftModel(review.version) },
+            )
+        }
         KitRow(title = stringResource(R.string.templates_branch), supporting = text.each, end = KitEnd.Value(untrusted(plan.prefix)))
     }
     title(text.costs)

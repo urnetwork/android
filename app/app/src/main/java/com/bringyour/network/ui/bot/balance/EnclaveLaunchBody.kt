@@ -1,5 +1,10 @@
 package com.bringyour.network.ui.bot.balance
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -7,6 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
@@ -27,10 +33,12 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
-import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 
 /** T67: the machine, its seller and the month set aside, then the terms the device answered. */
@@ -55,9 +63,13 @@ internal fun EnclaveLaunchBody(ui: PlansUi, launch: EnclaveLaunch, actions: Plan
 @Composable
 private fun EnclaveChoice(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheetActions) {
     val locale = planLocale()
-    if (launch.enclaves.isNotEmpty()) {
+    // what runs is not what is being started, so each has its heading
+    val (running, stopped) = launch.enclaves.partition { it.running }
+    listOf(R.string.compute_launch_already_running to running, R.string.compute_launch_start_again to stopped).forEach { (heading, rows) ->
+        if (rows.isEmpty()) return@forEach
+        KitSectionTitle(stringResource(heading))
         KitGroup {
-            launch.enclaves.forEach { enclave ->
+            rows.forEach { enclave ->
                 KitRow(
                     title = enclave.name,
                     supporting = if (enclave.reservedUntilMillis == 0L) null else {
@@ -67,7 +79,7 @@ private fun EnclaveChoice(ui: PlansUi, launch: EnclaveLaunch, actions: PlanSheet
                             kitMoney(enclave.reserveLeftNanoUsd, KitMoney.Exact, locale),
                         )
                     },
-                    end = if (enclave.running) KitEnd.Value(stringResource(R.string.programs_section_running)) else KitEnd.Choice(enclave.chosen),
+                    end = if (enclave.running) KitEnd.None else KitEnd.Choice(enclave.chosen),
                     selected = enclave.chosen,
                     onClick = if (enclave.running) null else ({ actions.chooseEnclave(if (enclave.chosen) "" else enclave.id) }),
                 )
@@ -154,7 +166,7 @@ private fun SellerLine(seller: SellerRow, indexer: Boolean, actions: PlanSheetAc
         return
     }
     KitRow(
-        title = seller.provider,
+        title = seller.name,
         supporting = kitFacts(hour, more, claim, stringResource(holderWords(seller.provider))),
         end = KitEnd.Choice(seller.chosen),
         selected = seller.chosen,
@@ -183,7 +195,7 @@ private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: P
                 KitFact(stringResource(R.string.compute_launch_machine), terms.shape),
                 KitFact(
                     stringResource(R.string.compute_launch_sellers),
-                    kitFacts(terms.provider, terms.label.ifEmpty { null }, if (terms.provider == CATHEDRAL) null else stringResource(R.string.models_holder)).orEmpty(),
+                    kitFacts(terms.providerName, terms.label.ifEmpty { null }, if (terms.provider == CATHEDRAL) null else stringResource(R.string.models_holder)).orEmpty(),
                 ),
                 KitFact(
                     stringResource(R.string.compute_launch_price),
@@ -194,22 +206,36 @@ private fun EnclaveReview(launch: EnclaveLaunch, terms: EnclaveTerms, actions: P
         )
     }
     if (terms.regionClaim.isNotEmpty()) KitNote(stringResource(R.string.compute_holder_claim, terms.regionClaim))
-    KitNote(stringResource(holderWords(terms.provider)))
-    if (terms.indexer && terms.provider != CATHEDRAL) KitNote(stringResource(R.string.compute_holder_indexer))
+    // who could read what runs there is what the person decides by, so it is no quiet note
+    DecisionLine(stringResource(holderWords(terms.provider)))
+    if (terms.indexer && terms.provider != CATHEDRAL) DecisionLine(stringResource(R.string.compute_holder_indexer))
     val disclosure = launch.disclosure ?: return
     LaunchedEffect(disclosure.id, disclosure.version) { actions.disclosureShown(disclosure) }
-    KitSectionTitle(stringResource(R.string.support_notice_version, disclosure.id, kitCount(disclosure.version)))
-    if (disclosure.label.isNotBlank()) KitNote(disclosure.label)
-    KitNote(disclosure.asks)
-    KitNote(disclosure.summary)
-    if (disclosure.exposed.isNotEmpty()) {
-        KitSectionTitle(stringResource(R.string.bot_run_exposed))
-        disclosure.exposed.forEach { KitNote(it) }
+    KitGroup { DisclosureText(disclosure) }
+}
+
+/** The policy's disclosure whole: its question, what it says, what could be exposed and what stays private. Its edition goes to the record alone. */
+@Composable
+private fun DisclosureText(disclosure: EnclaveDisclosure) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
+    ) {
+        listOf(disclosure.asks, disclosure.summary).filter { it.isNotBlank() }.forEach { DecisionLine(it) }
+        if (disclosure.exposed.isNotEmpty()) {
+            KitSectionTitle(stringResource(R.string.bot_run_exposed))
+            disclosure.exposed.forEach { DecisionLine(it) }
+        }
+        if (disclosure.private.isNotEmpty()) {
+            KitSectionTitle(stringResource(R.string.bot_run_private))
+            disclosure.private.forEach { DecisionLine(it) }
+        }
     }
-    if (disclosure.private.isNotEmpty()) {
-        KitSectionTitle(stringResource(R.string.bot_run_private))
-        disclosure.private.forEach { KitNote(it) }
-    }
+}
+
+@Composable
+private fun DecisionLine(text: String) {
+    Text(text, style = KitType.body, color = TextPrimary)
 }
 
 private const val CATHEDRAL = "cathedral"

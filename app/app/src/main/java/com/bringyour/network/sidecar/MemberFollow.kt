@@ -17,7 +17,8 @@ import kotlinx.coroutines.launch
  * then goes by its [owner] instead. No Sidecar is opened for this.
  */
 internal class MemberFollow<T : ViewController>(
-    private val host: SdkSidecarHost,
+    private val host: SidecarHost,
+    private val access: SidecarSdkAccess,
     // the sdk is read here
     private val worker: ExecutorService,
     private val open: (Sidecar, Api) -> T,
@@ -40,12 +41,12 @@ internal class MemberFollow<T : ViewController>(
 
     fun start(scope: CoroutineScope) {
         scope.launch {
-            combine(host.state, host.sidecar, host.memberEnrollmentChanges, host.teamSignInChanges) { state, sidecar, _, _ ->
-                state to sidecar?.takeIf { sidecarSurfaceRuns(state) }
-            }.collect { (state, sidecar) ->
+            combine(host.state, host.forgets, access.sidecar, access.memberEnrollmentChanges, access.teamSignInChanges) { state, forgets, sidecar, _, _ ->
+                Triple(state, forgets, sidecar?.takeIf { sidecarSurfaceRuns(state) })
+            }.collect { (state, forgets, sidecar) ->
                 worker.executeOrDrop {
                     follow(sidecar)
-                    owner?.host(state)
+                    owner?.host(state, forgets)
                 }
             }
         }
@@ -55,15 +56,15 @@ internal class MemberFollow<T : ViewController>(
     fun isCurrent(controller: T): Boolean = followed?.let { it.controller === controller && it.enrollment.observationCurrent } == true
 
     private fun follow(sidecar: Sidecar?) {
-        val enrollment = sidecar?.let { runCatching { host.memberEnrollment(it) }.getOrNull() }
-        val api = sidecar?.let(host::teamSignIn)?.api()
+        val enrollment = sidecar?.let { runCatching { access.memberEnrollment(it) }.getOrNull() }
+        val api = sidecar?.let(access::teamSignIn)?.api()
         val held = followed
         if (sidecar != null && enrollment != null && api != null && held?.isOf(sidecar, enrollment) == true) return
         if (held != null) end(held)
         if (sidecar == null || enrollment == null || api == null) return
         val next = runCatching { Followed(sidecar, enrollment, open(sidecar, api)) }.getOrNull() ?: return
         followed = next
-        owner?.member(host.teamNetworkId(sidecar).orEmpty(), enrollment.expectedMemberId)
+        owner?.member(access.teamNetworkId(sidecar).orEmpty(), enrollment.expectedMemberId)
         runCatching {
             next.sub = listen(next.controller) {
                 worker.executeOrDrop { if (followed === next) changed(next.controller) }

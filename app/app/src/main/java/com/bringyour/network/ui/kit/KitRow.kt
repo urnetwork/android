@@ -77,6 +77,8 @@ internal data class KitAction(
     val enabled: Boolean = true,
     // null for a plain action. In a menu, and there alone, a setting: on with a check, or off
     val checked: Boolean? = null,
+    // among others on a card that waits for the person ([KitAttention]), the one that says yes to it
+    val agrees: Boolean = false,
     val onClick: () -> Unit,
 )
 
@@ -129,9 +131,11 @@ internal const val KIT_WHOLE = Int.MAX_VALUE
  * drawn only where the line then still is one line; pass [supportingLines] for text someone
  * else wrote, such as a message's first line. A title that the person decides
  * by, such as an answer to choose or a line of a disclosure, passes
- * [KIT_WHOLE] as its [titleLines], so that no part of it is cut. A command or
- * a path passes [KitType.command] as its [titleStyle], in a row with nothing
- * beside its title: it is then whole, and wrapped as [KitCodeText] does.
+ * [KIT_WHOLE] as its [titleLines], so that no part of it is cut. The title of
+ * a [KitEnd.Switch] is what the person vouches for with it, and is whole by
+ * itself. A command or a path passes [KitType.command] as its [titleStyle],
+ * in a row with nothing beside its title: it is then whole, and wrapped as
+ * [KitCodeText] does.
  */
 @Composable
 internal fun KitRow(
@@ -144,7 +148,7 @@ internal fun KitRow(
     enabled: Boolean = true,
     supportingLines: Int = KIT_WHOLE,
     supportingExtra: String? = null,
-    // 0 for a title's own: one, and two where the person reads large text
+    // 0 for a title's own: whole beside a switch, else one, and two where the person reads large text
     titleLines: Int = 0,
     titleStyle: TextStyle = KitType.body,
     // what a tap does, to a screen reader, where the title doesn't say it
@@ -165,13 +169,14 @@ internal fun KitRow(
             leading()
             Spacer(Modifier.width(KitSpace.l))
         }
+        val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
         if (beside == null) {
-            KitRowText(title, titleStyle, titleLines, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, lines, supporting, supportingLines, supportingExtra, enabled, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, titleLines, supporting, supportingLines, supportingExtra, enabled) },
+                start = { KitRowText(title, titleStyle, lines, supporting, supportingLines, supportingExtra, enabled) },
                 end = beside,
             )
         }
@@ -215,7 +220,7 @@ private fun KitRowText(
         if (titleStyle == KitType.command) {
             KitCodeText(title, color = color)
         } else {
-            Text(
+            KitText(
                 title,
                 style = titleStyle,
                 color = color,
@@ -226,7 +231,7 @@ private fun KitRowText(
         // a controller's "" is no second line
         if (!supporting.isNullOrEmpty()) {
             if (supportingExtra.isNullOrEmpty()) {
-                Text(supporting, style = KitType.detail, color = TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
+                KitText(supporting, KitType.detail, TextMuted, maxLines = supportingLines, overflow = TextOverflow.Ellipsis)
             } else {
                 KitFittingLine(supporting, supportingExtra, supportingLines)
             }
@@ -416,16 +421,16 @@ private fun DrawScope.drawHairline(color: Color, top: Float) {
 @Composable
 internal fun KitSectionTitle(text: String, modifier: Modifier = Modifier, action: KitAction? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = KitType.detail, color = TextMuted, modifier = Modifier.weight(1f).semantics { heading() })
+        KitText(text, KitType.detail, TextMuted, Modifier.weight(1f).semantics { heading() })
         // its words end where the card does, and its 48dp reach into the space around the title
         if (action != null) KitButton(action, KitWeight.Text, Modifier.reachIntoPadding(KitSpace.s))
     }
 }
 
-/** Quiet words under a card: what a setting does, or a disclosure, in full. */
+/** Quiet words under a card: what a setting does, or a disclosure, in full. In a [tone], what to look out for. */
 @Composable
-internal fun KitNote(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = KitType.detail, color = TextMuted, modifier = modifier.fillMaxWidth())
+internal fun KitNote(text: String, modifier: Modifier = Modifier, tone: KitTone = KitTone.Neutral) {
+    KitText(text, KitType.detail, tone.text, modifier.fillMaxWidth())
 }
 
 /** A label and its value. */
@@ -447,8 +452,8 @@ internal fun KitFacts(facts: List<KitFact>, modifier: Modifier = Modifier) {
         facts.forEach { fact ->
             KitSplitRow(
                 modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-                start = { Text(fact.label, style = KitType.detail, color = TextMuted) },
-                end = { Text(fact.value, style = KitType.detail, color = fact.tone?.text ?: TextPrimary) },
+                start = { KitText(fact.label, KitType.detail, TextMuted) },
+                end = { KitText(fact.value, KitType.detail, fact.tone?.text ?: TextPrimary) },
             )
         }
     }

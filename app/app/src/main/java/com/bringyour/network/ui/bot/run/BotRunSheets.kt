@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.BotAnswerField
 import com.bringyour.network.ui.kit.KIT_WHOLE
@@ -39,10 +40,14 @@ import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitTabText
+import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.rememberKitAsked
+import com.bringyour.network.ui.settings.disclosures.disclosureSubject
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -78,7 +83,11 @@ internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) 
         BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
         KitNote(stringResource(R.string.bot_run_compact_kept))
         if (compact.offline) KitNote(stringResource(R.string.sidecar_state_offline))
-        if (compact.failed) KitNote(kitFacts(stringResource(R.string.bot_run_compact_failed), compact.failedText).orEmpty())
+        if (compact.failed) {
+            val why = botFailedWords(compact.failedId)
+            // "Nothing to compact" is the whole of it
+            KitNote(if (compact.failedId == Sdk.SidecarBotFailedNothingToCompact) why.orEmpty() else withReason(stringResource(R.string.bot_run_compact_failed), why))
+        }
     }
 }
 
@@ -111,22 +120,23 @@ internal fun BotModelChangeSheet(change: BotRunModelChange, onConfirm: (version:
                     ),
                 )
             }
-            else -> KitNote(
-                kitFacts(
-                    stringResource(R.string.bot_run_model_failed),
-                    if (change.offline) stringResource(R.string.bot_agent_status_offline) else change.failedText,
-                ).orEmpty(),
-            )
+            else -> {
+                val failed = kitFacts(stringResource(R.string.bot_run_model_failed), stringResource(R.string.bot_agent_status_offline).takeIf { change.offline })
+                KitNote(withReason(failed.orEmpty(), botFailedWords(change.failedId)))
+            }
         }
     }
 }
 
-/** T22: the whole of what is accepted, at the version that the acknowledgment names. It isn't offered before it is read. */
+/** T22: the whole of what is accepted, at the version that the acknowledgment names. It is accepted once its end was on screen. */
 @Composable
 internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestActions, onDismiss: () -> Unit) {
     val disclosure = request.disclosure
+    val asked = rememberKitAsked(
+        remember(disclosure) { disclosure?.let { (listOf(it.summary, it.label, it.asks) + it.exposed + it.private).joinToString("\n") }.orEmpty() },
+    )
     KitSheet(
-        title = disclosure?.summary ?: stringResource(R.string.bot_run_request_title),
+        title = stringResource(disclosure?.let { disclosureSubject(it.id) } ?: R.string.bot_run_request_title),
         onDismiss = onDismiss,
         foot = {
             KitButtonPair(
@@ -138,7 +148,7 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
                 },
                 primary = {
                     KitButton(
-                        KitAction(stringResource(R.string.bot_run_understand), enabled = disclosure != null && request.canAnswer) {
+                        KitAction(stringResource(R.string.bot_run_understand), enabled = disclosure != null && request.canAnswer && asked.read) {
                             if (disclosure != null) actions.acknowledge(request.key, disclosure)
                         },
                         KitWeight.Primary, fill = true, busy = request.sending,
@@ -146,6 +156,7 @@ internal fun BotDisclosureSheet(request: BotRunRequest, actions: BotRunRequestAc
                 },
             )
         },
+        asked = asked,
     ) { BotDisclosureText(request, actions::retry) }
 }
 
@@ -162,6 +173,7 @@ internal fun BotDisclosureText(request: BotRunRequest, onRetry: () -> Unit) {
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        if (disclosure.summary.isNotEmpty()) KitText(disclosure.summary, KitType.body, TextPrimary)
         if (disclosure.label.isNotEmpty()) KitNote(disclosure.label)
         DisclosureLines(R.string.bot_run_exposed, disclosure.exposed)
         DisclosureLines(R.string.bot_run_private, disclosure.private)
@@ -337,7 +349,7 @@ internal fun BotOutputSheet(output: BotThreadOutput, onPart: (offset: Long) -> U
     ) {
         when (output.state) {
             Sdk.SidecarReadLoading -> KitSkeleton(4)
-            Sdk.SidecarReadContent -> SelectionContainer { Text(output.text, style = KitType.code, color = TextPrimary) }
+            Sdk.SidecarReadContent -> SelectionContainer { KitTabText(AnnotatedString(output.text), KitType.code, TextPrimary) }
             else -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) { KitNote(stringResource(R.string.bot_run_gone_invalid)) }
         }
     }

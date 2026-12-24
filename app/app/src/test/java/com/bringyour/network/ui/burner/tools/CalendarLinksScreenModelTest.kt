@@ -6,6 +6,9 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarRunningEnrollment
 import com.bringyour.network.sidecar.sidecarRunningEnrollmentAfter
 import com.bringyour.network.sidecar.verifiedSidecarMemberGeneration
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitStale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -47,6 +50,22 @@ class CalendarLinksScreenModelTest {
         fixture.answer(source, CalendarLinksRead.Loaded(emptyList()))
         assertEquals(CalendarLinksStatus.Loaded, model.ui.status)
         assertTrue(model.ui.rows.isEmpty())
+    }
+
+    @Test
+    fun thePageKeepsWhatItReadAndOffersRetryWhereThatHelps() {
+        val rows = listOf(link)
+        fun read(status: CalendarLinksStatus, rows: List<CalendarLinkRow> = emptyList()) = calendarLinksRead(CalendarLinksUi(status, rows))
+        assertEquals(KitShown(KitBody.Skeleton), read(CalendarLinksStatus.Loading).shown)
+        assertEquals(KitShown(KitBody.Content), read(CalendarLinksStatus.Loading, rows).shown)
+        assertEquals(KitShown(KitBody.Content), read(CalendarLinksStatus.Loaded, rows).shown)
+        assertEquals(KitShown(KitBody.Empty), read(CalendarLinksStatus.Loaded).shown)
+        assertEquals(KitShown(KitBody.NotAllowed), read(CalendarLinksStatus.Refused).shown)
+        assertEquals(KitShown(KitBody.Failed, retry = true), read(CalendarLinksStatus.Failed).shown)
+        assertEquals(KitShown(KitBody.Content, KitStale.RefreshFailed, retry = true), read(CalendarLinksStatus.Failed, rows).shown)
+        // the host on its way, and one that says why not
+        assertEquals(KitShown(KitBody.Skeleton), read(CalendarLinksStatus.Host(SidecarHostState.Starting)).shown)
+        assertEquals(KitShown(KitBody.Unavailable), read(CalendarLinksStatus.Host(SidecarHostState.Unavailable("offline", "http request attempts exhausted"))).shown)
     }
 
     @Test
@@ -205,6 +224,37 @@ class CalendarLinksScreenModelTest {
         assertTrue(model.ui.rows.isEmpty())
         model.setSource(SidecarHostState.Paused, source)
         assertEquals(CalendarLinksStatus.Host(SidecarHostState.Paused), model.ui.status)
+    }
+
+    @Test
+    fun anotherPersonWhoSignsInWhileThePageIsPausedSeesNoRowOfTheLast() {
+        // the page hears of it while it is away, or only once the next person's Sidecar runs
+        for (heard in listOf(true, false)) {
+            val fixture = Fixture()
+            val model = fixture.model
+            val ana = Source()
+            model.setSource(SidecarHostState.Online, ana)
+            model.show()
+            fixture.answer(ana, CalendarLinksRead.Loaded(listOf(link)))
+            assertEquals(listOf(link), model.ui.rows)
+            model.setSource(SidecarHostState.Paused, ana)
+            assertTrue(model.ui.rows.isEmpty())
+
+            ana.signInCurrent = false
+            if (heard) {
+                model.setSource(SidecarHostState.Paused, null)
+                model.setSource(SidecarHostState.Starting, null)
+                assertTrue(model.ui.rows.isEmpty())
+            }
+            val ben = Source()
+            model.setSource(SidecarHostState.Online, ben)
+            assertEquals(CalendarLinksStatus.Loading, model.ui.status)
+            assertTrue(model.ui.rows.isEmpty())
+            // a read that fails keeps the rows it had, and there are none
+            fixture.answer(ben, CalendarLinksRead.Failed)
+            assertEquals(CalendarLinksStatus.Failed, model.ui.status)
+            assertTrue(model.ui.rows.isEmpty())
+        }
     }
 
     private fun stateEvent(generation: Long, state: String): SidecarHostEvent = SidecarHostEvent(

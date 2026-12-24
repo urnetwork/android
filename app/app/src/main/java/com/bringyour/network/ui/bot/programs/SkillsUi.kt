@@ -7,6 +7,7 @@ import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.toUi
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarSkill
 import com.bringyour.sdk.SidecarSkillFact
 import com.bringyour.sdk.SidecarSkillFactList
@@ -40,6 +41,8 @@ internal data class SkillsUi(
     val importsRead: PageRead,
     // those with a warning first
     val imports: List<SkillImport> = emptyList(),
+    // nothing can be imported yet: the skills are read, and no more
+    val notYet: Boolean = false,
 )
 
 @Immutable
@@ -89,7 +92,10 @@ internal data class SkillValues(
     val budgetMonthNanoUsd: Long,
     val licences: List<SkillLicence>,
     val featured: Boolean,
-)
+) {
+    /** Which version of which source a yes is to, whatever the person sets on it. */
+    val asked get() = source + "\n" + ref + "\n" + commit
+}
 
 /** Who runs its machine, what that provider could see, and what machine and model cost. */
 @Immutable
@@ -143,6 +149,8 @@ internal data class SkillGetUi(
     val receiptName: String = "",
     // an Sdk.SidecarSkillPhase* value
     val receiptPhaseId: String = "",
+    // as of [SkillsUi]
+    val notYet: Boolean = false,
 )
 
 /** A value as it is typed; [key] is an Sdk.SidecarSkillField* value. */
@@ -280,6 +288,7 @@ internal fun skillsController(controller: SidecarSkillsViewController) = object 
         matchCount = snapshot.matchCount.toInt(),
         importsRead = snapshot.importsRead.toPage(),
         imports = sdkValues(snapshot.imports.len(), snapshot.imports::get, SidecarSkillImport::toUi),
+        notYet = snapshot.installState == Sdk.SidecarInstallNotYet,
     )
 }
 
@@ -303,6 +312,7 @@ internal fun skillGetController(controller: SidecarSkillGetViewController) = obj
         review = snapshot.review.toUi(),
         receiptName = snapshot.receipt?.name.orEmpty(),
         receiptPhaseId = snapshot.receipt?.phase.orEmpty(),
+        notYet = snapshot.installState == Sdk.SidecarInstallNotYet,
     )
 }
 

@@ -64,6 +64,11 @@ class AccountScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "w411dp-h1400dp-port-xhdpi")
     fun wholeListWithTheFiveTabs() = capture("account-five-tabs-list", TopLevelTabs.open, shellAccountRows)
 
+    // the points could not be read, for a person who reads the largest text
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-port-xhdpi", fontScale = 2f)
+    fun pointsNotReadLargestText() = capture("account-points-failed-largest", pointsFailed = true)
+
     // the page behind the list's first row, beside it
     @Test
     @Config(qualifiers = WindowSizes.EXPANDED)
@@ -89,10 +94,11 @@ class AccountScreenshotTest : ScreenshotTest() {
         name: String,
         tabs: List<TopLevelScaffoldRoutes> = TopLevelTabs.closed,
         rows: AccountSidecarRowsState? = null,
+        pointsFailed: Boolean = false,
     ) {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = tabs) {
-                AccountListDetail(viewModels, sidecarRows = rows)
+                AccountListDetail(viewModels, sidecarRows = rows, pointsFailed = pointsFailed)
             }
         }
         compose.captureWindow(name)
@@ -128,6 +134,7 @@ internal fun AccountListDetail(
     chosenRoute: Route? = null,
     sidecarRows: AccountSidecarRowsState? = null,
     teamIdentity: @Composable (String) -> Unit = {},
+    pointsFailed: Boolean = false,
     detail: (@Composable () -> Unit)? = null,
 ) {
     val navController = rememberNavController()
@@ -139,6 +146,7 @@ internal fun AccountListDetail(
             viewModels.account,
             totalAccountPoints = 0.0,
             accountPointsLoaded = true,
+            accountPointsFailed = pointsFailed,
             planViewModel = viewModels.plan,
             subscriptionBalanceViewModel = viewModels.subscriptionBalance,
             overlayViewModel = viewModels.overlay,

@@ -54,6 +54,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSpinner
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -63,6 +64,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -239,7 +241,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
             }
             toolLine(tool, links.device)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
-                Text(diffWords(lines, open), style = KitType.command, color = TextMuted)
+                KitTabText(remember(lines, open) { diffWords(lines, open) }, KitType.command, TextMuted)
                 if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
             }
             // the reason above takes the place of what the tool said, which is meant for the agent
@@ -285,12 +287,10 @@ private fun ToolState(tool: BotThreadTool) {
     }
 }
 
-/** What stands under a call: the size of an edit, why a job is in the background or failed, what a parked call waits for. */
+/** What stands under a call: the size of an edit, and what a parked call waits for. */
 @Composable
 private fun toolLine(tool: BotThreadTool, device: String): String? = kitFacts(
     tool.diff?.let { "+${kitCount(it.addedCount)} −${kitCount(it.removedCount)}" },
-    tool.jobReason,
-    tool.jobError,
     listOfNotNull(
         needsWords(tool, device),
         if (tool.state == Sdk.SidecarThreadToolParked) stringResource(R.string.bot_run_carries_on) else null,
@@ -375,7 +375,11 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        if (approval.page.worded) {
+            ApprovalPageParts(approval.page, approval.text)
+        } else {
+            SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }
@@ -512,7 +516,8 @@ private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
 @Composable
 private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLinks) {
     val failed = line.what == Sdk.SidecarThreadLineFailed || line.what == Sdk.SidecarThreadLineCompactFailed
-    val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit
+    val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit ||
+        line.what == Sdk.SidecarThreadLineNotesNotStored
     val words = lineWords(line) ?: return
     if (line.what == Sdk.SidecarThreadLineWaited) {
         // a sentence of ours alone: nothing of what the core says of it shows
@@ -530,10 +535,9 @@ private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLin
             style = KitType.detail,
             color = if (failed) Red else if (warns) Amber else TextMuted,
         )
-        val text = when (line.what) {
-            Sdk.SidecarThreadLineCompactFailed, Sdk.SidecarThreadLineProblem, Sdk.SidecarThreadLineFailed -> line.text
-            else -> ""
-        }
+        // why a run or a compacting failed is the core's own text, for a log: a cause that this build knows has a sentence
+        threadFailedWords(line.failedId)?.let { Text(stringResource(it), style = KitType.detail, color = TextPrimary) }
+        val text = if (line.what == Sdk.SidecarThreadLineProblem) line.text else ""
         if (text.isNotEmpty()) RunSelectableText(text, TextPrimary, KitType.detail)
     }
 }
@@ -570,6 +574,20 @@ internal fun waitWords(millis: Long): String {
     }
 }
 
+/** Why a run ended on an error, an Sdk.SidecarThreadFailed* value. Null for a cause this build doesn't know. */
+internal fun threadFailedWords(id: String): Int? = when (id) {
+    Sdk.SidecarThreadFailedPlanNotAllowed, Sdk.SidecarThreadFailedModelRefused -> R.string.bot_run_failed_model
+    Sdk.SidecarThreadFailedPlanLimit -> R.string.bot_run_failed_plan_limit
+    Sdk.SidecarThreadFailedInsufficientQuota -> R.string.bot_run_failed_credit
+    Sdk.SidecarThreadFailedCapacity -> R.string.bot_run_failed_busy
+    Sdk.SidecarThreadFailedPaused -> R.string.bot_run_failed_paused
+    Sdk.SidecarThreadFailedContextLength -> R.string.bot_run_failed_long
+    Sdk.SidecarThreadFailedEngineFailed, Sdk.SidecarThreadFailedEgressUnavailable -> R.string.bot_run_failed_engine
+    Sdk.SidecarThreadFailedDisclosureRequired -> R.string.bot_run_failed_disclosure
+    Sdk.SidecarThreadFailedTeeUnverified -> R.string.bot_run_failed_unproved
+    else -> null
+}
+
 // a line this build has no words for shows nothing: a newer core's, whose meaning isn't known here
 @Composable
 private fun lineWords(line: BotThreadLine): String? = when (line.what) {
@@ -586,6 +604,8 @@ private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLineExited -> stringResource(R.string.bot_run_exited, line.text)
     Sdk.SidecarThreadLinePlanLimit -> stringResource(R.string.plan_limit_title, line.text)
     Sdk.SidecarThreadLineEnded -> stringResource(R.string.bot_run_ended)
+    Sdk.SidecarThreadLineNotesNotStored ->
+        stringResource(if (line.detail == Sdk.SidecarThreadNotesNotRead) R.string.bot_run_notes_not_read else R.string.bot_run_notes_unavailable)
     else -> null
 }
 

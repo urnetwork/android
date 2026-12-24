@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
@@ -17,7 +18,6 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitCode
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
@@ -36,6 +36,8 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.sdk.Sdk
 
 /** What an import's page asks its controller for. */
@@ -64,13 +66,14 @@ internal fun SkillImportFrame(ui: SkillImportUi?, host: SidecarHostState, action
     val item = ui?.item
     val updating = ui?.actId == Sdk.SidecarSkillActUpdate
     val text = importText()
+    val asked = ui?.takeIf { updating && it.resultId.isEmpty() }?.terms?.update?.let { rememberKitAskedPage(it.after.values.asked) }
     KitScreen(
         title = if (updating) stringResource(R.string.update) else item?.let { untrusted(it.name) } ?: stringResource(R.string.skills_import),
         onBack = if (updating) actions::closeAct else onBack,
         overflow = if (item == null || updating) emptyList() else importMenu(item, actions),
         foot = when {
             ui == null || item == null -> null
-            updating -> ({ ActFoot(ui, stringResource(R.string.update), actions) })
+            updating -> ({ ActFoot(ui, stringResource(R.string.update), actions, read = asked == null || asked.read) })
             item.canTalk -> ({
                 KitButton(KitAction(stringResource(R.string.skills_talk), onClick = actions::talk), KitWeight.Primary, fill = true, busy = ui.talking)
             })
@@ -80,7 +83,7 @@ internal fun SkillImportFrame(ui: SkillImportUi?, host: SidecarHostState, action
             else -> null
         },
     ) {
-        KitColumn {
+        ReviewColumn(asked, ui?.review ?: ReviewUi()) {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null || item == null) return@read
                 if (updating) update(ui, text, actions) else item(ui, item, text, actions)
@@ -224,11 +227,11 @@ private fun MonthRows(item: SkillImport, actions: SkillImportActions) {
 
 /** The review's button, or what came of the act. */
 @Composable
-internal fun ActFoot(ui: SkillImportUi, act: String, actions: SkillImportActions) {
+internal fun ActFoot(ui: SkillImportUi, act: String, actions: SkillImportActions, read: Boolean = true) {
     if (ui.resultId.isNotEmpty()) {
         KitButton(KitAction(stringResource(R.string.done), onClick = actions::closeAct), KitWeight.Primary, fill = true)
     } else {
-        ReviewFoot(ui.review, act, actions::review, actions::confirm)
+        ReviewFoot(ui.review, act, actions::review, actions::confirm, read)
     }
 }
 
@@ -241,8 +244,13 @@ private fun KitColumnScope.update(ui: SkillImportUi, text: ImportPageText, actio
     }
     if (update == null) {
         block("reading") {
-            val problem = reviewProblemWords(ui.review.problemId)
-            if (problem == null) KitSkeleton(6) else KitMessage(problem, action = KitAction(stringResource(R.string.retry), onClick = actions::review))
+            val problem = reviewProblemWords(ui.review.problemId, ui.review.problemDeviceName)
+            when {
+                problem == null -> KitSkeleton(6)
+                // the foot says it, and asking again changes nothing
+                ui.review.problemId == Sdk.SidecarReviewProblemNotYet -> Unit
+                else -> KitMessage(problem, action = KitAction(stringResource(R.string.retry), onClick = actions::review))
+            }
         }
         return
     }
@@ -327,7 +335,13 @@ private fun ActSheet(ui: SkillImportUi, actions: SkillImportActions) {
         )
         return
     }
-    KitSheet(title = act, onDismiss = actions::closeAct, foot = { ActFoot(ui, act, actions) }) { ActContent(ui, actions) }
+    val asked = if (terms == null || done) null else rememberKitAsked(remember(terms) { terms.toString() })
+    KitSheet(
+        title = act,
+        onDismiss = actions::closeAct,
+        foot = { ActFoot(ui, act, actions, read = asked == null || asked.read) },
+        asked = asked,
+    ) { ActContent(ui, actions) }
 }
 
 /** The sheet's inside, apart for a screenshot. */

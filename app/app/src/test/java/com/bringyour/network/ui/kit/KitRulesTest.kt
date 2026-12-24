@@ -19,6 +19,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -103,6 +104,13 @@ class KitRulesTest {
     }
 
     @Test
+    fun aMarkUnderThirtyRealPixelsHasItsTinyDrawing() {
+        // a side bar's 20 on a screen of 1, 1.25 and 1.5, the 16 in the head of Bot's page on 1.5 and 2, and the phone's tab on 1
+        val drawn = listOf(20f * 1f, 20f * 1.25f, 20f * 1.5f, 16f * 1.5f, 16f * 2f, 32f * 1f).map { kitMarkIsTiny(it) }
+        assertEquals(listOf(true, true, false, true, false, false), drawn)
+    }
+
+    @Test
     fun aChoiceIsSegmentsOnlyWhereEveryLabelFits() {
         for (case in cases("choice")) {
             val fits = kitChoiceFits(case.getValue("widths").floats(), case.getValue("width").jsonPrimitive.float)
@@ -171,6 +179,44 @@ class KitRulesTest {
         }
         assertEquals(KitPanesShown.List, kitPanesShown(wide = true, opened = false, folded = false))
         assertEquals(KitPanesShown.Both, kitPanesShown(wide = true, opened = false, folded = true))
+    }
+
+    @Test
+    fun aRequestEndsWithItsLastBlock() {
+        // five blocks, the last two no part of the request, in a view 100 high
+        fun inView(last: Int, lastEnd: Int, after: Int = 2) = kitEndInView(last, lastEnd, viewEnd = 100, count = 5, after = after)
+        assertFalse(inView(last = 1, lastEnd = 100))
+        assertFalse(inView(last = 2, lastEnd = 101))
+        assertTrue(inView(last = 2, lastEnd = 100))
+        // what follows it is in view, so its own end is, or was scrolled by
+        assertTrue(inView(last = 3, lastEnd = 400))
+        assertFalse(inView(last = 3, lastEnd = 90, after = 0))
+        assertTrue(inView(last = 4, lastEnd = 90, after = 0))
+    }
+
+    @Test
+    fun wordsThatScrollEndWithTheLastOrWhereTheyAreMarked() {
+        // 300 of words in a view of 100, whose last 20 are under "More below" until the end
+        fun ended(at: Int, end: Int? = null) = kitWordsEnded(end, at, height = 100, last = 200, more = 20)
+        assertFalse(ended(at = 199))
+        assertTrue(ended(at = 200))
+        // what is decided on ends at 150, and the rest are other answers
+        assertFalse(ended(at = 69, end = 150))
+        assertTrue(ended(at = 70, end = 150))
+        // words that fit are read at once, wherever the mark stands
+        assertTrue(kitWordsEnded(end = 90, at = 0, height = 100, last = 0, more = 20))
+    }
+
+    @Test
+    fun aCutTextEndsOnAWholeLine() {
+        val bottoms = listOf(24f, 48f, 72.2f, 96f)
+        fun clear(most: Float) = kitLinesClear(bottoms.size, most, bottoms::get)
+        assertEquals(0f, clear(23f), 0f)
+        assertEquals(24f, clear(24f), 0f)
+        assertEquals(24f, clear(47f), 0f)
+        assertEquals(72.2f, clear(72f), 0f)
+        assertEquals(96f, clear(500f), 0f)
+        assertEquals(0f, kitLinesClear(0, 10f) { error("no line") }, 0f)
     }
 
     @Test

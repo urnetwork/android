@@ -71,6 +71,8 @@ import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /** How much a button asks for. */
@@ -88,7 +90,8 @@ internal enum class KitWeight {
 /**
  * The one button, in three weights. Primary and Secondary are the shipped
  * app's button (URButton), as wide as its label or, with [fill], as its
- * column. Text is a label with a 48dp touch target. [busy] keeps the
+ * column. Text is a label with a 48dp touch target, after its icon where the
+ * action has one. [busy] keeps the
  * button's size and place while its change is on its way, and takes no
  * second tap.
  */
@@ -125,6 +128,11 @@ internal fun KitButton(
 @Composable
 private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) {
     val enabled = action.enabled && !busy
+    val color = when {
+        !enabled -> TextMuted
+        action.danger -> TextDanger
+        else -> BlueMedium
+    }
     Row(
         modifier = modifier
             .focusRing(KitShape.group)
@@ -138,15 +146,8 @@ private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (busy) KitSpinner(action.label)
-        Text(
-            action.label,
-            style = KitType.body,
-            color = when {
-                !enabled -> TextMuted
-                action.danger -> TextDanger
-                else -> BlueMedium
-            },
-        )
+        if (action.icon != null && !busy) Icon(action.icon, contentDescription = null, tint = color)
+        Text(action.label, style = KitType.body, color = color)
     }
 }
 
@@ -408,8 +409,30 @@ internal fun <T> KitFilters(
     }
 }
 
-/** Copies a text: what it is called, the text, and whether it is a secret. */
-internal typealias KitCopy = (label: String, text: String, sensitive: Boolean) -> Unit
+/**
+ * Copies a text: what it is called, the text, and whether it is a secret. That
+ * it was copied is said, and `copied` runs, only once the clipboard has it. The
+ * system may refuse; the text then stays where it is.
+ */
+internal class KitCopy(
+    private val scope: CoroutineScope,
+    private val put: suspend (label: String, text: String, sensitive: Boolean) -> Unit,
+    private val say: () -> Unit,
+) {
+    operator fun invoke(label: String, text: String, sensitive: Boolean, copied: () -> Unit = {}) {
+        scope.launch {
+            try {
+                put(label, text, sensitive)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: RuntimeException) {
+                return@launch
+            }
+            say()
+            copied()
+        }
+    }
+}
 
 /**
  * The one copy: a secret is marked, so the system's preview and the keyboards
@@ -422,18 +445,21 @@ internal fun rememberKitCopy(): KitCopy {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     return remember(clipboard, context, scope) {
-        { label, text, sensitive ->
-            val clip = ClipData.newPlainText(label, text)
-            if (sensitive) {
-                clip.description.extras = PersistableBundle().apply { putBoolean(SENSITIVE_EXTRA, true) }
-            }
-            scope.launch {
+        KitCopy(
+            scope,
+            put = { label, text, sensitive ->
+                val clip = ClipData.newPlainText(label, text)
+                if (sensitive) {
+                    clip.description.extras = PersistableBundle().apply { putBoolean(SENSITIVE_EXTRA, true) }
+                }
                 clipboard.setClipEntry(clip.toClipEntry())
+            },
+            say = {
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                     Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
                 }
-            }
-        }
+            },
+        )
     }
 }
 

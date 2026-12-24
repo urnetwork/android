@@ -15,17 +15,13 @@ import com.bringyour.network.ui.theme.TextPrimary
 
 /**
  * What a network of the person's own becomes with the Team plan (A4). No
- * store sells it yet, so there is no price and no button: a seat's price is
- * only ever the store's own.
+ * store sells it yet, so this is all there is to say: the price, the seats, the
+ * credited days and the storage's move come with the purchase.
  */
 @Composable
 internal fun TeamPlanInformation() {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         KitNote(stringResource(R.string.coming_soon))
         Text(stringResource(R.string.team_create_features), style = KitType.body, color = TextPrimary)
-        KitNote(stringResource(R.string.team_create_continuity))
-        KitNote(stringResource(R.string.team_create_storage))
-        KitNote(stringResource(R.string.team_create_credit))
-        KitNote(stringResource(R.string.team_create_seats))
     }
 }

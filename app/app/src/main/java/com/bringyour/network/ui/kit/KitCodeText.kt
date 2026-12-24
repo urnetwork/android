@@ -5,6 +5,8 @@ import android.graphics.Typeface
 import android.icu.text.BreakIterator
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,15 +28,22 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ParagraphStyle
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import java.util.Locale
+import kotlin.math.ceil
+import kotlin.math.floor
 
 /** A line that goes on: [at] is the first character of the next line, and [inWord] is true where the break is inside a word. */
 internal data class KitCodeBreak(val at: Int, val inWord: Boolean)
@@ -93,6 +102,109 @@ private fun endsAtFirstSlash(text: String, start: Int, at: Int): Boolean {
 
 private const val WORD_BEGINS_AFTER = "\"'`=:,;(){}[]<>|&"
 
+/** Tabs that stand together, and how wide they are, in the size of the text. */
+internal data class KitTabs(val start: Int, val end: Int, val ems: Float)
+
+/**
+ * The tabs of [text], each up to the next stop of [stop]. The platform's own
+ * stops are 20 pixels apart, so after the sign of a changed line an indent
+ * could not be seen. [widths] has one width per character and is given the
+ * tabs' widths: all of a run's on its first.
+ */
+internal fun kitTabs(text: String, widths: FloatArray, stop: Float, size: Float): List<KitTabs> {
+    val tabs = mutableListOf<KitTabs>()
+    var x = 0f
+    var i = 0
+    while (i < text.length) {
+        when (text[i]) {
+            '\n' -> x = 0f
+            '\t' -> {
+                val start = i
+                val from = x
+                while (i < text.length && text[i] == '\t') {
+                    // widths are sums of fractions: one that ends at a stop has reached it
+                    x = (floor(x / stop + 0.01f) + 1) * stop
+                    widths[i++] = 0f
+                }
+                // before the end of a line it shows nothing, and it is no space that may stand past the margin
+                val wide = if (nothingFollows(text, i, text.length)) 0f else ceil(x - from)
+                widths[start] = wide
+                // the text's own layout rounds up to a pixel
+                tabs += KitTabs(start, i, if (wide == 0f) 0f else (wide - 0.25f) / size)
+                continue
+            }
+            else -> x += widths[i]
+        }
+        i++
+    }
+    return tabs
+}
+
+/** True where [text] has nothing but white space from [from] to the end of its line or to [end]. */
+private fun nothingFollows(text: String, from: Int, end: Int): Boolean {
+    var i = from
+    while (i < end && text[i] != '\n' && text[i].isWhitespace()) i++
+    return i == end || text[i] == '\n'
+}
+
+private class KitWidths(val widths: FloatArray, val tabs: List<KitTabs>)
+
+/** How wide each character of a program's [text] is in [style]. */
+@Composable
+private fun rememberWidths(text: String, style: TextStyle): KitWidths {
+    val density = LocalDensity.current
+    val locale = LocalConfiguration.current.locales[0]
+    val face = LocalFontFamilyResolver.current.resolve(style.fontFamily, style.fontWeight ?: FontWeight.Normal).value as Typeface
+    return remember(text, style, face, density, locale) {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = face
+            textSize = with(density) { style.fontSize.toPx() }
+            textLocale = locale
+        }
+        val widths = FloatArray(text.length)
+        // as the lines are drawn, each by itself: a sign such as "-" is measured in the face of what stands before it,
+        // and for a line break or a tab that is another one
+        val spaced = CharArray(text.length) { if (text[it] < ' ') ' ' else text[it] }
+        paint.getTextWidths(spaced, 0, spaced.size, widths)
+        for (i in widths.indices) if (text[i] < ' ') widths[i] = 0f
+        KitWidths(widths, if ('\t' in text) kitTabs(text, widths, TAB_COLUMNS * paint.measureText("0"), paint.textSize) else emptyList())
+    }
+}
+
+/** [text] with a space as wide as [tabs] says at each of them. The text keeps its tabs: they are what is selected and copied. */
+private fun withTabs(text: AnnotatedString, tabs: List<KitTabs>): Pair<AnnotatedString, Map<String, InlineTextContent>> {
+    if (tabs.isEmpty()) return text to emptyMap()
+    val spaces = mutableMapOf<String, InlineTextContent>()
+    val shown = buildAnnotatedString {
+        var from = 0
+        for (tab in tabs) {
+            append(text.subSequence(from, tab.start))
+            val id = tab.ems.toString()
+            spaces.getOrPut(id) { InlineTextContent(Placeholder(tab.ems.em, 0.1.em, PlaceholderVerticalAlign.AboveBaseline)) {} }
+            appendInlineContent(id, text.text.substring(tab.start, tab.end))
+            from = tab.end
+        }
+        append(text.subSequence(from, text.length))
+    }
+    return shown to spaces
+}
+
+/** What a program wrote, as Text draws it but with tabs that can be seen: a diff, an output, a file's first lines. */
+@Composable
+internal fun KitTabText(
+    text: AnnotatedString,
+    style: TextStyle,
+    color: Color,
+    modifier: Modifier = Modifier,
+    softWrap: Boolean = true,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+) {
+    val tabs = if ('\t' in text.text) rememberWidths(text.text, style).tabs else emptyList()
+    val (shown, spaces) = remember(text, tabs) { withTabs(text, tabs) }
+    Text(shown, modifier, style = style, color = color, softWrap = softWrap, maxLines = maxLines, overflow = overflow, inlineContent = spaces)
+}
+
 /**
  * The exact text a person decides on, copies or types: a command, a path, a
  * key or what an agent wants to send (mmm/DESIGNSTYLE.md "Code"). A line that
@@ -102,47 +214,48 @@ private const val WORD_BEGINS_AFTER = "\"'`=:,;(){}[]<>|&"
  */
 @Composable
 internal fun KitCodeText(text: String, modifier: Modifier = Modifier, style: TextStyle = KitType.command, color: Color = TextPrimary) {
-    val density = LocalDensity.current
     val locale = LocalConfiguration.current.locales[0]
-    val face = LocalFontFamilyResolver.current.resolve(style.fontFamily, style.fontWeight ?: FontWeight.Normal).value as Typeface
-    val widths = remember(text, style, face, density, locale) {
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = face
-            textSize = with(density) { style.fontSize.toPx() }
-            textLocale = locale
-        }
-        FloatArray(text.length).also { all ->
-            paint.getTextWidths(text, all)
-            // a tab goes on to the next of the platform's stops
-            text.forEachIndexed { i, c -> if (c == '\t') all[i] = TAB_STOP }
-        }
-    }
+    val measured = rememberWidths(text, style)
+    val widths = measured.widths
     val between = remember(text, locale) { scriptBreaks(text, locale) }
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val room = constraints.maxWidth.toFloat()
         val breaks = remember(widths, room) { kitCodeBreaks(text, widths, room) { it in between } }
-        val lines = remember(text, breaks) {
-            if (breaks.isEmpty()) AnnotatedString(text) else {
+        val (lines, spaces) = remember(text, measured, breaks) {
+            val tabs = measured.tabs.map { tab ->
+                val next = breaks.firstOrNull { tab.end <= it.at }
+                if (next != null && nothingFollows(text, tab.end, next.at)) tab.copy(ems = 0f) else tab
+            }
+            val (shown, spaces) = withTabs(AnnotatedString(text), tabs)
+            if (breaks.isEmpty()) shown to spaces else {
                 val starts = listOf(0) + breaks.map { it.at }
                 // each line is a paragraph of its own, so that no character is added to break it
-                AnnotatedString(text, paragraphStyles = starts.mapIndexed { i, from ->
-                    val trim = when (i) {
-                        0 -> LineHeightStyle.Trim.FirstLineTop
-                        starts.lastIndex -> LineHeightStyle.Trim.LastLineBottom
-                        else -> LineHeightStyle.Trim.None
+                buildAnnotatedString {
+                    append(shown)
+                    starts.forEachIndexed { i, from ->
+                        val trim = when (i) {
+                            0 -> LineHeightStyle.Trim.FirstLineTop
+                            starts.lastIndex -> LineHeightStyle.Trim.LastLineBottom
+                            else -> LineHeightStyle.Trim.None
+                        }
+                        val height = LineHeightStyle(LineHeightStyle.Alignment.Proportional, trim)
+                        addStyle(ParagraphStyle(lineHeightStyle = height), from, starts.getOrElse(i + 1) { text.length })
                     }
-                    val height = LineHeightStyle(LineHeightStyle.Alignment.Proportional, trim)
-                    AnnotatedString.Range(ParagraphStyle(lineHeightStyle = height), from, starts.getOrElse(i + 1) { text.length })
-                })
+                } to spaces
             }
         }
         var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+        val cut = rememberKitLines()
         Text(
             lines,
             style = style,
             color = color,
-            onTextLayout = { layout = it },
-            modifier = Modifier.fillMaxWidth().drawBehind {
+            inlineContent = spaces,
+            onTextLayout = {
+                layout = it
+                cut?.layout = it
+            },
+            modifier = Modifier.fillMaxWidth().kitLines(cut).drawBehind {
                 val shown = layout ?: return@drawBehind
                 if (shown.layoutInput.text.length != text.length) return@drawBehind
                 for (mark in breaks) {
@@ -164,8 +277,8 @@ private fun scriptBreaks(text: String, locale: Locale): Set<Int> {
         .filter { it < text.length && FIRST_WITHOUT_SPACES <= text[it - 1] && FIRST_WITHOUT_SPACES <= text[it] }.toSet()
 }
 
-/** android.text.Layout's tab stops, in pixels. */
-private const val TAB_STOP = 20f
+/** As far apart as an editor's tab stops are. */
+internal const val TAB_COLUMNS = 4
 
 /** Thai is the first script of Unicode that is written without spaces. */
 private const val FIRST_WITHOUT_SPACES = '\u0E00'
