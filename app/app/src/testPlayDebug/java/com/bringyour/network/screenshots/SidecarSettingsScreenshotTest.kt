@@ -49,6 +49,8 @@ import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.DisclosuresActions
 import com.bringyour.network.ui.settings.disclosures.DisclosuresFrame
 import com.bringyour.network.ui.settings.disclosures.DisclosuresUi
+import com.bringyour.network.ui.settings.privacy.ApprovalKeyUi
+import com.bringyour.network.ui.settings.privacy.OtherApprovalKey
 import com.bringyour.network.ui.settings.privacy.PriorCopy
 import com.bringyour.network.ui.settings.privacy.PrivacyActions
 import com.bringyour.network.ui.settings.privacy.PrivacyEntry
@@ -157,6 +159,26 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun privacyWide() = draw("settings-privacy-expanded") { Privacy(privacy) }
 
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noApprovalKeyYet() = draw("settings-privacy-key-none-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNone)) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun approvalKeys() = draw("settings-privacy-key-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyOk, AT, others = listOf(OtherApprovalKey("a", "Example laptop", AT))))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun lostApprovalKey() = draw("settings-privacy-key-lost-compact") {
+        OwnKey(key(Sdk.SidecarPresenceKeyLost, canChange = false, others = listOf(OtherApprovalKey("a", "Example laptop", AT))))
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noScreenLockForAKey() = draw("settings-privacy-key-no-lock-compact") { OwnKey(key(Sdk.SidecarPresenceKeyNoPasscode, canChange = false)) }
+
     /** The sidecar's part of Settings, without the app's own rows around it. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
@@ -193,6 +215,14 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
 
     @Composable
     private fun Privacy(ui: PrivacyUi) = PrivacyFrame(ui, canAddKey = true, token = ui, actions = object : PrivacyActions {}, onBack = {})
+
+    /** The page on a phone that keeps its approval key itself, which Play's app doesn't. */
+    @Composable
+    private fun OwnKey(key: ApprovalKeyUi) =
+        PrivacyFrame(PrivacyUi(), canAddKey = false, token = key, actions = object : PrivacyActions {}, onBack = {}, approvalKey = key)
+
+    private fun key(stateId: String, expiresAtMillis: Long = 0, canChange: Boolean = true, others: List<OtherApprovalKey> = emptyList()) =
+        ApprovalKeyUi(PageRead(KitShown(KitBody.Content)), stateId, expiresAtMillis, canAdd = canChange, canRemove = canChange, others = others)
 
     private fun <R : KitRowValue> window(rows: List<R>) = KitWindow(rows, KitNewest.First)
 

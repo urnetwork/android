@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
@@ -13,6 +14,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
@@ -31,7 +34,12 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
 /** What the page asks for. An act is of the reading it was made for, and of none after it. */
 internal interface PrivacyActions {
@@ -43,7 +51,7 @@ internal interface PrivacyActions {
 
 /** T40 and T41: the secrets found in runs, the ones that were saved, and this device's approval key. */
 @Composable
-internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -> Unit) {
+internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: ApprovalKeyViewModel = hiltViewModel(), onBack: () -> Unit) {
     LifecycleResumeEffect(model) {
         model.show()
         onPauseOrDispose { model.hide() }
@@ -67,12 +75,47 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), onBack: () -
             }
         }
     }
-    PrivacyFrame(reading?.page, reading?.canRegister == true, reading, actions, onBack)
+    val host by keys.hostState.collectAsStateWithLifecycle()
+    val ownKey by keys.own.collectAsStateWithLifecycle()
+    val approvalKey = keys.key.shown() ?: noApprovalKeyHere.takeIf { ownKey == Sdk.SidecarPresenceKeyUnsupported }
+    val keyActions = remember(keys) {
+        object : ApprovalKeyActions {
+            override fun refresh() {
+                keys.key.controller?.refresh()
+            }
+
+            override fun add() {
+                keys.key.controller?.add()
+            }
+
+            override fun remove(key: String) {
+                keys.key.controller?.remove(key)
+            }
+        }
+    }
+    // back from the phone's settings, where the person turned on what the key needs
+    if (approvalKey?.stateId == Sdk.SidecarPresenceKeyNoPasscode) {
+        LifecycleResumeEffect(keyActions) {
+            keyActions.refresh()
+            onPauseOrDispose { }
+        }
+    }
+    PrivacyFrame(reading?.page, reading?.canRegister == true, reading, actions, onBack, host, approvalKey, keyActions)
 }
 
 /** The page in its frame. A new [token] is a new reading, which no open question outlives. */
 @Composable
-internal fun PrivacyFrame(ui: PrivacyUi?, canAddKey: Boolean, token: Any?, actions: PrivacyActions, onBack: () -> Unit) {
+internal fun PrivacyFrame(
+    ui: PrivacyUi?,
+    canAddKey: Boolean,
+    token: Any?,
+    actions: PrivacyActions,
+    onBack: () -> Unit,
+    host: SidecarHostState = SidecarHostState.Online,
+    // null where the phone keeps no key of its own, as Play's, whose passkey canAddKey offers
+    approvalKey: ApprovalKeyUi? = null,
+    keyActions: ApprovalKeyActions = object : ApprovalKeyActions {},
+) {
     var openKey by rememberSaveable { mutableStateOf("") }
     val entry = ui?.entries?.firstOrNull { it.key == openKey }
     val secret = ui?.saved?.firstOrNull { it.key == openKey }
@@ -83,7 +126,7 @@ internal fun PrivacyFrame(ui: PrivacyUi?, canAddKey: Boolean, token: Any?, actio
             else -> null
         },
         onCloseDetail = { openKey = "" },
-        list = { PrivacyList(ui, canAddKey, token, openKey, actions, onBack) { openKey = it } },
+        list = { PrivacyList(ui, canAddKey, token, openKey, actions, onBack, host, approvalKey, keyActions) { openKey = it } },
     )
 }
 
@@ -95,11 +138,22 @@ private fun PrivacyList(
     openKey: String,
     actions: PrivacyActions,
     onBack: () -> Unit,
+    host: SidecarHostState,
+    approvalKey: ApprovalKeyUi?,
+    keyActions: ApprovalKeyActions,
     onOpen: (String) -> Unit,
 ) {
     var addingKey by remember(token) { mutableStateOf(false) }
+    // the question that is open over the key's part: "" for this phone's own key
+    var addingOwnKey by remember(approvalKey?.stateId) { mutableStateOf(false) }
+    var removingKey by remember(approvalKey?.stateId) { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val keyWords = approvalKey?.let { approvalKeyWords(it) }
     val unavailable = stringResource(R.string.sidecar_state_unavailable)
     val retry = stringResource(R.string.retry)
+    // why there is no sidecar here, in the words that every page of its has
+    val down = if (ui == null && !sidecarSurfaceShows(host)) pageReadOf(host) else null
+    val downWords = down?.let { pageWords(it, host, empty = unavailable, failed = unavailable) }
     val notices = privacyNotices(ui)
     val redacted = stringResource(R.string.private_redacted)
     val saved = stringResource(R.string.private_saved)
@@ -108,6 +162,7 @@ private fun PrivacyList(
     KitScreen(title = stringResource(R.string.private_title), onBack = onBack) {
         KitColumn {
             when {
+                down != null && downWords != null -> read(down.shown, downWords, onRetry = actions::retry) {}
                 ui == null -> block("unavailable") { KitMessage(unavailable, action = KitAction(retry, onClick = actions::retry)) }
                 ui.busy -> block("reading") { KitSkeleton(4) }
                 else -> {
@@ -139,7 +194,40 @@ private fun PrivacyList(
                     }
                 }
             }
+            if (approvalKey != null && keyWords != null) {
+                approvalKeySection(
+                    approvalKey, keyWords,
+                    onRetry = keyActions::refresh,
+                    onAdd = { addingOwnKey = true },
+                    onRemove = { removingKey = it?.key.orEmpty() },
+                    onSetLock = { openLockSettings(context) },
+                )
+            }
         }
+    }
+    if (addingOwnKey && approvalKey?.canAdd == true) {
+        PrivateConfirm(
+            title = stringResource(R.string.private_add_key),
+            body = approvalKeyWarning(),
+            confirm = KitAction(stringResource(R.string.add)) {
+                addingOwnKey = false
+                keyActions.add()
+            },
+            onDismiss = { addingOwnKey = false },
+        )
+    }
+    val removing = removingKey
+    if (removing != null && approvalKey?.canRemove == true) {
+        val device = approvalKey.others.firstOrNull { it.key == removing }?.deviceName.orEmpty()
+        PrivateConfirm(
+            title = stringResource(R.string.approval_key_remove),
+            body = listOf(pageName(device), stringResource(R.string.approval_key_remove_body)).filter(String::isNotEmpty).joinToString("\n"),
+            confirm = KitAction(stringResource(R.string.approval_event_remove), danger = true) {
+                removingKey = null
+                keyActions.remove(removing)
+            },
+            onDismiss = { removingKey = null },
+        )
     }
     if (addingKey) {
         PrivateConfirm(

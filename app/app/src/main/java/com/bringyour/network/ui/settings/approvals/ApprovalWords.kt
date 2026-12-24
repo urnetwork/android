@@ -1,9 +1,11 @@
 package com.bringyour.network.ui.settings.approvals
 
+import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.PresenceAsk
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.sdk.Sdk
 
@@ -117,15 +119,57 @@ internal fun approvalFieldText(labelId: String, text: String): String = when (la
     else -> text.ifEmpty { stringResource(R.string.none) }
 }
 
-/** What came of the last decision, or why the item that was open is no longer shown; null for nothing to say. */
+/**
+ * What the phone's own prompt asks for: the act in the words its button and
+ * its page have. [subjectId] is a request's act, or the kind of an item that
+ * is no request. Nothing that someone else wrote is in it: both ids are the
+ * app's own lists.
+ */
+internal fun presenceAsk(text: (Int) -> String, actId: String, subjectId: String): PresenceAsk = when (actId) {
+    Sdk.SidecarPresenceActApprove -> PresenceAsk(text(R.string.bot_run_approve), text(subjectTitle(subjectId)))
+    Sdk.SidecarPresenceActDeny -> PresenceAsk(text(R.string.bot_run_deny), text(subjectTitle(subjectId)))
+    Sdk.SidecarPresenceActPrivateInput -> PresenceAsk(text(R.string.approval_key_reason_input))
+    Sdk.SidecarPresenceActRevokeDevice -> PresenceAsk(text(R.string.approval_key_reason_revoke))
+    Sdk.SidecarPresenceActPairDevice -> PresenceAsk(text(R.string.storage_pair_start))
+    Sdk.SidecarPresenceActUnpairDevice -> PresenceAsk(text(R.string.storage_pair_unpair))
+    Sdk.SidecarPresenceActAddKey -> PresenceAsk(text(R.string.private_add_key))
+    Sdk.SidecarPresenceActRemoveKey -> PresenceAsk(text(R.string.approval_key_remove))
+    else -> PresenceAsk(text(R.string.approval_key_reason_change))
+}
+
+private fun subjectTitle(subjectId: String): Int =
+    approvalActs[subjectId] ?: approvalKinds[subjectId] ?: R.string.bot_run_approval_title
+
+/**
+ * Why a check of the person's did not pass, or this device can give none (an
+ * Sdk.SidecarPresenceKey*), with what they can do about it; null for an id
+ * that has nothing to say. Before Android 11 only a fingerprint answers.
+ */
+@StringRes
+internal fun presenceText(presenceId: String, sdkInt: Int = Build.VERSION.SDK_INT): Int? = when (presenceId) {
+    Sdk.SidecarPresenceKeyRefused -> R.string.approval_key_refused
+    Sdk.SidecarPresenceKeyNoPasscode ->
+        if (Build.VERSION_CODES.R <= sdkInt) R.string.approval_key_no_screen_lock else R.string.approval_key_no_fingerprint
+    Sdk.SidecarPresenceKeyLockedOut -> R.string.approval_key_locked_out_pin
+    Sdk.SidecarPresenceKeyLost -> R.string.approval_key_lost
+    Sdk.SidecarPresenceKeyFailed -> R.string.approval_key_failed
+    Sdk.SidecarPresenceKeyNone, Sdk.SidecarPresenceKeyUnsupported -> R.string.other_device_no_key_here
+    else -> null
+}
+
+/**
+ * What came of the last decision, or why the item that was open is no longer
+ * shown; null for nothing to say. [presenceId] says why the person's check
+ * did not pass, "" where the phone doesn't.
+ */
 @Composable
-internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String): String? = when (outcomeId) {
+internal fun approvalOutcome(outcomeId: String, outcomeText: String, closedId: String, presenceId: String): String? = when (outcomeId) {
     Sdk.SidecarApprovalsOutcomeNone ->
         if (closedId == Sdk.SidecarApprovalsClosedChanged) stringResource(R.string.settings_approvals_changed) else null
     Sdk.SidecarApprovalsOutcomeDone -> stringResource(R.string.settings_approvals_recorded)
     Sdk.SidecarApprovalsOutcomeCosign -> stringResource(R.string.approval_outcome_cosign)
     Sdk.SidecarApprovalsOutcomeChanged -> stringResource(R.string.settings_approvals_changed)
-    Sdk.SidecarApprovalsOutcomePresence -> stringResource(R.string.settings_approvals_presence)
+    Sdk.SidecarApprovalsOutcomePresence -> stringResource(presenceText(presenceId) ?: R.string.settings_approvals_presence)
     Sdk.SidecarApprovalsOutcomeNotHere -> stringResource(R.string.approval_outcome_not_here)
     Sdk.SidecarApprovalsOutcomeUnknown -> stringResource(R.string.approval_outcome_unknown)
     else -> outcomeText.ifEmpty { stringResource(R.string.approval_outcome_refused) }

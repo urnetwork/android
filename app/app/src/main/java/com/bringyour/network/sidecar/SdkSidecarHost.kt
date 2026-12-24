@@ -22,6 +22,7 @@ import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarAppHost
 import com.bringyour.sdk.SidecarAppHostSnapshot
+import com.bringyour.sdk.SidecarPresenceSignerSource as SdkPresenceSignerSource
 import com.bringyour.sdk.SidecarResult
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -66,9 +67,10 @@ internal class SidecarAccount(val networkId: String, val deviceClientId: String,
  * [sidecar] still holds it, so a screen is as it was on the way back, and
  * [frontSidecar], for what must run only in front, does not.
  *
- * Its key store is [AndroidSidecarKeyStore]. Its presence signer is the one
+ * Its key store is [AndroidSidecarKeyStore]. Its presence signer is a key of
+ * this phone's own ([PhonePresenceKeys]), and on the play flavor the one
  * [SidecarPresenceSignerSource] makes: none, so another device approves,
- * until the play flavor's build carries §16.6's release origin (K-104).
+ * unless the build carries one of §16.6's release origins.
  *
  * Made when the application is injected, which can be before the user
  * unlocks (Direct Boot): nothing of the sdk, the key store or credential
@@ -116,6 +118,9 @@ class SdkSidecarHost @Inject constructor(
         },
     )
 
+    // null on the play flavor, whose phone signs with a passkey
+    private val presenceKeys by lazy { sidecarPresenceKeyHost(context) }
+
     // null until start
     private var host: SidecarAppHost? = null
 
@@ -132,6 +137,7 @@ class SdkSidecarHost @Inject constructor(
                 userUnlocked = { context.isCredentialStorageUnlocked() },
             ),
         ),
+        presenceKeys?.let(Sdk::newSidecarPresenceKeySigners) ?: SdkPresenceSignerSource
         { instance -> presenceSigners.signingFor(instance.orEmpty())?.let(::PlayPresenceSigner) },
     )
 
@@ -266,6 +272,8 @@ class SdkSidecarHost @Inject constructor(
     }
 
     /** Return a single-use action only for a supported, explicitly trusted build. */
+    override fun ownPresenceKey(): String? = presenceKeys?.presenceKeyReady()
+
     override fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? {
         val opened = appSession.value?.takeIf { it.sidecar === sidecar } ?: return null
         val origin = presenceSigners.releaseOrigin()?.takeIf { Sdk.presenceRegistrationOriginAllowed(it) } ?: return null

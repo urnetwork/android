@@ -52,6 +52,13 @@ interface SidecarSdkAccess {
 
     /** One confirmed enrollment action on this app session. No action on unsupported hosts. */
     fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? = null
+
+    /**
+     * Whether this phone can keep an approval key in its own key store, an
+     * Sdk.SidecarPresenceKey*. Null where its build signs with a passkey
+     * instead. Not on the main thread.
+     */
+    fun ownPresenceKey(): String? = null
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

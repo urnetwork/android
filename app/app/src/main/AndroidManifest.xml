@@ -376,6 +376,13 @@
             android:exported="false"
             android:excludeFromRecents="true" />
 
+        <!-- the phone's prompt for its approval key, over the page that is in front -->
+        <activity
+            android:name=".sidecar.PresencePromptActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.BringYour.Prompt" />
+
         <activity
             android:name=".credential.BurnerCredentialActivity"
             android:exported="false"

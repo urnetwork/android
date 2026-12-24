@@ -138,7 +138,7 @@ private fun ApprovalsList(
         empty = stringResource(R.string.settings_approvals_empty),
         failed = stringResource(R.string.approvals_failed),
     )
-    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId) }
+    val outcome = ui?.let { approvalOutcome(it.outcomeId, it.outcomeText, it.closedId, it.outcomePresenceId) }
     KitScreen(title = stringResource(R.string.settings_pending_approvals), onBack = onBack) {
         KitWindowList(
             window = ui?.rows ?: noApprovals,
@@ -177,8 +177,10 @@ private fun ApprovalItem(row: ApprovalRow, selected: Boolean, onOpen: () -> Unit
 @Composable
 private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions: ApprovalsActions) {
     var revoking by remember(detail.key) { mutableStateOf(false) }
-    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "")
-    val elsewhere = stringResource(R.string.other_device_no_key_here)
+    val outcome = approvalOutcome(ui.outcomeId, ui.outcomeText, closedId = "", ui.outcomePresenceId)
+    val elsewhere = if (detail.elsewhereId.isEmpty()) null else {
+        stringResource(presenceText(detail.elsewhereId) ?: R.string.other_device_no_key_here)
+    }
     KitScreen(
         title = approvalTitle(detail.kindId, detail.actionId),
         onBack = actions::closeDetail,
@@ -195,7 +197,7 @@ private fun ApprovalDetailPane(ui: ApprovalsUi, detail: ApprovalDetail, actions:
         KitColumn {
             outcome?.let { note(it, key = "outcome") }
             if (detail.refusedText.isNotEmpty()) note(detail.refusedText, key = "refused")
-            if (detail.elsewhere) note(elsewhere, key = "elsewhere")
+            elsewhere?.let { note(it, key = "elsewhere") }
             if (about.isNotEmpty()) group("about") { KitFacts(about) }
             if (detail.safetyNumber.isNotEmpty()) {
                 title(safety, key = "safety-title")

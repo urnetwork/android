@@ -30,6 +30,8 @@ internal data class ApprovalsUi(
     // what came of the last one, an Sdk.SidecarApprovalsOutcome*
     val outcomeId: String = "",
     val outcomeText: String = "",
+    // why the person's check did not pass, an Sdk.SidecarPresenceKey*
+    val outcomePresenceId: String = "",
 )
 
 @Immutable
@@ -64,8 +66,8 @@ internal data class ApprovalDetail(
     val useCount: Long = 0,
     val template: Boolean = false,
     val refusedText: String = "",
-    // this device has no presence key that can sign it, so another of the person's decides
-    val elsewhere: Boolean = false,
+    // why this device can't sign it, so another of the person's decides: an Sdk.SidecarPresenceKey*, "" where it can
+    val elsewhereId: String = "",
     val fields: List<ApprovalField> = emptyList(),
     val flags: List<String> = emptyList(),
     val events: List<ApprovalEvent> = emptyList(),
@@ -121,6 +123,7 @@ internal fun approvalsController(controller: SidecarApprovalsViewController) =
                 decidingId = snapshot.decidingId,
                 outcomeId = snapshot.outcomeId,
                 outcomeText = snapshot.outcomeText,
+                outcomePresenceId = snapshot.outcomePresenceId,
             )
         }
     }
@@ -150,7 +153,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     useCount = detail.useCount,
     template = detail.template,
     refusedText = detail.refusedText,
-    elsewhere = detail.elsewhereId.isNotEmpty(),
+    elsewhereId = detail.elsewhereId,
     fields = detail.fields.values(),
     flags = detail.flags.values(),
     events = sdkValues(detail.events.len(), detail.events::get) { event ->
