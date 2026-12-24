@@ -343,8 +343,9 @@ private fun SentPicture(picture: MessagePicture, link: MessageLink?, pictures: M
 @Composable
 private fun PictureWords(picture: MessagePicture, link: MessageLink?, onLink: (MessageLink) -> Unit) {
     val words = picture.text.ifEmpty { stringResource(R.string.burner_image) }
+    val linked = BlueMedium
     Text(
-        remember(words, link) { sentText(listOf(MessageSpan(words, link = link)), onLink) },
+        remember(words, link, linked) { sentText(listOf(MessageSpan(words, link = link)), linked, onLink) },
         style = KitType.detail.merge(writtenText),
         color = TextMuted,
         modifier = Modifier.fillMaxWidth(),

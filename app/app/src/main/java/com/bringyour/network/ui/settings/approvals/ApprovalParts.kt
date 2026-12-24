@@ -164,7 +164,7 @@ internal fun ApprovalNotes(notes: List<ApprovalNote>, tone: KitTone? = null) {
     }
 }
 
-private val SENTENCE_ASKS = Regex("""%\d\$s""")
+private val SENTENCE_ASKS = Regex("""%\d[$]s""")
 
 /** A sentence in the person's language; null for one that this build has no words for, or without what they ask for. */
 @Composable
