@@ -144,6 +144,12 @@ internal object BotGoAppsSample {
         dayBudgetNanoUsd = 2_500_000_000, dayBudgetUsd = "2.50", spentTodayNanoUsd = 310_000_000,
     )
 
+    /** It also runs on a computer whose ur interprets Go apps. */
+    val slow = running.copy(
+        runs = running.runs + GoAppRun("studio", "studio", stateId = Sdk.SidecarGoAppStateRunning, sinceMillis = now - DAY, slow = true, canStop = true),
+        goesOnWithout = true, otherNames = listOf("studio"), dataHere = true,
+    )
+
     private val faults = listOf(
         GoAppFault("f1", "main.go", "home/notes-api/main.go", 14, "undefined: ur.ListenTSL"),
         GoAppFault("f2", "main.go", "home/notes-api/main.go", 22, "no required module provides package mod.example/router", missingImport = "mod.example/router"),
