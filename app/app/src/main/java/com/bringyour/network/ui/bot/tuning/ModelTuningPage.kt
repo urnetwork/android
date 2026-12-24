@@ -103,7 +103,7 @@ private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: 
             Sdk.SidecarTuningElsewhere -> KitNote(stringResource(R.string.tuning_elsewhere))
             Sdk.SidecarTuningCannot -> KitMessage(tuningWhyNotWords(ui.whyNotId, ui.whyNot, ui.pays), inCard = true)
             Sdk.SidecarTuningRunning -> {
-                if (ui.pausesAway) KitNote(stringResource(R.string.tuning_keep_open))
+                KeepOpen(ui.pausesAway, ui.progress?.charged == true)
                 KitButton(
                     KitAction(stringResource(R.string.bot_run_stop), enabled = ui.act.isEmpty()) { actions.stop(ui.tuningId) },
                     KitWeight.Secondary, fill = true, busy = ui.act == Sdk.SidecarTuningActStop,
@@ -368,8 +368,16 @@ internal fun ColumnScope.StartForm(
         if (start.guess) KitNote(stringResource(R.string.tuning_guess))
         LimitField(start.charged, limit, invalid = ui.failedReason == Sdk.SidecarTuningLimitInvalid, onLimit)
         KitNote(stringResource(R.string.tuning_covers))
-        if (ui.pausesAway) KitNote(stringResource(R.string.tuning_keep_open))
+        KeepOpen(ui.pausesAway, start.charged)
     }
+}
+
+/** On a phone a tuning runs only while the person is in the app, and what leaving cuts off is played again. */
+@Composable
+private fun KeepOpen(pausesAway: Boolean, charged: Boolean) {
+    if (!pausesAway) return
+    KitNote(stringResource(R.string.tuning_keep_open))
+    if (charged) KitNote(stringResource(R.string.tuning_away_twice))
 }
 
 @Composable
