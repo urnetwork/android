@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
@@ -20,21 +21,28 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSkeleton
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.rememberKitAsked
 
 /** T10 over T9, or over the page a run was opened from. A switch that was sent stays until it is answered. */
 @Composable
 internal fun BotSwitchSheet(switching: BotSessionSwitch, onModel: () -> Unit, actions: BotSessionsActions) {
+    val asked = if (switching.state == "refused") null else rememberKitAsked(remember(switching) { switching.asked })
     KitSheet(
         title = stringResource(R.string.bot_sessions_switch_title, botSessionName(switching.label, switching.key)),
         onDismiss = actions::dismissSwitch,
-        foot = { BotSwitchFoot(switching, actions) },
+        foot = { BotSwitchFoot(switching, actions, read = asked == null || asked.read) },
+        asked = asked,
     ) {
         BotSwitchContent(switching, onModel, actions)
     }
 }
 
+// what comes over, whatever model the person picks and however the switch goes; nothing before there is a plan
+private val BotSessionSwitch.asked: String
+    get() = if (state == "finding" || state == "planning") "" else copy(state = "", errorId = "", plan = 0, canSwitch = false, model = "").toString()
+
 @Composable
-internal fun BotSwitchFoot(switching: BotSessionSwitch, actions: BotSessionsActions) {
+internal fun BotSwitchFoot(switching: BotSessionSwitch, actions: BotSessionsActions, read: Boolean = true) {
     val sending = switching.state == "sending"
     val cancel = @Composable {
         KitButton(KitAction(stringResource(R.string.cancel), enabled = !sending, onClick = actions::dismissSwitch), KitWeight.Secondary, fill = true)
@@ -47,7 +55,7 @@ internal fun BotSwitchFoot(switching: BotSessionSwitch, actions: BotSessionsActi
         secondary = cancel,
         primary = {
             KitButton(
-                KitAction(stringResource(R.string.bot_sessions_switch_action), enabled = switching.canSwitch) { actions.switch(switching.plan) },
+                KitAction(stringResource(R.string.bot_sessions_switch_action), enabled = switching.canSwitch && read) { actions.switch(switching.plan) },
                 KitWeight.Primary,
                 fill = true,
                 busy = sending,

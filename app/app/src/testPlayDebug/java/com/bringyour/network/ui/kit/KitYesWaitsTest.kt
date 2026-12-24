@@ -23,6 +23,13 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.team.TeamPeopleActions
+import com.bringyour.network.ui.account.team.TeamRemovalSheet
+import com.bringyour.network.ui.account.team.TeamRemovalUi
+import com.bringyour.network.ui.account.team.TeamWaitingActions
+import com.bringyour.network.ui.account.team.TeamWaitingDevice
+import com.bringyour.network.ui.account.team.TeamWaitingRequest
+import com.bringyour.network.ui.account.team.TeamWaitingRequestFrame
 import com.bringyour.network.ui.bot.git.GitActions
 import com.bringyour.network.ui.bot.git.GitAsk
 import com.bringyour.network.ui.bot.git.GitAskSheet
@@ -62,6 +69,14 @@ import com.bringyour.network.ui.bot.review.Delivery
 import com.bringyour.network.ui.bot.review.DeliveryAct
 import com.bringyour.network.ui.bot.review.DeliveryCard
 import com.bringyour.network.ui.bot.review.DeliveryVerdict
+import com.bringyour.network.ui.bot.sessions.BotSessionSwitch
+import com.bringyour.network.ui.bot.sessions.BotSessionsActions
+import com.bringyour.network.ui.bot.sessions.BotSwitchSheet
+import com.bringyour.network.ui.burner.records.DnsRecord
+import com.bringyour.network.ui.burner.records.FixSheet
+import com.bringyour.network.ui.burner.records.RecordsActions
+import com.bringyour.network.ui.burner.records.RecordsFix
+import com.bringyour.network.ui.burner.records.RecordsUi
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import java.lang.reflect.Proxy
@@ -278,5 +293,105 @@ class KitYesWaitsTest : ScreenshotTest() {
         waits("Send anyway")
         button("Don’t send").assertIsEnabled()
         readsAndDecides("Send anyway", "send q1 1")
+    }
+
+    // the number is compared to its last group, and that it doesn't match can be said at once
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aDeviceIsApprovedOnceItsWholeNumberWasShown() {
+        val device = TeamWaitingDevice("d1", "m1", "kim@example.test", mine = true, raisedMillis = 0, signatures = 0, signaturesNeeded = 1, reasonId = "")
+        var request by mutableStateOf(
+            TeamWaitingRequest(
+                id = 1, device = device, safetyNumber = (1..12).map { it.toString().padStart(5, '0') }, canApprove = true, readsId = Sdk.SidecarTeamDeviceReadsAll,
+                mismatch = false, canRefuse = false, sending = false, error = null,
+            ),
+        )
+        show {
+            TeamWaitingRequestFrame(request, object : TeamWaitingActions {
+                override fun approve(id: Long) {
+                    decided += "approve $id"
+                }
+            }, onBack = {})
+        }
+        waits("It matches. Approve")
+        button("It doesn’t match").assertIsEnabled()
+        readsAndDecides("It matches. Approve", "approve 1")
+        compose.runOnIdle { request = request.copy(safetyNumber = request.safetyNumber.reversed()) }
+        waits("It matches. Approve")
+        // it only warns then
+        compose.runOnIdle { request = request.copy(mismatch = true) }
+        more.assertDoesNotExist()
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aSessionIsSwitchedOnceAllThatComesWithItWasShown() {
+        var switching by mutableStateOf(BotSessionSwitch("s1", label = "release-notes", state = "planning"))
+        show {
+            BotSwitchSheet(switching, onModel = {}, object : BotSessionsActions {
+                override fun switch(plan: Long) {
+                    decided += "switch $plan"
+                }
+            })
+        }
+        val planned = BotSessionSwitch(
+            "s1", label = "release-notes", state = "planned", plan = 1, canSwitch = true, deviceName = "workshop", model = "model-a", oldModel = "model-a", tainted = true,
+            private = true, limitedUse = true, cut = true,
+        )
+        compose.runOnIdle { switching = planned }
+        waits("Switch this device to it")
+        button("Cancel").assertIsEnabled()
+        readsAndDecides("Switch this device to it", "switch 1")
+        // another model makes another plan, and nothing else comes over
+        compose.runOnIdle { switching = planned.copy(plan = 2, model = "model-b") }
+        button("Switch this device to it").assertIsEnabled()
+    }
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aPersonIsRemovedOnceAllThatGoesWasShown() {
+        val checking = TeamRemovalUi(
+            id = 1, memberId = "m1", email = "kim@example.test", stateId = Sdk.SidecarTeamStepChecking, signaturesNeeded = 2, deviceCount = 3, agentCount = 4, projectCount = 5,
+            signatureId = "", keyStillAdmits = false, error = null,
+        )
+        var removal by mutableStateOf(checking)
+        show {
+            TeamRemovalSheet(removal, object : TeamPeopleActions {
+                override fun confirmRemoval(id: Long) {
+                    decided += "remove $id"
+                }
+            })
+        }
+        button("Remove").assertIsNotEnabled()
+        compose.runOnIdle { removal = checking.copy(stateId = Sdk.SidecarTeamStepConfirm) }
+        waits("Remove")
+        button("Cancel").assertIsEnabled()
+        readsAndDecides("Remove", "remove 1")
+    }
+
+    // first a key that differs, then every change, each waiting for its own end
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT_HEIGHT, fontScale = 2f)
+    fun aDomainIsFixedOnceEachOfItsStepsWasShown() {
+        fun record(key: String) = DnsRecord(key, Sdk.SidecarMailRecordSigning, Sdk.SidecarMailRecordMissing, "$key._domainkey.mail.example", "TXT", "v=DKIM1; p=" + "q7Zt".repeat(40), have = "v=DKIM1; p=" + "A9bc".repeat(40))
+        val first = RecordsFix(read, id = "f1", step = Sdk.SidecarMailFixStepKey, key = record("a1"), keyNumber = 1, keyCount = 1, canReplace = true)
+        var fix by mutableStateOf(first)
+        show {
+            FixSheet(fix, RecordsUi(read, fix = fix), SidecarHostState.Online, object : RecordsActions {
+                override fun replaceKey(id: String, key: String) {
+                    decided += "replace $key"
+                }
+
+                override fun applyFix(id: String) {
+                    decided += "apply $id"
+                }
+            })
+        }
+        waits("Replace key")
+        button("Not now").assertIsEnabled()
+        readsAndDecides("Replace key", "replace a1")
+        compose.runOnIdle { fix = RecordsFix(read, id = "f1", changes = listOf(record("b1"), record("b2")), canApply = true) }
+        waits("Fix")
+        readsAndDecides("Fix", "apply f1")
     }
 }

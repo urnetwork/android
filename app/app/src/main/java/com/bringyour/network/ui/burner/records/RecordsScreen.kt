@@ -52,6 +52,7 @@ import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.sidecarPage
@@ -670,21 +671,23 @@ private fun RecordDetail(record: DnsRecord) {
 
 /** B22: a key that differs is put back first, each one by itself (UI-90), and then exactly what Fix changes. */
 @Composable
-private fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
+internal fun FixSheet(fix: RecordsFix, ui: RecordsUi, host: SidecarHostState, actions: RecordsActions) {
+    val asked = rememberKitAsked(remember(fix.key, fix.changes) { fix.key?.toString() ?: fix.changes.joinToString("\n") })
     KitSheet(
         title = stringResource(R.string.burner_records_fix),
         onDismiss = actions::closeFix,
-        foot = { FixFoot(fix, ui, actions) },
+        foot = { FixFoot(fix, ui, actions, asked.read) },
+        asked = asked,
     ) { FixContent(fix, host, actions) }
 }
 
 @Composable
-internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: RecordsActions) {
+internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: RecordsActions, read: Boolean = true) {
     val busy = ui.task.running
     val key = fix.key
     if (key != null) {
         KitButton(
-            KitAction(stringResource(R.string.burner_records_replace_button), enabled = fix.canReplace && !busy) { actions.replaceKey(fix.id, key.key) },
+            KitAction(stringResource(R.string.burner_records_replace_button), enabled = fix.canReplace && !busy && read) { actions.replaceKey(fix.id, key.key) },
             KitWeight.Primary,
             fill = true,
             busy = busy,
@@ -692,7 +695,7 @@ internal fun ColumnScope.FixFoot(fix: RecordsFix, ui: RecordsUi, actions: Record
         KitButton(KitAction(stringResource(R.string.not_now), enabled = !busy) { actions.skipKey(fix.id, key.key) }, KitWeight.Text)
     } else if (fix.canApply) {
         KitButton(
-            KitAction(stringResource(R.string.burner_records_fix), enabled = !busy) { actions.applyFix(fix.id) },
+            KitAction(stringResource(R.string.burner_records_fix), enabled = !busy && read) { actions.applyFix(fix.id) },
             KitWeight.Primary,
             fill = true,
             busy = busy && ui.act == Sdk.SidecarMailRecordsActFix,
