@@ -34,6 +34,8 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.burner.SecureWindow
+import com.bringyour.network.ui.account.storage.LeftStorage
+import com.bringyour.network.ui.account.storage.leftStorage
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -64,6 +66,7 @@ internal interface SetUpActions {
     fun later() = Unit
     fun notConfirmed() = Unit
     fun createCode() = Unit
+    fun deleteLeft(key: String) = Unit
 }
 
 @Composable
@@ -81,12 +84,20 @@ internal fun SetUpScreen(viewModel: SetUpViewModel, onBack: () -> Unit) {
         screenLock = context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure != false
         onPauseOrDispose {}
     }
-    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack, screenLock)
+    SetUpFrame(viewModel.page.shown(), viewModel.hostState.now(), actions, onBack, screenLock, viewModel.left.shown().orEmpty())
 }
 
 /** The page in its frame: what is set up here, the 12 words, and what came of it. */
 @Composable
-internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActions, onBack: () -> Unit, screenLock: Boolean = true) {
+internal fun SetUpFrame(
+    ui: SetUpUi?,
+    host: SidecarHostState,
+    actions: SetUpActions,
+    onBack: () -> Unit,
+    screenLock: Boolean = true,
+    left: List<LeftStorage> = emptyList(),
+) {
+    val onThisDevice = stringResource(R.string.storage_on_this_device)
     val read = when {
         ui != null && (ui.stateId != Sdk.SidecarSetUpReading || ui.offline) -> PageRead(KitShown(KitBody.Content))
         // the host's own line for this state leads here
@@ -102,6 +113,7 @@ internal fun SetUpFrame(ui: SetUpUi?, host: SidecarHostState, actions: SetUpActi
             read(read.shown, pageWords(read, host, empty = "", failed = ""), onRetry = {}, skeletonRows = 1) {
                 if (ui != null) content(ui, actions, onBack, screenLock, leaving) { leaving = it }
             }
+            if (ui?.stateId == Sdk.SidecarSetUpIntro) leftStorage(left, onThisDevice, actions::deleteLeft)
         }
     }
 }

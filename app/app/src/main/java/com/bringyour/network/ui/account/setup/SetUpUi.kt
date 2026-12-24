@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.account.storage.leftStorageController
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.sidecarPage
@@ -111,6 +112,9 @@ internal class SetUpViewModel @Inject constructor(host: SidecarHost, access: Sid
         followsEnrollment = false,
     )
 
+    // what an earlier sign-out left on this phone
+    val left = sidecarPage(host, access, { sidecar, _ -> sidecar.openKeptStorageViewController() }, ::leftStorageController, enrolled = false)
+
     init {
         viewModelScope.launch {
             combine(snapshotFlow { page.controller }, access.phoneOffline) { controller, offline -> controller to offline }
@@ -128,6 +132,10 @@ internal class SetUpViewModel @Inject constructor(host: SidecarHost, access: Sid
 
     override fun later() {
         page.controller?.later()
+    }
+
+    override fun deleteLeft(key: String) {
+        left.controller?.delete(key)
     }
 
     override fun notConfirmed() {

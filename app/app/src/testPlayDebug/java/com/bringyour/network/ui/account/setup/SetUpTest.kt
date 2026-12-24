@@ -11,11 +11,14 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.bringyour.network.screenshots.ScreenshotTest
 import com.bringyour.network.screenshots.WindowSizes
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.storage.LeftStorage
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.pageReadOf
@@ -36,6 +39,7 @@ class SetUpTest : ScreenshotTest() {
 
     private val calls = mutableListOf<String>()
     private var left = 0
+    private var stored: List<LeftStorage> by mutableStateOf(emptyList())
     private lateinit var back: OnBackPressedDispatcher
     private var ui: SetUpUi? by mutableStateOf(null)
     private var screenLock by mutableStateOf(true)
@@ -47,11 +51,12 @@ class SetUpTest : ScreenshotTest() {
         override fun later() { calls += "later" }
         override fun notConfirmed() { calls += "not confirmed" }
         override fun createCode() { calls += "create" }
+        override fun deleteLeft(key: String) { calls += "delete $key" }
     }
 
     private fun show() = compose.setContent {
         back = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
-        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock) }
+        URNetworkTheme { SetUpFrame(ui, host, actions, onBack = { left += 1 }, screenLock, stored) }
     }
 
     private fun set(next: SetUpUi) = compose.runOnIdle { ui = next }
@@ -60,6 +65,28 @@ class SetUpTest : ScreenshotTest() {
     private fun settle() = compose.mainClock.advanceTimeBy(1_100)
 
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
+
+    // storage an earlier sign-out left stands under the first set-up, and is deleted only after a yes to that
+    @Test
+    fun storageThatWasLeftIsDeletedAfterAsking() {
+        ui = SetUpUi(Sdk.SidecarSetUpIntro)
+        show()
+        compose.onNodeWithText("On this device").assertDoesNotExist()
+        compose.runOnIdle { stored = listOf(LeftStorage("a", leftAtMillis = 1_735_819_200_000L, failed = true)) }
+        compose.onNodeWithText("Storage from an earlier sign-in").assertExists()
+        compose.onNodeWithText("That change didn’t go through.", substring = true).assertExists()
+        compose.onNodeWithText("Delete").performClick()
+        compose.onNodeWithText("Delete this storage for good?").assertExists()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals("", called())
+        compose.onNodeWithText("Delete").performClick()
+        compose.onAllNodesWithText("Delete").onLast().performClick()
+        assertEquals("delete a", called())
+        compose.onNodeWithText("Delete this storage for good?").assertDoesNotExist()
+        // once this phone is set up its rows stand on Storage
+        set(SetUpUi(Sdk.SidecarSetUpDone, codeId = Sdk.SidecarSetUpCodeOn))
+        compose.onNodeWithText("Storage from an earlier sign-in").assertDoesNotExist()
+    }
 
     // the line of the state that leads here doesn't lead here again
     @Test
