@@ -53,13 +53,22 @@ class BurnerWiringTest {
         // one JSON reader is left, for the autofill service and the passkey sheet
         assertEquals(listOf("BurnerRead.kt"), using(Regex("""kotlinx\.serialization\.json|JSONObject|JSONArray|checkedSidecarReply""")))
         // no screen polls or has a thread of its own beside the controllers': the notice of a change only goes by itself
-        assertEquals(listOf("BurnerRead.kt", "mail/MailNoticeBar.kt"), using(Regex("""import kotlinx\.coroutines\.(delay|Dispatchers)|Thread\(|Timer\(""")))
+        assertEquals(listOf("BurnerRead.kt", "mail/MailNoticeBar.kt"), using(Regex("""import kotlinx\.coroutines\.delay|Thread\(|Timer\(""")))
+        // what leaves the main thread draws nothing and decides nothing: it decodes a picture, and copies a file between the
+        // system's dialog and the cache
+        assertEquals(listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt", "mail/MessageBody.kt"), using(Regex("""\bDispatchers\.""")))
     }
 
     @Test
     fun nothingOfTheMailIsLoggedOrSaved() {
         assertEquals(listOf<String>(), using(Regex("""Log\.\w+\(|println\(|Timber""")))
-        assertEquals(listOf<String>(), using(Regex("""SavedStateHandle|getSharedPreferences|openFileOutput|DataStore|(?<!Mail)File\(""")))
+        assertEquals(listOf<String>(), using(Regex("""SavedStateHandle|getSharedPreferences|openFileOutput|DataStore""")))
+        // a file is on its way to or from the system's own dialog, in the cache alone
+        assertEquals(listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt"), using(Regex("""\bFile\(""")))
+        assertEquals(
+            listOf<String>(),
+            listOf("compose/ComposeFiles.kt", "mail/MailFileSheet.kt").filter { source(it).contains(Regex("""filesDir|getExternal|Environment\.""")) },
+        )
         // a password's field is Android's own, which saves nothing and which
         // no keyboard learns from and no autofill reads
         val field = source("SecretField.kt")
@@ -106,26 +115,103 @@ class BurnerWiringTest {
     }
 
     @Test
-    fun aMessageIsTextAloneAndNothingInItIsFetched() {
-        // Q-UI-21: nothing that loads a picture or a page is anywhere here
+    fun aMessageIsDrawnHereAndNothingInItIsFetched() {
+        // Q-UI-21: nothing that loads a page or an address is anywhere here
         assertEquals(
             listOf<String>(),
-            using(Regex("WebView|AsyncImage|coil|Glide|Picasso|URLConnection|OkHttp|fromHtml|BitmapFactory|toBitmap")),
+            using(Regex("WebView|AsyncImage|coil|Glide|Picasso|URLConnection|OkHttp|fromHtml|toBitmap|setDataSource|ImageDecoder")),
         )
-        assertTrue(source("mail/MessageScreen.kt").contains("R.string.burner_text_only"))
+        // the one decoder reads what the sdk wrote for the picture's number, never the message
+        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""BitmapFactory\.""")))
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\bdecodedPicture\((?!data)""")))
+        val read = between(source("mail/MessageScreen.kt"), "override suspend fun picture(", "override fun undo(")
+        assertTrue(read.contains("controller.readPicture(id, number.toLong())"))
+        assertTrue(read.contains("decodedPicture(copy.data)"))
+    }
+
+    @Test
+    fun imagesFromTheWebAreAskedForByATapAlone() {
+        // Q-UI-21: off until the person asks, for this message
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\bloadPictures\(""")))
+        val screen = source("mail/MessageScreen.kt")
+        assertEquals(1, Regex("""actions::loadPictures""").findAll(screen).count())
+        assertEquals(1, Regex("""controller\?\.loadPictures\(\)""").findAll(screen).count())
+        val offer = between(screen, "private fun KitColumnScope.webPictures(", "private fun missingWords(")
+        assertTrue(offer.contains("onClick = load"))
+        // the button never stands without what its sender learns
+        assertTrue(offer.contains("SidecarMailWebPicturesLoading -> R.string.burner_load_images_note to R.string.burner_load_images"))
+        // a place reads none before
+        val picture = between(source("mail/MessageBody.kt"), "private fun SentPicture(", "LaunchedEffect(")
+        assertTrue(picture.contains("if (load == 0) {"))
+        assertTrue(source("mail/MessageBody.kt").contains("if (it.inside) 1 else webLoad"))
     }
 
     @Test
     fun aLinkOpensOnlyOnceThePersonSawItWholeAndSaidSo() {
         // the question about a sender's link, and a domain's own provider, which the sdk names
-        assertEquals(listOf("LinkSheet.kt", "records/RecordsScreen.kt"), using(Regex("""openUri\(|ACTION_VIEW""")))
+        // and a file the person asked to open, by the app they choose
+        assertEquals(listOf("LinkSheet.kt", "mail/MailFileSheet.kt", "records/RecordsScreen.kt"), using(Regex("""openUri\(|ACTION_VIEW""")))
         val sheet = source("LinkSheet.kt")
         assertTrue(between(sheet, "KitAction(stringResource(R.string.burner_link_open)) {", "KitWeight.Primary").contains("uris.openUri(url)"))
         assertTrue(sheet.contains("KitCode(url)"))
         // a tap on the text only asks
         assertEquals(listOf<String>(), using(Regex("""LinkAnnotation\.Url\(""")))
-        assertTrue(source("mail/MessageScreen.kt").contains("LinkAnnotation.Clickable("))
+        assertEquals(listOf("mail/MessageBody.kt"), using(Regex("""LinkAnnotation\.""")).filter { it.startsWith("mail/") })
+        // one whose words name another place says so before it opens
+        assertTrue(source("mail/MessageScreen.kt").contains("LinkSheet(link.url, link.host, link.otherHost)"))
+        assertTrue(sheet.contains("R.string.burner_link_other"))
+        // one to write to opens the message, which the person sends
+        assertTrue(source("mail/MessageScreen.kt").contains("if (link.url.isEmpty()) open(BurnerRoute.ComposeLink(id, link.number)) else asked = link"))
+        assertTrue(source("compose/ComposeScreen.kt").contains("if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))"))
         assertTrue(source("senders/BlockedScreen.kt").contains("LinkSheet(asked, \"\")"))
+    }
+
+    @Test
+    fun aFileThatCameIsReadOnlyForTheSaveOrOpenThePersonTapped() {
+        val sheet = source("mail/MailFileSheet.kt")
+        // Open stands only where the sdk says that the file can be opened
+        assertTrue(between(sheet, "foot = {", "    ) {").contains("if (file.canOpen) {"))
+        assertEquals(1, Regex("""(?<!fun )openMailFile\(""").findAll(sheet).count())
+        assertTrue(between(sheet, "onOpen = {", "onClose = {").contains("openMailFile(context, File(copy.path))"))
+        // what was saved doesn't stay in the app
+        assertTrue(between(sheet, "saveMailFile(context, uri, read)", "MailFileSheetFrame(").contains("drop()"))
+        val screen = source("mail/MessageScreen.kt")
+        assertTrue(screen.contains("onClick = if (file.canSave) ({ onFile(file) }) else null"))
+        assertEquals(listOf("mail/MessageScreen.kt"), using(Regex("""\.readFile\(""")))
+        val app = File(burner, "../../MainApplication.kt").readText()
+        assertTrue(app.contains("startMailFiles(this)"))
+    }
+
+    @Test
+    fun onlyAFileThePersonPickedIsAttachedAndSendWaitsForIt() {
+        val screen = source("compose/ComposeScreen.kt")
+        assertEquals(listOf("compose/ComposeScreen.kt"), using(Regex("""\.attachCopy\(|\.attachFile\(|\.expectCopy\(""")))
+        assertTrue(screen.contains("rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments())"))
+        assertTrue(screen.contains("enabled = ui.canSend && !picks.busy"))
+        // the sdk has every name before the first copy, which can take minutes
+        val attach = between(screen, "fun attach(context: Context", "fun pickFailed()")
+        assertTrue(attach.indexOf("controller.expectCopy(it)") in 0..<attach.indexOf("copyPicked("))
+        // and Remove ends a copy
+        assertTrue(attach.contains("{ id !in removed }") && screen.contains("override fun removeFile(id: String) = viewModel.removeFile(id)"))
+        // a file that isn't in the message is a row of its own, and Send says what it waits for
+        val files = source("compose/ComposeFiles.kt")
+        assertTrue(files.contains("file.missing -> stringResource(R.string.burner_attach_missing)"))
+        assertTrue(files.contains("ui.files.any { it.missing } -> stringResource(R.string.burner_attach_missing_help)"))
+        // how much a message takes is on the button, before a file is chosen
+        assertTrue(source("compose/ComposeFiles.kt").contains("R.string.burner_attach_files, Formatter.formatShortFileSize(context, ui.filesMaxByteCount)"))
+    }
+
+    @Test
+    fun setUpBurnerIsDoneOnlyOnceThePersonHasAnAddress() {
+        assertTrue(source("BurnerHomeScreen.kt").contains("if (ui.create != null || ui.canAddInbox) FirstSuggestion(burner = true, used = ui.canAddInbox, toCreate)"))
+    }
+
+    @Test
+    fun aDraftIsSaidToStayOnlyWhereTheSdkKeepsIt() {
+        val screen = source("compose/ComposeScreen.kt")
+        assertTrue(screen.contains("if (kept) R.string.burner_keeps_draft_saved else R.string.burner_keeps_draft"))
+        assertEquals(1, Regex("""R\.string\.burner_keeps_draft\b""").findAll(screen).count())
+        assertTrue(source("compose/BurnerOutboxScreen.kt").contains("if (ui?.kept == true) R.string.burner_outbox_kept else R.string.burner_outbox_line"))
     }
 
     @Test
@@ -142,6 +228,12 @@ class BurnerWiringTest {
             passed.findAll(source("compose/ComposeScreen.kt")).map { it.value }.toList(),
         )
         assertEquals(listOf<String>(), using(Regex("""\b(?:send|createAddress|createInbox)\((?:true|false)""")))
+    }
+
+    @Test
+    fun noPageShowsWhatTheSdkSaysOfAFailure() {
+        // a refusal's message is written for a log: "http request attempts exhausted"
+        assertEquals(listOf<String>(), using(Regex("""words\.message|\bstate\.message|error\.message|\.localizedMessage""")))
     }
 
     @Test

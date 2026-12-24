@@ -120,9 +120,9 @@ internal class KitColumnScope(private val list: LazyListScope) {
         list.item(key, contentType = KitBlock.Note) { KitNote(text, Modifier.padding(top = gap), tone) }
     }
 
-    /** Anything else: a search field, a choice, an attention card, a chart. */
-    fun block(key: Any, content: @Composable () -> Unit) {
-        val gap = gapBefore(KitBlock.Other)
+    /** Anything else: a search field, a choice, an attention card, a chart. One that is a [KitBlock.Note] keeps to what is above it. */
+    fun block(key: Any, kind: KitBlock = KitBlock.Other, content: @Composable () -> Unit) {
+        val gap = gapBefore(kind)
         list.item(key) { Column(Modifier.padding(top = gap).fillMaxWidth()) { content() } }
     }
 

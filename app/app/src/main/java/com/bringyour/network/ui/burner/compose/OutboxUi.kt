@@ -21,6 +21,8 @@ internal data class OutboxUi(
     // the most pressing of its states, an Sdk.SidecarMailOutbox*
     val state: String = "",
     val rows: List<OutboxRow> = emptyList(),
+    // what is not sent is there after the app closes
+    val kept: Boolean = false,
 )
 
 @Immutable
@@ -49,6 +51,7 @@ internal fun outboxController(controller: SidecarMailOutboxViewController) =
             count = snapshot.count.toInt(),
             state = snapshot.state,
             rows = snapshot.list.rows(previous?.rows, snapshot.rows::get, ::outboxRow),
+            kept = snapshot.kept,
         )
     }
 

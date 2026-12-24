@@ -29,7 +29,8 @@ class AutofillFillModelTest {
     }
 
     private class FakeController(override val owner: String) : AutofillFillController {
-        val logins = ArrayDeque<(BurnerRead<List<AutofillLogin>>) -> Unit>()
+        val asks = mutableListOf<AutofillAsk>()
+        val logins = ArrayDeque<(BurnerRead<AutofillPage<AutofillLogin>>) -> Unit>()
         val secrets = ArrayDeque<Pair<String, (BurnerRead<AutofillSecret>) -> Unit>>()
         val codes = ArrayDeque<(BurnerRead<List<BurnerCode>>) -> Unit>()
         var changed: (() -> Unit)? = null
@@ -39,7 +40,8 @@ class AutofillFillModelTest {
             this.changed = changed
         }
 
-        override fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit) {
+        override fun logins(ask: AutofillAsk, answer: (BurnerRead<AutofillPage<AutofillLogin>>) -> Unit) {
+            asks.add(ask)
             logins.addLast(answer)
         }
 
@@ -103,9 +105,14 @@ class AutofillFillModelTest {
             while (queue.isNotEmpty()) queue.removeFirst()()
         }
 
-        fun list(vararg logins: AutofillLogin) {
-            controller.logins.removeFirst()(BurnerRead.Ok(logins.toList()))
+        fun list(vararg logins: AutofillLogin, cursor: String = "") {
+            controller.logins.removeFirst()(BurnerRead.Ok(AutofillPage(logins.toList(), cursor)))
             posted()
+        }
+
+        fun type(words: String) {
+            model.search(words)
+            fire(settings.searchWaitMillis)
         }
 
         fun fire(delay: Long) {
@@ -156,9 +163,11 @@ class AutofillFillModelTest {
         fixture.list(otter, news, heron)
         assertEquals(
             AutofillFillUi.Choosing(
-                listOf(
-                    AutofillChoice("otter", "shop.example", "shop@otter.example"),
-                    AutofillChoice("heron", "shop.example", "orders@heron.example"),
+                AutofillList(
+                    listOf(
+                        AutofillChoice("otter", "shop.example", "shop@otter.example"),
+                        AutofillChoice("heron", "shop.example", "orders@heron.example"),
+                    ),
                 ),
             ),
             fixture.model.ui,
@@ -294,7 +303,7 @@ class AutofillFillModelTest {
         fixture.fire(fixture.settings.sidecarWaitMillis)
         assertEquals(AutofillFillUi.Unavailable(""), fixture.model.ui)
         assertTrue(fixture.controller.closed)
-        late(BurnerRead.Ok(listOf(heron)))
+        late(BurnerRead.Ok(AutofillPage(listOf(heron), "")))
         fixture.posted()
         assertEquals(AutofillFillUi.Unavailable(""), fixture.model.ui)
         assertTrue(fixture.controller.secrets.isEmpty())
@@ -357,15 +366,69 @@ class AutofillFillModelTest {
         assertEquals(AutofillFillUi.Unavailable("the key store failed"), unavailable.model.ui)
     }
 
+    private fun choosing(ui: AutofillFillUi): AutofillList<AutofillChoice> {
+        assertTrue("$ui", ui is AutofillFillUi.Choosing)
+        return (ui as AutofillFillUi.Choosing).list
+    }
+
     @Test
-    fun tooManyLoginsForOneSiteAreRefusedRatherThanShownInPart() {
+    fun aSiteWithMoreLoginsThanAPageOffersThemAllAndASearch() {
         val fixture = Fixture(site, setOf(AutofillRole.PASSWORD))
-        val many = (0..fixture.settings.maxLoginCount).map { heron.copy(entryId = "h$it") }
-        fixture.list(*many.toTypedArray())
-        assertEquals(
-            AutofillFillUi.Refused(BurnerFailure(AutofillFillModel.CODE_TOO_MANY_LOGINS, "")),
-            fixture.model.ui,
-        )
+        val size = fixture.settings.maxLoginCount
+        val many = (0 until size + 1).map { heron.copy(entryId = "h$it") }
+        fixture.list(*many.take(size).toTypedArray(), cursor = "h63")
+        val first = choosing(fixture.model.ui)
+        assertEquals(size, first.rows.size)
+        assertTrue(first.search && first.more && !first.busy)
+        // the list's end came into view: the page after it, once
+        fixture.model.more()
+        fixture.model.more()
+        assertEquals("h63", fixture.controller.asks.last().cursor)
+        assertEquals(1, fixture.controller.logins.size)
+        fixture.list(many.last())
+        val whole = choosing(fixture.model.ui)
+        assertEquals(many.map { it.entryId }, whole.rows.map { it.entryId })
+        assertFalse(whole.more)
+        fixture.type("otter")
+        assertEquals("otter" to "", fixture.controller.asks.last().run { query to cursor })
+        fixture.list(otter)
+        fixture.model.choose("otter")
+        assertEquals("otter", fixture.controller.secrets.single().first)
+    }
+
+    @Test
+    fun aSitesOnlyLoginIsReadOnceNoOtherCanFollow() {
+        val fixture = Fixture(site, setOf(AutofillRole.PASSWORD))
+        // the sdk stopped before the vault's end, with nothing found, then with one
+        fixture.list(cursor = "a")
+        fixture.list(heron, cursor = "b")
+        assertTrue(fixture.controller.secrets.isEmpty())
+        assertEquals(listOf("", "a", "b"), fixture.controller.asks.map { it.cursor })
+        fixture.list()
+        assertEquals("heron", fixture.controller.secrets.single().first)
+
+        val none = Fixture(site, setOf(AutofillRole.PASSWORD))
+        none.list(cursor = "a")
+        assertEquals(AutofillFillUi.Waiting, none.model.ui)
+        none.list()
+        assertEquals(AutofillFillUi.NoLogin, none.model.ui)
+    }
+
+    @Test
+    fun aPageThatCannotBeReadKeepsTheChooserAndIsAskedForAgain() {
+        val fixture = Fixture(site, setOf(AutofillRole.PASSWORD))
+        fixture.list(otter, heron, cursor = "a")
+        fixture.model.more()
+        fixture.controller.logins.removeFirst()(BurnerRead.Failed(BurnerFailure("MAIL_UNAVAILABLE", "")))
+        fixture.posted()
+        val failed = choosing(fixture.model.ui)
+        assertTrue(failed.failed)
+        assertEquals(2, failed.rows.size)
+        fixture.model.retry()
+        assertEquals("a", fixture.controller.asks.last().cursor)
+        fixture.list(news, heron.copy(entryId = "last"))
+        // another site's login, had one come, is still no choice
+        assertEquals(listOf("otter", "heron", "last"), choosing(fixture.model.ui).rows.map { it.entryId })
     }
 
     @Test
@@ -383,36 +446,35 @@ class AutofillFillModelTest {
     private val wren = AutofillLogin("wren", "Wren", "wren@wren.example", listOf("https://a.example/", "b.example"), hasPassword = true, hasCode = false)
     private val plain = AutofillLogin("plain", "plain.example", "me@plain.example", listOf("http://plain.example/"), hasPassword = true, hasCode = false)
 
-    private fun searching(ui: AutofillFillUi): AutofillFillUi.Searching {
-        assertTrue("$ui", ui is AutofillFillUi.Searching)
-        return ui as AutofillFillUi.Searching
-    }
-
     @Test
     fun aNativeAppsFormSearchesTheVaultAndFillsOnlyOnceThePickedLoginsSiteNamesTheApp() {
         val fixture = Fixture(app, setOf(AutofillRole.USERNAME, AutofillRole.PASSWORD))
         fixture.list(otter, news, plain, heron)
         // every login a site could be asked about, with its site; nothing read, no site asked
         assertEquals(
-            AutofillFillUi.Searching(
-                query = "",
-                choices = listOf(
-                    AutofillChoice("otter", "shop.example", "shop@otter.example", "shop.example"),
-                    AutofillChoice("news", "news.example", "news@heron.example", "news.example"),
-                    AutofillChoice("heron", "shop.example", "orders@heron.example", "shop.example"),
+            AutofillFillUi.Choosing(
+                AutofillList(
+                    rows = listOf(
+                        AutofillChoice("otter", "shop.example", "shop@otter.example", "shop.example"),
+                        AutofillChoice("news", "news.example", "news@heron.example", "news.example"),
+                        AutofillChoice("heron", "shop.example", "orders@heron.example", "shop.example"),
+                    ),
+                    search = true,
                 ),
-                more = false,
             ),
             fixture.model.ui,
         )
         assertTrue(fixture.controller.secrets.isEmpty())
         assertTrue(fixture.asked.isEmpty())
-        // the search reads the title, the username and the site, in any case
-        fixture.model.search("NEWS")
-        assertEquals(listOf("news"), searching(fixture.model.ui).choices.map { it.entryId })
-        fixture.model.search("orders@")
-        assertEquals(listOf("heron"), searching(fixture.model.ui).choices.map { it.entryId })
-        assertEquals("orders@", searching(fixture.model.ui).query)
+        // the sdk narrows the list; only the last words' answer is taken
+        fixture.type("NEWS")
+        val late = fixture.controller.logins.removeFirst()
+        fixture.type("orders@")
+        fixture.list(heron)
+        late(BurnerRead.Ok(AutofillPage(listOf(news), "")))
+        fixture.posted()
+        assertEquals(listOf("heron"), choosing(fixture.model.ui).rows.map { it.entryId })
+        assertEquals("orders@", choosing(fixture.model.ui).query)
         // a login with no site a fill could ask about is no choice
         fixture.model.choose("plain")
         assertTrue(fixture.asked.isEmpty())
@@ -528,25 +590,22 @@ class AutofillFillModelTest {
     }
 
     @Test
-    fun theSearchShowsTheSettingsCountAndSaysWhenMoreMatch() {
+    fun aNativeAppsFormPagesTheWholeVaultAndSaysWhenNothingMatches() {
         val fixture = Fixture(app, setOf(AutofillRole.PASSWORD))
-        val many = (0..fixture.settings.maxLoginCount).map { heron.copy(entryId = "h$it", title = "shop $it") }
-        fixture.list(*many.toTypedArray())
-        val all = searching(fixture.model.ui)
-        assertEquals(fixture.settings.maxLoginCount, all.choices.size)
-        assertTrue(all.more)
-        fixture.model.search("shop 7")
-        assertEquals(listOf("h7"), searching(fixture.model.ui).choices.map { it.entryId })
-        assertFalse(searching(fixture.model.ui).more)
-        fixture.model.search("nothing like it")
-        assertEquals(AutofillFillUi.Searching("nothing like it", emptyList(), false), fixture.model.ui)
+        fixture.list(heron, cursor = "heron")
+        val first = choosing(fixture.model.ui)
+        assertEquals(listOf("heron"), first.rows.map { it.entryId })
+        assertTrue(first.search && first.more)
+        fixture.type("nothing like it")
+        fixture.list()
+        assertEquals(AutofillList<AutofillChoice>(emptyList(), query = "nothing like it", search = true), choosing(fixture.model.ui))
     }
 
     @Test
     fun aNativeAppsCodeOnlyFormListsOnlyLoginsWithACode() {
         val fixture = Fixture(app, setOf(AutofillRole.CODE))
         fixture.list(heron, otter)
-        assertEquals(listOf("otter"), searching(fixture.model.ui).choices.map { it.entryId })
+        assertEquals(listOf("otter"), choosing(fixture.model.ui).rows.map { it.entryId })
     }
 
     @Test

@@ -1,7 +1,6 @@
 package com.bringyour.network.autofill
 
 import com.bringyour.network.ui.burner.BurnerCode
-import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerJson
 import com.bringyour.network.ui.burner.BurnerRead
 import kotlinx.serialization.SerialName
@@ -30,14 +29,29 @@ class AutofillSecret(
     override fun toString(): String = "AutofillSecret"
 }
 
+/** Which logins a fill asks for: one page of [target]'s, by what the person typed. */
+internal data class AutofillAsk(
+    val target: AutofillTarget,
+    // the logins in one page
+    val limit: Int,
+    // only those that hold a one-time code, for a form that takes nothing else
+    val withCode: Boolean = false,
+    val query: String = "",
+    // the page before's [AutofillPage.cursor], "" for the first
+    val cursor: String = "",
+)
+
 /** The exact requests and replies for the two scoped SDK reads. A malformed reply releases nothing. */
 internal object AutofillJson {
-    fun query(target: AutofillTarget, limit: Int): String = buildJsonObject {
-        when (target) {
-            is AutofillSiteCheck.Verified -> put("origin", "https://${target.site.host}")
+    fun query(ask: AutofillAsk): String = buildJsonObject {
+        when (ask.target) {
+            is AutofillSiteCheck.Verified -> put("origin", "https://${ask.target.site.host}")
             is AutofillSiteCheck.App -> put("app", true)
         }
-        put("max", limit)
+        put("max", ask.limit)
+        if (ask.withCode) put("with_code", true)
+        if (ask.query.isNotBlank()) put("query", ask.query)
+        if (ask.cursor.isNotEmpty()) put("cursor", ask.cursor)
     }.toString()
 
     fun selection(entryId: String, site: AutofillSite, code: Boolean): String = buildJsonObject {
@@ -46,19 +60,22 @@ internal object AutofillJson {
         put("code", code)
     }.toString()
 
-    fun logins(json: String, target: AutofillTarget, limit: Int): BurnerRead<List<AutofillLogin>> {
-        val decoded = BurnerJson.answer(json) {
-            val answer = Json.decodeFromString<FillReply>(json)
-            require(answer.ok && answer.credential == null)
-            val accounts = requireNotNull(answer.accounts)
-            require(accounts.logins.size <= limit)
-            val ids = mutableSetOf<String>()
-            val logins = accounts.logins.map { login ->
+    fun logins(json: String, ask: AutofillAsk): BurnerRead<AutofillPage<AutofillLogin>> = BurnerJson.answer(json) {
+        val answer = Json.decodeFromString<FillReply>(json)
+        require(answer.ok && answer.credential == null)
+        val accounts = requireNotNull(answer.accounts)
+        require(accounts.logins.size <= ask.limit)
+        // more comes with a cursor, and one that moves on
+        require(accounts.more == accounts.cursor.isNotEmpty() && (!accounts.more || accounts.cursor != ask.cursor))
+        val ids = mutableSetOf<String>()
+        AutofillPage(
+            accounts.logins.map { login ->
                 require(login.entryId.isNotBlank() && ids.add(login.entryId))
+                require(login.hasTotp || !ask.withCode)
                 require(login.urls.isNotEmpty() && login.urls.all { url ->
                     val host = autofillStoredHostOf(url)
                     host != null && url == "https://$host" &&
-                        (target !is AutofillSiteCheck.Verified || target.site.host == host)
+                        (ask.target !is AutofillSiteCheck.Verified || ask.target.site.host == host)
                 })
                 AutofillLogin(
                     entryId = login.entryId,
@@ -68,17 +85,9 @@ internal object AutofillJson {
                     hasPassword = login.hasPassword,
                     hasCode = login.hasTotp,
                 )
-            }
-            accounts.more to logins
-        }
-        return when (decoded) {
-            is BurnerRead.Failed -> decoded
-            is BurnerRead.Ok -> if (decoded.value.first) {
-                BurnerRead.Failed(BurnerFailure(AutofillFillModel.CODE_TOO_MANY_LOGINS, ""))
-            } else {
-                BurnerRead.Ok(decoded.value.second)
-            }
-        }
+            },
+            accounts.cursor,
+        )
     }
 
     fun secret(json: String, entryId: String, site: AutofillSite): BurnerRead<AutofillSecret> = BurnerJson.answer(json) {
@@ -116,7 +125,7 @@ internal object AutofillJson {
 private class FillReply(val ok: Boolean, val accounts: FillAccounts? = null, val credential: FillValue? = null)
 
 @Serializable
-private class FillAccounts(val logins: List<FillLogin>, val more: Boolean)
+private class FillAccounts(val logins: List<FillLogin>, val more: Boolean, val cursor: String = "")
 
 @Serializable
 private class FillLogin(
