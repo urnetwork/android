@@ -2,6 +2,8 @@ package com.bringyour.network.ui.account.lostkeys
 
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -13,9 +15,12 @@ import com.bringyour.network.ui.account.setup.TypedCode
 import com.bringyour.network.ui.account.team.now
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
@@ -36,7 +41,7 @@ internal fun TakeBackScreen(viewModel: TakeBackViewModel, onBack: () -> Unit) {
     TakeBackFrame(ui, viewModel.hostState.now(), viewModel.code, viewModel, onBack)
 }
 
-/** The page in its frame: what is deleted first, then the code that brings the old device back. */
+/** The page in its frame: what is deleted first, then the code that brings the old device back, or why it can't come back now. */
 @Composable
 internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedCode, actions: TakeBackActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
@@ -47,14 +52,22 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
-                block("loses") {
-                    Text(
-                        stringResource(if (ui.losesAll) R.string.take_back_loses_all else R.string.take_back_loses, takeBackDay(ui.startedAtMillis)),
-                        style = KitType.body,
-                        color = TextPrimary,
-                    )
+                // nothing is deleted to go back (owner decision 1245), and no code is asked for that would do nothing
+                if (ui.stored) {
+                    block("stored") { Line(stringResource(R.string.take_back_stored, takeBackDay(ui.startedAtMillis))) }
+                    return@read
                 }
-                block("opens") { Text(stringResource(R.string.take_back_opens), style = KitType.body, color = TextPrimary) }
+                if (ui.unread) {
+                    block("unread") {
+                        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
+                            Line(stringResource(R.string.take_back_unread))
+                            KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::refresh), KitWeight.Secondary)
+                        }
+                    }
+                    return@read
+                }
+                if (ui.losesSince) block("loses") { Line(stringResource(R.string.take_back_loses, takeBackDay(ui.startedAtMillis))) }
+                block("opens") { Line(stringResource(R.string.take_back_opens)) }
                 if (ui.hasCodeField) {
                     block("code") {
                         CodeField(
@@ -71,6 +84,9 @@ internal fun TakeBackFrame(ui: TakeBackUi?, host: SidecarHostState, code: TypedC
         }
     }
 }
+
+@Composable
+private fun Line(text: String) = Text(text, style = KitType.body, color = TextPrimary)
 
 /** The day and the time on this device's clock: what is deleted counts from there. */
 @Composable

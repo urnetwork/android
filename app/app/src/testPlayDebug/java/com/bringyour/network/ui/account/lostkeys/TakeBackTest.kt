@@ -22,7 +22,7 @@ import org.junit.Test
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/** Going back to the old device deletes what this one has stored: the page says so before anything can be pressed. */
+/** Going back to the old device never deletes this one's new storage, and the page says what else goes before anything can be pressed. */
 @Config(qualifiers = WindowSizes.COMPACT)
 class TakeBackTest : ScreenshotTest() {
 
@@ -30,16 +30,22 @@ class TakeBackTest : ScreenshotTest() {
         PageRead(KitShown(KitBody.Content)),
         Sdk.SidecarTakeBackChoose,
         startedAtMillis = 1_766_780_400_000,
+        losesSince = true,
         hasCodeField = true,
         canTakeBack = true,
     )
     private var ui: TakeBackUi by mutableStateOf(kept)
     private val code = TypedCode()
     private var taken = 0
+    private var looked = 0
 
     private val actions = object : TakeBackActions {
         override fun takeBack() {
             taken += 1
+        }
+
+        override fun refresh() {
+            looked += 1
         }
     }
 
@@ -64,10 +70,35 @@ class TakeBackTest : ScreenshotTest() {
     }
 
     @Test
-    fun aStorageOnThisDeviceAloneGoesWhole() {
-        ui = kept.copy(losesAll = true)
+    fun anEmptyNewStorageLosesNothing() {
+        ui = kept.copy(losesSince = false)
         show()
-        compose.onNodeWithText(before(R.string.take_back_loses_all), substring = true).assertExists()
+        compose.onNodeWithText(before(R.string.take_back_loses), substring = true).assertDoesNotExist()
+        compose.onNodeWithText(words(R.string.take_back_opens)).assertExists()
+        compose.onNodeWithText(words(R.string.take_back_action)).assertExists()
+    }
+
+    // nothing is deleted to go back: the page says so, and asks for no code that would do nothing
+    @Test
+    fun whatWasStoredSinceStandsInTheWay() {
+        ui = kept.copy(stored = true, canTakeBack = false)
+        show()
+        compose.onNodeWithText(before(R.string.take_back_stored), substring = true).assertExists()
+        requireNoWay()
+    }
+
+    @Test
+    fun whatCantBeReadIsAskedAgain() {
+        ui = kept.copy(unread = true, canTakeBack = false)
+        show()
+        compose.onNodeWithText(words(R.string.take_back_unread)).assertExists()
+        requireNoWay()
+        compose.onNodeWithText(words(R.string.try_again)).performClick()
+        compose.runOnIdle { assertEquals(1, looked) }
+    }
+
+    private fun requireNoWay() = listOf(R.string.take_back_opens, R.string.recovery_code, R.string.take_back_action).forEach {
+        compose.onNodeWithText(words(it)).assertDoesNotExist()
     }
 
     // the old device can't come back any more: why, and no field

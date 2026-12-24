@@ -89,8 +89,12 @@ internal data class TakeBackUi(
     val stateId: String,
     // when this device started new
     val startedAtMillis: Long = 0,
-    // the storage is on this device alone, so all of it goes
-    val losesAll: Boolean = false,
+    // this device's new storage holds something since then, so going back is refused
+    val stored: Boolean = false,
+    // or nobody can tell now whether it does
+    val unread: Boolean = false,
+    // the network's storage is elsewhere, and what this device kept for itself since then goes
+    val losesSince: Boolean = false,
     val hasCodeField: Boolean = false,
     val canTakeBack: Boolean = false,
     val retryAtMillis: Long = 0,
@@ -112,7 +116,9 @@ internal fun takeBackController(controller: SidecarTakeBackViewController, now: 
             read = snapshot.read.toPage(),
             stateId = snapshot.stateId,
             startedAtMillis = snapshot.startedAtMillis,
-            losesAll = snapshot.losesAll,
+            stored = snapshot.stored,
+            unread = snapshot.unread,
+            losesSince = snapshot.losesSince,
             hasCodeField = snapshot.hasCodeField,
             canTakeBack = snapshot.canTakeBack,
             retryAtMillis = retryAt(snapshot.retryAfterSeconds, now),
