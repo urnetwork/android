@@ -78,7 +78,7 @@ class SignOutScreenshotTest : ScreenshotTest() {
     }
 
     @Composable
-    private fun Question(ui: SignOutUi) = CompositionLocalProvider(LocalSignOutLinks provides SignOutLinks(recoveryCode = {}, devices = {})) {
+    private fun Question(ui: SignOutUi) = CompositionLocalProvider(LocalSignOutLinks provides SignOutLinks(recoveryCode = {}, devices = {}, unsavedWork = {})) {
         Box(Modifier.fillMaxSize().background(PageBackground), contentAlignment = Alignment.Center) {
             Box(Modifier.padding(KitSpace.edge).background(SheetBackground)) { SignOutQuestionContent(ui, object : SignOutActions {}) }
         }

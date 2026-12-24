@@ -40,7 +40,7 @@ class SignOutTest : ScreenshotTest() {
 
     private fun show() = compose.setContent {
         URNetworkTheme {
-            CompositionLocalProvider(LocalSignOutLinks provides SignOutLinks(recoveryCode = { done("code") }, devices = { done("devices") })) {
+            CompositionLocalProvider(LocalSignOutLinks provides SignOutLinks(recoveryCode = { done("code") }, devices = { done("devices") }, unsavedWork = { done("work") })) {
                 SignOutQuestion(ui, actions)
             }
         }
@@ -61,6 +61,7 @@ class SignOutTest : ScreenshotTest() {
         show()
         says(words(R.string.sign_out_device_leaves))
         saysNot("saved")
+        saysNot("Unsaved work")
         set(ask.copy(unsavedSessionCount = 2, unreadSessionCount = 1, storageDevice = "nas"))
         says("2 sessions have work that isn’t saved. Signing out deletes it.")
         says(words(R.string.sign_out_unsaved_unknown))
@@ -70,7 +71,9 @@ class SignOutTest : ScreenshotTest() {
         says(words(R.string.sign_out_storage_hosted))
         press("Cancel")
         press("Sign out")
-        compose.runOnIdle { assertEquals(listOf("cancel", "sign out 7"), did) }
+        set(ask.copy(unreadSessionCount = 1))
+        press("Unsaved work")
+        compose.runOnIdle { assertEquals(listOf("cancel", "sign out 7", "cancel", "work"), did) }
     }
 
     // nobody could let the person in again, so the way to a recovery code is the page's own button
@@ -121,8 +124,11 @@ class SignOutTest : ScreenshotTest() {
         set(failed.copy(errorId = Sdk.SidecarSignOutLocked))
         says(words(R.string.sign_out_unlock_first))
         press("Sign out and leave it here")
-        set(failed.copy(errorId = Sdk.SidecarSignOutNotOpen))
-        says(words(R.string.sign_out_device_stays))
+        for (now in listOf(Sdk.SidecarSignOutNotOpen, Sdk.SidecarSignOutStartOver)) {
+            set(failed.copy(errorId = now))
+            says(words(R.string.sign_out_device_stays))
+            compose.onNodeWithText("Try again").assertDoesNotExist()
+        }
         set(ask.copy(stepId = Sdk.SidecarSignOutStepMoving))
         says(words(R.string.sign_out_storage_moving))
         press("Sign out and leave it here")

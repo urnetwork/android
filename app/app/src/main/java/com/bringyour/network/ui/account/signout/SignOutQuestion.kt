@@ -23,7 +23,7 @@ import com.bringyour.sdk.Sdk
 
 /** The pages a sign-out leads to instead. */
 @Immutable
-internal class SignOutLinks(val recoveryCode: () -> Unit, val devices: () -> Unit)
+internal class SignOutLinks(val recoveryCode: () -> Unit, val devices: () -> Unit, val unsavedWork: () -> Unit)
 
 /** Null outside the main screen, which has those pages. */
 internal val LocalSignOutLinks = compositionLocalOf<SignOutLinks?> { null }
@@ -78,7 +78,7 @@ internal fun SignOutQuestionContent(ui: SignOutUi, actions: SignOutActions) {
             busy = true,
         )
         Sdk.SidecarSignOutStepFailed -> when (ui.errorId) {
-            Sdk.SidecarSignOutOffline, Sdk.SidecarSignOutLocked, Sdk.SidecarSignOutNotOpen ->
+            Sdk.SidecarSignOutOffline, Sdk.SidecarSignOutLocked, Sdk.SidecarSignOutNotOpen, Sdk.SidecarSignOutStartOver ->
                 Ask(cantLeave(ui.errorId), KitAction(leave) { actions.signOutAndLeave(ui.version) }, actions)
             else -> Ask(stringResource(R.string.sign_out_failed), KitAction(again, onClick = actions::tryAgain), actions) {
                 KitButton(KitAction(leave) { actions.signOutAndLeave(ui.version) }, KitWeight.Text)
@@ -102,10 +102,15 @@ private fun SignOutAsk(ui: SignOutUi, actions: SignOutActions) {
         ui.storageDevice.isNotEmpty() -> stringResource(R.string.sign_out_storage_elsewhere, ui.storageDevice)
         else -> ""
     }
-    val code = LocalSignOutLinks.current?.takeIf { ui.lastDevice }
+    val links = LocalSignOutLinks.current
+    // where that work can still be pushed
+    val work = links?.takeIf { 0 < ui.unsavedSessionCount || 0 < ui.unreadSessionCount }
     val body = lines(stringResource(if (ui.lastDevice) R.string.sign_out_last_device else R.string.sign_out_device_leaves), unsaved, unread, storage)
-    if (code == null) return Ask(body, signOut, actions)
-    Ask(body, KitAction(stringResource(R.string.recovery_code_create), onClick = leaving(actions, code.recoveryCode)), actions) {
+    if (links == null || !ui.lastDevice) {
+        return Ask(body, signOut, actions, if (work == null) null else ({ Link(R.string.kept_title, actions, work.unsavedWork) }))
+    }
+    Ask(body, KitAction(stringResource(R.string.recovery_code_create), onClick = leaving(actions, links.recoveryCode)), actions) {
+        if (work != null) Link(R.string.kept_title, actions, work.unsavedWork)
         KitButton(signOut, KitWeight.Text)
     }
 }

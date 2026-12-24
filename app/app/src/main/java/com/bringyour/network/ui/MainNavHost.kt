@@ -146,6 +146,7 @@ import com.bringyour.network.ui.bot.intent.AgentSettingsRoute
 import com.bringyour.network.ui.bot.intent.AgentSettingsScreen
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsRoute
 import com.bringyour.network.ui.bot.intent.BotAgentInstructionsScreen
+import com.bringyour.network.ui.bot.kept.KeptRoute
 import com.bringyour.network.ui.bot.leftopen.botLeftOpenScreens
 import com.bringyour.network.ui.bot.models.ModelSettingsScreen
 import com.bringyour.network.ui.bot.models.PickerRoutes
@@ -614,6 +615,7 @@ private fun MainNavHostContent(
             // on a device that is set up the set-up page makes a code
             recoveryCode = setUp,
             devices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } },
+            unsavedWork = { navController.navigate(KeptRoute) { launchSingleTop = true } },
         )
     }
 
