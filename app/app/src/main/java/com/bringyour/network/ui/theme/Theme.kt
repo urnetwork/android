@@ -160,19 +160,18 @@ fun URNetworkTheme(
         colorScheme = if (colors.isDark) DarkColorScheme else LightColorScheme,
         typography = if (colors.isDark) DarkTypography else LightTypography,
     ) {
-        if (colors.isDark) {
-            CompositionLocalProvider(
-                LocalRippleConfiguration provides URDarkRippleConfiguration,
-                content = content,
-            )
-        } else {
-            // the app's rows and cards lighten one step under the pointer
-            // (HoverLightenIndication); Material's components keep their ripple
-            CompositionLocalProvider(
-                LocalRippleConfiguration provides URRippleConfiguration,
-                LocalIndication provides HoverLightenIndication,
-                content = content,
-            )
-        }
+        // one provider and one place for the content, whatever the theme: with
+        // the content in a branch per theme, a change of the theme would build
+        // the whole app anew, and the open page and what was typed would be lost
+        CompositionLocalProvider(
+            LocalRippleConfiguration provides
+                if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,
+            // the app's rows and cards lighten one step under the pointer in
+            // the light theme (HoverLightenIndication); Material's components
+            // keep their ripple, and the dark theme keeps it everywhere
+            LocalIndication provides
+                if (colors.isDark) LocalIndication.current else HoverLightenIndication,
+            content = content,
+        )
     }
 }
