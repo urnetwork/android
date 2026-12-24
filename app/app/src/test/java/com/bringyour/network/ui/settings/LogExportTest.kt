@@ -61,4 +61,26 @@ class LogExportTest {
             cacheDir.deleteRecursively()
         }
     }
+
+    @Test
+    fun everyLogLeavesTheAppAsTheMaskedExport() {
+        // gradle runs unit tests with the module directory as the working directory; the
+        // other candidates cover runners that start a level up
+        val root = listOf("", "app/", "app/app/")
+            .map { File(it + "src/main/java/com/bringyour/network") }
+            .first { it.isDirectory }
+        val sources = root.walk().filter { it.extension == "kt" }.associate { it.name to it.readText() }
+        assertEquals(
+            "a log file is taken from the log folder itself",
+            listOf<String>(),
+            sources.filterValues { it.contains(".log.INFO") }.keys.toList(),
+        )
+        assertEquals(
+            "the zip has one writer",
+            listOf("LogExport.kt"),
+            sources.filterValues { it.contains("Sdk.exportUploadLogs(") }.keys.toList(),
+        )
+        assertTrue(sources.getValue("LogFileButtons.kt").contains("writeLogExport(context.cacheDir, "))
+        assertTrue(sources.getValue("FeedbackScreen.kt").contains("LogFileButtons()"))
+    }
 }

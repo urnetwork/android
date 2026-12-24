@@ -61,9 +61,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.ExportLogButton
+import com.bringyour.network.ui.components.LogFileButtons
 import com.bringyour.network.ui.components.PromptSolanaDAppStoreReview
-import com.bringyour.network.ui.components.ShareLogFileButton
 import com.bringyour.network.ui.components.SupportContact
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
@@ -83,7 +82,6 @@ import com.bringyour.network.ui.theme.DisabledIcon
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -369,14 +367,7 @@ private fun FeedbackForm(
             )
         }
 
-        Row() {
-
-            // share
-            ShareLogFileButton(logDir = Sdk.getLogDir())
-
-            // save to device
-            ExportLogButton(logDir = Sdk.getLogDir())
-        }
+        LogFileButtons()
 
         Spacer(modifier = Modifier.height(16.dp))
 
