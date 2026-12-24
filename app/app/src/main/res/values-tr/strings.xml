@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Yaklaşık %1$s, en çok %2$s</string>
     <string name="tuning_again">Yeniden ince ayar yap</string>
     <string name="tuning_all_devices">Tüm cihazlarınızda</string>
+    <string name="tuning_away_twice">Çıkarsanız son çağrılar iki kez ödenebilir ve kullanılan tutar ikisini de sayar.</string>
     <string name="tuning_better">Daha iyi ayarlar bulundu</string>
     <string name="tuning_busy">%1$s için ince ayar yapılıyor. Aynı anda yalnızca biri çalışır.</string>
     <string name="tuning_cant_tell">Başka ayarların daha iyi olup olmadığı belli değil</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Siz yokken duraklatıldı</string>
     <string name="tuning_pause_balance">Hesaplama bakiyeniz bitti</string>
     <string name="tuning_pause_computer">Bu cihaz dolu veya kilitli</string>
+    <string name="tuning_pause_key_limit">Anahtarınız sınırına ulaştı</string>
     <string name="tuning_pause_limit">Sınırınıza ulaşıldı</string>
+    <string name="tuning_pause_lost">Son deneme kayboldu ve ücretlendirilmiş olabilir</string>
     <string name="tuning_pause_outage">Model yanıt vermiyor</string>
     <string name="tuning_pause_plan">Planınızın sınırı bekleniyor</string>
     <string name="tuning_pause_plan_until">Planınızın sınırı bekleniyor: %1$s</string>
     <string name="tuning_pause_refused">Sağlayıcı modeli veya anahtarı reddetti</string>
     <string name="tuning_pause_restarted">Uygulama kapanınca duraklatıldı</string>
     <string name="tuning_pause_stopped">Siz durdurdunuz</string>
+    <string name="tuning_pause_turn">Diğer ince ayarın bitmesi bekleniyor</string>
     <string name="tuning_pays_balance">Her çağrı hesaplama bakiyenizden düşülür.</string>
     <string name="tuning_pays_computer">Model bu cihazda çalışıyor, bu yüzden çağrıları ücretsiz.</string>
     <string name="tuning_pays_key">Her çağrıyı sağlayıcı anahtarınıza faturalandırır.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Bu model için yazılmış talimatlar</string>
     <string name="tuning_stale">Ayarlarınız bu sürüme uymuyor, bu yüzden sürümün ayarları kullanılıyor.</string>
     <string name="tuning_stale_device">%1$s ayarlarınız en son kaldırdığınız bir cihazda değiştirildi, bu yüzden sürümün ayarları kullanılıyor.</string>
+    <string name="tuning_stale_other">Ayarlarınızı en son cihazlarınızdan başka bir şey değiştirdi, bu yüzden sürümün ayarları kullanılıyor.</string>
     <string name="tuning_start">Bu modele ince ayar yap</string>
     <string name="tuning_start_title">İnce ayar: %1$s</string>
     <string name="tuning_title">İnce ayar</string>

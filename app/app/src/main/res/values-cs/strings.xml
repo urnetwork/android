@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Přibližně %1$s, nejvýš %2$s</string>
     <string name="tuning_again">Ladit znovu</string>
     <string name="tuning_all_devices">Na všech vašich zařízeních</string>
+    <string name="tuning_away_twice">Když odejdete, poslední volání se mohou zaplatit dvakrát a využitá částka počítá obojí.</string>
     <string name="tuning_better">Nalezeno lepší nastavení</string>
     <string name="tuning_busy">Právě se ladí %1$s. Najednou běží jen jedno ladění.</string>
     <string name="tuning_cant_tell">Nedá se říct, zda je jiné nastavení lepší</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Pozastaveno, když jste byli pryč</string>
     <string name="tuning_pause_balance">Váš výpočetní zůstatek je vyčerpaný</string>
     <string name="tuning_pause_computer">Toto zařízení je plné nebo zamčené</string>
+    <string name="tuning_pause_key_limit">Váš klíč dosáhl svého limitu</string>
     <string name="tuning_pause_limit">Dosažen váš limit</string>
+    <string name="tuning_pause_lost">Poslední pokus se ztratil a mohl být naúčtován</string>
     <string name="tuning_pause_outage">Model neodpovídá</string>
     <string name="tuning_pause_plan">Čeká na limit vašeho tarifu</string>
     <string name="tuning_pause_plan_until">Čeká na limit vašeho tarifu do %1$s</string>
     <string name="tuning_pause_refused">Poskytovatel odmítl model nebo klíč</string>
     <string name="tuning_pause_restarted">Pozastaveno při zavření aplikace</string>
     <string name="tuning_pause_stopped">Zastavili jste ho</string>
+    <string name="tuning_pause_turn">Čeká, až skončí druhé ladění</string>
     <string name="tuning_pays_balance">Každé volání se strhne z vašeho výpočetního zůstatku.</string>
     <string name="tuning_pays_computer">Model běží na tomto zařízení, takže jeho volání nic nestojí.</string>
     <string name="tuning_pays_key">Každé volání účtuje poskytovatel vašemu klíči.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Pokyny napsané pro tento model</string>
     <string name="tuning_stale">Vaše nastavení se k této verzi nehodí, proto se používá nastavení verze.</string>
     <string name="tuning_stale_device">Vaše nastavení pro %1$s bylo naposledy změněno na zařízení, které jste odebrali, proto se používá nastavení verze.</string>
+    <string name="tuning_stale_other">Vaše nastavení naposledy změnilo něco jiného než vaše zařízení, proto se používá nastavení verze.</string>
     <string name="tuning_start">Ladit tento model</string>
     <string name="tuning_start_title">Ladit %1$s</string>
     <string name="tuning_title">Ladění</string>

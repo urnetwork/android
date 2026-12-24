@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Cerca de %1$s, no máximo %2$s</string>
     <string name="tuning_again">Ajustar novamente</string>
     <string name="tuning_all_devices">Em todos os seus dispositivos</string>
+    <string name="tuning_away_twice">Se você sair, as últimas chamadas podem ser pagas duas vezes, e o valor usado conta as duas.</string>
     <string name="tuning_better">Configurações melhores encontradas</string>
     <string name="tuning_busy">%1$s está sendo ajustado. Só é possível um por vez.</string>
     <string name="tuning_cant_tell">Não está claro se há configurações melhores</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Pausado enquanto você estava fora</string>
     <string name="tuning_pause_balance">Seu saldo de computação acabou</string>
     <string name="tuning_pause_computer">Este dispositivo está cheio ou bloqueado</string>
+    <string name="tuning_pause_key_limit">Sua chave chegou ao limite</string>
     <string name="tuning_pause_limit">Chegou ao seu limite</string>
+    <string name="tuning_pause_lost">A última tentativa se perdeu e pode ter sido cobrada</string>
     <string name="tuning_pause_outage">O modelo não responde</string>
     <string name="tuning_pause_plan">Aguardando o limite do seu plano</string>
     <string name="tuning_pause_plan_until">Aguardando o limite do seu plano até %1$s</string>
     <string name="tuning_pause_refused">O provedor recusou o modelo ou a chave</string>
     <string name="tuning_pause_restarted">Pausado porque o app foi fechado</string>
     <string name="tuning_pause_stopped">Você parou</string>
+    <string name="tuning_pause_turn">Aguardando o outro ajuste terminar</string>
     <string name="tuning_pays_balance">Cada chamada é cobrada do seu saldo de computação.</string>
     <string name="tuning_pays_computer">O modelo funciona neste dispositivo, então as chamadas não custam nada.</string>
     <string name="tuning_pays_key">Cada chamada é cobrada na sua chave pelo provedor.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Instruções escritas para este modelo</string>
     <string name="tuning_stale">Suas configurações não servem para esta versão, então são usadas as da versão.</string>
     <string name="tuning_stale_device">Suas configurações para %1$s foram alteradas pela última vez em um dispositivo que você removeu, então são usadas as da versão.</string>
+    <string name="tuning_stale_other">Suas configurações foram alteradas por último por algo que não é um dos seus dispositivos, então são usadas as da versão.</string>
     <string name="tuning_start">Ajustar este modelo</string>
     <string name="tuning_start_title">Ajustar %1$s</string>
     <string name="tuning_title">Ajuste fino</string>

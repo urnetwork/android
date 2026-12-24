@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Cerca de %1$s, no máximo %2$s</string>
     <string name="tuning_again">Afinar novamente</string>
     <string name="tuning_all_devices">Em todos os seus dispositivos</string>
+    <string name="tuning_away_twice">Se sair, as últimas chamadas podem ser pagas duas vezes, e o valor usado conta ambas.</string>
     <string name="tuning_better">Foram encontradas definições melhores</string>
     <string name="tuning_busy">%1$s está a ser afinado. Só é possível um de cada vez.</string>
     <string name="tuning_cant_tell">Não é claro se há definições melhores</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Em pausa enquanto esteve ausente</string>
     <string name="tuning_pause_balance">O seu saldo de computação esgotou-se</string>
     <string name="tuning_pause_computer">Este dispositivo está cheio ou bloqueado</string>
+    <string name="tuning_pause_key_limit">A sua chave atingiu o limite</string>
     <string name="tuning_pause_limit">Atingiu o seu limite</string>
+    <string name="tuning_pause_lost">A última tentativa perdeu-se e pode ter sido cobrada</string>
     <string name="tuning_pause_outage">O modelo não responde</string>
     <string name="tuning_pause_plan">À espera do limite do seu plano</string>
     <string name="tuning_pause_plan_until">À espera do limite do seu plano até %1$s</string>
     <string name="tuning_pause_refused">O fornecedor recusou o modelo ou a chave</string>
     <string name="tuning_pause_restarted">Em pausa porque a app foi fechada</string>
     <string name="tuning_pause_stopped">Parou-a</string>
+    <string name="tuning_pause_turn">À espera de que a outra afinação termine</string>
     <string name="tuning_pays_balance">Cada chamada é cobrada ao seu saldo de computação.</string>
     <string name="tuning_pays_computer">O modelo funciona neste dispositivo, por isso as chamadas não custam nada.</string>
     <string name="tuning_pays_key">Cada chamada é cobrada à sua chave pelo fornecedor.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Instruções escritas para este modelo</string>
     <string name="tuning_stale">As suas definições não servem para esta versão, por isso são usadas as da versão.</string>
     <string name="tuning_stale_device">As suas definições para %1$s foram alteradas pela última vez num dispositivo que removeu, por isso são usadas as da versão.</string>
+    <string name="tuning_stale_other">As suas definições foram alteradas por último por algo que não é um dos seus dispositivos, por isso são usadas as da versão.</string>
     <string name="tuning_start">Afinar este modelo</string>
     <string name="tuning_start_title">Afinar %1$s</string>
     <string name="tuning_title">Afinação</string>

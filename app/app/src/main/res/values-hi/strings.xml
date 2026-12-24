@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">लगभग %1$s, ज़्यादा से ज़्यादा %2$s</string>
     <string name="tuning_again">फिर से ट्यून करें</string>
     <string name="tuning_all_devices">आपके सभी डिवाइस पर</string>
+    <string name="tuning_away_twice">आपके जाने पर आखिरी कॉल का भुगतान दो बार हो सकता है, और इस्तेमाल हुई रकम में दोनों गिने जाते हैं।</string>
     <string name="tuning_better">बेहतर सेटिंग मिली</string>
     <string name="tuning_busy">%1$s ट्यून हो रहा है। एक बार में सिर्फ़ एक चलता है।</string>
     <string name="tuning_cant_tell">कह नहीं सकते कि कोई सेटिंग बेहतर है या नहीं</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">आपके न रहने पर रुका</string>
     <string name="tuning_pause_balance">आपका कंप्यूट बैलेंस खत्म हो गया</string>
     <string name="tuning_pause_computer">यह डिवाइस भरा हुआ या लॉक है</string>
+    <string name="tuning_pause_key_limit">आपकी कुंजी अपनी सीमा तक पहुँच गई</string>
     <string name="tuning_pause_limit">आपकी सीमा पूरी हुई</string>
+    <string name="tuning_pause_lost">आखिरी कोशिश खो गई और हो सकता है उसका शुल्क लगा हो</string>
     <string name="tuning_pause_outage">मॉडल जवाब नहीं दे रहा</string>
     <string name="tuning_pause_plan">आपके प्लान की सीमा का इंतज़ार</string>
     <string name="tuning_pause_plan_until">%1$s तक आपके प्लान की सीमा का इंतज़ार</string>
     <string name="tuning_pause_refused">प्रदाता ने मॉडल या कुंजी को अस्वीकार किया</string>
     <string name="tuning_pause_restarted">ऐप बंद होने पर रुका</string>
     <string name="tuning_pause_stopped">आपने इसे रोका</string>
+    <string name="tuning_pause_turn">दूसरी ट्यूनिंग के खत्म होने का इंतज़ार</string>
     <string name="tuning_pays_balance">हर कॉल का शुल्क आपके कंप्यूट बैलेंस से लिया जाता है।</string>
     <string name="tuning_pays_computer">मॉडल इसी डिवाइस पर चलता है, इसलिए इसके कॉल मुफ़्त हैं।</string>
     <string name="tuning_pays_key">हर कॉल का शुल्क प्रदाता आपकी कुंजी पर लगाता है।</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">इस मॉडल के लिए लिखे निर्देश</string>
     <string name="tuning_stale">आपकी सेटिंग इस वर्शन के लिए ठीक नहीं है, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
     <string name="tuning_stale_device">%1$s के लिए आपकी सेटिंग आखिरी बार उस डिवाइस पर बदली गई थी जिसे आपने हटा दिया, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
+    <string name="tuning_stale_other">आपकी सेटिंग आखिरी बार आपके डिवाइसों के अलावा किसी और ने बदली, इसलिए रिलीज़ की सेटिंग इस्तेमाल हो रही है।</string>
     <string name="tuning_start">इस मॉडल को ट्यून करें</string>
     <string name="tuning_start_title">%1$s को ट्यून करें</string>
     <string name="tuning_title">ट्यूनिंग</string>

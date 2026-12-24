@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">约 %1$s，最多 %2$s</string>
     <string name="tuning_again">重新调优</string>
     <string name="tuning_all_devices">用于你的所有设备</string>
+    <string name="tuning_away_twice">如果你离开，最后的调用可能会付费两次，已用金额会把两次都算上。</string>
     <string name="tuning_better">找到了更好的设置</string>
     <string name="tuning_busy">正在调优 %1$s。一次只能运行一个。</string>
     <string name="tuning_cant_tell">无法判断是否有更好的设置</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">你离开时已暂停</string>
     <string name="tuning_pause_balance">你的算力余额已用完</string>
     <string name="tuning_pause_computer">此设备已满或已锁定</string>
+    <string name="tuning_pause_key_limit">你的密钥已达到上限</string>
     <string name="tuning_pause_limit">已达到你的上限</string>
+    <string name="tuning_pause_lost">上一次尝试已丢失，但可能已计费</string>
     <string name="tuning_pause_outage">模型没有响应</string>
     <string name="tuning_pause_plan">正在等待套餐限额恢复</string>
     <string name="tuning_pause_plan_until">正在等待套餐限额恢复，直到 %1$s</string>
     <string name="tuning_pause_refused">提供商拒绝了模型或密钥</string>
     <string name="tuning_pause_restarted">应用关闭时已暂停</string>
     <string name="tuning_pause_stopped">你已停止</string>
+    <string name="tuning_pause_turn">正在等待另一项调优完成</string>
     <string name="tuning_pays_balance">每次调用都从你的算力余额中扣费。</string>
     <string name="tuning_pays_computer">模型在此设备上运行，因此调用不花钱。</string>
     <string name="tuning_pays_key">每次调用都由提供商向你的密钥计费。</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">为此模型编写的指令</string>
     <string name="tuning_stale">你的设置不适合此版本，因此使用版本自带的设置。</string>
     <string name="tuning_stale_device">你对 %1$s 的设置最后是在你已移除的设备上更改的，因此使用版本自带的设置。</string>
+    <string name="tuning_stale_other">你的设置最后一次并非由你的设备更改，因此使用版本自带的设置。</string>
     <string name="tuning_start">调优此模型</string>
     <string name="tuning_start_title">调优 %1$s</string>
     <string name="tuning_title">调优</string>

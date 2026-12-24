@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Περίπου %1$s, το πολύ %2$s</string>
     <string name="tuning_again">Νέα βελτιστοποίηση</string>
     <string name="tuning_all_devices">Σε όλες τις συσκευές σας</string>
+    <string name="tuning_away_twice">Αν φύγετε, οι τελευταίες κλήσεις μπορεί να πληρωθούν δύο φορές και το ποσό που χρησιμοποιήθηκε μετράει και τις δύο.</string>
     <string name="tuning_better">Βρέθηκαν καλύτερες ρυθμίσεις</string>
     <string name="tuning_busy">Το %1$s βελτιστοποιείται τώρα. Εκτελείται μόνο μία κάθε φορά.</string>
     <string name="tuning_cant_tell">Δεν είναι σαφές αν άλλες ρυθμίσεις είναι καλύτερες</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Σε παύση όσο λείπατε</string>
     <string name="tuning_pause_balance">Το υπόλοιπο υπολογισμού σας εξαντλήθηκε</string>
     <string name="tuning_pause_computer">Αυτή η συσκευή είναι γεμάτη ή κλειδωμένη</string>
+    <string name="tuning_pause_key_limit">Το κλειδί σας έφτασε στο όριό του</string>
     <string name="tuning_pause_limit">Έφτασε στο όριό σας</string>
+    <string name="tuning_pause_lost">Η τελευταία προσπάθεια χάθηκε και ίσως χρεώθηκε</string>
     <string name="tuning_pause_outage">Το μοντέλο δεν απαντά</string>
     <string name="tuning_pause_plan">Αναμονή για το όριο του προγράμματός σας</string>
     <string name="tuning_pause_plan_until">Αναμονή για το όριο του προγράμματός σας έως %1$s</string>
     <string name="tuning_pause_refused">Ο πάροχος απέρριψε το μοντέλο ή το κλειδί</string>
     <string name="tuning_pause_restarted">Σε παύση επειδή έκλεισε η εφαρμογή</string>
     <string name="tuning_pause_stopped">Τη διακόψατε</string>
+    <string name="tuning_pause_turn">Αναμονή να τελειώσει η άλλη βελτιστοποίηση</string>
     <string name="tuning_pays_balance">Κάθε κλήση χρεώνεται στο υπόλοιπο υπολογισμού σας.</string>
     <string name="tuning_pays_computer">Το μοντέλο εκτελείται σε αυτή τη συσκευή, άρα οι κλήσεις του δεν κοστίζουν τίποτα.</string>
     <string name="tuning_pays_key">Κάθε κλήση χρεώνεται στο κλειδί σας από τον πάροχό του.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Οδηγίες γραμμένες για αυτό το μοντέλο</string>
     <string name="tuning_stale">Οι ρυθμίσεις σας δεν ταιριάζουν σε αυτή την έκδοση, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
     <string name="tuning_stale_device">Οι ρυθμίσεις σας για το %1$s άλλαξαν τελευταία φορά σε συσκευή που αφαιρέσατε, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
+    <string name="tuning_stale_other">Οι ρυθμίσεις σας άλλαξαν τελευταία από κάτι άλλο εκτός από τις συσκευές σας, γι’ αυτό χρησιμοποιούνται οι ρυθμίσεις της έκδοσης.</string>
     <string name="tuning_start">Βελτιστοποίηση αυτού του μοντέλου</string>
     <string name="tuning_start_title">Βελτιστοποίηση: %1$s</string>
     <string name="tuning_title">Βελτιστοποίηση</string>

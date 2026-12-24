@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">約 %1$s、最大 %2$s</string>
     <string name="tuning_again">もう一度チューニング</string>
     <string name="tuning_all_devices">すべてのデバイスで使用</string>
+    <string name="tuning_away_twice">離れると直前の呼び出しが二重に課金されることがあり、使用額には両方が含まれます。</string>
     <string name="tuning_better">より良い設定が見つかりました</string>
     <string name="tuning_busy">%1$s をチューニング中です。同時に実行できるのは 1 つだけです。</string>
     <string name="tuning_cant_tell">より良い設定があるか判断できません</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">離れている間は一時停止</string>
     <string name="tuning_pause_balance">コンピュート残高がなくなりました</string>
     <string name="tuning_pause_computer">このデバイスは容量不足かロック中です</string>
+    <string name="tuning_pause_key_limit">キーが上限に達しました</string>
     <string name="tuning_pause_limit">上限に達しました</string>
+    <string name="tuning_pause_lost">直前の試行は失われましたが、課金された可能性があります</string>
     <string name="tuning_pause_outage">モデルが応答しません</string>
     <string name="tuning_pause_plan">プランの上限の解除待ち</string>
     <string name="tuning_pause_plan_until">プランの上限の解除待ち：%1$s まで</string>
     <string name="tuning_pause_refused">プロバイダーがモデルまたはキーを拒否しました</string>
     <string name="tuning_pause_restarted">アプリが閉じたため一時停止</string>
     <string name="tuning_pause_stopped">停止しました</string>
+    <string name="tuning_pause_turn">もう一方のチューニングの完了待ち</string>
     <string name="tuning_pays_balance">呼び出しごとにコンピュート残高から支払われます。</string>
     <string name="tuning_pays_computer">モデルはこのデバイスで動作するため、呼び出しは無料です。</string>
     <string name="tuning_pays_key">呼び出しごとにプロバイダーからキーに請求されます。</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">このモデル向けの指示</string>
     <string name="tuning_stale">自分の設定がこのバージョンに合わないため、リリースの設定を使用しています。</string>
     <string name="tuning_stale_device">%1$s の設定は削除したデバイスで最後に変更されたため、リリースの設定を使用しています。</string>
+    <string name="tuning_stale_other">自分のデバイス以外から設定が最後に変更されたため、リリースの設定を使用しています。</string>
     <string name="tuning_start">このモデルをチューニング</string>
     <string name="tuning_start_title">%1$s をチューニング</string>
     <string name="tuning_title">チューニング</string>

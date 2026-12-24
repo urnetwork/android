@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Примерно %1$s, не больше %2$s</string>
     <string name="tuning_again">Подстроить снова</string>
     <string name="tuning_all_devices">На всех ваших устройствах</string>
+    <string name="tuning_away_twice">Если вы выйдете, последние запросы могут быть оплачены дважды, и потраченная сумма учитывает оба раза.</string>
     <string name="tuning_better">Найдены настройки лучше</string>
     <string name="tuning_busy">Сейчас подстраивается %1$s. Одновременно работает только одна подстройка.</string>
     <string name="tuning_cant_tell">Непонятно, лучше ли другие настройки</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Приостановлено, пока вас не было</string>
     <string name="tuning_pause_balance">Ваш баланс вычислений исчерпан</string>
     <string name="tuning_pause_computer">Память устройства заполнена, или оно заблокировано</string>
+    <string name="tuning_pause_key_limit">Ваш ключ достиг своего лимита</string>
     <string name="tuning_pause_limit">Достигнут ваш лимит</string>
+    <string name="tuning_pause_lost">Последняя попытка потеряна, но за неё могли списать деньги</string>
     <string name="tuning_pause_outage">Модель не отвечает</string>
     <string name="tuning_pause_plan">Ожидание лимита вашего тарифа</string>
     <string name="tuning_pause_plan_until">Ожидание лимита вашего тарифа до %1$s</string>
     <string name="tuning_pause_refused">Провайдер отклонил модель или ключ</string>
     <string name="tuning_pause_restarted">Приостановлено, когда приложение закрылось</string>
     <string name="tuning_pause_stopped">Вы остановили подстройку</string>
+    <string name="tuning_pause_turn">Ожидание завершения другой подстройки</string>
     <string name="tuning_pays_balance">Каждый вызов оплачивается с вашего баланса вычислений.</string>
     <string name="tuning_pays_computer">Модель работает на этом устройстве, поэтому её вызовы бесплатны.</string>
     <string name="tuning_pays_key">Каждый вызов провайдер списывает по вашему ключу.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Инструкции, написанные для этой модели</string>
     <string name="tuning_stale">Ваши настройки не подходят этой версии, поэтому используются настройки версии.</string>
     <string name="tuning_stale_device">Ваши настройки для %1$s в последний раз меняли на устройстве, которое вы удалили, поэтому используются настройки версии.</string>
+    <string name="tuning_stale_other">Ваши настройки последним изменило не ваше устройство, поэтому используются настройки версии.</string>
     <string name="tuning_start">Подстроить эту модель</string>
     <string name="tuning_start_title">Подстроить %1$s</string>
     <string name="tuning_title">Подстройка</string>

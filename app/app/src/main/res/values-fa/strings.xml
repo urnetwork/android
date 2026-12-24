@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">حدود %1$s، حداکثر %2$s</string>
     <string name="tuning_again">تنظیم دوباره</string>
     <string name="tuning_all_devices">در همهٔ دستگاه‌های شما</string>
+    <string name="tuning_away_twice">اگر خارج شوید، شاید هزینهٔ آخرین فراخوانی‌ها دو بار پرداخت شود و مبلغ مصرف‌شده هر دو را حساب می‌کند.</string>
     <string name="tuning_better">تنظیمات بهتری پیدا شد</string>
     <string name="tuning_busy">%1$s در حال تنظیم است. هر بار فقط یکی اجرا می‌شود.</string>
     <string name="tuning_cant_tell">معلوم نیست تنظیمات بهتری هست یا نه</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">در نبود شما مکث شد</string>
     <string name="tuning_pause_balance">موجودی پردازش شما تمام شده است</string>
     <string name="tuning_pause_computer">این دستگاه پر یا قفل است</string>
+    <string name="tuning_pause_key_limit">کلید شما به سقف خود رسید</string>
     <string name="tuning_pause_limit">به سقف شما رسید</string>
+    <string name="tuning_pause_lost">آخرین تلاش از دست رفت و شاید هزینهٔ آن حساب شده باشد</string>
     <string name="tuning_pause_outage">مدل پاسخ نمی‌دهد</string>
     <string name="tuning_pause_plan">در انتظار سقف طرح شما</string>
     <string name="tuning_pause_plan_until">در انتظار سقف طرح شما تا %1$s</string>
     <string name="tuning_pause_refused">ارائه‌دهنده مدل یا کلید را رد کرد</string>
     <string name="tuning_pause_restarted">با بسته شدن برنامه مکث شد</string>
     <string name="tuning_pause_stopped">شما متوقفش کردید</string>
+    <string name="tuning_pause_turn">در انتظار پایان تنظیم دیگر</string>
     <string name="tuning_pays_balance">هر فراخوانی از موجودی پردازش شما کم می‌شود.</string>
     <string name="tuning_pays_computer">مدل روی این دستگاه اجرا می‌شود، پس فراخوانی‌هایش هزینه‌ای ندارد.</string>
     <string name="tuning_pays_key">هر فراخوانی را ارائه‌دهنده به حساب کلید شما می‌گذارد.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">دستورهای نوشته‌شده برای این مدل</string>
     <string name="tuning_stale">تنظیمات شما با این نسخه جور نیست، پس تنظیمات نسخه استفاده می‌شود.</string>
     <string name="tuning_stale_device">تنظیمات شما برای %1$s آخرین بار در دستگاهی تغییر کرده که حذفش کرده‌اید، پس تنظیمات نسخه استفاده می‌شود.</string>
+    <string name="tuning_stale_other">تنظیمات شما آخرین بار از جایی غیر از دستگاه‌های شما تغییر کرد، پس تنظیمات نسخه استفاده می‌شود.</string>
     <string name="tuning_start">تنظیم این مدل</string>
     <string name="tuning_start_title">تنظیم %1$s</string>
     <string name="tuning_title">تنظیم دقیق</string>

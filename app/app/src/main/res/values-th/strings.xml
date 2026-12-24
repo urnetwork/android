@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">ประมาณ %1$s ไม่เกิน %2$s</string>
     <string name="tuning_again">ปรับแต่งอีกครั้ง</string>
     <string name="tuning_all_devices">บนอุปกรณ์ทั้งหมดของคุณ</string>
+    <string name="tuning_away_twice">หากคุณออก การเรียกครั้งล่าสุดอาจถูกจ่ายสองครั้ง และจำนวนเงินที่ใช้ไปนับรวมทั้งสองครั้ง</string>
     <string name="tuning_better">พบการตั้งค่าที่ดีกว่า</string>
     <string name="tuning_busy">กำลังปรับแต่ง %1$s ทำได้ครั้งละหนึ่งรายการเท่านั้น</string>
     <string name="tuning_cant_tell">บอกไม่ได้ว่ามีการตั้งค่าที่ดีกว่าหรือไม่</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">หยุดชั่วคราวขณะที่คุณไม่อยู่</string>
     <string name="tuning_pause_balance">ยอดเครดิตประมวลผลของคุณหมดแล้ว</string>
     <string name="tuning_pause_computer">อุปกรณ์นี้เต็มหรือล็อกอยู่</string>
+    <string name="tuning_pause_key_limit">คีย์ของคุณถึงขีดจำกัดแล้ว</string>
     <string name="tuning_pause_limit">ถึงขีดจำกัดของคุณแล้ว</string>
+    <string name="tuning_pause_lost">ความพยายามครั้งล่าสุดสูญหายและอาจถูกเรียกเก็บเงินแล้ว</string>
     <string name="tuning_pause_outage">โมเดลไม่ตอบ</string>
     <string name="tuning_pause_plan">กำลังรอขีดจำกัดของแพ็กเกจ</string>
     <string name="tuning_pause_plan_until">กำลังรอขีดจำกัดของแพ็กเกจจนถึง %1$s</string>
     <string name="tuning_pause_refused">ผู้ให้บริการปฏิเสธโมเดลหรือคีย์</string>
     <string name="tuning_pause_restarted">หยุดชั่วคราวเมื่อแอปปิด</string>
     <string name="tuning_pause_stopped">คุณหยุดไว้</string>
+    <string name="tuning_pause_turn">กำลังรอให้การปรับแต่งอีกรายการเสร็จ</string>
     <string name="tuning_pays_balance">การเรียกใช้แต่ละครั้งหักจากยอดเครดิตประมวลผลของคุณ</string>
     <string name="tuning_pays_computer">โมเดลทำงานบนอุปกรณ์นี้ การเรียกใช้จึงไม่มีค่าใช้จ่าย</string>
     <string name="tuning_pays_key">ผู้ให้บริการเรียกเก็บเงินแต่ละครั้งผ่านคีย์ของคุณ</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">คำสั่งที่เขียนสำหรับโมเดลนี้</string>
     <string name="tuning_stale">การตั้งค่าของคุณไม่เหมาะกับเวอร์ชันนี้ จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
     <string name="tuning_stale_device">การตั้งค่าของคุณสำหรับ %1$s ถูกเปลี่ยนล่าสุดบนอุปกรณ์ที่คุณนำออก จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
+    <string name="tuning_stale_other">การตั้งค่าของคุณถูกเปลี่ยนครั้งล่าสุดโดยสิ่งที่ไม่ใช่อุปกรณ์ของคุณ จึงใช้การตั้งค่าของรุ่นที่เผยแพร่</string>
     <string name="tuning_start">ปรับแต่งโมเดลนี้</string>
     <string name="tuning_start_title">ปรับแต่ง %1$s</string>
     <string name="tuning_title">การปรับแต่ง</string>

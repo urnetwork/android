@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Około %1$s, najwyżej %2$s</string>
     <string name="tuning_again">Dostrój ponownie</string>
     <string name="tuning_all_devices">Na wszystkich Twoich urządzeniach</string>
+    <string name="tuning_away_twice">Gdy wyjdziesz, ostatnie wywołania mogą zostać opłacone dwa razy, a wykorzystana kwota liczy oba.</string>
     <string name="tuning_better">Znaleziono lepsze ustawienia</string>
     <string name="tuning_busy">Trwa dostrajanie %1$s. Naraz działa tylko jedno.</string>
     <string name="tuning_cant_tell">Nie wiadomo, czy inne ustawienia są lepsze</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Wstrzymane podczas Twojej nieobecności</string>
     <string name="tuning_pause_balance">Twoje saldo obliczeniowe się skończyło</string>
     <string name="tuning_pause_computer">To urządzenie jest pełne lub zablokowane</string>
+    <string name="tuning_pause_key_limit">Twój klucz osiągnął swój limit</string>
     <string name="tuning_pause_limit">Osiągnięto Twój limit</string>
+    <string name="tuning_pause_lost">Ostatnia próba przepadła i mogła zostać naliczona</string>
     <string name="tuning_pause_outage">Model nie odpowiada</string>
     <string name="tuning_pause_plan">Oczekiwanie na limit planu</string>
     <string name="tuning_pause_plan_until">Oczekiwanie na limit planu do %1$s</string>
     <string name="tuning_pause_refused">Dostawca odrzucił model lub klucz</string>
     <string name="tuning_pause_restarted">Wstrzymane po zamknięciu aplikacji</string>
     <string name="tuning_pause_stopped">Zatrzymane przez Ciebie</string>
+    <string name="tuning_pause_turn">Oczekiwanie na koniec drugiego dostrajania</string>
     <string name="tuning_pays_balance">Każde wywołanie obciąża Twoje saldo obliczeniowe.</string>
     <string name="tuning_pays_computer">Model działa na tym urządzeniu, więc wywołania nic nie kosztują.</string>
     <string name="tuning_pays_key">Dostawca nalicza każde wywołanie na Twój klucz.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Instrukcje napisane dla tego modelu</string>
     <string name="tuning_stale">Twoje ustawienia nie pasują do tej wersji, więc używane są ustawienia wersji.</string>
     <string name="tuning_stale_device">Twoje ustawienia dla %1$s zmieniono ostatnio na urządzeniu, które usunięto, więc używane są ustawienia wersji.</string>
+    <string name="tuning_stale_other">Twoje ustawienia ostatnio zmieniło coś innego niż Twoje urządzenia, więc używane są ustawienia wersji.</string>
     <string name="tuning_start">Dostrój ten model</string>
     <string name="tuning_start_title">Dostrój %1$s</string>
     <string name="tuning_title">Dostrajanie</string>

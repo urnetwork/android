@@ -5441,6 +5441,7 @@
     <string name="tuning_about_most">About %1$s, at most %2$s</string>
     <string name="tuning_again">Tune again</string>
     <string name="tuning_all_devices">On all your devices</string>
+    <string name="tuning_away_twice">If you leave, the last calls may be paid twice, and the amount used counts both.</string>
     <string name="tuning_better">Found better settings</string>
     <string name="tuning_busy">%1$s is being tuned. Only one runs at a time.</string>
     <string name="tuning_cant_tell">Can’t tell if any settings are better</string>
@@ -5478,13 +5479,16 @@
     <string name="tuning_pause_away">Paused while you were away</string>
     <string name="tuning_pause_balance">Your compute balance is used up</string>
     <string name="tuning_pause_computer">This device is full or locked</string>
+    <string name="tuning_pause_key_limit">Your key reached its limit</string>
     <string name="tuning_pause_limit">Reached your limit</string>
+    <string name="tuning_pause_lost">The last try was lost and may have been charged</string>
     <string name="tuning_pause_outage">The model doesn’t answer</string>
     <string name="tuning_pause_plan">Waiting for your plan’s limit</string>
     <string name="tuning_pause_plan_until">Waiting for your plan’s limit until %1$s</string>
     <string name="tuning_pause_refused">The provider refused the model or the key</string>
     <string name="tuning_pause_restarted">Paused when the app closed</string>
     <string name="tuning_pause_stopped">You stopped it</string>
+    <string name="tuning_pause_turn">Waiting for the other tuning to finish</string>
     <string name="tuning_pays_balance">Each call is billed to your compute balance.</string>
     <string name="tuning_pays_computer">The model runs on this device, so its calls cost nothing.</string>
     <string name="tuning_pays_key">Each call is billed to your key by its provider.</string>
@@ -5508,6 +5512,7 @@
     <string name="tuning_set_tuned_prompt">Instructions written for this model</string>
     <string name="tuning_stale">Your settings don’t fit this version, so the release’s are used.</string>
     <string name="tuning_stale_device">Your settings for %1$s were last changed on a device you removed, so the release’s are used.</string>
+    <string name="tuning_stale_other">Your settings were last changed by something other than your devices, so the release’s are used.</string>
     <string name="tuning_start">Tune this model</string>
     <string name="tuning_start_title">Tune %1$s</string>
     <string name="tuning_title">Tuning</string>

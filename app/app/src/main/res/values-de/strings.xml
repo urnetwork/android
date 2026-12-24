@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">Etwa %1$s, höchstens %2$s</string>
     <string name="tuning_again">Tuning erneut starten</string>
     <string name="tuning_all_devices">Auf allen deinen Geräten</string>
+    <string name="tuning_away_twice">Wenn du sie verlässt, werden die letzten Aufrufe vielleicht doppelt bezahlt, und der verbrauchte Betrag zählt beide.</string>
     <string name="tuning_better">Bessere Einstellungen gefunden</string>
     <string name="tuning_busy">Das Tuning für %1$s läuft gerade. Es läuft immer nur eines.</string>
     <string name="tuning_cant_tell">Unklar, ob andere Einstellungen besser sind</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">Pausiert, während du weg warst</string>
     <string name="tuning_pause_balance">Dein Rechenguthaben ist aufgebraucht</string>
     <string name="tuning_pause_computer">Dieses Gerät ist voll oder gesperrt</string>
+    <string name="tuning_pause_key_limit">Dein Schlüssel hat sein Limit erreicht</string>
     <string name="tuning_pause_limit">Dein Limit ist erreicht</string>
+    <string name="tuning_pause_lost">Der letzte Versuch ging verloren und wurde vielleicht berechnet</string>
     <string name="tuning_pause_outage">Das Modell antwortet nicht</string>
     <string name="tuning_pause_plan">Wartet auf das Limit deines Tarifs</string>
     <string name="tuning_pause_plan_until">Wartet auf das Limit deines Tarifs bis %1$s</string>
     <string name="tuning_pause_refused">Der Anbieter hat das Modell oder den Schlüssel abgelehnt</string>
     <string name="tuning_pause_restarted">Pausiert, weil die App geschlossen wurde</string>
     <string name="tuning_pause_stopped">Von dir angehalten</string>
+    <string name="tuning_pause_turn">Wartet, bis das andere Tuning fertig ist</string>
     <string name="tuning_pays_balance">Jeder Aufruf wird von deinem Rechenguthaben bezahlt.</string>
     <string name="tuning_pays_computer">Das Modell läuft auf diesem Gerät, daher kosten seine Aufrufe nichts.</string>
     <string name="tuning_pays_key">Jeden Aufruf rechnet der Anbieter über deinen Schlüssel ab.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">Anweisungen für dieses Modell</string>
     <string name="tuning_stale">Deine Einstellungen passen nicht zu dieser Version, daher gelten die der Version.</string>
     <string name="tuning_stale_device">Deine Einstellungen für %1$s wurden zuletzt auf einem Gerät geändert, das du entfernt hast. Daher gelten die der Version.</string>
+    <string name="tuning_stale_other">Deine Einstellungen wurden zuletzt nicht von einem deiner Geräte geändert, daher gelten die der Version.</string>
     <string name="tuning_start">Tuning für dieses Modell starten</string>
     <string name="tuning_start_title">Tuning für %1$s</string>
     <string name="tuning_title">Tuning</string>

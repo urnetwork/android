@@ -5375,6 +5375,7 @@
     <string name="tuning_about_most">نحو %1$s، وبحد أقصى %2$s</string>
     <string name="tuning_again">إعادة الضبط</string>
     <string name="tuning_all_devices">على كل أجهزتك</string>
+    <string name="tuning_away_twice">إذا غادرت، فقد تُدفع آخر الطلبات مرتين، والمبلغ المستخدم يشمل المرتين.</string>
     <string name="tuning_better">عُثر على إعدادات أفضل</string>
     <string name="tuning_busy">يجري ضبط %1$s. لا يعمل سوى ضبط واحد في كل مرة.</string>
     <string name="tuning_cant_tell">لا يمكن الجزم بوجود إعدادات أفضل</string>
@@ -5412,13 +5413,16 @@
     <string name="tuning_pause_away">توقف مؤقتًا أثناء غيابك</string>
     <string name="tuning_pause_balance">نفد رصيد الحوسبة لديك</string>
     <string name="tuning_pause_computer">هذا الجهاز ممتلئ أو مقفل</string>
+    <string name="tuning_pause_key_limit">بلغ مفتاحك حدّه</string>
     <string name="tuning_pause_limit">تم بلوغ الحد الذي وضعته</string>
+    <string name="tuning_pause_lost">ضاعت المحاولة الأخيرة وربما احتُسبت تكلفتها</string>
     <string name="tuning_pause_outage">النموذج لا يجيب</string>
     <string name="tuning_pause_plan">بانتظار حد باقتك</string>
     <string name="tuning_pause_plan_until">بانتظار حد باقتك حتى %1$s</string>
     <string name="tuning_pause_refused">رفض المزوّد النموذج أو المفتاح</string>
     <string name="tuning_pause_restarted">توقف مؤقتًا عند إغلاق التطبيق</string>
     <string name="tuning_pause_stopped">أنت أوقفته</string>
+    <string name="tuning_pause_turn">بانتظار انتهاء الضبط الآخر</string>
     <string name="tuning_pays_balance">يُخصم كل استدعاء من رصيد الحوسبة لديك.</string>
     <string name="tuning_pays_computer">يعمل النموذج على هذا الجهاز، لذلك لا تكلّف استدعاءاته شيئًا.</string>
     <string name="tuning_pays_key">يحاسبك المزوّد على كل استدعاء عبر مفتاحك.</string>
@@ -5442,6 +5446,7 @@
     <string name="tuning_set_tuned_prompt">تعليمات مكتوبة لهذا النموذج</string>
     <string name="tuning_stale">إعداداتك لا تناسب هذا الإصدار، لذلك تُستخدم إعدادات الإصدار.</string>
     <string name="tuning_stale_device">آخر تغيير لإعداداتك الخاصة بـ %1$s كان على جهاز أزلته، لذلك تُستخدم إعدادات الإصدار.</string>
+    <string name="tuning_stale_other">آخر تغيير لإعداداتك جاء من جهة غير أجهزتك، لذلك تُستخدم إعدادات الإصدار.</string>
     <string name="tuning_start">ضبط هذا النموذج</string>
     <string name="tuning_start_title">ضبط %1$s</string>
     <string name="tuning_title">الضبط</string>
