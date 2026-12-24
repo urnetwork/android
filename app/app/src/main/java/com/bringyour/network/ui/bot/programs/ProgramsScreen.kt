@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.goapps.GoAppNew
 import com.bringyour.network.ui.bot.goapps.GoAppsActions
 import com.bringyour.network.ui.bot.goapps.GoAppsUi
 import com.bringyour.network.ui.bot.goapps.goApps
@@ -118,6 +119,7 @@ internal fun ProgramsFrame(
         failed = stringResource(R.string.programs_failed),
     ).copy(emptyAction = KitAction(stringResource(R.string.programs_new_template), onClick = links::templates))
     var stopping by remember { mutableStateOf<ProgramItem?>(null) }
+    var newGoApp by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
     val names = programGroupNames()
     val partial = stringResource(R.string.programs_partial)
@@ -142,7 +144,8 @@ internal fun ProgramsFrame(
         title = stringResource(R.string.bot_programs_title),
         onBack = onBack,
         action = KitAction(stringResource(R.string.programs_new_template), icon = Icons.Filled.Add, onClick = links::templates),
-        overflow = listOf(
+        overflow = listOfNotNull(
+            if (goApps?.canMake == true) KitAction(stringResource(R.string.go_app_new), onClick = { newGoApp = true }) else null,
             KitAction(stringResource(R.string.programs_import_file), onClick = links::importFile),
             KitAction(stringResource(R.string.skills_featured), onClick = links::skills),
             KitAction(stringResource(R.string.skills_link), onClick = links::importLink),
@@ -177,6 +180,7 @@ internal fun ProgramsFrame(
             }
         }
     }
+    GoAppNew(goApps?.make, newGoApp, goActions) { newGoApp = false }
     stopping?.let { program ->
         KitConfirm(
             title = stringResource(R.string.programs_stop_title, untrusted(program.name)),
