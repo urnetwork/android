@@ -82,9 +82,10 @@ internal fun ModelTuningPage(ui: ModelTuningUi, actions: ModelTuningActions, ope
     }
 }
 
-/** Why the last act wasn't done, until the person has read it. A form over the page says its own. */
+/** Why the last act wasn't done, until the person has read it. A form over the page says its own, and so does the limit's field. */
 private fun KitColumnScope.failed(ui: ModelTuningUi, actions: ModelTuningActions) {
     if (ui.failedAct.isEmpty() || ui.start != null) return
+    if (ui.needsLimit && ui.failedReason == Sdk.SidecarTuningLimitInvalid) return
     block("failed") {
         KitMessage(
             tuningFailedWords(ui),
@@ -117,11 +118,12 @@ private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: 
             else -> Verdict(ui, actions)
         }
         if (ui.busyName.isNotEmpty()) KitNote(stringResource(R.string.tuning_busy, ui.busyName))
-        if (ui.state != Sdk.SidecarTuningBetter) StartButton(ui, actions, KitWeight.Primary)
+        val goesOn = ui.state == Sdk.SidecarTuningPaused && (ui.canGoOn || ui.act == Sdk.SidecarTuningActGoOn)
+        if (ui.state != Sdk.SidecarTuningBetter) StartButton(ui, actions, if (goesOn) KitWeight.Secondary else KitWeight.Primary)
     }
 }
 
-/** The way to the form. The page's one filled button, unless something found stands above it. */
+/** The way to the form. The page's one filled button, unless something found or Continue stands above it. */
 @Composable
 private fun StartButton(ui: ModelTuningUi, actions: ModelTuningActions, weight: KitWeight) {
     if (!ui.canOpenStart) return
@@ -241,7 +243,7 @@ private fun KitColumnScope.compared(result: TuningResultUi, locale: Locale) {
                     add(
                         KitFact(
                             stringResource(R.string.tuning_fact_careful),
-                            stringResource(R.string.tuning_careful, kitCount(it.solved), kitCount(it.solvedBefore), kitCount(it.runs)),
+                            stringResource(R.string.tuning_careful, kitCount(it.solved), kitCount(it.runs), kitCount(it.solvedBefore)),
                             if (result.carefulLost) KitTone.Caution else null,
                         ),
                     )
