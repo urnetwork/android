@@ -118,6 +118,8 @@ import com.bringyour.network.ui.account.connected.ConnectedAppsScreen
 import com.bringyour.network.ui.account.lostkeys.LostKeysScreen
 import com.bringyour.network.ui.account.lostkeys.TakeBackScreen
 import com.bringyour.network.ui.account.page
+import com.bringyour.network.ui.account.keys.openProviderKey
+import com.bringyour.network.ui.account.keys.providerKeyToOpen
 import com.bringyour.network.ui.account.plans.PlansScreen
 import com.bringyour.network.ui.account.setup.SetUpScreen
 import com.bringyour.network.ui.account.setup.WaitingScreen
@@ -2043,6 +2045,7 @@ fun MainNavContent(
                             settings = { navController.navigate(Route.BotModelSettings) },
                             plans = if (sidecarShell) ({ navController.navigate(Route.Plans) }) else null,
                             google = if (sidecarShell) ({ navController.navigate(Route.GooglePlans) }) else null,
+                            key = if (sidecarShell) navController::openProviderKey else null,
                             providers = if (sidecarShell) ({ widgetApp?.providerInbox?.show(null) }) else null,
                             session = { offer = it },
                         ),
@@ -2823,9 +2826,9 @@ fun MainNavContent(
                     exitTransition = NavigationAnimations.exitTransition(),
                     popEnterTransition = NavigationAnimations.popEnterTransition(),
                     popExitTransition = NavigationAnimations.popExitTransition()
-                ) {
+                ) { entry ->
                     if (sidecarShell) {
-                        PlansScreen(onBack = { navController.popBackStack() })
+                        PlansScreen(onBack = { navController.popBackStack() }, openKey = entry.savedStateHandle.providerKeyToOpen())
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }

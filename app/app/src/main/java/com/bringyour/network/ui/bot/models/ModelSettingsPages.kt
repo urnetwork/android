@@ -165,7 +165,14 @@ internal fun ModelAllowed(page: ModelAllowUi, actions: ModelSettingsActions, hos
 
 /** T24: for every company or one, how its calls leave now and the ways there are under what each lets the company see, a refused one with why. */
 @Composable
-internal fun ModelExitsPage(ui: ModelSettingsUi, page: ModelExitsUi, actions: ModelSettingsActions, host: SidecarHostState) {
+internal fun ModelExitsPage(
+    ui: ModelSettingsUi,
+    page: ModelExitsUi,
+    actions: ModelSettingsActions,
+    host: SidecarHostState,
+    // whether another company can be picked: not on the page of one key
+    companies: Boolean = true,
+) {
     val locale = LocalConfiguration.current.locales[0]
     val now = page.now
     val every = stringResource(R.string.models_exits_all)
@@ -178,7 +185,7 @@ internal fun ModelExitsPage(ui: ModelSettingsUi, page: ModelExitsUi, actions: Mo
     val sees = ways.keys.associateWith { if (it == 0) "" else stringResource(it) }
     KitColumn {
         modelSettingsError(ui, actions)
-        if (1 < ui.exits.size) {
+        if (companies && 1 < ui.exits.size) {
             block("companies") {
                 KitFilters(
                     ui.exits.map { KitOption(it.provider, it.providerName.ifEmpty { every }) },

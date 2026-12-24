@@ -45,6 +45,7 @@ internal fun modelGroupWords(group: String): Int = when (group) {
     Sdk.SidecarModelGroupDevice -> R.string.picker_group_device
     Sdk.SidecarModelGroupTee -> R.string.picker_group_tee
     Sdk.SidecarModelGroupPlans -> R.string.picker_group_plans
+    Sdk.SidecarModelGroupKeys -> R.string.provider_keys_title
     Sdk.SidecarModelGroupProviders -> R.string.picker_group_providers
     Sdk.SidecarModelGroupSessions -> R.string.models_harnesses
     else -> R.string.picker_group_gone

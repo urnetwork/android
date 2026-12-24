@@ -122,9 +122,11 @@ internal class BotRunRoutes(
     val fallback: (() -> Unit)? = null,
     // the run's details: its strength, what was cut and its hosts, and before there is a run what the next one starts with
     val details: (() -> Unit)? = null,
+    // the page of one of the person's own provider keys
+    val key: ((key: String) -> Unit)? = null,
 ) {
     fun withDetails(details: () -> Unit) =
-        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, amplifiers, fallback, details)
+        BotRunRoutes(sessions, harnesses, models, agents, balance, programs, leftOpen, amplifiers, fallback, details, key)
 }
 
 /** What the person does with the run itself. */

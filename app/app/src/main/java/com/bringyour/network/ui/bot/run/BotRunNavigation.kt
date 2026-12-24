@@ -9,6 +9,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.account.keys.openProviderKey
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.bot.BotRunDestinations
 import com.bringyour.network.ui.bot.BotRunViewModel
@@ -81,6 +82,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
         leftOpen = { navigate(BotLeftOpenRoute()) },
         amplifiers = { agentId -> navigate(BotProgramsPage.Amplifiers(agentId)) },
         fallback = { navigate(BotRunFallbackRoute) },
+        key = { openProviderKey(it) },
     ),
     privacy = openPrivacy,
     sessions = { words -> navigate(BotSessionListRoute(words)) },
