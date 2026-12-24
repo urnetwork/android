@@ -9,6 +9,7 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 
 /**
  * What an agent asks the person to approve, with the decisions this device
@@ -24,15 +25,16 @@ internal fun BotApprovalCard(
     val enabled = !approval.deciding
     val approve = if (approval.canApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled) { onDecide(true) } else null
     val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) } else null
-    val outside = stringResource(R.string.private_outside).takeIf { approval.tainted }
+    // said once, also where the request says it itself
+    val outside = stringResource(R.string.private_outside).takeIf { approval.tainted && !approval.page.saysOutside }
     Column {
         KitAttention(
             title = stringResource(R.string.bot_agents_needs_approval),
             actions = listOfNotNull(approve ?: deny),
             body = outside,
-            command = approval.text,
             // in the approval page's order, so that a habit from there is right here
             refuse = deny.takeIf { approve != null },
+            details = { ApprovalPageParts(approval.page, approval.text) },
         )
         approvalLine(approval)?.let { KitNote(it) }
     }

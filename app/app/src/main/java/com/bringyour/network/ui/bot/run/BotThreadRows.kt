@@ -64,6 +64,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.settings.approvals.ApprovalPageParts
 import com.bringyour.network.ui.settings.privacy.RunSelectableText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
@@ -374,7 +375,11 @@ private fun ApprovalRow(approval: BotThreadApproval) {
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         Text(kitFacts(outcome, approval.note).orEmpty(), style = KitType.detail, color = TextMuted)
         if (approval.tainted) Text(stringResource(R.string.private_outside), style = KitType.detail, color = Amber)
-        SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        if (approval.page.worded) {
+            ApprovalPageParts(approval.page, approval.text)
+        } else {
+            SelectionContainer { KitCodeText(approval.text, style = KitType.code, color = TextMuted) }
+        }
         if (approval.shortened) Text("…", style = KitType.code, color = TextFaint)
     }
 }

@@ -165,7 +165,7 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
 /**
  * Something waits on the person: the only outlined surface, at the top of
  * its page or where the wait is. [command] is shown exactly and whole, in
- * the code face, and never cut. The first of [actions] is its button; no
+ * the code face, and never cut, and [details] stands under it. The first of [actions] is its button; no
  * more than two show. With a [refuse] it is a question, whose yes is the
  * one of [actions] (KitDecision). A thing that only went
  * wrong is a [KitMessage].
@@ -179,6 +179,7 @@ internal fun KitAttention(
     command: String? = null,
     menuLabel: String = title,
     refuse: KitAction? = null,
+    details: (@Composable () -> Unit)? = null,
 ) {
     val room = LocalKitCardRoom.current
     Column(
@@ -195,6 +196,7 @@ internal fun KitAttention(
             Text(title, style = KitType.body, color = Amber, modifier = Modifier.semantics { heading() })
             if (body != null) Text(body, style = KitType.detail, color = TextPrimary)
             if (command != null) KitCode(command)
+            if (details != null) details()
         }
         if (room.isSpecified) {
             // the actions are measured first, and the words take what is left

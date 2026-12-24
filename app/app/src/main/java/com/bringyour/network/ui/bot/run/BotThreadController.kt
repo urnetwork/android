@@ -12,6 +12,8 @@ import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.texts
 import com.bringyour.network.ui.kit.toPage
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.network.ui.settings.approvals.ApprovalPage
+import com.bringyour.network.ui.settings.approvals.approvalPage
 import com.bringyour.sdk.SidecarSessionThreadViewController
 import com.bringyour.sdk.SidecarThreadRow
 import com.bringyour.sdk.SidecarThreadSnapshot
@@ -144,6 +146,8 @@ internal data class BotThreadApproval(
     // the whole of what is approved, unless it is [shortened], which this screen then can't approve
     val text: String,
     val shortened: Boolean = false,
+    // the same in the person's language, as far as this build has words for it
+    val page: ApprovalPage = ApprovalPage(),
     val tainted: Boolean = false,
     // "" while it waits, else approved, denied, expired, cancelled or resolved
     val state: String = "",
@@ -361,7 +365,7 @@ private fun botThreadPart(row: SidecarThreadRow): BotThreadPart? {
     }
     row.approval?.let {
         return BotThreadApproval(
-            it.approvalId, it.text, it.shortened, it.tainted, it.state, it.automatic, it.note, it.parked, it.changed,
+            it.approvalId, it.text, it.shortened, approvalPage(it), it.tainted, it.state, it.automatic, it.note, it.parked, it.changed,
             devices = it.answerDevices.values(), moreDevices = it.answerDevicesMore,
         )
     }
