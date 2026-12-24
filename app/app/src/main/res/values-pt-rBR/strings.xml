@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">A próxima sessão começa com %1$s</string>
     <string name="bot_run_no_session">Inicie uma sessão primeiro</string>
     <string name="bot_run_not_now">Agora não</string>
+    <string name="bot_run_notes_not_read">Algumas notas desta execução não foram salvas. A leitura da memória demorou demais.</string>
+    <string name="bot_run_notes_unavailable">Algumas notas desta execução não foram salvas. Não foi possível acessar a memória.</string>
     <string name="bot_run_notice_asks">A execução precisa que você leia um aviso antes de continuar</string>
     <string name="bot_run_notice_unread">Não foi possível ler este aviso aqui</string>
     <string name="bot_run_open_failed">Não foi possível preparar este dispositivo para executar agentes</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">Diga-nos quem você realmente é. Digite o código que\nenviamos para você verificar sua identidade.</string>
     <string name="login_verify_header">Você tem um e-mail</string>
     <string name="longest_streak">Maior sequência</string>
+    <string name="lost_keys_admit_admin">Um administrador precisa aprovar este dispositivo.</string>
+    <string name="lost_keys_admit_admin_and_code">Um administrador precisa aprovar este dispositivo, e você também precisa do seu código de recuperação.</string>
+    <string name="lost_keys_admit_code">Seu código de recuperação aprova este dispositivo.</string>
+    <string name="lost_keys_admit_code_later">Seu código de recuperação aprova este dispositivo. Isso leva 72 horas depois que você o digita. Você vai precisar do código de novo nesse momento.</string>
+    <string name="lost_keys_admit_device">Outro dos seus dispositivos precisa aprovar este. Tem que ser um em que o Burner ainda abra.</string>
+    <string name="lost_keys_admit_nobody">Ninguém pode aprovar este dispositivo de novo: nenhum outro dispositivo está conectado à conta e não há código de recuperação. O resto do aplicativo funciona como antes.</string>
+    <string name="lost_keys_admit_or_code">Ou use seu código de recuperação.</string>
+    <string name="lost_keys_admit_or_code_later">Ou use seu código de recuperação. Ele aprova este dispositivo 72 horas depois que você o digita. Você vai precisar do código de novo nesse momento.</string>
+    <string name="lost_keys_admit_unknown">Não conseguimos saber quem pode aprovar este dispositivo. Se ele é seu único dispositivo e você não tem um código de recuperação, talvez não consiga voltar ao Burner e ao Bot.</string>
+    <string name="lost_keys_code_help">Suas 12 palavras abrem tudo de novo.</string>
+    <string name="lost_keys_no_connection">Sem conexão.</string>
+    <string name="lost_keys_open">Abrir</string>
+    <string name="lost_keys_open_failed">Não funcionou. Tente novamente.</string>
+    <string name="lost_keys_start">Começar do zero</string>
+    <string name="lost_keys_start_back">Você pode voltar ao dispositivo antigo com seu código de recuperação até que outro dispositivo aprove este. Depois disso, o que ele guardava aqui se perde. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
+    <string name="lost_keys_start_back_pass">Você pode voltar ao dispositivo antigo com sua frase secreta antiga até que outro dispositivo aprove este. Depois disso, o que ele guardava aqui se perde. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
+    <string name="lost_keys_start_body">O que ele guardava para esta rede se perde. Se este é seu único dispositivo, também se perde tudo o que só ele podia abrir. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
+    <string name="lost_keys_start_changed">Mudou quem pode aprovar este dispositivo. Confira acima e tente novamente.</string>
+    <string name="lost_keys_start_failed">Nada foi alterado. Tente novamente.</string>
+    <string name="lost_keys_start_title">Começar do zero neste dispositivo?</string>
+    <string name="lost_keys_text">Este dispositivo perdeu as chaves desta rede. Sem elas, não consegue abrir o que guardava aqui.</string>
+    <string name="lost_keys_title">Chaves perdidas</string>
     <string name="low_data_warning_byte_count">Restam apenas %1$s de dados.</string>
     <string name="low_data_warning_percent">Restam apenas %1$d%% dos seus dados (%2$s).</string>
     <string name="low_data_warning_title">Seus dados estão acabando</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">Lembrete antes da cobrança</string>
     <string name="offer_timeline_today">Hoje</string>
     <string name="offer_timeline_trial_starts">Começa o teste grátis</string>
+    <string name="old_passphrase">Frase secreta antiga</string>
     <string name="on">Ativado</string>
     <string name="onboarding_step_of">Etapa %1$d de %2$d</string>
     <string name="one_gib_per_day">1 GiB/dia</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">Seu código antigo continua ativo.</string>
     <string name="recovery_code_old_until">Seu código antigo funciona até este estar ativo.</string>
     <string name="recovery_code_three_days">Com um segundo dispositivo, você volta a ter acesso na hora. Só com as palavras, leva três dias.</string>
+    <string name="recovery_code_too_many">Muitas tentativas. Tente novamente às %1$s.</string>
     <string name="recovery_code_use">Usar seu código de recuperação</string>
     <string name="recovery_code_word">A palavra %1$d não está na lista. Verifique a grafia.</string>
+    <string name="recovery_code_wrong">Este não é o código de recuperação das chaves deste dispositivo.</string>
     <string name="redeem">Resgatar</string>
     <string name="redeem_balance_code">Resgatar código de saldo</string>
     <string name="redeem_time">Hora do resgate</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Entre com o X para adicioná-lo como método de login.</string>
     <string name="sign_in_with_your_apple_id_to">Entre com seu Apple ID para adicioná-lo como método de login.</string>
     <string name="sign_out">Sair</string>
+    <string name="sign_out_device_leaves">Este dispositivo sai da sua rede e as chaves dele são excluídas. Quando você entrar aqui de novo, outro dos seus dispositivos ou seu código de recuperação precisará aprová-lo.</string>
+    <string name="sign_out_device_stays">Este dispositivo não pode sair da sua rede agora. Mesmo assim, você pode sair e deixar tudo aqui.</string>
+    <string name="sign_out_failed">Não foi possível sair. Nada mudou. Tente novamente.</string>
+    <string name="sign_out_last_device">Este é seu único dispositivo e você não tem um código de recuperação. Se sair, você não poderá mais usar o Burner e o Bot nesta conta.</string>
+    <string name="sign_out_leave">Sair e deixar tudo aqui</string>
+    <string name="sign_out_offline">Você está off-line, então este dispositivo continua sendo um dos seus. As chaves dele e o que ele armazena ficam aqui, e você os encontra na próxima vez que entrar aqui. Para remover este dispositivo, saia quando estiver on-line.</string>
+    <string name="sign_out_storage_delete">Excluir armazenamento e sair</string>
+    <string name="sign_out_storage_elsewhere">O armazenamento da sua rede está em %1$s. Ele continua lá.</string>
+    <string name="sign_out_storage_hosted">A URnetwork guarda o armazenamento da sua rede. Ele continua lá.</string>
+    <string name="sign_out_storage_moving">Seu armazenamento está sendo movido. Este dispositivo poderá sair da sua rede quando isso terminar. Mesmo assim, você pode sair e deixar tudo aqui.</string>
+    <string name="sign_out_storage_own">Só este dispositivo usa o armazenamento desta rede. Ao sair, ele é excluído para sempre: arquivos, e-mails, logins salvos e sessões. A URnetwork não tem cópia.</string>
+    <string name="sign_out_storage_shared">Outros usam o armazenamento da sua rede neste dispositivo: %1$s. Por isso, este dispositivo precisa continuar na sua rede. Mesmo assim, você pode sair e deixar tudo aqui.</string>
+    <string name="sign_out_storage_shared_reach">Eles não terão acesso a ele até você entrar de novo.</string>
+    <string name="sign_out_storage_title">Excluir o armazenamento desta rede?</string>
+    <string name="sign_out_storage_unreadable">Não é possível ler o armazenamento neste dispositivo. Se você sair, ele fica aqui, e outros dispositivos da sua rede ainda podem precisar dele. Ao entrar nesta rede aqui de novo, você o encontra outra vez. Sem outro dispositivo, você precisa de um código de recuperação para abri-lo.</string>
+    <string name="sign_out_title">Sair?</string>
+    <string name="sign_out_unlock_first">Desbloqueie o Burner e o Bot primeiro e depois saia.</string>
+    <string name="sign_out_unsaved_unknown">Não foi possível verificar algumas sessões. Elas podem ter trabalho que não foi salvo.</string>
     <string name="site_app_contracts">Contratos</string>
     <string name="site_app_email">E-mail</string>
     <string name="site_app_phone">Telefone</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">E-mail</string>
     <string name="storage_kind_record">Histórico</string>
     <string name="storage_kind_secret">Segredo salvo</string>
+    <string name="storage_left_delete_body">Ele é de um login anterior e pode ser de outra pessoa que usou este dispositivo. Outros dispositivos ainda podem precisar dele.</string>
+    <string name="storage_left_delete_title">Excluir este armazenamento para sempre?</string>
+    <string name="storage_left_row">Armazenamento de um login anterior</string>
     <string name="storage_merge_addresses">Endereços dos dois. Os que estão em ambos mantêm os ajustes do destino.</string>
     <string name="storage_merge_entries">Todas as entradas dos dois, em ordem de tempo.</string>
     <string name="storage_merge_files">Tudo dos dois. Onde ambos mudaram a mesma coisa, as duas versões ficam.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">Você quer se desconectar de %1$s e trocar de conta?</string>
     <string name="sync_device_location_with_oldest_provider">Sincronizar a localização do dispositivo com o provedor conectado há mais tempo</string>
     <string name="sync_device_location_with_provider">Sincronizar a localização do dispositivo com o provedor</string>
+    <string name="take_back_action">Excluir e voltar</string>
+    <string name="take_back_admitted">Outro dispositivo já aprovou este, então não dá mais para voltar.</string>
+    <string name="take_back_loses">Isso exclui o que este dispositivo armazenou desde %1$s.</string>
+    <string name="take_back_loses_all">Isso exclui tudo o que foi armazenado neste dispositivo desde %1$s, incluindo os e-mails que chegaram desde então.</string>
+    <string name="take_back_machines">Este dispositivo tem computadores na nuvem ou servidores. Remova-os primeiro e tente novamente.</string>
+    <string name="take_back_opens">O dispositivo antigo então abre aqui de novo, com o que tinha.</string>
+    <string name="take_back_revoked">O dispositivo antigo foi removido da sua rede, então não pode voltar.</string>
+    <string name="take_back_title">Voltar ao dispositivo antigo</string>
+    <string name="take_back_unchecked">Isso precisa ser verificado on-line. Conecte-se e tente novamente.</string>
+    <string name="take_back_wrong_pass">Essa não é a frase secreta que o dispositivo antigo tinha.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Toque para conectar</string>
     <string name="tap_to_refetch">Toque para tentar obter a localização.</string>
@@ -5816,6 +5874,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extensor</item>
         <item quantity="other">%1$d extensores</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d pasta</item>
+        <item quantity="other">%1$d pastas</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d caixa de correio</item>
+        <item quantity="other">%1$d caixas de correio</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">mais %1$d dispositivo</item>
+        <item quantity="other">mais %1$d dispositivos</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">mais %1$d pessoa</item>
+        <item quantity="other">mais %1$d pessoas</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d cofre de logins salvos</item>
+        <item quantity="other">%1$d cofres de logins salvos</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d sessão tem trabalho que não foi salvo. Sair o exclui.</item>
+        <item quantity="other">%1$d sessões têm trabalho que não foi salvo. Sair o exclui.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Resgatar agora” é pago pelo URnetwork, uma vez por dia.</item>

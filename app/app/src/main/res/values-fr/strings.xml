@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">La prochaine session démarrera avec %1$s</string>
     <string name="bot_run_no_session">Démarrez d’abord une session</string>
     <string name="bot_run_not_now">Pas maintenant</string>
+    <string name="bot_run_notes_not_read">Certaines notes de cette exécution n’ont pas été enregistrées. La lecture de la mémoire a pris trop de temps.</string>
+    <string name="bot_run_notes_unavailable">Certaines notes de cette exécution n’ont pas été enregistrées. La mémoire n’était pas accessible.</string>
     <string name="bot_run_notice_asks">L’exécution a besoin que vous lisiez un avis avant de continuer</string>
     <string name="bot_run_notice_unread">Impossible de lire cet avis ici</string>
     <string name="bot_run_open_failed">Impossible de préparer cet appareil pour exécuter des agents</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">Dites-nous qui vous êtes vraiment. Entrez le code que nous\nvous avons envoyé pour vérifier votre identité.</string>
     <string name="login_verify_header">Vous avez un courriel</string>
     <string name="longest_streak">Plus longue série</string>
+    <string name="lost_keys_admit_admin">Un administrateur doit approuver cet appareil.</string>
+    <string name="lost_keys_admit_admin_and_code">Un administrateur doit approuver cet appareil, et il vous faut aussi votre code de récupération.</string>
+    <string name="lost_keys_admit_code">Votre code de récupération approuve cet appareil.</string>
+    <string name="lost_keys_admit_code_later">Votre code de récupération approuve cet appareil. Cela prend 72 heures après sa saisie. Vous aurez alors de nouveau besoin du code.</string>
+    <string name="lost_keys_admit_device">Un autre de vos appareils doit approuver celui-ci. Il faut que Burner s’y ouvre encore.</string>
+    <string name="lost_keys_admit_nobody">Personne ne peut approuver à nouveau cet appareil : aucun autre appareil n’est connecté et il n’y a pas de code de récupération. Le reste de l’application fonctionne comme avant.</string>
+    <string name="lost_keys_admit_or_code">Ou utilisez votre code de récupération.</string>
+    <string name="lost_keys_admit_or_code_later">Ou utilisez votre code de récupération. Il approuve cet appareil 72 heures après sa saisie. Vous aurez alors de nouveau besoin du code.</string>
+    <string name="lost_keys_admit_unknown">Nous ne pouvons pas déterminer qui peut approuver cet appareil. Si c’est votre seul appareil et que vous n’avez pas de code de récupération, vous ne pourrez peut-être plus accéder à Burner et Bot.</string>
+    <string name="lost_keys_code_help">Vos 12 mots ouvrent à nouveau le tout.</string>
+    <string name="lost_keys_no_connection">Pas de connexion.</string>
+    <string name="lost_keys_open">Ouvrir</string>
+    <string name="lost_keys_open_failed">Cela n’a pas fonctionné. Réessayez.</string>
+    <string name="lost_keys_start">Repartir de zéro</string>
+    <string name="lost_keys_start_back">Vous pouvez revenir à l’ancien appareil avec votre code de récupération jusqu’à ce qu’un autre appareil approuve celui-ci. Ensuite, ce qu’il conservait ici est perdu. L’ancien appareil reste dans votre liste jusqu’à ce que vous le révoquiez.</string>
+    <string name="lost_keys_start_back_pass">Vous pouvez revenir à l’ancien appareil avec votre ancienne phrase secrète jusqu’à ce qu’un autre appareil approuve celui-ci. Ensuite, ce qu’il conservait ici est perdu. L’ancien appareil reste dans votre liste jusqu’à ce que vous le révoquiez.</string>
+    <string name="lost_keys_start_body">Ce qu’il conservait pour ce réseau est perdu. Si c’est votre seul appareil, tout ce que lui seul pouvait ouvrir l’est aussi. L’ancien appareil reste dans votre liste jusqu’à ce que vous le révoquiez.</string>
+    <string name="lost_keys_start_changed">Qui peut approuver cet appareil a changé. Vérifiez ci-dessus, puis réessayez.</string>
+    <string name="lost_keys_start_failed">Rien n’a été modifié. Réessayez.</string>
+    <string name="lost_keys_start_title">Repartir de zéro sur cet appareil ?</string>
+    <string name="lost_keys_text">Cet appareil a perdu ses clés pour ce réseau. Sans elles, il ne peut pas ouvrir ce qu’il conservait ici.</string>
+    <string name="lost_keys_title">Clés perdues</string>
     <string name="low_data_warning_byte_count">Il ne vous reste que %1$s de données.</string>
     <string name="low_data_warning_percent">Il ne vous reste que %1$d %% de vos données (%2$s).</string>
     <string name="low_data_warning_title">Données bientôt épuisées</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">Rappel avant le prélèvement</string>
     <string name="offer_timeline_today">Aujourd\'hui</string>
     <string name="offer_timeline_trial_starts">Début de l\'essai gratuit</string>
+    <string name="old_passphrase">Ancienne phrase secrète</string>
     <string name="on">Activé</string>
     <string name="onboarding_step_of">Étape %1$d sur %2$d</string>
     <string name="one_gib_per_day">1 GiB/jour</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">Votre ancien code reste actif.</string>
     <string name="recovery_code_old_until">Votre ancien code fonctionne jusqu’à ce que celui-ci soit actif.</string>
     <string name="recovery_code_three_days">Avec un deuxième appareil, vous retrouvez l’accès tout de suite. Avec les mots seuls, il faut trois jours.</string>
+    <string name="recovery_code_too_many">Trop de tentatives. Réessayez à %1$s.</string>
     <string name="recovery_code_use">Utiliser votre code de récupération</string>
     <string name="recovery_code_word">Le mot %1$d n’est pas dans la liste. Vérifiez son orthographe.</string>
+    <string name="recovery_code_wrong">Ce n’est pas le code de récupération des clés de cet appareil.</string>
     <string name="redeem">Utiliser</string>
     <string name="redeem_balance_code">Utiliser un code de solde</string>
     <string name="redeem_time">Heure d’utilisation</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Connectez-vous avec X pour l\'ajouter comme méthode de connexion.</string>
     <string name="sign_in_with_your_apple_id_to">Connectez-vous avec votre Apple ID pour l\'ajouter comme méthode de connexion.</string>
     <string name="sign_out">Déconnexion</string>
+    <string name="sign_out_device_leaves">Cet appareil quitte votre réseau et ses clés sont supprimées. Quand vous vous reconnecterez ici, un autre de vos appareils ou votre code de récupération devra l’approuver.</string>
+    <string name="sign_out_device_stays">Cet appareil ne peut pas quitter votre réseau pour le moment. Vous pouvez quand même vous déconnecter et tout laisser ici.</string>
+    <string name="sign_out_failed">Vous n’avez pas été déconnecté(e). Rien n’a changé. Réessayez.</string>
+    <string name="sign_out_last_device">C’est votre seul appareil et vous n’avez pas de code de récupération. Si vous vous déconnectez, vous ne pourrez plus utiliser Burner ni Bot avec ce compte.</string>
+    <string name="sign_out_leave">Se déconnecter et tout laisser ici</string>
+    <string name="sign_out_offline">Vous êtes hors ligne : cet appareil reste donc l’un de vos appareils. Ses clés et ce qu’il conserve restent ici, et vous les retrouverez à la prochaine connexion ici. Pour retirer cet appareil, déconnectez-vous quand vous êtes en ligne.</string>
+    <string name="sign_out_storage_delete">Supprimer le stockage et se déconnecter</string>
+    <string name="sign_out_storage_elsewhere">Le stockage de votre réseau se trouve sur %1$s. Il y reste.</string>
+    <string name="sign_out_storage_hosted">URnetwork conserve le stockage de votre réseau. Il y reste.</string>
+    <string name="sign_out_storage_moving">Votre stockage est en cours de déplacement. Cet appareil pourra quitter votre réseau une fois que ce sera terminé. Vous pouvez quand même vous déconnecter et tout laisser ici.</string>
+    <string name="sign_out_storage_own">Seul cet appareil utilise le stockage de ce réseau. La déconnexion le supprime définitivement : fichiers, e-mails, identifiants enregistrés et sessions. URnetwork n’en a aucune copie.</string>
+    <string name="sign_out_storage_shared">D’autres utilisent le stockage de votre réseau sur cet appareil : %1$s. Cet appareil doit donc rester dans votre réseau. Vous pouvez quand même vous déconnecter et tout laisser ici.</string>
+    <string name="sign_out_storage_shared_reach">Ils n’y auront plus accès tant que vous ne vous serez pas reconnecté(e).</string>
+    <string name="sign_out_storage_title">Supprimer le stockage de ce réseau ?</string>
+    <string name="sign_out_storage_unreadable">Le stockage de cet appareil est illisible. Si vous vous déconnectez, il reste ici, et d’autres appareils de votre réseau en ont peut-être encore besoin. En vous reconnectant à ce réseau ici, vous le retrouverez. Sans autre appareil, il vous faut un code de récupération pour l’ouvrir.</string>
+    <string name="sign_out_title">Se déconnecter ?</string>
+    <string name="sign_out_unlock_first">Déverrouillez d’abord Burner et Bot, puis déconnectez-vous.</string>
+    <string name="sign_out_unsaved_unknown">Certaines sessions n’ont pas pu être vérifiées. Elles contiennent peut-être du travail non enregistré.</string>
     <string name="site_app_contracts">Contrats</string>
     <string name="site_app_email">E-mail</string>
     <string name="site_app_phone">Téléphone</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">E-mails</string>
     <string name="storage_kind_record">Historique</string>
     <string name="storage_kind_secret">Secret enregistré</string>
+    <string name="storage_left_delete_body">Il provient d’une connexion précédente et appartient peut-être à quelqu’un d’autre qui a utilisé cet appareil. D’autres appareils en ont peut-être encore besoin.</string>
+    <string name="storage_left_delete_title">Supprimer définitivement ce stockage ?</string>
+    <string name="storage_left_row">Stockage d’une connexion précédente</string>
     <string name="storage_merge_addresses">Les adresses des deux. Celles en commun gardent les réglages de la destination.</string>
     <string name="storage_merge_entries">Toutes les entrées des deux, dans l’ordre du temps.</string>
     <string name="storage_merge_files">Tout des deux. Là où les deux ont modifié la même chose, les deux versions sont gardées.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">Voulez-vous vous déconnecter de %1$s et changer de compte ?</string>
     <string name="sync_device_location_with_oldest_provider">Synchroniser la position de l\'appareil avec le fournisseur connecté depuis le plus longtemps</string>
     <string name="sync_device_location_with_provider">Synchroniser la position de l\'appareil avec le fournisseur</string>
+    <string name="take_back_action">Supprimer et revenir</string>
+    <string name="take_back_admitted">Un autre appareil a approuvé celui-ci : vous ne pouvez plus revenir en arrière.</string>
+    <string name="take_back_loses">Cela supprime ce que cet appareil a enregistré depuis %1$s.</string>
+    <string name="take_back_loses_all">Cela supprime tout ce qui a été enregistré sur cet appareil depuis %1$s, y compris les e-mails arrivés depuis.</string>
+    <string name="take_back_machines">Cet appareil a des ordinateurs dans le cloud ou des serveurs. Supprimez-les d’abord, puis réessayez.</string>
+    <string name="take_back_opens">L’ancien appareil s’ouvre alors de nouveau ici, avec ce qu’il avait.</string>
+    <string name="take_back_revoked">L’ancien appareil a été retiré de votre réseau : il ne peut donc pas revenir.</string>
+    <string name="take_back_title">Revenir à l’ancien appareil</string>
+    <string name="take_back_unchecked">Cela doit être vérifié en ligne. Connectez-vous, puis réessayez.</string>
+    <string name="take_back_wrong_pass">Ce n’est pas la phrase secrète qu’avait l’ancien appareil.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Appuyez pour connecter</string>
     <string name="tap_to_refetch">Appuyez pour essayer de récupérer l\'emplacement.</string>
@@ -5816,6 +5874,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extendeur</item>
         <item quantity="other">%1$d extendeurs</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d dossier</item>
+        <item quantity="other">%1$d dossiers</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d boîte mail</item>
+        <item quantity="other">%1$d boîtes mail</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d autre appareil</item>
+        <item quantity="other">%1$d autres appareils</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d autre personne</item>
+        <item quantity="other">%1$d autres personnes</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d coffre d’identifiants enregistrés</item>
+        <item quantity="other">%1$d coffres d’identifiants enregistrés</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d session contient du travail non enregistré. La déconnexion le supprime.</item>
+        <item quantity="other">%1$d sessions contiennent du travail non enregistré. La déconnexion le supprime.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">« Réclamer maintenant » est payé par URnetwork, une fois par jour.</item>

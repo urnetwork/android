@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Phiên tiếp theo sẽ bắt đầu với %1$s</string>
     <string name="bot_run_no_session">Hãy bắt đầu một phiên trước</string>
     <string name="bot_run_not_now">Để sau</string>
+    <string name="bot_run_notes_not_read">Một số ghi chú của lần chạy này không được lưu. Đọc bộ nhớ mất quá nhiều thời gian.</string>
+    <string name="bot_run_notes_unavailable">Một số ghi chú của lần chạy này không được lưu. Không truy cập được bộ nhớ.</string>
     <string name="bot_run_notice_asks">Lần chạy cần bạn đọc một thông báo trước khi tiếp tục</string>
     <string name="bot_run_notice_unread">Không thể đọc thông báo này tại đây</string>
     <string name="bot_run_open_failed">Không thể chuẩn bị thiết bị này để chạy tác tử</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">Hãy cho chúng tôi biết bạn thực sự là ai. Nhập mã chúng tôi\nđã gửi để xác minh danh tính của bạn.</string>
     <string name="login_verify_header">Bạn có email mới</string>
     <string name="longest_streak">Chuỗi dài nhất</string>
+    <string name="lost_keys_admit_admin">Quản trị viên phải phê duyệt thiết bị này.</string>
+    <string name="lost_keys_admit_admin_and_code">Quản trị viên phải phê duyệt thiết bị này và bạn cũng cần mã khôi phục của mình.</string>
+    <string name="lost_keys_admit_code">Mã khôi phục của bạn phê duyệt thiết bị này.</string>
+    <string name="lost_keys_admit_code_later">Mã khôi phục của bạn phê duyệt thiết bị này. Việc này mất 72 giờ sau khi bạn nhập mã. Khi đó bạn sẽ cần mã một lần nữa.</string>
+    <string name="lost_keys_admit_device">Một thiết bị khác của bạn phải phê duyệt thiết bị này. Đó phải là thiết bị vẫn mở được Burner.</string>
+    <string name="lost_keys_admit_nobody">Không ai có thể phê duyệt lại thiết bị này: không có thiết bị nào khác đang đăng nhập và không có mã khôi phục. Phần còn lại của ứng dụng vẫn hoạt động như trước.</string>
+    <string name="lost_keys_admit_or_code">Hoặc dùng mã khôi phục của bạn.</string>
+    <string name="lost_keys_admit_or_code_later">Hoặc dùng mã khôi phục của bạn. Mã sẽ phê duyệt thiết bị này 72 giờ sau khi bạn nhập. Khi đó bạn sẽ cần mã một lần nữa.</string>
+    <string name="lost_keys_admit_unknown">Chúng tôi không thể biết ai có thể phê duyệt thiết bị này. Nếu đây là thiết bị duy nhất của bạn và bạn không có mã khôi phục, bạn có thể không vào lại được Burner và Bot.</string>
+    <string name="lost_keys_code_help">12 từ của bạn sẽ mở lại tất cả.</string>
+    <string name="lost_keys_no_connection">Không có kết nối.</string>
+    <string name="lost_keys_open">Mở</string>
+    <string name="lost_keys_open_failed">Không thành công. Hãy thử lại.</string>
+    <string name="lost_keys_start">Bắt đầu lại từ đầu</string>
+    <string name="lost_keys_start_back">Bạn có thể quay lại thiết bị cũ bằng mã khôi phục cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
+    <string name="lost_keys_start_back_pass">Bạn có thể quay lại thiết bị cũ bằng cụm mật khẩu cũ cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
+    <string name="lost_keys_start_body">Những gì thiết bị đã lưu cho mạng này sẽ mất. Nếu đây là thiết bị duy nhất của bạn, mọi thứ chỉ thiết bị này mở được cũng sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
+    <string name="lost_keys_start_changed">Người có thể phê duyệt thiết bị này đã thay đổi. Hãy xem ở trên rồi thử lại.</string>
+    <string name="lost_keys_start_failed">Không có gì thay đổi. Hãy thử lại.</string>
+    <string name="lost_keys_start_title">Bắt đầu lại từ đầu trên thiết bị này?</string>
+    <string name="lost_keys_text">Thiết bị này đã mất khóa của mạng này. Không có khóa, thiết bị không thể mở những gì đã lưu ở đây.</string>
+    <string name="lost_keys_title">Khóa bị mất</string>
     <string name="low_data_warning_byte_count">Chỉ còn %1$s dữ liệu.</string>
     <string name="low_data_warning_percent">Bạn chỉ còn %1$d%% dữ liệu (%2$s).</string>
     <string name="low_data_warning_title">Dữ liệu của bạn sắp hết</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">Nhắc trước khi tính phí</string>
     <string name="offer_timeline_today">Hôm nay</string>
     <string name="offer_timeline_trial_starts">Bắt đầu dùng thử miễn phí</string>
+    <string name="old_passphrase">Cụm mật khẩu cũ</string>
     <string name="on">Bật</string>
     <string name="onboarding_step_of">Bước %1$d/%2$d</string>
     <string name="one_gib_per_day">1 GiB/ngày</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">Mã cũ của bạn vẫn hoạt động.</string>
     <string name="recovery_code_old_until">Mã cũ của bạn vẫn dùng được cho đến khi mã này hoạt động.</string>
     <string name="recovery_code_three_days">Với thiết bị thứ hai, bạn vào lại được ngay. Nếu chỉ có các từ này thì mất ba ngày.</string>
+    <string name="recovery_code_too_many">Quá nhiều lần thử. Hãy thử lại lúc %1$s.</string>
     <string name="recovery_code_use">Dùng mã khôi phục của bạn</string>
     <string name="recovery_code_word">Từ thứ %1$d không có trong danh sách. Hãy kiểm tra chính tả.</string>
+    <string name="recovery_code_wrong">Đây không phải là mã khôi phục cho khóa của thiết bị này.</string>
     <string name="redeem">Đổi mã</string>
     <string name="redeem_balance_code">Đổi mã số dư</string>
     <string name="redeem_time">Thời gian đổi mã</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Đăng nhập bằng X để thêm làm phương thức đăng nhập.</string>
     <string name="sign_in_with_your_apple_id_to">Đăng nhập bằng Apple ID của bạn để thêm làm phương thức đăng nhập.</string>
     <string name="sign_out">Đăng xuất</string>
+    <string name="sign_out_device_leaves">Thiết bị này rời mạng của bạn và các khóa của nó bị xóa. Khi bạn đăng nhập lại ở đây, một thiết bị khác của bạn hoặc mã khôi phục phải phê duyệt nó.</string>
+    <string name="sign_out_device_stays">Hiện thiết bị này không thể rời mạng của bạn. Bạn vẫn có thể đăng xuất và để lại mọi thứ ở đây.</string>
+    <string name="sign_out_failed">Bạn chưa đăng xuất. Không có gì thay đổi. Hãy thử lại.</string>
+    <string name="sign_out_last_device">Đây là thiết bị duy nhất của bạn và bạn không có mã khôi phục. Nếu đăng xuất, bạn không thể dùng lại Burner và Bot trên tài khoản này.</string>
+    <string name="sign_out_leave">Đăng xuất và để lại ở đây</string>
+    <string name="sign_out_offline">Bạn đang ngoại tuyến nên thiết bị này vẫn là một trong các thiết bị của bạn. Các khóa và những gì nó lưu vẫn ở đây, và lần đăng nhập tiếp theo ở đây sẽ tìm thấy chúng. Để gỡ thiết bị này, hãy đăng xuất khi bạn có mạng.</string>
+    <string name="sign_out_storage_delete">Xóa bộ nhớ và đăng xuất</string>
+    <string name="sign_out_storage_elsewhere">Bộ nhớ của mạng bạn nằm trên %1$s. Bộ nhớ vẫn ở đó.</string>
+    <string name="sign_out_storage_hosted">URnetwork giữ bộ nhớ của mạng bạn. Bộ nhớ vẫn ở đó.</string>
+    <string name="sign_out_storage_moving">Bộ nhớ của bạn đang được chuyển. Thiết bị này có thể rời mạng của bạn khi việc đó hoàn tất. Bạn vẫn có thể đăng xuất và để lại mọi thứ ở đây.</string>
+    <string name="sign_out_storage_own">Chỉ thiết bị này dùng bộ nhớ của mạng này. Đăng xuất sẽ xóa vĩnh viễn bộ nhớ: tệp, thư, thông tin đăng nhập đã lưu và phiên. URnetwork không có bản sao.</string>
+    <string name="sign_out_storage_shared">Bộ nhớ của mạng bạn trên thiết bị này còn được dùng bởi: %1$s. Vì vậy thiết bị này phải ở lại trong mạng của bạn. Bạn vẫn có thể đăng xuất và để lại mọi thứ ở đây.</string>
+    <string name="sign_out_storage_shared_reach">Họ không thể truy cập bộ nhớ này cho đến khi bạn đăng nhập lại.</string>
+    <string name="sign_out_storage_title">Xóa bộ nhớ của mạng này?</string>
+    <string name="sign_out_storage_unreadable">Không đọc được bộ nhớ trên thiết bị này. Nếu bạn đăng xuất, bộ nhớ vẫn ở đây và các thiết bị khác trong mạng của bạn có thể vẫn cần đến. Khi đăng nhập lại vào mạng này ở đây, bạn sẽ tìm thấy bộ nhớ. Nếu không có thiết bị khác, bạn cần mã khôi phục để mở.</string>
+    <string name="sign_out_title">Đăng xuất?</string>
+    <string name="sign_out_unlock_first">Hãy mở khóa Burner và Bot trước rồi đăng xuất.</string>
+    <string name="sign_out_unsaved_unknown">Không kiểm tra được một số phiên. Các phiên đó có thể có công việc chưa lưu.</string>
     <string name="site_app_contracts">Hợp đồng</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Số điện thoại</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">Thư</string>
     <string name="storage_kind_record">Lịch sử</string>
     <string name="storage_kind_secret">Bí mật đã lưu</string>
+    <string name="storage_left_delete_body">Bộ nhớ này từ lần đăng nhập trước và có thể thuộc về người khác đã dùng thiết bị này. Các thiết bị khác có thể vẫn cần đến.</string>
+    <string name="storage_left_delete_title">Xóa vĩnh viễn bộ nhớ này?</string>
+    <string name="storage_left_row">Bộ nhớ từ lần đăng nhập trước</string>
     <string name="storage_merge_addresses">Địa chỉ từ cả hai. Địa chỉ có ở cả hai giữ cài đặt của nơi đến.</string>
     <string name="storage_merge_entries">Mọi mục từ cả hai, theo thứ tự thời gian.</string>
     <string name="storage_merge_files">Mọi thứ từ cả hai. Nơi cả hai cùng đổi một thứ, cả hai phiên bản được giữ.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">Bạn có muốn ngắt kết nối khỏi %1$s và chuyển tài khoản?</string>
     <string name="sync_device_location_with_oldest_provider">Đồng bộ vị trí thiết bị với nhà cung cấp kết nối lâu nhất</string>
     <string name="sync_device_location_with_provider">Đồng bộ vị trí thiết bị với nhà cung cấp</string>
+    <string name="take_back_action">Xóa và quay lại</string>
+    <string name="take_back_admitted">Một thiết bị khác đã phê duyệt thiết bị này, nên bạn không thể quay lại nữa.</string>
+    <string name="take_back_loses">Thao tác này xóa những gì thiết bị này đã lưu từ %1$s.</string>
+    <string name="take_back_loses_all">Thao tác này xóa mọi thứ đã lưu trên thiết bị này từ %1$s, kể cả thư đã đến từ đó.</string>
+    <string name="take_back_machines">Thiết bị này có máy tính đám mây hoặc máy chủ. Hãy gỡ chúng trước rồi thử lại.</string>
+    <string name="take_back_opens">Sau đó thiết bị cũ mở lại ở đây, với những gì nó đã có.</string>
+    <string name="take_back_revoked">Thiết bị cũ đã bị gỡ khỏi mạng của bạn nên không thể quay lại.</string>
+    <string name="take_back_title">Quay lại thiết bị cũ</string>
+    <string name="take_back_unchecked">Việc này phải được kiểm tra trực tuyến. Hãy kết nối mạng rồi thử lại.</string>
+    <string name="take_back_wrong_pass">Đó không phải là cụm mật khẩu của thiết bị cũ.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Chạm để kết nối</string>
     <string name="tap_to_refetch">Chạm để thử lấy vị trí.</string>
@@ -5743,6 +5801,24 @@
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d bộ mở rộng</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="other">%1$d thư mục</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="other">%1$d hộp thư</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="other">%1$d thiết bị khác</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="other">%1$d người khác</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="other">%1$d kho thông tin đăng nhập đã lưu</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="other">%1$d phiên có công việc chưa lưu. Đăng xuất sẽ xóa công việc đó.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“Nhận ngay” do URnetwork chi trả, %1$d ngày một lần.</item>

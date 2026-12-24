@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">次のセッションは %1$s で開始します</string>
     <string name="bot_run_no_session">先にセッションを開始してください</string>
     <string name="bot_run_not_now">今はしない</string>
+    <string name="bot_run_notes_not_read">この実行のメモの一部は保存されませんでした。メモリの読み取りに時間がかかりすぎました。</string>
+    <string name="bot_run_notes_unavailable">この実行のメモの一部は保存されませんでした。メモリにアクセスできませんでした。</string>
     <string name="bot_run_notice_asks">続行する前に、お知らせを読む必要があります</string>
     <string name="bot_run_notice_unread">このお知らせをここで読み込めませんでした</string>
     <string name="bot_run_open_failed">このデバイスでエージェントを実行する準備ができませんでした</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">本人確認のために、送信したコードを入力してください。</string>
     <string name="login_verify_header">メールが届いています</string>
     <string name="longest_streak">最長連続</string>
+    <string name="lost_keys_admit_admin">管理者がこのデバイスを承認する必要があります。</string>
+    <string name="lost_keys_admit_admin_and_code">管理者がこのデバイスを承認する必要があり、復元コードも必要です。</string>
+    <string name="lost_keys_admit_code">復元コードでこのデバイスを承認できます。</string>
+    <string name="lost_keys_admit_code_later">復元コードでこのデバイスを承認できます。入力してから 72 時間かかります。そのときにもう一度コードが必要です。</string>
+    <string name="lost_keys_admit_device">お使いの別のデバイスでこのデバイスを承認する必要があります。Burner がまだ開くデバイスに限ります。</string>
+    <string name="lost_keys_admit_nobody">このデバイスを再び承認できる相手がいません。サインインしている別のデバイスも、復元コードもありません。アプリのほかの機能はこれまでどおり使えます。</string>
+    <string name="lost_keys_admit_or_code">または復元コードを使用してください。</string>
+    <string name="lost_keys_admit_or_code_later">または復元コードを使用してください。入力してから 72 時間後にこのデバイスが承認されます。そのときにもう一度コードが必要です。</string>
+    <string name="lost_keys_admit_unknown">このデバイスを承認できる相手を確認できません。これが唯一のデバイスで、復元コードがない場合、Burner と Bot に戻れない可能性があります。</string>
+    <string name="lost_keys_code_help">12 個の単語で、すべてをもう一度開けます。</string>
+    <string name="lost_keys_no_connection">接続がありません。</string>
+    <string name="lost_keys_open">開く</string>
+    <string name="lost_keys_open_failed">うまくいきませんでした。もう一度お試しください。</string>
+    <string name="lost_keys_start">新しく始める</string>
+    <string name="lost_keys_start_back">別のデバイスがこのデバイスを承認するまでは、復元コードで古いデバイスに戻せます。その後は、ここに保存していた内容は失われます。古いデバイスは、取り消すまでリストに残ります。</string>
+    <string name="lost_keys_start_back_pass">別のデバイスがこのデバイスを承認するまでは、以前のパスフレーズで古いデバイスに戻せます。その後は、ここに保存していた内容は失われます。古いデバイスは、取り消すまでリストに残ります。</string>
+    <string name="lost_keys_start_body">このネットワークのために保存していた内容は失われます。これが唯一のデバイスの場合、このデバイスでしか開けなかったものもすべて失われます。古いデバイスは、取り消すまでリストに残ります。</string>
+    <string name="lost_keys_start_changed">このデバイスを承認できる相手が変わりました。上を確認してから、もう一度お試しください。</string>
+    <string name="lost_keys_start_failed">何も変更されていません。もう一度お試しください。</string>
+    <string name="lost_keys_start_title">このデバイスで新しく始めますか？</string>
+    <string name="lost_keys_text">このデバイスはこのネットワークの鍵を失いました。鍵がないと、ここに保存した内容を開けません。</string>
+    <string name="lost_keys_title">失われた鍵</string>
     <string name="low_data_warning_byte_count">データの残りはあと%1$sです。</string>
     <string name="low_data_warning_percent">データの残りはあと%1$d%%です（%2$s）。</string>
     <string name="low_data_warning_title">データの残りが少なくなっています</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">請求前のリマインダー</string>
     <string name="offer_timeline_today">今日</string>
     <string name="offer_timeline_trial_starts">無料トライアル開始</string>
+    <string name="old_passphrase">以前のパスフレーズ</string>
     <string name="on">オン</string>
     <string name="onboarding_step_of">ステップ %1$d / %2$d</string>
     <string name="one_gib_per_day">1 GiB/日</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">以前のコードは引き続き有効です。</string>
     <string name="recovery_code_old_until">このコードが有効になるまで、以前のコードを使えます。</string>
     <string name="recovery_code_three_days">2 台目のデバイスがあれば、すぐに再び使えます。単語だけの場合は 3 日かかります。</string>
+    <string name="recovery_code_too_many">試行回数が多すぎます。%1$s にもう一度お試しください。</string>
     <string name="recovery_code_use">復元コードを使う</string>
     <string name="recovery_code_word">%1$d 番目の単語はリストにありません。つづりを確認してください。</string>
+    <string name="recovery_code_wrong">これはこのデバイスの鍵の復元コードではありません。</string>
     <string name="redeem">引き換える</string>
     <string name="redeem_balance_code">残高コードを引き換える</string>
     <string name="redeem_time">引き換え時刻</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Xでサインインして、サインイン方法として追加します。</string>
     <string name="sign_in_with_your_apple_id_to">Apple IDでサインインして、サインイン方法として追加します。</string>
     <string name="sign_out">サインアウト</string>
+    <string name="sign_out_device_leaves">このデバイスはネットワークから外れ、キーが削除されます。次にここでサインインするときは、別のデバイスまたは復元コードによる承認が必要です。</string>
+    <string name="sign_out_device_stays">このデバイスは今、ネットワークから外れることができません。すべてをここに残したままサインアウトすることはできます。</string>
+    <string name="sign_out_failed">サインアウトできませんでした。何も変更されていません。もう一度お試しください。</string>
+    <string name="sign_out_last_device">これは唯一のデバイスで、復元コードもありません。サインアウトすると、このアカウントで Burner と Bot を二度と使えなくなります。</string>
+    <string name="sign_out_leave">ここに残してサインアウト</string>
+    <string name="sign_out_offline">オフラインのため、このデバイスは引き続きあなたのデバイスの一つです。キーと保存内容はここに残り、次にここでサインインすると見つかります。このデバイスを削除するには、オンラインのときにサインアウトしてください。</string>
+    <string name="sign_out_storage_delete">ストレージを削除してサインアウト</string>
+    <string name="sign_out_storage_elsewhere">ネットワークのストレージは %1$s にあります。そのまま残ります。</string>
+    <string name="sign_out_storage_hosted">ネットワークのストレージは URnetwork が保管しています。そのまま残ります。</string>
+    <string name="sign_out_storage_moving">ストレージを移動しています。完了すると、このデバイスはネットワークから外れることができます。すべてをここに残したままサインアウトすることはできます。</string>
+    <string name="sign_out_storage_own">このネットワークのストレージを使用しているのは、このデバイスだけです。サインアウトすると、ファイル、メール、保存したログイン情報、セッションが完全に削除されます。URnetwork にコピーはありません。</string>
+    <string name="sign_out_storage_shared">このデバイスにあるネットワークのストレージは、ほかでも使用されています: %1$s。そのため、このデバイスはネットワークに残る必要があります。すべてをここに残したままサインアウトすることはできます。</string>
+    <string name="sign_out_storage_shared_reach">もう一度サインインするまで、ほかからはアクセスできません。</string>
+    <string name="sign_out_storage_title">このネットワークのストレージを削除しますか？</string>
+    <string name="sign_out_storage_unreadable">このデバイスのストレージを読み取れません。サインアウトするとここに残り、ネットワークのほかのデバイスがまだ必要としている可能性があります。ここでこのネットワークにサインインすると、また見つかります。別のデバイスがない場合、開くには復元コードが必要です。</string>
+    <string name="sign_out_title">サインアウトしますか？</string>
+    <string name="sign_out_unlock_first">先に Burner と Bot のロックを解除してから、サインアウトしてください。</string>
+    <string name="sign_out_unsaved_unknown">確認できなかったセッションがあります。保存されていない作業が含まれている可能性があります。</string>
     <string name="site_app_contracts">契約</string>
     <string name="site_app_email">メール</string>
     <string name="site_app_phone">電話番号</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">メール</string>
     <string name="storage_kind_record">履歴</string>
     <string name="storage_kind_secret">保存した秘密</string>
+    <string name="storage_left_delete_body">以前のサインインのもので、このデバイスを使ったほかの人のものかもしれません。ほかのデバイスがまだ必要としている可能性があります。</string>
+    <string name="storage_left_delete_title">このストレージを完全に削除しますか？</string>
+    <string name="storage_left_row">以前のサインインのストレージ</string>
     <string name="storage_merge_addresses">両方のアドレス。両方にあるものは移動先の設定のままです。</string>
     <string name="storage_merge_entries">両方のすべての項目を時系列に並べます。</string>
     <string name="storage_merge_files">両方のすべて。同じものが両方で変更されている場合は、両方の版を残します。</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">%1$s から切断してアカウントを切り替えますか？</string>
     <string name="sync_device_location_with_oldest_provider">デバイスの位置情報を接続時間が最も長いプロバイダーと同期</string>
     <string name="sync_device_location_with_provider">デバイスの位置情報をプロバイダーと同期</string>
+    <string name="take_back_action">削除して戻す</string>
+    <string name="take_back_admitted">別のデバイスがこのデバイスを承認したため、もう戻せません。</string>
+    <string name="take_back_loses">これにより、%1$s 以降にこのデバイスが保存した内容が削除されます。</string>
+    <string name="take_back_loses_all">これにより、%1$s 以降にこのデバイスに保存されたものがすべて削除されます。それ以降に届いたメールも含まれます。</string>
+    <string name="take_back_machines">このデバイスにはクラウドコンピューターまたはサーバーがあります。先に削除してから、もう一度お試しください。</string>
+    <string name="take_back_opens">その後、古いデバイスが以前の内容のままここで再び開きます。</string>
+    <string name="take_back_revoked">古いデバイスはネットワークから削除されているため、元に戻せません。</string>
+    <string name="take_back_title">古いデバイスに戻す</string>
+    <string name="take_back_unchecked">オンラインで確認する必要があります。接続してから、もう一度お試しください。</string>
+    <string name="take_back_wrong_pass">古いデバイスのパスフレーズと一致しません。</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">タップして接続</string>
     <string name="tap_to_refetch">タップして位置情報を取得します。</string>
@@ -5743,6 +5801,24 @@
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d 件のエクステンダー</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="other">%1$d 個のフォルダ</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="other">%1$d 個のメールボックス</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="other">ほか %1$d 台のデバイス</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="other">ほか %1$d 人</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="other">保存したログイン情報の保管庫 %1$d 個</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="other">%1$d 件のセッションに保存されていない作業があります。サインアウトすると削除されます。</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">「今すぐ受け取る」は URnetwork の負担で、%1$d 日に 1 回利用できます。</item>

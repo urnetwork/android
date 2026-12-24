@@ -516,7 +516,8 @@ private fun ResultRow(result: BotThreadResult, links: BotThreadLinks) {
 @Composable
 private fun LineRow(line: BotThreadLine, untrusted: Boolean, links: BotThreadLinks) {
     val failed = line.what == Sdk.SidecarThreadLineFailed || line.what == Sdk.SidecarThreadLineCompactFailed
-    val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit
+    val warns = line.what == Sdk.SidecarThreadLinePickWarning || line.what == Sdk.SidecarThreadLinePlanLimit ||
+        line.what == Sdk.SidecarThreadLineNotesNotStored
     val words = lineWords(line) ?: return
     if (line.what == Sdk.SidecarThreadLineWaited) {
         // a sentence of ours alone: nothing of what the core says of it shows
@@ -603,6 +604,8 @@ private fun lineWords(line: BotThreadLine): String? = when (line.what) {
     Sdk.SidecarThreadLineExited -> stringResource(R.string.bot_run_exited, line.text)
     Sdk.SidecarThreadLinePlanLimit -> stringResource(R.string.plan_limit_title, line.text)
     Sdk.SidecarThreadLineEnded -> stringResource(R.string.bot_run_ended)
+    Sdk.SidecarThreadLineNotesNotStored ->
+        stringResource(if (line.detail == Sdk.SidecarThreadNotesNotRead) R.string.bot_run_notes_not_read else R.string.bot_run_notes_unavailable)
     else -> null
 }
 

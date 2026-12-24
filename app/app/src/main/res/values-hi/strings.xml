@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">अगला सत्र %1$s पर शुरू होगा</string>
     <string name="bot_run_no_session">पहले एक सत्र शुरू करें</string>
     <string name="bot_run_not_now">अभी नहीं</string>
+    <string name="bot_run_notes_not_read">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी पढ़ने में बहुत समय लगा।</string>
+    <string name="bot_run_notes_unavailable">इस रन के कुछ नोट सहेजे नहीं गए। मेमोरी तक पहुँचा नहीं जा सका।</string>
     <string name="bot_run_notice_asks">आगे बढ़ने से पहले रन चाहता है कि आप एक सूचना पढ़ें</string>
     <string name="bot_run_notice_unread">यह सूचना यहाँ पढ़ी नहीं जा सकी</string>
     <string name="bot_run_open_failed">यह डिवाइस एजेंट चलाने के लिए तैयार नहीं हो सका</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">हमें बताएं कि आप वास्तव में कौन हैं। अपनी पहचान सत्यापित करने के लिए हमने आपको जो कोड भेजा है उसे दर्ज करें।</string>
     <string name="login_verify_header">आपके पास एक ईमेल है</string>
     <string name="longest_streak">सबसे लंबी स्ट्रीक</string>
+    <string name="lost_keys_admit_admin">किसी व्यवस्थापक को इस डिवाइस को मंज़ूरी देनी होगी।</string>
+    <string name="lost_keys_admit_admin_and_code">किसी व्यवस्थापक को इस डिवाइस को मंज़ूरी देनी होगी, और आपको अपना रिकवरी कोड भी चाहिए।</string>
+    <string name="lost_keys_admit_code">आपका रिकवरी कोड इस डिवाइस को मंज़ूरी देता है।</string>
+    <string name="lost_keys_admit_code_later">आपका रिकवरी कोड इस डिवाइस को मंज़ूरी देता है। इसे डालने के बाद इसमें 72 घंटे लगते हैं। तब आपको कोड की फिर से ज़रूरत होगी।</string>
+    <string name="lost_keys_admit_device">आपके किसी दूसरे डिवाइस को इसे मंज़ूरी देनी होगी। वह ऐसा डिवाइस होना चाहिए जिस पर Burner अब भी खुलता हो।</string>
+    <string name="lost_keys_admit_nobody">इस डिवाइस को कोई भी फिर से मंज़ूरी नहीं दे सकता: कोई दूसरा डिवाइस साइन इन नहीं है और कोई रिकवरी कोड नहीं है। बाकी ऐप पहले की तरह काम करता है।</string>
+    <string name="lost_keys_admit_or_code">या अपना रिकवरी कोड इस्तेमाल करें।</string>
+    <string name="lost_keys_admit_or_code_later">या अपना रिकवरी कोड इस्तेमाल करें। इसे डालने के 72 घंटे बाद यह इस डिवाइस को मंज़ूरी देता है। तब आपको कोड की फिर से ज़रूरत होगी।</string>
+    <string name="lost_keys_admit_unknown">हम यह नहीं बता सकते कि इस डिवाइस को कौन मंज़ूरी दे सकता है। अगर यह आपका अकेला डिवाइस है और आपके पास रिकवरी कोड नहीं है, तो हो सकता है कि आप Burner और Bot में वापस न जा सकें।</string>
+    <string name="lost_keys_code_help">आपके 12 शब्द यह सब फिर से खोल देते हैं।</string>
+    <string name="lost_keys_no_connection">कनेक्शन नहीं है।</string>
+    <string name="lost_keys_open">खोलें</string>
+    <string name="lost_keys_open_failed">यह नहीं हो पाया। फिर से कोशिश करें।</string>
+    <string name="lost_keys_start">नए सिरे से शुरू करें</string>
+    <string name="lost_keys_start_back">जब तक कोई दूसरा डिवाइस इसे मंज़ूरी नहीं देता, आप अपने रिकवरी कोड से पुराने डिवाइस पर लौट सकते हैं। उसके बाद, इसने यहाँ जो रखा था, वह खो जाएगा। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
+    <string name="lost_keys_start_back_pass">जब तक कोई दूसरा डिवाइस इसे मंज़ूरी नहीं देता, आप अपने पुराने पासफ़्रेज़ से पुराने डिवाइस पर लौट सकते हैं। उसके बाद, इसने यहाँ जो रखा था, वह खो जाएगा। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
+    <string name="lost_keys_start_body">इसने इस नेटवर्क के लिए जो रखा था, वह खो जाएगा। अगर यह आपका अकेला डिवाइस है, तो वह सब भी खो जाएगा जो सिर्फ़ यही खोल सकता था। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
+    <string name="lost_keys_start_changed">इस डिवाइस को कौन मंज़ूरी दे सकता है, यह बदल गया है। ऊपर देखें, फिर से कोशिश करें।</string>
+    <string name="lost_keys_start_failed">कुछ नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="lost_keys_start_title">इस डिवाइस पर नए सिरे से शुरू करें?</string>
+    <string name="lost_keys_text">इस डिवाइस ने इस नेटवर्क के लिए अपनी कुंजियाँ खो दी हैं। उनके बिना यह यहाँ रखी चीज़ें नहीं खोल सकता।</string>
+    <string name="lost_keys_title">खोई हुई कुंजियाँ</string>
     <string name="low_data_warning_byte_count">केवल %1$s डेटा बचा है।</string>
     <string name="low_data_warning_percent">आपका केवल %1$d%% डेटा बचा है (%2$s)।</string>
     <string name="low_data_warning_title">आपका डेटा कम हो रहा है</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">शुल्क से पहले रिमाइंडर</string>
     <string name="offer_timeline_today">आज</string>
     <string name="offer_timeline_trial_starts">मुफ़्त ट्रायल शुरू</string>
+    <string name="old_passphrase">पुराना पासफ़्रेज़</string>
     <string name="on">चालू</string>
     <string name="onboarding_step_of">%2$d में से चरण %1$d</string>
     <string name="one_gib_per_day">1 GiB/दिन</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">आपका पुराना कोड चालू रहता है।</string>
     <string name="recovery_code_old_until">यह कोड चालू होने तक आपका पुराना कोड काम करता है।</string>
     <string name="recovery_code_three_days">दूसरे डिवाइस से आपको तुरंत फिर से एक्सेस मिल जाता है। सिर्फ़ शब्दों से इसमें तीन दिन लगते हैं।</string>
+    <string name="recovery_code_too_many">बहुत ज़्यादा कोशिशें हो गईं। %1$s बजे फिर से कोशिश करें।</string>
     <string name="recovery_code_use">अपना रिकवरी कोड इस्तेमाल करें</string>
     <string name="recovery_code_word">शब्द %1$d सूची में नहीं है। उसकी वर्तनी देखें।</string>
+    <string name="recovery_code_wrong">यह इस डिवाइस की कुंजियों का रिकवरी कोड नहीं है।</string>
     <string name="redeem">रिडीम करें</string>
     <string name="redeem_balance_code">बैलेंस कोड रिडीम करें</string>
     <string name="redeem_time">रिडीम समय</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">X से साइन इन करें और उसे साइन-इन विधि के रूप में जोड़ें।</string>
     <string name="sign_in_with_your_apple_id_to">अपने Apple ID से साइन इन करें और उसे साइन-इन विधि के रूप में जोड़ें।</string>
     <string name="sign_out">साइन आउट</string>
+    <string name="sign_out_device_leaves">यह डिवाइस आपके नेटवर्क से निकल जाता है और इसकी कुंजियाँ मिटा दी जाती हैं। जब आप यहाँ फिर से साइन इन करेंगे, तो आपके किसी दूसरे डिवाइस या आपके रिकवरी कोड को इसे मंज़ूरी देनी होगी।</string>
+    <string name="sign_out_device_stays">यह डिवाइस अभी आपके नेटवर्क से नहीं निकल सकता। आप फिर भी साइन आउट कर सकते हैं और सब कुछ यहीं छोड़ सकते हैं।</string>
+    <string name="sign_out_failed">आप साइन आउट नहीं हुए। कुछ नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="sign_out_last_device">यह आपका अकेला डिवाइस है और आपके पास कोई रिकवरी कोड नहीं है। अगर आप साइन आउट करते हैं, तो इस खाते पर Burner और Bot फिर कभी इस्तेमाल नहीं कर पाएँगे।</string>
+    <string name="sign_out_leave">साइन आउट करें और इसे यहीं छोड़ें</string>
+    <string name="sign_out_offline">आप ऑफ़लाइन हैं, इसलिए यह डिवाइस आपके डिवाइसों में बना रहेगा। इसकी कुंजियाँ और इसमें रखा सब कुछ यहीं रहेगा, और यहाँ अगली बार साइन इन करने पर मिल जाएगा। इस डिवाइस को हटाने के लिए ऑनलाइन रहते हुए साइन आउट करें।</string>
+    <string name="sign_out_storage_delete">स्टोरेज मिटाएँ और साइन आउट करें</string>
+    <string name="sign_out_storage_elsewhere">आपके नेटवर्क का स्टोरेज %1$s पर है। वह वहीं रहेगा।</string>
+    <string name="sign_out_storage_hosted">URnetwork आपके नेटवर्क का स्टोरेज रखता है। वह वहीं रहेगा।</string>
+    <string name="sign_out_storage_moving">आपका स्टोरेज दूसरी जगह ले जाया जा रहा है। यह पूरा होने पर यह डिवाइस आपके नेटवर्क से निकल सकता है। आप फिर भी साइन आउट कर सकते हैं और सब कुछ यहीं छोड़ सकते हैं।</string>
+    <string name="sign_out_storage_own">इस नेटवर्क का स्टोरेज सिर्फ़ यही डिवाइस इस्तेमाल करता है। साइन आउट करने से वह हमेशा के लिए मिट जाएगा: फ़ाइलें, मेल, सहेजे गए लॉगिन और सत्र। URnetwork के पास कोई कॉपी नहीं है।</string>
+    <string name="sign_out_storage_shared">इस डिवाइस पर आपके नेटवर्क का स्टोरेज दूसरे भी इस्तेमाल करते हैं: %1$s। इसलिए इस डिवाइस को आपके नेटवर्क में ही रहना होगा। आप फिर भी साइन आउट कर सकते हैं और सब कुछ यहीं छोड़ सकते हैं।</string>
+    <string name="sign_out_storage_shared_reach">जब तक आप फिर से साइन इन नहीं करते, वे उस तक नहीं पहुँच सकते।</string>
+    <string name="sign_out_storage_title">इस नेटवर्क का स्टोरेज मिटाएँ?</string>
+    <string name="sign_out_storage_unreadable">इस डिवाइस का स्टोरेज पढ़ा नहीं जा सकता। अगर आप साइन आउट करते हैं, तो वह यहीं रहेगा, और आपके नेटवर्क के दूसरे डिवाइसों को उसकी अब भी ज़रूरत हो सकती है। यहाँ इस नेटवर्क में फिर से साइन इन करने पर वह दोबारा मिल जाएगा। दूसरे डिवाइस के बिना उसे खोलने के लिए रिकवरी कोड चाहिए।</string>
+    <string name="sign_out_title">साइन आउट करें?</string>
+    <string name="sign_out_unlock_first">पहले Burner और Bot को अनलॉक करें, फिर साइन आउट करें।</string>
+    <string name="sign_out_unsaved_unknown">कुछ सत्रों की जाँच नहीं हो सकी। उनमें ऐसा काम हो सकता है जो सहेजा नहीं गया है।</string>
     <string name="site_app_contracts">कॉन्ट्रैक्ट</string>
     <string name="site_app_email">ईमेल</string>
     <string name="site_app_phone">फ़ोन</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">मेल</string>
     <string name="storage_kind_record">इतिहास</string>
     <string name="storage_kind_secret">सहेजा गया सीक्रेट</string>
+    <string name="storage_left_delete_body">यह पिछले साइन-इन का है और किसी और का हो सकता है जिसने यह डिवाइस इस्तेमाल किया था। दूसरे डिवाइसों को इसकी अब भी ज़रूरत हो सकती है।</string>
+    <string name="storage_left_delete_title">इस स्टोरेज को हमेशा के लिए मिटाएँ?</string>
+    <string name="storage_left_row">पिछले साइन-इन का स्टोरेज</string>
     <string name="storage_merge_addresses">दोनों के पते। जो दोनों में है, वह गंतव्य की सेटिंग रखता है।</string>
     <string name="storage_merge_entries">दोनों की हर प्रविष्टि, समय के क्रम में।</string>
     <string name="storage_merge_files">दोनों का सब कुछ। जहाँ दोनों ने वही चीज़ बदली, वहाँ दोनों संस्करण रखे जाते हैं।</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">क्या आप %1$s से डिस्कनेक्ट करना और खाते बदलना चाहते हैं?</string>
     <string name="sync_device_location_with_oldest_provider">डिवाइस का स्थान सबसे लंबे समय से कनेक्ट प्रदाता के साथ सिंक करें</string>
     <string name="sync_device_location_with_provider">डिवाइस का स्थान प्रदाता के साथ सिंक करें</string>
+    <string name="take_back_action">मिटाएँ और लौटें</string>
+    <string name="take_back_admitted">किसी दूसरे डिवाइस ने इसे मंज़ूरी दे दी है, इसलिए अब आप लौट नहीं सकते।</string>
+    <string name="take_back_loses">इससे वह सब मिट जाएगा जो इस डिवाइस ने %1$s से सहेजा है।</string>
+    <string name="take_back_loses_all">इससे %1$s से इस डिवाइस पर सहेजा गया सब कुछ मिट जाएगा, उसके बाद आई मेल भी।</string>
+    <string name="take_back_machines">इस डिवाइस के पास क्लाउड कंप्यूटर या सर्वर हैं। पहले उन्हें हटाएँ, फिर दोबारा कोशिश करें।</string>
+    <string name="take_back_opens">फिर पुराना डिवाइस यहाँ दोबारा खुलता है, और उसमें जो था वह सब भी।</string>
+    <string name="take_back_revoked">पुराना डिवाइस आपके नेटवर्क से हटा दिया गया था, इसलिए वह वापस नहीं आ सकता।</string>
+    <string name="take_back_title">पुराने डिवाइस पर लौटें</string>
+    <string name="take_back_unchecked">इसे ऑनलाइन जाँचना होगा। इंटरनेट से जुड़ें, फिर दोबारा कोशिश करें।</string>
+    <string name="take_back_wrong_pass">यह वह पासफ़्रेज़ नहीं है जो पुराने डिवाइस का था।</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">कनेक्ट करने के लिए टैप करें</string>
     <string name="tap_to_refetch">स्थान लाने के लिए टैप करें.</string>
@@ -5816,6 +5874,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d एक्सटेंडर</item>
         <item quantity="other">%1$d एक्सटेंडर</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d फ़ोल्डर</item>
+        <item quantity="other">%1$d फ़ोल्डर</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d मेलबॉक्स</item>
+        <item quantity="other">%1$d मेलबॉक्स</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d और डिवाइस</item>
+        <item quantity="other">%1$d और डिवाइस</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d और व्यक्ति</item>
+        <item quantity="other">%1$d और लोग</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">सहेजे गए लॉगिन की %1$d तिजोरी</item>
+        <item quantity="other">सहेजे गए लॉगिन की %1$d तिजोरियाँ</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d सत्र में ऐसा काम है जो सहेजा नहीं गया है। साइन आउट करने से वह मिट जाएगा।</item>
+        <item quantity="other">%1$d सत्रों में ऐसा काम है जो सहेजा नहीं गया है। साइन आउट करने से वह मिट जाएगा।</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“अभी दावा करें” का भुगतान URnetwork करता है, दिन में एक बार।</item>

@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">جلسه بعدی با %1$s شروع می‌شود</string>
     <string name="bot_run_no_session">ابتدا یک جلسه شروع کنید</string>
     <string name="bot_run_not_now">اکنون نه</string>
+    <string name="bot_run_notes_not_read">برخی یادداشت‌های این اجرا ذخیره نشد. خواندن حافظه بیش از حد طول کشید.</string>
+    <string name="bot_run_notes_unavailable">برخی یادداشت‌های این اجرا ذخیره نشد. حافظه در دسترس نبود.</string>
     <string name="bot_run_notice_asks">اجرا پیش از ادامه نیاز دارد که اطلاعیه‌ای را بخوانید</string>
     <string name="bot_run_notice_unread">این اطلاعیه اینجا خوانده نشد</string>
     <string name="bot_run_open_failed">این دستگاه برای اجرای عامل‌ها آماده نشد</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">به ما بگویید واقعاً چه کسی هستید. کدی را که برایتان\nفرستادیم وارد کنید تا هویتتان تأیید شود.</string>
     <string name="login_verify_header">ایمیل جدیدی دارید</string>
     <string name="longest_streak">طولانی‌ترین زنجیره</string>
+    <string name="lost_keys_admit_admin">یک مدیر باید این دستگاه را تأیید کند.</string>
+    <string name="lost_keys_admit_admin_and_code">یک مدیر باید این دستگاه را تأیید کند و به کد بازیابی خود هم نیاز دارید.</string>
+    <string name="lost_keys_admit_code">کد بازیابی شما این دستگاه را تأیید می‌کند.</string>
+    <string name="lost_keys_admit_code_later">کد بازیابی شما این دستگاه را تأیید می‌کند. این کار ۷۲ ساعت پس از وارد کردن آن طول می‌کشد. در آن زمان دوباره به کد نیاز خواهید داشت.</string>
+    <string name="lost_keys_admit_device">دستگاه دیگری از شما باید این دستگاه را تأیید کند. باید دستگاهی باشد که Burner هنوز در آن باز می‌شود.</string>
+    <string name="lost_keys_admit_nobody">هیچ‌کس نمی‌تواند این دستگاه را دوباره تأیید کند: هیچ دستگاه دیگری وارد نشده و کد بازیابی هم وجود ندارد. بقیهٔ برنامه مثل قبل کار می‌کند.</string>
+    <string name="lost_keys_admit_or_code">یا از کد بازیابی خود استفاده کنید.</string>
+    <string name="lost_keys_admit_or_code_later">یا از کد بازیابی خود استفاده کنید. این کد ۷۲ ساعت پس از وارد کردن، این دستگاه را تأیید می‌کند. در آن زمان دوباره به کد نیاز خواهید داشت.</string>
+    <string name="lost_keys_admit_unknown">نمی‌توانیم تشخیص دهیم چه کسی می‌تواند این دستگاه را تأیید کند. اگر تنها دستگاه شماست و کد بازیابی ندارید، شاید نتوانید دوباره وارد Burner و Bot شوید.</string>
+    <string name="lost_keys_code_help">۱۲ کلمهٔ شما همهٔ آن را دوباره باز می‌کند.</string>
+    <string name="lost_keys_no_connection">اتصالی نیست.</string>
+    <string name="lost_keys_open">باز کردن</string>
+    <string name="lost_keys_open_failed">نشد. دوباره تلاش کنید.</string>
+    <string name="lost_keys_start">شروع از نو</string>
+    <string name="lost_keys_start_back">تا زمانی که دستگاه دیگری این دستگاه را تأیید کند، می‌توانید با کد بازیابی به دستگاه قدیمی برگردید. پس از آن، آنچه اینجا نگه داشته بود از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
+    <string name="lost_keys_start_back_pass">تا زمانی که دستگاه دیگری این دستگاه را تأیید کند، می‌توانید با عبارت عبور قدیمی به دستگاه قدیمی برگردید. پس از آن، آنچه اینجا نگه داشته بود از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
+    <string name="lost_keys_start_body">آنچه برای این شبکه نگه داشته بود از دست می‌رود. اگر این تنها دستگاه شماست، هر چیزی هم که فقط این دستگاه می‌توانست باز کند از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
+    <string name="lost_keys_start_changed">کسی که می‌تواند این دستگاه را تأیید کند تغییر کرده است. بالا را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="lost_keys_start_failed">چیزی تغییر نکرد. دوباره تلاش کنید.</string>
+    <string name="lost_keys_start_title">در این دستگاه از نو شروع شود؟</string>
+    <string name="lost_keys_text">این دستگاه کلیدهای خود را برای این شبکه از دست داده است. بدون آن‌ها نمی‌تواند آنچه را اینجا نگه داشته باز کند.</string>
+    <string name="lost_keys_title">کلیدهای گم‌شده</string>
     <string name="low_data_warning_byte_count">فقط %1$s داده باقی مانده است.</string>
     <string name="low_data_warning_percent">فقط %1$d%% از دادهٔ شما باقی مانده است (%2$s).</string>
     <string name="low_data_warning_title">دادهٔ شما رو به اتمام است</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">یادآوری پیش از کسر هزینه</string>
     <string name="offer_timeline_today">امروز</string>
     <string name="offer_timeline_trial_starts">دورهٔ آزمایشی رایگان آغاز می‌شود</string>
+    <string name="old_passphrase">عبارت عبور قدیمی</string>
     <string name="on">روشن</string>
     <string name="onboarding_step_of">مرحلهٔ %1$d از %2$d</string>
     <string name="one_gib_per_day">1 GiB در روز</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">کد قبلی شما فعال می‌ماند.</string>
     <string name="recovery_code_old_until">کد قبلی شما تا وقتی این کد فعال شود کار می‌کند.</string>
     <string name="recovery_code_three_days">با یک دستگاه دوم بلافاصله دوباره دسترسی پیدا می‌کنید. فقط با کلمه‌ها سه روز طول می‌کشد.</string>
+    <string name="recovery_code_too_many">تلاش‌ها بیش از حد بود. ساعت %1$s دوباره امتحان کنید.</string>
     <string name="recovery_code_use">استفاده از کد بازیابی</string>
     <string name="recovery_code_word">کلمهٔ شمارهٔ %1$d در فهرست نیست. املای آن را بررسی کنید.</string>
+    <string name="recovery_code_wrong">این کد بازیابی کلیدهای این دستگاه نیست.</string>
     <string name="redeem">اعمال</string>
     <string name="redeem_balance_code">اعمال کد موجودی</string>
     <string name="redeem_time">زمان اعمال</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">برای افزودن X به‌عنوان روش ورود، با X وارد شوید.</string>
     <string name="sign_in_with_your_apple_id_to">برای افزودن Apple ID به‌عنوان روش ورود، با Apple ID خود وارد شوید.</string>
     <string name="sign_out">خروج از حساب</string>
+    <string name="sign_out_device_leaves">این دستگاه از شبکهٔ شما خارج می‌شود و کلیدهایش حذف می‌شوند. وقتی دوباره اینجا وارد شوید، دستگاه دیگری از شما یا کد بازیابی‌تان باید آن را تأیید کند.</string>
+    <string name="sign_out_device_stays">این دستگاه اکنون نمی‌تواند از شبکهٔ شما خارج شود. همچنان می‌توانید از حساب خارج شوید و همه‌چیز را اینجا بگذارید.</string>
+    <string name="sign_out_failed">از حساب خارج نشدید. چیزی تغییر نکرد. دوباره تلاش کنید.</string>
+    <string name="sign_out_last_device">این تنها دستگاه شماست و کد بازیابی ندارید. اگر از حساب خارج شوید، دیگر نمی‌توانید در این حساب از Burner و Bot استفاده کنید.</string>
+    <string name="sign_out_leave">خروج از حساب و باقی گذاشتن آن در اینجا</string>
+    <string name="sign_out_offline">آفلاین هستید، بنابراین این دستگاه همچنان یکی از دستگاه‌های شما می‌ماند. کلیدهای آن و آنچه ذخیره می‌کند همین‌جا می‌مانند و در ورود بعدی همین‌جا پیدا می‌شوند. برای حذف این دستگاه، وقتی آنلاین هستید از حساب خارج شوید.</string>
+    <string name="sign_out_storage_delete">حذف فضای ذخیره‌سازی و خروج از حساب</string>
+    <string name="sign_out_storage_elsewhere">فضای ذخیره‌سازی شبکهٔ شما روی %1$s است. همان‌جا می‌ماند.</string>
+    <string name="sign_out_storage_hosted">URnetwork فضای ذخیره‌سازی شبکهٔ شما را نگه می‌دارد. همان‌جا می‌ماند.</string>
+    <string name="sign_out_storage_moving">فضای ذخیره‌سازی شما در حال انتقال است. پس از پایان آن، این دستگاه می‌تواند از شبکهٔ شما خارج شود. همچنان می‌توانید از حساب خارج شوید و همه‌چیز را اینجا بگذارید.</string>
+    <string name="sign_out_storage_own">فقط این دستگاه از فضای ذخیره‌سازی این شبکه استفاده می‌کند. خروج از حساب آن را برای همیشه حذف می‌کند: فایل‌ها، ایمیل‌ها، اطلاعات ورود ذخیره‌شده و نشست‌ها. URnetwork نسخه‌ای ندارد.</string>
+    <string name="sign_out_storage_shared">دیگران از فضای ذخیره‌سازی شبکهٔ شما روی این دستگاه استفاده می‌کنند: %1$s. بنابراین این دستگاه باید در شبکهٔ شما بماند. همچنان می‌توانید از حساب خارج شوید و همه‌چیز را اینجا بگذارید.</string>
+    <string name="sign_out_storage_shared_reach">تا زمانی که دوباره وارد شوید، به آن دسترسی ندارند.</string>
+    <string name="sign_out_storage_title">فضای ذخیره‌سازی این شبکه حذف شود؟</string>
+    <string name="sign_out_storage_unreadable">فضای ذخیره‌سازی این دستگاه خوانده نمی‌شود. اگر از حساب خارج شوید، همین‌جا می‌ماند و شاید دستگاه‌های دیگر شبکهٔ شما هنوز به آن نیاز داشته باشند. با ورود دوباره به این شبکه در اینجا، دوباره پیدا می‌شود. بدون دستگاه دیگر، برای باز کردن آن به کد بازیابی نیاز دارید.</string>
+    <string name="sign_out_title">از حساب خارج می‌شوید؟</string>
+    <string name="sign_out_unlock_first">ابتدا قفل Burner و Bot را باز کنید، سپس از حساب خارج شوید.</string>
+    <string name="sign_out_unsaved_unknown">برخی از نشست‌ها بررسی نشدند. شاید کار ذخیره‌نشده داشته باشند.</string>
     <string name="site_app_contracts">قراردادها</string>
     <string name="site_app_email">ایمیل</string>
     <string name="site_app_phone">تلفن</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">ایمیل</string>
     <string name="storage_kind_record">تاریخچه</string>
     <string name="storage_kind_secret">راز ذخیره‌شده</string>
+    <string name="storage_left_delete_body">از ورود قبلی است و شاید متعلق به کس دیگری باشد که از این دستگاه استفاده کرده است. شاید دستگاه‌های دیگر هنوز به آن نیاز داشته باشند.</string>
+    <string name="storage_left_delete_title">این فضای ذخیره‌سازی برای همیشه حذف شود؟</string>
+    <string name="storage_left_row">فضای ذخیره‌سازی از ورود قبلی</string>
     <string name="storage_merge_addresses">نشانی‌های هر دو. آنچه در هر دو هست تنظیمات مقصد را نگه می‌دارد.</string>
     <string name="storage_merge_entries">همهٔ ورودی‌های هر دو، به ترتیب زمان.</string>
     <string name="storage_merge_files">همه‌چیز از هر دو. جایی که هر دو یک چیز را تغییر داده‌اند، هر دو نسخه می‌ماند.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">می‌خواهید اتصال به %1$s را قطع کنید و حساب را تغییر دهید؟</string>
     <string name="sync_device_location_with_oldest_provider">همگام‌سازی مکان دستگاه با قدیمی‌ترین ارائه‌دهنده</string>
     <string name="sync_device_location_with_provider">همگام‌سازی مکان دستگاه با ارائه‌دهنده</string>
+    <string name="take_back_action">حذف و بازگشت</string>
+    <string name="take_back_admitted">دستگاه دیگری این دستگاه را تأیید کرده است، بنابراین دیگر نمی‌توانید برگردید.</string>
+    <string name="take_back_loses">این کار آنچه را این دستگاه از %1$s ذخیره کرده است حذف می‌کند.</string>
+    <string name="take_back_loses_all">این کار همهٔ آنچه را از %1$s روی این دستگاه ذخیره شده است حذف می‌کند، از جمله ایمیل‌هایی که از آن زمان رسیده‌اند.</string>
+    <string name="take_back_machines">این دستگاه رایانهٔ ابری یا سرور دارد. ابتدا آن‌ها را بردارید و دوباره تلاش کنید.</string>
+    <string name="take_back_opens">سپس دستگاه قدیمی با آنچه داشت دوباره اینجا باز می‌شود.</string>
+    <string name="take_back_revoked">دستگاه قدیمی از شبکهٔ شما حذف شده است، بنابراین نمی‌تواند برگردد.</string>
+    <string name="take_back_title">بازگشت به دستگاه قدیمی</string>
+    <string name="take_back_unchecked">این باید به‌صورت آنلاین بررسی شود. به اینترنت وصل شوید و دوباره تلاش کنید.</string>
+    <string name="take_back_wrong_pass">این عبارت عبوری نیست که دستگاه قدیمی داشت.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">برای اتصال ضربه بزنید</string>
     <string name="tap_to_refetch">برای دریافت دوبارهٔ مکان ضربه بزنید.</string>
@@ -5816,6 +5874,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d گسترش‌دهنده</item>
         <item quantity="other">%1$d گسترش‌دهنده</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d پوشه</item>
+        <item quantity="other">%1$d پوشه</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d صندوق ایمیل</item>
+        <item quantity="other">%1$d صندوق ایمیل</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d دستگاه دیگر</item>
+        <item quantity="other">%1$d دستگاه دیگر</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d نفر دیگر</item>
+        <item quantity="other">%1$d نفر دیگر</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d گاوصندوق اطلاعات ورود ذخیره‌شده</item>
+        <item quantity="other">%1$d گاوصندوق اطلاعات ورود ذخیره‌شده</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d نشست کار ذخیره‌نشده دارد. خروج از حساب آن را حذف می‌کند.</item>
+        <item quantity="other">%1$d نشست کار ذخیره‌نشده دارند. خروج از حساب آن را حذف می‌کند.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">هزینهٔ «همین حالا دریافت کنید» را URnetwork هر %1$d روز یک بار می‌پردازد.</item>

@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Další relace začne na modelu %1$s</string>
     <string name="bot_run_no_session">Nejdřív zahajte relaci</string>
     <string name="bot_run_not_now">Teď ne</string>
+    <string name="bot_run_notes_not_read">Některé poznámky z tohoto běhu se neuložily. Čtení paměti trvalo příliš dlouho.</string>
+    <string name="bot_run_notes_unavailable">Některé poznámky z tohoto běhu se neuložily. Paměť nebyla dostupná.</string>
     <string name="bot_run_notice_asks">Než běh bude pokračovat, musíte si přečíst upozornění</string>
     <string name="bot_run_notice_unread">Toto upozornění zde nelze přečíst</string>
     <string name="bot_run_open_failed">Toto zařízení se nepodařilo připravit ke spouštění agentů</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">"Řekněte nám, kdo doopravdy jste.\n Zadejte kód, který jsme vám zaslali, abyste ověřili svou totožnost."</string>
     <string name="login_verify_header">Máš poštu</string>
     <string name="longest_streak">Nejdelší série</string>
+    <string name="lost_keys_admit_admin">Toto zařízení musí schválit správce.</string>
+    <string name="lost_keys_admit_admin_and_code">Toto zařízení musí schválit správce a budete potřebovat i svůj kód pro obnovu.</string>
+    <string name="lost_keys_admit_code">Toto zařízení schválíte svým kódem pro obnovu.</string>
+    <string name="lost_keys_admit_code_later">Toto zařízení schválíte svým kódem pro obnovu. Trvá to 72 hodin od jeho zadání. Potom budete kód potřebovat znovu.</string>
+    <string name="lost_keys_admit_device">Toto zařízení musí schválit jiné z vašich zařízení. Musí to být takové, na kterém se Burner stále otevírá.</string>
+    <string name="lost_keys_admit_nobody">Toto zařízení už nikdo nemůže schválit: žádné jiné zařízení není přihlášené a neexistuje kód pro obnovu. Zbytek aplikace funguje jako dřív.</string>
+    <string name="lost_keys_admit_or_code">Nebo použijte svůj kód pro obnovu.</string>
+    <string name="lost_keys_admit_or_code_later">Nebo použijte svůj kód pro obnovu. Schválí toto zařízení 72 hodin po zadání. Potom budete kód potřebovat znovu.</string>
+    <string name="lost_keys_admit_unknown">Nedokážeme určit, kdo může toto zařízení schválit. Pokud je vaše jediné a nemáte kód pro obnovu, možná se do Burneru a Bota už nedostanete.</string>
+    <string name="lost_keys_code_help">Vašich 12 slov to všechno znovu otevře.</string>
+    <string name="lost_keys_no_connection">Žádné připojení.</string>
+    <string name="lost_keys_open">Otevřít</string>
+    <string name="lost_keys_open_failed">Nepovedlo se to. Zkuste to znovu.</string>
+    <string name="lost_keys_start">Začít znovu</string>
+    <string name="lost_keys_start_back">Ke starému zařízení se můžete vrátit pomocí kódu pro obnovu, dokud toto zařízení neschválí jiné. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
+    <string name="lost_keys_start_back_pass">Ke starému zařízení se můžete vrátit pomocí starého hesla, dokud toto zařízení neschválí jiné. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
+    <string name="lost_keys_start_body">Co si pro tuto síť uložilo, je ztraceno. Pokud je to vaše jediné zařízení, je ztraceno i vše, co mohlo otevřít jen ono. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
+    <string name="lost_keys_start_changed">Změnilo se, kdo může toto zařízení schválit. Podívejte se výše a zkuste to znovu.</string>
+    <string name="lost_keys_start_failed">Nic se nezměnilo. Zkuste to znovu.</string>
+    <string name="lost_keys_start_title">Začít na tomto zařízení znovu?</string>
+    <string name="lost_keys_text">Toto zařízení ztratilo své klíče k této síti. Bez nich nemůže otevřít, co tu má uložené.</string>
+    <string name="lost_keys_title">Ztracené klíče</string>
     <string name="low_data_warning_byte_count">Zbývá jen %1$s dat.</string>
     <string name="low_data_warning_percent">Zbývá vám jen %1$d %% dat (%2$s).</string>
     <string name="low_data_warning_title">Docházejí vám data</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">Připomínka před platbou</string>
     <string name="offer_timeline_today">Dnes</string>
     <string name="offer_timeline_trial_starts">Začíná zkušební období zdarma</string>
+    <string name="old_passphrase">Staré heslo</string>
     <string name="on">Zapnuto</string>
     <string name="onboarding_step_of">Krok %1$d z %2$d</string>
     <string name="one_gib_per_day">1 GiB/den</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">Váš starý kód zůstává aktivní.</string>
     <string name="recovery_code_old_until">Váš starý kód platí, dokud nebude aktivní tento.</string>
     <string name="recovery_code_three_days">S druhým zařízením se dostanete zpět hned. Jen se slovy to trvá tři dny.</string>
+    <string name="recovery_code_too_many">Příliš mnoho pokusů. Zkuste to znovu v %1$s.</string>
     <string name="recovery_code_use">Použít kód pro obnovu</string>
     <string name="recovery_code_word">Slovo číslo %1$d není na seznamu. Zkontrolujte, jak je napsané.</string>
+    <string name="recovery_code_wrong">Toto není kód pro obnovu klíčů tohoto zařízení.</string>
     <string name="redeem">Uplatnit</string>
     <string name="redeem_balance_code">Uplatnit kód zůstatku</string>
     <string name="redeem_time">Čas uplatnění</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Přihlaste se přes X a přidejte jej jako způsob přihlášení.</string>
     <string name="sign_in_with_your_apple_id_to">Přihlaste se pomocí svého Apple ID a přidejte jej jako způsob přihlášení.</string>
     <string name="sign_out">Odhlásit se</string>
+    <string name="sign_out_device_leaves">Toto zařízení opustí vaši síť a jeho klíče se smažou. Až se zde znovu přihlásíte, musí ho schválit jiné z vašich zařízení nebo váš kód pro obnovu.</string>
+    <string name="sign_out_device_stays">Toto zařízení teď vaši síť opustit nemůže. Přesto se můžete odhlásit a nechat vše zde.</string>
+    <string name="sign_out_failed">Odhlášení se nezdařilo. Nic se nezměnilo. Zkuste to znovu.</string>
+    <string name="sign_out_last_device">Toto je vaše jediné zařízení a nemáte kód pro obnovu. Pokud se odhlásíte, nebudete už moct na tomto účtu používat Burner ani Bot.</string>
+    <string name="sign_out_leave">Odhlásit se a nechat to zde</string>
+    <string name="sign_out_offline">Jste offline, takže toto zařízení zůstává jedním z vašich zařízení. Jeho klíče a to, co ukládá, zůstanou zde a při dalším přihlášení je tu najdete. Chcete-li toto zařízení odebrat, odhlaste se, až budete online.</string>
+    <string name="sign_out_storage_delete">Smazat úložiště a odhlásit se</string>
+    <string name="sign_out_storage_elsewhere">Úložiště vaší sítě je na zařízení %1$s. Zůstane tam.</string>
+    <string name="sign_out_storage_hosted">Úložiště vaší sítě uchovává URnetwork. Zůstane tam.</string>
+    <string name="sign_out_storage_moving">Vaše úložiště se právě přesouvá. Toto zařízení může vaši síť opustit, až to bude hotové. Přesto se můžete odhlásit a nechat vše zde.</string>
+    <string name="sign_out_storage_own">Úložiště této sítě používá jen toto zařízení. Odhlášením ho nadobro smažete: soubory, poštu, uložená přihlášení i relace. URnetwork žádnou kopii nemá.</string>
+    <string name="sign_out_storage_shared">Úložiště vaší sítě na tomto zařízení používají i jiní: %1$s. Toto zařízení proto musí zůstat ve vaší síti. Přesto se můžete odhlásit a nechat vše zde.</string>
+    <string name="sign_out_storage_shared_reach">Dokud se znovu nepřihlásíte, nebudou k němu mít přístup.</string>
+    <string name="sign_out_storage_title">Smazat úložiště této sítě?</string>
+    <string name="sign_out_storage_unreadable">Úložiště na tomto zařízení nelze přečíst. Pokud se odhlásíte, zůstane zde a jiná zařízení ve vaší síti ho mohou stále potřebovat. Když se zde k této síti znovu přihlásíte, najdete ho. Bez jiného zařízení k jeho otevření potřebujete kód pro obnovu.</string>
+    <string name="sign_out_title">Odhlásit se?</string>
+    <string name="sign_out_unlock_first">Nejdřív odemkněte Burner a Bot, potom se odhlaste.</string>
+    <string name="sign_out_unsaved_unknown">Některé relace se nepodařilo zkontrolovat. Může v nich být neuložená práce.</string>
     <string name="site_app_contracts">Kontrakty</string>
     <string name="site_app_email">E-mail</string>
     <string name="site_app_phone">Telefon</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">Pošta</string>
     <string name="storage_kind_record">Historie</string>
     <string name="storage_kind_secret">Uložené tajemství</string>
+    <string name="storage_left_delete_body">Pochází z dřívějšího přihlášení a může patřit někomu jinému, kdo toto zařízení používal. Jiná zařízení ho mohou stále potřebovat.</string>
+    <string name="storage_left_delete_title">Smazat toto úložiště nadobro?</string>
+    <string name="storage_left_row">Úložiště z dřívějšího přihlášení</string>
     <string name="storage_merge_addresses">Adresy z obou. Společné si ponechají nastavení cíle.</string>
     <string name="storage_merge_entries">Všechny záznamy z obou, podle času.</string>
     <string name="storage_merge_files">Vše z obou. Kde se totéž změnilo na obou místech, zůstanou obě verze.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">Chcete se odpojit od %1$s a změnit účet?</string>
     <string name="sync_device_location_with_oldest_provider">Synchronizovat polohu zařízení s nejdéle připojeným poskytovatelem</string>
     <string name="sync_device_location_with_provider">Synchronizovat polohu zařízení s poskytovatelem</string>
+    <string name="take_back_action">Smazat a vrátit se</string>
+    <string name="take_back_admitted">Toto zařízení už schválilo jiné, takže se už nemůžete vrátit.</string>
+    <string name="take_back_loses">Tím se smaže to, co toto zařízení uložilo od %1$s.</string>
+    <string name="take_back_loses_all">Tím se smaže vše, co bylo na tomto zařízení uloženo od %1$s, včetně e-mailů, které od té doby přišly.</string>
+    <string name="take_back_machines">Toto zařízení má cloudové počítače nebo servery. Nejdřív je odeberte a zkuste to znovu.</string>
+    <string name="take_back_opens">Staré zařízení se zde pak znovu otevře se vším, co mělo.</string>
+    <string name="take_back_revoked">Staré zařízení bylo z vaší sítě odebráno, takže se nemůže vrátit.</string>
+    <string name="take_back_title">Vrátit se ke starému zařízení</string>
+    <string name="take_back_unchecked">To je třeba ověřit online. Připojte se a zkuste to znovu.</string>
+    <string name="take_back_wrong_pass">Tohle heslo staré zařízení nemělo.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Klepnout pro připojení</string>
     <string name="tap_to_refetch">Klepněte pro pokus o načtení polohy.</string>
@@ -5962,6 +6020,42 @@
         <item quantity="few">%1$d extendery</item>
         <item quantity="many">%1$d extenderu</item>
         <item quantity="other">%1$d extenderů</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d složka</item>
+        <item quantity="few">%1$d složky</item>
+        <item quantity="many">%1$d složky</item>
+        <item quantity="other">%1$d složek</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d schránka</item>
+        <item quantity="few">%1$d schránky</item>
+        <item quantity="many">%1$d schránky</item>
+        <item quantity="other">%1$d schránek</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d další zařízení</item>
+        <item quantity="few">%1$d další zařízení</item>
+        <item quantity="many">%1$d dalšího zařízení</item>
+        <item quantity="other">%1$d dalších zařízení</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d další osoba</item>
+        <item quantity="few">%1$d další osoby</item>
+        <item quantity="many">%1$d další osoby</item>
+        <item quantity="other">%1$d dalších osob</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d trezor uložených přihlášení</item>
+        <item quantity="few">%1$d trezory uložených přihlášení</item>
+        <item quantity="many">%1$d trezoru uložených přihlášení</item>
+        <item quantity="other">%1$d trezorů uložených přihlášení</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d relace má neuloženou práci. Odhlášením ji smažete.</item>
+        <item quantity="few">%1$d relace mají neuloženou práci. Odhlášením ji smažete.</item>
+        <item quantity="many">%1$d relace má neuloženou práci. Odhlášením ji smažete.</item>
+        <item quantity="other">%1$d relací má neuloženou práci. Odhlášením ji smažete.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">„Vyzvednout hned“ hradí URnetwork, jednou denně.</item>

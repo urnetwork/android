@@ -1088,6 +1088,8 @@
     <string name="bot_run_next_model">Kipindi kijacho kitaanza kwa %1$s</string>
     <string name="bot_run_no_session">Anzisha kipindi kwanza</string>
     <string name="bot_run_not_now">Si sasa</string>
+    <string name="bot_run_notes_not_read">Baadhi ya maelezo ya kazi hii hayakuhifadhiwa. Kusoma kumbukumbu kulichukua muda mrefu mno.</string>
+    <string name="bot_run_notes_unavailable">Baadhi ya maelezo ya kazi hii hayakuhifadhiwa. Kumbukumbu haikuweza kufikiwa.</string>
     <string name="bot_run_notice_asks">Uendeshaji unahitaji usome ilani kabla ya kuendelea</string>
     <string name="bot_run_notice_unread">Ilani hii haikuweza kusomwa hapa</string>
     <string name="bot_run_open_failed">Kifaa hiki hakikuweza kuandaliwa kuendesha mawakala</string>
@@ -3287,6 +3289,28 @@
     <string name="login_verify_details">Tuambie wewe ni nani hasa. Weka msimbo ambao tume\nkutumia ili kuthibitisha utambulisho wako.</string>
     <string name="login_verify_header">Umepata barua</string>
     <string name="longest_streak">Mfululizo mrefu zaidi</string>
+    <string name="lost_keys_admit_admin">Msimamizi lazima aidhinishe kifaa hiki.</string>
+    <string name="lost_keys_admit_admin_and_code">Msimamizi lazima aidhinishe kifaa hiki, na unahitaji pia msimbo wako wa urejeshaji.</string>
+    <string name="lost_keys_admit_code">Msimbo wako wa urejeshaji unaidhinisha kifaa hiki.</string>
+    <string name="lost_keys_admit_code_later">Msimbo wako wa urejeshaji unaidhinisha kifaa hiki. Hiyo inachukua saa 72 baada ya kuuweka. Wakati huo utahitaji msimbo tena.</string>
+    <string name="lost_keys_admit_device">Kifaa chako kingine lazima kiidhinishe hiki. Lazima kiwe kifaa ambacho Burner bado inafunguka.</string>
+    <string name="lost_keys_admit_nobody">Hakuna anayeweza kuidhinisha kifaa hiki tena: hakuna kifaa kingine kilichoingia, na hakuna msimbo wa urejeshaji. Sehemu nyingine za programu zinafanya kazi kama kawaida.</string>
+    <string name="lost_keys_admit_or_code">Au tumia msimbo wako wa urejeshaji.</string>
+    <string name="lost_keys_admit_or_code_later">Au tumia msimbo wako wa urejeshaji. Unaidhinisha kifaa hiki saa 72 baada ya kuuweka. Wakati huo utahitaji msimbo tena.</string>
+    <string name="lost_keys_admit_unknown">Hatuwezi kujua nani anaweza kuidhinisha kifaa hiki. Ikiwa ndicho kifaa chako pekee na huna msimbo wa urejeshaji, huenda usiweze kurudi kwenye Burner na Bot.</string>
+    <string name="lost_keys_code_help">Maneno yako 12 yanafungua yote tena.</string>
+    <string name="lost_keys_no_connection">Hakuna muunganisho.</string>
+    <string name="lost_keys_open">Fungua</string>
+    <string name="lost_keys_open_failed">Haikufanikiwa. Jaribu tena.</string>
+    <string name="lost_keys_start">Anza upya</string>
+    <string name="lost_keys_start_back">Unaweza kurudi kwenye kifaa cha zamani kwa msimbo wako wa urejeshaji hadi kifaa kingine kiidhinishe hiki. Baada ya hapo, kilichohifadhi hapa kinapotea. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
+    <string name="lost_keys_start_back_pass">Unaweza kurudi kwenye kifaa cha zamani kwa kaulisiri yako ya zamani hadi kifaa kingine kiidhinishe hiki. Baada ya hapo, kilichohifadhi hapa kinapotea. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
+    <string name="lost_keys_start_body">Kilichohifadhi kwa ajili ya mtandao huu kinapotea. Ikiwa hiki ndicho kifaa chako pekee, kila kitu ambacho hicho tu kingeweza kufungua kinapotea pia. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
+    <string name="lost_keys_start_changed">Anayeweza kuidhinisha kifaa hiki amebadilika. Angalia hapo juu, kisha ujaribu tena.</string>
+    <string name="lost_keys_start_failed">Hakuna kilichobadilika. Jaribu tena.</string>
+    <string name="lost_keys_start_title">Uanze upya kwenye kifaa hiki?</string>
+    <string name="lost_keys_text">Kifaa hiki kimepoteza funguo zake za mtandao huu. Bila hizo hakiwezi kufungua kilichohifadhi hapa.</string>
+    <string name="lost_keys_title">Funguo zilizopotea</string>
     <string name="low_data_warning_byte_count">Imebaki data ya %1$s tu.</string>
     <string name="low_data_warning_percent">Imebaki %1$d%% tu ya data yako (%2$s).</string>
     <string name="low_data_warning_title">Data yako inakaribia kuisha</string>
@@ -3482,6 +3506,7 @@
     <string name="offer_timeline_reminder">Kikumbusho kabla ya malipo</string>
     <string name="offer_timeline_today">Leo</string>
     <string name="offer_timeline_trial_starts">Jaribio la bila malipo linaanza</string>
+    <string name="old_passphrase">Kaulisiri ya zamani</string>
     <string name="on">Imewashwa</string>
     <string name="onboarding_step_of">Hatua %1$d kati ya %2$d</string>
     <string name="one_gib_per_day">1 GiB/siku</string>
@@ -4230,8 +4255,10 @@
     <string name="recovery_code_old_stays">Msimbo wako wa zamani unaendelea kufanya kazi.</string>
     <string name="recovery_code_old_until">Msimbo wako wa zamani unafanya kazi hadi huu uanze kufanya kazi.</string>
     <string name="recovery_code_three_days">Ukiwa na kifaa cha pili, unapata ufikiaji tena mara moja. Kwa maneno peke yake inachukua siku tatu.</string>
+    <string name="recovery_code_too_many">Umejaribu mara nyingi mno. Jaribu tena saa %1$s.</string>
     <string name="recovery_code_use">Tumia msimbo wako wa urejeshaji</string>
     <string name="recovery_code_word">Neno la %1$d halipo kwenye orodha. Angalia tahajia yake.</string>
+    <string name="recovery_code_wrong">Huu si msimbo wa urejeshaji wa funguo za kifaa hiki.</string>
     <string name="redeem">Komboa</string>
     <string name="redeem_balance_code">Komboa msimbo wa salio</string>
     <string name="redeem_time">Muda wa kukomboa</string>
@@ -4556,6 +4583,24 @@
     <string name="sign_in_with_x_to_add_it">Ingia kwa kutumia X ili kuiongeza kama njia ya kuingia.</string>
     <string name="sign_in_with_your_apple_id_to">Ingia kwa kutumia Apple ID yako ili kuiongeza kama njia ya kuingia.</string>
     <string name="sign_out">Toka</string>
+    <string name="sign_out_device_leaves">Kifaa hiki kinaondoka kwenye mtandao wako na funguo zake zinafutwa. Ukiingia tena hapa, kifaa chako kingine au msimbo wako wa urejeshaji lazima ukiidhinishe.</string>
+    <string name="sign_out_device_stays">Kifaa hiki hakiwezi kuondoka kwenye mtandao wako kwa sasa. Bado unaweza kutoka na kuacha kila kitu hapa.</string>
+    <string name="sign_out_failed">Hukutolewa. Hakuna kilichobadilika. Jaribu tena.</string>
+    <string name="sign_out_last_device">Hiki ndicho kifaa chako pekee, na huna msimbo wa urejeshaji. Ukitoka, hutaweza kutumia Burner na Bot kwenye akaunti hii tena.</string>
+    <string name="sign_out_leave">Toka na uache hapa</string>
+    <string name="sign_out_offline">Uko nje ya mtandao, kwa hivyo kifaa hiki kinabaki kuwa mojawapo ya vifaa vyako. Funguo zake na kilichohifadhi vinabaki hapa, na utavikuta ukiingia tena hapa. Ili kuondoa kifaa hiki, toka ukiwa mtandaoni.</string>
+    <string name="sign_out_storage_delete">Futa hifadhi na utoke</string>
+    <string name="sign_out_storage_elsewhere">Hifadhi ya mtandao wako iko kwenye %1$s. Inabaki huko.</string>
+    <string name="sign_out_storage_hosted">URnetwork inatunza hifadhi ya mtandao wako. Inabaki huko.</string>
+    <string name="sign_out_storage_moving">Hifadhi yako inahamishwa. Kifaa hiki kinaweza kuondoka kwenye mtandao wako hilo likikamilika. Bado unaweza kutoka na kuacha kila kitu hapa.</string>
+    <string name="sign_out_storage_own">Kifaa hiki pekee ndicho kinatumia hifadhi ya mtandao huu. Ukitoka inafutwa kabisa: faili, barua pepe, taarifa za kuingia zilizohifadhiwa na vipindi. URnetwork haina nakala.</string>
+    <string name="sign_out_storage_shared">Wengine wanatumia hifadhi ya mtandao wako kwenye kifaa hiki: %1$s. Kwa hivyo kifaa hiki lazima kibaki kwenye mtandao wako. Bado unaweza kutoka na kuacha kila kitu hapa.</string>
+    <string name="sign_out_storage_shared_reach">Hawataweza kuifikia hadi uingie tena.</string>
+    <string name="sign_out_storage_title">Ufute hifadhi ya mtandao huu?</string>
+    <string name="sign_out_storage_unreadable">Hifadhi kwenye kifaa hiki haiwezi kusomwa. Ukitoka, inabaki hapa, na vifaa vingine vya mtandao wako huenda bado vinaihitaji. Ukiingia tena kwenye mtandao huu hapa utaipata tena. Bila kifaa kingine, unahitaji msimbo wa urejeshaji ili kuifungua.</string>
+    <string name="sign_out_title">Utoke?</string>
+    <string name="sign_out_unlock_first">Fungua Burner na Bot kwanza, kisha utoke.</string>
+    <string name="sign_out_unsaved_unknown">Baadhi ya vipindi havikuweza kukaguliwa. Huenda vina kazi ambayo haijahifadhiwa.</string>
     <string name="site_app_contracts">Mikataba</string>
     <string name="site_app_email">Barua pepe</string>
     <string name="site_app_phone">Simu</string>
@@ -4785,6 +4830,9 @@
     <string name="storage_kind_mail">Barua pepe</string>
     <string name="storage_kind_record">Historia</string>
     <string name="storage_kind_secret">Siri iliyohifadhiwa</string>
+    <string name="storage_left_delete_body">Ni ya kuingia kwa awali na huenda ni ya mtu mwingine aliyetumia kifaa hiki. Vifaa vingine huenda bado vinaihitaji.</string>
+    <string name="storage_left_delete_title">Ufute hifadhi hii kabisa?</string>
+    <string name="storage_left_row">Hifadhi ya kuingia kwa awali</string>
     <string name="storage_merge_addresses">Anwani kutoka zote mbili. Iliyo kwenye zote mbili huweka mipangilio ya inakoelekea.</string>
     <string name="storage_merge_entries">Kila ingizo kutoka zote mbili, kwa mpangilio wa wakati.</string>
     <string name="storage_merge_files">Kila kitu kutoka zote mbili. Pale zote mbili zilipobadilisha kitu kilekile, matoleo yote mawili huwekwa.</string>
@@ -4953,6 +5001,16 @@
     <string name="switch_account_details">Je, unataka kukata muunganisho kutoka %1$s na kubadilisha akaunti?</string>
     <string name="sync_device_location_with_oldest_provider">Sawazisha mahali pa kifaa na mtoa huduma aliyeunganishwa kwa muda mrefu zaidi</string>
     <string name="sync_device_location_with_provider">Sawazisha mahali pa kifaa na mtoa huduma</string>
+    <string name="take_back_action">Futa na urudi</string>
+    <string name="take_back_admitted">Kifaa kingine kimeidhinisha hiki, kwa hivyo huwezi kurudi tena.</string>
+    <string name="take_back_loses">Hii inafuta kilichohifadhiwa na kifaa hiki tangu %1$s.</string>
+    <string name="take_back_loses_all">Hii inafuta kila kitu kilichohifadhiwa kwenye kifaa hiki tangu %1$s, pamoja na barua pepe zilizofika tangu wakati huo.</string>
+    <string name="take_back_machines">Kifaa hiki kina kompyuta za wingu au seva. Ziondoe kwanza, kisha ujaribu tena.</string>
+    <string name="take_back_opens">Kifaa cha zamani kisha kinafunguka tena hapa, pamoja na kilichokuwa nacho.</string>
+    <string name="take_back_revoked">Kifaa cha zamani kiliondolewa kwenye mtandao wako, kwa hivyo hakiwezi kurudi.</string>
+    <string name="take_back_title">Rudi kwenye kifaa cha zamani</string>
+    <string name="take_back_unchecked">Hili lazima likaguliwe mtandaoni. Unganisha, kisha ujaribu tena.</string>
+    <string name="take_back_wrong_pass">Hiyo si kaulisiri ambayo kifaa cha zamani kilikuwa nayo.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Gusa ili kuunganisha</string>
     <string name="tap_to_refetch">Gusa ili kujaribu kupata eneo.</string>
@@ -5816,6 +5874,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">Kipanuzi %1$d</item>
         <item quantity="other">Vipanuzi %1$d</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">folda %1$d</item>
+        <item quantity="other">folda %1$d</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">kisanduku %1$d cha barua</item>
+        <item quantity="other">visanduku %1$d vya barua</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">kifaa %1$d zaidi</item>
+        <item quantity="other">vifaa %1$d zaidi</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">mtu %1$d zaidi</item>
+        <item quantity="other">watu %1$d zaidi</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">hazina %1$d ya taarifa za kuingia zilizohifadhiwa</item>
+        <item quantity="other">hazina %1$d za taarifa za kuingia zilizohifadhiwa</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">Kipindi %1$d kina kazi ambayo haijahifadhiwa. Ukitoka inafutwa.</item>
+        <item quantity="other">Vipindi %1$d vina kazi ambayo haijahifadhiwa. Ukitoka inafutwa.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Dai sasa” linalipiwa na URnetwork, mara moja kila siku.</item>
