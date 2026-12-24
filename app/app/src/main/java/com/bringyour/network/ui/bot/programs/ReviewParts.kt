@@ -26,6 +26,7 @@ import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.storageWords
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
 import com.bringyour.network.ui.theme.TextMuted
@@ -140,7 +141,7 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
 @Composable
 internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onAct: (version: Long) -> Unit, read: Boolean = true) {
     if (review.problemId == Sdk.SidecarReviewProblemNotYet) return NotYetNote()
-    reviewProblemWords(review.problemId)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
+    reviewProblemWords(review.problemId, review.problemDeviceName)?.let { KitNote(it, Modifier.padding(bottom = KitSpace.s)) }
     val reviewed = review.stageId == Sdk.SidecarReviewStageReview
     if (review.stageId == Sdk.SidecarReviewStagePending || review.stageId == Sdk.SidecarReviewStageDone) return
     KitButton(
@@ -158,9 +159,9 @@ internal fun ReviewFoot(review: ReviewUi, act: String, onReview: () -> Unit, onA
 @Composable
 internal fun NotYetNote() = KitNote(stringResource(R.string.not_available_yet))
 
-/** Why a review or its act stopped; null for nothing. */
+/** Why a review or its act stopped; null for nothing. [deviceName] is the device that a move of the storage waits for. */
 @Composable
-internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
+internal fun reviewProblemWords(problemId: String, deviceName: String = ""): String? = when (problemId) {
     "" -> null
     Sdk.SidecarReviewProblemRefused -> stringResource(R.string.review_refused)
     Sdk.SidecarReviewProblemExpired -> stringResource(R.string.review_expired)
@@ -168,5 +169,5 @@ internal fun reviewProblemWords(problemId: String): String? = when (problemId) {
     Sdk.SidecarReviewProblemUnavailable -> stringResource(R.string.sidecar_state_unavailable)
     Sdk.SidecarReviewProblemNotYet -> stringResource(R.string.not_available_yet)
     Sdk.SidecarReviewProblemNotAllowed -> stringResource(R.string.models_not_allowed)
-    else -> stringResource(R.string.connected_apps_unconfirmed)
+    else -> storageWords(problemId, deviceName) ?: stringResource(R.string.connected_apps_unconfirmed)
 }

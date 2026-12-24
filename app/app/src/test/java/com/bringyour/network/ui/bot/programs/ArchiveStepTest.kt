@@ -49,6 +49,34 @@ class ArchiveStepTest {
     }
 
     @Test
+    fun `whom the link is for is picked until it is sent and only where the network allows more than one`() {
+        val members = ArchiveUi(audienceId = Sdk.SidecarShareTeam, audienceIds = listOf(Sdk.SidecarShareTeam))
+        assertEquals(false, members.picksAudience)
+        val both = members.copy(audienceIds = listOf(Sdk.SidecarShareTeam, Sdk.SidecarShareAnyone), review = review(Sdk.SidecarReviewStageReview))
+        assertEquals(true, both.picksAudience)
+        for (stageId in listOf(Sdk.SidecarReviewStagePending, Sdk.SidecarReviewStageDone)) {
+            assertEquals(false, both.copy(review = review(stageId)).picksAudience)
+        }
+    }
+
+    @Test
+    fun `no one is named and no choice is left where the review names someone this version has no word for`() {
+        val unknown = ArchiveUi(review = ReviewUi(problemId = Sdk.SidecarReviewProblemRefused))
+        assertEquals(false, unknown.picksAudience)
+        assertEquals(LinkFor.Unsaid, unknown.linkFor)
+        assertEquals(LinkFor.Unsaid, unknown.copy(contents = contents.copy(audienceId = "partners")).linkFor)
+    }
+
+    @Test
+    fun `what was picked claims nothing until its review says it`() {
+        val picked = ArchiveUi(
+            audienceId = Sdk.SidecarShareAnyone, audienceIds = listOf(Sdk.SidecarShareTeam, Sdk.SidecarShareAnyone), review = ReviewUi(reviewing = true),
+        )
+        assertEquals(LinkFor.Unsaid, picked.linkFor)
+        assertEquals(LinkFor.AnyAccount, picked.copy(contents = contents.copy(audienceId = Sdk.SidecarShareAnyone)).linkFor)
+    }
+
+    @Test
     fun `only the core's two words say whom a link is for`() {
         assertEquals(LinkFor.Members, linkFor(Sdk.SidecarShareTeam))
         assertEquals(LinkFor.AnyAccount, linkFor(Sdk.SidecarShareAnyone))

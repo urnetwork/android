@@ -27,6 +27,10 @@ internal data class ArchiveUi(
     // an Sdk.SidecarReviewProblem* value
     val proposalProblemId: String = "",
     val history: Boolean = false,
+    // of a share: whom its link is asked for, and whom the network lets it be for, as Sdk.SidecarShare* values; "" and none
+    // where the review names someone that this version has no word for
+    val audienceId: String = "",
+    val audienceIds: List<String> = emptyList(),
     // the review of what leaves, and what does
     val review: ReviewUi = ReviewUi(),
     val contents: ArchiveContents? = null,
@@ -48,6 +52,9 @@ internal data class ArchiveUi(
 
     /** Whether Back leaves the page, instead of going to the step before. */
     val leaves get() = !forGoal || step == ArchiveStep.Choices || review.stageId == Sdk.SidecarReviewStageDone
+
+    /** Whether the person still says whom the link is for. */
+    val picksAudience get() = !sent && 1 < audienceIds.size
 
     /** Whom a share's link is for, as the review that is shown says. */
     val linkFor get() = linkFor(contents?.audienceId)
@@ -165,6 +172,8 @@ internal fun archiveController(controller: SidecarProgramArchiveViewController) 
             deciding = snapshot.deciding,
             proposalProblemId = snapshot.proposalProblem,
             history = snapshot.history,
+            audienceId = snapshot.audience,
+            audienceIds = snapshot.audiences.strings(),
             review = snapshot.review.toUi(),
             contents = snapshot.contents?.toUi(),
             writtenByteCount = snapshot.writtenByteCount,

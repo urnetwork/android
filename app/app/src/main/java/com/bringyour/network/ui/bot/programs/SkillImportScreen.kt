@@ -243,7 +243,7 @@ private fun KitColumnScope.update(ui: SkillImportUi, text: ImportPageText, actio
     }
     if (update == null) {
         block("reading") {
-            val problem = reviewProblemWords(ui.review.problemId)
+            val problem = reviewProblemWords(ui.review.problemId, ui.review.problemDeviceName)
             when {
                 problem == null -> KitSkeleton(6)
                 // the foot says it, and asking again changes nothing

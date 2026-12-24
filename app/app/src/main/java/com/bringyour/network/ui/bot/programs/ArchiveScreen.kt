@@ -68,6 +68,7 @@ internal interface ArchiveActions {
     fun discardProposal(proposalVersion: Long) = Unit
     fun citation(proposalVersion: Long, key: String, included: Boolean) = Unit
     fun history(on: Boolean) = Unit
+    fun audience(id: String) = Unit
     fun binary(reviewVersion: Long, key: String, included: Boolean) = Unit
     fun review() = Unit
 
@@ -97,7 +98,7 @@ internal fun ArchiveFrame(ui: ArchiveUi, sharing: Boolean, actions: ArchiveActio
         val blocks: KitColumnScope.() -> Unit = {
             when (ui.step) {
                 ArchiveStep.Choices -> {
-                    choices(ui, text, actions)
+                    choices(ui, sharing, text, actions)
                     if (contents != null) contents(ui, contents, sharing, text, actions)
                 }
                 ArchiveStep.Editor -> ui.editorTerms?.let { editor(ui, it, actions) }
@@ -146,6 +147,7 @@ private class ArchiveText(
     val accountsNotice: String,
     val accountsRead: String,
     val accountsHistory: String,
+    val audience: String,
     val untrusted: String,
     val agents: String,
     val removed: String,
@@ -161,6 +163,7 @@ private fun archiveText() = ArchiveText(
     accountsNotice = stringResource(R.string.programs_link_warning_accounts),
     accountsRead = stringResource(R.string.programs_share_accounts_notice),
     accountsHistory = stringResource(R.string.programs_share_accounts_history),
+    audience = stringResource(R.string.programs_audience),
     untrusted = stringResource(R.string.bot_run_untrusted_text),
     agents = stringResource(R.string.bot_agents_title),
     removed = stringResource(R.string.programs_removed),
@@ -215,7 +218,7 @@ private fun ArchiveFoot(
 }
 
 // what to take: all of it, or a smaller one a model makes for a goal
-private fun KitColumnScope.choices(ui: ArchiveUi, text: ArchiveText, actions: ArchiveActions) {
+private fun KitColumnScope.choices(ui: ArchiveUi, sharing: Boolean, text: ArchiveText, actions: ArchiveActions) {
     block("which") {
         KitChoice(
             options = listOf(
@@ -232,6 +235,7 @@ private fun KitColumnScope.choices(ui: ArchiveUi, text: ArchiveText, actions: Ar
             KitRow(title = stringResource(R.string.programs_allow_history), end = KitEnd.Switch(ui.allowHistory, actions::allowHistory))
         }
     } else {
+        if (sharing) audience(ui, text, actions)
         group("history") {
             KitRow(
                 title = stringResource(R.string.programs_include_history),
@@ -373,7 +377,7 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
             KitRow(title = stringResource(R.string.share), end = KitEnd.Go(), onClick = { actions.shareLink(contents.link) })
         }
     }
-    audience(contents)
+    if (sharing && ui.step == ArchiveStep.Contents) audience(ui, text, actions)
     group("what") {
         KitRow(title = untrusted(contents.name), titleLines = KIT_WHOLE, supporting = kitFacts(untrusted(contents.description), untrusted(contents.goal)))
         contents.counts.forEach { (kind, count) -> KitRow(title = countWord(kind), end = KitEnd.Value(LocalConfiguration.current.locales[0].count(count))) }
@@ -418,25 +422,41 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
     }
 }
 
-// who the link is for, and whether anything will answer it
-private fun KitColumnScope.audience(contents: ArchiveContents) {
-    val linkFor = linkFor(contents.audienceId)
-    if (linkFor == LinkFor.Unsaid) return
-    group("audience") {
-        KitRow(
-            title = stringResource(R.string.programs_audience),
-            supporting = kitFacts(
-                stringResource(if (linkFor == LinkFor.Members) R.string.your_network else R.string.bridge_visitor_accounts),
-                when (contents.warningId) {
-                    "" -> null
-                    Sdk.SidecarShareNoneAlwaysOn -> stringResource(R.string.programs_share_not_always)
-                    Sdk.SidecarShareNone -> stringResource(R.string.programs_share_none)
-                    else -> stringResource(R.string.programs_share_unproved)
-                },
-                if (contents.untilIndexer) stringResource(R.string.programs_share_until_indexer) else null,
-            ),
-        )
+// who the link is for, the choice of it while there is one, and whether anything will answer it
+private fun KitColumnScope.audience(ui: ArchiveUi, text: ArchiveText, actions: ArchiveActions) {
+    if (ui.picksAudience) {
+        title(text.audience)
+        block("audience") {
+            KitChoice(options = ui.audienceIds.map { KitOption(it, audienceWord(it).orEmpty()) }, selected = ui.audienceId, onSelect = actions::audience)
+            audienceWarning(ui.contents)?.let { KitNote(it, Modifier.padding(top = KitSpace.s)) }
+        }
+    } else if (ui.linkFor != LinkFor.Unsaid) {
+        group("audience") {
+            KitRow(title = text.audience, supporting = kitFacts(audienceWord(ui.contents?.audienceId), audienceWarning(ui.contents)))
+        }
     }
+}
+
+/** Whom a program's link is for, in words; null while nothing says it that this version knows. */
+@Composable
+internal fun audienceWord(audienceId: String?): String? = when (linkFor(audienceId)) {
+    LinkFor.Unsaid -> null
+    LinkFor.Members -> stringResource(R.string.your_network)
+    LinkFor.AnyAccount -> stringResource(R.string.bridge_visitor_accounts)
+}
+
+/** Why a share's link may not answer: an Sdk.SidecarShare* warning in words, null for none. */
+@Composable
+internal fun shareWarningWord(warningId: String): String? = when (warningId) {
+    "" -> null
+    Sdk.SidecarShareNoneAlwaysOn -> stringResource(R.string.programs_share_not_always)
+    Sdk.SidecarShareNone -> stringResource(R.string.programs_share_none)
+    else -> stringResource(R.string.programs_share_unproved)
+}
+
+@Composable
+private fun audienceWarning(contents: ArchiveContents?): String? = contents?.let {
+    kitFacts(shareWarningWord(it.warningId), if (it.untilIndexer) stringResource(R.string.programs_share_until_indexer) else null)
 }
 
 /** What the core counted; a kind this version has no word for keeps the core's own. */

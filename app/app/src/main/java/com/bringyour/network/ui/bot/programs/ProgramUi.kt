@@ -96,7 +96,16 @@ internal data class ProgramEdge(val from: String, val to: String, val launches: 
 internal data class ProgramTimes(val key: String, val nextRunAtMillis: Long, val paused: Boolean, val monthSavingNanoUsd: Long)
 
 @Immutable
-internal data class ProgramLink(val key: String, val host: String, val history: Boolean, val createdAtMillis: Long)
+internal data class ProgramLink(
+    val key: String,
+    val host: String,
+    val history: Boolean,
+    val createdAtMillis: Long,
+    // Sdk.SidecarShare* values: whom it was shared with, whom the network lets in now ("" for no one), and why it may not answer
+    val audienceId: String,
+    val audienceNowId: String,
+    val warningId: String = "",
+)
 
 @Immutable
 internal data class ProgramProblemUi(val key: String, val title: String, val reason: String, val runCount: Long)
@@ -249,7 +258,9 @@ private fun SidecarProgramPage.toUi() = ProgramPageUi(
     edges = sdkValues(edges.len(), edges::get) { ProgramEdge(it.from, it.to, it.launches) },
     hereRunId = hereRunId,
     times = times?.let { ProgramTimes(it.key, it.nextRunAtMillis, it.paused, it.monthSavingNanoUsd) },
-    links = sdkValues(links.len(), links::get) { ProgramLink(it.key, it.host, it.history, it.createdAtMillis) },
+    links = sdkValues(links.len(), links::get) {
+        ProgramLink(it.key, it.host, it.history, it.createdAtMillis, it.audience, it.audienceNow, it.warning)
+    },
     problems = sdkValues(problems.len(), problems::get) { ProgramProblemUi(it.key, it.title, it.reason, it.runCount) },
     models = models?.let {
         ProgramModels(it.version, it.task, it.pick, it.worker, it.mentor, it.fallback, if (it.hasAttempts) it.parallelAttempts else null)
