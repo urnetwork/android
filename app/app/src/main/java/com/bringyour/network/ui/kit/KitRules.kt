@@ -301,6 +301,37 @@ internal fun kitPanesShown(wide: Boolean, opened: Boolean, folded: Boolean): Kit
     else -> KitPanesShown.List
 }
 
+/**
+ * Whether the end of a request that a page shows in its first blocks is in
+ * view: of its [count] blocks the last [after] are no part of it. The last one
+ * in view is [last], whose own end is at [lastEnd], and the view's at
+ * [viewEnd]. One past it means that the end was scrolled by.
+ */
+internal fun kitEndInView(last: Int, lastEnd: Int, viewEnd: Int, count: Int, after: Int): Boolean {
+    val end = count - 1 - after
+    return end < last || last == end && lastEnd <= viewEnd
+}
+
+/**
+ * Whether the end of a request was in view, whose words scroll in a view of
+ * [height], now at [at] of [last]. It ends at [end] of the words, or with them
+ * where that is null. While they go on, "More below" covers the last [more].
+ */
+internal fun kitWordsEnded(end: Int?, at: Int, height: Int, last: Int, more: Int): Boolean =
+    last <= at || end != null && end <= at + height - more
+
+/** The lowest edge of a whole line of [count] that is at most [clear] down; 0 where not even the first is whole. */
+internal fun kitLinesClear(count: Int, clear: Float, bottom: (Int) -> Float): Float {
+    var whole = 0
+    var most = count
+    while (whole < most) {
+        val lines = (whole + most + 1) / 2
+        // half a pixel is a line that was rounded
+        if (bottom(lines - 1) <= clear + 0.5f) whole = lines else most = lines - 1
+    }
+    return if (whole == 0) 0f else bottom(whole - 1)
+}
+
 /** The lines a row's title may take: one, and a second where the person reads large text. */
 internal fun kitTitleLines(fontScale: Float, settings: KitRuleSettings = KitRuleSettings.default()): Int =
     if (settings.largeFontScale <= fontScale) 2 else 1

@@ -137,12 +137,16 @@ internal fun KitCodeText(text: String, modifier: Modifier = Modifier, style: Tex
             }
         }
         var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+        val cut = rememberKitLines()
         Text(
             lines,
             style = style,
             color = color,
-            onTextLayout = { layout = it },
-            modifier = Modifier.fillMaxWidth().drawBehind {
+            onTextLayout = {
+                layout = it
+                cut?.layout = it
+            },
+            modifier = Modifier.fillMaxWidth().kitLines(cut).drawBehind {
                 val shown = layout ?: return@drawBehind
                 if (shown.layoutInput.text.length != text.length) return@drawBehind
                 for (mark in breaks) {

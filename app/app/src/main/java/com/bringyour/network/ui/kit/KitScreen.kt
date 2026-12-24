@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.kit
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -240,7 +241,10 @@ internal fun KitPanes(
 /**
  * A step over a page: a choice, a review or a short form. Its [title] and its
  * [foot] stay in view while the content between them scrolls, so a price or
- * a warning is never under the button that agrees to it.
+ * a warning is never under the button that agrees to it. Where the foot
+ * accepts what the sheet says, the sheet is [asked]: "More below" says that it
+ * goes on, the accept waits for [KitAsked.read], and the title scrolls with
+ * the words, which leaves them room at the largest text.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -248,6 +252,7 @@ internal fun KitSheet(
     title: String,
     onDismiss: () -> Unit,
     foot: (@Composable ColumnScope.() -> Unit)? = null,
+    asked: KitAsked<ScrollState>? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     FoldSafeModalBottomSheet(
@@ -255,7 +260,7 @@ internal fun KitSheet(
         containerColor = SheetBackground,
         dragHandle = { KitSheetHandle() },
     ) {
-        KitSheetContent(title, foot, content)
+        KitSheetContent(title, foot, asked, content)
     }
 }
 
@@ -273,24 +278,21 @@ private fun KitSheetHandle() {
 internal fun ColumnScope.KitSheetContent(
     title: String,
     foot: (@Composable ColumnScope.() -> Unit)? = null,
+    asked: KitAsked<ScrollState>? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val inset = Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m)
+    val name = Modifier.padding(bottom = KitSpace.m).semantics { heading() }
     KitFrame(KitSurface.Sheet) {
-        Text(
-            title,
-            style = KitType.heading,
-            color = TextPrimary,
-            modifier = Modifier.padding(horizontal = KitSpace.edge).padding(bottom = KitSpace.m).semantics { heading() },
-        )
-        Column(
-            Modifier
-                .weight(1f, fill = false)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = KitSpace.edge)
-                .padding(bottom = KitSpace.m),
-            content = content,
-        )
+        if (asked == null) {
+            Text(title, style = KitType.heading, color = TextPrimary, modifier = Modifier.padding(horizontal = KitSpace.edge).then(name))
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).then(inset), content = content)
+        } else {
+            KitAskedWords(asked, SheetBackground, Modifier.weight(1f, fill = false), inset, gap = 0.dp) {
+                KitText(title, KitType.heading, TextPrimary, name)
+                content()
+            }
+        }
         if (foot != null) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = KitSpace.edge, vertical = KitSpace.m),

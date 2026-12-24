@@ -10,6 +10,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toWindow
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarApprovalDetail
 import com.bringyour.sdk.SidecarApprovalFieldList
 import com.bringyour.sdk.SidecarApprovalRow
@@ -79,6 +80,19 @@ internal data class ApprovalDetail(
     val canDeny: Boolean = false,
     val canRevoke: Boolean = false,
 )
+
+/** The run read text from outside before it asked: a warning, and no line among the others. */
+internal val ApprovalDetail.tainted: Boolean get() = fields.any { it.taints }
+internal val ApprovalField.taints: Boolean get() = labelId == Sdk.SidecarApprovalFieldTainted && text == "true"
+
+/**
+ * What the item asks, whole, to tell one that changed from one that the person
+ * only answered on: neither an event they switched nor a number they compared
+ * makes it another request, though both make another version.
+ */
+internal val ApprovalDetail.asked: String
+    get() = listOf(key, kindId, actionId, deviceName, memberId, safetyNumber, text, useCount, template, fields, flags, events.map { it.copy(on = true) }, devices)
+        .joinToString("\n")
 
 /** A line of an item: [labelId] is an Sdk.SidecarApprovalField*, and [before] what a change replaces. */
 @Immutable

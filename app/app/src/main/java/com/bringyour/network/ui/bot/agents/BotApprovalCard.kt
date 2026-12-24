@@ -33,6 +33,7 @@ internal fun BotApprovalCard(
             command = approval.text,
             // in the approval page's order, so that a habit from there is right here
             refuse = deny.takeIf { approve != null },
+            asks = approve != null,
         )
         approvalLine(approval)?.let { KitNote(it) }
     }
