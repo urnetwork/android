@@ -5128,6 +5128,14 @@
     <string name="tap_to_refetch">Tap to try and fetch location.</string>
     <string name="team_access">Access</string>
     <string name="team_add">Add to the team</string>
+    <string name="team_ask">Ask to be let in</string>
+    <string name="team_ask_about">You’re in the team, but this device isn’t in its network yet. Paste your invitation to ask the person who sent it.</string>
+    <string name="team_ask_again">Ask again</string>
+    <string name="team_ask_compare">The person who invited you sees a safety number for this device. Call or meet them, and check that it’s this one. Don’t compare it in the chat or mail that the invitation came in.</string>
+    <string name="team_ask_in">This device is in the team’s network.</string>
+    <string name="team_ask_other_team">This invitation is for another team.</string>
+    <string name="team_ask_part">The end of this invitation is missing. Paste the whole link.</string>
+    <string name="team_ask_waits">Waiting for somebody to let this device in</string>
     <string name="team_audit_api_key_created">API key created</string>
     <string name="team_audit_api_key_deleted">API key deleted</string>
     <string name="team_audit_app_disconnected">A person’s app was disconnected</string>
@@ -5278,7 +5286,36 @@
     <string name="team_remove_pending">Signed on this device. It takes effect once you’re online.</string>
     <string name="team_remove_projects">Projects that get a new key</string>
     <string name="team_removed">Removed. Their access has ended.</string>
+    <string name="team_role_directory">Kept by the identity provider</string>
+    <string name="team_role_empty">Nobody has this role.</string>
+    <string name="team_role_gone">The policy doesn’t have this any more.</string>
+    <string name="team_role_group_empty">Nobody is in this group.</string>
+    <string name="team_role_group_people">Who is in this group</string>
+    <string name="team_role_manages">Can manage</string>
+    <string name="team_role_no_rules">No rule lets it reach anything.</string>
+    <string name="team_role_not_in_force">Counts once the policy is saved again</string>
+    <string name="team_role_not_in_team">Not in the team</string>
+    <string name="team_role_people">Who has this role</string>
+    <string name="team_role_rule_number">Rule %1$s</string>
+    <string name="team_role_rule_request">Only after someone approves a request</string>
+    <string name="team_role_rules_shown">The first %1$s of %2$s rules</string>
+    <string name="team_role_tag">Tag</string>
+    <string name="team_role_tag_devices">Devices with this tag</string>
+    <string name="team_role_tag_empty">No device has this tag.</string>
+    <string name="team_role_tag_owners">Who may give this tag</string>
+    <string name="team_roles">Roles</string>
+    <string name="team_roles_block">The team’s addresses</string>
+    <string name="team_roles_block_services">Kept for the team’s services</string>
+    <string name="team_roles_block_taken">%1$s of %2$s addresses taken</string>
+    <string name="team_roles_default_policy">This team uses the policy that every team starts with.</string>
+    <string name="team_roles_forked">The team’s log contradicts itself, so nothing from it is shown.</string>
+    <string name="team_roles_not_held">This device hasn’t checked the team’s policy yet.</string>
+    <string name="team_roles_policy_groups">Groups and tags in the policy</string>
+    <string name="team_roles_range">Address range</string>
+    <string name="team_roles_range_none">Not set up</string>
     <string name="team_roles_rules">Roles and access rules</string>
+    <string name="team_roles_search">Search roles, groups and tags</string>
+    <string name="team_roles_upgrade">The team’s policy has rules that this version of the app can’t read. Update the app.</string>
     <string name="team_scope_all">Everything</string>
     <string name="team_scope_policy">Access rules</string>
     <string name="team_seats_full">Every seat is taken. Whoever accepts the invitation waits until one is free or added.</string>
@@ -6084,6 +6121,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d unread reply from support</item>
         <item quantity="other">%1$d unread replies from support</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d device</item>
+        <item quantity="other">%1$d devices</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d rule</item>
+        <item quantity="other">%1$d rules</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Total referrals: %1$d</item>

@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">برای دریافت دوبارهٔ مکان ضربه بزنید.</string>
     <string name="team_access">دسترسی</string>
     <string name="team_add">افزودن به تیم</string>
+    <string name="team_ask">درخواست ورود</string>
+    <string name="team_ask_about">شما در تیم هستید، اما این دستگاه هنوز در شبکهٔ آن نیست. دعوت‌نامه‌تان را بچسبانید تا از فرستندهٔ آن درخواست کنید.</string>
+    <string name="team_ask_again">درخواست دوباره</string>
+    <string name="team_ask_compare">کسی که شما را دعوت کرده برای این دستگاه یک شمارهٔ امنیتی می‌بیند. به او زنگ بزنید یا او را ببینید و مطمئن شوید همین شماره است. آن را در همان گفتگو یا ایمیلی که دعوت‌نامه در آن آمد مقایسه نکنید.</string>
+    <string name="team_ask_in">این دستگاه در شبکهٔ تیم است.</string>
+    <string name="team_ask_other_team">این دعوت‌نامه برای تیم دیگری است.</string>
+    <string name="team_ask_part">پایان این دعوت‌نامه جا افتاده است. کل پیوند را بچسبانید.</string>
+    <string name="team_ask_waits">در انتظار این‌که کسی این دستگاه را راه بدهد</string>
     <string name="team_audit_api_key_created">کلید API ایجاد شد</string>
     <string name="team_audit_api_key_deleted">کلید API حذف شد</string>
     <string name="team_audit_app_disconnected">اتصال برنامهٔ یک نفر قطع شد</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">در این دستگاه امضا شد. با آنلاین شدن شما اعمال می‌شود.</string>
     <string name="team_remove_projects">پروژه‌هایی که کلید تازه می‌گیرند</string>
     <string name="team_removed">حذف شد. دسترسی او پایان یافت.</string>
+    <string name="team_role_directory">ارائه‌دهندهٔ هویت آن را نگه می‌دارد</string>
+    <string name="team_role_empty">هیچ‌کس این نقش را ندارد.</string>
+    <string name="team_role_gone">این دیگر در سیاست نیست.</string>
+    <string name="team_role_group_empty">هیچ‌کس در این گروه نیست.</string>
+    <string name="team_role_group_people">چه کسی در این گروه است</string>
+    <string name="team_role_manages">می‌تواند مدیریت کند</string>
+    <string name="team_role_no_rules">هیچ قانونی اینجا به چیزی دسترسی نمی‌دهد.</string>
+    <string name="team_role_not_in_force">وقتی سیاست دوباره ذخیره شود اعمال می‌شود</string>
+    <string name="team_role_not_in_team">در تیم نیست</string>
+    <string name="team_role_people">چه کسی این نقش را دارد</string>
+    <string name="team_role_rule_number">قانون %1$s</string>
+    <string name="team_role_rule_request">فقط پس از آن‌که کسی درخواستی را تأیید کند</string>
+    <string name="team_role_rules_shown">%1$s قانون اول از %2$s</string>
+    <string name="team_role_tag">برچسب</string>
+    <string name="team_role_tag_devices">دستگاه‌های دارای این برچسب</string>
+    <string name="team_role_tag_empty">هیچ دستگاهی این برچسب را ندارد.</string>
+    <string name="team_role_tag_owners">چه کسی می‌تواند این برچسب را بدهد</string>
+    <string name="team_roles">نقش‌ها</string>
+    <string name="team_roles_block">نشانی‌های تیم</string>
+    <string name="team_roles_block_services">کنار گذاشته برای سرویس‌های تیم</string>
+    <string name="team_roles_block_taken">%1$s از %2$s نشانی گرفته شده است</string>
+    <string name="team_roles_default_policy">این تیم از سیاستی استفاده می‌کند که هر تیم با آن شروع می‌کند.</string>
+    <string name="team_roles_forked">گزارش رویدادهای تیم با خودش نمی‌خواند، پس چیزی از آن نشان داده نمی‌شود.</string>
+    <string name="team_roles_not_held">این دستگاه هنوز سیاست تیم را بررسی نکرده است.</string>
+    <string name="team_roles_policy_groups">گروه‌ها و برچسب‌های سیاست</string>
+    <string name="team_roles_range">بازهٔ نشانی‌ها</string>
+    <string name="team_roles_range_none">تنظیم نشده</string>
     <string name="team_roles_rules">نقش‌ها و قواعد دسترسی</string>
+    <string name="team_roles_search">جستجوی نقش‌ها، گروه‌ها و برچسب‌ها</string>
+    <string name="team_roles_upgrade">سیاست تیم قانون‌هایی دارد که این نسخهٔ برنامه نمی‌تواند بخواند. برنامه را به‌روز کنید.</string>
     <string name="team_scope_all">همه‌چیز</string>
     <string name="team_scope_policy">قوانین دسترسی</string>
     <string name="team_seats_full">همهٔ جایگاه‌ها پر است. کسی که دعوت را بپذیرد تا خالی یا اضافه شدن جایی منتظر می‌ماند.</string>
@@ -6006,6 +6043,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d پاسخ خوانده‌نشده از پشتیبانی</item>
         <item quantity="other">%1$d پاسخ خوانده‌نشده از پشتیبانی</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d دستگاه</item>
+        <item quantity="other">%1$d دستگاه</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d قانون</item>
+        <item quantity="other">%1$d قانون</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">مجموع دعوت‌ها: %1$d</item>

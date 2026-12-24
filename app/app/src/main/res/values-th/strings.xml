@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">แตะเพื่อลองใหม่อีกครั้ง</string>
     <string name="team_access">การเข้าถึง</string>
     <string name="team_add">เพิ่มเข้าทีม</string>
+    <string name="team_ask">ขอเข้าใช้งาน</string>
+    <string name="team_ask_about">คุณอยู่ในทีมแล้ว แต่อุปกรณ์นี้ยังไม่อยู่ในเครือข่ายของทีม วางคำเชิญของคุณเพื่อขอจากคนที่ส่งมา</string>
+    <string name="team_ask_again">ขออีกครั้ง</string>
+    <string name="team_ask_compare">คนที่เชิญคุณจะเห็นหมายเลขความปลอดภัยของอุปกรณ์นี้ โทรหาหรือพบเขา แล้วตรวจว่าเป็นหมายเลขนี้ อย่าเทียบกันในแชตหรืออีเมลที่คำเชิญส่งมา</string>
+    <string name="team_ask_in">อุปกรณ์นี้อยู่ในเครือข่ายของทีมแล้ว</string>
+    <string name="team_ask_other_team">คำเชิญนี้เป็นของทีมอื่น</string>
+    <string name="team_ask_part">ส่วนท้ายของคำเชิญนี้หายไป วางลิงก์ทั้งหมด</string>
+    <string name="team_ask_waits">กำลังรอให้ใครสักคนอนุญาตอุปกรณ์นี้</string>
     <string name="team_audit_api_key_created">สร้างคีย์ API แล้ว</string>
     <string name="team_audit_api_key_deleted">ลบคีย์ API แล้ว</string>
     <string name="team_audit_app_disconnected">ยกเลิกการเชื่อมต่อแอปของบุคคลหนึ่งแล้ว</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">ลงนามบนอุปกรณ์นี้แล้ว จะมีผลเมื่อคุณออนไลน์</string>
     <string name="team_remove_projects">โปรเจกต์ที่จะได้คีย์ใหม่</string>
     <string name="team_removed">นำออกแล้ว การเข้าถึงสิ้นสุดลง</string>
+    <string name="team_role_directory">ผู้ให้บริการข้อมูลประจำตัวเป็นผู้ดูแล</string>
+    <string name="team_role_empty">ไม่มีใครมีบทบาทนี้</string>
+    <string name="team_role_gone">ไม่มีรายการนี้ในนโยบายแล้ว</string>
+    <string name="team_role_group_empty">ไม่มีใครอยู่ในกลุ่มนี้</string>
+    <string name="team_role_group_people">ใครอยู่ในกลุ่มนี้</string>
+    <string name="team_role_manages">จัดการได้</string>
+    <string name="team_role_no_rules">ไม่มีกฎใดให้สิทธิ์เข้าถึงสิ่งใดที่นี่</string>
+    <string name="team_role_not_in_force">มีผลเมื่อบันทึกนโยบายอีกครั้ง</string>
+    <string name="team_role_not_in_team">ไม่ได้อยู่ในทีม</string>
+    <string name="team_role_people">ใครมีบทบาทนี้</string>
+    <string name="team_role_rule_number">กฎ %1$s</string>
+    <string name="team_role_rule_request">เฉพาะหลังจากมีคนอนุมัติคำขอ</string>
+    <string name="team_role_rules_shown">กฎ %1$s ข้อแรกจาก %2$s ข้อ</string>
+    <string name="team_role_tag">แท็ก</string>
+    <string name="team_role_tag_devices">อุปกรณ์ที่มีแท็กนี้</string>
+    <string name="team_role_tag_empty">ไม่มีอุปกรณ์ที่มีแท็กนี้</string>
+    <string name="team_role_tag_owners">ใครให้แท็กนี้ได้</string>
+    <string name="team_roles">บทบาท</string>
+    <string name="team_roles_block">ที่อยู่ของทีม</string>
+    <string name="team_roles_block_services">กันไว้สำหรับบริการของทีม</string>
+    <string name="team_roles_block_taken">ใช้ที่อยู่ไปแล้ว %1$s จาก %2$s</string>
+    <string name="team_roles_default_policy">ทีมนี้ใช้นโยบายที่ทุกทีมเริ่มต้นใช้</string>
+    <string name="team_roles_forked">บันทึกของทีมขัดแย้งกันเอง จึงไม่แสดงข้อมูลใดจากบันทึกนั้น</string>
+    <string name="team_roles_not_held">อุปกรณ์นี้ยังไม่ได้ตรวจสอบนโยบายของทีม</string>
+    <string name="team_roles_policy_groups">กลุ่มและแท็กในนโยบาย</string>
+    <string name="team_roles_range">ช่วงที่อยู่</string>
+    <string name="team_roles_range_none">ยังไม่ได้ตั้งค่า</string>
     <string name="team_roles_rules">บทบาทและกฎการเข้าถึง</string>
+    <string name="team_roles_search">ค้นหาบทบาท กลุ่ม และแท็ก</string>
+    <string name="team_roles_upgrade">นโยบายของทีมมีกฎที่แอปเวอร์ชันนี้อ่านไม่ได้ โปรดอัปเดตแอป</string>
     <string name="team_scope_all">ทั้งหมด</string>
     <string name="team_scope_policy">กฎการเข้าถึง</string>
     <string name="team_seats_full">ที่นั่งเต็มแล้ว ผู้ที่ตอบรับคำเชิญต้องรอจนมีที่นั่งว่างหรือมีการเพิ่มที่นั่ง</string>
@@ -5913,6 +5950,12 @@
     </plurals>
     <plurals name="support_unread">
         <item quantity="other">การตอบกลับจากฝ่ายสนับสนุนที่ยังไม่ได้อ่าน %1$d รายการ</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="other">%1$d อุปกรณ์</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="other">%1$d กฎ</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="other">จำนวนการแนะนำทั้งหมด: %1$d</item>

@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">स्थान लाने के लिए टैप करें.</string>
     <string name="team_access">एक्सेस</string>
     <string name="team_add">टीम में जोड़ें</string>
+    <string name="team_ask">अंदर आने का अनुरोध</string>
+    <string name="team_ask_about">आप टीम में हैं, लेकिन यह डिवाइस अभी उसके नेटवर्क में नहीं है। अपना निमंत्रण पेस्ट करें, ताकि उसे भेजने वाले से पूछा जा सके।</string>
+    <string name="team_ask_again">फिर से पूछें</string>
+    <string name="team_ask_compare">जिसने आपको बुलाया है, उसे इस डिवाइस का सुरक्षा नंबर दिखता है। उन्हें कॉल करें या उनसे मिलें और देखें कि यही नंबर है। इसे उस चैट या मेल में न मिलाएँ जिसमें निमंत्रण आया था।</string>
+    <string name="team_ask_in">यह डिवाइस टीम के नेटवर्क में है।</string>
+    <string name="team_ask_other_team">यह निमंत्रण किसी और टीम का है।</string>
+    <string name="team_ask_part">इस निमंत्रण का आख़िरी हिस्सा नहीं है। पूरा लिंक पेस्ट करें।</string>
+    <string name="team_ask_waits">इंतज़ार है कि कोई इस डिवाइस को अंदर आने दे</string>
     <string name="team_audit_api_key_created">API कुंजी बनाई गई</string>
     <string name="team_audit_api_key_deleted">API कुंजी मिटाई गई</string>
     <string name="team_audit_app_disconnected">एक व्यक्ति का ऐप डिस्कनेक्ट किया गया</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">इस डिवाइस पर हस्ताक्षर हो गए। आपके ऑनलाइन होते ही लागू होगा।</string>
     <string name="team_remove_projects">नई कुंजी पाने वाले प्रोजेक्ट</string>
     <string name="team_removed">हटा दिया गया। उनकी पहुँच खत्म हो गई।</string>
+    <string name="team_role_directory">पहचान प्रदाता इसे बनाए रखता है</string>
+    <string name="team_role_empty">यह भूमिका किसी के पास नहीं है।</string>
+    <string name="team_role_gone">यह अब नीति में नहीं है।</string>
+    <string name="team_role_group_empty">इस समूह में कोई नहीं है।</string>
+    <string name="team_role_group_people">इस समूह में कौन है</string>
+    <string name="team_role_manages">प्रबंधित कर सकते हैं</string>
+    <string name="team_role_no_rules">कोई नियम यहाँ किसी चीज़ तक पहुँच नहीं देता।</string>
+    <string name="team_role_not_in_force">नीति दोबारा सेव होने पर लागू होगा</string>
+    <string name="team_role_not_in_team">टीम में नहीं</string>
+    <string name="team_role_people">यह भूमिका किसके पास है</string>
+    <string name="team_role_rule_number">नियम %1$s</string>
+    <string name="team_role_rule_request">केवल किसी के अनुरोध मंज़ूर करने के बाद</string>
+    <string name="team_role_rules_shown">%2$s में से पहले %1$s नियम</string>
+    <string name="team_role_tag">टैग</string>
+    <string name="team_role_tag_devices">इस टैग वाले डिवाइस</string>
+    <string name="team_role_tag_empty">किसी डिवाइस पर यह टैग नहीं है।</string>
+    <string name="team_role_tag_owners">यह टैग कौन दे सकता है</string>
+    <string name="team_roles">भूमिकाएँ</string>
+    <string name="team_roles_block">टीम के पते</string>
+    <string name="team_roles_block_services">टीम की सेवाओं के लिए रखे गए</string>
+    <string name="team_roles_block_taken">%2$s में से %1$s पते लिए जा चुके हैं</string>
+    <string name="team_roles_default_policy">यह टीम वही नीति इस्तेमाल करती है जिससे हर टीम शुरू होती है।</string>
+    <string name="team_roles_forked">टीम का लॉग ख़ुद से मेल नहीं खाता, इसलिए उससे कुछ नहीं दिखाया जाता।</string>
+    <string name="team_roles_not_held">इस डिवाइस ने अभी टीम की नीति नहीं जाँची है।</string>
+    <string name="team_roles_policy_groups">नीति में समूह और टैग</string>
+    <string name="team_roles_range">पता सीमा</string>
+    <string name="team_roles_range_none">सेट अप नहीं है</string>
     <string name="team_roles_rules">भूमिकाएँ और एक्सेस के नियम</string>
+    <string name="team_roles_search">भूमिकाएँ, समूह और टैग खोजें</string>
+    <string name="team_roles_upgrade">टीम की नीति में ऐसे नियम हैं जिन्हें ऐप का यह वर्शन नहीं पढ़ सकता। ऐप अपडेट करें।</string>
     <string name="team_scope_all">सब कुछ</string>
     <string name="team_scope_policy">एक्सेस के नियम</string>
     <string name="team_seats_full">सभी सीटें भरी हैं। न्योता स्वीकार करने वाला कोई सीट खाली होने या जुड़ने तक इंतज़ार करता है।</string>
@@ -6006,6 +6043,14 @@
     <plurals name="support_unread">
         <item quantity="one">सहायता का %1$d अपठित जवाब</item>
         <item quantity="other">सहायता के %1$d अपठित जवाब</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d डिवाइस</item>
+        <item quantity="other">%1$d डिवाइस</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d नियम</item>
+        <item quantity="other">%1$d नियम</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">कुल रेफ़रल: %1$d</item>

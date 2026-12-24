@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">Tippen, um den Standort erneut zu ermitteln.</string>
     <string name="team_access">Zugriff</string>
     <string name="team_add">Zum Team hinzufügen</string>
+    <string name="team_ask">Um Zugang bitten</string>
+    <string name="team_ask_about">Du bist im Team, aber dieses Gerät ist noch nicht in seinem Netzwerk. Füge deine Einladung ein, um die Person zu fragen, die sie geschickt hat.</string>
+    <string name="team_ask_again">Erneut fragen</string>
+    <string name="team_ask_compare">Die Person, die dich eingeladen hat, sieht eine Sicherheitsnummer für dieses Gerät. Ruf sie an oder triff sie und prüfe, ob es diese ist. Vergleicht sie nicht in dem Chat oder der E-Mail, in der die Einladung kam.</string>
+    <string name="team_ask_in">Dieses Gerät ist im Netzwerk des Teams.</string>
+    <string name="team_ask_other_team">Diese Einladung ist für ein anderes Team.</string>
+    <string name="team_ask_part">Das Ende dieser Einladung fehlt. Füge den ganzen Link ein.</string>
+    <string name="team_ask_waits">Wartet, bis jemand dieses Gerät hineinlässt</string>
     <string name="team_audit_api_key_created">API-Schlüssel erstellt</string>
     <string name="team_audit_api_key_deleted">API-Schlüssel gelöscht</string>
     <string name="team_audit_app_disconnected">Die App einer Person wurde getrennt</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">Auf diesem Gerät signiert. Es gilt, sobald du online bist.</string>
     <string name="team_remove_projects">Projekte mit neuem Schlüssel</string>
     <string name="team_removed">Entfernt. Der Zugriff ist beendet.</string>
+    <string name="team_role_directory">Vom Identitätsanbieter gepflegt</string>
+    <string name="team_role_empty">Niemand hat diese Rolle.</string>
+    <string name="team_role_gone">Das gibt es in der Richtlinie nicht mehr.</string>
+    <string name="team_role_group_empty">Niemand ist in dieser Gruppe.</string>
+    <string name="team_role_group_people">Wer in dieser Gruppe ist</string>
+    <string name="team_role_manages">Kann verwalten</string>
+    <string name="team_role_no_rules">Keine Regel gibt hier Zugriff auf etwas.</string>
+    <string name="team_role_not_in_force">Gilt, sobald die Richtlinie wieder gespeichert wird</string>
+    <string name="team_role_not_in_team">Nicht im Team</string>
+    <string name="team_role_people">Wer diese Rolle hat</string>
+    <string name="team_role_rule_number">Regel %1$s</string>
+    <string name="team_role_rule_request">Nur wenn jemand eine Anfrage genehmigt</string>
+    <string name="team_role_rules_shown">Die ersten %1$s von %2$s Regeln</string>
+    <string name="team_role_tag">Tag</string>
+    <string name="team_role_tag_devices">Geräte mit diesem Tag</string>
+    <string name="team_role_tag_empty">Kein Gerät hat diesen Tag.</string>
+    <string name="team_role_tag_owners">Wer diesen Tag vergeben darf</string>
+    <string name="team_roles">Rollen</string>
+    <string name="team_roles_block">Die Adressen des Teams</string>
+    <string name="team_roles_block_services">Für die Dienste des Teams reserviert</string>
+    <string name="team_roles_block_taken">%1$s von %2$s Adressen vergeben</string>
+    <string name="team_roles_default_policy">Dieses Team nutzt die Richtlinie, mit der jedes Team beginnt.</string>
+    <string name="team_roles_forked">Das Protokoll des Teams widerspricht sich, deshalb wird nichts daraus gezeigt.</string>
+    <string name="team_roles_not_held">Dieses Gerät hat die Richtlinie des Teams noch nicht geprüft.</string>
+    <string name="team_roles_policy_groups">Gruppen und Tags in der Richtlinie</string>
+    <string name="team_roles_range">Adressbereich</string>
+    <string name="team_roles_range_none">Nicht eingerichtet</string>
     <string name="team_roles_rules">Rollen und Zugriffsregeln</string>
+    <string name="team_roles_search">Rollen, Gruppen und Tags suchen</string>
+    <string name="team_roles_upgrade">Die Richtlinie des Teams hat Regeln, die diese Version der App nicht lesen kann. Aktualisiere die App.</string>
     <string name="team_scope_all">Alles</string>
     <string name="team_scope_policy">Zugriffsregeln</string>
     <string name="team_seats_full">Alle Plätze sind belegt. Wer die Einladung annimmt, wartet, bis einer frei wird oder dazukommt.</string>
@@ -6006,6 +6043,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d ungelesene Antwort vom Support</item>
         <item quantity="other">%1$d ungelesene Antworten vom Support</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d Gerät</item>
+        <item quantity="other">%1$d Geräte</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d Regel</item>
+        <item quantity="other">%1$d Regeln</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Gesamtanzahl Empfehlungen: %1$d</item>

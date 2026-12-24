@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">Tik om te proberen de locatie op te halen.</string>
     <string name="team_access">Toegang</string>
     <string name="team_add">Toevoegen aan het team</string>
+    <string name="team_ask">Vragen om toegang</string>
+    <string name="team_ask_about">Je zit in het team, maar dit apparaat zit nog niet in het netwerk ervan. Plak je uitnodiging om het te vragen aan wie die heeft gestuurd.</string>
+    <string name="team_ask_again">Opnieuw vragen</string>
+    <string name="team_ask_compare">Wie je heeft uitgenodigd, ziet een veiligheidsnummer voor dit apparaat. Bel of ontmoet die persoon en controleer of het dit nummer is. Vergelijk het niet in de chat of mail waarin de uitnodiging kwam.</string>
+    <string name="team_ask_in">Dit apparaat zit in het netwerk van het team.</string>
+    <string name="team_ask_other_team">Deze uitnodiging is voor een ander team.</string>
+    <string name="team_ask_part">Het einde van deze uitnodiging ontbreekt. Plak de hele link.</string>
+    <string name="team_ask_waits">Wachten tot iemand dit apparaat binnenlaat</string>
     <string name="team_audit_api_key_created">API-sleutel gemaakt</string>
     <string name="team_audit_api_key_deleted">API-sleutel verwijderd</string>
     <string name="team_audit_app_disconnected">De app van een persoon is ontkoppeld</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">Op dit apparaat ondertekend. Het geldt zodra je online bent.</string>
     <string name="team_remove_projects">Projecten die een nieuwe sleutel krijgen</string>
     <string name="team_removed">Verwijderd. De toegang is beëindigd.</string>
+    <string name="team_role_directory">Beheerd door de identiteitsprovider</string>
+    <string name="team_role_empty">Niemand heeft deze rol.</string>
+    <string name="team_role_gone">Dit staat niet meer in het beleid.</string>
+    <string name="team_role_group_empty">Er zit niemand in deze groep.</string>
+    <string name="team_role_group_people">Wie in deze groep zit</string>
+    <string name="team_role_manages">Kan beheren</string>
+    <string name="team_role_no_rules">Geen enkele regel geeft hier toegang tot iets.</string>
+    <string name="team_role_not_in_force">Telt zodra het beleid opnieuw wordt opgeslagen</string>
+    <string name="team_role_not_in_team">Niet in het team</string>
+    <string name="team_role_people">Wie deze rol heeft</string>
+    <string name="team_role_rule_number">Regel %1$s</string>
+    <string name="team_role_rule_request">Alleen nadat iemand een verzoek goedkeurt</string>
+    <string name="team_role_rules_shown">De eerste %1$s van %2$s regels</string>
+    <string name="team_role_tag">Tag</string>
+    <string name="team_role_tag_devices">Apparaten met deze tag</string>
+    <string name="team_role_tag_empty">Geen apparaat heeft deze tag.</string>
+    <string name="team_role_tag_owners">Wie deze tag mag geven</string>
+    <string name="team_roles">Rollen</string>
+    <string name="team_roles_block">De adressen van het team</string>
+    <string name="team_roles_block_services">Gereserveerd voor de diensten van het team</string>
+    <string name="team_roles_block_taken">%1$s van %2$s adressen bezet</string>
+    <string name="team_roles_default_policy">Dit team gebruikt het beleid waarmee elk team begint.</string>
+    <string name="team_roles_forked">Het logboek van het team spreekt zichzelf tegen, dus er wordt niets van getoond.</string>
+    <string name="team_roles_not_held">Dit apparaat heeft het beleid van het team nog niet gecontroleerd.</string>
+    <string name="team_roles_policy_groups">Groepen en tags in het beleid</string>
+    <string name="team_roles_range">Adresbereik</string>
+    <string name="team_roles_range_none">Niet ingesteld</string>
     <string name="team_roles_rules">Rollen en toegangsregels</string>
+    <string name="team_roles_search">Rollen, groepen en tags zoeken</string>
+    <string name="team_roles_upgrade">Het beleid van het team heeft regels die deze versie van de app niet kan lezen. Werk de app bij.</string>
     <string name="team_scope_all">Alles</string>
     <string name="team_scope_policy">Toegangsregels</string>
     <string name="team_seats_full">Alle plaatsen zijn bezet. Wie de uitnodiging accepteert, wacht tot er een vrijkomt of bij komt.</string>
@@ -6006,6 +6043,14 @@
     <plurals name="support_unread">
         <item quantity="one">%1$d ongelezen antwoord van support</item>
         <item quantity="other">%1$d ongelezen antwoorden van support</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d apparaat</item>
+        <item quantity="other">%1$d apparaten</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d regel</item>
+        <item quantity="other">%1$d regels</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Totaal aantal verwijzingen: %1$d</item>

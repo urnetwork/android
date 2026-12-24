@@ -5062,6 +5062,14 @@
     <string name="tap_to_refetch">Konumu yeniden almayı denemek için dokunun.</string>
     <string name="team_access">Erişim</string>
     <string name="team_add">Ekibe ekle</string>
+    <string name="team_ask">İçeri alınmayı iste</string>
+    <string name="team_ask_about">Ekiptesin, ama bu cihaz henüz ekibin ağında değil. Göndereninden istemek için davetini yapıştır.</string>
+    <string name="team_ask_again">Yeniden iste</string>
+    <string name="team_ask_compare">Seni davet eden kişi bu cihazın güvenlik numarasını görür. Onu ara ya da onunla buluş ve bu numara olduğunu denetle. Davetin geldiği sohbette veya e-postada karşılaştırma.</string>
+    <string name="team_ask_in">Bu cihaz ekibin ağında.</string>
+    <string name="team_ask_other_team">Bu davet başka bir ekip için.</string>
+    <string name="team_ask_part">Bu davetin sonu eksik. Bağlantının tamamını yapıştır.</string>
+    <string name="team_ask_waits">Birinin bu cihazı içeri alması bekleniyor</string>
     <string name="team_audit_api_key_created">API anahtarı oluşturuldu</string>
     <string name="team_audit_api_key_deleted">API anahtarı silindi</string>
     <string name="team_audit_app_disconnected">Bir kişinin uygulamasının bağlantısı kesildi</string>
@@ -5212,7 +5220,36 @@
     <string name="team_remove_pending">Bu cihazda imzalandı. Çevrimiçi olduğunuzda geçerli olur.</string>
     <string name="team_remove_projects">Yeni anahtar alacak projeler</string>
     <string name="team_removed">Kaldırıldı. Erişimi sona erdi.</string>
+    <string name="team_role_directory">Kimlik sağlayıcısı yönetiyor</string>
+    <string name="team_role_empty">Bu rol kimsede yok.</string>
+    <string name="team_role_gone">Bu artık ilkede yok.</string>
+    <string name="team_role_group_empty">Bu grupta kimse yok.</string>
+    <string name="team_role_group_people">Bu grupta kim var</string>
+    <string name="team_role_manages">Yönetebildikleri</string>
+    <string name="team_role_no_rules">Hiçbir kural burada bir şeye erişim vermiyor.</string>
+    <string name="team_role_not_in_force">İlke yeniden kaydedildiğinde geçerli olur</string>
+    <string name="team_role_not_in_team">Ekipte değil</string>
+    <string name="team_role_people">Bu rol kimde</string>
+    <string name="team_role_rule_number">Kural %1$s</string>
+    <string name="team_role_rule_request">Yalnızca biri isteği onayladıktan sonra</string>
+    <string name="team_role_rules_shown">%2$s kuralın ilk %1$s tanesi</string>
+    <string name="team_role_tag">Etiket</string>
+    <string name="team_role_tag_devices">Bu etiketi taşıyan cihazlar</string>
+    <string name="team_role_tag_empty">Bu etiketi taşıyan cihaz yok.</string>
+    <string name="team_role_tag_owners">Bu etiketi kim verebilir</string>
+    <string name="team_roles">Roller</string>
+    <string name="team_roles_block">Ekibin adresleri</string>
+    <string name="team_roles_block_services">Ekibin hizmetlerine ayrıldı</string>
+    <string name="team_roles_block_taken">%2$s adresten %1$s tanesi dolu</string>
+    <string name="team_roles_default_policy">Bu ekip, her ekibin başladığı ilkeyi kullanıyor.</string>
+    <string name="team_roles_forked">Ekibin günlüğü kendisiyle çelişiyor, bu yüzden ondan hiçbir şey gösterilmiyor.</string>
+    <string name="team_roles_not_held">Bu cihaz ekibin ilkesini henüz denetlemedi.</string>
+    <string name="team_roles_policy_groups">İlkedeki gruplar ve etiketler</string>
+    <string name="team_roles_range">Adres aralığı</string>
+    <string name="team_roles_range_none">Ayarlanmadı</string>
     <string name="team_roles_rules">Roller ve erişim kuralları</string>
+    <string name="team_roles_search">Rol, grup ve etiket ara</string>
+    <string name="team_roles_upgrade">Ekibin ilkesinde uygulamanın bu sürümünün okuyamadığı kurallar var. Uygulamayı güncelle.</string>
     <string name="team_scope_all">Her şey</string>
     <string name="team_scope_policy">Erişim kuralları</string>
     <string name="team_seats_full">Tüm koltuklar dolu. Daveti kabul eden kişi, biri boşalana veya eklenene kadar bekler.</string>
@@ -6006,6 +6043,14 @@
     <plurals name="support_unread">
         <item quantity="one">Destekten %1$d okunmamış yanıt</item>
         <item quantity="other">Destekten %1$d okunmamış yanıt</item>
+    </plurals>
+    <plurals name="team_roles_devices">
+        <item quantity="one">%1$d cihaz</item>
+        <item quantity="other">%1$d cihaz</item>
+    </plurals>
+    <plurals name="team_roles_rule_count">
+        <item quantity="one">%1$d kural</item>
+        <item quantity="other">%1$d kural</item>
     </plurals>
     <plurals name="total_referral_count">
         <item quantity="one">Toplam davet: %1$d</item>
