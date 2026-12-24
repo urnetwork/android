@@ -123,6 +123,7 @@ import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
 import com.bringyour.network.ui.account.storage.StorageScreen
+import com.bringyour.network.ui.account.team.DeviceApprovalScreen
 import com.bringyour.network.ui.account.team.TeamInviteLinks
 import com.bringyour.network.ui.account.team.TeamJoinScreen
 import com.bringyour.network.ui.account.team.TeamScreen
@@ -2537,6 +2538,20 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition()
                 ) {
                     TeamJoinScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+                }
+                composable<Route.DeviceApproval>(
+                    enterTransition = NavigationAnimations.enterTransition(),
+                    exitTransition = NavigationAnimations.exitTransition(),
+                    popEnterTransition = NavigationAnimations.popEnterTransition(),
+                    popExitTransition = NavigationAnimations.popExitTransition()
+                ) { entry ->
+                    val device = entry.toRoute<Route.DeviceApproval>()
+                    DeviceApprovalScreen(
+                        viewModel = hiltViewModel(entry),
+                        approvalId = device.approvalId,
+                        sidecarId = device.sidecarId,
+                        onBack = { if (navController.currentBackStackEntry === entry) navController.popBackStack() },
+                    )
                 }
                 composable<Route.Bridge>(
                     enterTransition = NavigationAnimations.enterTransition(),

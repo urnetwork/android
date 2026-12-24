@@ -30,6 +30,7 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
@@ -64,7 +65,8 @@ internal interface BridgeActions {
     fun openEveryone() = Unit
     fun openEntry(key: String) = Unit
     fun openSignIn(entry: BridgeEntryUi) = Unit
-    fun search(query: String) = Unit
+    fun searchDevices(query: String) = Unit
+    fun searchEndpoints(query: String) = Unit
     fun filter(filterId: String) = Unit
     fun moreDevices() = Unit
     fun earlierDevices() = Unit
@@ -126,7 +128,11 @@ private fun bridgeActions(viewModel: BridgeViewModel) = object : BridgeActions {
     override fun openEntry(key: String) = viewModel.openEntry(key)
     override fun openSignIn(entry: BridgeEntryUi) = viewModel.openSignIn(entry)
 
-    override fun search(query: String) {
+    override fun searchDevices(query: String) {
+        controller?.setDevicesQuery(query)
+    }
+
+    override fun searchEndpoints(query: String) {
         controller?.setQuery(query)
     }
 
@@ -233,7 +239,7 @@ internal fun BridgeDevicesFrame(ui: BridgeUi?, host: SidecarHostState, actions: 
             head = {
                 if (ui != null) {
                     live(ui.live, onOpen = { disclosing = true }, onRetry = actions::refresh)
-                    if (ui.showDeviceSearch) block("search") { BridgeSearch(ui.query, R.string.bridge_search_devices, actions) }
+                    if (ui.showDeviceSearch) block("search") { BridgeSearch(ui.devicesQuery, R.string.bridge_search_devices, onSearch = actions::searchDevices) }
                 }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 4) {
                     if (ui == null) return@read
@@ -271,17 +277,21 @@ private fun KitColumnScope.live(live: BridgeLiveUi, onOpen: () -> Unit, onRetry:
     when (live.stateId) {
         Sdk.SidecarBridgeLiveReview -> block("live") {
             KitAttention(
-                title = stringResource(R.string.bridge_live_updates),
-                body = live.disclosure?.summary,
+                title = stringResource(R.string.bridge_not_live),
+                body = stringResource(R.string.bridge_not_live_you),
                 actions = listOf(KitAction(stringResource(R.string.other_device_review), onClick = onOpen)),
             )
         }
         Sdk.SidecarBridgeLiveNetwork -> group("live") {
-            KitRow(stringResource(R.string.bridge_live_updates), end = KitEnd.Status(KitDot.Waiting, stringResource(R.string.network_menu_badge_waiting)))
+            KitRow(
+                stringResource(R.string.bridge_not_live),
+                supporting = stringResource(R.string.bridge_not_live_admin),
+                leading = { KitDotMark(KitDot.Waiting) },
+            )
         }
         Sdk.SidecarBridgeLiveUnknown -> group("live") {
             KitRow(
-                stringResource(R.string.bridge_live_updates),
+                stringResource(R.string.bridge_not_live),
                 supporting = stringResource(R.string.bridge_publish_unavailable),
                 end = KitEnd.Act(KitAction(stringResource(R.string.retry), onClick = onRetry)),
             )
@@ -295,7 +305,7 @@ private fun BridgeDisclosureSheet(live: BridgeLiveUi, text: BridgeDisclosureUi, 
     // the person has all of it open, which the acknowledgment rests on
     LaunchedEffect(text.version) { actions.openDisclosure(text.version) }
     KitSheet(
-        title = stringResource(R.string.bridge_live_updates),
+        title = stringResource(R.string.bridge_share_list),
         onDismiss = onDismiss,
         foot = {
             if (live.failed) KitNote(stringResource(R.string.bridge_publish_unavailable), Modifier.padding(bottom = KitSpace.s))
@@ -331,13 +341,14 @@ private fun ColumnScope.BridgeDisclosed(@StringRes title: Int, lines: List<Strin
 }
 
 @Composable
-private fun BridgeSearch(query: String, @StringRes label: Int, actions: BridgeActions) {
-    var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query)) }
+private fun BridgeSearch(query: String, @StringRes label: Int, deviceId: String? = null, onSearch: (String) -> Unit) {
+    // another device's endpoints start with an empty search
+    var typed by rememberSaveable(deviceId, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(query)) }
     KitSearch(
         value = typed,
         onChange = {
             typed = it
-            actions.search(it.text)
+            onSearch(it.text)
         },
         label = stringResource(label),
     )
@@ -363,7 +374,9 @@ internal fun BridgeEndpointsFrame(ui: BridgeUi?, host: SidecarHostState, actions
             onFollowing = { actions.atStart(true, it) },
             groupTitle = { sections[it].orEmpty() },
             head = {
-                if (ui?.showEndpointSearch == true) block("search") { BridgeSearch(ui.query, R.string.bridge_search_endpoints, actions) }
+                if (ui?.showEndpointSearch == true) {
+                    block("search") { BridgeSearch(ui.query, R.string.bridge_search_endpoints, device?.key, actions::searchEndpoints) }
+                }
                 if (ui != null && device == null && 1 < ui.filters.size) block("filters") { BridgeFilters(ui, sections, actions) }
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                     if (ui == null) return@read
