@@ -139,17 +139,19 @@ private fun TrustSheet(ui: ProgramUi, actions: ProgramActions) {
 
 /** What refining each run costs and shows its provider, or that it stops; then the change. */
 @Composable
-private fun RefineSheet(ui: ProgramUi, actions: ProgramActions) {
+internal fun RefineSheet(ui: ProgramUi, actions: ProgramActions) {
     val terms = ui.refine
     val off = terms?.on == false
     val act = stringResource(if (off) R.string.turn_off else R.string.turn_on)
+    val asked = if (off) null else rememberKitAsked(remember(terms) { terms?.toString().orEmpty() })
     KitSheet(
         title = stringResource(if (off) R.string.programs_refine_off else R.string.programs_refine_runs),
         onDismiss = actions::closeSheet,
         foot = {
             // another look at the same change
-            ReviewFoot(ui.review, act, { terms?.let { actions.reviewRefine(it.on, it.model) } }, actions::confirm)
+            ReviewFoot(ui.review, act, { terms?.let { actions.reviewRefine(it.on, it.model) } }, actions::confirm, read = asked == null || asked.read)
         },
+        asked = asked,
     ) {
         when {
             terms == null -> if (ui.review.reviewing) KitSkeleton(3)

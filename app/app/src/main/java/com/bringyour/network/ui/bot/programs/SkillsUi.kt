@@ -92,7 +92,10 @@ internal data class SkillValues(
     val budgetMonthNanoUsd: Long,
     val licences: List<SkillLicence>,
     val featured: Boolean,
-)
+) {
+    /** Which version of which source a yes is to, whatever the person sets on it. */
+    val asked get() = source + "\n" + ref + "\n" + commit
+}
 
 /** Who runs its machine, what that provider could see, and what machine and model cost. */
 @Immutable

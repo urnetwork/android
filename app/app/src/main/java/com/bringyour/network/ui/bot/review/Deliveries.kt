@@ -172,7 +172,7 @@ internal fun DeliveryCard(delivery: Delivery, actions: DeliveriesActions) {
                 KitAction(stringResource(R.string.delivery_review_dont_send), enabled = delivery.canRefuse && !delivery.acting) {
                     actions.refuse(delivery.key, delivery.revision)
                 },
-                KitAction(stringResource(R.string.delivery_review_send_anyway), enabled = delivery.canSend && !delivery.acting) {
+                KitAction(stringResource(R.string.delivery_review_send_anyway), enabled = delivery.canSend && !delivery.acting, agrees = true) {
                     actions.send(delivery.key, delivery.revision)
                 },
                 KitAction(stringResource(R.string.delivery_review_open), enabled = delivery.runId.isNotEmpty()) { actions.openRun(delivery.runId) },

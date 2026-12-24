@@ -34,6 +34,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.sdk.Sdk
 
@@ -101,7 +102,7 @@ internal fun GitSheets(ui: GitUi, actions: GitActions, sheet: GitSheet, about: S
 
 /** What adding a repository or a host asks on its way. */
 @Composable
-private fun GitAskSheet(ask: GitAsk, ui: GitUi, actions: GitActions) {
+internal fun GitAskSheet(ask: GitAsk, ui: GitUi, actions: GitActions) {
     when (ask.id) {
         Sdk.SidecarGitAskOwnConnection -> KitConfirm(
             title = stringResource(R.string.git_own_ask),
@@ -112,7 +113,10 @@ private fun GitAskSheet(ask: GitAsk, ui: GitUi, actions: GitActions) {
         )
         Sdk.SidecarGitAskHostKey -> {
             val shown = ask.fingerprint ?: return
-            KitSheet(stringResource(R.string.git_host_key_ask), actions::cancelAsk, foot = { GitHostKeyFoot(shown, ui, actions) }) { GitHostKey(ask, shown) }
+            val asked = rememberKitAsked(ask.hostName + "\n" + shown.typeName + "\n" + shown.text)
+            KitSheet(stringResource(R.string.git_host_key_ask), actions::cancelAsk, foot = { GitHostKeyFoot(shown, ui, actions, asked.read) }, asked = asked) {
+                GitHostKey(ask, shown)
+            }
         }
         Sdk.SidecarGitAskNoKey -> GitKeySheet(
             stringResource(R.string.git_key_first), ui, actions, onDismiss = actions::cancelAsk,
@@ -140,12 +144,17 @@ internal fun GitHostKey(ask: GitAsk, shown: GitFingerprint) {
 }
 
 @Composable
-internal fun GitHostKeyFoot(shown: GitFingerprint, ui: GitUi, actions: GitActions) {
+internal fun GitHostKeyFoot(shown: GitFingerprint, ui: GitUi, actions: GitActions, read: Boolean = true) {
     KitButtonPair(
         secondary = { KitButton(KitAction(stringResource(R.string.cancel), onClick = actions::cancelAsk), KitWeight.Secondary, fill = true) },
         primary = {
             // the yes names the key that was read, so one that changed meanwhile isn't agreed to
-            KitButton(KitAction(stringResource(R.string.git_host_key_yes), onClick = { actions.confirmHost(shown.text) }), KitWeight.Primary, fill = true, busy = ui.actId.isNotEmpty())
+            KitButton(
+                KitAction(stringResource(R.string.git_host_key_yes), enabled = read) { actions.confirmHost(shown.text) },
+                KitWeight.Primary,
+                fill = true,
+                busy = ui.actId.isNotEmpty(),
+            )
         },
     )
 }

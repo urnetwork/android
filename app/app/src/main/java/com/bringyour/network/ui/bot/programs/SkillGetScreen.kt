@@ -14,7 +14,6 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMoney
@@ -27,6 +26,7 @@ import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.network.ui.kit.rememberKitFolds
 import com.bringyour.sdk.Sdk
 
@@ -57,6 +57,7 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
     val text = skillText(ui?.skill?.commands.isNullOrEmpty())
     val folds = rememberKitFolds(preview?.itemCount ?: 0)
     val kinds = preview?.groups.orEmpty().associate { (kind, _) -> kind to itemKindWord(kind) }
+    val asked = if (preview == null || done || ui?.notYet == true) null else rememberKitAskedPage(preview.values.asked)
     KitScreen(
         title = ui?.skill?.name ?: stringResource(if (ui?.copyOf.isNullOrEmpty()) R.string.skills_link else R.string.copy),
         onBack = if (!done && review.stageId == Sdk.SidecarReviewStageReview) actions::back else onBack,
@@ -66,10 +67,10 @@ internal fun SkillGetFrame(ui: SkillGetUi?, host: SidecarHostState, actions: Ski
                 KitButton(KitAction(stringResource(R.string.skills_open)) { actions.openImport(ui.receiptName) }, KitWeight.Primary, fill = true)
             })
             ui.notYet -> ({ NotYetNote() })
-            else -> ({ ReviewFoot(review, get, actions::review, actions::get) })
+            else -> ({ ReviewFoot(review, get, actions::review, actions::get, read = asked == null || asked.read) })
         },
     ) {
-        KitColumn {
+        ReviewColumn(asked, review) {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null) return@read
                 if (done) {

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,8 +15,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAsked
+import com.bringyour.network.ui.kit.KitAskedPage
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
@@ -131,6 +135,15 @@ internal fun KitColumnScope.reviewPending(review: ReviewUi) {
             actions = emptyList(),
         )
     }
+}
+
+/**
+ * The column of such a page. What [asked] names was written by another: its
+ * act waits for the end of the page, once there is only the act left to do.
+ */
+@Composable
+internal fun ReviewColumn(asked: KitAsked<LazyListState>?, review: ReviewUi, content: KitColumnScope.() -> Unit) {
+    if (asked == null) KitColumn(content = content) else KitAskedPage(asked, asks = review.stageId == Sdk.SidecarReviewStageReview, content = content)
 }
 
 /**
