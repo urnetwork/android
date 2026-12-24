@@ -372,12 +372,12 @@ internal fun ColumnScope.StartForm(
     }
 }
 
-/** On a phone a tuning runs only while the person is in the app, and what leaving cuts off is played again. */
+/** On a phone a tuning runs only while the person is in the app, and a paid run that leaving cuts off waits for them. */
 @Composable
 private fun KeepOpen(pausesAway: Boolean, charged: Boolean) {
     if (!pausesAway) return
     KitNote(stringResource(R.string.tuning_keep_open))
-    if (charged) KitNote(stringResource(R.string.tuning_away_twice))
+    if (charged) KitNote(stringResource(R.string.tuning_away_paid))
 }
 
 @Composable
