@@ -74,7 +74,7 @@ private fun goAppActions(page: SidecarPage<*, SidecarGoAppViewController, GoAppU
 
         override fun refresh() { controller?.refresh() }
         override fun build() { controller?.build() }
-        override fun addModule(faultKey: String) { controller?.addModule(faultKey) }
+        override fun addModules() { controller?.addModules() }
         override fun cancelBuild() { controller?.cancelBuild() }
         override fun run() { controller?.run() }
         override fun keepPermission(key: String, kept: Boolean) { controller?.keepPermission(key, kept) }

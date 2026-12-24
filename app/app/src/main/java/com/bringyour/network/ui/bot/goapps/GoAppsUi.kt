@@ -189,6 +189,8 @@ internal data class GoAppBuild(
     val totalCount: Long = 0,
     val toolsByteCount: Long = 0,
     val faulty: Boolean = false,
+    // packages that no module of the go.mod has: Add module adds one for each
+    val missingImports: List<String> = emptyList(),
     val missingModules: List<String> = emptyList(),
     val errorText: String = "",
 )
@@ -313,7 +315,12 @@ internal data class GoAppLogUi(
 )
 
 @Immutable
-internal data class GoAppLogLine(override val key: String, val text: String) : KitRowValue
+internal data class GoAppLogLine(
+    override val key: String,
+    val text: String,
+    // this app said it, about the Go app
+    val app: Boolean = false,
+) : KitRowValue
 
 internal fun goAppsController(controller: SidecarGoAppsViewController) = object : KitController<SidecarGoAppsSnapshot, GoAppsUi> {
     override val viewController = controller
@@ -405,6 +412,7 @@ private fun SidecarGoAppSnapshot.toUi(previous: GoAppUi?) = GoAppUi(
         totalCount = build.totalCount,
         toolsByteCount = build.toolsByteCount,
         faulty = build.faulty,
+        missingImports = build.missingImports.values(),
         missingModules = build.missingModules.values(),
         errorText = build.errorText,
     ),
@@ -518,4 +526,4 @@ internal fun goAppLogController(controller: SidecarGoAppLogViewController) = obj
     }
 }
 
-private fun SidecarGoAppLogRow.toLine() = GoAppLogLine(key, text)
+private fun SidecarGoAppLogRow.toLine() = GoAppLogLine(key, text, app = streamId == Sdk.SidecarGoAppLogApp)

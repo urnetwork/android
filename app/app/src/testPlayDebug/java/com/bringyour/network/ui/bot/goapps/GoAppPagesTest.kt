@@ -1,0 +1,204 @@
+package com.bringyour.network.ui.bot.goapps
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.screenshots.BotGoAppsSample
+import com.bringyour.network.screenshots.ScreenshotTest
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.files.goSource
+import com.bringyour.network.ui.bot.programs.ProgramsActions
+import com.bringyour.network.ui.bot.programs.ProgramsFrame
+import com.bringyour.network.ui.bot.programs.ProgramsLinks
+import com.bringyour.network.ui.bot.programs.ProgramsUi
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitShown
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.Sdk
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * What the pages of Go apps lead to and ask for (T13, T73 to T77). When each
+ * thing may be pressed is the sdk controllers' to say, and their tests'.
+ */
+class GoAppPagesTest : ScreenshotTest() {
+    private val sample = BotGoAppsSample
+    private val asked = mutableListOf<String>()
+    private val actions = object : GoAppActions {
+        override fun addModules() { asked += "add modules" }
+        override fun answer(question: GoAppQuestion, accessId: String) { asked += "answer ${question.digest} $accessId" }
+        override fun publish(question: GoAppQuestion) { asked += "publish ${question.digest} ${question.audienceId}" }
+        override fun stop(deviceId: String) { asked += "stop $deviceId" }
+        override fun withdraw(key: String) { asked += "withdraw $key" }
+    }
+    private val links = object : GoAppLinks {
+        override fun edit(address: String, line: Int) { asked += "edit $address:$line" }
+        override fun approvals() { asked += "approvals" }
+    }
+
+    private fun show(content: @Composable () -> Unit) = compose.setContent {
+        URNetworkTheme { Box(Modifier.size(400.dp, 800.dp)) { content() } }
+    }
+
+    private fun page(ui: GoAppUi) = show { GoAppFrame(ui, sample.log, SidecarHostState.Online, actions, links, onBack = {}) }
+
+    private fun build(ui: GoAppUi) = show { GoAppBuildFrame(ui, SidecarHostState.Online, actions, links, onBack = {}) }
+
+    private fun sheet(content: @Composable () -> Unit) = show { Column(Modifier.verticalScroll(rememberScrollState())) { content() } }
+
+    private fun programs(goApps: GoAppsUi?, programs: ProgramsUi) = show {
+        ProgramsFrame(
+            programs, SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
+            goApps = goApps, goActions = object : GoAppsActions { override fun open(key: String) { asked += "open $key" } },
+        )
+    }
+
+    private fun scrollTo(text: String) = compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text))
+
+    private fun inDialog(text: String) = compose.onNode(hasText(text) and hasClickAction() and hasAnyAncestor(isDialog()))
+
+    private fun tap(text: String) = compose.onNodeWithText(text).performClick()
+
+    private val noPrograms = ProgramsUi(
+        read = PageRead(KitShown(KitBody.Empty)), count = 0, large = false, groups = emptyList(), canSearch = false, search = "", activityId = "",
+        kindId = "", placeId = "", found = 0, rows = KitWindow(emptyList(), KitNewest.First), external = emptyList(), partial = false, statusFailed = false,
+    )
+
+    @Test
+    fun theyStandUnderTheProgramsWithTheirOwnHeading() {
+        programs(sample.list, noPrograms)
+        scrollTo("Go apps")
+        compose.onNodeWithText("Go apps").assertIsDisplayed()
+        scrollTo("status-page")
+        tap("status-page")
+        assertEquals(listOf("open repo:status"), asked)
+    }
+
+    @Test
+    fun whoHasNoneOrCanHaveNoneSeesNoHeading() {
+        for (body in listOf(KitBody.Empty, KitBody.Unavailable, KitBody.Skeleton)) assertEquals(false, GoAppsUi(PageRead(KitShown(body))).shows)
+        programs(GoAppsUi(PageRead(KitShown(KitBody.Empty))), noPrograms)
+        compose.onAllNodesWithText("Go apps").assertCountEquals(0)
+    }
+
+    @Test
+    fun anErrorOpensItsLineAndAnImportCanAddItsModuleOnceThePersonSaysSo() {
+        build(sample.faulty)
+        tap("main.go:14")
+        assertEquals(listOf("edit home/notes-api/main.go:14"), asked)
+        asked.clear()
+        tap("Add module")
+        compose.onNodeWithText("mod.example/router", substring = true, useUnmergedTree = true).assertExists()
+        assertEquals(emptyList<String>(), asked)
+        inDialog("Add module").performClick()
+        assertEquals(listOf("add modules"), asked)
+    }
+
+    // one yes adds a module for each of them, so the question names them all
+    @Test
+    fun severalMissingPackagesAreAllNamedBeforeTheyAreAdded() {
+        build(sample.faulty.copy(build = GoAppBuild(faulty = true, missingImports = listOf("mod.example/router", "mod.example/markdown"))))
+        tap("Add module")
+        compose.onNodeWithText("mod.example/markdown", substring = true, useUnmergedTree = true).assertExists()
+        inDialog("Add module").performClick()
+        assertEquals(listOf("add modules"), asked)
+    }
+
+    // a file whose folder has no address is named and opens nothing
+    @Test
+    fun aFileWithNoAddressOpensNothing() {
+        build(sample.faulty.copy(sources = listOf(GoAppSource("main.go", "", 640), GoAppSource("go.mod", "", 80)), faults = GoAppFaults()))
+        scrollTo("go.mod")
+        tap("go.mod")
+        assertEquals(emptyList<String>(), asked)
+    }
+
+    @Test
+    fun aQuestionNamesWhoAsksForWhatAndEachAnswerIsForWhatWasShown() {
+        page(sample.asking)
+        compose.onNodeWithText("notes-api wants to read and write the folder notes.").assertIsDisplayed()
+        tap("Read only")
+        assertEquals(listOf("answer d1 ${Sdk.SidecarGoAppAccessRead}"), asked)
+    }
+
+    @Test
+    fun aPublishWaitsForTheEndOfItsWords() {
+        sheet { PublishFoot(sample.asking, sample.publishes, read = false, actions, onDismiss = {}) }
+        compose.onNodeWithText("Publish").assertIsNotEnabled()
+        // a no needs no reading
+        compose.onNodeWithText("Don’t publish").assertIsEnabled()
+    }
+
+    @Test
+    fun aPublishSaysWhoCanReachItOverItsYes() {
+        sheet {
+            PublishWords(sample.asking, sample.publishes, actions, onDismiss = {})
+            PublishFoot(sample.asking, sample.publishes, read = true, actions, onDismiss = {})
+        }
+        compose.onNodeWithText("Strangers can reach it, so whatever it sends or spends waits for you.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Publish").performScrollTo().performClick()
+        assertEquals(listOf("publish d2 ${Sdk.SidecarBridgeAudiencePublic}"), asked)
+    }
+
+    @Test
+    fun aSentPublishLeadsToItsRequest() {
+        page(sample.asking.copy(questions = listOf(sample.publishes.copy(approvalId = "a1"))))
+        tap("Review")
+        assertEquals(listOf("approvals"), asked)
+    }
+
+    @Test
+    fun stopAsksNothingFirst() {
+        page(sample.running)
+        tap("Stop")
+        assertEquals(listOf("stop "), asked)
+    }
+
+    @Test
+    fun aWithdrawalSaysThatItStopsAndAsksFirst() {
+        page(sample.running)
+        scrollTo("What it may do")
+        scrollTo("notes")
+        compose.onAllNodesWithText("Withdraw").onFirst().performClick()
+        compose.onNodeWithText("notes-api stops now. It asks again the next time it needs this.", substring = true, useUnmergedTree = true).assertExists()
+        assertEquals(emptyList<String>(), asked)
+        inDialog("Withdraw").performClick()
+        assertEquals(listOf("withdraw p1"), asked)
+    }
+
+    @Test
+    fun whatNoCoreHasYetSaysSo() {
+        page(GoAppUi(PageRead(KitShown(KitBody.Unavailable), errorId = Sdk.SidecarViewNotBuilt)))
+        compose.onNodeWithText("This isn’t available yet.").assertIsDisplayed()
+    }
+
+    @Test
+    fun onlyAFileOfGoLeadsToABuild() {
+        for (path in listOf("home/api/main.go", "home/api/go.mod", "go.mod")) assertEquals(path, true, goSource(path))
+        for (path in listOf("home/api/notes.md", "home/api/go.sum", "home/logo.png", "home/ergo.mod", "")) assertEquals(path, false, goSource(path))
+    }
+}
