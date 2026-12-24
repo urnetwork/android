@@ -33,6 +33,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -416,7 +417,7 @@ private fun SupportBubble(text: String, sent: List<String>, color: Color, fromSu
             .background(color)
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
-        if (text.isNotEmpty()) SelectionContainer { Text(text, style = KitType.body, color = TextPrimary) }
+        if (text.isNotEmpty()) SelectionContainer { Text(text, style = KitType.body.copy(textDirection = TextDirection.Content), color = TextPrimary) }
         sent.forEach { Text(it, style = KitType.detail, color = TextMuted) }
     }
 }

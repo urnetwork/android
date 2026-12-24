@@ -11,10 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.LocalPlanSheets
-import com.bringyour.network.ui.bot.balance.PlanRequests
+import com.bringyour.network.ui.bot.balance.PlanRequestList
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -105,8 +106,15 @@ internal fun ApprovalsScreen(viewModel: ApprovalsViewModel, onBack: () -> Unit) 
             }
         }
     }
-    val memberAsks = LocalPlanSheets.current?.ui?.requests.orEmpty().isNotEmpty()
-    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks) { PlanRequests() }
+    val plans = LocalPlanSheets.current
+    // read here too: the list draws what members ask for only once there is some
+    LifecycleResumeEffect(plans) {
+        plans?.refresh()
+        onPauseOrDispose {}
+    }
+    ApprovalsFrame(page.shown(), host, actions, onBack, memberAsks = plans?.ui?.requests.orEmpty().isNotEmpty()) {
+        plans?.let { PlanRequestList(it.ui, it::openRequest) }
+    }
 }
 
 /** The page in its frame, drawn from state alone. */
@@ -154,7 +162,7 @@ private fun ApprovalsList(
             onFollowing = actions::atNewest,
             head = {
                 outcome?.let { note(it, key = "outcome") }
-                block("plan-requests") { planRequests() }
+                if (memberAsks) block("plan-requests") { planRequests() }
                 // a member's request waits too, so with one the page doesn't say that nothing does
                 if (!memberAsks || read.shown.body != KitBody.Empty || read.shown.stale != KitStale.None) read(read.shown, words, onRetry = actions::refresh) {}
             },
