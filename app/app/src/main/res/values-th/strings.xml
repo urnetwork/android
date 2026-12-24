@@ -2985,6 +2985,9 @@
     <string name="go_app_building">กำลังบิลด์</string>
     <string name="go_app_built_at">เวลาที่บิลด์</string>
     <string name="go_app_built_by">บิลด์โดย %1$s</string>
+    <string name="go_app_cannot_build_engine">ซอฟต์แวร์ของอุปกรณ์นี้เก่าเกินไปสำหรับแอป Go โปรดอัปเดต หรือใช้อุปกรณ์อื่น</string>
+    <string name="go_app_cannot_build_play">แอปเวอร์ชันนี้บิลด์แอป Go ไม่ได้ เวอร์ชันจาก Google Play ทำได้ และ URnetwork บนคอมพิวเตอร์ก็ทำได้เช่นกัน</string>
+    <string name="go_app_cannot_build_tools">แอปนี้ไม่มีคอมไพเลอร์ Go มาด้วย คุณบิลด์สิ่งนี้ได้ใน URnetwork บนอุปกรณ์อื่นของคุณ</string>
     <string name="go_app_changed">เปลี่ยนแล้ว</string>
     <string name="go_app_changes">สิ่งที่เปลี่ยนในซอร์สโค้ด</string>
     <string name="go_app_compiling">กำลังคอมไพล์</string>

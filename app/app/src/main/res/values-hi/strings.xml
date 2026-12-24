@@ -2985,6 +2985,9 @@
     <string name="go_app_building">बिल्ड हो रहा है</string>
     <string name="go_app_built_at">बिल्ड का समय</string>
     <string name="go_app_built_by">%1$s ने बिल्ड किया</string>
+    <string name="go_app_cannot_build_engine">इस डिवाइस का सॉफ़्टवेयर Go ऐप के लिए बहुत पुराना है। इसे अपडेट करें या दूसरा डिवाइस इस्तेमाल करें।</string>
+    <string name="go_app_cannot_build_play">ऐप का यह वर्शन Go ऐप बिल्ड नहीं कर सकता। Google Play वाला वर्शन कर सकता है, और कंप्यूटर पर URnetwork भी।</string>
+    <string name="go_app_cannot_build_tools">इस ऐप में Go कंपाइलर नहीं है। आप इसे अपने किसी दूसरे डिवाइस पर URnetwork में बिल्ड कर सकते हैं।</string>
     <string name="go_app_changed">बदला गया</string>
     <string name="go_app_changes">सोर्स में क्या बदला</string>
     <string name="go_app_compiling">कंपाइल हो रहा है</string>

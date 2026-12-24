@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +58,7 @@ class GoAppPagesTest : ScreenshotTest() {
         override fun addModules() { asked += "add modules" }
         override fun answer(question: GoAppQuestion, accessId: String) { asked += "answer ${question.digest} $accessId" }
         override fun publish(question: GoAppQuestion) { asked += "publish ${question.digest} ${question.audienceId}" }
+        override fun run() { asked += "run" }
         override fun stop(deviceId: String) { asked += "stop $deviceId" }
         override fun withdraw(key: String) { asked += "withdraw $key" }
     }
@@ -201,6 +203,36 @@ class GoAppPagesTest : ScreenshotTest() {
         compose.onNodeWithText("mod.example/markdown", substring = true, useUnmergedTree = true).assertExists()
         inDialog("Add module").performClick()
         assertEquals(listOf("add modules"), asked)
+    }
+
+    // no dead button: the reason stands where Build would, and what another device built still runs
+    @Test
+    fun aPhoneThatCannotBuildSaysWhyAndStillRunsWhatItHas() {
+        val held = sample.elsewhere.copy(
+            canBuild = false, canRun = true, primaryId = Sdk.SidecarGoAppDoRun, build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildTools),
+            file = GoAppFile(byteCount = 6_400_000, goVersion = "go1.27.5", builtAtMillis = 1, hasHole = true),
+        )
+        page(held)
+        scrollTo("Built with a Go version that has a known security hole.")
+        compose.onNodeWithText("Rebuild").assertDoesNotExist()
+        scrollTo("This app came without the Go compiler. You can build this in URnetwork on another device of yours.")
+        tap("Run")
+        assertEquals(listOf("run"), asked)
+    }
+
+    // the app that F-Droid builds has no compiler, and says where there is one
+    @Test
+    fun anAppFromFDroidSaysWhichOneCanBuild() {
+        val build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildTools)
+        sheet { Text(goAppCannotBuild(build, flavor = "github").orEmpty()) }
+        compose.onNodeWithText("This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.").assertIsDisplayed()
+    }
+
+    @Test
+    fun aPhoneThatIsTooOldHasNoButtonAtAll() {
+        build(sample.faulty.copy(canBuild = false, canRun = false, buildPrimaryId = "", build = GoAppBuild(cannotBuildId = Sdk.SidecarGoAppCannotBuildEngine)))
+        scrollTo("This device’s software is too old for Go apps. Update it, or use another device.")
+        for (button in listOf("Build", "Build again", "Run")) compose.onNodeWithText(button).assertDoesNotExist()
     }
 
     // a file whose folder has no address is named and opens nothing

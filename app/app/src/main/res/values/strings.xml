@@ -3036,6 +3036,9 @@
     <string name="go_app_building">Building</string>
     <string name="go_app_built_at">Built</string>
     <string name="go_app_built_by">Built by %1$s</string>
+    <string name="go_app_cannot_build_engine">This device’s software is too old for Go apps. Update it, or use another device.</string>
+    <string name="go_app_cannot_build_play">This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.</string>
+    <string name="go_app_cannot_build_tools">This app came without the Go compiler. You can build this in URnetwork on another device of yours.</string>
     <string name="go_app_changed">Changed</string>
     <string name="go_app_changes">What changed in the source</string>
     <string name="go_app_compiling">Compiling</string>

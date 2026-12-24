@@ -104,6 +104,7 @@ internal fun GoAppFrame(
     val words = goAppReadWords(read, host, empty = none, failed = failed, unavailable = none)
     val text = goAppText()
     val problem = ui?.let { goAppProblem(it) }
+    val cannotBuild = ui?.let { goAppCannotBuild(it.build) }
     var withdrawing by remember { mutableStateOf<GoAppPermission?>(null) }
     var budgeting by rememberSaveable { mutableStateOf(false) }
     // the question, by its key, whose sheet is open
@@ -125,10 +126,9 @@ internal fun GoAppFrame(
                 problem(problem)
                 asks(ui, actions, links, onPublish = { publishing = it.key })
                 now(ui, actions)
+                if (cannotBuild != null) note(cannotBuild, key = "cannot-build")
                 addresses(ui, links)
-                if (ui.file?.hasHole == true) block("hole") {
-                    KitAttention(text.hole, actions = listOf(KitAction(stringResource(R.string.go_app_rebuild), enabled = ui.canBuild, onClick = actions::build)))
-                }
+                if (ui.file?.hasHole == true) block("hole") { GoAppHoleCard(ui, actions) }
                 log(ui, log, text, links)
                 may(ui, text, onWithdraw = { withdrawing = it }, onBudget = { budgeting = true })
                 source(ui, links)
@@ -162,7 +162,6 @@ internal fun GoAppFrame(
 /** The titles of the page's cards, read before its column is laid out. */
 private class GoAppText(
     val title: String,
-    val hole: String,
     val log: String,
     val may: String,
     val nothing: String,
@@ -173,7 +172,6 @@ private class GoAppText(
 @Composable
 private fun goAppText() = GoAppText(
     title = stringResource(R.string.go_apps_title),
-    hole = stringResource(R.string.go_app_hole),
     log = stringResource(R.string.go_app_log),
     may = stringResource(R.string.go_app_may),
     nothing = stringResource(R.string.go_app_nothing_allowed),

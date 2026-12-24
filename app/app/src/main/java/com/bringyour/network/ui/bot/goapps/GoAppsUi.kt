@@ -202,6 +202,8 @@ internal data class GoAppBuild(
     val doneCount: Long = 0,
     val totalCount: Long = 0,
     val toolsByteCount: Long = 0,
+    // an Sdk.SidecarGoAppCannotBuild* value, "" while this phone can build or doesn't know
+    val cannotBuildId: String = "",
     val faulty: Boolean = false,
     // packages that no module of the go.mod has: Add module adds one for each
     val missingImports: List<String> = emptyList(),
@@ -427,6 +429,7 @@ private fun SidecarGoAppSnapshot.toUi(previous: GoAppUi?) = GoAppUi(
         doneCount = build.doneCount,
         totalCount = build.totalCount,
         toolsByteCount = build.toolsByteCount,
+        cannotBuildId = build.cannotBuildId,
         faulty = build.faulty,
         missingImports = build.missingImports.values(),
         missingModules = build.missingModules.values(),
