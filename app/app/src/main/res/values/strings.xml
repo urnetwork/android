@@ -1314,7 +1314,7 @@
     <string name="plan_account_name">Account: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Billed monthly · cancel anytime</string>
     <string name="plan_billed_yearly_price_for_country">Billed once a year · price for %1$s</string>
-    <string name="plan_change_bank_confirm">Your bank wants to confirm this payment. Finish it in the browser, then come back here.</string>
+    <string name="plan_change_bank_confirm">Finish this payment in the browser, then come back here.</string>
     <string name="plan_change_credit">We took off %1$s for the unused days of your month.</string>
     <string name="plan_change_pay">Pay %1$s</string>
     <string name="plan_change_to_pay_today">To pay today: %1$s</string>

@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">Účet: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Účtováno měsíčně · zrušit lze kdykoli</string>
     <string name="plan_billed_yearly_price_for_country">Účtováno jednou ročně · cena pro %1$s</string>
-    <string name="plan_change_bank_confirm">Vaše banka chce tuto platbu potvrdit. Dokončete to v prohlížeči a pak se vraťte sem.</string>
+    <string name="plan_change_bank_confirm">Dokončete tuto platbu v prohlížeči a pak se vraťte sem.</string>
     <string name="plan_change_credit">Odečetli jsme %1$s za nevyužité dny vašeho měsíce.</string>
     <string name="plan_change_pay">Zaplatit %1$s</string>
     <string name="plan_change_to_pay_today">Dnes k úhradě: %1$s</string>

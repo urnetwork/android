@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">บัญชี: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">เรียกเก็บรายเดือน · ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_billed_yearly_price_for_country">เรียกเก็บปีละครั้ง · ราคาสำหรับ %1$s</string>
-    <string name="plan_change_bank_confirm">ธนาคารของคุณต้องการยืนยันการชำระเงินนี้ ทำให้เสร็จในเบราว์เซอร์ แล้วกลับมาที่นี่</string>
+    <string name="plan_change_bank_confirm">ชำระเงินรายการนี้ให้เสร็จในเบราว์เซอร์ แล้วกลับมาที่นี่</string>
     <string name="plan_change_credit">เราหัก %1$s สำหรับวันที่ยังไม่ได้ใช้ในเดือนของคุณ</string>
     <string name="plan_change_pay">ชำระ %1$s</string>
     <string name="plan_change_to_pay_today">ยอดที่ต้องชำระวันนี้: %1$s</string>

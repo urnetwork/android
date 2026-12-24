@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">Аккаунт: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Списание ежемесячно · отмена в любой момент</string>
     <string name="plan_billed_yearly_price_for_country">Списание раз в год · цена для страны %1$s</string>
-    <string name="plan_change_bank_confirm">Ваш банк хочет подтвердить этот платёж. Завершите подтверждение в браузере и вернитесь сюда.</string>
+    <string name="plan_change_bank_confirm">Завершите этот платёж в браузере и вернитесь сюда.</string>
     <string name="plan_change_credit">Мы вычли %1$s за неиспользованные дни вашего месяца.</string>
     <string name="plan_change_pay">Оплатить %1$s</string>
     <string name="plan_change_to_pay_today">К оплате сегодня: %1$s</string>

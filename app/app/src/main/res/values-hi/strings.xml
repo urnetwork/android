@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">खाता: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">मासिक बिल · कभी भी रद्द करें</string>
     <string name="plan_billed_yearly_price_for_country">साल में एक बार बिल · %1$s के लिए कीमत</string>
-    <string name="plan_change_bank_confirm">आपका बैंक इस भुगतान की पुष्टि करना चाहता है। इसे ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
+    <string name="plan_change_bank_confirm">इस भुगतान को ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
     <string name="plan_change_credit">हमने आपके महीने के बचे हुए दिनों के लिए %1$s घटा दिए हैं।</string>
     <string name="plan_change_pay">%1$s का भुगतान करें</string>
     <string name="plan_change_to_pay_today">आज देय राशि: %1$s</string>

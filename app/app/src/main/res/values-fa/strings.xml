@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">حساب: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">پرداخت ماهانه · هر زمان که بخواهید لغو کنید</string>
     <string name="plan_billed_yearly_price_for_country">پرداخت یک بار در سال · قیمت برای %1$s</string>
-    <string name="plan_change_bank_confirm">بانک شما می‌خواهد این پرداخت را تأیید کند. آن را در مرورگر کامل کنید و سپس به اینجا برگردید.</string>
+    <string name="plan_change_bank_confirm">این پرداخت را در مرورگر کامل کنید و سپس به اینجا برگردید.</string>
     <string name="plan_change_credit">%1$s بابت روزهای استفاده‌نشدهٔ ماه شما کم کردیم.</string>
     <string name="plan_change_pay">پرداخت %1$s</string>
     <string name="plan_change_to_pay_today">مبلغ قابل پرداخت امروز: %1$s</string>

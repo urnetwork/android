@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">Akaunti: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Hulipwa kila mwezi · ghairi wakati wowote</string>
     <string name="plan_billed_yearly_price_for_country">Hulipwa mara moja kwa mwaka · bei ya %1$s</string>
-    <string name="plan_change_bank_confirm">Benki yako inataka kuthibitisha malipo haya. Kamilisha kwenye kivinjari, kisha urudi hapa.</string>
+    <string name="plan_change_bank_confirm">Kamilisha malipo haya kwenye kivinjari, kisha urudi hapa.</string>
     <string name="plan_change_credit">Tumepunguza %1$s kwa siku ambazo hazijatumika za mwezi wako.</string>
     <string name="plan_change_pay">Lipa %1$s</string>
     <string name="plan_change_to_pay_today">Ya kulipa leo: %1$s</string>

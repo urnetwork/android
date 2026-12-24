@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">Compte : %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Facturé chaque mois · annulable à tout moment</string>
     <string name="plan_billed_yearly_price_for_country">Facturé une fois par an · tarif pour %1$s</string>
-    <string name="plan_change_bank_confirm">Votre banque souhaite confirmer ce paiement. Terminez dans le navigateur, puis revenez ici.</string>
+    <string name="plan_change_bank_confirm">Terminez ce paiement dans le navigateur, puis revenez ici.</string>
     <string name="plan_change_credit">Nous avons déduit %1$s pour les jours non utilisés de votre mois.</string>
     <string name="plan_change_pay">Payer %1$s</string>
     <string name="plan_change_to_pay_today">À payer aujourd’hui : %1$s</string>

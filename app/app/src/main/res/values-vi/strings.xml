@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">Tài khoản: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Thanh toán hằng tháng · hủy bất cứ lúc nào</string>
     <string name="plan_billed_yearly_price_for_country">Thanh toán mỗi năm một lần · giá cho %1$s</string>
-    <string name="plan_change_bank_confirm">Ngân hàng của bạn muốn xác nhận khoản thanh toán này. Hãy hoàn tất trong trình duyệt, rồi quay lại đây.</string>
+    <string name="plan_change_bank_confirm">Hãy hoàn tất khoản thanh toán này trong trình duyệt, rồi quay lại đây.</string>
     <string name="plan_change_credit">Chúng tôi đã trừ %1$s cho những ngày chưa dùng trong tháng của bạn.</string>
     <string name="plan_change_pay">Thanh toán %1$s</string>
     <string name="plan_change_to_pay_today">Số tiền trả hôm nay: %1$s</string>

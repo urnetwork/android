@@ -1299,7 +1299,7 @@
     <string name="plan_account_name">계정: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">매월 청구 · 언제든 취소 가능</string>
     <string name="plan_billed_yearly_price_for_country">연 1회 청구 · %1$s 가격</string>
-    <string name="plan_change_bank_confirm">은행에서 이 결제를 확인하려고 합니다. 브라우저에서 완료한 후 여기로 돌아오세요.</string>
+    <string name="plan_change_bank_confirm">브라우저에서 이 결제를 완료한 후 여기로 돌아오세요.</string>
     <string name="plan_change_credit">이번 달의 사용하지 않은 일수에 대해 %1$s을(를) 뺐습니다.</string>
     <string name="plan_change_pay">%1$s 결제</string>
     <string name="plan_change_to_pay_today">오늘 결제할 금액: %1$s</string>
