@@ -99,6 +99,16 @@ internal class TypedCode {
         field += 1
     }
 
+    /** Hands use the words as bytes, which are wiped after it. */
+    fun hand(use: (ByteArray) -> Unit) {
+        val words = text.encodeToByteArray()
+        try {
+            use(words)
+        } finally {
+            words.fill(0)
+        }
+    }
+
     override fun toString() = "TypedCode"
 }
 
@@ -127,11 +137,7 @@ internal class WaitingViewModel @Inject constructor(host: SidecarHost, access: S
         }
     }
 
-    override fun enterCode() {
-        val words = code.text.encodeToByteArray()
-        page.controller?.enterCode(words)
-        words.fill(0)
-    }
+    override fun enterCode() = code.hand { page.controller?.enterCode(it) }
 
     override fun lookAgain() {
         page.controller?.lookAgain()
