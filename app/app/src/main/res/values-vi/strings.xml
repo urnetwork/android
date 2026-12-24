@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s đã dừng máy: %2$s</string>
     <string name="cloud_store_line">Bộ nhớ được chuyển từ thiết bị này sang đó.</string>
     <string name="cloud_store_switch">Giữ bộ nhớ của mạng bạn</string>
+    <string name="cloud_unfinished_line">Không thể hoàn tất enclave này. Nó có thể tốn tiền trong tài khoản %1$s của bạn cho đến khi bạn xóa.</string>
+    <string name="cloud_unfinished_signin">Đăng nhập %1$s để xóa toàn bộ.</string>
+    <string name="cloud_unfinished_title">Còn lại một enclave chưa hoàn tất</string>
     <string name="cloud_waits_approval">Máy đang chờ bạn phê duyệt.</string>
     <string name="cloud_waits_console">Đang chờ stack của bạn</string>
     <string name="cloud_waits_console_line">Hãy phê duyệt trong bảng điều khiển AWS. Khi hoàn tất, mở Return to the app trong phần đầu ra.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Tác nhân ở lại với nhóm</string>
     <string name="team_remove_devices">Thiết bị mất quyền truy cập</string>
     <string name="team_remove_effect">Người này mất quyền truy cập nhóm trên mọi thiết bị. Tài khoản riêng vẫn còn.</string>
+    <string name="team_remove_invites">Các lời mời còn mở mà người này đã gửi hoặc nhận cũng hết hiệu lực.</string>
     <string name="team_remove_key_admits">Bản sao của khóa xác thực vẫn có thể thêm thiết bị cho đến khi khóa hết hạn.</string>
     <string name="team_remove_pending">Đã ký trên thiết bị này. Có hiệu lực khi bạn trực tuyến.</string>
     <string name="team_remove_projects">Dự án nhận khóa mới</string>

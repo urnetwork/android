@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s iliisimamisha: %2$s</string>
     <string name="cloud_store_line">Hifadhi huhamia huko kutoka kifaa hiki.</string>
     <string name="cloud_store_switch">Shikilia hifadhi ya mtandao wako</string>
+    <string name="cloud_unfinished_line">Haiwezi kukamilishwa. Inaweza kugharimu pesa kwenye akaunti yako ya %1$s hadi uifute.</string>
+    <string name="cloud_unfinished_signin">Ingia kwenye %1$s ili uifute yote.</string>
+    <string name="cloud_unfinished_title">Enclave ambayo haijakamilika imebaki</string>
     <string name="cloud_waits_approval">Mashine inasubiri idhini yako.</string>
     <string name="cloud_waits_console">Inasubiri stack yako</string>
     <string name="cloud_waits_console_line">Iidhinishe kwenye konsoli ya AWS. Ikikamilika, fungua Return to the app kwenye matokeo yake.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Mawakala wanaobaki kwenye timu</string>
     <string name="team_remove_devices">Vifaa vinavyopoteza ufikiaji</string>
     <string name="team_remove_effect">Atapoteza ufikiaji wa timu hii kwenye vifaa vyake vyote. Akaunti yake inabaki.</string>
+    <string name="team_remove_invites">Mialiko iliyo wazi aliyotuma au kupokea pia inaisha.</string>
     <string name="team_remove_key_admits">Nakala ya ufunguo wa uthibitishaji bado inaweza kuongeza kifaa hadi ufunguo uishe muda.</string>
     <string name="team_remove_pending">Imetiwa saini kwenye kifaa hiki. Itaanza kufanya kazi ukiwa mtandaoni.</string>
     <string name="team_remove_projects">Miradi itakayopata ufunguo mpya</string>

@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s остановил её: %2$s</string>
     <string name="cloud_store_line">Хранилище переносится туда с этого устройства.</string>
     <string name="cloud_store_switch">Хранить хранилище вашей сети</string>
+    <string name="cloud_unfinished_line">Его нельзя завершить. Пока вы его не удалите, он может стоить денег в вашем аккаунте %1$s.</string>
+    <string name="cloud_unfinished_signin">Войдите в %1$s, чтобы удалить его полностью.</string>
+    <string name="cloud_unfinished_title">Остался незавершённый анклав</string>
     <string name="cloud_waits_approval">Машина ждёт вашего одобрения.</string>
     <string name="cloud_waits_console">Ожидание вашего стека</string>
     <string name="cloud_waits_console_line">Подтвердите его в консоли AWS. Когда он завершится, откройте Return to the app в его выходных данных.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Агенты, которые останутся в команде</string>
     <string name="team_remove_devices">Устройства, теряющие доступ</string>
     <string name="team_remove_effect">Человек потеряет доступ к этой команде на всех устройствах. Его учётная запись останется.</string>
+    <string name="team_remove_invites">Открытые приглашения, которые этот человек отправил или получил, тоже перестанут действовать.</string>
     <string name="team_remove_key_admits">Копия ключа аутентификации всё ещё может добавить устройство, пока ключ не истечёт.</string>
     <string name="team_remove_pending">Подписано на этом устройстве. Вступит в силу, когда вы будете в сети.</string>
     <string name="team_remove_projects">Проекты, которые получат новый ключ</string>

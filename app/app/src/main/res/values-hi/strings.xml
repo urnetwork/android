@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s ने इसे बंद किया: %2$s</string>
     <string name="cloud_store_line">स्टोरेज इस डिवाइस से वहाँ चला जाता है।</string>
     <string name="cloud_store_switch">आपके नेटवर्क का स्टोरेज रखे</string>
+    <string name="cloud_unfinished_line">इसे पूरा नहीं किया जा सकता। जब तक आप इसे हटाते नहीं, आपके %1$s खाते में इसका खर्च लग सकता है।</string>
+    <string name="cloud_unfinished_signin">इसे पूरी तरह हटाने के लिए %1$s में साइन इन करें।</string>
+    <string name="cloud_unfinished_title">एक अधूरा एन्क्लेव बचा है</string>
     <string name="cloud_waits_approval">मशीन आपकी स्वीकृति का इंतज़ार कर रही है।</string>
     <string name="cloud_waits_console">आपके स्टैक का इंतज़ार है</string>
     <string name="cloud_waits_console_line">इसे AWS कंसोल में स्वीकृत करें। पूरा होने पर इसके आउटपुट में Return to the app खोलें।</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">टीम में बने रहने वाले एजेंट</string>
     <string name="team_remove_devices">पहुँच खोने वाले डिवाइस</string>
     <string name="team_remove_effect">उनके सभी डिवाइस पर इस टीम की पहुँच खत्म हो जाएगी। उनका अपना अकाउंट बना रहेगा।</string>
+    <string name="team_remove_invites">उनके भेजे या उन्हें मिले खुले निमंत्रण भी खत्म हो जाएँगे।</string>
     <string name="team_remove_key_admits">ऑथ कुंजी की कॉपी, कुंजी की समय-सीमा खत्म होने तक डिवाइस जोड़ सकती है।</string>
     <string name="team_remove_pending">इस डिवाइस पर हस्ताक्षर हो गए। आपके ऑनलाइन होते ही लागू होगा।</string>
     <string name="team_remove_projects">नई कुंजी पाने वाले प्रोजेक्ट</string>

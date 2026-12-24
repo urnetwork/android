@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">Von %1$s gestoppt: %2$s</string>
     <string name="cloud_store_line">Der Speicher zieht von diesem Gerät dorthin um.</string>
     <string name="cloud_store_switch">Speicher deines Netzwerks aufnehmen</string>
+    <string name="cloud_unfinished_line">Sie lässt sich nicht fertigstellen. Bis du sie löschst, kann sie in deinem %1$s-Konto Geld kosten.</string>
+    <string name="cloud_unfinished_signin">Melde dich bei %1$s an, um sie ganz zu löschen.</string>
+    <string name="cloud_unfinished_title">Eine unfertige Enklave ist übrig</string>
     <string name="cloud_waits_approval">Die Maschine wartet auf deine Freigabe.</string>
     <string name="cloud_waits_console">Warten auf deinen Stack</string>
     <string name="cloud_waits_console_line">Bestätige ihn in der AWS-Konsole. Wenn er fertig ist, öffne in seinen Ausgaben „Return to the app“.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Agenten, die im Team bleiben</string>
     <string name="team_remove_devices">Geräte ohne weiteren Zugriff</string>
     <string name="team_remove_effect">Die Person verliert auf allen Geräten den Zugriff auf dieses Team. Ihr eigenes Konto bleibt.</string>
+    <string name="team_remove_invites">Offene Einladungen, die die Person verschickt oder bekommen hat, enden auch.</string>
     <string name="team_remove_key_admits">Eine Kopie eines Authentifizierungsschlüssels kann noch ein Gerät hinzufügen, bis er abläuft.</string>
     <string name="team_remove_pending">Auf diesem Gerät signiert. Es gilt, sobald du online bist.</string>
     <string name="team_remove_projects">Projekte mit neuem Schlüssel</string>

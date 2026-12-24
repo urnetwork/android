@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s la detuvo: %2$s</string>
     <string name="cloud_store_line">El almacenamiento se mueve allí desde este dispositivo.</string>
     <string name="cloud_store_switch">Guardar el almacenamiento de tu red</string>
+    <string name="cloud_unfinished_line">No se puede terminar. Puede costar dinero en tu cuenta de %1$s hasta que lo elimines.</string>
+    <string name="cloud_unfinished_signin">Inicia sesión en %1$s para eliminarlo por completo.</string>
+    <string name="cloud_unfinished_title">Queda un enclave sin terminar</string>
     <string name="cloud_waits_approval">La máquina espera tu aprobación.</string>
     <string name="cloud_waits_console">Esperando tu pila</string>
     <string name="cloud_waits_console_line">Apruébala en la consola de AWS. Cuando termine, abre Return to the app en sus salidas.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Agentes que se quedan en el equipo</string>
     <string name="team_remove_devices">Dispositivos que pierden el acceso</string>
     <string name="team_remove_effect">Pierde el acceso a este equipo en todos sus dispositivos. Conserva su propia cuenta.</string>
+    <string name="team_remove_invites">También terminan las invitaciones abiertas que envió o recibió.</string>
     <string name="team_remove_key_admits">Una copia de una clave de autenticación aún puede añadir un dispositivo hasta que caduque.</string>
     <string name="team_remove_pending">Firmado en este dispositivo. Tendrá efecto cuando tengas conexión.</string>
     <string name="team_remove_projects">Proyectos que reciben una clave nueva</string>

@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s durdurdu: %2$s</string>
     <string name="cloud_store_line">Depolama bu cihazdan oraya taşınır.</string>
     <string name="cloud_store_switch">Ağınızın depolamasını tutsun</string>
+    <string name="cloud_unfinished_line">Tamamlanamaz. Siz silene kadar %1$s hesabınızda ücret doğurabilir.</string>
+    <string name="cloud_unfinished_signin">Tamamını silmek için %1$s oturumu açın.</string>
+    <string name="cloud_unfinished_title">Tamamlanmamış bir enklav kaldı</string>
     <string name="cloud_waits_approval">Makine onayınızı bekliyor.</string>
     <string name="cloud_waits_console">Yığınınız bekleniyor</string>
     <string name="cloud_waits_console_line">AWS konsolunda onaylayın. Bitince çıktılarındaki Return to the app’i açın.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Ekipte kalan ajanlar</string>
     <string name="team_remove_devices">Erişimi kaybedecek cihazlar</string>
     <string name="team_remove_effect">Tüm cihazlarında bu ekibe erişimini kaybeder. Kendi hesabı kalır.</string>
+    <string name="team_remove_invites">Gönderdiği veya aldığı açık davetler de sona erer.</string>
     <string name="team_remove_key_admits">Bir kimlik doğrulama anahtarının kopyası, süresi dolana kadar cihaz ekleyebilir.</string>
     <string name="team_remove_pending">Bu cihazda imzalandı. Çevrimiçi olduğunuzda geçerli olur.</string>
     <string name="team_remove_projects">Yeni anahtar alacak projeler</string>

@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">Zatrzymane przez %1$s: %2$s</string>
     <string name="cloud_store_line">Magazyn przenosi się tam z tego urządzenia.</string>
     <string name="cloud_store_switch">Przechowuj magazyn Twojej sieci</string>
+    <string name="cloud_unfinished_line">Nie można jej dokończyć. Dopóki jej nie usuniesz, może generować koszty na Twoim koncie %1$s.</string>
+    <string name="cloud_unfinished_signin">Zaloguj się do %1$s, aby usunąć ją w całości.</string>
+    <string name="cloud_unfinished_title">Została nieukończona enklawa</string>
     <string name="cloud_waits_approval">Maszyna czeka na Twoje zatwierdzenie.</string>
     <string name="cloud_waits_console">Oczekiwanie na Twój stos</string>
     <string name="cloud_waits_console_line">Zatwierdź go w konsoli AWS. Po zakończeniu otwórz Return to the app w jego danych wyjściowych.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Agenci, którzy zostają w zespole</string>
     <string name="team_remove_devices">Urządzenia, które stracą dostęp</string>
     <string name="team_remove_effect">Ta osoba straci dostęp do zespołu na wszystkich urządzeniach. Zachowa własne konto.</string>
+    <string name="team_remove_invites">Wygasną też otwarte zaproszenia, które ta osoba wysłała lub dostała.</string>
     <string name="team_remove_key_admits">Kopia klucza uwierzytelniania może dodać urządzenie, dopóki klucz nie wygaśnie.</string>
     <string name="team_remove_pending">Podpisano na tym urządzeniu. Zadziała, gdy będziesz online.</string>
     <string name="team_remove_projects">Projekty, które dostaną nowy klucz</string>

@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s آن را متوقف کرد: %2$s</string>
     <string name="cloud_store_line">فضای ذخیره از این دستگاه به آنجا منتقل می‌شود.</string>
     <string name="cloud_store_switch">نگهداری فضای ذخیره شبکه شما</string>
+    <string name="cloud_unfinished_line">نمی‌توان آن را تمام کرد. تا وقتی حذفش نکنید، ممکن است در حساب %1$s شما هزینه داشته باشد.</string>
+    <string name="cloud_unfinished_signin">برای حذف کامل آن، وارد %1$s شوید.</string>
+    <string name="cloud_unfinished_title">یک محفظهٔ ناتمام باقی مانده است</string>
     <string name="cloud_waits_approval">ماشین منتظر تأیید شماست.</string>
     <string name="cloud_waits_console">در انتظار استک شما</string>
     <string name="cloud_waits_console_line">آن را در کنسول AWS تأیید کنید. پس از پایان، Return to the app را در خروجی‌های آن باز کنید.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">عامل‌هایی که در تیم می‌مانند</string>
     <string name="team_remove_devices">دستگاه‌هایی که دسترسی را از دست می‌دهند</string>
     <string name="team_remove_effect">دسترسی او به این تیم در همهٔ دستگاه‌هایش پایان می‌یابد. حساب خودش می‌ماند.</string>
+    <string name="team_remove_invites">دعوت‌نامه‌های بازی هم که فرستاده یا دریافت کرده است پایان می‌یابند.</string>
     <string name="team_remove_key_admits">نسخه‌ای از کلید احراز هویت تا پایان اعتبار کلید همچنان می‌تواند دستگاه اضافه کند.</string>
     <string name="team_remove_pending">در این دستگاه امضا شد. با آنلاین شدن شما اعمال می‌شود.</string>
     <string name="team_remove_projects">پروژه‌هایی که کلید تازه می‌گیرند</string>

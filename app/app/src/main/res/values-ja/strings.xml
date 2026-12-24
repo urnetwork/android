@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$sが停止しました: %2$s</string>
     <string name="cloud_store_line">ストレージはこのデバイスからそこへ移動します。</string>
     <string name="cloud_store_switch">ネットワークのストレージを保管する</string>
+    <string name="cloud_unfinished_line">完成させることはできません。削除するまで、%1$s アカウントで料金がかかることがあります。</string>
+    <string name="cloud_unfinished_signin">すべて削除するには %1$s にサインインしてください。</string>
+    <string name="cloud_unfinished_title">未完成のエンクレーブが残っています</string>
     <string name="cloud_waits_approval">マシンがあなたの承認を待っています。</string>
     <string name="cloud_waits_console">スタックを待っています</string>
     <string name="cloud_waits_console_line">AWS コンソールで承認してください。完了したら、出力の Return to the app を開いてください。</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">チームに残るエージェント</string>
     <string name="team_remove_devices">アクセスできなくなるデバイス</string>
     <string name="team_remove_effect">すべてのデバイスでこのチームにアクセスできなくなります。本人のアカウントは残ります。</string>
+    <string name="team_remove_invites">本人が送った、または受け取った未承諾の招待も無効になります。</string>
     <string name="team_remove_key_admits">認証キーのコピーは、期限が切れるまでデバイスの追加に使えます。</string>
     <string name="team_remove_pending">このデバイスで署名しました。オンラインになると有効になります。</string>
     <string name="team_remove_projects">新しい鍵に替わるプロジェクト</string>

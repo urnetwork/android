@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">أوقفه %1$s: %2$s</string>
     <string name="cloud_store_line">يُنقل التخزين من هذا الجهاز إليه.</string>
     <string name="cloud_store_switch">الاحتفاظ بتخزين شبكتك</string>
+    <string name="cloud_unfinished_line">لا يمكن إكماله. وقد يكلّفك مالًا في حسابك لدى %1$s إلى أن تحذفه.</string>
+    <string name="cloud_unfinished_signin">سجّل الدخول إلى %1$s لحذفه بالكامل.</string>
+    <string name="cloud_unfinished_title">بقي جيب آمن غير مكتمل</string>
     <string name="cloud_waits_approval">الجهاز ينتظر موافقتك.</string>
     <string name="cloud_waits_console">في انتظار مكدّسك</string>
     <string name="cloud_waits_console_line">وافق عليه في وحدة تحكم AWS. عند انتهائه، افتح Return to the app في مخرجاته.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">الوكلاء الذين يبقون مع الفريق</string>
     <string name="team_remove_devices">الأجهزة التي تفقد الوصول</string>
     <string name="team_remove_effect">يفقد الوصول إلى هذا الفريق على جميع أجهزته، ويحتفظ بحسابه الخاص.</string>
+    <string name="team_remove_invites">تنتهي أيضًا الدعوات المفتوحة التي أرسلها أو تلقاها.</string>
     <string name="team_remove_key_admits">لا يزال بإمكان نسخة من مفتاح المصادقة إضافة جهاز حتى انتهاء صلاحية المفتاح.</string>
     <string name="team_remove_pending">تم التوقيع على هذا الجهاز. يسري المفعول عند اتصالك بالإنترنت.</string>
     <string name="team_remove_projects">المشاريع التي تحصل على مفتاح جديد</string>

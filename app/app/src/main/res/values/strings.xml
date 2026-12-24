@@ -2058,6 +2058,9 @@
     <string name="cloud_stopped_by">%1$s stopped it: %2$s</string>
     <string name="cloud_store_line">The storage moves there from this device.</string>
     <string name="cloud_store_switch">Hold your network’s storage</string>
+    <string name="cloud_unfinished_line">It can’t be finished. It may cost money in your %1$s account until you delete it.</string>
+    <string name="cloud_unfinished_signin">Sign in to %1$s to delete all of it.</string>
+    <string name="cloud_unfinished_title">An unfinished enclave is left</string>
     <string name="cloud_waits_approval">The machine is waiting for your approval.</string>
     <string name="cloud_waits_console">Waiting for your stack</string>
     <string name="cloud_waits_console_line">Approve it in the AWS console. When it finishes, open Return to the app in its outputs.</string>
@@ -5254,6 +5257,7 @@
     <string name="team_remove_agents">Agents that stay with the team</string>
     <string name="team_remove_devices">Devices that lose access</string>
     <string name="team_remove_effect">They lose access to this team on all their devices. They keep their own account.</string>
+    <string name="team_remove_invites">Open invites they sent or received end too.</string>
     <string name="team_remove_key_admits">A copy of an auth key can still add a device until the key expires.</string>
     <string name="team_remove_pending">Signed on this device. It takes effect once you’re online.</string>
     <string name="team_remove_projects">Projects that get a new key</string>

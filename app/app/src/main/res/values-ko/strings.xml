@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s에서 중지함: %2$s</string>
     <string name="cloud_store_line">저장 공간이 이 기기에서 그곳으로 옮겨집니다.</string>
     <string name="cloud_store_switch">네트워크 저장 공간 보관</string>
+    <string name="cloud_unfinished_line">완성할 수 없습니다. 삭제할 때까지 %1$s 계정에서 비용이 발생할 수 있습니다.</string>
+    <string name="cloud_unfinished_signin">모두 삭제하려면 %1$s에 로그인하세요.</string>
+    <string name="cloud_unfinished_title">완성되지 않은 엔클레이브가 남아 있습니다</string>
     <string name="cloud_waits_approval">머신이 승인을 기다리고 있습니다.</string>
     <string name="cloud_waits_console">스택을 기다리는 중</string>
     <string name="cloud_waits_console_line">AWS 콘솔에서 승인하세요. 완료되면 출력에서 Return to the app을 여세요.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">팀에 남는 에이전트</string>
     <string name="team_remove_devices">액세스를 잃는 기기</string>
     <string name="team_remove_effect">모든 기기에서 이 팀에 액세스할 수 없게 됩니다. 본인 계정은 유지됩니다.</string>
+    <string name="team_remove_invites">이 사람이 보내거나 받은 열려 있는 초대장도 만료됩니다.</string>
     <string name="team_remove_key_admits">인증 키의 사본은 키가 만료될 때까지 기기를 추가할 수 있습니다.</string>
     <string name="team_remove_pending">이 기기에서 서명했습니다. 온라인 상태가 되면 적용됩니다.</string>
     <string name="team_remove_projects">새 키를 받는 프로젝트</string>

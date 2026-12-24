@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">%1$s 已将其停止：%2$s</string>
     <string name="cloud_store_line">存储会从此设备移到那里。</string>
     <string name="cloud_store_switch">存放您网络的存储</string>
+    <string name="cloud_unfinished_line">它无法完成。在你删除之前，它可能会在你的 %1$s 账户中产生费用。</string>
+    <string name="cloud_unfinished_signin">登录 %1$s 以将其全部删除。</string>
+    <string name="cloud_unfinished_title">还留有一个未完成的飞地</string>
     <string name="cloud_waits_approval">机器正在等待您的批准。</string>
     <string name="cloud_waits_console">正在等待您的堆栈</string>
     <string name="cloud_waits_console_line">在 AWS 控制台中批准它。完成后，打开其输出中的 Return to the app。</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">留在团队中的智能体</string>
     <string name="team_remove_devices">将失去访问权限的设备</string>
     <string name="team_remove_effect">对方将在所有设备上失去对此团队的访问权限，但会保留自己的账户。</string>
+    <string name="team_remove_invites">对方发出或收到的未接受邀请也会失效。</string>
     <string name="team_remove_key_admits">在密钥过期之前，认证密钥的副本仍可添加设备。</string>
     <string name="team_remove_pending">已在此设备上签名。联网后生效。</string>
     <string name="team_remove_projects">将获得新密钥的项目</string>

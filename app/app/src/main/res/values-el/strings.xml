@@ -2012,6 +2012,9 @@
     <string name="cloud_stopped_by">Διακόπηκε από το %1$s: %2$s</string>
     <string name="cloud_store_line">Ο αποθηκευτικός χώρος μετακινείται εκεί από αυτή τη συσκευή.</string>
     <string name="cloud_store_switch">Φιλοξενία του αποθηκευτικού χώρου του δικτύου σου</string>
+    <string name="cloud_unfinished_line">Δεν μπορεί να ολοκληρωθεί. Μπορεί να χρεώνεται στον λογαριασμό σου στο %1$s μέχρι να τον διαγράψεις.</string>
+    <string name="cloud_unfinished_signin">Συνδέσου στο %1$s για να διαγραφεί ολόκληρος.</string>
+    <string name="cloud_unfinished_title">Έχει μείνει ένας ημιτελής θύλακας</string>
     <string name="cloud_waits_approval">Το μηχάνημα περιμένει την έγκρισή σου.</string>
     <string name="cloud_waits_console">Αναμονή για το stack σου</string>
     <string name="cloud_waits_console_line">Έγκρινέ το στην κονσόλα AWS. Όταν ολοκληρωθεί, άνοιξε το Return to the app στα Outputs του.</string>
@@ -5188,6 +5191,7 @@
     <string name="team_remove_agents">Πράκτορες που μένουν στην ομάδα</string>
     <string name="team_remove_devices">Συσκευές που χάνουν την πρόσβαση</string>
     <string name="team_remove_effect">Χάνει την πρόσβαση στην ομάδα σε όλες τις συσκευές. Κρατά τον δικό του λογαριασμό.</string>
+    <string name="team_remove_invites">Λήγουν και οι ανοιχτές προσκλήσεις που έστειλε ή έλαβε.</string>
     <string name="team_remove_key_admits">Ένα αντίγραφο κλειδιού μπορεί ακόμη να προσθέσει συσκευή μέχρι να λήξει το κλειδί.</string>
     <string name="team_remove_pending">Υπογράφηκε σε αυτή τη συσκευή. Ισχύει μόλις συνδεθείτε.</string>
     <string name="team_remove_projects">Έργα που παίρνουν νέο κλειδί</string>
