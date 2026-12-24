@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">Vertel ons wie je echt bent. Voer de code in die we\nnaar je hebben gestuurd om je identiteit te verifiëren.</string>
     <string name="login_verify_header">Je hebt mail</string>
     <string name="longest_streak">Langste reeks</string>
+    <string name="lost_keys_admit_admin">Een beheerder moet dit apparaat toelaten.</string>
+    <string name="lost_keys_admit_admin_and_code">Een beheerder moet dit apparaat toelaten, en je hebt ook je herstelcode nodig.</string>
+    <string name="lost_keys_admit_code">Je herstelcode laat dit apparaat toe.</string>
+    <string name="lost_keys_admit_code_later">Je herstelcode laat dit apparaat toe. Dat duurt 72 uur nadat je hem hebt ingevoerd. Daarna heb je de code nog een keer nodig.</string>
+    <string name="lost_keys_admit_device">Een ander apparaat van jou moet dit apparaat toelaten. Het moet er een zijn waarop Burner nog opent.</string>
+    <string name="lost_keys_admit_nobody">Niemand kan dit apparaat weer toelaten: er is geen ander apparaat aangemeld en er is geen herstelcode. De rest van de app werkt zoals voorheen.</string>
+    <string name="lost_keys_admit_or_code">Of gebruik je herstelcode.</string>
+    <string name="lost_keys_admit_or_code_later">Of gebruik je herstelcode. Die laat dit apparaat 72 uur na het invoeren toe. Daarna heb je de code nog een keer nodig.</string>
+    <string name="lost_keys_admit_unknown">We kunnen niet zien wie dit apparaat kan toelaten. Als dit je enige apparaat is en je geen herstelcode hebt, kom je mogelijk niet meer in Burner en Bot.</string>
+    <string name="lost_keys_code_help">Je 12 woorden openen alles weer.</string>
+    <string name="lost_keys_no_connection">Geen verbinding.</string>
+    <string name="lost_keys_open">Openen</string>
+    <string name="lost_keys_open_failed">Dat is niet gelukt. Probeer het opnieuw.</string>
+    <string name="lost_keys_start">Opnieuw beginnen</string>
+    <string name="lost_keys_start_back">Je kunt met je herstelcode terug naar het oude apparaat tot een ander apparaat dit apparaat toelaat. Daarna is verloren wat het hier bewaarde. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
+    <string name="lost_keys_start_back_pass">Je kunt met je oude wachtwoordzin terug naar het oude apparaat tot een ander apparaat dit apparaat toelaat. Daarna is verloren wat het hier bewaarde. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
+    <string name="lost_keys_start_body">Wat het voor dit netwerk bewaarde, is verloren. Als dit je enige apparaat is, geldt dat ook voor alles wat alleen dit apparaat kon openen. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
+    <string name="lost_keys_start_changed">Wie dit apparaat kan toelaten, is veranderd. Kijk hierboven en probeer het opnieuw.</string>
+    <string name="lost_keys_start_failed">Er is niets veranderd. Probeer het opnieuw.</string>
+    <string name="lost_keys_start_title">Opnieuw beginnen op dit apparaat?</string>
+    <string name="lost_keys_text">Dit apparaat is zijn sleutels voor dit netwerk kwijt. Zonder die sleutels kan het niet openen wat het hier bewaarde.</string>
+    <string name="lost_keys_title">Sleutels kwijt</string>
     <string name="low_data_warning_byte_count">Er is nog maar %1$s data over.</string>
     <string name="low_data_warning_percent">Je hebt nog maar %1$d%% van je data over (%2$s).</string>
     <string name="low_data_warning_title">Je data raakt bijna op</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">Herinnering vóór de afschrijving</string>
     <string name="offer_timeline_today">Vandaag</string>
     <string name="offer_timeline_trial_starts">Gratis proefperiode begint</string>
+    <string name="old_passphrase">Oude wachtwoordzin</string>
     <string name="on">Aan</string>
     <string name="onboarding_step_of">Stap %1$d van %2$d</string>
     <string name="one_gib_per_day">1 GiB/dag</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">Je oude code blijft actief.</string>
     <string name="recovery_code_old_until">Je oude code werkt tot deze actief is.</string>
     <string name="recovery_code_three_days">Met een tweede apparaat heb je meteen weer toegang. Met alleen de woorden duurt het drie dagen.</string>
+    <string name="recovery_code_too_many">Te veel pogingen. Probeer het om %1$s opnieuw.</string>
     <string name="recovery_code_use">Je herstelcode gebruiken</string>
     <string name="recovery_code_word">Woord %1$d staat niet op de lijst. Controleer de spelling.</string>
+    <string name="recovery_code_wrong">Dit is niet de herstelcode voor de sleutels van dit apparaat.</string>
     <string name="redeem">Inwisselen</string>
     <string name="redeem_balance_code">Saldo-code inwisselen</string>
     <string name="redeem_time">Inwisseltijd</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">Log in met X om dit als inlogmethode toe te voegen.</string>
     <string name="sign_in_with_your_apple_id_to">Log in met je Apple ID om dit als inlogmethode toe te voegen.</string>
     <string name="sign_out">Log uit</string>
+    <string name="sign_out_device_leaves">Dit apparaat verlaat je netwerk en de sleutels ervan worden verwijderd. Als je hier weer inlogt, moet een ander apparaat van jou of je herstelcode het toelaten.</string>
+    <string name="sign_out_device_stays">Dit apparaat kan je netwerk nu niet verlaten. Je kunt wel uitloggen en alles hier laten.</string>
+    <string name="sign_out_failed">Je bent niet uitgelogd. Er is niets veranderd. Probeer het opnieuw.</string>
+    <string name="sign_out_last_device">Dit is je enige apparaat en je hebt geen herstelcode. Als je uitlogt, kun je Burner en Bot met dit account niet meer gebruiken.</string>
+    <string name="sign_out_leave">Log uit en laat het hier</string>
+    <string name="sign_out_offline">Je bent offline, dus dit apparaat blijft een van je apparaten. De sleutels en wat het opslaat blijven hier, en de volgende keer dat je hier inlogt zijn ze er weer. Log uit terwijl je online bent om dit apparaat te verwijderen.</string>
+    <string name="sign_out_storage_delete">Verwijder opslag en log uit</string>
+    <string name="sign_out_storage_elsewhere">De opslag van je netwerk staat op %1$s. Die blijft daar.</string>
+    <string name="sign_out_storage_hosted">URnetwork bewaart de opslag van je netwerk. Die blijft daar.</string>
+    <string name="sign_out_storage_moving">Je opslag wordt verplaatst. Dit apparaat kan je netwerk verlaten zodra dat klaar is. Je kunt wel uitloggen en alles hier laten.</string>
+    <string name="sign_out_storage_own">Alleen dit apparaat gebruikt de opslag van dit netwerk. Als je uitlogt, wordt die voorgoed verwijderd: bestanden, e-mail, opgeslagen inloggegevens en sessies. URnetwork heeft geen kopie.</string>
+    <string name="sign_out_storage_shared">Anderen gebruiken de opslag van je netwerk op dit apparaat: %1$s. Daarom moet dit apparaat in je netwerk blijven. Je kunt wel uitloggen en alles hier laten.</string>
+    <string name="sign_out_storage_shared_reach">Ze kunnen er pas weer bij als je opnieuw inlogt.</string>
+    <string name="sign_out_storage_title">De opslag van dit netwerk verwijderen?</string>
+    <string name="sign_out_storage_unreadable">De opslag op dit apparaat kan niet worden gelezen. Als je uitlogt, blijft die hier, en andere apparaten in je netwerk hebben die misschien nog nodig. Als je hier weer bij dit netwerk inlogt, is de opslag er weer. Zonder ander apparaat heb je een herstelcode nodig om die te openen.</string>
+    <string name="sign_out_title">Uitloggen?</string>
+    <string name="sign_out_unlock_first">Ontgrendel eerst Burner en Bot en log dan uit.</string>
+    <string name="sign_out_unsaved_unknown">Sommige sessies konden niet worden gecontroleerd. Er kan werk in staan dat niet is opgeslagen.</string>
     <string name="site_app_contracts">Contracten</string>
     <string name="site_app_email">E-mail</string>
     <string name="site_app_phone">Telefoon</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">Mail</string>
     <string name="storage_kind_record">Geschiedenis</string>
     <string name="storage_kind_secret">Bewaard geheim</string>
+    <string name="storage_left_delete_body">Deze is van een eerdere aanmelding en kan van iemand anders zijn die dit apparaat heeft gebruikt. Andere apparaten hebben die misschien nog nodig.</string>
+    <string name="storage_left_delete_title">Deze opslag voorgoed verwijderen?</string>
+    <string name="storage_left_row">Opslag van een eerdere aanmelding</string>
     <string name="storage_merge_addresses">Adressen van beide. Wat op beide staat, houdt de instellingen van de bestemming.</string>
     <string name="storage_merge_entries">Alle items van beide, op volgorde van tijd.</string>
     <string name="storage_merge_files">Alles van beide. Waar beide hetzelfde wijzigden, blijven beide versies.</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">Wil je de verbinding met %1$s verbreken en van account wisselen?</string>
     <string name="sync_device_location_with_oldest_provider">Apparaatlocatie synchroniseren met de langst verbonden provider</string>
     <string name="sync_device_location_with_provider">Apparaatlocatie synchroniseren met de provider</string>
+    <string name="take_back_action">Verwijder en ga terug</string>
+    <string name="take_back_admitted">Een ander apparaat heeft dit apparaat toegelaten, dus je kunt niet meer terug.</string>
+    <string name="take_back_loses">Dit verwijdert wat dit apparaat sinds %1$s heeft opgeslagen.</string>
+    <string name="take_back_loses_all">Dit verwijdert alles wat sinds %1$s op dit apparaat is opgeslagen, ook de e-mail die sindsdien is binnengekomen.</string>
+    <string name="take_back_machines">Dit apparaat heeft cloudcomputers of servers. Verwijder die eerst en probeer het opnieuw.</string>
+    <string name="take_back_opens">Het oude apparaat opent dan hier weer, met wat het had.</string>
+    <string name="take_back_revoked">Het oude apparaat is uit je netwerk verwijderd en kan dus niet terugkomen.</string>
+    <string name="take_back_title">Terug naar het oude apparaat</string>
+    <string name="take_back_unchecked">Dit moet online worden gecontroleerd. Maak verbinding en probeer het opnieuw.</string>
+    <string name="take_back_wrong_pass">Dat is niet de wachtwoordzin die het oude apparaat had.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Tik om te verbinden</string>
     <string name="tap_to_refetch">Tik om te proberen de locatie op te halen.</string>
@@ -5816,6 +5872,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extender</item>
         <item quantity="other">%1$d extenders</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d map</item>
+        <item quantity="other">%1$d mappen</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d mailbox</item>
+        <item quantity="other">%1$d mailboxen</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d ander apparaat</item>
+        <item quantity="other">%1$d andere apparaten</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d andere persoon</item>
+        <item quantity="other">%1$d andere personen</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d kluis met opgeslagen inloggegevens</item>
+        <item quantity="other">%1$d kluizen met opgeslagen inloggegevens</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d sessie heeft werk dat niet is opgeslagen. Als je uitlogt, wordt het verwijderd.</item>
+        <item quantity="other">%1$d sessies hebben werk dat niet is opgeslagen. Als je uitlogt, wordt het verwijderd.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">‘Nu opeisen’ wordt betaald door URnetwork, één keer per dag.</item>

@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">Sag uns, wer du wirklich bist. Gib den Code ein, den wir dir\ngesendet haben, um deine Identität zu überprüfen.</string>
     <string name="login_verify_header">Du hast eine E-Mail</string>
     <string name="longest_streak">Längste Serie</string>
+    <string name="lost_keys_admit_admin">Ein Administrator muss dieses Gerät zulassen.</string>
+    <string name="lost_keys_admit_admin_and_code">Ein Administrator muss dieses Gerät zulassen, und du brauchst auch deinen Wiederherstellungscode.</string>
+    <string name="lost_keys_admit_code">Dein Wiederherstellungscode lässt dieses Gerät zu.</string>
+    <string name="lost_keys_admit_code_later">Dein Wiederherstellungscode lässt dieses Gerät zu. Das dauert 72 Stunden, nachdem du ihn eingegeben hast. Danach brauchst du den Code noch einmal.</string>
+    <string name="lost_keys_admit_device">Ein anderes deiner Geräte muss dieses zulassen. Es muss eines sein, auf dem sich Burner noch öffnet.</string>
+    <string name="lost_keys_admit_nobody">Niemand kann dieses Gerät wieder zulassen: Kein anderes Gerät ist angemeldet, und es gibt keinen Wiederherstellungscode. Der Rest der App funktioniert wie bisher.</string>
+    <string name="lost_keys_admit_or_code">Oder verwende deinen Wiederherstellungscode.</string>
+    <string name="lost_keys_admit_or_code_later">Oder verwende deinen Wiederherstellungscode. Er lässt dieses Gerät 72 Stunden nach der Eingabe zu. Danach brauchst du den Code noch einmal.</string>
+    <string name="lost_keys_admit_unknown">Wir können nicht feststellen, wer dieses Gerät zulassen kann. Wenn es dein einziges Gerät ist und du keinen Wiederherstellungscode hast, kommst du vielleicht nicht mehr in Burner und Bot.</string>
+    <string name="lost_keys_code_help">Deine 12 Wörter öffnen alles wieder.</string>
+    <string name="lost_keys_no_connection">Keine Verbindung.</string>
+    <string name="lost_keys_open">Öffnen</string>
+    <string name="lost_keys_open_failed">Das hat nicht geklappt. Versuche es erneut.</string>
+    <string name="lost_keys_start">Neu beginnen</string>
+    <string name="lost_keys_start_back">Du kannst mit deinem Wiederherstellungscode zum alten Gerät zurück, bis ein anderes Gerät dieses zulässt. Danach ist verloren, was es hier gespeichert hat. Das alte Gerät bleibt in deiner Liste, bis du es widerrufst.</string>
+    <string name="lost_keys_start_back_pass">Du kannst mit deiner alten Passphrase zum alten Gerät zurück, bis ein anderes Gerät dieses zulässt. Danach ist verloren, was es hier gespeichert hat. Das alte Gerät bleibt in deiner Liste, bis du es widerrufst.</string>
+    <string name="lost_keys_start_body">Was es für dieses Netzwerk gespeichert hat, ist verloren. Wenn das dein einziges Gerät ist, gilt das auch für alles, was nur es öffnen konnte. Das alte Gerät bleibt in deiner Liste, bis du es widerrufst.</string>
+    <string name="lost_keys_start_changed">Wer dieses Gerät zulassen kann, hat sich geändert. Sieh oben nach und versuche es dann erneut.</string>
+    <string name="lost_keys_start_failed">Es wurde nichts geändert. Versuche es erneut.</string>
+    <string name="lost_keys_start_title">Auf diesem Gerät neu beginnen?</string>
+    <string name="lost_keys_text">Dieses Gerät hat seine Schlüssel für dieses Netzwerk verloren. Ohne sie kann es nicht öffnen, was es hier gespeichert hat.</string>
+    <string name="lost_keys_title">Verlorene Schlüssel</string>
     <string name="low_data_warning_byte_count">Nur noch %1$s Daten übrig.</string>
     <string name="low_data_warning_percent">Nur noch %1$d %% deiner Daten übrig (%2$s).</string>
     <string name="low_data_warning_title">Deine Daten werden knapp</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">Erinnerung vor der Abbuchung</string>
     <string name="offer_timeline_today">Heute</string>
     <string name="offer_timeline_trial_starts">Kostenlose Testphase beginnt</string>
+    <string name="old_passphrase">Alte Passphrase</string>
     <string name="on">An</string>
     <string name="onboarding_step_of">Schritt %1$d von %2$d</string>
     <string name="one_gib_per_day">1 GiB/Tag</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">Dein alter Code bleibt aktiv.</string>
     <string name="recovery_code_old_until">Dein alter Code gilt, bis dieser aktiv ist.</string>
     <string name="recovery_code_three_days">Mit einem zweiten Gerät kommst du sofort wieder rein. Mit den Wörtern allein dauert es drei Tage.</string>
+    <string name="recovery_code_too_many">Zu viele Versuche. Versuche es um %1$s erneut.</string>
     <string name="recovery_code_use">Wiederherstellungscode verwenden</string>
     <string name="recovery_code_word">Wort %1$d steht nicht auf der Liste. Prüfe die Schreibweise.</string>
+    <string name="recovery_code_wrong">Das ist nicht der Wiederherstellungscode für die Schlüssel dieses Geräts.</string>
     <string name="redeem">Einlösen</string>
     <string name="redeem_balance_code">Guthabencode einlösen</string>
     <string name="redeem_time">Einlösezeit</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">Melde dich mit X an, um es als Anmeldemethode hinzuzufügen.</string>
     <string name="sign_in_with_your_apple_id_to">Melde dich mit deiner Apple ID an, um sie als Anmeldemethode hinzuzufügen.</string>
     <string name="sign_out">Abmelden</string>
+    <string name="sign_out_device_leaves">Dieses Gerät verlässt dein Netzwerk und seine Schlüssel werden gelöscht. Wenn du dich hier wieder anmeldest, muss ein anderes deiner Geräte oder dein Wiederherstellungscode es zulassen.</string>
+    <string name="sign_out_device_stays">Dieses Gerät kann dein Netzwerk gerade nicht verlassen. Du kannst dich trotzdem abmelden und alles hier lassen.</string>
+    <string name="sign_out_failed">Du wurdest nicht abgemeldet. Es hat sich nichts geändert. Versuche es erneut.</string>
+    <string name="sign_out_last_device">Das ist dein einziges Gerät, und du hast keinen Wiederherstellungscode. Wenn du dich abmeldest, kannst du Burner und Bot mit diesem Konto nicht mehr nutzen.</string>
+    <string name="sign_out_leave">Abmelden und hier lassen</string>
+    <string name="sign_out_offline">Du bist offline, darum bleibt dieses Gerät eines deiner Geräte. Seine Schlüssel und was es speichert, bleiben hier, und die nächste Anmeldung hier findet sie wieder. Um dieses Gerät zu entfernen, melde dich ab, wenn du online bist.</string>
+    <string name="sign_out_storage_delete">Speicher löschen und abmelden</string>
+    <string name="sign_out_storage_elsewhere">Der Speicher deines Netzwerks ist auf %1$s. Er bleibt dort.</string>
+    <string name="sign_out_storage_hosted">URnetwork bewahrt den Speicher deines Netzwerks auf. Er bleibt dort.</string>
+    <string name="sign_out_storage_moving">Dein Speicher wird gerade verschoben. Danach kann dieses Gerät dein Netzwerk verlassen. Du kannst dich trotzdem abmelden und alles hier lassen.</string>
+    <string name="sign_out_storage_own">Nur dieses Gerät nutzt den Speicher dieses Netzwerks. Wenn du dich abmeldest, wird er endgültig gelöscht: Dateien, E-Mails, gespeicherte Anmeldungen und Sitzungen. URnetwork hat keine Kopie.</string>
+    <string name="sign_out_storage_shared">Andere nutzen den Speicher deines Netzwerks auf diesem Gerät: %1$s. Darum muss dieses Gerät in deinem Netzwerk bleiben. Du kannst dich trotzdem abmelden und alles hier lassen.</string>
+    <string name="sign_out_storage_shared_reach">Sie kommen erst wieder daran, wenn du dich wieder anmeldest.</string>
+    <string name="sign_out_storage_title">Speicher dieses Netzwerks löschen?</string>
+    <string name="sign_out_storage_unreadable">Der Speicher auf diesem Gerät kann nicht gelesen werden. Wenn du dich abmeldest, bleibt er hier, und andere Geräte in deinem Netzwerk brauchen ihn vielleicht noch. Wenn du dich hier wieder bei diesem Netzwerk anmeldest, ist er wieder da. Ohne ein anderes Gerät brauchst du einen Wiederherstellungscode, um ihn zu öffnen.</string>
+    <string name="sign_out_title">Abmelden?</string>
+    <string name="sign_out_unlock_first">Entsperre zuerst Burner und Bot und melde dich dann ab.</string>
+    <string name="sign_out_unsaved_unknown">Einige Sitzungen konnten nicht geprüft werden. Sie enthalten vielleicht Arbeit, die nicht gespeichert ist.</string>
     <string name="site_app_contracts">Verträge</string>
     <string name="site_app_email">E-Mail</string>
     <string name="site_app_phone">Telefon</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">E-Mail</string>
     <string name="storage_kind_record">Verlauf</string>
     <string name="storage_kind_secret">Gespeichertes Geheimnis</string>
+    <string name="storage_left_delete_body">Er stammt von einer früheren Anmeldung und gehört vielleicht jemand anderem, der dieses Gerät benutzt hat. Andere Geräte brauchen ihn vielleicht noch.</string>
+    <string name="storage_left_delete_title">Diesen Speicher endgültig löschen?</string>
+    <string name="storage_left_row">Speicher von einer früheren Anmeldung</string>
     <string name="storage_merge_addresses">Adressen von beiden. Gemeinsame behalten die Einstellungen am Ziel.</string>
     <string name="storage_merge_entries">Alle Einträge von beiden, nach Zeit geordnet.</string>
     <string name="storage_merge_files">Alles von beiden. Wo beide dasselbe geändert haben, bleiben beide Versionen.</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">Möchtest du die Verbindung zu %1$s trennen und das Konto wechseln?</string>
     <string name="sync_device_location_with_oldest_provider">Gerätestandort mit dem am längsten verbundenen Anbieter synchronisieren</string>
     <string name="sync_device_location_with_provider">Gerätestandort mit dem Anbieter synchronisieren</string>
+    <string name="take_back_action">Löschen und zurück</string>
+    <string name="take_back_admitted">Ein anderes Gerät hat dieses zugelassen, darum kannst du nicht mehr zurück.</string>
+    <string name="take_back_loses">Das löscht, was dieses Gerät seit %1$s gespeichert hat.</string>
+    <string name="take_back_loses_all">Das löscht alles, was seit %1$s auf diesem Gerät gespeichert wurde, auch die E-Mails, die seitdem angekommen sind.</string>
+    <string name="take_back_machines">Dieses Gerät hat Cloud-Computer oder Server. Entferne sie zuerst und versuche es dann erneut.</string>
+    <string name="take_back_opens">Das alte Gerät öffnet sich dann hier wieder, mit allem, was es hatte.</string>
+    <string name="take_back_revoked">Das alte Gerät wurde aus deinem Netzwerk entfernt, darum kann es nicht zurückkommen.</string>
+    <string name="take_back_title">Zum alten Gerät zurück</string>
+    <string name="take_back_unchecked">Das muss online geprüft werden. Stelle eine Verbindung her und versuche es dann erneut.</string>
+    <string name="take_back_wrong_pass">Das ist nicht die Passphrase, die das alte Gerät hatte.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Zum Verbinden tippen</string>
     <string name="tap_to_refetch">Tippen, um den Standort erneut zu ermitteln.</string>
@@ -5816,6 +5872,30 @@
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d Extender</item>
         <item quantity="other">%1$d Extender</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d Ordner</item>
+        <item quantity="other">%1$d Ordner</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d Postfach</item>
+        <item quantity="other">%1$d Postfächer</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">%1$d weiteres Gerät</item>
+        <item quantity="other">%1$d weitere Geräte</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">%1$d weitere Person</item>
+        <item quantity="other">%1$d weitere Personen</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d Tresor mit gespeicherten Anmeldungen</item>
+        <item quantity="other">%1$d Tresore mit gespeicherten Anmeldungen</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">%1$d Sitzung enthält Arbeit, die nicht gespeichert ist. Beim Abmelden wird sie gelöscht.</item>
+        <item quantity="other">%1$d Sitzungen enthalten Arbeit, die nicht gespeichert ist. Beim Abmelden wird sie gelöscht.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">„Jetzt einlösen“ wird von URnetwork bezahlt, einmal täglich.</item>

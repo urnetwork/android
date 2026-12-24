@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">Подтвердите, что это вы. Введите код,\nкоторый мы отправили, для проверки вашей личности.</string>
     <string name="login_verify_header">Вам письмо</string>
     <string name="longest_streak">Самая длинная серия</string>
+    <string name="lost_keys_admit_admin">Это устройство должен одобрить администратор.</string>
+    <string name="lost_keys_admit_admin_and_code">Это устройство должен одобрить администратор, и вам также понадобится ваш код восстановления.</string>
+    <string name="lost_keys_admit_code">Ваш код восстановления одобряет это устройство.</string>
+    <string name="lost_keys_admit_code_later">Ваш код восстановления одобряет это устройство. Это займёт 72 часа после ввода кода. Тогда код понадобится ещё раз.</string>
+    <string name="lost_keys_admit_device">Это устройство должно одобрить другое ваше устройство. Подойдёт только то, на котором Burner ещё открывается.</string>
+    <string name="lost_keys_admit_nobody">Никто не может снова одобрить это устройство: ни на одном другом устройстве не выполнен вход, и кода восстановления нет. Остальная часть приложения работает как прежде.</string>
+    <string name="lost_keys_admit_or_code">Или используйте свой код восстановления.</string>
+    <string name="lost_keys_admit_or_code_later">Или используйте свой код восстановления. Он одобрит это устройство через 72 часа после ввода. Тогда код понадобится ещё раз.</string>
+    <string name="lost_keys_admit_unknown">Мы не можем определить, кто может одобрить это устройство. Если это ваше единственное устройство и кода восстановления нет, вы, возможно, не сможете вернуться в Burner и Bot.</string>
+    <string name="lost_keys_code_help">Ваши 12 слов снова откроют всё это.</string>
+    <string name="lost_keys_no_connection">Нет подключения.</string>
+    <string name="lost_keys_open">Открыть</string>
+    <string name="lost_keys_open_failed">Не получилось. Попробуйте ещё раз.</string>
+    <string name="lost_keys_start">Начать заново</string>
+    <string name="lost_keys_start_back">Вы можете вернуться к старому устройству с помощью кода восстановления, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
+    <string name="lost_keys_start_back_pass">Вы можете вернуться к старому устройству с помощью старой парольной фразы, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
+    <string name="lost_keys_start_body">То, что оно хранило для этой сети, будет потеряно. Если это ваше единственное устройство, будет потеряно и всё, что могло открыть только оно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
+    <string name="lost_keys_start_changed">Изменилось то, кто может одобрить это устройство. Проверьте выше и попробуйте снова.</string>
+    <string name="lost_keys_start_failed">Ничего не изменилось. Попробуйте ещё раз.</string>
+    <string name="lost_keys_start_title">Начать заново на этом устройстве?</string>
+    <string name="lost_keys_text">Это устройство потеряло свои ключи для этой сети. Без них оно не может открыть то, что здесь хранило.</string>
+    <string name="lost_keys_title">Потерянные ключи</string>
     <string name="low_data_warning_byte_count">Осталось всего %1$s данных.</string>
     <string name="low_data_warning_percent">Осталось всего %1$d%% данных (%2$s).</string>
     <string name="low_data_warning_title">Данные заканчиваются</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">Напоминание перед списанием</string>
     <string name="offer_timeline_today">Сегодня</string>
     <string name="offer_timeline_trial_starts">Начало бесплатного периода</string>
+    <string name="old_passphrase">Старая парольная фраза</string>
     <string name="on">Вкл.</string>
     <string name="onboarding_step_of">Шаг %1$d из %2$d</string>
     <string name="one_gib_per_day">1 GiB/день</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">Старый код продолжает действовать.</string>
     <string name="recovery_code_old_until">Старый код действует, пока не заработает этот.</string>
     <string name="recovery_code_three_days">Со вторым устройством вы вернёте доступ сразу. Только со словами это займёт три дня.</string>
+    <string name="recovery_code_too_many">Слишком много попыток. Повторите в %1$s.</string>
     <string name="recovery_code_use">Использовать код восстановления</string>
     <string name="recovery_code_word">Слова номер %1$d нет в списке. Проверьте, как оно написано.</string>
+    <string name="recovery_code_wrong">Это не код восстановления ключей этого устройства.</string>
     <string name="redeem">Активировать</string>
     <string name="redeem_balance_code">Активировать код баланса</string>
     <string name="redeem_time">Время активации</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">Войдите через X, чтобы добавить этот способ входа.</string>
     <string name="sign_in_with_your_apple_id_to">Войдите с помощью Apple ID, чтобы добавить этот способ входа.</string>
     <string name="sign_out">Выйти</string>
+    <string name="sign_out_device_leaves">Это устройство покинет вашу сеть, а его ключи будут удалены. Когда вы снова войдёте здесь, его должно будет одобрить другое ваше устройство или ваш код восстановления.</string>
+    <string name="sign_out_device_stays">Сейчас это устройство не может покинуть вашу сеть. Вы всё равно можете выйти и оставить всё здесь.</string>
+    <string name="sign_out_failed">Выйти не удалось. Ничего не изменилось. Попробуйте снова.</string>
+    <string name="sign_out_last_device">Это ваше единственное устройство, и у вас нет кода восстановления. Если вы выйдете, вы больше не сможете пользоваться Burner и Bot в этом аккаунте.</string>
+    <string name="sign_out_leave">Выйти и оставить всё здесь</string>
+    <string name="sign_out_offline">Вы не в сети, поэтому это устройство остаётся одним из ваших. Его ключи и всё, что оно хранит, останутся здесь и найдутся при следующем входе здесь. Чтобы удалить это устройство, выйдите, когда будете в сети.</string>
+    <string name="sign_out_storage_delete">Удалить хранилище и выйти</string>
+    <string name="sign_out_storage_elsewhere">Хранилище вашей сети находится на устройстве %1$s. Оно останется там.</string>
+    <string name="sign_out_storage_hosted">Хранилище вашей сети находится у URnetwork. Оно останется там.</string>
+    <string name="sign_out_storage_moving">Ваше хранилище сейчас переносится. Когда перенос закончится, это устройство сможет покинуть вашу сеть. Вы всё равно можете выйти и оставить всё здесь.</string>
+    <string name="sign_out_storage_own">Хранилище этой сети использует только это устройство. При выходе оно удалится навсегда: файлы, почта, сохранённые логины и сеансы. У URnetwork нет копии.</string>
+    <string name="sign_out_storage_shared">Хранилище вашей сети на этом устройстве используют и другие: %1$s. Поэтому это устройство должно остаться в вашей сети. Вы всё равно можете выйти и оставить всё здесь.</string>
+    <string name="sign_out_storage_shared_reach">Они не смогут им пользоваться, пока вы снова не войдёте.</string>
+    <string name="sign_out_storage_title">Удалить хранилище этой сети?</string>
+    <string name="sign_out_storage_unreadable">Хранилище на этом устройстве не удаётся прочитать. Если вы выйдете, оно останется здесь, и оно ещё может понадобиться другим устройствам вашей сети. При следующем входе в эту сеть здесь оно найдётся снова. Без другого устройства, чтобы открыть его, нужен код восстановления.</string>
+    <string name="sign_out_title">Выйти?</string>
+    <string name="sign_out_unlock_first">Сначала разблокируйте Burner и Bot, затем выйдите.</string>
+    <string name="sign_out_unsaved_unknown">Некоторые сеансы не удалось проверить. В них может быть несохранённая работа.</string>
     <string name="site_app_contracts">Контракты</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Телефон</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">Почта</string>
     <string name="storage_kind_record">История</string>
     <string name="storage_kind_secret">Сохранённый секрет</string>
+    <string name="storage_left_delete_body">Оно осталось от прошлого входа и может принадлежать кому-то другому, кто пользовался этим устройством. Другим устройствам оно ещё может понадобиться.</string>
+    <string name="storage_left_delete_title">Удалить это хранилище навсегда?</string>
+    <string name="storage_left_row">Хранилище от прошлого входа</string>
     <string name="storage_merge_addresses">Адреса из обоих мест. Общие сохраняют настройки места назначения.</string>
     <string name="storage_merge_entries">Все записи из обоих мест, по времени.</string>
     <string name="storage_merge_files">Всё из обоих мест. Где изменено одно и то же, остаются обе версии.</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">Вы хотите отключиться от %1$s и сменить аккаунт?</string>
     <string name="sync_device_location_with_oldest_provider">Синхронизировать местоположение устройства с провайдером, подключенным дольше всего</string>
     <string name="sync_device_location_with_provider">Синхронизировать местоположение устройства с провайдером</string>
+    <string name="take_back_action">Удалить и вернуться</string>
+    <string name="take_back_admitted">Другое устройство уже одобрило это, поэтому вернуться больше нельзя.</string>
+    <string name="take_back_loses">Это удалит всё, что это устройство сохранило с %1$s.</string>
+    <string name="take_back_loses_all">Это удалит всё, что сохранено на этом устройстве с %1$s, включая письма, пришедшие с тех пор.</string>
+    <string name="take_back_machines">У этого устройства есть облачные компьютеры или серверы. Сначала удалите их, затем попробуйте снова.</string>
+    <string name="take_back_opens">После этого старое устройство снова откроется здесь, со всем, что на нём было.</string>
+    <string name="take_back_revoked">Старое устройство удалено из вашей сети, поэтому вернуть его нельзя.</string>
+    <string name="take_back_title">Вернуться к старому устройству</string>
+    <string name="take_back_unchecked">Это нужно проверить через интернет. Подключитесь и попробуйте снова.</string>
+    <string name="take_back_wrong_pass">Это не та парольная фраза, которая была у старого устройства.</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">Нажмите для подключения</string>
     <string name="tap_to_refetch">Нажмите, чтобы повторить попытку получения локации.</string>
@@ -5962,6 +6018,42 @@
         <item quantity="few">%1$d экстендера</item>
         <item quantity="many">%1$d экстендеров</item>
         <item quantity="other">%1$d экстендера</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="one">%1$d папка</item>
+        <item quantity="few">%1$d папки</item>
+        <item quantity="many">%1$d папок</item>
+        <item quantity="other">%1$d папки</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="one">%1$d почтовый ящик</item>
+        <item quantity="few">%1$d почтовых ящика</item>
+        <item quantity="many">%1$d почтовых ящиков</item>
+        <item quantity="other">%1$d почтового ящика</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="one">ещё %1$d устройство</item>
+        <item quantity="few">ещё %1$d устройства</item>
+        <item quantity="many">ещё %1$d устройств</item>
+        <item quantity="other">ещё %1$d устройства</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="one">ещё %1$d человек</item>
+        <item quantity="few">ещё %1$d человека</item>
+        <item quantity="many">ещё %1$d человек</item>
+        <item quantity="other">ещё %1$d человека</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="one">%1$d сейф с сохранёнными логинами</item>
+        <item quantity="few">%1$d сейфа с сохранёнными логинами</item>
+        <item quantity="many">%1$d сейфов с сохранёнными логинами</item>
+        <item quantity="other">%1$d сейфа с сохранёнными логинами</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="one">В %1$d сеансе есть несохранённая работа. При выходе она удалится.</item>
+        <item quantity="few">В %1$d сеансах есть несохранённая работа. При выходе она удалится.</item>
+        <item quantity="many">В %1$d сеансах есть несохранённая работа. При выходе она удалится.</item>
+        <item quantity="other">В %1$d сеанса есть несохранённая работа. При выходе она удалится.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">«Получить сейчас» оплачивается URnetwork, раз в %1$d день.</item>

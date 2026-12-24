@@ -3287,6 +3287,28 @@
     <string name="login_verify_details">告诉我们您是谁。输入我们\n发送给您的代码以验证您的身份。</string>
     <string name="login_verify_header">您有邮件</string>
     <string name="longest_streak">最长连续</string>
+    <string name="lost_keys_admit_admin">必须由管理员批准此设备。</string>
+    <string name="lost_keys_admit_admin_and_code">必须由管理员批准此设备，你还需要提供恢复码。</string>
+    <string name="lost_keys_admit_code">你的恢复码可以批准此设备。</string>
+    <string name="lost_keys_admit_code_later">你的恢复码可以批准此设备。输入后需要 72 小时。届时你需要再次输入恢复码。</string>
+    <string name="lost_keys_admit_device">必须由你的另一台设备批准此设备，而且 Burner 在那台设备上仍能打开。</string>
+    <string name="lost_keys_admit_nobody">没有人能重新批准此设备：没有其他已登录的设备，也没有恢复码。应用的其他功能照常使用。</string>
+    <string name="lost_keys_admit_or_code">或者使用你的恢复码。</string>
+    <string name="lost_keys_admit_or_code_later">或者使用你的恢复码。输入 72 小时后，它会批准此设备。届时你需要再次输入恢复码。</string>
+    <string name="lost_keys_admit_unknown">我们无法确定谁可以批准此设备。如果这是你唯一的设备，而且你没有恢复码，你可能无法再进入 Burner 和 Bot。</string>
+    <string name="lost_keys_code_help">你的 12 个单词可以重新打开全部内容。</string>
+    <string name="lost_keys_no_connection">无连接。</string>
+    <string name="lost_keys_open">打开</string>
+    <string name="lost_keys_open_failed">未能成功。请重试。</string>
+    <string name="lost_keys_start">重新开始</string>
+    <string name="lost_keys_start_back">在另一台设备批准此设备之前，你可以用恢复码回到旧设备。之后，它在这里保存的内容将会丢失。旧设备会留在列表中，直到你将其撤销。</string>
+    <string name="lost_keys_start_back_pass">在另一台设备批准此设备之前，你可以用旧密码短语回到旧设备。之后，它在这里保存的内容将会丢失。旧设备会留在列表中，直到你将其撤销。</string>
+    <string name="lost_keys_start_body">它为该网络保存的内容将会丢失。如果这是你唯一的设备，只有它才能打开的所有内容也会丢失。旧设备会留在列表中，直到你将其撤销。</string>
+    <string name="lost_keys_start_changed">可以批准此设备的一方已变更。请查看上方内容，然后重试。</string>
+    <string name="lost_keys_start_failed">没有任何更改。请重试。</string>
+    <string name="lost_keys_start_title">要在此设备上重新开始吗？</string>
+    <string name="lost_keys_text">此设备已丢失该网络的密钥。没有密钥，它无法打开保存在这里的内容。</string>
+    <string name="lost_keys_title">密钥丢失</string>
     <string name="low_data_warning_byte_count">仅剩 %1$s 数据。</string>
     <string name="low_data_warning_percent">你的数据仅剩 %1$d%%（%2$s）。</string>
     <string name="low_data_warning_title">数据即将用完</string>
@@ -3482,6 +3504,7 @@
     <string name="offer_timeline_reminder">扣费前提醒</string>
     <string name="offer_timeline_today">今天</string>
     <string name="offer_timeline_trial_starts">免费试用开始</string>
+    <string name="old_passphrase">旧密码短语</string>
     <string name="on">开</string>
     <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>
     <string name="one_gib_per_day">1 GiB/天</string>
@@ -4230,8 +4253,10 @@
     <string name="recovery_code_old_stays">你的旧代码仍然有效。</string>
     <string name="recovery_code_old_until">在此代码生效之前，你的旧代码仍然有效。</string>
     <string name="recovery_code_three_days">如果有第二台设备，您可以立即恢复访问。如果只有这些单词，则需要三天。</string>
+    <string name="recovery_code_too_many">尝试次数过多。请在 %1$s 重试。</string>
     <string name="recovery_code_use">使用恢复码</string>
     <string name="recovery_code_word">第 %1$d 个单词不在词表中。请检查拼写。</string>
+    <string name="recovery_code_wrong">这不是此设备密钥的恢复码。</string>
     <string name="redeem">兑换</string>
     <string name="redeem_balance_code">兑换余额码</string>
     <string name="redeem_time">兑换时间</string>
@@ -4556,6 +4581,24 @@
     <string name="sign_in_with_x_to_add_it">使用 X 登录，将其添加为登录方式。</string>
     <string name="sign_in_with_your_apple_id_to">使用你的 Apple ID 登录，将其添加为登录方式。</string>
     <string name="sign_out">退出登录</string>
+    <string name="sign_out_device_leaves">此设备会离开你的网络，其密钥会被删除。当你再次在这里登录时，必须由你的另一台设备或恢复码批准它。</string>
+    <string name="sign_out_device_stays">此设备目前无法离开你的网络。你仍可以退出登录，并把一切留在这里。</string>
+    <string name="sign_out_failed">未能退出登录。没有任何更改。请重试。</string>
+    <string name="sign_out_last_device">这是你唯一的设备，而且你没有恢复码。如果退出登录，你将无法再在此账户上使用 Burner 和 Bot。</string>
+    <string name="sign_out_leave">退出登录并留在这里</string>
+    <string name="sign_out_offline">你处于离线状态，所以此设备仍是你的设备之一。它的密钥和存储的内容都留在这里，下次在这里登录时可以找到。要移除此设备，请在联网时退出登录。</string>
+    <string name="sign_out_storage_delete">删除存储并退出登录</string>
+    <string name="sign_out_storage_elsewhere">你的网络存储在 %1$s 上，会继续留在那里。</string>
+    <string name="sign_out_storage_hosted">URnetwork 保管着你的网络存储，会继续留在那里。</string>
+    <string name="sign_out_storage_moving">你的存储正在迁移。完成后，此设备就可以离开你的网络。你仍可以退出登录，并把一切留在这里。</string>
+    <string name="sign_out_storage_own">只有此设备使用此网络的存储。退出登录会将其永久删除：文件、邮件、已保存的登录信息和会话。URnetwork 没有副本。</string>
+    <string name="sign_out_storage_shared">其他设备或用户正在使用此设备上的网络存储：%1$s。因此此设备必须留在你的网络中。你仍可以退出登录，并把一切留在这里。</string>
+    <string name="sign_out_storage_shared_reach">在你重新登录之前，它们无法访问该存储。</string>
+    <string name="sign_out_storage_title">删除此网络的存储？</string>
+    <string name="sign_out_storage_unreadable">无法读取此设备上的存储。如果退出登录，它会留在这里，你网络中的其他设备可能仍需要它。再次在这里登录此网络时可以找到它。如果没有其他设备，你需要恢复码才能打开它。</string>
+    <string name="sign_out_title">要退出登录吗？</string>
+    <string name="sign_out_unlock_first">请先解锁 Burner 和 Bot，再退出登录。</string>
+    <string name="sign_out_unsaved_unknown">有些会话无法检查，其中可能有未保存的工作。</string>
     <string name="site_app_contracts">合约</string>
     <string name="site_app_email">电子邮箱</string>
     <string name="site_app_phone">电话</string>
@@ -4785,6 +4828,9 @@
     <string name="storage_kind_mail">邮件</string>
     <string name="storage_kind_record">历史记录</string>
     <string name="storage_kind_secret">已保存的机密</string>
+    <string name="storage_left_delete_body">它来自之前的登录，可能属于使用过此设备的其他人。其他设备可能仍需要它。</string>
+    <string name="storage_left_delete_title">要永久删除此存储吗？</string>
+    <string name="storage_left_row">之前登录留下的存储</string>
     <string name="storage_merge_addresses">两边的地址。两边都有的保留目标处的设置。</string>
     <string name="storage_merge_entries">两边的所有条目，按时间排序。</string>
     <string name="storage_merge_files">两边的全部内容。两边都改了同一处时，两个版本都保留。</string>
@@ -4953,6 +4999,16 @@
     <string name="switch_account_details">您要断开与 %1$s 的连接并切换账户吗？</string>
     <string name="sync_device_location_with_oldest_provider">将设备位置与连接时间最长的提供商同步</string>
     <string name="sync_device_location_with_provider">将设备位置与提供商同步</string>
+    <string name="take_back_action">删除并返回</string>
+    <string name="take_back_admitted">另一台设备已批准此设备，所以无法再返回。</string>
+    <string name="take_back_loses">这会删除此设备自 %1$s 以来存储的内容。</string>
+    <string name="take_back_loses_all">这会删除自 %1$s 以来存储在此设备上的所有内容，包括此后收到的邮件。</string>
+    <string name="take_back_machines">此设备有云电脑或服务器。请先移除它们，然后重试。</string>
+    <string name="take_back_opens">之后，旧设备会在这里重新打开，内容保持原样。</string>
+    <string name="take_back_revoked">旧设备已从你的网络中移除，所以无法恢复。</string>
+    <string name="take_back_title">回到旧设备</string>
+    <string name="take_back_unchecked">此操作需要在线检查。请先连接网络，然后重试。</string>
+    <string name="take_back_wrong_pass">这不是旧设备的密码短语。</string>
     <string name="tao_amount_linux">%1$s TAO</string>
     <string name="tap_to_connect">点击连接</string>
     <string name="tap_to_refetch">点击重试获取位置信息</string>
@@ -5743,6 +5799,24 @@
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d 个扩展器</item>
+    </plurals>
+    <plurals name="sign_out_storage_folders">
+        <item quantity="other">%1$d 个文件夹</item>
+    </plurals>
+    <plurals name="sign_out_storage_mailboxes">
+        <item quantity="other">%1$d 个邮箱</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_devices">
+        <item quantity="other">另外 %1$d 台设备</item>
+    </plurals>
+    <plurals name="sign_out_storage_more_people">
+        <item quantity="other">另外 %1$d 人</item>
+    </plurals>
+    <plurals name="sign_out_storage_vaults">
+        <item quantity="other">%1$d 个已保存登录信息的保险库</item>
+    </plurals>
+    <plurals name="sign_out_unsaved">
+        <item quantity="other">%1$d 个会话中有未保存的工作。退出登录会将其删除。</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“立即领取”由 URnetwork 支付费用，每 %1$d 天一次。</item>
