@@ -73,6 +73,7 @@ internal fun modelErrorWords(errorAct: String, errorId: String): Int = when {
 internal fun modelFileErrorWords(errorId: String): Int = when (errorId) {
     "download_corrupt" -> R.string.models_pull_corrupt
     "download_unavailable" -> R.string.models_pull_unavailable
+    "download_absent" -> R.string.models_pull_absent
     "download_no_space" -> R.string.models_pull_no_space
     "model_refused" -> R.string.models_pull_refused
     else -> R.string.models_pull_failed

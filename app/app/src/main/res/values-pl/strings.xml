@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">W twoich harnessach</string>
     <string name="models_harnesses_coming">Modele używane przez twoje harnessy pojawią się tutaj, gdy ta aplikacja będzie mogła je wyświetlić.</string>
     <string name="models_holder">anonimowy posiadacz</string>
+    <string name="models_local_none">Modele AI nie mogą działać na tym urządzeniu.</string>
     <string name="models_not_allowed">Niedozwolony</string>
     <string name="models_part">Pobrany częściowo</string>
     <string name="models_picks_title">Dla każdego rodzaju zadania</string>
     <string name="models_price">Wejście %1$s · wyjście %2$s za milion tokenów</string>
     <string name="models_pull">Pobierz</string>
+    <string name="models_pull_absent">Ten model nie jest jeszcze dostępny. Spróbuj ponownie później.</string>
     <string name="models_pull_corrupt">Pobrany plik jest uszkodzony. Spróbuj ponownie.</string>
     <string name="models_pull_failed">Pobieranie zostało przerwane. Spróbuj ponownie.</string>
     <string name="models_pull_no_space">Na tym telefonie brakuje miejsca.</string>

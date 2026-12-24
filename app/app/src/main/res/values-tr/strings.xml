@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">Harness\'lerinizde</string>
     <string name="models_harnesses_coming">Harness\'lerinizin kullandığı modeller, bu uygulama listeleyebildiğinde burada görünür.</string>
     <string name="models_holder">anonim makine sahibi</string>
+    <string name="models_local_none">Yapay zekâ modelleri bu cihazda çalışamaz.</string>
     <string name="models_not_allowed">İzin verilmiyor</string>
     <string name="models_part">Kısmen indirildi</string>
     <string name="models_picks_title">Her görev türü için</string>
     <string name="models_price">Girdi %1$s · Çıktı %2$s / milyon token</string>
     <string name="models_pull">İndir</string>
+    <string name="models_pull_absent">Bu model henüz kullanılamıyor. Daha sonra tekrar deneyin.</string>
     <string name="models_pull_corrupt">İndirme bozuk. Tekrar dene.</string>
     <string name="models_pull_failed">İndirme durdu. Tekrar dene.</string>
     <string name="models_pull_no_space">Bu telefonda yeterli alan yok.</string>

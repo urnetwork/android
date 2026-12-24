@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">Στα harness σας</string>
     <string name="models_harnesses_coming">Τα μοντέλα των harness σας θα εμφανιστούν εδώ όταν η εφαρμογή μπορεί να τα παρουσιάσει.</string>
     <string name="models_holder">ανώνυμος κάτοχος</string>
+    <string name="models_local_none">Τα μοντέλα AI δεν μπορούν να εκτελεστούν σε αυτή τη συσκευή.</string>
     <string name="models_not_allowed">Δεν επιτρέπεται</string>
     <string name="models_part">Μερική λήψη</string>
     <string name="models_picks_title">Για κάθε είδος εργασίας</string>
     <string name="models_price">Είσοδος %1$s · Έξοδος %2$s ανά εκατομμύριο tokens</string>
     <string name="models_pull">Λήψη</string>
+    <string name="models_pull_absent">Αυτό το μοντέλο δεν είναι ακόμη διαθέσιμο. Δοκιμάστε ξανά αργότερα.</string>
     <string name="models_pull_corrupt">Η λήψη καταστράφηκε. Δοκιμάστε ξανά.</string>
     <string name="models_pull_failed">Η λήψη σταμάτησε. Δοκιμάστε ξανά.</string>
     <string name="models_pull_no_space">Δεν υπάρχει αρκετός χώρος σε αυτό το τηλέφωνο.</string>

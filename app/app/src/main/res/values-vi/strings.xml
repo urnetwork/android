@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">Trong harness của bạn</string>
     <string name="models_harnesses_coming">Các mô hình harness của bạn dùng sẽ hiện ở đây khi ứng dụng này có thể liệt kê chúng.</string>
     <string name="models_holder">bên nắm giữ ẩn danh</string>
+    <string name="models_local_none">Mô hình AI không chạy được trên thiết bị này.</string>
     <string name="models_not_allowed">Không được phép</string>
     <string name="models_part">Đã tải một phần</string>
     <string name="models_picks_title">Cho từng loại việc</string>
     <string name="models_price">Vào %1$s · Ra %2$s mỗi triệu token</string>
     <string name="models_pull">Tải xuống</string>
+    <string name="models_pull_absent">Mô hình này chưa khả dụng. Hãy thử lại sau.</string>
     <string name="models_pull_corrupt">Bản tải xuống bị hỏng. Hãy thử lại.</string>
     <string name="models_pull_failed">Quá trình tải xuống đã dừng. Hãy thử lại.</string>
     <string name="models_pull_no_space">Điện thoại này không đủ dung lượng.</string>

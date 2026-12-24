@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">در هارنس‌های شما</string>
     <string name="models_harnesses_coming">مدل‌هایی که هارنس‌های شما استفاده می‌کنند، وقتی این برنامه بتواند فهرستشان کند، اینجا نشان داده می‌شوند.</string>
     <string name="models_holder">دارنده ناشناس</string>
+    <string name="models_local_none">مدل‌های هوش مصنوعی روی این دستگاه اجرا نمی‌شوند.</string>
     <string name="models_not_allowed">مجاز نیست</string>
     <string name="models_part">بخشی دانلود شده</string>
     <string name="models_picks_title">برای هر نوع کار</string>
     <string name="models_price">ورودی %1$s، خروجی %2$s برای هر میلیون توکن</string>
     <string name="models_pull">دانلود</string>
+    <string name="models_pull_absent">این مدل هنوز در دسترس نیست. بعداً دوباره امتحان کنید.</string>
     <string name="models_pull_corrupt">دانلود خراب شد. دوباره امتحان کنید.</string>
     <string name="models_pull_failed">دانلود متوقف شد. دوباره امتحان کنید.</string>
     <string name="models_pull_no_space">فضای کافی روی این گوشی نیست.</string>

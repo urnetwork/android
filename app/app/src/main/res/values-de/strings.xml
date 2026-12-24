@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">In deinen Harnesses</string>
     <string name="models_harnesses_coming">Die Modelle deiner Harnesses erscheinen hier, sobald diese App sie auflisten kann.</string>
     <string name="models_holder">Anonymer Halter</string>
+    <string name="models_local_none">KI-Modelle können auf diesem Gerät nicht laufen.</string>
     <string name="models_not_allowed">Nicht erlaubt</string>
     <string name="models_part">Teilweise heruntergeladen</string>
     <string name="models_picks_title">Für jede Art von Aufgabe</string>
     <string name="models_price">Eingabe %1$s · Ausgabe %2$s pro Million Tokens</string>
     <string name="models_pull">Herunterladen</string>
+    <string name="models_pull_absent">Dieses Modell ist noch nicht verfügbar. Versuche es später erneut.</string>
     <string name="models_pull_corrupt">Der Download war beschädigt. Versuche es erneut.</string>
     <string name="models_pull_failed">Der Download wurde abgebrochen. Versuche es erneut.</string>
     <string name="models_pull_no_space">Auf diesem Telefon ist nicht genug Speicher frei.</string>

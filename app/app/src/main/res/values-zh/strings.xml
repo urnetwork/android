@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">在你的 harness 中</string>
     <string name="models_harnesses_coming">当此应用可以列出时，你的 harness 所用的模型会显示在这里。</string>
     <string name="models_holder">匿名持有者</string>
+    <string name="models_local_none">AI 模型无法在此设备上运行。</string>
     <string name="models_not_allowed">不允许</string>
     <string name="models_part">已下载部分</string>
     <string name="models_picks_title">按任务类型</string>
     <string name="models_price">输入 %1$s · 输出 %2$s（每百万 token）</string>
     <string name="models_pull">下载</string>
+    <string name="models_pull_absent">该模型尚不可用。请稍后重试。</string>
     <string name="models_pull_corrupt">下载已损坏。请重试。</string>
     <string name="models_pull_failed">下载已停止。请重试。</string>
     <string name="models_pull_no_space">此手机存储空间不足。</string>

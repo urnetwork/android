@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">Dans vos harness</string>
     <string name="models_harnesses_coming">Les modèles de vos harness s’afficheront ici quand cette app pourra les lister.</string>
     <string name="models_holder">détenteur anonyme</string>
+    <string name="models_local_none">Les modèles d’IA ne peuvent pas fonctionner sur cet appareil.</string>
     <string name="models_not_allowed">Non autorisé</string>
     <string name="models_part">Partiellement téléchargé</string>
     <string name="models_picks_title">Pour chaque type de tâche</string>
     <string name="models_price">Entrée %1$s · Sortie %2$s par million de jetons</string>
     <string name="models_pull">Télécharger</string>
+    <string name="models_pull_absent">Ce modèle n’est pas encore disponible. Réessayez plus tard.</string>
     <string name="models_pull_corrupt">Le téléchargement est endommagé. Réessayez.</string>
     <string name="models_pull_failed">Le téléchargement s’est arrêté. Réessayez.</string>
     <string name="models_pull_no_space">Il n’y a pas assez d’espace sur ce téléphone.</string>

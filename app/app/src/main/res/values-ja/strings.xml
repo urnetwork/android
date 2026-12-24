@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">あなたのハーネス内</string>
     <string name="models_harnesses_coming">このアプリで表示できるようになると、ハーネスが使うモデルがここに表示されます。</string>
     <string name="models_holder">匿名の保有者</string>
+    <string name="models_local_none">このデバイスではAIモデルを実行できません。</string>
     <string name="models_not_allowed">許可されていません</string>
     <string name="models_part">一部ダウンロード済み</string>
     <string name="models_picks_title">タスクの種類ごと</string>
     <string name="models_price">入力 %1$s · 出力 %2$s（100 万トークンあたり）</string>
     <string name="models_pull">ダウンロード</string>
+    <string name="models_pull_absent">このモデルはまだ利用できません。しばらくしてからもう一度お試しください。</string>
     <string name="models_pull_corrupt">ダウンロードが破損しました。もう一度お試しください。</string>
     <string name="models_pull_failed">ダウンロードが止まりました。もう一度お試しください。</string>
     <string name="models_pull_no_space">このスマートフォンの空き容量が足りません。</string>

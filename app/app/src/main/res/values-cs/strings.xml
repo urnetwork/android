@@ -3440,11 +3440,13 @@
     <string name="models_harnesses">Ve vašich harnessech</string>
     <string name="models_harnesses_coming">Modely, které používají vaše harnessy, se tu zobrazí, až je tato aplikace bude umět vypsat.</string>
     <string name="models_holder">anonymní držitel</string>
+    <string name="models_local_none">Na tomto zařízení nemohou modely AI běžet.</string>
     <string name="models_not_allowed">Nepovoleno</string>
     <string name="models_part">Částečně staženo</string>
     <string name="models_picks_title">Pro každý typ úkolu</string>
     <string name="models_price">Vstup %1$s · výstup %2$s za milion tokenů</string>
     <string name="models_pull">Stáhnout</string>
+    <string name="models_pull_absent">Tento model zatím není k dispozici. Zkuste to později.</string>
     <string name="models_pull_corrupt">Stažený soubor je poškozený. Zkuste to znovu.</string>
     <string name="models_pull_failed">Stahování se zastavilo. Zkuste to znovu.</string>
     <string name="models_pull_no_space">V tomto telefonu není dost místa.</string>
