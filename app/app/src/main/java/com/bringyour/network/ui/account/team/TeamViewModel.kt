@@ -141,6 +141,20 @@ internal class TeamViewModel @Inject constructor(
     }
 }
 
+/** The page that approves the person's own new device ([DeviceApprovalScreen]): the waiting list's controller, for that one device. */
+@HiltViewModel
+internal class DeviceApprovalViewModel @Inject constructor(
+    host: SidecarHost,
+    access: SidecarSdkAccess,
+    gate: SidecarAppGate,
+) : ViewModel() {
+    val shellOpen = gate.open
+    val hostState = host.state
+
+    // nothing stays over a background: the number is compared anew
+    val waiting = sidecarPage(host, access, { sidecar, api -> sidecar.openTeamWaitingViewController(api) }, ::teamWaitingController, enrolled = false)
+}
+
 /**
  * Leaves the network this device is signed in to for the one of [byJwt], as a
  * switch of accounts does. Never one that was asked for under another sign-in:

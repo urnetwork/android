@@ -2,7 +2,9 @@ package com.bringyour.network.ui.account.team
 
 import android.content.Context
 import android.text.format.DateUtils
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -29,6 +31,8 @@ import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
@@ -42,8 +46,8 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageReadOf
-import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.rows
 import com.bringyour.network.ui.kit.sdkValues
@@ -69,17 +73,33 @@ internal data class TeamAuditUi(
     val change: TeamWebhookChangeUi?,
 )
 
-/** One event; its names are people's words and ids, shown as they are. */
+/** Who did it, or whom or what it was done to. */
+@Immutable
+internal data class TeamAuditParty(
+    // Sdk.SidecarTeamAuditActor* for who did it, else the server's word
+    val kindId: String,
+    val id: String,
+    // the address of one of the Team's people, "" for none known
+    val email: String,
+)
+
+/** One event of the log. */
 @Immutable
 internal data class TeamAuditEvent(
     override val key: String,
     val eventMillis: Long,
-    val actor: String,
+    // Sdk.SidecarTeamAudit*, "" for one that is not known, which shows [actionId]
+    val wordId: String,
+    val actor: TeamAuditParty,
     // the server's word for it, such as member.add
     val actionId: String,
-    val target: String,
-    // "ok", or why it was refused
+    val target: TeamAuditParty,
+    // [target] is more than the network itself or who did it
+    val targetShown: Boolean,
+    // the server's word for how it ended
     val resultId: String,
+    // [wordId] says how it ended
+    val resultTold: Boolean,
     // the day it was on, by its id
     override val group: String = "",
 ) : KitRowValue
@@ -149,10 +169,13 @@ internal fun teamAuditDays(events: List<TeamAuditEvent>, days: List<Pair<String,
 private fun teamAuditEvent(row: SidecarTeamAuditRow) = TeamAuditEvent(
     key = row.key,
     eventMillis = row.eventMillis,
-    actor = row.actorName.ifEmpty { row.actorId.ifEmpty { row.actorKindId } },
+    wordId = row.wordId,
+    actor = TeamAuditParty(row.actorKindId, row.actorId, row.actorName),
     actionId = row.actionId,
-    target = row.targetName.ifEmpty { row.targetId },
+    target = TeamAuditParty(row.targetKindId, row.targetId, row.targetName),
+    targetShown = row.targetShown,
     resultId = row.resultId,
+    resultTold = row.resultTold,
 )
 
 internal interface TeamAuditActions {
@@ -235,12 +258,14 @@ internal fun TeamAuditPage(viewModel: TeamViewModel, place: TeamPlace, onBack: (
     ui?.change?.let { TeamWebhookStep(it, actions) }
 }
 
-/** The audit log in its frame: what was done, by whom and to what, newest first. */
+/** The audit log in its frame: what was done, by whom and to what, newest first. An event opens its details. */
 @Composable
 internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: TeamAuditActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
     val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
     val days = rememberDays()
+    var open by remember { mutableStateOf<TeamAuditEvent?>(null) }
+    open?.let { event -> KitSheet(title = teamAuditTitle(event), onDismiss = { open = null }) { TeamAuditDetails(event) } }
     KitScreen(
         title = stringResource(R.string.team_audit_log),
         onBack = onBack,
@@ -258,18 +283,64 @@ internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: T
             head = { read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {} },
         ) { event ->
             KitRow(
-                title = event.actionId,
+                title = teamAuditTitle(event),
                 modifier = Modifier.semantics { isSensitiveData = true },
                 supporting = kitFacts(
-                    pageAddress(event.actor),
-                    event.target.takeIf { it.isNotEmpty() && it != event.actor }?.let(::pageAddress),
-                    event.resultId.takeIf { it.isNotEmpty() && it != RESULT_OK },
+                    teamAuditActor(event.actor),
+                    if (event.targetShown) teamAuditParty(event.target) else null,
+                    event.resultId.takeIf { !event.resultTold },
                 ),
                 end = KitEnd.Value(teamAuditTime(LocalContext.current, event)),
+                onClick = { open = event },
             )
         }
     }
 }
+
+// what it was in words, else the server's own word
+@Composable
+private fun teamAuditTitle(event: TeamAuditEvent): String = teamAuditWord(event.wordId)?.let { stringResource(it) } ?: event.actionId
+
+// an address, else the start of the id
+@Composable
+private fun teamAuditParty(party: TeamAuditParty): String? = if (party.email.isEmpty()) teamShortId(party.id) else pageAddress(party.email)
+
+// a person by their address, and what is no person by what it is
+@Composable
+private fun teamAuditActor(actor: TeamAuditParty): String? = when (actor.kindId) {
+    Sdk.SidecarTeamAuditActorSystem -> stringResource(R.string.app_name)
+    Sdk.SidecarTeamAuditActorDirectory -> stringResource(R.string.team_sync)
+    Sdk.SidecarTeamAuditActorApiKey -> stringResource(R.string.sessions_kind_api_key_client)
+    Sdk.SidecarTeamAuditActorClient, Sdk.SidecarTeamAuditActorSidecar -> stringResource(R.string.device)
+    else -> teamAuditParty(actor)
+}
+
+/** All that the log holds of an event: whole ids, and the server's own words, which an export has too. */
+@Composable
+internal fun ColumnScope.TeamAuditDetails(event: TeamAuditEvent) {
+    val time = DateUtils.formatDateTime(
+        LocalContext.current,
+        event.eventMillis,
+        DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_ALL,
+    )
+    KitNote(time)
+    SelectionContainer(Modifier.semantics { isSensitiveData = true }) {
+        KitGroup {
+            KitFacts(
+                listOfNotNull(
+                    KitFact(stringResource(R.string.team_audit_event), pageAddress(event.actionId)),
+                    teamAuditWhole(event.actor)?.let { KitFact(stringResource(R.string.team_audit_by), it) },
+                    teamAuditWhole(event.target)?.let { KitFact(stringResource(R.string.team_audit_target), it) },
+                    KitFact(stringResource(R.string.team_audit_result), pageAddress(event.resultId)),
+                ),
+            )
+        }
+    }
+}
+
+// the address, the kind and the whole id, each where there is one
+private fun teamAuditWhole(party: TeamAuditParty): String? =
+    listOf(party.email, party.kindId, party.id).filter { it.isNotEmpty() }.joinToString("\n", transform = ::pageAddress).ifEmpty { null }
 
 // when it was, as much of it as its day over the group doesn't say
 private fun teamAuditTime(context: Context, event: TeamAuditEvent): String = DateUtils.formatDateTime(
@@ -283,7 +354,6 @@ private fun teamAuditTime(context: Context, event: TeamAuditEvent): String = Dat
 )
 
 private val noEvents = KitWindow<TeamAuditEvent>(emptyList(), KitNewest.First)
-private const val RESULT_OK = "ok"
 
 /** Where the log is sent, for an Owner. */
 @Composable
@@ -314,7 +384,7 @@ internal fun TeamWebhooksFrame(ui: TeamAuditUi?, host: SidecarHostState, actions
                     KitRow(
                         title = pageAddress(webhook.url),
                         supporting = if (webhook.failMillis == 0L) null else {
-                            stringResource(R.string.team_webhook_failing, pageTime(webhook.failMillis))
+                            stringResource(R.string.team_webhook_failing, pageDate(webhook.failMillis, time = true))
                         },
                         end = if (ui?.webhooksReasonId != "") KitEnd.None else {
                             KitEnd.Act(KitAction(stringResource(R.string.remove), danger = true, onClick = { actions.openRemove(webhook.id) }))

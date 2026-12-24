@@ -11,6 +11,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -342,6 +343,18 @@ internal fun pageStale(shown: KitShown, updatedAtMillis: Long): String? {
 /** When a thing was or will be, as the shipped app says it: "9 min. ago", and its date once that is over a week away. */
 internal fun pageTime(atMillis: Long, nowMillis: Long = System.currentTimeMillis()): String =
     DateUtils.getRelativeTimeSpanString(atMillis, nowMillis, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()
+
+/**
+ * The day a thing was, "Dec 23", with the year where that is another, and with
+ * [time] its time too: for words made for a date ("Signed in {date}"), which
+ * most languages don't put before "3 hr. ago".
+ */
+@Composable
+internal fun pageDate(atMillis: Long, time: Boolean = false): String = DateUtils.formatDateTime(
+    LocalContext.current,
+    atMillis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or if (time) DateUtils.FORMAT_SHOW_TIME else 0,
+)
 
 /** A share of a hundred, in the digits that [pageTime] has too: both are the system's. */
 internal fun pagePercent(percent: Long, locale: Locale): String = NumberFormat.getPercentInstance(locale).format(percent / 100.0)

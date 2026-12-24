@@ -22,6 +22,8 @@ internal data class TeamWaitingUi(
     val devices: KitWindow<TeamWaitingDevice>,
     // the one the person opened
     val request: TeamWaitingRequest? = null,
+    // the read that finds the device a page was opened for; null once its request is there
+    val opening: PageRead? = null,
     // an Sdk.SidecarTeamApproved*, "" for no approval yet
     val approvedId: String = "",
 )
@@ -48,8 +50,11 @@ internal data class TeamWaitingRequest(
     val device: TeamWaitingDevice,
     // the groups of five digits, none where no number is known
     val safetyNumber: List<String>,
-    val compared: Boolean,
     val canApprove: Boolean,
+    // an Sdk.SidecarTeamDeviceReads*, "" for a colleague's
+    val readsId: String,
+    // the person saw another number on the device: the page only warns
+    val mismatch: Boolean,
     // no app can refuse a device yet
     val canRefuse: Boolean,
     val sending: Boolean,
@@ -74,13 +79,15 @@ internal fun teamWaitingController(controller: SidecarTeamWaitingViewController)
                         id = it.id,
                         device = teamWaitingDevice(it.row),
                         safetyNumber = sdkValues(it.safetyNumber.len(), it.safetyNumber::get) { group -> group },
-                        compared = it.compared,
                         canApprove = it.canApprove,
+                        readsId = it.readsId,
+                        mismatch = it.stateId == Sdk.SidecarTeamStepMismatch,
                         canRefuse = snapshot.refuseReasonId.isEmpty(),
                         sending = it.stateId == Sdk.SidecarTeamStepSending,
                         error = teamRefusal(it.errorId, it.errorMessage),
                     )
                 },
+                opening = snapshot.opening?.toPage(),
                 approvedId = snapshot.approvedId,
             )
         }

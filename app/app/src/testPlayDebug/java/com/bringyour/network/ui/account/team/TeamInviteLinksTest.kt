@@ -1,10 +1,13 @@
 package com.bringyour.network.ui.account.team
 
 import android.net.Uri
+import com.bringyour.sdk.Sdk
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -53,12 +56,22 @@ class TeamInviteLinksTest {
 
     @Test
     fun eventsStandUnderTheDaysThatCountThem() {
-        val events = (1..4).map { TeamAuditEvent("$it", 0, "", "", "", "ok") }
+        val nobody = TeamAuditParty("", "", "")
+        val events = (1..4).map { TeamAuditEvent("$it", 0, "", nobody, "", nobody, targetShown = false, resultId = "ok", resultTold = true) }
         val first = teamAuditDays(events, listOf("today" to 1, "yesterday" to 2))
         assertEquals(listOf("today", "yesterday", "yesterday", ""), first.map { it.group })
         // the next page leaves those it had as they were
         val next = teamAuditDays(first, listOf("today" to 1, "yesterday" to 3))
         for (index in 0..2) assertSame(first[index], next[index])
         assertEquals("yesterday", next[3].group)
+    }
+
+    // the sdk's table has a word for each event the server writes, and each word has a sentence here
+    @Test
+    fun eachAuditWordHasASentence() {
+        val words = Sdk::class.java.fields.filter { it.name.startsWith("SidecarTeamAudit") && !it.name.startsWith("SidecarTeamAuditActor") }
+        assertTrue("${words.size} words", 50 < words.size)
+        for (word in words) assertNotNull(word.name, teamAuditWord(word.get(null) as String))
+        assertNull(teamAuditWord(""))
     }
 }

@@ -1,0 +1,25 @@
+package com.bringyour.network.ui.settings
+
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
+
+/**
+ * What the deletion takes for good, under the delete dialog's question and
+ * before its button (owner decision 1167), and that an exported copy doesn't
+ * outlive the account (1172). Nothing for a network with no sidecar.
+ */
+@Composable
+internal fun DeleteAccountStorage(warning: DeleteAccountWarning) {
+    val lost = warning.storageRes ?: return
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(stringResource(id = lost), style = MaterialTheme.typography.bodyLarge)
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(stringResource(id = R.string.delete_account_save_first), style = MaterialTheme.typography.bodyLarge)
+}
