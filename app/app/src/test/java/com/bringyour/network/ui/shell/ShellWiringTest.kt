@@ -189,6 +189,32 @@ class ShellWiringTest {
         assertTrue(page.contains("BittensorDeviceAuthenticator.authenticate("))
     }
 
+    // the ways back for a device that lost its keys (DESIGN.md 5.9), from every page that then has nothing to show
+    @Test
+    fun theLostKeysPagesOpenInTheShell() {
+        val host = source("ui/MainNavHost.kt")
+        for ((page, screen) in listOf(
+            between(host, "composable<Route.LostKeys>(", "composable<Route.TakeBack>(") to "LostKeysScreen(",
+            between(host, "composable<Route.TakeBack>(", "composable<Route.Upgrade>(") to "TakeBackScreen(",
+        )) {
+            assertTrue(between(page, "if (sidecarShell) {", "} else {").contains(screen))
+            assertTrue(page.contains("LaunchedEffect(navController) { navController.popBackStack() }"))
+        }
+        assertTrue(host.contains("LocalLostKeys provides lostKeys"))
+    }
+
+    // signing out leaves the network first; a sign-in that ended by itself deletes nothing (D-UI-151, D-UI-76)
+    @Test
+    fun signOutAsksAndASignInThatEndedDoesNot() {
+        val switcher = source("ui/components/AccountSwitcher.kt")
+        assertTrue(between(switcher, "internal fun rememberSignOut()", "\n}\n").contains("it.beginSignOut()"))
+        assertTrue(source("ui/kit/SidecarPage.kt").contains("val signOut = rememberAppSignOut()"))
+        val application = source("MainApplication.kt")
+        assertTrue(between(application, "internal fun beginSignOut() {", "\n    }\n").contains("logout(signedOutDevice)"))
+        assertTrue(between(application, "private fun logoutInternal() {", "\n    }\n").contains("sidecarSignOut.forget()"))
+        assertTrue(source("ui/MainNavHost.kt").contains("LocalSignOutLinks provides signOutLinks"))
+    }
+
     // a device that waits to be let in, from every page that waits for that
     @Test
     fun theWaitingPageOpensInTheShellAndStaysOpenAsItIsLetIn() {

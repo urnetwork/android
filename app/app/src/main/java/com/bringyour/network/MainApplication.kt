@@ -68,6 +68,7 @@ import kotlin.coroutines.resume
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
@@ -3406,6 +3407,8 @@ class MainApplication : Application(), Configuration.Provider {
         // no re-engagement call writes into the state the sign-out clears
         // below, and its prompts end with the sign-in
         reengage.beginSignOut()
+        // nor does a question about the signed-out account's sign-out stand in the next person's way
+        signOutScope.launch { sidecarSignOut.forget() }
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()

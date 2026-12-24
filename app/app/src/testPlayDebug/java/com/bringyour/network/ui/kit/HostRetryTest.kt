@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.kit
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,7 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.robolectric.annotation.Config
 
-/** A page with no controller offers Retry exactly where the host can try again. */
+/** A page with no controller offers Retry, or the way on, exactly where the host can try again. */
 @Config(qualifiers = WindowSizes.COMPACT)
 class HostRetryTest : ScreenshotTest() {
 
@@ -49,5 +50,25 @@ class HostRetryTest : ScreenshotTest() {
             // the main screen sees the touch, and the button has it all the same
             compose.runOnIdle { assertEquals(times + 1 to times + 1, tried to touches) }
         }
+    }
+
+    /** A device that lost its keys leads to the ways back, where the main screen has that page. */
+    @Test
+    fun lostKeysLeadToTheirPage() {
+        var opened = 0
+        var way: (() -> Unit)? by mutableStateOf(null)
+        val host = SidecarHostState.Unenrolled(SidecarHostState.CORE_REASON_KEYSTORE_LOST)
+        compose.setContent {
+            URNetworkTheme {
+                CompositionLocalProvider(LocalLostKeys provides way) {
+                    val read = pageReadOf(host)
+                    KitColumn { read(read.shown, pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read."), onRetry = {}) {} }
+                }
+            }
+        }
+        compose.onAllNodes(hasClickAction()).assertCountEquals(0)
+        compose.runOnIdle { way = { opened += 1 } }
+        compose.onNodeWithText("Continue").performClick()
+        compose.runOnIdle { assertEquals(1, opened) }
     }
 }

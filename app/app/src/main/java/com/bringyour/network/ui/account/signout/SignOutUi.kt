@@ -119,6 +119,9 @@ internal class SidecarSignOut(
         opened.ask()
     }
 
+    /** Whoever was asked is signed in no more, as after a sign-in that ended by itself. */
+    fun forget() = end()
+
     private fun end() {
         controller = null
         holder?.close()
