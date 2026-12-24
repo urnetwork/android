@@ -3,6 +3,7 @@ package com.bringyour.network.ui.burner
 import android.graphics.Typeface
 import android.os.Build
 import android.text.InputType
+import android.text.method.PasswordTransformationMethod
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -20,6 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -72,21 +75,30 @@ internal fun SecretField(
     onEdit: (String) -> Unit,
     enabled: Boolean,
     kind: SecretKind = SecretKind.Text,
+    // a password's own eye, which shows it until the page is left
+    eye: Boolean = false,
 ) {
+    var shows by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
         KitNote(label)
-        SecretEdit(
-            label,
-            begins,
-            onEdit,
-            enabled,
-            kind,
-            inset = KitSpace.l,
+        Row(
             Modifier
                 .fillMaxWidth()
                 .background(MainTintedBackgroundBase, KitShape.group)
                 .border(KitSpace.hairline, MainBorderBase, KitShape.group),
-        )
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SecretEdit(label, begins, onEdit, enabled, kind, inset = KitSpace.l, Modifier.weight(1f), shows = shows)
+            if (eye) {
+                IconButton(onClick = { shows = !shows }) {
+                    Icon(
+                        if (shows) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                        contentDescription = stringResource(if (shows) R.string.bittensor_key_hide else R.string.burner_category_show),
+                        tint = TextMuted,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -142,6 +154,8 @@ private fun SecretEdit(
     // around the text, and part of what a tap finds
     inset: Dp,
     modifier: Modifier,
+    // a password as it was typed
+    shows: Boolean = false,
 ) {
     val edit by rememberUpdatedState(onEdit)
     val textColor = TextPrimary.toArgb()
@@ -185,6 +199,14 @@ private fun SecretEdit(
             // the theme's colors, set here so a change of theme reaches them
             field.setTextColor(textColor)
             field.setHintTextColor(hintColor)
+            if (kind == SecretKind.Password) {
+                val hides = if (shows) null else PasswordTransformationMethod.getInstance()
+                if (field.transformationMethod !== hides) {
+                    val at = field.selectionEnd
+                    field.transformationMethod = hides
+                    field.setSelection(at.coerceIn(0, field.length()))
+                }
+            }
         },
     )
 }

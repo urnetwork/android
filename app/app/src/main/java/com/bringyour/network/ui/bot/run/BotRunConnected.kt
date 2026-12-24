@@ -104,7 +104,7 @@ internal fun BotRunHere(
                 deliveries.forEach { DeliveryCard(it, calls) }
                 elsewhere.forEach { BotApprovalElsewhere(it) }
                 aside?.invoke()
-                asked.forEach { BotRunRequestCard(it, calls) }
+                asked.forEach { BotRunRequestCard(it, calls, openKey = routes.key) }
                 waits.forEach { BotRunQuestionCard(it, calls) }
             }
         },

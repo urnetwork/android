@@ -24,6 +24,15 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.keys.ProviderKeyExits
+import com.bringyour.network.ui.account.keys.ProviderKeyOver
+import com.bringyour.network.ui.account.keys.ProviderKeyQuestion
+import com.bringyour.network.ui.account.keys.ProviderKeysActions
+import com.bringyour.network.ui.account.keys.ProviderKeysUi
+import com.bringyour.network.ui.account.keys.ProviderKeysViewModel
+import com.bringyour.network.ui.account.keys.isOver
+import com.bringyour.network.ui.account.keys.providerKeys
+import com.bringyour.network.ui.account.keys.providerKeysText
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitActions
 import com.bringyour.network.ui.kit.KitButton
@@ -54,7 +63,14 @@ import java.util.Locale
 
 /** A6, and with [googleOnly] T61 alone, for an entry that is about Google AI. */
 @Composable
-internal fun PlansScreen(onBack: () -> Unit, googleOnly: Boolean = false, viewModel: PersonalPlansViewModel = hiltViewModel()) {
+internal fun PlansScreen(
+    onBack: () -> Unit,
+    googleOnly: Boolean = false,
+    // a provider key whose page it opens on: Back leaves from there
+    openKey: String? = null,
+    viewModel: PersonalPlansViewModel = hiltViewModel(),
+    keysViewModel: ProviderKeysViewModel = hiltViewModel(),
+) {
     val host by viewModel.host.collectAsState()
     val ui = viewModel.page.shown() ?: PersonalPlansUi(read = pageReadOf(host), machinesRead = pageReadOf(host))
     if (googleOnly) {
@@ -64,7 +80,32 @@ internal fun PlansScreen(onBack: () -> Unit, googleOnly: Boolean = false, viewMo
             if (ui.machinesOpen) asked = true else if (asked) onBack() else viewModel.connect(Sdk.SidecarPersonalPlanGoogle)
         }
     }
-    PlansFrame(ui, viewModel, onBack, googleOnly, host)
+    if (googleOnly) {
+        PlansFrame(ui, viewModel, onBack, googleOnly = true, host)
+        return
+    }
+    val keysUi = keysViewModel.page.shown() ?: ProviderKeysUi(read = pageReadOf(host))
+    var exitsOf by rememberSaveable { mutableStateOf("") }
+    var opened by rememberSaveable { mutableStateOf(false) }
+    val hasKeys = keysViewModel.page.controller != null
+    LaunchedEffect(openKey, hasKeys) {
+        if (openKey != null && hasKeys && !opened) {
+            keysViewModel.openKey(openKey)
+            opened = true
+        }
+    }
+    if (exitsOf.isNotEmpty() && keysUi.page != null) {
+        ProviderKeyExits(exitsOf, onBack = { exitsOf = "" })
+    } else if (keysUi.isOver) {
+        ProviderKeyOver(
+            keysUi, keysViewModel, host,
+            onBack = { if (openKey != null && openKey == keysUi.page?.row?.key) onBack() else keysViewModel.openKey("") },
+            onExits = { exitsOf = it },
+        )
+    } else {
+        PlansFrame(ui, viewModel, onBack, host = host, keys = keysUi, keysActions = keysViewModel)
+    }
+    ProviderKeyQuestion(keysUi, keysViewModel)
 }
 
 /** A6 or T61 over their values. */
@@ -75,6 +116,9 @@ internal fun PlansFrame(
     onBack: () -> Unit,
     googleOnly: Boolean = false,
     host: SidecarHostState = SidecarHostState.Online,
+    // the person's own provider keys, under their plans
+    keys: ProviderKeysUi? = null,
+    keysActions: ProviderKeysActions? = null,
 ) {
     if (googleOnly || ui.machinesOpen) {
         KitScreen(
@@ -82,20 +126,29 @@ internal fun PlansFrame(
             onBack = { if (googleOnly) onBack() else actions.closeMachines() },
         ) { PlanMachines(ui, actions, host) }
     } else {
-        KitScreen(title = stringResource(R.string.account_plans), onBack = onBack) { PlanList(ui, actions, host) }
+        KitScreen(title = stringResource(R.string.account_plans), onBack = onBack) { PlanList(ui, actions, host, keys, keysActions) }
     }
     ui.step?.let { PlanStep(it, actions) }
 }
 
 @Composable
-private fun PlanList(ui: PersonalPlansUi, actions: PersonalPlansActions, host: SidecarHostState) {
+private fun PlanList(
+    ui: PersonalPlansUi,
+    actions: PersonalPlansActions,
+    host: SidecarHostState,
+    keys: ProviderKeysUi?,
+    keysActions: ProviderKeysActions?,
+) {
     val locale = LocalConfiguration.current.locales[0]
     val failed = stringResource(R.string.plans_failed)
     val words = pageWords(ui.read, host, empty = failed, failed = failed)
+    val keysText = providerKeysText()
+    val keysWords = pageWords(keys?.read ?: ui.read, host, empty = keysText.failed, failed = keysText.failed)
     KitColumn {
         read(ui.read.shown, words, actions::refresh, skeletonRows = 3) {
             ui.plans.forEach { planGroup(it, ui, actions, locale) }
         }
+        if (keys != null && keysActions != null) providerKeys(keys, keysActions, keysText, keysWords, locale)
     }
 }
 

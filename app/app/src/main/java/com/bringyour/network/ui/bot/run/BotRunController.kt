@@ -408,6 +408,12 @@ internal data class BotRunRequest(
     // the plan at its limit, and when that ends, 0 where the company did not say
     val plan: String = "",
     val resetMillis: Long = 0,
+    // of a provider key that can't be used: which one, what stopped it, and what its provider said
+    val providerKey: String = "",
+    val providerKeyName: String = "",
+    // an Sdk.SidecarRunKeyStop* value
+    val providerKeyStop: String = "",
+    val providerText: String = "",
     // of a delivery review, null where [message] has the whole of it
     val review: DeliveryVerdict? = null,
     val canAlwaysWait: Boolean = false,
@@ -494,6 +500,10 @@ internal class SdkBotRunRequestsController(
                         buyer = request.buyer,
                         plan = request.plan,
                         resetMillis = request.resetMillis,
+                        providerKey = request.providerKey,
+                        providerKeyName = request.providerKeyName,
+                        providerKeyStop = request.providerKeyStop,
+                        providerText = request.providerText,
                         review = request.review?.toVerdict(),
                         canAlwaysWait = request.canAlwaysWait,
                         alwaysWait = request.alwaysWait,

@@ -69,6 +69,8 @@ internal data class ModelRowUi(
     val price: String = "",
     val privacy: String = "",
     val holder: String = "",
+    // the slug of a provider or of a key, and its name
+    val provider: String = "",
     val providerName: String = "",
     val label: String = "",
     val labelSigned: Boolean = true,
@@ -214,7 +216,7 @@ internal fun modelStrings(list: StringList): List<String> = sdkValues(list.len()
 
 private fun modelRow(row: SidecarModelRow) = ModelRowUi(
     key = row.key, revision = row.revision, group = row.group, name = row.name, price = row.price, privacy = row.privacy,
-    holder = row.holder, providerName = row.providerName, label = row.label, labelSigned = row.labelSigned,
+    holder = row.holder, provider = row.provider, providerName = row.providerName, label = row.label, labelSigned = row.labelSigned,
     inputNanoUsd = row.inputNanoUsdPerMillion, outputNanoUsd = row.outputNanoUsdPerMillion, local = row.local, free = row.free,
     whyId = row.whyId, rank = row.rank.toInt(), picked = row.picked, efforts = modelStrings(row.efforts),
     disclosures = modelStrings(row.disclosures), tag = modelTag(row.tag), tagOpen = row.tagOpen, canPick = row.canPick,

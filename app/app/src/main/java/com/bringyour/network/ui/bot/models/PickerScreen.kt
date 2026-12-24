@@ -58,6 +58,8 @@ internal class PickerRoutes(
     // A6 and T61, to connect a plan
     val plans: (() -> Unit)? = null,
     val google: (() -> Unit)? = null,
+    // the page of one of the person's own provider keys, of "" where one is added
+    val key: ((key: String) -> Unit)? = null,
     // T60
     val providers: (() -> Unit)? = null,
     // the review of a task for an open harness, by its offer
@@ -136,6 +138,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
     val recommended = stringResource(R.string.picker_recommended, stringResource(modelTaskWords(ui.task)))
     val sections = modelSections(ui.rows)
     val searches = stringResource(R.string.compute_service_web_search)
+    val addKey = stringResource(R.string.provider_keys_add)
     KitColumn {
         block("tasks") { PickerTasks(ui.task, actions::setTask) }
         error(ui, actions)
@@ -155,6 +158,9 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
                         end = KitEnd.Act(KitAction(stringResource(R.string.plans_connect), onClick = routes.google)),
                     )
                 }
+            }
+            if (routes.key != null) {
+                group("add key") { KitRow(addKey, end = KitEnd.Go(), onClick = { routes.key.invoke("") }) }
             }
             if (ui.searches.isNotEmpty()) {
                 title(searches, "searches")
@@ -261,6 +267,8 @@ private fun modelFix(row: ModelRowUi, routes: PickerRoutes): KitAction? {
         Sdk.SidecarModelFixProviders -> R.string.overrun_title to routes.providers
         Sdk.SidecarModelFixPlans -> R.string.plans_connect to routes.plans
         Sdk.SidecarModelFixGoogle -> R.string.plans_connect to routes.google
+        // its page says what the key needs
+        Sdk.SidecarModelFixKey -> R.string.migration_bar_open to routes.key?.let { open -> { open(row.provider) } }
         else -> return null
     }
     return open?.let { KitAction(stringResource(words), onClick = it) }
