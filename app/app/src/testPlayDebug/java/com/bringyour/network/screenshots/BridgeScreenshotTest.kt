@@ -7,6 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.Route
@@ -151,21 +153,42 @@ class BridgeScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedVisitorSignIn() = capture("bridge-sign-in-expanded", Route.Bridge) { SignIn() }
 
+    // visitors' payments are off, but those of open connections haven't ended: said on the page, with Save and nothing to cancel
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactVisitorPaymentsStillEnding() {
+        var saves = 0
+        var ui by mutableStateOf(signIn().copy(edited = false, chargesPending = true))
+        val saving = object : BridgeSignInActions {
+            override fun openSave() {
+                saves += 1
+            }
+        }
+        capture("bridge-sign-in-charges-compact", Route.Bridge) { BridgeSignInFrame(ui, host, saving, onBack = {}) }
+        val ending = "Visitor payments are still ending. Review and save again to finish."
+        compose.onNodeWithText(ending).assertExists()
+        compose.onNodeWithText("Cancel").assertDoesNotExist()
+        compose.onNodeWithText("Save").performClick()
+        compose.runOnIdle { assertEquals(1, saves) }
+        // it has ended: nothing is said, and nothing is left to save
+        ui = ui.copy(chargesPending = false)
+        compose.waitForIdle()
+        compose.onNodeWithText(ending).assertDoesNotExist()
+        compose.onNodeWithText("Save").assertDoesNotExist()
+    }
+
     @Composable
-    private fun SignIn() = BridgeSignInFrame(
-        BridgeSignInUi(
-            content, "notes.example.test", canEditRules = true, fixedId = "", signInOn = true,
-            audienceId = Sdk.SidecarBridgeAudienceInvited, visitorsPayId = Sdk.SidecarBridgePayOff,
-            routes = listOf(
-                BridgeRouteUi("/", Sdk.SidecarBridgeRouteRequired, fixed = true),
-                BridgeRouteUi("/about", Sdk.SidecarBridgeRoutePublic, fixed = false),
-            ),
-            invites = listOf("sam@example.test"),
-            routeErrorId = "", inviteErrorId = "", edited = true, canSave = true, editDropped = false, save = null,
+    private fun SignIn() = BridgeSignInFrame(signIn(), host, object : BridgeSignInActions {}, onBack = {})
+
+    private fun signIn() = BridgeSignInUi(
+        content, "notes.example.test", canEditRules = true, fixedId = "", signInOn = true,
+        audienceId = Sdk.SidecarBridgeAudienceInvited, visitorsPayId = Sdk.SidecarBridgePayOff,
+        routes = listOf(
+            BridgeRouteUi("/", Sdk.SidecarBridgeRouteRequired, fixed = true),
+            BridgeRouteUi("/about", Sdk.SidecarBridgeRoutePublic, fixed = false),
         ),
-        host,
-        object : BridgeSignInActions {},
-        onBack = {},
+        invites = listOf("sam@example.test"),
+        routeErrorId = "", inviteErrorId = "", edited = true, canSave = true, editDropped = false, chargesPending = false, save = null,
     )
 
     @Test
