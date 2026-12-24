@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Modele używane przez twoje harnessy pojawią się tutaj, gdy ta aplikacja będzie mogła je wyświetlić.</string>
     <string name="models_holder">anonimowy posiadacz</string>
     <string name="models_local_none">Modele AI nie mogą działać na tym urządzeniu.</string>
+    <string name="models_local_none_unread">Nie udało się sprawdzić, czy modele AI mogą działać na tym urządzeniu.</string>
     <string name="models_not_allowed">Niedozwolony</string>
     <string name="models_part">Pobrany częściowo</string>
     <string name="models_picks_title">Dla każdego rodzaju zadania</string>

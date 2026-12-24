@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">जब यह ऐप उन्हें सूचीबद्ध कर पाएगा, आपके हार्नेस के मॉडल यहां दिखेंगे।</string>
     <string name="models_holder">अज्ञात धारक</string>
     <string name="models_local_none">AI मॉडल इस डिवाइस पर नहीं चल सकते।</string>
+    <string name="models_local_none_unread">यह जाँचा नहीं जा सका कि AI मॉडल इस डिवाइस पर चल सकते हैं या नहीं।</string>
     <string name="models_not_allowed">अनुमति नहीं</string>
     <string name="models_part">आंशिक रूप से डाउनलोड</string>
     <string name="models_picks_title">हर तरह के काम के लिए</string>

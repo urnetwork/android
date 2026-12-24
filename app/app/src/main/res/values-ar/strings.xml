@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">تظهر هنا النماذج التي تستخدمها أدوات التشغيل لديك عندما يتمكن هذا التطبيق من عرضها.</string>
     <string name="models_holder">حائز مجهول</string>
     <string name="models_local_none">لا يمكن تشغيل نماذج الذكاء الاصطناعي على هذا الجهاز.</string>
+    <string name="models_local_none_unread">تعذّر التحقق مما إذا كان يمكن تشغيل نماذج الذكاء الاصطناعي على هذا الجهاز.</string>
     <string name="models_not_allowed">غير مسموح به</string>
     <string name="models_part">تم تنزيله جزئيًا</string>
     <string name="models_picks_title">لكل نوع من المهام</string>

@@ -141,7 +141,7 @@ private fun PickerList(ui: PickerUi, actions: PickerActions, routes: PickerRoute
     val sections = modelSections(ui.rows)
     val searches = stringResource(R.string.compute_service_web_search)
     val addKey = stringResource(R.string.provider_keys_add)
-    val localNone = stringResource(R.string.models_local_none)
+    val localNone = stringResource(modelLocalNoneWords(ui.localNoneId))
     KitColumn {
         val runs = ui.read.shown.body != KitBody.Unavailable
         if (runs) block("tasks") { PickerTasks(ui.task, actions::setTask) }

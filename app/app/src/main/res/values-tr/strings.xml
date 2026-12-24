@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Harness\'lerinizin kullandığı modeller, bu uygulama listeleyebildiğinde burada görünür.</string>
     <string name="models_holder">anonim makine sahibi</string>
     <string name="models_local_none">Yapay zekâ modelleri bu cihazda çalışamaz.</string>
+    <string name="models_local_none_unread">Yapay zekâ modellerinin bu cihazda çalışıp çalışamayacağı kontrol edilemedi.</string>
     <string name="models_not_allowed">İzin verilmiyor</string>
     <string name="models_part">Kısmen indirildi</string>
     <string name="models_picks_title">Her görev türü için</string>

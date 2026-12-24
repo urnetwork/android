@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Các mô hình harness của bạn dùng sẽ hiện ở đây khi ứng dụng này có thể liệt kê chúng.</string>
     <string name="models_holder">bên nắm giữ ẩn danh</string>
     <string name="models_local_none">Mô hình AI không chạy được trên thiết bị này.</string>
+    <string name="models_local_none_unread">Không kiểm tra được mô hình AI có chạy được trên thiết bị này hay không.</string>
     <string name="models_not_allowed">Không được phép</string>
     <string name="models_part">Đã tải một phần</string>
     <string name="models_picks_title">Cho từng loại việc</string>

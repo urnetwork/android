@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Os modelos dos seus harnesses aparecem aqui quando esta app os puder listar.</string>
     <string name="models_holder">detentor anónimo</string>
     <string name="models_local_none">Os modelos de IA não podem funcionar neste dispositivo.</string>
+    <string name="models_local_none_unread">Não foi possível verificar se os modelos de IA podem funcionar neste dispositivo.</string>
     <string name="models_not_allowed">Não permitido</string>
     <string name="models_part">Transferido em parte</string>
     <string name="models_picks_title">Para cada tipo de tarefa</string>

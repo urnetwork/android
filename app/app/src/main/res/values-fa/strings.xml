@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">مدل‌هایی که هارنس‌های شما استفاده می‌کنند، وقتی این برنامه بتواند فهرستشان کند، اینجا نشان داده می‌شوند.</string>
     <string name="models_holder">دارنده ناشناس</string>
     <string name="models_local_none">مدل‌های هوش مصنوعی روی این دستگاه اجرا نمی‌شوند.</string>
+    <string name="models_local_none_unread">بررسی نشد که مدل‌های هوش مصنوعی روی این دستگاه اجرا می‌شوند یا نه.</string>
     <string name="models_not_allowed">مجاز نیست</string>
     <string name="models_part">بخشی دانلود شده</string>
     <string name="models_picks_title">برای هر نوع کار</string>

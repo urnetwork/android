@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">โมเดลที่ harness ของคุณใช้จะแสดงที่นี่เมื่อแอปนี้แสดงรายการได้</string>
     <string name="models_holder">ผู้ถือครองที่ไม่ระบุชื่อ</string>
     <string name="models_local_none">โมเดล AI ทำงานบนอุปกรณ์นี้ไม่ได้</string>
+    <string name="models_local_none_unread">ตรวจสอบไม่ได้ว่าโมเดล AI ทำงานบนอุปกรณ์นี้ได้หรือไม่</string>
     <string name="models_not_allowed">ไม่อนุญาต</string>
     <string name="models_part">ดาวน์โหลดแล้วบางส่วน</string>
     <string name="models_picks_title">สำหรับงานแต่ละประเภท</string>

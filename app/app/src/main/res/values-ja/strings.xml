@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">このアプリで表示できるようになると、ハーネスが使うモデルがここに表示されます。</string>
     <string name="models_holder">匿名の保有者</string>
     <string name="models_local_none">このデバイスではAIモデルを実行できません。</string>
+    <string name="models_local_none_unread">このデバイスでAIモデルを実行できるかどうかを確認できませんでした。</string>
     <string name="models_not_allowed">許可されていません</string>
     <string name="models_part">一部ダウンロード済み</string>
     <string name="models_picks_title">タスクの種類ごと</string>

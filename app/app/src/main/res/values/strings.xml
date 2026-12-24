@@ -3494,6 +3494,7 @@
     <string name="models_harnesses_coming">The models your harnesses use show here once this app can list them.</string>
     <string name="models_holder">anonymous holder</string>
     <string name="models_local_none">AI models can’t run on this device.</string>
+    <string name="models_local_none_unread">Couldn’t check whether AI models can run on this device.</string>
     <string name="models_not_allowed">Not allowed</string>
     <string name="models_part">Partly downloaded</string>
     <string name="models_picks_title">For each type of task</string>

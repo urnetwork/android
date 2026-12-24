@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">De modellen van je harnesses verschijnen hier zodra deze app ze kan tonen.</string>
     <string name="models_holder">anonieme houder</string>
     <string name="models_local_none">AI-modellen kunnen niet op dit apparaat draaien.</string>
+    <string name="models_local_none_unread">Er kon niet worden gecontroleerd of AI-modellen op dit apparaat kunnen draaien.</string>
     <string name="models_not_allowed">Niet toegestaan</string>
     <string name="models_part">Gedeeltelijk gedownload</string>
     <string name="models_picks_title">Voor elk type taak</string>

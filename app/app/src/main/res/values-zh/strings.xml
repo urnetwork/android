@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">当此应用可以列出时，你的 harness 所用的模型会显示在这里。</string>
     <string name="models_holder">匿名持有者</string>
     <string name="models_local_none">AI 模型无法在此设备上运行。</string>
+    <string name="models_local_none_unread">无法确认 AI 模型能否在此设备上运行。</string>
     <string name="models_not_allowed">不允许</string>
     <string name="models_part">已下载部分</string>
     <string name="models_picks_title">按任务类型</string>

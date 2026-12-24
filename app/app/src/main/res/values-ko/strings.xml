@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">이 앱에서 표시할 수 있게 되면 하네스가 쓰는 모델이 여기에 나타납니다.</string>
     <string name="models_holder">익명 보유자</string>
     <string name="models_local_none">이 기기에서는 AI 모델을 실행할 수 없습니다.</string>
+    <string name="models_local_none_unread">이 기기에서 AI 모델을 실행할 수 있는지 확인할 수 없습니다.</string>
     <string name="models_not_allowed">허용되지 않음</string>
     <string name="models_part">일부 다운로드됨</string>
     <string name="models_picks_title">작업 유형별</string>

@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Die Modelle deiner Harnesses erscheinen hier, sobald diese App sie auflisten kann.</string>
     <string name="models_holder">Anonymer Halter</string>
     <string name="models_local_none">KI-Modelle können auf diesem Gerät nicht laufen.</string>
+    <string name="models_local_none_unread">Es konnte nicht geprüft werden, ob KI-Modelle auf diesem Gerät laufen können.</string>
     <string name="models_not_allowed">Nicht erlaubt</string>
     <string name="models_part">Teilweise heruntergeladen</string>
     <string name="models_picks_title">Für jede Art von Aufgabe</string>

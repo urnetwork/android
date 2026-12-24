@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Modely, které používají vaše harnessy, se tu zobrazí, až je tato aplikace bude umět vypsat.</string>
     <string name="models_holder">anonymní držitel</string>
     <string name="models_local_none">Na tomto zařízení nemohou modely AI běžet.</string>
+    <string name="models_local_none_unread">Nepodařilo se ověřit, zda na tomto zařízení mohou běžet modely AI.</string>
     <string name="models_not_allowed">Nepovoleno</string>
     <string name="models_part">Částečně staženo</string>
     <string name="models_picks_title">Pro každý typ úkolu</string>

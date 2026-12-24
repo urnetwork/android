@@ -79,6 +79,10 @@ internal fun modelFileErrorWords(errorId: String): Int = when (errorId) {
     else -> R.string.models_pull_failed
 }
 
+/** Why the phone runs no model itself. That it couldn't be found out is no claim about the phone. */
+internal fun modelLocalNoneWords(localNoneId: String): Int =
+    if (localNoneId == Sdk.SidecarModelLocalNoneUnread) R.string.models_local_none_unread else R.string.models_local_none
+
 internal fun modelSessionWords(state: String): Int = when (state) {
     Sdk.SidecarModelSessionIdle -> R.string.bot_agent_status_idle
     Sdk.SidecarModelSessionBusy -> R.string.attached_busy

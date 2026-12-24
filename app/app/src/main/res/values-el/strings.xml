@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Τα μοντέλα των harness σας θα εμφανιστούν εδώ όταν η εφαρμογή μπορεί να τα παρουσιάσει.</string>
     <string name="models_holder">ανώνυμος κάτοχος</string>
     <string name="models_local_none">Τα μοντέλα AI δεν μπορούν να εκτελεστούν σε αυτή τη συσκευή.</string>
+    <string name="models_local_none_unread">Δεν ήταν δυνατό να ελεγχθεί αν τα μοντέλα AI μπορούν να εκτελεστούν σε αυτή τη συσκευή.</string>
     <string name="models_not_allowed">Δεν επιτρέπεται</string>
     <string name="models_part">Μερική λήψη</string>
     <string name="models_picks_title">Για κάθε είδος εργασίας</string>

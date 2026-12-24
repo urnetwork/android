@@ -3441,6 +3441,7 @@
     <string name="models_harnesses_coming">Modeli zinazotumiwa na harness zako zitaonekana hapa programu hii ikiweza kuziorodhesha.</string>
     <string name="models_holder">mshikaji asiyejulikana</string>
     <string name="models_local_none">Modeli za AI haziwezi kufanya kazi kwenye kifaa hiki.</string>
+    <string name="models_local_none_unread">Haikuwezekana kuangalia kama modeli za AI zinaweza kufanya kazi kwenye kifaa hiki.</string>
     <string name="models_not_allowed">Hairuhusiwi</string>
     <string name="models_part">Imepakuliwa kwa sehemu</string>
     <string name="models_picks_title">Kwa kila aina ya kazi</string>
