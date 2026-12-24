@@ -172,6 +172,7 @@ internal fun KitStaleLine(text: String, modifier: Modifier = Modifier, onRetry: 
  * Where the card has only so much room (LocalKitCardRoom) its words scroll,
  * and "More below" says that they go on. Where it [asks], the [actions] agree
  * to its words, and wait until the end of those was on screen ([KitAsked]).
+ * Among others, only the one that [KitAction.agrees] waits.
  * [request] is what [details] says, as a text: with other words it is another
  * request, whose end was not seen.
  */
@@ -202,7 +203,7 @@ internal fun KitAttention(
             .border(KitSpace.hairline, Amber, KitShape.group)
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.m),
     ) { read ->
-        val taken = if (asks && !read) actions.map { it.copy(enabled = false) } else actions
+        val taken = if (read) actions else actions.map { if (asks || it.agrees) it.copy(enabled = false) else it }
         val accept = taken.singleOrNull()
         val offered = listOfNotNull(refuse) + taken
         if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)

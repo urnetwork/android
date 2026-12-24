@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
@@ -37,6 +38,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -274,14 +276,17 @@ private fun ModelCache(cache: ModelCacheUi, enabled: Boolean, actions: ModelSett
 
 /** What Reset picks for each type of task, read before the one press that does it. */
 @Composable
-private fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, host: SidecarHostState) {
+internal fun ModelReset(review: ModelResetUi, actions: ModelSettingsActions, host: SidecarHostState) {
+    // who would see the work next is in it, to the last line
+    val asked = rememberKitAsked(remember(review.rows) { review.rows.joinToString("\n") })
     KitSheet(
         title = stringResource(R.string.picker_reset),
         onDismiss = actions::cancelReset,
+        asked = asked,
         foot = {
             if (review.changed) KitNote(stringResource(R.string.models_changed))
             KitButton(
-                KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty()) { actions.confirmReset(review.revision) },
+                KitAction(stringResource(R.string.picker_reset), enabled = review.revision.isNotEmpty() && asked.read) { actions.confirmReset(review.revision) },
                 KitWeight.Primary,
                 fill = true,
                 busy = review.saving,

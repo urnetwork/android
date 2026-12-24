@@ -77,6 +77,8 @@ internal data class KitAction(
     val enabled: Boolean = true,
     // null for a plain action. In a menu, and there alone, a setting: on with a check, or off
     val checked: Boolean? = null,
+    // among others on a card that waits for the person ([KitAttention]), the one that says yes to it
+    val agrees: Boolean = false,
     val onClick: () -> Unit,
 )
 

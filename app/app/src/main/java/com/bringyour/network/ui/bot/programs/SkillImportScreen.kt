@@ -18,7 +18,6 @@ import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitCode
-import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitEnd
@@ -38,6 +37,7 @@ import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.rememberKitAsked
+import com.bringyour.network.ui.kit.rememberKitAskedPage
 import com.bringyour.sdk.Sdk
 
 /** What an import's page asks its controller for. */
@@ -66,13 +66,14 @@ internal fun SkillImportFrame(ui: SkillImportUi?, host: SidecarHostState, action
     val item = ui?.item
     val updating = ui?.actId == Sdk.SidecarSkillActUpdate
     val text = importText()
+    val asked = ui?.takeIf { updating && it.resultId.isEmpty() }?.terms?.update?.let { rememberKitAskedPage(it.after.values.asked) }
     KitScreen(
         title = if (updating) stringResource(R.string.update) else item?.let { untrusted(it.name) } ?: stringResource(R.string.skills_import),
         onBack = if (updating) actions::closeAct else onBack,
         overflow = if (item == null || updating) emptyList() else importMenu(item, actions),
         foot = when {
             ui == null || item == null -> null
-            updating -> ({ ActFoot(ui, stringResource(R.string.update), actions) })
+            updating -> ({ ActFoot(ui, stringResource(R.string.update), actions, read = asked == null || asked.read) })
             item.canTalk -> ({
                 KitButton(KitAction(stringResource(R.string.skills_talk), onClick = actions::talk), KitWeight.Primary, fill = true, busy = ui.talking)
             })
@@ -82,7 +83,7 @@ internal fun SkillImportFrame(ui: SkillImportUi?, host: SidecarHostState, action
             else -> null
         },
     ) {
-        KitColumn {
+        ReviewColumn(asked, ui?.review ?: ReviewUi()) {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null || item == null) return@read
                 if (updating) update(ui, text, actions) else item(ui, item, text, actions)
