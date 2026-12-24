@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Para</string>
     <string name="burner_today">Hoy</string>
     <string name="burner_too_many">Demasiadas direcciones. El máximo es %1$d.</string>
+    <string name="burner_trash_busy">Algunos mensajes siguen en la papelera más de 30 días. Se borran poco a poco. No tienes que hacer nada.</string>
+    <string name="burner_trash_clock">Los mensajes siguen en la papelera más de 30 días: el reloj de este dispositivo está adelantado. Ponlo en hora.</string>
+    <string name="burner_trash_clock_device">Los mensajes siguen en la papelera más de 30 días: el reloj de %1$s está adelantado. Ponlo en hora allí.</string>
+    <string name="burner_trash_clock_other">Los mensajes siguen en la papelera más de 30 días: el reloj de tu otro dispositivo está adelantado. Ponlo en hora allí.</string>
+    <string name="burner_trash_failed">Los mensajes siguen en la papelera más de 30 días: no se han podido borrar. La app lo intenta de nuevo cada pocos minutos.</string>
+    <string name="burner_trash_offline">Los mensajes siguen en la papelera más de 30 días: este dispositivo no ha podido contactar con nosotros. Conéctalo a internet.</string>
+    <string name="burner_trash_offline_device">Los mensajes siguen en la papelera más de 30 días: %1$s no ha podido contactar con nosotros. Conéctalo a internet.</string>
+    <string name="burner_trash_offline_other">Los mensajes siguen en la papelera más de 30 días: tu otro dispositivo no ha podido contactar con nosotros. Conéctalo a internet.</string>
+    <string name="burner_trash_queued">Los mensajes siguen en la papelera más de 30 días: un cambio en tu correo aún no se ha guardado. Conecta todos tus dispositivos a internet.</string>
+    <string name="burner_trash_unreadable">Los mensajes siguen en la papelera más de 30 días: parte de tu correo no se puede leer. Actualiza la app en todos tus dispositivos.</string>
     <string name="burner_unavailable">El correo no está disponible ahora mismo.</string>
     <string name="burner_undo">Deshacer</string>
     <string name="burner_undo_failed">No se pudo deshacer.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d sitio</item>
         <item quantity="other">%1$d sitios</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d mensaje eliminado no se ha podido borrar por completo. La app lo intenta de nuevo cada día.</item>
+        <item quantity="other">%1$d mensajes eliminados no se han podido borrar por completo. La app lo intenta de nuevo cada día.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d mensaje sin leer</item>

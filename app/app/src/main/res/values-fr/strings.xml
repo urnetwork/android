@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">À</string>
     <string name="burner_today">Aujourd’hui</string>
     <string name="burner_too_many">Trop d’adresses. Le maximum est %1$d.</string>
+    <string name="burner_trash_busy">Certains messages restent dans la corbeille plus de 30 jours. Ils sont effacés peu à peu. Vous n’avez rien à faire.</string>
+    <string name="burner_trash_clock">Des messages restent dans la corbeille plus de 30 jours : l’horloge de cet appareil avance. Réglez-la à la bonne heure.</string>
+    <string name="burner_trash_clock_device">Des messages restent dans la corbeille plus de 30 jours : l’horloge de %1$s avance. Réglez-la à la bonne heure sur cet appareil.</string>
+    <string name="burner_trash_clock_other">Des messages restent dans la corbeille plus de 30 jours : l’horloge de votre autre appareil avance. Réglez-la à la bonne heure sur cet appareil.</string>
+    <string name="burner_trash_failed">Des messages restent dans la corbeille plus de 30 jours : leur effacement a échoué. L’application réessaie toutes les quelques minutes.</string>
+    <string name="burner_trash_offline">Des messages restent dans la corbeille plus de 30 jours : cet appareil n’a pas pu nous joindre. Connectez-le à Internet.</string>
+    <string name="burner_trash_offline_device">Des messages restent dans la corbeille plus de 30 jours : %1$s n’a pas pu nous joindre. Connectez cet appareil à Internet.</string>
+    <string name="burner_trash_offline_other">Des messages restent dans la corbeille plus de 30 jours : votre autre appareil n’a pas pu nous joindre. Connectez-le à Internet.</string>
+    <string name="burner_trash_queued">Des messages restent dans la corbeille plus de 30 jours : une modification de votre courrier n’est pas encore enregistrée. Connectez tous vos appareils à Internet.</string>
+    <string name="burner_trash_unreadable">Des messages restent dans la corbeille plus de 30 jours : une partie de votre courrier est illisible. Mettez à jour l’application sur tous vos appareils.</string>
     <string name="burner_unavailable">La messagerie n’est pas disponible pour le moment.</string>
     <string name="burner_undo">Annuler</string>
     <string name="burner_undo_failed">Impossible d’annuler.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d sites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d message supprimé n’a pas pu être entièrement effacé. L’application réessaie chaque jour.</item>
+        <item quantity="other">%1$d messages supprimés n’ont pas pu être entièrement effacés. L’application réessaie chaque jour.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d message non lu</item>

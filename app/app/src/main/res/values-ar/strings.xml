@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">إلى</string>
     <string name="burner_today">اليوم</string>
     <string name="burner_too_many">عناوين كثيرة جدًا. الحد الأقصى هو %1$d.</string>
+    <string name="burner_trash_busy">تبقى بعض الرسائل في المهملات أكثر من 30 يومًا. تُمحى تباعًا، ولا يلزمك فعل شيء.</string>
+    <string name="burner_trash_clock">تبقى الرسائل في المهملات أكثر من 30 يومًا: ساعة هذا الجهاز متقدمة. اضبطها على الوقت الصحيح.</string>
+    <string name="burner_trash_clock_device">تبقى الرسائل في المهملات أكثر من 30 يومًا: ساعة %1$s متقدمة. اضبطها هناك على الوقت الصحيح.</string>
+    <string name="burner_trash_clock_other">تبقى الرسائل في المهملات أكثر من 30 يومًا: ساعة جهازك الآخر متقدمة. اضبطها هناك على الوقت الصحيح.</string>
+    <string name="burner_trash_failed">تبقى الرسائل في المهملات أكثر من 30 يومًا: لم ينجح محوها. يعيد التطبيق المحاولة كل بضع دقائق.</string>
+    <string name="burner_trash_offline">تبقى الرسائل في المهملات أكثر من 30 يومًا: لم يتمكن هذا الجهاز من الوصول إلينا. صِله بالإنترنت.</string>
+    <string name="burner_trash_offline_device">تبقى الرسائل في المهملات أكثر من 30 يومًا: لم يتمكن %1$s من الوصول إلينا. صِله بالإنترنت.</string>
+    <string name="burner_trash_offline_other">تبقى الرسائل في المهملات أكثر من 30 يومًا: لم يتمكن جهازك الآخر من الوصول إلينا. صِله بالإنترنت.</string>
+    <string name="burner_trash_queued">تبقى الرسائل في المهملات أكثر من 30 يومًا: لم يُحفظ تغيير في بريدك بعد. صِل كل أجهزتك بالإنترنت.</string>
+    <string name="burner_trash_unreadable">تبقى الرسائل في المهملات أكثر من 30 يومًا: لا يمكن قراءة جزء من بريدك. حدّث التطبيق على كل أجهزتك.</string>
     <string name="burner_unavailable">البريد غير متاح الآن.</string>
     <string name="burner_undo">تراجع</string>
     <string name="burner_undo_failed">تعذّر التراجع.</string>
@@ -5896,6 +5906,14 @@
         <item quantity="few">%1$d مواقع</item>
         <item quantity="many">%1$d موقعًا</item>
         <item quantity="other">%1$d موقع</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="zero">مُحيت كل الرسائل المحذوفة بالكامل.</item>
+        <item quantity="one">تعذّر محو رسالة محذوفة واحدة بالكامل. يعيد التطبيق المحاولة كل يوم.</item>
+        <item quantity="two">تعذّر محو رسالتين محذوفتين بالكامل. يعيد التطبيق المحاولة كل يوم.</item>
+        <item quantity="few">تعذّر محو %1$d رسائل محذوفة بالكامل. يعيد التطبيق المحاولة كل يوم.</item>
+        <item quantity="many">تعذّر محو %1$d رسالة محذوفة بالكامل. يعيد التطبيق المحاولة كل يوم.</item>
+        <item quantity="other">تعذّر محو %1$d رسالة محذوفة بالكامل. يعيد التطبيق المحاولة كل يوم.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="zero">لا رسائل غير مقروءة</item>

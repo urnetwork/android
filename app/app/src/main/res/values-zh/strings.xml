@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">收件人</string>
     <string name="burner_today">今天</string>
     <string name="burner_too_many">地址过多。最多 %1$d 个。</string>
+    <string name="burner_trash_busy">部分邮件在回收站中停留超过 30 天。它们会被逐步清除，你无需进行任何操作。</string>
+    <string name="burner_trash_clock">邮件在回收站中停留超过 30 天：此设备的时钟快了。请将其调到正确时间。</string>
+    <string name="burner_trash_clock_device">邮件在回收站中停留超过 30 天：%1$s 的时钟快了。请在该设备上将其调到正确时间。</string>
+    <string name="burner_trash_clock_other">邮件在回收站中停留超过 30 天：你的另一台设备时钟快了。请在该设备上将其调到正确时间。</string>
+    <string name="burner_trash_failed">邮件在回收站中停留超过 30 天：清除失败。应用会每隔几分钟重试一次。</string>
+    <string name="burner_trash_offline">邮件在回收站中停留超过 30 天：此设备一直无法连接到我们。请将其连接到互联网。</string>
+    <string name="burner_trash_offline_device">邮件在回收站中停留超过 30 天：%1$s 一直无法连接到我们。请将其连接到互联网。</string>
+    <string name="burner_trash_offline_other">邮件在回收站中停留超过 30 天：你的另一台设备一直无法连接到我们。请将其连接到互联网。</string>
+    <string name="burner_trash_queued">邮件在回收站中停留超过 30 天：你的邮件有一处更改尚未保存。请让你的所有设备联网。</string>
+    <string name="burner_trash_unreadable">邮件在回收站中停留超过 30 天：你的部分邮件无法读取。请在你的所有设备上更新应用。</string>
     <string name="burner_unavailable">邮件暂时不可用。</string>
     <string name="burner_undo">撤销</string>
     <string name="burner_undo_failed">无法撤销。</string>
@@ -5776,6 +5786,9 @@
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d 个网站</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="other">有 %1$d 封已删除的邮件未能彻底清除。应用会每天重试。</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">%1$d 封未读邮件</item>

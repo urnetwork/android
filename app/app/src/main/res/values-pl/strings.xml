@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Do</string>
     <string name="burner_today">Dzisiaj</string>
     <string name="burner_too_many">Za dużo adresów. Maksimum to %1$d.</string>
+    <string name="burner_trash_busy">Niektóre wiadomości zostają w koszu dłużej niż 30 dni. Są usuwane stopniowo. Nie musisz nic robić.</string>
+    <string name="burner_trash_clock">Wiadomości zostają w koszu dłużej niż 30 dni: zegar tego urządzenia się spieszy. Ustaw właściwą godzinę.</string>
+    <string name="burner_trash_clock_device">Wiadomości zostają w koszu dłużej niż 30 dni: zegar urządzenia %1$s się spieszy. Ustaw na nim właściwą godzinę.</string>
+    <string name="burner_trash_clock_other">Wiadomości zostają w koszu dłużej niż 30 dni: zegar Twojego drugiego urządzenia się spieszy. Ustaw na nim właściwą godzinę.</string>
+    <string name="burner_trash_failed">Wiadomości zostają w koszu dłużej niż 30 dni: nie udało się ich usunąć. Aplikacja próbuje ponownie co kilka minut.</string>
+    <string name="burner_trash_offline">Wiadomości zostają w koszu dłużej niż 30 dni: to urządzenie nie połączyło się z nami. Połącz je z internetem.</string>
+    <string name="burner_trash_offline_device">Wiadomości zostają w koszu dłużej niż 30 dni: urządzenie %1$s nie połączyło się z nami. Połącz je z internetem.</string>
+    <string name="burner_trash_offline_other">Wiadomości zostają w koszu dłużej niż 30 dni: Twoje drugie urządzenie nie połączyło się z nami. Połącz je z internetem.</string>
+    <string name="burner_trash_queued">Wiadomości zostają w koszu dłużej niż 30 dni: zmiana w Twojej poczcie nie jest jeszcze zapisana. Połącz wszystkie swoje urządzenia z internetem.</string>
+    <string name="burner_trash_unreadable">Wiadomości zostają w koszu dłużej niż 30 dni: części Twojej poczty nie da się odczytać. Zaktualizuj aplikację na wszystkich swoich urządzeniach.</string>
     <string name="burner_unavailable">Poczta jest teraz niedostępna.</string>
     <string name="burner_undo">Cofnij</string>
     <string name="burner_undo_failed">Nie udało się cofnąć.</string>
@@ -5848,6 +5858,12 @@
         <item quantity="few">%1$d witryny</item>
         <item quantity="many">%1$d witryn</item>
         <item quantity="other">%1$d witryny</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Nie udało się całkowicie usunąć %1$d skasowanej wiadomości. Aplikacja próbuje ponownie codziennie.</item>
+        <item quantity="few">Nie udało się całkowicie usunąć %1$d skasowanych wiadomości. Aplikacja próbuje ponownie codziennie.</item>
+        <item quantity="many">Nie udało się całkowicie usunąć %1$d skasowanych wiadomości. Aplikacja próbuje ponownie codziennie.</item>
+        <item quantity="other">Nie udało się całkowicie usunąć %1$d skasowanej wiadomości. Aplikacja próbuje ponownie codziennie.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d nieprzeczytana wiadomość</item>

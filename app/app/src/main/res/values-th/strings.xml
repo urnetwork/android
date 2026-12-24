@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">ถึง</string>
     <string name="burner_today">วันนี้</string>
     <string name="burner_too_many">ที่อยู่มากเกินไป สูงสุดคือ %1$d</string>
+    <string name="burner_trash_busy">บางข้อความอยู่ในถังขยะนานกว่า 30 วัน ระบบกำลังลบทีละส่วน คุณไม่ต้องทำอะไร</string>
+    <string name="burner_trash_clock">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะนาฬิกาของอุปกรณ์นี้เดินเร็วไป โปรดตั้งเวลาให้ถูกต้อง</string>
+    <string name="burner_trash_clock_device">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะนาฬิกาของ %1$s เดินเร็วไป โปรดตั้งเวลาบนอุปกรณ์นั้นให้ถูกต้อง</string>
+    <string name="burner_trash_clock_other">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะนาฬิกาของอุปกรณ์อีกเครื่องของคุณเดินเร็วไป โปรดตั้งเวลาบนอุปกรณ์นั้นให้ถูกต้อง</string>
+    <string name="burner_trash_failed">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะลบไม่สำเร็จ แอปจะลองใหม่ทุกสองสามนาที</string>
+    <string name="burner_trash_offline">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะอุปกรณ์นี้ติดต่อเราไม่ได้ โปรดเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="burner_trash_offline_device">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะ %1$s ติดต่อเราไม่ได้ โปรดเชื่อมต่ออินเทอร์เน็ตบนอุปกรณ์นั้น</string>
+    <string name="burner_trash_offline_other">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะอุปกรณ์อีกเครื่องของคุณติดต่อเราไม่ได้ โปรดเชื่อมต่ออินเทอร์เน็ตบนอุปกรณ์นั้น</string>
+    <string name="burner_trash_queued">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะการเปลี่ยนแปลงในอีเมลของคุณยังไม่ถูกบันทึก โปรดเชื่อมต่ออุปกรณ์ทั้งหมดของคุณกับอินเทอร์เน็ต</string>
+    <string name="burner_trash_unreadable">ข้อความอยู่ในถังขยะนานกว่า 30 วัน เพราะอ่านอีเมลบางส่วนของคุณไม่ได้ โปรดอัปเดตแอปบนอุปกรณ์ทั้งหมดของคุณ</string>
     <string name="burner_unavailable">อีเมลยังใช้งานไม่ได้ในขณะนี้</string>
     <string name="burner_undo">เลิกทำ</string>
     <string name="burner_undo_failed">เลิกทำไม่ได้</string>
@@ -5776,6 +5786,9 @@
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d เว็บไซต์</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="other">ลบข้อความที่ทิ้งไปแล้ว %1$d ข้อความได้ไม่หมด แอปจะลองใหม่ทุกวัน</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">ข้อความที่ยังไม่ได้อ่าน %1$d รายการ</item>

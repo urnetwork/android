@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Kwa</string>
     <string name="burner_today">Leo</string>
     <string name="burner_too_many">Anwani ni nyingi mno. Kikomo ni %1$d.</string>
+    <string name="burner_trash_busy">Baadhi ya ujumbe unabaki kwenye Tupio zaidi ya siku 30. Unafutwa kidogo kidogo. Huhitaji kufanya chochote.</string>
+    <string name="burner_trash_clock">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: saa ya kifaa hiki iko mbele. Iweke kwenye wakati sahihi.</string>
+    <string name="burner_trash_clock_device">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: saa ya %1$s iko mbele. Iweke huko kwenye wakati sahihi.</string>
+    <string name="burner_trash_clock_other">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: saa ya kifaa chako kingine iko mbele. Iweke huko kwenye wakati sahihi.</string>
+    <string name="burner_trash_failed">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: haukuweza kufutwa. Programu inajaribu tena kila baada ya dakika chache.</string>
+    <string name="burner_trash_offline">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: kifaa hiki hakijatufikia. Kiunganishe kwenye intaneti.</string>
+    <string name="burner_trash_offline_device">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: %1$s hakijatufikia. Kiunganishe kwenye intaneti.</string>
+    <string name="burner_trash_offline_other">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: kifaa chako kingine hakijatufikia. Kiunganishe kwenye intaneti.</string>
+    <string name="burner_trash_queued">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: badiliko katika barua pepe zako bado halijahifadhiwa. Unganisha vifaa vyako vyote kwenye intaneti.</string>
+    <string name="burner_trash_unreadable">Ujumbe unabaki kwenye Tupio zaidi ya siku 30: sehemu ya barua pepe zako haiwezi kusomwa. Sasisha programu kwenye vifaa vyako vyote.</string>
     <string name="burner_unavailable">Barua pepe haipatikani kwa sasa.</string>
     <string name="burner_undo">Tendua</string>
     <string name="burner_undo_failed">Imeshindwa kutendua.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">Tovuti %1$d</item>
         <item quantity="other">Tovuti %1$d</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Ujumbe %1$d uliofutwa haukuweza kuondolewa kabisa. Programu inajaribu tena kila siku.</item>
+        <item quantity="other">Jumbe %1$d zilizofutwa hazikuweza kuondolewa kabisa. Programu inajaribu tena kila siku.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">Ujumbe %1$d haujasomwa</item>

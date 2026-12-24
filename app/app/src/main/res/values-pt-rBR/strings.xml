@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Para</string>
     <string name="burner_today">Hoje</string>
     <string name="burner_too_many">Endereços demais. O máximo é %1$d.</string>
+    <string name="burner_trash_busy">Algumas mensagens ficam na lixeira por mais de 30 dias. Elas são apagadas aos poucos. Você não precisa fazer nada.</string>
+    <string name="burner_trash_clock">As mensagens ficam na lixeira por mais de 30 dias: o relógio deste dispositivo está adiantado. Ajuste para a hora certa.</string>
+    <string name="burner_trash_clock_device">As mensagens ficam na lixeira por mais de 30 dias: o relógio de %1$s está adiantado. Ajuste para a hora certa nesse dispositivo.</string>
+    <string name="burner_trash_clock_other">As mensagens ficam na lixeira por mais de 30 dias: o relógio do seu outro dispositivo está adiantado. Ajuste para a hora certa nesse dispositivo.</string>
+    <string name="burner_trash_failed">As mensagens ficam na lixeira por mais de 30 dias: não foi possível apagá-las. O app tenta de novo a cada poucos minutos.</string>
+    <string name="burner_trash_offline">As mensagens ficam na lixeira por mais de 30 dias: este dispositivo não conseguiu falar com a gente. Conecte-o à internet.</string>
+    <string name="burner_trash_offline_device">As mensagens ficam na lixeira por mais de 30 dias: %1$s não conseguiu falar com a gente. Conecte-o à internet.</string>
+    <string name="burner_trash_offline_other">As mensagens ficam na lixeira por mais de 30 dias: seu outro dispositivo não conseguiu falar com a gente. Conecte-o à internet.</string>
+    <string name="burner_trash_queued">As mensagens ficam na lixeira por mais de 30 dias: uma alteração no seu e-mail ainda não foi salva. Conecte todos os seus dispositivos à internet.</string>
+    <string name="burner_trash_unreadable">As mensagens ficam na lixeira por mais de 30 dias: parte do seu e-mail não pode ser lida. Atualize o app em todos os seus dispositivos.</string>
     <string name="burner_unavailable">O e-mail não está disponível no momento.</string>
     <string name="burner_undo">Desfazer</string>
     <string name="burner_undo_failed">Não foi possível desfazer.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d sites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Não foi possível apagar por completo %1$d mensagem excluída. O app tenta de novo todos os dias.</item>
+        <item quantity="other">Não foi possível apagar por completo %1$d mensagens excluídas. O app tenta de novo todos os dias.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d mensagem não lida</item>

@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">प्राप्तकर्ता</string>
     <string name="burner_today">आज</string>
     <string name="burner_too_many">बहुत ज़्यादा पते। अधिकतम %1$d है।</string>
+    <string name="burner_trash_busy">कुछ संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं। वे धीरे-धीरे मिटाए जा रहे हैं। आपको कुछ करने की ज़रूरत नहीं है।</string>
+    <string name="burner_trash_clock">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: इस डिवाइस की घड़ी आगे है। इसे सही समय पर सेट करें।</string>
+    <string name="burner_trash_clock_device">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: %1$s की घड़ी आगे है। उसे वहाँ सही समय पर सेट करें।</string>
+    <string name="burner_trash_clock_other">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: आपके दूसरे डिवाइस की घड़ी आगे है। उसे वहाँ सही समय पर सेट करें।</string>
+    <string name="burner_trash_failed">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: उन्हें मिटाया नहीं जा सका। ऐप हर कुछ मिनट में फिर कोशिश करता है।</string>
+    <string name="burner_trash_offline">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: यह डिवाइस हम तक नहीं पहुँच पाया। इसे इंटरनेट से जोड़ें।</string>
+    <string name="burner_trash_offline_device">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: %1$s हम तक नहीं पहुँच पाया। उसे इंटरनेट से जोड़ें।</string>
+    <string name="burner_trash_offline_other">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: आपका दूसरा डिवाइस हम तक नहीं पहुँच पाया। उसे इंटरनेट से जोड़ें।</string>
+    <string name="burner_trash_queued">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: आपके मेल का एक बदलाव अभी सेव नहीं हुआ है। अपने सभी डिवाइस ऑनलाइन करें।</string>
+    <string name="burner_trash_unreadable">संदेश 30 दिनों से ज़्यादा ट्रैश में रह रहे हैं: आपके मेल का एक हिस्सा पढ़ा नहीं जा सकता। अपने सभी डिवाइस पर ऐप अपडेट करें।</string>
     <string name="burner_unavailable">मेल अभी उपलब्ध नहीं है।</string>
     <string name="burner_undo">पूर्ववत करें</string>
     <string name="burner_undo_failed">पूर्ववत नहीं किया जा सका।</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d साइट</item>
         <item quantity="other">%1$d साइटें</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">हटाया गया %1$d संदेश पूरी तरह मिटाया नहीं जा सका। ऐप हर दिन फिर कोशिश करता है।</item>
+        <item quantity="other">हटाए गए %1$d संदेश पूरी तरह मिटाए नहीं जा सके। ऐप हर दिन फिर कोशिश करता है।</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d अपठित संदेश</item>

@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Đến</string>
     <string name="burner_today">Hôm nay</string>
     <string name="burner_too_many">Quá nhiều địa chỉ. Tối đa là %1$d.</string>
+    <string name="burner_trash_busy">Một số thư nằm trong Thùng rác quá 30 ngày. Chúng đang được xóa dần. Bạn không cần làm gì.</string>
+    <string name="burner_trash_clock">Thư nằm trong Thùng rác quá 30 ngày: đồng hồ của thiết bị này chạy nhanh. Hãy đặt lại đúng giờ.</string>
+    <string name="burner_trash_clock_device">Thư nằm trong Thùng rác quá 30 ngày: đồng hồ của %1$s chạy nhanh. Hãy đặt lại đúng giờ trên thiết bị đó.</string>
+    <string name="burner_trash_clock_other">Thư nằm trong Thùng rác quá 30 ngày: đồng hồ của thiết bị kia của bạn chạy nhanh. Hãy đặt lại đúng giờ trên thiết bị đó.</string>
+    <string name="burner_trash_failed">Thư nằm trong Thùng rác quá 30 ngày: không xóa được. Ứng dụng sẽ thử lại sau mỗi vài phút.</string>
+    <string name="burner_trash_offline">Thư nằm trong Thùng rác quá 30 ngày: thiết bị này chưa kết nối được với chúng tôi. Hãy kết nối internet.</string>
+    <string name="burner_trash_offline_device">Thư nằm trong Thùng rác quá 30 ngày: %1$s chưa kết nối được với chúng tôi. Hãy kết nối internet cho thiết bị đó.</string>
+    <string name="burner_trash_offline_other">Thư nằm trong Thùng rác quá 30 ngày: thiết bị kia của bạn chưa kết nối được với chúng tôi. Hãy kết nối internet cho thiết bị đó.</string>
+    <string name="burner_trash_queued">Thư nằm trong Thùng rác quá 30 ngày: một thay đổi trong thư của bạn chưa được lưu. Hãy kết nối mạng cho tất cả thiết bị của bạn.</string>
+    <string name="burner_trash_unreadable">Thư nằm trong Thùng rác quá 30 ngày: không đọc được một phần thư của bạn. Hãy cập nhật ứng dụng trên tất cả thiết bị của bạn.</string>
     <string name="burner_unavailable">Thư hiện không khả dụng.</string>
     <string name="burner_undo">Hoàn tác</string>
     <string name="burner_undo_failed">Không hoàn tác được.</string>
@@ -5776,6 +5786,9 @@
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d trang web</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="other">Không xóa hết được %1$d thư đã xóa. Ứng dụng sẽ thử lại mỗi ngày.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">%1$d thư chưa đọc</item>

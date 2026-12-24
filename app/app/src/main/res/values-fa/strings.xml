@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">به</string>
     <string name="burner_today">امروز</string>
     <string name="burner_too_many">نشانی‌ها زیادند. حداکثر %1$d است.</string>
+    <string name="burner_trash_busy">بعضی پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند. به‌تدریج پاک می‌شوند و لازم نیست کاری بکنید.</string>
+    <string name="burner_trash_clock">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: ساعت این دستگاه جلو است. آن را روی زمان درست تنظیم کنید.</string>
+    <string name="burner_trash_clock_device">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: ساعت %1$s جلو است. آن را در همان دستگاه روی زمان درست تنظیم کنید.</string>
+    <string name="burner_trash_clock_other">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: ساعت دستگاه دیگر شما جلو است. آن را در همان دستگاه روی زمان درست تنظیم کنید.</string>
+    <string name="burner_trash_failed">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: پاک‌کردنشان ناموفق بود. برنامه هر چند دقیقه دوباره تلاش می‌کند.</string>
+    <string name="burner_trash_offline">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: این دستگاه به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_offline_device">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: %1$s به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_offline_other">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: دستگاه دیگر شما به ما نرسیده است. آن را به اینترنت وصل کنید.</string>
+    <string name="burner_trash_queued">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: تغییری در ایمیل شما هنوز ذخیره نشده است. همهٔ دستگاه‌هایتان را آنلاین کنید.</string>
+    <string name="burner_trash_unreadable">پیام‌ها بیش از ۳۰ روز در زباله‌دان می‌مانند: بخشی از ایمیل شما خوانده نمی‌شود. برنامه را در همهٔ دستگاه‌هایتان به‌روز کنید.</string>
     <string name="burner_unavailable">ایمیل اکنون در دسترس نیست.</string>
     <string name="burner_undo">واگرد</string>
     <string name="burner_undo_failed">واگرد نشد.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d سایت</item>
         <item quantity="other">%1$d سایت</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d پیام حذف‌شده کاملاً پاک نشد. برنامه هر روز دوباره تلاش می‌کند.</item>
+        <item quantity="other">%1$d پیام حذف‌شده کاملاً پاک نشدند. برنامه هر روز دوباره تلاش می‌کند.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d پیام خوانده‌نشده</item>

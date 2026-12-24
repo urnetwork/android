@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">An</string>
     <string name="burner_today">Heute</string>
     <string name="burner_too_many">Zu viele Adressen. Das Maximum ist %1$d.</string>
+    <string name="burner_trash_busy">Einige Nachrichten bleiben länger als 30 Tage im Papierkorb. Sie werden nach und nach gelöscht. Du musst nichts tun.</string>
+    <string name="burner_trash_clock">Nachrichten bleiben länger als 30 Tage im Papierkorb: Die Uhr dieses Geräts geht vor. Stelle sie auf die richtige Zeit.</string>
+    <string name="burner_trash_clock_device">Nachrichten bleiben länger als 30 Tage im Papierkorb: Die Uhr von %1$s geht vor. Stelle sie dort auf die richtige Zeit.</string>
+    <string name="burner_trash_clock_other">Nachrichten bleiben länger als 30 Tage im Papierkorb: Die Uhr deines anderen Geräts geht vor. Stelle sie dort auf die richtige Zeit.</string>
+    <string name="burner_trash_failed">Nachrichten bleiben länger als 30 Tage im Papierkorb: Das Löschen hat nicht geklappt. Die App versucht es alle paar Minuten wieder.</string>
+    <string name="burner_trash_offline">Nachrichten bleiben länger als 30 Tage im Papierkorb: Dieses Gerät hat uns nicht erreicht. Verbinde es mit dem Internet.</string>
+    <string name="burner_trash_offline_device">Nachrichten bleiben länger als 30 Tage im Papierkorb: %1$s hat uns nicht erreicht. Verbinde das Gerät mit dem Internet.</string>
+    <string name="burner_trash_offline_other">Nachrichten bleiben länger als 30 Tage im Papierkorb: Dein anderes Gerät hat uns nicht erreicht. Verbinde es mit dem Internet.</string>
+    <string name="burner_trash_queued">Nachrichten bleiben länger als 30 Tage im Papierkorb: Eine Änderung an deinen E-Mails ist noch nicht gespeichert. Bringe alle deine Geräte online.</string>
+    <string name="burner_trash_unreadable">Nachrichten bleiben länger als 30 Tage im Papierkorb: Ein Teil deiner E-Mails lässt sich nicht lesen. Aktualisiere die App auf allen deinen Geräten.</string>
     <string name="burner_unavailable">E-Mail ist gerade nicht verfügbar.</string>
     <string name="burner_undo">Rückgängig</string>
     <string name="burner_undo_failed">Konnte nicht rückgängig gemacht werden.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d Website</item>
         <item quantity="other">%1$d Websites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d gelöschte Nachricht konnte nicht vollständig gelöscht werden. Die App versucht es jeden Tag wieder.</item>
+        <item quantity="other">%1$d gelöschte Nachrichten konnten nicht vollständig gelöscht werden. Die App versucht es jeden Tag wieder.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d ungelesene Nachricht</item>

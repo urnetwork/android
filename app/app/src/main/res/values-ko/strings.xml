@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">받는사람</string>
     <string name="burner_today">오늘</string>
     <string name="burner_too_many">주소가 너무 많습니다. 최대 %1$d개입니다.</string>
+    <string name="burner_trash_busy">일부 메시지가 30일이 지나도 휴지통에 남아 있습니다. 차례로 삭제되므로 따로 할 일은 없습니다.</string>
+    <string name="burner_trash_clock">메시지가 30일이 지나도 휴지통에 남아 있습니다. 이 기기의 시계가 앞서 있습니다. 올바른 시간으로 맞추세요.</string>
+    <string name="burner_trash_clock_device">메시지가 30일이 지나도 휴지통에 남아 있습니다. %1$s의 시계가 앞서 있습니다. 해당 기기에서 올바른 시간으로 맞추세요.</string>
+    <string name="burner_trash_clock_other">메시지가 30일이 지나도 휴지통에 남아 있습니다. 다른 기기의 시계가 앞서 있습니다. 해당 기기에서 올바른 시간으로 맞추세요.</string>
+    <string name="burner_trash_failed">메시지가 30일이 지나도 휴지통에 남아 있습니다. 삭제하지 못했습니다. 앱이 몇 분마다 다시 시도합니다.</string>
+    <string name="burner_trash_offline">메시지가 30일이 지나도 휴지통에 남아 있습니다. 이 기기가 서버에 연결하지 못했습니다. 인터넷에 연결하세요.</string>
+    <string name="burner_trash_offline_device">메시지가 30일이 지나도 휴지통에 남아 있습니다. %1$s이(가) 서버에 연결하지 못했습니다. 인터넷에 연결하세요.</string>
+    <string name="burner_trash_offline_other">메시지가 30일이 지나도 휴지통에 남아 있습니다. 다른 기기가 서버에 연결하지 못했습니다. 인터넷에 연결하세요.</string>
+    <string name="burner_trash_queued">메시지가 30일이 지나도 휴지통에 남아 있습니다. 메일의 변경 사항이 아직 저장되지 않았습니다. 모든 기기를 온라인으로 연결하세요.</string>
+    <string name="burner_trash_unreadable">메시지가 30일이 지나도 휴지통에 남아 있습니다. 메일 일부를 읽을 수 없습니다. 모든 기기에서 앱을 업데이트하세요.</string>
     <string name="burner_unavailable">지금은 메일을 사용할 수 없습니다.</string>
     <string name="burner_undo">실행 취소</string>
     <string name="burner_undo_failed">실행 취소하지 못했습니다.</string>
@@ -5776,6 +5786,9 @@
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">사이트 %1$d개</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="other">삭제한 메시지 %1$d개를 완전히 지우지 못했습니다. 앱이 매일 다시 시도합니다.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">읽지 않은 메시지 %1$d개</item>

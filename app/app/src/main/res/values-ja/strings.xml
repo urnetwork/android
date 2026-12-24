@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">宛先</string>
     <string name="burner_today">今日</string>
     <string name="burner_too_many">アドレスが多すぎます。上限は %1$d です。</string>
+    <string name="burner_trash_busy">一部のメールが30日を過ぎてもゴミ箱に残っています。順番に消去されます。操作は必要ありません。</string>
+    <string name="burner_trash_clock">メールが30日を過ぎてもゴミ箱に残っています。このデバイスの時計が進んでいます。正しい時刻に合わせてください。</string>
+    <string name="burner_trash_clock_device">メールが30日を過ぎてもゴミ箱に残っています。%1$sの時計が進んでいます。そのデバイスで正しい時刻に合わせてください。</string>
+    <string name="burner_trash_clock_other">メールが30日を過ぎてもゴミ箱に残っています。もう一方のデバイスの時計が進んでいます。そのデバイスで正しい時刻に合わせてください。</string>
+    <string name="burner_trash_failed">メールが30日を過ぎてもゴミ箱に残っています。消去できませんでした。アプリが数分ごとに再試行します。</string>
+    <string name="burner_trash_offline">メールが30日を過ぎてもゴミ箱に残っています。このデバイスがサーバーに接続できていません。インターネットに接続してください。</string>
+    <string name="burner_trash_offline_device">メールが30日を過ぎてもゴミ箱に残っています。%1$sがサーバーに接続できていません。インターネットに接続してください。</string>
+    <string name="burner_trash_offline_other">メールが30日を過ぎてもゴミ箱に残っています。もう一方のデバイスがサーバーに接続できていません。インターネットに接続してください。</string>
+    <string name="burner_trash_queued">メールが30日を過ぎてもゴミ箱に残っています。メールへの変更がまだ保存されていません。すべてのデバイスをオンラインにしてください。</string>
+    <string name="burner_trash_unreadable">メールが30日を過ぎてもゴミ箱に残っています。メールの一部を読み取れません。すべてのデバイスでアプリを更新してください。</string>
     <string name="burner_unavailable">現在メールを利用できません。</string>
     <string name="burner_undo">元に戻す</string>
     <string name="burner_undo_failed">元に戻せませんでした。</string>
@@ -5776,6 +5786,9 @@
     </plurals>
     <plurals name="burner_sites">
         <item quantity="other">%1$d サイト</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="other">削除したメール%1$d件を完全に消去できませんでした。アプリが毎日再試行します。</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="other">未読メッセージ %1$d 件</item>

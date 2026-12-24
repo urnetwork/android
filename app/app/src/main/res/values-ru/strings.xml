@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Кому</string>
     <string name="burner_today">Сегодня</string>
     <string name="burner_too_many">Слишком много адресов. Максимум — %1$d.</string>
+    <string name="burner_trash_busy">Некоторые письма остаются в корзине дольше 30 дней. Они стираются постепенно. Делать ничего не нужно.</string>
+    <string name="burner_trash_clock">Письма остаются в корзине дольше 30 дней: часы этого устройства спешат. Установите правильное время.</string>
+    <string name="burner_trash_clock_device">Письма остаются в корзине дольше 30 дней: часы устройства %1$s спешат. Установите на нём правильное время.</string>
+    <string name="burner_trash_clock_other">Письма остаются в корзине дольше 30 дней: часы другого вашего устройства спешат. Установите на нём правильное время.</string>
+    <string name="burner_trash_failed">Письма остаются в корзине дольше 30 дней: стереть их не удалось. Приложение повторяет попытку каждые несколько минут.</string>
+    <string name="burner_trash_offline">Письма остаются в корзине дольше 30 дней: это устройство не смогло связаться с нами. Подключите его к интернету.</string>
+    <string name="burner_trash_offline_device">Письма остаются в корзине дольше 30 дней: устройство %1$s не смогло связаться с нами. Подключите его к интернету.</string>
+    <string name="burner_trash_offline_other">Письма остаются в корзине дольше 30 дней: другое ваше устройство не смогло связаться с нами. Подключите его к интернету.</string>
+    <string name="burner_trash_queued">Письма остаются в корзине дольше 30 дней: одно изменение в вашей почте ещё не сохранено. Подключите все свои устройства к интернету.</string>
+    <string name="burner_trash_unreadable">Письма остаются в корзине дольше 30 дней: часть вашей почты не удаётся прочитать. Обновите приложение на всех своих устройствах.</string>
     <string name="burner_unavailable">Почта сейчас недоступна.</string>
     <string name="burner_undo">Отменить</string>
     <string name="burner_undo_failed">Не удалось отменить.</string>
@@ -5848,6 +5858,12 @@
         <item quantity="few">%1$d сайта</item>
         <item quantity="many">%1$d сайтов</item>
         <item quantity="other">%1$d сайта</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Не удалось полностью стереть %1$d удалённое письмо. Приложение пробует снова каждый день.</item>
+        <item quantity="few">Не удалось полностью стереть %1$d удалённых письма. Приложение пробует снова каждый день.</item>
+        <item quantity="many">Не удалось полностью стереть %1$d удалённых писем. Приложение пробует снова каждый день.</item>
+        <item quantity="other">Не удалось полностью стереть %1$d удалённого письма. Приложение пробует снова каждый день.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d непрочитанное сообщение</item>

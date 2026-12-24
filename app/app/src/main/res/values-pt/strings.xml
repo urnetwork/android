@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Para</string>
     <string name="burner_today">Hoje</string>
     <string name="burner_too_many">Demasiados endereços. O máximo é %1$d.</string>
+    <string name="burner_trash_busy">Algumas mensagens ficam no lixo mais de 30 dias. São apagadas aos poucos. Não precisa de fazer nada.</string>
+    <string name="burner_trash_clock">As mensagens ficam no lixo mais de 30 dias: o relógio deste dispositivo está adiantado. Acerte-o.</string>
+    <string name="burner_trash_clock_device">As mensagens ficam no lixo mais de 30 dias: o relógio de %1$s está adiantado. Acerte-o nesse dispositivo.</string>
+    <string name="burner_trash_clock_other">As mensagens ficam no lixo mais de 30 dias: o relógio do seu outro dispositivo está adiantado. Acerte-o nesse dispositivo.</string>
+    <string name="burner_trash_failed">As mensagens ficam no lixo mais de 30 dias: não foi possível apagá-las. A aplicação tenta de novo a cada poucos minutos.</string>
+    <string name="burner_trash_offline">As mensagens ficam no lixo mais de 30 dias: este dispositivo não conseguiu contactar-nos. Ligue-o à internet.</string>
+    <string name="burner_trash_offline_device">As mensagens ficam no lixo mais de 30 dias: %1$s não conseguiu contactar-nos. Ligue-o à internet.</string>
+    <string name="burner_trash_offline_other">As mensagens ficam no lixo mais de 30 dias: o seu outro dispositivo não conseguiu contactar-nos. Ligue-o à internet.</string>
+    <string name="burner_trash_queued">As mensagens ficam no lixo mais de 30 dias: uma alteração ao seu correio ainda não foi guardada. Ligue todos os seus dispositivos à internet.</string>
+    <string name="burner_trash_unreadable">As mensagens ficam no lixo mais de 30 dias: parte do seu correio não pode ser lida. Atualize a aplicação em todos os seus dispositivos.</string>
     <string name="burner_unavailable">O correio não está disponível neste momento.</string>
     <string name="burner_undo">Anular</string>
     <string name="burner_undo_failed">Não foi possível anular.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d sites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Não foi possível apagar por completo %1$d mensagem eliminada. A aplicação tenta de novo todos os dias.</item>
+        <item quantity="other">Não foi possível apagar por completo %1$d mensagens eliminadas. A aplicação tenta de novo todos os dias.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d mensagem por ler</item>

@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Komu</string>
     <string name="burner_today">Dnes</string>
     <string name="burner_too_many">Příliš mnoho adres. Nejvíc je %1$d.</string>
+    <string name="burner_trash_busy">Některé zprávy zůstávají v koši déle než 30 dní. Mažou se postupně, nemusíte nic dělat.</string>
+    <string name="burner_trash_clock">Zprávy zůstávají v koši déle než 30 dní: hodiny tohoto zařízení jdou napřed. Nastavte správný čas.</string>
+    <string name="burner_trash_clock_device">Zprávy zůstávají v koši déle než 30 dní: hodiny zařízení %1$s jdou napřed. Nastavte na něm správný čas.</string>
+    <string name="burner_trash_clock_other">Zprávy zůstávají v koši déle než 30 dní: hodiny vašeho druhého zařízení jdou napřed. Nastavte na něm správný čas.</string>
+    <string name="burner_trash_failed">Zprávy zůstávají v koši déle než 30 dní: smazání se nepodařilo. Aplikace to zkouší znovu každých pár minut.</string>
+    <string name="burner_trash_offline">Zprávy zůstávají v koši déle než 30 dní: toto zařízení se k nám nedostalo. Připojte ho k internetu.</string>
+    <string name="burner_trash_offline_device">Zprávy zůstávají v koši déle než 30 dní: zařízení %1$s se k nám nedostalo. Připojte ho k internetu.</string>
+    <string name="burner_trash_offline_other">Zprávy zůstávají v koši déle než 30 dní: vaše druhé zařízení se k nám nedostalo. Připojte ho k internetu.</string>
+    <string name="burner_trash_queued">Zprávy zůstávají v koši déle než 30 dní: jedna změna v poště ještě není uložená. Připojte všechna svá zařízení k internetu.</string>
+    <string name="burner_trash_unreadable">Zprávy zůstávají v koši déle než 30 dní: část vaší pošty nejde přečíst. Aktualizujte aplikaci na všech svých zařízeních.</string>
     <string name="burner_unavailable">Pošta teď není dostupná.</string>
     <string name="burner_undo">Vrátit</string>
     <string name="burner_undo_failed">Nepodařilo se to vrátit.</string>
@@ -5848,6 +5858,12 @@
         <item quantity="few">%1$d weby</item>
         <item quantity="many">%1$d webu</item>
         <item quantity="other">%1$d webů</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d smazanou zprávu se nepodařilo úplně vymazat. Aplikace to zkouší každý den.</item>
+        <item quantity="few">%1$d smazané zprávy se nepodařilo úplně vymazat. Aplikace to zkouší každý den.</item>
+        <item quantity="many">%1$d smazané zprávy se nepodařilo úplně vymazat. Aplikace to zkouší každý den.</item>
+        <item quantity="other">%1$d smazaných zpráv se nepodařilo úplně vymazat. Aplikace to zkouší každý den.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d nepřečtená zpráva</item>

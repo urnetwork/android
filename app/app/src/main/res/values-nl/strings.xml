@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Aan</string>
     <string name="burner_today">Vandaag</string>
     <string name="burner_too_many">Te veel adressen. Het maximum is %1$d.</string>
+    <string name="burner_trash_busy">Sommige berichten blijven langer dan 30 dagen in de prullenbak. Ze worden stap voor stap gewist. Je hoeft niets te doen.</string>
+    <string name="burner_trash_clock">Berichten blijven langer dan 30 dagen in de prullenbak: de klok van dit apparaat loopt voor. Zet hem op de juiste tijd.</string>
+    <string name="burner_trash_clock_device">Berichten blijven langer dan 30 dagen in de prullenbak: de klok van %1$s loopt voor. Zet hem daar op de juiste tijd.</string>
+    <string name="burner_trash_clock_other">Berichten blijven langer dan 30 dagen in de prullenbak: de klok van je andere apparaat loopt voor. Zet hem daar op de juiste tijd.</string>
+    <string name="burner_trash_failed">Berichten blijven langer dan 30 dagen in de prullenbak: het wissen is mislukt. De app probeert het om de paar minuten opnieuw.</string>
+    <string name="burner_trash_offline">Berichten blijven langer dan 30 dagen in de prullenbak: dit apparaat heeft ons niet bereikt. Verbind het met internet.</string>
+    <string name="burner_trash_offline_device">Berichten blijven langer dan 30 dagen in de prullenbak: %1$s heeft ons niet bereikt. Verbind het apparaat met internet.</string>
+    <string name="burner_trash_offline_other">Berichten blijven langer dan 30 dagen in de prullenbak: je andere apparaat heeft ons niet bereikt. Verbind het met internet.</string>
+    <string name="burner_trash_queued">Berichten blijven langer dan 30 dagen in de prullenbak: een wijziging in je mail is nog niet opgeslagen. Breng al je apparaten online.</string>
+    <string name="burner_trash_unreadable">Berichten blijven langer dan 30 dagen in de prullenbak: een deel van je mail kan niet worden gelezen. Werk de app bij op al je apparaten.</string>
     <string name="burner_unavailable">Mail is nu niet beschikbaar.</string>
     <string name="burner_undo">Ongedaan maken</string>
     <string name="burner_undo_failed">Kan dit niet ongedaan maken.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d sites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d verwijderd bericht kon niet volledig worden gewist. De app probeert het elke dag opnieuw.</item>
+        <item quantity="other">%1$d verwijderde berichten konden niet volledig worden gewist. De app probeert het elke dag opnieuw.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d ongelezen bericht</item>

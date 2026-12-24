@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Kime</string>
     <string name="burner_today">Bugün</string>
     <string name="burner_too_many">Çok fazla adres. En fazla %1$d olabilir.</string>
+    <string name="burner_trash_busy">Bazı iletiler 30 günden uzun süre çöp kutusunda kalıyor. Azar azar siliniyorlar. Bir şey yapmanız gerekmez.</string>
+    <string name="burner_trash_clock">İletiler 30 günden uzun süre çöp kutusunda kalıyor: bu cihazın saati ileri. Doğru saate ayarlayın.</string>
+    <string name="burner_trash_clock_device">İletiler 30 günden uzun süre çöp kutusunda kalıyor: %1$s cihazının saati ileri. O cihazda doğru saate ayarlayın.</string>
+    <string name="burner_trash_clock_other">İletiler 30 günden uzun süre çöp kutusunda kalıyor: diğer cihazınızın saati ileri. O cihazda doğru saate ayarlayın.</string>
+    <string name="burner_trash_failed">İletiler 30 günden uzun süre çöp kutusunda kalıyor: silinemediler. Uygulama birkaç dakikada bir yeniden dener.</string>
+    <string name="burner_trash_offline">İletiler 30 günden uzun süre çöp kutusunda kalıyor: bu cihaz bize ulaşamadı. İnternete bağlayın.</string>
+    <string name="burner_trash_offline_device">İletiler 30 günden uzun süre çöp kutusunda kalıyor: %1$s bize ulaşamadı. O cihazı internete bağlayın.</string>
+    <string name="burner_trash_offline_other">İletiler 30 günden uzun süre çöp kutusunda kalıyor: diğer cihazınız bize ulaşamadı. O cihazı internete bağlayın.</string>
+    <string name="burner_trash_queued">İletiler 30 günden uzun süre çöp kutusunda kalıyor: postanızdaki bir değişiklik henüz kaydedilmedi. Tüm cihazlarınızı çevrimiçi yapın.</string>
+    <string name="burner_trash_unreadable">İletiler 30 günden uzun süre çöp kutusunda kalıyor: postanızın bir kısmı okunamıyor. Uygulamayı tüm cihazlarınızda güncelleyin.</string>
     <string name="burner_unavailable">E-posta şu anda kullanılamıyor.</string>
     <string name="burner_undo">Geri al</string>
     <string name="burner_undo_failed">Geri alınamadı.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d site</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">Sildiğiniz %1$d ileti tamamen yok edilemedi. Uygulama her gün yeniden dener.</item>
+        <item quantity="other">Sildiğiniz %1$d ileti tamamen yok edilemedi. Uygulama her gün yeniden dener.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d okunmamış ileti</item>

@@ -1876,6 +1876,16 @@
     <string name="burner_to_label">Προς</string>
     <string name="burner_today">Σήμερα</string>
     <string name="burner_too_many">Πάρα πολλές διευθύνσεις. Το μέγιστο είναι %1$d.</string>
+    <string name="burner_trash_busy">Ορισμένα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες. Διαγράφονται σταδιακά. Δεν χρειάζεται να κάνετε κάτι.</string>
+    <string name="burner_trash_clock">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: το ρολόι αυτής της συσκευής πηγαίνει μπροστά. Ρυθμίστε τη σωστή ώρα.</string>
+    <string name="burner_trash_clock_device">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: το ρολόι της συσκευής %1$s πηγαίνει μπροστά. Ρυθμίστε εκεί τη σωστή ώρα.</string>
+    <string name="burner_trash_clock_other">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: το ρολόι της άλλης συσκευής σας πηγαίνει μπροστά. Ρυθμίστε εκεί τη σωστή ώρα.</string>
+    <string name="burner_trash_failed">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: η διαγραφή απέτυχε. Η εφαρμογή ξαναδοκιμάζει κάθε λίγα λεπτά.</string>
+    <string name="burner_trash_offline">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: αυτή η συσκευή δεν μπόρεσε να επικοινωνήσει μαζί μας. Συνδέστε την στο διαδίκτυο.</string>
+    <string name="burner_trash_offline_device">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: η συσκευή %1$s δεν μπόρεσε να επικοινωνήσει μαζί μας. Συνδέστε την στο διαδίκτυο.</string>
+    <string name="burner_trash_offline_other">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: η άλλη συσκευή σας δεν μπόρεσε να επικοινωνήσει μαζί μας. Συνδέστε την στο διαδίκτυο.</string>
+    <string name="burner_trash_queued">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: μια αλλαγή στην αλληλογραφία σας δεν έχει αποθηκευτεί ακόμη. Συνδέστε όλες τις συσκευές σας στο διαδίκτυο.</string>
+    <string name="burner_trash_unreadable">Τα μηνύματα μένουν στον Κάδο πάνω από 30 ημέρες: μέρος της αλληλογραφίας σας δεν μπορεί να διαβαστεί. Ενημερώστε την εφαρμογή σε όλες τις συσκευές σας.</string>
     <string name="burner_unavailable">Η αλληλογραφία δεν είναι διαθέσιμη αυτή τη στιγμή.</string>
     <string name="burner_undo">Αναίρεση</string>
     <string name="burner_undo_failed">Δεν ήταν δυνατή η αναίρεση.</string>
@@ -5800,6 +5810,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d ιστότοπος</item>
         <item quantity="other">%1$d ιστότοποι</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d διαγραμμένο μήνυμα δεν διαγράφηκε πλήρως. Η εφαρμογή ξαναδοκιμάζει κάθε μέρα.</item>
+        <item quantity="other">%1$d διαγραμμένα μηνύματα δεν διαγράφηκαν πλήρως. Η εφαρμογή ξαναδοκιμάζει κάθε μέρα.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d μη αναγνωσμένο μήνυμα</item>

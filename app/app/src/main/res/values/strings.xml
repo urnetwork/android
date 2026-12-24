@@ -1920,6 +1920,16 @@
     <string name="burner_to_label">To</string>
     <string name="burner_today">Today</string>
     <string name="burner_too_many">Too many addresses. The most is %1$d.</string>
+    <string name="burner_trash_busy">Some messages stay in Trash longer than 30 days. They’re erased bit by bit. You don’t have to do anything.</string>
+    <string name="burner_trash_clock">Messages stay in Trash longer than 30 days: this device’s clock is ahead. Set it to the right time.</string>
+    <string name="burner_trash_clock_device">Messages stay in Trash longer than 30 days: the clock of %1$s is ahead. Set it to the right time there.</string>
+    <string name="burner_trash_clock_other">Messages stay in Trash longer than 30 days: your other device’s clock is ahead. Set it to the right time there.</string>
+    <string name="burner_trash_failed">Messages stay in Trash longer than 30 days: erasing them failed. The app tries again every few minutes.</string>
+    <string name="burner_trash_offline">Messages stay in Trash longer than 30 days: this device hasn’t reached us. Connect it to the internet.</string>
+    <string name="burner_trash_offline_device">Messages stay in Trash longer than 30 days: %1$s hasn’t reached us. Connect it to the internet.</string>
+    <string name="burner_trash_offline_other">Messages stay in Trash longer than 30 days: your other device hasn’t reached us. Connect it to the internet.</string>
+    <string name="burner_trash_queued">Messages stay in Trash longer than 30 days: a change to your mail isn’t saved yet. Go online with all your devices.</string>
+    <string name="burner_trash_unreadable">Messages stay in Trash longer than 30 days: part of your mail can’t be read. Update the app on all your devices.</string>
     <string name="burner_unavailable">Mail isn’t available right now.</string>
     <string name="burner_undo">Undo</string>
     <string name="burner_undo_failed">Couldn’t undo that.</string>
@@ -5878,6 +5888,10 @@
     <plurals name="burner_sites">
         <item quantity="one">%1$d site</item>
         <item quantity="other">%1$d sites</item>
+    </plurals>
+    <plurals name="burner_trash_unerased">
+        <item quantity="one">%1$d deleted message couldn’t be erased completely. The app tries again every day.</item>
+        <item quantity="other">%1$d deleted messages couldn’t be erased completely. The app tries again every day.</item>
     </plurals>
     <plurals name="burner_unread">
         <item quantity="one">%1$d unread message</item>
