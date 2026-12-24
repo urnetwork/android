@@ -522,9 +522,17 @@ class KitAskedTest : ScreenshotTest() {
                 button = PlanButton(Sdk.SidecarComputeActAcknowledge, Sdk.SidecarComputeButtonReady, offerId = "offer-1"),
             ),
         )
-        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { _, method, given ->
-            if (method.name == "next") decided += "next ${given[0]}"
-            null
+        val actions = Proxy.newProxyInstance(PlanSheetActions::class.java.classLoader, arrayOf(PlanSheetActions::class.java)) { self, method, given ->
+            when (method.name) {
+                "next" -> {
+                    decided += "next ${given[0]}"
+                    null
+                }
+                // the sheet keeps its close, and asks whether it is still the same one's
+                "equals" -> self === given[0]
+                "hashCode" -> System.identityHashCode(self)
+                else -> null
+            }
         } as PlanSheetActions
         compose.setContent { URNetworkTheme { PlanSheet(ui, actions, webLinks = false) } }
         understand.assertIsNotEnabled()
