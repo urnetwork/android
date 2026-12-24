@@ -22,6 +22,7 @@ import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.sidecar.sidecarSurfaceShows
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarListWindow
 import com.bringyour.sdk.SidecarReadState
@@ -290,25 +291,46 @@ internal fun <S : Any> SidecarPage<*, *, S>.shown(): S? {
     return snapshot
 }
 
-/** What a read shows, with when it is from and the id of its refusal. */
+/** What a read shows, with when it is from, the id of its refusal and the device that one names. */
 @Immutable
 internal data class PageRead(
     val shown: KitShown,
     val updatedAtMillis: Long = 0,
     val errorId: String = "",
     val refreshing: Boolean = false,
+    val errorDeviceName: String = "",
 ) {
     val isLoading: Boolean get() = shown.body == KitBody.Skeleton
 }
 
-internal fun SidecarReadState.toPage() = PageRead(kitShown(state, stale, canRetry), updatedAtMillis, errorId, refreshing)
+internal fun SidecarReadState.toPage() =
+    PageRead(kitShown(state, stale, canRetry), updatedAtMillis, errorId, refreshing, errorDeviceName)
 
 /** What stands on a page that has no controller: the host is on its way, or its line says why not. */
 internal fun pageReadOf(host: SidecarHostState) =
     PageRead(KitShown(if (sidecarSurfaceShows(host)) KitBody.Skeleton else KitBody.Unavailable))
 
 /**
- * The words of a page's [read]. [unavailable] answers for the page's own
+ * Why the person's storage can't be used now, for a read's or a review's reason
+ * (Sdk.SidecarVault* and Sdk.SidecarStorage*). Null for any other id.
+ * [deviceName] is the device that the move of the storage waits for.
+ */
+@Composable
+internal fun storageWords(errorId: String, deviceName: String = ""): String? = when (errorId) {
+    Sdk.SidecarVaultNotReady -> stringResource(R.string.storage_being_set_up)
+    Sdk.SidecarVaultOtherDevice -> stringResource(R.string.storage_finish_first_device)
+    Sdk.SidecarVaultKeyWaiting -> stringResource(R.string.storage_key_other_device)
+    Sdk.SidecarVaultKeyNoDevice -> stringResource(R.string.storage_key_no_device)
+    Sdk.SidecarStorageSwitching -> stringResource(R.string.storage_moving)
+    Sdk.SidecarStorageSwitchingWaits ->
+        if (deviceName.isEmpty()) stringResource(R.string.storage_moving_waits_unnamed)
+        else stringResource(R.string.storage_moving_waits, pageShortName(deviceName))
+    else -> null
+}
+
+/**
+ * The words of a page's [read]. Where the person's storage is the reason, they
+ * say that in place of the page's own. [unavailable] answers for the page's own
  * refusal ids. For the others the host's line says it, which names what to do.
  */
 @Composable
@@ -319,6 +341,19 @@ internal fun pageWords(
     failed: String,
     notAllowed: String = failed,
     unavailable: String? = null,
+): KitReadWords {
+    val storage = storageWords(read.errorId, read.errorDeviceName)
+    return readWords(read, host, empty, storage ?: failed, notAllowed, storage ?: unavailable)
+}
+
+@Composable
+private fun readWords(
+    read: PageRead,
+    host: SidecarHostState,
+    empty: String,
+    failed: String,
+    notAllowed: String,
+    unavailable: String?,
 ) = KitReadWords(
     empty = empty,
     failed = failed,
@@ -351,6 +386,14 @@ internal fun pageAddress(text: String): String = BidiFormatter.getInstance().uni
 
 /** A name inside a sentence of another script: it keeps its own direction and moves nothing around it. */
 internal fun pageName(text: String): String = BidiFormatter.getInstance().unicodeWrap(text)
+
+private const val SHORT_NAME_LENGTH = 40
+
+/** As [pageName], for a name inside a sentence: a long one is cut, so that the rest of the sentence shows. */
+internal fun pageShortName(text: String): String = pageName(
+    if (text.codePointCount(0, text.length) <= SHORT_NAME_LENGTH) text
+    else text.substring(0, text.offsetByCodePoints(0, SHORT_NAME_LENGTH - 1)).trimEnd() + "…",
+)
 
 /** The values of one of the sdk's lists, which have no common type: [at] is its get. */
 internal inline fun <T : Any, V> sdkValues(count: Long, at: (Long) -> T?, value: (T) -> V): List<V> =
