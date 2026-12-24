@@ -210,9 +210,14 @@ private fun Verdict(ui: ModelTuningUi, actions: ModelTuningActions) {
     }
 }
 
-/** What was measured, on both sides. */
+/** What was measured, on both sides, and always what that covers. */
 private fun KitColumnScope.result(result: TuningResultUi, state: String, locale: Locale) {
-    if (result.nothingFound || state == Sdk.SidecarTuningEnded) return
+    if (state == Sdk.SidecarTuningEnded) return
+    if (!result.nothingFound) compared(result, locale)
+    block("covers") { KitNote(stringResource(R.string.tuning_covers)) }
+}
+
+private fun KitColumnScope.compared(result: TuningResultUi, locale: Locale) {
     group("facts") {
         KitFacts(
             buildList {
@@ -249,7 +254,6 @@ private fun KitColumnScope.result(result: TuningResultUi, state: String, locale:
     if (result.careful?.rough == true) {
         block("careful-rough") { KitNote(stringResource(R.string.tuning_careful_rough)) }
     }
-    block("covers") { KitNote(stringResource(R.string.tuning_covers)) }
 }
 
 private fun changeTone(percent: Int): KitTone? = when {
