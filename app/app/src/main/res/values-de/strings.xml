@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Was es für dieses Netzwerk gespeichert hat, ist verloren. Wenn das dein einziges Gerät ist, gilt das auch für alles, was nur es öffnen konnte. Das alte Gerät bleibt in deiner Liste, bis du es widerrufst.</string>
     <string name="lost_keys_start_changed">Wer dieses Gerät zulassen kann, hat sich geändert. Sieh oben nach und versuche es dann erneut.</string>
     <string name="lost_keys_start_failed">Es wurde nichts geändert. Versuche es erneut.</string>
+    <string name="lost_keys_start_kept">Ausgenommen ist Speicher, der nur auf diesem Gerät war: Er bleibt hier, bis du ihn löschst. Gehst du zurück, bleibt auch hier, was dieses Gerät bis dahin gespeichert hat.</string>
     <string name="lost_keys_start_title">Auf diesem Gerät neu beginnen?</string>
     <string name="lost_keys_text">Dieses Gerät hat seine Schlüssel für dieses Netzwerk verloren. Ohne sie kann es nicht öffnen, was es hier gespeichert hat.</string>
     <string name="lost_keys_title">Verlorene Schlüssel</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Dieses Gerät verlässt dein Netzwerk und seine Schlüssel werden gelöscht. Wenn du dich hier wieder anmeldest, muss ein anderes deiner Geräte oder dein Wiederherstellungscode es zulassen.</string>
     <string name="sign_out_device_stays">Dieses Gerät kann dein Netzwerk gerade nicht verlassen. Du kannst dich trotzdem abmelden und alles hier lassen.</string>
     <string name="sign_out_failed">Du wurdest nicht abgemeldet. Es hat sich nichts geändert. Versuche es erneut.</string>
+    <string name="sign_out_found_again">Wenn du dich hier wieder bei diesem Netzwerk anmeldest, ist alles wieder da.</string>
     <string name="sign_out_last_device">Das ist dein einziges Gerät, und du hast keinen Wiederherstellungscode. Wenn du dich abmeldest, kannst du Burner und Bot mit diesem Konto nicht mehr nutzen.</string>
     <string name="sign_out_leave">Abmelden und hier lassen</string>
     <string name="sign_out_offline">Du bist offline, darum bleibt dieses Gerät eines deiner Geräte. Seine Schlüssel und was es speichert, bleiben hier, und die nächste Anmeldung hier findet sie wieder. Um dieses Gerät zu entfernen, melde dich ab, wenn du online bist.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Wird noch bearbeitet…</string>
     <string name="storage_act_check">Auf diese Änderung kam keine Antwort. Prüfe, was hier steht.</string>
     <string name="storage_act_refused">Diese Änderung wurde nicht übernommen.</string>
+    <string name="storage_aside_delete_body">Darin ist, was dieses Gerät bis %1$s gespeichert hat: Dateien, E-Mails, gespeicherte Anmeldungen und Sitzungen.</string>
+    <string name="storage_aside_delete_final">Danach kann dieses Gerät nicht mehr zu ihm zurück.</string>
+    <string name="storage_aside_row">Speicher, den dieses Gerät vorher genutzt hat</string>
     <string name="storage_backup_line">Die Sicherung bei Google enthält nur versiegelte Kopien; die Schlüssel kommen nur mit, wenn die Sicherung deines Telefons sie enthält.</string>
     <string name="storage_backup_not_yet">Noch nicht in der Sicherung dieses Telefons</string>
     <string name="storage_backup_switch">In die Sicherung dieses Telefons aufnehmen</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Gehosteter Speicher</string>
     <string name="storage_hosted_line">Rechenpläne und Team behalten eine gehostete Kopie deines Speichers, so verschlüsselt, dass nur deine Geräte sie lesen können.</string>
     <string name="storage_indexer">Speicherindexer</string>
+    <string name="storage_kept_shared">Andere nutzen ihn, deshalb bleibt er hier.</string>
+    <string name="storage_kept_unread">Er kann gerade nicht gelesen werden, deshalb bleibt er hier. Versuche es später erneut.</string>
     <string name="storage_key_no_device">Wir kennen kein anderes deiner Geräte, das den Schlüssel zu deinem privaten Speicher hat. Öffne deine anderen Geräte: Eines davon hat ihn vielleicht noch.</string>
     <string name="storage_key_other_device">Öffne URnetwork auf einem anderen deiner Geräte. Es gibt diesem hier den Schlüssel zu deinem privaten Speicher.</string>
     <string name="storage_keys_missing">Der Speicher dieses Telefons kam aus der Sicherung zurück, seine Schlüssel nicht. Deine Wiederherstellung bringt sie zurück. Ohne sie ist dieser Speicher nicht lesbar.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">E-Mail</string>
     <string name="storage_kind_record">Verlauf</string>
     <string name="storage_kind_secret">Gespeichertes Geheimnis</string>
+    <string name="storage_left_clear_data">Du kannst den Platz auch freigeben, indem du die Daten dieser App in den Einstellungen des Telefons löschst. Das löscht alles, was die App auf diesem Telefon speichert, auch deine Daten.</string>
     <string name="storage_left_delete_body">Er stammt von einer früheren Anmeldung und gehört vielleicht jemand anderem, der dieses Gerät benutzt hat. Andere Geräte brauchen ihn vielleicht noch.</string>
     <string name="storage_left_delete_title">Diesen Speicher endgültig löschen?</string>
+    <string name="storage_left_person">Nur wer ihn hier gelassen hat, kann ihn öffnen oder löschen, nach der Anmeldung auf diesem Gerät.</string>
     <string name="storage_left_row">Speicher von einer früheren Anmeldung</string>
     <string name="storage_merge_addresses">Adressen von beiden. Gemeinsame behalten die Einstellungen am Ziel.</string>
     <string name="storage_merge_entries">Alle Einträge von beiden, nach Zeit geordnet.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Dein Speicher wird gerade verschoben. Versuche es gleich noch einmal.</string>
     <string name="storage_moving_waits">Dein Speicher wird noch verschoben. Es geht weiter, sobald %1$s online ist.</string>
     <string name="storage_moving_waits_unnamed">Dein Speicher wird noch verschoben. Es geht weiter, sobald das Gerät online ist, auf dem er liegt.</string>
+    <string name="storage_old_delete_body">Darin ist, was dieses Gerät vor dem Neubeginn gespeichert hat: Dateien, E-Mails, gespeicherte Anmeldungen und Sitzungen.</string>
+    <string name="storage_old_delete_final">Danach kann dein Wiederherstellungscode ihn nicht mehr zurückholen.</string>
+    <string name="storage_old_row">Speicher des alten Geräts</string>
     <string name="storage_on_cloud_vm_aws">Auf %1$s, deiner VM im AWS-Konto %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Auf %1$s, deiner VM im Google-Cloud-Projekt %2$s</string>
     <string name="storage_on_enclave">In deiner Speicher-Enklave</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Wird verschoben</string>
     <string name="storage_repo_stays">Bleibt dort</string>
     <string name="storage_size_and_room">%1$s gespeichert · %2$s frei auf der Festplatte</string>
+    <string name="storage_start_joined">Der Speicher deines Netzwerks ist auf %1$s. Dieses Gerät nutzt ihn ab jetzt.</string>
+    <string name="storage_start_own">Nur dieses Gerät hatte den Speicher deines Netzwerks, deshalb hat es einen neuen angelegt. Der alte Speicher bleibt hier, bis du ihn wieder öffnest oder löschst.</string>
     <string name="storage_sync_offline">%1$s ist offline</string>
     <string name="storage_unread">Dein Speicher konnte nicht gelesen werden.</string>
+    <string name="storage_use">Diesen Speicher nutzen</string>
     <string name="storage_used_now">%1$s jetzt genutzt</string>
     <string name="storage_where_devices">Deine Daten liegen auf deinen Geräten und, wenn die Sicherung an ist, in der verschlüsselten Sicherung deines Telefons bei Apple oder Google.</string>
     <string name="storage_where_devices_only">Deine Daten liegen auf deinen Geräten.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Möchtest du die Verbindung zu %1$s trennen und das Konto wechseln?</string>
     <string name="sync_device_location_with_oldest_provider">Gerätestandort mit dem am längsten verbundenen Anbieter synchronisieren</string>
     <string name="sync_device_location_with_provider">Gerätestandort mit dem Anbieter synchronisieren</string>
-    <string name="take_back_action">Löschen und zurück</string>
     <string name="take_back_admitted">Ein anderes Gerät hat dieses zugelassen, darum kannst du nicht mehr zurück.</string>
-    <string name="take_back_loses">Das löscht, was dieses Gerät seit %1$s gespeichert hat.</string>
-    <string name="take_back_loses_all">Das löscht alles, was seit %1$s auf diesem Gerät gespeichert wurde, auch die E-Mails, die seitdem angekommen sind.</string>
     <string name="take_back_machines">Dieses Gerät hat Cloud-Computer oder Server. Entferne sie zuerst und versuche es dann erneut.</string>
     <string name="take_back_opens">Das alte Gerät öffnet sich dann hier wieder, mit allem, was es hatte.</string>
     <string name="take_back_revoked">Das alte Gerät wurde aus deinem Netzwerk entfernt, darum kann es nicht zurückkommen.</string>
+    <string name="take_back_shared">Andere nutzen den Speicher auf diesem Gerät. Entferne zuerst ihre Geräte und versuche es dann erneut.</string>
+    <string name="take_back_stays">Was dieses Gerät seit %1$s gespeichert hat, bleibt ebenfalls hier. Die beiden Speicher werden nicht zusammengeführt. Du wählst, welchen dieses Gerät nutzt.</string>
     <string name="take_back_title">Zum alten Gerät zurück</string>
     <string name="take_back_unchecked">Das muss online geprüft werden. Stelle eine Verbindung her und versuche es dann erneut.</string>
     <string name="take_back_wrong_pass">Das ist nicht die Passphrase, die das alte Gerät hatte.</string>

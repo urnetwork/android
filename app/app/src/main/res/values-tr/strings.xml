@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Bu ağ için sakladıkları kaybolur. Bu tek cihazınızsa yalnızca onun açabildiği her şey de kaybolur. Eski cihaz, iznini kaldırana kadar listenizde kalır.</string>
     <string name="lost_keys_start_changed">Bu cihazı kimin onaylayabileceği değişti. Yukarıya bakın, sonra tekrar deneyin.</string>
     <string name="lost_keys_start_failed">Hiçbir şey değişmedi. Tekrar deneyin.</string>
+    <string name="lost_keys_start_kept">Bunun istisnası, yalnızca bu cihazda olan depolama alanıdır: siz silene kadar burada kalır. Geri dönerseniz, bu cihazın o zamana kadar depoladıkları da burada kalır.</string>
     <string name="lost_keys_start_title">Bu cihazda yeniden başlansın mı?</string>
     <string name="lost_keys_text">Bu cihaz bu ağın anahtarlarını kaybetti. Anahtarlar olmadan burada sakladıklarını açamaz.</string>
     <string name="lost_keys_title">Kayıp anahtarlar</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Bu cihaz ağınızdan ayrılır ve anahtarları silinir. Burada yeniden oturum açtığınızda onu başka bir cihazınızın veya kurtarma kodunuzun onaylaması gerekir.</string>
     <string name="sign_out_device_stays">Bu cihaz şu anda ağınızdan ayrılamıyor. Yine de çıkış yapabilir ve her şeyi burada bırakabilirsiniz.</string>
     <string name="sign_out_failed">Çıkış yapılmadı. Hiçbir şey değişmedi. Tekrar deneyin.</string>
+    <string name="sign_out_found_again">Burada bu ağa yeniden oturum açtığınızda her şeyi tekrar bulursunuz.</string>
     <string name="sign_out_last_device">Bu tek cihazınız ve kurtarma kodunuz yok. Çıkış yaparsanız bu hesapta Burner ve Bot’u bir daha kullanamazsınız.</string>
     <string name="sign_out_leave">Çıkış yap ve burada bırak</string>
     <string name="sign_out_offline">Çevrimdışısınız, bu yüzden bu cihaz cihazlarınızdan biri olarak kalır. Anahtarları ve depoladıkları burada kalır; burada bir sonraki oturum açışınızda onları bulursunuz. Bu cihazı kaldırmak için çevrimiçiyken çıkış yapın.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Hâlâ devam ediyor…</string>
     <string name="storage_act_check">Bu değişiklik için yanıt gelmedi. Burada görünene bakın.</string>
     <string name="storage_act_refused">Bu değişiklik uygulanamadı.</string>
+    <string name="storage_aside_delete_body">Bu cihazın %1$s tarihine kadar depoladıkları burada: dosyalar, e-postalar, kayıtlı girişler ve oturumlar.</string>
+    <string name="storage_aside_delete_final">Bundan sonra bu cihaz ona geri dönemez.</string>
+    <string name="storage_aside_row">Bu cihazın daha önce kullandığı depolama alanı</string>
     <string name="storage_backup_line">Google’daki yedek yalnızca mühürlü kopyaları tutar; anahtarlar ancak telefonunuzun yedeği onları taşıyorsa onunla gider.</string>
     <string name="storage_backup_not_yet">Henüz bu telefonun yedeğinde değil</string>
     <string name="storage_backup_switch">Bu telefonun yedeğine dahil et</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Barındırılan depolama</string>
     <string name="storage_hosted_line">İşlem planları ve Team, depolamanızın barındırılan bir kopyasını yalnızca cihazlarınızın okuyabileceği şekilde şifreli tutar.</string>
     <string name="storage_indexer">Depo dizinleyici</string>
+    <string name="storage_kept_shared">Başkaları da kullandığı için burada kalıyor.</string>
+    <string name="storage_kept_unread">Şu anda okunamadığı için burada kalıyor. Daha sonra tekrar deneyin.</string>
     <string name="storage_key_no_device">Özel depolamanızın anahtarını taşıyan başka bir cihazınızı bilmiyoruz. Diğer cihazlarınızı açın: birinde anahtar hâlâ olabilir.</string>
     <string name="storage_key_other_device">URnetwork’ü başka bir cihazınızda açın. O cihaz, özel depolamanızın anahtarını bu cihaza verir.</string>
     <string name="storage_keys_missing">Bu telefonun depolaması yedeğinden geri geldi ama anahtarları gelmedi. Kurtarma onları geri getirir; onsuz bu depolama okunamaz.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Posta</string>
     <string name="storage_kind_record">Geçmiş</string>
     <string name="storage_kind_secret">Kayıtlı sır</string>
+    <string name="storage_left_clear_data">Telefonun ayarlarında bu uygulamanın verilerini temizleyerek de yer açabilirsiniz. Bu, uygulamanın bu telefonda tuttuğu her şeyi siler; sizin verileriniz de dahil.</string>
     <string name="storage_left_delete_body">Önceki bir oturumdan kaldı ve bu cihazı kullanan başka birine ait olabilir. Diğer cihazların ona hâlâ ihtiyacı olabilir.</string>
     <string name="storage_left_delete_title">Bu depolama alanı kalıcı olarak silinsin mi?</string>
+    <string name="storage_left_person">Onu yalnızca burada bırakan kişi, bu cihazda oturum açtıktan sonra açabilir veya silebilir.</string>
     <string name="storage_left_row">Önceki bir oturumdan kalan depolama alanı</string>
     <string name="storage_merge_addresses">İkisinin adresleri. Her ikisinde olan, hedefin ayarlarını korur.</string>
     <string name="storage_merge_entries">İkisindeki tüm girdiler, zaman sırasıyla.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Depolamanız taşınıyor. Birazdan tekrar deneyin.</string>
     <string name="storage_moving_waits">Depolamanız hâlâ taşınıyor. %1$s çevrimiçi olduğunda devam eder.</string>
     <string name="storage_moving_waits_unnamed">Depolamanız hâlâ taşınıyor. Onu tutan cihaz çevrimiçi olduğunda devam eder.</string>
+    <string name="storage_old_delete_body">Bu cihazın baştan başlamadan önce depoladıkları burada: dosyalar, e-postalar, kayıtlı girişler ve oturumlar.</string>
+    <string name="storage_old_delete_final">Bundan sonra kurtarma kodunuz onu geri getiremez.</string>
+    <string name="storage_old_row">Eski cihazın depolama alanı</string>
     <string name="storage_on_cloud_vm_aws">%1$s üzerinde, AWS hesabı %2$s içindeki VM’nizde</string>
     <string name="storage_on_cloud_vm_gcp">%1$s üzerinde, Google Cloud projesi %2$s içindeki VM’nizde</string>
     <string name="storage_on_enclave">Depolama güvenli bölgenizde</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Taşınıyor</string>
     <string name="storage_repo_stays">Orada kalıyor</string>
     <string name="storage_size_and_room">%1$s depolandı · diskinde %2$s boş</string>
+    <string name="storage_start_joined">Ağınızın depolama alanı %1$s üzerinde. Bu cihaz bundan sonra onu kullanır.</string>
+    <string name="storage_start_own">Ağınızın depolama alanı yalnızca bu cihazdaydı, bu yüzden yeni bir tane başlattı. Eski depolama alanı, siz onu yeniden açana veya silene kadar burada kalır.</string>
     <string name="storage_sync_offline">%1$s çevrimdışı</string>
     <string name="storage_unread">Depolamanız okunamadı.</string>
+    <string name="storage_use">Bu depolama alanını kullan</string>
     <string name="storage_used_now">Şu anda %1$s kullanılıyor</string>
     <string name="storage_where_devices">Verileriniz cihazlarınızda ve yedekleme açıksa telefonunuzun Apple veya Google’daki şifreli yedeğinde durur.</string>
     <string name="storage_where_devices_only">Verileriniz cihazlarınızda durur.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">%1$s ağıyla bağlantıyı kesip hesap değiştirmek istiyor musunuz?</string>
     <string name="sync_device_location_with_oldest_provider">Cihaz konumunu en uzun süredir bağlı sağlayıcıyla eşitle</string>
     <string name="sync_device_location_with_provider">Cihaz konumunu sağlayıcıyla eşitle</string>
-    <string name="take_back_action">Sil ve geri dön</string>
     <string name="take_back_admitted">Başka bir cihaz bu cihazı onayladı, bu yüzden artık geri dönemezsiniz.</string>
-    <string name="take_back_loses">Bu işlem, bu cihazın %1$s tarihinden beri depoladıklarını siler.</string>
-    <string name="take_back_loses_all">Bu işlem, %1$s tarihinden beri bu cihazda depolanan her şeyi siler; o zamandan beri gelen e-postalar da silinir.</string>
     <string name="take_back_machines">Bu cihazın bulut bilgisayarları veya sunucuları var. Önce onları kaldırın, sonra tekrar deneyin.</string>
     <string name="take_back_opens">Ardından eski cihaz, içindekilerle birlikte burada yeniden açılır.</string>
     <string name="take_back_revoked">Eski cihaz ağınızdan kaldırıldı, bu yüzden geri gelemez.</string>
+    <string name="take_back_shared">Bu cihazdaki depolama alanını başkaları da kullanıyor. Önce onların cihazlarını kaldırın, sonra tekrar deneyin.</string>
+    <string name="take_back_stays">Bu cihazın %1$s tarihinden beri depoladıkları da burada kalır. İki depolama alanı birleştirilmez. Bu cihazın hangisini kullanacağını siz seçersiniz.</string>
     <string name="take_back_title">Eski cihaza dön</string>
     <string name="take_back_unchecked">Bunun çevrimiçi olarak denetlenmesi gerekir. İnternete bağlanın, sonra tekrar deneyin.</string>
     <string name="take_back_wrong_pass">Bu, eski cihazın parolası değil.</string>

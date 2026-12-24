@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">इसने इस नेटवर्क के लिए जो रखा था, वह खो जाएगा। अगर यह आपका अकेला डिवाइस है, तो वह सब भी खो जाएगा जो सिर्फ़ यही खोल सकता था। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
     <string name="lost_keys_start_changed">इस डिवाइस को कौन मंज़ूरी दे सकता है, यह बदल गया है। ऊपर देखें, फिर से कोशिश करें।</string>
     <string name="lost_keys_start_failed">कुछ नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="lost_keys_start_kept">अपवाद वह स्टोरेज है जो सिर्फ़ इसी डिवाइस पर था: वह तब तक यहीं रहेगा जब तक आप उसे मिटाते नहीं। अगर आप लौटते हैं, तो इस डिवाइस ने तब तक जो सहेजा होगा, वह भी यहीं रहेगा।</string>
     <string name="lost_keys_start_title">इस डिवाइस पर नए सिरे से शुरू करें?</string>
     <string name="lost_keys_text">इस डिवाइस ने इस नेटवर्क के लिए अपनी कुंजियाँ खो दी हैं। उनके बिना यह यहाँ रखी चीज़ें नहीं खोल सकता।</string>
     <string name="lost_keys_title">खोई हुई कुंजियाँ</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">यह डिवाइस आपके नेटवर्क से निकल जाता है और इसकी कुंजियाँ मिटा दी जाती हैं। जब आप यहाँ फिर से साइन इन करेंगे, तो आपके किसी दूसरे डिवाइस या आपके रिकवरी कोड को इसे मंज़ूरी देनी होगी।</string>
     <string name="sign_out_device_stays">यह डिवाइस अभी आपके नेटवर्क से नहीं निकल सकता। आप फिर भी साइन आउट कर सकते हैं और सब कुछ यहीं छोड़ सकते हैं।</string>
     <string name="sign_out_failed">आप साइन आउट नहीं हुए। कुछ नहीं बदला। फिर से कोशिश करें।</string>
+    <string name="sign_out_found_again">यहाँ इस नेटवर्क में फिर से साइन इन करने पर सब कुछ दोबारा मिल जाएगा।</string>
     <string name="sign_out_last_device">यह आपका अकेला डिवाइस है और आपके पास कोई रिकवरी कोड नहीं है। अगर आप साइन आउट करते हैं, तो इस खाते पर Burner और Bot फिर कभी इस्तेमाल नहीं कर पाएँगे।</string>
     <string name="sign_out_leave">साइन आउट करें और इसे यहीं छोड़ें</string>
     <string name="sign_out_offline">आप ऑफ़लाइन हैं, इसलिए यह डिवाइस आपके डिवाइसों में बना रहेगा। इसकी कुंजियाँ और इसमें रखा सब कुछ यहीं रहेगा, और यहाँ अगली बार साइन इन करने पर मिल जाएगा। इस डिवाइस को हटाने के लिए ऑनलाइन रहते हुए साइन आउट करें।</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">अभी भी काम जारी है…</string>
     <string name="storage_act_check">उस बदलाव का कोई जवाब नहीं आया। यहाँ जो दिख रहा है उसे जाँचें।</string>
     <string name="storage_act_refused">यह बदलाव लागू नहीं हुआ।</string>
+    <string name="storage_aside_delete_body">इसमें वह सब है जो इस डिवाइस ने %1$s तक सहेजा था: फ़ाइलें, मेल, सहेजे गए लॉगिन और सत्र।</string>
+    <string name="storage_aside_delete_final">इसके बाद यह डिवाइस उस पर वापस नहीं लौट सकता।</string>
+    <string name="storage_aside_row">वह स्टोरेज जिसे यह डिवाइस पहले इस्तेमाल करता था</string>
     <string name="storage_backup_line">Google के पास बैकअप में सिर्फ़ सील की गई कॉपियाँ रहती हैं, और कुंजियाँ उसके साथ तभी जाती हैं जब आपके फ़ोन का बैकअप उन्हें रखता है।</string>
     <string name="storage_backup_not_yet">अभी इस फ़ोन के बैकअप में नहीं है</string>
     <string name="storage_backup_switch">इस फ़ोन के बैकअप में शामिल करें</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">होस्टेड स्टोरेज</string>
     <string name="storage_hosted_line">कंप्यूट प्लान और Team आपके स्टोरेज की एक होस्टेड कॉपी रखते हैं, जो इस तरह एन्क्रिप्टेड है कि सिर्फ़ आपके डिवाइस उसे पढ़ सकें।</string>
     <string name="storage_indexer">स्टोर इंडेक्सर</string>
+    <string name="storage_kept_shared">दूसरे लोग इसे इस्तेमाल करते हैं, इसलिए यह यहीं रहेगा।</string>
+    <string name="storage_kept_unread">इसे अभी पढ़ा नहीं जा सकता, इसलिए यह यहीं रहेगा। बाद में दोबारा कोशिश करें।</string>
     <string name="storage_key_no_device">हमें आपके किसी दूसरे डिवाइस की जानकारी नहीं है जिसके पास आपके निजी स्टोरेज की कुंजी हो। अपने दूसरे डिवाइस खोलें: हो सकता है कि उनमें से किसी के पास वह अब भी हो।</string>
     <string name="storage_key_other_device">अपने किसी दूसरे डिवाइस पर URnetwork खोलें। वह इस डिवाइस को आपके निजी स्टोरेज की कुंजी देगा।</string>
     <string name="storage_keys_missing">इस फ़ोन का स्टोरेज बैकअप से वापस आ गया, पर इसकी कुंजियाँ नहीं। आपकी रिकवरी उन्हें वापस लाती है। उसके बिना यह स्टोरेज पढ़ा नहीं जा सकता।</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">मेल</string>
     <string name="storage_kind_record">इतिहास</string>
     <string name="storage_kind_secret">सहेजा गया सीक्रेट</string>
+    <string name="storage_left_clear_data">आप फ़ोन की सेटिंग में इस ऐप का डेटा मिटाकर भी जगह खाली कर सकते हैं। इससे वह सब मिट जाएगा जो ऐप इस फ़ोन पर रखता है, आपका डेटा भी।</string>
     <string name="storage_left_delete_body">यह पिछले साइन-इन का है और किसी और का हो सकता है जिसने यह डिवाइस इस्तेमाल किया था। दूसरे डिवाइसों को इसकी अब भी ज़रूरत हो सकती है।</string>
     <string name="storage_left_delete_title">इस स्टोरेज को हमेशा के लिए मिटाएँ?</string>
+    <string name="storage_left_person">इसे सिर्फ़ वही व्यक्ति खोल या मिटा सकता है जिसने इसे यहाँ छोड़ा था, इस डिवाइस पर साइन इन करने के बाद।</string>
     <string name="storage_left_row">पिछले साइन-इन का स्टोरेज</string>
     <string name="storage_merge_addresses">दोनों के पते। जो दोनों में है, वह गंतव्य की सेटिंग रखता है।</string>
     <string name="storage_merge_entries">दोनों की हर प्रविष्टि, समय के क्रम में।</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">आपका स्टोरेज अभी दूसरी जगह ले जाया जा रहा है। थोड़ी देर में फिर से कोशिश करें।</string>
     <string name="storage_moving_waits">आपका स्टोरेज अभी भी दूसरी जगह ले जाया जा रहा है। %1$s के ऑनलाइन होने पर यह जारी रहेगा।</string>
     <string name="storage_moving_waits_unnamed">आपका स्टोरेज अभी भी दूसरी जगह ले जाया जा रहा है। जिस डिवाइस पर वह रखा है, उसके ऑनलाइन होने पर यह जारी रहेगा।</string>
+    <string name="storage_old_delete_body">इसमें वह सब है जो इस डिवाइस ने नए सिरे से शुरू करने से पहले सहेजा था: फ़ाइलें, मेल, सहेजे गए लॉगिन और सत्र।</string>
+    <string name="storage_old_delete_final">इसके बाद आपका रिकवरी कोड उसे वापस नहीं ला सकता।</string>
+    <string name="storage_old_row">पुराने डिवाइस का स्टोरेज</string>
     <string name="storage_on_cloud_vm_aws">%1$s पर, AWS खाते %2$s में आपकी VM</string>
     <string name="storage_on_cloud_vm_gcp">%1$s पर, Google Cloud प्रोजेक्ट %2$s में आपकी VM</string>
     <string name="storage_on_enclave">आपके स्टोरेज एन्क्लेव पर</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">ले जाया जा रहा है</string>
     <string name="storage_repo_stays">वहीं रहता है</string>
     <string name="storage_size_and_room">%1$s स्टोर किया गया · डिस्क पर %2$s खाली</string>
+    <string name="storage_start_joined">आपके नेटवर्क का स्टोरेज %1$s पर है। अब से यह डिवाइस उसी का इस्तेमाल करता है।</string>
+    <string name="storage_start_own">आपके नेटवर्क का स्टोरेज सिर्फ़ इसी डिवाइस पर था, इसलिए इसने नया स्टोरेज शुरू किया। पुराना स्टोरेज तब तक यहीं रहेगा जब तक आप उसे दोबारा नहीं खोलते या मिटाते नहीं।</string>
     <string name="storage_sync_offline">%1$s ऑफ़लाइन है</string>
     <string name="storage_unread">आपका स्टोरेज पढ़ा नहीं जा सका।</string>
+    <string name="storage_use">यह स्टोरेज इस्तेमाल करें</string>
     <string name="storage_used_now">अभी %1$s इस्तेमाल में</string>
     <string name="storage_where_devices">आपका डेटा आपके डिवाइस पर रहता है, और बैकअप चालू हो तो Apple या Google के पास आपके फ़ोन के एन्क्रिप्टेड बैकअप में भी।</string>
     <string name="storage_where_devices_only">आपका डेटा आपके डिवाइसों पर रहता है।</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">क्या आप %1$s से डिस्कनेक्ट करना और खाते बदलना चाहते हैं?</string>
     <string name="sync_device_location_with_oldest_provider">डिवाइस का स्थान सबसे लंबे समय से कनेक्ट प्रदाता के साथ सिंक करें</string>
     <string name="sync_device_location_with_provider">डिवाइस का स्थान प्रदाता के साथ सिंक करें</string>
-    <string name="take_back_action">मिटाएँ और लौटें</string>
     <string name="take_back_admitted">किसी दूसरे डिवाइस ने इसे मंज़ूरी दे दी है, इसलिए अब आप लौट नहीं सकते।</string>
-    <string name="take_back_loses">इससे वह सब मिट जाएगा जो इस डिवाइस ने %1$s से सहेजा है।</string>
-    <string name="take_back_loses_all">इससे %1$s से इस डिवाइस पर सहेजा गया सब कुछ मिट जाएगा, उसके बाद आई मेल भी।</string>
     <string name="take_back_machines">इस डिवाइस के पास क्लाउड कंप्यूटर या सर्वर हैं। पहले उन्हें हटाएँ, फिर दोबारा कोशिश करें।</string>
     <string name="take_back_opens">फिर पुराना डिवाइस यहाँ दोबारा खुलता है, और उसमें जो था वह सब भी।</string>
     <string name="take_back_revoked">पुराना डिवाइस आपके नेटवर्क से हटा दिया गया था, इसलिए वह वापस नहीं आ सकता।</string>
+    <string name="take_back_shared">दूसरे लोग इस डिवाइस का स्टोरेज इस्तेमाल करते हैं। पहले उनके डिवाइस हटाएँ, फिर दोबारा कोशिश करें।</string>
+    <string name="take_back_stays">इस डिवाइस ने %1$s से जो सहेजा है, वह भी यहीं रहेगा। दोनों स्टोरेज आपस में नहीं मिलाए जाते। यह डिवाइस कौन-सा इस्तेमाल करे, यह आप चुनते हैं।</string>
     <string name="take_back_title">पुराने डिवाइस पर लौटें</string>
     <string name="take_back_unchecked">इसे ऑनलाइन जाँचना होगा। इंटरनेट से जुड़ें, फिर दोबारा कोशिश करें।</string>
     <string name="take_back_wrong_pass">यह वह पासफ़्रेज़ नहीं है जो पुराने डिवाइस का था।</string>

@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">آنچه برای این شبکه نگه داشته بود از دست می‌رود. اگر این تنها دستگاه شماست، هر چیزی هم که فقط این دستگاه می‌توانست باز کند از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
     <string name="lost_keys_start_changed">کسی که می‌تواند این دستگاه را تأیید کند تغییر کرده است. بالا را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="lost_keys_start_failed">چیزی تغییر نکرد. دوباره تلاش کنید.</string>
+    <string name="lost_keys_start_kept">استثنا فضای ذخیره‌سازی‌ای است که فقط روی این دستگاه بود: تا زمانی که حذفش کنید همین‌جا می‌ماند. اگر برگردید، آنچه این دستگاه تا آن زمان ذخیره کرده است نیز همین‌جا می‌ماند.</string>
     <string name="lost_keys_start_title">در این دستگاه از نو شروع شود؟</string>
     <string name="lost_keys_text">این دستگاه کلیدهای خود را برای این شبکه از دست داده است. بدون آن‌ها نمی‌تواند آنچه را اینجا نگه داشته باز کند.</string>
     <string name="lost_keys_title">کلیدهای گم‌شده</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">این دستگاه از شبکهٔ شما خارج می‌شود و کلیدهایش حذف می‌شوند. وقتی دوباره اینجا وارد شوید، دستگاه دیگری از شما یا کد بازیابی‌تان باید آن را تأیید کند.</string>
     <string name="sign_out_device_stays">این دستگاه اکنون نمی‌تواند از شبکهٔ شما خارج شود. همچنان می‌توانید از حساب خارج شوید و همه‌چیز را اینجا بگذارید.</string>
     <string name="sign_out_failed">از حساب خارج نشدید. چیزی تغییر نکرد. دوباره تلاش کنید.</string>
+    <string name="sign_out_found_again">با ورود دوباره به این شبکه در اینجا، همه‌چیز دوباره پیدا می‌شود.</string>
     <string name="sign_out_last_device">این تنها دستگاه شماست و کد بازیابی ندارید. اگر از حساب خارج شوید، دیگر نمی‌توانید در این حساب از Burner و Bot استفاده کنید.</string>
     <string name="sign_out_leave">خروج از حساب و باقی گذاشتن آن در اینجا</string>
     <string name="sign_out_offline">آفلاین هستید، بنابراین این دستگاه همچنان یکی از دستگاه‌های شما می‌ماند. کلیدهای آن و آنچه ذخیره می‌کند همین‌جا می‌مانند و در ورود بعدی همین‌جا پیدا می‌شوند. برای حذف این دستگاه، وقتی آنلاین هستید از حساب خارج شوید.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">هنوز در حال انجام…</string>
     <string name="storage_act_check">برای این تغییر پاسخی نیامد. آنچه را اینجا نشان داده می‌شود بررسی کنید.</string>
     <string name="storage_act_refused">این تغییر اعمال نشد.</string>
+    <string name="storage_aside_delete_body">آنچه این دستگاه تا %1$s ذخیره کرده بود در آن است: فایل‌ها، ایمیل‌ها، اطلاعات ورود ذخیره‌شده و نشست‌ها.</string>
+    <string name="storage_aside_delete_final">پس از آن، این دستگاه نمی‌تواند به آن برگردد.</string>
+    <string name="storage_aside_row">فضای ذخیره‌سازی‌ای که این دستگاه پیش‌تر استفاده می‌کرد</string>
     <string name="storage_backup_line">پشتیبان نزد Google فقط نسخه‌های مهروموم‌شده را نگه می‌دارد و کلیدها فقط وقتی همراهش می‌روند که پشتیبان گوشی‌تان آن‌ها را داشته باشد.</string>
     <string name="storage_backup_not_yet">هنوز در پشتیبان این گوشی نیست</string>
     <string name="storage_backup_switch">گنجاندن در پشتیبان این گوشی</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">ذخیرهٔ میزبانی‌شده</string>
     <string name="storage_hosted_line">طرح‌های پردازش و Team یک نسخهٔ میزبانی‌شده از فضای ذخیره‌سازی شما نگه می‌دارند، رمزگذاری‌شده تا فقط دستگاه‌های شما بتوانند آن را بخوانند.</string>
     <string name="storage_indexer">نمایه‌ساز ذخیره</string>
+    <string name="storage_kept_shared">دیگران از آن استفاده می‌کنند، پس همین‌جا می‌ماند.</string>
+    <string name="storage_kept_unread">اکنون نمی‌توان آن را خواند، پس همین‌جا می‌ماند. بعداً دوباره تلاش کنید.</string>
     <string name="storage_key_no_device">دستگاه دیگری از شما را نمی‌شناسیم که کلید فضای ذخیره‌سازی خصوصی شما را داشته باشد. دستگاه‌های دیگرتان را باز کنید: شاید یکی از آن‌ها هنوز آن را داشته باشد.</string>
     <string name="storage_key_other_device">URnetwork را در یکی دیگر از دستگاه‌هایتان باز کنید. آن دستگاه کلید فضای ذخیره‌سازی خصوصی شما را به این دستگاه می‌دهد.</string>
     <string name="storage_keys_missing">ذخیرهٔ این گوشی از پشتیبان بازگشت، اما کلیدهایش نه. بازیابی شما آن‌ها را برمی‌گرداند. بدون آن، این ذخیره خواندنی نیست.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">ایمیل</string>
     <string name="storage_kind_record">تاریخچه</string>
     <string name="storage_kind_secret">راز ذخیره‌شده</string>
+    <string name="storage_left_clear_data">همچنین می‌توانید با پاک کردن داده‌های این برنامه در تنظیمات تلفن فضا را آزاد کنید. این کار هر چیزی را که برنامه در این تلفن نگه می‌دارد حذف می‌کند، از جمله داده‌های شما را.</string>
     <string name="storage_left_delete_body">از ورود قبلی است و شاید متعلق به کس دیگری باشد که از این دستگاه استفاده کرده است. شاید دستگاه‌های دیگر هنوز به آن نیاز داشته باشند.</string>
     <string name="storage_left_delete_title">این فضای ذخیره‌سازی برای همیشه حذف شود؟</string>
+    <string name="storage_left_person">فقط کسی که آن را اینجا گذاشته است، پس از ورود در این دستگاه می‌تواند آن را باز یا حذف کند.</string>
     <string name="storage_left_row">فضای ذخیره‌سازی از ورود قبلی</string>
     <string name="storage_merge_addresses">نشانی‌های هر دو. آنچه در هر دو هست تنظیمات مقصد را نگه می‌دارد.</string>
     <string name="storage_merge_entries">همهٔ ورودی‌های هر دو، به ترتیب زمان.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">فضای ذخیره‌سازی شما در حال انتقال است. کمی بعد دوباره امتحان کنید.</string>
     <string name="storage_moving_waits">فضای ذخیره‌سازی شما هنوز در حال انتقال است. وقتی %1$s آنلاین باشد، ادامه می‌یابد.</string>
     <string name="storage_moving_waits_unnamed">فضای ذخیره‌سازی شما هنوز در حال انتقال است. وقتی دستگاهی که آن را نگه می‌دارد آنلاین باشد، ادامه می‌یابد.</string>
+    <string name="storage_old_delete_body">آنچه این دستگاه پیش از شروع دوباره ذخیره کرده بود در آن است: فایل‌ها، ایمیل‌ها، اطلاعات ورود ذخیره‌شده و نشست‌ها.</string>
+    <string name="storage_old_delete_final">پس از آن، کد بازیابی‌تان نمی‌تواند آن را برگرداند.</string>
+    <string name="storage_old_row">فضای ذخیره‌سازی دستگاه قدیمی</string>
     <string name="storage_on_cloud_vm_aws">روی %1$s، ماشین مجازی شما در حساب AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">روی %1$s، ماشین مجازی شما در پروژهٔ Google Cloud %2$s</string>
     <string name="storage_on_enclave">در محفظهٔ امن ذخیرهٔ شما</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">در حال انتقال</string>
     <string name="storage_repo_stays">همان‌جا می‌ماند</string>
     <string name="storage_size_and_room">%1$s ذخیره‌شده، %2$s آزاد روی دیسک</string>
+    <string name="storage_start_joined">فضای ذخیره‌سازی شبکهٔ شما روی %1$s است. این دستگاه از این پس از آن استفاده می‌کند.</string>
+    <string name="storage_start_own">فقط این دستگاه فضای ذخیره‌سازی شبکهٔ شما را داشت، بنابراین فضای تازه‌ای شروع کرد. فضای قدیمی تا زمانی که دوباره بازش کنید یا حذفش کنید همین‌جا می‌ماند.</string>
     <string name="storage_sync_offline">%1$s آفلاین است</string>
     <string name="storage_unread">فضای ذخیره‌سازی شما خوانده نشد.</string>
+    <string name="storage_use">استفاده از این فضا</string>
     <string name="storage_used_now">اکنون %1$s استفاده شده</string>
     <string name="storage_where_devices">داده‌های شما روی دستگاه‌هایتان است و اگر پشتیبان‌گیری روشن باشد، در پشتیبان رمزگذاری‌شدهٔ گوشی‌تان نزد Apple یا Google.</string>
     <string name="storage_where_devices_only">داده‌های شما روی دستگاه‌های خودتان است.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">می‌خواهید اتصال به %1$s را قطع کنید و حساب را تغییر دهید؟</string>
     <string name="sync_device_location_with_oldest_provider">همگام‌سازی مکان دستگاه با قدیمی‌ترین ارائه‌دهنده</string>
     <string name="sync_device_location_with_provider">همگام‌سازی مکان دستگاه با ارائه‌دهنده</string>
-    <string name="take_back_action">حذف و بازگشت</string>
     <string name="take_back_admitted">دستگاه دیگری این دستگاه را تأیید کرده است، بنابراین دیگر نمی‌توانید برگردید.</string>
-    <string name="take_back_loses">این کار آنچه را این دستگاه از %1$s ذخیره کرده است حذف می‌کند.</string>
-    <string name="take_back_loses_all">این کار همهٔ آنچه را از %1$s روی این دستگاه ذخیره شده است حذف می‌کند، از جمله ایمیل‌هایی که از آن زمان رسیده‌اند.</string>
     <string name="take_back_machines">این دستگاه رایانهٔ ابری یا سرور دارد. ابتدا آن‌ها را بردارید و دوباره تلاش کنید.</string>
     <string name="take_back_opens">سپس دستگاه قدیمی با آنچه داشت دوباره اینجا باز می‌شود.</string>
     <string name="take_back_revoked">دستگاه قدیمی از شبکهٔ شما حذف شده است، بنابراین نمی‌تواند برگردد.</string>
+    <string name="take_back_shared">دیگران از فضای ذخیره‌سازی این دستگاه استفاده می‌کنند. ابتدا دستگاه‌هایشان را بردارید و دوباره تلاش کنید.</string>
+    <string name="take_back_stays">آنچه این دستگاه از %1$s ذخیره کرده است نیز اینجا می‌ماند. این دو فضای ذخیره‌سازی با هم ادغام نمی‌شوند. شما انتخاب می‌کنید این دستگاه از کدام استفاده کند.</string>
     <string name="take_back_title">بازگشت به دستگاه قدیمی</string>
     <string name="take_back_unchecked">این باید به‌صورت آنلاین بررسی شود. به اینترنت وصل شوید و دوباره تلاش کنید.</string>
     <string name="take_back_wrong_pass">این عبارت عبوری نیست که دستگاه قدیمی داشت.</string>

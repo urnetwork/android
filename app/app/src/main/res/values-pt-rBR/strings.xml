@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">O que ele guardava para esta rede se perde. Se este é seu único dispositivo, também se perde tudo o que só ele podia abrir. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
     <string name="lost_keys_start_changed">Mudou quem pode aprovar este dispositivo. Confira acima e tente novamente.</string>
     <string name="lost_keys_start_failed">Nada foi alterado. Tente novamente.</string>
+    <string name="lost_keys_start_kept">A exceção é o armazenamento que estava só neste dispositivo: ele fica aqui até você excluí-lo. Se você voltar, o que este dispositivo tiver armazenado até então também fica aqui.</string>
     <string name="lost_keys_start_title">Começar do zero neste dispositivo?</string>
     <string name="lost_keys_text">Este dispositivo perdeu as chaves desta rede. Sem elas, não consegue abrir o que guardava aqui.</string>
     <string name="lost_keys_title">Chaves perdidas</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Este dispositivo sai da sua rede e as chaves dele são excluídas. Quando você entrar aqui de novo, outro dos seus dispositivos ou seu código de recuperação precisará aprová-lo.</string>
     <string name="sign_out_device_stays">Este dispositivo não pode sair da sua rede agora. Mesmo assim, você pode sair e deixar tudo aqui.</string>
     <string name="sign_out_failed">Não foi possível sair. Nada mudou. Tente novamente.</string>
+    <string name="sign_out_found_again">Ao entrar nesta rede aqui de novo, você encontra tudo outra vez.</string>
     <string name="sign_out_last_device">Este é seu único dispositivo e você não tem um código de recuperação. Se sair, você não poderá mais usar o Burner e o Bot nesta conta.</string>
     <string name="sign_out_leave">Sair e deixar tudo aqui</string>
     <string name="sign_out_offline">Você está off-line, então este dispositivo continua sendo um dos seus. As chaves dele e o que ele armazena ficam aqui, e você os encontra na próxima vez que entrar aqui. Para remover este dispositivo, saia quando estiver on-line.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Ainda processando…</string>
     <string name="storage_act_check">Não houve resposta para essa mudança. Confira o que aparece aqui.</string>
     <string name="storage_act_refused">Essa alteração não foi aplicada.</string>
+    <string name="storage_aside_delete_body">Ele contém o que este dispositivo armazenou até %1$s: arquivos, e-mails, logins salvos e sessões.</string>
+    <string name="storage_aside_delete_final">Depois disso, este dispositivo não poderá voltar a ele.</string>
+    <string name="storage_aside_row">Armazenamento que este dispositivo usava antes</string>
     <string name="storage_backup_line">O backup no Google guarda só cópias seladas, e as chaves só vão junto se o backup do seu celular as incluir.</string>
     <string name="storage_backup_not_yet">Ainda não está no backup deste celular</string>
     <string name="storage_backup_switch">Incluir no backup deste celular</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Armazenamento hospedado</string>
     <string name="storage_hosted_line">Os planos de computação e o Team guardam uma cópia hospedada do seu armazenamento, criptografada para que só seus dispositivos possam lê-la.</string>
     <string name="storage_indexer">Indexador de armazenamento</string>
+    <string name="storage_kept_shared">Outros o usam, então ele fica aqui.</string>
+    <string name="storage_kept_unread">Não é possível lê-lo agora, então ele fica aqui. Tente novamente mais tarde.</string>
     <string name="storage_key_no_device">Não conhecemos outro dispositivo seu que tenha a chave do seu armazenamento privado. Abra seus outros dispositivos: um deles ainda pode ter a chave.</string>
     <string name="storage_key_other_device">Abra o URnetwork em outro dos seus dispositivos. Ele passará a este a chave do seu armazenamento privado.</string>
     <string name="storage_keys_missing">O armazenamento deste celular voltou do backup, mas as chaves não. Sua recuperação as traz de volta; sem ela, este armazenamento não pode ser lido.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">E-mail</string>
     <string name="storage_kind_record">Histórico</string>
     <string name="storage_kind_secret">Segredo salvo</string>
+    <string name="storage_left_clear_data">Você também pode liberar o espaço limpando os dados deste app nas configurações do celular. Isso exclui tudo o que o app guarda neste celular, inclusive os seus dados.</string>
     <string name="storage_left_delete_body">Ele é de um login anterior e pode ser de outra pessoa que usou este dispositivo. Outros dispositivos ainda podem precisar dele.</string>
     <string name="storage_left_delete_title">Excluir este armazenamento para sempre?</string>
+    <string name="storage_left_person">Só quem o deixou aqui pode abri-lo ou excluí-lo, depois de entrar neste dispositivo.</string>
     <string name="storage_left_row">Armazenamento de um login anterior</string>
     <string name="storage_merge_addresses">Endereços dos dois. Os que estão em ambos mantêm os ajustes do destino.</string>
     <string name="storage_merge_entries">Todas as entradas dos dois, em ordem de tempo.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Seu armazenamento está sendo movido. Tente novamente daqui a pouco.</string>
     <string name="storage_moving_waits">Seu armazenamento ainda está sendo movido. A transferência continua quando %1$s estiver online.</string>
     <string name="storage_moving_waits_unnamed">Seu armazenamento ainda está sendo movido. A transferência continua quando o dispositivo que o guarda estiver online.</string>
+    <string name="storage_old_delete_body">Ele contém o que este dispositivo armazenou antes de recomeçar: arquivos, e-mails, logins salvos e sessões.</string>
+    <string name="storage_old_delete_final">Depois disso, seu código de recuperação não poderá trazê-lo de volta.</string>
+    <string name="storage_old_row">Armazenamento do dispositivo antigo</string>
     <string name="storage_on_cloud_vm_aws">Em %1$s, sua VM na conta da AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Em %1$s, sua VM no projeto do Google Cloud %2$s</string>
     <string name="storage_on_enclave">No seu enclave de armazenamento</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Movendo</string>
     <string name="storage_repo_stays">Fica lá</string>
     <string name="storage_size_and_room">%1$s armazenados · %2$s livres no disco</string>
+    <string name="storage_start_joined">O armazenamento da sua rede está em %1$s. A partir de agora, este dispositivo o usa.</string>
+    <string name="storage_start_own">Só este dispositivo tinha o armazenamento da sua rede, então ele começou um novo. O armazenamento antigo fica aqui até você abri-lo de novo ou excluí-lo.</string>
     <string name="storage_sync_offline">%1$s está offline</string>
     <string name="storage_unread">Não foi possível ler seu armazenamento.</string>
+    <string name="storage_use">Usar este armazenamento</string>
     <string name="storage_used_now">%1$s em uso agora</string>
     <string name="storage_where_devices">Seus dados ficam nos seus dispositivos e, se o backup estiver ativado, no backup criptografado do seu celular com a Apple ou o Google.</string>
     <string name="storage_where_devices_only">Seus dados ficam nos seus dispositivos.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Você quer se desconectar de %1$s e trocar de conta?</string>
     <string name="sync_device_location_with_oldest_provider">Sincronizar a localização do dispositivo com o provedor conectado há mais tempo</string>
     <string name="sync_device_location_with_provider">Sincronizar a localização do dispositivo com o provedor</string>
-    <string name="take_back_action">Excluir e voltar</string>
     <string name="take_back_admitted">Outro dispositivo já aprovou este, então não dá mais para voltar.</string>
-    <string name="take_back_loses">Isso exclui o que este dispositivo armazenou desde %1$s.</string>
-    <string name="take_back_loses_all">Isso exclui tudo o que foi armazenado neste dispositivo desde %1$s, incluindo os e-mails que chegaram desde então.</string>
     <string name="take_back_machines">Este dispositivo tem computadores na nuvem ou servidores. Remova-os primeiro e tente novamente.</string>
     <string name="take_back_opens">O dispositivo antigo então abre aqui de novo, com o que tinha.</string>
     <string name="take_back_revoked">O dispositivo antigo foi removido da sua rede, então não pode voltar.</string>
+    <string name="take_back_shared">Outros usam o armazenamento deste dispositivo. Remova primeiro os dispositivos deles e tente novamente.</string>
+    <string name="take_back_stays">O que este dispositivo armazenou desde %1$s também fica aqui. Os dois armazenamentos não são reunidos. Você escolhe qual este dispositivo usa.</string>
     <string name="take_back_title">Voltar ao dispositivo antigo</string>
     <string name="take_back_unchecked">Isso precisa ser verificado on-line. Conecte-se e tente novamente.</string>
     <string name="take_back_wrong_pass">Essa não é a frase secreta que o dispositivo antigo tinha.</string>

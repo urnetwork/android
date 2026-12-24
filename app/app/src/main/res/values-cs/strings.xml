@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Co si pro tuto síť uložilo, je ztraceno. Pokud je to vaše jediné zařízení, je ztraceno i vše, co mohlo otevřít jen ono. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
     <string name="lost_keys_start_changed">Změnilo se, kdo může toto zařízení schválit. Podívejte se výše a zkuste to znovu.</string>
     <string name="lost_keys_start_failed">Nic se nezměnilo. Zkuste to znovu.</string>
+    <string name="lost_keys_start_kept">Výjimkou je úložiště, které bylo jen na tomto zařízení: zůstane zde, dokud ho nesmažete. Když se vrátíte, zůstane zde i to, co toto zařízení do té doby uložilo.</string>
     <string name="lost_keys_start_title">Začít na tomto zařízení znovu?</string>
     <string name="lost_keys_text">Toto zařízení ztratilo své klíče k této síti. Bez nich nemůže otevřít, co tu má uložené.</string>
     <string name="lost_keys_title">Ztracené klíče</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Toto zařízení opustí vaši síť a jeho klíče se smažou. Až se zde znovu přihlásíte, musí ho schválit jiné z vašich zařízení nebo váš kód pro obnovu.</string>
     <string name="sign_out_device_stays">Toto zařízení teď vaši síť opustit nemůže. Přesto se můžete odhlásit a nechat vše zde.</string>
     <string name="sign_out_failed">Odhlášení se nezdařilo. Nic se nezměnilo. Zkuste to znovu.</string>
+    <string name="sign_out_found_again">Když se zde k této síti znovu přihlásíte, všechno tu najdete.</string>
     <string name="sign_out_last_device">Toto je vaše jediné zařízení a nemáte kód pro obnovu. Pokud se odhlásíte, nebudete už moct na tomto účtu používat Burner ani Bot.</string>
     <string name="sign_out_leave">Odhlásit se a nechat to zde</string>
     <string name="sign_out_offline">Jste offline, takže toto zařízení zůstává jedním z vašich zařízení. Jeho klíče a to, co ukládá, zůstanou zde a při dalším přihlášení je tu najdete. Chcete-li toto zařízení odebrat, odhlaste se, až budete online.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Stále pracujeme…</string>
     <string name="storage_act_check">Na tuto změnu nepřišla odpověď. Zkontrolujte, co je zde uvedeno.</string>
     <string name="storage_act_refused">Tuto změnu se nepodařilo provést.</string>
+    <string name="storage_aside_delete_body">Je v něm to, co toto zařízení uložilo do %1$s: soubory, pošta, uložená přihlášení i relace.</string>
+    <string name="storage_aside_delete_final">Potom se k němu toto zařízení už nemůže vrátit.</string>
+    <string name="storage_aside_row">Úložiště, které toto zařízení používalo dřív</string>
     <string name="storage_backup_line">Záloha u Googlu obsahuje jen zapečetěné kopie a klíče jdou s ní, jen pokud je nese záloha vašeho telefonu.</string>
     <string name="storage_backup_not_yet">V záloze telefonu zatím není</string>
     <string name="storage_backup_switch">Zahrnout do zálohy tohoto telefonu</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Hostované úložiště</string>
     <string name="storage_hosted_line">Výpočetní plány a Team uchovávají hostovanou kopii vašeho úložiště, šifrovanou tak, aby ji mohla číst jen vaše zařízení.</string>
     <string name="storage_indexer">Indexer úložiště</string>
+    <string name="storage_kept_shared">Používají ho i další, takže zde zůstane.</string>
+    <string name="storage_kept_unread">Teď ho nejde přečíst, takže zde zůstane. Zkuste to později.</string>
     <string name="storage_key_no_device">Nevíme o žádném jiném vašem zařízení, které by mělo klíč k vašemu soukromému úložišti. Otevřete svá ostatní zařízení: některé z nich ho ještě může mít.</string>
     <string name="storage_key_other_device">Otevřete URnetwork na jiném svém zařízení. To předá tomuto zařízení klíč k vašemu soukromému úložišti.</string>
     <string name="storage_keys_missing">Úložiště tohoto telefonu se vrátilo ze zálohy, ale jeho klíče ne. Vrátí je obnovení. Bez něj toto úložiště nepůjde přečíst.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Pošta</string>
     <string name="storage_kind_record">Historie</string>
     <string name="storage_kind_secret">Uložené tajemství</string>
+    <string name="storage_left_clear_data">Místo můžete uvolnit také vymazáním dat této aplikace v nastavení telefonu. Tím se smaže vše, co aplikace v tomto telefonu uchovává, včetně vašich dat.</string>
     <string name="storage_left_delete_body">Pochází z dřívějšího přihlášení a může patřit někomu jinému, kdo toto zařízení používal. Jiná zařízení ho mohou stále potřebovat.</string>
     <string name="storage_left_delete_title">Smazat toto úložiště nadobro?</string>
+    <string name="storage_left_person">Otevřít nebo smazat ho může jen ten, kdo ho tu nechal, a to po přihlášení na tomto zařízení.</string>
     <string name="storage_left_row">Úložiště z dřívějšího přihlášení</string>
     <string name="storage_merge_addresses">Adresy z obou. Společné si ponechají nastavení cíle.</string>
     <string name="storage_merge_entries">Všechny záznamy z obou, podle času.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Vaše úložiště se právě přesouvá. Zkuste to za chvíli znovu.</string>
     <string name="storage_moving_waits">Vaše úložiště se stále přesouvá. Přesun bude pokračovat, až bude zařízení %1$s online.</string>
     <string name="storage_moving_waits_unnamed">Vaše úložiště se stále přesouvá. Přesun bude pokračovat, až bude online zařízení, na kterém je uložené.</string>
+    <string name="storage_old_delete_body">Je v něm to, co toto zařízení uložilo, než začalo znovu: soubory, pošta, uložená přihlášení i relace.</string>
+    <string name="storage_old_delete_final">Potom ho už váš kód pro obnovu nedokáže vrátit.</string>
+    <string name="storage_old_row">Úložiště starého zařízení</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, vašem virtuálním počítači v účtu AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Na %1$s, vašem virtuálním počítači v projektu Google Cloud %2$s</string>
     <string name="storage_on_enclave">Ve vaší enklávě úložiště</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Přesouvá se</string>
     <string name="storage_repo_stays">Zůstává</string>
     <string name="storage_size_and_room">Uloženo %1$s · na disku volno %2$s</string>
+    <string name="storage_start_joined">Úložiště vaší sítě je na zařízení %1$s. Toto zařízení ho odteď používá.</string>
+    <string name="storage_start_own">Úložiště vaší sítě mělo jen toto zařízení, a tak začalo nové. Staré úložiště zde zůstane, dokud ho znovu neotevřete nebo nesmažete.</string>
     <string name="storage_sync_offline">%1$s je offline</string>
     <string name="storage_unread">Úložiště se nepodařilo načíst.</string>
+    <string name="storage_use">Použít toto úložiště</string>
     <string name="storage_used_now">Teď se používá %1$s</string>
     <string name="storage_where_devices">Vaše data jsou ve vašich zařízeních a v šifrované záloze telefonu u Applu nebo Googlu, pokud je záloha zapnutá.</string>
     <string name="storage_where_devices_only">Vaše data jsou na vašich zařízeních.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Chcete se odpojit od %1$s a změnit účet?</string>
     <string name="sync_device_location_with_oldest_provider">Synchronizovat polohu zařízení s nejdéle připojeným poskytovatelem</string>
     <string name="sync_device_location_with_provider">Synchronizovat polohu zařízení s poskytovatelem</string>
-    <string name="take_back_action">Smazat a vrátit se</string>
     <string name="take_back_admitted">Toto zařízení už schválilo jiné, takže se už nemůžete vrátit.</string>
-    <string name="take_back_loses">Tím se smaže to, co toto zařízení uložilo od %1$s.</string>
-    <string name="take_back_loses_all">Tím se smaže vše, co bylo na tomto zařízení uloženo od %1$s, včetně e-mailů, které od té doby přišly.</string>
     <string name="take_back_machines">Toto zařízení má cloudové počítače nebo servery. Nejdřív je odeberte a zkuste to znovu.</string>
     <string name="take_back_opens">Staré zařízení se zde pak znovu otevře se vším, co mělo.</string>
     <string name="take_back_revoked">Staré zařízení bylo z vaší sítě odebráno, takže se nemůže vrátit.</string>
+    <string name="take_back_shared">Úložiště na tomto zařízení používají i další. Nejdřív odeberte jejich zařízení a zkuste to znovu.</string>
+    <string name="take_back_stays">To, co toto zařízení uložilo od %1$s, zde zůstane také. Obě úložiště se nespojí. Vy vyberete, které toto zařízení používá.</string>
     <string name="take_back_title">Vrátit se ke starému zařízení</string>
     <string name="take_back_unchecked">To je třeba ověřit online. Připojte se a zkuste to znovu.</string>
     <string name="take_back_wrong_pass">Tohle heslo staré zařízení nemělo.</string>

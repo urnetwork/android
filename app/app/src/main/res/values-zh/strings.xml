@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">它为该网络保存的内容将会丢失。如果这是你唯一的设备，只有它才能打开的所有内容也会丢失。旧设备会留在列表中，直到你将其撤销。</string>
     <string name="lost_keys_start_changed">可以批准此设备的一方已变更。请查看上方内容，然后重试。</string>
     <string name="lost_keys_start_failed">没有任何更改。请重试。</string>
+    <string name="lost_keys_start_kept">例外的是只在此设备上的存储：它会留在这里，直到你将其删除。如果你返回，此设备到那时为止存储的内容也会留在这里。</string>
     <string name="lost_keys_start_title">要在此设备上重新开始吗？</string>
     <string name="lost_keys_text">此设备已丢失该网络的密钥。没有密钥，它无法打开保存在这里的内容。</string>
     <string name="lost_keys_title">密钥丢失</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">此设备会离开你的网络，其密钥会被删除。当你再次在这里登录时，必须由你的另一台设备或恢复码批准它。</string>
     <string name="sign_out_device_stays">此设备目前无法离开你的网络。你仍可以退出登录，并把一切留在这里。</string>
     <string name="sign_out_failed">未能退出登录。没有任何更改。请重试。</string>
+    <string name="sign_out_found_again">再次在这里登录此网络时，一切都可以找到。</string>
     <string name="sign_out_last_device">这是你唯一的设备，而且你没有恢复码。如果退出登录，你将无法再在此账户上使用 Burner 和 Bot。</string>
     <string name="sign_out_leave">退出登录并留在这里</string>
     <string name="sign_out_offline">你处于离线状态，所以此设备仍是你的设备之一。它的密钥和存储的内容都留在这里，下次在这里登录时可以找到。要移除此设备，请在联网时退出登录。</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">仍在处理…</string>
     <string name="storage_act_check">该更改没有收到答复。请查看此处显示的内容。</string>
     <string name="storage_act_refused">该更改未能生效。</string>
+    <string name="storage_aside_delete_body">其中是此设备在 %1$s 之前存储的内容：文件、邮件、已保存的登录信息和会话。</string>
+    <string name="storage_aside_delete_final">此后，此设备无法再回到该存储。</string>
+    <string name="storage_aside_row">此设备以前使用的存储</string>
     <string name="storage_backup_line">Google 上的备份只保存密封的副本；只有当你手机的备份包含密钥时，密钥才会一同备份。</string>
     <string name="storage_backup_not_yet">尚未包含在此手机的备份中</string>
     <string name="storage_backup_switch">包含在此手机的备份中</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">托管存储</string>
     <string name="storage_hosted_line">计算套餐和 Team 会保留一份托管的存储副本，经过加密，只有你的设备能读取。</string>
     <string name="storage_indexer">存储索引器</string>
+    <string name="storage_kept_shared">其他人正在使用，因此它会留在这里。</string>
+    <string name="storage_kept_unread">目前无法读取，因此它会留在这里。请稍后重试。</string>
     <string name="storage_key_no_device">据我们所知，你的其他设备都没有你的私人存储密钥。请打开你的其他设备：其中一台可能仍有密钥。</string>
     <string name="storage_key_other_device">请在你的另一台设备上打开 URnetwork。它会把你的私人存储密钥交给这台设备。</string>
     <string name="storage_keys_missing">此手机的存储已从备份恢复，但密钥没有。恢复流程会带回密钥；没有密钥，此存储无法读取。</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">邮件</string>
     <string name="storage_kind_record">历史记录</string>
     <string name="storage_kind_secret">已保存的机密</string>
+    <string name="storage_left_clear_data">你也可以在手机设置中清除此应用的数据来释放空间。这会删除应用在此手机上保存的所有内容，包括你的数据。</string>
     <string name="storage_left_delete_body">它来自之前的登录，可能属于使用过此设备的其他人。其他设备可能仍需要它。</string>
     <string name="storage_left_delete_title">要永久删除此存储吗？</string>
+    <string name="storage_left_person">只有把它留在这里的人在此设备上登录后，才能打开或删除它。</string>
     <string name="storage_left_row">之前登录留下的存储</string>
     <string name="storage_merge_addresses">两边的地址。两边都有的保留目标处的设置。</string>
     <string name="storage_merge_entries">两边的所有条目，按时间排序。</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">你的存储正在移动。请稍后再试。</string>
     <string name="storage_moving_waits">你的存储仍在移动。%1$s 在线时会继续。</string>
     <string name="storage_moving_waits_unnamed">你的存储仍在移动。保存它的设备在线时会继续。</string>
+    <string name="storage_old_delete_body">其中是此设备重新开始之前存储的内容：文件、邮件、已保存的登录信息和会话。</string>
+    <string name="storage_old_delete_final">此后，你的恢复码也无法将其找回。</string>
+    <string name="storage_old_row">旧设备的存储</string>
     <string name="storage_on_cloud_vm_aws">在 %1$s 上，你在 AWS 账户 %2$s 中的虚拟机</string>
     <string name="storage_on_cloud_vm_gcp">在 %1$s 上，你在 Google Cloud 项目 %2$s 中的虚拟机</string>
     <string name="storage_on_enclave">在你的存储安全区中</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">正在移动</string>
     <string name="storage_repo_stays">留在原处</string>
     <string name="storage_size_and_room">已存储 %1$s · 磁盘剩余 %2$s</string>
+    <string name="storage_start_joined">你的网络存储在 %1$s 上。此设备从现在起使用该存储。</string>
+    <string name="storage_start_own">只有此设备保存着你的网络存储，因此它建立了新的存储。旧存储会留在这里，直到你重新打开或将其删除。</string>
     <string name="storage_sync_offline">%1$s 离线</string>
     <string name="storage_unread">无法读取你的存储。</string>
+    <string name="storage_use">使用此存储</string>
     <string name="storage_used_now">当前已用 %1$s</string>
     <string name="storage_where_devices">你的数据保存在你的设备上；如果开启了备份，也保存在你手机在 Apple 或 Google 的加密备份中。</string>
     <string name="storage_where_devices_only">你的数据保存在你的设备上。</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">您要断开与 %1$s 的连接并切换账户吗？</string>
     <string name="sync_device_location_with_oldest_provider">将设备位置与连接时间最长的提供商同步</string>
     <string name="sync_device_location_with_provider">将设备位置与提供商同步</string>
-    <string name="take_back_action">删除并返回</string>
     <string name="take_back_admitted">另一台设备已批准此设备，所以无法再返回。</string>
-    <string name="take_back_loses">这会删除此设备自 %1$s 以来存储的内容。</string>
-    <string name="take_back_loses_all">这会删除自 %1$s 以来存储在此设备上的所有内容，包括此后收到的邮件。</string>
     <string name="take_back_machines">此设备有云电脑或服务器。请先移除它们，然后重试。</string>
     <string name="take_back_opens">之后，旧设备会在这里重新打开，内容保持原样。</string>
     <string name="take_back_revoked">旧设备已从你的网络中移除，所以无法恢复。</string>
+    <string name="take_back_shared">其他人正在使用此设备上的存储。请先移除他们的设备，然后重试。</string>
+    <string name="take_back_stays">此设备自 %1$s 以来存储的内容也会留在这里。两个存储不会合并。由你选择此设备使用哪一个。</string>
     <string name="take_back_title">回到旧设备</string>
     <string name="take_back_unchecked">此操作需要在线检查。请先连接网络，然后重试。</string>
     <string name="take_back_wrong_pass">这不是旧设备的密码短语。</string>

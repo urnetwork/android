@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Όσα κρατούσε για αυτό το δίκτυο χάνονται. Αν αυτή είναι η μοναδική σας συσκευή, χάνονται και όσα μόνο αυτή μπορούσε να ανοίξει. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
     <string name="lost_keys_start_changed">Άλλαξε το ποιος μπορεί να εγκρίνει αυτή τη συσκευή. Ελέγξτε παραπάνω και δοκιμάστε ξανά.</string>
     <string name="lost_keys_start_failed">Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="lost_keys_start_kept">Εξαίρεση είναι ο χώρος αποθήκευσης που ήταν μόνο σε αυτή τη συσκευή: μένει εδώ μέχρι να τον διαγράψετε. Αν επιστρέψετε, μένουν κι εδώ όσα θα έχει αποθηκεύσει αυτή η συσκευή ως τότε.</string>
     <string name="lost_keys_start_title">Νέα αρχή σε αυτή τη συσκευή;</string>
     <string name="lost_keys_text">Αυτή η συσκευή έχασε τα κλειδιά της για αυτό το δίκτυο. Χωρίς αυτά δεν μπορεί να ανοίξει όσα κρατούσε εδώ.</string>
     <string name="lost_keys_title">Χαμένα κλειδιά</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Αυτή η συσκευή φεύγει από το δίκτυό σας και τα κλειδιά της διαγράφονται. Όταν συνδεθείτε ξανά εδώ, πρέπει να την εγκρίνει άλλη συσκευή σας ή ο κωδικός ανάκτησης.</string>
     <string name="sign_out_device_stays">Αυτή η συσκευή δεν μπορεί να φύγει από το δίκτυό σας αυτή τη στιγμή. Μπορείτε και πάλι να αποσυνδεθείτε και να αφήσετε τα πάντα εδώ.</string>
     <string name="sign_out_failed">Δεν αποσυνδεθήκατε. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="sign_out_found_again">Θα τα βρείτε όλα ξανά όταν συνδεθείτε εδώ σε αυτό το δίκτυο.</string>
     <string name="sign_out_last_device">Αυτή είναι η μοναδική σας συσκευή και δεν έχετε κωδικό ανάκτησης. Αν αποσυνδεθείτε, δεν θα μπορείτε να χρησιμοποιήσετε ξανά το Burner και το Bot σε αυτόν τον λογαριασμό.</string>
     <string name="sign_out_leave">Αποσύνδεση και παραμονή εδώ</string>
     <string name="sign_out_offline">Είστε εκτός σύνδεσης, οπότε αυτή η συσκευή παραμένει μία από τις συσκευές σας. Τα κλειδιά της και όσα αποθηκεύει μένουν εδώ και θα τα βρείτε στην επόμενη σύνδεση εδώ. Για να αφαιρέσετε αυτή τη συσκευή, αποσυνδεθείτε όταν έχετε σύνδεση στο διαδίκτυο.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Ακόμα σε εξέλιξη…</string>
     <string name="storage_act_check">Δεν ήρθε απάντηση για αυτή την αλλαγή. Ελέγξτε τι εμφανίζεται εδώ.</string>
     <string name="storage_act_refused">Αυτή η αλλαγή δεν εφαρμόστηκε.</string>
+    <string name="storage_aside_delete_body">Περιέχει όσα αποθήκευσε αυτή η συσκευή έως %1$s: αρχεία, αλληλογραφία, αποθηκευμένα στοιχεία σύνδεσης και συνεδρίες.</string>
+    <string name="storage_aside_delete_final">Μετά από αυτό, αυτή η συσκευή δεν μπορεί να επιστρέψει σε αυτόν.</string>
+    <string name="storage_aside_row">Χώρος αποθήκευσης που χρησιμοποιούσε πριν αυτή η συσκευή</string>
     <string name="storage_backup_line">Το αντίγραφο ασφαλείας στην Google περιέχει μόνο σφραγισμένα αντίγραφα, και τα κλειδιά το ακολουθούν μόνο αν τα περιέχει το αντίγραφο ασφαλείας του τηλεφώνου σας.</string>
     <string name="storage_backup_not_yet">Δεν είναι ακόμα στο αντίγραφο ασφαλείας του τηλεφώνου</string>
     <string name="storage_backup_switch">Συμπερίληψη στο αντίγραφο ασφαλείας αυτού του τηλεφώνου</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Φιλοξενούμενος χώρος</string>
     <string name="storage_hosted_line">Τα προγράμματα υπολογισμού και το Team κρατούν ένα φιλοξενούμενο αντίγραφο του χώρου αποθήκευσής σας, κρυπτογραφημένο ώστε να το διαβάζουν μόνο οι συσκευές σας.</string>
     <string name="storage_indexer">Ευρετηριαστής αποθήκευσης</string>
+    <string name="storage_kept_shared">Τον χρησιμοποιούν άλλοι, γι’ αυτό μένει εδώ.</string>
+    <string name="storage_kept_unread">Δεν μπορεί να διαβαστεί τώρα, γι’ αυτό μένει εδώ. Δοκιμάστε ξανά αργότερα.</string>
     <string name="storage_key_no_device">Δεν γνωρίζουμε άλλη συσκευή σας που να έχει το κλειδί του ιδιωτικού χώρου αποθήκευσής σας. Ανοίξτε τις άλλες συσκευές σας: κάποια από αυτές μπορεί να το έχει ακόμη.</string>
     <string name="storage_key_other_device">Ανοίξτε το URnetwork σε άλλη συσκευή σας. Θα δώσει σε αυτή εδώ το κλειδί του ιδιωτικού χώρου αποθήκευσής σας.</string>
     <string name="storage_keys_missing">Ο χώρος του τηλεφώνου επανήλθε από το αντίγραφο ασφαλείας, αλλά τα κλειδιά του όχι. Η ανάκτηση τα επαναφέρει. Χωρίς αυτήν ο χώρος δεν διαβάζεται.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Αλληλογραφία</string>
     <string name="storage_kind_record">Ιστορικό</string>
     <string name="storage_kind_secret">Αποθηκευμένο μυστικό</string>
+    <string name="storage_left_clear_data">Μπορείτε επίσης να ελευθερώσετε τον χώρο διαγράφοντας τα δεδομένα αυτής της εφαρμογής στις ρυθμίσεις του τηλεφώνου. Έτσι διαγράφονται όλα όσα κρατά η εφαρμογή σε αυτό το τηλέφωνο, μαζί και τα δικά σας.</string>
     <string name="storage_left_delete_body">Προέρχεται από προηγούμενη σύνδεση και μπορεί να ανήκει σε κάποιον άλλο που χρησιμοποίησε αυτή τη συσκευή. Άλλες συσκευές μπορεί να τον χρειάζονται ακόμη.</string>
     <string name="storage_left_delete_title">Οριστική διαγραφή αυτού του χώρου αποθήκευσης;</string>
+    <string name="storage_left_person">Μόνο όποιος τον άφησε εδώ μπορεί να τον ανοίξει ή να τον διαγράψει, αφού συνδεθεί σε αυτή τη συσκευή.</string>
     <string name="storage_left_row">Χώρος αποθήκευσης από προηγούμενη σύνδεση</string>
     <string name="storage_merge_addresses">Διευθύνσεις και από τα δύο. Οι κοινές κρατούν τις ρυθμίσεις του προορισμού.</string>
     <string name="storage_merge_entries">Όλες οι εγγραφές και από τα δύο, με χρονική σειρά.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Ο χώρος αποθήκευσής σας μετακινείται. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="storage_moving_waits">Ο χώρος αποθήκευσής σας μετακινείται ακόμη. Η μετακίνηση θα συνεχιστεί όταν η συσκευή %1$s είναι συνδεδεμένη.</string>
     <string name="storage_moving_waits_unnamed">Ο χώρος αποθήκευσής σας μετακινείται ακόμη. Η μετακίνηση θα συνεχιστεί όταν η συσκευή που τον κρατά είναι συνδεδεμένη.</string>
+    <string name="storage_old_delete_body">Περιέχει όσα αποθήκευσε αυτή η συσκευή πριν ξεκινήσει από την αρχή: αρχεία, αλληλογραφία, αποθηκευμένα στοιχεία σύνδεσης και συνεδρίες.</string>
+    <string name="storage_old_delete_final">Μετά από αυτό, ο κωδικός ανάκτησης δεν μπορεί να τον επαναφέρει.</string>
+    <string name="storage_old_row">Χώρος αποθήκευσης της παλιάς συσκευής</string>
     <string name="storage_on_cloud_vm_aws">Στο %1$s, το VM σας στον λογαριασμό AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Στο %1$s, το VM σας στο έργο Google Cloud %2$s</string>
     <string name="storage_on_enclave">Στον θύλακα αποθήκευσής σας</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Μετακινείται</string>
     <string name="storage_repo_stays">Μένει εκεί</string>
     <string name="storage_size_and_room">%1$s αποθηκευμένα · %2$s ελεύθερα στον δίσκο</string>
+    <string name="storage_start_joined">Ο χώρος αποθήκευσης του δικτύου σας βρίσκεται στη συσκευή %1$s. Αυτή η συσκευή τον χρησιμοποιεί από εδώ και πέρα.</string>
+    <string name="storage_start_own">Μόνο αυτή η συσκευή είχε τον χώρο αποθήκευσης του δικτύου σας, οπότε ξεκίνησε έναν νέο. Ο παλιός χώρος μένει εδώ μέχρι να τον ανοίξετε ξανά ή να τον διαγράψετε.</string>
     <string name="storage_sync_offline">Το %1$s είναι εκτός σύνδεσης</string>
     <string name="storage_unread">Δεν ήταν δυνατή η ανάγνωση του χώρου αποθήκευσής σας.</string>
+    <string name="storage_use">Χρήση αυτού του χώρου</string>
     <string name="storage_used_now">Χρησιμοποιούνται τώρα %1$s</string>
     <string name="storage_where_devices">Τα δεδομένα σας βρίσκονται στις συσκευές σας και, αν είναι ενεργό το αντίγραφο ασφαλείας, στο κρυπτογραφημένο αντίγραφο ασφαλείας του τηλεφώνου σας στην Apple ή στην Google.</string>
     <string name="storage_where_devices_only">Τα δεδομένα σας βρίσκονται στις συσκευές σας.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Θέλετε να αποσυνδεθείτε από το %1$s και να αλλάξετε λογαριασμούς;</string>
     <string name="sync_device_location_with_oldest_provider">Συγχρονισμός τοποθεσίας συσκευής με τον παλαιότερο συνδεδεμένο πάροχο</string>
     <string name="sync_device_location_with_provider">Συγχρονισμός τοποθεσίας συσκευής με τον πάροχο</string>
-    <string name="take_back_action">Διαγραφή και επιστροφή</string>
     <string name="take_back_admitted">Μια άλλη συσκευή ενέκρινε αυτήν εδώ, οπότε δεν μπορείτε πια να επιστρέψετε.</string>
-    <string name="take_back_loses">Έτσι διαγράφεται ό,τι έχει αποθηκεύσει αυτή η συσκευή από %1$s.</string>
-    <string name="take_back_loses_all">Έτσι διαγράφονται όλα όσα έχουν αποθηκευτεί σε αυτή τη συσκευή από %1$s, μαζί με την αλληλογραφία που έφτασε από τότε.</string>
     <string name="take_back_machines">Αυτή η συσκευή έχει υπολογιστές στο cloud ή διακομιστές. Αφαιρέστε τους πρώτα και δοκιμάστε ξανά.</string>
     <string name="take_back_opens">Η παλιά συσκευή ανοίγει τότε ξανά εδώ, με όσα είχε.</string>
     <string name="take_back_revoked">Η παλιά συσκευή αφαιρέθηκε από το δίκτυό σας, οπότε δεν μπορεί να επιστρέψει.</string>
+    <string name="take_back_shared">Άλλοι χρησιμοποιούν τον χώρο αποθήκευσης σε αυτή τη συσκευή. Αφαιρέστε πρώτα τις συσκευές τους και δοκιμάστε ξανά.</string>
+    <string name="take_back_stays">Όσα έχει αποθηκεύσει αυτή η συσκευή από %1$s μένουν κι αυτά εδώ. Οι δύο χώροι αποθήκευσης δεν ενώνονται. Εσείς επιλέγετε ποιον χρησιμοποιεί αυτή η συσκευή.</string>
     <string name="take_back_title">Επιστροφή στην παλιά συσκευή</string>
     <string name="take_back_unchecked">Αυτό πρέπει να ελεγχθεί στο διαδίκτυο. Συνδεθείτε και δοκιμάστε ξανά.</string>
     <string name="take_back_wrong_pass">Αυτή δεν είναι η φράση πρόσβασης που είχε η παλιά συσκευή.</string>

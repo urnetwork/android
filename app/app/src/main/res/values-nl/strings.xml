@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Wat het voor dit netwerk bewaarde, is verloren. Als dit je enige apparaat is, geldt dat ook voor alles wat alleen dit apparaat kon openen. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
     <string name="lost_keys_start_changed">Wie dit apparaat kan toelaten, is veranderd. Kijk hierboven en probeer het opnieuw.</string>
     <string name="lost_keys_start_failed">Er is niets veranderd. Probeer het opnieuw.</string>
+    <string name="lost_keys_start_kept">De uitzondering is opslag die alleen op dit apparaat stond: die blijft hier tot je die verwijdert. Ga je terug, dan blijft ook hier wat dit apparaat tot dan heeft opgeslagen.</string>
     <string name="lost_keys_start_title">Opnieuw beginnen op dit apparaat?</string>
     <string name="lost_keys_text">Dit apparaat is zijn sleutels voor dit netwerk kwijt. Zonder die sleutels kan het niet openen wat het hier bewaarde.</string>
     <string name="lost_keys_title">Sleutels kwijt</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Dit apparaat verlaat je netwerk en de sleutels ervan worden verwijderd. Als je hier weer inlogt, moet een ander apparaat van jou of je herstelcode het toelaten.</string>
     <string name="sign_out_device_stays">Dit apparaat kan je netwerk nu niet verlaten. Je kunt wel uitloggen en alles hier laten.</string>
     <string name="sign_out_failed">Je bent niet uitgelogd. Er is niets veranderd. Probeer het opnieuw.</string>
+    <string name="sign_out_found_again">Als je hier weer bij dit netwerk inlogt, is alles er weer.</string>
     <string name="sign_out_last_device">Dit is je enige apparaat en je hebt geen herstelcode. Als je uitlogt, kun je Burner en Bot met dit account niet meer gebruiken.</string>
     <string name="sign_out_leave">Log uit en laat het hier</string>
     <string name="sign_out_offline">Je bent offline, dus dit apparaat blijft een van je apparaten. De sleutels en wat het opslaat blijven hier, en de volgende keer dat je hier inlogt zijn ze er weer. Log uit terwijl je online bent om dit apparaat te verwijderen.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Nog bezig…</string>
     <string name="storage_act_check">Er kwam geen antwoord op die wijziging. Controleer wat hier staat.</string>
     <string name="storage_act_refused">Die wijziging is niet doorgevoerd.</string>
+    <string name="storage_aside_delete_body">Hierin staat wat dit apparaat tot %1$s heeft opgeslagen: bestanden, e-mail, opgeslagen inloggegevens en sessies.</string>
+    <string name="storage_aside_delete_final">Daarna kan dit apparaat er niet meer naar terug.</string>
+    <string name="storage_aside_row">Opslag die dit apparaat eerder gebruikte</string>
     <string name="storage_backup_line">De back-up bij Google bevat alleen verzegelde kopieën, en de sleutels gaan alleen mee als de back-up van je telefoon ze bevat.</string>
     <string name="storage_backup_not_yet">Nog niet in de back-up van deze telefoon</string>
     <string name="storage_backup_switch">Opnemen in de back-up van deze telefoon</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Gehoste opslag</string>
     <string name="storage_hosted_line">Rekenabonnementen en Team bewaren een gehoste kopie van je opslag, zo versleuteld dat alleen je apparaten hem kunnen lezen.</string>
     <string name="storage_indexer">Opslagindexer</string>
+    <string name="storage_kept_shared">Anderen gebruiken deze opslag, dus die blijft hier.</string>
+    <string name="storage_kept_unread">Deze opslag kan nu niet worden gelezen en blijft daarom hier. Probeer het later opnieuw.</string>
     <string name="storage_key_no_device">We kennen geen ander apparaat van je dat de sleutel van je privéopslag heeft. Open je andere apparaten: een ervan heeft hem misschien nog.</string>
     <string name="storage_key_other_device">Open URnetwork op een ander apparaat van je. Dat geeft dit apparaat de sleutel van je privéopslag.</string>
     <string name="storage_keys_missing">De opslag van deze telefoon kwam terug uit de back-up, maar de sleutels niet. Je herstel brengt ze terug. Zonder dat is deze opslag niet te lezen.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Mail</string>
     <string name="storage_kind_record">Geschiedenis</string>
     <string name="storage_kind_secret">Bewaard geheim</string>
+    <string name="storage_left_clear_data">Je kunt de ruimte ook vrijmaken door de gegevens van deze app te wissen in de instellingen van de telefoon. Dat verwijdert alles wat de app op deze telefoon bewaart, ook jouw gegevens.</string>
     <string name="storage_left_delete_body">Deze is van een eerdere aanmelding en kan van iemand anders zijn die dit apparaat heeft gebruikt. Andere apparaten hebben die misschien nog nodig.</string>
     <string name="storage_left_delete_title">Deze opslag voorgoed verwijderen?</string>
+    <string name="storage_left_person">Alleen wie deze hier heeft achtergelaten, kan de opslag openen of verwijderen, na inloggen op dit apparaat.</string>
     <string name="storage_left_row">Opslag van een eerdere aanmelding</string>
     <string name="storage_merge_addresses">Adressen van beide. Wat op beide staat, houdt de instellingen van de bestemming.</string>
     <string name="storage_merge_entries">Alle items van beide, op volgorde van tijd.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Je opslag wordt verplaatst. Probeer het zo opnieuw.</string>
     <string name="storage_moving_waits">Je opslag wordt nog verplaatst. Het gaat verder zodra %1$s online is.</string>
     <string name="storage_moving_waits_unnamed">Je opslag wordt nog verplaatst. Het gaat verder zodra het apparaat waarop die staat online is.</string>
+    <string name="storage_old_delete_body">Hierin staat wat dit apparaat heeft opgeslagen voordat het opnieuw begon: bestanden, e-mail, opgeslagen inloggegevens en sessies.</string>
+    <string name="storage_old_delete_final">Daarna kan je herstelcode die niet meer terughalen.</string>
+    <string name="storage_old_row">Opslag van het oude apparaat</string>
     <string name="storage_on_cloud_vm_aws">Op %1$s, je VM in AWS-account %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Op %1$s, je VM in Google Cloud-project %2$s</string>
     <string name="storage_on_enclave">In je opslagenclave</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Wordt verplaatst</string>
     <string name="storage_repo_stays">Blijft daar</string>
     <string name="storage_size_and_room">%1$s opgeslagen · %2$s vrij op de schijf</string>
+    <string name="storage_start_joined">De opslag van je netwerk staat op %1$s. Dit apparaat gebruikt die vanaf nu.</string>
+    <string name="storage_start_own">Alleen dit apparaat had de opslag van je netwerk, dus is het een nieuwe begonnen. De oude opslag blijft hier tot je die weer opent of verwijdert.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Je opslag kon niet worden gelezen.</string>
+    <string name="storage_use">Deze opslag gebruiken</string>
     <string name="storage_used_now">%1$s nu in gebruik</string>
     <string name="storage_where_devices">Je gegevens staan op je apparaten en, als de back-up aan staat, in de versleutelde back-up van je telefoon bij Apple of Google.</string>
     <string name="storage_where_devices_only">Je gegevens staan op je apparaten.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Wil je de verbinding met %1$s verbreken en van account wisselen?</string>
     <string name="sync_device_location_with_oldest_provider">Apparaatlocatie synchroniseren met de langst verbonden provider</string>
     <string name="sync_device_location_with_provider">Apparaatlocatie synchroniseren met de provider</string>
-    <string name="take_back_action">Verwijder en ga terug</string>
     <string name="take_back_admitted">Een ander apparaat heeft dit apparaat toegelaten, dus je kunt niet meer terug.</string>
-    <string name="take_back_loses">Dit verwijdert wat dit apparaat sinds %1$s heeft opgeslagen.</string>
-    <string name="take_back_loses_all">Dit verwijdert alles wat sinds %1$s op dit apparaat is opgeslagen, ook de e-mail die sindsdien is binnengekomen.</string>
     <string name="take_back_machines">Dit apparaat heeft cloudcomputers of servers. Verwijder die eerst en probeer het opnieuw.</string>
     <string name="take_back_opens">Het oude apparaat opent dan hier weer, met wat het had.</string>
     <string name="take_back_revoked">Het oude apparaat is uit je netwerk verwijderd en kan dus niet terugkomen.</string>
+    <string name="take_back_shared">Anderen gebruiken de opslag op dit apparaat. Verwijder eerst hun apparaten en probeer het opnieuw.</string>
+    <string name="take_back_stays">Wat dit apparaat sinds %1$s heeft opgeslagen, blijft hier ook. De twee opslagen worden niet samengevoegd. Jij kiest welke dit apparaat gebruikt.</string>
     <string name="take_back_title">Terug naar het oude apparaat</string>
     <string name="take_back_unchecked">Dit moet online worden gecontroleerd. Maak verbinding en probeer het opnieuw.</string>
     <string name="take_back_wrong_pass">Dat is niet de wachtwoordzin die het oude apparaat had.</string>

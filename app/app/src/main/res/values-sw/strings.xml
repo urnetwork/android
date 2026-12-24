@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Kilichohifadhi kwa ajili ya mtandao huu kinapotea. Ikiwa hiki ndicho kifaa chako pekee, kila kitu ambacho hicho tu kingeweza kufungua kinapotea pia. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
     <string name="lost_keys_start_changed">Anayeweza kuidhinisha kifaa hiki amebadilika. Angalia hapo juu, kisha ujaribu tena.</string>
     <string name="lost_keys_start_failed">Hakuna kilichobadilika. Jaribu tena.</string>
+    <string name="lost_keys_start_kept">Isipokuwa ni hifadhi iliyokuwa kwenye kifaa hiki pekee: inabaki hapa hadi uifute. Ukirudi, kile ambacho kifaa hiki kitakuwa kimehifadhi hadi wakati huo pia kinabaki hapa.</string>
     <string name="lost_keys_start_title">Uanze upya kwenye kifaa hiki?</string>
     <string name="lost_keys_text">Kifaa hiki kimepoteza funguo zake za mtandao huu. Bila hizo hakiwezi kufungua kilichohifadhi hapa.</string>
     <string name="lost_keys_title">Funguo zilizopotea</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Kifaa hiki kinaondoka kwenye mtandao wako na funguo zake zinafutwa. Ukiingia tena hapa, kifaa chako kingine au msimbo wako wa urejeshaji lazima ukiidhinishe.</string>
     <string name="sign_out_device_stays">Kifaa hiki hakiwezi kuondoka kwenye mtandao wako kwa sasa. Bado unaweza kutoka na kuacha kila kitu hapa.</string>
     <string name="sign_out_failed">Hukutolewa. Hakuna kilichobadilika. Jaribu tena.</string>
+    <string name="sign_out_found_again">Ukiingia tena kwenye mtandao huu hapa utapata kila kitu tena.</string>
     <string name="sign_out_last_device">Hiki ndicho kifaa chako pekee, na huna msimbo wa urejeshaji. Ukitoka, hutaweza kutumia Burner na Bot kwenye akaunti hii tena.</string>
     <string name="sign_out_leave">Toka na uache hapa</string>
     <string name="sign_out_offline">Uko nje ya mtandao, kwa hivyo kifaa hiki kinabaki kuwa mojawapo ya vifaa vyako. Funguo zake na kilichohifadhi vinabaki hapa, na utavikuta ukiingia tena hapa. Ili kuondoa kifaa hiki, toka ukiwa mtandaoni.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Bado inashughulikiwa…</string>
     <string name="storage_act_check">Hakuna jibu lililokuja kwa badiliko hilo. Angalia kinachoonyeshwa hapa.</string>
     <string name="storage_act_refused">Mabadiliko hayo hayakufanikiwa.</string>
+    <string name="storage_aside_delete_body">Ina kile ambacho kifaa hiki kilihifadhi hadi %1$s: faili, barua pepe, taarifa za kuingia zilizohifadhiwa na vipindi.</string>
+    <string name="storage_aside_delete_final">Baada ya hapo, kifaa hiki hakiwezi kuirudia.</string>
+    <string name="storage_aside_row">Hifadhi iliyotumiwa na kifaa hiki hapo awali</string>
     <string name="storage_backup_line">Nakala rudufu kwa Google huhifadhi nakala zilizofungwa pekee, na funguo huenda nazo tu ikiwa nakala rudufu ya simu yako inazibeba.</string>
     <string name="storage_backup_not_yet">Bado haiko kwenye nakala rudufu ya simu hii</string>
     <string name="storage_backup_switch">Jumuisha kwenye nakala rudufu ya simu hii</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Hifadhi iliyopangishwa</string>
     <string name="storage_hosted_line">Mipango ya ukokotoaji na Team huhifadhi nakala iliyopangishwa ya hifadhi yako, iliyosimbwa ili vifaa vyako pekee viweze kuisoma.</string>
     <string name="storage_indexer">Kielezo cha hifadhi</string>
+    <string name="storage_kept_shared">Wengine wanaitumia, kwa hivyo inabaki hapa.</string>
+    <string name="storage_kept_unread">Haiwezi kusomwa kwa sasa, kwa hivyo inabaki hapa. Jaribu tena baadaye.</string>
     <string name="storage_key_no_device">Hatujui kifaa chako kingine chochote chenye ufunguo wa hifadhi yako ya faragha. Fungua vifaa vyako vingine: huenda kimoja bado kinao.</string>
     <string name="storage_key_other_device">Fungua URnetwork kwenye kifaa chako kingine. Kitakipa kifaa hiki ufunguo wa hifadhi yako ya faragha.</string>
     <string name="storage_keys_missing">Hifadhi ya simu hii ilirudi kutoka nakala rudufu, lakini funguo zake hazikurudi. Urejeshaji wako huzirudisha. Bila huo, hifadhi hii haisomeki.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Barua pepe</string>
     <string name="storage_kind_record">Historia</string>
     <string name="storage_kind_secret">Siri iliyohifadhiwa</string>
+    <string name="storage_left_clear_data">Unaweza pia kupata nafasi kwa kufuta data ya programu hii kwenye mipangilio ya simu. Hiyo inafuta kila kitu ambacho programu inahifadhi kwenye simu hii, pamoja na data yako.</string>
     <string name="storage_left_delete_body">Ni ya kuingia kwa awali na huenda ni ya mtu mwingine aliyetumia kifaa hiki. Vifaa vingine huenda bado vinaihitaji.</string>
     <string name="storage_left_delete_title">Ufute hifadhi hii kabisa?</string>
+    <string name="storage_left_person">Ni mtu aliyeiacha hapa pekee anayeweza kuifungua au kuifuta, baada ya kuingia kwenye kifaa hiki.</string>
     <string name="storage_left_row">Hifadhi ya kuingia kwa awali</string>
     <string name="storage_merge_addresses">Anwani kutoka zote mbili. Iliyo kwenye zote mbili huweka mipangilio ya inakoelekea.</string>
     <string name="storage_merge_entries">Kila ingizo kutoka zote mbili, kwa mpangilio wa wakati.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Hifadhi yako inahamishwa. Jaribu tena baada ya muda mfupi.</string>
     <string name="storage_moving_waits">Hifadhi yako bado inahamishwa. Itaendelea wakati %1$s kiko mtandaoni.</string>
     <string name="storage_moving_waits_unnamed">Hifadhi yako bado inahamishwa. Itaendelea wakati kifaa kinachoihifadhi kiko mtandaoni.</string>
+    <string name="storage_old_delete_body">Ina kile ambacho kifaa hiki kilihifadhi kabla ya kuanza upya: faili, barua pepe, taarifa za kuingia zilizohifadhiwa na vipindi.</string>
+    <string name="storage_old_delete_final">Baada ya hapo, msimbo wako wa urejeshaji hauwezi kuirudisha.</string>
+    <string name="storage_old_row">Hifadhi ya kifaa cha zamani</string>
     <string name="storage_on_cloud_vm_aws">Kwenye %1$s, VM yako katika akaunti ya AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Kwenye %1$s, VM yako katika mradi wa Google Cloud %2$s</string>
     <string name="storage_on_enclave">Kwenye enclave yako ya hifadhi</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Inahamishwa</string>
     <string name="storage_repo_stays">Inabaki huko</string>
     <string name="storage_size_and_room">%1$s zimehifadhiwa · %2$s wazi kwenye diski yake</string>
+    <string name="storage_start_joined">Hifadhi ya mtandao wako iko kwenye %1$s. Kuanzia sasa kifaa hiki kinaitumia.</string>
+    <string name="storage_start_own">Kifaa hiki pekee ndicho kilikuwa na hifadhi ya mtandao wako, kwa hiyo kimeanza mpya. Hifadhi ya zamani inabaki hapa hadi uifungue tena au uifute.</string>
     <string name="storage_sync_offline">%1$s haiko mtandaoni</string>
     <string name="storage_unread">Hifadhi yako haikuweza kusomwa.</string>
+    <string name="storage_use">Tumia hifadhi hii</string>
     <string name="storage_used_now">%1$s zinatumika sasa</string>
     <string name="storage_where_devices">Data yako iko kwenye vifaa vyako, na kwenye nakala rudufu iliyosimbwa ya simu yako kwa Apple au Google ikiwa uhifadhi nakala umewashwa.</string>
     <string name="storage_where_devices_only">Data yako iko kwenye vifaa vyako.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Je, unataka kukata muunganisho kutoka %1$s na kubadilisha akaunti?</string>
     <string name="sync_device_location_with_oldest_provider">Sawazisha mahali pa kifaa na mtoa huduma aliyeunganishwa kwa muda mrefu zaidi</string>
     <string name="sync_device_location_with_provider">Sawazisha mahali pa kifaa na mtoa huduma</string>
-    <string name="take_back_action">Futa na urudi</string>
     <string name="take_back_admitted">Kifaa kingine kimeidhinisha hiki, kwa hivyo huwezi kurudi tena.</string>
-    <string name="take_back_loses">Hii inafuta kilichohifadhiwa na kifaa hiki tangu %1$s.</string>
-    <string name="take_back_loses_all">Hii inafuta kila kitu kilichohifadhiwa kwenye kifaa hiki tangu %1$s, pamoja na barua pepe zilizofika tangu wakati huo.</string>
     <string name="take_back_machines">Kifaa hiki kina kompyuta za wingu au seva. Ziondoe kwanza, kisha ujaribu tena.</string>
     <string name="take_back_opens">Kifaa cha zamani kisha kinafunguka tena hapa, pamoja na kilichokuwa nacho.</string>
     <string name="take_back_revoked">Kifaa cha zamani kiliondolewa kwenye mtandao wako, kwa hivyo hakiwezi kurudi.</string>
+    <string name="take_back_shared">Wengine wanatumia hifadhi iliyo kwenye kifaa hiki. Ondoa vifaa vyao kwanza, kisha ujaribu tena.</string>
+    <string name="take_back_stays">Kilichohifadhiwa na kifaa hiki tangu %1$s pia kinabaki hapa. Hifadhi hizo mbili haziunganishwi. Wewe unachagua ipi kifaa hiki kinatumia.</string>
     <string name="take_back_title">Rudi kwenye kifaa cha zamani</string>
     <string name="take_back_unchecked">Hili lazima likaguliwe mtandaoni. Unganisha, kisha ujaribu tena.</string>
     <string name="take_back_wrong_pass">Hiyo si kaulisiri ambayo kifaa cha zamani kilikuwa nayo.</string>

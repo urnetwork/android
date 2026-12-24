@@ -3409,6 +3409,7 @@
     <string name="lost_keys_start_body">What it kept for this network is lost. If this is your only device, so is everything only it could open. The old device stays in your list until you revoke it.</string>
     <string name="lost_keys_start_changed">Who can let this device in has changed. Check above, then try again.</string>
     <string name="lost_keys_start_failed">Nothing was changed. Try again.</string>
+    <string name="lost_keys_start_kept">The exception is storage that was only on this device: it stays here until you delete it. If you go back, what this device has stored by then stays here too.</string>
     <string name="lost_keys_start_title">Start new on this device?</string>
     <string name="lost_keys_text">This device lost its keys for this network. Without them it can’t open what it kept here.</string>
     <string name="lost_keys_title">Lost keys</string>
@@ -4711,6 +4712,7 @@
     <string name="sign_out_device_leaves">This device leaves your network and its keys are deleted. When you sign in here again, another of your devices or your recovery code has to let it in.</string>
     <string name="sign_out_device_stays">This device can’t leave your network right now. You can still sign out and leave everything here.</string>
     <string name="sign_out_failed">You weren’t signed out. Nothing changed. Try again.</string>
+    <string name="sign_out_found_again">Signing in to this network here again finds everything.</string>
     <string name="sign_out_last_device">This is your only device, and you have no recovery code. If you sign out, you can’t use Burner and Bot on this account again.</string>
     <string name="sign_out_leave">Sign out and leave it here</string>
     <string name="sign_out_offline">You’re offline, so this device stays one of your devices. Its keys and what it stores stay here, and the next sign-in here finds them. To remove this device, sign out while you’re online.</string>
@@ -4907,6 +4909,9 @@
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
+    <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
+    <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
+    <string name="storage_aside_row">Storage this device used before</string>
     <string name="storage_backup_line">The backup holds sealed copies only, with Google, and the keys go with it only if your phone’s backup carries them.</string>
     <string name="storage_backup_not_yet">Not in this phone’s backup yet</string>
     <string name="storage_backup_switch">Include in this phone’s backup</string>
@@ -4950,6 +4955,8 @@
     <string name="storage_hosted">Hosted storage</string>
     <string name="storage_hosted_line">Compute plans and Team keep a hosted copy of your storage, encrypted so only your devices can read it.</string>
     <string name="storage_indexer">Store indexer</string>
+    <string name="storage_kept_shared">Others use it, so it stays here.</string>
+    <string name="storage_kept_unread">It can’t be read right now, so it stays here. Try again later.</string>
     <string name="storage_key_no_device">No other device of yours is known to hold the key to your private storage. Open your other devices: one of them may still have it.</string>
     <string name="storage_key_other_device">Open URnetwork on another of your devices. It gives this one the key to your private storage.</string>
     <string name="storage_keys_missing">This phone’s storage came back from its backup, but its keys didn’t. Your recovery brings them back; without it, this storage can’t be read.</string>
@@ -4959,8 +4966,10 @@
     <string name="storage_kind_mail">Mail</string>
     <string name="storage_kind_record">History</string>
     <string name="storage_kind_secret">Saved secret</string>
+    <string name="storage_left_clear_data">You can also free the space by clearing this app’s data in the phone’s settings. That deletes everything the app keeps on this phone, yours included.</string>
     <string name="storage_left_delete_body">It’s from an earlier sign-in and may belong to someone else who used this device. Other devices may still need it.</string>
     <string name="storage_left_delete_title">Delete this storage for good?</string>
+    <string name="storage_left_person">Only the person who left it here can open or delete it, after signing in on this device.</string>
     <string name="storage_left_row">Storage from an earlier sign-in</string>
     <string name="storage_merge_addresses">Addresses from both. One that’s on both keeps the destination’s settings.</string>
     <string name="storage_merge_entries">Every entry from both, in time order.</string>
@@ -4996,6 +5005,9 @@
     <string name="storage_moving">Your storage is moving. Try again in a moment.</string>
     <string name="storage_moving_waits">Your storage is still moving. It continues when %1$s is online.</string>
     <string name="storage_moving_waits_unnamed">Your storage is still moving. It continues when the device that holds it is online.</string>
+    <string name="storage_old_delete_body">It holds what this device stored before it started over: files, mail, saved logins and sessions.</string>
+    <string name="storage_old_delete_final">After this, your recovery code can’t bring it back.</string>
+    <string name="storage_old_row">Storage of the old device</string>
     <string name="storage_on_cloud_vm_aws">On %1$s, your VM in AWS account %2$s</string>
     <string name="storage_on_cloud_vm_gcp">On %1$s, your VM in Google Cloud project %2$s</string>
     <string name="storage_on_enclave">On your storage enclave</string>
@@ -5031,8 +5043,11 @@
     <string name="storage_repo_moving">Moving</string>
     <string name="storage_repo_stays">Stays there</string>
     <string name="storage_size_and_room">%1$s stored · %2$s free on its disk</string>
+    <string name="storage_start_joined">Your network’s storage is on %1$s. This device uses it from now on.</string>
+    <string name="storage_start_own">This device was the only one with your network’s storage, so it started a new one. The old storage stays here until you open it again or delete it.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Your storage couldn’t be read.</string>
+    <string name="storage_use">Use this storage</string>
     <string name="storage_used_now">%1$s used now</string>
     <string name="storage_where_devices">Your data lives on your devices, and in your phone’s encrypted backup with Apple or Google if backup is on.</string>
     <string name="storage_where_devices_only">Your data lives on your devices.</string>
@@ -5132,13 +5147,12 @@
     <string name="sync_device_location_with_provider">Sync device location with provider</string>
     <string name="tab_bot" translatable="false">Bot</string>
     <string name="tab_burner" translatable="false">Burner</string>
-    <string name="take_back_action">Delete and go back</string>
     <string name="take_back_admitted">Another device has let this one in, so you can’t go back any more.</string>
-    <string name="take_back_loses">This deletes what this device has stored since %1$s.</string>
-    <string name="take_back_loses_all">This deletes everything stored on this device since %1$s, including mail that has arrived since.</string>
     <string name="take_back_machines">This device has cloud computers or servers. Remove them first, then try again.</string>
     <string name="take_back_opens">The old device then opens here again, with what it had.</string>
     <string name="take_back_revoked">The old device was removed from your network, so it can’t come back.</string>
+    <string name="take_back_shared">Others use the storage on this device. Remove their devices first, then try again.</string>
+    <string name="take_back_stays">What this device has stored since %1$s stays here too. The two storages aren’t put together. You choose which one this device uses.</string>
     <string name="take_back_title">Go back to the old device</string>
     <string name="take_back_unchecked">This has to be checked online. Connect, then try again.</string>
     <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>

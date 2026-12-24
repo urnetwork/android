@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Những gì thiết bị đã lưu cho mạng này sẽ mất. Nếu đây là thiết bị duy nhất của bạn, mọi thứ chỉ thiết bị này mở được cũng sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
     <string name="lost_keys_start_changed">Người có thể phê duyệt thiết bị này đã thay đổi. Hãy xem ở trên rồi thử lại.</string>
     <string name="lost_keys_start_failed">Không có gì thay đổi. Hãy thử lại.</string>
+    <string name="lost_keys_start_kept">Ngoại lệ là bộ nhớ chỉ có trên thiết bị này: bộ nhớ đó vẫn ở đây cho đến khi bạn xóa. Nếu bạn quay lại, những gì thiết bị này đã lưu đến lúc đó cũng vẫn ở đây.</string>
     <string name="lost_keys_start_title">Bắt đầu lại từ đầu trên thiết bị này?</string>
     <string name="lost_keys_text">Thiết bị này đã mất khóa của mạng này. Không có khóa, thiết bị không thể mở những gì đã lưu ở đây.</string>
     <string name="lost_keys_title">Khóa bị mất</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Thiết bị này rời mạng của bạn và các khóa của nó bị xóa. Khi bạn đăng nhập lại ở đây, một thiết bị khác của bạn hoặc mã khôi phục phải phê duyệt nó.</string>
     <string name="sign_out_device_stays">Hiện thiết bị này không thể rời mạng của bạn. Bạn vẫn có thể đăng xuất và để lại mọi thứ ở đây.</string>
     <string name="sign_out_failed">Bạn chưa đăng xuất. Không có gì thay đổi. Hãy thử lại.</string>
+    <string name="sign_out_found_again">Khi đăng nhập lại vào mạng này ở đây, bạn sẽ tìm thấy lại mọi thứ.</string>
     <string name="sign_out_last_device">Đây là thiết bị duy nhất của bạn và bạn không có mã khôi phục. Nếu đăng xuất, bạn không thể dùng lại Burner và Bot trên tài khoản này.</string>
     <string name="sign_out_leave">Đăng xuất và để lại ở đây</string>
     <string name="sign_out_offline">Bạn đang ngoại tuyến nên thiết bị này vẫn là một trong các thiết bị của bạn. Các khóa và những gì nó lưu vẫn ở đây, và lần đăng nhập tiếp theo ở đây sẽ tìm thấy chúng. Để gỡ thiết bị này, hãy đăng xuất khi bạn có mạng.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Vẫn đang xử lý…</string>
     <string name="storage_act_check">Không có phản hồi cho thay đổi đó. Hãy kiểm tra nội dung hiển thị ở đây.</string>
     <string name="storage_act_refused">Thay đổi đó chưa được áp dụng.</string>
+    <string name="storage_aside_delete_body">Bộ nhớ này chứa những gì thiết bị này đã lưu đến %1$s: tệp, thư, thông tin đăng nhập đã lưu và phiên.</string>
+    <string name="storage_aside_delete_final">Sau đó, thiết bị này không thể quay lại bộ nhớ này.</string>
+    <string name="storage_aside_row">Bộ nhớ mà thiết bị này đã dùng trước đây</string>
     <string name="storage_backup_line">Bản sao lưu với Google chỉ giữ các bản sao đã niêm phong, và khóa chỉ đi kèm nếu bản sao lưu của điện thoại bạn chứa chúng.</string>
     <string name="storage_backup_not_yet">Chưa có trong bản sao lưu của điện thoại này</string>
     <string name="storage_backup_switch">Đưa vào bản sao lưu của điện thoại này</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Bộ nhớ được lưu trữ hộ</string>
     <string name="storage_hosted_line">Gói điện toán và Team giữ một bản sao được lưu trữ của bộ nhớ của bạn, được mã hóa để chỉ thiết bị của bạn đọc được.</string>
     <string name="storage_indexer">Bộ lập chỉ mục lưu trữ</string>
+    <string name="storage_kept_shared">Người khác đang dùng nên bộ nhớ này vẫn ở đây.</string>
+    <string name="storage_kept_unread">Hiện không đọc được nên bộ nhớ này vẫn ở đây. Hãy thử lại sau.</string>
     <string name="storage_key_no_device">Chúng tôi không biết thiết bị nào khác của bạn giữ khóa của bộ nhớ riêng tư của bạn. Hãy mở các thiết bị khác của bạn: có thể một trong số đó vẫn còn khóa.</string>
     <string name="storage_key_other_device">Mở URnetwork trên một thiết bị khác của bạn. Thiết bị đó sẽ trao cho thiết bị này khóa của bộ nhớ riêng tư của bạn.</string>
     <string name="storage_keys_missing">Bộ nhớ của điện thoại này đã trở lại từ bản sao lưu, nhưng khóa thì chưa. Quá trình khôi phục sẽ mang khóa trở lại. Nếu không có, không thể đọc bộ nhớ này.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Thư</string>
     <string name="storage_kind_record">Lịch sử</string>
     <string name="storage_kind_secret">Bí mật đã lưu</string>
+    <string name="storage_left_clear_data">Bạn cũng có thể giải phóng dung lượng bằng cách xóa dữ liệu của ứng dụng này trong phần cài đặt của điện thoại. Thao tác đó xóa mọi thứ ứng dụng lưu trên điện thoại này, kể cả dữ liệu của bạn.</string>
     <string name="storage_left_delete_body">Bộ nhớ này từ lần đăng nhập trước và có thể thuộc về người khác đã dùng thiết bị này. Các thiết bị khác có thể vẫn cần đến.</string>
     <string name="storage_left_delete_title">Xóa vĩnh viễn bộ nhớ này?</string>
+    <string name="storage_left_person">Chỉ người đã để lại bộ nhớ ở đây mới có thể mở hoặc xóa, sau khi đăng nhập trên thiết bị này.</string>
     <string name="storage_left_row">Bộ nhớ từ lần đăng nhập trước</string>
     <string name="storage_merge_addresses">Địa chỉ từ cả hai. Địa chỉ có ở cả hai giữ cài đặt của nơi đến.</string>
     <string name="storage_merge_entries">Mọi mục từ cả hai, theo thứ tự thời gian.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Bộ nhớ của bạn đang được chuyển. Hãy thử lại sau giây lát.</string>
     <string name="storage_moving_waits">Bộ nhớ của bạn vẫn đang được chuyển. Quá trình sẽ tiếp tục khi %1$s trực tuyến.</string>
     <string name="storage_moving_waits_unnamed">Bộ nhớ của bạn vẫn đang được chuyển. Quá trình sẽ tiếp tục khi thiết bị lưu giữ bộ nhớ đó trực tuyến.</string>
+    <string name="storage_old_delete_body">Bộ nhớ này chứa những gì thiết bị này đã lưu trước khi bắt đầu lại: tệp, thư, thông tin đăng nhập đã lưu và phiên.</string>
+    <string name="storage_old_delete_final">Sau đó, mã khôi phục của bạn không thể lấy lại bộ nhớ này.</string>
+    <string name="storage_old_row">Bộ nhớ của thiết bị cũ</string>
     <string name="storage_on_cloud_vm_aws">Trên %1$s, VM của bạn trong tài khoản AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Trên %1$s, VM của bạn trong dự án Google Cloud %2$s</string>
     <string name="storage_on_enclave">Trên vùng bảo mật lưu trữ của bạn</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Đang chuyển</string>
     <string name="storage_repo_stays">Ở lại đó</string>
     <string name="storage_size_and_room">Đã lưu %1$s · còn trống %2$s trên đĩa</string>
+    <string name="storage_start_joined">Bộ nhớ của mạng bạn nằm trên %1$s. Từ giờ thiết bị này dùng bộ nhớ đó.</string>
+    <string name="storage_start_own">Chỉ thiết bị này có bộ nhớ của mạng bạn nên nó đã bắt đầu một bộ nhớ mới. Bộ nhớ cũ vẫn ở đây cho đến khi bạn mở lại hoặc xóa.</string>
     <string name="storage_sync_offline">%1$s đang ngoại tuyến</string>
     <string name="storage_unread">Không thể đọc bộ nhớ của bạn.</string>
+    <string name="storage_use">Dùng bộ nhớ này</string>
     <string name="storage_used_now">Đang dùng %1$s</string>
     <string name="storage_where_devices">Dữ liệu của bạn nằm trên các thiết bị của bạn và trong bản sao lưu đã mã hóa của điện thoại với Apple hoặc Google nếu bật sao lưu.</string>
     <string name="storage_where_devices_only">Dữ liệu của bạn nằm trên các thiết bị của bạn.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Bạn có muốn ngắt kết nối khỏi %1$s và chuyển tài khoản?</string>
     <string name="sync_device_location_with_oldest_provider">Đồng bộ vị trí thiết bị với nhà cung cấp kết nối lâu nhất</string>
     <string name="sync_device_location_with_provider">Đồng bộ vị trí thiết bị với nhà cung cấp</string>
-    <string name="take_back_action">Xóa và quay lại</string>
     <string name="take_back_admitted">Một thiết bị khác đã phê duyệt thiết bị này, nên bạn không thể quay lại nữa.</string>
-    <string name="take_back_loses">Thao tác này xóa những gì thiết bị này đã lưu từ %1$s.</string>
-    <string name="take_back_loses_all">Thao tác này xóa mọi thứ đã lưu trên thiết bị này từ %1$s, kể cả thư đã đến từ đó.</string>
     <string name="take_back_machines">Thiết bị này có máy tính đám mây hoặc máy chủ. Hãy gỡ chúng trước rồi thử lại.</string>
     <string name="take_back_opens">Sau đó thiết bị cũ mở lại ở đây, với những gì nó đã có.</string>
     <string name="take_back_revoked">Thiết bị cũ đã bị gỡ khỏi mạng của bạn nên không thể quay lại.</string>
+    <string name="take_back_shared">Người khác đang dùng bộ nhớ trên thiết bị này. Hãy gỡ thiết bị của họ trước rồi thử lại.</string>
+    <string name="take_back_stays">Những gì thiết bị này đã lưu từ %1$s cũng vẫn ở đây. Hai bộ nhớ không được gộp lại. Bạn chọn bộ nhớ mà thiết bị này dùng.</string>
     <string name="take_back_title">Quay lại thiết bị cũ</string>
     <string name="take_back_unchecked">Việc này phải được kiểm tra trực tuyến. Hãy kết nối mạng rồi thử lại.</string>
     <string name="take_back_wrong_pass">Đó không phải là cụm mật khẩu của thiết bị cũ.</string>

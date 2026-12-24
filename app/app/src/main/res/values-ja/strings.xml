@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">このネットワークのために保存していた内容は失われます。これが唯一のデバイスの場合、このデバイスでしか開けなかったものもすべて失われます。古いデバイスは、取り消すまでリストに残ります。</string>
     <string name="lost_keys_start_changed">このデバイスを承認できる相手が変わりました。上を確認してから、もう一度お試しください。</string>
     <string name="lost_keys_start_failed">何も変更されていません。もう一度お試しください。</string>
+    <string name="lost_keys_start_kept">例外は、このデバイスだけにあったストレージです。削除するまでここに残ります。古いデバイスに戻しても、それまでにこのデバイスが保存した内容はここに残ります。</string>
     <string name="lost_keys_start_title">このデバイスで新しく始めますか？</string>
     <string name="lost_keys_text">このデバイスはこのネットワークの鍵を失いました。鍵がないと、ここに保存した内容を開けません。</string>
     <string name="lost_keys_title">失われた鍵</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">このデバイスはネットワークから外れ、キーが削除されます。次にここでサインインするときは、別のデバイスまたは復元コードによる承認が必要です。</string>
     <string name="sign_out_device_stays">このデバイスは今、ネットワークから外れることができません。すべてをここに残したままサインアウトすることはできます。</string>
     <string name="sign_out_failed">サインアウトできませんでした。何も変更されていません。もう一度お試しください。</string>
+    <string name="sign_out_found_again">ここでこのネットワークにもう一度サインインすると、すべてまた見つかります。</string>
     <string name="sign_out_last_device">これは唯一のデバイスで、復元コードもありません。サインアウトすると、このアカウントで Burner と Bot を二度と使えなくなります。</string>
     <string name="sign_out_leave">ここに残してサインアウト</string>
     <string name="sign_out_offline">オフラインのため、このデバイスは引き続きあなたのデバイスの一つです。キーと保存内容はここに残り、次にここでサインインすると見つかります。このデバイスを削除するには、オンラインのときにサインアウトしてください。</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">処理中です…</string>
     <string name="storage_act_check">その変更への応答がありませんでした。ここに表示されている内容を確認してください。</string>
     <string name="storage_act_refused">その変更は反映されませんでした。</string>
+    <string name="storage_aside_delete_body">このデバイスが %1$s までに保存した、ファイル、メール、保存したログイン情報、セッションが入っています。</string>
+    <string name="storage_aside_delete_final">その後、このデバイスはこのストレージに戻せません。</string>
+    <string name="storage_aside_row">このデバイスが以前使用していたストレージ</string>
     <string name="storage_backup_line">Google のバックアップには封印されたコピーだけが含まれ、鍵は携帯電話のバックアップに含まれる場合にのみ一緒に保存されます。</string>
     <string name="storage_backup_not_yet">まだこのスマートフォンのバックアップに入っていません</string>
     <string name="storage_backup_switch">この携帯電話のバックアップに含める</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">ホスト型ストレージ</string>
     <string name="storage_hosted_line">コンピューティングプランと Team は、あなたのデバイスだけが読めるよう暗号化したストレージのコピーをホストします。</string>
     <string name="storage_indexer">ストアインデクサー</string>
+    <string name="storage_kept_shared">ほかのデバイスやユーザーが使用しているため、ここに残ります。</string>
+    <string name="storage_kept_unread">今は読み取れないため、ここに残ります。後でもう一度お試しください。</string>
     <string name="storage_key_no_device">プライベートストレージの鍵を持つ別のデバイスは、こちらでは確認できていません。ほかのデバイスを開いてみてください。どれかにまだ鍵が残っている可能性があります。</string>
     <string name="storage_key_other_device">別のデバイスで URnetwork を開いてください。そのデバイスから、プライベートストレージの鍵がこのデバイスに渡されます。</string>
     <string name="storage_keys_missing">このスマートフォンのストレージはバックアップから戻りましたが、鍵は戻っていません。復元で鍵が戻ります。復元しないと、このストレージは読めません。</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">メール</string>
     <string name="storage_kind_record">履歴</string>
     <string name="storage_kind_secret">保存した秘密</string>
+    <string name="storage_left_clear_data">スマートフォンの設定でこのアプリのデータを消去しても、空き容量を増やせます。その場合、あなたのデータを含め、このスマートフォンにアプリが保存しているすべてが削除されます。</string>
     <string name="storage_left_delete_body">以前のサインインのもので、このデバイスを使ったほかの人のものかもしれません。ほかのデバイスがまだ必要としている可能性があります。</string>
     <string name="storage_left_delete_title">このストレージを完全に削除しますか？</string>
+    <string name="storage_left_person">開いたり削除したりできるのは、ここに残した本人だけです。このデバイスでサインインする必要があります。</string>
     <string name="storage_left_row">以前のサインインのストレージ</string>
     <string name="storage_merge_addresses">両方のアドレス。両方にあるものは移動先の設定のままです。</string>
     <string name="storage_merge_entries">両方のすべての項目を時系列に並べます。</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">ストレージを移動しています。しばらくしてからもう一度お試しください。</string>
     <string name="storage_moving_waits">ストレージはまだ移動中です。%1$s がオンラインになると続行します。</string>
     <string name="storage_moving_waits_unnamed">ストレージはまだ移動中です。保存先のデバイスがオンラインになると続行します。</string>
+    <string name="storage_old_delete_body">このデバイスが最初からやり直す前に保存した、ファイル、メール、保存したログイン情報、セッションが入っています。</string>
+    <string name="storage_old_delete_final">その後は、復元コードを使っても元に戻せません。</string>
+    <string name="storage_old_row">古いデバイスのストレージ</string>
     <string name="storage_on_cloud_vm_aws">%1$s（AWS アカウント %2$s の VM）上</string>
     <string name="storage_on_cloud_vm_gcp">%1$s（Google Cloud プロジェクト %2$s の VM）上</string>
     <string name="storage_on_enclave">ストレージのエンクレーブ</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">移動中</string>
     <string name="storage_repo_stays">そのまま残る</string>
     <string name="storage_size_and_room">%1$s 保存済み · ディスクの空き %2$s</string>
+    <string name="storage_start_joined">ネットワークのストレージは %1$s にあります。このデバイスは今後それを使用します。</string>
+    <string name="storage_start_own">ネットワークのストレージがあったのはこのデバイスだけだったため、新しいストレージを開始しました。古いストレージは、もう一度開くか削除するまでここに残ります。</string>
     <string name="storage_sync_offline">%1$s はオフラインです</string>
     <string name="storage_unread">ストレージを読み取れませんでした。</string>
+    <string name="storage_use">このストレージを使用</string>
     <string name="storage_used_now">現在 %1$s 使用中</string>
     <string name="storage_where_devices">データはあなたのデバイスにあり、バックアップがオンなら Apple または Google にある携帯電話の暗号化されたバックアップにもあります。</string>
     <string name="storage_where_devices_only">データはあなたのデバイスにあります。</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">%1$s から切断してアカウントを切り替えますか？</string>
     <string name="sync_device_location_with_oldest_provider">デバイスの位置情報を接続時間が最も長いプロバイダーと同期</string>
     <string name="sync_device_location_with_provider">デバイスの位置情報をプロバイダーと同期</string>
-    <string name="take_back_action">削除して戻す</string>
     <string name="take_back_admitted">別のデバイスがこのデバイスを承認したため、もう戻せません。</string>
-    <string name="take_back_loses">これにより、%1$s 以降にこのデバイスが保存した内容が削除されます。</string>
-    <string name="take_back_loses_all">これにより、%1$s 以降にこのデバイスに保存されたものがすべて削除されます。それ以降に届いたメールも含まれます。</string>
     <string name="take_back_machines">このデバイスにはクラウドコンピューターまたはサーバーがあります。先に削除してから、もう一度お試しください。</string>
     <string name="take_back_opens">その後、古いデバイスが以前の内容のままここで再び開きます。</string>
     <string name="take_back_revoked">古いデバイスはネットワークから削除されているため、元に戻せません。</string>
+    <string name="take_back_shared">このデバイスのストレージはほかのデバイスやユーザーも使用しています。先にそのデバイスを削除してから、もう一度お試しください。</string>
+    <string name="take_back_stays">%1$s 以降にこのデバイスが保存した内容もここに残ります。2 つのストレージは統合されません。このデバイスがどちらを使用するかは、あなたが選びます。</string>
     <string name="take_back_title">古いデバイスに戻す</string>
     <string name="take_back_unchecked">オンラインで確認する必要があります。接続してから、もう一度お試しください。</string>
     <string name="take_back_wrong_pass">古いデバイスのパスフレーズと一致しません。</string>

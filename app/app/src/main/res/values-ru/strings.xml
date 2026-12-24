@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">То, что оно хранило для этой сети, будет потеряно. Если это ваше единственное устройство, будет потеряно и всё, что могло открыть только оно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
     <string name="lost_keys_start_changed">Изменилось то, кто может одобрить это устройство. Проверьте выше и попробуйте снова.</string>
     <string name="lost_keys_start_failed">Ничего не изменилось. Попробуйте ещё раз.</string>
+    <string name="lost_keys_start_kept">Исключение — хранилище, которое было только на этом устройстве: оно останется здесь, пока вы его не удалите. Если вы вернётесь, здесь останется и то, что это устройство к тому времени сохранит.</string>
     <string name="lost_keys_start_title">Начать заново на этом устройстве?</string>
     <string name="lost_keys_text">Это устройство потеряло свои ключи для этой сети. Без них оно не может открыть то, что здесь хранило.</string>
     <string name="lost_keys_title">Потерянные ключи</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Это устройство покинет вашу сеть, а его ключи будут удалены. Когда вы снова войдёте здесь, его должно будет одобрить другое ваше устройство или ваш код восстановления.</string>
     <string name="sign_out_device_stays">Сейчас это устройство не может покинуть вашу сеть. Вы всё равно можете выйти и оставить всё здесь.</string>
     <string name="sign_out_failed">Выйти не удалось. Ничего не изменилось. Попробуйте снова.</string>
+    <string name="sign_out_found_again">При следующем входе в эту сеть здесь всё найдётся снова.</string>
     <string name="sign_out_last_device">Это ваше единственное устройство, и у вас нет кода восстановления. Если вы выйдете, вы больше не сможете пользоваться Burner и Bot в этом аккаунте.</string>
     <string name="sign_out_leave">Выйти и оставить всё здесь</string>
     <string name="sign_out_offline">Вы не в сети, поэтому это устройство остаётся одним из ваших. Его ключи и всё, что оно хранит, останутся здесь и найдутся при следующем входе здесь. Чтобы удалить это устройство, выйдите, когда будете в сети.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Всё ещё выполняется…</string>
     <string name="storage_act_check">На это изменение не пришёл ответ. Проверьте, что показано здесь.</string>
     <string name="storage_act_refused">Это изменение не применилось.</string>
+    <string name="storage_aside_delete_body">В нём то, что это устройство сохранило до %1$s: файлы, почта, сохранённые логины и сеансы.</string>
+    <string name="storage_aside_delete_final">После этого устройство не сможет к нему вернуться.</string>
+    <string name="storage_aside_row">Хранилище, которым это устройство пользовалось раньше</string>
     <string name="storage_backup_line">Резервная копия у Google содержит только запечатанные копии, а ключи попадают в неё, только если их сохраняет резервная копия телефона.</string>
     <string name="storage_backup_not_yet">Ещё не попало в резервную копию телефона</string>
     <string name="storage_backup_switch">Включать в резервную копию этого телефона</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Размещённое хранилище</string>
     <string name="storage_hosted_line">Планы вычислений и Team хранят размещённую копию вашего хранилища, зашифрованную так, что прочитать её могут только ваши устройства.</string>
     <string name="storage_indexer">Индексатор хранилища</string>
+    <string name="storage_kept_shared">Им пользуются другие, поэтому оно остаётся здесь.</string>
+    <string name="storage_kept_unread">Сейчас его не прочитать, поэтому оно остаётся здесь. Попробуйте позже.</string>
     <string name="storage_key_no_device">Мы не знаем другого вашего устройства, на котором есть ключ к вашему личному хранилищу. Откройте другие свои устройства: возможно, на одном из них он ещё есть.</string>
     <string name="storage_key_other_device">Откройте URnetwork на другом своём устройстве. Оно передаст этому устройству ключ к вашему личному хранилищу.</string>
     <string name="storage_keys_missing">Хранилище телефона вернулось из резервной копии, а его ключи нет. Их вернёт восстановление. Без него это хранилище не прочитать.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Почта</string>
     <string name="storage_kind_record">История</string>
     <string name="storage_kind_secret">Сохранённый секрет</string>
+    <string name="storage_left_clear_data">Освободить место можно и так: очистить данные этого приложения в настройках телефона. Это удалит всё, что приложение хранит на этом телефоне, в том числе ваши данные.</string>
     <string name="storage_left_delete_body">Оно осталось от прошлого входа и может принадлежать кому-то другому, кто пользовался этим устройством. Другим устройствам оно ещё может понадобиться.</string>
     <string name="storage_left_delete_title">Удалить это хранилище навсегда?</string>
+    <string name="storage_left_person">Открыть или удалить его может только тот, кто его здесь оставил, после входа на этом устройстве.</string>
     <string name="storage_left_row">Хранилище от прошлого входа</string>
     <string name="storage_merge_addresses">Адреса из обоих мест. Общие сохраняют настройки места назначения.</string>
     <string name="storage_merge_entries">Все записи из обоих мест, по времени.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Ваше хранилище переносится. Повторите попытку чуть позже.</string>
     <string name="storage_moving_waits">Ваше хранилище всё ещё переносится. Перенос продолжится, когда устройство %1$s будет в сети.</string>
     <string name="storage_moving_waits_unnamed">Ваше хранилище всё ещё переносится. Перенос продолжится, когда устройство, на котором оно находится, будет в сети.</string>
+    <string name="storage_old_delete_body">В нём то, что это устройство сохранило до того, как начало заново: файлы, почта, сохранённые логины и сеансы.</string>
+    <string name="storage_old_delete_final">После этого ваш код восстановления не сможет его вернуть.</string>
+    <string name="storage_old_row">Хранилище старого устройства</string>
     <string name="storage_on_cloud_vm_aws">На %1$s, вашей ВМ в аккаунте AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">На %1$s, вашей ВМ в проекте Google Cloud %2$s</string>
     <string name="storage_on_enclave">В вашем анклаве хранилища</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Переносится</string>
     <string name="storage_repo_stays">Остаётся там</string>
     <string name="storage_size_and_room">Хранится %1$s · свободно на диске %2$s</string>
+    <string name="storage_start_joined">Хранилище вашей сети находится на устройстве %1$s. Теперь это устройство использует его.</string>
+    <string name="storage_start_own">Хранилище вашей сети было только на этом устройстве, поэтому оно создало новое. Старое хранилище останется здесь, пока вы снова его не откроете или не удалите.</string>
     <string name="storage_sync_offline">%1$s не в сети</string>
     <string name="storage_unread">Не удалось прочитать хранилище.</string>
+    <string name="storage_use">Использовать это хранилище</string>
     <string name="storage_used_now">Сейчас занято %1$s</string>
     <string name="storage_where_devices">Ваши данные хранятся на ваших устройствах, а если резервное копирование включено, — ещё и в зашифрованной резервной копии телефона у Apple или Google.</string>
     <string name="storage_where_devices_only">Ваши данные находятся на ваших устройствах.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Вы хотите отключиться от %1$s и сменить аккаунт?</string>
     <string name="sync_device_location_with_oldest_provider">Синхронизировать местоположение устройства с провайдером, подключенным дольше всего</string>
     <string name="sync_device_location_with_provider">Синхронизировать местоположение устройства с провайдером</string>
-    <string name="take_back_action">Удалить и вернуться</string>
     <string name="take_back_admitted">Другое устройство уже одобрило это, поэтому вернуться больше нельзя.</string>
-    <string name="take_back_loses">Это удалит всё, что это устройство сохранило с %1$s.</string>
-    <string name="take_back_loses_all">Это удалит всё, что сохранено на этом устройстве с %1$s, включая письма, пришедшие с тех пор.</string>
     <string name="take_back_machines">У этого устройства есть облачные компьютеры или серверы. Сначала удалите их, затем попробуйте снова.</string>
     <string name="take_back_opens">После этого старое устройство снова откроется здесь, со всем, что на нём было.</string>
     <string name="take_back_revoked">Старое устройство удалено из вашей сети, поэтому вернуть его нельзя.</string>
+    <string name="take_back_shared">Хранилищем на этом устройстве пользуются другие. Сначала удалите их устройства, затем попробуйте снова.</string>
+    <string name="take_back_stays">То, что это устройство сохранило с %1$s, тоже останется здесь. Два хранилища не объединяются. Вы выбираете, какое из них использует это устройство.</string>
     <string name="take_back_title">Вернуться к старому устройству</string>
     <string name="take_back_unchecked">Это нужно проверить через интернет. Подключитесь и попробуйте снова.</string>
     <string name="take_back_wrong_pass">Это не та парольная фраза, которая была у старого устройства.</string>

@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">To, co przechowywało dla tej sieci, przepadnie. Jeśli to Twoje jedyne urządzenie, przepadnie też wszystko, co tylko ono mogło otworzyć. Stare urządzenie pozostanie na liście, dopóki nie cofniesz mu zgody.</string>
     <string name="lost_keys_start_changed">Zmieniło się to, kto może zatwierdzić to urządzenie. Sprawdź powyżej i spróbuj ponownie.</string>
     <string name="lost_keys_start_failed">Nic się nie zmieniło. Spróbuj ponownie.</string>
+    <string name="lost_keys_start_kept">Wyjątkiem jest pamięć, która była tylko na tym urządzeniu: zostaje tutaj, dopóki jej nie usuniesz. Jeśli wrócisz, zostanie tu też to, co to urządzenie do tego czasu zapisze.</string>
     <string name="lost_keys_start_title">Zacząć od nowa na tym urządzeniu?</string>
     <string name="lost_keys_text">To urządzenie utraciło swoje klucze do tej sieci. Bez nich nie może otworzyć tego, co tu przechowywało.</string>
     <string name="lost_keys_title">Utracone klucze</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">To urządzenie opuszcza Twoją sieć, a jego klucze zostają usunięte. Gdy znów się tu zalogujesz, będzie je musiało zatwierdzić inne z Twoich urządzeń lub Twój kod odzyskiwania.</string>
     <string name="sign_out_device_stays">To urządzenie nie może teraz opuścić Twojej sieci. Mimo to możesz się wylogować i zostawić wszystko tutaj.</string>
     <string name="sign_out_failed">Nie udało się wylogować. Nic się nie zmieniło. Spróbuj ponownie.</string>
+    <string name="sign_out_found_again">Po ponownym zalogowaniu się tu do tej sieci znów wszystko znajdziesz.</string>
     <string name="sign_out_last_device">To Twoje jedyne urządzenie i nie masz kodu odzyskiwania. Jeśli się wylogujesz, nie będzie można już używać Burner i Bot na tym koncie.</string>
     <string name="sign_out_leave">Wyloguj i zostaw to tutaj</string>
     <string name="sign_out_offline">Jesteś offline, więc to urządzenie pozostaje jednym z Twoich urządzeń. Jego klucze i to, co przechowuje, zostają tutaj i znajdziesz je przy następnym logowaniu tutaj. Aby usunąć to urządzenie, wyloguj się, gdy jesteś online.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Nadal trwa…</string>
     <string name="storage_act_check">Nie przyszła odpowiedź na tę zmianę. Sprawdź, co jest tu pokazane.</string>
     <string name="storage_act_refused">Ta zmiana nie została wprowadzona.</string>
+    <string name="storage_aside_delete_body">Zawiera to, co to urządzenie zapisało do %1$s: pliki, pocztę, zapisane loginy i sesje.</string>
+    <string name="storage_aside_delete_final">Potem to urządzenie nie będzie mogło do niej wrócić.</string>
+    <string name="storage_aside_row">Pamięć, z której to urządzenie korzystało wcześniej</string>
     <string name="storage_backup_line">Kopia zapasowa w Google zawiera tylko zapieczętowane kopie, a klucze trafiają do niej tylko wtedy, gdy zawiera je kopia zapasowa telefonu.</string>
     <string name="storage_backup_not_yet">Jeszcze nie ma tego w kopii zapasowej telefonu</string>
     <string name="storage_backup_switch">Uwzględnij w kopii zapasowej tego telefonu</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Pamięć hostowana</string>
     <string name="storage_hosted_line">Plany obliczeniowe i Team przechowują hostowaną kopię Twojej pamięci, zaszyfrowaną tak, by mogły ją odczytać tylko Twoje urządzenia.</string>
     <string name="storage_indexer">Indekser magazynu</string>
+    <string name="storage_kept_shared">Korzystają z niej inni, więc zostaje tutaj.</string>
+    <string name="storage_kept_unread">Nie można jej teraz odczytać, więc zostaje tutaj. Spróbuj ponownie później.</string>
     <string name="storage_key_no_device">Nie wiemy o żadnym innym Twoim urządzeniu, które ma klucz do Twojej prywatnej pamięci. Otwórz pozostałe urządzenia: któreś z nich może go jeszcze mieć.</string>
     <string name="storage_key_other_device">Otwórz URnetwork na innym swoim urządzeniu. Przekaże ono temu urządzeniu klucz do Twojej prywatnej pamięci.</string>
     <string name="storage_keys_missing">Pamięć tego telefonu wróciła z kopii zapasowej, ale jej klucze nie. Przywróci je odzyskiwanie. Bez niego tej pamięci nie da się odczytać.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">Poczta</string>
     <string name="storage_kind_record">Historia</string>
     <string name="storage_kind_secret">Zapisany sekret</string>
+    <string name="storage_left_clear_data">Możesz też zwolnić miejsce, czyszcząc dane tej aplikacji w ustawieniach telefonu. Usunie to wszystko, co aplikacja przechowuje na tym telefonie, także Twoje dane.</string>
     <string name="storage_left_delete_body">Pochodzi z wcześniejszego logowania i może należeć do kogoś innego, kto używał tego urządzenia. Inne urządzenia mogą jej nadal potrzebować.</string>
     <string name="storage_left_delete_title">Usunąć tę pamięć na zawsze?</string>
+    <string name="storage_left_person">Otworzyć lub usunąć może ją tylko osoba, która ją tu zostawiła, po zalogowaniu się na tym urządzeniu.</string>
     <string name="storage_left_row">Pamięć z wcześniejszego logowania</string>
     <string name="storage_merge_addresses">Adresy z obu. Wspólne zachowują ustawienia miejsca docelowego.</string>
     <string name="storage_merge_entries">Wszystkie wpisy z obu, w kolejności czasu.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Twoja pamięć jest właśnie przenoszona. Spróbuj ponownie za chwilę.</string>
     <string name="storage_moving_waits">Twoja pamięć jest nadal przenoszona. Przenoszenie będzie kontynuowane, gdy urządzenie %1$s będzie online.</string>
     <string name="storage_moving_waits_unnamed">Twoja pamięć jest nadal przenoszona. Przenoszenie będzie kontynuowane, gdy urządzenie, na którym się znajduje, będzie online.</string>
+    <string name="storage_old_delete_body">Zawiera to, co to urządzenie zapisało, zanim zaczęło od nowa: pliki, pocztę, zapisane loginy i sesje.</string>
+    <string name="storage_old_delete_final">Potem Twój kod odzyskiwania nie będzie mógł jej przywrócić.</string>
+    <string name="storage_old_row">Pamięć starego urządzenia</string>
     <string name="storage_on_cloud_vm_aws">Na %1$s, Twojej maszynie wirtualnej na koncie AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Na %1$s, Twojej maszynie wirtualnej w projekcie Google Cloud %2$s</string>
     <string name="storage_on_enclave">W twojej enklawie magazynu</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">Przenoszenie</string>
     <string name="storage_repo_stays">Zostaje tam</string>
     <string name="storage_size_and_room">%1$s zapisane · %2$s wolne na dysku</string>
+    <string name="storage_start_joined">Pamięć Twojej sieci jest na urządzeniu %1$s. To urządzenie od teraz z niej korzysta.</string>
+    <string name="storage_start_own">Tylko to urządzenie miało pamięć Twojej sieci, więc utworzyło nową. Stara pamięć zostaje tutaj, dopóki jej ponownie nie otworzysz lub nie usuniesz.</string>
     <string name="storage_sync_offline">%1$s jest offline</string>
     <string name="storage_unread">Nie udało się odczytać pamięci.</string>
+    <string name="storage_use">Użyj tej pamięci</string>
     <string name="storage_used_now">Teraz używane: %1$s</string>
     <string name="storage_where_devices">Twoje dane są na Twoich urządzeniach, a jeśli kopia zapasowa jest włączona, także w zaszyfrowanej kopii telefonu w Apple lub Google.</string>
     <string name="storage_where_devices_only">Twoje dane są na twoich urządzeniach.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Czy chcesz rozłączyć się z %1$s i przełączyć konta?</string>
     <string name="sync_device_location_with_oldest_provider">Synchronizuj lokalizację urządzenia z najdłużej połączonym dostawcą</string>
     <string name="sync_device_location_with_provider">Synchronizuj lokalizację urządzenia z dostawcą</string>
-    <string name="take_back_action">Usuń i wróć</string>
     <string name="take_back_admitted">Inne urządzenie zatwierdziło już to, więc nie można już wrócić.</string>
-    <string name="take_back_loses">To usunie wszystko, co to urządzenie zapisało od %1$s.</string>
-    <string name="take_back_loses_all">To usunie wszystko, co zapisano na tym urządzeniu od %1$s, także pocztę, która od tego czasu przyszła.</string>
     <string name="take_back_machines">To urządzenie ma komputery w chmurze lub serwery. Najpierw je usuń, a potem spróbuj ponownie.</string>
     <string name="take_back_opens">Stare urządzenie otworzy się tu wtedy ponownie, ze wszystkim, co miało.</string>
     <string name="take_back_revoked">Stare urządzenie zostało usunięte z Twojej sieci, więc nie może wrócić.</string>
+    <string name="take_back_shared">Z pamięci na tym urządzeniu korzystają inni. Najpierw usuń ich urządzenia, a potem spróbuj ponownie.</string>
+    <string name="take_back_stays">To, co to urządzenie zapisało od %1$s, też tu zostaje. Obie pamięci nie są łączone. Wybierasz, z której korzysta to urządzenie.</string>
     <string name="take_back_title">Wróć do starego urządzenia</string>
     <string name="take_back_unchecked">Trzeba to sprawdzić online. Połącz się i spróbuj ponownie.</string>
     <string name="take_back_wrong_pass">To nie jest hasło, które miało stare urządzenie.</string>

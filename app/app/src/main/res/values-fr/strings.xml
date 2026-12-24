@@ -3357,6 +3357,7 @@
     <string name="lost_keys_start_body">Ce qu’il conservait pour ce réseau est perdu. Si c’est votre seul appareil, tout ce que lui seul pouvait ouvrir l’est aussi. L’ancien appareil reste dans votre liste jusqu’à ce que vous le révoquiez.</string>
     <string name="lost_keys_start_changed">Qui peut approuver cet appareil a changé. Vérifiez ci-dessus, puis réessayez.</string>
     <string name="lost_keys_start_failed">Rien n’a été modifié. Réessayez.</string>
+    <string name="lost_keys_start_kept">L’exception est le stockage qui n’était que sur cet appareil : il reste ici jusqu’à ce que vous le supprimiez. Si vous revenez en arrière, ce que cet appareil aura enregistré d’ici là reste ici aussi.</string>
     <string name="lost_keys_start_title">Repartir de zéro sur cet appareil ?</string>
     <string name="lost_keys_text">Cet appareil a perdu ses clés pour ce réseau. Sans elles, il ne peut pas ouvrir ce qu’il conservait ici.</string>
     <string name="lost_keys_title">Clés perdues</string>
@@ -4651,6 +4652,7 @@
     <string name="sign_out_device_leaves">Cet appareil quitte votre réseau et ses clés sont supprimées. Quand vous vous reconnecterez ici, un autre de vos appareils ou votre code de récupération devra l’approuver.</string>
     <string name="sign_out_device_stays">Cet appareil ne peut pas quitter votre réseau pour le moment. Vous pouvez quand même vous déconnecter et tout laisser ici.</string>
     <string name="sign_out_failed">Vous n’avez pas été déconnecté(e). Rien n’a changé. Réessayez.</string>
+    <string name="sign_out_found_again">En vous reconnectant à ce réseau ici, vous retrouverez tout.</string>
     <string name="sign_out_last_device">C’est votre seul appareil et vous n’avez pas de code de récupération. Si vous vous déconnectez, vous ne pourrez plus utiliser Burner ni Bot avec ce compte.</string>
     <string name="sign_out_leave">Se déconnecter et tout laisser ici</string>
     <string name="sign_out_offline">Vous êtes hors ligne : cet appareil reste donc l’un de vos appareils. Ses clés et ce qu’il conserve restent ici, et vous les retrouverez à la prochaine connexion ici. Pour retirer cet appareil, déconnectez-vous quand vous êtes en ligne.</string>
@@ -4843,6 +4845,9 @@
     <string name="still_working">Toujours en cours…</string>
     <string name="storage_act_check">Aucune réponse pour cette modification. Vérifiez ce qui est affiché ici.</string>
     <string name="storage_act_refused">Cette modification n’a pas été appliquée.</string>
+    <string name="storage_aside_delete_body">Il contient ce que cet appareil a enregistré jusqu’à cette date (%1$s) : fichiers, e-mails, identifiants enregistrés et sessions.</string>
+    <string name="storage_aside_delete_final">Ensuite, cet appareil ne pourra plus y revenir.</string>
+    <string name="storage_aside_row">Stockage que cet appareil utilisait avant</string>
     <string name="storage_backup_line">La sauvegarde chez Google ne contient que des copies scellées, et les clés ne la suivent que si la sauvegarde de votre téléphone les contient.</string>
     <string name="storage_backup_not_yet">Pas encore dans la sauvegarde de ce téléphone</string>
     <string name="storage_backup_switch">Inclure dans la sauvegarde de ce téléphone</string>
@@ -4886,6 +4891,8 @@
     <string name="storage_hosted">Stockage hébergé</string>
     <string name="storage_hosted_line">Les forfaits de calcul et Team conservent une copie hébergée de votre stockage, chiffrée pour que seuls vos appareils puissent la lire.</string>
     <string name="storage_indexer">Indexeur de stockage</string>
+    <string name="storage_kept_shared">D’autres l’utilisent, il reste donc ici.</string>
+    <string name="storage_kept_unread">Il est illisible pour le moment, il reste donc ici. Réessayez plus tard.</string>
     <string name="storage_key_no_device">Nous ne connaissons aucun autre de vos appareils qui ait la clé de votre stockage privé. Ouvrez vos autres appareils : l’un d’eux l’a peut-être encore.</string>
     <string name="storage_key_other_device">Ouvrez URnetwork sur un autre de vos appareils. Il donnera à celui-ci la clé de votre stockage privé.</string>
     <string name="storage_keys_missing">Le stockage de ce téléphone est revenu de sa sauvegarde, mais pas ses clés. Votre récupération les restaure ; sans elle, ce stockage est illisible.</string>
@@ -4895,8 +4902,10 @@
     <string name="storage_kind_mail">E-mails</string>
     <string name="storage_kind_record">Historique</string>
     <string name="storage_kind_secret">Secret enregistré</string>
+    <string name="storage_left_clear_data">Vous pouvez aussi libérer l’espace en effaçant les données de cette application dans les paramètres du téléphone. Cela supprime tout ce que l’application conserve sur ce téléphone, y compris vos données.</string>
     <string name="storage_left_delete_body">Il provient d’une connexion précédente et appartient peut-être à quelqu’un d’autre qui a utilisé cet appareil. D’autres appareils en ont peut-être encore besoin.</string>
     <string name="storage_left_delete_title">Supprimer définitivement ce stockage ?</string>
+    <string name="storage_left_person">Seule la personne qui l’a laissé ici peut l’ouvrir ou le supprimer, après s’être connectée sur cet appareil.</string>
     <string name="storage_left_row">Stockage d’une connexion précédente</string>
     <string name="storage_merge_addresses">Les adresses des deux. Celles en commun gardent les réglages de la destination.</string>
     <string name="storage_merge_entries">Toutes les entrées des deux, dans l’ordre du temps.</string>
@@ -4932,6 +4941,9 @@
     <string name="storage_moving">Votre stockage est en cours de déplacement. Réessayez dans un instant.</string>
     <string name="storage_moving_waits">Votre stockage est toujours en cours de déplacement. L’opération reprendra lorsque %1$s sera en ligne.</string>
     <string name="storage_moving_waits_unnamed">Votre stockage est toujours en cours de déplacement. L’opération reprendra lorsque l’appareil qui l’héberge sera en ligne.</string>
+    <string name="storage_old_delete_body">Il contient ce que cet appareil avait enregistré avant de repartir de zéro : fichiers, e-mails, identifiants enregistrés et sessions.</string>
+    <string name="storage_old_delete_final">Ensuite, votre code de récupération ne pourra plus le récupérer.</string>
+    <string name="storage_old_row">Stockage de l’ancien appareil</string>
     <string name="storage_on_cloud_vm_aws">Sur %1$s, votre VM dans le compte AWS %2$s</string>
     <string name="storage_on_cloud_vm_gcp">Sur %1$s, votre VM dans le projet Google Cloud %2$s</string>
     <string name="storage_on_enclave">Sur votre enclave de stockage</string>
@@ -4967,8 +4979,11 @@
     <string name="storage_repo_moving">En cours</string>
     <string name="storage_repo_stays">Reste sur place</string>
     <string name="storage_size_and_room">%1$s stockés · %2$s libres sur son disque</string>
+    <string name="storage_start_joined">Le stockage de votre réseau se trouve sur %1$s. Cet appareil l’utilise désormais.</string>
+    <string name="storage_start_own">Cet appareil était le seul à avoir le stockage de votre réseau, il en a donc commencé un nouveau. L’ancien stockage reste ici jusqu’à ce que vous le rouvriez ou le supprimiez.</string>
     <string name="storage_sync_offline">%1$s est hors ligne</string>
     <string name="storage_unread">Impossible de lire votre stockage.</string>
+    <string name="storage_use">Utiliser ce stockage</string>
     <string name="storage_used_now">%1$s utilisés actuellement</string>
     <string name="storage_where_devices">Vos données sont sur vos appareils et, si la sauvegarde est activée, dans la sauvegarde chiffrée de votre téléphone chez Apple ou Google.</string>
     <string name="storage_where_devices_only">Vos données se trouvent sur vos appareils.</string>
@@ -5066,13 +5081,12 @@
     <string name="switch_account_details">Voulez-vous vous déconnecter de %1$s et changer de compte ?</string>
     <string name="sync_device_location_with_oldest_provider">Synchroniser la position de l\'appareil avec le fournisseur connecté depuis le plus longtemps</string>
     <string name="sync_device_location_with_provider">Synchroniser la position de l\'appareil avec le fournisseur</string>
-    <string name="take_back_action">Supprimer et revenir</string>
     <string name="take_back_admitted">Un autre appareil a approuvé celui-ci : vous ne pouvez plus revenir en arrière.</string>
-    <string name="take_back_loses">Cela supprime ce que cet appareil a enregistré depuis %1$s.</string>
-    <string name="take_back_loses_all">Cela supprime tout ce qui a été enregistré sur cet appareil depuis %1$s, y compris les e-mails arrivés depuis.</string>
     <string name="take_back_machines">Cet appareil a des ordinateurs dans le cloud ou des serveurs. Supprimez-les d’abord, puis réessayez.</string>
     <string name="take_back_opens">L’ancien appareil s’ouvre alors de nouveau ici, avec ce qu’il avait.</string>
     <string name="take_back_revoked">L’ancien appareil a été retiré de votre réseau : il ne peut donc pas revenir.</string>
+    <string name="take_back_shared">D’autres utilisent le stockage de cet appareil. Supprimez d’abord leurs appareils, puis réessayez.</string>
+    <string name="take_back_stays">Ce que cet appareil a enregistré depuis %1$s reste ici aussi. Les deux stockages ne sont pas réunis. Vous choisissez celui que cet appareil utilise.</string>
     <string name="take_back_title">Revenir à l’ancien appareil</string>
     <string name="take_back_unchecked">Cela doit être vérifié en ligne. Connectez-vous, puis réessayez.</string>
     <string name="take_back_wrong_pass">Ce n’est pas la phrase secrète qu’avait l’ancien appareil.</string>
