@@ -1597,11 +1597,12 @@ fun IntroNavHost(
 
 }
 
-/** The warning's line on the two pages it is about; what they open has it no more. */
+/** The warning's line over Storage and, where a code helps, over Burner's home; what they open has it no more. */
 @Composable
 private fun WarningOnTop(navController: NavHostController, warningId: String, onCreateCode: () -> Unit) {
     val shown = navController.currentBackStackEntryAsState().value?.destination ?: return
-    if (shown.hasRoute<Route.BurnerHome>() || shown.hasRoute<Route.Storage>()) ShellWarningLine(warningId, onCreateCode)
+    val shows = shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()
+    if (shows) ShellWarningLine(warningId, onCreateCode)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
