@@ -49,10 +49,10 @@ class ShellWiringTest {
         assertTrue(items.contains("val titled = navigation.named"))
         // a low rail's smaller icons and lower tabs (ShellNavigationTest)
         assertTrue(host.contains("shellNavigation(windowLayout, shell.titled, shell.tabs.size)"))
-        assertTrue(items.contains("modifier = Modifier.size(navigation.icon).testTag(screen.testTag)"))
+        assertTrue(items.contains("modifier = Modifier.testTag(screen.testTag),\n" + " ".repeat(48) + "size = navigation.icon,"))
         assertTrue(items.contains("modifier = navigation.tab,"))
         // a titled tab's icon says nothing more; an icon alone keeps its name
-        assertTrue(items.contains("contentDescription = if (titled) null else stringResource(id = screen.descriptionId),"))
+        assertTrue(items.contains("contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),"))
         assertTrue(items.contains("label = if (titled) {"))
         assertTrue(items.contains("ShellTabBadge(tab)"))
         assertTrue(host.contains("val shell by mainNavViewModel.shell.collectAsState()"))

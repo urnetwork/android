@@ -52,6 +52,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
@@ -127,12 +128,13 @@ internal fun shellBarWords(bar: ShellBar): String {
 /**
  * A tab's name under its icon, on one line at every text size: it grows less
  * than the text of the screens, as the platform's own bar holds it, and shrinks
- * where five names leave it less room. A screen reader says all of it. Every
- * name takes the one line of its style, so that the tabs stand evenly: the
- * font of a script such as Arabic asks for more than its letters use.
+ * where five names leave it less room. A screen reader says all of it, or
+ * [spoken] in its place. Every name takes the one line of its style, so that
+ * the tabs stand evenly: the font of a script such as Arabic asks for more
+ * than its letters use.
  */
 @Composable
-internal fun ShellTabName(name: String) {
+internal fun ShellTabName(name: String, spoken: String = name) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(TAB_NAME_MAX_FONT_SCALE)),
@@ -141,7 +143,8 @@ internal fun ShellTabName(name: String) {
             text = name,
             modifier = Modifier
                 .height(with(LocalDensity.current) { LocalTextStyle.current.lineHeight.toDp() })
-                .wrapContentHeight(unbounded = true),
+                .wrapContentHeight(unbounded = true)
+                .then(if (spoken == name) Modifier else Modifier.semantics { contentDescription = spoken }),
             autoSize = TextAutoSize.StepBased(
                 minFontSize = TAB_NAME_MIN_FONT_SIZE,
                 maxFontSize = LocalTextStyle.current.fontSize,
@@ -209,6 +212,11 @@ private val SMALL_TAB_ICON = 24.dp
 
 /** The least height that Material gives a rail's tab by itself. */
 private val RAIL_TAB = 56.dp
+
+/** [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works. It is read at the tab, not at each change. */
+@Composable
+internal fun shellTabSpoken(tab: ShellTab, name: String): String =
+    if (tab.working) kitFacts(name, stringResource(R.string.program_status_working)) ?: name else name
 
 /** A tab's count of what the person has not read. */
 @Composable

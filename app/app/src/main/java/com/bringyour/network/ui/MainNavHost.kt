@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
@@ -65,7 +64,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
@@ -207,7 +205,7 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
-import com.bringyour.network.ui.kit.kitMark
+import com.bringyour.network.ui.kit.KitTabMark
 import com.bringyour.network.ui.leaderboard.AccountLeaderboardScreen
 import com.bringyour.network.ui.leaderboard.LeaderboardScreen
 import com.bringyour.network.ui.profile.ProfileScreen
@@ -253,6 +251,7 @@ import com.bringyour.network.ui.shell.ShellTabName
 import com.bringyour.network.ui.shell.ShellTap
 import com.bringyour.network.ui.shell.ShellUi
 import com.bringyour.network.ui.shell.shellNavigation
+import com.bringyour.network.ui.shell.shellTabSpoken
 import com.bringyour.network.ui.stats.AppSplitRulesScreen
 import com.bringyour.network.ui.stats.ContractStatsScreen
 import com.bringyour.network.ui.stats.DnsSettingsScreen
@@ -1184,16 +1183,21 @@ private fun MainNavHostContent(
                                         if (screen.route == Route.Leaderboard) {
                                             Icon(imageVector = Icons.Filled.StackedLineChart, contentDescription = stringResource(id = R.string.leaderboard))
                                         } else {
-                                            Icon(
-                                                painter = painterResource(id = kitMark(iconRes, navigation.icon)),
-                                                contentDescription = if (titled) null else stringResource(id = screen.descriptionId),
-                                                modifier = Modifier.size(navigation.icon).testTag(screen.testTag)
+                                            KitTabMark(
+                                                iconRes,
+                                                working = tab.working,
+                                                contentDescription = if (titled) null else shellTabSpoken(tab, stringResource(id = screen.descriptionId)),
+                                                modifier = Modifier.testTag(screen.testTag),
+                                                size = navigation.icon,
                                             )
                                         }
 
                                     },
                                     label = if (titled) {
-                                        @Composable { ShellTabName(stringResource(id = screen.descriptionId)) }
+                                        @Composable {
+                                            val name = stringResource(id = screen.descriptionId)
+                                            ShellTabName(name, shellTabSpoken(tab, name))
+                                        }
                                     } else {
                                         null
                                     },

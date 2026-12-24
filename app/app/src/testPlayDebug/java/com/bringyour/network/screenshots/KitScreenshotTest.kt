@@ -1,6 +1,7 @@
 package com.bringyour.network.screenshots
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +37,10 @@ import com.bringyour.network.ui.kit.KIT_TAB_MARK
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitBotMark
+import com.bringyour.network.ui.kit.KitBotMotion
+import com.bringyour.network.ui.kit.KitBurnerMark
+import com.bringyour.network.ui.kit.KitBurnerMotion
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitChip
 import com.bringyour.network.ui.kit.KitChoice
@@ -46,6 +52,7 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
 import com.bringyour.network.ui.kit.KitGroup
+import com.bringyour.network.ui.kit.KitMarkMotion
 import com.bringyour.network.ui.kit.KitMenuContent
 import com.bringyour.network.ui.kit.KitMore
 import com.bringyour.network.ui.kit.KitNewest
@@ -78,6 +85,7 @@ import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.BarBackground
 import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.ui.theme.LightURColors
+import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.NavSelected
 import com.bringyour.network.ui.theme.PageBackground
@@ -181,6 +189,12 @@ class KitScreenshotTest : ScreenshotTest() {
 
     @Test
     fun marksLight() = page("kit-marks-compact-light", light = true) { Marks() }
+
+    @Test
+    fun marksWorking() = page("kit-marks-working-compact") { MarksWorking() }
+
+    @Test
+    fun marksWorkingLight() = page("kit-marks-working-compact-light", light = true) { MarksWorking() }
 
     private fun page(name: String, light: Boolean = false, content: @Composable () -> Unit) {
         URTheme.colors = if (light) LightURColors else DarkURColors
@@ -444,6 +458,30 @@ class KitScreenshotTest : ScreenshotTest() {
             }
         }
     }
+
+    // the same marks while they work: as they start, on their way, and after a while, then Bot's with reduced motion; a frame shows their box
+    @Composable
+    private fun MarksWorking() = Column(
+        Modifier.fillMaxSize().background(BarBackground).padding(KitSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
+    ) {
+        for (scale in listOf(1f, 1.5f, 2f, 3f)) {
+            CompositionLocalProvider(LocalDensity provides Density(scale)) {
+                for (tint in listOf(NavSelected, MaterialTheme.colorScheme.onSurfaceVariant)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.m), verticalAlignment = Alignment.CenterVertically) {
+                        val frame = Modifier.border(KitSpace.hairline, MainBorderBase)
+                        for (seconds in listOf(0.2f, 0.6f, 2f)) {
+                            KitBurnerMark(remember { KitBurnerMotion().after(seconds) }, contentDescription = null, frame, tint = tint)
+                            KitBotMark(remember { KitBotMotion().after(seconds) }, contentDescription = null, frame, tint = tint)
+                        }
+                        KitBotMark(remember { KitBotMotion() }, contentDescription = null, frame, tint = tint, level = true)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun <M : KitMarkMotion> M.after(seconds: Float): M = apply { repeat((seconds * 60).toInt()) { step(1 / 60f, working = true) } }
 
     // a menu's inside in place, left to right and right to left, as the sheet's below
     @Composable

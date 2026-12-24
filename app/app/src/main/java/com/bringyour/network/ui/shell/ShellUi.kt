@@ -32,7 +32,14 @@ data class ShellUi(
 }
 
 /** One tab: its place in the bar, the first screen it draws, and its badge; 0 for none. */
-data class ShellTab(val id: String, val screenId: String, val badgeCount: Int = 0, val badgeOver: Boolean = false) {
+data class ShellTab(
+    val id: String,
+    val screenId: String,
+    val badgeCount: Int = 0,
+    val badgeOver: Boolean = false,
+    // an agent works, or mail moves: the tab's icon moves too (DESIGN-ICON.md section 5)
+    val working: Boolean = false,
+) {
     /** Null for a screen this app does not have. */
     val route: TopLevelScaffoldRoutes? get() = TopLevelScaffoldRoutes.entries.firstOrNull { it.screenId == screenId }
 }
