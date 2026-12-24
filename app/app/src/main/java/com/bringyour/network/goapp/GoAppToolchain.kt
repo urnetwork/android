@@ -11,6 +11,9 @@ import java.io.InputStream
  */
 internal class GoAppToolchain(private val assets: AssetManager) {
 
+    /** Whether this app was built with the toolchain. F-Droid's may not be. */
+    fun isHere(): Boolean = open(MANIFEST)?.use { true } ?: false
+
     /** The file as it lies in the app, compressed, or null where the toolchain has none of that name. */
     fun open(name: String): InputStream? {
         if (!NAME.matches(name) || name.split('/').any { it == "." || it == ".." }) {
@@ -25,6 +28,7 @@ internal class GoAppToolchain(private val assets: AssetManager) {
 
     private companion object {
         const val FOLDER = "goapp"
+        const val MANIFEST = "manifest.json"
 
         // not .gz: the asset packager unpacks a file of that name and drops the ending
         const val SUFFIX = ".z"
