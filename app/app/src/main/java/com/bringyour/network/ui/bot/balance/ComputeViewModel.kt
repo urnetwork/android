@@ -7,8 +7,10 @@ import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarMemberEnrollment
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.sidecar.SidecarSignInBinding
 import com.bringyour.network.sidecar.executeOrDrop
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
+import com.bringyour.sdk.Api
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarCompute
 import com.bringyour.sdk.SidecarComputeListener
@@ -135,7 +137,7 @@ class ComputeViewModel @Inject constructor(
  */
 private class SdkComputeController(
     val sidecar: Sidecar,
-    val signIn: Any,
+    val signIn: SidecarSignInBinding<Api>,
     val enrollment: SidecarMemberEnrollment?,
     private val worker: ExecutorService,
     private val verified: () -> Boolean,
@@ -195,7 +197,10 @@ private class SdkComputeController(
                 if (closed || !verified()) {
                     ComputeRead.Failed("")
                 } else {
-                    val read = call(sidecar.compute())
+                    val compute = sidecar.compute()
+                    // a network that keeps its own log buys and reads with the person's sign-in (DESIGN-COMPUTE 14.3)
+                    compute.setApi(signIn.api())
+                    val read = call(compute)
                     if (after && (closed || !verified())) ComputeRead.Failed("") else read
                 }
             } catch (e: Throwable) {

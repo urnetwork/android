@@ -154,6 +154,8 @@ internal class ComputePlanViewModel @Inject constructor(
                         check(current() && enrollment.verifiedForRead() && current())
                     }
                     verify()
+                    // a network that keeps its own log buys and reads with the person's sign-in (DESIGN-COMPUTE 14.3)
+                    sidecar.compute().setApi(binding.api())
                     val next = operation(before, sidecar, verify)
                     verify()
                     next
