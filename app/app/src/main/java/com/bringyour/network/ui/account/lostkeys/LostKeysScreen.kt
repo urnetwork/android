@@ -66,8 +66,9 @@ internal fun LostKeysFrame(ui: LostKeysUi?, host: SidecarHostState, code: TypedC
     val line = stringResource(R.string.lost_keys_text)
     var asks by remember { mutableStateOf(false) }
     KitScreen(title = stringResource(R.string.lost_keys_title), onBack = onBack) {
+        val words = pageWords(read, host, empty = "", failed = line)
         KitColumn {
-            read(read.shown, pageWords(read, host, empty = "", failed = line), onRetry = actions::refresh, skeletonRows = 2) {
+            read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                 if (ui == null) return@read
                 block("line") { Text(line, style = KitType.body, color = TextPrimary) }
                 if (ui.hasCodeField) {

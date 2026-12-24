@@ -293,7 +293,8 @@ class SetUpTest : ScreenshotTest() {
             URNetworkTheme {
                 CompositionLocalProvider(LocalSetUp provides { opened += 1 }) {
                     val read = pageReadOf(host)
-                    KitColumn { read(read.shown, pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read."), onRetry = {}) {} }
+                    val words = pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read.")
+                    KitColumn { read(read.shown, words, onRetry = {}) {} }
                 }
             }
         }

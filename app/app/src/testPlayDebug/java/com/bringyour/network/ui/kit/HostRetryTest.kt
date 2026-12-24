@@ -62,7 +62,8 @@ class HostRetryTest : ScreenshotTest() {
             URNetworkTheme {
                 CompositionLocalProvider(LocalLostKeys provides way) {
                     val read = pageReadOf(host)
-                    KitColumn { read(read.shown, pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read."), onRetry = {}) {} }
+                    val words = pageWords(read, host, empty = "Nothing yet.", failed = "It couldn’t be read.")
+                    KitColumn { read(read.shown, words, onRetry = {}) {} }
                 }
             }
         }
