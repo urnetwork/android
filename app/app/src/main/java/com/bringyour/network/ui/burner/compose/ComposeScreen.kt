@@ -51,6 +51,7 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitConfirm
@@ -182,6 +183,7 @@ internal interface ComposeActions {
     fun edit() = Unit
     fun discard() = Unit
     fun retryOutcomes() = Unit
+    fun cancelSend() = Unit
 }
 
 /** A message being written, an answer or one sent on, and what became of it once it went. */
@@ -289,6 +291,10 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
     override fun retryOutcomes() {
         controller?.retryOutcomes()
     }
+
+    override fun cancelSend() {
+        controller?.cancelSend()
+    }
 }
 
 /** A message, drawn from state alone but for the texts of its fields, which are ahead of it. */
@@ -324,13 +330,13 @@ internal fun ComposeFrame(
         },
         overflow = when {
             // only its line in the Outbox goes, and it stays sent
-            sent != null -> listOf(KitAction(stringResource(R.string.burner_remove_outbox), onClick = leave))
+            sent?.canRemove == true -> listOf(KitAction(stringResource(R.string.burner_remove_outbox), onClick = leave))
             form && ui.sendWhenApproved != null -> listOf(sendWhenApproved(ui.sendWhenApproved, actions))
             else -> emptyList()
         },
         foot = when {
             form -> ({ SendFoot(ui, picks, actions) })
-            sent != null -> ({ KitButton(KitAction(stringResource(R.string.done), onClick = onBack), KitWeight.Primary, fill = true) })
+            sent != null -> ({ SentFoot(sent, actions, onBack) })
             else -> null
         },
     ) {
@@ -381,6 +387,8 @@ private fun ComposeForm(ui: ComposeUi, texts: ComposeTexts, picks: ComposePicks,
             Column {
                 // before the fields: these are not the person's own words
                 if (ui.fromLink) KitNote(stringResource(R.string.burner_from_link))
+                // before it is written, not after
+                if (ui.needsComputer) KitNote(stringResource(R.string.burner_compose_needs_computer))
                 ComposeFields(ui, texts, picks, actions)
             }
             Column(Modifier.padding(top = KitSpace.l), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
@@ -451,6 +459,38 @@ private fun ColumnScope.SendFoot(ui: ComposeUi, picks: ComposePicks, actions: Co
         busy = ui.sending,
     )
     if (ui.canEdit) KitButton(KitAction(stringResource(R.string.burner_edit_message), onClick = actions::edit), KitWeight.Text)
+}
+
+/** Done, and beside it the way to take back a message that still waits for a computer. */
+@Composable
+private fun ColumnScope.SentFoot(sent: ComposeSent, actions: ComposeActions, onBack: () -> Unit) {
+    if (sent.cancelErrorId.isNotEmpty()) {
+        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+            SendWords(
+                stringResource(
+                    // a computer had it first
+                    if (sent.cancelErrorId == "MAIL_NOT_WAITING") R.string.burner_cancel_send_late else R.string.burner_group_write_unknown,
+                ),
+                KitTone.Danger,
+            )
+        }
+    }
+    val done = KitAction(stringResource(R.string.done), onClick = onBack)
+    if (sent.canCancel || sent.cancelling) {
+        KitButtonPair(
+            secondary = {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_cancel_send), onClick = actions::cancelSend),
+                    KitWeight.Secondary,
+                    fill = true,
+                    busy = sent.cancelling,
+                )
+            },
+            primary = { KitButton(done, KitWeight.Primary, fill = true) },
+        )
+    } else {
+        KitButton(done, KitWeight.Primary, fill = true)
+    }
 }
 
 @Composable

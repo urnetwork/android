@@ -41,6 +41,12 @@ internal data class RecordsUi(
     // an Sdk.SidecarMailIndexer*
     val indexer: String = "",
     val receiver: MailReceiver? = null,
+    // an Sdk.SidecarMailHere*: mail on this device alone
+    val hereState: String = "",
+    val canTurnOffHere: Boolean = false,
+    val canTurnOnHere: Boolean = false,
+    // an Sdk.SidecarMailOthers*: whether another device receives the mail
+    val others: String = "",
     val checking: Boolean = false,
     val canCheck: Boolean = false,
     val domains: List<DomainRow> = emptyList(),
@@ -59,6 +65,10 @@ internal data class RecordsUi(
     /** The mail is being turned on, here or in the place of what another device left. */
     val turningOn: Boolean
         get() = task.running && (act == Sdk.SidecarMailRecordsActTurnOn || act == Sdk.SidecarMailRecordsActStartAgain)
+
+    /** Mail is being turned on or off on this device alone. */
+    val turningHere: Boolean
+        get() = task.running && (act == Sdk.SidecarMailRecordsActHereOff || act == Sdk.SidecarMailRecordsActHereOn)
 }
 
 /** What another device began of turning the mail on and never finished. */
@@ -203,6 +213,10 @@ internal fun recordsController(controller: SidecarMailRecordsViewController) =
             unfinished = snapshot.unfinished?.let { MailUnfinished(it.id, it.device, it.canStartAgain) },
             indexer = snapshot.indexer,
             receiver = snapshot.receiver?.toUi(),
+            hereState = snapshot.hereState,
+            canTurnOffHere = snapshot.canTurnOffHere,
+            canTurnOnHere = snapshot.canTurnOnHere,
+            others = snapshot.others,
             checking = snapshot.checking,
             canCheck = snapshot.canCheck,
             domains = snapshot.domainList.rows(previous?.domains, snapshot.domains::get, ::domainRow),
