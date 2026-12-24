@@ -54,6 +54,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitSectionTitle
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitSpinner
+import com.bringyour.network.ui.kit.KitTabText
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
@@ -239,7 +240,7 @@ private fun ToolRow(key: String, tool: BotThreadTool, output: String, links: Bot
             }
             toolLine(tool, links.device)?.let { Text(it, style = KitType.detail, color = TextMuted) }
             tool.diff?.let { diff ->
-                Text(diffWords(lines, open), style = KitType.command, color = TextMuted)
+                KitTabText(remember(lines, open) { diffWords(lines, open) }, KitType.command, TextMuted)
                 if (open && 0 < diff.omittedLineCount) Text("…", style = KitType.code, color = TextFaint)
             }
             // the reason above takes the place of what the tool said, which is meant for the agent

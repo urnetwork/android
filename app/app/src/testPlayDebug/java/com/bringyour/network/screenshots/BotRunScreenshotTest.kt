@@ -432,7 +432,7 @@ class BotRunScreenshotTest : ScreenshotTest() {
             BotThreadTool(
                 "edit", "auth/session.go", Sdk.SidecarThreadToolDone, 90,
                 diff = BotThreadDiff(
-                    listOf(BotThreadDiffLine("-if token.Expired() {", removed = true), BotThreadDiffLine("+if token.ExpiredAt(now) {", added = true)), 1, 1,
+                    listOf(BotThreadDiffLine("-\tif token.Expired() {", removed = true), BotThreadDiffLine("+\tif token.ExpiredAt(now) {", added = true)), 1, 1,
                 ),
             ),
         ),
